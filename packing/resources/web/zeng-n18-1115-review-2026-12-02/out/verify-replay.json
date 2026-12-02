@@ -1,0 +1,169 @@
+{
+ "source": "verify.py",
+ "sha256": "3bcc959c407ca01b702b4c499a6c779a1f87f01acac599a735130d0f9619eb71",
+ "interpreter": "3.14.7",
+ "runs": [
+  {
+   "name": "as-published",
+   "tests": "the script as retained",
+   "flags": [],
+   "exit": 0,
+   "refused": false,
+   "stdout": [
+    "PASS: eight affine inequalities hold throughout 4.82 <= L < 4.824.",
+    "PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))]."
+   ],
+   "last_line": "PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))]."
+  },
+  {
+   "name": "M1a threshold 4.83",
+   "tests": "upper end raised; the script pins d1 = 4r/3",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M1b threshold 4.83, pin removed",
+   "tests": "upper end raised and the d1 = 4r/3 assertion deleted: the slacks must fail",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M1c threshold 4.9, pin removed",
+   "tests": "as M1b at 4.9",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M1d lower end 4.6, pin kept",
+   "tests": "lower end moved below 4.618, where h = d - r is not positive",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M2a r = 0.62",
+   "tests": "a diamond too large for a 36 degree tilt",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M2b r = 0.6181",
+   "tests": "a diamond just too large",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M2c r = 0.61, pin removed",
+   "tests": "a smaller diamond at the same threshold: the method no longer reaches 4.824",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M3a one gap removed",
+   "tests": "the enumeration over 8 gaps instead of 9",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M3b row rule weakened",
+   "tests": "shared-row rule only for equal gap rows",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M3c same-gap rule removed",
+   "tests": "equal pairs no longer skipped",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M4a one slack reversed",
+   "tests": "the same-gap overlap slack with its sign flipped",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M4b final inequality reversed",
+   "tests": "the disjoint-ranges slack with its sign flipped",
+   "flags": [],
+   "exit": 1,
+   "refused": true,
+   "stdout": [],
+   "last_line": "AssertionError"
+  },
+  {
+   "name": "M5a as published under -O",
+   "tests": "assertions stripped",
+   "flags": [
+    "-O"
+   ],
+   "exit": 0,
+   "refused": false,
+   "stdout": [
+    "PASS: eight affine inequalities hold throughout 4.82 <= L < 4.824.",
+    "PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))]."
+   ],
+   "last_line": "PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))]."
+  },
+  {
+   "name": "M5b r = 0.62 under -O",
+   "tests": "a failing mutation with assertions stripped: does any check survive?",
+   "flags": [
+    "-O"
+   ],
+   "exit": 0,
+   "refused": false,
+   "stdout": [
+    "PASS: eight affine inequalities hold throughout 4.82 <= L < 4.824.",
+    "PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))]."
+   ],
+   "last_line": "PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))]."
+  },
+  {
+   "name": "M5c final inequality reversed under -O",
+   "tests": "as M4b with assertions stripped",
+   "flags": [
+    "-O"
+   ],
+   "exit": 0,
+   "refused": false,
+   "stdout": [
+    "PASS: eight affine inequalities hold throughout 4.82 <= L < 4.824.",
+    "PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))]."
+   ],
+   "last_line": "PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))]."
+  }
+ ]
+}

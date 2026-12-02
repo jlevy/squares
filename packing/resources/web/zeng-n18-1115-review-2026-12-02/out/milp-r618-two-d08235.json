@@ -1,0 +1,21 @@
+{
+ "r": 0.618,
+ "diamonds": 2,
+ "split": 1,
+ "fixed_d": 0.8235,
+ "cell_combinations": 325,
+ "combinations_subdivided_after_solver_error": 0,
+ "combinations_solved": 325,
+ "feasible_combinations": 0,
+ "infeasible_combinations": 325,
+ "undecided_combinations": 0,
+ "least_d": null,
+ "least_side": null,
+ "proof_bound_4r_over_3": 0.824,
+ "attained_in": [],
+ "attained_count": 0,
+ "retried_without_presolve": 0,
+ "undecided": [],
+ "feasible_d_values": [],
+ "cpu_seconds": 5.283680835999999
+}

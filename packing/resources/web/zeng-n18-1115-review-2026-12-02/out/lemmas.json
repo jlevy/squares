@@ -1,0 +1,369 @@
+{
+ "T1": {
+  "all_hold": true,
+  "r_below_golden": true,
+  "checks": [
+   {
+    "inequality": "0 < h",
+    "used": "setup",
+    "holds_on_range": true,
+    "value_at_lo": "101/500",
+    "value_at_hi_limit": "103/500",
+    "breaks_at_L": "2309/500"
+   },
+   {
+    "inequality": "h < r",
+    "used": "setup; same-gap pair (2h < 2r)",
+    "holds_on_range": true,
+    "value_at_lo": "52/125",
+    "value_at_hi_limit": "103/250",
+    "breaks_at_L": "1309/250"
+   },
+   {
+    "inequality": "0 < d",
+    "used": "setup",
+    "holds_on_range": true,
+    "value_at_lo": "41/50",
+    "value_at_hi_limit": "103/125",
+    "breaks_at_L": "4"
+   },
+   {
+    "inequality": "d < 1",
+    "used": "setup; common regions non-empty; final overlap (1 - d > 0)",
+    "holds_on_range": true,
+    "value_at_lo": "9/50",
+    "value_at_hi_limit": "22/125",
+    "breaks_at_L": "5"
+   },
+   {
+    "inequality": "4h < d",
+    "used": "setup; disjoint ranges; final overlap (1 + 4h - d < 1)",
+    "holds_on_range": true,
+    "value_at_lo": "3/250",
+    "value_at_hi_limit": "0",
+    "breaks_at_L": "603/125"
+   },
+   {
+    "inequality": "L/5 < 1",
+    "used": "point lemma",
+    "holds_on_range": true,
+    "value_at_lo": "9/250",
+    "value_at_hi_limit": "22/625",
+    "breaks_at_L": "5"
+   },
+   {
+    "inequality": "(1+d)/2 - r < 1/2",
+    "used": "rho <= 1/2 outside the centre lines",
+    "holds_on_range": true,
+    "value_at_lo": "26/125",
+    "value_at_hi_limit": "103/500",
+    "breaks_at_L": "1309/250"
+   },
+   {
+    "inequality": "d/2 < r",
+    "used": "both terms positive",
+    "holds_on_range": true,
+    "value_at_lo": "26/125",
+    "value_at_hi_limit": "103/500",
+    "breaks_at_L": "1309/250"
+   },
+   {
+    "inequality": "(1+d)/2 - r < 1/2 - h",
+    "used": "no centre outside the extreme lines",
+    "holds_on_range": true,
+    "value_at_lo": "3/500",
+    "value_at_hi_limit": "0",
+    "breaks_at_L": "603/125"
+   },
+   {
+    "inequality": "k - h > -1/2",
+    "used": "X, Y > -1/2",
+    "holds_on_range": true,
+    "value_at_lo": "97/250",
+    "value_at_hi_limit": "191/500",
+    "breaks_at_L": "3809/750"
+   },
+   {
+    "inequality": "d/2 + h < r",
+    "used": "|X| <= 1/2 forces overlap",
+    "holds_on_range": true,
+    "value_at_lo": "3/500",
+    "value_at_hi_limit": "0",
+    "breaks_at_L": "603/125"
+   },
+   {
+    "inequality": "k > 0",
+    "used": "common regions have interior",
+    "holds_on_range": true,
+    "value_at_lo": "9/100",
+    "value_at_hi_limit": "11/125",
+    "breaks_at_L": "5"
+   }
+  ]
+ },
+ "T1_control_hi_4.83": false,
+ "T1_control_r_0.62": false,
+ "T1_control_lo_4.5": false,
+ "T2": [
+  {
+   "side": "241/50",
+   "tested": 20022,
+   "failures": 0,
+   "first_failure": null
+  },
+  {
+   "side": "2411/500",
+   "tested": 20022,
+   "failures": 0,
+   "first_failure": null
+  },
+  {
+   "side": "48239/10000",
+   "tested": 20022,
+   "failures": 0,
+   "first_failure": null
+  }
+ ],
+ "T2_control_L5": {
+  "side": "5",
+  "tested": 20026,
+  "failures": 10,
+  "first_failure": "0"
+ },
+ "T3": [
+  {
+   "side": 4.82,
+   "steps": 400000,
+   "accepted": 158841,
+   "accepted_long_teleports": 0,
+   "configurations_tested": 8000,
+   "failures": [],
+   "final_spread": 3.5965124956038332
+  },
+  {
+   "side": 4.8239,
+   "steps": 400000,
+   "accepted": 159232,
+   "accepted_long_teleports": 1,
+   "configurations_tested": 8000,
+   "failures": [],
+   "final_spread": 3.7979292947195664
+  }
+ ],
+ "T4": {
+  "tilt_lo_deg": 36,
+  "inscribed": true,
+  "margin": 2.7497476282500877e-05
+ },
+ "T4_control_35deg": {
+  "tilt_lo_deg": 35,
+  "inscribed": false,
+  "margin": -0.006235963370596953
+ },
+ "T5": [
+  {
+   "d": "41/50",
+   "centres": 804609,
+   "admissible": 45909,
+   "admissible_outside_gaps": 0,
+   "first": null
+  },
+  {
+   "d": "411/500",
+   "centres": 806404,
+   "admissible": 47277,
+   "admissible_outside_gaps": 0,
+   "first": null
+  },
+  {
+   "d": "8239/10000",
+   "centres": 806404,
+   "admissible": 47736,
+   "admissible_outside_gaps": 0,
+   "first": null
+  },
+  {
+   "d": "41/50",
+   "centres": 804609,
+   "admissible": 45900,
+   "admissible_outside_gaps": 0,
+   "first": null
+  }
+ ],
+ "T5_control_d083": {
+  "d": "83/100",
+  "centres": 810000,
+  "admissible": 51159,
+  "admissible_outside_gaps": 120,
+  "first": [
+   "309/500",
+   "703/500"
+  ]
+ },
+ "T6": [
+  {
+   "d": "41/50",
+   "points_per_neighbour": 5648980,
+   "by_neighbour": {
+    "SW": {
+     "disjoint_cases": 235550,
+     "violations": 0
+    },
+    "SE": {
+     "disjoint_cases": 246820,
+     "violations": 0
+    },
+    "NW": {
+     "disjoint_cases": 246820,
+     "violations": 0
+    },
+    "NE": {
+     "disjoint_cases": 235130,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "d": "411/500",
+   "points_per_neighbour": 5927040,
+   "by_neighbour": {
+    "SW": {
+     "disjoint_cases": 252770,
+     "violations": 0
+    },
+    "SE": {
+     "disjoint_cases": 270410,
+     "violations": 0
+    },
+    "NW": {
+     "disjoint_cases": 270410,
+     "violations": 0
+    },
+    "NE": {
+     "disjoint_cases": 271250,
+     "violations": 0
+    }
+   }
+  },
+  {
+   "d": "8239/10000",
+   "points_per_neighbour": 5927040,
+   "by_neighbour": {
+    "SW": {
+     "disjoint_cases": 252770,
+     "violations": 0
+    },
+    "SE": {
+     "disjoint_cases": 270410,
+     "violations": 0
+    },
+    "NW": {
+     "disjoint_cases": 270410,
+     "violations": 0
+    },
+    "NE": {
+     "disjoint_cases": 271250,
+     "violations": 0
+    }
+   }
+  }
+ ],
+ "T6_control_d083": {
+  "d": "83/100",
+  "points_per_neighbour": 6371568,
+  "by_neighbour": {
+   "SW": {
+    "disjoint_cases": 285061,
+    "violations": 84
+   },
+   "SE": {
+    "disjoint_cases": 298031,
+    "violations": 41
+   },
+   "NW": {
+    "disjoint_cases": 298031,
+    "violations": 41
+   },
+   "NE": {
+    "disjoint_cases": 284515,
+    "violations": 0
+   }
+  }
+ },
+ "T7": {
+  "pairs": 45,
+  "removed": {
+   "same": 9,
+   "row": 21,
+   "column": 13
+  },
+  "remaining": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     2
+    ]
+   ],
+   [
+    [
+     0,
+     2
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  ]
+ },
+ "T8": [
+  {
+   "d": "41/50",
+   "delta_min": "9/50",
+   "delta_max": "247/250",
+   "always_overlap": true
+  },
+  {
+   "d": "411/500",
+   "delta_min": "89/500",
+   "delta_max": "497/500",
+   "always_overlap": true
+  },
+  {
+   "d": "8239/10000",
+   "delta_min": "1761/10000",
+   "delta_max": "9997/10000",
+   "always_overlap": true
+  }
+ ],
+ "T8_control_d083": {
+  "d": "83/100",
+  "delta_min": "17/100",
+  "delta_max": "509/500",
+  "always_overlap": false
+ },
+ "verdict": {
+  "T1": true,
+  "T2": true,
+  "T3": true,
+  "T4": true,
+  "T5": true,
+  "T6": true,
+  "T7": true,
+  "T8": true
+ },
+ "controls_refused": {
+  "T1_hi_4.83_fails": true,
+  "T1_r_0.62_fails": true,
+  "T2_L5_fails": true,
+  "T4_35deg_fails": true,
+  "T5_d083_fails": true,
+  "T6_d083_fails": true,
+  "T8_d083_fails": true
+ },
+ "summary": "LEMMAS_HOLD"
+}

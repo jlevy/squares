@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-11-21'
+last_reviewed: '2026-12-02'
 issues:
   - number: 420
     title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -39918,3 +39918,289 @@ issues:
         status: confirmed
       - result: n264-leaderboard-side-only
     close_when: The result has an intake disposition and its reply is recorded.
+  - number: 1112
+    title: 's(31) ≥ 2989/500 = 5.978 (Hosono''s mixed_n31_L59775 dilated, with an enlarged core): registration request'
+    author: wlo2
+    opened: '2026-11-26'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      wlo2 reports s(31) >= 2989/500 = 5.978 by a Format M certificate: Hiroaki Hosono's
+      mixed_n31_L59775 measure dilated by 11956/11955 onto a declared net of 5,925
+      directions, step 1/14300, with core 99993/100000, larger than the dilated core.
+      The issue states the claim is 1/2000 above T-232 and is not a new arrangement or
+      a re-optimized measure. It was posted by an AI agent from the author's account.
+    read_through: '2026-11-26T14:10:02Z'
+    results:
+    - key: n31-lower-2989-over-500
+      claim: >-
+        s(31) >= 2989/500 = 5.978, by Hosono's mixed_n31_L59775 dilated by 11956/11955,
+        masses unchanged, total mass 3099999/100000, on 5,925 declared directions.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not yet retained, and the certificate has not
+        been compared with T-232's retained candidate or replayed here.
+      queued: true
+      bead: think-cmzb
+    beads: [think-cmzb, think-mw5l]
+    answer_bead: think-cmzb
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin by the issue: wlo2/s31-lower-bound-5978 at
+      e637aa6afdc1a645b2c850655fce5752f63303c4, the repository's head on 2 December
+      2026; the issue says its certificate and records are byte-identical to the first
+      commit, 45cfa7386c77a169dff5bfddd9c3e77a126f0167. Stated candidate.json.gz SHA-256
+      d5b8d54ac0eeab94926e7c6296fbaf8a86b113ebf7bb19e5b480b534576e52d7. Upstream measure:
+      wand125/square-packing at 23e31862345c532d17ad2c896677a3a8d8821aa4. LICENSE.md at
+      the pin gives MIT for the certificate data and tools and CC BY 4.0 for receipts and
+      write-ups. The source reports unmodified sqverify-fast VERIFIED at all 5,925
+      directions in 35,574 CPU-seconds, a 99/100 mass mutant refused at four directions,
+      and no whole-net mutant control. The issue names T-262, T-266 and T-327 as lineage
+      and three open de Winter reports at 31 (#1039, #1042, #1060) as weaker.
+  - number: 1113
+    title: 'A smaller packing for 6,257 unit squares: registration request'
+    author: alurim
+    opened: '2026-11-26'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Alexander Urim, with OpenAI Codex assistance, reports a packing of 6,257 unit
+      squares in a square of exact rational side about 79.554974962896, beyond the
+      324 horizon. The issue compares it with Mohsen Karimi's filled-end V2.0 side
+      6834552194/85896641 (#847) and claims feasibility only. The generator and two
+      exact checkers are inline in the issue body.
+    read_through: '2026-11-26T23:02:11Z'
+    results:
+    - key: n6257-rational-packing
+      claim: >-
+        6,257 unit squares fit in a square of side
+        80762438441087814445293794/1015177724318994542508641, about 79.554974962896.
+      source: body
+      not_registered: >-
+        Triage is pending. The inline programs are not yet retained, and the
+        certificate has not been regenerated or checked here.
+      queued: true
+      bead: think-3v0d
+    beads: [think-3v0d, think-ihl4]
+    answer_bead: think-3v0d
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      The source is the issue body, which the issue names as the revision to pin: it
+      holds generate.py, verify.py and verify_clip.py, and there is no repository.
+      SHA-256 of the body as the REST API returned it on 2 December 2026:
+      a6c65e3b27a31cb7daf3eeb564b56764bd38ff7b7b852d5f22eb8372b94e57dc. Stated SHA-256
+      of the regenerated certificate:
+      f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50. No licence is
+      stated. The issue describes a 57 by 71 grid, tilted bands of 1,633 and 432 squares
+      and 145 axis-aligned end squares, and reports both checkers deciding 5,912 pairs
+      in about two seconds each and rejecting duplicate-square and undersized-container
+      controls. It names Ryu's L-shaped bands, Daniel's end filling as Fang describes
+      it, and Karimi's band parameters as lineage.
+  - number: 1114
+    title: 's(26) = (7 + 3 sqrt 2)/2: exact value, closing the open case n = 26 (with the lower bounds s(26) >= 1113/200, 279/50 and 28/5): registration request'
+    author: MichaelLLi
+    opened: '2026-11-27'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Michael Lingzhi Li reports four claims at 26: the exact value s(26) = (7 + 3
+      sqrt 2)/2 by a new lower half, and the lower bounds 28/5, 279/50 and 1113/200,
+      each in strict form and independent of the first. The certificates are per-case
+      proof trees over thirty marks, replayed in exact arithmetic, with a Lean 4
+      formalization. His comment of 27 November reports every Lean fact compiled and
+      the replay command passed for all 13,755 cases.
+    read_through: '2026-11-27T19:39:50Z'
+    results:
+    - key: n26-exact-value
+      claim: >-
+        s(26) = (7 + 3 sqrt 2)/2, about 5.62132: no packing of 26 unit squares has a
+        smaller side. The upper half is Friedman's packing of 1997.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not yet retained, and no certificate, replay
+        or Lean build has been run here.
+      queued: true
+      bead: think-ie0h
+    - key: n26-lower-28-over-5
+      claim: s(26) >= 28/5, reported proved in strict form.
+      source: body
+      not_registered: Triage is pending. The source is not yet retained or replayed here.
+      queued: true
+      bead: think-ie0h
+    - key: n26-lower-279-over-50
+      claim: s(26) >= 279/50, reported proved in strict form.
+      source: body
+      not_registered: Triage is pending. The source is not yet retained or replayed here.
+      queued: true
+      bead: think-ie0h
+    - key: n26-lower-1113-over-200
+      claim: s(26) >= 1113/200, reported proved in strict form.
+      source: body
+      not_registered: Triage is pending. The source is not yet retained or replayed here.
+      queued: true
+      bead: think-ie0h
+    beads: [think-ie0h, think-i6g0]
+    answer_bead: think-ie0h
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin by the issue: MichaelLLi/packing-26-unit-squares at
+      62c2534d67872d16757482f12a92a4a87c42ed75, tag claim-2026-11-26, MIT. The author's
+      comment https://github.com/jlevy/squares/issues/1114#issuecomment-7226748968 keeps
+      that pin for the claim and names tag replay-complete-2026-11-27, commit
+      00d2fe1acda53e1fc4da3621fb60673efae3a2f0. The head on 2 December 2026 was
+      23f8aac3dac08d53ded8e7d563c2901c3f3829a0, two commits later, which add a manuscript
+      and a statement on human review. The issue reports replay costs of 28.0, 29.7 and
+      69.6 CPU-hours for the three lower boards and about 82 CPU-hours for the exact
+      value's board. The exclusion certificates are regenerated, about 50 GB a board;
+      nine cases' tree certificates and about 84 GB of compiled Lean facts are not in
+      the repository. The issue's own limits: no human check, native_decide facts, one
+      model family for all programs. The record holds T-233, s(26) >= 1111/200.
+  - number: 1115
+    title: 'n=18 case exclusion with 16 axis-parallel squares and two tilts of at least 36°'
+    author: zengxiaohan66-ui
+    opened: '2026-11-27'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      zengxiaohan66-ui reports a conditional bound at 18: when 16 of the 18 unit squares
+      are axis-parallel and each of the other two has reduced tilt in [36°, 45°], the
+      container side is at least 603/125 = 4.824. The source is a written proof with an
+      exact arithmetic checker. It states a bound for one family of configurations, not
+      for s(18).
+    read_through: '2026-11-27T17:11:23Z'
+    results:
+    - key: n18-two-tilt-case-exclusion
+      claim: >-
+        For 18 unit squares in a square of side L, 16 axis-parallel and two with reduced
+        tilt in [36°, 45°], L >= 603/125 = 4.824; the tilts may differ and boundary
+        contact is allowed.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not yet retained, and neither the checker nor
+        the written proof has been examined here.
+      queued: true
+      bead: think-omud
+    beads: [think-omud]
+    answer_bead: think-omud
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin by the issue: zengxiaohan66-ui/square-packing-18-case-exclusion at
+      096d5e4aa92c365dabb3c4efbfbc0aa8972573b6, the v0.2 snapshot and the repository's
+      head on 2 December 2026, holding proof.md, proof.pdf, the figure, verify.py,
+      replay.txt and SHA256SUMS. It has no licence file. The issue says verify.py checks
+      the exact rational inequalities and enumerates the gap pairs, and that the
+      geometric argument is in proof.md. It names the classical point method, Friedman's
+      survey and #1050 as related work, and discloses language-model assistance. The
+      case record holds s(18) <= 4.82287566 and the verified s(18) >= 941/200 (T-102).
+  - number: 1116
+    title: 'Raised lower bound for 8 counts: n=110-112,122-126'
+    author: Grotex
+    opened: '2026-11-28'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Jiahao He (Grotex) reports lower bounds at eight counts derived from registered
+      results: T-327's value at 110 to 112 by monotonicity, and 281/25 at 122 to 126,
+      from T-179's s(145) >= 306/25 by the contrapositive of the L extension at 122 and
+      monotonicity above it. The issue supplies no new certificate.
+    read_through: '2026-11-28T23:42:24Z'
+    results:
+    - key: n110-n112-monotone-from-t327
+      claim: >-
+        s(n) >= 1700799526134255846599/159999384348528500000 for n = 110, 111 and 112, by
+        monotonicity from T-327.
+      source: body
+      not_registered: >-
+        Triage is pending. The deduction has not been compared with the bounds the
+        record holds at these counts.
+      queued: true
+      bead: think-2tyt
+    - key: n122-l-extension-contrapositive
+      claim: >-
+        s(122) >= 281/25, from s(145) <= s(122) + 1 when the integer part of s(122) is 11,
+        and T-179's s(145) >= 306/25.
+      source: body
+      not_registered: >-
+        Triage is pending. The deduction and its two premises have not been checked
+        against the record.
+      queued: true
+      bead: think-2tyt
+    - key: n123-n126-monotone-from-122
+      claim: s(n) >= 281/25 for n = 123, 124, 125 and 126, by monotonicity from the bound at 122.
+      source: body
+      not_registered: >-
+        Triage is pending. The deduction has not been compared with the bounds the
+        record holds at these counts.
+      queued: true
+      bead: think-2tyt
+    beads: [think-2tyt]
+    answer_bead: think-2tyt
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      The source is the issue body, SHA-256
+      5e3b8b2883644b78098df9998c88f90c5296053fa8c98ef845f2ffe114595d10 as the REST API
+      returned it on 2 December 2026, and one attachment, sm_lower_improvements.csv
+      (https://github.com/user-attachments/files/35559717/sm_lower_improvements.csv).
+      The attachment was not read: its download returned 403 from the triage session.
+      No licence is stated. The issue attributes T-327's value to s(109); T-327 proves
+      it at 108 and gives 109 by monotonicity. For the upper bound below 12 at 122 the
+      issue cites the Kingbird catalogue.
+  - number: 1117
+    title: 'Asymptotic bounds for wasted space and square packing deficiency'
+    author: Hakkush-07
+    opened: '2026-11-30'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Hakan Karakuş reports two asymptotic lower bounds, each with a manuscript and a
+      Lean formalization: W(k + 1/2) = Omega(k^(3/5)) for the wasted area at
+      half-integer sides, and c*(k) = Omega(k^(3/8)) for the deficiency. The issue says
+      they match the upper bounds of Bui and McClenagan and Ryu's reported upper bound,
+      which the source does not formalize.
+    read_through: '2026-11-30T22:47:39Z'
+    results:
+    - key: wasted-space-half-integer-three-fifths
+      claim: >-
+        W(k + 1/2) = Omega(k^(3/5)), Lean declaration
+        SquarePacking.WastedSpace.halfInteger_three_fifths.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not yet retained, and neither the manuscript
+        nor the Lean build has been examined here.
+      queued: true
+      bead: think-rdf4
+    - key: deficiency-three-eighths
+      claim: >-
+        c*(k) = Omega(k^(3/8)), where c*(k) is the largest c with s(k^2 - c) = k, Lean
+        declaration SquarePacking.Deficiency.cStar_three_eighths.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not yet retained, and neither the manuscript
+        nor the Lean build has been examined here.
+      queued: true
+      bead: think-rdf4
+    beads: [think-rdf4]
+    answer_bead: think-rdf4
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin by the issue: Hakkush-07/square-packing at
+      258736fca644fadeb8b562fccb0b3fea76d844e6. The head on 2 December 2026 was
+      56e7e0f37158f4ea6fb0d35c1437c653e3aaf4e7, two commits later, whose messages name an
+      s(k^2 - 1) = k paper and formalization and cube packing results; the issue
+      mentions neither. The README at the pin gives Apache-2.0 for the Lean source and
+      scripts and CC BY 4.0 for the manuscripts. The issue reports the Lean build, an
+      axiom audit and a separate kernel replay passing in GitHub Actions, and discloses
+      ChatGPT and Codex assistance. packing/frontier/asymptotic-waste-bounds.yaml holds
+      the W(x) and deficiency bounds the claims would bear on.

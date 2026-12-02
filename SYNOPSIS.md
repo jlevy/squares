@@ -1182,6 +1182,7 @@ case or experiment separately.
 | [De Winter’s n = 90 Follow-Up: Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-21-de-winter-997-n90-rational-followup.md) | dated review record | record | retained | — |
 | [Independent Review of the N179 Algebraic Construction](docs/project/reviews/review-2026-11-21-n179-independent-algebraic-certificate.md) | dated review record | record | retained | — |
 | [Mira Cult’s Computer-Assisted Proof of $s(18) = (7+\sqrt7)/2$ (#1050): Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-20-mira-1050-n18.md) | dated review record | record | retained | — |
+| [zengxiaohan66-ui’s 18-Square Case Exclusion (#1115): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md) | dated review record | record | retained | — |
 | [Özden’s s(228) Certificate of #1038: Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-20-ozden-1038.md) | dated review record | record | retained | — |
 | [de Winter’s Transcription of Kodaj’s s(109) Packing, #1012: Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-20-de-winter-1012-n109.md) | dated review record | record | retained | — |
 | [De Winter’s Packing for $s(305) \le 17.945755838742$ (#1052): Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-20-de-winter-1052-n305.md) | dated review record | record | retained | — |
@@ -1950,6 +1951,8 @@ case or experiment separately.
 | [Independent Review of Özden’s 264-Square Certificate](docs/project/reviews/review-2026-11-23-ozden-1099.md) | dated review record | record | retained | — |
 | [Exact 127-Square Regularization Review](docs/project/reviews/review-2026-11-23-squares-project-regularized-n127.md) | dated review record | record | retained | — |
 | [Exact 305-Square Regularization Review](docs/project/reviews/review-2026-11-23-squares-project-regularized-n305.md) | dated review record | record | retained | — |
+| [Urim’s Packing for $s(6257) \le 79.554974962897$ (#1113): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-02-urim-1113-n6257.md) | dated review record | record | retained | — |
+| [Yim’s Certificate for $s(264) \le 16.772168305036$ (vitamoon `d8b6574`): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-02-yim-n264.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Exact Regularization at 305 Squares](packing/cases/register_candidates/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Drawing Runs for the Exact 127 and 305 Houses](packing/cases/regularized_drawings/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |

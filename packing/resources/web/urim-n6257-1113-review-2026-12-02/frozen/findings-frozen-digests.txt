@@ -1,0 +1,34 @@
+# Lane r1113 findings, frozen at 2026-12-02T05:35:25Z. The checker and the plan are as frozen at 05:17:12Z (checker-frozen-digests.txt, commit ab8ba14267); 'sha256sum -c' on that list still holds.
+# Before this freeze, after the checker's: the certificate was written out with the source's generate.py and decided; the controls ran; the five programs below were written and run; the comparison data was read (Karimi's, Couzo's, Polkovskyi's and de Winter's tables, and the record's decision of Karimi's V2.0 row at 6257); the source's two checkers were read as text, not run.
+# Not yet done at this freeze: any run of this repository's maintained tools on the certificate.
+# the frozen review text, under frozen/:
+837e9645eefd32c7ebf19cb8c2bc33641565a4944ca1ffebd1d2d680f6e303fe  review-2026-12-02-urim-1113-n6257.frozen.md
+# programs written after the checker's freeze, under programs/:
+be858ca65fd9f8518837e5ee09e3b4bddf21f839cc437626e9dce76afc9f08b1  r1113_describe.py
+4b0b638fd75629ea50fa248ec9b56a627761d49567026f56b186a2a61cb68ce0  r1113_boxes.py
+19693db347ac18228b9b8549ea4bd85e824e9744011b4f26e00909f3520e4777  r1113_expand_row.py
+b2111afad08667bc0eb7a4940ca1c695c7bc2919706946536207e9d5e736fe1d  r1113_compare.py
+c2c21973c5da9a6491da915ba4b590497150341b2f783e53af3d9d9b0705d9f0  r1113_limit.py
+# receipts the text cites, under out/:
+80b51b4a0cf945e966a557317151fe1d0b3e97abf9a4b764a666bd0b6ff18e9a  check-n6257.json
+4f7e7ffa1baa30e752a5d03461f2dc1331e230314386290d03e532c93de6bcf7  controls-n6257.json
+726f5b951f644c371fd0bf54eec4455ee58b68c53154553b590cfcd69740961e  describe-n6257.json
+ee45b207741ecd2623cc5ab9ec25b04cda49c139a9145c8b01db12454fe71ac0  boxes-n6257.json
+e19c7799712e804763c74afce3e5a42472634893f13fdf57e4a3616707a56c3d  comparison-n6257.json
+3668c9565633c7fed670be379c4e0652b2c882b147e0b26f6d222c3a8b1a2894  check-de-winter-1019-n6257.json
+2be41916da0dde92c6a034ce37141930b551dbdc988a9f0cdf760637a4eb50f3  describe-de-winter-1019-n6257.json
+178dde46b1cb03e7208a004fabb7eeff9d4a4f0466872ed2d4b101ea77f336f8  limit-top-band.json
+# the source, not retained here (SHA-256): issue 1113's body as the REST API returned it at 05:17:39Z, its three fenced programs, and the file generate.py writes
+9f568c6fed93b65b57cf82b7dba8c301f5d1fef6ac1462f9b6ee1524b31903b8  issue-1113-body.md
+7576a754b36e1dafac82c669d7917cc0ddcdefa134929b42c1ae4efc15460c44  generate.py
+5d7e1b789f77121d31ded526c3aa9d2c4f8e934a77b6a89325f15bcbeeabb4c5  verify.py
+e821535fe2eb054664fc68239ebbf5d3e4efd38198cfc9a92738749202fdbe7b  verify_clip.py
+f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50  6257.cert
+# comparison data not in Git on main (SHA-256, then the Git blob): JoostdeWinter/square-packing above1000/ at cc20a26845789c2502950041c26709eda8a71081; Mishapolk/square-packing-records at 17cc220131360ef290750eb845a3544c30ccb389
+4a1f62283e74b0d0da765e35d1fc126bcbe25425a584d0e875179d4774f3e8a2  above1000/claimed.csv  blob d47561c179c0697d7775e97804313046e789f6e4
+815f7d849d03bed8e7c988b413f7145912bcdfa46acc7a803daac18ed120d3dc  above1000/records.csv  blob 230bdb4d042ef9a8bf27ef24339c951294dd3ed2
+4653fced9f8af1fd4fd444701036fb07de63db612df32ef12d0b72b212ef6eb7  above1000/bands/bounds.csv  blob b69524249dedb3c9b3422d9ef0177e887aaa64c9
+d3a89b0055ec703cf37fb715e6d672fb797f04c638f5aaea97361d90b9625b29  above1000/bands/verify_refined.py  blob 1da3fd0bd293fdbaf09a4a0c4614ee1ea0ac0829 (read as a specification, not run)
+bb309d712449ceffec419aa0d4f650fb55b5ca4c2928cc4aee13ee47dae37d42  certified_bounds.json  blob bd1d1d2960dde77f3cd96b657a9abe4f49600ae7
+# this lane's expansion of issue 1019's row at 6257, written by r1113_expand_row.py, not retained (SHA-256):
+b6ce45cd343717ab987ec6f84b45f43d8736a2819e9c13723d45b7426ceb3d25  de-winter-1019-n6257-expanded.cert
