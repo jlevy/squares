@@ -1,0 +1,211 @@
+{
+ "program": "r1113_compare.py",
+ "n": 6257,
+ "certificate_side": "80762438441087814445293794/1015177724318994542508641",
+ "certificate_side_display": "79.554974962896458",
+ "sources": [
+  {
+   "source": "Karimi filled-end V2.0 (issue 847)",
+   "read_from": "main: karimi-records-2026-10-31/source/filled_records.csv",
+   "counts": 5134,
+   "at_n": "6834552194/85896641",
+   "at_n_display": "79.567164844082785",
+   "certificate_less_it": "-1.218988e-2",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.567164844082785",
+    "certificate_less_it": "-1.218988e-2"
+   }
+  },
+  {
+   "source": "Karimi filled-end V1.0",
+   "read_from": "main: karimi_filled_end_v2.zip, filled_records.csv",
+   "counts": 4571,
+   "at_n": "1708567154/21472481",
+   "at_n_display": "79.570085729730067",
+   "certificate_less_it": "-1.511076e-2",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.570085729730067",
+    "certificate_less_it": "-1.511076e-2"
+   }
+  },
+  {
+   "source": "Karimi two-strip v5 (issue 836)",
+   "read_from": "main: karimi_two_strip_records_v3_lite.zip, records.csv",
+   "counts": 5308,
+   "at_n": "3978936811/50000000",
+   "at_n_display": "79.578736220000000",
+   "certificate_less_it": "-2.376125e-2",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.578736220000000",
+    "certificate_less_it": "-2.376125e-2"
+   }
+  },
+  {
+   "source": "Karimi two-strip v2 (issue 799)",
+   "read_from": "main: karimi-two-strip-2026-10-24/zenodo/zenodo-23628190/records.csv",
+   "counts": 2824,
+   "at_n": null,
+   "at_n_display": null,
+   "certificate_less_it": null,
+   "least_at_or_above_n": {
+    "count": 6303,
+    "side": "79.900000010000000",
+    "certificate_less_it": "-3.450250e-1"
+   }
+  },
+  {
+   "source": "Karimi two-strip v1 (issue 799)",
+   "read_from": "main: karimi-two-strip-2026-10-24/zenodo/zenodo-23624433/records.csv",
+   "counts": 683,
+   "at_n": null,
+   "at_n_display": null,
+   "certificate_less_it": null,
+   "least_at_or_above_n": null
+  },
+  {
+   "source": "Couzo's index at 43f666c, verified",
+   "read_from": "main: couzo-43f666c-2026-10-24/source/upper_bounds.json.gz",
+   "counts": 10000,
+   "at_n": "995602903476760358695517171789220036561962011834190347410358169759661821529020281/12500000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "at_n_display": "79.648232278140828",
+   "certificate_less_it": "-9.325731e-2",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.648232278140828",
+    "certificate_less_it": "-9.325731e-2"
+   }
+  },
+  {
+   "source": "Couzo's index at 43f666c, reported",
+   "read_from": "main: couzo-43f666c-2026-10-24/source/upper_bounds.json.gz",
+   "counts": 10000,
+   "at_n": "995602903476760358695517171789220036561962011834190347410358169759661821529020281/12500000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "at_n_display": "79.648232278140828",
+   "certificate_less_it": "-9.325731e-2",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.648232278140828",
+    "certificate_less_it": "-9.325731e-2"
+   }
+  },
+  {
+   "source": "Couzo's index at 43f666c, certified",
+   "read_from": "main: couzo-43f666c-2026-10-24/source/certified_bounds.json.gz",
+   "counts": 10000,
+   "at_n": "253418446498775124547773799/3179825677852400000000000",
+   "at_n_display": "79.695704158829744",
+   "certificate_less_it": "-1.407291e-1",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.695704158829744",
+    "certificate_less_it": "-1.407291e-1"
+   }
+  },
+  {
+   "source": "Couzo's index at 43f666c, public",
+   "read_from": "main: couzo-43f666c-2026-10-24/source/public_bounds.json.gz",
+   "counts": 10000,
+   "at_n": "995602903476760358695517171789220036561962011834190347410358169759661821529020281/12500000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "at_n_display": "79.648232278140828",
+   "certificate_less_it": "-9.325731e-2",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.648232278140828",
+    "certificate_less_it": "-9.325731e-2"
+   }
+  },
+  {
+   "source": "Polkovskyi's index at 17cc2201 (issue 732)",
+   "read_from": "source at 17cc2201, not in Git on main above 1024",
+   "counts": 10000,
+   "at_n": "11404316945538418129386530028836189258459/143183553713157244805185536000000000000",
+   "at_n_display": "79.648232285007651",
+   "certificate_less_it": "-9.325732e-2",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.648232285007651",
+    "certificate_less_it": "-9.325732e-2"
+   }
+  },
+  {
+   "source": "de Winter, issue 1019, claimed.csv",
+   "read_from": "source at cc20a26, not in Git on main",
+   "counts": 2837,
+   "at_n": "522629189907921681355726622/6569409268969785183156881",
+   "at_n_display": "79.554974961984731",
+   "certificate_less_it": "9.117270e-10",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.554974961984731",
+    "certificate_less_it": "9.117270e-10"
+   }
+  },
+  {
+   "source": "de Winter, issue 1019, records.csv",
+   "read_from": "source at cc20a26, not in Git on main",
+   "counts": 5186,
+   "at_n": "522629189907921681355726622/6569409268969785183156881",
+   "at_n_display": "79.554974961984731",
+   "certificate_less_it": "9.117270e-10",
+   "least_at_or_above_n": {
+    "count": 6257,
+    "side": "79.554974961984731",
+    "certificate_less_it": "9.117270e-10"
+   }
+  }
+ ],
+ "closures": [
+  {
+   "sources": "every source",
+   "bound": "522629189907921681355726622/6569409268969785183156881",
+   "bound_display": "79.554974961984731",
+   "from": "de Winter, issue 1019, claimed.csv at 6257",
+   "certificate_less_it": "9.117270e-10",
+   "certificate_is_below": false
+  },
+  {
+   "sources": "every source but de Winter's issue 1019",
+   "bound": "6834552194/85896641",
+   "bound_display": "79.567164844082785",
+   "from": "Karimi filled-end V2.0 (issue 847) at 6257",
+   "certificate_less_it": "-1.218988e-2",
+   "certificate_is_below": true
+  },
+  {
+   "sources": "de Winter's claimed.csv alone",
+   "bound": "522629189907921681355726622/6569409268969785183156881",
+   "bound_display": "79.554974961984731",
+   "from": "de Winter, issue 1019, claimed.csv at 6257",
+   "certificate_less_it": "9.117270e-10",
+   "certificate_is_below": false
+  },
+  {
+   "sources": "Karimi's tables alone",
+   "bound": "6834552194/85896641",
+   "bound_display": "79.567164844082785",
+   "from": "Karimi filled-end V2.0 (issue 847) at 6257",
+   "certificate_less_it": "-1.218988e-2",
+   "certificate_is_below": true
+  },
+  {
+   "sources": "Couzo's index alone",
+   "bound": "995602903476760358695517171789220036561962011834190347410358169759661821529020281/12500000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "bound_display": "79.648232278140828",
+   "from": "Couzo's index at 43f666c, verified at 6257",
+   "certificate_less_it": "-9.325731e-2",
+   "certificate_is_below": true
+  },
+  {
+   "sources": "Polkovskyi's index alone",
+   "bound": "618229260403300254427/7761996000000000000",
+   "bound_display": "79.648232285007651",
+   "from": "Polkovskyi's index at 17cc2201 (issue 732) at 4777, plus a border layer (x10)",
+   "certificate_less_it": "-9.325732e-2",
+   "certificate_is_below": true
+  }
+ ],
+ "note": "Stated bounds, read from tables; none is decided here. Closure under deletion, upright L-borders and k by k tilings, to 10,000."
+}

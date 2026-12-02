@@ -1,0 +1,101 @@
+{
+ "program": "r1113_check.py",
+ "certificate": {
+  "path": "de-winter-1019-n6257-expanded.cert",
+  "sha256": "b6ce45cd343717ab987ec6f84b45f43d8736a2819e9c13723d45b7426ceb3d25",
+  "bytes": 435493
+ },
+ "n": 6257,
+ "side": "522629189907921681355726622/6569409268969785183156881",
+ "side_display": "79.5549749619847318958629351006897108752192",
+ "noncanonical_scalars": 0,
+ "claim": {
+  "n_as_stated": true,
+  "side_as_stated": true,
+  "sha256_as_stated": null
+ },
+ "tilts": [
+  {
+   "t": "0",
+   "t_display": "0.000000000000000",
+   "squares": 4215
+  },
+  {
+   "t": "246555246343/2000000000000",
+   "t_display": "0.123277623171500",
+   "squares": 1610
+  },
+  {
+   "t": "-565163046359/2500000000000",
+   "t_display": "-0.226065218543600",
+   "squares": 432
+  }
+ ],
+ "walls": {
+  "left": {
+   "least_clearance": "0",
+   "least_clearance_display": "0",
+   "squares_at_least": 77,
+   "first_square_at_least": 1
+  },
+  "bottom": {
+   "least_clearance": "0",
+   "least_clearance_display": "0",
+   "squares_at_least": 79,
+   "first_square_at_least": 1
+  },
+  "right": {
+   "least_clearance": "19330714452804494361688958085906578675678005532/26676988111651503819224245435928413619845559928769",
+   "least_clearance_display": "7.246213e-4",
+   "squares_at_least": 76,
+   "first_square_at_least": 4070
+  },
+  "top": {
+   "least_clearance": "0",
+   "least_clearance_display": "0",
+   "squares_at_least": 73,
+   "first_square_at_least": 5730
+  }
+ },
+ "wall_crossings": [],
+ "wall_contacts": 229,
+ "pairs": 19571896,
+ "route_g": {
+  "candidates_d2_at_most_2": 22364,
+  "overlapping_by_A": [],
+  "overlapping_by_B": [],
+  "touching": 22241,
+  "strictly_apart_candidates": 123,
+  "least_positive_margin": {
+   "pair": [
+    6227,
+    6256
+   ],
+   "margin": "82599436227654091297710331307292832061/43157138143226127365340266380216841227613057648161",
+   "display": "1.913922e-12"
+  },
+  "positive_margins_by_decade": {
+   "-12": 1,
+   "-4": 2,
+   "-3": 9,
+   "-2": 58,
+   "-1": 53
+  }
+ },
+ "route_e": {
+  "pairs": 19571896,
+  "apart": 19549655,
+  "touching": 22241,
+  "overlapping": 0,
+  "overlapping_equals_route_g": true,
+  "touching_equals_route_g": true,
+  "position_denominator_bits": 319,
+  "direction_denominator_bits": 165,
+  "direction_classes": 3
+ },
+ "problems": [],
+ "verdict": "ACCEPT",
+ "python": "3.14.7",
+ "cpu_seconds": 7.3,
+ "wall_seconds": 10.7
+}
