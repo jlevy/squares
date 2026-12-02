@@ -1,0 +1,6 @@
+$PACKET/programs/lean/ControlAExponent.lean:5:2: error: Type mismatch
+  SquarePacking.WastedSpace.halfInteger_three_fifths
+has type
+  ∃ c > 0, ∀ (k : ℕ), c * ↑k ^ (3 / 5) ≤ SquarePacking.minimumWaste (↑k + 1 / 2)
+but is expected to have type
+  ∃ c > 0, ∀ (k : ℕ), c * ↑k ^ (2 / 3) ≤ SquarePacking.minimumWaste (↑k + 1 / 2)

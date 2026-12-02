@@ -1,0 +1,6 @@
+$PACKET/programs/lean/ControlBQuantity.lean:6:2: error: Type mismatch
+  SquarePacking.Deficiency.cStar_three_eighths
+has type
+  ∃ c > 0, ∀ᶠ (k : ℕ) in atTop, c * ↑k ^ (3 / 8) ≤ ↑(SquarePacking.cStar k)
+but is expected to have type
+  ∃ c > 0, ∀ᶠ (k : ℕ) in atTop, c * ↑k ^ (3 / 8) ≤ ↑(SquarePacking.cStar (k + 1))
