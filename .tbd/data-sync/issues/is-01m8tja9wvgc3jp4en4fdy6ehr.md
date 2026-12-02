@@ -5,17 +5,19 @@ title: "Import zengxiaohan66-ui: n = 18 case exclusion, 16 axis-parallel squares
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: i1115
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+child_order_hints:
+  - is-01m8v072q2p8mb1kzen78z8wxr
 hold: null
 hold_until: null
 created_at: 2026-12-02T05:05:57.147Z
-updated_at: 2026-12-02T09:05:11.017Z
+updated_at: 2026-12-02T09:08:51.554Z
 started_at: 2026-12-02T09:05:11.017Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1115 (zengxiaohan66-ui, opened 2026-11-27, no comments). Facts only; no verdict.
