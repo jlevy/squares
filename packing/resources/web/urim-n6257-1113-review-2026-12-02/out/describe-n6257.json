@@ -1,0 +1,142 @@
+{
+ "program": "r1113_describe.py",
+ "certificate_sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+ "n": 6257,
+ "side_display": "79.554974962896458908822795521521",
+ "K": 80,
+ "grid": {
+  "columns": 57,
+  "rows": 71,
+  "squares": 4047,
+  "exactly_the_unit_grid": true
+ },
+ "squares_outside_the_reading": [],
+ "one_tilt_in_each_band": true,
+ "bands": [
+  {
+   "band": "V (right)",
+   "width": 23,
+   "t": "123197907121/1000000000000",
+   "t_display": "0.123197907121000",
+   "tan_theta_display": "0.250193177313",
+   "tilted_squares": 1633,
+   "rows": 71,
+   "rows_are_whole": true,
+   "every_tilted_square_on_the_row_lattice": true,
+   "most_rows_the_length_holds": 71,
+   "W_display": "22.554974962896458",
+   "pitch_display": "1.030823275821008",
+   "row_height_display": "6.552474353896285",
+   "length_display": "79.554974962896458",
+   "free_length": "844676674175371187207767615820189840976234977495/999769636684496601650837640423534830066440333119",
+   "free_length_display": "0.844871301529565",
+   "lift": "223842009614981424190118794373866732688813444373/333256545561498867216945880141178276688813444373",
+   "lift_display": "0.671680759451651",
+   "far_lift_display": "0.173190542077913",
+   "lift_within_free_length": true,
+   "near_end_upright_by_level": [
+    21,
+    17,
+    13,
+    9,
+    5,
+    1
+   ],
+   "far_end_upright_by_level": [
+    19,
+    15,
+    11,
+    7,
+    3
+   ],
+   "upright_placed_as_the_lemma_places_them": true,
+   "lemma_most_near": [
+    21,
+    17,
+    13,
+    9,
+    5,
+    1
+   ],
+   "lemma_most_far": [
+    19,
+    15,
+    11,
+    7,
+    3
+   ],
+   "upright_squares": 121
+  },
+  {
+   "band": "H (top)",
+   "width": 9,
+   "t": "56516304611/250000000000",
+   "t_display": "0.226065218444000",
+   "tan_theta_display": "0.476481240836",
+   "tilted_squares": 432,
+   "rows": 48,
+   "rows_are_whole": true,
+   "every_tilted_square_on_the_row_lattice": true,
+   "most_rows_the_length_holds": 48,
+   "W_display": "8.554974962547319",
+   "pitch_display": "1.107715835794216",
+   "row_height_display": "4.774086454888153",
+   "length_display": "57.000000000000000",
+   "free_length": "636104847489372551985363536593976131254170695/3896047771907598366622624389892989396488134959",
+   "free_length_display": "0.163269262783685",
+   "lift": "318052415928709638896881900360188689464404877/3896047771907598366622624389892989396488134959",
+   "lift_display": "0.081634629385712",
+   "far_lift_display": "0.081634633397972",
+   "lift_within_free_length": true,
+   "near_end_upright_by_level": [
+    6,
+    4,
+    2
+   ],
+   "far_end_upright_by_level": [
+    6,
+    4,
+    2
+   ],
+   "upright_placed_as_the_lemma_places_them": true,
+   "lemma_most_near": [
+    6,
+    4,
+    2
+   ],
+   "lemma_most_far": [
+    6,
+    4,
+    2
+   ],
+   "upright_squares": 24
+  }
+ ],
+ "fit": {
+  "side_less_K_minus_bV_plus_WV": "0",
+  "V_display": "0",
+  "side_less_K_minus_bH_plus_WH": "23284513957112747818038842649243106692/66691179515071330656106937818245464780384174761",
+  "H_display": "3.491393e-10"
+ },
+ "count": {
+  "grid": 4047,
+  "V_rows": 1633,
+  "H_rows": 432,
+  "V_upright": 121,
+  "H_upright": 24,
+  "total": 6257
+ },
+ "is_a_two_band_packing_as_read": true,
+ "end_layers_are_the_lemma's_most": true,
+ "parameters_as_a_filled_end_row": {
+  "n": 6257,
+  "K": 80,
+  "side_exact": "80762438441087814445293794/1015177724318994542508641",
+  "bV": 23,
+  "tV": "123197907121/1000000000000",
+  "yV": "223842009614981424190118794373866732688813444373/333256545561498867216945880141178276688813444373",
+  "bH": 9,
+  "tH": "56516304611/250000000000",
+  "yH": "318052415928709638896881900360188689464404877/3896047771907598366622624389892989396488134959"
+ }
+}

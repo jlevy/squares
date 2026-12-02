@@ -1,0 +1,831 @@
+{
+ "program": "r1113_controls.py",
+ "certificate_sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+ "summary": "EVERY_CONTROL_AS_STATED 31 of 31",
+ "results": [
+  {
+   "id": "K0",
+   "variant": "the certificate",
+   "stated": "accepted by A, B, G and E alike; the header's n is 6257 and S is the issue's fraction exactly; the regenerated file's SHA-256 is the issue's",
+   "as_stated": true,
+   "observed": {
+    "accepted": true,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "n": 6257,
+    "sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+    "route_e": {
+     "pairs": 19571896,
+     "apart": 19549667,
+     "touching": 22229,
+     "overlapping": 0,
+     "overlapping_equals_route_g": true,
+     "touching_equals_route_g": true,
+     "position_denominator_bits": 311,
+     "direction_denominator_bits": 156,
+     "direction_classes": 3
+    },
+    "candidates": 22350,
+    "touching": 22229
+   }
+  },
+  {
+   "id": "R1",
+   "variant": "the file's text",
+   "stated": "refused by the reader: n and the rows listed differ",
+   "as_stated": true,
+   "observed": {
+    "refused": true,
+    "reason": "n is 6258 and 6257 squares are listed"
+   }
+  },
+  {
+   "id": "R2",
+   "variant": "the file's text",
+   "stated": "refused by the reader",
+   "as_stated": true,
+   "observed": {
+    "refused": true,
+    "reason": "row 1: 4 tokens, not 3"
+   }
+  },
+  {
+   "id": "R3",
+   "variant": "the file's text",
+   "stated": "refused by the reader: not an exact scalar",
+   "as_stated": true,
+   "observed": {
+    "refused": true,
+    "reason": "row 1 x: not an exact scalar: '0.50000000000000000000'"
+   }
+  },
+  {
+   "id": "R4",
+   "variant": "the file's text",
+   "stated": "refused by the reader",
+   "as_stated": true,
+   "observed": {
+    "refused": true,
+    "reason": "side: a zero denominator"
+   }
+  },
+  {
+   "id": "D1",
+   "variant": "square 1 (square 1) appended",
+   "stated": "read with n + 1 squares; refused; the pair (k, n + 1) overlaps with margin exactly -1 by A, B's hull not collinear; every other margin of square n + 1 equals square k's with that square",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      1,
+      6258
+     ]
+    ],
+    "overlapping_pairs": 1,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_with_its_copy": "-1",
+    "other_margins_equal_the_original's": true
+   }
+  },
+  {
+   "id": "D1",
+   "variant": "the last square (square 6257) appended",
+   "stated": "read with n + 1 squares; refused; the pair (k, n + 1) overlaps with margin exactly -1 by A, B's hull not collinear; every other margin of square n + 1 equals square k's with that square",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      6257,
+      6258
+     ]
+    ],
+    "overlapping_pairs": 1,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_with_its_copy": "-1",
+    "other_margins_equal_the_original's": true
+   }
+  },
+  {
+   "id": "D1",
+   "variant": "the first with t > 0 (square 4048) appended",
+   "stated": "read with n + 1 squares; refused; the pair (k, n + 1) overlaps with margin exactly -1 by A, B's hull not collinear; every other margin of square n + 1 equals square k's with that square",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      4048,
+      6258
+     ]
+    ],
+    "overlapping_pairs": 1,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_with_its_copy": "-1",
+    "other_margins_equal_the_original's": true
+   }
+  },
+  {
+   "id": "D1",
+   "variant": "the first with t < 0 (square 5802) appended",
+   "stated": "read with n + 1 squares; refused; the pair (k, n + 1) overlaps with margin exactly -1 by A, B's hull not collinear; every other margin of square n + 1 equals square k's with that square",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      5802,
+      6258
+     ]
+    ],
+    "overlapping_pairs": 1,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_with_its_copy": "-1",
+    "other_margins_equal_the_original's": true
+   }
+  },
+  {
+   "id": "D2",
+   "variant": "the last row a copy of the first",
+   "stated": "refused; the pair (1, n) overlaps with margin exactly -1",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      1,
+      6257
+     ]
+    ],
+    "overlapping_pairs": 1,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_1_n": "-1"
+   }
+  },
+  {
+   "id": "M1",
+   "variant": "aligned-aligned pair (1, 2), axis 1",
+   "stated": "refused; that pair's margin on that axis is exactly -1e-30 and the pair overlaps by A and B",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      1,
+      2
+     ]
+    ],
+    "overlapping_pairs": 1,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_on_the_axis": "-1/1000000000000000000000000000000",
+    "pair_margin": "-1/1000000000000000000000000000000"
+   }
+  },
+  {
+   "id": "M1",
+   "variant": "aligned-tilted pair (71, 5802), axis 1",
+   "stated": "refused; that pair's margin on that axis is exactly -1e-30 and the pair overlaps by A and B",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      71,
+      5802
+     ],
+     [
+      5802,
+      5811
+     ]
+    ],
+    "overlapping_pairs": 2,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_on_the_axis": "-1/1000000000000000000000000000000",
+    "pair_margin": "-1/1000000000000000000000000000000"
+   }
+  },
+  {
+   "id": "M1",
+   "variant": "tilted-tilted pair (4048, 4049), axis 0",
+   "stated": "refused; that pair's margin on that axis is exactly -1e-30 and the pair overlaps by A and B",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      4048,
+      4049
+     ]
+    ],
+    "overlapping_pairs": 1,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_on_the_axis": "-1/1000000000000000000000000000000",
+    "pair_margin": "-1/1000000000000000000000000000000"
+   }
+  },
+  {
+   "id": "M2",
+   "variant": "pair (6227, 6256), axis 0, to contact",
+   "stated": "at contact that axis's margin is exactly 0; past, exactly -1e-30; the past copy is refused if no other axis of the pair still separates, which the receipt states either way",
+   "as_stated": true,
+   "observed": {
+    "accepted": true,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "least_positive_margin": "3.622101e-9",
+    "margin_on_the_axis": "0",
+    "pair_margin": "0",
+    "another_axis_still_separates": false
+   }
+  },
+  {
+   "id": "M2",
+   "variant": "pair (6227, 6256), axis 0, 1e-30 past contact",
+   "stated": "at contact that axis's margin is exactly 0; past, exactly -1e-30; the past copy is refused if no other axis of the pair still separates, which the receipt states either way",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      6227,
+      6256
+     ]
+    ],
+    "overlapping_pairs": 1,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "least_positive_margin": "3.622101e-9",
+    "margin_on_the_axis": "-1/1000000000000000000000000000000",
+    "pair_margin": "-1.000000e-30",
+    "another_axis_still_separates": false
+   }
+  },
+  {
+   "id": "M3",
+   "variant": "square 2 half a unit from square 1",
+   "stated": "refused; the pair (1, 2) overlaps by A and B",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      72
+     ]
+    ],
+    "overlapping_pairs": 2,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "margin_1_2": "-1/2"
+   }
+  },
+  {
+   "id": "S1",
+   "variant": "the side lowered by one unit of the side's denominator",
+   "stated": "the side rule with delta = 1/q; expected refused, since a tight construction has a square at the right or top wall",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [
+     [
+      4070,
+      "right"
+     ],
+     [
+      4093,
+      "right"
+     ],
+     [
+      4116,
+      "right"
+     ],
+     [
+      4139,
+      "right"
+     ],
+     [
+      4162,
+      "right"
+     ],
+     [
+      4185,
+      "right"
+     ],
+     [
+      4208,
+      "right"
+     ],
+     [
+      4231,
+      "right"
+     ],
+     [
+      4254,
+      "right"
+     ],
+     [
+      4277,
+      "right"
+     ],
+     [
+      4300,
+      "right"
+     ],
+     [
+      4323,
+      "right"
+     ]
+    ],
+    "wall_crossings_count": 96,
+    "problems": [],
+    "delta": "9.850491e-25",
+    "least_right_or_top_clearance": "0"
+   }
+  },
+  {
+   "id": "S2",
+   "variant": "the side lowered by 1e-30",
+   "stated": "the side rule with delta = 1e-30",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [
+     [
+      4070,
+      "right"
+     ],
+     [
+      4093,
+      "right"
+     ],
+     [
+      4116,
+      "right"
+     ],
+     [
+      4139,
+      "right"
+     ],
+     [
+      4162,
+      "right"
+     ],
+     [
+      4185,
+      "right"
+     ],
+     [
+      4208,
+      "right"
+     ],
+     [
+      4231,
+      "right"
+     ],
+     [
+      4254,
+      "right"
+     ],
+     [
+      4277,
+      "right"
+     ],
+     [
+      4300,
+      "right"
+     ],
+     [
+      4323,
+      "right"
+     ]
+    ],
+    "wall_crossings_count": 96,
+    "problems": [],
+    "delta": "1.000000e-30",
+    "least_right_or_top_clearance": "0"
+   }
+  },
+  {
+   "id": "S3",
+   "variant": "the side lowered by W",
+   "stated": "by W: accepted iff the original is; by W + 1e-30: refused",
+   "as_stated": true,
+   "observed": {
+    "accepted": true,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": [],
+    "delta": "0",
+    "least_right_or_top_clearance": "0"
+   }
+  },
+  {
+   "id": "S3",
+   "variant": "the side lowered by W + 1e-30",
+   "stated": "by W: accepted iff the original is; by W + 1e-30: refused",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [
+     [
+      4070,
+      "right"
+     ],
+     [
+      4093,
+      "right"
+     ],
+     [
+      4116,
+      "right"
+     ],
+     [
+      4139,
+      "right"
+     ],
+     [
+      4162,
+      "right"
+     ],
+     [
+      4185,
+      "right"
+     ],
+     [
+      4208,
+      "right"
+     ],
+     [
+      4231,
+      "right"
+     ],
+     [
+      4254,
+      "right"
+     ],
+     [
+      4277,
+      "right"
+     ],
+     [
+      4300,
+      "right"
+     ],
+     [
+      4323,
+      "right"
+     ]
+    ],
+    "wall_crossings_count": 96,
+    "problems": [],
+    "delta": "1.000000e-30",
+    "least_right_or_top_clearance": "0"
+   }
+  },
+  {
+   "id": "T1",
+   "variant": "the first square with t > 0 (square 4048)",
+   "stated": "each refused by A and B: the square overlaps a neighbour or crosses a wall",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      4048,
+      4049
+     ],
+     [
+      4048,
+      4071
+     ]
+    ],
+    "overlapping_pairs": 2,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "T1",
+   "variant": "the middle square with t > 0 (square 4864)",
+   "stated": "each refused by A and B: the square overlaps a neighbour or crosses a wall",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      4841,
+      4864
+     ],
+     [
+      4842,
+      4864
+     ],
+     [
+      4863,
+      4864
+     ],
+     [
+      4864,
+      4865
+     ],
+     [
+      4864,
+      4886
+     ],
+     [
+      4864,
+      4887
+     ]
+    ],
+    "overlapping_pairs": 6,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "T1",
+   "variant": "the last square with t > 0 (square 5680)",
+   "stated": "each refused by A and B: the square overlaps a neighbour or crosses a wall",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      5657,
+      5680
+     ],
+     [
+      5679,
+      5680
+     ]
+    ],
+    "overlapping_pairs": 2,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "T1",
+   "variant": "the first square with t < 0 (square 5802)",
+   "stated": "each refused by A and B: the square overlaps a neighbour or crosses a wall",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      5802,
+      5803
+     ],
+     [
+      5802,
+      5811
+     ]
+    ],
+    "overlapping_pairs": 2,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "T1",
+   "variant": "the middle square with t < 0 (square 6018)",
+   "stated": "each refused by A and B: the square overlaps a neighbour or crosses a wall",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      6009,
+      6018
+     ],
+     [
+      6010,
+      6018
+     ],
+     [
+      6018,
+      6019
+     ],
+     [
+      6018,
+      6027
+     ]
+    ],
+    "overlapping_pairs": 4,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "T1",
+   "variant": "the last square with t < 0 (square 6233)",
+   "stated": "each refused by A and B: the square overlaps a neighbour or crosses a wall",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      6224,
+      6233
+     ],
+     [
+      6232,
+      6233
+     ]
+    ],
+    "overlapping_pairs": 2,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "T2",
+   "variant": "all 2065 tilted squares",
+   "stated": "refused",
+   "as_stated": true,
+   "observed": {
+    "accepted": false,
+    "overlapping_by_A": [
+     [
+      4048,
+      4049
+     ],
+     [
+      4049,
+      4050
+     ],
+     [
+      4049,
+      5681
+     ],
+     [
+      4050,
+      4051
+     ],
+     [
+      4051,
+      4052
+     ],
+     [
+      4052,
+      4053
+     ],
+     [
+      4053,
+      4054
+     ],
+     [
+      4053,
+      5702
+     ],
+     [
+      4054,
+      4055
+     ],
+     [
+      4055,
+      4056
+     ],
+     [
+      4056,
+      4057
+     ],
+     [
+      4057,
+      4058
+     ]
+    ],
+    "overlapping_pairs": 1958,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "T3",
+   "variant": "each tilted square in turn (a measurement)",
+   "stated": "the number refused and the number that still fit, listed; expected all refused, and one that fits is a fact about slack at a band end, not a failure",
+   "as_stated": true,
+   "observed": {
+    "tilted": 2065,
+    "refused": 2065,
+    "still_fit": [],
+    "A_and_B_disagree": 0
+   }
+  },
+  {
+   "id": "G1",
+   "variant": "transposed",
+   "stated": "the original's verdict; the multiset of pair margins identical; clearances (L, B, R, T) -> (B, L, T, R)",
+   "as_stated": true,
+   "observed": {
+    "accepted": true,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "G2",
+   "variant": "mirrored",
+   "stated": "the original's verdict; margins identical; clearances (L, B, R, T) -> (R, B, L, T)",
+   "as_stated": true,
+   "observed": {
+    "accepted": true,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  },
+  {
+   "id": "G3",
+   "variant": "every square a quarter turn",
+   "stated": "the original's verdict; every margin and clearance identical",
+   "as_stated": true,
+   "observed": {
+    "accepted": true,
+    "overlapping_by_A": [],
+    "overlapping_pairs": 0,
+    "A_equals_B": true,
+    "wall_crossings": [],
+    "wall_crossings_count": 0,
+    "problems": []
+   }
+  }
+ ],
+ "python": "3.14.7",
+ "cpu_seconds": 59.5,
+ "wall_seconds": 63.3
+}

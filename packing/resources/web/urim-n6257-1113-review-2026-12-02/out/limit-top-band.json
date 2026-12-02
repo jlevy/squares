@@ -1,0 +1,28 @@
+{
+ "program": "r1113_limit.py",
+ "largest_feasible_tilt_between": [
+  "0.226065218543652656588114923348",
+  "0.226065218543652656588114923348"
+ ],
+ "least_side_of_the_top_band_between": [
+  "79.554974961984434466668853788004",
+  "79.554974961984434466668853788004"
+ ],
+ "issue_1019_side_less_that": "2.974291e-13",
+ "issue_1113_side_less_that": "9.120244e-10",
+ "tilts": {
+  "issue 1113": {
+   "t": "0.226065218444000",
+   "free_less_twice_lift": "4.012259e-9",
+   "71_plus_W": "79.554974962547319575459366951782",
+   "limit_tilt_less_t": "9.965265e-11"
+  },
+  "issue 1019": {
+   "t": "0.226065218543600",
+   "free_less_twice_lift": "2.120082e-12",
+   "71_plus_W": "79.554974961984731895862935100689",
+   "limit_tilt_less_t": "5.265658e-14"
+  }
+ },
+ "note": "Feasibility of the top band alone, on a bracket no bisection step left; monotone feasibility in t is observed at the bracket, not proved."
+}
