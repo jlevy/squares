@@ -3,16 +3,20 @@ type: is
 id: is-01m8tja9wvgc3jp4en4fdy6ehr
 title: "Import zengxiaohan66-ui: n = 18 case exclusion, 16 axis-parallel squares and two tilts of at least 36 degrees give L >= 603/125 (issue 1115)"
 kind: task
-status: open
+status: in_progress
 priority: 2
-version: 2
+version: 4
+delegate: i1115
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+hold: null
+hold_until: null
 created_at: 2026-12-02T05:05:57.147Z
-updated_at: 2026-12-02T05:22:10.178Z
+updated_at: 2026-12-02T09:05:11.017Z
+started_at: 2026-12-02T09:05:11.017Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1115 (zengxiaohan66-ui, opened 2026-11-27, no comments). Facts only; no verdict.
 
