@@ -1,0 +1,150 @@
+{
+ "verdict": "ALL_FORCED_REFUSED",
+ "forced_accepted": 0,
+ "rows": [
+  {
+   "id": "K6a_final_leaf_deleted",
+   "kind": "forced",
+   "what": "last proof line removed",
+   "r1114_check": "REJECT",
+   "why": "the proof ends before the tree is closed",
+   "cpu_s": 43.418
+  },
+  {
+   "id": "K6c_rho_half",
+   "kind": "forced",
+   "what": "RHO 1/2",
+   "r1114_check": "REJECT",
+   "why": "RHO must lie strictly between 0 and 1/2",
+   "cpu_s": 0.023
+  },
+  {
+   "id": "K6d_mark_moved",
+   "kind": "forced",
+   "what": "first mark's x raised by 1/1000",
+   "r1114_check": "REJECT",
+   "why": "header MARKS differ from the board",
+   "cpu_s": 0.101
+  },
+  {
+   "id": "K6e_reason2_unowned",
+   "kind": "forced",
+   "what": "proof line 3: mark 1 replaced by unowned mark 6",
+   "r1114_check": "REJECT",
+   "why": "step 3: reason 2 needs another assigned mark",
+   "cpu_s": 0.088
+  },
+  {
+   "id": "K7_r0_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 1",
+   "r1114_check": "ACCEPT",
+   "why": null,
+   "cpu_s": 43.317
+  },
+  {
+   "id": "K7_r0_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 1024",
+   "r1114_check": "REJECT",
+   "why": "step 1: reason 0 fails",
+   "cpu_s": 0.088
+  },
+  {
+   "id": "K7_r0_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 102400",
+   "r1114_check": "REJECT",
+   "why": "step 1: reason 0 fails",
+   "cpu_s": 0.087
+  },
+  {
+   "id": "K7_r1_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 1",
+   "r1114_check": "ACCEPT",
+   "why": null,
+   "cpu_s": 42.212
+  },
+  {
+   "id": "K7_r1_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 1024",
+   "r1114_check": "REJECT",
+   "why": "step 5: reason 1 fails",
+   "cpu_s": 0.088
+  },
+  {
+   "id": "K7_r1_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 102400",
+   "r1114_check": "REJECT",
+   "why": "step 5: reason 1 fails",
+   "cpu_s": 0.114
+  },
+  {
+   "id": "K7_r2_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 1",
+   "r1114_check": "ACCEPT",
+   "why": null,
+   "cpu_s": 42.859
+  },
+  {
+   "id": "K7_r2_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 1024",
+   "r1114_check": "REJECT",
+   "why": "step 3: reason 2 fails",
+   "cpu_s": 0.08
+  },
+  {
+   "id": "K7_r2_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 102400",
+   "r1114_check": "REJECT",
+   "why": "step 3: reason 2 fails",
+   "cpu_s": 0.103
+  },
+  {
+   "id": "K7_r4_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 1",
+   "r1114_check": "ACCEPT",
+   "why": null,
+   "cpu_s": 40.268
+  },
+  {
+   "id": "K7_r4_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 1024",
+   "r1114_check": "REJECT",
+   "why": "step 51685: reason 4 fails",
+   "cpu_s": 1.906
+  },
+  {
+   "id": "K7_r4_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 102400",
+   "r1114_check": "REJECT",
+   "why": "step 51685: reason 4 fails",
+   "cpu_s": 1.852
+  },
+  {
+   "id": "K7_r4_partner_changed",
+   "kind": "probe",
+   "what": "proof line 51685: partner tile 1 replaced by 2",
+   "r1114_check": "REJECT",
+   "why": "step 51685: reason 4 fails",
+   "cpu_s": 1.912
+  },
+  {
+   "id": "K6f_other_unowned_set",
+   "kind": "forced",
+   "what": "unmutated certificate checked against unowned set [0, 8, 16, 22]",
+   "r1114_check": "REJECT",
+   "why": "TILES is not the complement of the unowned set",
+   "cpu_s": 0.09
+  }
+ ]
+}

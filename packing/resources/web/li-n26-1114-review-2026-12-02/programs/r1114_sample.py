@@ -88,7 +88,7 @@ def lower_tasks(src: Path, key: str) -> dict:
         for n in z.namelist():
             if not n.endswith(".jsonl"):
                 continue
-            run = n.split("/")[0]
+            run = n.split("/")[0] if "/" in n else name      # two archives have no folder level
             if run not in cfgs:
                 continue
             for ln in io.TextIOWrapper(z.open(n), encoding="utf-8"):
