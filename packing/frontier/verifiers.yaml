@@ -10428,3 +10428,180 @@ verifiers:
       The reading copy preserves the frozen checker's bytes. Git holds this
       first-party source; the retained frozen digests document the original review
       boundary. The review excludes contact-system tightness and global optimality.
+  - id: V-zeng-1115-verify-py
+    program: verify.py
+    author: zengxiaohan66-ui
+    provenance: external
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      The source's standard-library arithmetic checker for the 18-square case exclusion
+      of issue 1115: asserts eight affine rational inequalities at both ends of
+      0.82 <= d <= 0.824, with the pins r^2 + r < 1 and d = 4r/3 at the upper end, and
+      enumerates the 45 unordered pairs of gaps, leaving the two opposite-corner pairs.
+      It decides the arithmetic of the proof's steps 4 to 8 and no geometry.
+    source:
+      - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/source/verify.py
+    versions:
+      - sha256: 3bcc959c407ca01b702b4c499a6c779a1f87f01acac599a735130d0f9619eb71
+        revision: 096d5e4aa92c365dabb3c4efbfbc0aa8972573b6
+    note: >-
+      Run here on 2 December 2026 by the stage 4 review, from its own clone at the pin,
+      as published and under mutation (out/verify-replay.json in the
+      zeng-n18-1115-review-2026-12-02 packet). Every check is an assert, so it must run
+      without python -O.
+  - id: V-zeng-1115-review-mutations
+    program: r1115_mutations.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      Runs the source's verify.py as published and under 15 one-line mutations of a copy,
+      with assertions on and under python -O, and records each run's exit status and
+      output. It decides nothing by itself.
+    source:
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_mutations.py
+    note: >-
+      Written by the stage 4 review of issue 1115 (lane r1115) after its checker
+      freezes, once verify.py had been read.
+  - id: V-zeng-1115-review-lemmas
+    program: r1115_lemmas.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Tests T1 to T8 of the stage 4 review of issue 1115, one per quantitative statement
+      of the source's proof: the twelve affine inequalities exactly on 4.82 <= L < 4.824,
+      the mark lemma, the labelling (a Markov chain), the diamond's inscription, the
+      nine-gap lemma, the four neighbour inequalities, the 45 pairs and the final
+      overlap, on exact rational grids, each with a control at a larger side that must
+      fail.
+    source:
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_lemmas.py
+    independence_record: docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: >-
+            the blind stage 4 review lane r1115 of the intake pass of 2 December 2026
+            (think-8blv), strongest sub-agent tier (tbd-strong-max), maximum reasoning
+      overlaps_producer:
+        extent: unknown
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The source says a language model assisted with the derivation and the checker
+          and names no model, so whether the system family is shared is unknown. Written
+          from the statements of proof.md and frozen, with its digest pushed, before the
+          source's verify.py and replay.txt were opened; it imports nothing from the
+          source or from this repository.
+    note: >-
+      Kept with its receipt out/lemmas.json and the freeze record
+      frozen/checker-frozen-digests-2.txt in the zeng-n18-1115-review-2026-12-02 packet.
+      r1115_general_r.py beside it asks T1 at seven other radii for the review's finding
+      F3 and decides nothing about the claim.
+  - id: V-zeng-1115-review-milp
+    program: r1115_milp.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [numerical-f64]
+    role: decides
+    summary: >-
+      Test T9 of the stage 4 review of issue 1115: the least side of the proof's reduced
+      problem, 16 parallel unit squares obeying the labelling and one or two diamonds of
+      a given radius, by mixed-integer programming with SciPy's HiGHS, each diamond's
+      centre confined to one of 25 unit cells and every pair of cells solved. Floating
+      point.
+    source:
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_milp.py
+    independence_record: docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: >-
+            the blind stage 4 review lane r1115 of the intake pass of 2 December 2026
+            (think-8blv), strongest sub-agent tier (tbd-strong-max), maximum reasoning
+      overlaps_producer:
+        extent: unknown
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The source names no model. Written from the statements of proof.md, from which
+          it takes only the labelling and the diamond, and frozen before the source's
+          verify.py was opened; the list of runs was chosen after the freeze, as the
+          review says.
+    note: >-
+      Six runs are kept as out/milp-*.json in the zeng-n18-1115-review-2026-12-02
+      packet. It is the second formulation tried; the packet's README says what failed.
+  - id: V-zeng-1115-review-search
+    program: r1115_search.py, driven by r1115_run_search.sh
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python, shell]
+    methods: [numerical-f64]
+    role: decides
+    summary: >-
+      The counterexample search of the stage 4 review of issue 1115: minimizes the side
+      of a packing of unit squares with prescribed tilt ranges by successive linear
+      programs (HiGHS) from lattice, derived, motif, random and basin-hopping starts, and
+      counts a result only with its worst violation at most 1e-9. A local method: that
+      it finds no packing below a side is evidence and not proof.
+    source:
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_search.py
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_run_search.sh
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_summarize.py
+    independence_record: docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md
+    independence:
+      read: [mathematics]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: >-
+            the blind stage 4 review lane r1115 of the intake pass of 2 December 2026
+            (think-8blv), strongest sub-agent tier (tbd-strong-max), maximum reasoning
+      overlaps_producer:
+        extent: unknown
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The source names no model. Written from the issue's statement of the claim and
+          frozen before any file of the source was opened; it reads this repository's two
+          18-square packings as starts and nothing of the source.
+    note: >-
+      Receipts under out/search/ in the zeng-n18-1115-review-2026-12-02 packet;
+      r1115_summarize.py tabulates them and passes the best family packing, made
+      rational, to r1115_exact.py.
+  - id: V-zeng-1115-review-exact
+    program: r1115_exact.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      The exact checker of the stage 4 review of issue 1115: for a rational packing of
+      unit squares, decides every wall
+      inequality and every pair exactly, and membership of the family (16 parallel, two
+      of reduced tilt at least 36 degrees). In the search's entry it checks one packing,
+      the best the search found, and leaves the search's finding to the search.
+    source:
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_exact.py
+    note: >-
+      Written from the issue's statement and frozen before any file of the source was
+      opened (frozen/checker-frozen-digests-1.txt in the packet).

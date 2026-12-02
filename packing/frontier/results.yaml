@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-02'
 results:
   - id: T-001
     kind: lower-bound
@@ -54929,6 +54929,125 @@ results:
         contact-system tightness, optimality and the 297 polynomial claim.
       verdict: accepted
       covers: [T-344]
+
+  - id: T-345
+    kind: case-exclusion
+    registered: '2026-12-02'
+    landed: '2026-12-02'
+    headline: "18 unit squares, 16 parallel and two of reduced tilt in [36°, 45°], need side at least 603/125"
+    claim: >-
+      zengxiaohan66-ui's written proof of 27 November 2026
+      (zengxiaohan66-ui/square-packing-18-case-exclusion, v0.2) gives a conditional
+      statement about one family of configurations: if a square of side L holds 18 unit
+      squares with pairwise disjoint interiors, 16 of them parallel to the container and
+      each of the other two of reduced tilt in [36°, 45°], then L >= 603/125 = 4.824.
+      Reduced tilt is the least angle between an edge direction of the square and one of
+      the container; the two tilts may differ, and contact is allowed.
+
+      It is a case exclusion and no bound on s(18): it moves neither bound of the
+      18-square case and says nothing of a packing with another number of tilted squares
+      or a tilt below 36°. The family is thin, since 16 squares exactly parallel to the
+      container is a condition of codimension 16. It excludes no known packing. The
+      record's witness has 8 tilted squares and Mira Cult's six-tilt layout has 6, all at
+      24.2952°, each at side (7 + √7)/2 = 4.8228756…, which is 0.00112 below 603/125.
+      With that verified packing it follows that no optimal packing of 18 unit squares
+      has the family's shape.
+
+      The proof is the point method on a 4 by 4 array of marks. Each parallel square owns
+      one mark, the rows and columns keep their order, and 16 regions are always covered.
+      Each tilted square holds a diamond of radius 0.618, which must sit in one of nine
+      gaps; four neighbour inequalities remove 43 of the 45 pairs of gaps, and the last
+      two force two parallel squares to overlap. The source's verify.py asserts eight of
+      the proof's rational inequalities and enumerates the pairs. It checks no geometry,
+      as the source says.
+
+      The stage 4 review of 2 December 2026 re-derived every step by hand and found no
+      gap: verdict proved, with one minor finding and five notes. Its own programs,
+      frozen before the source's checker was opened, decide the proof's twelve
+      inequalities exactly on 4.82 <= L < 4.824, test each lemma on exact grids, and
+      solve the reduced problem of 16 parallel squares and two diamonds by mixed-integer
+      programming, in floating point, to 4 + 4r/3 = 603/125. Its search found no packing
+      of the family below 603/125 from 8,880 starts; the least side reached was
+      4.9066926. Each run decides a part of the argument or samples it. None decides the
+      claim, and no rung rests on them.
+    scope: {n_values: [18]}
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 2
+      rationale: >-
+        A citable detail that changes no theorem: a proved exclusion of one restricted
+        family at 18 squares, which moves no bound, excludes no known packing and
+        concerns a family of measure zero among packings. T-035, the nearest entry, is
+        S3 for a machine-verified reduction that a restricted optimality result is built
+        on; nothing is built on this claim yet. The proof gives more than the statement,
+        a bound 4 + 2/(3 cos θ) for every least tilt θ, which the source does not state.
+      scored: '2026-12-02'
+      by: >-
+        think-omud import (draft, lane i1115), taking the anchor the stage 4 review of
+        2 December reads as nearest
+        (docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md, After the Freeze);
+        that review set no score
+    novelty: previously-published
+    attribution:
+      source_keys: ['[zengxiaohan66-ui n18 case exclusion 2026-11-27]']
+      published: '2026-11-27'
+    composition: >-
+      Not compound. V3 is the written proof, published at the source and retained, with
+      its proof block: a published proof, not a machine certificate. C1 is the read, one
+      AI review by a separately prompted lane of this project, mapped as the external
+      review of the reported entry; it is not a human oversight record. No replay here
+      decides the claim. The source's verify.py, reproduced here with the producer's
+      code, covers the arithmetic of the proof's steps 4 to 8 and the pair bookkeeping,
+      and the review's lemma tests, reduced-problem solver and search each decide a part
+      or sample. Their evidence entries are cited by the 18-square case record and not by
+      this entry, so that they derive no rung they do not support (epistemics.md, Every
+      Run's Code Is Kept).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md
+        kind: adversarial
+        reviewer: >-
+          Claude (Anthropic), an AI reviewer at the strongest tier (tbd-strong-max) and
+          maximum reasoning, the blind stage 4 review lane r1115 of the intake pass of 2
+          December 2026 (think-8blv), prompted separately from the import lane
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-02'
+        scope: >-
+          Every step of proof.md re-derived by hand with no assumption beyond the
+          statement's; the twelve inequalities decided exactly and each lemma tested from
+          its statement by programs frozen before the source's checker was opened; the
+          reduced problem solved by mixed-integer programming; a counterexample search;
+          and the source's verify.py run as published and under mutation.
+        verdict: accepted
+        covers: [T-345]
+    evidence:
+      - E-n018-zeng-1115-case-exclusion-report
+    artifacts:
+      - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/README.md
+      - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/acquisition/sources.json
+      - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/source/proof.md
+      - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/source/verify.py
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/README.md
+      - docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md
+    controls:
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/out/verify-replay.json
+      - packing/resources/web/zeng-n18-1115-review-2026-12-02/out/lemmas.json
+    notes: >-
+      Reported on issue 1115 and imported on 2 December 2026 (think-omud). The source
+      states no licence; the packet retains it under the presumption of permission for a
+      source its author submits, and the licence is followed up on think-4m4e. The source
+      says a language model assisted with the derivation and the checker and names no
+      model. The credit is the handle, as the issue gives it. The review's findings F1 to
+      F6 and its six questions go to the author with the reply. Mira Cult's reported
+      optimality proof at 18 (issue 1050) is unregistered and separate: this claim
+      neither uses it nor shortens it.
+    next_rung: >-
+      C2 and C3 would need a complete machine check of the whole argument, the geometry
+      of steps 1 to 6 included, which neither verify.py nor the review's tests is; a
+      proof-assistant formalization would be one. V4 and C4 would need machine evidence
+      of that kind, a second adversarial AI review by a distinct reviewer and a human
+      oversight record. None of these is planned or priced.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
