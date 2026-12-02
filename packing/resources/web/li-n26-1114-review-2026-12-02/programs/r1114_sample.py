@@ -111,6 +111,8 @@ def main() -> int:
     ap.add_argument("--worker", type=int, required=True)
     ap.add_argument("--minutes", type=float, required=True)
     ap.add_argument("--max-cases", type=int, default=10 ** 9)
+    ap.add_argument("--own-limit", type=int, default=LIMIT,
+                    help="seconds allowed to r1114_check.py per certificate (plan: 1200; amendment 1: 3600 for stratum S)")
     args = ap.parse_args()
     src, bind, work = Path(args.src), Path(args.bin), Path(args.work)
     key = args.board
@@ -145,7 +147,7 @@ def main() -> int:
     done = 0
     with open(args.out, "a", encoding="utf-8") as out:
         out.write(json.dumps({"start": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "board": key,
-                              "worker": args.worker, "minutes": args.minutes,
+                              "worker": args.worker, "minutes": args.minutes, "own_limit_s": args.own_limit,
                               "e1check_board_file_equals_boards_json": board_ok}) + "\n")
         out.flush()
         for item in todo:
@@ -256,7 +258,7 @@ def main() -> int:
                 try:
                     subprocess.run([sys.executable, "-I", args.checker, cert, "--boards", boards, "--board", key,
                                     "--unowned", item["unowned"], "--json", jpath],
-                                   capture_output=True, text=True, timeout=LIMIT, check=False)
+                                   capture_output=True, text=True, timeout=args.own_limit, check=False)
                     own = json.loads(Path(jpath).read_text())
                     rec["own_verdict"] = own["verdict"]
                     rec["own_why"] = own.get("why")
