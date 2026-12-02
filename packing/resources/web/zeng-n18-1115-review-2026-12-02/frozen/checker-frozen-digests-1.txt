@@ -1,0 +1,4 @@
+# checker freeze 1 at 2026-12-02T06:00:51Z: C1 (search) and C2 (exact), before proof.md, verify.py or any other source file was opened; the source repository is not yet cloned
+10fc417f6fd4114c2dbf74edf249bcf14b54257461393578bedcff79e09621f5  programs/r1115_search.py
+1dff119cd37c62c28266938893e2831dff1e10db54ca0b474b42b9bf42d58fc8  programs/r1115_exact.py
+cd13b5b944793ab11d17f41006d898c0158ffc6cbc727f1851e30e17104c763a  programs/r1115_run_search.sh
