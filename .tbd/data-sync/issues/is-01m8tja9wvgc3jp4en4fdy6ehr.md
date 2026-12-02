@@ -5,14 +5,14 @@ title: "Import zengxiaohan66-ui: n = 18 case exclusion, 16 axis-parallel squares
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-02T05:05:57.147Z
-updated_at: 2026-12-02T05:05:57.147Z
+updated_at: 2026-12-02T05:22:10.178Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1115 (zengxiaohan66-ui, opened 2026-11-27, no comments). Facts only; no verdict.
 
@@ -44,3 +44,7 @@ Stage 1-2 triage of jlevy/squares issue 1115 (zengxiaohan66-ui, opened 2026-11-2
 - Credit: the name given is the handle `zengxiaohan66-ui`.
 
 Label n-18 added to the issue. Request entry: packing/campaign/result-requests.yaml, issue 1115, triage pending.
+
+## Notes
+
+2 December 2026, lane tri1202. Stage 1 triage recorded: the request entry for issue 1115 is in draft pull request 1118 (branch claude/intake-2026-12-02-triage, eb3400bb2f) with triage pending. Nothing is retained, replayed or registered yet. An acknowledgement is drafted, not posted, for the coordinator. Next: stage 2 retention at the pin named above.

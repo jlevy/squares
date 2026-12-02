@@ -5,14 +5,14 @@ title: "Import Jiahao He (Grotex): derived lower bounds at n = 110-112 and 122-1
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-02T05:05:57.751Z
-updated_at: 2026-12-02T05:05:57.751Z
+updated_at: 2026-12-02T05:22:10.622Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1116 (Grotex, opened 2026-11-28, no comments). Facts only; no verdict.
 
@@ -45,3 +45,7 @@ Stage 1-2 triage of jlevy/squares issue 1116 (Grotex, opened 2026-11-28, no comm
 - Licence: none stated.
 
 Request entry: packing/campaign/result-requests.yaml, issue 1116, triage pending.
+
+## Notes
+
+2 December 2026, lane tri1202. Stage 1 triage recorded: the request entry for issue 1116 is in draft pull request 1118 (branch claude/intake-2026-12-02-triage, eb3400bb2f) with triage pending. Nothing is retained, replayed or registered yet. An acknowledgement is drafted, not posted, for the coordinator. Next: stage 2 retention at the pin named above.

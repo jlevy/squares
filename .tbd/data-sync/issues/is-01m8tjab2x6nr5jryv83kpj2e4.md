@@ -5,14 +5,14 @@ title: "Import Hakan Karakuş: asymptotic lower bounds W(k+1/2) = Omega(k^(3/5))
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-02T05:05:58.364Z
-updated_at: 2026-12-02T05:05:58.364Z
+updated_at: 2026-12-02T05:22:11.022Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1117 (Hakkush-07, opened 2026-11-30, no comments). Facts only; no verdict.
 
@@ -45,3 +45,7 @@ The matching upper bounds are not formalized in the source, by the issue.
 - Who reviews two analytic manuscripts, and whether a Lean build decides the rungs without one.
 
 Request entry: packing/campaign/result-requests.yaml, issue 1117, triage pending.
+
+## Notes
+
+2 December 2026, lane tri1202. Stage 1 triage recorded: the request entry for issue 1117 is in draft pull request 1118 (branch claude/intake-2026-12-02-triage, eb3400bb2f) with triage pending. Nothing is retained, replayed or registered yet. An acknowledgement is drafted, not posted, for the coordinator. Next: stage 2 retention at the pin named above.

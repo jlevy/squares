@@ -5,14 +5,14 @@ title: "Import Michael Lingzhi Li: s(26) = (7 + 3 sqrt 2)/2 exact value, with s(
 kind: task
 status: open
 priority: 1
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-02T05:05:56.549Z
-updated_at: 2026-12-02T05:05:56.549Z
+updated_at: 2026-12-02T05:22:09.769Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1114 (MichaelLLi, opened 2026-11-27, one author comment of 2026-11-27T19:39:50Z). Facts only; no verdict.
 
@@ -52,3 +52,7 @@ Method: thirty marks on a board [0, L]^2, every unit square having a mark within
 - What a third-party rebuild of 14,113 native_decide facts would take, and whether it is required for the rungs.
 
 Request entry: packing/campaign/result-requests.yaml, issue 1114, triage pending.
+
+## Notes
+
+2 December 2026, lane tri1202. Stage 1 triage recorded: the request entry for issue 1114 is in draft pull request 1118 (branch claude/intake-2026-12-02-triage, eb3400bb2f) with triage pending. Nothing is retained, replayed or registered yet. An acknowledgement is drafted, not posted, for the coordinator. Next: stage 2 retention at the pin named above.
