@@ -48,7 +48,7 @@ library.
 | `receipts/Bridge.out`, `receipts/BridgeConverse.out`, `receipts/ProbeTilted.out` | the bridge's two statements and their axioms; the converse's axioms; the tilted probe's axioms |
 | `receipts/Control*.out` | each control's output |
 | `receipts/source-checks.log` | the source's `verification/Axioms.lean` and `verification/replay.sh`, as published |
-| `receipts/lean-closure.json` | `devtools.lean_closure` at the pin for the two theorem modules |
+| `receipts/lean-closure-summary.txt` | the totals of `devtools.lean_closure` at the pin for the two theorem modules, and the digest of the full receipt, which is not committed (see the file) |
 | `out/manuscript-checks.json` | the Python program's output |
 
 In the receipts, `$WORK` stands for the scratch directory of the toolchain and the
@@ -74,13 +74,19 @@ paths were replaced after the runs and nothing else was edited.
    with `receipts/BridgeConverse.out` (`frozen/after-freeze-digests.txt`). No frozen
    file was changed, so `r1117_lean_replay.sh` does not name it; it runs like the other
    Lean files, `lake env lean $R/programs/lean/BridgeConverse.lean` from the built tree.
+6. One file the findings freeze lists was then removed: `receipts/lean-closure.json`.
+   The hosted test `tests/test_lean_closure.py` binds every committed closure receipt
+   under `resources/web/*/receipts/` to modules retained under `resources/web`, and this
+   review retains none of the source. Its digest stays in the freeze list, the tool
+   reproduces its bytes, and `receipts/lean-closure-summary.txt` holds its totals.
 
 Verify a freeze from this directory:
 
 ```bash
 cd packing/resources/web/karakus-1117-review-2026-12-02
-sha256sum -c frozen/plan-frozen-digest.txt frozen/statement-audit-frozen-digest.txt \
-  frozen/findings-frozen-digests.txt frozen/after-freeze-digests.txt
+sha256sum -c --ignore-missing frozen/plan-frozen-digest.txt \
+  frozen/statement-audit-frozen-digest.txt frozen/findings-frozen-digests.txt \
+  frozen/after-freeze-digests.txt
 ```
 
 ## Reproduction
@@ -98,7 +104,7 @@ cd packing && uv run --frozen --all-extras --group dev python -m devtools.lean_c
   $W/repo --commit 258736fca644fadeb8b562fccb0b3fea76d844e6 --root . \
   SquarePacking.WastedSpace SquarePacking.Deficiency \
   --source-url https://github.com/Hakkush-07/square-packing \
-  --json $R/receipts/lean-closure.json
+  --json $W/lean-closure.json      # SHA-256 8cfa6df8…90f5b7, not committed
 ```
 
 Expected: `lake build` exits 0 over 94 project modules; `Probe.lean` prints

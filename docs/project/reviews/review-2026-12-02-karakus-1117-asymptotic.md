@@ -214,7 +214,7 @@ would be $0$.
   `unsafe`, `opaque`, `csimp` or `skipKernelTC`; the ten hits of `axiom` are the lines
   of `verification/Axioms.lean`. This repository’s `devtools.lean_closure` counts zero
   of each of its twelve tokens over the 93 modules the two theorems import, with Mathlib
-  the only outside import (`receipts/lean-closure.json`).
+  the only outside import (`receipts/lean-closure-summary.txt`).
 
 **What this is.** A reproduction with the producer’s Lean source: Lean’s kernel checked
 every declaration at the build and again at the replay.
@@ -592,7 +592,13 @@ Written after it: this document, the packet’s README, and the sections
 [Questions](#questions-for-the-author) in their present wording.
 One run was made after the freeze: `BridgeConverse.lean`, the converse of the bridge and
 a grid witness, compiled against the same build (`frozen/after-freeze-digests.txt`). No
-finding changed.
+finding changed. One receipt the freeze lists was removed after it,
+`receipts/lean-closure.json`: the hosted test `tests/test_lean_closure.py` binds every
+committed closure receipt to modules retained under `packing/resources/web/`, and this
+review retains none of the source.
+The first hosted run of this branch failed on exactly that test.
+The receipt’s digest stays in the freeze list, the tool reproduced its bytes when run
+again, and `receipts/lean-closure-summary.txt` holds its totals.
 
 Two things were seen earlier than the protocol’s order strictly allows, and are
 disclosed.
