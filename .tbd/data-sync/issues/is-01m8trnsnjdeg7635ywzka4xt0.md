@@ -1,0 +1,27 @@
+---
+type: is
+id: is-01m8trnsnjdeg7635ywzka4xt0
+title: "Import Kaelan Yim: s(264) exact certificate at vitamoon/vitamoon d8b6574, 5.02e-12 below T-343 and 1.14 times its contraction margin, a directional compaction of Özden's packing (no issue)"
+kind: task
+status: open
+priority: 1
+version: 1
+labels:
+  - intake
+  - result-import
+dependencies: []
+parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+created_at: 2026-12-02T06:57:05.202Z
+updated_at: 2026-12-02T06:57:05.202Z
+---
+Watched repository vitamoon/vitamoon gained two commits past every pin (ac14112, the yim-certificates-2026-11-09 packet), read on 2 December 2026 by lane w1202 from a blobless clone; no source code was run.
+
+What is new: d8b657429a91d67d3f73ce006f116a3da8ffa328 (commit time 2026-12-01T17:22:34Z, "Publish exact n264 directional-compaction certificate") adds one file, n264.cert (305,195 bytes, sha256 f235010f0811e10fd948b69db6605cda9b0506ff52b2524d7faef6fbceae67ac, git blob 639ced80): 264 rows of exact rationals "x y tan(theta/2)" in the evand-cert layout, side a rational with a 333-digit denominator, about 16.7721683050355245. Its header line credits "Kaelan Yim - exact directional compaction (AI-assisted), after Tomas Kodaj (original coordinates, CC0, Kaggle squares-strips-and-bands v2), JoeGun (CC BY 4.0, issue 1001) and Doga Ozden (T-343, CC BY 4.0, issue 1099); earlier optimizer by Evan Daniel", with a CC BY 4.0 notice. So it is NOT Özden's certificate that main adopted through PR 1102 on 23 November (T-343): it is a later certificate built from T-343's packing.
+
+Against the record: main's reported and verified upper bound at 264 is T-343's exact side, about 16.7721683050405464. The new side is 5.021871e-12 below it (relative 2.99e-13), which does not change the 12-place print 16.772168305041 but does change the 16-place one. Option D (think-b0w5): `python -m devtools.contraction_margin --n 264 'T-343=packet:ozden-s264-upper-bound-2026-11-23' --against 'evand-cert:<n264.cert>' --no-routes` gives T-343's uniform-contraction margin 4.391756e-12 (lambda* = 1 - 2.784497e-13, binding pair [1, 6]), gain over margin 1.1435, within_margin false: the new side is about 6.3e-13 below T-343 shrunk to first contact, so on this measurement it is a new result and not a restatement. That run held both certificates to the exact wall and pair checks only (6 CPU-seconds); the two maintained exact routes were not run, the receipt is a scratch file and not retained, and the identity of the arrangement with T-343's is the source's claim, not measured.
+
+Not done, for the import lane: retain a packet at d8b6574 (the file is absent from the source's own SHA256SUMS and packing-certificates.json, which still stop at 700; the header's licence notice is the only licence statement for it); date the report (a watched publication with no issue is a report from its first public commit; push time not read; no jlevy/squares issue names it as of issue 1119); replay with both routes and controls; the retained contraction receipt; identity against T-343; then record under option D and the report-order rule, with credit as the header asks or as the rules decide.
+
+Same read, nothing to import: e3d2bd5228d0d889f504dd23147626af286a7a17 (2026-12-01T17:17:33Z, "Remove duplicate packing archive documentation") deletes PACKINGS.md and the three .cert.txt copies (n130, n299, n303), renames the two source licence files to LICENSE-n130 and LICENSE-n303 at unchanged content, and edits SHA256SUMS and packing-certificates.json to match. No certificate blob the 9 November packets retain changes.
+
+Related, not this item: think-h96r (the 9 November certificates, T-280/T-281 held), think-36ui (issue 1037's 264, owned by think-p02d's session).
