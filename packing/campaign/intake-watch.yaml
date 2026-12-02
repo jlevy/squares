@@ -2559,3 +2559,10 @@ repositories:
       Main through #1110. #1109 records the watch reads of Mira-Cult/math and
       of main through #1108. #1110 records the follow-up on issue 804. Neither
       registers a new result, and main retains both.
+  - url: https://github.com/jlevy/squares
+    read_through: c5775bae40085f67f4c30f8916b0d6e998c304ab
+    read_on: '2026-12-02'
+    note: >-
+      Main through #1111, which changes intake-watch.yaml alone: the watch reads of
+      Mira-Cult/math to cf9e57f and of main through #1110. It registers no new
+      result, and main retains it.
