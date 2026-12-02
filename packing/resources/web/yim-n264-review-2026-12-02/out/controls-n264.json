@@ -1,0 +1,779 @@
+{
+ "program": "r264_controls.py",
+ "python": "3.14.7",
+ "file": "n264.reading-copy.cert",
+ "file_sha256": "5bc4beb52d2239b30f3b8950dd78b9c20c886cff04f4c4cc6788c158a3066615",
+ "plan_sha256": "b2c01fa20813a44db2727aa3ce2a50da0413856fcec8e533e9b08fa53c4ff542",
+ "claimed_count": 264,
+ "base": {
+  "verdict": "ACCEPT",
+  "problems": [],
+  "overlapping_by_a": 0,
+  "overlapping_by_b": 0,
+  "first_overlaps_by_a": [],
+  "disagreements": 0,
+  "outside_by_a": 0,
+  "outside_by_b": 0,
+  "first_outside_by_a": [],
+  "touching": 1,
+  "least_margin": "0",
+  "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+ },
+ "controls": {
+  "R01": {
+   "stated": "refused: the rows do not number the header's count",
+   "as_stated": true
+  },
+  "R02": {
+   "stated": "refused: the rows do not number the header's count",
+   "as_stated": true
+  },
+  "R03": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R04": {
+   "stated": "refused: a row after the n-th",
+   "as_stated": true
+  },
+  "R05": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R06": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R07": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R08": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R09": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R11": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R12": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R13": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R14": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R15": {
+   "stated": "refused",
+   "as_stated": true
+  },
+  "R16": {
+   "stated": "refused (the row reads as four tokens)",
+   "as_stated": true
+  },
+  "R10": {
+   "stated": "both refused",
+   "as_stated": true
+  },
+  "R17": {
+   "stated": "the reader reads the same packing; the check refuses the stated digest (H2)",
+   "as_stated": true,
+   "sha256": "6262dd0c9b41ce55fd6bcd32ea930713066d1b28131405714712728403f65af8",
+   "digest_stated": true
+  },
+  "R18": {
+   "stated": "read as the same packing, decided alike once the digest is not stated",
+   "as_stated": true,
+   "changed": true,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   },
+   "carriage_returns": 266
+  },
+  "R19": {
+   "stated": "read as the same packing, decided alike once the digest is not stated",
+   "as_stated": true,
+   "changed": true,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "R20": {
+   "stated": "read as the same packing with three scalars recorded as not in lowest terms; decided alike once the digest is not stated",
+   "as_stated": true,
+   "changed": true,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   },
+   "not_lowest_terms": 3
+  },
+  "S1": {
+   "stated": "refused by both methods exactly when the lesser of the least right and least top clearances is below 1e-30; otherwise accepted, and that the side has that much room is recorded as a finding",
+   "as_stated": true,
+   "rule": "refused",
+   "room": "0",
+   "drop": "1.00000000000000000000000e-30",
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H4: a square crosses a wall"
+    ],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 1,
+    "outside_by_b": 1,
+    "first_outside_by_a": [
+     [
+      36,
+      "top"
+     ]
+    ],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "S2": {
+   "stated": "refused by both methods exactly when the lesser of the least right and least top clearances is below that unit; otherwise accepted and recorded as a finding",
+   "as_stated": true,
+   "rule": "refused",
+   "room": "0",
+   "drop": "2.46395523018650977184036e-333",
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H4: a square crosses a wall"
+    ],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 1,
+    "outside_by_b": 1,
+    "first_outside_by_a": [
+     [
+      36,
+      "top"
+     ]
+    ],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "S3": {
+   "stated": "accepted by both methods, a square at exact contact with that wall",
+   "as_stated": true,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "S4": {
+   "stated": "refused by both methods",
+   "as_stated": true,
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H4: a square crosses a wall"
+    ],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 1,
+    "outside_by_b": 1,
+    "first_outside_by_a": [
+     [
+      36,
+      "top"
+     ]
+    ],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "S5": {
+   "stated": "accepted by both methods",
+   "as_stated": true,
+   "side": "16.7721683050355245255209044695950442361571",
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "S6": {
+   "stated": "refused by both methods",
+   "as_stated": true,
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H4: a square crosses a wall"
+    ],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 1,
+    "outside_by_b": 1,
+    "first_outside_by_a": [
+     [
+      36,
+      "top"
+     ]
+    ],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "P1": {
+   "stated": "that pair is decided touching: margin exactly zero by A, area exactly zero by B; any other pair or wall the move breaks is listed; when the tightest margin is zero this is the certificate itself",
+   "as_stated": true,
+   "pair": [
+    1,
+    6
+   ],
+   "margin_by_a": "0",
+   "area_by_b": "0",
+   "is_the_certificate": true,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "P2": {
+   "stated": "refused by both methods, that pair among the overlaps: negative margin by A, positive area by B",
+   "as_stated": true,
+   "pair": [
+    1,
+    6
+   ],
+   "margin_by_a": "-1.03284079617761743237330e-30",
+   "area_by_b": "7.86248292056898772072630e-60",
+   "is_the_certificate": false,
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H5: a pair's interiors meet"
+    ],
+    "overlapping_by_a": 1,
+    "overlapping_by_b": 1,
+    "first_overlaps_by_a": [
+     [
+      1,
+      6
+     ]
+    ],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 0,
+    "least_margin": "-1.03284079617761743237330e-30",
+    "margin_multiset_sha256": "6a779fa618dc910edd04602b9f307ca874dde55241048830cd57aa3701e62c9f"
+   }
+  },
+  "P3": {
+   "stated": "every pair touching: margin exactly zero by A and area exactly zero by B",
+   "as_stated": true,
+   "pairs": 34716,
+   "touching": 34716,
+   "failures": []
+  },
+  "P4": {
+   "stated": "every pair overlapping: negative margin by A and positive area by B",
+   "as_stated": true,
+   "pairs": 34716,
+   "overlapping": 34716
+  },
+  "W1": {
+   "stated": "every square inside, clearance exactly zero by A and a corner on the wall by B",
+   "as_stated": true,
+   "squares": 264,
+   "inside_at_contact": 264,
+   "nearest_wall": {
+    "left": 65,
+    "right": 61,
+    "bottom": 68,
+    "top": 70
+   }
+  },
+  "W2": {
+   "stated": "every square outside by both methods",
+   "as_stated": true,
+   "squares": 264,
+   "outside": 264
+  },
+  "D1": {
+   "stated": "refused by both methods: the pair (1, 264) overlaps with area exactly 1 by B and margin exactly -1 by A; H6 fails",
+   "as_stated": true,
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H5: a pair's interiors meet",
+     "H6: two squares are the same set"
+    ],
+    "overlapping_by_a": 1,
+    "overlapping_by_b": 1,
+    "first_overlaps_by_a": [
+     [
+      1,
+      264
+     ]
+    ],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 2,
+    "least_margin": "-1.00000000000000000000000e+0",
+    "margin_multiset_sha256": "9a90aa7c9c260927d2b3efac411aa4239fb00b33cc83301cadff928efccf1f67"
+   },
+   "identical": [
+    [
+     1,
+     264
+    ]
+   ]
+  },
+  "D2": {
+   "stated": "refused twice: the count is not the claimed 264, and the pair (1, 265) overlaps with area exactly 1",
+   "as_stated": true,
+   "count_read": 265,
+   "count_claimed": 264,
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H5: a pair's interiors meet",
+     "H6: two squares are the same set"
+    ],
+    "overlapping_by_a": 1,
+    "overlapping_by_b": 1,
+    "first_overlaps_by_a": [
+     [
+      1,
+      265
+     ]
+    ],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 2,
+    "least_margin": "-1.00000000000000000000000e+0",
+    "margin_multiset_sha256": "22d8d3beb9297e87b0eb70087eb75432cedbc00a4cf3dbcbda804734c7f5bf7e"
+   }
+  },
+  "T1": {
+   "stated": "refused by both methods; the overlapping pairs and wall crossings are counted. Stated as refused because a packing with tilted squares near contact cannot be expected to survive it; an acceptance would be reported as a finding against this plan",
+   "as_stated": true,
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H5: a pair's interiors meet"
+    ],
+    "overlapping_by_a": 191,
+    "overlapping_by_b": 191,
+    "first_overlaps_by_a": [
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      2,
+      34
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      31
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      4,
+      27
+     ],
+     [
+      5,
+      10
+     ]
+    ],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 0,
+    "least_margin": "-2.04448729491193558661159e-1",
+    "margin_multiset_sha256": "857fe3a1135a25f542e96fd2ffe6dde2b1a230f65d75404e6db1a97fba7bcdbf"
+   }
+  },
+  "T2": {
+   "stated": "refused by both methods; stated as T1 is",
+   "as_stated": true,
+   "square": 6,
+   "tangent": "2.94371489656e-1",
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H5: a pair's interiors meet"
+    ],
+    "overlapping_by_a": 4,
+    "overlapping_by_b": 4,
+    "first_overlaps_by_a": [
+     [
+      1,
+      6
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      6,
+      17
+     ],
+     [
+      6,
+      25
+     ]
+    ],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 0,
+    "least_margin": "-1.43629825691491964166787e-1",
+    "margin_multiset_sha256": "125b11b8e21bc016fbe0a4fc5ec3d7738e8cefa2c2495f45bdcca361e3b19735"
+   }
+  },
+  "T3": {
+   "stated": "decided exactly as T1 under the mirror: the same counts of overlapping pairs and wall crossings as T1",
+   "as_stated": true,
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H5: a pair's interiors meet"
+    ],
+    "overlapping_by_a": 191,
+    "overlapping_by_b": 191,
+    "first_overlaps_by_a": [
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      18
+     ],
+     [
+      2,
+      34
+     ],
+     [
+      3,
+      8
+     ],
+     [
+      3,
+      31
+     ],
+     [
+      4,
+      22
+     ],
+     [
+      4,
+      27
+     ],
+     [
+      5,
+      10
+     ]
+    ],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 0,
+    "least_margin": "-2.04448729491193558661159e-1",
+    "margin_multiset_sha256": "857fe3a1135a25f542e96fd2ffe6dde2b1a230f65d75404e6db1a97fba7bcdbf"
+   }
+  },
+  "Y1": {
+   "stated": "accepted by both methods; the multiset of pair margins and the least pair margin unchanged; wall clearances exchanged between the axes",
+   "as_stated": true,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "Y2": {
+   "stated": "accepted; margins unchanged; left and right, bottom and top clearances exchanged",
+   "as_stated": true,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "Y3": {
+   "stated": "accepted; every pair margin and wall clearance unchanged",
+   "as_stated": true,
+   "rewritten": 230,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "Y4": {
+   "stated": "accepted; margins unchanged as a multiset",
+   "as_stated": true,
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "K1": {
+   "stated": "no pair overlaps by either method and the binding pair is at margin exactly zero; when lambda* = 1 this is the certificate itself and a pair touches in it",
+   "as_stated": true,
+   "lambda_star_is_one": true,
+   "one_minus_lambda_star": "0",
+   "binding_pair": [
+    1,
+    6
+   ],
+   "decision": {
+    "verdict": "ACCEPT",
+    "problems": [],
+    "overlapping_by_a": 0,
+    "overlapping_by_b": 0,
+    "first_overlaps_by_a": [],
+    "disagreements": 0,
+    "outside_by_a": 0,
+    "outside_by_b": 0,
+    "first_outside_by_a": [],
+    "touching": 1,
+    "least_margin": "0",
+    "margin_multiset_sha256": "fa30950aed25c897318c005900448dd6e9e41b8a3b7961896516a994accf5a35"
+   }
+  },
+  "K2": {
+   "stated": "the binding pair overlaps by both methods",
+   "as_stated": true,
+   "decision": {
+    "verdict": "REFUSE",
+    "problems": [
+     "H4: a square crosses a wall",
+     "H5: a pair's interiors meet"
+    ],
+    "overlapping_by_a": 347,
+    "overlapping_by_b": 347,
+    "first_overlaps_by_a": [
+     [
+      1,
+      6
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1,
+      15
+     ],
+     [
+      2,
+      22
+     ],
+     [
+      2,
+      38
+     ],
+     [
+      3,
+      27
+     ],
+     [
+      3,
+      29
+     ],
+     [
+      3,
+      31
+     ]
+    ],
+    "disagreements": 0,
+    "outside_by_a": 26,
+    "outside_by_b": 26,
+    "first_outside_by_a": [
+     [
+      2,
+      "left"
+     ],
+     [
+      12,
+      "left"
+     ],
+     [
+      15,
+      "left"
+     ],
+     [
+      18,
+      "left"
+     ],
+     [
+      20,
+      "left"
+     ],
+     [
+      26,
+      "left"
+     ],
+     [
+      38,
+      "left"
+     ],
+     [
+      122,
+      "bottom"
+     ]
+    ],
+    "touching": 0,
+    "least_margin": "-1.19607170604323077623047e-30",
+    "margin_multiset_sha256": "f15e5d58d21e950338909eb00eee63e1112403801ff7a7f0b101c8f5120f7810"
+   }
+  }
+ },
+ "planned": 43,
+ "run": 43,
+ "missing": [],
+ "not_as_stated": [],
+ "every_control_as_stated": true,
+ "wall_seconds": 850.9
+}

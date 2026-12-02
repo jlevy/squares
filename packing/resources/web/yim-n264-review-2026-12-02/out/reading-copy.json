@@ -1,0 +1,29 @@
+{
+ "program": "r264_reading_copy.py",
+ "python": "3.14.7",
+ "published": {
+  "sha256": "f235010f0811e10fd948b69db6605cda9b0506ff52b2524d7faef6fbceae67ac",
+  "stated_sha256": "f235010f0811e10fd948b69db6605cda9b0506ff52b2524d7faef6fbceae67ac",
+  "length": 305195,
+  "lines": 266
+ },
+ "copy": {
+  "sha256": "5bc4beb52d2239b30f3b8950dd78b9c20c886cff04f4c4cc6788c158a3066615",
+  "length": 305193
+ },
+ "replacements": [
+  {
+   "line": 1,
+   "character_column": 13,
+   "code_point": "U+2014",
+   "bytes": "e28094",
+   "written": "-"
+  }
+ ],
+ "lines_that_differ": [
+  1
+ ],
+ "undone_sha256": "f235010f0811e10fd948b69db6605cda9b0506ff52b2524d7faef6fbceae67ac",
+ "problems": [],
+ "verdict": "COPY_DIFFERS_ONLY_IN_COMMENT_CHARACTERS"
+}

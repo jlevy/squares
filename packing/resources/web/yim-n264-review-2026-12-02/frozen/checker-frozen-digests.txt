@@ -1,0 +1,18 @@
+# Lane r264 clean-room checker, frozen at 2026-12-02T07:43:16Z, before the certificate (n264.cert at vitamoon/vitamoon d8b6574) was fetched or read on this machine. The source repository had not been cloned, listed or opened by this lane, and no program of the source, of an earlier review or of this repository had been read: the checker imports Python's standard library and nothing else.
+# The plan and controls were frozen first (plan-frozen-digests.txt, commit b63b77be25); the plan is unchanged.
+# Read between the two freezes: nothing but this lane's own programs and their output.
+# Run before this freeze, on synthetic packings only: the self-test (166 of 166); r264_check.py and r264_controls.py on r264_synthetic.py's 13-square certificate with its contacts closed and with them opened (ACCEPT twice; EVERY_CONTROL_AS_STATED 43 of 43 twice, S1 and S2 refused on the first and accepted by their rule on the second); 26 one-line mutations of the reader, the two methods and the decision through the self-test.
+# What the runs changed: the self-test's first form had 154 checks, and 4 of the 26 mutations passed it (the half-extent of a square with a negative tangent, in two places; the top wall decided on x; the pair agreement flag taken from method A alone). Twelve checks were added (a mirrored 3-4-5 square at its walls, a square in a corner, one square through one wall, and each method blinded in turn), after which all 26 fail it. The synthetic certificate's first form had its tilted squares touching nothing, so T1 and T2 were accepted on it; it was rebuilt with two tilted squares edge to edge. One expected value of the self-test was wrong as first written (the margin of two squares of different tilt, 12/25 and not 3/5) and was corrected by hand derivation, and the decision's least margin was first taken only among pairs under 1/1000.
+# Timing on random squares with 1,100-bit denominators: method A about 0.25 ms a pair, method B about 4 ms; the checker runs on at most two worker processes.
+# programs and the plan (SHA-256), paths under programs/:
+ece5d4a5b247f62be0d9d01e3cd85257332334ec1ae1ce0cf8042f6c6ac8d246  r264_reader.py
+cb3510aad312e9509f3444cc7dfdb8712f983d4414252fe01c42984e364bedd2  r264_sat.py
+3b68fc670dca87d7909904c6c3ee33f54550bc0f4f90ffbedcd545cd9386a246  r264_clip.py
+1adf9f937ce42f72127640bb3207131ac4f99760b3280d8535e0a41bd6ff997a  r264_decide.py
+9cf475f6c0be264ebeb8429a76de99950f4cdbaa03b3cef5813a1595dee9c0e7  r264_check.py
+c2f64ce1c01a39daf5d47fb6eec136c8b0b6fe79e12865e987f0ccf8f41737a1  r264_selftest.py
+7ca5c2ea8604ea92d57940ebc2eaad55f15ef463fca91621ec60a90aacc758d4  r264_controls.py
+eea293805df25d3c926f4f2b59e32f29a12ef4caf80a1baa625c4d87682b9199  r264_synthetic.py
+b2c01fa20813a44db2727aa3ce2a50da0413856fcec8e533e9b08fa53c4ff542  controls-plan.json
+# receipt written by the frozen self-test (it reads no certificate), under out/:
+aa7c5f386b175e8ad71c033b55a0c8a465651ad0e865cf63f6debe8d451f2c44  selftest.json
