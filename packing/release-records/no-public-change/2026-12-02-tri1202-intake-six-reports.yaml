@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Lane tri1202 (epic think-pinx) enters six issues opened from 26 to 30 November 2026,
+  #1112 to #1117, as pending request records, each with its claimed results, the source
+  revision its issue names and its import bead. It registers no result and changes no
+  rung. Against main c5775bae40085f67f4c30f8916b0d6e998c304ab,
+  devtools.compare_paper_renders rendered the Methods Survey twice with this ledger and
+  once with main's swapped in: 43 files, byte-identical across the three renders. The
+  paper keeps v0.2.7.
