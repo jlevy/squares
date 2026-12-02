@@ -1,0 +1,2 @@
+PASS: eight affine inequalities hold throughout 4.82 <= L < 4.824.
+PASS: from 45 unordered gap pairs, the only pairs left for the final overlap argument are [((0, 0), (2, 2)), ((0, 2), (2, 0))].

@@ -1,0 +1,39 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-02T09:08Z",
+  "git_scope": "A full clone of zengxiaohan66-ui/square-packing-18-case-exclusion, fetched for the import of jlevy/squares#1115; the repository holds one commit, 096d5e4 (committed 2026-11-27T17:09:23Z, 'Publish v0.2 proof and verifier'), of 8 files, and the scope is the whole tree. #1115 names this commit, and it was still the head of main on 2 December 2026. The seven digests of the source's SHA256SUMS match its files. No source program ran in writing this packet; the stage 4 review ran verify.py from its own clone and keeps the receipt in the zeng-n18-1115-review-2026-12-02 packet.",
+  "sources": [
+    {
+      "id": "zengxiaohan66-ui-n18-case-exclusion",
+      "source_url": "https://github.com/zengxiaohan66-ui/square-packing-18-case-exclusion",
+      "source_ref": "main",
+      "source_commit": "096d5e4aa92c365dabb3c4efbfbc0aa8972573b6",
+      "committed_utc": "2026-11-27T17:09:23Z",
+      "git_tree": "c6cb9611a1515a3fde92b987309e91def913bcf3",
+      "archived_path": "packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/source",
+      "subtree_manifest": "packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "README.md",
+        "SHA256SUMS",
+        "n18-proof-geometry.pdf",
+        "n18-proof-geometry.png",
+        "proof.md",
+        "proof.pdf",
+        "replay.txt",
+        "verify.py"
+      ],
+      "subtree_file_count": 8,
+      "subtree_total_bytes": 921100,
+      "retained_file_count": 8,
+      "retained_total_bytes": 921100,
+      "compressed": [],
+      "pinned_only": [],
+      "license": "None stated: the repository has no licence file and its README names none. The author submitted the source to this repository in jlevy/squares#1115, so all eight files, which are the author's own, are retained under the presumption of permission the owner set on 24 October 2026 for a source its author submits (think-cnn7; packing/campaign/result-import.md, Stage 2). The exact licence is asked of the author and followed up on think-4m4e, which does not hold the import.",
+      "claims": [
+        "proof.md (101 lines; proof.pdf is its typeset copy) proves a conditional statement: if a square of side L holds 18 unit squares with pairwise disjoint interiors, 16 of them parallel to the container and each of the other two of reduced tilt in [36 degrees, 45 degrees], then L >= 603/125 = 4.824. Reduced tilt is the least angle between an edge direction of the square and one of the container; the two tilts may differ and boundary contact is allowed. It is a statement about one family of configurations and no bound on s(18).",
+        "verify.py (standard library, 48 lines) asserts eight affine rational inequalities at both ends of 4.82 <= L <= 4.824 and enumerates the 45 unordered pairs of gaps, leaving the two opposite-corner pairs; replay.txt is the author's run of it. The README says it does not check the geometric argument, which is in proof.md.",
+        "The README and the issue say the family needs a larger side than the known 18-square construction at (7 + sqrt 7)/2, name the classical point method, Friedman's survey and jlevy/squares#1050 as related work, and say a language model assisted with the derivation and the checker. The issue gives the name for credit as zengxiaohan66-ui."
+      ]
+    }
+  ]
+}
