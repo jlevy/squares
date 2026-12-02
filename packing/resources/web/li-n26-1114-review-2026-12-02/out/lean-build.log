@@ -1,0 +1,220 @@
+# lake build of the source's Lean project without the facts (review lane r1114), Lean 4.36.0, Mathlib v4.36.0 from the cache.
+# Targets: Sq26Lean.Class2.Assemble Sq26Lean.Known.Packs26 Sq26Lean.CoreLemma.Main Sq26Lean.CP.Main Sq26Lean.Checker.Main Sq26Lean.Class2.Sound Sq26Lean.Tree.Inst Sq26Lean.Framework.Assembly
+# Run under taskset -c 0,1; paused with SIGSTOP 10:20 to 10:35 and 10:44:40 to 10:47:20 for the repository's validation tiers.
+# First line, every 'Built Sq26Lean' or 'Built SqCheck' line, every 'depends on axioms' line, and the last three lines of the log.
+2026-12-02T10:04:35Z
+✔ [402/452] Built SqCheck.LeafCore (1.0s)
+✔ [439/474] Built SqCheck.Core (2.1s)
+✔ [559/655] Built SqCheck.Ref (614ms)
+✔ [695/745] Built SqCheck.Tree (571ms)
+✔ [871/952] Built SqCheck.TreeCheck (595ms)
+✔ [18260/18513] Built SqCheck.Fast (2.5s)
+⚠ [18261/18513] Built Sq26Lean.CP.MarksQ (187s)
+⚠ [18262/18513] Built Sq26Lean.CP.CheckDefs (188s)
+⚠ [18263/18513] Built Sq26Lean.Leaf.Interval (188s)
+✔ [18268/18513] Built SqCheck.TreeFast (5.3s)
+✔ [18269/18513] Built SqCheck.Boards (2.5s)
+⚠ [18270/18513] Built Sq26Lean.Leaf.Trig (213s)
+✔ [18274/18513] Built SqCheck.TreeShare (2.0s)
+✔ [18275/18513] Built SqCheck.ClassTrees (5.2s)
+✔ [18276/18513] Built SqCheck (2.2s)
+⚠ [18277/18513] Built Sq26Lean.Defs (54s)
+ℹ [18282/18513] Built SqCheck.TreeShareSound (7.5s)
+✔ [18284/18513] Built Sq26Lean.CP.Cert (64s)
+⚠ [18285/18513] Built Sq26Lean.CoreLemma.Abstract (89s)
+⚠ [18286/18513] Built Sq26Lean.Leaf.Cone (79s)
+⚠ [18287/18513] Built Sq26Lean.Checker.Defs (52s)
+✔ [18291/18513] Built Sq26Lean.CP.Marks (51s)
+✔ [18296/18513] Built SqCheck.ClassFacts (2.4s)
+⚠ [18298/18513] Built Sq26Lean.CoreLemma.Defs (42s)
+⚠ [18299/18513] Built Sq26Lean.Known.Packs26 (84s)
+⚠ [18300/18513] Built Sq26Lean.Framework (42s)
+✔ [18301/18513] Built Sq26Lean.CP.Master04 (214s)
+✔ [18302/18513] Built Sq26Lean.CP.Master02 (211s)
+✔ [18303/18513] Built Sq26Lean.CP.Master03 (225s)
+✔ [18304/18513] Built Sq26Lean.CP.Master01 (231s)
+⚠ [18305/18513] Built Sq26Lean.Checker.Pair (109s)
+⚠ [18306/18513] Built Sq26Lean.Checker.Grid (138s)
+⚠ [18311/18513] Built Sq26Lean.Checker.Cut (161s)
+⚠ [18320/18513] Built Sq26Lean.Checker.Local (142s)
+✔ [18321/18513] Built Sq26Lean.Tree.Needs (76s)
+⚠ [18322/18513] Built Sq26Lean.Framework.Basic (73s)
+⚠ [18323/18513] Built Sq26Lean.CoreLemma.Corner (93s)
+⚠ [18324/18513] Built Sq26Lean.Checker.InnerVert (106s)
+⚠ [18325/18513] Built Sq26Lean.CP.Master06 (1067s)
+⚠ [18326/18513] Built Sq26Lean.CP.Master07 (1054s)
+⚠ [18332/18513] Built Sq26Lean.CP.Master05 (1052s)
+⚠ [18336/18513] Built Sq26Lean.CP.Master08 (1084s)
+✔ [18337/18513] Built Sq26Lean.Checker.State (24s)
+⚠ [18338/18513] Built Sq26Lean.Framework.Classes (23s)
+⚠ [18339/18513] Built Sq26Lean.Checker.Header (26s)
+⚠ [18340/18513] Built Sq26Lean.Framework.Rotated (26s)
+⚠ [18341/18513] Built Sq26Lean.CoreLemma.Frame (25s)
+⚠ [18343/18513] Built Sq26Lean.Checker.Inner (29s)
+⚠ [18350/18513] Built Sq26Lean.CP.Master11 (115s)
+⚠ [18351/18513] Built Sq26Lean.CP.Master10 (118s)
+⚠ [18352/18513] Built Sq26Lean.CP.Master12 (106s)
+⚠ [18353/18513] Built Sq26Lean.CP.Master09 (113s)
+⚠ [18354/18513] Built Sq26Lean.Framework.AngleReduction (22s)
+⚠ [18355/18513] Built Sq26Lean.Framework.Concentric (43s)
+⚠ [18357/18513] Built Sq26Lean.Framework.Cover (45s)
+⚠ [18364/18513] Built Sq26Lean.CoreLemma.Main (32s)
+✔ [18365/18513] Built Sq26Lean.Checker.SoundDefs (19s)
+⚠ [18366/18513] Built Sq26Lean.Checker.Fast (109s)
+⚠ [18367/18513] Built Sq26Lean.CP.Master15 (174s)
+⚠ [18368/18513] Built Sq26Lean.CP.Master14 (177s)
+⚠ [18369/18513] Built Sq26Lean.CP.Master16 (182s)
+⚠ [18370/18513] Built Sq26Lean.Framework.Attainment (44s)
+✔ [18374/18513] Built Sq26Lean.Rules.ClassCert (38s)
+⚠ [18380/18513] Built Sq26Lean.CP.Sound (54s)
+⚠ [18381/18513] Built Sq26Lean.Checker.Reason (12s)
+✔ [18382/18513] Built Sq26Lean.CoreLemmaStatement (14s)
+⚠ [18383/18513] Built Sq26Lean.Checker.TreeFastSound (12s)
+⚠ [18384/18513] Built Sq26Lean.CP.Master13 (168s)
+⚠ [18385/18513] Built Sq26Lean.CP.Master19 (226s)
+⚠ [18391/18513] Built Sq26Lean.CP.Master18 (249s)
+⚠ [18394/18513] Built Sq26Lean.CP.Master20 (252s)
+✔ [18395/18513] Built Sq26Lean.Rules.ClassRun (61s)
+⚠ [18396/18513] Built Sq26Lean.Checker.StepCut (28s)
+⚠ [18397/18513] Built Sq26Lean.LeafInterface (17s)
+✔ [18398/18513] Built Sq26Lean.Leaf.Box (16s)
+⚠ [18403/18513] Built Sq26Lean.CP.Master17 (63s)
+⚠ [18406/18513] Built Sq26Lean.CP.Master23 (62s)
+⚠ [18407/18513] Built Sq26Lean.Checker.Run (17s)
+⚠ [18408/18513] Built Sq26Lean.Framework.ClassTheorem (27s)
+⚠ [18409/18513] Built Sq26Lean.CP.Master22 (104s)
+✔ [18410/18513] Built Sq26Lean.Leaf.Dom (24s)
+⚠ [18416/18513] Built Sq26Lean.CP.Master24 (78s)
+⚠ [18417/18513] Built Sq26Lean.Checker.Main (81s)
+⚠ [18418/18513] Built Sq26Lean.CP.Master21 (166s)
+⚠ [18419/18513] Built Sq26Lean.Framework.LeafBridge (76s)
+⚠ [18420/18513] Built Sq26Lean.CP.Rows03 (170s)
+⚠ [18422/18513] Built Sq26Lean.Framework.Assembly (20s)
+ℹ [18428/18513] Built Sq26Lean.Leaf.Check (12s)
+ℹ [18429/18513] Built Sq26Lean.Rules.Discharge (13s)
+⚠ [18430/18513] Built Sq26Lean.Checker.TreeInst (17s)
+⚠ [18431/18513] Built Sq26Lean.CP.Rows02 (72s)
+⚠ [18436/18513] Built Sq26Lean.CP.Rows04 (79s)
+ℹ [18438/18513] Built Sq26Lean.Leaf.Runs (23s)
+⚠ [18439/18513] Built Sq26Lean.CP.Rows01 (116s)
+⚠ [18442/18513] Built Sq26Lean.CP.Rows07 (98s)
+⚠ [18444/18513] Built Sq26Lean.CP.Rows06 (91s)
+✔ [18445/18513] Built Sq26Lean.Tree.Check (46s)
+⚠ [18448/18513] Built Sq26Lean.CP.Rows08 (159s)
+⚠ [18450/18513] Built Sq26Lean.CP.Rows05 (122s)
+⚠ [18451/18513] Built Sq26Lean.CP.Rows11 (127s)
+⚠ [18452/18513] Built Sq26Lean.Tree.Sound (54s)
+⚠ [18456/18513] Built Sq26Lean.CP.Rows10 (164s)
+⚠ [18457/18513] Built Sq26Lean.CP.Rows12 (150s)
+⚠ [18458/18513] Built Sq26Lean.CP.Rows09 (133s)
+⚠ [18462/18513] Built Sq26Lean.Tree.Inst (42s)
+⚠ [18463/18513] Built Sq26Lean.CP.Rows15 (115s)
+⚠ [18465/18513] Built Sq26Lean.CP.Rows14 (93s)
+⚠ [18468/18513] Built Sq26Lean.CP.Rows16 (80s)
+✔ [18470/18513] Built Sq26Lean.Class.Trees (21s)
+⚠ [18472/18513] Built Sq26Lean.Class.CoverSig (10s)
+✔ [18474/18513] Built Sq26Lean.Class.Excl (11s)
+⚠ [18476/18513] Built Sq26Lean.Class2.Conv (17s)
+✔ [18478/18513] Built Sq26Lean.Class2.Cover (17s)
+⚠ [18480/18513] Built Sq26Lean.Framework.CoverCheck (1289s)
+⚠ [18482/18513] Built Sq26Lean.Class2.Admit (16s)
+⚠ [18484/18513] Built Sq26Lean.CP.Rows13 (74s)
+✔ [18486/18513] Built Sq26Lean.CP.Main (8.1s)
+✔ [18488/18513] Built Sq26Lean.CP.Concentric (6.3s)
+⚠ [18490/18513] Built Sq26Lean.CPStatement (7.1s)
+⚠ [18492/18513] Built Sq26Lean.Framework.Boards (6.4s)
+⚠ [18494/18513] Built Sq26Lean.Framework.Production (5.9s)
+⚠ [18496/18513] Built Sq26Lean.Framework.Main (6.7s)
+⚠ [18498/18513] Built Sq26Lean.Rules.Final560 (6.5s)
+✔ [18500/18513] Built Sq26Lean.Class.SideGE (7.2s)
+⚠ [18502/18513] Built Sq26Lean.Final (7.9s)
+✔ [18504/18513] Built Sq26Lean.Class.Sound (9.7s)
+⚠ [18506/18513] Built Sq26Lean.Class.Final (9.8s)
+✔ [18508/18513] Built Sq26Lean.Class2.Sound (13s)
+⚠ [18510/18513] Built Sq26Lean.Class2.Final (5.7s)
+⚠ [18512/18513] Built Sq26Lean.Class2.Assemble (6.1s)
+info: Sq26Lean/Leaf/Trig.lean:196:0: 'Sq26.Leaf.cos_two_arctan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:197:0: 'Sq26.Leaf.sin_two_arctan' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:198:0: 'Sq26.Leaf.two_arctan_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:199:0: 'Sq26.Leaf.two_arctan_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:200:0: 'Sq26.Leaf.two_arctan_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:201:0: 'Sq26.Leaf.cos_sub_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:202:0: 'Sq26.Leaf.sin_sub_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:203:0: 'Sq26.Leaf.cos_sub_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:204:0: 'Sq26.Leaf.sin_sub_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:205:0: 'Sq26.Leaf.inv_sqrt_two_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:206:0: 'Sq26.Leaf.inv_sqrt_two_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:207:0: 'Sq26.Leaf.sin_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:208:0: 'Sq26.Leaf.cos_lower_encl' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:209:0: 'Sq26.Leaf.cos_upper_of_sin_lo_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:210:0: 'Sq26.Leaf.cos_upper_of_sin_hi_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:211:0: 'Sq26.Leaf.abs_lt_quarter_of_abs_sin_lt_cos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:212:0: 'Sq26.Leaf.gain_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Trig.lean:213:0: 'Sq26.Leaf.gain_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SqCheck/TreeShareSound.lean:88:0: 'Sq26.Tree.treesCheckFast_imp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Cone.lean:114:0: 'Sq26.Leaf.cos_two_arctan_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Cone.lean:115:0: 'Sq26.Leaf.sin_two_arctan_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Cone.lean:116:0: 'Sq26.Leaf.angle_of_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Cone.lean:117:0: 'Sq26.Leaf.linear_le_of_mem_convexHull' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Known/Packs26.lean:308:0: 'Sq26.packs_26_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Rotated.lean:99:0: 'Sq26.packs_of_squareAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Rotated.lean:100:0: 'Sq26.board_eq_squareAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Attainment.lean:197:0: 'Sq26.isClosed_setOf_packs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Attainment.lean:198:0: 'Sq26.packs_sInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Attainment.lean:199:0: 'Sq26.lt_sInf_of_not_packs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Check.lean:138:0: 'Sq26.Leaf.leafCheck1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Check.lean:139:0: 'Sq26.Leaf.leafCheck2W_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Check.lean:140:0: 'Sq26.Leaf.leafCheck2E_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Check.lean:141:0: 'Sq26.Leaf.leafCheck2WAuto_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Check.lean:142:0: 'Sq26.Leaf.leafCheck2EAuto_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Rules/Discharge.lean:82:0: 'Sq26.checkCertSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Rules/Discharge.lean:83:0: 'Sq26.checkCertFastSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Rules/Discharge.lean:84:0: 'Sq26.rows560_excluded_of_str' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Rules/Discharge.lean:85:0: 'Sq26.master_excluded_of_str' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Rules/Discharge.lean:86:0: 'Sq26.rows560_excluded_of_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Runs.lean:189:0: 'Sq26.Leaf.rleafCheck1_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Runs.lean:190:0: 'Sq26.Leaf.rleafCheck2W_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Leaf/Runs.lean:191:0: 'Sq26.Leaf.rleafCheck2E_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Tree/Sound.lean:416:0: 'Sq26.Tree.treeCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/CoverCheck.lean:39:0: 'Sq26.allQuads_length' depends on axioms: [propext, Quot.sound]
+info: Sq26Lean/Framework/CoverCheck.lean:40:0: 'Sq26.orbitReps_length' depends on axioms: [propext, Quot.sound]
+info: Sq26Lean/Framework/CoverCheck.lean:41:0: 'Sq26.coverOK_orbitReps' depends on axioms: [propext]
+info: Sq26Lean/Framework/Main.lean:61:0: 'Sq26.core_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:62:0: 'Sq26.packs_26_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:63:0: 'Sq26.cp_rows_560' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:64:0: 'Sq26.cp_master_L0' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:66:0: 'Sq26.packs_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:67:0: 'Sq26.openSquare_eq_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:68:0: 'Sq26.IsPacking.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:69:0: 'Sq26.IsPacking.boardSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:70:0: 'Sq26.packs_sInf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:71:0: 'Sq26.packs_of_squareAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:73:0: 'Sq26.IsPacking.exists_classFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:74:0: 'Sq26.no_packing_of_classes_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:75:0: 'Sq26.no_packing_concentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:76:0: 'Sq26.ClassExcluded.of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:77:0: 'Sq26.ClassFamily.side_ge_of_patternClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:78:0: 'Sq26.EightStatements.patternClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:80:0: 'Sq26.not_packs_26_of_computed_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:81:0: 'Sq26.not_packs_26_concentric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:82:0: 'Sq26.packs_26_iff_of_computed_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:83:0: 'Sq26.lt_sInf_packs_26_of_computed_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:85:0: 'Sq26.rowMarks_isMarkSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:86:0: 'Sq26.masterMarks_isMarkSym' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:87:0: 'Sq26.coverOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:88:0: 'Sq26.allQuads_length' depends on axioms: [propext, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:89:0: 'Sq26.orbitReps_length' depends on axioms: [propext, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:90:0: 'Sq26.coverOK_orbitReps' depends on axioms: [propext]
+info: Sq26Lean/Framework/Main.lean:92:0: 'Sq26.packs_26_of_U_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:93:0: 'Sq26.sInf_packs_26_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:94:0: 'Sq26.not_packs_26_560_of_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:95:0: 'Sq26.not_packs_26_560_of_orbitReps' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:96:0: 'Sq26.lt_sInf_packs_26_560_of_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:97:0: 'Sq26.packs_26_iff_of_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:98:0: 'Sq26.packs_26_iff_of_list_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Framework/Main.lean:99:0: 'Sq26.sInf_packs_26_of_list_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Rules/Final560.lean:26:0: 'Sq26.not_packs_26_560_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sq26Lean/Rules/Final560.lean:35:0: 'Sq26.not_packs_26_560_of_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (18513 jobs).
+BUILD_EXIT 0
+2026-12-02T11:06:51Z

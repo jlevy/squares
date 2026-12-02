@@ -1,0 +1,271 @@
+{
+ "verdict": "SELFTEST_FAIL",
+ "wrong": 0,
+ "external_false_accepts": 1,
+ "external": [
+  "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/wt-r1114/packing/.venv/bin/python3",
+  "-I",
+  "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/wt-r1114/packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_e1wrap.py",
+  "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114/bin/e1check"
+ ],
+ "rows": [
+  {
+   "case": "E_true_small_board",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "E_false_large_board",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "E_true_trailing_line",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "E_true_leaf_missing",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r0_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "r0_wrong_axis",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r0_mark_within_rho",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r0_one_bin_left",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r0_C_nonnegative",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r0_halfplane_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "r0_halfplane_point_on_line_stays",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r0_halfplane_misses_point",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r1_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "r1_marks_exchanged",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r1_same_mark",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r2_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r2_mark_outside",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r2_mark_not_assigned",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r4_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "r4_same_tile",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "r4_false_large_board",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "split2_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "split2_second_open",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "split2_first_open",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "split0_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "split0_second_open",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "split0_one_side_empty",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "split0_wrong_side_empty",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "split1_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "split1_second_open",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "split_missing_second_child",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "rho_half",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "tiles_repeat",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "marks_repeat",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "ACCEPT"
+  },
+  {
+   "case": "tile_not_assigned",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "forced_points_refused",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "reason3_refused",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "leaf_H_without_ext",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "external": "REJECT"
+  },
+  {
+   "case": "rbins_keeps_bin0_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT"
+  },
+  {
+   "case": "rbins_keeps_bin1_other_cut",
+   "expected": "REJECT",
+   "r1114_check": "REJECT"
+  },
+  {
+   "case": "rhalf_excludes_point_true",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT"
+  },
+  {
+   "case": "rhalf_keeps_point",
+   "expected": "REJECT",
+   "r1114_check": "REJECT"
+  },
+  {
+   "case": "rbins_union_keeps_both",
+   "expected": "REJECT",
+   "r1114_check": "REJECT"
+  },
+  {
+   "case": "leaf_H_with_ext_counted",
+   "expected": "hleaves=1",
+   "r1114_check": "hleaves=1"
+  }
+ ]
+}

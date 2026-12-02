@@ -1,0 +1,3 @@
+{"start": "2026-12-02T09:19:42Z", "board": "1113_200", "worker": 1, "minutes": 12.0, "own_limit_s": 1200, "e1check_board_file_equals_boards_json": true}
+{"unowned": "3,12,18,25", "stratum": "N", "expected_sha256": "8f30578ddb1e4dd99dd0bc476bd1e32ce3bb249e65fca8c0f32b4ce739c3389f", "engine_result": "DRIVER_ERROR KeyError: '8f30578ddb1e4dd99dd0bc476bd1e32ce3bb249e65fca8c0f32b4ce739c3389f'", "own_verdict": "NOT_REGENERATED"}
+{"unowned": "2,6,7,27", "stratum": "N", "expected_sha256": "fd6e8a9491c3fdc26d9443687c16a653c21bd8102a2e7784ce4933c944f35501", "engine_result": "DRIVER_ERROR KeyError: 'fd6e8a9491c3fdc26d9443687c16a653c21bd8102a2e7784ce4933c944f35501'", "own_verdict": "NOT_REGENERATED"}

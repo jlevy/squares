@@ -1,0 +1,638 @@
+{
+ "cases": {
+  "(10,11,14,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(10,11,17,19)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(10,12,13,14)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(10,12,13,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(10,12,13,19)": {
+   "checkable": true,
+   "exclusion_trees": 77,
+   "first_uncovered": null,
+   "halfplane_lines": 8,
+   "patterns": 1,
+   "restricted_tiles": [
+    0,
+    3,
+    5,
+    8
+   ],
+   "signatures": 967680,
+   "trees": 109,
+   "uncovered": 0
+  },
+  "(10,12,14,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(10,13,14,16)": {
+   "checkable": true,
+   "drop_one": {
+    "removals_that_uncover": 10,
+    "restricted_trees_removed_in_turn": 24
+   },
+   "exclusion_trees": 1,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 2,
+   "restricted_tiles": [
+    8,
+    17
+   ],
+   "signatures": 9,
+   "trees": 24,
+   "uncovered": 0
+  },
+  "(10,13,14,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(10,13,14,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(10,13,16,19)": {
+   "checkable": true,
+   "drop_one": {
+    "removals_that_uncover": 16,
+    "restricted_trees_removed_in_turn": 18
+   },
+   "exclusion_trees": 1,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 2,
+   "restricted_tiles": [
+    8,
+    17
+   ],
+   "signatures": 9,
+   "trees": 18,
+   "uncovered": 0
+  },
+  "(10,14,16,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(10,14,16,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(11,13,14,15)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(11,14,15,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(11,14,16,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(12,13,14,15)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(13,14,15,16)": {
+   "checkable": true,
+   "drop_one": {
+    "removals_that_uncover": 14,
+    "restricted_trees_removed_in_turn": 20
+   },
+   "exclusion_trees": 1,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 2,
+   "restricted_tiles": [
+    8,
+    17
+   ],
+   "signatures": 9,
+   "trees": 20,
+   "uncovered": 0
+  },
+  "(5,11,14,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(5,11,17,19)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(5,13,14,22)": {
+   "checkable": true,
+   "drop_one": {
+    "removals_that_uncover": 23,
+    "restricted_trees_removed_in_turn": 25
+   },
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [
+    1,
+    4,
+    5,
+    8,
+    9,
+    17,
+    18,
+    20,
+    22,
+    25
+   ],
+   "signatures": 1024,
+   "trees": 29,
+   "uncovered": 0
+  },
+  "(5,14,16,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(5,14,17,22)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(5,16,17,19)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(5,17,19,22)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(5,8,11,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(5,8,16,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(5,8,17,22)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,10,12,14)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,10,12,19)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,10,13,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,10,13,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,10,14,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,10,16,19)": {
+   "checkable": true,
+   "drop_one": {
+    "removals_that_uncover": 12,
+    "restricted_trees_removed_in_turn": 12
+   },
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [
+    3,
+    7,
+    8,
+    16,
+    21
+   ],
+   "signatures": 32,
+   "trees": 18,
+   "uncovered": 0
+  },
+  "(7,12,14,15)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,12,14,21)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,12,15,19)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,12,19,21)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,13,15,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,13,15,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,14,15,16)": {
+   "checkable": true,
+   "drop_one": {
+    "removals_that_uncover": 0,
+    "restricted_trees_removed_in_turn": 4
+   },
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [
+    16,
+    21
+   ],
+   "signatures": 4,
+   "trees": 12,
+   "uncovered": 0
+  },
+  "(7,14,15,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(7,15,16,19)": {
+   "checkable": true,
+   "drop_one": {
+    "removals_that_uncover": 14,
+    "restricted_trees_removed_in_turn": 51
+   },
+   "exclusion_trees": 19,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [
+    3,
+    7,
+    8,
+    16,
+    21
+   ],
+   "signatures": 720,
+   "trees": 57,
+   "uncovered": 0
+  },
+  "(8,10,11,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(8,10,13,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(8,10,13,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(8,10,14,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(8,10,14,18)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(8,10,16,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(8,11,15,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(8,11,16,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  },
+  "(8,15,16,17)": {
+   "checkable": true,
+   "exclusion_trees": 0,
+   "first_uncovered": null,
+   "halfplane_lines": 0,
+   "patterns": 1,
+   "restricted_tiles": [],
+   "signatures": 1,
+   "trees": 8,
+   "uncovered": 0
+  }
+ },
+ "covered": 51,
+ "failed": [],
+ "not_checkable": [],
+ "side_cases": 51,
+ "verdict": "COVER_HOLDS_WHERE_CHECKABLE"
+}
