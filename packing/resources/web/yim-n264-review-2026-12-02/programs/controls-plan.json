@@ -1,0 +1,234 @@
+{
+  "lane": "r264",
+  "subject": "n264.cert at vitamoon/vitamoon commit d8b657429a91d67d3f73ce006f116a3da8ffa328, as the lane's brief states it: 305,195 bytes, SHA-256 f235010f0811e10fd948b69db6605cda9b0506ff52b2524d7faef6fbceae67ac, 264 rows",
+  "claim": "s(264) <= S, with S the exact rational side the file's header states; no issue and no other statement of a claim",
+  "written": "before any program of this lane existed and before the certificate was fetched or read on this machine",
+  "reading": {
+    "source_of_the_layout": "the README of packing/resources/web/yim-certificates-2026-11-09/ ('a comment line, the header n S with S an exact fraction, then n rows x y t, a rational centre and the rational tangent of each unit square's half-angle'), and the lane's brief ('x y tan(theta/2)'); no program was read",
+    "bytes": "ASCII only; lines split at LF; a CR before the LF is dropped and counted; a missing final LF is allowed and recorded",
+    "comments": "a line whose first non-blank character is '#' is a comment, kept and counted; an empty or blank line is skipped and counted",
+    "header": "the first other line: exactly two tokens, the count n as unsigned decimal digits, and the side S",
+    "rows": "exactly n further lines, each exactly three tokens x y t; a line after the n-th row that is not a comment or blank is refused",
+    "scalar": "an optional '-', then decimal digits, then optionally '/' and decimal digits not all zero; or an optional '-', digits, '.', digits (a finite decimal). No '+', no exponent, no spaces inside. The value is the exact rational; whether each is in lowest terms with a positive denominator is recorded, not required",
+    "square": "row (x, y, t) is the closed unit square with centre c = (x, y) and edge direction u = ((1 - t^2)/(1 + t^2), 2t/(1 + t^2)), that is the set c + a u + b v with |a| <= 1/2, |b| <= 1/2 and v the quarter turn (-u_y, u_x) of u; u.u = 1 identically, so every row is a unit square",
+    "container": "the closed square [0, S]^2, S > 0"
+  },
+  "hypotheses": {
+    "H1": "the file reads under the reading above, with n = 264 rows",
+    "H2": "its bytes have the stated SHA-256 and length",
+    "H3": "S is a positive rational",
+    "H4": "every square lies in [0, S]^2 (four wall inequalities each, 1,056 in all)",
+    "H5": "every one of the 34,716 unordered pairs has disjoint interiors",
+    "H6": "the squares are 264 distinct sets (it follows from H5, and is counted apart)"
+  },
+  "methods": {
+    "A": "separating axes in Python integers. For a pair, each of the four edge directions a of the two squares gives the margin m_a = |a.(c_j - c_i)| - 1/2 - (|a.u_o| + |a.v_o|)/2, o the square that does not own a; the interiors are disjoint exactly when the largest m_a is >= 0; that largest margin is the pair's margin, zero for a touching pair. A wall clearance is the centre's distance to the wall less the half-extent (|u_x| + |u_y|)/2. Signs are decided on integer numerators over positive denominators cleared for the pair",
+    "B": "exact convex clipping in rationals. The four corners c +- u/2 +- v/2 are computed by this method's own conversion; square j is clipped by the four half-planes of square i (Sutherland-Hodgman) and the area of the result is taken by the shoelace formula; the interiors meet exactly when the area is positive. A wall is decided on the corners' coordinates",
+    "shared": "the reader and nothing else; neither method calls the other, and each converts the half-angle tangent itself",
+    "coverage": "every pair and every wall by both methods, with no distance filter, no bounding-box filter and no tolerance",
+    "agreement": "the two methods must agree pair by pair on 'interiors meet' and wall by wall on 'outside'; a disagreement is a refusal of the review's own checker, reported as such"
+  },
+  "verdict_rule": "ACCEPT when H1 to H6 hold by both methods and the methods agree everywhere; otherwise REFUSE with the failing hypothesis",
+  "facts_recorded": [
+    "S exactly, its decimal, the digits of its numerator and denominator",
+    "the least pair margin and its pair; the pairs at margin exactly zero; the count of pairs at margin at most 10^-k for k = 6, 8, 10, 12, 14, 16, 20, 30",
+    "the four least wall clearances and their squares; the squares at clearance exactly zero",
+    "the packing's extent on each axis, and the slack S - max(extent)",
+    "the count of squares with t = 0, with t = +-1, and tilted",
+    "the uniform contraction: lambda* = max over pairs of min over axes of r_a, with r_a = (1/2 + (|a.u_o| + |a.v_o|)/2) / |a.(c_j - c_i)|, the least factor by which all centres can be scaled with every pair's interiors still disjoint; S(lambda) = the larger of the two extents of the scaled centres with their half-extents; the contraction margin S - S(lambda*), and the binding pair"
+  ],
+  "units": "'1e-30' is the rational 1/10^30 exactly; 'one unit of the denominator' is 1/q for S = p/q in lowest terms",
+  "controls": {
+    "reader": {
+      "R01": {
+        "mutation": "header count written as 263",
+        "outcome": "refused: the rows do not number the header's count"
+      },
+      "R02": {
+        "mutation": "header count written as 265",
+        "outcome": "refused: the rows do not number the header's count"
+      },
+      "R03": {
+        "mutation": "the last row deleted",
+        "outcome": "refused"
+      },
+      "R04": {
+        "mutation": "the last row written twice, the header kept",
+        "outcome": "refused: a row after the n-th"
+      },
+      "R05": {
+        "mutation": "a fourth token '0' added to row 1",
+        "outcome": "refused"
+      },
+      "R06": {
+        "mutation": "the third token of row 1 deleted",
+        "outcome": "refused"
+      },
+      "R07": {
+        "mutation": "row 1's x written as '1/0'",
+        "outcome": "refused"
+      },
+      "R08": {
+        "mutation": "row 1's x written as '1e0'",
+        "outcome": "refused"
+      },
+      "R09": {
+        "mutation": "row 1's x written with a leading '+'",
+        "outcome": "refused"
+      },
+      "R10": {
+        "mutation": "row 1's x written as 'nan', and separately as 'inf'",
+        "outcome": "both refused"
+      },
+      "R11": {
+        "mutation": "the side negated",
+        "outcome": "refused"
+      },
+      "R12": {
+        "mutation": "the side written as 0",
+        "outcome": "refused"
+      },
+      "R13": {
+        "mutation": "the header line deleted",
+        "outcome": "refused"
+      },
+      "R14": {
+        "mutation": "the file cut at half its length",
+        "outcome": "refused"
+      },
+      "R15": {
+        "mutation": "a non-ASCII byte (0xC2 0xA0) put in place of the first space of row 1",
+        "outcome": "refused"
+      },
+      "R16": {
+        "mutation": "a space put inside the numerator of row 1's x",
+        "outcome": "refused (the row reads as four tokens)"
+      },
+      "R17": {
+        "mutation": "one byte changed inside the first comment line, or, when the file has no comment, a comment line added",
+        "outcome": "the reader reads the same packing; the check refuses the stated digest (H2)"
+      },
+      "R18": {
+        "mutation": "every LF written as CR LF",
+        "outcome": "read as the same packing, decided alike once the digest is not stated"
+      },
+      "R19": {
+        "mutation": "every comment and blank line removed",
+        "outcome": "read as the same packing, decided alike once the digest is not stated"
+      },
+      "R20": {
+        "mutation": "row 1's three scalars each written as 2p/2q",
+        "outcome": "read as the same packing with three scalars recorded as not in lowest terms; decided alike once the digest is not stated"
+      }
+    },
+    "side": {
+      "S1": {
+        "mutation": "S lowered by 1e-30, the squares kept",
+        "outcome": "refused by both methods exactly when the lesser of the least right and least top clearances is below 1e-30; otherwise accepted, and that the side has that much room is recorded as a finding"
+      },
+      "S2": {
+        "mutation": "S lowered by one unit of its denominator",
+        "outcome": "refused by both methods exactly when the lesser of the least right and least top clearances is below that unit; otherwise accepted and recorded as a finding"
+      },
+      "S3": {
+        "mutation": "S lowered by exactly the lesser of the least right and least top clearances",
+        "outcome": "accepted by both methods, a square at exact contact with that wall"
+      },
+      "S4": {
+        "mutation": "S lowered by that clearance and 1e-30 more",
+        "outcome": "refused by both methods"
+      },
+      "S5": {
+        "mutation": "the squares translated to touch the left and bottom walls, in the box of side max(extent)",
+        "outcome": "accepted by both methods"
+      },
+      "S6": {
+        "mutation": "S5's box lowered by 1e-30",
+        "outcome": "refused by both methods"
+      }
+    },
+    "pairs": {
+      "definition": "a pair's own factor r is the least over its four axes of r_a = (1/2 + (|a.u_o| + |a.v_o|)/2) / |a.(c_j - c_i)|; with the second square's centre at c_i + r (c_j - c_i) the pair is at exact contact, and r = 1 exactly for a touching pair. The tightest pair is the one of least margin, ties to the first in file order",
+      "P1": {
+        "mutation": "the second square of the tightest pair moved along the pair's line of centres to c_i + r (c_j - c_i), in the whole packing",
+        "outcome": "that pair is decided touching: margin exactly zero by A, area exactly zero by B; any other pair or wall the move breaks is listed; when the tightest margin is zero this is the certificate itself"
+      },
+      "P2": {
+        "mutation": "the same square at c_i + r (1 - 1e-30) (c_j - c_i)",
+        "outcome": "refused by both methods, that pair among the overlaps: negative margin by A, positive area by B"
+      },
+      "P3": {
+        "mutation": "each of the 34,716 pairs, alone, closed to c_i + r (c_j - c_i) with its own r; the pair decided as two squares",
+        "outcome": "every pair touching: margin exactly zero by A and area exactly zero by B"
+      },
+      "P4": {
+        "mutation": "each pair alone at c_i + r (1 - 1e-30) (c_j - c_i)",
+        "outcome": "every pair overlapping: negative margin by A and positive area by B"
+      }
+    },
+    "walls": {
+      "W1": {
+        "mutation": "each of the 264 squares, alone, moved to exact contact with its nearest wall (ties to the first of left, right, bottom, top); the square decided against the walls",
+        "outcome": "every square inside, clearance exactly zero by A and a corner on the wall by B"
+      },
+      "W2": {
+        "mutation": "each square alone, the same move 1e-30 longer",
+        "outcome": "every square outside by both methods"
+      }
+    },
+    "duplicates": {
+      "D1": {
+        "mutation": "the last row replaced by a copy of row 1",
+        "outcome": "refused by both methods: the pair (1, 264) overlaps with area exactly 1 by B and margin exactly -1 by A; H6 fails"
+      },
+      "D2": {
+        "mutation": "a copy of row 1 appended as row 265, the header's count raised to 265",
+        "outcome": "refused twice: the count is not the claimed 264, and the pair (1, 265) overlaps with area exactly 1"
+      }
+    },
+    "rotation": {
+      "T1": {
+        "mutation": "every tangent negated, the centres kept (each square turned the wrong way)",
+        "outcome": "refused by both methods; the overlapping pairs and wall crossings are counted. Stated as refused because a packing with tilted squares near contact cannot be expected to survive it; an acceptance would be reported as a finding against this plan"
+      },
+      "T2": {
+        "mutation": "one tangent negated: the square whose direction is farthest from the axes (largest min(|u_x|, |u_y|), ties to the first)",
+        "outcome": "refused by both methods; stated as T1 is"
+      },
+      "T3": {
+        "mutation": "x and y exchanged in every row, the tangents kept (the mirror image with unmirrored tilts)",
+        "outcome": "decided exactly as T1 under the mirror: the same counts of overlapping pairs and wall crossings as T1"
+      }
+    },
+    "rewritings": {
+      "Y1": {
+        "mutation": "the mirror image: x and y exchanged and every tangent negated",
+        "outcome": "accepted by both methods; the multiset of pair margins and the least pair margin unchanged; wall clearances exchanged between the axes"
+      },
+      "Y2": {
+        "mutation": "the half turn: (S - x, S - y, t)",
+        "outcome": "accepted; margins unchanged; left and right, bottom and top clearances exchanged"
+      },
+      "Y3": {
+        "mutation": "every tangent t other than 1 written as (1 + t)/(1 - t), the same square a quarter turn on",
+        "outcome": "accepted; every pair margin and wall clearance unchanged"
+      },
+      "Y4": {
+        "mutation": "the rows in reverse order",
+        "outcome": "accepted; margins unchanged as a multiset"
+      }
+    },
+    "contraction": {
+      "K1": {
+        "mutation": "every centre scaled by lambda* about the origin, in the box of side S",
+        "outcome": "no pair overlaps by either method and the binding pair is at margin exactly zero; when lambda* = 1 this is the certificate itself and a pair touches in it"
+      },
+      "K2": {
+        "mutation": "every centre scaled by lambda* - 1e-30",
+        "outcome": "the binding pair overlaps by both methods"
+      }
+    }
+  },
+  "after_the_checker": "programs that describe the certificate and decide nothing, written after the checker's freeze, are listed with the findings' freeze",
+  "after_the_findings": "custody in the source repository; the record at 264 (T-343); identity against T-343; the owner's option D with devtools.contraction_margin and both maintained exact routes; credit and licence; significance"
+}
