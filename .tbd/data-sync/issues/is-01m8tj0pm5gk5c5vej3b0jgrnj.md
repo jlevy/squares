@@ -5,7 +5,7 @@ title: Stage 4 blind review of issue 1114's s(26) certificate
 kind: task
 status: in_progress
 priority: 1
-version: 4
+version: 5
 delegate: r1114
 labels: []
 dependencies: []
@@ -13,16 +13,19 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-02T05:00:42.501Z
-updated_at: 2026-12-02T06:53:59.594Z
+updated_at: 2026-12-02T11:19:45.133Z
 started_at: 2026-12-02T05:00:48.530Z
 ---
 Blind stage 4 mathematical review (lane r1114) of issue 1114: Michael Lingzhi Li's claim s(26) = (7 + 3 sqrt 2)/2 and the strict lower bounds 28/5, 279/50, 1113/200. Branch claude/intake-2026-12-02-review-1114. Protocol: plan and controls frozen before the source's proof code is read; clean-room checkers frozen before the source's programs are opened; then replay, controls, Lean; findings frozen; review doc docs/project/reviews/review-2026-12-02-li-1114-n26.md and packet packing/resources/web/li-n26-1114-review-2026-12-02/. No registry records. Cap 40 CPU-hours, two workers, single computation up to 2 hours.
 
 ## Notes
 
-Lane r1114, branch claude/intake-2026-12-02-review-1114 (worktree scratchpad/wt-r1114).
-- 05:11:09Z plan frozen (commit d5279213cb). 06:04:08Z clean-room checkers frozen (commit 9bfcc7c5d0). 06:53Z plan amendment 1 (stratum S limit 60 min).
-- Source pins: 62c2534 (issue) and 00d2fe1 (tag replay-complete-2026-11-27); checker and engine code identical between them.
-- Decided by own programs so far: tables complete on four boards (C3); four packings exact (C1); mark property covered on four boards (C2, six controls uncovered); r1114_check agrees with the source's 18 test certificates and 44 synthetic cases; core lemma re-derived, no counterexample in the search; leaf statements verified on all 1,764 published leaf domains (f2, h1) and on 2,591 leaves in the Lean data files of f1 (1,674 of f1's 1,902 table leaves); cover of all 51 side cases recomputed (967,680 signatures for (10,12,13,19)).
-- Running: sample replay of production certificates on board 28107/5000 (window 06:32:40Z to 08:32:40Z, two workers). Then: Lean build, lower-board windows.
-- Findings so far: tree certificates and f1's leaf-domain files are not published; the certificates of the 51 side cases cannot be regenerated from the release as documented; the base grid of the trees is published only as a digest.
+Lane r1114, branch claude/intake-2026-12-02-review-1114 (worktree scratchpad/wt-r1114). Stage 4 blind review of issue 1114.
+- Freezes: plan 05:11:09Z (d5279213cb); clean-room checkers 06:04:08Z (9bfcc7c5d0); amendments 06:53Z and 08:00Z; findings 10:16:20Z (d361601637). Review commit e5d056d1a2.
+- Review: docs/project/reviews/review-2026-12-02-li-1114-n26.md. Packet: packing/resources/web/li-n26-1114-review-2026-12-02/. No registry record changed.
+- Verdict: partially verified; no gap found. No blocking finding; F1 major (no certificate published; agent h1's 226 stored trees carry 7 side cases and part of an 8th).
+- Decided by own programs: upper bound (4 packings, exact); mark property, 13,755 cases and table completeness on 4 boards; cover of all 51 side cases; leaf statements on 2,882 of 3,102 leaves of the side cases; 73 production certificates (33 on the main board, 1 with a split; 22, 9, 9 on the lower boards); side case (10,12,13,18) end to end.
+- Replayed with the source's code: e1check on 76 regenerated certificates (76 digests equal, 76 ACCEPT); e1check2 on one tree; 2 Lean exclusion facts rebuilt with .olean digests equal to the source's records; the Lean project without the facts builds, 11 key theorems on the 3 standard axioms.
+- Rests on the author's records: 13,668 of 13,704 exclusions of the main board, the trees of 50 of 51 side cases, all but 22/9/9 certificates of the lower boards.
+- For the owner / import lane: no claim reaches C3 (no complete replay); C1 on this review; claims 2-4 V3 on the producer's replay if regenerated certificates pinned by digest are admitted; claim 1 reads as V2 until h1's trees are published; suggested S5 (claim 1), S3 (claims 2-4). A complete replay of a lower board is 16-40 CPU-hours (independent pipeline), the main board about 82 and needs h1's files: validation backlog items, not created here.
+- CPU: about 9 CPU-hours of the 40 cap.
