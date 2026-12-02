@@ -5,7 +5,7 @@ title: Stage 4 blind review of issue 1117's asymptotic bounds
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: r1117
 labels:
   - intake
@@ -15,7 +15,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-02T09:06:26.654Z
-updated_at: 2026-12-02T10:08:32.449Z
+updated_at: 2026-12-02T10:42:23.336Z
 started_at: 2026-12-02T09:06:33.747Z
 ---
 Blind stage 4 review (lane r1117) of jlevy/squares issue 1117, Hakan Karakuş: W(k+1/2) = Omega(k^(3/5)) and c*(k) = Omega(k^(3/8)), each with a Lean declaration, source Hakkush-07/square-packing at 258736fca644fadeb8b562fccb0b3fea76d844e6. Order: plan frozen from the issue text; statement audit of the two Lean theorems and their definitions before any proof is read; build and axiom receipt; mathematical read of the two manuscripts; findings frozen; review document and packet. No registry records. Branch claude/intake-2026-12-02-review-1117. Import bead: think-rdf4.
@@ -33,3 +33,5 @@ Mathematics. Second manuscript re-derived in full; first along its main line (re
 Findings: nine notes, none blocking. F2 the constants are not effective (compactness), so Ryu's explicit bounds keep their ranges. F3 the pin proves three further public theorems, one raising Roth-Vaughan's exponent to 3/5 at every side. F4 claim A answers Chung-Graham's Challenge 3 and refutes Challenges 1 and 2 (read in the author's version, p. 12).
 
 Held for the owner (think-rdf4): where asymptotic theorems sit in the record and at which rungs; whether the pin moves to the head (two later commits: s(k^2-1)=k and cube packing; no definition changed); who reads the first manuscript's analysis. No registry record was written, no source retained, no comment posted.
+
+Head 353dafbd669693bff332b21d96e6b86c39b575d2. Local: packing-validate --edit (71 steps) and --records (55 steps) exit 0. Hosted CI green at the head: 16 succeeded, 41 skipped, none failed; packing-required and pages-required succeeded. The first hosted run failed on tests/test_lean_closure.py because the packet committed a closure receipt for a source it does not retain; the receipt was replaced by its totals and digest, and no test changed. Scratch (toolchain, build, clone, worktree) removed. Left open for the coordinator.
