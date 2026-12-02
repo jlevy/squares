@@ -1,0 +1,35 @@
+{
+ "event": "end",
+ "cpu_seconds": 420.182446639,
+ "starts": {
+  "handed-over": 1,
+  "derived-record": 168,
+  "derived-mira": 90,
+  "lattice-gap+gap-extra": 90,
+  "motif": 36,
+  "random": 20,
+  "hop": 706
+ },
+ "valid": {
+  "handed-over": 1,
+  "derived-record": 165,
+  "derived-mira": 90,
+  "lattice-gap+gap-extra": 83,
+  "motif": 36,
+  "random": 17,
+  "hop": 688
+ },
+ "least_by_kind": {
+  "handed-over": 4.899948783541136,
+  "derived-record": 4.8961145833724995,
+  "derived-mira": 4.945641467656036,
+  "lattice-gap+gap-extra": 4.896036950959194,
+  "motif": 4.89603695095919,
+  "random": 5.000000000000007,
+  "hop": 4.896036950959192
+ },
+ "best_side": 4.896036950959232,
+ "best_kind": "lattice-gap+gap-extra",
+ "best_label": "gap(1.0, 1.0)+gap(3.0, 2.0)-x0",
+ "below_threshold": false
+}

@@ -1,0 +1,3 @@
+# plan frozen 2026-12-02T05:49:11Z, before the source repository was cloned
+59a171f0ac4a83af98262de836ba42540083cf08d8cdbb721e06117847bfd510  programs/review-plan.md
+7a854e7318ade59bc9e160eafd38c2753514207fb820b1f6df1ab6ec9899a577  programs/issue-1115.json

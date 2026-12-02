@@ -1,0 +1,20 @@
+{
+ "event": "end",
+ "cpu_seconds": 300.088980218,
+ "starts": {
+  "random": 100,
+  "hop": 2137
+ },
+ "valid": {
+  "random": 100,
+  "hop": 2137
+ },
+ "least_by_kind": {
+  "random": 5.0,
+  "hop": 5.0
+ },
+ "best_side": 5.000000000000044,
+ "best_kind": "random",
+ "best_label": "r2",
+ "below_threshold": false
+}

@@ -1,0 +1,3 @@
+# checker freeze 2 at 2026-12-02T06:13:46Z: C3 (lemma tests T1-T8 and the reduced-problem MILP T9), written from the statements of proof.md after reading README.md, proof.md, proof.pdf and the figure; verify.py, replay.txt and SHA256SUMS' relation to them not yet opened (SHA256SUMS was printed at clone time)
+156a266fe1e41404a830b49d41669d73e0d98344df59d4cfc906082da7b31c79  programs/r1115_lemmas.py
+b529134bd1e0a44dfd13d5641271307676f539d19fc624576ef55a86c7496a68  programs/r1115_milp.py
