@@ -22,7 +22,7 @@ The source is not retained here; that is the import lane’s work.
 | 08:00 | `programs/plan-amendment-2.md` | `9e15cc2d3d` |
 | 08:33 to 09:10 | side case (10,12,13,18) through the frozen checker | — |
 | 08:53 to 09:54 | sample windows of the three lower boards | — |
-| ⟦FREEZE3⟧ | findings frozen: `frozen/findings-frozen-digests.txt` | ⟦FREEZE3-COMMIT⟧ |
+| 10:16:20 | findings frozen: `frozen/findings-frozen-digests.txt` | `d361601637` |
 
 ## Programs
 
@@ -117,7 +117,7 @@ and `r1114_leaf.verify_chk` for the eight statements.
 | `grid-base-270.txt` | the base grid, rebuilt with the source’s `make_spec.build_grid`; its digest `f84b50e5…` is the one 176 of the source’s header records carry |
 | `side-10_12_13_18*.json`, `*.chk`, `*.jsonl` | the regeneration record, the problem file, both leaf-domain files and the result: digest equal, `ACCEPT`, eight of eight statements |
 | `lean-facts.tsv` | two exclusion facts rebuilt with `.olean` digests equal to the source’s records; one stopped |
-| `lean-build.log`, `lean-axioms.txt` | ⟦LEAN-README⟧ |
+| `lean-build.log`, `lean-axioms.txt` | the build of the source’s Lean project without the facts (finished after the findings freeze): `Build completed successfully`; eleven theorems on `propext`, `Classical.choice`, `Quot.sound` |
 | `source-binaries.sha256` | the digests of the source’s programs as built here |
 
 ## Freezes
