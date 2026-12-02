@@ -5,7 +5,7 @@ title: "Import zengxiaohan66-ui: n = 18 case exclusion, 16 axis-parallel squares
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
 delegate: i1115
 labels:
   - result-import
@@ -17,7 +17,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T05:05:57.147Z
-updated_at: 2026-12-02T09:08:51.554Z
+updated_at: 2026-12-02T10:21:25.739Z
 started_at: 2026-12-02T09:05:11.017Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1115 (zengxiaohan66-ui, opened 2026-11-27, no comments). Facts only; no verdict.
@@ -53,4 +53,43 @@ Label n-18 added to the issue. Request entry: packing/campaign/result-requests.y
 
 ## Notes
 
+## Notes
+
 2 December 2026, lane tri1202. Stage 1 triage recorded: the request entry for issue 1115 is in draft pull request 1118 (branch claude/intake-2026-12-02-triage, eb3400bb2f) with triage pending. Nothing is retained, replayed or registered yet. An acknowledgement is drafted, not posted, for the coordinator. Next: stage 2 retention at the pin named above.
+
+
+The parent of this bead is:
+---
+type: is
+id: is-01m8thvyv7bhpcbrajgg1n4wbx
+title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-square packing, s(26) exact value, n=18 case exclusion, monotone lower bounds 110-126, asymptotic Lean bounds)"
+kind: epic
+status: in_progress
+priority: P1
+version: 16
+delegate: bold-ritchie-coord1202
+labels: []
+dependencies: []
+child_order_hints:
+  - is-01m8tj0pm5gk5c5vej3b0jgrnj
+  - is-01m8tj0r5dh1916bx7z9jntfnk
+  - is-01m8tj7qhpnxbzg37bby6kzpwp
+  - is-01m8tja84pbf6y68pxa18az2w3
+  - is-01m8tja8q7xm8aryjp09dbnzey
+  - is-01m8tja9a6pf753eb1pvf6drvv
+  - is-01m8tja9wvgc3jp4en4fdy6ehr
+  - is-01m8tjaafqk4w6mtwdg4w47ke1
+  - is-01m8tjab2x6nr5jryv83kpj2e4
+  - is-01m8tmjz2016wvced8n8hdx4cn
+  - is-01m8trnsnjdeg7635ywzka4xt0
+  - is-01m8tt7qh26qpnej7y6f9p1twr
+  - is-01m8v02n6yqq46a7mff2e7syre
+hold: null
+hold_until: null
+created_at: 2026-12-02T04:58:07.079Z
+updated_at: 2026-12-02T09:06:26.654Z
+started_at: 2026-12-02T04:59:30.756Z
+---
+
+
+2 December 2026, lane i1115. Stages 2 and 3 with the stage 4 exit are in draft pull request 1124 (branch claude/intake-2026-12-02-import-1115). The source is retained at 096d5e4a in packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27 (eight files, under the presumption for a submitted source; licence follow-up think-4m4e). The claim is registered as T-345, kind case-exclusion, scope n = 18, V3/C1 (a published proof with its proof block; the merged review of #1122 as the read), draft S2, credited to the handle. The review's programs and the replay of verify.py are seven programs in verifiers.yaml and four evidence entries, cited by n-018.md and not by T-345, so they set no rung. No bound, house or witness at 18 changes. The request entry is triaged and maps T-345; the acknowledgement of 2 December is recorded. The stage 7 reply is drafted at scratchpad/fu1202/1115.md, not posted. Open for the coordinator or owner: the licence presumption for this author; S2 has no reviewing lane's confirmation; check_requests says the issue is not closeable while T-345 is below C3 with no validation bead, and nothing further is planned or priced; evidence.yaml's last_reviewed was left at 2026-11-23 because five deferrals of 31 October and 1 November lapse once it moves.
