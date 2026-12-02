@@ -1,0 +1,3 @@
+# added after the findings freeze, 2026-12-02T09:58:57Z: the converse of the bridge and its receipt
+95eb898a688f09ae706ce906731e5c8de95a008a37c8ec80cd92f60f7fa38e19  programs/lean/BridgeConverse.lean
+8ab6687a0e4323bd7ecd2e5e17146d82b484f1e9947983e2c9fad2b97254e922  receipts/BridgeConverse.out
