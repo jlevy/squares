@@ -1,0 +1,35 @@
+{
+ "program": "r264_agree.py",
+ "python": "3.14.7",
+ "checks": {
+  "T-343's side: maintained equals this lane's reading": true,
+  "the certificate's side: maintained equals this lane's reading": true,
+  "T-343's contracted side: maintained equals this lane's": true,
+  "T-343's margin: maintained equals side less contracted side": true,
+  "the gain: maintained equals the difference of the sides": true,
+  "T-343's binding pair: both say 1 and 6": true,
+  "contracted side less new side: this lane's fraction equals the maintained difference": true,
+  "within_margin: maintained says false, and the new side is below the contracted side": true,
+  "maintained routes accept T-343 and T-343 contracted": true,
+  "maintained routes accept the certificate": true,
+  "the certificate's own margin: maintained says 0 with lambda* = 1, bound by 1 and 6": true,
+  "the maintained receipts read the published bytes": true
+ },
+ "all_agree": true,
+ "exact": {
+  "t343_side_less_new_side": "5.021870742497125e-12",
+  "t343_margin": "4.391756271663450e-12",
+  "gain_over_margin": "1.143476648487829e+0",
+  "t343_contracted_side_less_new_side": "6.301144708336756e-13",
+  "t343_contracted_side_less_new_side_fraction": "15752861770841890450579/25000000000000000000000000000000000",
+  "as_a_share_of_the_margin": "1.4347664e-1",
+  "as_a_share_of_the_side": "3.7569052e-14",
+  "t343_contracted_side": "16.7721683050361546399917381452130673961571",
+  "new_side": "16.7721683050355245255209044695950442361571",
+  "first_decimal_place_at_which_they_differ": 12
+ },
+ "maintained_cpu_seconds": {
+  "pair": 71.13,
+  "own": 88.74
+ }
+}

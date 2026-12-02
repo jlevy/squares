@@ -1,0 +1,19 @@
+# Lane r264 findings, frozen at 2026-12-02T08:02:59Z, before this lane read anything of the record at 264 beyond the review of T-343, any file of the source but the certificate, or any maintained program of this repository, and before it ran any of them.
+# The checker's freeze (checker-frozen-digests.txt, commit f30e978e9b) stands: none of its nine files changed, and 'sha256sum -c' on its list passes.
+# What happened between the two freezes: the source was cloned bare and blobless at 07:44:00Z and its last eight commits listed; the certificate was written out by its blob id at 07:44:11Z into an empty directory; the frozen check refused it at 07:44Z for one non-ASCII character in its comment line; r264_reading_copy.py was written and made the reading copy; the frozen check accepted the copy at 07:45Z; the frozen controls ran on the copy from 07:45Z to 07:59Z (43 of 43 as stated); r264_describe.py was written and run. No frozen program was edited, and no control was restated.
+# Disclosed: the hook that formats Markdown at commit touched one file of main that is not this lane's (a README under packing/cases/regularized_drawings/); it was restored and is not in this branch.
+# the frozen review text, under frozen/:
+7292c1635c3429f822fca6922c9f4a70fee583f9e5669bb907cea24590183036  review-2026-12-02-yim-n264.frozen.md
+# programs written after the checker's freeze, under programs/:
+4500f26cffda5e7ea71443c9a1e75cc685cf61228bea425e9408e666a34d2b8c  r264_reading_copy.py
+9b29af831254d6e95d5e145c1081c97c05f9635abd18fe9fa0ddb8a0581f20a4  r264_describe.py
+# receipts the frozen text cites, under out/:
+ff5e0f24744f7f6ba74d2d6d780c1daef9eb2ffa48e0cabad0a4475f450dc533  check-n264-as-published.json
+d8dc742d464429cc6c4f6fdf46d30530f2dc0e220278fd937bd8852fd1704fe2  reading-copy.json
+2dd5143ef549af346c526770c33f4959771d50565e507767d7ad149ee5611fa1  check-n264.json
+59f896eb1db28cfb6fdec31690e3fb8779c961e9cd84262967ddb9bbc932de70  controls-n264.json
+3e42c908b6cc061ebf7d91ae41fe2064b476940fb026d4e442a84a26d8ff29d6  describe-n264.json
+# the certificate as published (n264.cert, 305,195 bytes, Git blob 639ced80b28264726a157f1a328f1d102abad79b at vitamoon/vitamoon d8b657429a91d67d3f73ce006f116a3da8ffa328), not retained here:
+f235010f0811e10fd948b69db6605cda9b0506ff52b2524d7faef6fbceae67ac  n264.cert
+# the reading copy the decision was made on (305,193 bytes), not retained here; r264_reading_copy.py remakes it:
+5bc4beb52d2239b30f3b8950dd78b9c20c886cff04f4c4cc6788c158a3066615  n264.reading-copy.cert
