@@ -5,14 +5,14 @@ title: "Import Kaelan Yim: s(264) exact certificate at vitamoon/vitamoon d8b6574
 kind: task
 status: open
 priority: 1
-version: 1
+version: 2
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-02T06:57:05.202Z
-updated_at: 2026-12-02T06:57:05.202Z
+updated_at: 2026-12-02T07:18:02.873Z
 ---
 Watched repository vitamoon/vitamoon gained two commits past every pin (ac14112, the yim-certificates-2026-11-09 packet), read on 2 December 2026 by lane w1202 from a blobless clone; no source code was run.
 
@@ -25,3 +25,7 @@ Not done, for the import lane: retain a packet at d8b6574 (the file is absent fr
 Same read, nothing to import: e3d2bd5228d0d889f504dd23147626af286a7a17 (2026-12-01T17:17:33Z, "Remove duplicate packing archive documentation") deletes PACKINGS.md and the three .cert.txt copies (n130, n299, n303), renames the two source licence files to LICENSE-n130 and LICENSE-n303 at unchanged content, and edits SHA256SUMS and packing-certificates.json to match. No certificate blob the 9 November packets retain changes.
 
 Related, not this item: think-h96r (the 9 November certificates, T-280/T-281 held), think-36ui (issue 1037's 264, owned by think-p02d's session).
+
+## Notes
+
+2026-12-02 w1202: the read of d8b6574 is recorded with this bead in packing/campaign/intake-watch.yaml on draft PR https://github.com/jlevy/squares/pull/1120 (head da5af3d8a8). Nothing imported; the bead is unclaimed and open for an import lane.
