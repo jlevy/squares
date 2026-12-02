@@ -14209,6 +14209,31 @@ sources:
     a source-only independent review. The rational corners certificate, source
     README and two licence notices are bound to the 23 November pin. The exact side improves
     on T-308 contracted to first contact and on the earlier #1037 certificate.
+- id: yim-s264-upper-bound-2026-12-01
+  title: Kaelan Yim’s compaction of the 264-square packing, a watched publication with no issue
+  role: source-repository
+  url: https://github.com/vitamoon/vitamoon/tree/d8b657429a91d67d3f73ce006f116a3da8ffa328
+  local: resources/web/yim-s264-upper-bound-2026-12-01/
+  source_key: '[Yim s264 upper bound 2026-12-01]'
+  scope:
+    n_values:
+    - 264
+  reviewed: '2026-12-02'
+  source_date: '2026-12-01'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/yim-s264-upper-bound-2026-12-01/acquisition/claims.json
+  evidence:
+  - E-yim-n264-certificate-report
+  - E-yim-n264-exact-feasibility
+  - E-yim-n264-review-exact-feasibility
+  notes: >-
+    T-346 records the exact finite upper bound with a complete maintained replay, 11 sharp
+    controls and an accepted clean-room review. The one certificate is retained as the
+    source wrote it, bound to the 1 December pin. Its exact side is below T-343 shrunk to
+    first contact, a new result under option D, and it is T-343’s arrangement translated.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
@@ -14594,11 +14619,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-22 (T-344).
 - n: 264
-  source_id: ozden-s264-upper-bound-2026-11-23
-  value: '16.7721683050405464'
-  evidence: E-ozden-1099-certificate-report
+  source_id: yim-s264-upper-bound-2026-12-01
+  value: '16.7721683050355246'
+  evidence: E-yim-n264-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-11-23 (T-343).
+    a replay here and an accepted review, adopted on 2026-12-02 (T-346).
 - n: 266
   source_id: evand-new-arrangements-2026-10-07
   value: '16.823028750756475970708783711254'
@@ -15646,7 +15671,7 @@ superseded_reports:
 - n: 264
   source_id: evand-square-packing-2026-10-05
   value: '16.778174593052022768577069729084'
-  superseded_by: ozden-s264-upper-bound-2026-11-23
+  superseded_by: yim-s264-upper-bound-2026-12-01
   reason: Certifies the catalogue's packing at a side 2.8e-15 above the one it prints, which stays
     the report; since 2026-10-06 it is the verified upper bound, rounded up at the printed precision
     (T-101).
@@ -16706,8 +16731,8 @@ superseded_reports:
   source_id: dostashev-records-2026-10-12
   value: '16.7747351323878329'
   reason: The house from 2026-10-12 until 2026-10-16; its certificate stays retained and verified,
-    and T-343's exact side is smaller.
-  superseded_by: ozden-s264-upper-bound-2026-11-23
+    and T-346's exact side is smaller.
+  superseded_by: yim-s264-upper-bound-2026-12-01
 - n: 271
   source_id: couzo-certificates-2026-10-12-in-corpus
   value: '16.9489923564512057'
@@ -17390,8 +17415,8 @@ superseded_reports:
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '16.77473513238783285'
   reason: The house from 2026-10-16 until 2026-11-16; its certificate stays retained and verified,
-    and T-343's exact side is smaller.
-  superseded_by: ozden-s264-upper-bound-2026-11-23
+    and T-346's exact side is smaller.
+  superseded_by: yim-s264-upper-bound-2026-12-01
 - n: 305
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '17.95046648213771228'
@@ -17558,14 +17583,20 @@ superseded_reports:
   source_id: joegun-upper-bounds-2026-11-16
   value: '16.7738075980019989'
   reason: The house from 2026-11-16 until 2026-11-23; its certificate stays retained and verified,
-    and T-343's exact side is smaller.
-  superseded_by: ozden-s264-upper-bound-2026-11-23
+    and T-346's exact side is smaller.
+  superseded_by: yim-s264-upper-bound-2026-12-01
 - n: 263
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '16.73316600789937898'
   reason: The house from 2026-10-17 until 2026-11-22; its certificate stays retained and verified,
     and T-344's exact side is smaller.
   superseded_by: geiserx-exact-1037-2026-11-22
+- n: 264
+  source_id: ozden-s264-upper-bound-2026-11-23
+  value: '16.7721683050405464'
+  reason: The house from 2026-11-23 until 2026-12-02; its certificate stays retained and verified,
+    and T-346's exact side is smaller.
+  superseded_by: yim-s264-upper-bound-2026-12-01
 beyond_horizon_claims:
 - n: 327
   source_id: couzo-extended-range-reports-2026-10-08

@@ -2589,17 +2589,14 @@ repositories:
   - url: https://github.com/vitamoon/vitamoon
     read_through: d8b657429a91d67d3f73ce006f116a3da8ffa328
     read_on: '2026-12-02'
-    bead: think-5wwa
     note: >-
       Two commits of 1 December past the ac14112 pin. e3d2bd5 (17:17:33Z) deletes
       PACKINGS.md and the three .cert.txt copies, renames the two source licence
       files at unchanged content and edits SHA256SUMS and packing-certificates.json
-      to match; no retained certificate changes. d8b6574 (17:22:34Z) adds n264.cert,
-      an exact rational certificate at 264 whose header calls it Kaelan Yim's
-      directional compaction after Kodaj, JoeGun and Özden (T-343). It is not
-      T-343's certificate: its side is about 5.02e-12 below T-343's, 1.14 times
-      T-343's contraction margin of about 4.39e-12, measured on the exact wall and
-      pair checks alone. A result to import, which think-5wwa owns.
+      to match; no retained certificate changes, and nothing of it is imported.
+      d8b6574 (17:22:34Z) adds n264.cert and nothing else: the
+      yim-s264-upper-bound-2026-12-01 packet retains that file at the pin, and
+      T-346 records it. The read stays for e3d2bd5's paths, which no packet retains.
   - url: https://github.com/wand125/square-packing
     read_through: 4019a83111dff1982a1ed6f55cbc09f94a579b43
     read_on: '2026-12-02'

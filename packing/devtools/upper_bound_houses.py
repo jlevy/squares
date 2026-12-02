@@ -1113,11 +1113,11 @@ def _sources() -> dict[str, Source]:
         # T-305 is no source here now.
         packet_source("T-306", "joegun-upper-bounds-2026-11-16"),
         # T-340 replaced T-307 at its only house.
-        # T-343 is Özden's refinement of the packing by Kodaj and JoeGun at 264.
-        replace(
-            packet_source("T-343", "ozden-s264-upper-bound-2026-11-23"),
-            rational_backend="gmp",
-        ),
+        # T-343, Özden's refinement of the packing by Kodaj and JoeGun, housed 264 from 23
+        # November until the pass of 2 December 2026 (think-5wwa) moved it to T-346, Kaelan
+        # Yim's compaction of T-343's arrangement, a new result under the owner's option D.
+        # 264 was T-343's only count, so T-343 is no source here now.
+        packet_source("T-346", "yim-s264-upper-bound-2026-12-01"),
         # The pass of 21 November 2026 (think-8yyy) moved 199 and 172 to Joost de Winter's
         # issues 939 and 946 (T-285, T-286), T-284's and T-282's packings re-solved to the
         # exact local optimum of T-282's arrangement, new results under the owner's option D
@@ -1345,7 +1345,7 @@ ADOPTED: dict[int, str] = {
     261: "T-174",
     262: "T-319",
     263: "T-344",
-    264: "T-343",
+    264: "T-346",
     267: "T-134",
     268: "T-331",
     269: "T-297",
@@ -1521,6 +1521,11 @@ NUMBERS = tuple(sorted(ADOPTED))
 #: The same UTC day (think-91fu) adopted T-334 at 228 from T-301, then T-335 at 109
 #: (think-wvr8) and T-336 at 305 from T-309 (think-kzwl). The archive keeps each
 #: prior case once. T-337 at 259 replaced T-193 under think-squj on the same day.
+#: The pass of 2 December 2026 (think-5wwa, lane i264) adopted T-346 at 264 from T-343:
+#: Kaelan Yim's exact compaction of T-343's arrangement, published in a watched repository
+#: with no issue, 6.30e-13 below T-343 shrunk to first contact and so a new result under the
+#: owner's option D (think-b0w5). No other count moved that day, so the day's archive holds
+#: the one row.
 #: A count a pass names keeps its place in the earlier passes' sets, which their archives
 #: hold; it was adopted on the latest day that names it.
 LATER_PASSES: dict[str, frozenset[int]] = {
@@ -1616,6 +1621,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-11-21": frozenset({90, 109, 172, 179, 199, 228, 259, 305}),
     "2026-11-22": frozenset({202, 232, 263}),
     "2026-11-23": frozenset({127, 264, 305}),
+    "2026-12-02": frozenset({264}),
 }
 
 

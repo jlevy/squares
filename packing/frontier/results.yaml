@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-02'
 results:
   - id: T-001
     kind: lower-bound
@@ -54930,6 +54930,162 @@ results:
       verdict: accepted
       covers: [T-344]
 
+  - id: T-346
+    kind: upper-bound
+    registered: '2026-12-02'
+    landed: '2026-12-02'
+    headline: Yim’s compaction at 264 of Özden’s T-343 packing, 5.02e-12 below it
+    claim: >-
+      Kaelan Yim’s exact rational certificate proves s(264) <= 6807010167861674423442345362971581053221927158733622211168271311032793351262153128303086533662058369399648259104636256998830702545905138631936675051617474721861905376727923194865207552939894886961566349184967710495985833524111241755620935531119816657400571907571712660546460968118834519328437522759982209268305523967962643386795593627/405851529990788316287855750663820710924303511084826530844320864044793788842076985315940155655213603754257746597736872717537642737023238479681978701201508517612801030182657926548477475990483695936099700197998668481014258042334682410073019769405068274884152701803588540111292321805113190634680372852175000000000000000000000000000000000.
+
+      The side rounds upward to 16.7721683050355246 at 16 places and to 16.772168305036 at
+      12 places. The source prints no rounded bound. The certificate was published on 1
+      December 2026 in vitamoon/vitamoon, a repository this project watches, and no issue
+      reports it.
+
+      The side is 5.02e-12 below T-343, Doğa Özden’s certificate (5.021871e-12, exactly
+      measured), across its 12-place print (...041). T-343 contracts uniformly by 4.391756e-12 before its squares 1 and 6
+      touch; this side is 6.301145e-13 below T-343 so shrunk, a gain of 1.1435 times that
+      margin (devtools.contraction_margin). Under the owner’s option D of 17 November 2026
+      (think-b0w5) it is therefore a new result and not a restatement of the padding. The
+      comparison is between exact rationals, and both maintained routes accept T-343 shrunk
+      to first contact. The certificate’s own contraction margin is 0: its squares 1 and 6
+      touch.
+
+      Measured here and by the review, it is T-343’s arrangement translated. Nearest centres
+      pair the squares one to one under the identity, all 264 orientations are T-343’s
+      exactly, 200 squares move by at most 1.19e-10, and 64 loose squares move left or down
+      by up to 0.25. Every near contact of T-343 is kept and 66 are added.
+
+      Both maintained exact routes accept the certificate, and the accepted stage 4 review of
+      2 December 2026 decided every square, all 1,056 wall inequalities and all 34,716 pairs
+      with a clean-room checker by two exact methods, so the bound is confirmed,
+      independently re-implemented. The source names no checker of its own, and no source
+      program ran here.
+
+      The certificate’s comment line credits “Kaelan Yim — exact directional compaction
+      (AI-assisted), after Tomas Kodaj (original coordinates, CC0), JoeGun and Doga Ozden
+      (T-343); earlier optimizer by Evan Daniel”, and does not name the AI system. Credit the
+      packing to Tomáš Kodaj, as JoeGun improved it and Doğa Özden refined it, as the
+      register credits the house it compacts (T-343), and Kaelan Yim (GitHub vitamoon) for
+      the compaction, as a regularization. No optimum is claimed.
+    scope:
+      n_values:
+      - 264
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 1
+      rationale: >-
+        A compaction of T-343’s packing at 264, 5.02e-12 below it and across its 12-place
+        print: 1.1435 of T-343’s own uniform-contraction margin, 6.30e-13 beyond it, a new
+        result under the owner’s option D (think-b0w5), with every orientation T-343’s.
+        Scored S1 as the register scores the re-solves that beat their predecessors’ margins
+        by about 1x (T-285, T-286, T-315, T-316, T-321, T-325 and T-326). The accepted review
+        proposes S2 at its lower edge, since the result takes the record at 264, and names
+        its size as the case for S1. The arrangement and its score are T-343’s. No new
+        arrangement, lower bound or optimum.
+      scored: '2026-12-02'
+      by: >-
+        think-5wwa import (lane i264), a draft against the stage 4 review of 2 December
+        (think-313u), which proposed S2 at its lower edge or S1
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Yim s264 upper bound 2026-12-01]'
+      published: '2026-12-01'
+    evidence:
+    - E-yim-n264-certificate-report
+    - E-yim-n264-exact-feasibility
+    - E-yim-n264-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/README.md
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/acquisition/claims.json
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/receipts/exact-certification.json.xz
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/receipts/sharp-controls.json
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/measure/identity.json
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/measure/contraction-n264.json
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/measure/contraction-n264-own.json
+    - packing/devtools/upper_bound_reports.py
+    - packing/devtools/contraction_margin.py
+    - packing/devtools/measure_identity.py
+    - docs/project/reviews/review-2026-12-02-yim-n264.md
+    - packing/resources/web/yim-n264-review-2026-12-02/README.md
+    - packing/resources/web/yim-n264-review-2026-12-02/out/check-n264.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/check-n264-as-published.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/reading-copy.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/against-T343.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/option-d-agreement.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/receipts/sharp-controls.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/controls-n264.json
+    notes: >-
+      The maintained replay (receipts/exact-certification.json.xz) holds one positive and
+      its duplicate-square and outside-container controls, each with the required outcome on
+      both routes: 208,296 pair decisions over the 3 jobs and 129.44 route CPU seconds. The
+      positive touches three walls at clearance exactly 0, and its least pair margin is
+      exactly 0. The replay is E-yim-n264-exact-feasibility.
+
+      The packet’s 11 sharp controls (receipts/sharp-controls.json) were each decided as
+      expected on both routes, at exact contact and 1e-30 past it.
+
+      The option D measurement is measure/contraction-n264.json, made with both routes;
+      measure/contraction-n264-own.json is the certificate’s own margin, 0. The review’s
+      own program gives the same exact figures (out/option-d-agreement.json). The identity
+      is measure/identity.json; a measurement, which decides nothing about the bound.
+
+      The review finds no blocking, major or minor defect; its findings are notes. F1: the
+      published file holds one non-ASCII character, an em dash in the comment line, which
+      the review’s frozen reader refuses; the review decided a reading copy that differs in
+      that character alone, and both maintained routes read the published bytes. F7: the
+      source’s SHA256SUMS and packing-certificates.json do not list the file. The verdict
+      under option D holds exactly and by a seventh of T-343’s margin (F9).
+
+      The two maintained routes share this repository’s evand-cert reader, exact rational
+      arithmetic and the separating-axis method. Licensed CC BY 4.0 by the comment line’s
+      notice. No human oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one AI review, of 2 December, is
+      retained. It is the smallest validated side at 264, and the case adopted it there in
+      the pass of 2 December 2026 under the house rule, in place of T-343, with both strong
+      generators’ regularization of the new house; T-343 keeps its certificate as history.
+    regularizations:
+    - n: 264
+      of: T-343
+      by: '[Yim s264 upper bound 2026-12-01]'
+      method: >-
+        what the source calls an exact directional compaction: measured here, translations
+        only, left or down, with every orientation kept
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/yim-s264-upper-bound-2026-12-01/measure/identity.json
+        one_to_one: true
+        moved: 63
+        max_move: 0.25
+        max_turn_deg: 0
+    reviews:
+    - path: docs/project/reviews/review-2026-12-02-yim-n264.md
+      kind: adversarial
+      reviewer: >-
+        Claude AI agent, strong tier (tbd-strong), the stage 4 mathematical review lane r264
+        (think-313u), prompted separately from the import lane (i264, think-5wwa) and
+        finished before the import began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-02'
+      scope: >-
+        Complete finite feasibility of the certificate at 264: every square, wall and pair by
+        a clean-room exact checker’s two methods, frozen before the file was fetched, with 43
+        controls stated in advance as rules; after the freeze, custody, the identity against
+        T-343, the contraction margins, option D, licence, credit and significance.
+      verdict: accepted
+      covers:
+      - T-346
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -56008,18 +56164,17 @@ regularized_drawings:
         max_turn_deg: 0.372208
       view: packing/atlas/known-best/regularized/n-263-regularized.yaml.gz
     - n: 264
-      of: T-343
+      of: T-346
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: regularize_axis_components/2
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 65
-        max_move: 0.3646425
-        max_turn_deg: 0.84066
+        moved: 5
+        max_move: 0.3745107
+        max_turn_deg: 3.94389e-13
       view: packing/atlas/known-best/regularized/n-264-regularized.yaml.gz
     - n: 266
       of: T-119

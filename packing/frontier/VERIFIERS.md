@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **296** programs: **57** external and **239** first-party; **207** decide claims and **89** check premises.
-- **828** of **1074** evidence entries name the programs that verified them: 418 independently re-implemented, 328 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **297** programs: **57** external and **240** first-party; **208** decide claims and **89** check premises.
+- **830** of **1077** evidence entries name the programs that verified them: 420 independently re-implemented, 328 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 162 | 169 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 152 | 167 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 163 | 170 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 153 | 168 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -320,6 +320,7 @@ second implementation agrees.
 | [`V-r1038-review-check`](#v-r1038-review-check) | r1038_check.py with r1038_reader.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-r1012-review-check`](#v-r1012-review-check) | r1012_check.py with r1012_reader.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-r1052-review-check`](#v-r1052-review-check) | r1052_check.py with r1052_reader.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-r264-review-check`](#v-r264-review-check) | r264_check.py with r264_reader.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-r1040-n259-review`](#v-r1040-n259-review) | verify_n259.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-997-n90-independent-20261121`](#v-de-winter-997-n90-independent-20261121) | verify_independent.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-n179-algebraic-reader`](#v-n179-algebraic-reader) | devtools.n179_algebraic_report | Squares Project (Levy) | first-party | premises | 1 | 1 |
@@ -1669,6 +1670,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-squares-project-regularized-n127-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-341 |
 | `E-squares-project-regularized-n305-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-342 |
 | `E-ozden-1099-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | T-343 |
+| `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
 | `E-geiserx-1037-quadratic-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both original quadratic configurations and their two full-certificate gross controls. | T-344 |
 
 ### `V-check-rational-witness-independent`
@@ -1836,6 +1838,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-squares-project-regularized-n127-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-341 |
 | `E-squares-project-regularized-n305-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-342 |
 | `E-ozden-1099-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | T-343 |
+| `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -5884,6 +5887,21 @@ The accepted stage 4 review's exact checker for issue 1052 at 305, with a strict
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1052-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The certificate at 305, every square, wall and pair by both review methods. | T-336 |
+
+### `V-r264-review-check`
+
+**r264_check.py with r264_reader.py, r264_sat.py, r264_clip.py and r264_decide.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+The accepted stage 4 review's exact checker for Kaelan Yim's certificate at 264, with a strict reader of its own, separating axes in Python integers and exact convex clipping in rationals. It decides every square, wall and pair by both methods and requires them to agree. Its 43 controls are declared before the certificate is read. r264_against.py decides T-343's certificate with the same checker and computes the option D figures.
+
+- Source: [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_check.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_check.py), [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_reader.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_reader.py), [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_sat.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_sat.py), [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_clip.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_clip.py), [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_decide.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_decide.py), [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_controls.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_controls.py), [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_selftest.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_selftest.py), [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_reading_copy.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_reading_copy.py), [`packing/resources/web/yim-n264-review-2026-12-02/programs/r264_against.py`](../../packing/resources/web/yim-n264-review-2026-12-02/programs/r264_against.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-02-yim-n264.md`](../../docs/project/reviews/review-2026-12-02-yim-n264.md)
+- Independence: its authors read mathematics, specification, certificate-format, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Separately prompted stage 4 lane r264, strong tier (tbd-strong)), with its own prompt and code; authorship in common with the producer’s: unknown, The source calls the compaction AI-assisted and does not name the system. The checker was frozen before the file was fetched and before any program of the source or of this repository was read, and reuses none of them.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-yim-n264-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The certificate at 264, every square, wall and pair by both review methods. | T-346 |
 
 ### `V-r1040-n259-review`
 

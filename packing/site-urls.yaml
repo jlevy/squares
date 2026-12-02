@@ -6763,7 +6763,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-23'
+  lastmod: '2026-12-02'
   status: live
 - path: cases/265.html
   canonical: cases/265.html
@@ -26774,6 +26774,48 @@ urls:
     - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verification.json
     - packing/resources/web/geiserx-exact-1037-2026-11-22/review/integration-replay.json
     - docs/project/reviews/review-2026-11-22-geiserx-1037-202-263.md
+- path: result/t-346.html
+  canonical: result/t-346.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-02'
+  lastmod: '2026-12-02'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 264
+    established: null
+    attribution:
+      source_keys:
+      - '[Yim s264 upper bound 2026-12-01]'
+      published: '2026-12-01'
+    builds_on: null
+    evidence:
+    - E-yim-n264-certificate-report
+    - E-yim-n264-exact-feasibility
+    - E-yim-n264-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/README.md
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/acquisition/claims.json
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/receipts/exact-certification.json.xz
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/receipts/sharp-controls.json
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/measure/identity.json
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/measure/contraction-n264.json
+    - packing/resources/web/yim-s264-upper-bound-2026-12-01/measure/contraction-n264-own.json
+    - packing/devtools/upper_bound_reports.py
+    - packing/devtools/contraction_margin.py
+    - packing/devtools/measure_identity.py
+    - docs/project/reviews/review-2026-12-02-yim-n264.md
+    - packing/resources/web/yim-n264-review-2026-12-02/README.md
+    - packing/resources/web/yim-n264-review-2026-12-02/out/check-n264.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/check-n264-as-published.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/reading-copy.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/against-T343.json
+    - packing/resources/web/yim-n264-review-2026-12-02/out/option-d-agreement.json
 - path: results.html
   canonical: results.html
   kind: page

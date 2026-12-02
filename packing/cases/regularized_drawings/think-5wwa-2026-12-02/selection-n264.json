@@ -1,0 +1,140 @@
+{
+ "format": "regularized-view-selection-v1",
+ "generated_by": "python -m devtools.regularize_select",
+ "policy": "docs/project/policies/regularization-policy.md",
+ "rule": "adoptable: both exact routes accept the view, its side is at most U and at most today's drawn side, row 10 admits it, it is the view its run draws, and it improves on today's drawing under the policy's improvement rule (docs/project/policies/regularization-policy.md#11-the-improvement-rule): A view improves on a drawing when it is worse than the drawing on none of the goals and better on at least one. Ties on the other goals are fine, and a tie on every goal is no improvement. The goals: light squares: fewer is better; uneven squares: fewer is better; near-axis squares: fewer is better; angle classes: fewer is better; hues: fewer is better; house total of full shared sides: more is better; stage total of full shared sides: more is better; exact side: smaller is better; exactness: exactly verified is better than numerically checked. Chosen: the first adoptable view (Evan Daniel's, then grid-slack by rising threshold) that no other adoptable view dominates",
+ "tree": ".",
+ "runs": {
+  "evand": [
+   "packing/cases/regularized_drawings/think-5wwa-2026-12-02/adopt-2026-12-02-n264-evand"
+  ],
+  "grid": [
+   "packing/cases/regularized_drawings/think-5wwa-2026-12-02/adopt-2026-12-02-n264-grid-0.5",
+   "packing/cases/regularized_drawings/think-5wwa-2026-12-02/adopt-2026-12-02-n264-grid-1",
+   "packing/cases/regularized_drawings/think-5wwa-2026-12-02/adopt-2026-12-02-n264-grid-5"
+  ]
+ },
+ "chosen": [],
+ "register_candidates": [],
+ "commands": [],
+ "counts": {
+  "264": {
+   "today": {
+    "n": 264,
+    "drawing": {
+     "kind": "regularized-view",
+     "path": "packing/atlas/known-best/regularized/n-264-regularized.yaml.gz",
+     "generator": "regularize_axis_components/2"
+    },
+    "verified": true,
+    "side": "6807010167861674423442345362971581053221927158733622211168271311032793351262153128303086533662058369399648259104636256998830702545905138631936675051617474721861905376727923194865207552939894886961566349184967710495985833524111241755620935531119816657400571907571712660546460968118834519328437522759982209268305523967962643386795593627/405851529990788316287855750663820710924303511084826530844320864044793788842076985315940155655213603754257746597736872717537642737023238479681978701201508517612801030182657926548477475990483695936099700197998668481014258042334682410073019769405068274884152701803588540111292321805113190634680372852175000000000000000000000000000000000",
+    "printed_side": null,
+    "light_axis": 32,
+    "uneven_axis": 139,
+    "near_axis": 4,
+    "classes": 30,
+    "hues": 19,
+    "house_total": 514,
+    "stage_total": 621,
+    "house": [
+     64,
+     40,
+     42,
+     82,
+     36
+    ],
+    "stage": [
+     21,
+     50,
+     64,
+     73,
+     56
+    ]
+   },
+   "chosen": null,
+   "candidates": [
+    {
+     "n": 264,
+     "source": "evand:adopt-2026-12-02-n264-evand:None",
+     "kind": "evand",
+     "run": "packing/cases/regularized_drawings/think-5wwa-2026-12-02/adopt-2026-12-02-n264-evand",
+     "rank": 0,
+     "output": null,
+     "threshold": null,
+     "view": false,
+     "why": "no view: solve not jammed",
+     "governing_output": "solved",
+     "governing_decision": "no-view",
+     "stored_decision": "no-view",
+     "stored_layer_output": null,
+     "layer_output": null,
+     "stale": true,
+     "gains": [],
+     "worse": [],
+     "notes": [],
+     "refusals": [
+      "no view: no view: solve not jammed"
+     ],
+     "adoptable": false
+    },
+    {
+     "n": 264,
+     "source": "grid:adopt-2026-12-02-n264-grid-0.5",
+     "kind": "grid",
+     "run": "packing/cases/regularized_drawings/think-5wwa-2026-12-02/adopt-2026-12-02-n264-grid-0.5",
+     "rank": 0,
+     "output": "grid",
+     "threshold": 0.5,
+     "view": false,
+     "why": "same/False: witness-contacts: penetrated: 21 selected separation rows violated at this side; all-tight: penetrated: 21 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 41 selected separation rows violated at this side; same/True: witness-contacts: penetrated: 13 selected separation rows violated at this side; all-tight: penetrated: 12 selected separation rows violated at this side; anchored-tilted: penetrated: 61 selected separation rows violated at this side; anchored: penetrated: 41 selected separation rows violated at this side",
+     "governing": true,
+     "gains": [],
+     "worse": [],
+     "notes": [],
+     "refusals": [
+      "no view: same/False: witness-contacts: penetrated: 21 selected separation rows violated at this side; all-tight: penetrated: 21 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 41 selected separation rows violated at this side; same/True: witness-contacts: penetrated: 13 selected separation rows violated at this side; all-tight: penetrated: 12 selected separation rows violated at this side; anchored-tilted: penetrated: 61 selected separation rows violated at this side; anchored: penetrated: 41 selected separation rows violated at this side"
+     ],
+     "adoptable": false
+    },
+    {
+     "n": 264,
+     "source": "grid:adopt-2026-12-02-n264-grid-1",
+     "kind": "grid",
+     "run": "packing/cases/regularized_drawings/think-5wwa-2026-12-02/adopt-2026-12-02-n264-grid-1",
+     "rank": 1,
+     "output": "grid",
+     "threshold": 1.0,
+     "view": false,
+     "why": "same/False: witness-contacts: penetrated: 21 selected separation rows violated at this side; all-tight: penetrated: 21 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 42 selected separation rows violated at this side; same/True: witness-contacts: penetrated: 14 selected separation rows violated at this side; all-tight: penetrated: 13 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 42 selected separation rows violated at this side",
+     "governing": true,
+     "gains": [],
+     "worse": [],
+     "notes": [],
+     "refusals": [
+      "no view: same/False: witness-contacts: penetrated: 21 selected separation rows violated at this side; all-tight: penetrated: 21 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 42 selected separation rows violated at this side; same/True: witness-contacts: penetrated: 14 selected separation rows violated at this side; all-tight: penetrated: 13 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 42 selected separation rows violated at this side"
+     ],
+     "adoptable": false
+    },
+    {
+     "n": 264,
+     "source": "grid:adopt-2026-12-02-n264-grid-5",
+     "kind": "grid",
+     "run": "packing/cases/regularized_drawings/think-5wwa-2026-12-02/adopt-2026-12-02-n264-grid-5",
+     "rank": 2,
+     "output": "grid",
+     "threshold": 5.0,
+     "view": false,
+     "why": "same/False: witness-contacts: penetrated: 21 selected separation rows violated at this side; all-tight: penetrated: 21 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 42 selected separation rows violated at this side; same/True: witness-contacts: penetrated: 14 selected separation rows violated at this side; all-tight: penetrated: 13 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 42 selected separation rows violated at this side",
+     "governing": true,
+     "gains": [],
+     "worse": [],
+     "notes": [],
+     "refusals": [
+      "no view: same/False: witness-contacts: penetrated: 21 selected separation rows violated at this side; all-tight: penetrated: 21 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 42 selected separation rows violated at this side; same/True: witness-contacts: penetrated: 14 selected separation rows violated at this side; all-tight: penetrated: 13 selected separation rows violated at this side; anchored-tilted: penetrated: 49 selected separation rows violated at this side; anchored: penetrated: 42 selected separation rows violated at this side"
+     ],
+     "adoptable": false
+    }
+   ]
+  }
+ }
+}

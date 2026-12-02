@@ -993,6 +993,35 @@ SETTLED: dict[int, Settled] = {
         "side)",
         _README_3MRY,
     ),
+    # The pass of 2 December 2026 (think-5wwa) re-housed 264 on T-346, Kaelan Yim's
+    # compaction of T-343's packing. Its squares touch at margin exactly 0, so neither
+    # strong generator draws it; the drawing follow-up is think-5hn7.
+    264: Settled(
+        DECIDED,
+        "[Yim s264 upper bound 2026-12-01]",
+        "resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert",
+        "d8b657429a91d67d3f73ce006f116a3da8ffa328",
+        "680701016786167442344234536297158105322192715873362221116827131103279335126215"
+        "312830308653366205836939964825910463625699883070254590513863193667505161747472"
+        "186190537672792319486520755293989488696156634918496771049598583352411124175562"
+        "093553111981665740057190757171266054646096811883451932843752275998220926830552"
+        "3967962643386795593627/4058515299907883162878557506638207109243035110848265308"
+        "443208640447937888420769853159401556552136037542577465977368727175376427370232"
+        "384796819787012015085176128010301826579265484774759904836959360997001979986684"
+        "810142580423346824100730197694050682748841527018035885401112923218051131906346"
+        "80372852175000000000000000000000000000000000",
+        (
+            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-02-n264-grid-0.5"),
+            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-02-n264-grid-1"),
+            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-02-n264-grid-5"),
+            (EVAND_GENERATOR, "evand-regularize-adopt-2026-12-02-n264-evand"),
+        ),
+        "on the T-346 witness grid-slack finds no view at 0.5, 1 or 5 degrees because the "
+        "relaxed rows overlap at this side; Evan Daniel's driver solves nothing, its "
+        "smooth-contact solve reporting not jammed and both retries failing; no strong "
+        "view is adoptable and the axis tool's view stays drawn",
+        "packing/cases/regularized_drawings/think-5wwa-2026-12-02/README.md",
+    ),
     268: Settled(
         DECIDED,
         "[de Winter s268 upper bound 2026-11-17]",

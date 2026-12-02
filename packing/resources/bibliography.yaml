@@ -6326,6 +6326,29 @@ sources:
       Claude agents assisted under Özden’s direction. The certificate and text are licensed
       CC BY 4.0. The source code and optimizer have MIT notices. Retained in
       web/ozden-s264-upper-bound-2026-11-23/.
+  - key: '[Yim s264 upper bound 2026-12-01]'
+    authors:
+    - Yim
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-01'
+    lineage: builds-on-project
+    credit: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy
+    short_credit: Yim after Kodaj et al.
+    note: >-
+      vitamoon/vitamoon at d8b657429a91d67d3f73ce006f116a3da8ffa328 (2026-12-01T17:22:34Z),
+      Kaelan Yim's certificate n264.cert, first committed at that commit, for s(264) <=
+      16.77216830503552452552…, a rational whose 12-place ceiling is 16.772168305036: a
+      rational centre/half-angle certificate in Evan Daniel's format, a publication in a
+      watched repository that no issue reports. Its comment line calls it an exact
+      directional compaction, AI-assisted, after Tomáš Kodaj's original coordinates (CC0),
+      JoeGun's packing (#1001) and Doğa Özden's T-343 (#1099), with the earlier optimizer by
+      Evan Daniel. Measured here, it is T-343's arrangement with every orientation kept and
+      64 loose squares translated by up to 0.25. The lineage builds on this project: the
+      source names T-343, which Özden's lab promoted with this project's rational promotion
+      tool, and the chain through T-343 keeps that link, as T-343's own credit states it. No
+      global optimality claim. Licensed CC BY 4.0 by the comment line's notice. Ozden is
+      Özden in the credit's ASCII. Retained in web/yim-s264-upper-bound-2026-12-01/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
