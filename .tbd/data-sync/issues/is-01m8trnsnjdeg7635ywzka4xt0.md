@@ -5,7 +5,7 @@ title: "Import Kaelan Yim: s(264) exact certificate at vitamoon/vitamoon d8b6574
 kind: task
 status: in_progress
 priority: 1
-version: 6
+version: 7
 delegate: i264
 labels:
   - intake
@@ -17,7 +17,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T06:57:05.202Z
-updated_at: 2026-12-02T10:40:36.860Z
+updated_at: 2026-12-02T11:58:00.218Z
 started_at: 2026-12-02T09:22:03.239Z
 ---
 Watched repository vitamoon/vitamoon gained two commits past every pin (ac14112, the yim-certificates-2026-11-09 packet), read on 2 December 2026 by lane w1202 from a blobless clone; no source code was run.
@@ -37,3 +37,44 @@ Related, not this item: think-h96r (the 9 November certificates, T-280/T-281 hel
 2026-12-02 w1202: the read of d8b6574 is recorded with this bead in packing/campaign/intake-watch.yaml on draft PR https://github.com/jlevy/squares/pull/1120 (head da5af3d8a8). Nothing imported; the bead is unclaimed and open for an import lane.
 
 2 Dec 2026, coordinator: blind review merged (PR 1121, bead think-313u): ACCEPTED; new under option D exactly (6.301144708337e-13 below T-343 shrunk to first contact); T-343 arrangement translated (64 loose squares moved, none turned). CORRECTION to the note above: the 12-place ceiling DOES change, from 16.772168305041 to 16.772168305036. Suggested significance S2 lower edge / S1. Next: import lane.
+
+
+The parent of this bead is:
+---
+type: is
+id: is-01m8thvyv7bhpcbrajgg1n4wbx
+title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-square packing, s(26) exact value, n=18 case exclusion, monotone lower bounds 110-126, asymptotic Lean bounds)"
+kind: epic
+status: in_progress
+priority: P1
+version: 17
+delegate: bold-ritchie-coord1202
+labels: []
+dependencies: []
+child_order_hints:
+  - is-01m8tj0pm5gk5c5vej3b0jgrnj
+  - is-01m8tj0r5dh1916bx7z9jntfnk
+  - is-01m8tj7qhpnxbzg37bby6kzpwp
+  - is-01m8tja84pbf6y68pxa18az2w3
+  - is-01m8tja8q7xm8aryjp09dbnzey
+  - is-01m8tja9a6pf753eb1pvf6drvv
+  - is-01m8tja9wvgc3jp4en4fdy6ehr
+  - is-01m8tjaafqk4w6mtwdg4w47ke1
+  - is-01m8tjab2x6nr5jryv83kpj2e4
+  - is-01m8tmjz2016wvced8n8hdx4cn
+  - is-01m8trnsnjdeg7635ywzka4xt0
+  - is-01m8tt7qh26qpnej7y6f9p1twr
+  - is-01m8v02n6yqq46a7mff2e7syre
+  - is-01m8v5f2zw9s22prjrxsvd96v7
+hold: null
+hold_until: null
+created_at: 2026-12-02T04:58:07.079Z
+updated_at: 2026-12-02T10:41:07.130Z
+started_at: 2026-12-02T04:59:30.756Z
+---
+
+
+2026-12-02 i264 (lane i264), paused at 12:00Z on the coordinator's word, waiting for T-345 (PR 1124) to reach main: register ids must be contiguous. Branch claude/intake-2026-12-02-import-yim-264 pushed at 466f637ac6, one commit, no PR yet; worktree scratchpad/wt-i264 kept.
+Done in that commit: packet packing/resources/web/yim-s264-upper-bound-2026-12-01/ (n264.cert at d8b6574, acquire_source --check passes; replay 3 jobs on both routes; 11 sharp controls as expected and re-checked; measure/identity.json; measure/contraction-n264.json with routes: margin 4.391756e-12, gain 5.021871e-12, 1.1435, within_margin false; own margin 0). T-346 at V3/C3, S1 draft, regularizations of T-343 (identity measured), review mapped, V-r264-review-check. Credit: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy. Adopted at 264 (LATER_PASSES 2026-12-02 = {264}, prior-state archive of that day, custody passed 79 houses). Drawing: grid-slack 0.5/1/5 no view (relaxed rows overlap), evand not jammed; settled decided-no-better on the axis view; receipts packing/cases/regularized_drawings/think-5wwa-2026-12-02/; follow-up think-5hn7.
+Local validation on that tree: --records and --edit pass except the contiguity step and the SYNOPSIS 'Frontier results' tally (both wait on T-345); touched tests pass (house adoption, known-best atlas, result status but its check_results case, contributors, stamp_landed, default drawings).
+Remaining on resume: merge main (conflicts expected at the end of results.yaml, last_reviewed, occurrences.yaml); if the merge day is 3 December, move LATER_PASSES and the prior-state archive to 2026-12-03 and rerun adopt_houses --refresh --n 264 so every dated sentence says that day; re-render (render_results, inventory, research tables, headline, verifiers, site_urls --write, document map, SYNOPSIS tally row); compare_paper_renders and the no-public-change record; --records, --edit, tests; push; draft PR labelled intake (body drafted at scratchpad/i264-pr-body.md); stamp_landed --apply then release_pin --update last. Follow-up for #1099 drafted at scratchpad/fu1202/1099.md, not posted.
