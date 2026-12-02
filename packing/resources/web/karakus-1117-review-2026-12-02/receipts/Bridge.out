@@ -1,0 +1,7 @@
+R1117.claim_A : ∃ a, 0 < a ∧ ∀ (k n : ℕ), R1117.Packs n (↑k + 1 / 2) → ↑n ≤ (↑k + 1 / 2) ^ 2 - a * (↑k).rpow (3 / 5)
+R1117.claim_B : ∃ a,
+  0 < a ∧
+    ∃ K,
+      ∀ (k : ℕ), K ≤ k → ∀ (c : ℕ), ↑c ≤ a * (↑k).rpow (3 / 8) → ∀ (x : ℝ), 0 ≤ x → x < ↑k → ¬R1117.Packs (k ^ 2 - c) x
+'R1117.claim_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1117.claim_B' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,44 @@
++ S=$SCRATCH
++ export ELAN_HOME=$WORK/elan
++ ELAN_HOME=$WORK/elan
++ date -u
+Wed Dec  2 09:12:37 UTC 2026
++ cd $WORK
++ curl -sSfL -m 300 https://github.com/leanprover/elan/releases/latest/download/elan-x86_64-unknown-linux-gnu.tar.gz -o elan.tar.gz
++ sha256sum elan.tar.gz
+797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz
++ tar xzf elan.tar.gz
++ ./elan-init -y --no-modify-path --default-toolchain none
++ elan toolchain install leanprover/lean4:v4.36.0
+warning: could not check for elan self-update: failed to fetch https://github.com/leanprover/elan/releases/latest: HTTP status 403
+info: downloading https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst
+info: installing $WORK/elan/toolchains/leanprover--lean4---v4.36.0
+
+leanprover/lean4:v4.36.0 installed - Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
++ cd $WORK/proj
++ lean --version
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
++ date -u
+Wed Dec  2 09:13:33 UTC 2026
++ taskset -c 2,3 lake exe cache get
++ echo cache_get_exit=0
+cache_get_exit=0
++ tail -c 600 $WORK/cache-get.log
++ tail -5
++ tr '\r' '\n'
+Using cache from origin: (some leanprover-community/mathlib4)
+Decompressing 9116 already-cached file(s) (1 already decompressed)
+No files to download
+Decompressed 9116 already-cached file(s)
+Completed successfully in 159120 ms!
++ date -u
+Wed Dec  2 09:17:47 UTC 2026
++ du -sh .lake
+7.4G	.lake
++ echo SETUP_DONE
+SETUP_DONE
+
+real	5m10.534s
+user	1m35.383s
+sys	0m35.499s

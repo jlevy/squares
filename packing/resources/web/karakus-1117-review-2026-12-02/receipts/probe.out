@@ -1,0 +1,82 @@
+SquarePacking.WastedSpace.halfInteger_three_fifths : ∃ c > 0,
+  ∀ (k : ℕ), c * ↑k ^ (3 / 5) ≤ SquarePacking.minimumWaste (↑k + 1 / 2)
+SquarePacking.Deficiency.cStar_three_eighths : ∃ c > 0,
+  ∀ᶠ (k : ℕ) in Filter.atTop, c * ↑k ^ (3 / 8) ≤ ↑(SquarePacking.cStar k)
+SquarePacking.WastedSpace.halfInteger_three_fifths : ∃ c > (0 : ℝ),
+  ∀ (k : ℕ), c * (↑k : ℝ) ^ (3 / 5 : ℝ) ≤ SquarePacking.minimumWaste ((↑k : ℝ) + (1 / 2 : ℝ))
+SquarePacking.Deficiency.cStar_three_eighths : ∃ c > (0 : ℝ),
+  ∀ᶠ (k : ℕ) in Filter.atTop, c * (↑k : ℝ) ^ (3 / 8 : ℝ) ≤ (↑(SquarePacking.cStar k) : ℝ)
+SquarePacking.WastedSpace.halfInteger_three_fifths : ∃ c,
+  And (@GT.gt Real Real.instLT c (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+    (∀ (k : Nat),
+      @LE.le Real Real.instLE
+        (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) c
+          (@HPow.hPow Real Real Real (@instHPow Real Real Real.instPow) (@Nat.cast Real Real.instNatCast k)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+              (@OfNat.ofNat Real (nat_lit 5) (@instOfNatAtLeastTwo Real (nat_lit 5) Real.instNatCast ⋯)))))
+        (SquarePacking.minimumWaste
+          (@HAdd.hAdd Real Real Real (@instHAdd Real Real.instAdd) (@Nat.cast Real Real.instNatCast k)
+            (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+              (@OfNat.ofNat Real (nat_lit 1) (@One.toOfNat1 Real Real.instOne))
+              (@OfNat.ofNat Real (nat_lit 2) (@instOfNatAtLeastTwo Real (nat_lit 2) Real.instNatCast ⋯))))))
+SquarePacking.Deficiency.cStar_three_eighths : ∃ c,
+  And (@GT.gt Real Real.instLT c (@OfNat.ofNat Real (nat_lit 0) (@Zero.toOfNat0 Real Real.instZero)))
+    (@Filter.Eventually Nat
+      (fun k =>
+        @LE.le Real Real.instLE
+          (@HMul.hMul Real Real Real (@instHMul Real Real.instMul) c
+            (@HPow.hPow Real Real Real (@instHPow Real Real Real.instPow) (@Nat.cast Real Real.instNatCast k)
+              (@HDiv.hDiv Real Real Real (@instHDiv Real (@DivInvMonoid.toDiv Real Real.instDivInvMonoid))
+                (@OfNat.ofNat Real (nat_lit 3) (@instOfNatAtLeastTwo Real (nat_lit 3) Real.instNatCast ⋯))
+                (@OfNat.ofNat Real (nat_lit 8) (@instOfNatAtLeastTwo Real (nat_lit 8) Real.instNatCast ⋯)))))
+          (@Nat.cast Real Real.instNatCast (SquarePacking.cStar k)))
+      (@Filter.atTop Nat Nat.instPreorder))
+@[reducible] def SquarePacking.Point : Type :=
+ℝ × ℝ
+def SquarePacking.rect : ℝ → ℝ → Set SquarePacking.Point :=
+fun a b => Set.Icc 0 a ×ˢ Set.Icc 0 b
+structure SquarePacking.UnitSquare : Type
+number of parameters: 0
+fields:
+  SquarePacking.UnitSquare.center : SquarePacking.Point
+  SquarePacking.UnitSquare.angle : ℝ
+constructor:
+  SquarePacking.UnitSquare.mk (center : SquarePacking.Point) (angle : ℝ) : SquarePacking.UnitSquare
+def SquarePacking.UnitSquare.coord : SquarePacking.UnitSquare → SquarePacking.Point → SquarePacking.Point :=
+fun q p =>
+  ((p.1 - q.center.1) * Real.cos q.angle + (p.2 - q.center.2) * Real.sin q.angle,
+    -(p.1 - q.center.1) * Real.sin q.angle + (p.2 - q.center.2) * Real.cos q.angle)
+def SquarePacking.UnitSquare.closedTile : SquarePacking.UnitSquare → Set SquarePacking.Point :=
+fun q => q.coord ⁻¹' Set.Icc (-(1 / 2)) (1 / 2) ×ˢ Set.Icc (-(1 / 2)) (1 / 2)
+def SquarePacking.UnitSquare.openTile : SquarePacking.UnitSquare → Set SquarePacking.Point :=
+fun q => q.coord ⁻¹' Set.Ioo (-(1 / 2)) (1 / 2) ×ˢ Set.Ioo (-(1 / 2)) (1 / 2)
+structure SquarePacking.Packing.{u_1} (ι : Type u_1) (a b : ℝ) : Type u_1
+number of parameters: 3
+fields:
+  SquarePacking.Packing.tile : ι → SquarePacking.UnitSquare
+  SquarePacking.Packing.contained : ∀ (i : ι), (self.tile i).closedTile ⊆ SquarePacking.rect a b
+  SquarePacking.Packing.disjoint : Pairwise fun i j => Disjoint (self.tile i).openTile (self.tile j).openTile
+constructor:
+  SquarePacking.Packing.mk.{u_1} {ι : Type u_1} {a b : ℝ} (tile : ι → SquarePacking.UnitSquare)
+    (contained : ∀ (i : ι), (tile i).closedTile ⊆ SquarePacking.rect a b)
+    (disjoint : Pairwise fun i j => Disjoint (tile i).openTile (tile j).openTile) : SquarePacking.Packing ι a b
+def SquarePacking.packingNumber : ℝ → ℝ → ℕ :=
+fun a b => Nat.findGreatest (fun n => Nonempty (SquarePacking.Packing (Fin n) a b)) ⌊a * b⌋₊
+def SquarePacking.minimumWaste : ℝ → ℝ :=
+fun x => x * x - ↑(SquarePacking.packingNumber x x)
+def SquarePacking.feasibleSides : ℕ → Set ℝ :=
+fun n => {x | 0 ≤ x ∧ Nonempty (SquarePacking.Packing (Fin n) x x)}
+def SquarePacking.minimumSide : ℕ → ℝ :=
+fun n => sInf (SquarePacking.feasibleSides n)
+def SquarePacking.cStar : ℕ → ℕ :=
+fun k => Nat.findGreatest (fun c => SquarePacking.minimumSide (k ^ 2 - c) = ↑k) (k ^ 2)
+'SquarePacking.WastedSpace.halfInteger_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.Deficiency.cStar_three_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.WastedSpace.uniformWaste_three_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.WastedSpace.minimumWaste_fixed_fraction_three_fifths' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SquarePacking.Deficiency.tendsto_minimumWaste_left_cStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+SquarePacking.minimumWaste_integer : ∀ (k : ℕ), SquarePacking.minimumWaste ↑k = 0
+'SquarePacking.minimumWaste_integer' depends on axioms: [propext, Classical.choice, Quot.sound]
