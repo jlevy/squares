@@ -1,0 +1,26 @@
+{
+ "event": "end",
+ "cpu_seconds": 420.015389069,
+ "starts": {
+  "lattice-gap+gap-extra": 180,
+  "motif": 72,
+  "random": 20,
+  "hop": 3615
+ },
+ "valid": {
+  "lattice-gap+gap-extra": 180,
+  "motif": 72,
+  "random": 20,
+  "hop": 3615
+ },
+ "least_by_kind": {
+  "lattice-gap+gap-extra": 4.942809041033567,
+  "motif": 4.942809041033559,
+  "random": 5.0,
+  "hop": 4.942809041033565
+ },
+ "best_side": 4.942809041033574,
+ "best_kind": "lattice-gap+gap-extra",
+ "best_label": "gap(1.0, 1.0)+gap(3.0, 2.0)-x0",
+ "below_threshold": false
+}

@@ -1,0 +1,40 @@
+{
+ "radii": [
+  {
+   "r": "1/2",
+   "side_bound": "14/3",
+   "all_affine_inequalities_hold": true
+  },
+  {
+   "r": "11/20",
+   "side_bound": "71/15",
+   "all_affine_inequalities_hold": true
+  },
+  {
+   "r": "3/5",
+   "side_bound": "24/5",
+   "all_affine_inequalities_hold": true
+  },
+  {
+   "r": "309/500",
+   "side_bound": "603/125",
+   "all_affine_inequalities_hold": true
+  },
+  {
+   "r": "13/20",
+   "side_bound": "73/15",
+   "all_affine_inequalities_hold": true
+  },
+  {
+   "r": "7/10",
+   "side_bound": "74/15",
+   "all_affine_inequalities_hold": true
+  },
+  {
+   "r": "7071/10000",
+   "side_bound": "12357/2500",
+   "all_affine_inequalities_hold": true
+  }
+ ],
+ "control_above_bound_holds": false
+}
