@@ -111,6 +111,8 @@ def main() -> int:
     ap.add_argument("--worker", type=int, required=True)
     ap.add_argument("--minutes", type=float, required=True)
     ap.add_argument("--max-cases", type=int, default=10 ** 9)
+    ap.add_argument("--keep-dir", help="keep a copy of every regenerated certificate here")
+    ap.add_argument("--no-own", action="store_true", help="skip r1114_check.py (regeneration, digest and e1check only)")
     ap.add_argument("--own-limit", type=int, default=LIMIT,
                     help="seconds allowed to r1114_check.py per certificate (plan: 1200; amendment 1: 3600 for stratum S)")
     args = ap.parse_args()
@@ -251,11 +253,17 @@ def main() -> int:
                 d = sha_lf(cert)
                 rec["sha256"] = d
                 rec["digest_equal"] = d == item["sha256"]
+                if args.keep_dir:
+                    os.makedirs(args.keep_dir, exist_ok=True)
+                    import shutil
+                    shutil.copy(cert, args.keep_dir)
                 t1 = time.time()
                 jpath = str(wd / "own.json")
                 if os.path.exists(jpath):
                     os.remove(jpath)
                 try:
+                    if args.no_own:
+                        raise subprocess.TimeoutExpired("skipped", 0)
                     subprocess.run([sys.executable, "-I", args.checker, cert, "--boards", boards, "--board", key,
                                     "--unowned", item["unowned"], "--json", jpath],
                                    capture_output=True, text=True, timeout=args.own_limit, check=False)
@@ -266,7 +274,7 @@ def main() -> int:
                     rec["own_counts"] = {k: own.get(k) for k in ("cut0", "cut1", "cut2", "cut4", "cut_empty", "splits", "leaves", "steps", "bins")}
                     rec["own_tiles_increasing"] = own.get("tiles_increasing")
                 except subprocess.TimeoutExpired:
-                    rec["own_verdict"] = "UNDECIDED_TIME_LIMIT"
+                    rec["own_verdict"] = "NOT_RUN" if args.no_own else "UNDECIDED_TIME_LIMIT"
                 rec["own_s"] = round(time.time() - t1, 1)
                 t2 = time.time()
                 p = subprocess.run([str(bind / "e1check"), cfgt, cert, item["unowned"]], capture_output=True,
