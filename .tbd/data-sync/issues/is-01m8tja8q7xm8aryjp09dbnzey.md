@@ -5,14 +5,14 @@ title: "Import Alexander Urim: packing of 6,257 unit squares, side about 79.5549
 kind: task
 status: open
 priority: 2
-version: 2
+version: 3
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-02T05:05:55.942Z
-updated_at: 2026-12-02T05:22:09.368Z
+updated_at: 2026-12-02T06:49:05.600Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1113 (alurim, opened 2026-11-26, no comments). Facts only; no verdict.
 
@@ -48,3 +48,5 @@ Request entry: packing/campaign/result-requests.yaml, issue 1113, triage pending
 ## Notes
 
 2 December 2026, lane tri1202. Stage 1 triage recorded: the request entry for issue 1113 is in draft pull request 1118 (branch claude/intake-2026-12-02-triage, eb3400bb2f) with triage pending. Nothing is retained, replayed or registered yet. An acknowledgement is drafted, not posted, for the coordinator. Next: stage 2 retention at the pin named above.
+
+2 Dec 2026, coordinator: stage 4 review merged (PR 1119, bead think-ihl4). Certificate ACCEPTED exactly (side 80762438441087814445293794/1015177724318994542508641, both routes, 31/31 controls). It is NOT the best report at 6,257: issue 1019 (de Winter, 17 Nov, nine days earlier) claims a side 9.117270e-10 lower there, and the review decided that row too. Import therefore waits on the report-order ledger with issue 1019 (think-1tkk / think-llit, owned by the other session) and on the owner's answer on how a single beyond-horizon count is recorded. Review was not blind to the source programs (inline in the issue body); disclosed in the review. Reply owed after the ledger: a report-order verdict comment, with the review's four questions for the author.
