@@ -1,0 +1,4 @@
+# statement audit frozen 2026-12-02T09:13:59Z, before any proof file, manuscript, README or docs page of the source was opened
+13b4c3e617cdde7f96b32ada7fb3fcd403024ab0148a0e14039dabcbb62e1adc  frozen/statement-audit.md
+4cf9cd8e6007bd9c323e7999bb43176507e0a3941df5bb212d8a1b0ec31c7719  programs/source-tree.txt
+c61914ee6c1a19577653756232e7e895eedabfbe1af9c488a8d71c8c8e45cea2  programs/source-files.sha256

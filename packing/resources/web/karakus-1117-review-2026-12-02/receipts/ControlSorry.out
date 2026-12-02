@@ -1,0 +1,4 @@
+$PACKET/programs/lean/ControlSorry.lean:5:8: warning: declaration uses `sorry`
+$PACKET/programs/lean/ControlSorry.lean:8:8: warning: declaration uses `sorry`
+'r1117_sorry_A' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'r1117_sorry_B' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

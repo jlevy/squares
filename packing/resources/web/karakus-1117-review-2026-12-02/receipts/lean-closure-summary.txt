@@ -1,0 +1,30 @@
+# devtools.lean_closure at the pin, for the two theorem modules: the summary of a receipt
+# that is not committed.
+#
+# The full receipt (kind lean-import-closure/v1, 81,310 bytes, SHA-256
+# 8cfa6df80f1dab935c388afcb1200bcbddec4018b2d7fc29c19689745b90f5b7) was written at the
+# findings freeze as receipts/lean-closure.json and is listed in
+# frozen/findings-frozen-digests.txt. It was removed from the packet afterwards:
+# tests/test_lean_closure.py binds every committed closure receipt under
+# resources/web/*/receipts/ to modules retained under resources/web, and this review
+# retains none of the source (retention is the import lane's stage 2). The tool is
+# deterministic: the command below, run again on 2 December 2026, wrote the same bytes.
+#
+# command, from packing/, with the source cloned at $W/repo:
+#   python -m devtools.lean_closure $W/repo \
+#     --commit 258736fca644fadeb8b562fccb0b3fea76d844e6 --root . \
+#     SquarePacking.WastedSpace SquarePacking.Deficiency \
+#     --source-url https://github.com/Hakkush-07/square-packing --json OUT
+commit       258736fca644fadeb8b562fccb0b3fea76d844e6
+tree         726919feacba1330207df3def236c3431ae70bf9
+toolchain    leanprover/lean4:v4.36.0
+libraries    SquarePacking
+targets      SquarePacking.WastedSpace SquarePacking.Deficiency
+modules      93 (15,899 lines); every project module but the root SquarePacking.lean
+missing      none
+external     Mathlib (121 import lines), nothing else
+scope        96 paths: the 93 modules, lake-manifest.json, lakefile.toml, lean-toolchain
+escapes      0 of each of the twelve tokens:
+             sorry, axiom (at line start), native_decide, ofReduceBool, implemented_by,
+             @[extern, debug.skipKernelTC, unsafe, +native, native := true,
+             reduceBool / reduceNat, trustCompiler
