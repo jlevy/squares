@@ -1,0 +1,7 @@
+# Lane r1112 (blind stage 4 review of jlevy/squares issue 1112): plan and controls, frozen at 2026-12-02T05:11:27Z,
+# before the source's programs, logs or receipts were read and before the standing verifier or any program of
+# this lane ran on the certificate. programs/plan.md says what was read before it.
+# Verify from packing/resources/web/wlo2-n31-1112-review-2026-12-02 with: sha256sum -c frozen/plan-frozen-digests.txt
+e7a87330c32da0a1267815e5bfc5951a521a06d595aa6ae2d21c9acb72750dbf  programs/plan.md
+511c5696b2286adf92a97a2c0765de4b63ad3787fc1e1c39ff4b264177591779  programs/controls-plan.json
+fbee3d470cff23323dd046d9d4f803f16d683a4751fb16fcae2fd36a93be4434  programs/issue-1112.json

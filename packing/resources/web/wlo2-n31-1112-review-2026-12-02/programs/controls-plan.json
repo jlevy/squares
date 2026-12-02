@@ -1,0 +1,72 @@
+{
+ "lane": "r1112, blind stage 4 review of jlevy/squares issue 1112",
+ "written": "2026-12-02, before the source's programs, logs or receipts were read and before any program of this lane or the standing verifier ran on the certificate",
+ "rule": "A control is as planned when the verdict equals 'expected'. Must-refuse controls fail on an always-accepting checker; must-accept controls (the originals) fail on an always-refusing one. A probe has no expected verdict: its outcome is reported as a fact.",
+ "names": {
+  "cand": "candidate.json.gz at wlo2/s31-lower-bound-5978@e637aa6, L = 2989/500, B = 99993/100000, proof_net step 1/14300 last 5924",
+  "hosono": "T-232's retained mixed_n31_L59775/candidate.json.gz, L = 2391/400, B = 4999/5000, proof_net step 1/5002 last 2072",
+  "lambda": "11956/11955",
+  "B_plain": "B_old * lambda = 14942011/14943750",
+  "sv": "the standing verifier, sqverify-fast built from this repository's crate",
+  "cr": "the clean-room decider of this lane (r1112_axis.py at direction 0, r1112_bnb.c with r1112_decide.py elsewhere, r1112_exact.py for every refusal)"
+ },
+ "controls": [
+  {"id": "P0", "program": "r1112_premises", "change": "none", "expected": "PREMISES_HOLD", "kind": "must-accept"},
+  {"id": "P1", "program": "r1112_premises", "change": "row 0 heavier by 1/100000 and total_mass 31", "expected": "PREMISES_FAIL", "kind": "must-refuse"},
+  {"id": "P2", "program": "r1112_premises", "change": "B = 99994/100000, one unit in the fifth place more, so B(1 + D) > 1", "expected": "PREMISES_FAIL", "kind": "must-refuse"},
+  {"id": "P3", "program": "r1112_premises", "change": "last = 5923, so the net stops short of tan(pi/8)", "expected": "PREMISES_FAIL", "kind": "must-refuse"},
+  {"id": "P4", "program": "r1112_premises", "change": "step 1/14200, so B(1 + D) > 1", "expected": "PREMISES_FAIL", "kind": "must-refuse"},
+  {"id": "P5", "program": "r1112_premises", "change": "step 1/8600 last 3563 with the declared B, so B(1 + D) > 1", "expected": "PREMISES_FAIL", "kind": "must-refuse"},
+  {"id": "P6", "program": "r1112_premises", "change": "total_mass field 3099998/100000, not the exact sum", "expected": "PREMISES_FAIL", "kind": "must-refuse"},
+  {"id": "P7", "program": "r1112_premises", "change": "row 0's x1 moved past L", "expected": "PREMISES_FAIL", "kind": "must-refuse"},
+  {"id": "P8", "program": "r1112_premises", "change": "B_plain on step 1/8600 last 3563 (the net of the plain dilation)", "expected": "PREMISES_HOLD", "kind": "must-accept", "note": "the plain dilation is admissible; it is refused on coverage, not at admission"},
+
+  {"id": "M0", "program": "r1112_measure", "change": "none: cand against hosono at factor lambda", "expected": "SCALED_COPY", "kind": "must-accept"},
+  {"id": "M1", "program": "r1112_measure", "change": "row 300's x0 plus 1e-30", "expected": "NOT_A_SCALED_COPY", "kind": "must-refuse"},
+  {"id": "M2", "program": "r1112_measure", "change": "row 0's mass times (1 + 1e-30)", "expected": "NOT_A_SCALED_COPY", "kind": "must-refuse"},
+  {"id": "M3", "program": "r1112_measure", "change": "factor 11957/11955", "expected": "NOT_A_SCALED_COPY", "kind": "must-refuse"},
+  {"id": "M4", "program": "r1112_measure", "change": "rows reversed", "expected": "NOT_A_SCALED_COPY", "kind": "must-refuse"},
+
+  {"id": "T0", "program": "r1112_selftest", "change": "synthetic measures with captures known in closed form (uniform density, one rectangle, a thin strip), exact evaluator, axis method and branch and bound, accept and refuse cases", "expected": "SELFTEST_PASS", "kind": "must-accept"},
+
+  {"id": "S0", "program": "sv", "change": "none: cand, all 5,925 directions, threshold 1", "expected": "VERIFIED at every direction", "kind": "must-accept", "rule": "a range stopped by the budget is UNDECIDED and reported"},
+  {"id": "C0", "program": "cr", "change": "none: cand, all 5,925 directions, threshold 1", "expected": "DECIDED at every direction", "kind": "must-accept", "rule": "a direction stopped by depth or budget is UNDECIDED and reported"},
+
+  {"id": "S1", "program": "sv", "change": "cand with every mass times 99/100, all 5,925 directions, --confirm", "expected": "refused at one direction at least, every direction that is not verified a coverage refusal; the count of directions where the mutant verifies is reported", "kind": "must-refuse"},
+  {"id": "C1", "program": "cr", "change": "cand with every mass times 99/100, directions 0, 1, 895, 2962, 5923, 5924 and every 25th direction", "expected": "REFUSED_EXACT at each, or DECIDED only where the original's exact capture is at least 100/99 throughout (reported)", "kind": "must-refuse"},
+
+  {"id": "S2", "program": "sv", "change": "near-threshold mutant: every mass of cand scaled so that the exact capture at the least pose this lane found is 1 - 1e-6, run at that pose's direction", "expected": "refused there", "kind": "must-refuse"},
+  {"id": "C2", "program": "cr", "change": "the same mutant, the same direction", "expected": "REFUSED_EXACT", "kind": "must-refuse"},
+
+  {"id": "S3", "program": "sv", "change": "one orbit's mass lowered: the orbit contributing most at the least pose found, lowered until the exact capture there is 1 - 1e-6 (total_mass restated), run at that pose's direction", "expected": "refused there", "kind": "must-refuse"},
+  {"id": "C3", "program": "cr", "change": "the same mutant, the same direction", "expected": "REFUSED_EXACT", "kind": "must-refuse"},
+
+  {"id": "K1", "program": "cr", "change": "the plain dilation of issue 890: hosono times lambda, B = B_plain, proof_net step 1/8600 last 3563, all 3,564 directions", "expected": "REFUSED_EXACT at one direction at least, direction 529 among the refused; the number of refused directions is reported against the source's 19", "kind": "must-refuse", "rule": "the count is of directions with an exact witness; a direction neither decided nor refused is UNDECIDED and reported apart"},
+  {"id": "K2", "program": "sv", "change": "the same file, directions 450 to 620 and every direction K1 refuses", "expected": "refused at direction 529 and at every direction K1 refuses, verified at every other direction of the range that K1 decides", "kind": "must-refuse", "rule": "the standing verifier completes the 3,564 directions only if the budget allows; otherwise the count rests on K1 and on this range"},
+
+  {"id": "K3", "program": "cr then sv", "change": "the plain core on the declared net: cand with B = B_plain, proof_net step 1/14300 last 5924; exact captures at wall-extreme centres at every direction, then sv at each direction with a witness", "expected": null, "kind": "probe", "note": "says whether the finer net alone, without the larger core, would have sufficed; no verdict follows from one witness-free scan"},
+
+  {"id": "K4", "program": "sv", "change": "cand with B = 99994/100000", "expected": "admission refusal, exit 2", "kind": "must-refuse"},
+  {"id": "K5", "program": "sv", "change": "cand with proof_net step 1/14200 last 5882", "expected": "admission refusal, exit 2", "kind": "must-refuse"},
+  {"id": "K6", "program": "sv", "change": "cand with proof_net last 5923", "expected": "admission refusal, exit 2", "kind": "must-refuse"},
+  {"id": "K7", "program": "sv", "change": "cand without its proof_net (the standard net 83/40000)", "expected": "admission refusal, exit 2", "kind": "must-refuse"},
+
+  {"id": "K8", "program": "cr then sv", "change": "the claimed bound plus one step of the claim's own increment: hosono times 11957/11955, L = 11957/2000 = 2989/500 + 1/2000, declared B and net unchanged (the core is then smaller than B_old times the factor)", "expected": "REFUSED_EXACT at one direction at least, and sv refuses there", "kind": "must-refuse", "note": "expected from the certificate's design, not from a theorem"},
+  {"id": "K9", "program": "cr then sv", "change": "the claimed bound plus one net step: hosono times (2989/500 + 1/14300)/(2391/400), L = 2989/500 + 1/14300, declared B and net unchanged", "expected": null, "kind": "probe", "note": "the core is still larger than B_old times this factor, so nothing known beforehand decides it; a refusal is reported with its witness, and a scan without a witness is reported as no refusal found, not as verified"},
+  {"id": "K10", "program": "cr then sv", "change": "the side alone raised by one net step: cand with L = 2989/500 + 1/14300 and its rows untouched", "expected": null, "kind": "probe", "note": "the D4 images then leave a gap at the centre lines; reported"},
+
+  {"id": "W0", "program": "r1112_exact via r1112_poses", "change": "none: the right reading, at the least-bound centre of every direction in the source's log and in this lane's sv run", "expected": "ACCEPTED", "kind": "must-accept", "rule": "every exact capture at least the logged certified bound"},
+  {"id": "W1", "program": "r1112_exact via r1112_poses", "change": "rows without their D4 images (each row at its full mass)", "expected": "REFUSED", "kind": "must-refuse", "rule": "some exact capture below the logged bound"},
+  {"id": "W2", "program": "r1112_exact via r1112_poses", "change": "hosono's rows not rescaled, in the side 2989/500", "expected": "REFUSED", "kind": "must-refuse"},
+  {"id": "W3", "program": "r1112_exact via r1112_poses", "change": "field order read as [x0, x1, y0, y1]", "expected": "REFUSED", "kind": "must-refuse"},
+  {"id": "W4", "program": "r1112_exact via r1112_poses", "change": "angles from hosono's step 1/5002", "expected": "REFUSED", "kind": "must-refuse"},
+  {"id": "W5", "program": "r1112_exact via r1112_poses", "change": "core B_plain in place of the declared B", "expected": "REFUSED", "kind": "must-refuse", "rule": "some exact capture below the logged bound; the logged bounds are within 1e-6 of 1 where the search stopped, so a smaller core falls below one of them"},
+
+  {"id": "R0", "program": "r1112_runs", "change": "none: the source's verify/directions.jsonl.gz and summary", "expected": "RUNS_COVER_THE_NET", "kind": "must-accept", "rule": "5,925 records, indices 0 to 5924 once each, every verdict verified at threshold 1, premises equal to the recomputed ones, input digest the candidate's"},
+  {"id": "R1", "program": "r1112_runs", "change": "direction 3000 deleted", "expected": "RUNS_DO_NOT_COVER_THE_NET", "kind": "must-refuse"},
+  {"id": "R2", "program": "r1112_runs", "change": "direction 17's verdict changed", "expected": "RUNS_DO_NOT_COVER_THE_NET", "kind": "must-refuse"},
+  {"id": "R3", "program": "r1112_runs", "change": "direction 50's bound 0.99999", "expected": "RUNS_DO_NOT_COVER_THE_NET", "kind": "must-refuse"},
+  {"id": "R4", "program": "r1112_runs", "change": "the summary's input digest changed", "expected": "RUNS_DO_NOT_COVER_THE_NET", "kind": "must-refuse"},
+  {"id": "R5", "program": "r1112_runs", "change": "the summary's B set to B_plain", "expected": "RUNS_DO_NOT_COVER_THE_NET", "kind": "must-refuse"}
+ ]
+}
