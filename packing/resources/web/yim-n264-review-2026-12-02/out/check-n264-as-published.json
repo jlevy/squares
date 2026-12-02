@@ -1,0 +1,11 @@
+{
+ "program": "r264_check.py",
+ "python": "3.14.7",
+ "file": "n264.cert",
+ "claimed_count": 264,
+ "stated_sha256": "f235010f0811e10fd948b69db6605cda9b0506ff52b2524d7faef6fbceae67ac",
+ "verdict": "REFUSE",
+ "problems": [
+  "H1: the reader refuses the file: not ASCII: 'ascii' codec can't decode byte 0xe2 in position 13: ordinal not in range(128)"
+ ]
+}
