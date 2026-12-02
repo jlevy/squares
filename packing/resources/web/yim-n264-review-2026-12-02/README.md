@@ -13,7 +13,7 @@ the source is the import lane's (bead `think-5wwa`). The review pins it by diges
 | --- | --- | ---: |
 | `n264.cert` at `d8b6574`, Git blob `639ced80b28264726a157f1a328f1d102abad79b` | `f235010f0811e10fd948b69db6605cda9b0506ff52b2524d7faef6fbceae67ac` | 305,195 |
 | the reading copy the frozen checker decided, which `r264_reading_copy.py` remakes | `5bc4beb52d2239b30f3b8950dd78b9c20c886cff04f4c4cc6788c158a3066615` | 305,193 |
-| T-343's certificate, uncompressed, from `../ozden-s264-upper-bound-2026-11-23/source/n-264-candidate.yaml.gz` | `e79b705387160903c31dd287575407c6ef8b2b6e89b6374bcd0a2d71b2939e25` | — |
+| T-343's certificate, uncompressed, from `../ozden-s264-upper-bound-2026-11-23/source/n-264-candidate.yaml.gz` | `e79b705387160903c31dd287575407c6ef8b2b6e89b6374bcd0a2d71b2939e25` | 721,390 |
 
 The reading copy differs from the published file in one character: the em dash of the
 comment line, written as a hyphen, because the frozen reader requires ASCII.
@@ -128,6 +128,8 @@ time bounds them. The lane's compute in all is under one CPU-hour.
 
 To check them, from this directory: `sha256sum -c` on the lines of each list, with the
 paths read under `programs/`, `out/` and `frozen/` as each heading says.
+All three lists were checked that way against this directory at 08:58Z on 2 December,
+after the last program and receipt were added, and every line passes.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
