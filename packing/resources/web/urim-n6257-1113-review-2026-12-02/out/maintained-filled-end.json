@@ -1,0 +1,336 @@
+{
+ "program": "r1113_maintained.py",
+ "certificate_sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+ "row": {
+  "n": 6257,
+  "K": 80,
+  "side_exact": "80762438441087814445293794/1015177724318994542508641",
+  "bV": 23,
+  "tV": "123197907121/1000000000000",
+  "yV": "223842009614981424190118794373866732688813444373/333256545561498867216945880141178276688813444373",
+  "bH": 9,
+  "tH": "56516304611/250000000000",
+  "yH": "318052415928709638896881900360188689464404877/3896047771907598366622624389892989396488134959"
+ },
+ "lemma_decision": {
+  "n": 6257,
+  "kind": "filled-end",
+  "side": "80762438441087814445293794/1015177724318994542508641",
+  "k": 80,
+  "capacity": 6257,
+  "grid": 4047,
+  "v_band": 1754,
+  "h_band": 456,
+  "v_rows": 71,
+  "h_rows": 48,
+  "v_layers": [
+   [
+    21,
+    17,
+    13,
+    9,
+    5,
+    1
+   ],
+   [
+    19,
+    15,
+    11,
+    7,
+    3
+   ]
+  ],
+  "h_layers": [
+   [
+    6,
+    4,
+    2
+   ],
+   [
+    6,
+    4,
+    2
+   ]
+  ],
+  "surplus": 0,
+  "v_slack": "0",
+  "h_slack": "23284513957112747818038842649243106692/66691179515071330656106937818245464780384174761",
+  "v_free": "844676674175371187207767615820189840976234977495/999769636684496601650837640423534830066440333119",
+  "h_free": "636104847489372551985363536593976131254170695/3896047771907598366622624389892989396488134959",
+  "layer_slack": "0",
+  "side_below_k": true,
+  "k_is_ceil_sqrt_n": true,
+  "verdict": "decided"
+ },
+ "lemma_controls": [
+  {
+   "control": "count above the capacity",
+   "check": "n <= capacity",
+   "refused": true,
+   "reason": "n = 6258 is above the capacity 6257",
+   "changes": 1
+  },
+  {
+   "control": "side below the binding fit",
+   "check": "V fit",
+   "refused": true,
+   "reason": "the V band, 22.5549749629 wide from x = K - bV, passes the right wall by 1.000e-15: K - bV + WV > S",
+   "changes": 1
+  },
+  {
+   "control": "V lift past its free length",
+   "check": "V y <= F",
+   "refused": true,
+   "reason": "the V lift passes its free length by 1.000e-15: the last row passes the band's far end",
+   "changes": 1
+  },
+  {
+   "control": "H lift past its free length",
+   "check": "H y <= F",
+   "refused": true,
+   "reason": "the H lift passes its free length by 1.000e-15: the last row passes the band's far end",
+   "changes": 1
+  },
+  {
+   "control": "a V near-end layer one over",
+   "check": "V near m_i <= W - a_i",
+   "refused": true,
+   "reason": "the V near-end layer 0, 22 squares, crosses the band's end row by 1.000e+00: W - m_0 < a_0",
+   "changes": 7
+  },
+  {
+   "control": "a V far-end layer one over",
+   "check": "V far m_i <= W - a_i",
+   "refused": true,
+   "reason": "the V far-end layer 0, 20 squares, crosses the band's end row by 9.924e-01: W - m_0 < a_0",
+   "changes": 6
+  },
+  {
+   "control": "an H near-end layer one over",
+   "check": "H near m_i <= W - a_i",
+   "refused": true,
+   "reason": "the H near-end layer 0, 7 squares, crosses the band's end row by 8.026e-01: W - m_0 < a_0",
+   "changes": 4
+  },
+  {
+   "control": "an H far-end layer one over",
+   "check": "H far m_i <= W - a_i",
+   "refused": true,
+   "reason": "the H far-end layer 0, 7 squares, crosses the band's end row by 8.026e-01: W - m_0 < a_0",
+   "changes": 4
+  },
+  {
+   "control": "no tilt",
+   "check": "0 < t < 1",
+   "refused": true,
+   "reason": "tH = 0: a band's tan(theta/2) must lie in (0, 1)",
+   "changes": 1
+  },
+  {
+   "control": "a right angle",
+   "check": "0 < t < 1",
+   "refused": true,
+   "reason": "tV = 1: a band's tan(theta/2) must lie in (0, 1)",
+   "changes": 1
+  },
+  {
+   "control": "unknown kind",
+   "check": "kind",
+   "refused": true,
+   "reason": "kind 'two-strip': not a filled-end packing",
+   "changes": 1
+  },
+  {
+   "control": "the H band one square narrower",
+   "check": "H fit",
+   "refused": true,
+   "reason": "the H band, 7.65221635995 high from y = K - bH, passes the top wall by 9.724e-02: K - bH + WH > S",
+   "changes": 1
+  },
+  {
+   "control": "a negative tilt",
+   "check": "0 < t < 1",
+   "refused": true,
+   "reason": "tH = -56516304611/250000000000: a band's tan(theta/2) must lie in (0, 1)",
+   "changes": 1
+  },
+  {
+   "control": "a V lift below zero",
+   "check": "y >= 0",
+   "refused": true,
+   "reason": "the V lift -1/1000000000000000 is negative",
+   "changes": 1
+  },
+  {
+   "control": "a V near-end layer of -1 squares",
+   "check": "m_i >= 0",
+   "refused": true,
+   "reason": "the V near-end layer 6 holds -1 squares",
+   "changes": 1
+  },
+  {
+   "control": "an H band K wide",
+   "check": "1 <= b <= K - 1",
+   "refused": true,
+   "reason": "bH = 80: a band is 1 to K - 1 = 79 wide",
+   "changes": 1
+  },
+  {
+   "control": "K of one",
+   "check": "2 <= K",
+   "refused": true,
+   "reason": "K = 1: the checker decides 2 <= K <= 1000",
+   "changes": 1
+  },
+  {
+   "control": "an H band shorter than its depth",
+   "check": "h <= L",
+   "refused": true,
+   "reason": "the H band, 4.77408645489 deep, is longer than its length 1",
+   "changes": 1
+  }
+ ],
+ "lemma_controls_refused": 18,
+ "written_out": {
+  "squares": 6257,
+  "side_equals_the_certificate's": true,
+  "same_squares_in_the_same_order": true,
+  "same_squares_in_any_order": true
+ },
+ "replay": {
+  "n": 6257,
+  "lemma": {
+   "verdict": "decided",
+   "capacity": 6257
+  },
+  "certificate_sha256": "2cb150d1c1798d4ce38ead4da1c942367f390889e379c12db1b0fd16f4c554f8",
+  "certificate_bytes": 428680,
+  "exact_side": "80762438441087814445293794/1015177724318994542508641",
+  "verified": true,
+  "decision": {
+   "n": 6257,
+   "side": "80762438441087814445293794/1015177724318994542508641",
+   "all_pairs": 19571896,
+   "candidate_pairs": 14332,
+   "passed": true,
+   "sqpack": {
+    "passed": true,
+    "pairs_decided": 14332,
+    "touching_pairs": 14211,
+    "strict_pairs": 121,
+    "container_contacts": 431,
+    "failures": [],
+    "failure_count": 0
+   },
+   "independent": {
+    "passed": true,
+    "pairs_decided": 14332,
+    "least_wall_clearance": "0",
+    "least_pair_gap": "0",
+    "least_pair": [
+     1,
+     2
+    ],
+    "failures": [],
+    "failure_count": 0
+   },
+   "cpu_seconds": {
+    "filter": 3.882,
+    "sqpack": 2.679,
+    "independent": 1.92
+   }
+  },
+  "controls": [
+   {
+    "control": "duplicate-square",
+    "refused_by_sqpack": true,
+    "refused_by_independent": true,
+    "candidate_pairs": 14331,
+    "sqpack_failures": [
+     "squares 1 and 2 overlap"
+    ],
+    "independent_failures": [
+     "1 overlapping pairs; worst -1 at 1, 2"
+    ]
+   },
+   {
+    "control": "square-outside-container",
+    "refused_by_sqpack": true,
+    "refused_by_independent": true,
+    "candidate_pairs": 14330,
+    "sqpack_failures": [
+     "square 1 crosses a wall",
+     "square 1 crosses a wall",
+     "square 1 crosses a wall"
+    ],
+    "independent_failures": [
+     "container penetration -3"
+    ]
+   },
+   {
+    "control": "side-below-least-clearance",
+    "refused_by_sqpack": true,
+    "refused_by_independent": true,
+    "candidate_pairs": 14332,
+    "sqpack_failures": [
+     "square 4070 crosses a wall",
+     "square 4093 crosses a wall",
+     "square 4116 crosses a wall"
+    ],
+    "independent_failures": [
+     "container penetration -1/1000000000000000000"
+    ]
+   },
+   {
+    "control": "square-enlarged",
+    "refused_by_sqpack": true,
+    "refused_by_independent": true,
+    "candidate_pairs": 14332,
+    "sqpack_failures": [
+     "shape: square 0 edge 0 is not unit length",
+     "shape: square 0 edge 1 is not unit length",
+     "shape: square 0 edge 2 is not unit length"
+    ],
+    "independent_failures": [
+     "square 1 edge 0 is not unit length",
+     "square 1 edge 1 is not unit length",
+     "square 1 edge 2 is not unit length"
+    ]
+   },
+   {
+    "control": "one-coordinate-overlap",
+    "refused_by_sqpack": true,
+    "refused_by_independent": true,
+    "candidate_pairs": 14331,
+    "sqpack_failures": [
+     "squares 1 and 72 overlap"
+    ],
+    "independent_failures": [
+     "1 overlapping pairs; worst -1 at 1, 72"
+    ]
+   },
+   {
+    "control": "near-contact-overlap",
+    "refused_by_sqpack": true,
+    "refused_by_independent": true,
+    "candidate_pairs": 14333,
+    "sqpack_failures": [
+     "squares 1 and 2 overlap"
+    ],
+    "independent_failures": [
+     "1 overlapping pairs; worst -1/1000000000000000000000000000000 at 1, 2"
+    ],
+    "pair": [
+     1,
+     2
+    ],
+    "closed_distance": "0.000e+00"
+   }
+  ],
+  "cpu_seconds": {
+   "write_out": 0.04,
+   "positive": 8.99,
+   "controls": 69.84
+  }
+ }
+}
