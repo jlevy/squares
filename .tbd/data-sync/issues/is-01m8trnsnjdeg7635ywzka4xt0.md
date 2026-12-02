@@ -5,14 +5,14 @@ title: "Import Kaelan Yim: s(264) exact certificate at vitamoon/vitamoon d8b6574
 kind: task
 status: open
 priority: 1
-version: 2
+version: 3
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-02T06:57:05.202Z
-updated_at: 2026-12-02T07:18:02.873Z
+updated_at: 2026-12-02T09:20:17.645Z
 ---
 Watched repository vitamoon/vitamoon gained two commits past every pin (ac14112, the yim-certificates-2026-11-09 packet), read on 2 December 2026 by lane w1202 from a blobless clone; no source code was run.
 
@@ -29,3 +29,5 @@ Related, not this item: think-h96r (the 9 November certificates, T-280/T-281 hel
 ## Notes
 
 2026-12-02 w1202: the read of d8b6574 is recorded with this bead in packing/campaign/intake-watch.yaml on draft PR https://github.com/jlevy/squares/pull/1120 (head da5af3d8a8). Nothing imported; the bead is unclaimed and open for an import lane.
+
+2 Dec 2026, coordinator: blind review merged (PR 1121, bead think-313u): ACCEPTED; new under option D exactly (6.301144708337e-13 below T-343 shrunk to first contact); T-343 arrangement translated (64 loose squares moved, none turned). CORRECTION to the note above: the 12-place ceiling DOES change, from 16.772168305041 to 16.772168305036. Suggested significance S2 lower edge / S1. Next: import lane.
