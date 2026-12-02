@@ -5,17 +5,19 @@ title: "Import Kaelan Yim: s(264) exact certificate at vitamoon/vitamoon d8b6574
 kind: task
 status: in_progress
 priority: 1
-version: 5
+version: 6
 delegate: i264
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+child_order_hints:
+  - is-01m8v5f2zw9s22prjrxsvd96v7
 hold: null
 hold_until: null
 created_at: 2026-12-02T06:57:05.202Z
-updated_at: 2026-12-02T09:22:03.239Z
+updated_at: 2026-12-02T10:40:36.860Z
 started_at: 2026-12-02T09:22:03.239Z
 ---
 Watched repository vitamoon/vitamoon gained two commits past every pin (ac14112, the yim-certificates-2026-11-09 packet), read on 2 December 2026 by lane w1202 from a blobless clone; no source code was run.
