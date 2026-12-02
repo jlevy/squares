@@ -1,0 +1,57 @@
+# Lane r1112 (blind stage 4 review of jlevy/squares issue 1112): clean-room checkers, frozen at 2026-12-02T05:47:53Z,
+# before the source's programs (tools/*.py, verify/run_full.sh), logs, receipts, wall scans, audit output or control
+# files were opened, and before the standing verifier or any program of this lane ran on the certificate
+# (candidate.json.gz of wlo2/s31-lower-bound-5978@e637aa6).
+# Before this freeze the programs ran on: synthetic measures (r1112_selftest.py, out/selftest.json: 29 checks pass);
+# the retained T-232 candidate (mixed_n31_L59775, directions 1, 2, 700, 2072, for timing); a dilation of it this lane
+# made with other parameters (factor 100002/100000, core 99985/100000, step 1/14300) and mutants of that; and the
+# retained T-232 census file mixed_n31_L59775.jsonl.gz, from which the record layout of sqverify-fast was read.
+# The standing verifier (built from packing/sqverify_fast at c5775bae40 with rustc 1.98.0, binary SHA-256
+# 567a0fd58f7ae4e981580f2a90bed5c92ac44fa8f3ebb442b166e93043c15ed4) ran before the freeze on the T-232 candidate
+# (directions 0 to 3) and on one mutant of the lane's own dilation, to try r1112_sv.py. No crate source was read.
+# Changes to programs/plan.md, made before any run on the certificate:
+#  - controls M0 to M4 are run by r1112_premises.py (its function compare); there is no separate r1112_measure.py;
+#  - the margins are per-direction brackets from the branch and bound's minimize mode (r1112_margins.py): the
+#    threshold follows the least estimate down, so each direction gets [proved lower end, exact capture at a pose].
+#    These replace the threshold ladder of the plan and give the whole net's least capture as the least bracket;
+#  - W1 to W4 are evaluated at every 25th direction of the source's log; W0 and W5 at every direction;
+#  - K3, K9 and K10 (the probes) and K8 are decided at every direction by the clean-room decider, which the
+#    self-timing showed to be affordable, with the standing verifier at the directions it refuses and at a sample.
+# The C program is compiled by r1112_decide.py with: gcc -O2 -std=c11 -ffp-contract=off -fno-fast-math (gcc 13.3.0).
+# Verify from packing/resources/web/wlo2-n31-1112-review-2026-12-02 with: sha256sum -c frozen/checker-frozen-digests.txt
+# The source files at the pin (sha256sum, as comments; the three it names as programs and the logs were not opened):
+# 2043a8a58e56fbe5375745bde1df25c0bcb726e92a14383f97360b731838c379  LICENSE.md
+# bbd39008501e7c9b2a435fdbc75db044642094bed533a8353127b43ffa31fce7  README.md
+# 141d29c5488b6bbb58f91b9921173aa01e36e0141b94a5e051a22e9b1dcd0221  SHA256SUMS
+# af64afae880ff08eb9093cf076296142478ec5905b39f2981213c1c8d59de831  audit/audit_dilation.txt
+# d5b8d54ac0eeab94926e7c6296fbaf8a86b113ebf7bb19e5b480b534576e52d7  candidate.json.gz
+# 89df906db93a46f94e5aad736c2a80ca657eddd4f8200906708915769cceca40  controls/mutant_99_100.json.gz
+# 909e86a4a3160e1a33e8991d8d7b2fcb014172fcf97e4784dd68d021a8a317c1  controls/mutant_99_100.jsonl.gz
+# 6ac41fe300d853852834bbf6be0dba1cbdeb94a218a3ca1a885b36e804fb8381  controls/mutant_99_100_receipts.tar.gz
+# c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904  source/HOSONO-LICENSE
+# f42b531fbd8bd1613a89c3d9349eac6365e5755239b4e11d02350b6259fe77f6  source/mixed_n31_L59775_candidate.json.gz
+# caa71089d193c5a1c9939f176fb1d0fbfff7f0a6f84bbf0603f55bff83b23afe  tools/audit_dilation.py
+# 97cba611f1f44b8b784ab585da6cce98faf7c34d1df42c85363c55e72ebe0269  tools/dilate2.py
+# 5a48509cbc5caa46d725b4c0cbc5774546e3fbae39af944a86351f7d2dd5685f  tools/wallscan.py
+# 99f9742a1501664b718fbffafcf4e8273b06f1e70e53e71241833db47e8d55e9  verify/directions.jsonl.gz
+# b3d75d9e63e36e87efcd830d28bf59ce6e6deedaac47f4a9813e1a21c8f08594  verify/receipts.tar.gz
+# c3344a40384b0ec6dfa7f5ecdaa90cbedf1ce36c5e158033ef8fada065c6fde9  verify/run.err
+# c279c0d66191a2c6c0d67e6654e5785e11a69757dbe177760302007008f473df  verify/run.log
+# 0e22fc31756625c544660257ffe37a3f93dac915d04a981d1c6db0daf01be56f  verify/run_full.sh
+# 24b94cba5aa9bf3444e6181a1344247706d0a670a4287b6d656c28c8ba39f47a  verify/summary.json
+# 3ac90713170ee0da8221cb0772b0b6832264e2afd88188bc9ccb5f4e3432c7ed  wallscan/core_99993.txt
+# 08564059829a42a75536aa520ad3320e6823533d63f9b4536ed4daa368bc3aa4  wallscan/core_B_lambda.txt
+364843f765586534cf17cf36513e97e417d682baab3ce99be9208ac974714e69  programs/r1112_axis.py
+36b107c87ed44c789078269a52a37b537b01a4eb3b6afe22cf66083e72805ca5  programs/r1112_common.py
+f2aea4e4aaa6af55f3395467b4c1b8a12b80cd096de3f71c3d6080c9b506c4f7  programs/r1112_controls.py
+8068696892ae44686e115efdac3305d2a0b5aae834189332f82a19472e00639f  programs/r1112_decide.py
+140faff828ea5f6856ca904da7a57119720dfcbe6dd816c4b5168f323be67583  programs/r1112_margins.py
+5e9a192dfec4ec86b2ce60079bdf6b3a741a83ede3200682d10ceb6065b6fa4a  programs/r1112_premises.py
+8c082206ea80197ef9abf6802eabe259d18a9172606ef9d0bda4cffecc0f6350  programs/r1112_runs.py
+4454cb43386dda8d740ab3653dfe0b20c4ecd1533461701c133c85a13e00eb0e  programs/r1112_selftest.py
+5c7eeecda63055358bb79b5852a5733c13ebe9c6052358b8116f8a1ac38d6586  programs/r1112_sv.py
+d126abd729d4bcd4e30cf72f17ee3e56a5c03990843aa30c9fe5bf3d9f186f32  programs/r1112_bnb.c
+511c5696b2286adf92a97a2c0765de4b63ad3787fc1e1c39ff4b264177591779  programs/controls-plan.json
+e7a87330c32da0a1267815e5bfc5951a521a06d595aa6ae2d21c9acb72750dbf  programs/plan.md
+fbee3d470cff23323dd046d9d4f803f16d683a4751fb16fcae2fd36a93be4434  programs/issue-1112.json
+8b7516b096098f2fb9906e611f50b36012f9040276466e5abe82bdd4a8122ef4  out/selftest.json
