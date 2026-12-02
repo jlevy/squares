@@ -1,0 +1,45 @@
+{
+ "K11_without_hypotheses": {
+  "evaluations": 108,
+  "least_side_minus_U": -0.3800721067464252,
+  "least_side_minus_U_with_hypotheses": 1000000000.0,
+  "least_slack": 1000000000.0,
+  "with_hypotheses": 0
+ },
+ "catalogue_float": {
+  "hypotheses": true,
+  "side_minus_U": 0.0,
+  "side_minus_rhs": 8.881784197001252e-16
+ },
+ "part_a": {
+  "L0_minus_U": 7.965644035712316e-05,
+  "U_below_28107_5000": true,
+  "all_105_pairs_disjoint_and_inside": true,
+  "core_squares_equal_in_source_files": {
+   "coords_nine_tilt_split.json": 15,
+   "coords_nine_tilt_stack.json": 14,
+   "coords_nine_tilt_sym.json": 15,
+   "coords_seven_tilt.json": 15
+  },
+  "identity_2U_minus_7_squared_is_18": true,
+  "ok": true,
+  "pairs_in_contact": 14,
+  "walls_tight": 8
+ },
+ "part_b_with_hypotheses": {
+  "candidates": [],
+  "evaluations": 253,
+  "least_side_minus_U": 0.002392263495601732,
+  "least_side_minus_U_with_hypotheses": 0.002392263495601732,
+  "least_slack": 0.00034432068150547224,
+  "samples_started": 60,
+  "with_hypotheses": 253
+ },
+ "part_c_leaf_against_lemma": {
+  "both": 118,
+  "leaf_only": 0,
+  "lemma_only": 2,
+  "neither": 30
+ },
+ "verdict": "NO_COUNTEREXAMPLE_FOUND"
+}
