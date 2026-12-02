@@ -421,7 +421,9 @@ def test_every_external_proof_in_the_register_declares_its_review() -> None:
     # 7 since 2026-10-03: Bašić and Slivková's piercing bound (T-087) declares its read.
     # 8 since 2026-10-24: Kevin Fang's note v0.9 (T-163) declares that no one here has
     # read its proofs yet (not-reviewed).
-    assert len(external) == 8, "the count moved; check the new record declares its review"
+    # 9 since 2026-12-02: zengxiaohan66-ui's case exclusion at 18 squares (T-345) declares
+    # its read, the stage 4 review of that day (informally-verified).
+    assert len(external) == 9, "the count moved; check the new record declares its review"
     for record in external:
         assert record["external_review"]["state"] in {
             "not-reviewed",

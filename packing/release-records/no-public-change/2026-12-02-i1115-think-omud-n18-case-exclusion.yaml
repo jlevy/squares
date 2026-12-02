@@ -5,6 +5,7 @@ components:
   - paper:square-packing-methods-survey
 paths:
   - packing/campaign/result-requests.yaml
+  - packing/devtools/site_resources.py
   - packing/frontier/results.yaml
   - packing/frontier/source-coverage.yaml
 outputs:
@@ -18,15 +19,16 @@ outputs:
   - papers/square-packing-methods-survey.md
 reason: >-
   Lane i1115 (think-omud, #1115) registers T-345, a case exclusion at 18 squares, with
-  its coverage entry, and moves the request entry of #1115 from pending to triaged. It
+  its coverage entry, moves the request entry of #1115 from pending to triaged, and adds
+  the source repository's card to site_resources.OTHER_PROJECTS for the homepage. It
   changes no bound, no house and no result these papers cite. Against main
   2c39b21fe761dd24e9cdb52b897f0baff1453741, devtools.compare_paper_renders rendered each
-  paper twice with this branch's three inputs and once with main's swapped in. The
+  paper twice with this branch's four inputs and once with main's swapped in. The
   Optimality Review, the Threshold-Bound Review and the Methods Survey are 43 files
   each, byte-identical across the three renders. The Lower-Bounds Explainer is 55 files,
   deterministic, and differs from the baseline in one sentence of its HTML and its
   Markdown: the live register tally, 344 to 345 results, with the apparently-new count
   still 34. A diff of the two renders shows no other change. That tally follows the
-  register, as in 2026-11-23-think-w0ca-n264-adoption.yaml. The three inputs were
+  register, as in 2026-11-23-think-w0ca-n264-adoption.yaml. The four inputs were
   restored after each baseline render. No PDF was printed and no paper's version
   changes.
