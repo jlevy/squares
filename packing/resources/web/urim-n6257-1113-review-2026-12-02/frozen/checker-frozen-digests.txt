@@ -1,0 +1,18 @@
+# Lane r1113 clean-room checker, frozen at 2026-12-02T05:17:12Z, before the certificate of issue 1113 was written out or read on this machine: no program of this lane, and none of the source's, had been run on the source, and the source's three programs had not been saved to a file.
+# The plan and controls were frozen first (plan-frozen-digests.txt, commit 9e47c60513); the plan is unchanged. Its disclosure stands: the issue's body printed the source's generator and both checkers before the plan was written, so this checker's author had seen their text. It imports nothing from the source or this repository, and only Python's standard library.
+# Read between the two freezes: nothing but this lane's own programs and their output.
+# Run before this freeze, on synthetic packings only: the self-test (389 of 389); r1113_check.py and r1113_controls.py on r1113_synthetic.py's 14-square certificate (ACCEPT; EVERY_CONTROL_AS_STATED 31 of 31); eleven one-line mutations of the programs through the self-test, of which seven failed it and four passed. Three of the four are equivalent programs: the corner test made strict, or the edge meeting made open, each alone (a corner on the other square's boundary is also an edge meeting, and the reverse), and the third candidate taken without the collinearity test (two touching squares have at most two distinct candidates). The fourth makes route E call an overlap of one unit of its scaled integers a contact, below any overlap the self-test makes; that one-unit boundary is untested.
+# One interpretation was fixed in the programs after the plan's freeze: M1's 'attained on exactly one axis' counts the shared edge direction of two parallel squares as one axis (r1113_controls.py, distinct_axes).
+# Disclosed: one shell line validated the plan's JSON with the system python3, against the repository's rule; it read the plan and decided nothing. 'npm ci' was run in this worktree without --ignore-scripts, to give the commit hook its formatter.
+# programs and the plan (SHA-256), paths under programs/:
+db6b683bc66aa9bbe9097b287e80bcecb657abb33afcfe1521f78a816d2430c9  r1113_reader.py
+7d33e6d9a8d8bab83f771987c092c8e052035fc310b1f31e6af181dcff8b0a50  r1113_geometry.py
+4d5bf42a72f00fa3a2f2af35746507785f33294490d900e2d1b10cb1d69eea4a  r1113_exhaustive.py
+1b597f1c43fa66d2277dae8936488b6c910618bbc86aa0530a6c6781505b9afe  r1113_decide.py
+6ba263334bc8ea95ac2a6f165332055ebd746c265bfac9854210f9dc373fe6e5  r1113_check.py
+225e896e62ee2ef2b6c858a44e1f4c7e8a263826e2e6d0ad66018b5e3c3c8bbf  r1113_selftest.py
+9041e8f6ba057a22ab6bbb8b850437f6fdd95fe2995a683406af96ec2c9ee944  r1113_controls.py
+fc1c726375092112f8909c31a5c14f66f6e8e840b418f6ad02ffc4fc82d96840  r1113_synthetic.py
+cb6e56fe2bbdc4870ab0ae1119932a71ad84d766b35920d8e621e7f0ccfe6cc5  controls-plan.json
+# receipt written by the frozen self-test (it reads no certificate), under out/:
+c523a6e8b10e529b259b6942d2081bcaf8bdef3fb2a87db106aea1c8cd66e492  selftest.json

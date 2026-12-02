@@ -1,0 +1,10 @@
+{
+ "program": "r1113_boxes.py",
+ "certificate_sha256": "f8ac0db13f7e767dd3ffcf104c10a76ff569b6625ec92d25d55da64cf277ea50",
+ "pairs_with_overlapping_box_interiors": 5912,
+ "by_kind": {
+  "aligned-aligned": 0,
+  "aligned-tilted": 17,
+  "tilted-tilted": 5895
+ }
+}
