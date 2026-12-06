@@ -1,0 +1,20 @@
+# Checker freeze, lane r1114 (bead think-i6g0). Written from the source's specifications only,
+# before any program of the source (*.py, *.cpp, *.lean, *.sh) was opened or run.
+# Frozen at 2026-12-02T06:04:08Z. Verify from this directory: sha256sum -c frozen/checker-frozen-digests.txt
+# Before this freeze these programs ran on the source's data and test certificates only:
+# r1114_cases (tables complete, two controls reported), r1114_packing (four packings valid),
+# r1114_marks (four boards covered with the version before the coarse first pass was added;
+# six controls uncovered with this version; the four boards are rerun with this version after
+# the freeze), r1114_check through r1114_testset (18 of 18 published test certificates as the
+# source's table expects) and r1114_selftest (44 synthetic cases), r1114_leaf --selftest,
+# r1114_lemma (60 samples), r1114_mutate and r1114_order (files written, nothing checked).
+932d0c0335ddfb8b6c7edaf739608df0c1fe9559684e46fb36c23a0ea0c5a430  programs/r1114_check.py
+f96dafb989a8b51a13f46713fc380bd88d7a00b8b708baf7bfb63d89111562f9  programs/r1114_cases.py
+19f483c3ef95d64cb784ef86fc97e7af64f7a184f5c3bc8a92f3563511aa2d8d  programs/r1114_marks.py
+5561cf29b0a1db1a2227af9879847951def8d15e9f0769c060fd11983e80e34c  programs/r1114_packing.py
+5ebb9b4c00dc7a459a4004f250163180531c48f3e09c359f1a91280566749c0d  programs/r1114_leaf.py
+f5b3ea47882aa528b3126240e3ed172cc0840d2b048137e6679e19152a71cb22  programs/r1114_lemma.py
+431e864218d4193430040b9bf202fcff6f34622dfd1b956d0431ab90a4146802  programs/r1114_mutate.py
+a142b317598980a932ad17227ae5cf090e4e2c1ea337d2ee01a94edd1ca3cc35  programs/r1114_order.py
+0b457bee45c32cfb5795d586aa47bd830074cc701e4014afcb3b0718d2345f09  programs/r1114_selftest.py
+b054dfb25db02db58dd99a0446c09141652b6234d2074534f9aac57c2da57f7a  programs/r1114_testset.py

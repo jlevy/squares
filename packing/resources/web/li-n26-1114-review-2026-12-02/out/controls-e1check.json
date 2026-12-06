@@ -1,0 +1,433 @@
+{
+ "table": [
+  {
+   "file": "tests/certificates/mutants/base_class_6_8_16_22.cert.gz",
+   "expected": "ACCEPT",
+   "e1check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "file": "tests/certificates/splitset/ctl_other_tile_accept.cert.gz",
+   "expected": "ACCEPT",
+   "e1check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "file": "tests/certificates/splitset/ctl_other_tile_reject.cert",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 206: leaf E but tile 0 has a non-empty polygon in bin 0"
+  },
+  {
+   "file": "tests/certificates/splitset/ctl_valid_split_kind0.cert.gz",
+   "expected": "ACCEPT",
+   "e1check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "file": "tests/certificates/splitset/ctl_valid_split_kind2.cert.gz",
+   "expected": "ACCEPT",
+   "e1check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "file": "tests/certificates/splitset/k0_false.cert",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 151: reason 0 does not hold on the removed piece (tile 25, bin 0)"
+  },
+  {
+   "file": "tests/certificates/splitset/k0_vacuous_false.cert",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 151: reason 0 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "file": "tests/certificates/splitset/k1_false.cert",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 151: reason 0 does not hold on the removed piece (tile 25, bin 0)"
+  },
+  {
+   "file": "tests/certificates/splitset/k1_vacuous_false.cert",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 151: reason 0 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "file": "tests/certificates/splitset/memo_split.cert",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 151: reason 0 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "file": "tests/certificates/splitset/nested_false.cert",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 208: reason 0 does not hold on the removed piece (tile 25, bin 0)"
+  },
+  {
+   "file": "tests/certificates/mutants/d01_core_C_minus1024.cert.gz",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 538: reason 0 does not hold on the removed piece (tile 0, bin 37)"
+  },
+  {
+   "file": "tests/certificates/mutants/d04_pair_C_minus1.cert.gz",
+   "expected": "ACCEPT",
+   "e1check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "file": "tests/certificates/mutants/d05_near_C_minus1.cert.gz",
+   "expected": "ACCEPT",
+   "e1check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "file": "tests/certificates/mutants/d10_leaf_deleted.cert.gz",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "proof tree ends before a leaf"
+  },
+  {
+   "file": "tests/certificates/mutants/d13_pair_partner_changed.cert.gz",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "line 60119: reason 4 does not hold on the removed piece (tile 3, bin 18)"
+  },
+  {
+   "file": "tests/certificates/mutants/d17_rho_half.cert.gz",
+   "expected": "REJECT",
+   "e1check": "REJECT",
+   "why": "header: RHO differs from the configuration"
+  },
+  {
+   "file": "tests/certificates/mutants/d23_empty_piece_valid.cert.gz",
+   "expected": "ACCEPT",
+   "e1check": "ACCEPT",
+   "why": ""
+  }
+ ],
+ "mutants": [
+  {
+   "dir": "mut-base",
+   "id": "K6a_final_leaf_deleted",
+   "kind": "forced",
+   "what": "last proof line removed",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "proof tree ends before a leaf"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K6c_rho_half",
+   "kind": "forced",
+   "what": "RHO 1/2",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "header: RHO differs from the configuration"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K6d_mark_moved",
+   "kind": "forced",
+   "what": "first mark's x raised by 1/1000",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "header: mark 0 differs from the configuration"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K6e_reason2_unowned",
+   "kind": "forced",
+   "what": "proof line 3: mark 1 replaced by unowned mark 6",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 96: reason 2: mark is not in ASSIGNED"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r0_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 1",
+   "e1check": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r0_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 1024",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 94: reason 0 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r0_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 102400",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 94: reason 0 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r1_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 1",
+   "e1check": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r1_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 1024",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 98: reason 1 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r1_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 102400",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 98: reason 1 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r2_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 1",
+   "e1check": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r2_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 1024",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 96: reason 2 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r2_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 102400",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 96: reason 2 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r4_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 1",
+   "e1check": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r4_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 1024",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 51778: reason 4 does not hold on the removed piece (tile 0, bin 6)"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r4_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 102400",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 51778: reason 4 does not hold on the removed piece (tile 0, bin 6)"
+  },
+  {
+   "dir": "mut-base",
+   "id": "K7_r4_partner_changed",
+   "kind": "probe",
+   "what": "proof line 51685: partner tile 1 replaced by 2",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 51778: reason 4 does not hold on the removed piece (tile 0, bin 6)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K6a_final_leaf_deleted",
+   "kind": "forced",
+   "what": "last proof line removed",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "proof tree ends before a leaf"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K6b_second_child_deleted",
+   "kind": "forced",
+   "what": "proof lines 75725 to 151447 (second child of the split at line 1) removed",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "proof tree ends before a leaf"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K6c_rho_half",
+   "kind": "forced",
+   "what": "RHO 1/2",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "header: RHO differs from the configuration"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K6d_mark_moved",
+   "kind": "forced",
+   "what": "first mark's x raised by 1/1000",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "header: mark 0 differs from the configuration"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K6e_reason2_unowned",
+   "kind": "forced",
+   "what": "proof line 4: mark 1 replaced by unowned mark 6",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 97: reason 2: mark is not in ASSIGNED"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r0_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 2: C 1197708660 lowered by 1",
+   "e1check": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r0_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 2: C 1197708660 lowered by 1024",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 95: reason 0 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r0_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 2: C 1197708660 lowered by 102400",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 95: reason 0 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r1_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 6: C 1200112593 lowered by 1",
+   "e1check": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r1_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 6: C 1200112593 lowered by 1024",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 99: reason 1 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r1_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 6: C 1200112593 lowered by 102400",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 99: reason 1 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r2_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 4: C 1195918866 lowered by 1",
+   "e1check": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r2_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 4: C 1195918866 lowered by 1024",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 97: reason 2 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r2_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 4: C 1195918866 lowered by 102400",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 97: reason 2 does not hold on the removed piece (tile 0, bin 0)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r4_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 51686: C 1262933465 lowered by 1",
+   "e1check": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "why": ""
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r4_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 51686: C 1262933465 lowered by 1024",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 51779: reason 4 does not hold on the removed piece (tile 0, bin 6)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r4_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 51686: C 1262933465 lowered by 102400",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 51779: reason 4 does not hold on the removed piece (tile 0, bin 6)"
+  },
+  {
+   "dir": "mut-split",
+   "id": "K7_r4_partner_changed",
+   "kind": "probe",
+   "what": "proof line 51686: partner tile 1 replaced by 2",
+   "e1check": "REJECT",
+   "r1114_check": "REJECT",
+   "why": "line 51779: reason 4 does not hold on the removed piece (tile 0, bin 6)"
+  }
+ ],
+ "table_wrong": 0,
+ "forced_accepted_by_e1check": 0,
+ "disagreements": 0,
+ "verdict": "E1CHECK_AS_EXPECTED"
+}

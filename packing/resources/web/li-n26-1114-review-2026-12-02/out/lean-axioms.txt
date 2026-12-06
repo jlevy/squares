@@ -1,0 +1,39 @@
+# lake env lean R1114Axioms.lean, after the build (review lane r1114)
+# import Sq26Lean.Class2.Assemble
+# import Sq26Lean.Known.Packs26
+# import Sq26Lean.CoreLemma.Main
+# import Sq26Lean.CP.Main
+# import Sq26Lean.Checker.Main
+# import Sq26Lean.Class2.Sound
+# import Sq26Lean.Tree.Inst
+# import Sq26Lean.Framework.Assembly
+# 
+# #check @Sq26.packs_26_iff_of_complete
+# #print axioms Sq26.packs_26_iff_of_complete
+# #print axioms Sq26.packs_26_U
+# #print axioms Sq26.core_lemma
+# #print axioms Sq26.cp_master_L0
+# #print axioms Sq26.checkCert_sound
+# #print axioms Sq26.Tree.classTreesOK2_sound
+# #print axioms Sq26.Tree.classTreesFastOK_sound
+# #print axioms Sq26.Tree.treeCheck_sound_tileFam
+# #print axioms Sq26.sInf_packs_26_of_iff
+# #print axioms Sq26.masterSideGE_of_run
+# #print axioms Sq26.masterSideGE_of_treeRun
+Sq26.packs_26_iff_of_complete : ∀ (exDone treeDone treeRem openCls : List Sq26.Quad),
+  Sq26.coverOK (exDone ++ (treeDone ++ (treeRem ++ openCls))) = true →
+    Sq26.ExternalRun SqCheck.masterBoard exDone →
+      Sq26.ExternalTreeRun2 SqCheck.masterBoard treeDone →
+        Sq26.ExternalTreeRun2 SqCheck.masterBoard treeRem →
+          (∀ q ∈ openCls, Sq26.MasterSideGE q) → ∀ (L : ℝ), Sq26.Packs 26 L ↔ Sq26.U ≤ L
+'Sq26.packs_26_iff_of_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.packs_26_U' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.core_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.cp_master_L0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.checkCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.Tree.classTreesOK2_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.Tree.classTreesFastOK_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.Tree.treeCheck_sound_tileFam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.sInf_packs_26_of_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.masterSideGE_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq26.masterSideGE_of_treeRun' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,96 @@
+{
+ "source": "base_class_6_8_16_22.cert.gz",
+ "unowned": [
+  6,
+  8,
+  16,
+  22
+ ],
+ "mutations": [
+  {
+   "id": "K6a_final_leaf_deleted",
+   "kind": "forced",
+   "what": "last proof line removed"
+  },
+  {
+   "id": "K6c_rho_half",
+   "kind": "forced",
+   "what": "RHO 1/2"
+  },
+  {
+   "id": "K6d_mark_moved",
+   "kind": "forced",
+   "what": "first mark's x raised by 1/1000"
+  },
+  {
+   "id": "K6e_reason2_unowned",
+   "kind": "forced",
+   "what": "proof line 3: mark 1 replaced by unowned mark 6"
+  },
+  {
+   "id": "K7_r0_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 1"
+  },
+  {
+   "id": "K7_r0_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 1024"
+  },
+  {
+   "id": "K7_r0_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 1: C 1197708660 lowered by 102400"
+  },
+  {
+   "id": "K7_r1_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 1"
+  },
+  {
+   "id": "K7_r1_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 1024"
+  },
+  {
+   "id": "K7_r1_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 5: C 1200112593 lowered by 102400"
+  },
+  {
+   "id": "K7_r2_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 1"
+  },
+  {
+   "id": "K7_r2_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 1024"
+  },
+  {
+   "id": "K7_r2_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 3: C 1195918866 lowered by 102400"
+  },
+  {
+   "id": "K7_r4_C_minus_1",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 1"
+  },
+  {
+   "id": "K7_r4_C_minus_1024",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 1024"
+  },
+  {
+   "id": "K7_r4_C_minus_102400",
+   "kind": "probe",
+   "what": "proof line 51685: C 1262933465 lowered by 102400"
+  },
+  {
+   "id": "K7_r4_partner_changed",
+   "kind": "probe",
+   "what": "proof line 51685: partner tile 1 replaced by 2"
+  }
+ ]
+}
