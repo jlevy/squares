@@ -1,0 +1,59 @@
+{
+  "runs": [
+    {
+      "name": "ctrl_BC_16_transverse",
+      "active_tilts": "BC",
+      "side": 4.82287,
+      "bc_transverse": true,
+      "starts": 30,
+      "feasible_starts": 7,
+      "best_min_gap": 0.00635099,
+      "best_bc_transverse_gap": 0.22596597,
+      "elapsed_s": 26.39
+    },
+    {
+      "name": "ctrl_ABCD_18_free_4_828",
+      "active_tilts": "ABCD",
+      "side": 4.828,
+      "bc_transverse": false,
+      "starts": 40,
+      "feasible_starts": 0,
+      "best_min_gap": -0.085,
+      "best_bc_transverse_gap": 0.0,
+      "elapsed_s": 155.16
+    },
+    {
+      "name": "search_ABC_17_transverse",
+      "active_tilts": "ABC",
+      "side": 4.82287,
+      "bc_transverse": true,
+      "starts": 80,
+      "feasible_starts": 0,
+      "best_min_gap": -0.00738776,
+      "best_bc_transverse_gap": -0.00522392,
+      "elapsed_s": 325.23
+    },
+    {
+      "name": "search_BCD_17_transverse",
+      "active_tilts": "BCD",
+      "side": 4.82287,
+      "bc_transverse": true,
+      "starts": 80,
+      "feasible_starts": 0,
+      "best_min_gap": -0.0067113,
+      "best_bc_transverse_gap": -0.00474558,
+      "elapsed_s": 186.63
+    },
+    {
+      "name": "search_ABCD_18_transverse",
+      "active_tilts": "ABCD",
+      "side": 4.82287,
+      "bc_transverse": true,
+      "starts": 80,
+      "feasible_starts": 0,
+      "best_min_gap": -0.0538481,
+      "best_bc_transverse_gap": -0.03807635,
+      "elapsed_s": 218.68
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "witness_check": {
+    "valid": true,
+    "errors": [],
+    "square_count": 16,
+    "pair_count": 120,
+    "min_wall_margin": 0.1309566500001669,
+    "min_mark_margin": 0.1309666500001669,
+    "min_box_margin": 6e-16,
+    "min_pair_gap": 0.1309566499996676,
+    "min_pair_names": [
+      "F9",
+      "B"
+    ],
+    "bc_dy": 1.175021671192645,
+    "bc_dx": 0.1083431454721191,
+    "bc_transverse": {
+      "B": {
+        "angle_deg": -5.729577961621468e-06,
+        "forward_projection": 1.1750216603583246,
+        "backward_projection": -1.1750216603583246,
+        "required_support": 1.042916468994515,
+        "forward_clearance": 0.13210519136380944,
+        "backward_clearance": -2.2179381293528393,
+        "forward_separates": true
+      },
+      "C": {
+        "angle_deg": -5.1567305893828435,
+        "forward_projection": 1.1605279085082967,
+        "backward_projection": -1.1605279085082967,
+        "required_support": 1.042916468994515,
+        "forward_clearance": 0.11761143951378167,
+        "backward_clearance": -2.203444377502812,
+        "forward_separates": true
+      }
+    }
+  },
+  "negative_controls": [
+    {
+      "mutation": "wall_violation_F1",
+      "rejected": true
+    },
+    {
+      "mutation": "box_violation_B",
+      "rejected": true
+    },
+    {
+      "mutation": "positive_angle_B",
+      "rejected": true
+    },
+    {
+      "mutation": "bc_overlap",
+      "rejected": true
+    },
+    {
+      "mutation": "mark_on_boundary_F1",
+      "rejected": true
+    }
+  ],
+  "all_controls_rejected": true
+}

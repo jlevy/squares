@@ -1559,6 +1559,18 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md
+    role: review
+    authority: record
+    lifecycle: retained
 
 
   - {path: packing/cases/register_candidates/think-4z8z-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}

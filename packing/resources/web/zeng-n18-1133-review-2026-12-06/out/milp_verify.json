@@ -1,0 +1,933 @@
+{
+  "direct_runs": [
+    {
+      "name": "claim_BCD_17",
+      "active_tilts": "BCD",
+      "side": "482287/100000",
+      "step": "1/50",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": null,
+      "eps": 1e-05,
+      "status": "INFEASIBLE",
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "vars": 5674,
+      "binaries": 5607,
+      "constraints": 8157,
+      "surviving_bands": {
+        "B": 21,
+        "C": 21,
+        "D": 17
+      },
+      "elapsed_s": 6.175
+    },
+    {
+      "name": "claim_ABCD_18_full",
+      "active_tilts": "ABCD",
+      "side": "482287/100000",
+      "step": "1/50",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": null,
+      "eps": 1e-05,
+      "status": "INFEASIBLE",
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "vars": 7349,
+      "binaries": 7267,
+      "constraints": 10945,
+      "surviving_bands": {
+        "A": 21,
+        "B": 21,
+        "C": 21,
+        "D": 17
+      },
+      "elapsed_s": 11.191
+    },
+    {
+      "name": "claim_ABCD_18_split_B0_C0",
+      "active_tilts": "ABCD",
+      "side": "482287/100000",
+      "step": "3/200",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": {
+        "B": [
+          "0",
+          "20711/100000"
+        ],
+        "C": [
+          "0",
+          "20711/100000"
+        ]
+      },
+      "eps": 1e-05,
+      "status": "INFEASIBLE",
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "vars": 6678,
+      "binaries": 6596,
+      "constraints": 9919,
+      "surviving_bands": {
+        "A": 28,
+        "B": 14,
+        "C": 14,
+        "D": 22
+      },
+      "elapsed_s": 7.127
+    },
+    {
+      "name": "claim_ABCD_18_split_B0_C1",
+      "active_tilts": "ABCD",
+      "side": "482287/100000",
+      "step": "3/200",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": {
+        "B": [
+          "0",
+          "20711/100000"
+        ],
+        "C": [
+          "20711/100000",
+          "20711/50000"
+        ]
+      },
+      "eps": 1e-05,
+      "status": "INFEASIBLE",
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "vars": 6819,
+      "binaries": 6737,
+      "constraints": 10236,
+      "surviving_bands": {
+        "A": 28,
+        "B": 14,
+        "C": 14,
+        "D": 22
+      },
+      "elapsed_s": 9.188
+    },
+    {
+      "name": "claim_ABCD_18_split_B1_C0",
+      "active_tilts": "ABCD",
+      "side": "482287/100000",
+      "step": "3/200",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": {
+        "B": [
+          "20711/100000",
+          "20711/50000"
+        ],
+        "C": [
+          "0",
+          "20711/100000"
+        ]
+      },
+      "eps": 1e-05,
+      "status": "INFEASIBLE",
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "vars": 6919,
+      "binaries": 6837,
+      "constraints": 10358,
+      "surviving_bands": {
+        "A": 28,
+        "B": 14,
+        "C": 14,
+        "D": 22
+      },
+      "elapsed_s": 6.9
+    },
+    {
+      "name": "claim_ABCD_18_split_B1_C1",
+      "active_tilts": "ABCD",
+      "side": "482287/100000",
+      "step": "3/200",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": {
+        "B": [
+          "20711/100000",
+          "20711/50000"
+        ],
+        "C": [
+          "20711/100000",
+          "20711/50000"
+        ]
+      },
+      "eps": 1e-05,
+      "status": "INFEASIBLE",
+      "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+      "vars": 7060,
+      "binaries": 6978,
+      "constraints": 10675,
+      "surviving_bands": {
+        "A": 28,
+        "B": 14,
+        "C": 14,
+        "D": 22
+      },
+      "elapsed_s": 6.951
+    },
+    {
+      "name": "ctrl_BC_16_feasible",
+      "active_tilts": "BC",
+      "side": "482287/100000",
+      "step": "1/50",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": null,
+      "eps": 1e-05,
+      "status": "FEASIBLE",
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "vars": 3973,
+      "binaries": 3920,
+      "constraints": 5579,
+      "surviving_bands": {
+        "B": 21,
+        "C": 21
+      },
+      "elapsed_s": 4.159
+    },
+    {
+      "name": "ctrl_ABC_relaxed_side_4_95",
+      "active_tilts": "ABC",
+      "side": "99/20",
+      "step": "1/50",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": null,
+      "eps": 1e-05,
+      "status": "FEASIBLE",
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "vars": 5435,
+      "binaries": 5368,
+      "constraints": 7887,
+      "surviving_bands": {
+        "A": 21,
+        "B": 21,
+        "C": 21
+      },
+      "elapsed_s": 36.922
+    },
+    {
+      "name": "ctrl_BCD_relaxed_side_4_95",
+      "active_tilts": "BCD",
+      "side": "99/20",
+      "step": "1/50",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": null,
+      "eps": 1e-05,
+      "status": "FEASIBLE",
+      "solver_message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+      "vars": 6473,
+      "binaries": 6406,
+      "constraints": 9206,
+      "surviving_bands": {
+        "B": 21,
+        "C": 21,
+        "D": 21
+      },
+      "elapsed_s": 7.736
+    },
+    {
+      "name": "ctrl_ABCD_relaxed_side_5_10",
+      "active_tilts": "ABCD",
+      "side": "51/10",
+      "step": "1/50",
+      "bc_transverse": true,
+      "pairwise_cores": false,
+      "angle_ranges": null,
+      "eps": 1e-05,
+      "status": "TIME_LIMIT",
+      "solver_message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "vars": 8080,
+      "binaries": 7998,
+      "constraints": 12673,
+      "surviving_bands": {
+        "A": 21,
+        "B": 21,
+        "C": 21,
+        "D": 21
+      },
+      "elapsed_s": 52.787
+    },
+    {
+      "name": "ctrl_ABCD_no_transverse_4_95",
+      "active_tilts": "ABCD",
+      "side": "99/20",
+      "step": "1/50",
+      "bc_transverse": false,
+      "pairwise_cores": false,
+      "angle_ranges": null,
+      "eps": 1e-05,
+      "status": "TIME_LIMIT",
+      "solver_message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "vars": 8398,
+      "binaries": 8316,
+      "constraints": 12467,
+      "surviving_bands": {
+        "A": 21,
+        "B": 21,
+        "C": 21,
+        "D": 21
+      },
+      "elapsed_s": 51.117
+    }
+  ],
+  "abc_17_partition": {
+    "all_infeasible": true,
+    "closed_leaves": 19,
+    "unresolved_leaves": 0,
+    "coverage_fraction": 1.0,
+    "exact_volume_match": true,
+    "leaves": [
+      {
+        "name": "claim_ABC_17_leaf_0",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "0",
+            "20711/200000"
+          ],
+          "B": [
+            "0",
+            "20711/100000"
+          ],
+          "C": [
+            "0",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 5009,
+        "binaries": 4942,
+        "constraints": 6896,
+        "surviving_bands": {
+          "A": 6,
+          "B": 11,
+          "C": 21
+        },
+        "elapsed_s": 3.548
+      },
+      {
+        "name": "claim_ABC_17_leaf_1",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "0",
+            "20711/200000"
+          ],
+          "B": [
+            "20711/100000",
+            "20711/50000"
+          ],
+          "C": [
+            "0",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 5048,
+        "binaries": 4981,
+        "constraints": 7046,
+        "surviving_bands": {
+          "A": 6,
+          "B": 11,
+          "C": 21
+        },
+        "elapsed_s": 3.808
+      },
+      {
+        "name": "claim_ABC_17_leaf_2",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "20711/200000",
+            "20711/100000"
+          ],
+          "B": [
+            "0",
+            "20711/100000"
+          ],
+          "C": [
+            "0",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 4918,
+        "binaries": 4851,
+        "constraints": 6801,
+        "surviving_bands": {
+          "A": 6,
+          "B": 11,
+          "C": 21
+        },
+        "elapsed_s": 14.494
+      },
+      {
+        "name": "claim_ABC_17_leaf_5",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "B": [
+            "0",
+            "20711/100000"
+          ],
+          "C": [
+            "20711/100000",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 3500,
+        "binaries": 3433,
+        "constraints": 4917,
+        "surviving_bands": {
+          "A": 6,
+          "B": 11,
+          "C": 11
+        },
+        "elapsed_s": 16.299
+      },
+      {
+        "name": "claim_ABC_17_leaf_3",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "20711/200000",
+            "20711/100000"
+          ],
+          "B": [
+            "20711/100000",
+            "20711/50000"
+          ],
+          "C": [
+            "0",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 4985,
+        "binaries": 4918,
+        "constraints": 6992,
+        "surviving_bands": {
+          "A": 6,
+          "B": 11,
+          "C": 21
+        },
+        "elapsed_s": 23.091
+      },
+      {
+        "name": "claim_ABC_17_leaf_4",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "B": [
+            "0",
+            "20711/100000"
+          ],
+          "C": [
+            "0",
+            "20711/100000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 3375,
+        "binaries": 3308,
+        "constraints": 4629,
+        "surviving_bands": {
+          "A": 6,
+          "B": 11,
+          "C": 11
+        },
+        "elapsed_s": 28.261
+      },
+      {
+        "name": "claim_ABC_17_leaf_9",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "0",
+            "20711/100000"
+          ],
+          "C": [
+            "20711/100000",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 3497,
+        "binaries": 3430,
+        "constraints": 4906,
+        "surviving_bands": {
+          "A": 6,
+          "B": 11,
+          "C": 11
+        },
+        "elapsed_s": 26.281
+      },
+      {
+        "name": "claim_ABC_17_leaf_7",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "B": [
+            "20711/100000",
+            "20711/50000"
+          ],
+          "C": [
+            "20711/100000",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 3671,
+        "binaries": 3604,
+        "constraints": 5212,
+        "surviving_bands": {
+          "A": 6,
+          "B": 11,
+          "C": 11
+        },
+        "elapsed_s": 39.244
+      },
+      {
+        "name": "claim_ABC_17_leaf_10",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "0",
+            "20711/200000"
+          ],
+          "C": [
+            "0",
+            "20711/100000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 2511,
+        "binaries": 2444,
+        "constraints": 3477,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 11
+        },
+        "elapsed_s": 20.091
+      },
+      {
+        "name": "claim_ABC_17_leaf_11",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "20711/200000",
+            "20711/100000"
+          ],
+          "C": [
+            "0",
+            "20711/100000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 2593,
+        "binaries": 2526,
+        "constraints": 3565,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 11
+        },
+        "elapsed_s": 23.392
+      },
+      {
+        "name": "claim_ABC_17_leaf_9",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "B": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "C": [
+            "0",
+            "20711/100000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 2545,
+        "binaries": 2478,
+        "constraints": 3600,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 11
+        },
+        "elapsed_s": 37.006
+      },
+      {
+        "name": "claim_ABC_17_leaf_15",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "C": [
+            "20711/100000",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 2807,
+        "binaries": 2740,
+        "constraints": 4034,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 11
+        },
+        "elapsed_s": 33.409
+      },
+      {
+        "name": "claim_ABC_17_leaf_14",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "C": [
+            "20711/100000",
+            "20711/50000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 2824,
+        "binaries": 2757,
+        "constraints": 4018,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 11
+        },
+        "elapsed_s": 43.87
+      },
+      {
+        "name": "claim_ABC_17_leaf_13",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "B": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "C": [
+            "0",
+            "20711/200000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 1931,
+        "binaries": 1864,
+        "constraints": 2729,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 6
+        },
+        "elapsed_s": 9.374
+      },
+      {
+        "name": "claim_ABC_17_leaf_14",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "B": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "C": [
+            "20711/200000",
+            "20711/100000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 2004,
+        "binaries": 1937,
+        "constraints": 2816,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 6
+        },
+        "elapsed_s": 17.478
+      },
+      {
+        "name": "claim_ABC_17_leaf_17",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "C": [
+            "0",
+            "20711/200000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 1966,
+        "binaries": 1899,
+        "constraints": 2806,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 6
+        },
+        "elapsed_s": 10.642
+      },
+      {
+        "name": "claim_ABC_17_leaf_16",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "C": [
+            "20711/200000",
+            "20711/100000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 2019,
+        "binaries": 1952,
+        "constraints": 2834,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 6
+        },
+        "elapsed_s": 21.734
+      },
+      {
+        "name": "claim_ABC_17_leaf_18",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "C": [
+            "20711/200000",
+            "20711/100000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 2018,
+        "binaries": 1951,
+        "constraints": 2861,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 6
+        },
+        "elapsed_s": 9.696
+      },
+      {
+        "name": "claim_ABC_17_leaf_15",
+        "active_tilts": "ABC",
+        "side": "482287/100000",
+        "step": "1/50",
+        "bc_transverse": true,
+        "pairwise_cores": true,
+        "angle_ranges": {
+          "A": [
+            "62133/200000",
+            "20711/50000"
+          ],
+          "B": [
+            "20711/100000",
+            "62133/200000"
+          ],
+          "C": [
+            "0",
+            "20711/200000"
+          ]
+        },
+        "eps": 1e-05,
+        "status": "INFEASIBLE",
+        "solver_message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)",
+        "vars": 1943,
+        "binaries": 1876,
+        "constraints": 2748,
+        "surviving_bands": {
+          "A": 6,
+          "B": 6,
+          "C": 6
+        },
+        "elapsed_s": 29.527
+      }
+    ],
+    "unresolved": []
+  }
+}

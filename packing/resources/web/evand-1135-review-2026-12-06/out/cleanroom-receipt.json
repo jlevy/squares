@@ -1,0 +1,1920 @@
+{
+  "schema": "evand-1135-cleanroom-receipt/v1",
+  "source_commit": "e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
+  "python_version": "3.14.7 (main, Aug 25 2026, 13:50:14) [Clang 22.1.3 ]",
+  "all_passed": true,
+  "total_wall_seconds": 348.318,
+  "self_test": {
+    "all_passed": true,
+    "passed": 18,
+    "total": 18,
+    "checks": [
+      {
+        "name": "aligned_touch",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "aligned_sep_1e-30",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "aligned_overlap_1e-30",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "corner_touch",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "rot_345_unit_and_extent",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "rot_345_vertex_touch",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "rot_345_vertex_overlap",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "duplicate_square",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_non_ascii",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_crlf",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_no_final_lf",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_count_mismatch",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_decimal_token",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_zero_denom",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_leading_plus",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_four_tokens",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_blank_line",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "parser_refuses_negative_side",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "license": {
+    "path": "LICENSE",
+    "bytes": 1068,
+    "sha256": "c51886c0f7e6724a7d89fc22cb237a1688ba1bbff04cb21a13b8e1a01fb15578",
+    "is_mit": true,
+    "first_lines": [
+      "MIT License",
+      "",
+      "Copyright (c) 2026 Evan Daniel",
+      ""
+    ]
+  },
+  "regularized_side_equality": {
+    "209": {
+      "primary_side": "3735330610314825174168345231607/250000000000000000000000000000",
+      "regularized_side": "3735330610314825174168345231607/250000000000000000000000000000",
+      "identical_exact_side": true
+    },
+    "229": {
+      "primary_side": "15649818082209987009755870458561/1000000000000000000000000000000",
+      "regularized_side": "15649818082209987009755870458561/1000000000000000000000000000000",
+      "identical_exact_side": true
+    },
+    "234": {
+      "primary_side": "1580455497748178104131245456063/100000000000000000000000000000",
+      "regularized_side": "1580455497748178104131245456063/100000000000000000000000000000",
+      "identical_exact_side": true
+    },
+    "240": {
+      "primary_side": "3991148396884170024037178446587/250000000000000000000000000000",
+      "regularized_side": "3991148396884170024037178446587/250000000000000000000000000000",
+      "identical_exact_side": true
+    },
+    "261": {
+      "primary_side": "16671025212808222243424797933341/1000000000000000000000000000000",
+      "regularized_side": "16671025212808222243424797933341/1000000000000000000000000000000",
+      "identical_exact_side": true
+    },
+    "271": {
+      "primary_side": "16948940028371125146630101077623/1000000000000000000000000000000",
+      "regularized_side": "16948940028371125146630101077623/1000000000000000000000000000000",
+      "identical_exact_side": true
+    },
+    "273": {
+      "primary_side": "679124774537204479195882034159/40000000000000000000000000000",
+      "regularized_side": "679124774537204479195882034159/40000000000000000000000000000",
+      "identical_exact_side": true
+    },
+    "308": {
+      "primary_side": "17995554047368946461081105844977/1000000000000000000000000000000",
+      "regularized_side": "17995554047368946461081105844977/1000000000000000000000000000000",
+      "identical_exact_side": true
+    }
+  },
+  "certificates": [
+    {
+      "n": 209,
+      "filename": "s209_1204.cert",
+      "is_primary": true,
+      "bytes": 36062,
+      "sha256_expected": "580180f557d5fec601aa2a92fb35b4a52163a8925477e0f589d63720cc2462ff",
+      "sha256_actual": "580180f557d5fec601aa2a92fb35b4a52163a8925477e0f589d63720cc2462ff",
+      "sha256_match": true,
+      "header_comment": "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py",
+      "side_exact": "3735330610314825174168345231607/250000000000000000000000000000",
+      "side_decimal_30": "14.941322441259300696673380926428",
+      "side_ceil_12": "14.941322441260",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "14.9413224412593007",
+      "verification": {
+        "valid": true,
+        "n": 209,
+        "pairs_checked": 21736,
+        "aabb_overlap_pairs_clipped": 260,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 91,
+          "line": 93,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            12,
+            60
+          ],
+          "lines": [
+            14,
+            62
+          ],
+          "gap_exact": "2561819705954244781106956918388952312175492644087811335725759958958694112524282574113/256181970595424807200890876730221472721251784103653687692949987310736100000000000000000000000000000000000",
+          "gap_float": 9.999999999999987e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 14.9413224412593,
+          "y_min_float": 5e-21,
+          "y_max_float": 14.9413224412593,
+          "span_x_float": 14.9413224412593,
+          "span_y_float": 14.9413224412593,
+          "side_minus_max_coord_float": 5.00000000042035e-21
+        },
+        "elapsed_seconds": 9.339
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 22,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 22,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              12,
+              60
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 91,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.6293251964793998,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 136,
+            "clip_overlaps": 136,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 209,
+      "filename": "s209_1204_regularized.cert",
+      "is_primary": false,
+      "bytes": 34697,
+      "sha256_expected": "a5553c9116bf3989bab0d154751df57738f38524936ac943229c4c66db242e47",
+      "sha256_actual": "a5553c9116bf3989bab0d154751df57738f38524936ac943229c4c66db242e47",
+      "sha256_match": true,
+      "header_comment": "# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py",
+      "side_exact": "3735330610314825174168345231607/250000000000000000000000000000",
+      "side_decimal_30": "14.941322441259300696673380926428",
+      "side_ceil_12": "14.941322441260",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "14.9413224412593007",
+      "verification": {
+        "valid": true,
+        "n": 209,
+        "pairs_checked": 21736,
+        "aabb_overlap_pairs_clipped": 252,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 91,
+          "line": 93,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            1,
+            176
+          ],
+          "lines": [
+            3,
+            178
+          ],
+          "gap_exact": "2561819705954244781106956918388952312175492644087811335725759958958694112524282574113/256181970595424807200890876730221472721251784103653687692949987310736100000000000000000000000000000000000",
+          "gap_float": 9.999999999999987e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 14.9413224412593,
+          "y_min_float": 5e-21,
+          "y_max_float": 14.9413224412593,
+          "span_x_float": 14.9413224412593,
+          "span_y_float": 14.9413224412593,
+          "side_minus_max_coord_float": 5.00000000042035e-21
+        },
+        "elapsed_seconds": 8.325
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 28,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 28,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              1,
+              176
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 91,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.6293251964793998,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 132,
+            "clip_overlaps": 132,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 229,
+      "filename": "s229_1204.cert",
+      "is_primary": true,
+      "bytes": 38107,
+      "sha256_expected": "04d7f86a9e61a22e761528b422fe1ff5ddba4b1c10abf72c2d00b64eff2bbe76",
+      "sha256_actual": "04d7f86a9e61a22e761528b422fe1ff5ddba4b1c10abf72c2d00b64eff2bbe76",
+      "sha256_match": true,
+      "header_comment": "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py",
+      "side_exact": "15649818082209987009755870458561/1000000000000000000000000000000",
+      "side_decimal_30": "15.649818082209987009755870458561",
+      "side_ceil_12": "15.649818082210",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "15.6498180822099871",
+      "verification": {
+        "valid": true,
+        "n": 229,
+        "pairs_checked": 26106,
+        "aabb_overlap_pairs_clipped": 178,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 30,
+          "line": 32,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            138,
+            142
+          ],
+          "lines": [
+            140,
+            144
+          ],
+          "gap_exact": "2105362888917183473886322382539886801860969881189058732355636000068995130906229495531/210536288891718516973114319850116665767717666700182551662626886072676980000000000000000000000000000000000",
+          "gap_float": 9.999999999999992e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 15.649818082209986,
+          "y_min_float": 5e-21,
+          "y_max_float": 15.649818082209986,
+          "span_x_float": 15.649818082209986,
+          "span_y_float": 15.649818082209986,
+          "side_minus_max_coord_float": 5.00000000095783e-21
+        },
+        "elapsed_seconds": 11.505
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 21,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 21,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              138,
+              142
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 30,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 85,
+            "clip_overlaps": 85,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 229,
+      "filename": "s229_1204_regularized.cert",
+      "is_primary": false,
+      "bytes": 33954,
+      "sha256_expected": "5ab786a907a676c29f61c4bdc3136a5fcf95fffbd737358719c4ea00a7028f83",
+      "sha256_actual": "5ab786a907a676c29f61c4bdc3136a5fcf95fffbd737358719c4ea00a7028f83",
+      "sha256_match": true,
+      "header_comment": "# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py",
+      "side_exact": "15649818082209987009755870458561/1000000000000000000000000000000",
+      "side_decimal_30": "15.649818082209987009755870458561",
+      "side_ceil_12": "15.649818082210",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "15.6498180822099871",
+      "verification": {
+        "valid": true,
+        "n": 229,
+        "pairs_checked": 26106,
+        "aabb_overlap_pairs_clipped": 174,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 201,
+          "line": 203,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            33,
+            36
+          ],
+          "lines": [
+            35,
+            38
+          ],
+          "gap_exact": "20576806132766196452435622985141461837320293405846447866151215253785822242756173291/2057680613276621693433604842832943505239120809576669129566458777005028125000000000000000000000000000000",
+          "gap_float": 9.99999999999999e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 15.649818082209986,
+          "y_min_float": 5e-21,
+          "y_max_float": 15.649818082209986,
+          "span_x_float": 15.649818082209986,
+          "span_y_float": 15.649818082209986,
+          "side_minus_max_coord_float": 5.00000000095783e-21
+        },
+        "elapsed_seconds": 9.115
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 28,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 28,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              33,
+              36
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 201,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 75,
+            "clip_overlaps": 75,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 234,
+      "filename": "s234_1204.cert",
+      "is_primary": true,
+      "bytes": 42719,
+      "sha256_expected": "707fec4a7cbb958989463b280dff44e3b4691ca2c042b580a7f98415557d9758",
+      "sha256_actual": "707fec4a7cbb958989463b280dff44e3b4691ca2c042b580a7f98415557d9758",
+      "sha256_match": true,
+      "header_comment": "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py",
+      "side_exact": "1580455497748178104131245456063/100000000000000000000000000000",
+      "side_decimal_30": "15.804554977481781041312454560630",
+      "side_ceil_12": "15.804554977482",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "15.8045549774817811",
+      "verification": {
+        "valid": true,
+        "n": 234,
+        "pairs_checked": 27261,
+        "aabb_overlap_pairs_clipped": 281,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 102,
+          "line": 104,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            34,
+            35
+          ],
+          "lines": [
+            36,
+            37
+          ],
+          "gap_exact": "41239897265036524972905063412581705078252375681292186125787305276530023504421004429/4123989726503656289053998574067784931174195085105424435974719506416900000000000000000000000000000000000",
+          "gap_float": 9.99999999999999e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 15.80455497748178,
+          "y_min_float": 5e-21,
+          "y_max_float": 15.80455497748178,
+          "span_x_float": 15.80455497748178,
+          "span_y_float": 15.80455497748178,
+          "side_minus_max_coord_float": 5.00000000071033e-21
+        },
+        "elapsed_seconds": 17.494
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 21,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 21,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              34,
+              35
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 102,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.6701697501835182,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 110,
+            "clip_overlaps": 110,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 234,
+      "filename": "s234_1204_regularized.cert",
+      "is_primary": false,
+      "bytes": 40609,
+      "sha256_expected": "8f9c2e2a7d0a6821dd785b4518b8fc55474cc5f363f2062967ab7d0b5d9f54ec",
+      "sha256_actual": "8f9c2e2a7d0a6821dd785b4518b8fc55474cc5f363f2062967ab7d0b5d9f54ec",
+      "sha256_match": true,
+      "header_comment": "# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py",
+      "side_exact": "1580455497748178104131245456063/100000000000000000000000000000",
+      "side_decimal_30": "15.804554977481781041312454560630",
+      "side_ceil_12": "15.804554977482",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "15.8045549774817811",
+      "verification": {
+        "valid": true,
+        "n": 234,
+        "pairs_checked": 27261,
+        "aabb_overlap_pairs_clipped": 273,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 100,
+          "line": 102,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            40,
+            46
+          ],
+          "lines": [
+            42,
+            48
+          ],
+          "gap_exact": "41239897265036521062171779911079704604933043770650391503636292428752379509467503969/4123989726503656289053998574067784931174195085105424435974719506416900000000000000000000000000000000000",
+          "gap_float": 9.99999999999999e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 15.80455497748178,
+          "y_min_float": 5e-21,
+          "y_max_float": 15.80455497748178,
+          "span_x_float": 15.80455497748178,
+          "span_y_float": 15.80455497748178,
+          "side_minus_max_coord_float": 5.00000000071033e-21
+        },
+        "elapsed_seconds": 19.101
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 24,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 24,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              40,
+              46
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 100,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.6708323064953103,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 116,
+            "clip_overlaps": 116,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 240,
+      "filename": "s240_1204.cert",
+      "is_primary": true,
+      "bytes": 38170,
+      "sha256_expected": "c842b715b075157c8f7490b7fb8d3f0935de9e3b42924c9452deb0241470fba6",
+      "sha256_actual": "c842b715b075157c8f7490b7fb8d3f0935de9e3b42924c9452deb0241470fba6",
+      "sha256_match": true,
+      "header_comment": "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py",
+      "side_exact": "3991148396884170024037178446587/250000000000000000000000000000",
+      "side_decimal_30": "15.964593587536680096148713786348",
+      "side_ceil_12": "15.964593587537",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "15.9645935875366801",
+      "verification": {
+        "valid": true,
+        "n": 240,
+        "pairs_checked": 28680,
+        "aabb_overlap_pairs_clipped": 232,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 1,
+          "line": 3,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            176,
+            177
+          ],
+          "lines": [
+            178,
+            179
+          ],
+          "gap_exact": "650616505515784215990781208951680602354177412856538710159807273050604694767426598261/65061650551578476559371484096669495260756105132923385651392441848203225000000000000000000000000000000000",
+          "gap_float": 9.999999999999992e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 15.96459358753668,
+          "y_min_float": 5e-21,
+          "y_max_float": 15.96459358753668,
+          "span_x_float": 15.96459358753668,
+          "span_y_float": 15.96459358753668,
+          "side_minus_max_coord_float": 5.00000000035272e-21
+        },
+        "elapsed_seconds": 21.851
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 29,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 29,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              176,
+              177
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 1,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 112,
+            "clip_overlaps": 112,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 240,
+      "filename": "s240_1204_regularized.cert",
+      "is_primary": false,
+      "bytes": 37619,
+      "sha256_expected": "7b8d6dffe6e0b3902127c6506ae733e60d168ccc3da963a1b151551626dd671e",
+      "sha256_actual": "7b8d6dffe6e0b3902127c6506ae733e60d168ccc3da963a1b151551626dd671e",
+      "sha256_match": true,
+      "header_comment": "# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py",
+      "side_exact": "3991148396884170024037178446587/250000000000000000000000000000",
+      "side_decimal_30": "15.964593587536680096148713786348",
+      "side_ceil_12": "15.964593587537",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "15.9645935875366801",
+      "verification": {
+        "valid": true,
+        "n": 240,
+        "pairs_checked": 28680,
+        "aabb_overlap_pairs_clipped": 208,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 1,
+          "line": 3,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            120,
+            121
+          ],
+          "lines": [
+            122,
+            123
+          ],
+          "gap_exact": "2606202125103835728162148976394784588435504037100849656591484793030315205319730745859/260620212510383675919512259003739267872043839093267948756790461129988100000000000000000000000000000000000",
+          "gap_float": 9.999999999999996e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 15.96459358753668,
+          "y_min_float": 5e-21,
+          "y_max_float": 15.96459358753668,
+          "span_x_float": 15.96459358753668,
+          "span_y_float": 15.96459358753668,
+          "side_minus_max_coord_float": 5.00000000035272e-21
+        },
+        "elapsed_seconds": 30.778
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 30,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 30,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              120,
+              121
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 1,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 108,
+            "clip_overlaps": 108,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 261,
+      "filename": "s261_1204.cert",
+      "is_primary": true,
+      "bytes": 39977,
+      "sha256_expected": "dc478d0deca4d654f37d2de8857db6e13c90dd6c9eef9f72b9670fd9c8a8d9bb",
+      "sha256_actual": "dc478d0deca4d654f37d2de8857db6e13c90dd6c9eef9f72b9670fd9c8a8d9bb",
+      "sha256_match": true,
+      "header_comment": "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py",
+      "side_exact": "16671025212808222243424797933341/1000000000000000000000000000000",
+      "side_decimal_30": "16.671025212808222243424797933341",
+      "side_ceil_12": "16.671025212809",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "16.6710252128082223",
+      "verification": {
+        "valid": true,
+        "n": 261,
+        "pairs_checked": 33930,
+        "aabb_overlap_pairs_clipped": 197,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 14,
+          "line": 16,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            99,
+            100
+          ],
+          "lines": [
+            101,
+            102
+          ],
+          "gap_exact": "2136563720174779344548320862226420945223159948200311814498490557945335412502524942691/213656372017478142088539622486299745023188982257388788674082016087392020000000000000000000000000000000000",
+          "gap_float": 9.99999999999999e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 16.67102521280822,
+          "y_min_float": 5e-21,
+          "y_max_float": 16.67102521280822,
+          "span_x_float": 16.67102521280822,
+          "span_y_float": 16.67102521280822,
+          "side_minus_max_coord_float": 5.00000000031904e-21
+        },
+        "elapsed_seconds": 34.835
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 20,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 20,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              99,
+              100
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 14,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 87,
+            "clip_overlaps": 87,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 261,
+      "filename": "s261_1204_regularized.cert",
+      "is_primary": false,
+      "bytes": 37427,
+      "sha256_expected": "71ffd10c5fcda332c91be2bab6533aede5fd9ec7e260809a3f9ca3c2636b46b3",
+      "sha256_actual": "71ffd10c5fcda332c91be2bab6533aede5fd9ec7e260809a3f9ca3c2636b46b3",
+      "sha256_match": true,
+      "header_comment": "# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py",
+      "side_exact": "16671025212808222243424797933341/1000000000000000000000000000000",
+      "side_decimal_30": "16.671025212808222243424797933341",
+      "side_ceil_12": "16.671025212809",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "16.6710252128082223",
+      "verification": {
+        "valid": true,
+        "n": 261,
+        "pairs_checked": 33930,
+        "aabb_overlap_pairs_clipped": 190,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 14,
+          "line": 16,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            197,
+            201
+          ],
+          "lines": [
+            199,
+            203
+          ],
+          "gap_exact": "660052545387521985325732596473991757509857255503192537667973212740518588962036277447/66005254538752278722277932396195608802528773345895703777086674357920100000000000000000000000000000000000",
+          "gap_float": 9.999999999999987e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 16.67102521280822,
+          "y_min_float": 5e-21,
+          "y_max_float": 16.67102521280822,
+          "span_x_float": 16.67102521280822,
+          "span_y_float": 16.67102521280822,
+          "side_minus_max_coord_float": 5.00000000031904e-21
+        },
+        "elapsed_seconds": 29.681
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 32,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 32,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              197,
+              201
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 14,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 85,
+            "clip_overlaps": 85,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 271,
+      "filename": "s271_1204.cert",
+      "is_primary": true,
+      "bytes": 37530,
+      "sha256_expected": "44ce4c6c947b9d2aae3ed6fb968a10ea303589e206906e6e332738b4c7a376e5",
+      "sha256_actual": "44ce4c6c947b9d2aae3ed6fb968a10ea303589e206906e6e332738b4c7a376e5",
+      "sha256_match": true,
+      "header_comment": "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py",
+      "side_exact": "16948940028371125146630101077623/1000000000000000000000000000000",
+      "side_decimal_30": "16.948940028371125146630101077623",
+      "side_ceil_12": "16.948940028372",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "16.9489400283711252",
+      "verification": {
+        "valid": true,
+        "n": 271,
+        "pairs_checked": 36585,
+        "aabb_overlap_pairs_clipped": 195,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 1,
+          "line": 3,
+          "wall": "bottom",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            11,
+            12
+          ],
+          "lines": [
+            13,
+            14
+          ],
+          "gap_exact": "676148791109146699257991694264900744883223337863367690870145096982465562847987673547/67614879110914751217490517713737554007480287738401445201931934360132100000000000000000000000000000000000",
+          "gap_float": 9.999999999999987e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 16.948940028371126,
+          "y_min_float": 5e-21,
+          "y_max_float": 16.948940028371126,
+          "span_x_float": 16.948940028371126,
+          "span_y_float": 16.948940028371126,
+          "side_minus_max_coord_float": 5.00000000028197e-21
+        },
+        "elapsed_seconds": 31.652
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 21,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 21,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              11,
+              12
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 1,
+            "wall": "bottom",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 82,
+            "clip_overlaps": 82,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 271,
+      "filename": "s271_1204_regularized.cert",
+      "is_primary": false,
+      "bytes": 43006,
+      "sha256_expected": "851ee9d69d809cc4573ed3bf2b7376090b34ca51eb0a19f2e0b9ecf687f44309",
+      "sha256_actual": "851ee9d69d809cc4573ed3bf2b7376090b34ca51eb0a19f2e0b9ecf687f44309",
+      "sha256_match": true,
+      "header_comment": "# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py",
+      "side_exact": "16948940028371125146630101077623/1000000000000000000000000000000",
+      "side_decimal_30": "16.948940028371125146630101077623",
+      "side_ceil_12": "16.948940028372",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "16.9489400283711252",
+      "verification": {
+        "valid": true,
+        "n": 271,
+        "pairs_checked": 36585,
+        "aabb_overlap_pairs_clipped": 188,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 241,
+          "line": 243,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            223,
+            227
+          ],
+          "lines": [
+            225,
+            229
+          ],
+          "gap_exact": "84518598888643359251639385604743112638402978045061650729837666411679282505826551757/8451859888864343902186314714217194250935035967300180650241491795016512500000000000000000000000000000000",
+          "gap_float": 9.99999999999999e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 16.948940028371126,
+          "y_min_float": 5e-21,
+          "y_max_float": 16.948940028371126,
+          "span_x_float": 16.948940028371126,
+          "span_y_float": 16.948940028371126,
+          "side_minus_max_coord_float": 5.00000000028197e-21
+        },
+        "elapsed_seconds": 32.498
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 32,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 32,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              223,
+              227
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 241,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 76,
+            "clip_overlaps": 76,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 273,
+      "filename": "s273_1204.cert",
+      "is_primary": true,
+      "bytes": 45160,
+      "sha256_expected": "533d987ccdc5ba2f08181e25eca3c1509d5d14c2398a13e18059a5bc50c89788",
+      "sha256_actual": "533d987ccdc5ba2f08181e25eca3c1509d5d14c2398a13e18059a5bc50c89788",
+      "sha256_match": true,
+      "header_comment": "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py",
+      "side_exact": "679124774537204479195882034159/40000000000000000000000000000",
+      "side_decimal_30": "16.978119363430111979897050853975",
+      "side_ceil_12": "16.978119363431",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "16.9781193634301120",
+      "verification": {
+        "valid": true,
+        "n": 273,
+        "pairs_checked": 37128,
+        "aabb_overlap_pairs_clipped": 319,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 139,
+          "line": 141,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            87,
+            91
+          ],
+          "lines": [
+            89,
+            93
+          ],
+          "gap_exact": "6385697589606635663814080366571511575673390356501533346216229835517679505958993121/638569758960664148085421092018973976942397618437817682825668134268100000000000000000000000000000000000",
+          "gap_float": 9.99999999999999e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 16.97811936343011,
+          "y_min_float": 5e-21,
+          "y_max_float": 16.97811936343011,
+          "span_x_float": 16.97811936343011,
+          "span_y_float": 16.97811936343011,
+          "side_minus_max_coord_float": 5.00000000067027e-21
+        },
+        "elapsed_seconds": 25.697
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 30,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 30,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              87,
+              91
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 139,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 168,
+            "clip_overlaps": 168,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 273,
+      "filename": "s273_1204_regularized.cert",
+      "is_primary": false,
+      "bytes": 45227,
+      "sha256_expected": "eeb5184965c96737cf54d24cd330f36cdd1586d4cbcea0235b7d1ac7b19a5c0d",
+      "sha256_actual": "eeb5184965c96737cf54d24cd330f36cdd1586d4cbcea0235b7d1ac7b19a5c0d",
+      "sha256_match": true,
+      "header_comment": "# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py",
+      "side_exact": "679124774537204479195882034159/40000000000000000000000000000",
+      "side_decimal_30": "16.978119363430111979897050853975",
+      "side_ceil_12": "16.978119363431",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "16.9781193634301120",
+      "verification": {
+        "valid": true,
+        "n": 273,
+        "pairs_checked": 37128,
+        "aabb_overlap_pairs_clipped": 316,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 243,
+          "line": 245,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            38,
+            41
+          ],
+          "lines": [
+            40,
+            43
+          ],
+          "gap_exact": "10236892803629176698422589994877196699120104808578973481378210945819208951973657326457/1023689280362918558442805034233578877721731234671033786301347192361172900000000000000000000000000000000000",
+          "gap_float": 9.999999999999992e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 16.97811936343011,
+          "y_min_float": 5e-21,
+          "y_max_float": 16.97811936343011,
+          "span_x_float": 16.97811936343011,
+          "span_y_float": 16.97811936343011,
+          "side_minus_max_coord_float": 5.00000000067027e-21
+        },
+        "elapsed_seconds": 24.852
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 32,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 32,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              38,
+              41
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 243,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.5,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 172,
+            "clip_overlaps": 172,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 308,
+      "filename": "s308_1204.cert",
+      "is_primary": true,
+      "bytes": 48192,
+      "sha256_expected": "0cf03bf52b5c820cae83dcc2abefdffa302c4549e25366d2499c18f2b03aedbc",
+      "sha256_actual": "0cf03bf52b5c820cae83dcc2abefdffa302c4549e25366d2499c18f2b03aedbc",
+      "sha256_match": true,
+      "header_comment": "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py",
+      "side_exact": "17995554047368946461081105844977/1000000000000000000000000000000",
+      "side_decimal_30": "17.995554047368946461081105844977",
+      "side_ceil_12": "17.995554047369",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "17.9955540473689465",
+      "verification": {
+        "valid": true,
+        "n": 308,
+        "pairs_checked": 47278,
+        "aabb_overlap_pairs_clipped": 308,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 105,
+          "line": 107,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            5,
+            10
+          ],
+          "lines": [
+            7,
+            12
+          ],
+          "gap_exact": "1043105750576769050784622852303641797344900962328030837029261315257532021969600496821/104310575057676984668315933517507523455996697743295163615142752124459290000000000000000000000000000000000",
+          "gap_float": 9.999999999999992e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 17.995554047368948,
+          "y_min_float": 5e-21,
+          "y_max_float": 17.995554047368948,
+          "span_x_float": 17.995554047368948,
+          "span_y_float": 17.995554047368948,
+          "side_minus_max_coord_float": 5.00000000029545e-21
+        },
+        "elapsed_seconds": 26.449
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 34,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 34,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              5,
+              10
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 105,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.6577150673049235,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 140,
+            "clip_overlaps": 140,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    },
+    {
+      "n": 308,
+      "filename": "s308_1204_regularized.cert",
+      "is_primary": false,
+      "bytes": 48251,
+      "sha256_expected": "aaa68a044470b7c4b96fe4ac29fc35482839459eeb1c48e07e73750a78589ef4",
+      "sha256_actual": "aaa68a044470b7c4b96fe4ac29fc35482839459eeb1c48e07e73750a78589ef4",
+      "sha256_match": true,
+      "header_comment": "# exact certificate (regularized display view, search/regularize): unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with search/exact/verify_cert.py",
+      "side_exact": "17995554047368946461081105844977/1000000000000000000000000000000",
+      "side_decimal_30": "17.995554047368946461081105844977",
+      "side_ceil_12": "17.995554047369",
+      "side_ceil_12_matches_issue": true,
+      "side_ceil_16": "17.9955540473689465",
+      "verification": {
+        "valid": true,
+        "n": 308,
+        "pairs_checked": 47278,
+        "aabb_overlap_pairs_clipped": 308,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "sat_overlaps": 0,
+        "sat_touching": 0,
+        "clip_overlaps": 0,
+        "method_disagreements": 0,
+        "min_wall": {
+          "square": 105,
+          "line": 107,
+          "wall": "left",
+          "clearance_exact": "1/200000000000000000000",
+          "clearance_float": 5e-21
+        },
+        "min_pair": {
+          "squares": [
+            5,
+            10
+          ],
+          "lines": [
+            7,
+            12
+          ],
+          "gap_exact": "1043105750576769050784622852303641797344900962328030837029261315257532021969600496821/104310575057676984668315933517507523455996697743295163615142752124459290000000000000000000000000000000000",
+          "gap_float": 9.999999999999992e-21
+        },
+        "extent": {
+          "x_min_float": 5e-21,
+          "x_max_float": 17.995554047368948,
+          "y_min_float": 5e-21,
+          "y_max_float": 17.995554047368948,
+          "span_x_float": 17.995554047368948,
+          "span_y_float": 17.995554047368948,
+          "side_minus_max_coord_float": 5.00000000029545e-21
+        },
+        "elapsed_seconds": 23.422
+      },
+      "controls": {
+        "all_passed": true,
+        "controls": {
+          "C1_side_contact": {
+            "expected_valid": true,
+            "actual_valid": true,
+            "wall_contacts": 34,
+            "passed": true
+          },
+          "C1_side_past_1e-30": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "wall_violations": 34,
+            "passed": true
+          },
+          "C2_tightest_pair_past_1e-30": {
+            "expected_valid": false,
+            "squares": [
+              5,
+              10
+            ],
+            "sat_margin_float": -1e-30,
+            "clip_area_positive": true,
+            "actual_valid": false,
+            "passed": true
+          },
+          "C3_wall_past_1e-30": {
+            "expected_valid": false,
+            "square": 105,
+            "wall": "left",
+            "actual_valid": false,
+            "passed": true
+          },
+          "G1_duplicate_square": {
+            "expected_valid": false,
+            "sat_margin_exact": "-1/1",
+            "clip_area_exact": "1/1",
+            "passed": true
+          },
+          "G2_outside_container": {
+            "expected_valid": false,
+            "min_x_float": -1.6577150673049235,
+            "passed": true
+          },
+          "G3_reversed_sense": {
+            "expected_valid": false,
+            "actual_valid": false,
+            "sat_overlaps": 140,
+            "clip_overlaps": 140,
+            "method_disagreements": 0,
+            "passed": true
+          }
+        }
+      }
+    }
+  ]
+}
