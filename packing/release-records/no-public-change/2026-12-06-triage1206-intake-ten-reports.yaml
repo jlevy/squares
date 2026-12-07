@@ -1,0 +1,17 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Lane triage-1206 records five missing 2 December acknowledgement replies on #1112,
+  #1113, #1114, #1116 and #1117, records alurim's 2 December MIT-licence comment on
+  #1113, enters closed duplicate #1126, and enters nine issues opened from 2 to 5
+  December 2026 (#1127 to #1135) as pending request records, each with its claimed
+  results, source revision and import bead. It registers no result and changes no rung.
+  Against main da68599e606044f77396d2b26534a6d213e749e5,
+  devtools.compare_paper_renders rendered the Methods Survey twice with this ledger and
+  once with main's swapped in: 43 files, byte-identical across the three renders. The
+  paper keeps v0.2.7.
