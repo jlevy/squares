@@ -153,15 +153,18 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-007.html": (
-        850_000,
+        900_000,
         (
             "Complete broad scope history and prepared exact bounds measure 711,115 bytes. "
             "Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run "
             "44221820600), and 811,974 once T-314 to T-326 (#1009) are listed at their "
             "thirteen counts (run 44221608402), about 1.3 KB a result, past the 800,000 "
             "ceiling, so the ceiling moves to 850,000 as a measured choice, room for about "
-            "29 more listed results. Those are byte measurements only; the timing is owed "
-            "under think-v4me."
+            "29 more listed results. On 7 December 2026, once T-363 to T-366 (#1127 Part 1, "
+            "#1116, #1112) are listed at their counts, the fragment measures 852,344 bytes, "
+            "past 850,000, so the ceiling moves to 900,000 as a measured choice, room for "
+            "about 36 more listed results at 1.3 KB. Those are byte measurements only; "
+            "the timing is owed under think-v4me."
         ),
     ),
     "result/t-085.html": (
@@ -379,7 +382,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-261.html": (
-        525_000,
+        575_000,
         (
             "The grade-C local minima at 233 counts, the scopes of its three evidence "
             "entries and prepared math measure 470,189 bytes on 31 October 2026, as T-124's "
@@ -388,7 +391,11 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "once its register list at 108 and 109 names T-327 (#1018) after #1009's "
             "thirteen results (T-314 to T-326), so the ceiling moves to 525,000 as a "
             "measured choice, 22,589 bytes of room, about nine more such rows at about 2.4 "
-            "KB. A byte measurement only; the page's timing is owed under think-v4me."
+            "KB. On 7 December 2026, once T-363 to T-366 (#1127 Part 1, #1116, #1112) add "
+            "register rows across T-261's counts, the fragment measures 525,975 bytes, past "
+            "525,000, so the ceiling moves to 575,000 as a measured choice (~49 KB of room, "
+            "about twenty more such rows). A byte measurement only; the page's timing is "
+            "owed under think-v4me."
         ),
     ),
     "result/t-101.html": (
