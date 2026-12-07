@@ -35730,7 +35730,11 @@ occurrences:
   role: source-author
   disposition: unresolved
   evidence: []
-  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954) is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665 (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human author; owner confirmation of contributor profile pending (issue #1143, review finding F4).'
+  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954)
+    is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665
+    (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human
+    author; owner confirmation of contributor profile pending (issue #1143, review
+    finding F4).'
 - origin:
     path: packing/resources/bibliography.yaml
     record_key: '[wlo2 s27 exact proof 2026-12-02]'
