@@ -632,6 +632,15 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " bound on s(18) (T-345)."
         ),
     ),
+    (
+        "https://github.com/wlo2/s31-lower-bound-5978",
+        "wlo2",
+        (
+            "Hiroaki Hosono's mixed_n31_L59775 measure dilated by 11956/11955 onto a"
+            " 5,925-direction declared net with an enlarged core: s(31) ≥ 2989/500 ="
+            " 5.978 (T-366)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.

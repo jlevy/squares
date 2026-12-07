@@ -1319,12 +1319,15 @@ def test_the_corrections_on_record_are_recent_and_name_nagamochi_2005() -> None:
     # 218 since 18 October, when T-216's replayed fine-net certificate took n = 108; 213
     # since 4 November, when T-179's replayed linear certificate took n = 145 to 149; 212
     # since 18 November, when de Winter's replayed and reviewed #1018 (T-327)
-    # took n = 109 by monotonicity from 108.
-    assert len(corrected) == 212
+    # took n = 109 by monotonicity from 108; 204 since 7 December, when Jiahao He's
+    # derived lower bounds (#1116, T-365) took n = 110 to 112 and 122 to 126 off
+    # Karakuş's strip bound.
+    assert len(corrected) == 204
     assert 37 not in corrected
     assert 61 not in corrected
     assert 108 not in corrected
     assert 109 not in corrected
+    assert not {110, 111, 112, 122, 123, 124, 125, 126} & set(corrected)
     assert not set(range(145, 150)) & set(corrected)
     assert all(line["recent"] for line in corrected.values())
     assert {line["source_key"] for line in corrected.values()} == {

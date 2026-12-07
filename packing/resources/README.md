@@ -655,6 +655,7 @@ key remain bound to the bytes they originally named.
 | [Joost de Winter, issue 997 follow-up](https://github.com/jlevy/squares/issues/997#issuecomment-7058975230) | Exact rational enclosure at 90, about 2.69816e-11 below T-304 and below its first-contact bound; [T-338](../frontier/RESULTS.md), S2/V3/C3 after the [independent review](../../docs/project/reviews/review-2026-11-21-de-winter-997-n90-rational-followup.md). The [earlier project KKT receipt](../cases/regularized_drawings/think-32cl-2026-11-16/README.md) already reported the matching limiting-side display; no pose identity is established | **[de Winter issue 997 follow-up 2026-11-21]**; [packet](web/de-winter-997-followup-2026-11-21/README.md), jazivxt, improved and refined by Joost de Winter. The four factual attachment members, native exact replay, sharp controls and bounded row 3 comparison are retained. No specific licence is stated |
 | [Joost de Winter, issue 1037](https://github.com/jlevy/squares/issues/1037) | Sergio Fernández Rubio’s seven packings at 202, 204, 210, 263, 264, 295 and 297, refined and certified by Joost de Winter. The packet holds the rational replays and the independent review of the rational and quadratic witnesses at 202 and 263. | **[GeiserX issue 1037 2026-11-18]**; [certificate data and scoped review](web/geiserx-exact-1037-2026-11-22/README.md) |
 | [zengxiaohan66-ui/square-packing-18-case-exclusion, 096d5e4](https://github.com/zengxiaohan66-ui/square-packing-18-case-exclusion/tree/096d5e4aa92c365dabb3c4efbfbc0aa8972573b6) | zengxiaohan66-ui’s written proof, issue #1115, that 18 unit squares with 16 parallel to the container and two of reduced tilt in $[36°, 45°]$ need side at least $603/125$: a case exclusion, not a bound on $s(18)$; [T-345](../frontier/RESULTS.md), V3/C1 after the [stage 4 review](../../docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md). No licence stated; retained on the presumption for a submitted source | **[zengxiaohan66-ui n18 case exclusion 2026-11-27]**; [source packet](web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/README.md), [review programs and receipts](web/zeng-n18-1115-review-2026-12-02/README.md) |
+| [JoostdeWinter/square-packing, f077f87](https://github.com/JoostdeWinter/square-packing/tree/f077f8770257bf3c6e0a313f656aefa1449df6e9) | Joost de Winter’s exact algebraic-side realizations for eleven existing packings ($n \in \{55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261\}$) and finite-neighborhood local-optimality proof for Ryan Xu’s $n = 261$ layout, issue #1127 Part 1; [T-363](../frontier/RESULTS.md) and [T-364](../frontier/RESULTS.md), V3/C3 (`S2`) after the [stage 4 review](../../docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md). MIT; bulk archive pinned by SHA-256 under OR-18 | **[de Winter exact sides 11 2026-12-02]**; [source packet](web/de-winter-exact-sides-11-2026-12-02/README.md), [review programs and receipts](web/de-winter-1127-exact11-review-2026-12-06/README.md) |
 | [Joost de Winter, issue 1042 public replay](https://github.com/jlevy/squares/issues/1042#issuecomment-7022143149) | Custody and scalar triage for 155 reported lower bounds, with 148 primary rows and seven monotonicity consequences. The retained exact scalars do not certify geometric coverage | **[de Winter issue 1042 public replay 2026-11-20]**; [source and triage packet](web/de-winter-1042-public-replay-2026-11-20/README.md) |
 | [Joost de Winter, issue 1040](https://github.com/jlevy/squares/issues/1040) | Sergio Fernández Rubio’s tilted-band construction at 259, refined and certified by Joost de Winter. T-337 confirms finite feasibility at the smaller exact rational side. | **[GeiserX issue 1040 2026-11-19]**; [attachment facts and review](web/geiserx-n259-1040-2026-11-19/README.md) |
 | [GeiserX/squares-in-squares, f822b34](https://github.com/GeiserX/squares-in-squares/tree/f822b34456b29addec9b59478aac4eb2306f7566) | Sergio Fernández Rubio’s (GeiserX) Kaggle code and layouts, the public source of issue #1040’s pointer at 259: binary64 rows in his best submission at 16.590016439573, his join of tilted bands from his own 292 and 445, below the former T-193 house. De Winter’s exact refinement is verified and adopted as T-337 ([certificate packet](web/geiserx-n259-1040-2026-11-19/README.md)) | **[GeiserX squares-in-squares 2026-11-18]**; [packet](web/geiserx-squares-in-squares-2026-11-18/README.md), CC BY 4.0 for the layouts and Apache 2.0 for the code by `NOTICE` at the pin, the attribution files and the provenance table retained, the submission pinned by digest only, pin `f822b34456b29addec9b59478aac4eb2306f7566` |
@@ -2042,6 +2043,32 @@ with complete native exact jobs and the independent review retained.
   [exact refinement at 127 squares](../cases/register_candidates/think-4z8z-2026-11-23/README.md).
 - **[squares project regularized n305 2026-11-23]** records the
   [exact refinement at 305 squares](../cases/register_candidates/think-huum-2026-11-23/README.md).
+
+## Derived Lower Bounds (n = 110–112, 122–126), 28 November 2026
+
+**[He derived lower bounds 2026-11-28]** records Jiahao He’s (`Grotex`) eight derived
+rational lower bounds at $n \in \{110, 111, 112, 122, 123, 124, 125, 126\}$ submitted in
+[jlevy/squares#1116](https://github.com/jlevy/squares/issues/1116) from `T-327`
+monotonicity and the unconditional one-layer L-extension contrapositive on `T-179`,
+digest-pinned without redistributing unlicensed CSV bytes in
+[web/grotex-1116-derived-lower-2026-11-28/](web/grotex-1116-derived-lower-2026-11-28/README.md),
+with the Stage 4 clean-room verification packet in
+[web/grotex-1116-review-2026-12-07/](web/grotex-1116-review-2026-12-07/README.md),
+supporting [T-365](../frontier/RESULTS.md).
+
+## Dilated rectangle-measure lower bound for 31 squares
+
+**[wlo2 n31 lower bound 2026-11-26]** records `wlo2`’s
+[submission](https://github.com/jlevy/squares/issues/1112) after Hosono, Tokoharu,
+Özden, and Levy (`wlo2/s31-lower-bound-5978` at
+`e637aa6afdc1a645b2c850655fce5752f63303c4`, MIT / CC BY 4.0): Hiroaki Hosono’s
+`mixed_n31_L59775` (T-232) dilated by `11956/11955` onto a 5,925-direction declared net
+with an enlarged core `99993/100000`, reporting $s(31) \ge 2989/500 = 5.978$. The
+[source packet](web/wlo2-n31-lower-5978-2026-11-26/README.md) retains
+`candidate.json.gz` (32 KiB) and metadata while pinning bulk receipt archives by SHA-256
+under `OR-18`, and the [review packet](web/wlo2-n31-1112-review-2026-12-07/README.md)
+holds the Stage 4 clean-room programs and JSON receipts supporting
+[T-366](../frontier/RESULTS.md) (`V0/C1`).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

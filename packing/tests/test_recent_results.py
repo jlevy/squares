@@ -127,7 +127,12 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # T-345, from 2026-12-02: zengxiaohan66-ui's exclusion of one family at 18 squares,
     # which cites only its derived-structure proof entry and claims no bound.
     assert without["T-345"] == "case-exclusion"
-    assert len(without) == 15
+    # T-363 and T-364, from 2026-12-07: Joost de Winter's exact algebraic-side
+    # realizations across eleven existing packings and finite-neighborhood local
+    # optimality proof for Ryan Xu's n = 261 packing; neither claims a new bound.
+    assert without["T-363"] == "exact-side"
+    assert without["T-364"] == "restricted-optimality"
+    assert len(without) == 17
 
 
 def test_standing_agrees_with_the_recent_rows(

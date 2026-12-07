@@ -5403,7 +5403,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-17'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/111.html
   canonical: cases/111.html
@@ -5411,7 +5411,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/112.html
   canonical: cases/112.html
@@ -5419,7 +5419,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/113.html
   canonical: cases/113.html
@@ -5507,7 +5507,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/123.html
   canonical: cases/123.html
@@ -5515,7 +5515,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-23'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/124.html
   canonical: cases/124.html
@@ -5523,7 +5523,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/125.html
   canonical: cases/125.html
@@ -5531,7 +5531,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/126.html
   canonical: cases/126.html
@@ -5539,7 +5539,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-16'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/127.html
   canonical: cases/127.html
@@ -6251,7 +6251,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-17'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/207.html
   canonical: cases/207.html
@@ -6435,7 +6435,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/228.html
   canonical: cases/228.html
@@ -6499,7 +6499,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/235.html
   canonical: cases/235.html
@@ -6507,7 +6507,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/236.html
   canonical: cases/236.html
@@ -6515,7 +6515,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/237.html
   canonical: cases/237.html
@@ -6739,7 +6739,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/262.html
   canonical: cases/262.html
@@ -7171,7 +7171,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/310.html
   canonical: cases/310.html
@@ -7499,7 +7499,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/56.html
   canonical: cases/56.html
@@ -7643,7 +7643,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/72.html
   canonical: cases/72.html
@@ -7747,7 +7747,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/84.html
   canonical: cases/84.html
@@ -7755,7 +7755,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/85.html
   canonical: cases/85.html
@@ -7771,7 +7771,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/87.html
   canonical: cases/87.html
@@ -26844,6 +26844,142 @@ urls:
     - packing/resources/web/yim-n264-review-2026-12-02/out/reading-copy.json
     - packing/resources/web/yim-n264-review-2026-12-02/out/against-T343.json
     - packing/resources/web/yim-n264-review-2026-12-02/out/option-d-agreement.json
+- path: result/t-363.html
+  canonical: result/t-363.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 55
+      - 71
+      - 83
+      - 84
+      - 86
+      - 206
+      - 227
+      - 234
+      - 235
+      - 236
+      - 261
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter exact sides 11 2026-12-02]'
+      published: '2026-12-02'
+    builds_on: null
+    evidence:
+    - E-de-winter-1127-exact11-report
+    - E-de-winter-1127-exact11-review-replay
+    artifacts:
+    - packing/resources/web/de-winter-exact-sides-11-2026-12-02/README.md
+    - packing/resources/web/de-winter-exact-sides-11-2026-12-02/acquisition/sources.json
+    - packing/resources/web/de-winter-1127-exact11-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md
+- path: result/t-364.html
+  canonical: result/t-364.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: restricted-optimality
+    scope:
+      n_values:
+      - 261
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter exact sides 11 2026-12-02]'
+      published: '2026-12-02'
+    builds_on: null
+    evidence:
+    - E-n261-de-winter-1127-local-opt-report
+    - E-n261-de-winter-1127-local-opt-review-replay
+    artifacts:
+    - packing/resources/web/de-winter-exact-sides-11-2026-12-02/README.md
+    - packing/resources/web/de-winter-exact-sides-11-2026-12-02/acquisition/sources.json
+    - packing/resources/web/de-winter-1127-exact11-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md
+- path: result/t-365.html
+  canonical: result/t-365.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 110
+      - 111
+      - 112
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+    established: null
+    attribution:
+      source_keys:
+      - '[He derived lower bounds 2026-11-28]'
+      published: '2026-11-28'
+    builds_on: null
+    evidence:
+    - E-grotex-1116-derived-lower-report
+    - E-grotex-1116-derived-lower-exact-verify
+    artifacts:
+    - packing/resources/web/grotex-1116-derived-lower-2026-11-28/README.md
+    - packing/resources/web/grotex-1116-derived-lower-2026-11-28/acquisition/sources.json
+    - packing/resources/web/grotex-1116-review-2026-12-07/README.md
+    - packing/resources/web/grotex-1116-review-2026-12-07/programs/verify_1116.py
+    - packing/resources/web/grotex-1116-review-2026-12-07/out/verify-1116-receipt.json
+    - docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md
+- path: result/t-366.html
+  canonical: result/t-366.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 31
+    established: null
+    attribution:
+      source_keys:
+      - '[wlo2 n31 lower bound 2026-11-26]'
+      published: '2026-11-26'
+    builds_on: null
+    evidence:
+    - E-n031-wlo2-1112-5978-report
+    artifacts:
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/README.md
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/declaration.json
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/sources.json
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/upstream-subtree.sha256
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/candidate.json.gz
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/LICENSE.md
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/source/HOSONO-LICENSE
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/tools/dilate2.py
+    - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/verify/summary.json
+    - docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
+    - packing/resources/web/wlo2-n31-1112-review-2026-12-07/README.md
+    - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/premises_receipt.json
+    - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/clean_coverage_receipt.json
+    - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json
 - path: results.html
   canonical: results.html
   kind: page

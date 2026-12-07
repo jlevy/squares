@@ -310,7 +310,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-174.html": (
-        400_000,
+        450_000,
         (
             "The complete 68-case result and its 89-step history with prepared math "
             "measure 305,917 bytes. Three-run desktop/mobile, light/dark and no-JS "
@@ -327,8 +327,12 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "listed at 127 (4,188 bytes, about 1.4 KB a result); both are past 375,000, and "
             "the open imports at 268 and 270 add to the same chain. So the ceiling moves to "
             "400,000 as a measured choice: about 19,650 bytes stay once both land, room for "
-            "about 14 more listed results at 1.4 KB, or 8 at the 2.3 KB of #1001's. Those are "
-            "byte measurements only; the timing is owed under think-v4me."
+            "about 14 more listed results at 1.4 KB, or 8 at the 2.3 KB of #1001's. On "
+            "7 December 2026 registering T-363 through T-366 (#1127 Part 1, #1116, #1112) "
+            "takes the page to 401,550 bytes locally (head 43,745, cases 24,817, chain "
+            "270,743, links 5,213), past 400,000, so the ceiling moves to 450,000 as a "
+            "measured choice (48,450 bytes of headroom for the December intake bundles). "
+            "Those are byte measurements only; the timing is owed under think-v4me."
         ),
     ),
     "result/t-180.html": (

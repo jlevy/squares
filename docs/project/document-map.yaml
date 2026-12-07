@@ -1596,6 +1596,14 @@ documents:
     authority: record
     lifecycle: retained
 
+  - path: docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
 
   - {path: packing/cases/register_candidates/think-4z8z-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}
   - {path: packing/cases/register_candidates/think-huum-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}

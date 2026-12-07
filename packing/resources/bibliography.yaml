@@ -6395,6 +6395,76 @@ sources:
       Quot.sound), ran verification/Axioms.lean and verification/replay.sh, proved independent
       packing-definition bridge theorems (Bridge.lean, BridgeConverse.lean) and refused four
       mutated controls.
+  - key: '[de Winter exact sides 11 2026-12-02]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-02'
+    lineage: builds-on-project
+    credit: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou Ltd, Daniel
+    short_credit: de Winter after Ellsworth, Xu et al.
+    note: >-
+      JoostdeWinter/square-packing at f077f8770257bf3c6e0a313f656aefa1449df6e9
+      (2026-12-02T19:17:56Z), Part 1 of jlevy/squares#1127: exact algebraic-side
+      realizations for eleven existing registered packings (n in {55, 71, 83, 84, 86, 206,
+      227, 234, 235, 236, 261}) — including quadratic closed forms (29 + sqrt(7))/2 at 234
+      and (15 + sqrt(337))/2 at 261, full number-field witnesses at 206 (degree 56) and 235
+      (degree 83, Ellsworth-Cantrell), degree-110 side polynomial and angle-field map at
+      236, Chang's degree-672 root at 83, and multivariate Krawczyk plus rational enclosures
+      — together with a finite-neighborhood geometric local-optimality proof for Ryan Xu's
+      n = 261 packing via four 26-square diagonal-chord and corner-bank obstructions. No new
+      layout or global optimality is claimed; design credits stay as registered, and contact
+      work builds on Evan Daniel's tools. Discloses GPT-6.2 Astra (OpenAI) assistance
+      (upstream commit trailer also names Claude Opus 5.5). Licensed MIT (root LICENSE and
+      bundled Evan Daniel MIT notices); bulk archive attachments/exact-sides-11.zip
+      (5,461,747 bytes, SHA-256 2ecae2c34c431be85d6be76af4b7ee2352baab41282390d276ee9319fe0f42ad)
+      pinned by commit and SHA-256 only under OR-18 in
+      web/de-winter-exact-sides-11-2026-12-02/.
+  - key: '[He derived lower bounds 2026-11-28]'
+    authors:
+    - He
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-28'
+    lineage: builds-on-project
+    credit: He after de Winter, Hosono, Tokoharu, Levy
+    short_credit: He after de Winter, Hosono et al.
+    note: >-
+      Jiahao He (Grotex), jlevy/squares#1116 (opened 2026-11-28T23:42:24Z, bead think-2tyt):
+      eight derived rational lower bounds built directly on two registered V3/C3 lower
+      bounds with zero new geometric certificate: s(n) >=
+      1700799526134255846599/159999384348528500000 for n = 110, 111, 112 by deletion
+      monotonicity from T-327 (Joost de Winter after Hosono, Tokoharu, Levy), and
+      s(n) >= 281/25 = 11.24 for n = 122..126 by the one-layer L-extension contrapositive
+      from T-179 (Hiroaki Hosono after Tokoharu, Levy, s(145) >= 306/25) using only the
+      unconditional area bound s(122) >= sqrt(122) > 11 (and monotonicity / direct
+      L-extension contrapositive on n = 123..126). No AI assistance is stated in the issue.
+      No licence is stated on issue #1116 or its attachment sm_lower_improvements.csv; both
+      are digest-pinned without redistributing raw attachment bytes in
+      web/grotex-1116-derived-lower-2026-11-28/.
+  - key: '[wlo2 n31 lower bound 2026-11-26]'
+    authors:
+    - wlo2
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-26'
+    lineage: builds-on-project
+    credit: wlo2 after Hosono, Tokoharu, Ozden, Levy
+    short_credit: wlo2 after Hosono, Tokoharu et al.
+    note: >-
+      wlo2/s31-lower-bound-5978 at e637aa6afdc1a645b2c850655fce5752f63303c4
+      (2026-11-26T14:35:24Z), which jlevy/squares#1112 names: a Format M rectangle-measure
+      lower bound s(31) >= 2989/500 = 5.978, dilating Hiroaki Hosono's mixed_n31_L59775
+      (T-232) by 11956/11955 onto a 5,925-direction declared net (step 1/14300, core side
+      99993/100000, total mass 3099999/100000 < 31) verified by the producer with this
+      repository's sqverify-fast crate (d97758bb..., compiled under rustc 1.94.0 with
+      --ignore-rust-version). Credits Joost de Winter's T-327 as the prior first use of a
+      core larger than B_old * lambda. Ozden is Özden in the credit's ASCII. Discloses
+      Claude (Anthropic) agent assistance in Claude Code under wlo2's direction. Licensed
+      MIT for derived certificate data (with source/HOSONO-LICENSE preserved) and code, and
+      CC BY 4.0 for receipts and write-ups. Retained in web/wlo2-n31-lower-5978-2026-11-26/
+      (with bulk receipt archives pinned by SHA-256 under OR-18).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -6461,3 +6531,5 @@ credited_names:
   JoeGun: JoeGun
   Sergio Fernández Rubio: Fernández Rubio
   zengxiaohan66-ui: zengxiaohan66-ui
+  Jiahao He: He
+  wlo2: wlo2

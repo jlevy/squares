@@ -1,0 +1,79 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-07T04:39:00Z",
+  "git_scope": "Full clone of wlo2/s31-lower-bound-5978 pinned at e637aa6afdc1a645b2c850655fce5752f63303c4 (jlevy/squares#1112, bead think-cmzb). The scope covers all 21 tracked files: compact MIT/CC-BY-4.0 metadata, scripts, licences, and the 32,188-byte Format M certificate candidate.json.gz are retained; bulk receipt archives (verify/receipts.tar.gz, verify/directions.jsonl.gz), the already-retained T-232 upstream candidate copy, and reproducible mutant control archives are pinned by size and SHA-256 only under OR-18.",
+  "sources": [
+    {
+      "id": "wlo2-n31-lower-5978-2026-11-26",
+      "source_url": "https://github.com/wlo2/s31-lower-bound-5978",
+      "source_ref": "main",
+      "source_commit": "e637aa6afdc1a645b2c850655fce5752f63303c4",
+      "committed_utc": "2026-11-26T14:35:24Z",
+      "git_tree": "a0811260fb2a99508069130e50a6c81f0800b55d",
+      "archived_path": "packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source",
+      "subtree_manifest": "packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE.md",
+        "README.md",
+        "SHA256SUMS",
+        "candidate.json.gz",
+        "audit",
+        "controls",
+        "source",
+        "tools",
+        "verify",
+        "wallscan"
+      ],
+      "subtree_file_count": 21,
+      "subtree_total_bytes": 1490035,
+      "retained_file_count": 15,
+      "retained_total_bytes": 58739,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "controls/mutant_99_100.json.gz",
+          "bytes": 32750,
+          "sha256": "89df906db93a46f94e5aad736c2a80ca657eddd4f8200906708915769cceca40",
+          "reason": "Upstream compressed mutant control input and 4-direction control receipts (40,331 bytes total); reproducible from candidate.json.gz and sqverify-fast, pinned by size and SHA-256 only under OR-18."
+        },
+        {
+          "path": "controls/mutant_99_100.jsonl.gz",
+          "bytes": 3326,
+          "sha256": "909e86a4a3160e1a33e8991d8d7b2fcb014172fcf97e4784dd68d021a8a317c1",
+          "reason": "Upstream compressed mutant control input and 4-direction control receipts (40,331 bytes total); reproducible from candidate.json.gz and sqverify-fast, pinned by size and SHA-256 only under OR-18."
+        },
+        {
+          "path": "controls/mutant_99_100_receipts.tar.gz",
+          "bytes": 4255,
+          "sha256": "6ac41fe300d853852834bbf6be0dba1cbdeb94a218a3ca1a885b36e804fb8381",
+          "reason": "Upstream compressed mutant control input and 4-direction control receipts (40,331 bytes total); reproducible from candidate.json.gz and sqverify-fast, pinned by size and SHA-256 only under OR-18."
+        },
+        {
+          "path": "source/mixed_n31_L59775_candidate.json.gz",
+          "bytes": 27564,
+          "sha256": "f42b531fbd8bd1613a89c3d9349eac6365e5755239b4e11d02350b6259fe77f6",
+          "reason": "Upstream copy of Hiroaki Hosono's T-232 candidate (27,564 bytes, SHA-256 f42b531fbd8bd1613a89c3d9349eac6365e5755239b4e11d02350b6259fe77f6); byte-identical to the copy already retained in packing/resources/web/wand125-fine-net-n31-2026-10-11/release/certificates/mixed_n31_L59775/candidate.json.gz, pinned by digest only."
+        },
+        {
+          "path": "verify/directions.jsonl.gz",
+          "bytes": 435926,
+          "sha256": "99f9742a1501664b718fbffafcf4e8273b06f1e70e53e71241833db47e8d55e9",
+          "reason": "Bulk 5,925-direction verification log (435,926 bytes); pinned by size and SHA-256 only under OR-18 rather than committed to Git."
+        },
+        {
+          "path": "verify/receipts.tar.gz",
+          "bytes": 927475,
+          "sha256": "b3d75d9e63e36e87efcd830d28bf59ce6e6deedaac47f4a9813e1a21c8f08594",
+          "reason": "Bulk verification receipt archive (927,475 bytes, 5,926 JSON receipts plus 5,927 macOS AppleDouble entries); pinned by size and SHA-256 only under OR-18 rather than committed to Git."
+        }
+      ],
+      "license": "MIT License for derived certificate data (with Hiroaki Hosono's MIT notice preserved in source/HOSONO-LICENSE) and code (tools/, verify/run_full.sh), copyright (c) 2026 wlo2; CC BY 4.0 for receipts, records, and write-ups (README.md, verify/, controls/, audit/, wallscan/), per LICENSE.md at commit e637aa6afdc1a645b2c850655fce5752f63303c4.",
+      "claims": [
+        "s(31) >= 2989/500 = 5.978 (unrestricted unit-square packing with independent rotations and pairwise disjoint interiors), via a Format M rectangle-measure certificate dilated by 11956/11955 from Hiroaki Hosono's mixed_n31_L59775 (T-232) onto a 5,925-direction declared net (step 1/14300, core side 99993/100000, total mass 3099999/100000 < 31)."
+      ],
+      "original_gzip": [
+        "source/candidate.json.gz"
+      ]
+    }
+  ]
+}

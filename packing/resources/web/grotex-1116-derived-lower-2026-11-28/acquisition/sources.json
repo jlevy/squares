@@ -1,0 +1,39 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-07T04:30Z",
+  "git_scope": "Issue-only external submission jlevy/squares#1116 by Jiahao He (Grotex), opened 2026-11-28T23:42:24Z (bead think-2tyt). No repository or licence is declared on the issue or its CSV attachment; both the issue body and sm_lower_improvements.csv are pinned by size and SHA-256 only rather than committing unlicensed raw bytes to Git. Exact arithmetic verification and custody receipts live in packing/resources/web/grotex-1116-review-2026-12-07/out/verify-1116-receipt.json.",
+  "sources": [
+    {
+      "id": "grotex-1116-derived-lower-2026-11-28",
+      "source_url": "https://github.com/jlevy/squares/issues/1116",
+      "author": "Jiahao He (Grotex)",
+      "published_utc": "2026-11-28T23:42:24Z",
+      "license": "None stated on issue #1116 or inside sm_lower_improvements.csv; raw attachment bytes are not redistributed in Git.",
+      "pinned_only": [
+        {
+          "path": "issue-1116.body.lf.txt",
+          "source_url": "https://github.com/jlevy/squares/issues/1116",
+          "bytes": 1482,
+          "sha256": "7bbf6773d457a1c505478f4df49fec3df37c77fadd43c4264ec2af5fc8fe1ee8",
+          "sha256_trailing_lf": "5e3b8b2883644b78098df9998c88f90c5296053fa8c98ef845f2ffe114595d10",
+          "bytes_trailing_lf": 1483,
+          "reason": "Verbatim GitHub issue #1116 body (LF-delimited UTF-8, retrieved via GraphQL and REST API on 2026-12-07); pinned by digest because no licence is declared."
+        },
+        {
+          "path": "sm_lower_improvements.csv",
+          "source_url": "https://github.com/user-attachments/files/35559717/sm_lower_improvements.csv",
+          "last_modified_utc": "2026-11-28T23:42:06Z",
+          "bytes": 915,
+          "sha256": "178fd6166782be77c6ec2210d7debc60b50cdcdd38b92555f64207c2d2e78486",
+          "md5_base64": "b5ehAFEjt6utPIHq/jE5wg==",
+          "reason": "Issue #1116 CSV attachment (8 rows, n = 110..112 and 122..126, CRLF endings); pinned by size and digest only because no licence is stated."
+        }
+      ],
+      "claims": [
+        "s(n) >= 1700799526134255846599/159999384348528500000 for n = 110, 111, 112 by deletion monotonicity from T-327",
+        "s(122) >= 281/25 by the one-layer L-extension contrapositive from T-179 (s(145) >= 306/25) using unconditional area bound s(122) >= sqrt(122) > 11",
+        "s(n) >= 281/25 for n = 123, 124, 125, 126 by monotonicity from n = 122 (and equivalently directly by the L-extension contrapositive from T-179 on n + 23 in {146..149})"
+      ]
+    }
+  ]
+}
