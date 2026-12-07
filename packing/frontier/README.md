@@ -176,7 +176,7 @@ The ones that carry the most weight:
   writes it.
 - `reported_status` is the source-set view; `status` is `proved` only when the verified
   bounds match exactly.
-  There are currently 81 proved and 243 open formal cases.
+  There are currently 82 proved and 242 open formal cases.
 - `reported_upper_bound.catalogue_rigid` transcribes what the catalogue says about
   rigidity, in the catalogue’s own three-valued vocabulary: `rigid`, `semi-rigid`, or
   `not-stated`. `not-stated` is source silence and never a claim that a packing can
@@ -618,7 +618,7 @@ lower-bound side has underused methods.
 
 Counts below are computed from the artifacts, not asserted.
 
-Of the 243 open cases, **0** have Nagamochi’s formula as their verified lower bound, and
+Of the 242 open cases, **0** have Nagamochi’s formula as their verified lower bound, and
 **187** have Karakuş’s weaker general bound in its place (T-083). Until 2 October 2026
 those 187 rested on Nagamochi’s formula; that day his Lemma 1 was found false
 ([review](../../docs/project/reviews/review-2026-10-02-nagamochi-lemma1-karakus.md),
@@ -662,7 +662,7 @@ until 2 October 2026. The count is checked against the case records by
 `devtools.check_nagamochi_bounds` (`D-430`), because earlier hand-maintained counts
 outlived their case promotions.
 
-Of the 243 open cases, 98 are still held by the trivial grid.
+Of the 242 open cases, 98 are still held by the trivial grid.
 The other 145 carry non-grid constructions.
 Within $n \le 100$, the 33 non-grid open cases comprise 13 hand-built, 11 from simulated
 annealing (ten of the eleven dated 2024–2026; $n = 53$ is Cantrell’s from 2002), 5
