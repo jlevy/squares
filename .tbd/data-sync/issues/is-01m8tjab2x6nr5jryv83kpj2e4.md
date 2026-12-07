@@ -3,16 +3,21 @@ type: is
 id: is-01m8tjab2x6nr5jryv83kpj2e4
 title: "Import Hakan Karakuş: asymptotic lower bounds W(k+1/2) = Omega(k^(3/5)) and c*(k) = Omega(k^(3/8)), formalized in Lean (issue 1117)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 2
+version: 3
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-02T05:05:58.364Z
-updated_at: 2026-12-02T05:22:11.022Z
+updated_at: 2026-12-07T06:00:16.487Z
+closed_at: 2026-12-07T06:00:16.487Z
+close_reason: "PR #1145 merged & deployed, Stage 7 reply posted & #1117 closed, S5 News landed in PR #1147, intake-watch handed to think-8n5b."
+resolution: null
+duplicate_of: null
 ---
 Stage 1-2 triage of jlevy/squares issue 1117 (Hakkush-07, opened 2026-11-30, no comments). Facts only; no verdict.
 
