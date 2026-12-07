@@ -324,23 +324,29 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # Karakuş's S5 Lean 4 asymptotic formalization of 7 December (#1145, #1117) now leads
-    # the box, followed by T-245's item of 25 October and T-194's of 16 October.
-    # The box carries hidden cards for its filter; these are the first three it shows.
+    # Both 7 December S5 items lead the box in frozen (date desc, id asc) order —
+    # Karakuş's Lean 4 asymptotic formalization (#1145, #1117) and wlo2's exact
+    # optimality proof at n = 27 (T-367, #1157, #1130) — followed by T-245's item of
+    # 25 October. Newer S5 items have moved T-194 off the homepage; the archive keeps it.
     cards = _cards(news_highlights.render(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
         "karakus-asymptotic-waste-and-deficiency-lean",
+        "wlo2-s27-exact-optimality",
         "jatloe-n12-reported-proof",
-        "fitzharding-n19-reported-proof",
     ]
+    lead = cards["wlo2-s27-exact-optimality"]
+    assert 'datetime="2026-12-07"' in lead
+    assert "T-367" in lead
+    assert "V3/C3" in lead
+    assert 'href="https://squaremath.org/results.html#t-367"' in lead
     assert 'datetime="2026-12-07"' in cards["karakus-asymptotic-waste-and-deficiency-lean"]
     latest = cards["jatloe-n12-reported-proof"]
     assert 'datetime="2026-10-25"' in latest
     assert "T-245 remains reported at V0/C0" in latest
     assert "the Lean build has not been replayed" in latest
     assert 'href="https://squaremath.org/result/t-245.html"' in latest
-    card = cards["fitzharding-n19-reported-proof"]
+    card = _cards(render_changelog.render_news(document))["fitzharding-n19-reported-proof"]
     assert 'datetime="2026-10-16"' in card
     assert "V0/C1" in card
     assert "the Lean build has not been replayed here" in card
@@ -363,6 +369,10 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
     document: render_changelog.Document,
 ) -> None:
     expected = {
+        "wlo2-s27-exact-optimality": (
+            ("Frits Göbel", "f-gobel"),
+            ("Hiroaki Hosono", "hiroaki-hosono"),
+        ),
         "fitzharding-n19-reported-proof": (
             ("Oscar Fitzharding", "oscar-fitzharding"),
             ("Robert Wainwright", "robert-wainwright"),
@@ -397,7 +407,9 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
-        assert "fitzharding-n19-reported-proof" in cards
+        assert "wlo2-s27-exact-optimality" in cards
+        if every:
+            assert "fitzharding-n19-reported-proof" in cards
         for identifier, people in expected.items():
             if identifier not in cards and not every:
                 continue
