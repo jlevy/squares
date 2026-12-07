@@ -851,7 +851,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/261.html | cases/261.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/262.html | cases/262.html | record | overview | 2026-10-03 | 2026-11-18 | live |
 | cases/263.html | cases/263.html | record | overview | 2026-10-03 | 2026-11-22 | live |
-| cases/264.html | cases/264.html | record | overview | 2026-10-03 | 2026-12-02 | live |
+| cases/264.html | cases/264.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/265.html | cases/265.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/266.html | cases/266.html | record | overview | 2026-10-03 | 2026-10-16 | live |
 | cases/267.html | cases/267.html | record | overview | 2026-10-03 | 2026-10-31 | live |
