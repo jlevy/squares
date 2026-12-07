@@ -14716,6 +14716,427 @@ sources:
     13 counts. Eleven counts (105, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307) are
     adopted as houses preserving standing construction credits; 127 is staged in
     select_houses.PENDING_ADOPTION while 308 is superseded by T-354 (#1135).
+- id: de-winter-1039-lower-bounds-2026-11-19
+  title: Joost de Winter's 56 reweighted lower bounds (n = 19–148), issue 1039
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1039
+  local: resources/web/de-winter-lower-bounds-2026-11-19/
+  source_key: '[de Winter lower bounds 1039 2026-11-19]'
+  scope:
+    n_values:
+    - 19
+    - 20
+    - 26
+    - 27
+    - 29
+    - 30
+    - 31
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 43
+    - 50
+    - 51
+    - 65
+    - 66
+    - 67
+    - 68
+    - 69
+    - 70
+    - 71
+    - 72
+    - 73
+    - 74
+    - 75
+    - 82
+    - 83
+    - 84
+    - 85
+    - 86
+    - 87
+    - 88
+    - 89
+    - 90
+    - 91
+    - 92
+    - 101
+    - 102
+    - 104
+    - 105
+    - 107
+    - 109
+    - 110
+    - 111
+    - 112
+    - 113
+    - 114
+    - 122
+    - 123
+    - 124
+    - 125
+    - 145
+    - 146
+    - 147
+    - 148
+  reviewed: '2026-12-07'
+  source_date: '2026-11-19'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/n-019.md
+  - frontier/results.yaml
+  - resources/web/de-winter-lower-bounds-2026-11-19/README.md
+  evidence:
+  - E-de-winter-1039-lower-report
+  - E-de-winter-1039-lower-replay
+  notes: 'MIT licence; lower-bounds-56.zip pinned by SHA-256 from JoostdeWinter/square-packing 21d944c4
+    under OR-18. T-372 registers all 56 counts at V3/C3 (S3): n = 19 remains current on main; the other
+    55 counts are superseded in report order by T-362, T-367, T-373, T-374, and T-375.'
+- id: de-winter-1041-octagon-lower-2026-11-19
+  title: Joost de Winter's 34 standalone octagon-gram lower bounds (n = 50–137), issue 1041
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1041
+  local: resources/web/de-winter-lower-bounds-2026-11-19/
+  source_key: '[de Winter octagon lower bounds 1041 2026-11-19]'
+  scope:
+    n_values:
+    - 50
+    - 52
+    - 54
+    - 57
+    - 58
+    - 65
+    - 67
+    - 68
+    - 69
+    - 70
+    - 71
+    - 72
+    - 73
+    - 74
+    - 75
+    - 85
+    - 87
+    - 88
+    - 89
+    - 93
+    - 103
+    - 104
+    - 105
+    - 107
+    - 109
+    - 111
+    - 113
+    - 114
+    - 115
+    - 130
+    - 131
+    - 134
+    - 135
+    - 137
+  reviewed: '2026-12-07'
+  source_date: '2026-11-19'
+  disposition: superseded-covered
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-lower-bounds-2026-11-19/README.md
+  evidence:
+  - E-de-winter-1041-octagon-report
+  - E-de-winter-1041-octagon-replay
+  - E-de-winter-1041-1042-r1-independent-sample
+  notes: MIT licence; retained from JoostdeWinter/square-packing 21d944c4. T-373 registers all 34 standalone
+    octagon-gram counts at V3/C3 (S3), corroborated by 4/4 independent R1 sample completions; all 34 are
+    superseded on main by T-362, T-374, and T-375.
+- id: de-winter-1042-lower-bounds-2026-11-19
+  title: Joost de Winter's 50 verified non-T-180 lower bounds (body, 161, and exclusive 18, 20), issue
+    1042
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1042
+  local: resources/web/de-winter-1042-public-replay-2026-11-20/
+  source_key: '[de Winter issue 1042 public replay 2026-11-20]'
+  scope:
+    n_values:
+    - 18
+    - 20
+    - 50
+    - 52
+    - 54
+    - 57
+    - 58
+    - 65
+    - 67
+    - 68
+    - 69
+    - 70
+    - 71
+    - 72
+    - 73
+    - 74
+    - 75
+    - 84
+    - 85
+    - 86
+    - 87
+    - 88
+    - 89
+    - 91
+    - 93
+    - 103
+    - 104
+    - 107
+    - 109
+    - 112
+    - 113
+    - 114
+    - 115
+    - 128
+    - 129
+    - 130
+    - 131
+    - 132
+    - 133
+    - 134
+    - 135
+    - 136
+    - 137
+    - 138
+    - 161
+    - 162
+    - 188
+    - 189
+    - 217
+    - 218
+  reviewed: '2026-12-07'
+  source_date: '2026-11-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/n-018.md
+  - frontier/n-020.md
+  - frontier/results.yaml
+  - resources/web/de-winter-1042-public-replay-2026-11-20/README.md
+  evidence:
+  - E-de-winter-1042-lower-report
+  - E-de-winter-1042-lower-replay
+  - E-de-winter-1042-r2-derived-verify
+  notes: MIT licence; covers 43 standalone + 6 derived counts (137, 161, 188, 189, 217, 218) at 21d944c4
+    plus exclusive n = 18 and n = 20 from comment 7022143149 (T-374, V3/C3, S3). All 61 T-180 family_cut
+    rows remain explicitly held and unregistered.
+- id: de-winter-1060-lower-bounds-2026-11-21
+  title: Joost de Winter's 95 active non-T-180 lower bounds (Attachment D), issue 1060
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1060
+  local: resources/web/de-winter-1060-1063-2026-11-21/
+  source_key: '[de Winter issue 1060 lower bounds 2026-11-21]'
+  scope:
+    n_values:
+    - 26
+    - 29
+    - 30
+    - 31
+    - 37
+    - 38
+    - 39
+    - 40
+    - 41
+    - 43
+    - 50
+    - 51
+    - 52
+    - 54
+    - 65
+    - 66
+    - 67
+    - 68
+    - 69
+    - 70
+    - 71
+    - 72
+    - 73
+    - 74
+    - 75
+    - 82
+    - 83
+    - 84
+    - 85
+    - 86
+    - 87
+    - 88
+    - 89
+    - 90
+    - 91
+    - 92
+    - 94
+    - 101
+    - 102
+    - 103
+    - 104
+    - 105
+    - 106
+    - 107
+    - 108
+    - 109
+    - 110
+    - 111
+    - 112
+    - 113
+    - 114
+    - 115
+    - 122
+    - 123
+    - 124
+    - 125
+    - 128
+    - 129
+    - 130
+    - 131
+    - 134
+    - 135
+    - 136
+    - 137
+    - 138
+    - 145
+    - 146
+    - 147
+    - 148
+    - 160
+    - 161
+    - 162
+    - 163
+    - 187
+    - 188
+    - 189
+    - 190
+    - 216
+    - 217
+    - 218
+    - 219
+    - 247
+    - 248
+    - 249
+    - 250
+    - 279
+    - 280
+    - 281
+    - 282
+    - 283
+    - 314
+    - 315
+    - 316
+    - 317
+    - 318
+  reviewed: '2026-12-07'
+  source_date: '2026-11-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/n-026.md
+  - frontier/n-029.md
+  - frontier/n-030.md
+  - frontier/n-031.md
+  - frontier/n-037.md
+  - frontier/n-038.md
+  - frontier/n-039.md
+  - frontier/n-040.md
+  - frontier/n-041.md
+  - frontier/n-043.md
+  - frontier/n-050.md
+  - frontier/n-051.md
+  - frontier/n-052.md
+  - frontier/n-054.md
+  - frontier/n-065.md
+  - frontier/n-066.md
+  - frontier/n-067.md
+  - frontier/n-068.md
+  - frontier/n-069.md
+  - frontier/n-070.md
+  - frontier/n-071.md
+  - frontier/n-072.md
+  - frontier/n-073.md
+  - frontier/n-074.md
+  - frontier/n-075.md
+  - frontier/n-082.md
+  - frontier/n-083.md
+  - frontier/n-084.md
+  - frontier/n-085.md
+  - frontier/n-086.md
+  - frontier/n-087.md
+  - frontier/n-088.md
+  - frontier/n-089.md
+  - frontier/n-090.md
+  - frontier/n-091.md
+  - frontier/n-092.md
+  - frontier/n-094.md
+  - frontier/n-101.md
+  - frontier/n-102.md
+  - frontier/n-103.md
+  - frontier/n-104.md
+  - frontier/n-105.md
+  - frontier/n-106.md
+  - frontier/n-107.md
+  - frontier/n-108.md
+  - frontier/n-109.md
+  - frontier/n-110.md
+  - frontier/n-111.md
+  - frontier/n-112.md
+  - frontier/n-113.md
+  - frontier/n-114.md
+  - frontier/n-115.md
+  - frontier/n-122.md
+  - frontier/n-123.md
+  - frontier/n-124.md
+  - frontier/n-125.md
+  - frontier/n-128.md
+  - frontier/n-129.md
+  - frontier/n-130.md
+  - frontier/n-131.md
+  - frontier/n-134.md
+  - frontier/n-135.md
+  - frontier/n-136.md
+  - frontier/n-137.md
+  - frontier/n-138.md
+  - frontier/n-145.md
+  - frontier/n-146.md
+  - frontier/n-147.md
+  - frontier/n-148.md
+  - frontier/n-160.md
+  - frontier/n-161.md
+  - frontier/n-162.md
+  - frontier/n-163.md
+  - frontier/n-187.md
+  - frontier/n-188.md
+  - frontier/n-189.md
+  - frontier/n-190.md
+  - frontier/n-216.md
+  - frontier/n-217.md
+  - frontier/n-218.md
+  - frontier/n-219.md
+  - frontier/n-247.md
+  - frontier/n-248.md
+  - frontier/n-249.md
+  - frontier/n-250.md
+  - frontier/n-279.md
+  - frontier/n-280.md
+  - frontier/n-281.md
+  - frontier/n-282.md
+  - frontier/n-283.md
+  - frontier/n-314.md
+  - frontier/n-315.md
+  - frontier/n-316.md
+  - frontier/n-317.md
+  - frontier/n-318.md
+  - frontier/results.yaml
+  - resources/web/de-winter-1060-1063-2026-11-21/README.md
+  evidence:
+  - E-de-winter-1060-lower-report
+  - E-de-winter-1060-lower-replay
+  - E-de-winter-1060-review-premises
+  notes: MIT licence; four upstream ZIP archives (57,826,763 bytes total) remain external and digest-pinned
+    under OR-18. T-375 registers all 95 active non-T-180 counts at V3/C3 (S4), with 60 T-180 rows, 2 wand125
+    V0-base rows (28, 42), and 9 T-362/T-367-superseded rows strictly excluded.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

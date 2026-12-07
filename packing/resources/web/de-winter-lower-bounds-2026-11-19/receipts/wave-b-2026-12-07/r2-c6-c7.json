@@ -1,0 +1,113 @@
+{
+  "c6_d0": {
+    "anchors": [
+      {
+        "anchor": "A161a",
+        "folder": "followup/repeated/161--749858-12.858-100-uniform/proof",
+        "kernel": "octagon-gram",
+        "side": "6429/500",
+        "n": 161,
+        "directions": 363,
+        "all_pass": true,
+        "all_measure_digests_ok": true,
+        "single_measure_across_levels": true,
+        "all_boxes_cover_quadrant": true,
+        "covers_angle_domain": true,
+        "angle_gaps": [],
+        "angle_max": "49717/120000"
+      },
+      {
+        "anchor": "A162a",
+        "folder": "followup/repeated/162--719881-12.881-100-uniform_finish/proof",
+        "kernel": "octagon-gram",
+        "side": "12881/1000",
+        "n": 162,
+        "directions": 234,
+        "all_pass": true,
+        "all_measure_digests_ok": true,
+        "single_measure_across_levels": true,
+        "all_boxes_cover_quadrant": true,
+        "covers_angle_domain": true,
+        "angle_gaps": [],
+        "angle_max": "16683/40000"
+      },
+      {
+        "anchor": "A162b",
+        "folder": "followup/repeated/162--931866-12.866-100-uniform/proof",
+        "kernel": "octagon-gram",
+        "side": "6433/500",
+        "n": 162,
+        "directions": 128,
+        "all_pass": true,
+        "all_measure_digests_ok": true,
+        "single_measure_across_levels": true,
+        "all_boxes_cover_quadrant": true,
+        "covers_angle_domain": true,
+        "angle_gaps": [],
+        "angle_max": "16683/40000"
+      },
+      {
+        "anchor": "A161b",
+        "folder": "followup/corner_trim/161--932856-12.856-100-uniform_11-5_217_fastMix15/proof",
+        "kernel": "octagon-gram",
+        "side": "1607/125",
+        "n": 161,
+        "directions": 247,
+        "all_pass": true,
+        "all_measure_digests_ok": true,
+        "single_measure_across_levels": true,
+        "all_boxes_cover_quadrant": true,
+        "covers_angle_domain": true,
+        "angle_gaps": [],
+        "angle_max": "49717/120000"
+      }
+    ],
+    "envelopes_anchor_manifest_identical_to_A162a": true,
+    "corner_trim_local": {
+      "directions": 240,
+      "all_pass": true,
+      "all_boxes_cover_corner_zone": true,
+      "covers_angle_domain": true,
+      "angle_gaps": [],
+      "certifies_scaled_modified_measure_verified_by_rect_sha": true,
+      "rect_sha": "941ddffaede993a05175878e138f95078ba86b4de057454a90ae652228ed7319"
+    }
+  },
+  "c7_local_corner_replay": {
+    "exit": 0,
+    "stdout": "161 squares, lower bound 1607/125, 247 angular intervals, 5,363,493 center boxes.\nLOCAL_CORNER_REPLAY_PASS 240",
+    "stderr": "",
+    "wall_seconds": 29.877,
+    "cpu_seconds": 36.745
+  },
+  "c7_mutations": {
+    "M1_band_rect_moved_1e-8": {
+      "refused": true,
+      "idx": 306,
+      "error": "AssertionError: The chosen strip does not repeat exactly."
+    },
+    "M2_K138e_mass_num_minus_1": {
+      "refused": true,
+      "error": "AssertionError: "
+    },
+    "M3_K217_multiplier_halved": {
+      "refused": true,
+      "key": "0",
+      "exit": 1,
+      "stderr_tail": "AssertionError"
+    },
+    "M4_K188_n_187": {
+      "refused": true,
+      "error": "AssertionError: "
+    },
+    "M5_K161f_q_half": {
+      "refused": true,
+      "error": "AssertionError: "
+    },
+    "M6_K162e_side_plus_1e-6": {
+      "refused": true,
+      "error": "AssertionError: "
+    }
+  },
+  "all_mutations_refused": true
+}

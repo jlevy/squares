@@ -300,8 +300,15 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "results.html": (
-        1_900_000,
+        2_000_000,
         (
+            "On 7 December 2026 Wave B registers T-372 to T-375, bringing the register to "
+            "375 results at 1,924,155 source bytes, past the 1,900,000 ceiling (and past "
+            "the 20 November room count of 367). At a 90th-percentile row of 4,495 bytes "
+            "the ceiling moves to 2,000,000, the 100,000-byte step that think-k8vt sets "
+            "for intake and the global hard limit, leaving 75,845 bytes (16 rows at that "
+            "cost with 3,925 bytes to spare, room through 391 results); timing was not "
+            "re-measured, and lightening stays think-v1qe's. "
             "On 20 November 2026 #1035 carries T-057's sources down the chain at 211, 182 "
             "and 156 and registers no result; its credit lines add 3,441 bytes to the "
             "327-result page, which measures 1,716,490 source bytes against main's "

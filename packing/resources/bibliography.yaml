@@ -6746,6 +6746,60 @@ sources:
       credits Evan Daniel for the contact solver, number-field reconstruction, and primary
       verifier. All twelve .minpoly.json.gz files are retained in
       web/de-winter-1060-1063-2026-11-21/algebraic/.
+  - key: '[de Winter lower bounds 1039 2026-11-19]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-19'
+    lineage: builds-on-project
+    credit: de Winter after Hosono, Tokoharu, Levy
+    short_credit: de Winter after Hosono, Tokoharu et al.
+    note: 'Joost de Winter (jlevy/squares#1039, 19 November 2026, lower-bounds-56.zip SHA-256 9641ca15ac63213db22ad32854efb0bc0575d7c0beeb646fd6931f50ae183452,
+      retained by digest from JoostdeWinter/square-packing 21d944c4): 56 lower bounds (49 direct, 7 monotonic)
+      across n = 19–148 after Hiroaki Hosono, disclosing GPT-6.2 Astra; MIT licence. Registered as T-372
+      (V3/C3, S3); n = 19 remains current on main.'
+  - key: '[de Winter octagon lower bounds 1041 2026-11-19]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-19'
+    lineage: builds-on-project
+    credit: de Winter after Hosono, Tokoharu, Levy
+    short_credit: de Winter after Hosono, Tokoharu et al.
+    note: 'Joost de Winter (jlevy/squares#1041, 19 November 2026, lower_bounds.csv and proof/nNNN/ at JoostdeWinter/square-packing
+      21d944c4): 34 standalone exact-rational octagon-gram lower bounds across n = 50–137 after Hiroaki
+      Hosono, disclosing OpenAI GPT-6.2 Astra; MIT licence. Registered as T-373 (V3/C3, S3); all 34 superseded
+      in report order by T-362, T-374, and T-375.'
+  - key: '[de Winter issue 1042 lower bounds 2026-11-19]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-19'
+    lineage: builds-on-project
+    credit: de Winter after Hosono, Tokoharu, Levy
+    short_credit: de Winter after Hosono, Tokoharu et al.
+    note: 'Joost de Winter (jlevy/squares#1042 body at JoostdeWinter/square-packing 21d944c4 and comment
+      7020627554 at n = 161, 19 November 2026): 43 standalone octagon-gram bounds and 6 derived repeated-strip,
+      four-region envelope, and corner-trim bounds (137, 161, 188, 189, 217, 218), disclosing GPT-6.2 Astra;
+      MIT licence. Registered together with exclusive n = 18, 20 of comment 7022143149 as T-374 (V3/C3,
+      S3).'
+  - key: '[de Winter issue 1060 lower bounds 2026-11-21]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-21'
+    lineage: builds-on-project
+    credit: de Winter after Hosono, Khalili, Gharabaghi, Ozden, Tokoharu, Levy
+    short_credit: de Winter after Hosono et al.
+    note: 'Joost de Winter (jlevy/squares#1060, 21 November 2026, Attachment D claims-final.csv across lower-bounds-{A,B,C,D}.zip,
+      57,826,763 bytes total kept external by SHA-256 under OR-18): 95 verified active non-T-180 lower bounds
+      across n = 26–318 in six proof families (35 strict ''>'', 60 weak ''>=''), MIT licence, disclosing
+      GPT-6.2 Astra / Codex under his direction. Registered as T-375 (V3/C3, S4); 60 T-180 rows, 2 V0-base
+      rows (28, 42), and 9 T-362/T-367-superseded rows remain strictly excluded.'
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
