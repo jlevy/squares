@@ -1,0 +1,39 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "karakus-asymptotic-lean",
+  "source_url": "https://github.com/Hakkush-07/square-packing",
+  "source_ref": "258736fca644fadeb8b562fccb0b3fea76d844e6",
+  "source_commit": "258736fca644fadeb8b562fccb0b3fea76d844e6",
+  "retrieved_at_utc": "2026-12-07T03:48Z",
+  "git_scope": "Full clone of Hakkush-07/square-packing checked out at the issue #1117 pin 258736fca644fadeb8b562fccb0b3fea76d844e6 (2026-11-29T14:51:15Z, 'add c*(k) result'). The manifest covers all 114 tracked files at the pin: the 95 Lean files (SquarePacking.lean, 93 modules under SquarePacking/, verification/Axioms.lean), lakefile.toml, lake-manifest.json, lean-toolchain, verification/replay.sh, .github/workflows/verify.yml, both manuscripts (LaTeX and PDF) and citations.bib under papers/, docs/wasted-space.md, docs/assets/, README.md, CITATION.cff, .gitignore, LICENSE and LICENSE-CC-BY-4.0. Only the two decorative README animations (docs/assets/*.gif, including packing-sweep.gif at 2,009,062 bytes) are pinned by digest rather than copied. The blind stage 4 review (docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md) built all 94 modules and replayed verification/Axioms.lean and verification/replay.sh from this pin; nothing in this acquisition ran upstream code.",
+  "archived_dir": "square-packing",
+  "license": "Apache-2.0 for the Lean source, verification scripts and build configuration (LICENSE); Creative Commons Attribution 4.0 International (CC BY 4.0) for both manuscripts (PDF and LaTeX), README.md, docs/wasted-space.md and original figures and animations (LICENSE-CC-BY-4.0), by Hakan Karakuş (README.md). README.md states: 'ChatGPT assisted in developing the mathematical argument. Codex assisted with the Lean formalization.'",
+  "claims": [
+    "SquarePacking/WastedSpace.lean (line 18) proves theorem SquarePacking.WastedSpace.halfInteger_three_fifths : ∃ c > (0 : ℝ), ∀ k : ℕ, c * (k : ℝ) ^ (3 / 5 : ℝ) ≤ minimumWaste ((k : ℝ) + 1 / 2), giving W(k + 1/2) = Omega(k^(3/5)) for every natural k with no threshold (manuscript: papers/the-cost-of-half-a-unit-in-square-packing.tex, Theorem 1). Paired with the unformalized upper bounds W(x) = O(x^(3/5)) of Bui (2025) and McClenagan (2026), this yields W(k + 1/2) = Theta(k^(3/5)).",
+    "SquarePacking/Deficiency.lean (line 23) proves theorem SquarePacking.Deficiency.cStar_three_eighths : ∃ c > (0 : ℝ), ∀ᶠ k : ℕ in atTop, c * (k : ℝ) ^ (3 / 8 : ℝ) ≤ (cStar k : ℝ), giving c*(k) = Omega(k^(3/8)) where c*(k) = max{c >= 0 : s(k^2 - c) = k} (manuscript: papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex, Theorem 1). Paired with Ryu's reported unrefereed upper bound c*(k) = O(k^(3/8)), this gives c*(k) = Theta(k^(3/8)).",
+    "Three further public theorems at the pin (audited in the stage 4 review only for statements and axioms): SquarePacking.WastedSpace.uniformWaste_three_fifths (W(x) >= c min(p, p^(3/5)) for p = x ||x|| and the rectangle analogue), SquarePacking.WastedSpace.minimumWaste_fixed_fraction_three_fifths (W(k + r) >= c_r k^(3/5) for fixed 0 < r < 1), and SquarePacking.Deficiency.tendsto_minimumWaste_left_cStar (lim_{x -> k^-} W(x) = c*(k) + 1).",
+    "verification/Axioms.lean verifies via #guard_msgs that all five public theorems depend only on the three standard Lean axioms [propext, Classical.choice, Quot.sound]; verification/replay.sh runs Lean's replayFromImports on every project module in a fresh process. Build pins: leanprover/lean4:v4.36.0 and Mathlib v4.36.0 (fc4f59e5)."
+  ],
+  "scope": [
+    ".github",
+    ".gitignore",
+    "CITATION.cff",
+    "LICENSE",
+    "LICENSE-CC-BY-4.0",
+    "README.md",
+    "SquarePacking.lean",
+    "SquarePacking",
+    "docs",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain",
+    "papers",
+    "verification"
+  ],
+  "pinned_only": [
+    {
+      "match": "docs/assets/*.gif",
+      "reason": "Decorative README animated GIFs (including packing-sweep.gif at 2,009,062 bytes, above 1 MiB); pinned by SHA-256 to keep bulk binary media out of Git (OR-18)"
+    }
+  ]
+}

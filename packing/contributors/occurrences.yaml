@@ -35708,6 +35708,22 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş half-integer and deficiency 2026]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: resolved
+  evidence:
+  - primary-byline
+  - bibliography
+  note: Reviewed 2026-12-07 against Hakkush-07/square-packing@258736fc (CITATION.cff,
+    README.md, manuscripts) and issue #1117; same author as [Karakuş 2026].
+  contributor_id: hakan-karakus
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending
