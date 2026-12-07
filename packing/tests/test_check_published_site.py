@@ -1512,7 +1512,7 @@ def filtered_record_tables() -> tuple[
         if overview_sections.shown_by_default(
             result, overview_sections.RECENT_DEFAULTS, reference
         )
-    )
+    )[: overview_sections.RECENT_LIMIT]
     expected = rendered_record_links()
     assert 0 < len(home_rows) < len(expected.rows)
     pages = {

@@ -1063,7 +1063,7 @@ def rendered_record_links() -> RecordLinks:
             if overview_sections.shown_by_default(
                 result, overview_sections.RECENT_DEFAULTS, reference
             )
-        ),
+        )[: overview_sections.RECENT_LIMIT],
         render_overview.RESULTS_PAGE: tuple(result.id.lower() for result in ordered),
     }
     return RecordLinks(rows, overviews, page_rows)
