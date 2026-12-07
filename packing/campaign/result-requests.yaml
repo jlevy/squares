@@ -40218,13 +40218,28 @@ issues:
     opened: '2026-11-30'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Hakan Karakuş reports two asymptotic lower bounds, each with a manuscript and a
-      Lean formalization: W(k + 1/2) = Omega(k^(3/5)) for the wasted area at
-      half-integer sides, and c*(k) = Omega(k^(3/8)) for the deficiency. The issue says
-      they match the upper bounds of Bui and McClenagan and Ryu's reported upper bound,
-      which the source does not formalize.
+      Lean 4 formalization at Hakkush-07/square-packing@258736fca644fadeb8b562fccb0b3fea76d844e6:
+      W(k + 1/2) = Omega(k^(3/5)) for the wasted area at half-integer sides, and
+      c*(k) = Omega(k^(3/8)) for the deficiency. Neither settles a count n <= 324, so
+      both are recorded in packing/frontier/asymptotic-waste-bounds.yaml (not in
+      results.yaml, which holds finite counts; think-kqi1). Imported 7 December 2026
+      (think-rdf4): the source is retained in
+      packing/resources/web/karakus-asymptotic-lean-2026-11-29/ (112 of 114 files; two
+      decorative README GIFs pinned by SHA-256; receipts/lean-closure.json with 93
+      imported modules and 0 escape tokens). The blind stage 4 review of 2 December
+      2026 (docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md, receipts
+      in packing/resources/web/karakus-1117-review-2026-12-02/) built all 94 modules
+      under Lean 4.36.0 and Mathlib fc4f59e5, confirmed only the three standard axioms
+      (propext, Classical.choice, Quot.sound), ran verification/Axioms.lean and
+      verification/replay.sh, proved independent packing-definition bridge theorems
+      (Bridge.lean, BridgeConverse.lean) and refused four mutated controls. Both rows
+      are recorded at V3/C3 by the epistemics ladder (no human oversight record or
+      second kernel yet); Ryu's explicit lower bounds keep their ranges because
+      Karakuş's constants are ineffective (review finding F2). ChatGPT and Codex
+      assistance disclosed.
     read_through: '2026-11-30T22:47:39Z'
     results:
     - key: wasted-space-half-integer-three-fifths
@@ -40233,20 +40248,30 @@ issues:
         SquarePacking.WastedSpace.halfInteger_three_fifths.
       source: body
       not_registered: >-
-        Triage is pending. The source is not yet retained, and neither the manuscript
-        nor the Lean build has been examined here.
-      queued: true
-      bead: think-rdf4
+        Recorded in packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds, V3/C3
+        by the epistemics ladder) with the retained source packet
+        packing/resources/web/karakus-asymptotic-lean-2026-11-29/ and the blind stage 4
+        review docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md (Lean
+        4.36.0 build, 3 standard axioms, independent packing bridge, 4 refused
+        controls). Settles no count n <= 324, so the current result register has no
+        applicable scope (think-kqi1).
+      queued: false
     - key: deficiency-three-eighths
       claim: >-
         c*(k) = Omega(k^(3/8)), where c*(k) is the largest c with s(k^2 - c) = k, Lean
         declaration SquarePacking.Deficiency.cStar_three_eighths.
       source: body
       not_registered: >-
-        Triage is pending. The source is not yet retained, and neither the manuscript
-        nor the Lean build has been examined here.
-      queued: true
-      bead: think-rdf4
+        Recorded in packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds, V3/C3
+        by the epistemics ladder, preserving Ryu's explicit lower bounds on their
+        stated ranges because the constant and threshold are ineffective) with the
+        retained source packet packing/resources/web/karakus-asymptotic-lean-2026-11-29/
+        and the blind stage 4 review
+        docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md (Lean 4.36.0
+        build, 3 standard axioms, independent packing bridge, 4 refused controls).
+        Settles no count n <= 324, so the current result register has no applicable
+        scope (think-kqi1).
+      queued: false
     beads: [think-rdf4]
     answer_bead: think-rdf4
     replies:

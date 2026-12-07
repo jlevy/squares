@@ -1,0 +1,1413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,patterns,decorations.pathreplacing}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage[section]{placeins}
+\definecolor{packblue}{HTML}{2C668A}
+\definecolor{flowgreen}{HTML}{26766B}
+\definecolor{gaporange}{HTML}{B66B2A}
+\definecolor{softblue}{HTML}{E9F1F7}
+\tikzset{figstyle/.style={x=1cm,y=1cm,font=\small,line cap=round,line join=round,>=Stealth},
+ sq/.style={draw=ink!85,fill=softblue,line width=.55pt},
+ waste/.style={draw=gaporange,fill=gaporange!20,line width=.7pt},
+ hf/.style={draw=flowgreen,line width=1pt,->},
+ vf/.style={draw=packblue,line width=1pt,->},
+ guide/.style={draw=ink!40,densely dashed,line width=.5pt},
+ note/.style={font=\footnotesize,text=ink,align=center},
+ call/.style={draw=ink!70,line width=.5pt,->}}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\definecolor{ink}{HTML}{20334B}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\newcommand{\papertitle}{The cost of half a unit in square packing}
+\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
+  pdftitle={\papertitle},
+  pdfauthor={Hakan Karakuş},pdfsubject={Lower bounds for packings of arbitrarily oriented unit squares}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hakan Karakuş}
+\fancyhead[R]{\small\papertitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\setlist{nosep}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\angles}{\vartheta}
+\allowdisplaybreaks[2]
+
+\DeclarePairedDelimiter{\intdist}{\lVert}{\rVert}
+\title{\bfseries\papertitle}
+\author{Hakan Karakuş}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the square-packing problem of Erd\H{o}s and Graham, let \(W(x)\) be the
+least area left uncovered by unit squares of arbitrary orientations in a square
+of side \(x\). We prove that
+\(W(k+\tfrac12)\ge c k^{3/5}\) for every integer \(k\ge1\).
+This answers a question of Chung and Graham about improving the square-root
+lower bound of Roth and Vaughan. Together with constructions of Bui and
+McClenagan, this gives \(W(k+\tfrac12)=\Theta(k^{3/5})\). For every real \(x>0\), writing
+\(p=x\intdist{x}\), where \(\intdist{x}\) is the distance to the nearest integer,
+we prove \(W(x)\ge c\min\{p,p^{3/5}\}\). The proof bounds the sum of squared
+inclinations of the nearly aligned tiles by testing two transported phases
+against a product of Fej\'er kernels. The lower bounds are formalized in Lean.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+A \(k\times k\) grid of unit squares tiles a square of integer side \(k\).
+Increase the side length to \(k+\tfrac12\) and the same grid leaves
+\(k+\tfrac14\) units of area uncovered. Its packing density still tends to
+one as \(k\) grows. How much of that uncovered border can be recovered by
+rotating and repositioning the tiles?
+
+Erd\H{o}s and Graham introduced the asymptotic packing problem in 1975,
+motivated by stock cutting. If \(N(x)\) is the largest number of unit squares
+that fit in a square of side \(x\) with disjoint interiors, the minimum
+wasted area is \(W(x)=x^2-N(x)\). Using tilted blocks of squares, they
+proved \(W(x)=O(x^{7/11})\) and suggested that \(W(x)=O(\sqrt{x})\) might
+hold \cite[pp.~119--122]{ErdosGraham}.
+
+In 1978 Roth and Vaughan proved that \(W(k+\tfrac12)\ge c\sqrt{k}\)
+for an absolute \(c>0\) \cite{RothVaughan}. Brass, Moser and Pach
+singled out half-integer sides when asking which of the known bounds was
+closer to the true order \cite[p.~45]{BrassMoserPach}. Chung and Graham
+later asked whether the lower exponent on this sequence could be raised to
+\(1/2+\varepsilon\) for some fixed \(\varepsilon>0\)
+\cite[\S5, Challenge~3]{ChungGraham}.
+
+\begin{theorem}[Half-integer sides]\label{thm:half}
+There is an absolute \(c>0\) such that for every integer \(k\ge1\),
+\begin{equation}\label{eq:half}
+ W(k+\tfrac12)\ge c\, k^{3/5}.
+\end{equation}
+\end{theorem}
+
+Theorem~\ref{thm:half} gives \(\varepsilon=1/10\) in Challenge~3. In
+particular, \(W(k+\tfrac12)/\sqrt{k}\) tends to infinity.
+
+On the constructive side, Chung and Graham improved an earlier bound of
+Montgomery to \(O(x^{(3+\sqrt{2})/7}\log x)\) in 2009
+\cite{ChungGraham2009}. Wang, Dong and Li obtained \(O(x^{5/8})\) in
+2016 \cite{WangDongLi}. Chung and Graham subsequently proposed a construction
+with waste \(O(x^{3/5})\) \cite{ChungGraham}. Arslanov and Bui identified
+an error in its angle estimate \cite{ArslanovBui}. Independent constructions
+of Bui and McClenagan give \(W(x)=O(x^{3/5})\) for all sufficiently large
+real \(x\) \cite{BuiWaste,McClenagan}. Combining either upper bound with
+Theorem~\ref{thm:half} gives
+\[
+                         W(k+\tfrac12)=\Theta(k^{3/5})
+                         \qquad (k\to\infty).
+\]
+Thus \(3/5\) is the smallest exponent in a uniform upper bound
+\(W(x)=O(x^\alpha)\).
+
+\subsection{Real side lengths}
+A packing in \(D=[0,a]\times[0,b]\) is a finite family of closed unit squares
+contained in \(D\) with pairwise disjoint interiors. Each square may be
+translated and rotated independently. A packing \(\Pcal_0\) of \(N\) squares
+has waste \(E=ab-N\). Write \(W(a,b)\) for the least possible waste and
+\(W(x)=W(x,x)\). An optimal packing exists because zero is an attainable count
+and all attainable counts are integers bounded by \(ab\).
+For a real \(t\), put \(\intdist{t}=\min_{j\in\Z}|t-j|\).
+A rectangle detects the fractional part of each side across the length of the
+opposite pair of edges.
+
+\begin{theorem}[Real side lengths]\label{thm:uniformwaste}
+Let \(a,b>0\) and \(P=\max\{a\intdist{b},\,b\intdist{a}\}\).
+Every packing of waste \(E\) in \([0,a]\times[0,b]\) satisfies
+\(P\le C(E+E^{5/3})\) with an absolute constant \(C\).
+Consequently there is an absolute \(c>0\) such that
+\begin{equation}\label{eq:uniformwaste}
+ W(a,b)\ge c\min\{P,P^{3/5}\},\qquad
+ W(x)\ge c\min\{x\intdist{x},(x\intdist{x})^{3/5}\}\quad(x>0).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Fixed fractional parts]\label{cor:fixed}
+For every fixed \(0<r<1\), one has \(W(k+r)=\Theta_r(k^{3/5})\) as
+\(k\to\infty\) through the integers.
+\end{corollary}
+\begin{proof}
+Here \(p=(k+r)\min\{r,1-r\}\) grows linearly in \(k\), so the smaller term
+in \eqref{eq:uniformwaste} is \(p^{3/5}\) for large \(k\).
+The matching upper bound follows from the cited constructions.
+\end{proof}
+
+Integer sides tile exactly. The same argument gives uniform two-sided
+bounds of order \(x^{3/5}\) on each set \(\intdist{x}\ge\delta>0\).
+Close to an integer, the lower bound is linear in \(x\intdist{x}\) when this
+quantity is at most one, and has exponent \(3/5\) when it exceeds one.
+
+\subsection{Four copies and a phase change}\label{sec:seam}
+For each tile \(Q\), choose its signed orientation \(\theta_Q\) modulo
+\(\pi/2\) in \([-\pi/4,\pi/4)\). Its inclination is
+\(\angles_Q=|\theta_Q|\). Write
+\[
+ \A_{\le u}=\sum_{\angles_Q\le u}\angles_Q^2,\qquad
+ \A=\sum_Q\angles_Q^2.
+\]
+We use \(X\lesssim Y\) for \(X\le CY\) with an absolute constant \(C\).
+A subscript indicates a parameter on which the constant may depend.
+
+\begin{proposition}[Small-angle rigidity]\label{prop:rigidity}
+In an integer-sided rectangle every packing of waste \(E\ge1\) satisfies
+\begin{equation}\label{eq:rigidity}
+                 \A_{\le E^{-2/3}}\lesssim E^{5/3}.
+\end{equation}
+\end{proposition}
+
+The second estimate we need concerns the phase of the horizontal grid lines.
+On a tile of small inclination with intrinsic vertical coordinate
+\(v_Q\in[0,1]\), its vertical phase is
+\(z_y(x,y)=\exp(2\pi\ii(y-v_Q))\). Outside the tile interiors we use
+\(\exp(2\pi\ii y)\). An aligned grid with integral vertices has phase one in
+the interiors. We give the full definition and the treatment of edge traces
+in Section~\ref{sec:necessity}. Corollary~\ref{cor:defect} there bounds the
+length of a section on which the phase differs from one by at least a fixed
+amount.
+
+\begin{proof}[Proof of Theorem~\ref{thm:half}]
+Let \(s=k+\tfrac12\) and start with any packing of \(n\) tiles in \([0,s]^2\).
+Translate it by \((0,0),(s,0),(0,s),(s,s)\) as in Figure~\ref{fig:seam}. The resulting packing in
+\([0,2s]^2\) has waste
+\[
+ E=(2k+1)^2-4n=4(s^2-n).
+\]
+It is a nonnegative integer congruent to \(1\pmod4\), hence \(E\ge1\).
+No tile interior meets the horizontal seam \(y=s\). Its phase along the
+entire interval \(0<x<2s\) is \(\exp(2\pi\ii s)=-1\).
+The incoming phase in the integer grid below the packing is one away from
+grid edges. Applying Corollary~\ref{cor:defect} at this prescribed height,
+with fixed defect threshold one, gives
+\[
+                  2s\lesssim E/\tau+\A_{\le C_1\tau}.
+\]
+Choose \(\tau=c_0E^{-2/3}\) with \(c_0\le\min\{\lambda_0,1/C_1\}\).
+By Proposition~\ref{prop:rigidity} the right-hand side is \(O(E^{5/3})\).
+Thus \(s^2-n=E/4\gtrsim(2k+1)^{3/5}\), and we may take \(n\) maximal.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[figstyle,x=.73cm,y=.73cm]
+  \foreach \xx in {0,2.5}{\foreach \yy in {0,2.5}{
+    \begin{scope}[shift={(\xx,\yy)}]
+    \foreach \tx/\ty/\ang in {.64/.65/8,1.86/.64/-9,.68/1.82/-5}{
+      \begin{scope}[shift={(\tx,\ty)},rotate=\ang]
+        \draw[sq] (-.5,-.5) rectangle (.5,.5);
+      \end{scope}}
+    \end{scope}}}
+  \draw[guide] (2.5,0)--(2.5,5);
+  \draw[ink,thick] (0,0) rectangle (5,5);
+  \draw[gaporange,very thick] (0,2.5)--(5,2.5);
+  \node[right] at (5,2.5){\(y=s,\quad z_y=-1\)};
+  \node[below] at (2.5,0){\(2s=2k+1\)};
+\end{tikzpicture}
+\caption{Four translates of the same packing. Every point of the highlighted seam lies outside
+all tile interiors.}\label{fig:seam}
+\end{figure}
+
+The proof of Proposition~\ref{prop:rigidity} starts with a local estimate
+of angular mismatch by uncovered area. This estimate yields two flows. One
+transports horizontal phase and the other vertical phase. On nearly aligned
+tiles their predictions concentrate near the two coordinates of the tile
+center, modulo one. A product of Fej\'er kernels detects this concentration.
+Integrating the same product by its Fourier expansion bounds the angular energy.
+Section~\ref{sec:waste} applies the estimates to the phase change across the
+boundary of an arbitrary real rectangle.
+\section{Local control of orientation}\label{sec:geo}
+
+For now let the side lengths of the packing rectangle be positive integers.
+Extend the packing to the plane with the unit squares of the standard integer
+grid outside the rectangle. Call the resulting locally finite family \(\Pcal\)
+and write \(U=\R^2\setminus\bigcup_{Q\in\Pcal}Q\). Then \(|U|=E\), and every
+exterior square has zero inclination. We use \(p_Q=(x_Q,y_Q)\) for the center
+of \(Q\) and \(d_{\pi/2}\) for distance on \(\R/(\pi/2)\Z\).
+
+Roth and Vaughan related changes of orientation to uncovered area
+\cite{RothVaughan}. Bui gives a version along connecting paths
+\cite[Lemma~4.1 and Proposition~2]{Bui}. We give a compactness proof of the
+fixed-radius estimate needed here. Its linear dependence on the angle comes
+from the gap between two facing edges. In the limit of vanishing waste, a
+path through a tiled disk crosses a finite chain of common edge segments.
+Each segment gives a gap estimate for nearby packings (Figure~\ref{fig:local}).
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[figstyle]
+\begin{scope}[shift={(0,0)}]
+ \clip (0,0) rectangle (4.8,2.6);
+ \foreach \j in {0,...,2}{\pgfmathsetmacro\shiftx{mod(\j,2)*.36}\foreach \i in {-1,...,5}{\draw[sq] (.9*\i+\shiftx,.9*\j) rectangle ++(.9,.9);}}
+ \fill[flowgreen!25] (.01,.01) rectangle (.89,.89);
+ \fill[flowgreen!25] (3.61,1.81) rectangle (4.49,2.59);
+ \draw[gaporange,very thick,dashed] (.45,.45)--(1.46,.83)--(2.17,1.53)--(3.05,1.67)--(4.05,2.25);
+ \fill[gaporange] (.45,.45) circle(2pt); \fill[gaporange] (4.05,2.25) circle(2pt);
+ \node[note] at (.45,.24){$P_0$}; \node[note] at (4.05,2.45){$P_m$};
+\end{scope}
+\draw[ink] (0,0) rectangle (4.8,2.6);
+\node[note] at (2.4,-.32){Limiting tiling};
+\begin{scope}[shift={(5.7,0)}]
+ \fill[softblue] (0,.15)--(4,.15)--(4,1.05)--(0,1.15)--cycle;
+ \fill[softblue] (0,1.27)--(4,1.70)--(4,2.55)--(0,2.55)--cycle;
+ \fill[gaporange!25] (0,1.15)--(4,1.05)--(4,1.70)--(0,1.27)--cycle;
+ \draw[ink,thick] (0,1.15)--(4,1.05) node[right,font=\footnotesize]{$f_j$};
+ \draw[ink,thick] (0,1.27)--(4,1.70) node[right,font=\footnotesize]{$g_j$};
+ \draw[guide] (0,0)--(0,2.55);\draw[guide] (4,0)--(4,2.55);
+ \draw[<->,ink] (0,.30)--(4,.30) node[midway,above]{$\ell$};
+ \node[note,fill=white,inner sep=1pt] at (2.5,1.35){uncovered};
+ \node[note] at (2,.74){$P_{i,j}$};\node[note] at (2,2.11){$P_{i+1,j}$};
+ \node[note] at (2,-.32){Perturbed common edge};
+\end{scope}
+\end{tikzpicture}
+\caption{A path in the limiting tiling crosses finitely many shared edges (left). Two edges in a
+perturbed packing enclose an affine gap whose area bounds their difference in slope (right).}
+\label{fig:local}
+\end{figure}
+
+\begin{lemma}[Local orientation control]\label{lem:geo}
+Write $B(p,r)$ for the Euclidean disk of radius $r$ about $p$. For $r=10$ and $w(p)=|U\cap
+B(p,r)|$, any two squares meeting $B(p,4)$ satisfy
+\begin{equation}\label{eq:localangle}
+ d_{\pi/2}(\theta_Q,\theta_{Q'})\lesssim w(p).
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:wbudgets}
+ \int_{\R^2}w\lesssim E,\qquad
+ \sum_{Q\in\Pcal}\sup_{p\in Q}w(p)\lesssim E,
+ \qquad \sum_{Q\in\Pcal}\int_{\partial Q}w\dd s\lesssim E.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose \eqref{eq:localangle} fails. Translate each configuration so that $p=0$. There are then
+locally finite packings indexed by $j$, with distinguished squares $Q_j,Q'_j$ meeting $B(0,4)$,
+for which
+\[
+ \delta_j=d_{\pi/2}(\theta_{Q_j},\theta_{Q'_j})>0,\qquad
+ W_j=|U_j\cap B(0,10)|,\qquad W_j/\delta_j\longrightarrow0.
+\]
+As $\delta_j\le\pi/4$, we have $W_j\to0$. The centers of packed squares have mutual distances at
+least one, so there is a uniform bound on the number with centers in $\overline B(0,10)$. Pass
+to a subsequence with a fixed number of such squares, label them consistently (including the two
+distinguished squares), and pass to a further subsequence on which all their centers and
+orientations converge. The limiting squares have pairwise disjoint interiors. All squares that
+can meet $B(0,8)$ have centers in $\overline B(0,10)$. Convergence of their indicators almost
+everywhere off the limiting edges and $W_j\to0$ imply that their finite union covers $B(0,8)$ up
+to a null set. The union is closed, so it covers the open disk completely.
+
+The centers of the limiting distinguished squares belong to $B(0,5)$. Join them by a generic
+polygonal path inside $B(0,6)$ avoiding the finitely many square vertices and crossing edges
+transversally. Since the limit covers this disk, the successive squares traversed by the path
+form a finite chain $P_0,\ldots,P_m$ from the limit of $Q_j$ to the limit of $Q'_j$, with
+consecutive squares sharing a segment of positive length. Avoiding vertices ensures each such
+segment contains a point in the relative interior of an edge of both squares. Write $P_{i,j}$
+for the square converging to $P_i$.
+
+For each consecutive pair, choose a closed interval of length $\ell_i>0$ strictly inside the
+common edge. A sufficiently thin closed rectangle around this interval lies in $B(0,8)$, meets
+no other limiting square, and meets neither of the other edges of the two squares in its
+interior. One can shorten the interval before choosing the rectangle to obtain positive
+separation from all other edges and squares. For sufficiently large $j$, the same rectangle
+meets no other packed square, and within it the two facing edges of $P_{i,j}$ and $P_{i+1,j}$
+are graphs of affine functions $f_{i,j}$ and $g_{i,j}$ over the interval, in coordinates with
+the limiting edge horizontal. The first square fills the region below its graph in the rectangle
+and the second fills the region above its graph. Both graphs lie strictly between the horizontal
+boundaries. Interior disjointness implies $g_{i,j}\ge f_{i,j}$ (exchanging the two squares if
+needed), so the gap between the graphs is uncovered. Its area is at least
+\[
+ W_j\ge \int_0^{\ell_i}(g_{i,j}-f_{i,j})\dd x
+ \ge \tfrac12\ell_i^2|g'_{i,j}-f'_{i,j}|.
+\]
+The second inequality holds because a nonnegative affine function has mean at least half the
+absolute difference of its endpoint values. The slopes converge to zero, and the angular
+distance modulo $\pi/2$ is at most the absolute difference of the two edge angles, hence at most
+$|g'_{i,j}-f'_{i,j}|$ by the Lipschitz property of $\arctan$. The angular triangle inequality
+along the finite chain gives
+\[
+ \delta_j\le \sum_{i=0}^{m-1}d_{\pi/2}(\theta_{P_{i,j}},\theta_{P_{i+1,j}})
+ \le W_j\sum_{i=0}^{m-1}2\ell_i^{-2}.
+\]
+The coefficient depends on the limiting chain, but is finite and independent of $j$,
+contradicting $W_j/\delta_j\to0$. This proves the existence of a universal constant in
+\eqref{eq:localangle}.
+
+For \eqref{eq:wbudgets}, Fubini gives $\int w=\pi r^2 E$. The disks of radius $1/2$ about the
+square centers have disjoint interiors, so a fixed-radius disk meets only $O(1)$ squares. Also
+$\sup_{p\in Q}w(p)\le |U\cap B(p_Q,r+\sqrt2)|$, where $p_Q$ is the center of $Q$. Summing this
+bound gives the second estimate, and $|\partial Q|=4$ gives the third.
+\end{proof}
+
+Fix a small absolute $\theta_0>0$. Choose a Lipschitz function $F$ on the orientation circle
+$\R/(\pi/2)\Z$ that is equal to $\tan\theta$ for $|\theta|\le\theta_0$, vanishes near the
+endpoints of the chosen representative interval, and satisfies $|F(\theta)|\lesssim|\theta|$ and
+$|F|\le1$. Define $g_0=\angles_Q$ and $f_0=F(\theta_Q)$ on each square interior and set both to
+zero at all other points. Let $\varphi$ be a nonnegative smooth unit-integral convolution kernel
+supported in the disk of radius $3$ and strictly positive on the disk of radius $2$. Define
+\[
+ g=\varphi*g_0,\qquad f^0=\varphi*f_0.
+\]
+The functions $g$ and $f^0$ are smooth and compactly supported.
+
+
+\begin{lemma}[Regularized orientation]\label{lem:smooth}
+Uniformly in $p\in Q$, including traces on its boundary,
+\begin{align}
+ g(p)&\ge c_0\angles_Q, & |g(p)-\angles_Q|&\lesssim w(p),\label{eq:gapprox}\\
+ |f^0(p)|&\lesssim g(p), &
+ |f^0(p)-\tan\theta_Q|&\lesssim w(p)\quad(\angles_Q\le\theta_0),\label{eq:fapprox}\\
+ |\nabla g(p)|+|\nabla f^0(p)|&\lesssim w(p)\qquad(p\in\R^2).\label{eq:derivs}
+\end{align}
+In particular,
+\begin{equation}\label{eq:energybound}
+ \int|\nabla g|+\int|\nabla f^0|\lesssim E,
+ \qquad \int g^2+\A\lesssim E^2.
+\end{equation}
+Let $\alpha_p(x)$ be the supremum of the inclinations of the squares meeting the vertical line
+through $x$, and let $\beta_p(y)$ be its horizontal counterpart. Then
+\begin{equation}\label{eq:rowbudgets}
+ \int\alpha_p(x)\dd x+\int\beta_p(y)\dd y\lesssim E.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The kernel has a positive lower bound on distances at most $\sqrt2$, so integration over $Q$
+gives $g\ge c_0\angles_Q$. On any covered part of the kernel neighborhood, \eqref{eq:localangle}
+controls the difference of the values of $g_0$ and $f_0$ from the value on a chosen reference
+square, since $|\theta|$ and $F$ are Lipschitz on the orientation circle. On the uncovered part
+the difference is bounded, and its area is at most $w(p)$. Integrating gives \eqref{eq:gapprox}
+and \eqref{eq:fapprox}. The bound $|f^0|\lesssim g$ follows from nonnegativity of $\varphi$. To
+estimate the derivatives, subtract the same reference values inside the differentiated
+convolution, using $\int\nabla\varphi=0$. If the kernel neighborhood contains no square of
+positive intersection area, the derivatives vanish. This proves \eqref{eq:derivs}.
+
+Since $g$ vanishes at infinity, let $A_g(x)=\sup_y g(x,y)$ and $B_g(y)=\sup_x g(x,y)$. The
+fundamental theorem of calculus gives $\int A_g\le\int|g_y|$ and $\int B_g\le\int|g_x|$. Hence
+$\int g^2\le(\int A_g)(\int B_g)\lesssim E^2$. The lower bound $g\ge c_0\angles_Q$ on each
+square gives both the energy estimate and the row and column maximum bounds.
+\end{proof}
+
+
+\section{Phase transport at a prescribed section}\label{sec:necessity}
+Use the intrinsic coordinates $(u_Q,v_Q)\in[0,1]^2$ of $Q$, aligned with its orientation
+$\theta_Q$. In the interior of a small-angle square ($\angles_Q\le\theta_0$) define
+\[
+ z_x(p)=\e^{2\pi\ii(x-u_Q(p))},\qquad
+ z_y(p)=\e^{2\pi\ii(y-v_Q(p))}.
+\]
+
+At every other point, including points on tile boundaries, set
+\(z_x=\exp(2\pi\ii x)\) and \(z_y=\exp(2\pi\ii y)\). Thus \(z_y\) on an
+aligned tile with lower edge at height \(j+\delta\), \(j\in\Z\), records
+the shift \(\exp(2\pi\ii\delta)\) in its interior. At the two edges
+\(v_Q=0,1\) the interior trace agrees with the assigned boundary value.
+The same holds for \(z_x\) at \(u_Q=0,1\). Vertical trajectories that hit the
+other two edges will be discarded. This convention specifies the value on
+a whole horizontal seam even if the seam consists of tile edges.
+
+Let $\theta(p)=\theta_Q$ on square interiors and zero elsewhere, and write
+$\angles(p)=|\theta(p)|$. For a small parameter $0<\tau\le\tau_0$, define two regularized fields
+in physical coordinates. Let $f_\tau$ be a smooth saturation of $f^0$ which equals $f^0$ when
+$|f^0|\le K'\tau$, is bounded in magnitude by $2K'\tau$, and has uniformly bounded saturation
+derivative. Set
+\[
+ h_\tau(p)=2(\sec(\gamma_\tau(g(p)))-1),
+\]
+where $\gamma_\tau$ is a smooth nonnegative saturation agreeing with the identity on
+$[0,K\tau]$, bounded by $2K\tau$, and with uniformly bounded derivative. In particular
+$\gamma_\tau(g)\lesssim\min(g,\tau)$, with a constant depending on the fixed $K$. The constants
+$K,K'$ are sufficiently large absolute constants fixed below. We take $\tau_0$ sufficiently
+small that $|f_\tau|<1/2$ and the secant is regular. We use the horizontal and vertical
+trajectories with respective slopes $dY_p/dx=f_\tau$ and $dX_p/dy=-f_\tau$. We state the
+estimates for the vertical flow. Exchanging the coordinates and reversing the slope sign gives
+the horizontal estimates.
+
+A vertical trajectory is labeled by its horizontal coordinate on a line below
+the support of the fields. Its cost up to a given height is the integral of
+\(w\) along the trajectory with respect to height. We stop trajectories when
+their cost reaches \(\tau\) and estimate the flux through the lateral edges
+of tiles reached before that time.
+
+\begin{lemma}[Stopped-flow occupation and phase control]\label{lem:occupation}
+There is a set of exceptional vertical trajectory labels, of measure $O(E/\tau)$, whose image at
+every horizontal section has length $O(E/\tau)$. On every other trajectory, for all parameter
+times, the transverse flow Jacobian lies in $[1/2,2]$, all encountered squares have
+$\angles_Q\le C_*\tau<\theta_0$, and the trajectory meets no lateral edge or vertex. The
+constants are absolute.
+
+Write $S_y$ for the image of the nonexceptional labels at height $y$. For $x\in S_y$ let
+$X_p(s;x,y)$ be the vertical trajectory through $(x,y)$, and for a nonnegative measurable
+function $F$ put
+\[
+ I_F(x,y)=\int_{-\infty}^y F(X_p(s;x,y),s)\dd s.
+\]
+Then for every $F\in L^1(\R^2)$, $F\ge0$,
+\begin{equation}\label{eq:occupation}
+ \int_{S_y} I_F(x,y)\dd x\le \e^{C\tau}\int_{\R^2}F\le4\int_{\R^2}F.
+\end{equation}
+At every height on each surviving trajectory, with $Z_y^\tau=\exp(-\pi\ii I_{h_\tau})$,
+\begin{align}
+ |z_y-Z_y^\tau|&\lesssim \tau I_w+I_{\ind_U},\label{eq:predictionphysical}\\
+ |z_y-1|&\lesssim \tau I_w+I_{\ind_U}+I_{\angles^2}.\label{eq:driftphysical}
+\end{align}
+\end{lemma}
+\begin{proof}
+Choose an incoming horizontal grid line beneath the fields. Every trajectory starts there with
+vertical phase one, Jacobian one and $g=0$. Let $J(y,\ell)>0$ be the transverse Jacobian with
+initial label $\ell$. Stop a label the first time its accumulated cost $\int_{-\infty}^y
+w(X_p(s;\ell),s)\dd s$ reaches $\tau$. Include all labels with total cost at least $\tau$ in the
+exceptional set. Monotone convergence gives the same cost estimate if the threshold is attained
+in the limit. Before stopping, the derivative bounds in Lemma~\ref{lem:smooth}, the saturation
+derivative bound, and the equations for $J$ and $g$ along the flow give
+\[
+ |\log J|\lesssim\tau,\qquad g\lesssim\tau.
+\]
+These constants are independent of $K,K'$ because the chain rule uses only the fixed saturation
+derivative bound and $|f_\tau|\le1/2$. Choose $K,K'$ larger than the implied constants (using
+also $|f^0|\lesssim g$), then reduce $\tau_0$ as necessary. The saturations are inactive before
+stopping, and $g\ge c_0\angles_Q$ implies $\angles_Q\le C_*\tau$ on any square encountered. In
+particular $1/2\le J\le2$. Integrating the cost over stopped labels up to their stopping times
+and changing variables on each horizontal section gives a label measure at most $2\tau^{-1}\int
+w\lesssim E/\tau$.
+
+Discard also all labels that encounter a lateral edge of any small-angle square (an edge
+parallel to its intrinsic vertical direction) before the cost stop. The inverse label satisfies
+$\ell_x=1/J$ and $\ell_y=f_\tau/J$. Its arclength derivative along such an edge is bounded in
+absolute value by
+\[
+ \frac{|-\sin\theta_Q+f_\tau\cos\theta_Q|}{J}\lesssim w,
+\]
+using \eqref{eq:fapprox} and inactivity of the cap. The one-dimensional area formula bounds the
+measure of labels encountered by this edge, on the subset before stopping, by the integral of
+this derivative. This includes tangencies and contacts along an edge. Discard the countable set
+of vertex labels as well. By \eqref{eq:wbudgets} the additional exceptional label measure is
+$O(E)$. The global Jacobian budget, with no stopping, is
+\begin{equation}\label{eq:JacBudget}
+ \int_{\R}|J(y,\ell)-1|\dd\ell\le\int_{\R^2}|\partial_x f_\tau|\lesssim E.
+\end{equation}
+Indeed, integrate the differential equation $\partial_yJ=-(\partial_x f_\tau)J$ in time and
+change variables at each intermediate time. Thus the images of all exceptional labels have
+length $O(E/\tau+E)=O(E/\tau)$ on every section.
+
+On nonexceptional labels the sharper estimate $|\log J|\le C\tau$ holds at all times. In
+particular $J(y,\ell)/J(s,\ell)\le\exp(2C\tau)$, which is $1+O(\tau)$ uniformly. Tonelli and
+change of variables first at the final time and then at the intermediate time yield
+\[
+ \int_{S_y}I_F\dd x
+ =\int_{-\infty}^y\int_{\text{good labels}}F(X_p(s;\ell),s)J(y,\ell)\dd\ell\dd s
+ \le \e^{2C\tau}\int F\le4\int F,
+\]
+proving \eqref{eq:occupation}. On a good trajectory the phase is continuous across entry and
+exit edges, since these traces agree with $\e^{2\pi\ii y}$ and every surviving trajectory avoids
+lateral edges and vertices. Within a square its real phase derivative is
+\[
+ \frac{d}{dy}(y-v_Q)=1-\cos\theta_Q-f_\tau\sin\theta_Q
+ =1-\sec\theta_Q+O(\angles_Q w).
+\]
+For any encountered square, its affine intrinsic vertical coordinate (extended to the plane)
+strictly increases along the entire trajectory, since $\cos\theta_Q+f_\tau\sin\theta_Q$ is
+bounded below. A good trajectory therefore cannot reenter that square after exiting its upper
+intrinsic edge. Local finiteness and this monotonicity give finitely many edge crossings on
+every bounded time interval. Between crossings the path is in a tile interior or in $U$. At the
+crossing time the assigned phase equals the common trace. The estimates obtained by integrating
+on the open pieces therefore hold also at each endpoint. The ordinary exterior grid has zero
+phase drift. Along a good path the secant prediction satisfies
+\[
+ |(1-\sec\theta_Q)+h_\tau/2|\lesssim \tau w
+\]
+by \eqref{eq:gapprox}, small inclination and inactivity of the cap. Thus the accumulated
+discrepancy between the covered-region derivatives is $O(\tau I_w)$, at most $O(\tau^2)$. We
+retain $I_w$ for the boundary integral in Section~\ref{sec:waste}. On $U$ the background phase
+derivative is $1$, while $h_\tau$ is bounded, so the remaining discrepancy is $O(I_{\ind_U})$.
+Multiplying phase increments across the finitely many pieces, or integrating the derivative of
+their circle-valued ratio, proves \eqref{eq:predictionphysical} without a global integer lift.
+The same argument comparing to the initial value $1$, using
+$|1-\sec\theta_Q|\lesssim\angles_Q^2$, proves \eqref{eq:driftphysical}. For the horizontal flow
+the lateral edges are parallel to the intrinsic horizontal direction. Its inverse label flux
+satisfies the same bound.
+\end{proof}
+
+\begin{corollary}[Size of a phase-defective section]\label{cor:defect}
+For any fixed $d>0$, there exist constants $\lambda_0>0$ and $C_1\ge1$ (depending only on $d$
+and the fixed geometric constants) such that, for every $0<\lambda\le\lambda_0$ and every
+prescribed $y\in\R$,
+\begin{equation}\label{eq:defectsection}
+ |\{x:|z_y(x,y)-1|\ge d\}|\lesssim_d E/\lambda+\A_{\le C_1\lambda}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:occupation} with $\tau=\lambda$. On a good trajectory, $\angles\le
+C_*\lambda$ and $I_w\le\lambda$. By \eqref{eq:driftphysical}, with $C_1\ge C_*$,
+\[
+ |z_y-1|\lesssim \lambda^2+I_{\ind_U}+I_{\angles^2\ind_{\{\angles\le C_1\lambda\}}}.
+\]
+For sufficiently small $\lambda_0$ the first term is less than $d/2$ after including the implied
+constant. A good trajectory reaching a point of defect at least $d$ must have the sum of the
+last two occupation integrals bounded below by a positive constant depending on $d$. Markov's
+inequality and \eqref{eq:occupation} bound the length of such points on a section by
+$O_d(E+\A_{\le C_1\lambda})$. Add the exceptional image length $O(E/\lambda)$.
+\end{proof}
+
+\section{Rescaled flow and prediction of both phases}\label{sec:flow}
+
+
+Assume \(E\ge1\). To estimate the small-angle energy we need predictions for
+both phases at the same point. We rescale by \(L=E^2\), which gives a bounded
+total variation for the rescaled orientation field. In fact
+\(\int|\nabla G|=(E/L)\int|\nabla g|\lesssim1\). Set
+\begin{equation}\label{eq:rescale}
+ L=E^2,\quad (X,Y)=p/L,\quad G(X,Y)=E g(LX,LY).
+\end{equation}
+Henceforth capital coordinates are macroscopic. For a physical square $Q$, write $\widetilde
+Q=Q/L$. All tile indicators in area integrals use the interiors. Tile edges have planar measure
+zero. Define the projection functions
+\[
+ \alpha(X)=\sup_Y G(X,Y),\qquad \beta(Y)=\sup_X G(X,Y).
+\]
+By Lemma~\ref{lem:smooth},
+\begin{equation}\label{eq:Gbudget}
+ \int |\nabla G|+\int G^2+\int\alpha+\int\beta\lesssim1.
+\end{equation}
+The two-dimensional integrals here and below are in macroscopic coordinates unless explicitly marked physical.
+
+Let $1\le R\ll E$ (the final choice will be $R=E^{2/3}$) and apply the definitions preceding
+Lemma~\ref{lem:occupation} at $\tau=R/E$. Write $f_p=f_{R/E}$ and $f(X,Y)=f_p(LX,LY)$. The
+saturation estimates and the projection argument give
+\begin{equation}\label{eq:fscaled}
+ |f|\lesssim R/E<1/2,\quad
+ \int|\nabla f|\lesssim 1/E,
+ \quad \int\sup_Y|f|\dd X+\int\sup_X|f|\dd Y\lesssim1/E.
+\end{equation}
+Set $H(X,Y)=E^2 h_{R/E}(LX,LY)$. The energy field satisfies
+\begin{equation}\label{eq:Hbounds}
+ \int H\lesssim1,\quad \int|\nabla H|\lesssim R,\quad
+ 0\le H\lesssim R^2,\quad H\lesssim R G.
+\end{equation}
+These follow from $2(\sec s-1)\lesssim s^2$, its derivative $O(s)$ at small $s$, and
+\eqref{eq:Gbudget}. All constants in the flow estimates are independent of $R,E$ in this range.
+
+Let the horizontal and vertical trajectories be the global solutions
+\begin{equation}\label{eq:flows}
+ \frac{dY_h}{dX}=f(X,Y_h),\qquad \frac{dX_v}{dY}=-f(X_v,Y).
+\end{equation}
+Use initial labels $\eta_h$ (height far to the left) and $\xi_v$ (horizontal position far
+below), respectively. These initial cross-sections can be taken outside the compact support of
+$f$ and $H$. Smoothness, boundedness and uniqueness give diffeomorphisms between initial labels
+and every transverse section. Define predicted phase lifts
+\begin{align}
+ A(X,Y)&=-\tfrac12\int_{-\infty}^{X}H(s,Y_h(s,\eta_h))\dd s,\label{eq:predA}\\
+ B(X,Y)&=-\tfrac12\int_{-\infty}^{Y}H(X_v(s,\xi_v),s)\dd s,\label{eq:predB}
+\end{align}
+where the label is that of the trajectory through $(X,Y)$. The corresponding unit-modulus fields
+are $Z_x=\e^{2\pi\ii A}$ and $Z_y=\e^{2\pi\ii B}$. They satisfy
+\begin{equation}\label{eq:predPDE}
+ A_X+fA_Y=-H/2,\qquad B_Y-fB_X=-H/2.
+\end{equation}
+
+
+The Fourier calculation uses the product of the transverse derivatives
+\(A_YB_X\). To integrate it, use as coordinates the incoming labels
+\((\xi_v,\eta_h)\) of the two trajectories through a point. The determinant
+of the label map (Figure~\ref{fig:joint}) cancels the two inverse Jacobians produced by
+differentiating the phase lifts.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[figstyle]
+\draw[ink!50] (0,0) rectangle (7.0,3.15);
+\foreach \y in {.42,.96,1.50,2.04,2.58}{\draw[flowgreen!70,line width=.8pt,->] (0,\y) .. controls (2.3,\y+.13) and (4.8,\y+.25) .. (7,\y+.10);}
+\foreach \x in {.65,1.70,2.75,3.80,4.85,5.90}{\draw[packblue!70,line width=.8pt,->] (\x,0) .. controls (\x-.08,1.05) and (\x-.35,2.10) .. (\x-.25,3.15);}
+\draw[flowgreen,line width=1.6pt,->] (0,1.5) .. controls (2.3,1.63) and (4.8,1.75) .. (7,1.6);
+\draw[packblue,line width=1.6pt,->] (3.8,0) .. controls (3.72,1.05) and (3.45,2.1) .. (3.55,3.15);
+\fill[gaporange] (3.62,1.66) circle(2.7pt) node[above right,fill=white,inner sep=1.5pt]{$P$};
+\node[note,anchor=east] at (-.10,1.50){$\eta_h$};\node[note,below] at (3.8,0){$\xi_v$};
+\draw[<->,ink] (1.15,.96)--(1.15,1.55) node[midway,right,font=\footnotesize]{$J_h\,d\eta_h$};
+\draw[<->,ink] (4.75,.32)--(5.87,.32) node[midway,above,font=\footnotesize]{$J_v\,d\xi_v$};
+\draw[call] (7.8,2.40)--(6.8,2.72);\node[note,anchor=west,align=left] at (7.9,2.40){Horizontal flow\\$(1,f)$};
+\draw[call] (7.8,1.02)--(5.85,.67);\node[note,anchor=west,align=left] at (7.9,1.02){Vertical flow\\$(-f,1)$};
+\end{tikzpicture}
+\caption{A horizontal trajectory labeled $\eta_h$ and a vertical trajectory labeled $\xi_v$ meet
+at a unique point $P$. The two transverse Jacobians enter the determinant of the label map as
+$(1+f^2)/(J_hJ_v)$.}
+\label{fig:joint}
+\end{figure}
+
+\begin{lemma}[Flow derivative estimates]\label{lem:derivative}
+The predicted lifts satisfy
+\begin{align}
+ \sup_X\int_{\R}|A_Y|\dd Y+\sup_Y\int_{\R}|B_X|\dd X&\lesssim R,\label{eq:transverse}\\
+ \int|A_X|+\int|B_Y|&\lesssim 1+R/E,\label{eq:own}\\
+ \int|A_YB_X|&\lesssim R^2.\label{eq:product}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $J_h(X,\eta_h)=\partial_{\eta_h}Y_h(X,\eta_h)>0$ and
+$J_v(Y,\xi_v)=\partial_{\xi_v}X_v(Y,\xi_v)>0$ be the two Jacobians. Differentiating
+\eqref{eq:predA} gives
+\[
+ |A_Y(X,Y)|\le\frac1{2J_h(X,\eta_h)}
+ \int_{-\infty}^X|H_Y(s,Y_h(s,\eta_h))|J_h(s,\eta_h)\dd s.
+\]
+On integrating in $Y$ at fixed $X$ the denominator cancels, and changing variables at time $s$
+yields $\int|A_Y|\dd Y\le\frac12\int|H_Y|$. The vertical estimate is identical. Equation
+\eqref{eq:predPDE} and \eqref{eq:fscaled} now give \eqref{eq:own}, for instance $\int|f A_Y|\le
+CR\int\sup_Y|f|\dd X$.
+
+For the product estimate, every horizontal trajectory intersects every vertical trajectory
+exactly once. Indeed, the maps $Y_h(\cdot,\eta_h)$ and $X_v(\cdot,\xi_v)$ are globally
+$1/2$-Lipschitz by \eqref{eq:fscaled}, and their composition is a contraction of $\R$. The
+intersection is its unique fixed point. The inverse label derivatives are
+\[
+ \eta_{h,Y}=1/J_h,\quad\eta_{h,X}=-f/J_h,
+ \quad \xi_{v,X}=1/J_v,\quad\xi_{v,Y}=f/J_v.
+\]
+Thus the label transformation is a global smooth coordinate change with
+\begin{equation}\label{eq:jointjac}
+ \det\frac{\partial(\xi_v,\eta_h)}{\partial(X,Y)}
+ =\frac{1+f^2}{J_hJ_v},\qquad
+ \dd X\dd Y=\frac{J_hJ_v}{1+f^2}\dd\xi_v\dd\eta_h.
+\end{equation}
+Put
+\begin{align*}
+ P(\eta_h)&=\tfrac12\int_{\R}|H_Y(s,Y_h(s,\eta_h))|J_h(s,\eta_h)\dd s,\\
+ Q(\xi_v)&=\tfrac12\int_{\R}|H_X(X_v(s,\xi_v),s)|J_v(s,\xi_v)\dd s.
+\end{align*}
+Then $|A_Y|\le P/J_h$, $|B_X|\le Q/J_v$, and $\int P+\int Q\lesssim R$. Using \eqref{eq:jointjac} and Tonelli,
+\[
+ \int|A_YB_X|\le\iint\frac{P(\eta_h)Q(\xi_v)}{1+f^2}\dd\xi_v\dd\eta_h
+ \le (\int P)(\int Q)\lesssim R^2.
+\]
+
+\end{proof}
+
+Let $T\ge1$ with $T/E\ll1$. The population of interest consists of all squares with
+$\angles_Q\le T/E$. Exterior squares have zero energy. Define their normalized energy density
+\begin{equation}\label{eq:rho}
+ \rho(X,Y)=\sum_{Q:\,\angles_Q\le T/E}E^2\angles_Q^2\ind_{\widetilde Q}(X,Y).
+\end{equation}
+Since $|\widetilde Q|=E^{-4}$, $\int\rho=E^{-2}\A_{\le T/E}$. The density also satisfies
+\begin{equation}\label{eq:rhoB}
+ \int\rho\lesssim1,\quad 0\le\rho\le T^2,
+ \qquad \rho(X,Y)\lesssim T\alpha(X),\quad \rho(X,Y)\lesssim T\beta(Y).
+\end{equation}
+Indeed, $E\angles_Q\le T$ and $G\ge c_0E\angles_Q$ on $\widetilde Q$.
+
+
+The directional bounds in \eqref{eq:rhoB} convert a small exceptional
+width on each section into a bound for the angular energy on all exceptional
+trajectories.
+
+\begin{lemma}[Weighted phase prediction]\label{lem:prediction}
+There is a measurable exceptional subset of the plane of normalized small-angle energy at most
+$C(T/R+T/E)$ such that, on its complement,
+\begin{equation}\label{eq:weightedprediction}
+ \int_{\mathrm{good}}\rho\big(|z_x(LX,LY)-Z_x(X,Y)|+|z_y(LX,LY)-Z_y(X,Y)|\big)\dd X\dd Y
+ \lesssim R^2/E^2+T/E.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:occupation} at $\tau=R/E$ in each direction. For the horizontal flow, the
+exceptional image length in physical coordinates is $O(E^2/R)$ on every vertical section, hence
+$O(1/R)$ in macroscopic coordinates. Since $\rho\lesssim T\alpha(X)$ and $\int\alpha\lesssim1$,
+the exceptional normalized small-angle energy is $O(T/R)$. Using $\beta(Y)$ gives the vertical
+bound. Take the union of the two exceptional sets.
+
+On the good set, the horizontal version of \eqref{eq:predictionphysical} and $I_w\le R/E$ give
+$|z_x-Z_x|\lesssim R^2/E^2+I_{\ind_U}$, with the occupation integral in physical coordinates.
+The prediction is exactly \eqref{eq:predA} after rescaling, since $L=E^2$. The horizontal
+version of \eqref{eq:occupation} bounds the integral of $I_{\ind_U}$ over each good physical
+transverse section by $4E$. Divide the section length by $L$ and use $\rho\lesssim T\alpha(X)$
+to bound its energy-weighted integral by $O(T/E)$. The uniform error contributes $O(R^2/E^2)$
+because $\int\rho\lesssim1$. The vertical proof is identical, giving
+\eqref{eq:weightedprediction}.
+\end{proof}
+
+\section{The mixed derivative of a Fourier mode}\label{sec:deriv}
+
+The transverse derivatives of the predicted lifts can persist outside the packing rectangle. We
+shall use the line integrals in Lemma~\ref{lem:derivative} to control their contributions. Let
+$\kappa_h(z)=h^{-2}\kappa(z/h)$ for a fixed nonnegative smooth kernel of mass one supported in
+the unit disk, and assume $1/L\le h\le1$. For integers $m,n$, set
+\[
+ e_{m,n}=\e^{-2\pi\ii(mA+nB)},\qquad \Psi_{m,n}=\kappa_h*e_{m,n}.
+\]
+These bounded smooth functions satisfy $|\Psi_{m,n}|\le1$ and $\norm{\nabla\Psi_{m,n}}_\infty\lesssim h^{-1}$.
+
+
+The transport equations allow us to place the most expensive derivatives on
+the smoothing kernel. Their coefficients then contain the velocity \(f\),
+whose two integrated projections are \(O(E^{-1})\).
+\begin{lemma}[Mixed derivative estimate]\label{lem:mixedderiv}
+For $mn\ne0$,
+\begin{equation}\label{eq:mixeddecomp}
+ \partial_{XY} e_{m,n}=L_{m,n}+\partial_X D^x_{m,n}+\partial_Y D^y_{m,n},
+\end{equation}
+where
+\begin{align}
+ \norm{L_{m,n}}_1&\lesssim R(|m|+|n|)+R^2(m^2+n^2+|mn|),\label{eq:Lbound}\\
+ \norm{D^x_{m,n}}_1+\norm{D^y_{m,n}}_1&\lesssim (|m|+|n|)R/E.\label{eq:dbound}
+\end{align}
+Consequently, for $1\le |m|,|n|<M$,
+\begin{equation}\label{eq:mixednorm}
+ \frac{\norm{\partial_{XY}\Psi_{m,n}}_1}{|mn|}
+ \lesssim R+MR^2+\frac{R}{Eh}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $D=mA+nB$, $e=e_{m,n}$ and
+\[
+ S_x=D_X+mfA_Y=-mH/2+nB_X,\qquad
+ S_y=D_Y-nfB_X=-nH/2+mA_Y.
+\]
+The transport equations give $D_{XY}=-(mH_Y+nH_X)/2-m\partial_Y(fA_Y)+n\partial_X(fB_X)$.
+Differentiate $e$ twice and move the two divergence terms outside. The exact decomposition is
+\begin{align*}
+ D^x_{m,n}&=-2\pi\ii n f B_X e,& D^y_{m,n}&=2\pi\ii m f A_Y e,\\
+ L_{m,n}&=e\big[\pi\ii(mH_Y+nH_X)-4\pi^2(S_xS_y+mnf^2 A_YB_X)\big].
+\end{align*}
+The quadratic expression is
+\[
+ S_xS_y+mnf^2 A_YB_X=mnH^2/4-m^2 HA_Y/2-n^2 HB_X/2+mn(1+f^2)A_YB_X.
+\]
+By \eqref{eq:Hbounds}, $\int H^2\lesssim R^2$ and $\int|\nabla H|\lesssim R$. By $H\lesssim
+R\alpha(X),R\beta(Y)$ and \eqref{eq:transverse}, $\int H|A_Y|+\int H|B_X|\lesssim R^2$. The
+joint-flow product estimate \eqref{eq:product} bounds the last product by $O(R^2)$. This proves
+\eqref{eq:Lbound}.
+
+The integrated projections in \eqref{eq:fscaled} supply a factor $E^{-1}$ in the divergence terms. For example,
+\[
+ \int|fA_Y|\le\int\sup_Y|f(X,Y)|\int|A_Y(X,Y)|\dd Y\dd X\lesssim R/E.
+\]
+The corresponding estimate for $fB_X$ is identical with the coordinates exchanged. This proves
+\eqref{eq:dbound}. Convolution in \eqref{eq:mixeddecomp} puts the divergence derivatives on
+$\kappa_h$, whose first derivatives have $L^1$ norm $O(h^{-1})$. Division by $|mn|$ now gives
+\eqref{eq:mixednorm}, since $(|m|+|n|)/|mn|\le2$ and $(m^2+n^2+|mn|)/|mn|\le 2M+1$.
+\end{proof}
+
+\section{The Fourier upper bound}\label{sec:fourier}
+
+
+We test the two center coordinates of a nearly aligned square against the
+two predicted phases. The product below is nonnegative and close to one
+when both predictions are accurate (Figure~\ref{fig:detector}). Its finite Fourier expansion will
+give an independent estimate for the very same integral.
+
+Let $M\ge2$ be an integer, and let the normalized Fej\'er kernel and its coefficients be
+\begin{equation}\label{eq:fejer}
+ F_M(t)=M^{-2}\left|\sum_{j=0}^{M-1}\e^{2\pi\ii jt}\right|^2
+ =\sum_{|j|<M}c_j\e^{2\pi\ii jt},\qquad c_j=(M-|j|)/M^2.
+\end{equation}
+
+The coefficients are nonnegative with sum one and \(c_0=1/M\).
+Thus \(0\le F_M\le1\), \(F_M(0)=1\), and \(\Lip(F_M)\lesssim M\) on
+\(\T=\R/\Z\), by differentiating the finite sum.
+
+We restrict the Fourier expansion to small angles using a smooth cutoff in the
+inclination. The same cutoff weights the background integral over the rectangle.
+
+
+Let $\chi:[0,\infty)\to[0,1]$ be a fixed smooth angular cutoff, equal to one on $[0,1]$ and zero
+on $[2,\infty)$. Choose an upper scale $\Lambda\ge T/E$. Assume $M\Lambda$ is sufficiently
+small. For each square let the center phase be
+\[
+ \Phi_Q=(x_Q-1/2,y_Q-1/2)\pmod{\Z^2}.
+\]
+Define the positive energy measure, spread over the rescaled squares but with their center phase held constant,
+\begin{equation}\label{eq:nu}
+ \dd\nu(X,Y,\Phi)=\sum_Q E^2\angles_Q^2\chi(\angles_Q/\Lambda)\ind_{\widetilde Q}(X,Y)\dd X\dd Y\,\delta_{\Phi_Q}(\dd\Phi).
+\end{equation}
+It has mass $O(1)$ and dominates the corresponding small-angle measure with density $\rho$. Here
+\(\T=\R/\Z\), \(\Phi=(\phi_x,\phi_y)\), and \(X,Y\) are kept separate from these phase
+variables. Exterior squares have zero weight. Let
+\begin{align}
+ \mathcal F_0(X,Y,\Phi)&=F_M(\phi_x-A(X,Y))F_M(\phi_y-B(X,Y)),\label{eq:det0}\\
+ \mathcal F&=\kappa_h*_{X,Y}\mathcal F_0.
+\end{align}
+Thus $0\le\mathcal F\le1$, and its Fourier coefficient at $(m,n)$ is $c_m c_n\Psi_{m,n}$. We
+will bound $\int\mathcal F\dd\nu$. Pure modes (including the constant mode) contribute at most
+$C/M$ since their coefficients have combined mass $2/M-1/M^2$ and $\nu$ has bounded mass.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[figstyle]
+\begin{scope}
+ \draw[->,ink] (-2.0,0)--(2.14,0) node[right]{$t$};
+ \draw[->,ink] (-2.0,0)--(-2.0,2.05) node[above]{$F_6(t)$};
+ \draw[guide] (-2,1.7)--(2,1.7);
+ \draw[flowgreen,thick,domain=-.5:.5,samples=180,smooth,variable=\t] plot ({4*\t},{1.7*(abs(\t)<0.0001 ? 1 : (sin(1080*\t)/(6*sin(180*\t)))^2)});
+ \node[note,below] at (-2,0){$-1/2$};\node[note,below] at (0,0){$0$};\node[note,below] at (2,0){$1/2$};
+ \node[note,left] at (-2,1.7){$1$};
+\end{scope}
+\begin{scope}[shift={(5.0,-.18)}]
+ \draw[ink,thick] (0,0) rectangle (2.65,2.65);
+ \foreach \r/\op in {.82/12,.58/15,.34/20,.15/28}{\fill[flowgreen!\op] (1.48,1.32) ellipse ({\r} and {\r});}
+ \draw[guide] (1.48,0)--(1.48,1.32)--(0,1.32);
+ \fill[flowgreen] (1.48,1.32) circle(2.5pt) node[above left]{$(A,B)$};
+ \fill[gaporange] (1.77,1.17) circle(2.5pt) node[below right]{$\Phi_Q$};
+ \node[note,below] at (1.325,0){$\phi_x$};\node[note,left] at (0,1.325){$\phi_y$};
+ \node[note,above] at (1.325,2.65){$\mathbb T^2$ (opposite edges identified)};
+\end{scope}
+\end{tikzpicture}
+\caption{The normalized Fej\'er kernel for $M=6$ (left) and a schematic of the product detector
+on the phase torus (right). The product is close to one when the tile-center phase $\Phi_Q$ is
+close to the predicted pair $(A,B)$.}
+\label{fig:detector}
+\end{figure}
+
+\subsection{Exact oscillatory averaging on a square}
+
+
+Let \(F\) be the spatial weight in intrinsic tile coordinates. We subtract
+the mean of the exponential in each direction before integrating by parts.
+The resulting identity separates the angular-energy term from integrals of
+first derivatives and one mixed derivative.
+
+Let $I=[-1/2,1/2]$ and $S(t)=\int_I\e^{2\pi\ii tu}\dd u=\sin(\pi t)/(\pi t)$, continuously at
+zero. For $a\ne0$, define
+\[
+ P_a(u)=\int_{-1/2}^{u}(\e^{2\pi\ii as}-S(a))\dd s.
+\]
+Then $P_a$ vanishes at both endpoints and $\norm{P_a}_\infty\lesssim |a|^{-1}$, by the explicit
+exponential primitive and $|S(a)|\le1/(\pi|a|)$. Integration by parts gives the identity
+\[
+ \int_I F(u)\e^{2\pi\ii au}\dd u=S(a)\int_I F(u)\dd u-\int_I P_a(u)F'(u)\dd u.
+\]
+Tensorizing it, for any $C^2$ function on $I^2$,
+\begin{align}
+ \iint_{I^2}F\e^{2\pi\ii(au+bv)}\dd u\dd v
+ ={}&S(a)S(b)\iint_{I^2}F\dd u\dd v\notag\\
+ &-S(b)\iint_{I^2}P_a(u)F_u\dd u\dd v\notag\\
+ &-S(a)\iint_{I^2}P_b(v)F_v\dd u\dd v\notag\\
+ &+\iint_{I^2}P_a(u)P_b(v)F_{uv}\dd u\dd v.\label{eq:tensor}
+\end{align}
+All four terms are area integrals. The zeroth-order term thus contains exactly the spatial
+average used in \eqref{eq:nu}.
+
+For $mn\ne0$ with $|m|,|n|<M$, and a square with $\angles_Q\le2\Lambda$, take
+\[
+ a=m\cos\theta_Q+n\sin\theta_Q,\qquad b=-m\sin\theta_Q+n\cos\theta_Q.
+\]
+Since $M\Lambda\ll1$, $|a|\asymp|m|$, $|b|\asymp|n|$. Expanding
+$a-m=n\theta_Q+O(|m|\theta_Q^2+|n||\theta_Q|^3)$ and
+$b-n=-m\theta_Q+O(|n|\theta_Q^2+|m||\theta_Q|^3)$ gives
+\begin{align}
+ S(a)&=O(|n|\angles_Q/|m|),\qquad S(b)=O(|m|\angles_Q/|n|),\label{eq:Ssmall}\\
+ \e^{2\pi\ii(mx_Q+ny_Q)}S(a)S(b)
+ &=-\theta_Q^2\e^{2\pi\ii(m\phi_{x,Q}+n\phi_{y,Q})}+O(M\angles_Q^3).\label{eq:expand}
+\end{align}
+For nonzero $\theta_Q$ the sine expansion at $m$ gives
+$S(a)=(-1)^m(n/m)\theta_Q[1+O(M\angles_Q)]$. Expansion at $n$ gives the second factor with the
+opposite sign. Both factors vanish for $\theta_Q=0$. The phase $(-1)^{m+n}$ accounts for the
+half-unit shifts of the center coordinates. The mixed primitive obeys $|P_a P_b|\lesssim
+|mn|^{-1}$.
+
+\subsection{The Fourier background on the packing rectangle}\label{sec:background}
+
+Here we work on the original rectangle \(D=[0,a]\times[0,b]\). We give the
+calculation for any \(a,b\ge1\), so it will also apply when the side lengths
+are real. Put \(C(p)=\chi(g(p)/\Lambda)\),
+\(\chi_Q=\chi(\angles_Q/\Lambda)\), \(\psi(p)=\Psi_{m,n}(p/L)\) and
+\(e_j(t)=\exp(2\pi\ii jt)\). For a mixed mode \(mn\ne0\), the original tiles satisfy
+\begin{equation}\label{eq:backgroundcompare}
+ \left|\sum_{Q\in\Pcal_0}\chi_Q\int_Q\psi e_m e_n
+       -\int_D C\psi e_m e_n\right|\lesssim E/\Lambda .
+\end{equation}
+In products over the rectangle, \(e_m=e_m(x)\), \(e_n=e_n(y)\) and
+unmarked integrals use area measure. Indeed,
+\(|C-\chi_Q|\lesssim w/\Lambda\) on \(Q\) by \eqref{eq:gapprox}, the
+uncovered area is \(E\), and \(0<\Lambda\le1\).
+
+For a side of length \(a\) define the side mean and its centered primitive by
+\[
+ u_m=\frac1a\int_0^a e_m(t)\dd t,\qquad
+ P(x)=\int_0^x(e_m(t)-u_m)\dd t .
+\]
+Define \(v_n,Q(y)\) on \([0,b]\) in the same way. The primitives vanish
+at both endpoints,
+\[
+ |u_m|\lesssim (a|m|)^{-1},\quad \|P\|_\infty\lesssim |m|^{-1},
+ \qquad |v_n|\lesssim (b|n|)^{-1},\quad \|Q\|_\infty\lesssim |n|^{-1}.
+\]
+In particular both means vanish on integer sides. Write \(I(q)=\int_D q\).
+Integrating in \(x\) once, then in \(y\) in the two terms containing
+\(C\psi\) and \(C\psi_x\), gives the exact identity
+\begin{align*}
+ I(C\psi e_m e_n)={}& I\big(PQ(C_y\psi_x+C\psi_{xy})\big)
+                 - I(P C_x\psi e_n)-v_n I(PC\psi_x)\\
+                &+u_m v_n I(C\psi)-u_m I\big(Q(C_y\psi+C\psi_y)\big).
+\end{align*}
+We have \(\int |\nabla C|\lesssim E/\Lambda\) and
+\(\|\psi_x\|_\infty\lesssim (Lh)^{-1}\lesssim1\).
+To bound the terms with a side mean, observe that \(\psi=1\) far to the
+left and far below \(D\). Indeed, \(f,H\) have compact support. The transverse
+displacement of a trajectory is bounded by the corresponding integral of
+the supremum of \(|f|\) in \eqref{eq:fscaled}. A point sufficiently far to
+the left is therefore before the horizontal forcing and on a vertical
+trajectory missing the forcing entirely. The corresponding argument applies
+below the packing. Convolution shifts these two thresholds by \(Lh\)
+in physical coordinates.
+
+In particular, integrating the mixed derivative from the incoming lines gives
+\[
+ \int_D|\psi_x|\le b\|\psi_{xy}\|_1,\qquad
+ \int_D|\psi_y|\le a\|\psi_{xy}\|_1 .
+\]
+For the first bound, integrate \(\psi_{xy}(x,t)\) from a line where
+\(\psi_x(x,t)=0\), then integrate the resulting absolute bound over \(D\).
+For the second, integrate the mixed derivative in \(x\) from a vertical line where \(\psi_y=0\). Thus the factors
+\(a,b\) cancel the denominators of the side means. The constant term costs
+at most \(|u_m v_n| ab\lesssim1\). The identity gives
+\[
+ \big|I(C\psi e_m e_n)\big|\lesssim
+     E/\Lambda +1+\frac{\|\psi_{xy}\|_1}{|mn|}.
+\]
+The constant is absorbed by \(E/\Lambda\). Under \(p=L(X,Y)\), the mixed
+derivative norm is invariant. Lemma~\ref{lem:mixedderiv} gives the
+normalized mixed contribution
+\begin{equation}\label{eq:bgmixed}
+ \frac{\|\psi_{xy}\|_1}{E^2|mn|}
+ \lesssim \frac{R+MR^2+R/(Eh)}{E^2}.
+\end{equation}
+
+
+Apply \eqref{eq:tensor} to each square with $F(u,v)=\Psi_{m,n}((p_Q+\mathcal
+R_{\theta_Q}(u,v))/L)$, where $\mathcal R_\theta$ is counterclockwise rotation. The prefactor
+$\e^{2\pi\ii(mx_Q+ny_Q)}$ multiplies every term. By \eqref{eq:expand} the averaged zeroth-order
+term is the negative of the mixed Fourier integral against the spread-out energy measure
+\eqref{eq:nu}, up to $O(M\Lambda)$ in normalized energy. In fact
+$\int_{I^2}F=L^2\int_{\widetilde Q}\Psi_{m,n}$, so multiplying by $\chi_Q\angles_Q^2/E^2$ gives
+exactly the weight $E^2\chi_Q\angles_Q^2$ in \eqref{eq:nu}. The error estimate follows from
+$\abs{F}\le1$ and $\A\lesssim E^2$.
+
+We now estimate the other three terms of \eqref{eq:tensor} in rescaled
+coordinates. The first-derivative terms carry a factor of the tile
+inclination. For the mixed second-derivative term we use
+Lemma~\ref{lem:mixedderiv}.
+\subsection{First-derivative area terms}
+
+The first-derivative term involving $F_u$ in \eqref{eq:tensor} has coefficient bounded by
+$C\angles_Q/|n|$, by \eqref{eq:Ssmall} and the primitive bound. The intrinsic derivative is
+$L^{-1}(\cos\theta_Q\partial_X+\sin\theta_Q\partial_Y)\Psi_{m,n}$. Changing to macroscopic
+coordinates, dividing by $E^2=L$, and summing the disjoint squares bounds this contribution by
+\begin{equation}\label{eq:lineerror}
+ C\int_{\angles\le2\Lambda}\frac{\angles}{|n|}
+ (|\partial_X\Psi_{m,n}|+\angles|\partial_Y\Psi_{m,n}|)\dd X\dd Y.
+\end{equation}
+Here $\angles$ is the piecewise-constant inclination in macroscopic coordinates. The factor
+$L^2$ from the change of area cancels the two factors $L^{-1}$ from the derivative and the
+energy normalization. The term involving $F_v$ interchanges $X,Y$ and $m,n$. On the tile
+interiors, $|\partial_j\Psi_{m,n}|\le\kappa_h*|\partial_j e_{m,n}|$.
+
+For any integrable kernel $k$, the directional estimates imply
+\begin{align}
+ \int_{\angles\le2\Lambda}\angles (|k|*|A_X|)&\lesssim\Lambda\norm{k}_1,&
+ \int_{\angles\le2\Lambda}\angles (|k|*|B_X|)&\lesssim(R/E)\norm{k}_1,\label{eq:weightedgrad}\\
+ \int_{\angles\le2\Lambda}\angles (|k|*|B_Y|)&\lesssim\Lambda\norm{k}_1,&
+ \int_{\angles\le2\Lambda}\angles (|k|*|A_Y|)&\lesssim(R/E)\norm{k}_1.\notag
+\end{align}
+The derivatives along the coordinate of transport use $\angles\le2\Lambda$ and \eqref{eq:own}.
+The transverse estimates use $\angles\lesssim\beta(Y)/E$ for $B_X$, $\angles\lesssim\alpha(X)/E$
+for $A_Y$, and the uniform line integrals \eqref{eq:transverse}. For example,
+\[
+ \int_{\angles\le2\Lambda}\angles (|k|*|B_X|)\le\frac{C}{E}\int\beta(Y)\int(|k|*|B_X|)(X,Y)\dd X\dd Y
+ \lesssim(R/E)\norm{k}_1.
+\]
+Tonelli applies to the nonnegative integrands in the line estimates. Here $\angles$ is zero
+outside the interiors of the original tiles.
+
+Since $|\partial_j e_{m,n}|\le2\pi(|m||A_j|+|n||B_j|)$, \eqref{eq:lineerror} and
+\eqref{eq:weightedgrad} bound the first-derivative term by a constant times
+\[
+ \frac{|m|\Lambda+|n|R/E}{|n|}
+ +\frac{\Lambda(|m|R/E+|n|\Lambda)}{|n|}.
+\]
+The other first-derivative term has interchanged coordinates and frequencies. Thus their
+combined error, uniformly over mixed frequencies, is
+\begin{equation}\label{eq:linefinal}
+ \lesssim M\Lambda+R/E+M\Lambda R/E+\Lambda^2.
+\end{equation}
+
+\subsection{Area terms and the upper estimate}
+
+In \eqref{eq:tensor},
+\[
+ F_{uv}=L^{-2}[\cos(2\theta_Q)\Psi_{XY}+\sin\theta_Q\cos\theta_Q(\Psi_{YY}-\Psi_{XX})].
+\]
+After changing to macroscopic coordinates and dividing by $E^2$, the mixed-intrinsic-derivative
+term has prefactor $E^{-2}$, times the integrals with these derivatives and the kernel bounded
+by $C/|mn|$. The mixed derivative term is controlled directly by \eqref{eq:mixednorm}, as is the
+background mixed term:
+\begin{equation}\label{eq:mixedunified}
+ \text{mixed area and background errors}\lesssim \frac{R+MR^2}{E^2}+\frac{R}{E^3h}.
+\end{equation}
+For the pure derivatives, the additional weight $|\sin\theta_Q\cos\theta_Q|$ is bounded by
+$\angles_Q$. Write $\Psi_{jj}=(\partial_j\kappa_h)*\partial_j e_{m,n}$. Apply
+\eqref{eq:weightedgrad} with $k=\partial_j\kappa_h$, which has norm $O(h^{-1})$. After division
+by $|mn|$ the error from both pure derivatives is
+\begin{equation}\label{eq:puresecond}
+ \lesssim \frac{\Lambda+R/E}{E^2h},
+\end{equation}
+since $|m|/|mn|$ and $|n|/|mn|$ are at most one.
+
+\begin{lemma}[Fourier detector upper bound]\label{lem:fourier}
+Suppose $R/E$ and $M\Lambda$ are sufficiently small, $\Lambda\ge T/E$, and $1/L\le h\le1$. Then
+\begin{align}
+ \int\mathcal F\dd\nu\lesssim{}& M^{-1}+(E\Lambda)^{-1}+M\Lambda\notag\\
+ &+R/E+M\Lambda R/E+\Lambda^2\notag\\
+ &+\frac{R+MR^2}{E^2}+\frac{R}{E^3h}+\frac{\Lambda+R/E}{E^2h}.
+ \label{eq:uppermaster}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The combined coefficient mass of the pure modes is at most \(2/M\).
+For each mixed mode, compare the full tile integrals with the rectangle
+integral by \eqref{eq:backgroundcompare}. The cutoff and constant errors
+after division by \(E^2\) cost \(O((E\Lambda)^{-1})\).
+Equations \eqref{eq:expand} and \eqref{eq:tensor} give the corresponding
+coefficient of the energy measure with error \(O(M\Lambda)\).
+The remaining terms are bounded by \eqref{eq:linefinal},
+\eqref{eq:mixedunified} and \eqref{eq:puresecond}. These bounds are uniform
+in the mixed frequencies, and their nonnegative coefficients have total
+mass at most one. Summing proves \eqref{eq:uppermaster}.
+\end{proof}
+
+\section{Phase concentration and the rigidity exponent}\label{sec:rigidity}
+
+Let $\mu_{\rm small}$ have density $\rho\dd X\dd Y$ and phase atom $\delta_{\Phi_Q}$ on each
+rescaled small-angle tile. Since $\chi=1$ on $[0,1]$ and $\Lambda\ge T/E$, $\mu_{\rm
+small}\le\nu$. At the center of $Q$ the two intrinsic coordinates equal $1/2$. The gradients of
+$x-u_Q$ and $y-v_Q$ have length $2|\sin(\theta_Q/2)|$, so both phase coordinates vary by
+$O(T/E)$ within such a tile. On the good set of Lemma~\ref{lem:prediction}, the Lipschitz bound
+for $F_M$ and $F_M(0)=1$ therefore bound the energy-weighted integral of $1-\mathcal F_0$ by
+$CM(R^2/E^2+T/E)$. On the exceptional set $0\le1-\mathcal F_0\le1$, which costs $O(T/R+T/E)$.
+
+We next account for the single spatial convolution. For a translation $e=(e_1,e_2)$ of length
+$O(h)$, the following estimates control the translated phase factors.
+
+For $Z_x$, first shift the $Y$ coordinate while holding $X$ fixed. By \eqref{eq:rhoB},
+\eqref{eq:transverse} and $|\partial_Y Z_x|\le2\pi|A_Y|$,
+\[
+ \int\rho(X,Y)|Z_x(X,Y+e_2)-Z_x(X,Y)|\dd X\dd Y
+ \lesssim T|e_2|\int\alpha(X)\dd X\cdot R\lesssim TRh.
+\]
+At the shifted $Y$, shift $X$ by $e_1$. Applying $\rho\le T^2$ and \eqref{eq:own} costs
+$O(T^2h(1+R/E))$. For $Z_y$ reverse the order and use $\rho\lesssim T\beta(Y)$ for the
+transverse shift. A product of two factors in $[0,1]$ changes by at most the sum of their
+changes. The change of the Fej\'er factors is at most $CM$ times the circle-valued phase error
+(circle distance is bounded by a constant times chordal distance). Averaging the translation
+estimates against the nonnegative kernel yields
+\begin{equation}\label{eq:smoothcost}
+ \int |\mathcal F-\mathcal F_0|\dd\mu_{\rm small}
+ \lesssim M(TRh+T^2h(1+R/E)).
+\end{equation}
+In this calculation the phase variable $\Phi$ is held fixed during the spatial convolution, as
+required by the definition of $\mathcal F$.
+
+\begin{lemma}[Fourier detector lower bound]\label{lem:lower}
+Under the conditions of Lemma~\ref{lem:fourier},
+\begin{align}
+ \frac{\A_{\le T/E}}{E^2}\le{}&\int\mathcal F\dd\nu
+ +C\bigg[\frac TR+\frac TE+M\left(\frac{R^2}{E^2}+\frac TE\right)\notag\\
+ &\hspace{17mm}+M\big(TRh+T^2h(1+R/E)\big)\bigg].\label{eq:lowermaster}
+\end{align}
+\end{lemma}
+\begin{proof}
+Integrate $1-\mathcal F_0$ against the small-angle measure, using the phase prediction and the
+center-phase error. Then use \eqref{eq:smoothcost}. Since $\mathcal F$ is nonnegative and
+$\mu_{\rm small}\le\nu$, $\int\mathcal F\dd\mu_{\rm small}\le\int\mathcal F\dd\nu$. This gives
+\eqref{eq:lowermaster}.
+\end{proof}
+
+
+\begin{proof}[Proof of Proposition~\ref{prop:rigidity}]
+In \eqref{eq:uppermaster} and \eqref{eq:lowermaster} set
+\(h=E^{-2}\) and \(\Lambda=T/E\). For \(1\le T,R\), \(R/E\) sufficiently
+small and \(M\ge2\), their sum simplifies to
+\begin{equation}\label{eq:shortmaster}
+ \frac{\A_{\le T/E}}{E^2}\lesssim
+ \frac1M+\frac1T+\frac{MT}{E}+\frac RE+M\frac{R^2}{E^2}+\frac TR .
+\end{equation}
+For example, the translation error in \eqref{eq:lowermaster} is
+\(O(MT/E)\), and \((\Lambda+R/E)/(E^2 h)=\Lambda+R/E\).
+Set \(M=\lfloor T\rfloor\) and \(R=T^2\). The three competing orders
+are then \(1/T,\ T^2/E,\ T^5/E^2\). They agree at \(T=E^{1/3}\).
+In full, the choices are
+\begin{equation}\label{eq:parameters}
+ T=E^{1/3},\qquad R=T^2,\qquad M=\lfloor T\rfloor,\qquad
+ \Lambda=T^{-2},\qquad h=T^{-6}.
+\end{equation}
+For large \(E\), both \(R/E\) and \(M\Lambda\) are small, \(T/2\le M\le T\),
+and \(Lh=1\). Each term in \eqref{eq:shortmaster} is \(O(1/T)\).
+It follows that \(\A_{\le E^{-2/3}}\lesssim E^2/T=E^{5/3}\).
+For the bounded range \(1\le E\le E_0\) the estimate
+\(\A\lesssim E^2\) in \eqref{eq:energybound} suffices.
+\end{proof}
+
+\section{Rectangles with real side lengths}\label{sec:waste}
+For a real rectangle the exterior grids on opposite sides can have different
+phases. We first account for their relative shifts in the rigidity estimate.
+We then integrate the actual phase change along an entire side, keeping its
+dependence on the distance to the nearest integer.
+
+\subsection{Completing the exterior}
+Put \(D=[0,a]\times[0,b]\) with \(a,b>0\), and extend the packing by four
+axis-aligned unit grids. The four exterior regions and their grid origins are
+\[
+\begin{array}{ccl}
+ y<0,\ x<a &\quad& (a,0),\\
+ x>a,\ y<b && (a,b),\\
+ y>b,\ x>0 && (0,b),\\
+ x<0,\ y>0 && (0,0).
+\end{array}
+\]
+Use the closed tiles in the closure of each quadrant.
+Together the quadrants cover the complement of the rectangle up to their
+boundary rays. Their interiors are disjoint, every exterior inclination is
+zero, and the total uncovered area is still \(E=ab-N\).
+Figure~\ref{fig:exteriorreal} shows the phase change across opposite sides.
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[figstyle,x=1cm,y=1cm]
+ \begin{scope}
+  \clip (-2.3,-1.65) rectangle (6.5,4.7);
+  \fill[softblue] (-2.3,-1.65) rectangle (6.5,4.7);
+  % Each quadrant grid has unit spacing and is anchored at the relevant corner.
+  \begin{scope}\clip (-2.3,-1.65) rectangle (4.4,0);
+   \foreach \i in {-8,...,0}{\draw[packblue!45,line width=.35pt] ({4.4+\i},-1.65)--({4.4+\i},0);}
+   \foreach \j in {-2,-1,0}{\draw[packblue!45,line width=.35pt] (-2.3,\j)--(4.4,\j);}
+  \end{scope}
+  \begin{scope}\clip (4.4,-1.65) rectangle (6.5,3.25);
+   \foreach \i in {0,...,3}{\draw[packblue!45,line width=.35pt] ({4.4+\i},-1.65)--({4.4+\i},3.25);}
+   \foreach \j in {-6,...,0}{\draw[packblue!45,line width=.35pt] (4.4,{3.25+\j})--(6.5,{3.25+\j});}
+  \end{scope}
+  \begin{scope}\clip (0,3.25) rectangle (6.5,4.7);
+   \foreach \i in {0,...,7}{\draw[packblue!45,line width=.35pt] (\i,3.25)--(\i,4.7);}
+   \foreach \j in {0,1,2}{\draw[packblue!45,line width=.35pt] (0,{3.25+\j})--(6.5,{3.25+\j});}
+  \end{scope}
+  \begin{scope}\clip (-2.3,0) rectangle (0,4.7);
+   \foreach \i in {-3,...,0}{\draw[packblue!45,line width=.35pt] (\i,0)--(\i,4.7);}
+   \foreach \j in {0,...,5}{\draw[packblue!45,line width=.35pt] (-2.3,\j)--(0,\j);}
+  \end{scope}
+ \end{scope}
+ \draw[fill=white,draw=ink,thick] (0,0) rectangle (4.4,3.25);
+ \draw[ink!65,line width=.7pt] (-2.3,0)--(0,0) (0,3.25)--(0,4.7) (4.4,-1.65)--(4.4,0) (4.4,3.25)--(6.5,3.25);
+ \draw[gaporange,line width=1.6pt] (0,3.25)--(4.4,3.25);
+ \node[note] at (2.2,1.62){Original packing\\ $[0,a]\times[0,b]$\\ waste $E$};
+ \node[note,fill=white,inner sep=2pt] at (2.2,-.7){Bottom grid, $z_y=1$};
+ \node[note,fill=white,inner sep=2pt] at (2.2,4.13){Top grid, $z_y=\e^{2\pi\ii b}$};
+ \node[note,fill=white,inner sep=2pt] at (-1.13,2.1){Left\\$z_x=1$};
+ \node[note,fill=white,inner sep=2pt] at (5.47,1.6){Right\\$z_x=\e^{2\pi\ii a}$};
+ \foreach \i in {.45,1.15,3.25,3.95}{\draw[vf] (\i,-.35)--(\i,.3) (\i,2.75)--(\i,3.7);}
+ \node[note,anchor=north east,fill=white,inner sep=1pt] at (4.4,3.22){$y=b$};
+\end{tikzpicture}
+\caption{The four shifted grids meet along rays from the corners of the rectangle. Vertical
+transport from the bottom grid to the top edge changes the vertical phase from $1$ to
+$\exp(2\pi\ii b)$. Trajectories entering from a different grid can reach only a strip near a
+lateral edge.}
+\label{fig:exteriorreal}
+\end{figure}
+
+
+\begin{proposition}[Angular rigidity for real rectangles]\label{prop:realrigidity}
+For any packing of waste \(E\ge1\) in a rectangle with positive real side
+lengths, \(\A_{\le E^{-2/3}}\lesssim E^{5/3}\) with an absolute constant.
+\end{proposition}
+\begin{proof}
+Lemmas~\ref{lem:geo} and \ref{lem:smooth} apply to the completed packing.
+In particular, with \(t=E^{-2/3}\), the density
+\(\angles^2\ind_{\{\angles\le t\}}\) inside \(D\) is bounded by both
+\(t\alpha_p(x)\) and \(t\beta_p(y)\). Integrating first in the other
+coordinate in \eqref{eq:rowbudgets} gives
+\(\A_{\le t}\lesssim t E\min\{a,b\}\). This proves the result whenever
+\(\min\{a,b\}\le E^{4/3}\).
+
+In the remaining case \(a,b\ge1\), so the Fourier upper bound, including
+the side means in Section~\ref{sec:background}, applies directly.
+All the estimates on \(f,H,A,B\) depend only on orientation and waste.
+The change in the lower bound comes from the initial phases of the two
+flows. For an incoming phase \(z^{\rm in}\), the calculation in
+Lemma~\ref{lem:occupation} gives
+\[
+ |z_y-z^{\rm in} Z_y^\tau|\lesssim \tau I_w+I_{\ind_U}
+\]
+on each surviving vertical trajectory, and likewise for \(z_x\).
+Every trajectory has transverse displacement \(O(E)\) in physical coordinates.
+Indeed, \(|f_\tau|\lesssim g\). The line estimates for \(g\) in the proof of
+Lemma~\ref{lem:smooth} give this displacement bound for either flow and
+every \(0<\tau\le\tau_0\).
+
+Far below \(D\), a vertical trajectory with label in \((0,a)\) starts in
+the grid with origin \((a,0)\), with vertical phase one. Far to the left,
+a horizontal trajectory with label in \((0,b)\) starts in the grid
+with origin \((0,0)\), with horizontal phase one. Incoming sections may be
+chosen in the interiors of grid rows or columns and labels on lateral grid
+lines may be discarded. Inside \(D\), trajectories whose incoming labels
+lie outside these intervals are confined to strips of transverse width
+\(O(E)\) next to the corresponding edges. In coordinates scaled by \(L=E^2\),
+each such section has width \(O(E^{-1})\). Integrating
+\(\rho\lesssim T\alpha(X)\) for horizontal trajectories and
+\(\rho\lesssim T\beta(Y)\) for vertical ones shows that the strips carry
+at most \(O(T/E)\) normalized energy.
+
+Add these strips to the exceptional set of Lemma~\ref{lem:prediction}.
+Its stated exceptional mass already includes a term \(O(T/E)\), and on
+all remaining trajectories the incoming phase is one. The lower bound
+\eqref{eq:lowermaster} and thus the parameter choice \eqref{eq:parameters}
+apply. Bounded \(E\ge1\) is again covered by \eqref{eq:energybound}.
+\end{proof}
+
+\subsection{The cost of a boundary phase change}
+Along the top edge the phase changes from the incoming value one to
+\(\exp(2\pi\ii b)\). As \(b\) approaches an integer the change can be
+arbitrarily small. We therefore integrate its magnitude over the side.
+\begin{lemma}[Uniform boundary phase cost]\label{lem:boundarycost}
+In the real-rectangle completion, for every sufficiently small $0<\tau\le\tau_0$, put
+$d_b=|\e^{2\pi\ii b}-1|$. Then
+\begin{equation}\label{eq:boundarycost}
+ a d_b\lesssim d_b E/\tau+E+\A_{\le C_*\tau}.
+\end{equation}
+The analogous bound holds with $a,b$ exchanged. All implied constants are absolute, including as $d_b\to0$.
+\end{lemma}
+\begin{proof}
+Apply the vertical flow at $y=b$ and restrict to $0<x<a$. Discard the exceptional trajectories
+of Lemma~\ref{lem:occupation} and the trajectories whose incoming labels lie outside $(0,a)$.
+The first set occupies length $O(E/\tau)$. By the displacement bound in the proof of
+Proposition~\ref{prop:realrigidity}, the second set is confined to two intervals of total length
+$O(E)$. Both estimates hold for every $E\ge0$.
+
+On the remaining trajectories the incoming vertical phase is one. The top segment lies outside
+all tile interiors and its assigned phase is $\exp(2\pi\ii b)$. The entry and exit traces in
+Lemma~\ref{lem:occupation} give this value at the endpoint of each surviving path. Inside a good
+tile the absolute derivative of the real phase coordinate is at most $C(\angles^2+\angles w)$,
+and in $U$ the derivative is one. Since $\angles\le C_*\tau$ along these trajectories,
+integration gives
+\[
+ d_b\lesssim I_{\ind_U}+I_{\angles^2\ind_{\{\angles\le C_*\tau\}}}+\tau I_w.
+\]
+The last term retains the accumulated cost on each path, so its integral over the section is
+bounded by $\tau\int w$ up to an absolute factor.
+
+Integrating over the surviving portion by \eqref{eq:occupation} bounds the three terms by $CE$,
+$C\A_{\le C_*\tau}$ and $C\tau E$. On the discarded portion we pay $d_b$ times its length
+$O(E/\tau)$. This proves \eqref{eq:boundarycost}. Transport from the left exterior grid to the
+right edge gives the horizontal estimate with the same absolute constants.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniformwaste}]
+For $E\ge1$ choose $\tau=c_2E^{-2/3}$ with $c_2>0$ small enough that $\tau\le\tau_0$ and
+$C_*\tau\le E^{-2/3}$. By Proposition~\ref{prop:realrigidity}, Lemma~\ref{lem:boundarycost} and
+$d_b\le2$,
+\[
+ a d_b\lesssim E^{5/3}+E+E^{5/3}\lesssim E^{5/3}.
+\]
+For $0\le E\le1$, fix a sufficiently small absolute $\tau>0$. The coarse bound $\A\lesssim E^2$
+and \eqref{eq:boundarycost} give $a d_b\lesssim E+E^2\lesssim E$, including when $E=0$.
+
+For every real $b$, $d_b=2\sin(\pi\intdist{b})$ and $4\intdist{b}\le d_b\le2\pi\intdist{b}$.
+Applying the bound in both directions gives $P\lesssim E+E^{5/3}$. If $E\le1$ this implies
+$E\gtrsim P$, and if $E\ge1$ it implies $E\gtrsim P^{3/5}$. In either case
+$E\gtrsim\min\{P,P^{3/5}\}$. Minimize over the packings and specialize to $a=b=x$ to obtain
+\eqref{eq:uniformwaste}.
+\end{proof}
+
+
+\section*{Formalization}
+\pdfbookmark[1]{Formalization}{formalization}
+The file \path{SquarePacking/WastedSpace.lean} contains the public theorems.
+Their names below are relative to the \path{SquarePacking.WastedSpace} namespace.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{thm:half} & \texttt{halfInteger\_three\_fifths}\\
+Theorem~\ref{thm:uniformwaste}, minimum waste & \texttt{uniformWaste\_three\_fifths}\\
+Corollary~\ref{cor:fixed}, lower bound & \texttt{minimumWaste\_fixed\_fraction\_three\_fifths}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The upper estimate used for the two-sided asymptotics comes from
+\cite{BuiWaste,McClenagan}. The project README gives the commands for the
+build, the axiom check and kernel replay.
+
+\section*{Acknowledgments}
+ChatGPT assisted in developing the mathematical argument. Codex assisted
+with the Lean formalization and the preparation of the manuscript.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ArslanovBui} M.~Z. Arslanov and H.~D. Bui,
+\emph{Note on ``Efficient packings of unit squares in a large square''},
+Discrete \& Computational Geometry \textbf{76} (2026), 805--812.
+\href{https://doi.org/10.1007/s00454-025-00767-w}{doi:10.1007/s00454-025-00767-w}.
+\bibitem{BrassMoserPach} P.~Brass, W.~O.~J. Moser and J.~Pach,
+\emph{Research Problems in Discrete Geometry}, Springer, New York, 2005.
+\href{https://doi.org/10.1007/0-387-29929-7}{doi:10.1007/0-387-29929-7}.
+\bibitem{Bui} H.~D. Bui, \emph{Square packing with asymptotically smallest
+waste only needs good squares}, 2025.
+\href{https://arxiv.org/abs/2504.09489}{arXiv:2504.09489}.
+\bibitem{BuiWaste} H.~D. Bui, \emph{Square packing with \(O(x^{0.6})\)
+wasted area}, 2025, revised 2026.
+\href{https://arxiv.org/abs/2508.04603v2}{arXiv:2508.04603v2}.
+\bibitem{ChungGraham2009} F.~Chung and R.~Graham, \emph{Packing equal
+squares into a large square}, Journal of Combinatorial Theory, Series~A
+\textbf{116} (2009), 1167--1175.
+\href{https://doi.org/10.1016/j.jcta.2009.02.005}{doi:10.1016/j.jcta.2009.02.005}.
+\bibitem{ChungGraham} F.~Chung and R.~Graham, \emph{Efficient packings of
+unit squares in a large square}, Discrete \& Computational Geometry \textbf{64} (2020), 690--699.
+\href{https://doi.org/10.1007/s00454-019-00088-9}{doi:10.1007/s00454-019-00088-9}.
+\href{https://fanchung.ucsd.edu/wp/spacking.pdf#page=12}{Author's version, \S5}.
+\bibitem{ErdosGraham} P.~Erd\H{o}s and R.~L. Graham, \emph{On packing
+squares with equal squares}, Journal of Combinatorial Theory, Series~A
+\textbf{19} (1975), 119--123.
+\href{https://doi.org/10.1016/0097-3165(75)90099-0}{doi:10.1016/0097-3165(75)90099-0}.
+\href{https://www.math.ucsd.edu/~fan/ron/papers/75_06_squares.pdf}{Authors' copy}.
+\bibitem{McClenagan} R.~McClenagan, \emph{Optimally packing a large square
+by unit squares}, 2026.
+\href{https://arxiv.org/abs/2602.01484}{arXiv:2602.01484}.
+\bibitem{RothVaughan} K.~F. Roth and R.~C. Vaughan, \emph{Inefficiency in
+packing squares with unit squares}, Journal of Combinatorial Theory,
+Series~A \textbf{24} (1978), 170--186.
+\href{https://doi.org/10.1016/0097-3165(78)90005-5}{doi:10.1016/0097-3165(78)90005-5}.
+\bibitem{WangDongLi} S.~Wang, T.~Dong and J.~Li, \emph{A new result on
+packing unit squares into a large square}, 2016.
+\href{https://arxiv.org/abs/1603.02368}{arXiv:1603.02368}.
+\end{thebibliography}
+\end{document}
