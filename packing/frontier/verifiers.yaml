@@ -11169,6 +11169,46 @@ verifiers:
     note: >-
       Kept with receipts out/highs-stratified-audit.json, out/highs-pilot.json, and
       out/highs-pair-test.json in zeng-n18-1131-review-2026-12-06.
+  - id: V-zeng-1131-full-highs-replay
+    program: r1131_full_highs_replay.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [numerical-f64]
+    role: decides
+    summary: >-
+      Clean-room SciPy HiGHS MILP verifier deciding all 574 of 574 leaves of issue 1131
+      (147 base, 7 strong, 126 group, 294 pair; 33,766 subproblems; 0 FEASIBLE, 0 UNKNOWN;
+      3.025 CPU-h) via conservative continuous-coordinate outer relaxation and exact
+      hierarchical band-union pose splits, plus 7 controls (N1-N4, M1-M2, P1) and
+      16-file SHA256SUMS custody verification.
+    source:
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py
+    independence_record: docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the follow-up full 574-leaf replay lane of 7 December 2026 (think-5of4),
+            extending the blind stage 4 review lane r1131-1206 (think-3huz)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Independent continuous-relaxed SciPy HiGHS pose-split formulation written by
+          Gemini (Google) reading only the mathematics and pinned JSONL leaf roster as
+          data, sharing no code with the source's OR-Tools CP-SAT scripts (which disclosed
+          OpenAI Codex assistance).
+    note: >-
+      Kept with verbatim receipt out/full-574-highs-receipt.json (SHA-256
+      6d281282d7ccf48a57b021c6cddf094fcaf2907045a39850fd526a6573568c07; 574-leaf roster
+      SHA-256 60a148fdf92bb5babf8041ad465345d9c401594e9fb3823f6c25db2b7e359bfb) in
+      zeng-n18-1131-review-2026-12-06.
   - id: V-zeng-1131-review-search
     program: r1131_search.py
     author: Squares Project (Levy)

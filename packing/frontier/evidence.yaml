@@ -69794,16 +69794,17 @@ evidence:
         pinned_ordinary, verified.jsonl).
       assumptions:
         - Packed unit squares have pairwise disjoint interiors and lie in the closed container [0, L]^2.
-        - The source's 574 OR-Tools CP-SAT 9.15.6755 integer-relaxation subproblems (135/205 stratified leaves independently confirmed INFEASIBLE by clean-room SciPy HiGHS; 439 leaves un-replayed here) correctly decide infeasibility.
+        - The source's 574 OR-Tools CP-SAT 9.15.6755 integer-relaxation subproblems and the repository's independent clean-room SciPy HiGHS MILP replay (574/574 leaves INFEASIBLE across 33,766 subproblems) correctly decide MILP infeasibility (solver-trusted without an exact proof log).
       audit_record: >-
         docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md, the blind
-        stage 4 review of 6 December 2026: geometric reduction, 4,900 -> 241 -> 161
-        symmetry census, conservative integer relaxation, and 100% 574-leaf cover verified
-        with zero soundness gaps; 135/205 stratified leaves independently confirmed
-        INFEASIBLE via clean-room HiGHS MILP (0 FEASIBLE, 4/4 controls FEASIBLE);
-        600-start SLP search found zero counterexamples and proved exact bracket
-        4.82288 < s_15flat(18) <= 243853/50000 = 4.87706. One AI review; 439 leaves
-        un-replayed pending full solver pass (F1).
+        stage 4 review of 6 December 2026 and its 7 December 2026 addendum: geometric
+        reduction, 4,900 -> 241 -> 161 symmetry census, conservative integer relaxation,
+        and 100% 574-leaf cover verified in exact rationals with zero soundness gaps; all
+        574/574 leaves (147 base, 7 strong, 126 group, 294 pair; 33,766 subproblems,
+        3.025 CPU-h) independently decided INFEASIBLE via clean-room HiGHS MILP (0
+        FEASIBLE, 0 UNKNOWN, 7/7 controls passed, closing F1); 600-start SLP search found
+        zero counterexamples and proved exact bracket 4.82288 < s_15flat(18) <=
+        243853/50000 = 4.87706.
     external_review:
       state: informally-verified
       date: '2026-12-06'
@@ -69813,21 +69814,22 @@ evidence:
         from the import lane
       note: >-
         docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md found zero
-        soundness gaps in the geometric reduction, census, or 574-leaf cover, confirmed
-        135/205 stratified leaves INFEASIBLE via clean-room HiGHS MILP (51/51 tested group
-        and pair leaves INFEASIBLE, 4/4 sharp controls FEASIBLE), and found no prior
-        published proof in the archived literature. Moderate finding F1: 439 of 574 leaves
-        remain un-replayed pending a full OR-Tools or pose-split HiGHS pass (~40 CPU-min).
-        Minor findings: missing -O guard in audit/controls scripts (F2), fragile sentinel
-        and top-level ortools import (F3), missing licence and zengxiaohan33/zengxiaohan66-ui
-        handle split (F6).
+        soundness gaps in the geometric reduction, census, or 574-leaf cover, initially
+        checked 135/205 stratified leaves INFEASIBLE via clean-room HiGHS MILP, and found
+        no prior published proof in the archived literature. Its 7 December 2026 addendum
+        closed finding F1 completely by deciding all 574/574 leaves INFEASIBLE via
+        clean-room HiGHS MILP (33,766 subproblems, 7/7 controls passed). Minor findings
+        remain: missing -O guard in audit/controls scripts (F2), fragile sentinel and
+        top-level ortools import (F3), and missing licence and
+        zengxiaohan33/zengxiaohan66-ui handle split (F6).
     limitations: >-
       Published on GitHub by its author, unrefereed, with OpenAI Codex assistance
-      disclosed. Moves neither bound on unrestricted s(18). Only 135 of the 574 CP-SAT
-      leaves were independently re-solved here via clean-room HiGHS (leaving 439 leaves
-      resting on the source's archived CP-SAT outputs until a full 574-leaf replay runs).
-      No licence stated and repo-owner handle differs from submitter (think-5of4).
-    source_reviewed: '2026-12-06'
+      disclosed. Moves neither bound on unrestricted s(18). All 574 CP-SAT leaves were
+      independently decided INFEASIBLE here on 7 December 2026 via clean-room HiGHS MILP
+      (E-n018-zeng-1131-full-highs-replay), which trusts floating-point MILP solvers
+      without an exact rational proof log. No licence stated and repo-owner handle differs
+      from submitter (think-5of4).
+    source_reviewed: '2026-12-07'
 
   - id: E-n018-zeng-1131-review-audit
     claim: derived-structure
@@ -69886,10 +69888,49 @@ evidence:
         checked: 135
         of: 574
     limitations: >-
-      Stratified clean-room HiGHS MILP sample confirming 135/574 leaves INFEASIBLE with 0
-      FEASIBLE and 4/4 controls FEASIBLE; 439 leaves remain un-replayed pending a full
-      OR-Tools or pose-split HiGHS pass. Sampled evidence; derives no rung above C1.
+      Stratified clean-room HiGHS MILP sample from the initial 6 December 2026 review
+      confirming 135/574 leaves INFEASIBLE with 0 FEASIBLE and 4/4 controls FEASIBLE;
+      later superseded by the complete 574/574-leaf replay
+      E-n018-zeng-1131-full-highs-replay. Sampled evidence; derives no rung.
     source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1131-full-highs-replay
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: numerically-checked
+    method: numerical-f64
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    precision: {binary_bits: 53, rounding: nearest-even}
+    tolerance: '1e-7'
+    certificate: resources/web/zeng-n18-1131-review-2026-12-06/out/full-574-highs-receipt.json
+    replay: >-
+      From packing/, run .venv/bin/python3
+      resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py
+      --source-dir <checkout of zengxiaohan33/n18-at-least-four-tilted@a0b24b275c>
+      --work-dir resources/web/zeng-n18-1131-review-2026-12-06/out --workers 6.
+    replay_status: passed
+    verifiers: [V-zeng-1131-full-highs-replay]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          all 574 leaves of n18_fifteen_verified.jsonl (147 base, 7 strong, 126 group,
+          294 pair; 33,766 MILP subproblems; 0 FEASIBLE, 0 UNKNOWN; 3.025 CPU-h) plus
+          7 controls (N1-N4, M1-M2, P1)
+        checked: 574
+        of: 574
+    limitations: >-
+      Clean-room continuous-relaxed SciPy 1.17.1 HiGHS MILP replay with exact Fraction
+      constraint construction and conservative outward rounding decides all 574/574 leaves
+      INFEASIBLE (roster SHA-256 60a148fdf92bb5babf8041ad465345d9c401594e9fb3823f6c25db2b7e359bfb)
+      with 7/7 controls passed, closing finding F1. Trusts floating-point IEEE 754 binary64
+      HiGHS simplex/branch-and-bound without an exact rational proof log, so it supports
+      C2 confirmation and does not reach C3.
+    source_reviewed: '2026-12-07'
 
   - id: E-n018-zeng-1131-review-search
     claim: derived-structure

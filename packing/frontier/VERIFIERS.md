@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **338** programs: **62** external and **276** first-party; **241** decide claims and **97** check premises.
-- **863** of **1127** evidence entries name the programs that verified them: 446 independently re-implemented, 334 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **339** programs: **62** external and **277** first-party; **242** decide claims and **97** check premises.
+- **864** of **1128** evidence entries name the programs that verified them: 447 independently re-implemented, 334 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -350,6 +350,7 @@ second implementation agrees.
 | [`V-de-winter-1128-1129-review-bridges`](#v-de-winter-1128-1129-review-bridges) | verify_algebraic_bridges.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
 | [`V-zeng-1131-review-audit`](#v-zeng-1131-review-audit) | r1131_audit_geometry.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-zeng-1131-review-highs-audit`](#v-zeng-1131-review-highs-audit) | r1131_highs_audit.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-zeng-1131-full-highs-replay`](#v-zeng-1131-full-highs-replay) | r1131_full_highs_replay.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-zeng-1131-review-search`](#v-zeng-1131-review-search) | r1131_search.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-de-winter-1134-cut-verifier`](#v-de-winter-1134-cut-verifier) | gram.cpp | Joost de Winter | external | decides | 2 | 1 |
 | [`V-de-winter-1134-review-premises`](#v-de-winter-1134-review-premises) | audit_premises.py | Squares Project (Levy) | first-party | premises | 2 | 1 |
@@ -6391,6 +6392,22 @@ Clean-room SciPy HiGHS sparse MILP audit of 205 stratified leaves of issue 1131 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n018-zeng-1131-review-highs-sample` | replayed here | independently re-implemented, clean-room | sample, 135 of 574: stratified leaves of the 574-leaf proof (205 tested: 135 INFEASIBLE including 51/51 tested group and pair leaves, 0 FEASIBLE, 70 UNKNOWN at time cap; 4/4 sharp controls FEASIBLE) | - |
+
+### `V-zeng-1131-full-highs-replay`
+
+**r1131_full_highs_replay.py** · Squares Project (Levy) · first-party · decides · Python · numerical-f64
+
+Clean-room SciPy HiGHS MILP verifier deciding all 574 of 574 leaves of issue 1131 (147 base, 7 strong, 126 group, 294 pair; 33,766 subproblems; 0 FEASIBLE, 0 UNKNOWN; 3.025 CPU-h) via conservative continuous-coordinate outer relaxation and exact hierarchical band-union pose splits, plus 7 controls (N1-N4, M1-M2, P1) and 16-file SHA256SUMS custody verification.
+
+- Source: [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md`](../../docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the follow-up full 574-leaf replay lane of 7 December 2026 (think-5of4), extending the blind stage 4 review lane r1131-1206 (think-3huz)), with its own prompt and code; authorship in common with the producer’s: none, Independent continuous-relaxed SciPy HiGHS pose-split formulation written by Gemini (Google) reading only the mathematics and pinned JSONL leaf roster as data, sharing no code with the source's OR-Tools CP-SAT scripts (which disclosed OpenAI Codex assistance).
+- Note: Kept with verbatim receipt out/full-574-highs-receipt.json (SHA-256 6d281282d7ccf48a57b021c6cddf094fcaf2907045a39850fd526a6573568c07; 574-leaf roster SHA-256 60a148fdf92bb5babf8041ad465345d9c401594e9fb3823f6c25db2b7e359bfb) in zeng-n18-1131-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1131-full-highs-replay` | replayed here | independently re-implemented, clean-room | full, 574 of 574: all 574 leaves of n18_fifteen_verified.jsonl (147 base, 7 strong, 126 group, 294 pair; 33,766 MILP subproblems; 0 FEASIBLE, 0 UNKNOWN; 3.025 CPU-h) plus 7 controls (N1-N4, M1-M2, P1) | T-358 |
 
 ### `V-zeng-1131-review-search`
 

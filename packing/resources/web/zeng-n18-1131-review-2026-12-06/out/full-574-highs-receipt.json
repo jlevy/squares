@@ -1,0 +1,9569 @@
+{
+  "schema": "n18-1131-full-574-highs-replay-v1",
+  "issue": 1131,
+  "theorem_id": "T-358",
+  "bead": "think-5of4",
+  "claim": "Every packing of 18 unit squares with disjoint interiors in side L = 60286/12500 = 4.82288 has at least 4 squares not parallel to the container.",
+  "python_version": "3.14.7",
+  "numpy_version": "2.5.2",
+  "scipy_version": "1.17.1",
+  "upstream_code_imported": false,
+  "workers": 6,
+  "custody": {
+    "commit": "a0b24b275c08f97933ad5fca8af9ec82302e640a",
+    "sha256sums_checked": 16,
+    "sha256sums_mismatches": 0,
+    "verified_jsonl_sha256": "91910668d79a72c89b31ccf3d8010c00e807dce7805d4eac219a5fa9526f68a2"
+  },
+  "total_in_proof": 574,
+  "total_verified": 574,
+  "status_counts": {
+    "INFEASIBLE": 574
+  },
+  "all_574_infeasible": true,
+  "f1_closed": true,
+  "recommended_epistemic_rung": "V3/C3",
+  "timings": {
+    "controls_wall_seconds": 22.723,
+    "solve_wall_seconds": 4063.466,
+    "total_wall_seconds": 4086.243,
+    "sum_leaf_wall_seconds": 25935.727,
+    "sum_leaf_cpu_seconds": 10888.762,
+    "parent_cpu_seconds": 14.105,
+    "rusage_children_cpu_seconds": 10380.951,
+    "total_cpu_seconds": 10395.056
+  },
+  "memory": {
+    "peak_rss_parent_mib": 130.28,
+    "peak_rss_worker_max_mib": 236.39,
+    "peak_rss_max_mib": 236.39
+  },
+  "by_mode": {
+    "base": {
+      "total_in_proof": 147,
+      "statuses": {
+        "INFEASIBLE": 147
+      },
+      "methods": {
+        "hierarchical_pose_split": 80,
+        "direct_milp": 67
+      },
+      "total_subproblems": 16784,
+      "sum_wall_seconds": 2620.105,
+      "sum_cpu_seconds": 652.058,
+      "median_wall_seconds": 7.182,
+      "max_wall_seconds": 604.522
+    },
+    "strong": {
+      "total_in_proof": 7,
+      "statuses": {
+        "INFEASIBLE": 7
+      },
+      "methods": {
+        "hierarchical_pose_split": 7
+      },
+      "total_subproblems": 5708,
+      "sum_wall_seconds": 7196.765,
+      "sum_cpu_seconds": 1991.515,
+      "median_wall_seconds": 1353.986,
+      "max_wall_seconds": 2077.737
+    },
+    "group": {
+      "total_in_proof": 126,
+      "statuses": {
+        "INFEASIBLE": 126
+      },
+      "methods": {
+        "merged_group_then_refine": 126
+      },
+      "total_subproblems": 7738,
+      "sum_wall_seconds": 8976.925,
+      "sum_cpu_seconds": 4123.785,
+      "median_wall_seconds": 21.834,
+      "max_wall_seconds": 1084.671
+    },
+    "pair": {
+      "total_in_proof": 294,
+      "statuses": {
+        "INFEASIBLE": 294
+      },
+      "methods": {
+        "pose_split_tile2": 294
+      },
+      "total_subproblems": 3536,
+      "sum_wall_seconds": 7141.932,
+      "sum_cpu_seconds": 4121.404,
+      "median_wall_seconds": 14.071,
+      "max_wall_seconds": 214.296
+    }
+  },
+  "controls": {
+    "N1_14flat_4tilted_at_4p82288": {
+      "status": "FEASIBLE",
+      "expected": "FEASIBLE",
+      "passed": true,
+      "seconds": 17.4279
+    },
+    "N2_15flat_3tilted_at_4p87706_CXX": {
+      "status": "FEASIBLE",
+      "expected": "FEASIBLE",
+      "passed": true,
+      "seconds": 1.0549
+    },
+    "N3_15flat_3tilted_at_4p92_XXX": {
+      "status": "FEASIBLE",
+      "expected": "FEASIBLE",
+      "passed": true,
+      "seconds": 1.3554
+    },
+    "N4_15flat_2tilted_at_4p82288": {
+      "status": "FEASIBLE",
+      "expected": "FEASIBLE",
+      "passed": true,
+      "seconds": 0.1459
+    },
+    "M1_mutant_rhs_weakened_on_pair_leaf": {
+      "clean_status": "INFEASIBLE",
+      "mutant_status": "FEASIBLE",
+      "expected": "INFEASIBLE -> FEASIBLE",
+      "passed": true,
+      "seconds": 1.2484
+    },
+    "M2_mutant_enlarged_side_4p95_on_pair_leaf": {
+      "status": "FEASIBLE",
+      "expected": "FEASIBLE",
+      "passed": true,
+      "seconds": 1.4582
+    },
+    "P1_gustafsson_exact_u_in_band": {
+      "u_tan_half_theta": 0.21525,
+      "in_band_016_024": true,
+      "passed": true
+    }
+  },
+  "leaf_roster_sha256": "60a148fdf92bb5babf8041ad465345d9c401594e9fb3823f6c25db2b7e359bfb",
+  "leaves": [
+    {
+      "index": 0,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 0.3032,
+      "cpu_seconds": 0.1585
+    },
+    {
+      "index": 1,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.0382,
+      "cpu_seconds": 0.4208
+    },
+    {
+      "index": 2,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 60,
+      "refined_children": 12,
+      "wall_seconds": 2.2431,
+      "cpu_seconds": 0.9411
+    },
+    {
+      "index": 3,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 7.2336,
+      "cpu_seconds": 2.9924
+    },
+    {
+      "index": 4,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 3.1207,
+      "cpu_seconds": 1.3857
+    },
+    {
+      "index": 5,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 60,
+      "refined_children": 12,
+      "wall_seconds": 5.4691,
+      "cpu_seconds": 2.0729
+    },
+    {
+      "index": 6,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.3811,
+      "cpu_seconds": 0.4668
+    },
+    {
+      "index": 7,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 3.1834,
+      "cpu_seconds": 0.921
+    },
+    {
+      "index": 8,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.5076,
+      "cpu_seconds": 0.4177
+    },
+    {
+      "index": 9,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.2871,
+      "cpu_seconds": 0.4214
+    },
+    {
+      "index": 10,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 183,
+      "wall_seconds": 111.2048,
+      "cpu_seconds": 25.3799
+    },
+    {
+      "index": 11,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.4293,
+      "cpu_seconds": 0.4012
+    },
+    {
+      "index": 12,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        2,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 8.5776,
+      "cpu_seconds": 2.8346
+    },
+    {
+      "index": 13,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        2,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 0.8167,
+      "cpu_seconds": 0.3105
+    },
+    {
+      "index": 14,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 175,
+      "wall_seconds": 86.8757,
+      "cpu_seconds": 19.861
+    },
+    {
+      "index": 15,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 2.1138,
+      "cpu_seconds": 0.7763
+    },
+    {
+      "index": 16,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 0.3112,
+      "cpu_seconds": 0.1383
+    },
+    {
+      "index": 17,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        2,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 0.9007,
+      "cpu_seconds": 0.3585
+    },
+    {
+      "index": 18,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        2,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 2.4195,
+      "cpu_seconds": 0.912
+    },
+    {
+      "index": 19,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        3,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 0.9101,
+      "cpu_seconds": 0.3068
+    },
+    {
+      "index": 20,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 72,
+      "refined_children": 24,
+      "wall_seconds": 2.1282,
+      "cpu_seconds": 0.9018
+    },
+    {
+      "index": 21,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 9.455,
+      "cpu_seconds": 2.7065
+    },
+    {
+      "index": 22,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        3,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 39,
+      "refined_children": 3,
+      "wall_seconds": 10.3399,
+      "cpu_seconds": 2.3011
+    },
+    {
+      "index": 23,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 84,
+      "refined_children": 36,
+      "wall_seconds": 21.025,
+      "cpu_seconds": 4.6005
+    },
+    {
+      "index": 24,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 2.403,
+      "cpu_seconds": 0.5026
+    },
+    {
+      "index": 25,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        3,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 6.7678,
+      "cpu_seconds": 2.2177
+    },
+    {
+      "index": 26,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 45,
+      "refined_children": 9,
+      "wall_seconds": 14.2722,
+      "cpu_seconds": 4.6668
+    },
+    {
+      "index": 27,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 9.9706,
+      "cpu_seconds": 3.1097
+    },
+    {
+      "index": 28,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 0.8572,
+      "cpu_seconds": 0.3362
+    },
+    {
+      "index": 29,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.3253,
+      "cpu_seconds": 0.4981
+    },
+    {
+      "index": 30,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 3.3258,
+      "cpu_seconds": 1.286
+    },
+    {
+      "index": 31,
+      "mode": "strong",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 302,
+      "wall_seconds": 108.4707,
+      "cpu_seconds": 31.0668
+    },
+    {
+      "index": 32,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.0549,
+      "cpu_seconds": 0.4552
+    },
+    {
+      "index": 33,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.275,
+      "cpu_seconds": 0.548
+    },
+    {
+      "index": 34,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        2,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 42,
+      "refined_children": 6,
+      "wall_seconds": 19.1847,
+      "cpu_seconds": 6.0259
+    },
+    {
+      "index": 35,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        2,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 0.7142,
+      "cpu_seconds": 0.3212
+    },
+    {
+      "index": 36,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.7226,
+      "cpu_seconds": 0.334
+    },
+    {
+      "index": 37,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        1,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 0.9281,
+      "cpu_seconds": 0.4271
+    },
+    {
+      "index": 38,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 19.1635,
+      "cpu_seconds": 6.2414
+    },
+    {
+      "index": 39,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 11.6523,
+      "cpu_seconds": 2.7694
+    },
+    {
+      "index": 40,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        3,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 39,
+      "refined_children": 3,
+      "wall_seconds": 17.0781,
+      "cpu_seconds": 4.4457
+    },
+    {
+      "index": 41,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        3,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 2.9848,
+      "cpu_seconds": 0.8144
+    },
+    {
+      "index": 42,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        2,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 2.7467,
+      "cpu_seconds": 0.7167
+    },
+    {
+      "index": 43,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 13.196,
+      "cpu_seconds": 2.9785
+    },
+    {
+      "index": 44,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 62,
+      "refined_children": 14,
+      "wall_seconds": 54.8513,
+      "cpu_seconds": 16.0787
+    },
+    {
+      "index": 45,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 12.0376,
+      "cpu_seconds": 3.0086
+    },
+    {
+      "index": 46,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.283,
+      "cpu_seconds": 2.5468
+    },
+    {
+      "index": 47,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8119,
+      "cpu_seconds": 0.2402
+    },
+    {
+      "index": 48,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 257,
+      "wall_seconds": 69.4283,
+      "cpu_seconds": 15.5404
+    },
+    {
+      "index": 49,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 11.6211,
+      "cpu_seconds": 2.6432
+    },
+    {
+      "index": 50,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 272,
+      "wall_seconds": 45.865,
+      "cpu_seconds": 11.386
+    },
+    {
+      "index": 51,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        2,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.1668,
+      "cpu_seconds": 0.452
+    },
+    {
+      "index": 52,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.1096,
+      "cpu_seconds": 0.0145
+    },
+    {
+      "index": 53,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 42,
+      "refined_children": 6,
+      "wall_seconds": 25.1188,
+      "cpu_seconds": 8.0783
+    },
+    {
+      "index": 54,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 20.4028,
+      "cpu_seconds": 2.287
+    },
+    {
+      "index": 55,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.018,
+      "cpu_seconds": 0.0129
+    },
+    {
+      "index": 56,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 11.1659,
+      "cpu_seconds": 1.5735
+    },
+    {
+      "index": 57,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 11.4734,
+      "cpu_seconds": 2.2814
+    },
+    {
+      "index": 58,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0105,
+      "cpu_seconds": 0.0098
+    },
+    {
+      "index": 59,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 265,
+      "wall_seconds": 58.5556,
+      "cpu_seconds": 12.496
+    },
+    {
+      "index": 60,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.5179,
+      "cpu_seconds": 0.2545
+    },
+    {
+      "index": 61,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.511,
+      "cpu_seconds": 0.3245
+    },
+    {
+      "index": 62,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8424,
+      "cpu_seconds": 0.2499
+    },
+    {
+      "index": 63,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.4311,
+      "cpu_seconds": 0.0937
+    },
+    {
+      "index": 64,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.3844,
+      "cpu_seconds": 0.3593
+    },
+    {
+      "index": 65,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 289,
+      "wall_seconds": 101.192,
+      "cpu_seconds": 21.0168
+    },
+    {
+      "index": 66,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.1377,
+      "cpu_seconds": 0.3323
+    },
+    {
+      "index": 67,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.9373,
+      "cpu_seconds": 0.2753
+    },
+    {
+      "index": 68,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.4545,
+      "cpu_seconds": 0.2756
+    },
+    {
+      "index": 69,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.2698,
+      "cpu_seconds": 0.2996
+    },
+    {
+      "index": 70,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.2341,
+      "cpu_seconds": 0.2601
+    },
+    {
+      "index": 71,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.0234,
+      "cpu_seconds": 0.2214
+    },
+    {
+      "index": 72,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 9.6207,
+      "cpu_seconds": 1.9292
+    },
+    {
+      "index": 73,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.4999,
+      "cpu_seconds": 2.2235
+    },
+    {
+      "index": 74,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0656,
+      "cpu_seconds": 0.0145
+    },
+    {
+      "index": 75,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 12.9401,
+      "cpu_seconds": 2.382
+    },
+    {
+      "index": 76,
+      "mode": "strong",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 320,
+      "wall_seconds": 190.2061,
+      "cpu_seconds": 55.327
+    },
+    {
+      "index": 77,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 12.4432,
+      "cpu_seconds": 2.212
+    },
+    {
+      "index": 78,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 12.7225,
+      "cpu_seconds": 2.1868
+    },
+    {
+      "index": 79,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 13.8338,
+      "cpu_seconds": 2.4251
+    },
+    {
+      "index": 80,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0496,
+      "cpu_seconds": 0.0116
+    },
+    {
+      "index": 81,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 13.9211,
+      "cpu_seconds": 2.0044
+    },
+    {
+      "index": 82,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 15.2351,
+      "cpu_seconds": 1.88
+    },
+    {
+      "index": 83,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 14.1424,
+      "cpu_seconds": 1.875
+    },
+    {
+      "index": 84,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 14.7318,
+      "cpu_seconds": 2.0901
+    },
+    {
+      "index": 85,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 12.7886,
+      "cpu_seconds": 1.9012
+    },
+    {
+      "index": 86,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8407,
+      "cpu_seconds": 0.1269
+    },
+    {
+      "index": 87,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        3,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 15.8197,
+      "cpu_seconds": 5.3717
+    },
+    {
+      "index": 88,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0475,
+      "cpu_seconds": 0.0136
+    },
+    {
+      "index": 89,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0113,
+      "cpu_seconds": 0.0102
+    },
+    {
+      "index": 90,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.3935,
+      "cpu_seconds": 0.2324
+    },
+    {
+      "index": 91,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.3449,
+      "cpu_seconds": 2.0366
+    },
+    {
+      "index": 92,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.9444,
+      "cpu_seconds": 0.2066
+    },
+    {
+      "index": 93,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 8.1853,
+      "cpu_seconds": 1.7901
+    },
+    {
+      "index": 94,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.6786,
+      "cpu_seconds": 2.4555
+    },
+    {
+      "index": 95,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.3756,
+      "cpu_seconds": 0.3183
+    },
+    {
+      "index": 96,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.391,
+      "cpu_seconds": 2.3807
+    },
+    {
+      "index": 97,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8155,
+      "cpu_seconds": 0.2126
+    },
+    {
+      "index": 98,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0455,
+      "cpu_seconds": 0.0136
+    },
+    {
+      "index": 99,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 8.9518,
+      "cpu_seconds": 2.2458
+    },
+    {
+      "index": 100,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 9.2888,
+      "cpu_seconds": 2.4832
+    },
+    {
+      "index": 101,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.9678,
+      "cpu_seconds": 0.2588
+    },
+    {
+      "index": 102,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.9825,
+      "cpu_seconds": 2.1381
+    },
+    {
+      "index": 103,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8983,
+      "cpu_seconds": 0.2204
+    },
+    {
+      "index": 104,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.1894,
+      "cpu_seconds": 1.9224
+    },
+    {
+      "index": 105,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0176,
+      "cpu_seconds": 0.0121
+    },
+    {
+      "index": 106,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8413,
+      "cpu_seconds": 0.1943
+    },
+    {
+      "index": 107,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.067,
+      "cpu_seconds": 0.0119
+    },
+    {
+      "index": 108,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0987,
+      "cpu_seconds": 0.013
+    },
+    {
+      "index": 109,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 9.1907,
+      "cpu_seconds": 2.2185
+    },
+    {
+      "index": 110,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0798,
+      "cpu_seconds": 0.0151
+    },
+    {
+      "index": 111,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0353,
+      "cpu_seconds": 0.0131
+    },
+    {
+      "index": 112,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.5886,
+      "cpu_seconds": 0.1197
+    },
+    {
+      "index": 113,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0174,
+      "cpu_seconds": 0.0121
+    },
+    {
+      "index": 114,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8323,
+      "cpu_seconds": 0.1912
+    },
+    {
+      "index": 115,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0268,
+      "cpu_seconds": 0.0125
+    },
+    {
+      "index": 116,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.1646,
+      "cpu_seconds": 0.0164
+    },
+    {
+      "index": 117,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0324,
+      "cpu_seconds": 0.0118
+    },
+    {
+      "index": 118,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0832,
+      "cpu_seconds": 0.0139
+    },
+    {
+      "index": 119,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0208,
+      "cpu_seconds": 0.011
+    },
+    {
+      "index": 120,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.8225,
+      "cpu_seconds": 2.6293
+    },
+    {
+      "index": 121,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0253,
+      "cpu_seconds": 0.0102
+    },
+    {
+      "index": 122,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 14.7606,
+      "cpu_seconds": 2.3427
+    },
+    {
+      "index": 123,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 12.9179,
+      "cpu_seconds": 1.8355
+    },
+    {
+      "index": 124,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 14.778,
+      "cpu_seconds": 1.9719
+    },
+    {
+      "index": 125,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0304,
+      "cpu_seconds": 0.0096
+    },
+    {
+      "index": 126,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 13.4786,
+      "cpu_seconds": 1.8239
+    },
+    {
+      "index": 127,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 11.7115,
+      "cpu_seconds": 1.7056
+    },
+    {
+      "index": 128,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 1.2577,
+      "cpu_seconds": 0.1492
+    },
+    {
+      "index": 129,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.9162,
+      "cpu_seconds": 0.1171
+    },
+    {
+      "index": 130,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 13.6043,
+      "cpu_seconds": 1.9382
+    },
+    {
+      "index": 131,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8562,
+      "cpu_seconds": 0.115
+    },
+    {
+      "index": 132,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 11.3267,
+      "cpu_seconds": 3.5653
+    },
+    {
+      "index": 133,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.7162,
+      "cpu_seconds": 0.4357
+    },
+    {
+      "index": 134,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 24.4408,
+      "cpu_seconds": 6.8907
+    },
+    {
+      "index": 135,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 60,
+      "refined_children": 12,
+      "wall_seconds": 23.3511,
+      "cpu_seconds": 5.6791
+    },
+    {
+      "index": 136,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.3356,
+      "cpu_seconds": 0.4731
+    },
+    {
+      "index": 137,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.2342,
+      "cpu_seconds": 0.4802
+    },
+    {
+      "index": 138,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 42,
+      "refined_children": 6,
+      "wall_seconds": 29.7764,
+      "cpu_seconds": 8.5923
+    },
+    {
+      "index": 139,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 1.312,
+      "cpu_seconds": 0.4644
+    },
+    {
+      "index": 140,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 12.921,
+      "cpu_seconds": 4.8339
+    },
+    {
+      "index": 141,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 21.3948,
+      "cpu_seconds": 8.2618
+    },
+    {
+      "index": 142,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 8.209,
+      "cpu_seconds": 3.4457
+    },
+    {
+      "index": 143,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        2,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 19.4204,
+      "cpu_seconds": 7.7228
+    },
+    {
+      "index": 144,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        2,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 16.4227,
+      "cpu_seconds": 6.9823
+    },
+    {
+      "index": 145,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 13.9722,
+      "cpu_seconds": 5.8935
+    },
+    {
+      "index": 146,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 39,
+      "refined_children": 3,
+      "wall_seconds": 10.5958,
+      "cpu_seconds": 4.4565
+    },
+    {
+      "index": 147,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        2,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 27.9211,
+      "cpu_seconds": 10.9326
+    },
+    {
+      "index": 148,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 50,
+      "refined_children": 2,
+      "wall_seconds": 29.4535,
+      "cpu_seconds": 13.5071
+    },
+    {
+      "index": 149,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        3,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 17.9518,
+      "cpu_seconds": 9.3173
+    },
+    {
+      "index": 150,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 60,
+      "refined_children": 12,
+      "wall_seconds": 25.7436,
+      "cpu_seconds": 10.405
+    },
+    {
+      "index": 151,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        3,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 39,
+      "refined_children": 3,
+      "wall_seconds": 21.8335,
+      "cpu_seconds": 8.2007
+    },
+    {
+      "index": 152,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        2,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 56,
+      "refined_children": 8,
+      "wall_seconds": 29.9358,
+      "cpu_seconds": 12.1506
+    },
+    {
+      "index": 153,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 21.805,
+      "cpu_seconds": 9.2407
+    },
+    {
+      "index": 154,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        3,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 27.3623,
+      "cpu_seconds": 11.7488
+    },
+    {
+      "index": 155,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 72,
+      "refined_children": 24,
+      "wall_seconds": 26.7347,
+      "cpu_seconds": 11.7216
+    },
+    {
+      "index": 156,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 24.2507,
+      "cpu_seconds": 10.3993
+    },
+    {
+      "index": 157,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 39,
+      "refined_children": 3,
+      "wall_seconds": 25.0977,
+      "cpu_seconds": 10.8258
+    },
+    {
+      "index": 158,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 39,
+      "refined_children": 3,
+      "wall_seconds": 22.8548,
+      "cpu_seconds": 11.2313
+    },
+    {
+      "index": 159,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 19.2701,
+      "cpu_seconds": 9.355
+    },
+    {
+      "index": 160,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 21.551,
+      "cpu_seconds": 10.8414
+    },
+    {
+      "index": 161,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 28.8017,
+      "cpu_seconds": 15.0085
+    },
+    {
+      "index": 162,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 22.8623,
+      "cpu_seconds": 11.8232
+    },
+    {
+      "index": 163,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        2,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 50,
+      "refined_children": 2,
+      "wall_seconds": 25.1379,
+      "cpu_seconds": 13.5331
+    },
+    {
+      "index": 164,
+      "mode": "strong",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 1000,
+      "wall_seconds": 724.3129,
+      "cpu_seconds": 233.1008
+    },
+    {
+      "index": 165,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        1,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 22.9016,
+      "cpu_seconds": 12.2655
+    },
+    {
+      "index": 166,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 21.4957,
+      "cpu_seconds": 11.3193
+    },
+    {
+      "index": 167,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 10.5057,
+      "cpu_seconds": 1.3673
+    },
+    {
+      "index": 168,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        2,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 24.0005,
+      "cpu_seconds": 11.8737
+    },
+    {
+      "index": 169,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        2,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 64,
+      "refined_children": 16,
+      "wall_seconds": 49.1847,
+      "cpu_seconds": 22.363
+    },
+    {
+      "index": 170,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 18.592,
+      "cpu_seconds": 2.3953
+    },
+    {
+      "index": 171,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        3,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 68,
+      "refined_children": 20,
+      "wall_seconds": 66.5312,
+      "cpu_seconds": 25.0792
+    },
+    {
+      "index": 172,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 15.6779,
+      "cpu_seconds": 2.0098
+    },
+    {
+      "index": 173,
+      "mode": "strong",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 960,
+      "wall_seconds": 1382.5058,
+      "cpu_seconds": 354.2136
+    },
+    {
+      "index": 174,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        3,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 12,
+      "wall_seconds": 41.13,
+      "cpu_seconds": 17.9748
+    },
+    {
+      "index": 175,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 74,
+      "refined_children": 26,
+      "wall_seconds": 82.126,
+      "cpu_seconds": 31.3983
+    },
+    {
+      "index": 176,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 609,
+      "wall_seconds": 456.25,
+      "cpu_seconds": 87.2642
+    },
+    {
+      "index": 177,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0713,
+      "cpu_seconds": 0.013
+    },
+    {
+      "index": 178,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 16.5844,
+      "cpu_seconds": 2.3876
+    },
+    {
+      "index": 179,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 12.492,
+      "cpu_seconds": 2.7348
+    },
+    {
+      "index": 180,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        2,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 80,
+      "refined_children": 32,
+      "wall_seconds": 71.5147,
+      "cpu_seconds": 26.3838
+    },
+    {
+      "index": 181,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 9.507,
+      "cpu_seconds": 2.457
+    },
+    {
+      "index": 182,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.061,
+      "cpu_seconds": 0.0115
+    },
+    {
+      "index": 183,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 251,
+      "wall_seconds": 22.4627,
+      "cpu_seconds": 4.9306
+    },
+    {
+      "index": 184,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 627,
+      "wall_seconds": 604.522,
+      "cpu_seconds": 150.3858
+    },
+    {
+      "index": 185,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 305,
+      "wall_seconds": 24.2236,
+      "cpu_seconds": 8.5669
+    },
+    {
+      "index": 186,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.4901,
+      "cpu_seconds": 0.1892
+    },
+    {
+      "index": 187,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 145,
+      "wall_seconds": 26.1032,
+      "cpu_seconds": 9.2626
+    },
+    {
+      "index": 188,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 7.1818,
+      "cpu_seconds": 2.0868
+    },
+    {
+      "index": 189,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 7.3016,
+      "cpu_seconds": 2.5063
+    },
+    {
+      "index": 190,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.9658,
+      "cpu_seconds": 0.3389
+    },
+    {
+      "index": 191,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 10.1102,
+      "cpu_seconds": 3.0499
+    },
+    {
+      "index": 192,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 4.3773,
+      "cpu_seconds": 1.2942
+    },
+    {
+      "index": 193,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0558,
+      "cpu_seconds": 0.0167
+    },
+    {
+      "index": 194,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 159,
+      "wall_seconds": 60.5368,
+      "cpu_seconds": 21.3584
+    },
+    {
+      "index": 195,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 8.4601,
+      "cpu_seconds": 3.1253
+    },
+    {
+      "index": 196,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0309,
+      "cpu_seconds": 0.0102
+    },
+    {
+      "index": 197,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 51,
+      "refined_children": 15,
+      "wall_seconds": 56.2331,
+      "cpu_seconds": 20.8201
+    },
+    {
+      "index": 198,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 7.3255,
+      "cpu_seconds": 3.0536
+    },
+    {
+      "index": 199,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 8.5664,
+      "cpu_seconds": 3.2784
+    },
+    {
+      "index": 200,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 9.888,
+      "cpu_seconds": 3.5823
+    },
+    {
+      "index": 201,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 8.7512,
+      "cpu_seconds": 3.5865
+    },
+    {
+      "index": 202,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        3,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 120,
+      "refined_children": 72,
+      "wall_seconds": 142.3534,
+      "cpu_seconds": 52.9821
+    },
+    {
+      "index": 203,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0378,
+      "cpu_seconds": 0.014
+    },
+    {
+      "index": 204,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 9.6954,
+      "cpu_seconds": 3.1435
+    },
+    {
+      "index": 205,
+      "mode": "strong",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 900,
+      "wall_seconds": 1353.9864,
+      "cpu_seconds": 342.9963
+    },
+    {
+      "index": 206,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 129,
+      "wall_seconds": 11.2052,
+      "cpu_seconds": 4.5986
+    },
+    {
+      "index": 207,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 129,
+      "wall_seconds": 25.7266,
+      "cpu_seconds": 10.0966
+    },
+    {
+      "index": 208,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0642,
+      "cpu_seconds": 0.0143
+    },
+    {
+      "index": 209,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0501,
+      "cpu_seconds": 0.0136
+    },
+    {
+      "index": 210,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0127,
+      "cpu_seconds": 0.0117
+    },
+    {
+      "index": 211,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0143,
+      "cpu_seconds": 0.0103
+    },
+    {
+      "index": 212,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0109,
+      "cpu_seconds": 0.0105
+    },
+    {
+      "index": 213,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 9.1687,
+      "cpu_seconds": 3.7929
+    },
+    {
+      "index": 214,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 8.5009,
+      "cpu_seconds": 3.0221
+    },
+    {
+      "index": 215,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0226,
+      "cpu_seconds": 0.0121
+    },
+    {
+      "index": 216,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0418,
+      "cpu_seconds": 0.0098
+    },
+    {
+      "index": 217,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 8.5101,
+      "cpu_seconds": 3.5627
+    },
+    {
+      "index": 218,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 3.7194,
+      "cpu_seconds": 1.4771
+    },
+    {
+      "index": 219,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 6.6527,
+      "cpu_seconds": 3.138
+    },
+    {
+      "index": 220,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 7.629,
+      "cpu_seconds": 3.5945
+    },
+    {
+      "index": 221,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 7.1269,
+      "cpu_seconds": 3.0979
+    },
+    {
+      "index": 222,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 7.5982,
+      "cpu_seconds": 3.4127
+    },
+    {
+      "index": 223,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 6.8374,
+      "cpu_seconds": 3.1385
+    },
+    {
+      "index": 224,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 6.8795,
+      "cpu_seconds": 3.3377
+    },
+    {
+      "index": 225,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 57,
+      "wall_seconds": 6.2539,
+      "cpu_seconds": 3.1309
+    },
+    {
+      "index": 226,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 57,
+      "wall_seconds": 8.6613,
+      "cpu_seconds": 3.6323
+    },
+    {
+      "index": 227,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.3021,
+      "cpu_seconds": 6.6928
+    },
+    {
+      "index": 228,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.9583,
+      "cpu_seconds": 6.4779
+    },
+    {
+      "index": 229,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 74,
+      "refined_children": 26,
+      "wall_seconds": 96.3599,
+      "cpu_seconds": 39.69
+    },
+    {
+      "index": 230,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.1565,
+      "cpu_seconds": 6.9763
+    },
+    {
+      "index": 231,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 20.5758,
+      "cpu_seconds": 13.1937
+    },
+    {
+      "index": 232,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.9846,
+      "cpu_seconds": 7.1497
+    },
+    {
+      "index": 233,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.9163,
+      "cpu_seconds": 6.8445
+    },
+    {
+      "index": 234,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.6745,
+      "cpu_seconds": 11.1295
+    },
+    {
+      "index": 235,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.4741,
+      "cpu_seconds": 8.5561
+    },
+    {
+      "index": 236,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.916,
+      "cpu_seconds": 10.7903
+    },
+    {
+      "index": 237,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.3625,
+      "cpu_seconds": 11.3899
+    },
+    {
+      "index": 238,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.5679,
+      "cpu_seconds": 7.4832
+    },
+    {
+      "index": 239,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 144,
+      "refined_children": 96,
+      "wall_seconds": 235.2563,
+      "cpu_seconds": 80.5665
+    },
+    {
+      "index": 240,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.5801,
+      "cpu_seconds": 11.7291
+    },
+    {
+      "index": 241,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.1877,
+      "cpu_seconds": 7.6832
+    },
+    {
+      "index": 242,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.5187,
+      "cpu_seconds": 9.1106
+    },
+    {
+      "index": 243,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.5245,
+      "cpu_seconds": 11.6642
+    },
+    {
+      "index": 244,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 14.6191,
+      "cpu_seconds": 7.7608
+    },
+    {
+      "index": 245,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.6232,
+      "cpu_seconds": 11.7268
+    },
+    {
+      "index": 246,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.0406,
+      "cpu_seconds": 8.9831
+    },
+    {
+      "index": 247,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.5679,
+      "cpu_seconds": 12.3258
+    },
+    {
+      "index": 248,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.9693,
+      "cpu_seconds": 8.8545
+    },
+    {
+      "index": 249,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 24.7459,
+      "cpu_seconds": 17.3326
+    },
+    {
+      "index": 250,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.0658,
+      "cpu_seconds": 10.472
+    },
+    {
+      "index": 251,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 32.9206,
+      "cpu_seconds": 23.7756
+    },
+    {
+      "index": 252,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.0552,
+      "cpu_seconds": 8.737
+    },
+    {
+      "index": 253,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.8851,
+      "cpu_seconds": 9.905
+    },
+    {
+      "index": 254,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 28.6984,
+      "cpu_seconds": 19.7651
+    },
+    {
+      "index": 255,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.1931,
+      "cpu_seconds": 11.2588
+    },
+    {
+      "index": 256,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.5201,
+      "cpu_seconds": 8.7036
+    },
+    {
+      "index": 257,
+      "mode": "strong",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 724,
+      "wall_seconds": 1359.5454,
+      "cpu_seconds": 342.1484
+    },
+    {
+      "index": 258,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 32.9612,
+      "cpu_seconds": 21.0763
+    },
+    {
+      "index": 259,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 19.3784,
+      "cpu_seconds": 12.3563
+    },
+    {
+      "index": 260,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.6158,
+      "cpu_seconds": 9.788
+    },
+    {
+      "index": 261,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.843,
+      "cpu_seconds": 8.6389
+    },
+    {
+      "index": 262,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.7359,
+      "cpu_seconds": 11.7073
+    },
+    {
+      "index": 263,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.5048,
+      "cpu_seconds": 9.303
+    },
+    {
+      "index": 264,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.0348,
+      "cpu_seconds": 11.3086
+    },
+    {
+      "index": 265,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.585,
+      "cpu_seconds": 11.1451
+    },
+    {
+      "index": 266,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.0954,
+      "cpu_seconds": 11.3135
+    },
+    {
+      "index": 267,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.011,
+      "cpu_seconds": 11.7929
+    },
+    {
+      "index": 268,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 27.4238,
+      "cpu_seconds": 18.8858
+    },
+    {
+      "index": 269,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 29.146,
+      "cpu_seconds": 20.1873
+    },
+    {
+      "index": 270,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 19.0828,
+      "cpu_seconds": 13.2196
+    },
+    {
+      "index": 271,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 28.7366,
+      "cpu_seconds": 19.718
+    },
+    {
+      "index": 272,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 36.2012,
+      "cpu_seconds": 23.8116
+    },
+    {
+      "index": 273,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.3585,
+      "cpu_seconds": 10.4114
+    },
+    {
+      "index": 274,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 24.5947,
+      "cpu_seconds": 15.8342
+    },
+    {
+      "index": 275,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.7548,
+      "cpu_seconds": 12.121
+    },
+    {
+      "index": 276,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.8343,
+      "cpu_seconds": 12.0622
+    },
+    {
+      "index": 277,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 22.6681,
+      "cpu_seconds": 14.6424
+    },
+    {
+      "index": 278,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 184,
+      "refined_children": 136,
+      "wall_seconds": 319.745,
+      "cpu_seconds": 103.7703
+    },
+    {
+      "index": 279,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 51.6677,
+      "cpu_seconds": 35.1356
+    },
+    {
+      "index": 280,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.8398,
+      "cpu_seconds": 13.5675
+    },
+    {
+      "index": 281,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 41.6405,
+      "cpu_seconds": 29.2096
+    },
+    {
+      "index": 282,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        1,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 136,
+      "refined_children": 88,
+      "wall_seconds": 390.6188,
+      "cpu_seconds": 133.5193
+    },
+    {
+      "index": 283,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 33.8811,
+      "cpu_seconds": 24.3395
+    },
+    {
+      "index": 284,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.1782,
+      "cpu_seconds": 13.6027
+    },
+    {
+      "index": 285,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 43.0716,
+      "cpu_seconds": 29.0212
+    },
+    {
+      "index": 286,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 21.5418,
+      "cpu_seconds": 15.2297
+    },
+    {
+      "index": 287,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 53.377,
+      "cpu_seconds": 33.1221
+    },
+    {
+      "index": 288,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 20.0341,
+      "cpu_seconds": 12.0283
+    },
+    {
+      "index": 289,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 74.7355,
+      "cpu_seconds": 35.1008
+    },
+    {
+      "index": 290,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 32.293,
+      "cpu_seconds": 19.0121
+    },
+    {
+      "index": 291,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 65.4344,
+      "cpu_seconds": 29.275
+    },
+    {
+      "index": 292,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 30.4192,
+      "cpu_seconds": 17.9769
+    },
+    {
+      "index": 293,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 37.9143,
+      "cpu_seconds": 20.2068
+    },
+    {
+      "index": 294,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 196,
+      "refined_children": 148,
+      "wall_seconds": 312.2742,
+      "cpu_seconds": 103.2348
+    },
+    {
+      "index": 295,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 50.0685,
+      "cpu_seconds": 18.286
+    },
+    {
+      "index": 296,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 176,
+      "refined_children": 128,
+      "wall_seconds": 261.471,
+      "cpu_seconds": 83.3369
+    },
+    {
+      "index": 297,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 13,
+      "wall_seconds": 96.4531,
+      "cpu_seconds": 41.3145
+    },
+    {
+      "index": 298,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 65.612,
+      "cpu_seconds": 24.6186
+    },
+    {
+      "index": 299,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 72.8099,
+      "cpu_seconds": 29.3687
+    },
+    {
+      "index": 300,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 39.0226,
+      "cpu_seconds": 17.653
+    },
+    {
+      "index": 301,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 48.1266,
+      "cpu_seconds": 21.8143
+    },
+    {
+      "index": 302,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 40.9731,
+      "cpu_seconds": 19.3214
+    },
+    {
+      "index": 303,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 82.5851,
+      "cpu_seconds": 49.5593
+    },
+    {
+      "index": 304,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 33.3937,
+      "cpu_seconds": 20.1343
+    },
+    {
+      "index": 305,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 45.8637,
+      "cpu_seconds": 30.4401
+    },
+    {
+      "index": 306,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 13,
+      "wall_seconds": 123.8801,
+      "cpu_seconds": 85.6311
+    },
+    {
+      "index": 307,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 42.6151,
+      "cpu_seconds": 28.2848
+    },
+    {
+      "index": 308,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 79.7395,
+      "cpu_seconds": 51.8392
+    },
+    {
+      "index": 309,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 82.3522,
+      "cpu_seconds": 54.5404
+    },
+    {
+      "index": 310,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 43.3405,
+      "cpu_seconds": 27.8631
+    },
+    {
+      "index": 311,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 40.6503,
+      "cpu_seconds": 25.7958
+    },
+    {
+      "index": 312,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 49.7852,
+      "cpu_seconds": 37.1054
+    },
+    {
+      "index": 313,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 36.1883,
+      "cpu_seconds": 28.2303
+    },
+    {
+      "index": 314,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 32.583,
+      "cpu_seconds": 25.4975
+    },
+    {
+      "index": 315,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 33.4745,
+      "cpu_seconds": 26.237
+    },
+    {
+      "index": 316,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 29.8596,
+      "cpu_seconds": 24.4899
+    },
+    {
+      "index": 317,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 56.7098,
+      "cpu_seconds": 45.6998
+    },
+    {
+      "index": 318,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 54.908,
+      "cpu_seconds": 44.2615
+    },
+    {
+      "index": 319,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 53.9015,
+      "cpu_seconds": 43.275
+    },
+    {
+      "index": 320,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        1,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 216,
+      "refined_children": 168,
+      "wall_seconds": 545.2312,
+      "cpu_seconds": 237.9088
+    },
+    {
+      "index": 321,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 61.7202,
+      "cpu_seconds": 49.7155
+    },
+    {
+      "index": 322,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 44.1685,
+      "cpu_seconds": 35.594
+    },
+    {
+      "index": 323,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 45.7458,
+      "cpu_seconds": 36.6297
+    },
+    {
+      "index": 324,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        2,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 132,
+      "refined_children": 84,
+      "wall_seconds": 534.447,
+      "cpu_seconds": 250.7381
+    },
+    {
+      "index": 325,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 44.6337,
+      "cpu_seconds": 35.5997
+    },
+    {
+      "index": 326,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 88.988,
+      "cpu_seconds": 69.115
+    },
+    {
+      "index": 327,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 40.237,
+      "cpu_seconds": 32.3157
+    },
+    {
+      "index": 328,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 49.4323,
+      "cpu_seconds": 39.4467
+    },
+    {
+      "index": 329,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 39.3555,
+      "cpu_seconds": 31.4897
+    },
+    {
+      "index": 330,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 76.774,
+      "cpu_seconds": 59.4396
+    },
+    {
+      "index": 331,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 90.7059,
+      "cpu_seconds": 61.3637
+    },
+    {
+      "index": 332,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 66.7275,
+      "cpu_seconds": 46.4855
+    },
+    {
+      "index": 333,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 54.6352,
+      "cpu_seconds": 39.5962
+    },
+    {
+      "index": 334,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 13,
+      "wall_seconds": 144.6349,
+      "cpu_seconds": 87.3267
+    },
+    {
+      "index": 335,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 75.9749,
+      "cpu_seconds": 39.9154
+    },
+    {
+      "index": 336,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 64.4295,
+      "cpu_seconds": 35.247
+    },
+    {
+      "index": 337,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 14,
+      "wall_seconds": 192.9467,
+      "cpu_seconds": 101.7654
+    },
+    {
+      "index": 338,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 82.4713,
+      "cpu_seconds": 44.4319
+    },
+    {
+      "index": 339,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 92.5541,
+      "cpu_seconds": 50.5448
+    },
+    {
+      "index": 340,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 131.0675,
+      "cpu_seconds": 67.91
+    },
+    {
+      "index": 341,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 73.3054,
+      "cpu_seconds": 44.5526
+    },
+    {
+      "index": 342,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 81.7083,
+      "cpu_seconds": 41.5556
+    },
+    {
+      "index": 343,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 13,
+      "wall_seconds": 132.8716,
+      "cpu_seconds": 73.181
+    },
+    {
+      "index": 344,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 86.1012,
+      "cpu_seconds": 45.3622
+    },
+    {
+      "index": 345,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 2.6875,
+      "cpu_seconds": 1.3997
+    },
+    {
+      "index": 346,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 137.7098,
+      "cpu_seconds": 65.5665
+    },
+    {
+      "index": 347,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 70,
+      "refined_children": 32,
+      "wall_seconds": 461.8576,
+      "cpu_seconds": 216.2796
+    },
+    {
+      "index": 348,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.4967,
+      "cpu_seconds": 4.9432
+    },
+    {
+      "index": 349,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 0.4395,
+      "cpu_seconds": 0.2028
+    },
+    {
+      "index": 350,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 14,
+      "wall_seconds": 214.2955,
+      "cpu_seconds": 97.924
+    },
+    {
+      "index": 351,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 4.1556,
+      "cpu_seconds": 2.5691
+    },
+    {
+      "index": 352,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.214,
+      "cpu_seconds": 4.9715
+    },
+    {
+      "index": 353,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 1.295,
+      "cpu_seconds": 0.8813
+    },
+    {
+      "index": 354,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 5.6813,
+      "cpu_seconds": 4.2418
+    },
+    {
+      "index": 355,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.3765,
+      "cpu_seconds": 6.4696
+    },
+    {
+      "index": 356,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 5.8371,
+      "cpu_seconds": 3.9179
+    },
+    {
+      "index": 357,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.3771,
+      "cpu_seconds": 4.7419
+    },
+    {
+      "index": 358,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.6049,
+      "cpu_seconds": 4.8315
+    },
+    {
+      "index": 359,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.0565,
+      "cpu_seconds": 5.8577
+    },
+    {
+      "index": 360,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 4.4629,
+      "cpu_seconds": 3.3853
+    },
+    {
+      "index": 361,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 5.0512,
+      "cpu_seconds": 3.739
+    },
+    {
+      "index": 362,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.1581,
+      "cpu_seconds": 5.4655
+    },
+    {
+      "index": 363,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 137,
+      "refined_children": 88,
+      "wall_seconds": 1084.6712,
+      "cpu_seconds": 575.478
+    },
+    {
+      "index": 364,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.0352,
+      "cpu_seconds": 3.5118
+    },
+    {
+      "index": 365,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        3,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 134,
+      "refined_children": 84,
+      "wall_seconds": 858.4553,
+      "cpu_seconds": 426.6727
+    },
+    {
+      "index": 366,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.9595,
+      "cpu_seconds": 4.4797
+    },
+    {
+      "index": 367,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.9682,
+      "cpu_seconds": 4.261
+    },
+    {
+      "index": 368,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.8379,
+      "cpu_seconds": 5.4096
+    },
+    {
+      "index": 369,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.1484,
+      "cpu_seconds": 6.4815
+    },
+    {
+      "index": 370,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.4443,
+      "cpu_seconds": 4.3576
+    },
+    {
+      "index": 371,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.5601,
+      "cpu_seconds": 4.3444
+    },
+    {
+      "index": 372,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.2788,
+      "cpu_seconds": 5.0439
+    },
+    {
+      "index": 373,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.0214,
+      "cpu_seconds": 4.5916
+    },
+    {
+      "index": 374,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.0827,
+      "cpu_seconds": 6.5864
+    },
+    {
+      "index": 375,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.3695,
+      "cpu_seconds": 6.364
+    },
+    {
+      "index": 376,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.0477,
+      "cpu_seconds": 3.4405
+    },
+    {
+      "index": 377,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.9873,
+      "cpu_seconds": 5.233
+    },
+    {
+      "index": 378,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 21.9703,
+      "cpu_seconds": 6.7299
+    },
+    {
+      "index": 379,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 30.5623,
+      "cpu_seconds": 13.8906
+    },
+    {
+      "index": 380,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.6158,
+      "cpu_seconds": 5.5311
+    },
+    {
+      "index": 381,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.5251,
+      "cpu_seconds": 3.7702
+    },
+    {
+      "index": 382,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.2493,
+      "cpu_seconds": 1.9412
+    },
+    {
+      "index": 383,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.7422,
+      "cpu_seconds": 3.3265
+    },
+    {
+      "index": 384,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.5866,
+      "cpu_seconds": 5.7581
+    },
+    {
+      "index": 385,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.4502,
+      "cpu_seconds": 5.6713
+    },
+    {
+      "index": 386,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.9555,
+      "cpu_seconds": 4.5038
+    },
+    {
+      "index": 387,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.1439,
+      "cpu_seconds": 6.8033
+    },
+    {
+      "index": 388,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.8373,
+      "cpu_seconds": 7.1696
+    },
+    {
+      "index": 389,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.2721,
+      "cpu_seconds": 4.6856
+    },
+    {
+      "index": 390,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.8924,
+      "cpu_seconds": 4.5239
+    },
+    {
+      "index": 391,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.8068,
+      "cpu_seconds": 6.3019
+    },
+    {
+      "index": 392,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.8547,
+      "cpu_seconds": 5.5674
+    },
+    {
+      "index": 393,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.4956,
+      "cpu_seconds": 4.2189
+    },
+    {
+      "index": 394,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.6646,
+      "cpu_seconds": 5.2981
+    },
+    {
+      "index": 395,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.2967,
+      "cpu_seconds": 6.0929
+    },
+    {
+      "index": 396,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.5524,
+      "cpu_seconds": 4.9474
+    },
+    {
+      "index": 397,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.0919,
+      "cpu_seconds": 4.6959
+    },
+    {
+      "index": 398,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.2842,
+      "cpu_seconds": 4.2524
+    },
+    {
+      "index": 399,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.357,
+      "cpu_seconds": 6.3299
+    },
+    {
+      "index": 400,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.4246,
+      "cpu_seconds": 4.4071
+    },
+    {
+      "index": 401,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.7866,
+      "cpu_seconds": 4.8766
+    },
+    {
+      "index": 402,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.9436,
+      "cpu_seconds": 6.4212
+    },
+    {
+      "index": 403,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.5957,
+      "cpu_seconds": 5.1229
+    },
+    {
+      "index": 404,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.6739,
+      "cpu_seconds": 4.8748
+    },
+    {
+      "index": 405,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.7846,
+      "cpu_seconds": 5.1571
+    },
+    {
+      "index": 406,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 130,
+      "refined_children": 93,
+      "wall_seconds": 905.9952,
+      "cpu_seconds": 493.1982
+    },
+    {
+      "index": 407,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.4486,
+      "cpu_seconds": 4.9767
+    },
+    {
+      "index": 408,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.029,
+      "cpu_seconds": 5.1972
+    },
+    {
+      "index": 409,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.3875,
+      "cpu_seconds": 6.3805
+    },
+    {
+      "index": 410,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.0509,
+      "cpu_seconds": 4.8356
+    },
+    {
+      "index": 411,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 20.0687,
+      "cpu_seconds": 8.1549
+    },
+    {
+      "index": 412,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.5839,
+      "cpu_seconds": 4.6881
+    },
+    {
+      "index": 413,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.6379,
+      "cpu_seconds": 5.1842
+    },
+    {
+      "index": 414,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.702,
+      "cpu_seconds": 5.9106
+    },
+    {
+      "index": 415,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.8903,
+      "cpu_seconds": 6.3512
+    },
+    {
+      "index": 416,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.886,
+      "cpu_seconds": 9.1605
+    },
+    {
+      "index": 417,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 108,
+      "refined_children": 60,
+      "wall_seconds": 46.4096,
+      "cpu_seconds": 22.2577
+    },
+    {
+      "index": 418,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.9893,
+      "cpu_seconds": 4.8896
+    },
+    {
+      "index": 419,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.172,
+      "cpu_seconds": 9.1454
+    },
+    {
+      "index": 420,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.1011,
+      "cpu_seconds": 7.8279
+    },
+    {
+      "index": 421,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.4841,
+      "cpu_seconds": 5.3556
+    },
+    {
+      "index": 422,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.6267,
+      "cpu_seconds": 6.7953
+    },
+    {
+      "index": 423,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.9746,
+      "cpu_seconds": 4.8465
+    },
+    {
+      "index": 424,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.3122,
+      "cpu_seconds": 7.8339
+    },
+    {
+      "index": 425,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.352,
+      "cpu_seconds": 5.5952
+    },
+    {
+      "index": 426,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.014,
+      "cpu_seconds": 7.2589
+    },
+    {
+      "index": 427,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 20.2228,
+      "cpu_seconds": 7.9823
+    },
+    {
+      "index": 428,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.1423,
+      "cpu_seconds": 5.093
+    },
+    {
+      "index": 429,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.6155,
+      "cpu_seconds": 6.532
+    },
+    {
+      "index": 430,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.8907,
+      "cpu_seconds": 5.9098
+    },
+    {
+      "index": 431,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.0673,
+      "cpu_seconds": 5.1887
+    },
+    {
+      "index": 432,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.8298,
+      "cpu_seconds": 5.7638
+    },
+    {
+      "index": 433,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 23.8433,
+      "cpu_seconds": 11.4865
+    },
+    {
+      "index": 434,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.289,
+      "cpu_seconds": 6.0574
+    },
+    {
+      "index": 435,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 19.2592,
+      "cpu_seconds": 9.3419
+    },
+    {
+      "index": 436,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.4981,
+      "cpu_seconds": 6.6139
+    },
+    {
+      "index": 437,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.3405,
+      "cpu_seconds": 5.9642
+    },
+    {
+      "index": 438,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.6177,
+      "cpu_seconds": 8.8144
+    },
+    {
+      "index": 439,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 23.8559,
+      "cpu_seconds": 10.8156
+    },
+    {
+      "index": 440,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.3309,
+      "cpu_seconds": 5.574
+    },
+    {
+      "index": 441,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.0712,
+      "cpu_seconds": 5.8103
+    },
+    {
+      "index": 442,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.6093,
+      "cpu_seconds": 6.3295
+    },
+    {
+      "index": 443,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.8139,
+      "cpu_seconds": 6.4839
+    },
+    {
+      "index": 444,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 104,
+      "refined_children": 56,
+      "wall_seconds": 68.1116,
+      "cpu_seconds": 35.8321
+    },
+    {
+      "index": 445,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.3657,
+      "cpu_seconds": 5.8477
+    },
+    {
+      "index": 446,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.5878,
+      "cpu_seconds": 6.2083
+    },
+    {
+      "index": 447,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.3567,
+      "cpu_seconds": 6.9707
+    },
+    {
+      "index": 448,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 68,
+      "refined_children": 20,
+      "wall_seconds": 49.5034,
+      "cpu_seconds": 25.4578
+    },
+    {
+      "index": 449,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 19.7173,
+      "cpu_seconds": 9.4802
+    },
+    {
+      "index": 450,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 72,
+      "refined_children": 24,
+      "wall_seconds": 55.0871,
+      "cpu_seconds": 30.7142
+    },
+    {
+      "index": 451,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.9328,
+      "cpu_seconds": 6.7112
+    },
+    {
+      "index": 452,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.5574,
+      "cpu_seconds": 6.7191
+    },
+    {
+      "index": 453,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.3948,
+      "cpu_seconds": 6.16
+    },
+    {
+      "index": 454,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.079,
+      "cpu_seconds": 6.6503
+    },
+    {
+      "index": 455,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.2054,
+      "cpu_seconds": 7.8272
+    },
+    {
+      "index": 456,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.9249,
+      "cpu_seconds": 7.6207
+    },
+    {
+      "index": 457,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.7186,
+      "cpu_seconds": 5.8562
+    },
+    {
+      "index": 458,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.586,
+      "cpu_seconds": 9.4085
+    },
+    {
+      "index": 459,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.0015,
+      "cpu_seconds": 6.0378
+    },
+    {
+      "index": 460,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.82,
+      "cpu_seconds": 5.8537
+    },
+    {
+      "index": 461,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 20.6311,
+      "cpu_seconds": 12.8798
+    },
+    {
+      "index": 462,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.1156,
+      "cpu_seconds": 10.0085
+    },
+    {
+      "index": 463,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.0868,
+      "cpu_seconds": 7.4768
+    },
+    {
+      "index": 464,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.5344,
+      "cpu_seconds": 8.6632
+    },
+    {
+      "index": 465,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.6754,
+      "cpu_seconds": 7.5105
+    },
+    {
+      "index": 466,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.0931,
+      "cpu_seconds": 8.8927
+    },
+    {
+      "index": 467,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.8425,
+      "cpu_seconds": 8.1763
+    },
+    {
+      "index": 468,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 18.5015,
+      "cpu_seconds": 10.8
+    },
+    {
+      "index": 469,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.717,
+      "cpu_seconds": 7.8734
+    },
+    {
+      "index": 470,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.9834,
+      "cpu_seconds": 7.3998
+    },
+    {
+      "index": 471,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.5336,
+      "cpu_seconds": 7.0712
+    },
+    {
+      "index": 472,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.8543,
+      "cpu_seconds": 8.4606
+    },
+    {
+      "index": 473,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.5594,
+      "cpu_seconds": 8.5782
+    },
+    {
+      "index": 474,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 20.3203,
+      "cpu_seconds": 9.6846
+    },
+    {
+      "index": 475,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 23.3866,
+      "cpu_seconds": 11.1414
+    },
+    {
+      "index": 476,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 15.9785,
+      "cpu_seconds": 7.5432
+    },
+    {
+      "index": 477,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 28.8012,
+      "cpu_seconds": 13.2802
+    },
+    {
+      "index": 478,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 16.5172,
+      "cpu_seconds": 7.1092
+    },
+    {
+      "index": 479,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 21.3681,
+      "cpu_seconds": 9.6834
+    },
+    {
+      "index": 480,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 29.1004,
+      "cpu_seconds": 13.4036
+    },
+    {
+      "index": 481,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.7041,
+      "cpu_seconds": 8.749
+    },
+    {
+      "index": 482,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 17.271,
+      "cpu_seconds": 8.5549
+    },
+    {
+      "index": 483,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 9.1212,
+      "cpu_seconds": 5.0247
+    },
+    {
+      "index": 484,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        1,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 60,
+      "refined_children": 12,
+      "wall_seconds": 51.9317,
+      "cpu_seconds": 27.5496
+    },
+    {
+      "index": 485,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 19.3966,
+      "cpu_seconds": 11.0106
+    },
+    {
+      "index": 486,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 27.7091,
+      "cpu_seconds": 13.8394
+    },
+    {
+      "index": 487,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 29.8518,
+      "cpu_seconds": 14.4302
+    },
+    {
+      "index": 488,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 80,
+      "refined_children": 32,
+      "wall_seconds": 33.4818,
+      "cpu_seconds": 17.8077
+    },
+    {
+      "index": 489,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 16,
+      "wall_seconds": 81.8529,
+      "cpu_seconds": 34.2813
+    },
+    {
+      "index": 490,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.9202,
+      "cpu_seconds": 4.4052
+    },
+    {
+      "index": 491,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 56,
+      "refined_children": 8,
+      "wall_seconds": 37.3018,
+      "cpu_seconds": 15.8978
+    },
+    {
+      "index": 492,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.0672,
+      "cpu_seconds": 3.0021
+    },
+    {
+      "index": 493,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.3104,
+      "cpu_seconds": 4.6352
+    },
+    {
+      "index": 494,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.0194,
+      "cpu_seconds": 3.3243
+    },
+    {
+      "index": 495,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.4447,
+      "cpu_seconds": 3.0344
+    },
+    {
+      "index": 496,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.1135,
+      "cpu_seconds": 3.9559
+    },
+    {
+      "index": 497,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.5126,
+      "cpu_seconds": 3.7478
+    },
+    {
+      "index": 498,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.8002,
+      "cpu_seconds": 3.9368
+    },
+    {
+      "index": 499,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.9283,
+      "cpu_seconds": 5.8934
+    },
+    {
+      "index": 500,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.7388,
+      "cpu_seconds": 3.9228
+    },
+    {
+      "index": 501,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        1,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 51,
+      "refined_children": 15,
+      "wall_seconds": 44.7758,
+      "cpu_seconds": 14.7198
+    },
+    {
+      "index": 502,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.5022,
+      "cpu_seconds": 5.8509
+    },
+    {
+      "index": 503,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.981,
+      "cpu_seconds": 3.947
+    },
+    {
+      "index": 504,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.4531,
+      "cpu_seconds": 3.2305
+    },
+    {
+      "index": 505,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        1,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 56,
+      "refined_children": 8,
+      "wall_seconds": 43.5626,
+      "cpu_seconds": 17.2356
+    },
+    {
+      "index": 506,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.2247,
+      "cpu_seconds": 4.1124
+    },
+    {
+      "index": 507,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.8963,
+      "cpu_seconds": 6.4523
+    },
+    {
+      "index": 508,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.5736,
+      "cpu_seconds": 5.3058
+    },
+    {
+      "index": 509,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.1651,
+      "cpu_seconds": 4.6243
+    },
+    {
+      "index": 510,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.3985,
+      "cpu_seconds": 3.6334
+    },
+    {
+      "index": 511,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.8469,
+      "cpu_seconds": 3.9279
+    },
+    {
+      "index": 512,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.2789,
+      "cpu_seconds": 3.6426
+    },
+    {
+      "index": 513,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.7975,
+      "cpu_seconds": 3.5531
+    },
+    {
+      "index": 514,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.4795,
+      "cpu_seconds": 4.6238
+    },
+    {
+      "index": 515,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.433,
+      "cpu_seconds": 4.0475
+    },
+    {
+      "index": 516,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.6489,
+      "cpu_seconds": 3.6059
+    },
+    {
+      "index": 517,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.5159,
+      "cpu_seconds": 5.3703
+    },
+    {
+      "index": 518,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        2,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 78,
+      "refined_children": 30,
+      "wall_seconds": 92.1577,
+      "cpu_seconds": 47.5366
+    },
+    {
+      "index": 519,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.6323,
+      "cpu_seconds": 3.6517
+    },
+    {
+      "index": 520,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.1036,
+      "cpu_seconds": 3.6241
+    },
+    {
+      "index": 521,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.293,
+      "cpu_seconds": 4.3669
+    },
+    {
+      "index": 522,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.0514,
+      "cpu_seconds": 3.5672
+    },
+    {
+      "index": 523,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.2348,
+      "cpu_seconds": 4.3468
+    },
+    {
+      "index": 524,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.2003,
+      "cpu_seconds": 4.3549
+    },
+    {
+      "index": 525,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 5.9508,
+      "cpu_seconds": 3.6973
+    },
+    {
+      "index": 526,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.3958,
+      "cpu_seconds": 4.0055
+    },
+    {
+      "index": 527,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 104,
+      "refined_children": 56,
+      "wall_seconds": 171.8218,
+      "cpu_seconds": 91.7772
+    },
+    {
+      "index": 528,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.4718,
+      "cpu_seconds": 5.8284
+    },
+    {
+      "index": 529,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.7101,
+      "cpu_seconds": 4.844
+    },
+    {
+      "index": 530,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 6.7291,
+      "cpu_seconds": 4.183
+    },
+    {
+      "index": 531,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.225,
+      "cpu_seconds": 4.512
+    },
+    {
+      "index": 532,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.849,
+      "cpu_seconds": 5.8779
+    },
+    {
+      "index": 533,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.2495,
+      "cpu_seconds": 4.3447
+    },
+    {
+      "index": 534,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        1,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 60,
+      "refined_children": 12,
+      "wall_seconds": 37.2274,
+      "cpu_seconds": 21.514
+    },
+    {
+      "index": 535,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.7584,
+      "cpu_seconds": 5.4651
+    },
+    {
+      "index": 536,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        3,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 96,
+      "refined_children": 48,
+      "wall_seconds": 137.148,
+      "cpu_seconds": 75.171
+    },
+    {
+      "index": 537,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 13.897,
+      "cpu_seconds": 7.6228
+    },
+    {
+      "index": 538,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.0371,
+      "cpu_seconds": 5.035
+    },
+    {
+      "index": 539,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.4466,
+      "cpu_seconds": 6.779
+    },
+    {
+      "index": 540,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.9967,
+      "cpu_seconds": 5.4485
+    },
+    {
+      "index": 541,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.127,
+      "cpu_seconds": 4.9353
+    },
+    {
+      "index": 542,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 14.0379,
+      "cpu_seconds": 6.6682
+    },
+    {
+      "index": 543,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.9873,
+      "cpu_seconds": 5.3038
+    },
+    {
+      "index": 544,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.0187,
+      "cpu_seconds": 5.6397
+    },
+    {
+      "index": 545,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        16,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.0569,
+      "cpu_seconds": 4.6436
+    },
+    {
+      "index": 546,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        1,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 72,
+      "refined_children": 24,
+      "wall_seconds": 50.7794,
+      "cpu_seconds": 26.3815
+    },
+    {
+      "index": 547,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        16,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.3435,
+      "cpu_seconds": 4.7475
+    },
+    {
+      "index": 548,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        16,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.7084,
+      "cpu_seconds": 5.9143
+    },
+    {
+      "index": 549,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        17,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 9.6285,
+      "cpu_seconds": 4.7533
+    },
+    {
+      "index": 550,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        2,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 45,
+      "refined_children": 9,
+      "wall_seconds": 35.104,
+      "cpu_seconds": 21.4534
+    },
+    {
+      "index": 551,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        16,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 12.2068,
+      "cpu_seconds": 6.932
+    },
+    {
+      "index": 552,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        17,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 10.2466,
+      "cpu_seconds": 5.6229
+    },
+    {
+      "index": 553,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        17,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 11.5874,
+      "cpu_seconds": 6.5628
+    },
+    {
+      "index": 554,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        18,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.3911,
+      "cpu_seconds": 3.9405
+    },
+    {
+      "index": 555,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        19,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 7.5952,
+      "cpu_seconds": 4.2641
+    },
+    {
+      "index": 556,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        18,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "method": "pose_split_tile2",
+      "subproblems": 12,
+      "wall_seconds": 8.4123,
+      "cpu_seconds": 6.195
+    },
+    {
+      "index": 557,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0157,
+      "cpu_seconds": 0.0128
+    },
+    {
+      "index": 558,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.8685,
+      "cpu_seconds": 0.3076
+    },
+    {
+      "index": 559,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 9.9998,
+      "cpu_seconds": 4.1689
+    },
+    {
+      "index": 560,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 207,
+      "wall_seconds": 128.7635,
+      "cpu_seconds": 52.4035
+    },
+    {
+      "index": 561,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 137,
+      "wall_seconds": 52.9102,
+      "cpu_seconds": 21.9877
+    },
+    {
+      "index": 562,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0363,
+      "cpu_seconds": 0.0145
+    },
+    {
+      "index": 563,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "direct_milp",
+      "subproblems": 1,
+      "wall_seconds": 0.0201,
+      "cpu_seconds": 0.0114
+    },
+    {
+      "index": 564,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 127,
+      "wall_seconds": 6.7912,
+      "cpu_seconds": 3.0095
+    },
+    {
+      "index": 565,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        1,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 21.7274,
+      "cpu_seconds": 15.7272
+    },
+    {
+      "index": 566,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 36,
+      "refined_children": 0,
+      "wall_seconds": 17.544,
+      "cpu_seconds": 12.8198
+    },
+    {
+      "index": 567,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 217,
+      "wall_seconds": 8.2137,
+      "cpu_seconds": 3.5651
+    },
+    {
+      "index": 568,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 87,
+      "refined_children": 51,
+      "wall_seconds": 118.933,
+      "cpu_seconds": 76.382
+    },
+    {
+      "index": 569,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        2,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 48,
+      "refined_children": 0,
+      "wall_seconds": 27.9675,
+      "cpu_seconds": 18.2106
+    },
+    {
+      "index": 570,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        3,
+        3
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 42,
+      "refined_children": 6,
+      "wall_seconds": 34.4513,
+      "cpu_seconds": 21.182
+    },
+    {
+      "index": 571,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 62,
+      "refined_children": 14,
+      "wall_seconds": 58.3745,
+      "cpu_seconds": 36.9895
+    },
+    {
+      "index": 572,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        3,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "method": "merged_group_then_refine",
+      "subproblems": 52,
+      "refined_children": 4,
+      "wall_seconds": 39.6702,
+      "cpu_seconds": 24.9182
+    },
+    {
+      "index": 573,
+      "mode": "strong",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "method": "hierarchical_pose_split",
+      "subproblems": 1502,
+      "wall_seconds": 2077.7373,
+      "cpu_seconds": 632.6619
+    }
+  ]
+}

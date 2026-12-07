@@ -40701,13 +40701,14 @@ issues:
     triage: done
     summary: >-
       zengxiaohan66-ui's conditional case exclusion at n = 18 is registered as T-358
-      (V3/C1, S2): any packing of 18 unit squares in side L <= 60286/12500 = 4.82288
-      requires at least four tilted squares, excluding all configurations with 15 or more
-      axis-parallel squares over 161 symmetry classes and 574 CP-SAT subproblems. The
-      blind stage 4 review of 6 December 2026 verified the geometry, census, and 100%
-      574-leaf cover with zero soundness gaps and independently confirmed 135/205
-      stratified leaves INFEASIBLE via clean-room HiGHS MILP (439 leaves un-replayed).
-      Moves neither bound on unrestricted s(18).
+      (V3/C2, S2, confirmed, independently re-implemented): any packing of 18 unit squares
+      in side L <= 60286/12500 = 4.82288 requires at least four tilted squares, excluding
+      all configurations with 15 or more axis-parallel squares over 161 symmetry classes
+      and 574 CP-SAT subproblems. The blind stage 4 review of 6 December 2026 verified the
+      geometry, census, and 100% 574-leaf cover with zero soundness gaps, and its
+      7 December 2026 addendum closed F1 completely by deciding all 574/574 leaves
+      INFEASIBLE via clean-room SciPy HiGHS MILP (33,766 subproblems, 3.025 CPU-h, 7/7
+      controls passed). Moves neither bound on unrestricted s(18).
     read_through: '2026-12-03T07:25:46Z'
     results:
     - key: n18-at-least-four-tilted
@@ -40740,17 +40741,21 @@ issues:
         status: reviewed
       beads: [think-5of4]
     close_when: >-
-      The reply that states T-358 and shares the review's findings and literature answer
-      is posted; the licence and repo-owner handle follow-up is owned by think-5of4.
+      The follow-up reply reporting T-358's promotion to V3/C2 (confirmed, independently
+      re-implemented; F1 closed across all 574 leaves) is posted; the licence and
+      repo-owner handle clarification (F6) is tracked on think-5of4.
     notes: >-
       Source pin by the issue: zengxiaohan33/n18-at-least-four-tilted at
       a0b24b275c08f97933ad5fca8af9ec82302e640a, retained in
       packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03 (with
       n18-15flat-complete-replay.zip pinned by digest only). No licence is stated and the
       repo owner is zengxiaohan33 vs submitter zengxiaohan66-ui; followed up on think-5of4.
-      The blind stage 4 review is
+      The blind stage 4 review and its 7 December 2026 full-replay addendum live at
       docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md, with clean-room
-      programs and receipts in packing/resources/web/zeng-n18-1131-review-2026-12-06.
+      programs and receipts (including r1131_full_highs_replay.py and
+      full-574-highs-receipt.json) in
+      packing/resources/web/zeng-n18-1131-review-2026-12-06. T-358 promoted from V3/C1 to
+      V3/C2 on 7 December 2026 (33,766 HiGHS MILP subproblems, 3.025 CPU-h, 7/7 controls).
       Discloses OpenAI Codex assistance. The case record's bounds at n = 18 are unchanged.
   - number: 1132
     title: 's(31) = 6: exact value, closing the open case n = 31: registration request'
