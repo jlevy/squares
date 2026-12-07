@@ -684,8 +684,8 @@ Ranked by gap—the best-known packing minus the verified lower bound, which is 
 | 31 | 0.0225 | grid | $6^2 - 5$, carried to $\frac{2391}{400}$ by Hosono after Tokoharu and Levy (T-232) |
 | 94 | 0.0280 | grid | $10^2 - 6$, carried to $\frac{2493}{250}$ by Özden after Hosono, Tokoharu and Levy (T-266) |
 | 12 | 0.0284 | grid | $4^2 - 4$, carried to $\frac{9929}{2500}$ by unnir after Daniel, Ryu and Levy (T-274) |
+| 58 | 0.0482 | grid | $8^2 - 6$, carried to $\frac{7951759}{1000000}$ by de Winter after Hosono, Tokoharu and Levy (T-362) |
 | 27 | 0.0521 | Göbel | carried to $\frac{1131}{200}$ by Hosono after Tokoharu and Levy (T-233) |
-| 19 | 0.0581 | Wainwright | $5^2 - 6$, carried to $\frac{1931}{400}$ by Hosono after Tokoharu and Levy (T-233) |
 
 The $n = 17$ bound is Guzhou0806 / N17 project’s R071, continuing Overbeck’s charge
 (Overbeck building on Squares Project (Joshua Levy), Mira and Guzhou0806): an exact
@@ -723,7 +723,9 @@ $n = 26$ control passed under the census’s enclosure rule: $n = 27$ entered fi
 $0.0521$ from $0.0636$, $n = 19$ narrowed from $0.0606$ to $0.0581$, and $n = 75$, at
 $0.0600$, left it. On 2026-11-05 $n = 94$ narrowed again, from $0.0350$ to $0.0280$, and
 passed $n = 12$ for third, when the census replay and whole-net control of Özden’s
-second dilation passed and its verified floor rose to $2493/250$ (T-266).
+second dilation passed and its verified floor rose to $2493/250$ (T-266). On 2026-12-07
+$n = 58$ entered fifth, at $0.0482$, when Joost de Winter’s cut-and-insert certificate
+raised its verified floor to $7951759/1000000$ (T-362), and $n = 19$ left the table.
 
 With Bentz’s $s(6)$, $s(13)$ and $s(22)$, Evan Daniel’s family $s(m^2 - 3) = m$ is now
 **proved exactly for every $m \ge 3$**.

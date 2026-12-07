@@ -70113,3 +70113,153 @@ evidence:
       python-flint; cited by n-083.md, n-084.md, and n-086.md so T-359..T-361 stay at
       V3/C1 until the full FLINT replay runs.
     source_reviewed: '2026-12-06'
+  - id: E-de-winter-1134-cut-lower-report
+    claim: lower-bound
+    scope: {n_values: [53, 55, 56, 57, 58, 93, 132, 133]}
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter cut lower bounds 2026-12-05]'
+    certificate: packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: [V-de-winter-1134-cut-verifier]
+    limitations: >-
+      Joost de Winter (JoostdeWinter/square-packing at 8f472738aecd880d0e93445145a970d343331477,
+      jlevy/squares#1134) reports eight strict rational lower bounds from a symmetric
+      cut-and-insert empty-strip reduction on D4-symmetric rectangle-density certificates
+      with exact integer octagon-Gram certification: s(53) > 76379974997/10000000000,
+      s(55) > 7746685803/1000000000, s(56) > 78210490767/10000000000,
+      s(57) > 78873343113/10000000000, s(58) > 7951759/1000000,
+      s(93) > 49468504101/5000000000, s(132) > 116518905809/10000000000, and
+      s(133) > 116841231317/10000000000. The three attachment ZIP archives (1,103,910 bytes
+      total) are pinned by size and SHA-256 under OR-18 rather than committed to Git. Counts
+      53, 55 and 56 build directly on Hosono's October 2026 V3/C3 mixed rectangle measures;
+      none depends on T-180. The issue discloses GPT-6.2 Astra and OpenAI Codex for search,
+      certificates and checker, and Claude (Anthropic) for second-machine replay. The
+      complete 8-count replay here is separately registered as
+      E-de-winter-1134-cut-lower-replay, and the Stage 4 review's exact premise audit and
+      40-interval independent decider sample as E-de-winter-1134-review-sample.
+    source_reviewed: '2026-12-07'
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google, AI review), strong tier at medium reasoning, Stage 4 mathematical
+        review lane r1134-1206 (think-qat9), separately prompted
+      note: >-
+        Accepted in docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md
+        with no blocking or major findings (minor F1 on issue wording omitting n = 53's
+        two-stage cut; minor F2 on defensive overflow-guard placement in gram.cpp, empirically
+        35 bits below overflow; notes F3-F7). Verified exact premises on 8/8 counts, 40/40
+        independent interval decisions, 6/6 negative controls refused, and calibrated end-to-end
+        replay of n = 93.
+  - id: E-de-winter-1134-cut-lower-replay
+    claim: lower-bound
+    scope: {n_values: [53, 55, 56, 57, 58, 93, 132, 133]}
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter cut lower bounds 2026-12-05]'
+    certificate: packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/receipts/replay-summary.json
+    replay: >-
+      Clone JoostdeWinter/square-packing at 8f472738aecd880d0e93445145a970d343331477, verify
+      attachments/n58-registration.zip, attachments/cut-lower-bounds.zip and
+      attachments/SquareMath-57-93-132-133-standalone.zip against
+      packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/upstream-subtree.sha256,
+      unpack outside Git, and run each archive's verify.py under packing/.venv/bin/python3
+      with Apple clang -O3 -std=c++17 across all 8 counts plus the 4 n = 58 negative controls
+      at infeasible sides 7.953 and 7.96 (both screen-and-search and exact-verifier modes),
+      then compare PASS lines and refusals against receipts/replay-summary.json. Run
+      audit_premises.py from packing/resources/web/de-winter-1134-review-2026-12-06/programs/
+      to re-verify exact premises across all 8 counts.
+    replay_status: passed
+    verifiers: [V-de-winter-1134-cut-verifier, V-de-winter-1134-review-premises]
+    independence:
+      coverage:
+        extent: full
+        unit: all 8 cut-and-insert lower-bound certificates (pre-cut transfers, base proofs, filed boundaries, and all cut stages across all required gap and axis covers)
+        checked: 8
+        of: 8
+    proof:
+      source: docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md
+      theorem: >-
+        Symmetric cut-and-insert empty-strip reduction on D4-symmetric rectangle-density
+        measures of total mass strictly below n, composed in two stages at n = 53 and n = 57
+        and with unequal strip widths at n = 58, with exact integer octagon-Gram interval
+        certification of all strip-crossing and pre-cut poses: s(53) > 76379974997/10000000000,
+        s(55) > 7746685803/1000000000, s(56) > 78210490767/10000000000,
+        s(57) > 78873343113/10000000000, s(58) > 7951759/1000000,
+        s(93) > 49468504101/5000000000, s(132) > 116518905809/10000000000, and
+        s(133) > 116841231317/10000000000.
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: >-
+        First-principles derivation and gram.cpp/kernel.py soundness and overflow audit in
+        docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md; exact-rational
+        premises receipt in
+        packing/resources/web/de-winter-1134-review-2026-12-06/out/premises-audit.json; full
+        8-count replay and control receipt in
+        packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/receipts/replay-summary.json.
+      assumptions:
+        - Standard Euclidean geometry and compactness of the unit-square packing space.
+        - Exactness of C++17 signed int64_t and __int128_t arithmetic within the measured 92-bit product and 56-bit mass ceilings.
+        - Exact Python Fraction arithmetic for the independently audited premises.
+    limitations: >-
+      Completed on 7 December 2026 (00:52:43Z to 02:41:08Z, lane replay-1134-1207) on Apple
+      M1 Pro (Apple clang 21.0.0 -O3 -std=c++17, CPython 3.14.7, 4 workers): 8/8 counts PASS
+      in 6,134.151 CPU-s (1.7039 CPU-h; 6,440.8 s wall), with 4/4 n = 58 negative controls
+      at infeasible sides 7.953 and 7.96 (both screen-and-search and exact-verifier modes)
+      refused in 219.1 CPU-s. Confirmed, reproduced with the producer's code: the full replay
+      executes the producer's audited gram.cpp and kernel.py unchanged. The Stage 4 review
+      (docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md) independently
+      recomputed all exact premises on 8/8 counts and checked a 40-interval stratified sample
+      with an independent 4-corner affine Brunn-Minkowski decider
+      (E-de-winter-1134-review-sample); no full independent re-implementation of all 33,198
+      cut intervals, proof-assistant check, human oversight record, or optimality claim is
+      established. Zero dependency on T-180.
+    source_reviewed: '2026-12-07'
+  - id: E-de-winter-1134-review-sample
+    claim: derived-structure
+    scope: {n_values: [53, 55, 56, 57, 58, 93, 132, 133]}
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[de Winter cut lower bounds 2026-12-05]'
+    certificate: packing/resources/web/de-winter-1134-review-2026-12-06/out/clean-verify-and-controls.json
+    replay: >-
+      With the three SHA-256-verified ZIP archives from
+      JoostdeWinter/square-packing@8f472738aecd880d0e93445145a970d343331477 unpacked outside
+      Git, run packing/.venv/bin/python3 programs/audit_premises.py and
+      programs/clean_verify_and_controls.py from
+      packing/resources/web/de-winter-1134-review-2026-12-06/ and compare with
+      out/premises-audit.json and out/clean-verify-and-controls.json.
+    replay_status: passed
+    verifiers: [V-de-winter-1134-review-premises, V-de-winter-1134-review-decider]
+    independence_record: docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md
+    independence:
+      coverage:
+        extent: sample
+        unit: cut-stage angular intervals across all eight counts (including both stages of n = 53 and n = 57), decided by clean_decider.cpp and cross-checked by exact Fraction midpoint captures
+        checked: 40
+        of: 33198
+    limitations: >-
+      Stage 4 mathematical review lane r1134-1206 (6 December 2026, Gemini strong tier,
+      medium reasoning): recomputed 100% of exact custody, transfer, boundary, patch, cut
+      symmetry, angular cover, and fixed-point overflow premises across all 8 counts
+      (premises-audit.json); verified 144/144 synthetic exact octagon-containment self-tests;
+      decided 40/40 stratified cut-stage intervals across all 8 counts with clean_decider.cpp
+      (4-corner affine Brunn-Minkowski, no Gram matrix, explicit overflow guards) and exact
+      Fraction midpoint captures; and verified 6/6 negative controls refused (infeasible sides
+      7.953 and 7.96 at n = 58, 7.90 at n = 57 Stage 1, and 99%-mass scaling at n = 58, 57,
+      132). This is a 40-interval sample out of 33,198 total cut intervals and derives no
+      rung on its own; full V3/C3 confirmation rests on E-de-winter-1134-cut-lower-replay
+      (reproduced with the producer's code).
+    source_reviewed: '2026-12-07'

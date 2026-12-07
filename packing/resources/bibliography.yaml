@@ -6566,6 +6566,30 @@ sources:
       Daniel's tools. Licensed MIT (root LICENSE); archive attachments/exact-83-84-86.zip
       (2.59 MiB, also bundling non-MIT n83/original.svg) pinned by commit and SHA-256 only
       under OR-18 in web/de-winter-n83-n84-n86-exact-sides-2026-12-02/.
+  - key: '[de Winter cut lower bounds 2026-12-05]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-05'
+    lineage: builds-on-project
+    credit: de Winter after Hosono, Tokoharu, Levy
+    short_credit: de Winter after Hosono, Tokoharu et al.
+    note: >-
+      JoostdeWinter/square-packing at 8f472738aecd880d0e93445145a970d343331477
+      (2026-12-05T10:00:23Z), reported in jlevy/squares#1134: eight strict rational lower
+      bounds from a symmetric cut-and-insert empty-strip reduction on D4-symmetric
+      rectangle-density certificates with exact integer octagon-Gram certification, at
+      n = 53 (> 76379974997/10000000000), 55 (> 7746685803/1000000000), 56
+      (> 78210490767/10000000000), 57 (> 78873343113/10000000000), 58 (> 7951759/1000000),
+      93 (> 49468504101/5000000000), 132 (> 116518905809/10000000000) and 133
+      (> 116841231317/10000000000). Counts 53, 55 and 56 build directly on Hiroaki
+      Hosono's October 2026 V3/C3 mixed rectangle measures (T-091, T-082, T-090); none
+      depends on T-180. Issue #1134 discloses GPT-6.2 Astra and OpenAI Codex for search,
+      certificates and the checker, and Claude (Anthropic) for second-machine replay,
+      under Joost de Winter's direction. Licensed MIT by root LICENSE at the pin. The
+      three attachment ZIPs (1,103,910 bytes total) are digest-pinned under OR-18 in
+      web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

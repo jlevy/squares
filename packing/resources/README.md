@@ -2061,6 +2061,18 @@ $S_{640}$), and $n = 86$ (degree 258, $S_{258}$), supporting `T-359`, `T-360`, a
 attachment archive is pinned by SHA-256 only under OR-18, and non-MIT `n83/original.svg`
 is not copied into Git.
 
+## Cut-and-Insert Lower Bounds (n = 53–133), 5 December 2026
+
+**[de Winter cut lower bounds 2026-12-05]** records Joost de Winter’s eight strict
+rational lower bounds at $n \in \{53, 55, 56, 57, 58, 93, 132, 133\}$ submitted in
+[jlevy/squares#1134](https://github.com/jlevy/squares/issues/1134) at
+`JoostdeWinter/square-packing@8f472738aecd880d0e93445145a970d343331477` (MIT),
+digest-pinned under OR-18 in
+[web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/](web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/README.md),
+with the Stage 4 clean-room review packet in
+[web/de-winter-1134-review-2026-12-06/](web/de-winter-1134-review-2026-12-06/README.md),
+supporting [T-362](../frontier/RESULTS.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

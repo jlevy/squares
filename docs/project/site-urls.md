@@ -705,8 +705,8 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/13.html | cases/13.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/130.html | cases/130.html | record | overview | 2026-10-03 | 2026-11-09 | live |
 | cases/131.html | cases/131.html | record | overview | 2026-10-03 | 2026-10-17 | live |
-| cases/132.html | cases/132.html | record | overview | 2026-10-03 | 2026-11-11 | live |
-| cases/133.html | cases/133.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/132.html | cases/132.html | record | overview | 2026-10-03 | 2026-12-07 | live |
+| cases/133.html | cases/133.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/134.html | cases/134.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/135.html | cases/135.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/136.html | cases/136.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -941,12 +941,12 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/50.html | cases/50.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/51.html | cases/51.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/52.html | cases/52.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/53.html | cases/53.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/53.html | cases/53.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/54.html | cases/54.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/55.html | cases/55.html | record | overview | 2026-10-03 | 2026-10-14 | live |
-| cases/56.html | cases/56.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/57.html | cases/57.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/58.html | cases/58.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/55.html | cases/55.html | record | overview | 2026-10-03 | 2026-12-07 | live |
+| cases/56.html | cases/56.html | record | overview | 2026-10-03 | 2026-12-07 | live |
+| cases/57.html | cases/57.html | record | overview | 2026-10-03 | 2026-12-07 | live |
+| cases/58.html | cases/58.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/59.html | cases/59.html | record | overview | 2026-10-03 | 2026-11-14 | live |
 | cases/6.html | cases/6.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/60.html | cases/60.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -985,7 +985,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/90.html | cases/90.html | record | overview | 2026-10-03 | 2026-11-21 | live |
 | cases/91.html | cases/91.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/92.html | cases/92.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/93.html | cases/93.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/93.html | cases/93.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/94.html | cases/94.html | record | overview | 2026-10-03 | 2026-11-05 | live |
 | cases/95.html | cases/95.html | record | overview | 2026-10-03 | 2026-11-14 | live |
 | cases/96.html | cases/96.html | record | overview | 2026-10-03 | 2026-11-02 | live |
@@ -1502,6 +1502,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-359.html | result/t-359.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | result/t-360.html | result/t-360.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | result/t-361.html | result/t-361.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-362.html | result/t-362.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |

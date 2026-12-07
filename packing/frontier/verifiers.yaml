@@ -11204,3 +11204,92 @@ verifiers:
     note: >-
       Kept with receipts out/counterexample-search.json and out/best-15flat-exact.json in
       zeng-n18-1131-review-2026-12-06.
+  - id: V-de-winter-1134-cut-verifier
+    program: gram.cpp, kernel.py and verify.py (cut-and-insert octagon-Gram verifier)
+    author: Joost de Winter
+    provenance: external
+    language: [C++, Python]
+    methods: [interval-certified]
+    role: decides
+    summary: >-
+      Joost de Winter's C++17 int64_t/__int128_t octagon-Gram branch-and-bound kernel
+      (gram.cpp) and Python exact-rational drivers (kernel.py, four_weighted_cuts.py,
+      seven_strips.py, verify.py) deciding strip-crossing and pre-cut square-coverage
+      boxes over D4-symmetric rectangle-density measures.
+    source:
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/sources.json
+    versions:
+      - revision: 8f472738aecd880d0e93445145a970d343331477
+        note: >-
+          Byte-identical across all three OR-18 digest-pinned attachment ZIPs at commit
+          8f472738aecd880d0e93445145a970d343331477: gram.cpp (SHA-256
+          97ba749fb59c0fb967244c6969c7e30fd1746d409a193ce1b8231aff1d37022a), kernel.py
+          (375c51df6c4ff914d00c73cffcfc19711bf3ca93e7bb454594435e8b58074987),
+          seven_strips.py (6542c6e661eb84eb7d5bd02dae508953f5128a6c3f40a2856da730d34eb30fca),
+          and four_weighted_cuts.py
+          (2198082926fb42bb6a78e3fa05f7058bf0b853f79aa072df1c9174ce15958d2d).
+    note: >-
+      Audited line by line in docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md
+      (including exact bit-width overflow margins across all eight counts; minor F2 notes
+      pre-multiply and in-loop overflow guards rely on Python callers) and executed
+      unmodified in the full 8-count C3 replay (receipts/replay-summary.json).
+  - id: V-de-winter-1134-review-premises
+    program: audit_premises.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: premises
+    summary: >-
+      Standard-library Fraction premise auditor of the Stage 4 review of issue #1134:
+      verifies archive custody and SHA-256 digests, absence of T-180 dependency, exact
+      registered angular transfers, boundary/patch mass scalings, symmetric cut geometry,
+      contiguous angular covers through pi/4, and fixed-point overflow margins across all
+      eight counts.
+    source:
+      - packing/resources/web/de-winter-1134-review-2026-12-06/programs/audit_premises.py
+    note: >-
+      Imports nothing from the producer's archives or this repository; receipt retained at
+      packing/resources/web/de-winter-1134-review-2026-12-06/out/premises-audit.json.
+  - id: V-de-winter-1134-review-decider
+    program: clean_decider.cpp driven by clean_verify_and_controls.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [C++, Python]
+    methods: [interval-certified]
+    role: decides
+    summary: >-
+      Independent 4-corner affine Brunn-Minkowski octagon box-decider (no Gram matrix,
+      explicit pre-multiply and in-loop overflow guards) and exact-Fraction self-test and
+      cross-check driver of the Stage 4 review of issue #1134, deciding a 40-interval
+      stratified sample across all eight counts and 6 negative controls.
+    source:
+      - packing/resources/web/de-winter-1134-review-2026-12-06/programs/clean_decider.cpp
+      - packing/resources/web/de-winter-1134-review-2026-12-06/programs/clean_verify_and_controls.py
+    independence:
+      read:
+        - mathematics
+        - proof-text
+        - specification
+        - certificate-format
+        - producer-code
+        - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: strong tier, medium reasoning, Stage 4 mathematical review lane r1134-1206 (think-qat9)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The producer used GPT-6.2 Astra / OpenAI Codex and Claude (Anthropic) under Joost
+          de Winter's direction; the review ran on Gemini (Google) in a separate session
+          and imported no producer code. Because the same review lane audited the producer's
+          gram.cpp, clean_room is false and the program sits at after-reading on the
+          independence ladder; it checked a 40-interval sample and sets no rung on its own.
+    note: >-
+      Receipt retained at
+      packing/resources/web/de-winter-1134-review-2026-12-06/out/clean-verify-and-controls.json.

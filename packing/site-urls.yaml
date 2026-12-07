@@ -5595,7 +5595,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-11'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/133.html
   canonical: cases/133.html
@@ -5603,7 +5603,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/134.html
   canonical: cases/134.html
@@ -7483,7 +7483,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/54.html
   canonical: cases/54.html
@@ -7499,7 +7499,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/56.html
   canonical: cases/56.html
@@ -7507,7 +7507,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/57.html
   canonical: cases/57.html
@@ -7515,7 +7515,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/58.html
   canonical: cases/58.html
@@ -7523,7 +7523,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/59.html
   canonical: cases/59.html
@@ -7835,7 +7835,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/94.html
   canonical: cases/94.html
@@ -27339,6 +27339,50 @@ urls:
     - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/acquisition/sources.json
     - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
     - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+- path: result/t-362.html
+  canonical: result/t-362.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 53
+      - 55
+      - 56
+      - 57
+      - 58
+      - 93
+      - 132
+      - 133
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter cut lower bounds 2026-12-05]'
+      published: '2026-12-05'
+    builds_on: null
+    evidence:
+    - E-de-winter-1134-cut-lower-report
+    - E-de-winter-1134-cut-lower-replay
+    - E-de-winter-1134-review-sample
+    artifacts:
+    - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/README.md
+    - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/declaration.json
+    - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/sources.json
+    - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/upstream-subtree.sha256
+    - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/source/LICENSE
+    - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/source/attachments/SHA256SUMS
+    - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/receipts/replay-summary.json
+    - docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md
+    - packing/resources/web/de-winter-1134-review-2026-12-06/README.md
+    - packing/resources/web/de-winter-1134-review-2026-12-06/out/premises-audit.json
+    - packing/resources/web/de-winter-1134-review-2026-12-06/out/clean-verify-and-controls.json
+    - packing/resources/web/de-winter-1134-review-2026-12-06/out/replay-pricing.json
+    - packing/resources/web/de-winter-1134-review-2026-12-06/out/n93-calibrated-replay.json
 - path: results.html
   canonical: results.html
   kind: page

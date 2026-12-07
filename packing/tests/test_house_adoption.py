@@ -2882,6 +2882,140 @@ def _t132_lower_projection(held: dict[str, Any], wrote: dict[str, Any], body: st
     return _flat(body)
 
 
+T362_SOURCE_LINK = (
+    "[cut-and-insert lower bound]("
+    "../resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/README.md)"
+)
+REVIEW_6_DECEMBER_1134_LINK = (
+    "[Stage 4 review](../../docs/project/reviews/"
+    "review-2026-12-06-de-winter-1134-eight-lower.md)"
+)
+#: T-362's cut-and-insert lower adoption of 7 December 2026 at n = 132, whose house is
+#: that of 11 November (T-292): the two paragraphs it adds, and the history it moved into
+#: the past tense, as the committed record has it and as the house pass left it.
+T362_LOWER_132_ADDED = (
+    """**External intake, 2026-12-07.** Joost de Winter’s
+"""
+    + T362_SOURCE_LINK
+    + """
+(issue #1134, `T-362`, `V3/C3`, `S4`) raises both lower lanes to
+$s(132) > 116518905809/10000000000 = 11.6518905809$, lifting this count cleanly past
+both Karakuş’s verified strip bound ($11.5113577727$, gain $+0.1405$) and Hosono’s
+unverified closed form `T-180` ($11.6$, gain $+0.0519$) with zero dependency on `T-180`.
+Both earlier bounds remain retained as history.
+The certificate replays an enclosed standalone full-board `octagon-gram` base measure
+from scratch, extends its boundary, and applies a symmetric cut-and-insert empty-strip
+reduction. Full end-to-end replay here passed on all eight counts ($472.4$ CPU-s at
+$n = 132$) with 4/4 $n = 58$ negative controls refused, and the blind
+"""
+    + REVIEW_6_DECEMBER_1134_LINK
+    + """
+accepted the theorem, code audit, 100% exact premises, and a 40/40 independent interval
+sample: confirmed, reproduced with the producer’s code.
+Issue #1134 discloses GPT-6.2 Astra and OpenAI Codex for search, certificates, and the
+checker, and Claude (Anthropic) for second-machine replay, under Joost de Winter’s
+direction.""",
+    """The verified field rests on a complete end-to-end replay here
+([`E-de-winter-1134-cut-lower-replay`](evidence.yaml), `V3/C3`, `T-362`) of Joost de
+Winter’s standalone cut-and-insert certificate ($s(132) > 116518905809/10000000000 =
+11.6518905809$), reproduced with the producer’s audited octagon-Gram verifier
+(`gram.cpp`, `kernel.py`) and backed by the Stage 4 review’s exact-rational premise
+audit and 40/40 independent interval sample
+([`E-de-winter-1134-review-sample`](evidence.yaml)), with zero dependency on `T-180`.""",
+)
+T362_LOWER_132_HISTORY = (
+    (
+        (
+            "so the reported lower bound here was $s(132) \\ge 11.600000000000$, rounded down, "
+            "above Nagamochi’s closed form, $11.53565375285$, until `T-362` superseded it on "
+            "7 December 2026. The source replayed its certificate with its own checker; no "
+            "record of it has been replayed here, and it remains a historical reported bound."
+        ),
+        (
+            "so the reported lower bound here is now $s(132) \\ge 11.600000000000$, rounded "
+            "down, above Nagamochi’s closed form, $11.53565375285$. The source replayed its "
+            "certificate with its own checker; no record of it has been replayed here, so the "
+            "verified lower bound is unchanged."
+        ),
+    ),
+    (
+        (
+            "Open. The current house packing (Joost de Winter, `T-292`) gives "
+            "$s(132) \\le 11.9760483836034076$, and the verified lower bound is "
+            "$s(132) > 116518905809/10000000000 = 11.6518905809$ (`T-362`, replayed here on "
+            "2026-12-07), leaving a gap of about $0.3242$. Previously, Francisco Couzo’s "
+            "packing at Evan Daniel’s exact optimum (`T-098`) gave "
+            "$11.9913278876915014117\\ldots$ and the verified lower bound was "
+            "$11.5113577727$ from Karakuş’s general theorem, "
+            "$s(N) \\ge 1/2 + \\sqrt{N - \\lfloor\\sqrt{N}\\rfloor + 1/4}$."
+        ),
+        (
+            "Open. Previously, the best known published packing, Francisco Couzo’s at Evan "
+            "Daniel’s exact optimum (T-098), gives "
+            "$s(132) \\le 11.9913278876915014117\\ldots$, "
+            "and the strongest lower bound independently verified here is $11.511357$ from "
+            "Karakuş’s general theorem, leaving a gap of $0.48$. General bound: s(N) >= 1/2 + "
+            "sqrt(N - floor(sqrt(N)) + 1/4)."
+        ),
+    ),
+    (
+        (
+            "Until `T-362` (7 December 2026), the strongest lower bound independently verified "
+            "in this record was Karakuş’s general bound"
+        ),
+        (
+            "The strongest lower bound independently verified in this record is Karakuş’s "
+            "general bound"
+        ),
+    ),
+)
+T362_RESOURCE = {
+    "key": "[de Winter cut lower bounds 2026-12-05]",
+    "role": "lower-bound-proof",
+    "local": "web/de-winter-n53-n133-cut-lower-bounds-2026-12-05",
+    "url": (
+        "https://github.com/JoostdeWinter/square-packing/tree/"
+        "8f472738aecd880d0e93445145a970d343331477/attachments"
+    ),
+    "retrieved": True,
+}
+
+
+def _t362_lower_projection(held: dict[str, Any], wrote: dict[str, Any], body: str) -> str:
+    """Check T-362's lower adoption at 132, then compare the house layer below it.
+
+    T-362's cut-and-insert replay raised both lower lanes at 132 on 7 December 2026,
+    after T-292's house pass of 11 November wrote the record; the writer owns neither
+    lane, so the adoption is checked exactly and projected out.
+    """
+    replay = "E-de-winter-1134-cut-lower-replay"
+    assert held["source_reviewed"] == "2026-12-07"
+    assert held["reported_lower_bound"]["exact_form"] == "116518905809/10000000000"
+    assert held["verified_lower_bound"] == {
+        "value": "11.6518905809",
+        "exact_form": "116518905809/10000000000",
+        "evidence": [replay],
+    }
+    added = [
+        "E-de-winter-1134-cut-lower-report",
+        replay,
+        "E-de-winter-1134-review-sample",
+    ]
+    assert [e for e in held["evidence"] if e not in added] == wrote["evidence"]
+    assert all(held["evidence"].count(e) == 1 for e in added)
+    assert held["resources"] == [*wrote["resources"], T362_RESOURCE]
+    for key in ("source_reviewed", "evidence", "resources"):
+        held[key] = wrote[key]
+    for addition in T362_LOWER_132_ADDED:
+        words = _flat(addition)
+        assert body.count(words) == 1, f"n=132: {words[:60]}"
+        body = body.replace(words, "", 1)
+    for current, prior in T362_LOWER_132_HISTORY:
+        assert body.count(current) == 1, f"n=132: {current}"
+        body = body.replace(current, prior, 1)
+    return _flat(body)
+
+
 def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
     replayed: list[adopt.Move],
 ) -> None:
@@ -2895,11 +3029,12 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
     after the adoption is replayed after it: `apply_closed_form`, of 14 October 2026,
     raises the reported lower lane, adds its evidence, resource and paragraph, and moves
     `source_reviewed` no earlier. The later lower adoptions, n108's fine-net bound of 18
-    October, n68's and n84's of 19 October, n146's linear bound (T-179) of 4 November and
-    n29's fine-net bound (T-132) of the pass of 17 November, are checked explicitly and
-    projected out before this historical upper-layer comparison, as is a registration
-    pending adoption entered after the count's last pass (`LATER_PENDING_REPORTS`) and a
-    citation added after it (`LATER_CITATIONS`).
+    October, n68's and n84's of 19 October, n146's linear bound (T-179) of 4 November,
+    n29's fine-net bound (T-132) of the pass of 17 November and n132's cut-and-insert
+    bound (T-362) of 7 December, are checked explicitly and projected out before this
+    historical upper-layer comparison, as is a registration pending adoption entered
+    after the count's last pass (`LATER_PENDING_REPORTS`) and a citation added after it
+    (`LATER_CITATIONS`).
     """
     assert [move.n for move in replayed] == sorted(houses.ADOPTED)
     body_mismatches = []
@@ -2930,6 +3065,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
             historical_body = _t179_lower_projection(held, wrote, historical_body)
         elif move.n == 29:
             historical_body = _t132_lower_projection(held, wrote, historical_body)
+        elif move.n == 132:
+            historical_body = _t362_lower_projection(held, wrote, historical_body)
         for key in OWNED:
             assert held.get(key) == wrote.get(key), f"n={move.n}: packing.{key}"
         body = _flat(committed.split("---\n", 2)[2])

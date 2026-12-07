@@ -28,8 +28,10 @@ def test_the_lanes_it_raises_and_the_ones_it_leaves() -> None:
     # stronger reported lane at n = 116, 139, 164, 191, 220, 251, 284 and 319.
     # 2026-11-18: de Winter's reported s(109) >= s(108) >= 10.6300379408297... (T-327)
     # of #1018 holds a stronger reported lane at 109.
-    assert len(raised) == 144
-    assert not {116, 139, 164, 191, 220, 251, 284, 319} & raised
+    # 2026-12-07: de Winter's replayed #1134 cut-and-insert bounds (T-362) hold stronger
+    # reported and verified lanes at 132 and 133.
+    assert len(raised) == 142
+    assert not {116, 132, 133, 139, 164, 191, 220, 251, 284, 319} & raised
     # The later fine-net adoption now holds a stronger lane at 108.
     assert 108 not in raised
     assert 109 not in raised

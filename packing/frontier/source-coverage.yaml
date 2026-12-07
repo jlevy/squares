@@ -14466,6 +14466,42 @@ sources:
     full C3 awaits deterministic FLINT replay of the multivariate elimination bridges
     (review F-1). Bulk archive attachments/exact-83-84-86.zip is pinned by commit and
     SHA-256 only under OR-18 (non-MIT n83/original.svg is not copied into Git).
+- id: de-winter-n53-n133-cut-lower-bounds-2026-12-05
+  title: Joost de Winter's eight cut-and-insert strict rational lower bounds (n = 53, 55–58, 93, 132, 133), issue 1134
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/8f472738aecd880d0e93445145a970d343331477/attachments
+  local: resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/
+  source_key: '[de Winter cut lower bounds 2026-12-05]'
+  scope:
+    n_values: [53, 55, 56, 57, 58, 93, 132, 133]
+  reviewed: '2026-12-07'
+  source_date: '2026-12-05'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/n-053.md
+  - frontier/n-055.md
+  - frontier/n-056.md
+  - frontier/n-057.md
+  - frontier/n-058.md
+  - frontier/n-093.md
+  - frontier/n-132.md
+  - frontier/n-133.md
+  - frontier/results.yaml
+  - resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/README.md
+  evidence:
+  - E-de-winter-1134-cut-lower-report
+  - E-de-winter-1134-cut-lower-replay
+  - E-de-winter-1134-review-sample
+  notes: >-
+    Root MIT LICENSE, attachments/README.md and attachments/SHA256SUMS are retained at commit
+    8f472738aecd880d0e93445145a970d343331477; the three attachment ZIPs (1,103,910 bytes total)
+    are digest-pinned under OR-18. T-362 registers all eight strict rational lower bounds at
+    V3/C3 (S4), confirmed by full end-to-end replay (1.7039 CPU-h, 8/8 PASS, 4/4 n = 58
+    negative controls refused; reproduced with the producer's code) and accepted blind Stage 4
+    mathematical review (docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md,
+    100% exact premises and 40/40 independent clean-room interval sample). Zero T-180
+    dependency.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
