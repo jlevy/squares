@@ -1323,12 +1323,15 @@ def test_the_corrections_on_record_are_recent_and_name_nagamochi_2005() -> None:
     # since 18 November, when de Winter's replayed and reviewed #1018 (T-327)
     # took n = 109 by monotonicity from 108; 210 since 7 December, when de Winter's
     # replayed and reviewed #1134 cut-and-insert lower bounds (T-362) took n = 132
-    # and n = 133 off Karakuş's strip bound.
-    assert len(corrected) == 210
+    # and n = 133 off Karakuş's strip bound; 202 since 7 December, when Jiahao He's
+    # derived lower bounds (#1116, T-365) took n = 110 to 112 and 122 to 126 off
+    # Karakuş's strip bound.
+    assert len(corrected) == 202
     assert 37 not in corrected
     assert 61 not in corrected
     assert 108 not in corrected
     assert 109 not in corrected
+    assert not {110, 111, 112, 122, 123, 124, 125, 126} & set(corrected)
     assert 132 not in corrected
     assert 133 not in corrected
     assert not set(range(145, 150)) & set(corrected)

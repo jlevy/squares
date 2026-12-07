@@ -664,6 +664,15 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         ),
     ),
     (
+        "https://github.com/wlo2/s31-lower-bound-5978",
+        "wlo2",
+        (
+            "Hiroaki Hosono's mixed_n31_L59775 measure dilated by 11956/11955 onto a"
+            " 5,925-direction declared net with an enlarged core: s(31) ≥ 2989/500 ="
+            " 5.978 (T-366)."
+        ),
+    ),
+    (
         "https://github.com/wlo2/s27-exact-proof",
         "wlo2",
         (
@@ -802,6 +811,12 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             "Sergio Fernández Rubio's tilted-band construction, with Joost de Winter's "
             "verified rational refinement."
         ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1116",
+        "Derived Rational Lower Bounds (n = 110\u2013112, 122\u2013126)",
+        "Jiahao He",
+        "Eight derived lower bounds from T-327 and T-179 (T-365).",
     ),
     (
         "https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/",

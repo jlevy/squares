@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **324** programs: **62** external and **262** first-party; **230** decide claims and **94** check premises.
-- **852** of **1109** evidence entries name the programs that verified them: 436 independently re-implemented, 333 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **333** programs: **62** external and **271** first-party; **237** decide claims and **96** check premises.
+- **856** of **1117** evidence entries name the programs that verified them: 439 independently re-implemented, 334 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -354,6 +354,15 @@ second implementation agrees.
 | [`V-de-winter-1134-cut-verifier`](#v-de-winter-1134-cut-verifier) | gram.cpp | Joost de Winter | external | decides | 2 | 1 |
 | [`V-de-winter-1134-review-premises`](#v-de-winter-1134-review-premises) | audit_premises.py | Squares Project (Levy) | first-party | premises | 2 | 1 |
 | [`V-de-winter-1134-review-decider`](#v-de-winter-1134-review-decider) | clean_decider.cpp driven by clean_verify_and_controls.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1127-exact11-review-quadratic`](#v-de-winter-1127-exact11-review-quadratic) | cleanroom_quadratic.py | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1127-exact11-review-local-opt-261`](#v-de-winter-1127-exact11-review-local-opt-261) | cleanroom_local_opt_261.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1127-exact11-review-rational`](#v-de-winter-1127-exact11-review-rational) | cleanroom_rational_enclosures.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1127-exact11-review-krawczyk`](#v-de-winter-1127-exact11-review-krawczyk) | cleanroom_krawczyk_systems.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1127-exact11-review-number-fields`](#v-de-winter-1127-exact11-review-number-fields) | cleanroom_number_fields.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-grotex-1116-review-verify`](#v-grotex-1116-review-verify) | verify_1116.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-wlo2-1112-review-premises`](#v-wlo2-1112-review-premises) | r1112_premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
+| [`V-wlo2-1112-review-clean-coverage`](#v-wlo2-1112-review-clean-coverage) | r1112_clean_coverage.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-wlo2-1112-review-replay`](#v-wlo2-1112-review-replay) | r1112_replay_and_audit.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 2 | 1 |
 | [`V-wlo2-s27-check`](#v-wlo2-s27-check) | s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) + s27_opposite.py + s27_cover_check.py + data/recount.py | wlo2 | external | decides | 2 | 1 |
 
@@ -6433,6 +6442,148 @@ Independent 4-corner affine Brunn-Minkowski octagon box-decider (no Gram matrix,
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1134-review-sample` | audited here | independently re-implemented after reading the producer’s code | sample, 40 of 33,198: cut-stage angular intervals across all eight counts (including both stages of n = 53 and n = 57), decided by clean_decider.cpp and cross-checked by exact Fraction midpoint captures | T-362 |
+
+### `V-de-winter-1127-exact11-review-quadratic`
+
+**cleanroom_quadratic.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact Q(sqrt(7)) and Q(sqrt(337)) verifier (Python stdlib fractions and decimal plus PyYAML, zero tolerance, no distance filter, SAT cross-checked by corner projections) for n234.json, n234-witness.yaml, n261.minpoly.json, n261-exact.yaml, and exact rational n261-rational.yaml, with 6 self-tests and 10 sharp negative controls.
+
+- Source: [`packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_quadratic.py`](../../packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_quadratic.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1127-exact11-1206 of the intake pass of 6 December 2026 (think-rtz9), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) from archive data schemas and mathematical definitions without reading or running any producer verification script; producer credits OpenAI GPT-6.2 Astra (and Claude Opus 5.5 commit trailer).
+- Note: Kept with receipt out/cleanroom-quadratic-receipt.json in de-winter-1127-exact11-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1127-exact11-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q(sqrt(7)) and Q(sqrt(337)) verification of all walls and pairs at 234 and 261 (plus exact rational n261-rational.yaml), exact Q[t]/(f) geometry and mod-f zero contacts at 206 (deg 56, irred mod 29) and 235 (deg 83, irred mod 113), degree-110 irreducibility (mod 11) and angle-field-map contact identities at 236, Chang degree-672 match and narrower 1e-102 sign change at 83, 700-bit outward-rounded Krawczyk root isolation and non-contact separation across all eight multivariate systems (plus n = 55 curvature d^2S/dt_6^2 > 0 and >140-digit overlap of both n = 86 archives), exact gmpy2.mpq checks of all six .cert files and n083.yaml, and sharp negative controls throughout | T-363 |
+| `E-n261-de-winter-1127-local-opt-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q(sqrt(337)) feasibility of all 261 squares and nominal geometry of all four 26-square obstructions (paths 0-3), independent 261-tile anchor-pair census (25 pairs, 13 axis-matching, 4 crossing), outward-rounded 200-bit mpmath.iv certification (multilinear vertex theorem plus adaptive angle bisection) of all four elementary radii (1/70, 1/200, 1/40, 1/25) and all four sharpened radii (1/60, 1/136, 1/32, 1/20), four radius-0.2 negative controls, and all union and two-tile hitting-set counts (72, 92, 144, 12) | T-364 |
+
+### `V-de-winter-1127-exact11-review-local-opt-261`
+
+**cleanroom_local_opt_261.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic, interval-certified
+
+Clean-room verifier for the finite-neighborhood geometric local-optimality proof of Ryan Xu's n = 261 layout: exact Q(sqrt(337)) nominal geometry of all four 26-square obstructions, independent 261-tile anchor-pair census, outward-rounded 200-bit mpmath.iv proofs (adaptive angle bisection plus multilinear vertex reduction) for all four elementary (1/70, 1/200, 1/40, 1/25) and sharpened (1/60, 1/136, 1/32, 1/20) radii, radius-0.2 negative controls, and union and hitting-set combinatorics.
+
+- Source: [`packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_local_opt_261.py`](../../packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_local_opt_261.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1127-exact11-1206 of the intake pass of 6 December 2026 (think-rtz9), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) without reading any producer verification script or local-optimality/independent-review.md.
+- Note: Kept with receipt out/cleanroom-local-opt-261-receipt.json in de-winter-1127-exact11-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n261-de-winter-1127-local-opt-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q(sqrt(337)) feasibility of all 261 squares and nominal geometry of all four 26-square obstructions (paths 0-3), independent 261-tile anchor-pair census (25 pairs, 13 axis-matching, 4 crossing), outward-rounded 200-bit mpmath.iv certification (multilinear vertex theorem plus adaptive angle bisection) of all four elementary radii (1/70, 1/200, 1/40, 1/25) and all four sharpened radii (1/60, 1/136, 1/32, 1/20), four radius-0.2 negative controls, and all union and two-tile hitting-set counts (72, 92, 144, 12) | T-364 |
+
+### `V-de-winter-1127-exact11-review-rational`
+
+**cleanroom_rational_enclosures.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact gmpy2.mpq rational verifier (zero tolerance, no distance filter, corner-projection cross-check) for all six .cert rational enclosures (n55, n71, local83, n86, n206, n236) and n083.yaml, sharp negative controls, and exact comparisons against main's standing houses.
+
+- Source: [`packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_rational_enclosures.py`](../../packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_rational_enclosures.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1127-exact11-1206 of the intake pass of 6 December 2026 (think-rtz9), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) independently of producer verification scripts.
+- Note: Kept with receipt out/cleanroom-rational-enclosures-receipt.json in de-winter-1127-exact11-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1127-exact11-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q(sqrt(7)) and Q(sqrt(337)) verification of all walls and pairs at 234 and 261 (plus exact rational n261-rational.yaml), exact Q[t]/(f) geometry and mod-f zero contacts at 206 (deg 56, irred mod 29) and 235 (deg 83, irred mod 113), degree-110 irreducibility (mod 11) and angle-field-map contact identities at 236, Chang degree-672 match and narrower 1e-102 sign change at 83, 700-bit outward-rounded Krawczyk root isolation and non-contact separation across all eight multivariate systems (plus n = 55 curvature d^2S/dt_6^2 > 0 and >140-digit overlap of both n = 86 archives), exact gmpy2.mpq checks of all six .cert files and n083.yaml, and sharp negative controls throughout | T-363 |
+
+### `V-de-winter-1127-exact11-review-krawczyk`
+
+**cleanroom_krawczyk_systems.py** · Squares Project (Levy) · first-party · decides · Python · interval-certified
+
+Clean-room 700-bit outward-rounded mpmath.iv Krawczyk verifier isolating unique nonsingular real roots for all eight multivariate contact systems (n55 Lagrange with d^2S/dt_6^2 > 0 curvature, n71, both n86 archives, n206, n236, attained/84, and attained/227), with shifted-box negative controls, strict side comparisons against main, and interval separation of all non-contact walls and pairs.
+
+- Source: [`packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_krawczyk_systems.py`](../../packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_krawczyk_systems.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1127-exact11-1206 of the intake pass of 6 December 2026 (think-rtz9), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) independently of producer verification scripts.
+- Note: Kept with receipt out/cleanroom-krawczyk-receipt.json in de-winter-1127-exact11-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1127-exact11-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q(sqrt(7)) and Q(sqrt(337)) verification of all walls and pairs at 234 and 261 (plus exact rational n261-rational.yaml), exact Q[t]/(f) geometry and mod-f zero contacts at 206 (deg 56, irred mod 29) and 235 (deg 83, irred mod 113), degree-110 irreducibility (mod 11) and angle-field-map contact identities at 236, Chang degree-672 match and narrower 1e-102 sign change at 83, 700-bit outward-rounded Krawczyk root isolation and non-contact separation across all eight multivariate systems (plus n = 55 curvature d^2S/dt_6^2 > 0 and >140-digit overlap of both n = 86 archives), exact gmpy2.mpq checks of all six .cert files and n083.yaml, and sharp negative controls throughout | T-363 |
+
+### `V-de-winter-1127-exact11-review-number-fields`
+
+**cleanroom_number_fields.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room number-field and univariate polynomial verifier (gmpy2, mpmath.iv, sympy): Chang's degree-672 polynomial match and narrower sign change at n = 83; irreducibility over Q, root isolation, side-polynomial identities, and full exact Q[t]/(f) geometry replay with exact mod-f zero contacts and sharp controls at n = 206 (degree 56) and n = 235 (degree 83); and degree-110 irreducibility plus angle-field-map contact identities mod f_110 at n = 236.
+
+- Source: [`packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_number_fields.py`](../../packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/cleanroom_number_fields.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1127-exact11-1206 of the intake pass of 6 December 2026 (think-rtz9), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) independently of producer verification scripts.
+- Note: Kept with receipt out/cleanroom-number-fields-receipt.json in de-winter-1127-exact11-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1127-exact11-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q(sqrt(7)) and Q(sqrt(337)) verification of all walls and pairs at 234 and 261 (plus exact rational n261-rational.yaml), exact Q[t]/(f) geometry and mod-f zero contacts at 206 (deg 56, irred mod 29) and 235 (deg 83, irred mod 113), degree-110 irreducibility (mod 11) and angle-field-map contact identities at 236, Chang degree-672 match and narrower 1e-102 sign change at 83, 700-bit outward-rounded Krawczyk root isolation and non-contact separation across all eight multivariate systems (plus n = 55 curvature d^2S/dt_6^2 > 0 and >140-digit overlap of both n = 86 archives), exact gmpy2.mpq checks of all six .cert files and n083.yaml, and sharp negative controls throughout | T-363 |
+
+### `V-grotex-1116-review-verify`
+
+**verify_1116.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Standalone Python 3.14 standard-library exact-rational verifier of the Stage 4 review of issue #1116: audits issue body and CSV custody digests, re-derives T-327's exact rational enlargement bound, decides exact L-border geometry at k = 11 across four container sides, verifies exact algebraic comparisons against Karakuş (T-083), Green's G_11 and T-180, runs a full n = 1..324 closure scan, and refuses six negative controls.
+
+- Source: [`packing/resources/web/grotex-1116-review-2026-12-07/programs/verify_1116.py`](../../packing/resources/web/grotex-1116-review-2026-12-07/programs/verify_1116.py)
+- Versions run: this repository's commits, which Git holds
+- Independence: its authors read mathematics, proof-text, specification; it shares none of the producer’s code; written by Gemini (Google) (strong tier, medium reasoning, Stage 4 mathematical review lane r1116-1207 (think-2tyt)), with its own prompt and code; authorship in common with the producer’s: none, Issue #1116 by Jiahao He (Grotex) provides no verification program; verify_1116.py was written from first principles in a blind Stage 4 review using only the Python 3.14 standard library. The derived bounds themselves inherit same-implementation confirmation independence from their V3/C3 premises T-327 and T-179.
+- Note: Receipt retained at packing/resources/web/grotex-1116-review-2026-12-07/out/verify-1116-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-grotex-1116-derived-lower-exact-verify` | replayed here | reproduced with the producer’s code | full, 8 of 8: derived lower-bound counts (n = 110..112 from T-327 monotonicity and n = 122..126 from T-179 one-layer L-extension contrapositive), plus full n = 1..324 corpus closure audit and 6/6 negative controls | T-365 |
+
+### `V-wlo2-1112-review-premises`
+
+**r1112_premises.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Clean-room exact-rational premise and custody auditor for issue #1112: verifies all 20 SHA256SUMS entries, single-member gzip framing, byte-identity with retained T-232 (mixed_n31_L59775), strict JSON parsing, exact total mass 3099999/100000 < 31, exact D4 orbit expansion (536 orbits to 4,244 rectangles), exact row-by-row 11956/11955 dilation identity, all five Lemma N0 declared-net inequalities, Lemma D domains, and structural integrity of all 5,925 rows in verify/directions.jsonl.gz.
+
+- Source: [`packing/resources/web/wlo2-n31-1112-review-2026-12-07/programs/r1112_premises.py`](../../packing/resources/web/wlo2-n31-1112-review-2026-12-07/programs/r1112_premises.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md`](../../docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md)
+- Independence: its authors read mathematics, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (the blind stage 4 mathematical review lane r1112-1207 (think-cmzb), strongest tier with medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google DeepMind) from SOUNDNESS.md and the Format M JSON schema before opening any source script in tools/ or verify/; distinct model family from the source's Claude (Anthropic) agents.
+- Note: Receipt retained at packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/premises_receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+
+### `V-wlo2-1112-review-clean-coverage`
+
+**r1112_clean_coverage.py** · Squares Project (Levy) · first-party · decides · Python · interval-certified, exact-algebraic
+
+Clean-room coverage checker for issue #1112: decides direction r = 0 in full over [L/2, L - 1/2]^2 (3,446 x 3,446 grid, 5,136,534 active breakpoints) in outward-rounded binary64 interval arithmetic with exact-rational verification of the global argmin (1.00136839653433), evaluates exact rational Sutherland-Hodgman polygon-clipping captures across the 10 tightest reported least_bound_box regions and 120 poses across 12 boundary and random directions, and verifies refusal of negative controls K1 (99/100), K2 (9986/10000), and K4 (broken Lemma N0 core 99994/100000).
+
+- Source: [`packing/resources/web/wlo2-n31-1112-review-2026-12-07/programs/r1112_clean_coverage.py`](../../packing/resources/web/wlo2-n31-1112-review-2026-12-07/programs/r1112_clean_coverage.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md`](../../docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md)
+- Independence: its authors read mathematics, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (the blind stage 4 mathematical review lane r1112-1207 (think-cmzb), strongest tier with medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google DeepMind) from SOUNDNESS.md and the Format M JSON schema before opening any source script in tools/ or verify/; decides r = 0 in full and samples rotated directions only.
+- Note: Receipt retained at packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/clean_coverage_receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+
+### `V-wlo2-1112-review-replay`
+
+**r1112_replay_and_audit.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Post-freeze comparison and audit harness for issue #1112: verifies bit-for-bit agreement across all 30 stratified directions replayed on pinned rustc 1.98.0 sqverify-fast (10,991,565 nodes, 0 differences vs verify/directions.jsonl.gz) and on mutants C1/C2, prices the full 5,925-direction C3 replay and whole-net control from single-thread CPU timings (10.55 CPU-h central, 12.0 CPU-h high), audits verify/receipts.tar.gz completeness, decomposes the wall capture between step refinement and core enlargement, and verifies byte-exact regeneration by tools/dilate2.py.
+
+- Source: [`packing/resources/web/wlo2-n31-1112-review-2026-12-07/programs/r1112_replay_and_audit.py`](../../packing/resources/web/wlo2-n31-1112-review-2026-12-07/programs/r1112_replay_and_audit.py)
+- Versions run: this repository's commits, which Git holds
+- Note: Receipt retained at packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
 
 ### `V-li-e1check`
 

@@ -1,0 +1,181 @@
+{
+  "schema": "r1112-replay-and-audit/v1",
+  "elapsed_seconds": 15.592,
+  "sqverify_sample30": {
+    "build": {
+      "profile": "release",
+      "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18)",
+      "source_sha256": "d97758bbc9639edc70b8bd7dc83106d4e8d1be034bacb3e88f8c539b88091c88",
+      "target": "aarch64-apple-darwin"
+    },
+    "directions_run": [
+      0,
+      1,
+      2,
+      350,
+      700,
+      895,
+      900,
+      1050,
+      1400,
+      1674,
+      1750,
+      2100,
+      2133,
+      2450,
+      2768,
+      2800,
+      3150,
+      3253,
+      3500,
+      3850,
+      4200,
+      4550,
+      4900,
+      5092,
+      5250,
+      5600,
+      5800,
+      5906,
+      5907,
+      5924
+    ],
+    "all_verified": true,
+    "total_nodes_sample": 10991565,
+    "wall_seconds_6threads_loaded": 246.572,
+    "bit_for_bit_mismatches_vs_source": 0,
+    "mismatches": []
+  },
+  "sqverify_controls": {
+    "C1_source_mutant_99_100": {
+      "directions": [
+        0,
+        895,
+        1674,
+        2962,
+        5924
+      ],
+      "status": "REFUSED",
+      "refused_directions": [
+        0,
+        895,
+        1674,
+        2962,
+        5924
+      ],
+      "nodes": 16620,
+      "shared_4dir_diffs_vs_source": 0
+    },
+    "C2_fresh_near_threshold_9986_10000": {
+      "directions": [
+        0,
+        1674
+      ],
+      "status": "REFUSED",
+      "refused_directions": [
+        0,
+        1674
+      ],
+      "nodes": 22001,
+      "r0_min_bound": 0.9999664807020305,
+      "r1674_verdict": "counterexample-candidate",
+      "r1674_exact_below_threshold": true
+    },
+    "C3_unenlarged_core_on_finer_net_r895": {
+      "direction": 895,
+      "B": "14942011/14943750",
+      "step": "1/14300",
+      "status": "PARTIAL",
+      "verdict": "verified",
+      "nodes": 264901
+    }
+  },
+  "c3_pricing": {
+    "calibration_directions": [
+      1674,
+      3253
+    ],
+    "calibration_nodes": 757504,
+    "calibration_user_s": 12.22,
+    "calibration_sys_s": 0.51,
+    "calibration_cpu_s": 12.73,
+    "calibration_wall_s": 56.01,
+    "cpu_seconds_per_node": 1.680519178776614e-05,
+    "nodes_per_cpu_second": 59505.4,
+    "full_net_nodes": 2235226568,
+    "full_replay_est_cpu_hours_this_host": 10.43,
+    "source_m4_measured_cpu_hours": 9.36,
+    "source_m4_direction_seconds_hours": 9.88,
+    "whole_net_control_est_cpu_hours": 0.11,
+    "recommended_budget_central_cpu_hours": 10.55,
+    "recommended_budget_high_cpu_hours": 12.0
+  },
+  "receipts_tar_audit": {
+    "total_file_entries": 11853,
+    "clean_json_entries": 5926,
+    "apple_double_entries": 5927,
+    "has_summary_json": true,
+    "missing_direction_receipts": 0
+  },
+  "wall_decomposition": [
+    {
+      "case": "B_dil, step=1/8600, j=538 (wallscan failure point)",
+      "step": "1/8600",
+      "r": 538,
+      "t_float": 0.06255813953488372,
+      "B": "14942011/14943750",
+      "U_r_float": 5.419634241245136,
+      "y": "348313/100000",
+      "exact_capture_float": 0.9999314223913791,
+      "below_1": true
+    },
+    {
+      "case": "B_dil, step=1/14300, r=894 (finer net only)",
+      "step": "1/14300",
+      "r": 894,
+      "t_float": 0.06251748251748251,
+      "B": "14942011/14943750",
+      "U_r_float": 5.419649352229595,
+      "y": "348313/100000",
+      "exact_capture_float": 1.000604924794941,
+      "below_1": false
+    },
+    {
+      "case": "B_dil, step=1/14300, r=895 (finer net only)",
+      "step": "1/14300",
+      "r": 895,
+      "t_float": 0.06258741258741259,
+      "B": "14942011/14943750",
+      "U_r_float": 5.419588912553189,
+      "y": "348313/100000",
+      "exact_capture_float": 1.0006075891660544,
+      "below_1": false
+    },
+    {
+      "case": "B=99993/100000, step=1/14300, r=894 (finer net + larger core)",
+      "step": "1/14300",
+      "r": 894,
+      "t_float": 0.06251748251748251,
+      "B": "99993/100000",
+      "U_r_float": 5.419649352229595,
+      "y": "348313/100000",
+      "exact_capture_float": 1.0016409192531726,
+      "below_1": false
+    },
+    {
+      "case": "B=99993/100000, step=1/14300, r=895 (finer net + larger core)",
+      "step": "1/14300",
+      "r": 895,
+      "t_float": 0.06258741258741259,
+      "B": "99993/100000",
+      "U_r_float": 5.419588912553189,
+      "y": "348313/100000",
+      "exact_capture_float": 1.0016456601166728,
+      "below_1": false
+    }
+  ],
+  "dilate2_reproducibility": {
+    "uncompressed_sha256_matches": true,
+    "uncompressed_sha256": "5aa1a25f6e4cfbc9607c358f41bb2ef0284fbcc14b4c25fe600891450640154b"
+  }
+}

@@ -29,14 +29,14 @@ reason: >-
   packing/frontier/source-coverage.yaml, packing/atlas/known-best/bound-citations.json,
   packing/atlas/known-best/composite-figure.json, packing/campaign/result-requests.yaml,
   packing/devtools/site_resources.py, and packing/src/sqpack/cli/validate.py
-  (FRONTIER_COUNTS open-case tripwire). Against origin/main 64a67aab28,
-  devtools.compare_paper_renders with all eight candidate paths swapped in (Chrome on
-  macOS) rendered each paper twice from this tree and once on origin/main's bytes:
-  paper:n11-optimality-review (43 files), paper:n11-threshold-bound-review (43 files),
-  and paper:square-packing-methods-survey (43 files) are byte-identical across all three
-  renders. paper:n11-lower-bounds-explainer produced 55 deterministic files; only
-  papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md differ
-  from origin/main, moving only the live register count ("one of 363 results" vs
-  "one of 362 results"; novelty count unchanged at 34, n = 11 bound citations untouched).
-  No PDF was printed; each prints from that HTML. Every paper keeps its version:
-  v0.4.35, v0.1.11, v0.1.4, and v0.2.7.
+  (FRONTIER_COUNTS open-case tripwire). Against origin/main fa16d88a7a (PR #1156,
+  09f897ddbf, T-363–T-366 on 64a67aab28), devtools.compare_paper_renders with all eight
+  candidate paths swapped in (Chrome on macOS) rendered each paper twice from this tree
+  and once on origin/main's bytes: paper:n11-optimality-review (43 files),
+  paper:n11-threshold-bound-review (43 files), and paper:square-packing-methods-survey
+  (43 files) are byte-identical across all three renders. paper:n11-lower-bounds-explainer
+  produced 55 deterministic files; only papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md differ from origin/main, moving only the live
+  register count ("one of 367 results" vs "one of 366 results"; novelty count unchanged at
+  34, n = 11 bound citations untouched). No PDF was printed; each prints from that HTML.
+  Every paper keeps its version: v0.4.35, v0.1.11, v0.1.4, and v0.2.7.

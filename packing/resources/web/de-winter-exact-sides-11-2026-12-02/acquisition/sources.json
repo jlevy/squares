@@ -1,0 +1,41 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-06T21:13Z",
+  "git_scope": "Detached checkout of JoostdeWinter/square-packing at commit f077f8770257bf3c6e0a313f656aefa1449df6e9 (committed 2026-12-02T19:17:56Z, 'Add exact sides for eleven packings and the 264 refinement'), which jlevy/squares#1127 names. Scope for Part 1 covers LICENSE, attachments/README.md, attachments/SHA256SUMS, and attachments/exact-sides-11.zip (pinned by digest only under OR-18). No source program was executed in this repository; the blind Stage 4 review (docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md) verified every load-bearing claim independently with clean-room programs kept in packing/resources/web/de-winter-1127-exact11-review-2026-12-06/.",
+  "sources": [
+    {
+      "id": "de-winter-exact-sides-11",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "f077f8770257bf3c6e0a313f656aefa1449df6e9",
+      "source_commit": "f077f8770257bf3c6e0a313f656aefa1449df6e9",
+      "committed_utc": "2026-12-02T19:17:56Z",
+      "git_tree": "ab7f7d6a36da470db3469236d14d68aa0e9e7ed2",
+      "archived_path": "packing/resources/web/de-winter-exact-sides-11-2026-12-02/source",
+      "subtree_manifest": "packing/resources/web/de-winter-exact-sides-11-2026-12-02/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "attachments/README.md",
+        "attachments/SHA256SUMS",
+        "attachments/exact-sides-11.zip"
+      ],
+      "subtree_file_count": 4,
+      "subtree_total_bytes": 5464840,
+      "retained_file_count": 3,
+      "retained_total_bytes": 3093,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "attachments/exact-sides-11.zip",
+          "bytes": 5461747,
+          "sha256": "2ecae2c34c431be85d6be76af4b7ee2352baab41282390d276ee9319fe0f42ad",
+          "reason": "5,461,747-byte ZIP archive (~8.30 MiB across five inner ZIPs, >21 MiB with .gz members expanded including 235/n235.minpoly.json.gz and n206/field-coordinates.json.gz) kept out of Git under OR-18 and pinned by upstream commit and SHA-256 digest"
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter (root LICENSE retained). Third-party notices inside extra_exact_sides_84_86_227_235.zip credit Evan Daniel (MIT, Copyright (c) 2026 Evan Daniel).",
+      "claims": [
+        "Exact algebraic-side realizations for eleven existing registered packings (n in {55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261}): exact quadratic sides (29 + sqrt(7))/2 at 234 and (15 + sqrt(337))/2 at 261, exact number-field witnesses at 206 (degree 56) and 235 (degree 83, Ellsworth-Cantrell), degree-110 side polynomial and angle-field map at 236, Chang's degree-672 root at 83, and multivariate Krawczyk root isolations plus rational enclosures across all eleven designs, with strict positive 1D contact-family curvature d^2S/dt_6^2 > 0 at 55. No new layout or global optimality is claimed.",
+        "Explicit finite-neighborhood geometric local-optimality proof for Ryan Xu's 261-square layout at side S_0 = (15 + sqrt(337))/2 via four 26-square diagonal-chord and corner-bank straight-probe obstructions, certified at both elementary (1/70, 1/200, 1/40, 1/25) and sharpened (1/60, 1/136, 1/32, 1/20) pose radii with the remaining 235 tiles (including all rattlers) unconstrained."
+      ]
+    }
+  ]
+}
