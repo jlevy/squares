@@ -83,8 +83,14 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/18.html": (
-        350_000,
-        "Complete n=18 certificate record; prepared HTML measures 326,548 bytes.",
+        400_000,
+        (
+            "Complete n=18 certificate record; prepared HTML measured 326,548 bytes before "
+            "T-356 and T-358 were registered, and 360,136 bytes in hosted run 47785501977 "
+            "on 7 December 2026 once both exclusions joined the case page, past 350,000. "
+            "The ceiling moves to 400,000 as a measured choice, leaving 39,864 bytes of "
+            "headroom; its timing was not re-measured."
+        ),
     ),
     "cases/260.html": (
         355_000,
@@ -366,11 +372,11 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "overview job 136860280935, measures 550,770 bytes on 21 November 2026 after "
             "T-336 is listed at 305, 770 bytes above the 550,000 ceiling. This path alone "
             "moves to 575,000 as a measured choice, leaving 24,230 bytes of room while "
-            "preserving the complete result chain. On 7 December 2026, once T-363 to T-366 "
-            "(#1127 Part 1, #1116, #1112) join T-347 to T-354 (#1135), the fragment "
-            "measures 577,217 bytes, past 575,000, so the ceiling moves to 625,000 as a "
-            "measured choice (~48 KB of room). This is a byte measurement only; "
-            "the timing remains owed under think-v4me."
+            "preserving the complete result chain. On 7 December 2026, hosted run "
+            "47785501977 (overview job 146515132492) measures 579,127 bytes once T-355 "
+            "through T-361 are listed, past 575,000, so the ceiling moves to 625,000 as a "
+            "measured choice, leaving 45,873 bytes of room. This is a byte measurement "
+            "only; the timing remains owed under think-v4me."
         ),
     ),
     "result/t-068.html": (
@@ -393,25 +399,21 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "once its register list at 108 and 109 names T-327 (#1018) after #1009's "
             "thirteen results (T-314 to T-326), so the ceiling moves to 525,000 as a "
             "measured choice, 22,589 bytes of room, about nine more such rows at about 2.4 "
-            "KB. On 7 December 2026, once T-363 to T-366 (#1127 Part 1, #1116, #1112) add "
-            "register rows across T-261's counts, the fragment measures 525,975 bytes, past "
-            "525,000, so the ceiling moves to 575,000 as a measured choice (~49 KB of room, "
-            "about twenty more such rows). A byte measurement only; the page's timing is "
-            "owed under think-v4me."
+            "KB. On 7 December 2026, hosted run 47785501977 (overview job 146515132492) "
+            "measures 528,069 bytes once T-355 through T-361 are listed, past 525,000, so "
+            "the ceiling moves to 575,000 as a measured choice, leaving 46,931 bytes of "
+            "room. A byte measurement only; the page's timing is owed under think-v4me."
         ),
     ),
     "result/t-101.html": (
-        375_000,
+        325_000,
         (
             "The exact certificate at 109, its register list there and prepared math "
             "measure 300,939 bytes on 18 November 2026 at PR #1029's db76300d2 (hosted run "
             "44247789006), past the result budget of 300,000 once that list names T-327 "
             "(#1018), about 2.6 KB with its headline's prepared math. The ceiling moves to "
-            "325,000 as a measured choice, room for about nine more such rows. On 7 December "
-            "2026, once T-363 to T-366 join T-347 to T-354 (#1135, which also updates 234 "
-            "and 261), the fragment measures 325,735 bytes, past 325,000, so the ceiling "
-            "moves to 375,000 as a measured choice (~49 KB of room). A byte measurement "
-            "only; the page's timing is owed under think-v4me."
+            "325,000 as a measured choice, room for about nine more such rows. A byte "
+            "measurement only; the page's timing is owed under think-v4me."
         ),
     ),
     "tutorial-advanced.html": (

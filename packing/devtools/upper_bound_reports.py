@@ -239,6 +239,7 @@ class SamePacking(TypedDict):
 
     path: str
     format: str
+    options: NotRequired[list[Option]]
     archive: NotRequired[ArchiveMember]
 
 
@@ -1419,6 +1420,47 @@ def rational_supplement_json(
     return _certificate(n, _literal(value["side"], f"n={n} side"), _triples(squares, n))
 
 
+def zip_member(raw: bytes, n: int, options: Mapping[str, str]) -> legacy.Certificate:
+    """One member of a retained zip archive, read through another adapter.
+
+    Options: ``member`` (plain path inside the archive) and ``format`` (the adapter in
+    `ADAPTERS` that reads that member, never ``zip-member`` itself). Decompression is
+    bounded by `MAX_SOURCE_BYTES`.
+    """
+    extra = sorted(set(options) - {"member", "format"})
+    _require(not extra, f"zip-member takes only member and format, not {', '.join(extra)}")
+    member = options.get("member", "")
+    inner = options.get("format", "")
+    _require(_plain_path(member), f"n={n}: zip-member requires a plain member path")
+    _require(
+        inner in ADAPTERS and inner != "zip-member",
+        f"n={n}: zip-member requires a non-zip adapter format, not {inner!r}",
+    )
+    try:
+        with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+            info = archive.getinfo(member)
+            _require(
+                info.file_size <= MAX_SOURCE_BYTES,
+                f"n={n}: {member} exceeds {MAX_SOURCE_BYTES} bytes",
+            )
+            with archive.open(info) as stream:
+                data = stream.read(MAX_SOURCE_BYTES + 1)
+    except (
+        KeyError,
+        zipfile.BadZipFile,
+        RuntimeError,
+        NotImplementedError,
+        EOFError,
+        zlib.error,
+    ) as error:
+        raise ReportError(f"n={n}: zip-member {member}: {error}") from error
+    _require(
+        len(data) <= MAX_SOURCE_BYTES,
+        f"n={n}: {member} decompressed past {MAX_SOURCE_BYTES} bytes",
+    )
+    return ADAPTERS[inner](data, n, {})
+
+
 #: Every certificate format a declaration may name. The module docstring says how to add one.
 ADAPTERS: dict[str, Adapter] = {
     "rational-supplement-json": rational_supplement_json,
@@ -1438,6 +1480,7 @@ ADAPTERS: dict[str, Adapter] = {
     "sqcert": sqcert,
     "calle-txt": calle_txt,
     "kaggle-csv": kaggle_csv,
+    "zip-member": zip_member,
 }
 
 
@@ -1469,11 +1512,12 @@ def admit(certificate: legacy.Certificate, offered: str) -> None:
     )
 
 
-def row_options(row: CertificateRow) -> dict[str, str]:
-    """The options a certificate row declares for its format's reader, by name."""
+def row_options(row: CertificateRow | SamePacking) -> dict[str, str]:
+    """The options a certificate row or same-packing entry declares for its reader."""
     options = row.get("options", [])
     names = [option["name"] for option in options]
-    _require(len(names) == len(set(names)), f"n={row['n']}: an option is declared twice")
+    label = f"n={row['n']}" if "n" in row else row["path"]
+    _require(len(names) == len(set(names)), f"{label}: an option is declared twice")
     return {option["name"]: option["value"] for option in options}
 
 
@@ -1679,7 +1723,7 @@ def read_facts(
         # Beside a derived fact the other files are not retained; ``derive`` compares them.
         for other in [] if "fact" in row else row.get("same_packing", []):
             raw = _upstream(source, twins, other["path"])
-            copy = parse_certificate(raw, n, other["format"])
+            copy = parse_certificate(raw, n, other["format"], row_options(other))
             _require(copy == certificate, f"n={n}: {other['path']} states another packing")
         certificates[n] = certificate
     return certificates
@@ -2046,6 +2090,9 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     # own key carrying the Couzo/Chaoweeraprasit start chain (F7 of the 6 December review).
     "[Daniel issue 1135 2026-12-05]": _import("evand-issue1135-2026-12-05"),
     "[Daniel issue 1135 n271 2026-12-05]": _import("evand-issue1135-2026-12-05"),
+    # The intake pass of 7 December 2026 (think-g2jf): Joost de Winter's issue 1127 Part 2
+    # rational refinement at 264, 2.780e-9 below T-343 and 2.775e-9 below T-346.
+    "[de Winter s264 upper bound 2026-12-02]": _import("de-winter-s264-upper-bound-2026-12-02"),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }
@@ -2750,7 +2797,7 @@ def derive(
         admit(certificate, row["offered"])
         for other in row.get("same_packing", []):
             raw = read(other)
-            copy = parse_certificate(raw, n, other["format"])
+            copy = parse_certificate(raw, n, other["format"], row_options(other))
             _require(copy == certificate, f"n={n}: {other['path']} states another packing")
         witness = fact_witness(packet, declaration, row, certificate)
         text = witness_document(witness, schema=FACT_SCHEMA)

@@ -1,0 +1,27 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-n157-exact-side",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "443a5d2d090001780cb0eba149bb86e2515856a8",
+  "source_commit": "443a5d2d090001780cb0eba149bb86e2515856a8",
+  "retrieved_at_utc": "2026-12-06T21:13Z",
+  "git_scope": "Detached checkout of JoostdeWinter/square-packing at commit 443a5d2d090001780cb0eba149bb86e2515856a8 (committed 2026-12-02T21:27:27Z, 'Add the exact side polynomial for 157'), which jlevy/squares#1129 names. Scope covers LICENSE, attachments/README.md, attachments/SHA256SUMS, and attachments/exact-157-degree-734.zip (pinned by digest only under OR-18). No source program was executed in this repository; the blind Stage 4 review (docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md) verified every load-bearing step deterministically with clean-room programs kept in packing/resources/web/de-winter-1128-1129-review-2026-12-06/.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Joost de Winter (root LICENSE retained). Third-party notices bundled inside the archive credit Evan Daniel (MIT) and the Squares Project.",
+  "claims": [
+    "The exact algebraic side of the registered 157-square packing T-293 (about 12.99330261134322364134, 1.3493302611e-59 below T-293's rational house side) is the 27th of 44 real roots of a primitive irreducible degree-734 integer polynomial P_157(W) (height 780 digits) with full symmetric Galois group S_734, so the side is not expressible by radicals.",
+    "All 157 unit squares and their contact system reconstruct exactly in the side field Q(W), satisfying all five contact equations in Z[W]/(P_157), all 54 coordinate-circuit pivots, all 628 wall inequalities, and all 12,246 pair inequalities. No new layout or global optimality is claimed."
+  ],
+  "scope": [
+    "LICENSE",
+    "attachments/README.md",
+    "attachments/SHA256SUMS",
+    "attachments/exact-157-degree-734.zip"
+  ],
+  "pinned_only": [
+    {
+      "match": "attachments/exact-157-degree-734.zip",
+      "reason": "4,779,552-byte ZIP archive (~9.8 MiB unpacked) kept out of Git under OR-18 and pinned by upstream commit and SHA-256 digest"
+    }
+  ]
+}

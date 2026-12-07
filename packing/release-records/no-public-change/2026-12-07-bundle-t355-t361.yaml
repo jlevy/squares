@@ -1,0 +1,56 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/build_known_best_atlas.py
+  - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
+  - packing/devtools/upper_bound_houses.py
+  - packing/devtools/upper_bound_reports.py
+  - packing/frontier/n-084.md
+  - packing/frontier/n-086.md
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Branch claude/intake-2026-12-07-bundle-t355-t361 (pre-merged on top of
+  claude/intake-2026-12-07-import-1135 at 953e2cdcc7b8afdb20461bc6fd0471abe0fb779c)
+  registers T-355 through T-361: Joost de Winter's exact rational refinement at 264
+  (issue #1127 Part 2, adopted as the house at n=264 superseding T-346 with its
+  grid-slack 5-degree regularized view), zengxiaohan66-ui's restricted n=18 branch
+  exclusions (issues #1133 and #1131), and Joost de Winter's exact side polynomials
+  and S_d Galois groups at n=157 (issue #1129) and n=83, 84, 86 (issue #1128), plus
+  updates to the translation-escape screen totals, print-credit hold, zip-member
+  adapter, CC-BY-SA-4.0 licence recognition, site_resources.OTHER_PROJECTS,
+  site_urls.PAGE_BUDGET_EXCEPTIONS for result/t-174.html (400,000 to 425,000 bytes),
+  cases/18.html (350,000 to 400,000 bytes), result/t-180.html (575,000 to 625,000
+  bytes), and result/t-261.html (525,000 to 575,000 bytes),
+  refreshed case verification-code tables (including n-209.md and n-261.md), and
+  result-requests.yaml. Against baseline 953e2cdcc7b8afdb20461bc6fd0471abe0fb779c,
+  devtools.compare_paper_renders rendered each of the four papers twice with this
+  branch's sixteen candidate inputs and once with the baseline bytes swapped in. The
+  Optimality Review, the Threshold-Bound Review and the Methods Survey are 43 files
+  each, byte-identical across the three renders. The Lower-Bounds Explainer is 55
+  files, deterministic, and differs from the baseline only in
+  papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md,
+  where the live register tally moves from 354 to 361 results (matching
+  2026-12-07-evand1135-eight-packings.yaml). A follow-up compare_paper_renders run
+  against origin/main for packing/devtools/site_urls.py confirmed all four papers (55,
+  43, 43, and 43 files) are byte-identical across the three renders. All candidate
+  inputs were restored after each baseline render. No PDF was printed and no paper's
+  version changes.

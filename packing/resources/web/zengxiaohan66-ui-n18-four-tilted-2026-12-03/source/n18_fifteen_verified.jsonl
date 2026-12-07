@@ -1,0 +1,574 @@
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 0], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 1], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 1], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 2], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 2], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 3], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 3], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[-1, 1], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [2, 2], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [2, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[-1, 1], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 0], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [2, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [2, 3], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [3, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 1], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [3, 3], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 2], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [3, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 1], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [2, 3]]], "mode": "group", "key": [4, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 2], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 3], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[1, 2], [1, 2]]], "mode": "strong", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 3], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 2], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [1, 2]], [[-1, 1], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [1, 2]], [[-1, 1], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [3, 3], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [3, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 3], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [1, 2]], [[1, 2], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [1, 2]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [1, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [2, 3]], [[-1, 1], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [1, 2]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [1, 2]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[1, 2], [1, 2]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [4, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [2, 3]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [2, 3]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [1, 2]], [[-1, 1], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [1, 2]], [[-1, 1], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[1, 2], [2, 3]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[1, 2], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [1, 2]], [[1, 2], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [2, 3]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [1, 2]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [1, 2]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [1, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [2, 3]], [[-1, 1], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [1, 2]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[1, 2], [1, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [1, 2]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [2, 3]], [[1, 2], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]]], "mode": "strong", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [2, 3]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [2, 3]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [2, 3]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[-1, 1], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [-1, 1]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [-1, 1]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [-1, 1]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [-1, 1]], [[-1, 1], [-1, 1]], [[2, 3], [2, 3]]], "mode": "group", "key": [3, 4], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[2, 3], [1, 2]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [2, 3]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [1, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[-1, 1], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[2, 3], [-1, 1]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [1, 2]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [2, 3]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [1, 2]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [1, 2]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[2, 3], [-1, 1]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[2, 3], [-1, 1]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[2, 3], [1, 2]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [1, 2]], [[2, 3], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [1, 2]], [[1, 2], [1, 2]], [[1, 2], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [1, 2]], [[1, 2], [1, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [1, 2]], [[1, 2], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [1, 2]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [1, 2]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [2, 3]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [1, 2]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [2, 3]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [-1, 1]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [1, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[2, 3], [2, 3]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[2, 3], [-1, 1]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[2, 3], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [1, 2]], [[1, 2], [2, 3]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [1, 2]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[-1, 1], [2, 3]], [[1, 2], [1, 2]], [[2, 3], [1, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 0], "cells": [[[1, 2], [2, 3]], [[2, 3], [1, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 0], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 1], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 2], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 3], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [0, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 1], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 3], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 2], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [1, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [2, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [2, 2], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 0], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [2, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [3, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 1], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [3, 3], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [2, 3], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [3, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 2], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 1], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [2, 3]]], "mode": "group", "key": [4, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 3], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 3], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[-1, 1], [2, 3]]], "mode": "strong", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 2], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [2, 3]], [[-1, 1], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 2], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [3, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[1, 2], [0, 2]]], "mode": "strong", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [3, 3], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [2, 3]], [[1, 2], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[1, 2], [0, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[1, 2], [0, 2]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 3], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[1, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [2, 3]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[1, 2], [2, 3]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[-1, 1], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[1, 2], [0, 2]], [[1, 2], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[1, 2], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[2, 3], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[-1, 1], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[2, 3], [0, 2]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[1, 2], [0, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [4, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[1, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[1, 2], [0, 2]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [3, 4], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[2, 3], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[2, 3], [0, 2]]], "mode": "strong", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[1, 2], [0, 2]], [[1, 2], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [2, 3]], [[2, 3], [0, 2]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [2, 3]], [[1, 2], [2, 3]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [2, 3]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [2, 3]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[1, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[1, 2], [2, 3]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[2, 3], [0, 2]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[2, 3], [2, 3]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[2, 3], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [2, 3]], [[2, 3], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[1, 2], [0, 2]], [[1, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[1, 2], [0, 2]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[1, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[2, 3], [0, 2]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [2, 3]], [[2, 3], [0, 2]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[2, 3], [0, 2]], [[2, 3], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[1, 2], [0, 2]], [[1, 2], [0, 2]], [[1, 2], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[2, 3], [0, 2]], [[2, 3], [0, 2]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [0, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 7], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 6], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 6], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 7], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 7], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 6], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 7], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [0, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [0, 0], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 13], "status": "INFEASIBLE"}
+{"hole": [0, 1], "cells": [[[-1, 1], [0, 2]], [[-1, 1], [0, 2]], [[-1, 1], [0, 2]]], "mode": "strong", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [4, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [5, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [6, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [7, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [0, 3], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [1, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [0, 2], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [0, 1], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [8, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [9, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [12, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [12, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [10, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [1, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [11, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [12, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [13, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [2, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [13, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [12, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [14, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [14, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [13, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [12, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [12, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [12, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [12, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [13, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [15, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [13, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [13, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [14, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [13, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [14, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [14, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [15, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [14, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [15, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [0, 0], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [15, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "pair", "key": [15, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 7], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 6], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 6], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 6], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 7], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 7], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 7], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [3, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [0, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [4, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [5, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [6, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [0, 2]]], "mode": "group", "key": [4, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [7, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 8], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 9], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [0, 1], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 10], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 11], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [8, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [0, 2], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [9, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [0, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [0, 3], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [10, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [11, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [12, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [12, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [12, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [13, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [12, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [12, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [14, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [13, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [12, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [14, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [15, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [13, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [13, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [12, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [13, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [12, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [14, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [13, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [13, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [14, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [14, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [15, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [14, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [15, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [15, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "pair", "key": [15, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 0], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [1, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 2], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 3], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 1], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [8, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [0, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [8, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [8, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [8, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [9, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [9, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [9, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [9, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [10, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [10, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 1], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [10, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [10, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [11, 12], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [11, 14], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [11, 13], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [11, 15], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [8, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [8, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [8, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [8, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [9, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [9, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [9, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [9, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [10, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [2, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [10, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [10, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [10, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [11, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [11, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [11, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [11, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [12, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [12, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [12, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [12, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [13, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [13, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [13, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 3], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [13, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [3, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [14, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [14, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [14, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [14, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [15, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [15, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [15, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [15, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [16, 16], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 2], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [16, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [16, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [17, 17], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 2], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [16, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [17, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [17, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [18, 18], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [19, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "pair", "key": [18, 19], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [2, 3]], [[0, 2], [2, 3]], [[0, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [2, 3]], [[0, 2], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [2, 3]], [[0, 2], [2, 3]], [[2, 3], [0, 2]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [2, 3]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[2, 3], [2, 3]], [[2, 3], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [2, 3]], [[0, 2], [2, 3]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [1, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [5, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [2, 3]], [[2, 3], [0, 2]], [[2, 3], [2, 3]]], "mode": "base", "key": [], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[0, 2], [2, 3]]], "mode": "group", "key": [4, 4], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [2, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [3, 3], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [4, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [0, 2]], [[2, 3], [2, 3]]], "mode": "group", "key": [3, 5], "status": "INFEASIBLE"}
+{"hole": [1, 1], "cells": [[[0, 2], [0, 2]], [[0, 2], [2, 3]], [[2, 3], [0, 2]]], "mode": "strong", "key": [], "status": "INFEASIBLE"}

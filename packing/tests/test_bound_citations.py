@@ -943,11 +943,13 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # From 2026-10-05 its exact optimum, Couzo's packing improved by Daniel (T-098), and
     # since the house adoption of 11 October 2026 Daniel's record-hunt packing (T-141), as
     # PingYou Ltd refined it since the adoption of 17 October 2026 (T-174), and since 11
-    # November 2026 Joost de Winter's pinwheel (T-292), a new arrangement.
+    # November 2026 Joost de Winter's pinwheel (T-292), a new arrangement. Its verified
+    # lower bound moved from Karakuş's strip bound (T-083) to Joost de Winter's
+    # cut-and-insert certificate (T-362) on 7 December 2026.
     132: (
         ("de Winter 2026, GitHub (confirmed T-292)", "external", "verified"),
         (
-            "Karakuş 2026, arXiv corrects Nagamochi 2005 (confirmed T-083)",
+            "de Winter after Hosono, Tokoharu, Levy 2026 (confirmed T-362)",
             "external",
             "verified",
         ),
@@ -1319,15 +1321,19 @@ def test_the_corrections_on_record_are_recent_and_name_nagamochi_2005() -> None:
     # 218 since 18 October, when T-216's replayed fine-net certificate took n = 108; 213
     # since 4 November, when T-179's replayed linear certificate took n = 145 to 149; 212
     # since 18 November, when de Winter's replayed and reviewed #1018 (T-327)
-    # took n = 109 by monotonicity from 108; 204 since 7 December, when Jiahao He's
+    # took n = 109 by monotonicity from 108; 210 since 7 December, when de Winter's
+    # replayed and reviewed #1134 cut-and-insert lower bounds (T-362) took n = 132
+    # and n = 133 off Karakuş's strip bound; 202 since 7 December, when Jiahao He's
     # derived lower bounds (#1116, T-365) took n = 110 to 112 and 122 to 126 off
     # Karakuş's strip bound.
-    assert len(corrected) == 204
+    assert len(corrected) == 202
     assert 37 not in corrected
     assert 61 not in corrected
     assert 108 not in corrected
     assert 109 not in corrected
     assert not {110, 111, 112, 122, 123, 124, 125, 126} & set(corrected)
+    assert 132 not in corrected
+    assert 133 not in corrected
     assert not set(range(145, 150)) & set(corrected)
     assert all(line["recent"] for line in corrected.values())
     assert {line["source_key"] for line in corrected.values()} == {

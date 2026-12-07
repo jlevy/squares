@@ -1,0 +1,25 @@
+{
+  "name": "transverse-BCD",
+  "radius": "1/5",
+  "angle_half_tan": [
+    "0",
+    "20711/50000"
+  ],
+  "step": "1/50",
+  "focus": [],
+  "grid": 65536,
+  "status": "INFEASIBLE",
+  "variables": 9055,
+  "constraints": 12511,
+  "line_budgets": true,
+  "extra_flat_cuts": true,
+  "full_chord": true,
+  "fixed_core_boxes": true,
+  "surviving_angle_bands": {
+    "B": 21,
+    "C": 21,
+    "D": 17
+  },
+  "bc_transverse": true,
+  "active_tilts": "BCD"
+}

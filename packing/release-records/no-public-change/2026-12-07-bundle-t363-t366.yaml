@@ -8,7 +8,6 @@ paths:
   - packing/atlas/known-best/composite-figure.json
   - packing/campaign/result-requests.yaml
   - packing/devtools/site_resources.py
-  - packing/devtools/site_urls.py
   - packing/frontier/n-084.md
   - packing/frontier/n-086.md
   - packing/frontier/n-123.md
@@ -33,17 +32,16 @@ reason: >-
   bounds at n in {110..112, 122..126} (T-365) from #1116, and wlo2's dilated
   rectangle-measure lower bound s(31) >= 2989/500 = 5.978 (T-366) from #1112, together
   with their retained sources, Stage 4 reviews, verifiers, bibliography, contributor
-  census, bound-citations/composite-figure metadata, and site-url / site-resources
-  entries. Against origin/main abb76833d2 (which includes PR #1151, T-347 through T-354),
+  census, bound-citations/composite-figure/credit-attribution metadata, and site-resources
+  entries. Against 4d4c35458e (claude/intake-2026-12-07-import-1134, T-001 through T-362),
   devtools.compare_paper_renders rendered each of the four papers twice with this branch's
-  thirteen candidate inputs and once with origin/main's bytes swapped in. The Optimality
+  twelve candidate inputs and once with 4d4c35458e's bytes swapped in. The Optimality
   Review, the Threshold-Bound Review, and the Methods Survey are 43 files each,
   byte-identical across the three renders. The Lower-Bounds Explainer is 55 files,
-  deterministic, and differs from the baseline in one sentence of
+  deterministic, and differs from the baseline only in
   papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md: the
-  live register tally, 354 to 358 results, with the apparently-new count unchanged. A
-  unified diff of the two renders shows no other change. That tally follows the register,
-  as in 2026-11-23-think-w0ca-n264-adoption.yaml,
+  live register tally, 362 to 366 results, with the apparently-new count unchanged. That
+  tally follows the register, as in 2026-11-23-think-w0ca-n264-adoption.yaml,
   2026-12-02-i1115-think-omud-n18-case-exclusion.yaml, and
-  2026-12-07-i264-think-5wwa-yim-n264.yaml. All thirteen inputs were restored after each
+  2026-12-07-i264-think-5wwa-yim-n264.yaml. All twelve inputs were restored after each
   baseline render. No PDF was printed and no paper's version changes.

@@ -93,7 +93,11 @@ NO_LICENCE = "no-licence-published"
 #: (the reuse terms Doğa Özden's lab and Kaelan Yim gave for the houses at 204, 260 and
 #: 299, which every packet states first), or none published. Until 5 November 2026 every
 #: statement but MIT read as none (F8 of the senior review of #911).
-LICENCE_STATUSES = (("MIT", "MIT"), ("CC BY 4.0", "CC-BY-4.0"))
+LICENCE_STATUSES = (
+    ("MIT", "MIT"),
+    ("CC BY 4.0", "CC-BY-4.0"),
+    ("CC BY-SA 4.0", "CC-BY-SA-4.0"),
+)
 
 
 def licence_status(statement: str) -> str:
@@ -1116,10 +1120,11 @@ def _sources() -> dict[str, Source]:
         packet_source("T-306", "joegun-upper-bounds-2026-11-16"),
         # T-340 replaced T-307 at its only house.
         # T-343, Özden's refinement of the packing by Kodaj and JoeGun, housed 264 from 23
-        # November until the pass of 7 December 2026 (think-5wwa) moved it to T-346, Kaelan
-        # Yim's compaction of T-343's arrangement, a new result under the owner's option D.
-        # 264 was T-343's only count, so T-343 is no source here now.
-        packet_source("T-346", "yim-s264-upper-bound-2026-12-01"),
+        # November until 7 December 2026, when T-346 (Kaelan Yim's compaction) and then
+        # T-355 (Joost de Winter's issue 1127 Part 2 rational refinement, 2.775e-9 below
+        # T-346 and 633.09x T-343's contraction margin) moved it on. 264 was T-343's and
+        # T-346's only count, so neither is a source here now.
+        packet_source("T-355", "de-winter-s264-upper-bound-2026-12-02"),
         # The pass of 7 December 2026 (think-kfx0) moved 209, 229, 234, 240, 261, 271, 273
         # and 308 to Evan Daniel's eight certificates of issue 1135, T-347 to T-354: seven
         # new arrangements under [Daniel issue 1135 2026-12-05] (refuting 234's conjectured
@@ -1364,7 +1369,7 @@ ADOPTED: dict[int, str] = {
     261: "T-351",
     262: "T-319",
     263: "T-344",
-    264: "T-346",
+    264: "T-355",
     267: "T-134",
     268: "T-331",
     269: "T-297",
@@ -1540,11 +1545,10 @@ NUMBERS = tuple(sorted(ADOPTED))
 #: The same UTC day (think-91fu) adopted T-334 at 228 from T-301, then T-335 at 109
 #: (think-wvr8) and T-336 at 305 from T-309 (think-kzwl). The archive keeps each
 #: prior case once. T-337 at 259 replaced T-193 under think-squj on the same day.
-#: The pass of 7 December 2026 (think-5wwa, lane i264) adopted T-346 at 264 from T-343:
-#: Kaelan Yim's exact compaction of T-343's arrangement, published in a watched repository
-#: with no issue, 6.30e-13 below T-343 shrunk to first contact and so a new result under the
-#: owner's option D (think-b0w5). No other count moved that day, so the day's archive holds
-#: the one row.
+#: The pass of 7 December 2026 moved 264 from T-343 to T-346 (think-5wwa, Kaelan Yim's
+#: compaction) and then to T-355 (think-g2jf, Joost de Winter's issue 1127 Part 2 rational
+#: refinement, 2.780e-9 below T-343 and 2.775e-9 below T-346, 633.09x T-343's contraction
+#: margin). The day's archive keeps T-343's prior state before 7 December's first move.
 #: A count a pass names keeps its place in the earlier passes' sets, which their archives
 #: hold; it was adopted on the latest day that names it.
 LATER_PASSES: dict[str, frozenset[int]] = {
