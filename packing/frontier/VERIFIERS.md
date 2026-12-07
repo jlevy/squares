@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **303** programs: **58** external and **245** first-party; **212** decide claims and **91** check premises.
-- **834** of **1082** evidence entries name the programs that verified them: 423 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **306** programs: **59** external and **247** first-party; **214** decide claims and **92** check premises.
+- **837** of **1085** evidence entries name the programs that verified them: 424 independently re-implemented, 331 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -335,6 +335,9 @@ second implementation agrees.
 | [`V-zeng-1115-review-milp`](#v-zeng-1115-review-milp) | r1115_milp.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-zeng-1115-review-search`](#v-zeng-1115-review-search) | r1115_search.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-zeng-1115-review-exact`](#v-zeng-1115-review-exact) | r1115_exact.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
+| [`V-de-winter-1134-cut-verifier`](#v-de-winter-1134-cut-verifier) | gram.cpp | Joost de Winter | external | decides | 2 | 1 |
+| [`V-de-winter-1134-review-premises`](#v-de-winter-1134-review-premises) | audit_premises.py | Squares Project (Levy) | first-party | premises | 2 | 1 |
+| [`V-de-winter-1134-review-decider`](#v-de-winter-1134-review-decider) | clean_decider.cpp driven by clean_verify_and_controls.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -6117,6 +6120,51 @@ The exact checker of the stage 4 review of issue 1115: for a rational packing of
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n018-zeng-1115-review-search` | replayed here | independently re-implemented, clean-room | sample, 8,690 of 8,880: starts of a local search over packings of the family (16 parallel squares and two of reduced tilt at least 36 degrees), of which 8,690 ended valid | - |
+
+### `V-de-winter-1134-cut-verifier`
+
+**gram.cpp, kernel.py and verify.py (cut-and-insert octagon-Gram verifier)** · Joost de Winter · external · decides · C++, Python · interval-certified
+
+Joost de Winter's C++17 int64_t/__int128_t octagon-Gram branch-and-bound kernel (gram.cpp) and Python exact-rational drivers (kernel.py, four_weighted_cuts.py, seven_strips.py, verify.py) deciding strip-crossing and pre-cut square-coverage boxes over D4-symmetric rectangle-density measures.
+
+- Source: [`packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/sources.json`](../../packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/sources.json)
+- Versions run: revision `8f472738aecd` (Byte-identical across all three OR-18 digest-pinned attachment ZIPs at commit 8f472738aecd880d0e93445145a970d343331477: gram.cpp (SHA-256 97ba749fb59c0fb967244c6969c7e30fd1746d409a193ce1b8231aff1d37022a), kernel.py (375c51df6c4ff914d00c73cffcfc19711bf3ca93e7bb454594435e8b58074987), seven_strips.py (6542c6e661eb84eb7d5bd02dae508953f5128a6c3f40a2856da730d34eb30fca), and four_weighted_cuts.py (2198082926fb42bb6a78e3fa05f7058bf0b853f79aa072df1c9174ce15958d2d).)
+- Note: Audited line by line in docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md (including exact bit-width overflow margins across all eight counts; minor F2 notes pre-multiply and in-loop overflow guards rely on Python callers) and executed unmodified in the full 8-count C3 replay (receipts/replay-summary.json).
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1134-cut-lower-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-362 |
+| `E-de-winter-1134-cut-lower-replay` | replayed here | reproduced with the producer’s code | full, 8 of 8: all 8 cut-and-insert lower-bound certificates (pre-cut transfers, base proofs, filed boundaries, and all cut stages across all required gap and axis covers) | T-362 |
+
+### `V-de-winter-1134-review-premises`
+
+**audit_premises.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Standard-library Fraction premise auditor of the Stage 4 review of issue #1134: verifies archive custody and SHA-256 digests, absence of T-180 dependency, exact registered angular transfers, boundary/patch mass scalings, symmetric cut geometry, contiguous angular covers through pi/4, and fixed-point overflow margins across all eight counts.
+
+- Source: [`packing/resources/web/de-winter-1134-review-2026-12-06/programs/audit_premises.py`](../../packing/resources/web/de-winter-1134-review-2026-12-06/programs/audit_premises.py)
+- Versions run: this repository's commits, which Git holds
+- Note: Imports nothing from the producer's archives or this repository; receipt retained at packing/resources/web/de-winter-1134-review-2026-12-06/out/premises-audit.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1134-cut-lower-replay` | replayed here | reproduced with the producer’s code | full, 8 of 8: all 8 cut-and-insert lower-bound certificates (pre-cut transfers, base proofs, filed boundaries, and all cut stages across all required gap and axis covers) | T-362 |
+| `E-de-winter-1134-review-sample` | audited here | independently re-implemented after reading the producer’s code | sample, 40 of 33,198: cut-stage angular intervals across all eight counts (including both stages of n = 53 and n = 57), decided by clean_decider.cpp and cross-checked by exact Fraction midpoint captures | T-362 |
+
+### `V-de-winter-1134-review-decider`
+
+**clean_decider.cpp driven by clean_verify_and_controls.py** · Squares Project (Levy) · first-party · decides · C++, Python · interval-certified
+
+Independent 4-corner affine Brunn-Minkowski octagon box-decider (no Gram matrix, explicit pre-multiply and in-loop overflow guards) and exact-Fraction self-test and cross-check driver of the Stage 4 review of issue #1134, deciding a 40-interval stratified sample across all eight counts and 6 negative controls.
+
+- Source: [`packing/resources/web/de-winter-1134-review-2026-12-06/programs/clean_decider.cpp`](../../packing/resources/web/de-winter-1134-review-2026-12-06/programs/clean_decider.cpp), [`packing/resources/web/de-winter-1134-review-2026-12-06/programs/clean_verify_and_controls.py`](../../packing/resources/web/de-winter-1134-review-2026-12-06/programs/clean_verify_and_controls.py)
+- Versions run: this repository's commits, which Git holds
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Gemini (Google) (strong tier, medium reasoning, Stage 4 mathematical review lane r1134-1206 (think-qat9)), with its own prompt and code; authorship in common with the producer’s: none, The producer used GPT-6.2 Astra / OpenAI Codex and Claude (Anthropic) under Joost de Winter's direction; the review ran on Gemini (Google) in a separate session and imported no producer code. Because the same review lane audited the producer's gram.cpp, clean_room is false and the program sits at after-reading on the independence ladder; it checked a 40-interval sample and sets no rung on its own.
+- Note: Receipt retained at packing/resources/web/de-winter-1134-review-2026-12-06/out/clean-verify-and-controls.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1134-review-sample` | audited here | independently re-implemented after reading the producer’s code | sample, 40 of 33,198: cut-stage angular intervals across all eight counts (including both stages of n = 53 and n = 57), decided by clean_decider.cpp and cross-checked by exact Fraction midpoint captures | T-362 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

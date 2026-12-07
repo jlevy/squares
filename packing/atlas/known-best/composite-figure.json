@@ -2,7 +2,7 @@
   "figure": {
     "composites": [
       {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":81,"degree_known":98,"degree_recorded_upstream":17,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":49,"rigidity_catalogue_annotated":2,"rigidity_established":12,"rigidity_known":14}},
-      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":223,"degree_known":318,"degree_recorded_upstream":95,"exact_value_known":318,"lower_bound_correction":212,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":81,"rigidity_catalogue_annotated":2,"rigidity_established":20,"rigidity_known":22}}
+      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":223,"degree_known":318,"degree_recorded_upstream":95,"exact_value_known":318,"lower_bound_correction":210,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":81,"rigidity_catalogue_annotated":2,"rigidity_established":20,"rigidity_known":22}}
     ],
     "entries": [
       {
@@ -1382,7 +1382,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":2,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"(13/2) + (1/2)sqrt(7)","minimal_polynomial":"2*s**2 - 26*s + 81 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(53) ≥ 7.627500","evidence":["E-n053-wand125-mixed-76275-sqverify-fast-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.6275"},
+        "lower": {"correction":false,"display":"s(53) ≥ 7.637997","evidence":["E-de-winter-1134-cut-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.6379974997"},
         "n": 53,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -1434,7 +1434,7 @@
       {
         "badges": [{"glyph":"≈","meaning":"only known numerically","style":"muted"}],
         "exactness": {"degree":null,"degree_provenance":"absent","degree_recorded_upstream":false,"exact_form":null,"minimal_polynomial":null,"state":"numeric-only"},
-        "lower": {"correction":false,"display":"s(55) ≥ 7.728000","evidence":["E-n055-wand125-mixed-7728-sqverify-fast-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.728"},
+        "lower": {"correction":false,"display":"s(55) ≥ 7.746685","evidence":["E-de-winter-1134-cut-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.746685803"},
         "n": 55,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -1460,7 +1460,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"8","minimal_polynomial":"s - 8 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(56) ≥ 7.802500","evidence":["E-n056-wand125-mixed-78025-sqverify-fast-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.8025"},
+        "lower": {"correction":false,"display":"s(56) ≥ 7.821049","evidence":["E-de-winter-1134-cut-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.8210490767"},
         "n": 56,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -1486,7 +1486,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"8","minimal_polynomial":"s - 8 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(57) ≥ 7.872500","evidence":["E-n057-wand125-mixed-78725-sqverify-fast-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.8725"},
+        "lower": {"correction":false,"display":"s(57) ≥ 7.887334","evidence":["E-de-winter-1134-cut-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.8873343113"},
         "n": 57,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -1512,7 +1512,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"8","minimal_polynomial":"s - 8 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(58) ≥ 7.935000","evidence":["E-n058-wand125-mixed-7935-sqverify-fast-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.935"},
+        "lower": {"correction":false,"display":"s(58) ≥ 7.951759","evidence":["E-de-winter-1134-cut-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"7.951759"},
         "n": 58,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -2443,7 +2443,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"10","minimal_polynomial":"s - 10 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(93) ≥ 9.880000","evidence":["E-n093-wand125-mixed-988-sqverify-fast-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.88"},
+        "lower": {"correction":false,"display":"s(93) ≥ 9.893700","evidence":["E-de-winter-1134-cut-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"9.8937008202"},
         "n": 93,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -3485,7 +3485,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":"29940120959008518809321792381784194561366154929588804750577800289555120369865408680444352359453817994064394036272845081533643558510907037866820298055603899602933748036672382028267459576409124073981009540056142854406780197934128275523774369426111643883528289742078410057825766433892095556050609840605731079359109/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","minimal_polynomial":null,"state":"minimal-polynomial"},
-        "lower": {"correction":true,"display":"s(132) ≥ 11.511357","evidence":["E-karakus-strip-lower","E-karakus-strip-measure-interval"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"11.5113577727"},
+        "lower": {"correction":false,"display":"s(132) ≥ 11.651890","evidence":["E-de-winter-1134-cut-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"11.6518905809"},
         "n": 132,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -3511,7 +3511,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"12","minimal_polynomial":"s - 12 = 0","state":"closed-form"},
-        "lower": {"correction":true,"display":"s(133) ≥ 11.556672","evidence":["E-karakus-strip-lower","E-karakus-strip-measure-interval"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"11.5566721937"},
+        "lower": {"correction":false,"display":"s(133) ≥ 11.684123","evidence":["E-de-winter-1134-cut-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"11.6841231317"},
         "n": 133,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -8588,7 +8588,7 @@
     "generated_by": "python -m devtools.build_composite_figure_data",
     "provenance_vocabulary": {"absent":"No source on hand supplies it. Not a claim that the fact is unknown to mathematics.","catalogue":"Transcribed here from the retained catalogue, not carried by the frontier record.","derived":"Computed by this repository from a fact it already holds.","frontier":"Read from the case's frontier record, which transcribes a retained source."},
     "range": {"count":324,"first_n":1,"last_n":324},
-    "totals": {"degree_derived_here":223,"degree_known":318,"degree_recorded_upstream":95,"exact_value_known":318,"lower_bound_correction":212,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":81,"rigidity_catalogue_annotated":2,"rigidity_established":20,"rigidity_known":22}
+    "totals": {"degree_derived_here":223,"degree_known":318,"degree_recorded_upstream":95,"exact_value_known":318,"lower_bound_correction":210,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":81,"rigidity_catalogue_annotated":2,"rigidity_established":20,"rigidity_known":22}
   },
   "softschema": {"contract":"packing.squares:CompositeFigure/v1","envelope":"figure","schema":"composite-figure.schema.yaml","status":"enforced"}
 }

@@ -1,0 +1,326 @@
+{
+  "issue": 1134,
+  "bead": "think-qat9",
+  "lane": "replay-1134-1207",
+  "source_repo": "JoostdeWinter/square-packing",
+  "source_commit": "8f472738aecd880d0e93445145a970d343331477",
+  "started_at_utc": "2026-12-07T00:52:43Z",
+  "completed_at_utc": "2026-12-07T02:41:08Z",
+  "status": "PASS",
+  "archives": {
+    "n58": {
+      "path": "attachments/n58-registration.zip",
+      "size_bytes": 99968,
+      "sha256": "8dcb5658097047322945db59e24ec24c90f6f886b8096f1749fef7bd74cbaae1"
+    },
+    "cut3": {
+      "path": "attachments/cut-lower-bounds.zip",
+      "size_bytes": 370847,
+      "sha256": "6f65cee4c7f7835b06074eae91a326193ff6641b8dc285e03f10a251aa62595a"
+    },
+    "standalone4": {
+      "path": "attachments/SquareMath-57-93-132-133-standalone.zip",
+      "size_bytes": 633095,
+      "sha256": "543b3335f09885a29c144a6b765df09bd6523203d0f23cc10578b808b66ce0de"
+    }
+  },
+  "environment": {
+    "hostname": "spud10.local",
+    "uname": "Darwin spud10.local 25.5.0 Darwin Kernel Version 25.5.0: Tue Jun  9 22:18:58 PDT 2026; root:xnu-12377.121.10~1/RELEASE_ARM64_T6000 arm64",
+    "cpu_brand": "Apple M1 Pro",
+    "hw_ncpu": 10,
+    "hw_physicalcpu": 10,
+    "cxx_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "python_executable": "packing/.venv/bin/python3",
+    "python_version": "3.14.7",
+    "workers": 4
+  },
+  "counts": [
+    {
+      "n": 53,
+      "archive": "cut3",
+      "method": "composed-interior-cuts",
+      "side_rational": "76379974997/10000000000",
+      "side_decimal": "7.6379974997",
+      "status": "PASS",
+      "pass_line": "PASS s(53) > 76379974997/10000000000",
+      "tail_lines": [
+        "cut group 0,2 level 0 closed 660 open 0",
+        "cut group 0,3 level 0 closed 764 open 0",
+        "cut group 1,2 level 0 closed 658 open 0",
+        "cut group 1,3 level 0 closed 732 open 0",
+        "PASS s(53) > 76379974997/10000000000"
+      ],
+      "started_at_utc": "2026-12-07T00:59:54Z",
+      "finished_at_utc": "2026-12-07T01:05:58Z",
+      "exit_code": 0,
+      "wall_seconds": 363.602,
+      "user_seconds": 520.072,
+      "sys_seconds": 57.829,
+      "cpu_seconds": 577.901,
+      "log_path": "logs/n53.log"
+    },
+    {
+      "n": 55,
+      "archive": "cut3",
+      "method": "unequal-strip-widths",
+      "side_rational": "7746685803/1000000000",
+      "side_decimal": "7.7466858030",
+      "status": "PASS",
+      "pass_line": "PASS s(55) > 7746685803/1000000000",
+      "tail_lines": [
+        "weighted gap 0,5 0 closed 1123 open 0",
+        "weighted gap 1,3 0 closed 999 open 0",
+        "weighted gap 1,4 0 closed 1001 open 0",
+        "weighted gap 1,5 0 closed 1757 open 0",
+        "PASS s(55) > 7746685803/1000000000"
+      ],
+      "started_at_utc": "2026-12-07T01:05:58Z",
+      "finished_at_utc": "2026-12-07T01:17:26Z",
+      "exit_code": 0,
+      "wall_seconds": 687.915,
+      "user_seconds": 740.177,
+      "sys_seconds": 56.229,
+      "cpu_seconds": 796.407,
+      "log_path": "logs/n55.log"
+    },
+    {
+      "n": 56,
+      "archive": "cut3",
+      "method": "unequal-strip-widths",
+      "side_rational": "78210490767/10000000000",
+      "side_decimal": "7.8210490767",
+      "status": "PASS",
+      "pass_line": "PASS s(56) > 78210490767/10000000000",
+      "tail_lines": [
+        "weighted gap 0,5 0 closed 894 open 0",
+        "weighted gap 1,3 0 closed 920 open 0",
+        "weighted gap 1,4 0 closed 844 open 0",
+        "weighted gap 1,5 0 closed 856 open 0",
+        "PASS s(56) > 78210490767/10000000000"
+      ],
+      "started_at_utc": "2026-12-07T01:17:26Z",
+      "finished_at_utc": "2026-12-07T01:55:05Z",
+      "exit_code": 0,
+      "wall_seconds": 2259.508,
+      "user_seconds": 1102.762,
+      "sys_seconds": 96.081,
+      "cpu_seconds": 1198.842,
+      "log_path": "logs/n56.log"
+    },
+    {
+      "n": 57,
+      "archive": "standalone4",
+      "method": "composed-interior-cuts",
+      "side_rational": "78873343113/10000000000",
+      "side_decimal": "7.8873343113",
+      "status": "PASS",
+      "pass_line": "PASS s(57) > 78873343113/10000000000",
+      "tail_lines": [
+        "cut group 0,3 level 0 closed 749 open 0",
+        "cut group 1,2 level 0 closed 668 open 0",
+        "cut group 1,3 level 0 closed 677 open 0",
+        "PASS composed stage 57 78873343113/10000000000",
+        "PASS s(57) > 78873343113/10000000000"
+      ],
+      "started_at_utc": "2026-12-07T01:55:05Z",
+      "finished_at_utc": "2026-12-07T02:16:30Z",
+      "exit_code": 0,
+      "wall_seconds": 1284.335,
+      "user_seconds": 887.912,
+      "sys_seconds": 30.465,
+      "cpu_seconds": 918.377,
+      "log_path": "logs/n57.log"
+    },
+    {
+      "n": 58,
+      "archive": "n58",
+      "method": "unequal-strip-widths",
+      "side_rational": "7951759/1000000",
+      "side_decimal": "7.9517590000",
+      "status": "PASS",
+      "pass_line": "PASS  s(58) > 7951759/1000000",
+      "tail_lines": [
+        "weighted gap 0,3 0 closed 2311 open 0",
+        "weighted gap 1,2 0 closed 1055 open 0",
+        "weighted gap 1,3 0 closed 2505 open 0",
+        "PASS unequal strip widths 58 7951759/1000000",
+        "PASS  s(58) > 7951759/1000000"
+      ],
+      "started_at_utc": "2026-12-07T00:53:47Z",
+      "finished_at_utc": "2026-12-07T00:59:54Z",
+      "exit_code": 0,
+      "wall_seconds": 366.703,
+      "user_seconds": 1368.25,
+      "sys_seconds": 13.833,
+      "cpu_seconds": 1382.083,
+      "log_path": "logs/n58.log"
+    },
+    {
+      "n": 93,
+      "archive": "standalone4",
+      "method": "unequal-strip-widths",
+      "side_rational": "49468504101/5000000000",
+      "side_decimal": "9.8937008202",
+      "status": "PASS",
+      "pass_line": "PASS s(93) > 49468504101/5000000000",
+      "tail_lines": [
+        "ef19705f8a58cef7 replayed 160 checks",
+        "PASS patch boundary 93 49451634101/5000000000 gain 7.18202e-05 changed 542 of 542",
+        "weighted gap 0,1 0 closed 664 open 0",
+        "weighted gap 1,1 0 closed 708 open 0",
+        "PASS s(93) > 49468504101/5000000000"
+      ],
+      "started_at_utc": "2026-12-07T02:16:30Z",
+      "finished_at_utc": "2026-12-07T02:23:52Z",
+      "exit_code": 0,
+      "wall_seconds": 442.089,
+      "user_seconds": 276.158,
+      "sys_seconds": 10.889,
+      "cpu_seconds": 287.047,
+      "log_path": "logs/n93.log"
+    },
+    {
+      "n": 132,
+      "archive": "standalone4",
+      "method": "unequal-strip-widths",
+      "side_rational": "116518905809/10000000000",
+      "side_decimal": "11.6518905809",
+      "status": "PASS",
+      "pass_line": "PASS s(132) > 116518905809/10000000000",
+      "tail_lines": [
+        "6d4b1e8dbefbd18a replayed 113 checks",
+        "PASS frontier boundary 132 116420845809/10000000000 gain 0.0001455809 changed 316 of 316",
+        "weighted gap 0,1 0 closed 646 open 0",
+        "weighted gap 1,1 0 closed 652 open 0",
+        "PASS s(132) > 116518905809/10000000000"
+      ],
+      "started_at_utc": "2026-12-07T02:23:52Z",
+      "finished_at_utc": "2026-12-07T02:35:39Z",
+      "exit_code": 0,
+      "wall_seconds": 707.797,
+      "user_seconds": 456.754,
+      "sys_seconds": 15.661,
+      "cpu_seconds": 472.414,
+      "log_path": "logs/n132.log"
+    },
+    {
+      "n": 133,
+      "archive": "standalone4",
+      "method": "unequal-strip-widths",
+      "side_rational": "116841231317/10000000000",
+      "side_decimal": "11.6841231317",
+      "status": "PASS",
+      "pass_line": "PASS s(133) > 116841231317/10000000000",
+      "tail_lines": [
+        "449fabae92469a1e replayed 121 checks",
+        "PASS frontier boundary 133 116770631317/10000000000 gain 0.0002241317 changed 268 of 268",
+        "weighted gap 0,1 0 closed 687 open 0",
+        "weighted gap 1,1 0 closed 661 open 0",
+        "PASS s(133) > 116841231317/10000000000"
+      ],
+      "started_at_utc": "2026-12-07T02:35:40Z",
+      "finished_at_utc": "2026-12-07T02:41:08Z",
+      "exit_code": 0,
+      "wall_seconds": 328.841,
+      "user_seconds": 486.632,
+      "sys_seconds": 14.447,
+      "cpu_seconds": 501.08,
+      "log_path": "logs/n133.log"
+    }
+  ],
+  "negative_controls": [
+    {
+      "n": 58,
+      "target_decimal": "7.953",
+      "target_rational": "7953/1000",
+      "mode": "screen_and_search",
+      "refused": true,
+      "output_written": false,
+      "evidence": [
+        "weighted probes unresolved 58 7953/1000 ['1', '229/100'] ['3/2', '3']"
+      ],
+      "started_at_utc": "2026-12-07T00:52:43Z",
+      "finished_at_utc": "2026-12-07T00:52:47Z",
+      "exit_code": 0,
+      "wall_seconds": 3.827,
+      "user_seconds": 2.843,
+      "sys_seconds": 0.386,
+      "cpu_seconds": 3.228,
+      "log_path": "logs/neg_control_n58_7_953_screen.log"
+    },
+    {
+      "n": 58,
+      "target_decimal": "7.953",
+      "target_rational": "7953/1000",
+      "mode": "exact_verifier",
+      "refused": true,
+      "evidence": [
+        "    ~~~~~~~~^^^",
+        "  File \"n58/four_weighted_cuts.py\", line 160, in evaluate",
+        "    raise ValueError('Unresolved interval in the saved coverage')",
+        "ValueError: Unresolved interval in the saved coverage"
+      ],
+      "started_at_utc": "2026-12-07T00:52:47Z",
+      "finished_at_utc": "2026-12-07T00:53:34Z",
+      "exit_code": 1,
+      "wall_seconds": 47.466,
+      "user_seconds": 172.168,
+      "sys_seconds": 2.657,
+      "cpu_seconds": 174.824,
+      "log_path": "logs/neg_control_n58_7_953_exact.log"
+    },
+    {
+      "n": 58,
+      "target_decimal": "7.96",
+      "target_rational": "796/100",
+      "mode": "screen_and_search",
+      "refused": true,
+      "output_written": false,
+      "evidence": [
+        "weighted probes unresolved 58 199/25 ['1', '229/100'] ['3/2', '3']"
+      ],
+      "started_at_utc": "2026-12-07T00:53:34Z",
+      "finished_at_utc": "2026-12-07T00:53:36Z",
+      "exit_code": 0,
+      "wall_seconds": 2.23,
+      "user_seconds": 1.689,
+      "sys_seconds": 0.161,
+      "cpu_seconds": 1.851,
+      "log_path": "logs/neg_control_n58_7_96_screen.log"
+    },
+    {
+      "n": 58,
+      "target_decimal": "7.96",
+      "target_rational": "796/100",
+      "mode": "exact_verifier",
+      "refused": true,
+      "evidence": [
+        "    ~~~~~~~~^^^",
+        "  File \"n58/four_weighted_cuts.py\", line 160, in evaluate",
+        "    raise ValueError('Unresolved interval in the saved coverage')",
+        "ValueError: Unresolved interval in the saved coverage"
+      ],
+      "started_at_utc": "2026-12-07T00:53:36Z",
+      "finished_at_utc": "2026-12-07T00:53:47Z",
+      "exit_code": 1,
+      "wall_seconds": 11.206,
+      "user_seconds": 37.942,
+      "sys_seconds": 1.228,
+      "cpu_seconds": 39.17,
+      "log_path": "logs/neg_control_n58_7_96_exact.log"
+    }
+  ],
+  "totals": {
+    "counts_completed": 8,
+    "counts_passed": 8,
+    "counts_failed": 0,
+    "counts_wall_seconds": 6440.79,
+    "counts_cpu_seconds": 6134.151,
+    "counts_cpu_hours": 1.7039,
+    "negative_controls_total": 4,
+    "negative_controls_refused": 4,
+    "negative_controls_wall_seconds": 64.729,
+    "negative_controls_cpu_seconds": 219.073
+  }
+}

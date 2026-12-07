@@ -17589,19 +17589,14 @@ occurrences:
     path: packing/frontier/n-053.md
     record_key: '53'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Hosono
+  end: 9
+  label: de Winter
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-053.md [53] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-054.md
     record_key: '54'
@@ -17685,70 +17680,50 @@ occurrences:
     path: packing/frontier/n-055.md
     record_key: '55'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Hosono
+  end: 9
+  label: de Winter
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-055.md [55] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-056.md
     record_key: '56'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Hosono
+  end: 9
+  label: de Winter
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-056.md [56] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-057.md
     record_key: '57'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Hosono
+  end: 9
+  label: de Winter
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-057.md [57] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-058.md
     record_key: '58'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Hosono
+  end: 9
+  label: de Winter
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-058.md [58] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-059.md
     record_key: '59'
@@ -18803,19 +18778,14 @@ occurrences:
     path: packing/frontier/n-093.md
     record_key: '93'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Hosono
+  end: 9
+  label: de Winter
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-093.md [93] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-094.md
     record_key: '94'
@@ -19955,36 +19925,26 @@ occurrences:
     path: packing/frontier/n-132.md
     record_key: '132'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Hosono
+  end: 9
+  label: de Winter
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-132.md [132] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-133.md
     record_key: '133'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: de Winter
   start: 0
-  end: 6
-  label: Hosono
+  end: 9
+  label: de Winter
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-133.md [133] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-134.md
     record_key: '134'
@@ -35703,6 +35663,66 @@ occurrences:
   expected_text: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy
   start: 40
   end: 44
+  label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter cut lower bounds 2026-12-05]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter cut lower bounds 2026-12-05]'
+    field: /credit
+  expected_text: de Winter after Hosono, Tokoharu, Levy
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter cut lower bounds 2026-12-05]'
+    field: /credit
+  expected_text: de Winter after Hosono, Tokoharu, Levy
+  start: 16
+  end: 22
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter cut lower bounds 2026-12-05]'
+    field: /credit
+  expected_text: de Winter after Hosono, Tokoharu, Levy
+  start: 24
+  end: 32
+  label: Tokoharu
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter cut lower bounds 2026-12-05]'
+    field: /credit
+  expected_text: de Winter after Hosono, Tokoharu, Levy
+  start: 34
+  end: 38
   label: Levy
   role: prerequisite
   disposition: unresolved

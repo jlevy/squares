@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-07'
 results:
   - id: T-001
     kind: lower-bound
@@ -55204,6 +55204,154 @@ results:
       verdict: accepted
       covers:
       - T-346
+  - id: T-362
+    kind: lower-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: >-
+      Eight cut-and-insert strict lower bounds verified (53, 55–58, 93, 132, 133)
+    claim: >-
+      Eight cut-and-insert rectangle-density lower-bound certificates from
+      JoostdeWinter/square-packing (commit 8f472738, 5 December 2026, jlevy/squares#1134)
+      prove strict rational lower bounds across eight counts:
+      s(53) > 76379974997/10000000000 = 7.6379974997,
+      s(55) > 7746685803/1000000000 = 7.746685803,
+      s(56) > 78210490767/10000000000 = 7.8210490767,
+      s(57) > 78873343113/10000000000 = 7.8873343113,
+      s(58) > 7951759/1000000 = 7.951759,
+      s(93) > 49468504101/5000000000 = 9.8937008202,
+      s(132) > 116518905809/10000000000 = 11.6518905809, and
+      s(133) > 116841231317/10000000000 = 11.6841231317.
+
+      The cut-and-insert empty-strip reduction takes any D4-symmetric nonnegative
+      rectangle-density measure of total mass strictly below n on [0, L0]^2, splits it along
+      symmetric cut coordinates, translates the slabs outward to insert open zero-density
+      strips of symmetric widths (enlarging the side to L1), and certifies with an exact
+      integer octagon-Gram branch-and-bound kernel (gram.cpp, kernel.py) that every folded
+      unit square crossing a strip still captures mass at least one; strip-avoiding squares
+      translate rigidly into [0, L0]^2. Counts 53 and 57 compose two successive cut stages,
+      and count 58 uses unequal proportional strip widths. Counts 53, 55 and 56 build
+      directly on Hiroaki Hosono's October 2026 V3/C3 mixed rectangle measures (T-091, T-082,
+      T-090); count 58 uses an enclosed standalone 686-rectangle seed; counts 57, 93, 132 and
+      133 replay enclosed standalone full-board octagon-gram certificates from scratch. None
+      of the eight depends on Hosono's unverified closed form (T-180).
+
+      On 7 December 2026 the complete verification suite ran end-to-end here on all eight
+      counts from the three SHA-256-verified ZIP archives (OR-18 digest-pinned, 1,103,910
+      bytes total): 8/8 counts PASS in 6,134.151 CPU-s (1.7039 CPU-h, 4 workers on Apple M1
+      Pro), and 4/4 n = 58 negative controls at infeasible sides 7.953 and 7.96 (both
+      screen-and-search and exact-verifier modes) were refused. The blind Stage 4
+      mathematical review (docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md)
+      re-derived the reduction and two-stage composition from first principles, audited every
+      line and bit-width overflow margin of gram.cpp and kernel.py, recomputed 100% of exact
+      premises on all eight counts, decided 40/40 stratified cut-stage intervals with an
+      independent 4-corner affine Brunn-Minkowski decider (clean_decider.cpp) plus exact
+      Fraction midpoint captures, and verified 6/6 negative controls refused, with no
+      blocking or major findings (minor F1 on issue wording omitting n = 53's two-stage cut;
+      minor F2 on pre-multiply and in-loop overflow guards in gram.cpp; notes F3–F7).
+
+      This raises both the verified and reported lower lanes at all eight counts by +0.0105
+      to +0.1405, lifting n = 132 and n = 133 cleanly past both Karakuş's verified strip
+      bounds (+0.1405 and +0.1275) and unverified T-180 (+0.0519 and +0.0460) with zero T-180
+      dependency. Confirmed, reproduced with the producer's code (full 8-count replay of
+      gram.cpp and kernel.py), supported by the 40/40 independent clean-room sample. No full
+      independent re-implementation of all 33,198 cut intervals, proof-assistant check, human
+      oversight record, or optimality theorem is claimed.
+
+      Joost de Winter after Hosono, Tokoharu and Levy,
+      [square-packing](https://github.com/JoostdeWinter/square-packing/tree/8f472738aecd880d0e93445145a970d343331477/attachments).
+      Issue #1134 discloses GPT-6.2 Astra and OpenAI Codex for search, certificates and the
+      checker, and Claude (Anthropic) for second-machine replay, under his direction.
+    scope: {n_values: [53, 55, 56, 57, 58, 93, 132, 133]}
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 4
+      rationale: >-
+        A reusable, composable post-processing technique and bound family (symmetric
+        cut-and-insert empty-strip reduction) applicable verbatim to any D4-symmetric
+        rectangle-density certificate without re-solving its density LP, supporting multi-stage
+        composition (n = 53, 57) and unequal strip widths (n = 58), demonstrated across eight
+        counts and three distinct base-certificate lineages, raising verified lower bounds by
+        +0.0105 to +0.1405 and lifting n = 132 and n = 133 past both Karakuş and unverified
+        T-180 with zero T-180 dependency.
+      scored: '2026-12-06'
+      by: >-
+        the blind Stage 4 review of 6 December 2026
+        (docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md, think-qat9)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter cut lower bounds 2026-12-05]']
+      published: '2026-12-05'
+    composition: >-
+      Eight cut-and-insert lower-bound certificates from three OR-18 digest-pinned archives
+      at one commit, verified end-to-end in full by the producer's audited octagon-Gram
+      verifier (E-de-winter-1134-cut-lower-replay, 8/8 counts PASS in 1.7039 CPU-h, 4/4 n = 58
+      negative controls refused): V3/C3, reproduced with the producer's code. Supported by
+      100% exact-rational premise verification on all eight counts and a 40-interval
+      independent affine Brunn-Minkowski sample with 6/6 negative controls
+      (E-de-winter-1134-review-sample), which is a sample and sets no rung on its own.
+    evidence:
+      - E-de-winter-1134-cut-lower-report
+      - E-de-winter-1134-cut-lower-replay
+      - E-de-winter-1134-review-sample
+    reviews:
+      - path: docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google, AI review), strong tier at medium reasoning; Stage 4 mathematical
+          review lane r1134-1206 (think-qat9), separately prompted from the replay and import
+          lanes
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-06'
+        scope: >-
+          First-principles derivation of the cut-and-insert empty-strip reduction and two-stage
+          composition; line-by-line code and fixed-point overflow audit of gram.cpp and
+          kernel.py; full exact-rational premise, custody, transfer, boundary, patch, cut
+          symmetry, and angular-cover audit across all eight counts; 40/40 independent
+          clean_decider.cpp interval checks plus exact Fraction midpoint captures; 6/6 negative
+          controls; calibrated end-to-end replay of n = 93 and full C3 compute pricing; and
+          S4 significance assessment.
+        verdict: accepted
+        covers: [T-362]
+    artifacts:
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/README.md
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/declaration.json
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/sources.json
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/acquisition/upstream-subtree.sha256
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/source/LICENSE
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/source/attachments/SHA256SUMS
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/receipts/replay-summary.json
+      - docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md
+      - packing/resources/web/de-winter-1134-review-2026-12-06/README.md
+      - packing/resources/web/de-winter-1134-review-2026-12-06/out/premises-audit.json
+      - packing/resources/web/de-winter-1134-review-2026-12-06/out/clean-verify-and-controls.json
+      - packing/resources/web/de-winter-1134-review-2026-12-06/out/replay-pricing.json
+      - packing/resources/web/de-winter-1134-review-2026-12-06/out/n93-calibrated-replay.json
+    controls:
+      - packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/receipts/replay-summary.json
+      - packing/resources/web/de-winter-1134-review-2026-12-06/out/clean-verify-and-controls.json
+    notes: >-
+      Full C3 replay (receipts/replay-summary.json) ran all 8 counts to PASS in 6,134.151 CPU-s
+      (1.7039 CPU-h) with 4/4 n = 58 negative controls refused at 7.953 and 7.96. Stage 4
+      review findings (none blocking or major): F1 (minor) issue #1134 mentions two cut stages
+      for n = 57 without noting that n = 53 also uses two successive cut stages (Stage 0 at
+      41/40, Stage 1 at 7/4 and 9/4); F2 (minor) gram.cpp delegates pre-multiply rect2 * r.den
+      and in-loop total mass overflow checks to Python callers (measured max 92 bits and 56
+      bits across all 8 counts, 35 and 7 bits below signed overflow); F3 (note) three ZIPs
+      (1,103,910 bytes) match SHA256SUMS under root MIT LICENSE with no inner licence files,
+      kept external under OR-18; F4 (note) zero T-180 dependency; F5 (note) manifest.json
+      labels n = 55, 93, 132, 133 as unequal-strip-widths though their shares are uniform
+      (only n = 58 uses genuinely unequal [3/2, 3] shares); F6 (note) n = 58 negative controls
+      confirmed UNDECIDED at 7.953 and 7.96 with explicit exact mass < 1 pose at 7.96; F7
+      (note) cut/verify.py cross-checks boundary steps in both batched and single-process
+      modes, and boundary_frontier_seven.py hardcodes --workers 2.
+    next_rung: >-
+      An independently re-implemented full replay of all 33,198 cut intervals (e.g. extending
+      clean_decider.cpp across all eight counts) would raise confirmation from reproduced with
+      the producer's code to independently re-implemented; V4/C4 would further require a second
+      accepted adversarial review by a distinct reviewer and a retained human oversight record.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
