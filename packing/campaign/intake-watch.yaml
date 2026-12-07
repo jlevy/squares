@@ -2628,14 +2628,14 @@ repositories:
   - url: https://github.com/Hakkush-07/square-packing
     read_through: 56e7e0f37158f4ea6fb0d35c1437c653e3aaf4e7
     read_on: '2026-12-07'
-    bead: think-rdf4
+    bead: think-8n5b
     note: >-
-      Open-issue repository for #1117 (pin 258736fc: W(k+1/2) = Omega(k^(3/5)) and
-      c*(k) = Omega(k^(3/8)), owned by think-rdf4) and maintainer pointer issue #1144
-      (commit 07ca7183: Lean 4 formalization of T-083 and T-084 in StripMeasure.lean,
-      tracked on think-8n5b). Head commit 56e7e0f3 ("add cube packing results") adds 3D
-      cube-packing transfer bounds outside 2D unit-square scope. Apache-2.0 code and
-      CC BY 4.0 papers. Held on think-rdf4 until packets pin it.
+      Repository for settled #1117 (pin 258736fc: W(k+1/2) = Omega(k^(3/5)) and
+      c*(k) = Omega(k^(3/8)), retained in karakus-asymptotic-lean-2026-11-29 in PR #1145)
+      and open maintainer pointer issue #1144 (commit 07ca7183: Lean 4 formalization of
+      T-083 and T-084 in StripMeasure.lean, tracked on think-8n5b). Head commit 56e7e0f3
+      ("add cube packing results") adds 3D cube-packing transfer bounds outside 2D
+      unit-square scope. Apache-2.0 code and CC BY 4.0 papers.
   - url: https://github.com/MichaelLLi/packing-26-unit-squares
     read_through: 23f8aac3dac08d53ded8e7d563c2901c3f3829a0
     read_on: '2026-12-07'
