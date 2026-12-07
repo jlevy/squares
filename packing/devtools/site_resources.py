@@ -775,6 +775,15 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         ),
     ),
     (
+        "https://github.com/jlevy/squares/issues/1063",
+        "13 Supplementary Exact Rational Enclosures",
+        "Joost de Winter",
+        (
+            "Exact rational upper-bound certificates for thirteen counts "
+            "(n = 105 to 308), attached to the issue (T-369)."
+        ),
+    ),
+    (
         "https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/",
         "Proposing a Better Lower Bound for n = 17 Square Packing",
         "Sam Burns",
