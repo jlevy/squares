@@ -1,0 +1,29 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records the 7 December 2026 UTC Stage 7 import reply on #1115 (issuecomment-7468024253,
+  reporting T-345 at V3/C1) and the nine Stage 1 acknowledgement replies on #1127 to #1135
+  (issuecomment-7467685001 to issuecomment-7467695717) in
+  packing/campaign/result-requests.yaml, and corrects T-345's landed date from 2026-12-06
+  to 2026-12-07 in packing/frontier/results.yaml via devtools.stamp_landed --audit --apply
+  to match PR #1124's UTC merge on origin/main. Registers no result and changes no rung.
+  Against origin/main 2f1dfb8e65, devtools.compare_paper_renders rendered each of the four
+  papers twice with both changed inputs and once with origin/main's bytes swapped in:
+  paper:n11-lower-bounds-explainer (55 files) and paper:n11-optimality-review,
+  paper:n11-threshold-bound-review, and paper:square-packing-methods-survey (43 files each)
+  are byte-identical across the three renders. No paper's version changes.
