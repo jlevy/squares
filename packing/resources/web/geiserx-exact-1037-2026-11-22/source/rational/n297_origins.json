@@ -1,0 +1,32 @@
+{
+  "count": 297,
+  "primary_layout": "Sergio Fernández Rubio (GeiserX), round 19, starting from Francisco Couzo’s collection. The supplied coordinates were first tightened locally.",
+  "secondary_layout": "Asterios Panoras, Squares in Squares – Best Packings, submission.csv, as downloaded from Kaggle. The per-count table gives a side of 17.739455558289006. The collection credits multiple upstream authors.",
+  "primary_source": "https://github.com/GeiserX/squares-in-squares/blob/c00281c2fb4b42a1c7071dc4fd493347cfd5a87b/results/round19-best-2026-11-12.tsv",
+  "secondary_source": "https://www.kaggle.com/datasets/asteriospanoras/squares-in-squares-best",
+  "secondary_input": "Panoras_n297.csv",
+  "secondary_dataset_updated": "2026-11-17T18:48:26.467Z",
+  "seed": "n297_hybrid_start.csv",
+  "row_convention": "one-based identifiers in the construction map",
+  "secondary_selected_count": 66,
+  "secondary_selected_moved_over_1e-5_in_position_or_angle": 27,
+  "selection": {
+    "projection_angle_rad": 1.5707963267948966,
+    "projection_offset_from_mean": -5.2658015351836625,
+    "use_donor_if": "less_or_equal"
+  },
+  "steps": "Match the centres and orientations with minimum-cost assignment. Substitute the second source in the selected region. Relax all squares using Evan Daniel’s solver, refine the contact positions, then construct the rational witness.",
+  "measured_max_difference_when_reconstructing_hybrid_seed": 0.0,
+  "identical_second_public_source": "https://www.kaggle.com/code/navneetprabhat/squares-in-squares-compilation-by-instinct",
+  "secondary_coordinate_crosscheck": "The 297 ordered centre x, centre y and angle triples are identical as exact decimal numbers in Navneet Prabhat’s public notebook and the Panoras CSV. No claim of original authorship for that collected layout follows from a match.",
+  "second_reference_semantic_match_count": 297,
+  "prabhat_full_submission_sha256": "b6836a57ed71b281da1fdfc76b52efd9a970db22465d7abfaf814d9a9062c66b",
+  "panoras_297_csv_sha256": "a74cc0128168aeb1d36f1a7efe692c4cac357e4aea89601669cf9da0755a6d05",
+  "final_vs_tightened_primary_after_matching": {
+    "best_container_symmetry": 0,
+    "centres_displaced_over_0.001": 97,
+    "angles_changed_over_0.01_degree": 17,
+    "largest_centre_displacement": 0.06372263488633936,
+    "largest_angle_change_degrees": 1.0855894915460462
+  }
+}

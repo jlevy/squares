@@ -745,6 +745,129 @@ def geiserx_1040_source(result: str) -> Source:
     )
 
 
+def geiserx_1037_rational_source(result: str) -> Source:
+    """Issue 1037's five remaining attachment-backed rational certificates.
+
+    Covers 204, 210, 264, 295, and 297. Each retained ``source/rational/n{n}.cert.gz``
+    is bound to its pinned uncompressed digest in ``acquisition/sources.json``. Native
+    jobs from ``receipts/native-rational.json.xz`` supply feasibility on both maintained
+    exact routes.
+    """
+    packet = reports.packet_path(geiserx_1037.PACKET_NAME)
+    acquisition = packet / "acquisition/sources.json"
+    receipt = packet / "receipts/native-rational.json.xz"
+    key = geiserx_1037.SOURCE_KEY
+    counts = frozenset({204, 210, 264, 295, 297})
+    witness_prefix = "W-geiserx-1037-n"
+    claim_limitations = "Finite rational feasibility at the submitted side."
+
+    def require_count(n: int) -> None:
+        _require(
+            type(n) is int and n in counts,
+            f"n={n}: issue 1037 rational source covers only {sorted(counts)}",
+        )
+
+    def path(n: int) -> Path:
+        require_count(n)
+        return packet / f"source/rational/n{n}.cert.gz"
+
+    def receipt_path(n: int) -> Path:
+        require_count(n)
+        return receipt
+
+    def record() -> Mapping[str, Any]:
+        reports.ensure_private(acquisition)
+        value = json.loads(acquisition.read_text(encoding="utf-8"))
+        message = f"{packet.name}: not issue 1037's attachment acquisition record"
+        _require(type(value) is dict, message)
+        document = cast("dict[str, Any]", value)
+        members = document.get("members")
+        attachment = document.get("attachment")
+        _require(
+            document.get("format") == "issue-attachment-sources-v1"
+            and document.get("issue") == geiserx_1037.ISSUE
+            and isinstance(members, list)
+            and all(type(row) is dict for row in members)
+            and isinstance(attachment, dict)
+            and attachment.get("url") == geiserx_1037.ARCHIVE_URL
+            and attachment.get("sha256") == geiserx_1037.ARCHIVE_SHA256
+            and type(document.get("retrieved_utc")) is str,
+            message,
+        )
+        return document
+
+    def certificate(n: int) -> legacy.Certificate:
+        stored = path(n)
+        reports.ensure_private(stored)
+        member_path = f"GeiserX_exact/rational/n{n}.cert"
+        rows = [row for row in record()["members"] if row.get("path") == member_path]
+        _require(len(rows) == 1, f"n={n}: attachment member {member_path} is not unique")
+        row = rows[0]
+        with stored.open("rb") as stream:
+            compressed = stream.read(reports.MAX_SOURCE_BYTES + 1)
+        _require(
+            len(compressed) <= reports.MAX_SOURCE_BYTES
+            and row.get("retained_at") == stored.relative_to(packet).as_posix()
+            and row.get("storage") == "deterministic-gzip"
+            and len(compressed) == row.get("stored_bytes")
+            and hashlib.sha256(compressed).hexdigest() == row.get("stored_sha256"),
+            f"n={n}: stored gzip differs from pinned bytes",
+        )
+        raw = retained_data.gunzip_bytes(
+            compressed,
+            limit=reports.MAX_SOURCE_BYTES,
+            name=f"issue 1037 n{n}.cert.gz",
+        )
+        _require(
+            len(raw) == row.get("bytes")
+            and hashlib.sha256(raw).hexdigest() == row.get("sha256"),
+            f"n={n}: decompressed certificate differs from pinned digest",
+        )
+        return reports.parse_certificate(raw, n, "evand-cert")
+
+    def jobs(n: int, exact: legacy.Certificate) -> Mapping[str, Any]:
+        require_count(n)
+        _require(n == exact.n, f"n={n}: the certificate is another count's")
+        return _validated_jobs(
+            receipt_cases(receipt, "geiserx-1037-native-rational-v1"),
+            exact,
+            witness_prefix=witness_prefix,
+            claim_limitations=claim_limitations,
+        )
+
+    def origin(n: int) -> Origin:
+        return Origin(
+            key=key,
+            path=path(n),
+            url=f"{geiserx_1037.ARCHIVE_URL}#GeiserX_exact/rational/n{n}.cert",
+            revision=f"attachment-sha256:{geiserx_1037.ARCHIVE_SHA256}",
+            retrieved=str(record()["retrieved_utc"])[:10],
+            author="Sergio Fernández Rubio (GeiserX); rational certificates by Joost de Winter",
+            licence_status=NO_LICENCE,
+            raw_asset_retained=True,
+            retention_policy=RAW_RETENTION,
+        )
+
+    def inputs(numbers: Sequence[int]) -> tuple[Path, ...]:
+        for n in numbers:
+            require_count(n)
+        return (acquisition, *(path(n) for n in numbers), receipt)
+
+    return Source(
+        result=result,
+        key=key,
+        packet=packet,
+        certificate=certificate,
+        jobs=jobs,
+        origin=origin,
+        inputs=inputs,
+        witness_prefix=witness_prefix,
+        claim_limitations=claim_limitations,
+        stored=path,
+        receipt=receipt_path,
+    )
+
+
 def de_winter_997_followup_source(result: str) -> Source:
     """Read issue 997's original n90 attachment through its reversible encoding.
 
@@ -1076,9 +1199,8 @@ def _sources() -> dict[str, Source]:
         # 269 was T-296's only count, so T-296 is no source here now.
         packet_source("T-297", "ozden-s269-upper-bound-2026-11-12"),
         # Lane L154 of 14 November 2026 (think-g2ax) moved 297 from T-174 to Joost de Winter's
-        # issue 977 (T-299), T-174's layout with a double step in each staircase, a new
-        # arrangement relative to T-174's packing; T-174 still houses other counts.
-        packet_source("T-299", "de-winter-s297-upper-bound-2026-11-14"),
+        # issue 977 (T-299); the pass of 7 December 2026 (think-36ui) moved 297 to T-370, so
+        # T-299 is no source here now.
         # Lane L160 of 14 November 2026 (think-14i2) moved 228 from T-174 to Doğa Özden's issue
         # 983 (T-300), a new arrangement relative to T-174's packing from his lab's column-band
         # proposal designer; T-174 still houses other counts. Lane L164 (think-17ex) moved 228
@@ -1110,8 +1232,8 @@ def _sources() -> dict[str, Source]:
         # relative to the house it replaces, one result a count read from one packet. T-174
         # and T-186 keep their other houses.
         # The pass of 20 November 2026 (think-zqot) moved 127, T-305's only house, to T-330, so
-        # T-305 is no source here now.
-        packet_source("T-306", "joegun-upper-bounds-2026-11-16"),
+        # T-305 is no source here now. The pass of 7 December 2026 (think-36ui) moved 204,
+        # T-306's only house, to T-370, so T-306 is no source here now.
         # T-340 replaced T-307 at its only house.
         # T-343, Özden's refinement of the packing by Kodaj and JoeGun, housed 264 from 23
         # November until the pass of 7 December 2026 (think-5wwa) moved it to T-346, Kaelan
@@ -1135,15 +1257,18 @@ def _sources() -> dict[str, Source]:
         # The pass of 20 November 2026 (think-78aj) moved 268, 270 and 299 from T-320, T-321 and
         # T-325 to Joost de Winter's issues 1021, 1022 and 1031 (T-331 to T-333), new
         # arrangements relative to each, so T-320, T-321 and T-325 are no sources here now.
+        # The pass of 7 December 2026 (think-36ui) moved 210 and 295 from T-317 and T-324 to
+        # T-370, so T-317 and T-324 are no sources here now.
         *(
             packet_source(f"T-{number}", "mishapolk-issue1009-2026-11-16")
-            for number in (*range(314, 320), 322, 323, 324, 326)
+            for number in (314, 315, 316, 318, 319, 322, 323, 326)
         ),
         packet_source("T-331", "de-winter-s268-upper-bound-2026-11-17"),
         packet_source("T-332", "de-winter-s270-upper-bound-2026-11-17"),
         packet_source("T-333", "de-winter-s299-upper-bound-2026-11-18"),
         packet_source("T-335", "samanyu-n109-2026-11-07"),
         geiserx_1040_source("T-337"),
+        geiserx_1037_rational_source("T-370"),
     ]
     if result := n179_algebraic_report.registered_result():
         sources.append(field_source(result, n179_algebraic_report.PACKET_NAME, (179,)))
@@ -1322,12 +1447,12 @@ ADOPTED: dict[int, str] = {
     183: "T-220",
     199: "T-285",
     202: "T-344",
-    204: "T-306",
+    204: "T-370",
     206: "T-174",
     207: "T-174",
     208: "T-174",
     209: "T-174",
-    210: "T-317",
+    210: "T-370",
     211: "T-188",
     227: "T-225",
     228: "T-334",
@@ -1355,8 +1480,8 @@ ADOPTED: dict[int, str] = {
     273: "T-174",
     292: "T-323",
     293: "T-271",
-    295: "T-324",
-    297: "T-299",
+    295: "T-370",
+    297: "T-370",
     299: "T-333",
     302: "T-193",
     303: "T-278",
@@ -1621,7 +1746,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-11-21": frozenset({90, 109, 172, 179, 199, 228, 259, 305}),
     "2026-11-22": frozenset({202, 232, 263}),
     "2026-11-23": frozenset({127, 264, 305}),
-    "2026-12-07": frozenset({264}),
+    "2026-12-07": frozenset({204, 210, 264, 295, 297}),
 }
 
 

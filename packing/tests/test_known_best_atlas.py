@@ -2560,7 +2560,10 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # T-344 adds the issue-1037 quadratic packet at 202 and 263. The earlier
     # sources retain other houses, so the poster adds one source and holds the
     # finder's name for the next poster edition.
-    assert len(expected_sources) == 49
+    # T-370 draws 204, 210, 295 and 297 from that same issue-1037 source key,
+    # retiring JoeGun's issue-1001 packet (which held only 204) and de Winter's
+    # issue-977 packet (which held only 297): two sources fewer.
+    assert len(expected_sources) == 47
     assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_names
     assert set(json.loads(credit_block.attrib["data-source-keys"])) == expected_sources
     assert credit_block.find("svg:text[@data-feature='packing-credits-heading']", SVG) is None
@@ -2741,7 +2744,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     T-346 adds Kaelan Yim's at 264, a name the block does not print, held alike."""
     held = known_best_builder.PRINT_CREDIT_HELD
     assert held == {
-        **dict.fromkeys((202, 259, 263), ("Sergio Fernández Rubio",)),
+        **dict.fromkeys((202, 204, 210, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
         **dict.fromkeys(
             (156, 172, 179, 180, 199, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)
         ),
@@ -2749,7 +2752,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         228: ("Doğa Özden",),
         90: ("jazivxt",),
         109: ("Samanyu-dev",),
-        **dict.fromkeys((204, 232, 305), ("Tomáš Kodaj", "JoeGun")),
+        **dict.fromkeys((232, 305), ("Tomáš Kodaj", "JoeGun")),
         264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden", "Kaelan Yim"),
     }
     record = json.loads((ATLAS / "bound-citations.json").read_text(encoding="utf-8"))
@@ -2763,12 +2766,15 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (90, ["jazivxt"], ["Joost de Winter"]),
         (109, ["Samanyu-dev"], []),
         (202, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (204, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (210, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (259, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (263, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (295, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (297, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (147, ["Roberto Ono"], ["Mishapolk"]),
         (228, [], []),
         (127, ["Joost de Winter"], []),
-        (204, ["Tomáš Kodaj"], ["JoeGun"]),
         (232, ["Tomáš Kodaj"], ["JoeGun"]),
         (264, ["Tomáš Kodaj"], ["JoeGun", "Doğa Özden", "Kaelan Yim"]),
         (305, ["Tomáš Kodaj"], ["JoeGun", "Joost de Winter"]),

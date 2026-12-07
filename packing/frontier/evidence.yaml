@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:FrontierEvidenceSet/v1
   schema: frontier-evidence.schema.yaml
   status: enforced
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-07'
 evidence:
   - id: E-n017-kleddamag-rational-upper
     claim: upper-bound
@@ -69160,3 +69160,111 @@ evidence:
       A sample; it derives no rung. The driver was stopped by the host's limit during
       its last controls, which were rerun alone.
     source_reviewed: '2026-12-02'
+
+  - id: E-geiserx-1037-five-rational-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [204, 210, 264, 295, 297]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[GeiserX issue 1037 2026-11-18]'
+    certificate: packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/
+    replay: >-
+      The maintained exact rational replay retained in
+      packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/native-rational.json.xz
+      decides all five original .cert.gz files (204, 210, 264, 295, 297) on both
+      sqpack.witness.exact_verify and devtools.check_rational_witness_independent: all
+      164,688 unordered pairs across the five positive jobs pass on both routes, and both
+      full-certificate gross controls (duplicate-square-overlap and
+      square-translated-outside-container) fail on both routes at every count.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    independence:
+      coverage:
+        extent: full
+        unit: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes.
+        checked: 5
+        of: 5
+      read: [mathematics, specification, certificate-format, producer-output]
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Maintained verifier attribution recorded by earlier project intake lanes; historical model and tier unrecorded.
+      - kind: ai
+        system: Codex (OpenAI)
+        setting: Maintained replay orchestration over the seven attachment .cert files.
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The maintained verifier code and replay orchestration share system families with
+          the submitter's disclosed Claude and OpenAI tooling; independent clean-room
+          confirmation is carried by E-geiserx-1037-five-independent-feasibility.
+    source_reviewed: '2026-12-07'
+    limitations: >-
+      Establishes finite rational feasibility at the submitted exact sides for 204, 210,
+      264, 295, and 297. The two maintained routes share rational parsing, half-angle
+      conversion, and separating-axis mathematics. Does not cover the degree-70 algebraic
+      297 certificate or claim optimality.
+
+  - id: E-geiserx-1037-five-independent-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [204, 210, 264, 295, 297]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[GeiserX issue 1037 2026-11-18]'
+    certificate: packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/
+    replay: >-
+      From the repository root, with the pinned attachment GeiserX_exact.zip in external
+      custody: python -B
+      packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt
+      /absolute/path/to/GeiserX_exact.zip
+      packing/resources/web/geiserx-exact-1037-2026-11-22. Reproduces
+      review/verification-five-and-alg297.json in 31.184 s: all 1,270 rational squares,
+      5,080 vertices, 164,688 pairs, exact YAML corner equivalence, 30/30 rational sharp
+      controls, algebraic/n297.cert (43,956 pairs, 6/6 controls), and the complete
+      degree-70 algebraic n297.minpoly.json.gz over Q[t]/(f(t)) (exact Mobius-Descartes
+      root isolation, S_297 = (7t^2+28t-19)/(t^2+2t-1) mod f, exact divisibility of the
+      degree-70 side polynomial, both bivariate angular equations, 1,188 vertices with 114
+      exact polynomial-zero wall contacts, 43,956 pairs with 692 exact polynomial-zero pair
+      contacts, and 4/4 sharp degree-70 controls).
+    replay_status: passed
+    verifiers:
+    - V-geiserx-1037-five-independent-review
+    independence:
+      coverage:
+        extent: full
+        unit: All five remaining rational certificates, alternate YAML corner encodings, algebraic/n297.cert, and the complete degree-70 algebraic n297.minpoly.json.gz configuration plus all 40 predeclared controls.
+        checked: 7
+        of: 7
+    independence_record: docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Antigravity (Gemini, Google), isolated Stage 4 mathematical review lane
+      note: >-
+        Clean-room verification with zero sqpack imports and zero producer-code overlap.
+        Confirms finite feasibility of all five remaining rational packings (204, 210, 264,
+        295, 297), algebraic/n297.cert, and the degree-70 algebraic 297-square realization,
+        plus all 40 controls and exact first-contact gains over standing predecessors.
+    source_reviewed: '2026-12-07'
+    limitations: >-
+      One clean-room mathematical review using Python Fraction arithmetic, exact integer
+      Mobius-Descartes root isolation, 1024-bit certified dyadic intervals, and exact
+      denominator-cleared polynomial zeros in Q[t]/(f(t)). Shares the separating-axis
+      formulation with maintained routes; no human oversight, contact-system rigidity, or
+      global optimality is claimed.

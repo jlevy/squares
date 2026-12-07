@@ -1336,19 +1336,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-203a.svg"
     },
     {
-      "attribution": "JoeGun, https://github.com/JonathanGun/square-packing-upper-bounds/blob/bc10ce471c9d7841b9a53b383dae87d23dbe5a99/n-204-candidate.yaml at bc10ce471c9d7841b9a53b383dae87d23dbe5a99",
+      "attribution": "Sergio Fernández Rubio (GeiserX); rational certificates by Joost de Winter, https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n204.cert at attachment-sha256:19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9",
       "kind": "packet-derived-facts",
       "license_status": "no-licence-published",
       "listed_n": [
         204
       ],
       "n": 204,
-      "path": "resources/web/joegun-upper-bounds-2026-11-16/source/n-204-candidate.yaml",
+      "path": "resources/web/geiserx-exact-1037-2026-11-22/source/rational/n204.cert.gz",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-16",
+      "retrieved": "2026-11-22",
       "source_n": 204,
-      "url": "https://github.com/JonathanGun/square-packing-upper-bounds/blob/bc10ce471c9d7841b9a53b383dae87d23dbe5a99/n-204-candidate.yaml"
+      "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n204.cert"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -1425,19 +1425,19 @@
       "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n209.cert.json"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n210.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
+      "attribution": "Sergio Fernández Rubio (GeiserX); rational certificates by Joost de Winter, https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n210.cert at attachment-sha256:19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         210
       ],
       "n": 210,
-      "path": "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n210.cert",
+      "path": "resources/web/geiserx-exact-1037-2026-11-22/source/rational/n210.cert.gz",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-17",
+      "retrieved": "2026-11-22",
       "source_n": 210,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n210.cert"
+      "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n210.cert"
     },
     {
       "attribution": "Francisco Couzo, https://github.com/franciscouzo/square-packing/blob/487b05809099d8f7d006aaeb6bfc1ebe95cb8d0d/certificates/n211.cert at 487b05809099d8f7d006aaeb6bfc1ebe95cb8d0d",
@@ -2018,19 +2018,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-294.svg"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n295.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
+      "attribution": "Sergio Fernández Rubio (GeiserX); rational certificates by Joost de Winter, https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n295.cert at attachment-sha256:19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         295
       ],
       "n": 295,
-      "path": "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n295.cert",
+      "path": "resources/web/geiserx-exact-1037-2026-11-22/source/rational/n295.cert.gz",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-17",
+      "retrieved": "2026-11-22",
       "source_n": 295,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n295.cert"
+      "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n295.cert"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -2048,19 +2048,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-296.svg"
     },
     {
-      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/7b4701f35e815301e4f467d214fab4205ded5eb1/n297/n297_witness.yaml at 7b4701f35e815301e4f467d214fab4205ded5eb1",
+      "attribution": "Sergio Fernández Rubio (GeiserX); rational certificates by Joost de Winter, https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n297.cert at attachment-sha256:19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         297
       ],
       "n": 297,
-      "path": "resources/web/de-winter-s297-upper-bound-2026-11-14/source/n297/n297_witness.yaml",
+      "path": "resources/web/geiserx-exact-1037-2026-11-22/source/rational/n297.cert.gz",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-14",
+      "retrieved": "2026-11-22",
       "source_n": 297,
-      "url": "https://github.com/JoostdeWinter/square-packing/blob/7b4701f35e815301e4f467d214fab4205ded5eb1/n297/n297_witness.yaml"
+      "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n297.cert"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",

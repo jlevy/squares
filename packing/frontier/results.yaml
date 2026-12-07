@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-07'
 results:
   - id: T-001
     kind: lower-bound
@@ -55205,6 +55205,130 @@ results:
       covers:
       - T-346
 
+  - id: T-370
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: >-
+      GeiserX's 204, 210, 264, 295 and 297 packings, with de Winter's exact certificates
+    claim: >-
+      Complete exact rational configurations prove s(204) <= 14.802436041462
+      (296048720829227084462934949290568119543350324171411400620013595789253825750703/2e76),
+      s(210) <= 14.971210662216
+      (14971210662215690697676428404983383369893977942817536021190216261561265748360293/1e78),
+      s(264) <= 16.772843152678
+      (2096605394084691647035338392711285276607620369060594544882589/125e57),
+      s(295) <= 17.698042929358
+      (553063841542407407713002634126943154245598172199431219026070886235005022643269/3125e73),
+      and s(297) <= 17.739455512004
+      (2217431939000440469945932233101271343375191205092248844595812938921979545760527/125e75).
+      In addition, a complete degree-70 algebraic configuration at n = 297 over
+      Q[t]/(f(t)) realizes the exact side S_297 = (7*t^2 + 28*t - 19)/(t^2 + 2*t - 1) =
+      17.739455512003523759567457864810170747001529640738..., a root of the retained
+      degree-70 polynomial n297_side_polynomial.json, 1.774e-67 strictly below the
+      rational 297-square certificate (and 1.774e-189 below the 200-digit rational
+      certificate algebraic/n297.cert).
+
+      Both maintained exact rational routes accept all five rational certificates
+      (164,688 unordered pairs total) and refuse both full-certificate gross controls at
+      every count (receipts/native-rational.json.xz). The accepted clean-room Stage 4
+      review of 7 December 2026 independently verifies all five rational certificates,
+      exact corner-set agreement with all five alternate YAML encodings, algebraic/n297.cert,
+      the full degree-70 algebraic n297.minpoly.json.gz configuration (exact Mobius-Descartes
+      root isolation, exact rational side formula and degree-70 side-polynomial divisibility
+      mod f(t), both bivariate angular equations, all 1,188 vertices with 114 exact
+      polynomial-zero wall contacts, and all 43,956 pairs with 692 exact polynomial-zero
+      pair contacts), and all 40 predeclared sharp controls.
+
+      Every one of the five certificates improves strictly beyond its predecessor's uniform
+      contraction margin (option D, think-b0w5): 204 beats T-306 by 2.108e-4 (margin
+      1.546e-10), 210 beats T-317 by 3.939e-6 (margin 2.995e-27), 295 beats T-324 by
+      7.209e-5 (margin 2.966e-19), and 297 beats T-299 by 4.629e-8 (margin 1.824e-59);
+      all four are adopted as new houses. At n = 264, the 18 November submission beat
+      T-308 by 9.644e-4 (margin 1.893e-11) in report order and was later superseded by
+      T-343 (23 November) and T-346 (1 December, 16.7721683050355246), so n = 264 is
+      recorded here as a historical superseded bound without displacing T-346.
+
+      Sergio Fernández Rubio (GeiserX) published the underlying packings at
+      GeiserX/squares-in-squares@c00281c2fb4b42a1c7071dc4fd493347cfd5a87b (CC BY 4.0); at
+      297, 66 lower squares were substituted from Asterios Panoras's version 17 compilation
+      (source/rational/n297_origins.json). Joost de Winter tightened and certified all five
+      packings using Evan Daniel's contact solver. No global optimality or contact-system
+      rigidity is claimed.
+    scope:
+      n_values: [204, 210, 264, 295, 297]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Five independently verified finite upper bounds completing issue #1037, four of
+        which improve the standing houses (204 by 2.11e-4, 210 by 3.94e-6, 295 by 7.21e-5,
+        and 297 by 4.63e-8, accompanied by an independently verified degree-70 exact
+        algebraic realization of the 297-square side) and one of which (264) improved T-308
+        by 9.64e-4 in report order before being superseded by T-343 and T-346. Comparable
+        to T-344 (S3) from the same issue; no lower bound or global optimum follows.
+      scored: '2026-12-07'
+      by: Antigravity (Gemini), intake assessment for think-36ui
+    novelty: previously-published
+    attribution:
+      source_keys: ['[GeiserX issue 1037 2026-11-18]']
+      published: '2026-11-18'
+    evidence:
+    - E-geiserx-1037-original-report
+    - E-geiserx-1037-five-rational-feasibility
+    - E-geiserx-1037-five-independent-feasibility
+    artifacts:
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/README.md
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/acquisition/sources.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n204.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n210.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n264.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n295.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n297.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n297_origins.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297.minpoly.json.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297.bivariate.json.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297_side_polynomial.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297_dominant_tilt.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/native-rational.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n204-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n210-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n264-vs-t308-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n295-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n297-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verification-five-and-alg297.json
+    - docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
+    controls:
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/native-rational.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verification-five-and-alg297.json
+    notes: >-
+      Completes issue #1037 alongside T-344 (202, 263). At n = 297, the adopted house
+      witness uses the retained rational certificate source/rational/n297.cert.gz (verified
+      on both maintained exact routes), while the strictly stronger degree-70 algebraic
+      realization (1.774e-67 below) is retained in source/algebraic/ and independently
+      verified in the Stage 4 review. At n = 264, T-370 is historical and superseded by
+      T-343 and T-346; the standing n = 264 house remains T-346.
+    next_rung: V4/C4 requires a second distinct adversarial review and documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
+      kind: adversarial
+      reviewer: Antigravity (Gemini, Google), isolated Stage 4 mathematical review lane (think-36ui)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-07'
+      scope: >-
+        Complete clean-room exact verification of all five remaining rational certificates
+        (204, 210, 264, 295, 297), exact corner equivalence with all five alternate YAML
+        encodings, algebraic/n297.cert, the complete degree-70 algebraic n297.minpoly.json.gz
+        configuration over Q[t]/(f(t)) (Mobius-Descartes root isolation, rational side
+        formula, side-polynomial divisibility, bivariate angular equations, all 1,188
+        vertices and 43,956 pairs), all 40 predeclared controls, and exact first-contact
+        predecessor comparisons.
+      verdict: accepted
+      covers: [T-370]
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -55949,18 +56073,19 @@ regularized_drawings:
         max_turn_deg: 0.152273
       view: packing/atlas/known-best/regularized/n-202-regularized.yaml.gz
     - n: 204
-      of: T-306
+      of: T-370
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
+      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
+      changes: {straightened: 11, re_angled: 11}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 52
-        max_move: 0.3167781
-        max_turn_deg: 1.37914
+        moved: 102
+        max_move: 0.3903931
+        max_turn_deg: 0.570123
       view: packing/atlas/known-best/regularized/n-204-regularized.yaml.gz
     - n: 206
       of: T-174
@@ -56017,18 +56142,17 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-209-regularized.yaml.gz
     - n: 210
-      of: T-317
+      of: T-370
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: regularize_axis_components/2
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 20
-        max_move: 0.3542056
-        max_turn_deg: 0.00472423
+        moved: 26
+        max_move: 0.3554878
+        max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-210-regularized.yaml.gz
     - n: 211
       of: T-188
@@ -56442,7 +56566,7 @@ regularized_drawings:
         max_turn_deg: 0.0349364
       view: packing/atlas/known-best/regularized/n-293-regularized.yaml.gz
     - n: 295
-      of: T-324
+      of: T-370
       by: project
       method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
       modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
@@ -56451,23 +56575,23 @@ regularized_drawings:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 198
-        max_move: 0.4901891
-        max_turn_deg: 0.334741
+        moved: 213
+        max_move: 0.2433632
+        max_turn_deg: 0.353675
       view: packing/atlas/known-best/regularized/n-295-regularized.yaml.gz
     - n: 297
-      of: T-299
+      of: T-370
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 15
-        max_move: 0.01721845
-        max_turn_deg: 0.0
+        moved: 35
+        max_move: 0.05798928
+        max_turn_deg: 0.0431143
       view: packing/atlas/known-best/regularized/n-297-regularized.yaml.gz
     - n: 299
       of: T-333

@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **306** programs: **59** external and **247** first-party; **213** decide claims and **93** check premises.
-- **834** of **1082** evidence entries name the programs that verified them: 423 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **307** programs: **59** external and **248** first-party; **214** decide claims and **93** check premises.
+- **836** of **1084** evidence entries name the programs that verified them: 425 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 163 | 170 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 153 | 168 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 164 | 171 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 154 | 169 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -338,6 +338,7 @@ second implementation agrees.
 | [`V-karakus-asymptotic-lean`](#v-karakus-asymptotic-lean) | Hakkush-07/square-packing Lean 4 development (SquarePacking) | Hakan Karakuş | external | decides | 0 | 0 |
 | [`V-karakus-1117-review-bridge`](#v-karakus-1117-review-bridge) | Bridge.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-karakus-1117-review-manuscript-checks`](#v-karakus-1117-review-manuscript-checks) | r1117_manuscript_checks.py | Squares Project (Levy) | first-party | premises | 0 | 0 |
+| [`V-geiserx-1037-five-independent-review`](#v-geiserx-1037-five-independent-review) | verify_five_and_alg297.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -1681,6 +1682,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-ozden-1099-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | T-343 |
 | `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
 | `E-geiserx-1037-quadratic-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both original quadratic configurations and their two full-certificate gross controls. | T-344 |
+| `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1848,6 +1850,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-squares-project-regularized-n305-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-342 |
 | `E-ozden-1099-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | T-343 |
 | `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
+| `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -6156,6 +6159,21 @@ Standard-library check of elementary manuscript steps for issue #1117: exact rat
 - Note: Written and run on 2 December 2026 by the blind stage 4 review of issue #1117 (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
 
 No evidence entry names it yet.
+
+### `V-geiserx-1037-five-independent-review`
+
+**verify_five_and_alg297.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room Python verifier for the five remaining rational certificates of issue #1037 (n = 204, 210, 264, 295, 297), their alternate corner YAML encodings, the 200-digit algebraic/n297.cert, and the degree-70 algebraic certificate n297.minpoly.json.gz over Q[t]/(f(t)). Verifies attachment and member custody, exact unit-squareness, all vertex containment bounds, all unordered pairs (exact Fraction separating axes for rationals; 1024-bit certified dyadic intervals plus exact denominator-cleared polynomial zeros mod f(t) for degree-70 contacts), exact Mobius-Descartes root isolation, the rational side formula S_297 = (7t^2+28t-19)/(t^2+2t-1), exact divisibility of the degree-70 side polynomial by f(t), both bivariate angular equations, and 40 predeclared controls.
+
+- Source: [`packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt`](../../packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md`](../../docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (Isolated Stage 4 mathematical review lane (think-36ui).), with its own prompt and code; authorship in common with the producer’s: none, Producer used OpenAI GPT-6.2 Sol and Anthropic Claude; this clean-room reviewer ran on Gemini (Google) with zero sqpack imports and without reading producer verification scripts.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-geiserx-1037-five-independent-feasibility` | replayed here | independently re-implemented, clean-room | full, 7 of 7: All five remaining rational certificates, alternate YAML corner encodings, algebraic/n297.cert, and the complete degree-70 algebraic n297.minpoly.json.gz configuration plus all 40 predeclared controls. | T-370 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

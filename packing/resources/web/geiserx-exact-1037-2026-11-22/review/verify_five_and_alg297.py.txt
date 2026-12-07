@@ -1,0 +1,1371 @@
+#!/usr/bin/env python3
+"""Clean-room Stage 4 independent exact verifier for issue #1037 remaining packings.
+
+Checks without importing sqpack or any producer verifier code:
+1. Attachment GeiserX_exact.zip custody (SHA-256 and byte length) and byte identity
+   with the five retained rational certificates (n = 204, 210, 264, 295, 297).
+2. Equivalence of the alternate rational corner YAML encodings and .cert center/tilt
+   encodings for all five counts (1,270 unit squares).
+3. Exact Fraction unit-squareness, vertex containment, and all-pairs separating-axis
+   disjointness (164,688 unordered pairs) for all five rational certificates plus the
+   200-digit rational certificate algebraic/n297.cert.
+4. Sharp predeclared negative controls on every rational certificate.
+5. Exact degree-70 algebraic verification of n297.minpoly.json.gz over Q[t]/(f(t)):
+   - Exact root uniqueness of f(t) in t_interval and S_poly(S) in S_interval via
+     exact integer Mobius-Descartes sign variations.
+   - Exact polynomial identities S*(t^2+2t-1) = 7t^2+28t-19 mod f(t) and
+     f(t) | (t^2+2t-1)^70 * S_poly((7t^2+28t-19)/(t^2+2t-1)).
+   - Full exact geometry of all 297 unit squares, 1,188 vertices, and 43,956 pairs
+     using rigorous 512-bit dyadic interval arithmetic for strict inequalities and
+     exact polynomial reduction mod f(t) in Q[t]/(f(t)) for every contact equality.
+   - Sharp negative controls on the degree-70 configuration.
+   - Cross-check of n297_dominant_tilt.json and n297_side_polynomial.json and strict
+     ordering S_alg(297) < S_alg_cert(297) < S_rat(297).
+"""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import math
+import sys
+import time
+import zipfile
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+EXPECTED_ZIP_BYTES = 1989212
+EXPECTED_ZIP_SHA256 = "19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9"
+FIVE_COUNTS = (204, 210, 264, 295, 297)
+
+
+# ---------------------------------------------------------------------------
+# Strict YAML loader (rejects duplicate keys)
+# ---------------------------------------------------------------------------
+class _UniqueKeyLoader(yaml.CSafeLoader):
+    pass
+
+
+def _construct_mapping(loader: yaml.CSafeLoader, node: yaml.MappingNode, deep: bool = False) -> dict[Any, Any]:
+    mapping: dict[Any, Any] = {}
+    for key_node, value_node in node.value:
+        key = loader.construct_object(key_node, deep=deep)
+        if key in mapping:
+            raise ValueError(f"Duplicate YAML key: {key!r}")
+        mapping[key] = loader.construct_object(value_node, deep=deep)
+    return mapping
+
+
+_UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _construct_mapping)
+
+
+def parse_frac(val: Any) -> Fraction:
+    if isinstance(val, Fraction):
+        return val
+    if isinstance(val, int):
+        return Fraction(val)
+    if isinstance(val, str):
+        return Fraction(val.strip())
+    raise TypeError(f"Cannot parse Fraction from {type(val).__name__}: {val!r}")
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+# ---------------------------------------------------------------------------
+# Exact rational geometry (.cert and corner YAML)
+# ---------------------------------------------------------------------------
+def parse_cert_text(text: str) -> tuple[int, Fraction, list[tuple[Fraction, Fraction, Fraction]]]:
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    header = lines[0].split()
+    if len(header) != 2:
+        raise ValueError(f"Bad .cert header: {lines[0]!r}")
+    n = int(header[0])
+    side = parse_frac(header[1])
+    rows = lines[1:]
+    if len(rows) != n:
+        raise ValueError(f"Expected {n} rows, got {len(rows)}")
+    poses: list[tuple[Fraction, Fraction, Fraction]] = []
+    for row in rows:
+        parts = row.split()
+        if len(parts) != 3:
+            raise ValueError(f"Bad pose row: {row!r}")
+        poses.append((parse_frac(parts[0]), parse_frac(parts[1]), parse_frac(parts[2])))
+    return n, side, poses
+
+
+def corners_from_pose(x: Fraction, y: Fraction, t: Fraction) -> tuple[tuple[Fraction, Fraction], ...]:
+    t2 = t * t
+    denom = 1 + t2
+    c = (1 - t2) / denom
+    s = (2 * t) / denom
+    if c * c + s * s != 1:
+        raise AssertionError("Pythagorean identity failed")
+    hc = c / 2
+    hs = s / 2
+    # Cyclic CCW corners from local offsets (-1/2,-1/2), (1/2,-1/2), (1/2,1/2), (-1/2,1/2)
+    p0 = (x - hc + hs, y - hs - hc)
+    p1 = (x + hc + hs, y + hs - hc)
+    p2 = (x + hc - hs, y + hs + hc)
+    p3 = (x - hc - hs, y - hs + hc)
+    return (p0, p1, p2, p3)
+
+
+def check_rational_square(corners: tuple[tuple[Fraction, Fraction], ...]) -> tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction]]:
+    p, q, r, s = corners
+    e1 = (q[0] - p[0], q[1] - p[1])
+    e2 = (s[0] - p[0], s[1] - p[1])
+    if e1[0] * e1[0] + e1[1] * e1[1] != 1:
+        raise AssertionError("Edge 1 is not unit length")
+    if e2[0] * e2[0] + e2[1] * e2[1] != 1:
+        raise AssertionError("Edge 2 is not unit length")
+    if e1[0] * e2[0] + e1[1] * e2[1] != 0:
+        raise AssertionError("Adjacent edges not perpendicular")
+    if (r[0] - q[0], r[1] - q[1]) != e2:
+        raise AssertionError("Opposite edge mismatch")
+    return e1, e2
+
+
+def check_rational_configuration(
+    side: Fraction,
+    squares: list[tuple[tuple[Fraction, Fraction], ...]],
+) -> dict[str, Any]:
+    n = len(squares)
+    axes_list: list[tuple[tuple[Fraction, Fraction], tuple[Fraction, Fraction]]] = []
+    bboxes: list[tuple[Fraction, Fraction, Fraction, Fraction]] = []
+
+    min_x = side
+    max_x = Fraction(0)
+    min_y = side
+    max_y = Fraction(0)
+    max_coord = Fraction(0)
+    max_coord_witness: tuple[int, int, str] | None = None
+
+    for i, corners in enumerate(squares):
+        e1, e2 = check_rational_square(corners)
+        axes_list.append((e1, e2))
+        xs = [pt[0] for pt in corners]
+        ys = [pt[1] for pt in corners]
+        xlo, xhi = min(xs), max(xs)
+        ylo, yhi = min(ys), max(ys)
+        bboxes.append((xlo, xhi, ylo, yhi))
+        if xlo < min_x:
+            min_x = xlo
+        if xhi > max_x:
+            max_x = xhi
+        if ylo < min_y:
+            min_y = ylo
+        if yhi > max_y:
+            max_y = yhi
+        for vi, (vx, vy) in enumerate(corners):
+            if vx > max_coord:
+                max_coord = vx
+                max_coord_witness = (i, vi, "x")
+            if vy > max_coord:
+                max_coord = vy
+                max_coord_witness = (i, vi, "y")
+            if vx < 0 or vx > side or vy < 0 or vy > side:
+                return {
+                    "ok": False,
+                    "reason": "vertex-outside-box",
+                    "square": i,
+                    "vertex": vi,
+                    "vx": str(vx),
+                    "vy": str(vy),
+                    "side": str(side),
+                }
+
+    coord_axis_separated = 0
+    edge_axis_separated = 0
+    min_edge_sep: Fraction | None = None
+    min_edge_pair: tuple[int, int, tuple[Fraction, Fraction]] | None = None
+
+    for i in range(n):
+        ix0, ix1, iy0, iy1 = bboxes[i]
+        ci = squares[i]
+        ai = axes_list[i]
+        for j in range(i + 1, n):
+            jx0, jx1, jy0, jy1 = bboxes[j]
+            if ix1 <= jx0 or jx1 <= ix0 or iy1 <= jy0 or jy1 <= iy0:
+                coord_axis_separated += 1
+                continue
+            cj = squares[j]
+            aj = axes_list[j]
+            best_gap: Fraction | None = None
+            best_axis: tuple[Fraction, Fraction] | None = None
+            for ax, ay in (ai[0], ai[1], aj[0], aj[1]):
+                pi = [px * ax + py * ay for px, py in ci]
+                pj = [px * ax + py * ay for px, py in cj]
+                gap1 = min(pj) - max(pi)
+                gap2 = min(pi) - max(pj)
+                gap = gap1 if gap1 >= gap2 else gap2
+                if gap >= 0:
+                    if best_gap is None or gap > best_gap:
+                        best_gap = gap
+                        best_axis = (ax, ay) if gap1 >= gap2 else (-ax, -ay)
+            if best_gap is None:
+                return {
+                    "ok": False,
+                    "reason": "pair-overlap",
+                    "pair": [i, j],
+                }
+            edge_axis_separated += 1
+            if min_edge_sep is None or best_gap < min_edge_sep:
+                min_edge_sep = best_gap
+                assert best_axis is not None
+                min_edge_pair = (i, j, best_axis)
+
+    total_pairs = n * (n - 1) // 2
+    assert coord_axis_separated + edge_axis_separated == total_pairs
+    wall_slack = min(min_x, min_y, side - max_x, side - max_y)
+    return {
+        "ok": True,
+        "n": n,
+        "vertex_checks": 4 * n,
+        "pairs_total": total_pairs,
+        "pairs_coord_axis": coord_axis_separated,
+        "pairs_edge_axis": edge_axis_separated,
+        "min_x_float": float(min_x),
+        "min_y_float": float(min_y),
+        "max_x_float": float(max_x),
+        "max_y_float": float(max_y),
+        "max_coord": max_coord,
+        "max_coord_witness": max_coord_witness,
+        "wall_slack_float": float(wall_slack),
+        "wall_slack_exact_zero": wall_slack == 0,
+        "min_edge_sep": min_edge_sep,
+        "min_edge_sep_float": float(min_edge_sep) if min_edge_sep is not None else None,
+        "min_edge_pair": min_edge_pair,
+    }
+
+
+def ceil_decimal_str(q: Fraction, places: int = 12) -> str:
+    scale = 10**places
+    num = q.numerator * scale
+    den = q.denominator
+    ceiled = (num + den - 1) // den
+    whole, frac = divmod(ceiled, scale)
+    return f"{whole}.{frac:0{places}d}"
+
+
+def run_rational_controls(side: Fraction, squares: list[tuple[tuple[Fraction, Fraction], ...]], positive: dict[str, Any]) -> dict[str, Any]:
+    eps = Fraction(1, 10**90)
+    controls: dict[str, Any] = {}
+
+    # C1: exact measured max vertex coordinate accepts
+    max_coord: Fraction = positive["max_coord"]
+    r_c1 = check_rational_configuration(max_coord, squares)
+    controls["exact_max_wall_accept"] = {"expected": True, "ok": r_c1["ok"]}
+    assert r_c1["ok"] is True
+
+    # C2: shrink wall 10^-90 below exact measured max coordinate fails
+    r_c2 = check_rational_configuration(max_coord - eps, squares)
+    controls["wall_shrink_1e_90_reject"] = {
+        "expected": False,
+        "ok": r_c2["ok"],
+        "reason": r_c2.get("reason"),
+        "square": r_c2.get("square"),
+        "vertex": r_c2.get("vertex"),
+    }
+    assert r_c2["ok"] is False and r_c2["reason"] == "vertex-outside-box"
+
+    # C3: duplicate square (replace last with first) fails on pair (0, n-1)
+    dup_sq = list(squares)
+    dup_sq[-1] = dup_sq[0]
+    r_c3 = check_rational_configuration(side, dup_sq)
+    controls["duplicate_square_reject"] = {
+        "expected": False,
+        "ok": r_c3["ok"],
+        "reason": r_c3.get("reason"),
+        "pair": r_c3.get("pair"),
+    }
+    assert r_c3["ok"] is False and r_c3["reason"] == "pair-overlap" and r_c3["pair"] == [0, len(squares) - 1]
+
+    # C4: translate square 0 outside box fails containment on square 0
+    out_sq = list(squares)
+    out_sq[0] = tuple((vx + side, vy) for vx, vy in out_sq[0])
+    r_c4 = check_rational_configuration(side, out_sq)
+    controls["outside_box_reject"] = {
+        "expected": False,
+        "ok": r_c4["ok"],
+        "reason": r_c4.get("reason"),
+        "square": r_c4.get("square"),
+    }
+    assert r_c4["ok"] is False and r_c4["reason"] == "vertex-outside-box" and r_c4["square"] == 0
+
+    # C5: exact touching pair accepts, 10^-90 inward shift rejects
+    sq_a = ((Fraction(0), Fraction(0)), (Fraction(1), Fraction(0)), (Fraction(1), Fraction(1)), (Fraction(0), Fraction(1)))
+    sq_b = ((Fraction(1), Fraction(0)), (Fraction(2), Fraction(0)), (Fraction(2), Fraction(1)), (Fraction(1), Fraction(1)))
+    sq_b_in = tuple((vx - eps, vy) for vx, vy in sq_b)
+    r_c5a = check_rational_configuration(Fraction(2), [sq_a, sq_b])
+    r_c5b = check_rational_configuration(Fraction(2), [sq_a, sq_b_in])
+    controls["touching_accept_and_inward_1e_90_reject"] = {
+        "touching_ok": r_c5a["ok"],
+        "inward_ok": r_c5b["ok"],
+        "inward_reason": r_c5b.get("reason"),
+    }
+    assert r_c5a["ok"] is True and r_c5b["ok"] is False and r_c5b["reason"] == "pair-overlap"
+
+    # C6: sharp inward shift on tightest edge-separated pair in the actual packing
+    if positive["min_edge_pair"] is not None:
+        i, j, (ax, ay) = positive["min_edge_pair"]
+        gap = positive["min_edge_sep"]
+        # Shift square j toward square i along (ax, ay) by (gap + eps)
+        # Note: best_axis points from i to j (min(pj) - max(pi) == gap), so shifting j by -(gap+eps)*(ax,ay)
+        # creates an exact overlap of eps along that axis.
+        delta = gap + eps
+        sh_sq = list(squares)
+        sh_sq[j] = tuple((vx - delta * ax, vy - delta * ay) for vx, vy in sh_sq[j])
+        # Check pair (i, j) directly in a 2-square sub-configuration at generous box side
+        # to isolate pair overlap without triggering unrelated wall failure.
+        # Shift both squares into positive quadrant if needed.
+        lo_x = min(min(pt[0] for pt in sh_sq[i]), min(pt[0] for pt in sh_sq[j]))
+        lo_y = min(min(pt[1] for pt in sh_sq[i]), min(pt[1] for pt in sh_sq[j]))
+        s_i = tuple((vx - lo_x, vy - lo_y) for vx, vy in sh_sq[i])
+        s_j = tuple((vx - lo_x, vy - lo_y) for vx, vy in sh_sq[j])
+        r_c6 = check_rational_configuration(side + 2, [s_i, s_j])
+        controls["tightest_pair_inward_1e_90_reject"] = {
+            "expected": False,
+            "pair": [i, j],
+            "original_gap_float": float(gap),
+            "ok": r_c6["ok"],
+            "reason": r_c6.get("reason"),
+        }
+        assert r_c6["ok"] is False and r_c6["reason"] == "pair-overlap"
+
+    return controls
+
+
+# ---------------------------------------------------------------------------
+# Exact polynomial arithmetic over Q[t] and Z[t] + Mobius-Descartes isolation
+# ---------------------------------------------------------------------------
+def poly_trim_q(p: list[Fraction]) -> list[Fraction]:
+    while len(p) > 1 and p[-1] == 0:
+        p.pop()
+    if not p:
+        return [Fraction(0)]
+    return p
+
+
+def poly_add_q(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    n = max(len(a), len(b))
+    out = [Fraction(0)] * n
+    for i in range(len(a)):
+        out[i] += a[i]
+    for i in range(len(b)):
+        out[i] += b[i]
+    return poly_trim_q(out)
+
+
+def poly_sub_q(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    n = max(len(a), len(b))
+    out = [Fraction(0)] * n
+    for i in range(len(a)):
+        out[i] += a[i]
+    for i in range(len(b)):
+        out[i] -= b[i]
+    return poly_trim_q(out)
+
+
+def poly_mul_q(a: list[Fraction], b: list[Fraction]) -> list[Fraction]:
+    if a == [Fraction(0)] or b == [Fraction(0)]:
+        return [Fraction(0)]
+    out = [Fraction(0)] * (len(a) + len(b) - 1)
+    for i, ai in enumerate(a):
+        if ai == 0:
+            continue
+        for j, bj in enumerate(b):
+            if bj != 0:
+                out[i + j] += ai * bj
+    return poly_trim_q(out)
+
+
+def poly_divmod_q(a: list[Fraction], b: list[Fraction]) -> tuple[list[Fraction], list[Fraction]]:
+    a = poly_trim_q(list(a))
+    b = poly_trim_q(list(b))
+    if b == [Fraction(0)]:
+        raise ZeroDivisionError("Polynomial division by zero")
+    db = len(b) - 1
+    if len(a) - 1 < db:
+        return [Fraction(0)], a
+    q = [Fraction(0)] * (len(a) - db)
+    rem = list(a)
+    lc_b = b[-1]
+    for shift in range(len(a) - 1 - db, -1, -1):
+        coeff = rem[shift + db] / lc_b
+        q[shift] = coeff
+        if coeff != 0:
+            for k in range(db + 1):
+                rem[shift + k] -= coeff * b[k]
+    return poly_trim_q(q), poly_trim_q(rem)
+
+
+def poly_mod_q(a: list[Fraction], mod: list[Fraction]) -> list[Fraction]:
+    _, r = poly_divmod_q(a, mod)
+    return r
+
+
+def poly_inv_mod_q(a: list[Fraction], mod: list[Fraction]) -> list[Fraction]:
+    # Extended Euclidean algorithm in Q[t]
+    r0, r1 = poly_trim_q(list(mod)), poly_mod_q(a, mod)
+    s0, s1 = [Fraction(0)], [Fraction(1)]
+    while r1 != [Fraction(0)]:
+        q, r2 = poly_divmod_q(r0, r1)
+        r0, r1 = r1, r2
+        s0, s1 = s1, poly_sub_q(s0, poly_mul_q(q, s1))
+    if len(r0) != 1 or r0[0] == 0:
+        raise ValueError("Element is not invertible mod f")
+    inv_c = Fraction(1) / r0[0]
+    return poly_trim_q([c * inv_c for c in s0])
+
+
+def poly_eval_int_at_frac(coeffs_const_first: list[int], x: Fraction) -> Fraction:
+    # Evaluate P(p/q) * q^deg as exact integer, returning exact Fraction sign/value
+    p, q = x.numerator, x.denominator
+    acc = 0
+    q_pow = 1
+    deg = len(coeffs_const_first) - 1
+    # Horner: sum c_k p^k q^{deg-k}
+    for k in range(deg, -1, -1):
+        acc = acc * p + coeffs_const_first[k] * q_pow
+        if k > 0:
+            q_pow *= q
+    return Fraction(acc, q**deg)
+
+
+def poly_sign_int_at_frac(coeffs_const_first: list[int], x: Fraction) -> int:
+    p, q = x.numerator, x.denominator
+    acc = 0
+    q_pow = 1
+    deg = len(coeffs_const_first) - 1
+    for k in range(deg, -1, -1):
+        acc = acc * p + coeffs_const_first[k] * q_pow
+        if k > 0:
+            q_pow *= q
+    return 1 if acc > 0 else (-1 if acc < 0 else 0)
+
+
+def mobius_descartes_variations(coeffs_const_first: list[int], lo: Fraction, hi: Fraction) -> int:
+    """Exact Descartes sign variation count of P((lo + hi*u)/(1 + u)) * (1 + u)^d.
+
+    By Descartes' rule of signs + Mobius bijection (0, +inf) -> (lo, hi):
+    - variation count == 0 => zero roots in (lo, hi)
+    - variation count == 1 => EXACTLY ONE simple real root in (lo, hi)
+    Uses pure exact integer arithmetic!
+    """
+    if lo >= hi:
+        raise ValueError("lo must be < hi")
+    d = len(coeffs_const_first) - 1
+    # Common denominator D so lo = A/D, hi = B/D with D > 0
+    den = math.lcm(lo.denominator, hi.denominator)
+    A = lo.numerator * (den // lo.denominator)
+    B = hi.numerator * (den // hi.denominator)
+    # Q(u) = sum_{k=0}^d c_k * (A + B*u)^k * (D + D*u)^{d-k}
+    #      = sum_{k=0}^d (c_k * D^{d-k}) * (A + B*u)^k * (1 + u)^{d-k}
+    # Precompute powers of (A + B*u) and (1 + u) in Z[u]
+    # Even simpler: Horner in y = (A + B*u) / (D*(1 + u))!
+    # Start with acc = [c_d], then for k = d-1..0: acc = acc * (A + B*u) + c_k * (D*(1+u))^{d-k}
+    # Track cur_one_plus_u = (D*(1+u))^{m}
+    acc = [coeffs_const_first[d]]
+    denom_pow = [1]  # (D + D*u)^0
+    for k in range(d - 1, -1, -1):
+        # Multiply acc by (A + B*u)
+        new_acc = [0] * (len(acc) + 1)
+        for i, v in enumerate(acc):
+            new_acc[i] += v * A
+            new_acc[i + 1] += v * B
+        # Multiply denom_pow by (D + D*u)
+        new_dp = [0] * (len(denom_pow) + 1)
+        for i, v in enumerate(denom_pow):
+            vd = v * den
+            new_dp[i] += vd
+            new_dp[i + 1] += vd
+        ck = coeffs_const_first[k]
+        if ck != 0:
+            for i, v in enumerate(new_dp):
+                new_acc[i] += ck * v
+        acc = new_acc
+        denom_pow = new_dp
+
+    # Count sign variations of nonzero coefficients in acc
+    prev_sign = 0
+    variations = 0
+    for v in acc:
+        if v == 0:
+            continue
+        s = 1 if v > 0 else -1
+        if prev_sign != 0 and s != prev_sign:
+            variations += 1
+        prev_sign = s
+    return variations
+
+
+def poly_mul_int(a: list[int], b: list[int]) -> list[int]:
+    out = [0] * (len(a) + len(b) - 1)
+    for i, ai in enumerate(a):
+        if ai == 0:
+            continue
+        for j, bj in enumerate(b):
+            if bj != 0:
+                out[i + j] += ai * bj
+    return out
+
+
+def poly_mod_f_int_fast(a_q: list[Fraction], f_int: list[int]) -> list[Fraction]:
+    """Exact reduction of a_q in Q[t] modulo primitive integer polynomial f_int using integer arithmetic."""
+    a_q = poly_trim_q(list(a_q))
+    df = len(f_int) - 1
+    if len(a_q) - 1 < df:
+        return a_q
+    # Clear denominators of a_q
+    den = 1
+    for c in a_q:
+        if c.denominator != 1:
+            den = math.lcm(den, c.denominator)
+    rem = [c.numerator * (den // c.denominator) for c in a_q]
+    lc = f_int[-1]
+    scale = den
+    # Pseudo-division in Z[t], reducing by gcd every step to avoid integer blowup
+    for shift in range(len(rem) - 1 - df, -1, -1):
+        lead = rem[shift + df]
+        if lead == 0:
+            continue
+        g = math.gcd(abs(lead), abs(lc))
+        m_rem = lc // g
+        m_f = lead // g
+        if m_rem != 1:
+            rem = [v * m_rem for v in rem]
+            scale *= m_rem
+        for k in range(df + 1):
+            rem[shift + k] -= m_f * f_int[k]
+    rem = rem[:df]
+    # Reduce common gcd with scale
+    g_all = scale
+    for v in rem:
+        if v != 0:
+            g_all = math.gcd(g_all, abs(v))
+    if g_all > 1:
+        rem = [v // g_all for v in rem]
+        scale //= g_all
+    return poly_trim_q([Fraction(v, scale) for v in rem])
+
+
+def poly_mul_mod_f_fast(a_q: list[Fraction], b_q: list[Fraction], f_int: list[int]) -> list[Fraction]:
+    """Fast exact product (a_q * b_q) mod f_int in Q[t] via cleared integer multiplication."""
+    if a_q == [Fraction(0)] or b_q == [Fraction(0)]:
+        return [Fraction(0)]
+    den_a = 1
+    for c in a_q:
+        if c.denominator != 1:
+            den_a = math.lcm(den_a, c.denominator)
+    den_b = 1
+    for c in b_q:
+        if c.denominator != 1:
+            den_b = math.lcm(den_b, c.denominator)
+    ai = [c.numerator * (den_a // c.denominator) for c in a_q]
+    bi = [c.numerator * (den_b // c.denominator) for c in b_q]
+    prod = poly_mul_int(ai, bi)
+    scale = den_a * den_b
+    df = len(f_int) - 1
+    lc = f_int[-1]
+    if len(prod) - 1 >= df:
+        for shift in range(len(prod) - 1 - df, -1, -1):
+            lead = prod[shift + df]
+            if lead == 0:
+                continue
+            g = math.gcd(abs(lead), abs(lc))
+            m_rem = lc // g
+            m_f = lead // g
+            if m_rem != 1:
+                prod = [v * m_rem for v in prod]
+                scale *= m_rem
+            for k in range(df + 1):
+                prod[shift + k] -= m_f * f_int[k]
+        prod = prod[:df]
+    g_all = scale
+    for v in prod:
+        if v != 0:
+            g_all = math.gcd(g_all, abs(v))
+    if g_all > 1:
+        prod = [v // g_all for v in prod]
+        scale //= g_all
+    return poly_trim_q([Fraction(v, scale) for v in prod])
+
+
+def check_s_poly_divisible_by_f(f_int: list[int], s_poly_int: list[int], num_s: list[int], den_s: list[int]) -> bool:
+    """Prove f(t) | den_s(t)^d * s_poly(num_s(t)/den_s(t)) in Q[t] via exact integer/Fraction division."""
+    d = len(s_poly_int) - 1
+    # Horner: acc = [s_poly_int[d]]; den_pow = [1]
+    acc = [s_poly_int[d]]
+    den_pow = [1]
+    for k in range(d - 1, -1, -1):
+        acc = poly_mul_int(acc, num_s)
+        den_pow = poly_mul_int(den_pow, den_s)
+        ck = s_poly_int[k]
+        if ck != 0:
+            if len(den_pow) > len(acc):
+                acc.extend([0] * (len(den_pow) - len(acc)))
+            for i, v in enumerate(den_pow):
+                acc[i] += ck * v
+    # Now divide acc by f_int using exact Fraction polynomial division
+    _, rem = poly_divmod_q([Fraction(c) for c in acc], [Fraction(c) for c in f_int])
+    return rem == [Fraction(0)]
+
+
+# ---------------------------------------------------------------------------
+# Rigorous exact dyadic interval arithmetic: [lo / 2^B, hi / 2^B]
+# ---------------------------------------------------------------------------
+class DyadicInterval:
+    """Represents exact closed interval [lo / 2^bits, hi / 2^bits] with lo, hi: int."""
+
+    __slots__ = ("lo", "hi", "bits")
+
+    def __init__(self, lo: int, hi: int, bits: int) -> None:
+        if lo > hi:
+            raise ValueError("Inverted dyadic interval")
+        self.lo = lo
+        self.hi = hi
+        self.bits = bits
+
+    @classmethod
+    def from_fraction(cls, q: Fraction, bits: int) -> DyadicInterval:
+        num = q.numerator << bits
+        den = q.denominator
+        lo = num // den
+        hi = -((-num) // den)
+        return cls(lo, hi, bits)
+
+    def __add__(self, other: DyadicInterval) -> DyadicInterval:
+        assert self.bits == other.bits
+        return DyadicInterval(self.lo + other.lo, self.hi + other.hi, self.bits)
+
+    def __sub__(self, other: DyadicInterval) -> DyadicInterval:
+        assert self.bits == other.bits
+        return DyadicInterval(self.lo - other.hi, self.hi - other.lo, self.bits)
+
+    def __neg__(self) -> DyadicInterval:
+        return DyadicInterval(-self.hi, -self.lo, self.bits)
+
+    def __mul__(self, other: DyadicInterval) -> DyadicInterval:
+        assert self.bits == other.bits
+        b = self.bits
+        p1 = self.lo * other.lo
+        p2 = self.lo * other.hi
+        p3 = self.hi * other.lo
+        p4 = self.hi * other.hi
+        mn = min(p1, p2, p3, p4)
+        mx = max(p1, p2, p3, p4)
+        # Floor for lower bound, ceil for upper bound when dividing by 2^b
+        lo = mn >> b
+        hi = -((-mx) >> b)
+        return DyadicInterval(lo, hi, b)
+
+    def scale_half(self) -> DyadicInterval:
+        # Divide by 2 outward
+        lo = self.lo >> 1
+        hi = -((-self.hi) >> 1)
+        return DyadicInterval(lo, hi, self.bits)
+
+    def div_positive(self, other: DyadicInterval) -> DyadicInterval:
+        """Exact outward-rounded division self / other where other.lo > 0."""
+        assert self.bits == other.bits and other.lo > 0
+        b = self.bits
+        # Quotients of endpoints scaled by 2^b
+        if self.lo >= 0:
+            lo = (self.lo << b) // other.hi
+            hi = -((-(self.hi << b)) // other.lo)
+        elif self.hi <= 0:
+            lo = (self.lo << b) // other.lo
+            hi = -((-(self.hi << b)) // other.hi)
+        else:
+            lo = (self.lo << b) // other.lo
+            hi = -((-(self.hi << b)) // other.lo)
+        return DyadicInterval(lo, hi, b)
+
+    def sign(self) -> int:
+        """Returns +1 if strictly > 0, -1 if strictly < 0, 0 if interval contains 0."""
+        if self.lo > 0:
+            return 1
+        if self.hi < 0:
+            return -1
+        return 0
+
+    def to_float(self) -> float:
+        return float(Fraction(self.lo + self.hi, 1 << (self.bits + 1)))
+
+
+def refine_root_dyadic(f_int: list[int], lo: Fraction, hi: Fraction, bits: int) -> DyadicInterval:
+    """Refine unique root of f_int in (lo, hi) to exact dyadic interval [k/2^bits, (k+1)/2^bits]."""
+    s_lo = poly_sign_int_at_frac(f_int, lo)
+    s_hi = poly_sign_int_at_frac(f_int, hi)
+    if s_lo == 0 or s_hi == 0 or s_lo == s_hi:
+        raise ValueError("Root not strictly bracketed by sign change")
+    a, b = lo, hi
+    sa = s_lo
+    target = Fraction(1, 1 << (bits + 4))
+    while b - a > target:
+        mid = (a + b) / 2
+        sm = poly_sign_int_at_frac(f_int, mid)
+        if sm == 0:
+            a = b = mid
+            break
+        if sm == sa:
+            a = mid
+        else:
+            b = mid
+    # Convert [a, b] outward into [lo_int / 2^bits, hi_int / 2^bits]
+    lo_int = (a.numerator << bits) // a.denominator
+    hi_int = -((-(b.numerator << bits)) // b.denominator)
+    # Re-verify sign change at the exact dyadic endpoints!
+    fa = poly_sign_int_at_frac(f_int, Fraction(lo_int, 1 << bits))
+    fb = poly_sign_int_at_frac(f_int, Fraction(hi_int, 1 << bits))
+    if fa == 0 and fb == 0:
+        raise ValueError("Unexpected zero at both dyadic endpoints")
+    assert fa * fb <= 0 and (fa != 0 or fb != 0)
+    return DyadicInterval(lo_int, hi_int, bits)
+
+
+def eval_poly_dyadic(coeffs_q: list[Fraction], t_iv: DyadicInterval) -> DyadicInterval:
+    """Evaluate sum_k c_k t^k via Horner using exact outward-rounded dyadic intervals."""
+    bits = t_iv.bits
+    if not coeffs_q:
+        return DyadicInterval(0, 0, bits)
+    acc = DyadicInterval.from_fraction(coeffs_q[-1], bits)
+    for k in range(len(coeffs_q) - 2, -1, -1):
+        acc = acc * t_iv + DyadicInterval.from_fraction(coeffs_q[k], bits)
+    return acc
+
+
+# ---------------------------------------------------------------------------
+# Full degree-70 algebraic verification for n = 297
+# ---------------------------------------------------------------------------
+def verify_n297_algebraic(
+    minpoly_data: dict[str, Any],
+    side_poly_data: dict[str, Any],
+    dom_tilt_data: dict[str, Any],
+    biv_data: dict[str, Any],
+    s_rat_n297: Fraction,
+    s_alg_cert_n297: Fraction,
+) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    assert minpoly_data["n"] == 297
+    f_int = [int(c) for c in minpoly_data["field"]["f"]]
+    deg_f = len(f_int) - 1
+    assert deg_f == 70
+    f_q = [Fraction(c) for c in f_int]
+
+    t_lo = parse_frac(minpoly_data["field"]["t_interval"][0])
+    t_hi = parse_frac(minpoly_data["field"]["t_interval"][1])
+
+    # Verify dominant_tilt.json matches field.f and its isolating interval is nested inside t_interval
+    dom_f = [int(c) for c in dom_tilt_data["coefficients_constant_first"]]
+    assert dom_f == f_int, "dominant_tilt polynomial differs from field.f"
+    dom_lo = parse_frac(dom_tilt_data["interval"][0])
+    dom_hi = parse_frac(dom_tilt_data["interval"][1])
+    assert t_lo <= dom_lo < dom_hi <= t_hi, "dominant_tilt interval not nested in minpoly t_interval"
+    assert poly_sign_int_at_frac(f_int, dom_lo) * poly_sign_int_at_frac(f_int, dom_hi) < 0
+    assert mobius_descartes_variations(f_int, dom_lo, dom_hi) == 1
+
+    # Exact root uniqueness of f in (t_lo, t_hi) via Mobius-Descartes
+    f_sign_lo = poly_sign_int_at_frac(f_int, t_lo)
+    f_sign_hi = poly_sign_int_at_frac(f_int, t_hi)
+    assert f_sign_lo * f_sign_hi < 0, "f does not change sign on t_interval"
+    f_vars = mobius_descartes_variations(f_int, t_lo, t_hi)
+    assert f_vars == 1, f"Expected 1 Descartes variation for f, got {f_vars}"
+
+    # Verify S_poly isolation and exact relation S = (7 t^2 + 28 t - 19)/(t^2 + 2t - 1)
+    s_poly_int = [int(c) for c in minpoly_data["S"]["poly"]]
+    assert s_poly_int == [int(c) for c in side_poly_data["coefficients_constant_first"]]
+    assert len(s_poly_int) - 1 == 70
+    s_lo = parse_frac(minpoly_data["S"]["interval"][0])
+    s_hi = parse_frac(minpoly_data["S"]["interval"][1])
+    s_sign_lo = poly_sign_int_at_frac(s_poly_int, s_lo)
+    s_sign_hi = poly_sign_int_at_frac(s_poly_int, s_hi)
+    assert s_sign_lo * s_sign_hi < 0, "S_poly does not change sign on S_interval"
+    s_vars = mobius_descartes_variations(s_poly_int, s_lo, s_hi)
+    assert s_vars == 1, f"Expected 1 Descartes variation for S_poly, got {s_vars}"
+
+    s_in_k = poly_trim_q([parse_frac(c) for c in minpoly_data["S"]["in_K"]])
+    num_s_int = [int(c) for c in dom_tilt_data["side_numerator_constant_first"]]
+    den_s_int = [int(c) for c in dom_tilt_data["side_denominator_constant_first"]]
+    assert num_s_int == [-19, 28, 7]
+    assert den_s_int == [-1, 2, 1]
+    # Exact identity in Q[t]/(f(t)): S_in_K * (t^2 + 2t - 1) - (7t^2 + 28t - 19) == 0 mod f(t)
+    lhs_s = poly_mod_q(poly_mul_q(s_in_k, [Fraction(c) for c in den_s_int]), f_q)
+    rhs_s = poly_mod_q([Fraction(c) for c in num_s_int], f_q)
+    assert lhs_s == rhs_s, "S_in_K != (7t^2+28t-19)/(t^2+2t-1) mod f(t)"
+
+    # Exact divisibility: f(t) | (t^2+2t-1)^70 * S_poly((7t^2+28t-19)/(t^2+2t-1))
+    s_poly_divisible = check_s_poly_divisible_by_f(f_int, s_poly_int, num_s_int, den_s_int)
+    assert s_poly_divisible, "S_poly(S_in_K) != 0 mod f(t)"
+
+    # Refine t to certified 1024-bit dyadic interval (>308 decimal digits, resolves 200-digit cert)
+    BITS = 1024
+    t_iv = refine_root_dyadic(f_int, t_lo, t_hi, BITS)
+    s_iv = eval_poly_dyadic(s_in_k, t_iv)
+    # Verify certified s_iv lies strictly inside (s_lo, s_hi) and strictly below s_alg_cert_n297 < s_rat_n297
+    s_lo_iv = DyadicInterval.from_fraction(s_lo, BITS)
+    s_hi_iv = DyadicInterval.from_fraction(s_hi, BITS)
+    assert (s_iv - s_lo_iv).sign() == 1, "S_in_K not strictly above s_lo"
+    assert (s_hi_iv - s_iv).sign() == 1, "S_in_K not strictly below s_hi"
+    s_alg_cert_iv = DyadicInterval.from_fraction(s_alg_cert_n297, BITS)
+    s_rat_iv = DyadicInterval.from_fraction(s_rat_n297, BITS)
+    assert (s_alg_cert_iv - s_iv).sign() == 1, "S_alg not strictly below algebraic/n297.cert"
+    assert (s_rat_iv - s_alg_cert_iv).sign() == 1, "algebraic/n297.cert not strictly below rational/n297.cert"
+    gap_rat_minus_alg_lo = s_rat_n297 - Fraction(s_iv.hi, 1 << BITS)
+    gap_rat_minus_alg_hi = s_rat_n297 - Fraction(s_iv.lo, 1 << BITS)
+    assert gap_rat_minus_alg_lo > 0
+    gap_algcert_minus_alg_lo = s_alg_cert_n297 - Fraction(s_iv.hi, 1 << BITS)
+    assert gap_algcert_minus_alg_lo > 0
+
+    # Build exact (c_num, s_num, D) in Q[t]/(f(t)) with c = c_num/D, s = s_num/D, D = 1 + u^2 > 0
+    # Register both the 3 declared classes (for bivariate cross-check) AND every distinct sq["u"]!
+    classes_raw = minpoly_data["classes"]
+    assert len(classes_raw) == 3
+    one_iv = DyadicInterval.from_fraction(Fraction(1), BITS)
+
+    u_to_idx: dict[tuple[str, ...], int] = {}
+    class_u_poly: list[list[Fraction]] = []
+    class_cn_poly: list[list[Fraction]] = []
+    class_sn_poly: list[list[Fraction]] = []
+    class_d_poly: list[list[Fraction]] = []
+    class_c_iv: list[DyadicInterval] = []
+    class_s_iv: list[DyadicInterval] = []
+
+    def register_u(u_strs: list[str]) -> int:
+        key = tuple(u_strs)
+        if key in u_to_idx:
+            return u_to_idx[key]
+        idx = len(class_u_poly)
+        u_p = poly_trim_q([parse_frac(c) for c in u_strs])
+        u2 = poly_mul_mod_f_fast(u_p, u_p, f_int)
+        d_p = poly_add_q([Fraction(1)], u2)
+        cn_p = poly_sub_q([Fraction(1)], u2)
+        sn_p = [Fraction(2) * x for x in u_p]
+        lhs_pyth = poly_add_q(poly_mul_mod_f_fast(cn_p, cn_p, f_int), poly_mul_mod_f_fast(sn_p, sn_p, f_int))
+        rhs_pyth = poly_mul_mod_f_fast(d_p, d_p, f_int)
+        assert lhs_pyth == rhs_pyth, "c_num^2 + s_num^2 != D^2 mod f(t)"
+        u_iv = eval_poly_dyadic(u_p, t_iv)
+        u2_iv = u_iv * u_iv
+        d_iv = one_iv + u2_iv
+        assert d_iv.sign() == 1
+        c_iv = (one_iv - u2_iv).div_positive(d_iv)
+        s_iv_cl = (u_iv + u_iv).div_positive(d_iv)
+        u_to_idx[key] = idx
+        class_u_poly.append(u_p)
+        class_cn_poly.append(cn_p)
+        class_sn_poly.append(sn_p)
+        class_d_poly.append(d_p)
+        class_c_iv.append(c_iv)
+        class_s_iv.append(s_iv_cl)
+        return idx
+
+    for cl in classes_raw:
+        register_u(cl["u"])
+    squares_raw = minpoly_data["squares"]
+    assert len(squares_raw) == 297
+    for sq in squares_raw:
+        assert int(sq["m"]) == 0, f"Unexpected nonzero m={sq['m']}"
+        register_u(sq["u"])
+
+    # Cross-check bivariate angular equations at (t1 = class_u[1], t2 = class_u[2])
+    biv_eq_zero = []
+    u1_p = class_u_poly[1]
+    u2_p = class_u_poly[2]
+    assert u1_p == [Fraction(0), Fraction(1)], "class 1 u != t"
+    # Precompute powers of u1_p (= t) and u2_p mod f(t) using fast integer-cleared arithmetic
+    max_d1 = max(e[0] for eq in biv_data["angular_equations"] for e in eq)
+    max_d2 = max(e[1] for eq in biv_data["angular_equations"] for e in eq)
+    pows_u1 = [[Fraction(1)]]
+    for _ in range(max_d1):
+        pows_u1.append(poly_mul_mod_f_fast(pows_u1[-1], u1_p, f_int))
+    pows_u2 = [[Fraction(1)]]
+    for _ in range(max_d2):
+        pows_u2.append(poly_mul_mod_f_fast(pows_u2[-1], u2_p, f_int))
+    for eq in biv_data["angular_equations"]:
+        acc_eq = [Fraction(0)]
+        for e1, e2, coeff_str in eq:
+            cf = parse_frac(coeff_str)
+            term = poly_mul_mod_f_fast(pows_u1[e1], pows_u2[e2], f_int)
+            acc_eq = poly_add_q(acc_eq, [cf * x for x in term])
+        acc_eq = poly_mod_f_int_fast(acc_eq, f_int)
+        assert acc_eq == [Fraction(0)], "Bivariate angular equation did not vanish mod f(t)"
+        biv_eq_zero.append(True)
+    print(f"[alg297] field + side + bivariate checked in {time.perf_counter() - t0:.2f}s", file=sys.stderr, flush=True)
+
+    # Decode all 297 squares: exact Q[t]/(f(t)) numerators (over orientation D_m) + 1024-bit dyadic corners
+    half = Fraction(1, 2)
+    # Precompute S * D_m mod f(t) for wall contact checks
+    s_times_d = [poly_mul_mod_f_fast(s_in_k, dp, f_int) for dp in class_d_poly]
+    sq_corners_num: list[tuple[tuple[list[Fraction], list[Fraction]], ...]] = []
+    sq_corners_iv: list[tuple[tuple[DyadicInterval, DyadicInterval], ...]] = []
+    sq_cls: list[int] = []
+    sq_bbox_iv: list[tuple[DyadicInterval, DyadicInterval, DyadicInterval, DyadicInterval]] = []
+
+    wall_strict_count = 0
+    wall_exact_contact_count = 0
+    wall_exact_contact_witnesses: list[tuple[int, int, str]] = []
+
+    for i, sq in enumerate(squares_raw):
+        m = u_to_idx[tuple(sq["u"])]
+        sq_cls.append(m)
+        xp = poly_trim_q([parse_frac(c) for c in sq["x"]])
+        yp = poly_trim_q([parse_frac(c) for c in sq["y"]])
+        dp = class_d_poly[m]
+        cnp = class_cn_poly[m]
+        snp = class_sn_poly[m]
+        # Exact vertex numerators multiplied by D_m: D_m * vx = D_m * x ± c_num/2 ± s_num/2
+        dxp = xp if m == 0 else poly_mul_mod_f_fast(xp, dp, f_int)
+        dyp = yp if m == 0 else poly_mul_mod_f_fast(yp, dp, f_int)
+        hcnp = [half * v for v in cnp]
+        hsnp = [half * v for v in snp]
+
+        c0 = (poly_add_q(poly_sub_q(dxp, hcnp), hsnp), poly_sub_q(poly_sub_q(dyp, hsnp), hcnp))
+        c1 = (poly_add_q(poly_add_q(dxp, hcnp), hsnp), poly_sub_q(poly_add_q(dyp, hsnp), hcnp))
+        c2 = (poly_sub_q(poly_add_q(dxp, hcnp), hsnp), poly_add_q(poly_add_q(dyp, hsnp), hcnp))
+        c3 = (poly_sub_q(poly_sub_q(dxp, hcnp), hsnp), poly_add_q(poly_sub_q(dyp, hsnp), hcnp))
+        corners_n = (c0, c1, c2, c3)
+        sq_corners_num.append(corners_n)
+
+        # Evaluate center and corners in 1024-bit dyadic intervals
+        x_iv = eval_poly_dyadic(xp, t_iv)
+        y_iv = eval_poly_dyadic(yp, t_iv)
+        hc_iv = class_c_iv[m].scale_half()
+        hs_iv = class_s_iv[m].scale_half()
+        ci0 = (x_iv - hc_iv + hs_iv, y_iv - hs_iv - hc_iv)
+        ci1 = (x_iv + hc_iv + hs_iv, y_iv + hs_iv - hc_iv)
+        ci2 = (x_iv + hc_iv - hs_iv, y_iv + hs_iv + hc_iv)
+        ci3 = (x_iv - hc_iv - hs_iv, y_iv - hs_iv + hc_iv)
+        corners_iv = (ci0, ci1, ci2, ci3)
+        sq_corners_iv.append(corners_iv)
+
+        # Bounding box intervals (outward)
+        xlo = DyadicInterval(min(p[0].lo for p in corners_iv), min(p[0].hi for p in corners_iv), BITS)
+        xhi = DyadicInterval(max(p[0].lo for p in corners_iv), max(p[0].hi for p in corners_iv), BITS)
+        ylo = DyadicInterval(min(p[1].lo for p in corners_iv), min(p[1].hi for p in corners_iv), BITS)
+        yhi = DyadicInterval(max(p[1].lo for p in corners_iv), max(p[1].hi for p in corners_iv), BITS)
+        sq_bbox_iv.append((xlo, xhi, ylo, yhi))
+
+        # Vertex containment: 0 <= vx <= S and 0 <= vy <= S
+        sd_m = s_times_d[m]
+        for vi, ((vxn, vyn), (vx_iv, vy_iv)) in enumerate(zip(corners_n, corners_iv, strict=True)):
+            sg = vx_iv.sign()
+            if sg == 1:
+                wall_strict_count += 1
+            elif sg == 0:
+                assert poly_mod_f_int_fast(vxn, f_int) == [Fraction(0)], f"Square {i} v{vi} x ambiguous but nonzero"
+                wall_exact_contact_count += 1
+                wall_exact_contact_witnesses.append((i, vi, "x=0"))
+            else:
+                raise AssertionError(f"Square {i} v{vi} x < 0")
+            sg = (s_iv - vx_iv).sign()
+            if sg == 1:
+                wall_strict_count += 1
+            elif sg == 0:
+                assert poly_mod_f_int_fast(poly_sub_q(sd_m, vxn), f_int) == [Fraction(0)], f"Square {i} v{vi} S-x ambiguous"
+                wall_exact_contact_count += 1
+                wall_exact_contact_witnesses.append((i, vi, "x=S"))
+            else:
+                raise AssertionError(f"Square {i} v{vi} x > S")
+            sg = vy_iv.sign()
+            if sg == 1:
+                wall_strict_count += 1
+            elif sg == 0:
+                assert poly_mod_f_int_fast(vyn, f_int) == [Fraction(0)], f"Square {i} v{vi} y ambiguous but nonzero"
+                wall_exact_contact_count += 1
+                wall_exact_contact_witnesses.append((i, vi, "y=0"))
+            else:
+                raise AssertionError(f"Square {i} v{vi} y < 0")
+            sg = (s_iv - vy_iv).sign()
+            if sg == 1:
+                wall_strict_count += 1
+            elif sg == 0:
+                assert poly_mod_f_int_fast(poly_sub_q(sd_m, vyn), f_int) == [Fraction(0)], f"Square {i} v{vi} S-y ambiguous"
+                wall_exact_contact_count += 1
+                wall_exact_contact_witnesses.append((i, vi, "y=S"))
+            else:
+                raise AssertionError(f"Square {i} v{vi} y > S")
+    print(f"[alg297] walls checked ({wall_exact_contact_count} exact contacts) in {time.perf_counter() - t0:.2f}s", file=sys.stderr, flush=True)
+
+    # Pairwise non-overlap over all 43,956 pairs
+    pairs_coord_strict = 0
+    pairs_coord_exact_contact = 0
+    pairs_edge_strict = 0
+    pairs_edge_exact_contact = 0
+    sample_contact_pair: tuple[int, int, int, int, tuple[DyadicInterval, DyadicInterval]] | None = None
+
+    for i in range(297):
+        ix0, ix1, iy0, iy1 = sq_bbox_iv[i]
+        ci_iv = sq_corners_iv[i]
+        mi = sq_cls[i]
+        for j in range(i + 1, 297):
+            jx0, jx1, jy0, jy1 = sq_bbox_iv[j]
+            # Strict coordinate-axis separation?
+            if (
+                (jx0 - ix1).sign() == 1
+                or (ix0 - jx1).sign() == 1
+                or (jy0 - iy1).sign() == 1
+                or (iy0 - jy1).sign() == 1
+            ):
+                pairs_coord_strict += 1
+                continue
+
+            # Test axes: x, y, plus edge axes of i and j (deduplicated by class)
+            cj_iv = sq_corners_iv[j]
+            mj = sq_cls[j]
+
+            # Check strict separation on edge axes first
+            axes_iv: list[tuple[DyadicInterval, DyadicInterval, int, int]] = []
+            # (ax_iv, ay_iv, cls_id, axis_idx: 0=(c,s), 1=(-s,c))
+            for cls_id in (mi,) if mi == mj else (mi, mj):
+                c_iv = class_c_iv[cls_id]
+                s_iv_cl = class_s_iv[cls_id]
+                axes_iv.append((c_iv, s_iv_cl, cls_id, 0))
+                axes_iv.append((-s_iv_cl, c_iv, cls_id, 1))
+
+            decided = False
+            ambiguous_axes: list[tuple[int, int, int, int, int]] = []
+            # (cls_id, axis_idx, direction(+1: j-i, -1: i-j), vi_idx, vj_idx)
+            for ax_iv, ay_iv, cls_id, axis_idx in axes_iv:
+                pi = [p[0] * ax_iv + p[1] * ay_iv for p in ci_iv]
+                pj = [p[0] * ax_iv + p[1] * ay_iv for p in cj_iv]
+                # Find max(pi) and min(pj) conservatively
+                # For gap1 = min(pj) - max(pi): lower bound is min(p.lo for p in pj) - max(p.hi for p in pi)
+                max_pi_hi = max(p.hi for p in pi)
+                min_pj_lo = min(p.lo for p in pj)
+                if min_pj_lo > max_pi_hi:
+                    if cls_id == 0:
+                        pairs_coord_strict += 1
+                    else:
+                        pairs_edge_strict += 1
+                    decided = True
+                    break
+                max_pj_hi = max(p.hi for p in pj)
+                min_pi_lo = min(p.lo for p in pi)
+                if min_pi_lo > max_pj_hi:
+                    if cls_id == 0:
+                        pairs_coord_strict += 1
+                    else:
+                        pairs_edge_strict += 1
+                    decided = True
+                    break
+                # Could gap1 == 0? (upper bound >= 0: min(p.hi for p in pj) >= max(p.lo for p in pi))
+                if min(p.hi for p in pj) >= max(p.lo for p in pi):
+                    ambiguous_axes.append((cls_id, axis_idx, 1, 0, 0))
+                if min(p.hi for p in pi) >= max(p.lo for p in pj):
+                    ambiguous_axes.append((cls_id, axis_idx, -1, 0, 0))
+
+            if decided:
+                continue
+
+            # Exact polynomial verification in Q[t]/(f(t)) for exact contact!
+            # Clear strictly positive denominators D_ma, D_mb, D_cls:
+            # D_ma * D_mb * D_cls * ((va - vb) . axis) = (D_mb * va_num - D_ma * vb_num) . axis_num == 0 mod f(t)
+            ci_n = sq_corners_num[i]
+            cj_n = sq_corners_num[j]
+            exact_ok = False
+            for cls_id, axis_idx, direction, _, _ in ambiguous_axes:
+                if axis_idx == 0:
+                    ax_n, ay_n = class_cn_poly[cls_id], class_sn_poly[cls_id]
+                    ax_iv, ay_iv = class_c_iv[cls_id], class_s_iv[cls_id]
+                else:
+                    ax_n = [-v for v in class_sn_poly[cls_id]]
+                    ay_n = class_cn_poly[cls_id]
+                    ax_iv, ay_iv = -class_s_iv[cls_id], class_c_iv[cls_id]
+
+                pi_iv = [p[0] * ax_iv + p[1] * ay_iv for p in ci_iv]
+                pj_iv = [p[0] * ax_iv + p[1] * ay_iv for p in cj_iv]
+
+                ma = mj if direction == 1 else mi
+                mb = mi if direction == 1 else mj
+                d_ma = class_d_poly[ma]
+                d_mb = class_d_poly[mb]
+
+                all_nonneg = True
+                for va in range(4):
+                    pa_iv = pj_iv[va] if direction == 1 else pi_iv[va]
+                    for vb in range(4):
+                        pb_iv = pi_iv[vb] if direction == 1 else pj_iv[vb]
+                        sg = (pa_iv - pb_iv).sign()
+                        if sg == 1:
+                            continue
+                        if sg == -1:
+                            all_nonneg = False
+                            break
+                        # Ambiguous (exact contact!): verify cleared numerator == 0 mod f(t)
+                        va_n = cj_n[va] if direction == 1 else ci_n[va]
+                        vb_n = ci_n[vb] if direction == 1 else cj_n[vb]
+                        if ma == mb:
+                            dx_n = poly_sub_q(va_n[0], vb_n[0])
+                            dy_n = poly_sub_q(va_n[1], vb_n[1])
+                        else:
+                            dx_n = poly_sub_q(
+                                poly_mul_mod_f_fast(va_n[0], d_mb, f_int),
+                                poly_mul_mod_f_fast(vb_n[0], d_ma, f_int),
+                            )
+                            dy_n = poly_sub_q(
+                                poly_mul_mod_f_fast(va_n[1], d_mb, f_int),
+                                poly_mul_mod_f_fast(vb_n[1], d_ma, f_int),
+                            )
+                        if cls_id == 0:
+                            diff_p = dx_n if axis_idx == 0 else dy_n
+                        else:
+                            t1 = poly_mul_mod_f_fast(dx_n, ax_n, f_int)
+                            t2 = poly_mul_mod_f_fast(dy_n, ay_n, f_int)
+                            diff_p = poly_add_q(t1, t2)
+                        if diff_p == [Fraction(0)]:
+                            continue
+                        # Nonzero mod f: refine root to 2048 bits to prove strict sign!
+                        t_hi_iv = refine_root_dyadic(f_int, t_lo, t_hi, 2048)
+                        sg2 = eval_poly_dyadic(diff_p, t_hi_iv).sign()
+                        if sg2 != 1:
+                            all_nonneg = False
+                            break
+                    if not all_nonneg:
+                        break
+                if all_nonneg:
+                    exact_ok = True
+                    if cls_id == 0:
+                        pairs_coord_exact_contact += 1
+                    else:
+                        pairs_edge_exact_contact += 1
+                    if sample_contact_pair is None:
+                        sample_contact_pair = (i, j, cls_id, axis_idx, (ax_iv, ay_iv))
+                    break
+
+            if not exact_ok:
+                raise AssertionError(f"Degree-70 pair ({i}, {j}) failed separation!")
+
+    total_pairs = 297 * 296 // 2
+    assert pairs_coord_strict + pairs_coord_exact_contact + pairs_edge_strict + pairs_edge_exact_contact == total_pairs
+
+    # Sharp negative controls on the degree-70 configuration!
+    eps_iv = DyadicInterval.from_fraction(Fraction(1, 10**90), BITS)
+    # 1. Shrink S by 10^-90 -> some exact wall contact vertex now strictly violates vx <= S - eps
+    s_shrunk = s_iv - eps_iv
+    wall_shrink_failed = None
+    for i, vi, which in wall_exact_contact_witnesses:
+        if which == "x=S":
+            vx_iv = sq_corners_iv[i][vi][0]
+            if (s_shrunk - vx_iv).sign() == -1:
+                wall_shrink_failed = (i, vi, which)
+                break
+        elif which == "y=S":
+            vy_iv = sq_corners_iv[i][vi][1]
+            if (s_shrunk - vy_iv).sign() == -1:
+                wall_shrink_failed = (i, vi, which)
+                break
+    assert wall_shrink_failed is not None, "Degree-70 wall shrink control did not reject"
+
+    # 2. Duplicate square control: square 0 vs square 0 has strictly negative gap on all 4 axes
+    ci0 = sq_corners_iv[0]
+    m0 = sq_cls[0]
+    dup_separated = False
+    for ax_iv, ay_iv in ((class_c_iv[m0], class_s_iv[m0]), (-class_s_iv[m0], class_c_iv[m0])):
+        proj = [p[0] * ax_iv + p[1] * ay_iv for p in ci0]
+        if min(p.hi for p in proj) >= max(p.lo for p in proj):
+            dup_separated = True
+    assert not dup_separated, "Degree-70 duplicate square control unexpectedly separated"
+
+    # 3. Outside-box control: shifting square 0 by +S fails vx <= S strictly on its right vertices
+    outside_rejected = any((s_iv - (pt[0] + s_iv)).sign() == -1 for pt in sq_corners_iv[0])
+    assert outside_rejected, "Degree-70 outside-box control did not reject"
+
+    # 4. Inward shift of a touching pair by 10^-90 along its contact normal strictly overlaps
+    assert sample_contact_pair is not None
+    ci_idx, cj_idx, _, _, (c_ax, c_ay) = sample_contact_pair
+    # Determine which way pair separates along (c_ax, c_ay)
+    pi_c = [p[0] * c_ax + p[1] * c_ay for p in sq_corners_iv[ci_idx]]
+    pj_c = [p[0] * c_ax + p[1] * c_ay for p in sq_corners_iv[cj_idx]]
+    # Shift j toward i by eps_iv along contact normal
+    if min(p.hi for p in pj_c) >= max(p.lo for p in pi_c):
+        # j is above i along (c_ax, c_ay); shift j by -eps_iv * (c_ax, c_ay)
+        sh_j = tuple((p[0] - eps_iv * c_ax, p[1] - eps_iv * c_ay) for p in sq_corners_iv[cj_idx])
+    else:
+        sh_j = tuple((p[0] + eps_iv * c_ax, p[1] + eps_iv * c_ay) for p in sq_corners_iv[cj_idx])
+    # Verify NO axis separates sq_corners_iv[ci_idx] and sh_j
+    inward_sep = False
+    for cls_id in {sq_cls[ci_idx], sq_cls[cj_idx]}:
+        for ax_iv, ay_iv in ((class_c_iv[cls_id], class_s_iv[cls_id]), (-class_s_iv[cls_id], class_c_iv[cls_id])):
+            p_i = [p[0] * ax_iv + p[1] * ay_iv for p in sq_corners_iv[ci_idx]]
+            p_j = [p[0] * ax_iv + p[1] * ay_iv for p in sh_j]
+            if min(p.hi for p in p_j) >= max(p.lo for p in p_i) or min(p.hi for p in p_i) >= max(p.lo for p in p_j):
+                inward_sep = True
+    assert not inward_sep, "Degree-70 touching pair inward 10^-90 control unexpectedly separated"
+
+    elapsed = time.perf_counter() - t0
+    return {
+        "ok": True,
+        "n": 297,
+        "field_degree": deg_f,
+        "s_poly_degree": len(s_poly_int) - 1,
+        "f_descartes_variations": f_vars,
+        "s_poly_descartes_variations": s_vars,
+        "s_formula_exact_mod_f": True,
+        "s_poly_divisible_by_f": s_poly_divisible,
+        "bivariate_angular_equations_zero_mod_f": biv_eq_zero,
+        "s_approx_float": s_iv.to_float(),
+        "s_interval": [str(s_lo), str(s_hi)],
+        "s_ceil_12": ceil_decimal_str(s_hi, 12),
+        "strictly_below_alg_cert": True,
+        "strictly_below_rat_cert": True,
+        "gap_rat_minus_alg_approx": f"{float(gap_rat_minus_alg_lo):.6e}",
+        "gap_algcert_minus_alg_approx": f"{float(gap_algcert_minus_alg_lo):.6e}",
+        "dyadic_bits": BITS,
+        "vertex_checks": 297 * 4,
+        "wall_strict_inequalities": wall_strict_count,
+        "wall_exact_contacts": wall_exact_contact_count,
+        "pairs_total": total_pairs,
+        "pairs_coord_strict": pairs_coord_strict,
+        "pairs_coord_exact_contact": pairs_coord_exact_contact,
+        "pairs_edge_strict": pairs_edge_strict,
+        "pairs_edge_exact_contact": pairs_edge_exact_contact,
+        "controls": {
+            "wall_shrink_1e_90_reject": {"ok": False, "witness": list(wall_shrink_failed)},
+            "duplicate_square_reject": {"ok": False, "pair": [0, 0]},
+            "outside_box_reject": {"ok": False, "square": 0},
+            "touching_pair_inward_1e_90_reject": {"ok": False, "pair": [ci_idx, cj_idx]},
+        },
+        "elapsed_seconds": round(elapsed, 3),
+    }
+
+
+def main() -> int:
+    if len(sys.argv) != 3:
+        print("Usage: verify_1037_five_and_alg297.py <GeiserX_exact.zip> <retained_packet_dir>", file=sys.stderr)
+        return 2
+
+    t_start = time.perf_counter()
+    zip_path = Path(sys.argv[1])
+    packet_dir = Path(sys.argv[2])
+
+    zip_bytes = zip_path.read_bytes()
+    assert len(zip_bytes) == EXPECTED_ZIP_BYTES, f"Zip byte count {len(zip_bytes)} != {EXPECTED_ZIP_BYTES}"
+    zip_sha = sha256_bytes(zip_bytes)
+    assert zip_sha == EXPECTED_ZIP_SHA256, f"Zip SHA-256 {zip_sha} != {EXPECTED_ZIP_SHA256}"
+
+    results: dict[str, Any] = {
+        "format": "geiserx-1037-five-and-alg297-clean-room-v1",
+        "archive": {"bytes": len(zip_bytes), "sha256": zip_sha},
+        "rational_five": {},
+        "algebraic_n297_cert": {},
+        "algebraic_n297_minpoly": {},
+    }
+
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        s_rat_297: Fraction | None = None
+        for n in FIVE_COUNTS:
+            tc0 = time.perf_counter()
+            cert_member = f"GeiserX_exact/rational/n{n}.cert"
+            yaml_member = f"GeiserX_exact/rational/n{n}.yaml"
+            cert_raw = zf.read(cert_member)
+            yaml_raw = zf.read(yaml_member)
+
+            # Verify retained .cert.gz matches zip member byte-for-byte
+            retained_gz = packet_dir / "source" / "rational" / f"n{n}.cert.gz"
+            retained_raw = gzip.decompress(retained_gz.read_bytes())
+            assert retained_raw == cert_raw, f"Retained n{n}.cert.gz differs from zip member"
+
+            n_parsed, side_cert, poses = parse_cert_text(cert_raw.decode("utf-8"))
+            assert n_parsed == n
+            squares_from_cert = [corners_from_pose(x, y, t) for x, y, t in poses]
+
+            # Cross-check alternate YAML corner encoding
+            ydoc = yaml.load(yaml_raw.decode("utf-8"), Loader=_UniqueKeyLoader)
+            w = ydoc["witness"]
+            assert w["n"] == n
+            side_yaml = parse_frac(w["side"])
+            assert side_yaml == side_cert, f"n={n}: side mismatch between .cert and .yaml"
+            assert len(w["squares"]) == n
+            for idx, (sq_cert, sq_yaml) in enumerate(zip(squares_from_cert, w["squares"], strict=True)):
+                yaml_pts = {(parse_frac(pt[0]), parse_frac(pt[1])) for pt in sq_yaml["corners"]}
+                if set(sq_cert) != yaml_pts:
+                    raise AssertionError(f"n={n} square {idx}: corner set mismatch between .cert and .yaml")
+
+            pos = check_rational_configuration(side_cert, squares_from_cert)
+            assert pos["ok"] is True, f"n={n}: positive check failed: {pos}"
+            ctrls = run_rational_controls(side_cert, squares_from_cert, pos)
+            if n == 297:
+                s_rat_297 = side_cert
+
+            results["rational_five"][str(n)] = {
+                "cert_member": cert_member,
+                "cert_sha256": sha256_bytes(cert_raw),
+                "yaml_member": yaml_member,
+                "yaml_sha256": sha256_bytes(yaml_raw),
+                "retained_cert_matches_zip": True,
+                "cert_yaml_corners_exact_match": True,
+                "side_exact": f"{side_cert.numerator}/{side_cert.denominator}",
+                "side_ceil_12": ceil_decimal_str(side_cert, 12),
+                "vertex_checks": pos["vertex_checks"],
+                "pairs_total": pos["pairs_total"],
+                "pairs_coord_axis": pos["pairs_coord_axis"],
+                "pairs_edge_axis": pos["pairs_edge_axis"],
+                "wall_slack_float": pos["wall_slack_float"],
+                "wall_slack_exact_zero": pos["wall_slack_exact_zero"],
+                "min_edge_sep_float": pos["min_edge_sep_float"],
+                "controls": ctrls,
+                "elapsed_seconds": round(time.perf_counter() - tc0, 3),
+            }
+
+        # Check 200-digit rational certificate GeiserX_exact/algebraic/n297.cert
+        tc0 = time.perf_counter()
+        alg_cert_raw = zf.read("GeiserX_exact/algebraic/n297.cert")
+        n_ac, s_alg_cert, poses_ac = parse_cert_text(alg_cert_raw.decode("utf-8"))
+        assert n_ac == 297
+        sq_ac = [corners_from_pose(x, y, t) for x, y, t in poses_ac]
+        pos_ac = check_rational_configuration(s_alg_cert, sq_ac)
+        assert pos_ac["ok"] is True
+        ctrls_ac = run_rational_controls(s_alg_cert, sq_ac, pos_ac)
+        assert s_rat_297 is not None and s_alg_cert < s_rat_297
+        results["algebraic_n297_cert"] = {
+            "member": "GeiserX_exact/algebraic/n297.cert",
+            "sha256": sha256_bytes(alg_cert_raw),
+            "side_exact": f"{s_alg_cert.numerator}/{s_alg_cert.denominator}",
+            "side_ceil_12": ceil_decimal_str(s_alg_cert, 12),
+            "strictly_below_rational_n297": True,
+            "improvement_below_rational_n297_float": float(s_rat_297 - s_alg_cert),
+            "vertex_checks": pos_ac["vertex_checks"],
+            "pairs_total": pos_ac["pairs_total"],
+            "pairs_coord_axis": pos_ac["pairs_coord_axis"],
+            "pairs_edge_axis": pos_ac["pairs_edge_axis"],
+            "controls": ctrls_ac,
+            "elapsed_seconds": round(time.perf_counter() - tc0, 3),
+        }
+
+        # Check degree-70 algebraic n297.minpoly.json.gz + side_polynomial + dominant_tilt + bivariate
+        minpoly_gz = zf.read("GeiserX_exact/algebraic/n297.minpoly.json.gz")
+        minpoly_raw = gzip.decompress(minpoly_gz)
+        side_poly_raw = zf.read("GeiserX_exact/algebraic/n297_side_polynomial.json")
+        dom_tilt_raw = zf.read("GeiserX_exact/algebraic/n297_dominant_tilt.json")
+        biv_gz = zf.read("GeiserX_exact/algebraic/n297.bivariate.json.gz")
+        biv_raw = gzip.decompress(biv_gz)
+
+        alg_res = verify_n297_algebraic(
+            json.loads(minpoly_raw.decode("utf-8")),
+            json.loads(side_poly_raw.decode("utf-8")),
+            json.loads(dom_tilt_raw.decode("utf-8")),
+            json.loads(biv_raw.decode("utf-8")),
+            s_rat_297,
+            s_alg_cert,
+        )
+        alg_res["members"] = {
+            "n297.minpoly.json": {"bytes": len(minpoly_raw), "sha256": sha256_bytes(minpoly_raw)},
+            "n297_side_polynomial.json": {"bytes": len(side_poly_raw), "sha256": sha256_bytes(side_poly_raw)},
+            "n297_dominant_tilt.json": {"bytes": len(dom_tilt_raw), "sha256": sha256_bytes(dom_tilt_raw)},
+            "n297.bivariate.json": {"bytes": len(biv_raw), "sha256": sha256_bytes(biv_raw)},
+        }
+        results["algebraic_n297_minpoly"] = alg_res
+
+    results["total_elapsed_seconds"] = round(time.perf_counter() - t_start, 3)
+    print(json.dumps(results, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

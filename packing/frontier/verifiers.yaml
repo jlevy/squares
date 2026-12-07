@@ -10731,3 +10731,40 @@ verifiers:
     note: >-
       Written and run on 2 December 2026 by the blind stage 4 review of issue #1117
       (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
+
+  - id: V-geiserx-1037-five-independent-review
+    program: verify_five_and_alg297.py.txt
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    source:
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt
+    summary: >-
+      Clean-room Python verifier for the five remaining rational certificates of issue #1037
+      (n = 204, 210, 264, 295, 297), their alternate corner YAML encodings, the 200-digit
+      algebraic/n297.cert, and the degree-70 algebraic certificate n297.minpoly.json.gz over
+      Q[t]/(f(t)). Verifies attachment and member custody, exact unit-squareness, all vertex
+      containment bounds, all unordered pairs (exact Fraction separating axes for rationals;
+      1024-bit certified dyadic intervals plus exact denominator-cleared polynomial zeros mod
+      f(t) for degree-70 contacts), exact Mobius-Descartes root isolation, the rational side
+      formula S_297 = (7t^2+28t-19)/(t^2+2t-1), exact divisibility of the degree-70 side
+      polynomial by f(t), both bivariate angular equations, and 40 predeclared controls.
+    independence_record: docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format]
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: Isolated Stage 4 mathematical review lane (think-36ui).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Producer used OpenAI GPT-6.2 Sol and Anthropic Claude; this clean-room reviewer
+          ran on Gemini (Google) with zero sqpack imports and without reading producer
+          verification scripts.

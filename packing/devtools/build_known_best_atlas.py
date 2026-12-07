@@ -2844,8 +2844,8 @@ PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {
     228: ("Doğa Özden",),
     90: ("jazivxt",),
     109: ("Samanyu-dev",),
-    **dict.fromkeys((202, 259, 263), ("Sergio Fernández Rubio",)),
-    **dict.fromkeys((204, 232, 305), ("Tomáš Kodaj", "JoeGun")),
+    **dict.fromkeys((202, 204, 210, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
+    **dict.fromkeys((232, 305), ("Tomáš Kodaj", "JoeGun")),
     264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden", "Kaelan Yim"),
 }
 #: The infographic edition the hold was set under. While the hold is not empty, a version

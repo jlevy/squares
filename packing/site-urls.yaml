@@ -6235,7 +6235,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-16'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/205.html
   canonical: cases/205.html
@@ -6291,7 +6291,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-18'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/211.html
   canonical: cases/211.html
@@ -7035,7 +7035,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-18'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/296.html
   canonical: cases/296.html
@@ -7051,7 +7051,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-14'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/298.html
   canonical: cases/298.html
@@ -26844,6 +26844,55 @@ urls:
     - packing/resources/web/yim-n264-review-2026-12-02/out/reading-copy.json
     - packing/resources/web/yim-n264-review-2026-12-02/out/against-T343.json
     - packing/resources/web/yim-n264-review-2026-12-02/out/option-d-agreement.json
+- path: result/t-370.html
+  canonical: result/t-370.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 204
+      - 210
+      - 264
+      - 295
+      - 297
+    established: null
+    attribution:
+      source_keys:
+      - '[GeiserX issue 1037 2026-11-18]'
+      published: '2026-11-18'
+    builds_on: null
+    evidence:
+    - E-geiserx-1037-original-report
+    - E-geiserx-1037-five-rational-feasibility
+    - E-geiserx-1037-five-independent-feasibility
+    artifacts:
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/README.md
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/acquisition/sources.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n204.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n210.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n264.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n295.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n297.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n297_origins.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297.minpoly.json.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297.bivariate.json.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297_side_polynomial.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297_dominant_tilt.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/native-rational.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n204-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n210-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n264-vs-t308-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n295-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n297-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verification-five-and-alg297.json
+    - docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
 - path: results.html
   canonical: results.html
   kind: page

@@ -1,0 +1,451 @@
+{
+  "format": "geiserx-1037-five-and-alg297-clean-room-v1",
+  "archive": {
+    "bytes": 1989212,
+    "sha256": "19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9"
+  },
+  "rational_five": {
+    "204": {
+      "cert_member": "GeiserX_exact/rational/n204.cert",
+      "cert_sha256": "a603c189bf4e0fb340106774966701f676f3ef24f3917e089c026be29b0bdbd7",
+      "yaml_member": "GeiserX_exact/rational/n204.yaml",
+      "yaml_sha256": "a31370f729fce4ab8aa5cc6c2cd2320d30e89dab0a9e13500e7f9648d142258d",
+      "retained_cert_matches_zip": true,
+      "cert_yaml_corners_exact_match": true,
+      "side_exact": "296048720829227084462934949290568119543350324171411400620013595789253825750703/20000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "side_ceil_12": "14.802436041462",
+      "vertex_checks": 816,
+      "pairs_total": 20706,
+      "pairs_coord_axis": 20432,
+      "pairs_edge_axis": 274,
+      "wall_slack_float": 5e-69,
+      "wall_slack_exact_zero": false,
+      "min_edge_sep_float": 9.999999999999986e-69,
+      "controls": {
+        "exact_max_wall_accept": {
+          "expected": true,
+          "ok": true
+        },
+        "wall_shrink_1e_90_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 164,
+          "vertex": 2
+        },
+        "duplicate_square_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "pair-overlap",
+          "pair": [
+            0,
+            203
+          ]
+        },
+        "outside_box_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 0
+        },
+        "touching_accept_and_inward_1e_90_reject": {
+          "touching_ok": true,
+          "inward_ok": false,
+          "inward_reason": "pair-overlap"
+        },
+        "tightest_pair_inward_1e_90_reject": {
+          "expected": false,
+          "pair": [
+            83,
+            84
+          ],
+          "original_gap_float": 9.999999999999986e-69,
+          "ok": false,
+          "reason": "pair-overlap"
+        }
+      },
+      "elapsed_seconds": 1.684
+    },
+    "210": {
+      "cert_member": "GeiserX_exact/rational/n210.cert",
+      "cert_sha256": "7d5ceffded302ef593a86e1a60f67ce595871f6094c1feccff201c587bf062c0",
+      "yaml_member": "GeiserX_exact/rational/n210.yaml",
+      "yaml_sha256": "182837684666ec89dc7105947116366a5e0f092783cb09f33fe14182a0760c4d",
+      "retained_cert_matches_zip": true,
+      "cert_yaml_corners_exact_match": true,
+      "side_exact": "14971210662215690697676428404983383369893977942817536021190216261561265748360293/1000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "side_ceil_12": "14.971210662216",
+      "vertex_checks": 840,
+      "pairs_total": 21945,
+      "pairs_coord_axis": 21741,
+      "pairs_edge_axis": 204,
+      "wall_slack_float": 5e-69,
+      "wall_slack_exact_zero": false,
+      "min_edge_sep_float": 9.999999999999988e-69,
+      "controls": {
+        "exact_max_wall_accept": {
+          "expected": true,
+          "ok": true
+        },
+        "wall_shrink_1e_90_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 11,
+          "vertex": 2
+        },
+        "duplicate_square_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "pair-overlap",
+          "pair": [
+            0,
+            209
+          ]
+        },
+        "outside_box_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 0
+        },
+        "touching_accept_and_inward_1e_90_reject": {
+          "touching_ok": true,
+          "inward_ok": false,
+          "inward_reason": "pair-overlap"
+        },
+        "tightest_pair_inward_1e_90_reject": {
+          "expected": false,
+          "pair": [
+            168,
+            181
+          ],
+          "original_gap_float": 9.999999999999988e-69,
+          "ok": false,
+          "reason": "pair-overlap"
+        }
+      },
+      "elapsed_seconds": 1.264
+    },
+    "264": {
+      "cert_member": "GeiserX_exact/rational/n264.cert",
+      "cert_sha256": "3748968ad0956d2b4d54272715ba10d139030e40b627a7e5b989890e36e083b3",
+      "yaml_member": "GeiserX_exact/rational/n264.yaml",
+      "yaml_sha256": "65a6dc6add7a7a0af050b8e5bb1971bf9f489e692d0b599242e37b5f47687b9b",
+      "retained_cert_matches_zip": true,
+      "cert_yaml_corners_exact_match": true,
+      "side_exact": "2096605394084691647035338392711285276607620369060594544882589/125000000000000000000000000000000000000000000000000000000000",
+      "side_ceil_12": "16.772843152678",
+      "vertex_checks": 1056,
+      "pairs_total": 34716,
+      "pairs_coord_axis": 34504,
+      "pairs_edge_axis": 212,
+      "wall_slack_float": 2e-60,
+      "wall_slack_exact_zero": false,
+      "min_edge_sep_float": 1.6136421543507057e-59,
+      "controls": {
+        "exact_max_wall_accept": {
+          "expected": true,
+          "ok": true
+        },
+        "wall_shrink_1e_90_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 229,
+          "vertex": 3
+        },
+        "duplicate_square_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "pair-overlap",
+          "pair": [
+            0,
+            263
+          ]
+        },
+        "outside_box_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 0
+        },
+        "touching_accept_and_inward_1e_90_reject": {
+          "touching_ok": true,
+          "inward_ok": false,
+          "inward_reason": "pair-overlap"
+        },
+        "tightest_pair_inward_1e_90_reject": {
+          "expected": false,
+          "pair": [
+            98,
+            99
+          ],
+          "original_gap_float": 1.6136421543507057e-59,
+          "ok": false,
+          "reason": "pair-overlap"
+        }
+      },
+      "elapsed_seconds": 1.517
+    },
+    "295": {
+      "cert_member": "GeiserX_exact/rational/n295.cert",
+      "cert_sha256": "a64679104231b98a4528d8dc20502a0e889032ac1f50f4ea5da383785eff5cc1",
+      "yaml_member": "GeiserX_exact/rational/n295.yaml",
+      "yaml_sha256": "359dd73f90ffa9055620559a98c102cd3f2dc9c1584d28ef2f037539360b612a",
+      "retained_cert_matches_zip": true,
+      "cert_yaml_corners_exact_match": true,
+      "side_exact": "553063841542407407713002634126943154245598172199431219026070886235005022643269/31250000000000000000000000000000000000000000000000000000000000000000000000000",
+      "side_ceil_12": "17.698042929358",
+      "vertex_checks": 1180,
+      "pairs_total": 43365,
+      "pairs_coord_axis": 42992,
+      "pairs_edge_axis": 373,
+      "wall_slack_float": 5e-69,
+      "wall_slack_exact_zero": false,
+      "min_edge_sep_float": 9.999999999999992e-69,
+      "controls": {
+        "exact_max_wall_accept": {
+          "expected": true,
+          "ok": true
+        },
+        "wall_shrink_1e_90_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 188,
+          "vertex": 2
+        },
+        "duplicate_square_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "pair-overlap",
+          "pair": [
+            0,
+            294
+          ]
+        },
+        "outside_box_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 0
+        },
+        "touching_accept_and_inward_1e_90_reject": {
+          "touching_ok": true,
+          "inward_ok": false,
+          "inward_reason": "pair-overlap"
+        },
+        "tightest_pair_inward_1e_90_reject": {
+          "expected": false,
+          "pair": [
+            0,
+            1
+          ],
+          "original_gap_float": 9.999999999999992e-69,
+          "ok": false,
+          "reason": "pair-overlap"
+        }
+      },
+      "elapsed_seconds": 2.001
+    },
+    "297": {
+      "cert_member": "GeiserX_exact/rational/n297.cert",
+      "cert_sha256": "395cf9641de59262aeac43fe8c34204941becfd2dcbb6c3cc003620a0cdbb258",
+      "yaml_member": "GeiserX_exact/rational/n297.yaml",
+      "yaml_sha256": "7028c1a89536e51a13ead47a2e914802f81f49e17071700748f1d3331b0970aa",
+      "retained_cert_matches_zip": true,
+      "cert_yaml_corners_exact_match": true,
+      "side_exact": "2217431939000440469945932233101271343375191205092248844595812938921979545760527/125000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "side_ceil_12": "17.739455512004",
+      "vertex_checks": 1188,
+      "pairs_total": 43956,
+      "pairs_coord_axis": 43657,
+      "pairs_edge_axis": 299,
+      "wall_slack_float": 5e-69,
+      "wall_slack_exact_zero": false,
+      "min_edge_sep_float": 9.999999999999988e-69,
+      "controls": {
+        "exact_max_wall_accept": {
+          "expected": true,
+          "ok": true
+        },
+        "wall_shrink_1e_90_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 0,
+          "vertex": 2
+        },
+        "duplicate_square_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "pair-overlap",
+          "pair": [
+            0,
+            296
+          ]
+        },
+        "outside_box_reject": {
+          "expected": false,
+          "ok": false,
+          "reason": "vertex-outside-box",
+          "square": 0
+        },
+        "touching_accept_and_inward_1e_90_reject": {
+          "touching_ok": true,
+          "inward_ok": false,
+          "inward_reason": "pair-overlap"
+        },
+        "tightest_pair_inward_1e_90_reject": {
+          "expected": false,
+          "pair": [
+            230,
+            249
+          ],
+          "original_gap_float": 9.999999999999988e-69,
+          "ok": false,
+          "reason": "pair-overlap"
+        }
+      },
+      "elapsed_seconds": 1.37
+    }
+  },
+  "algebraic_n297_cert": {
+    "member": "GeiserX_exact/algebraic/n297.cert",
+    "sha256": "819da0fc88dc0acd6dd798554d5bc6020e2f051773610b179192d708314b33c8",
+    "side_exact": "1773945551200352375956745786481017074700152964073799075676650351137565897152909529199541824311536615027938970370118622412070161306474604988937317307144978710881169178173912291867352857337625281466688643/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "side_ceil_12": "17.739455512004",
+    "strictly_below_rational_n297": true,
+    "improvement_below_rational_n297_float": 1.77394555120708e-67,
+    "vertex_checks": 1188,
+    "pairs_total": 43956,
+    "pairs_coord_axis": 43657,
+    "pairs_edge_axis": 299,
+    "controls": {
+      "exact_max_wall_accept": {
+        "expected": true,
+        "ok": true
+      },
+      "wall_shrink_1e_90_reject": {
+        "expected": false,
+        "ok": false,
+        "reason": "vertex-outside-box",
+        "square": 0,
+        "vertex": 2
+      },
+      "duplicate_square_reject": {
+        "expected": false,
+        "ok": false,
+        "reason": "pair-overlap",
+        "pair": [
+          0,
+          296
+        ]
+      },
+      "outside_box_reject": {
+        "expected": false,
+        "ok": false,
+        "reason": "vertex-outside-box",
+        "square": 0
+      },
+      "touching_accept_and_inward_1e_90_reject": {
+        "touching_ok": true,
+        "inward_ok": false,
+        "inward_reason": "pair-overlap"
+      },
+      "tightest_pair_inward_1e_90_reject": {
+        "expected": false,
+        "pair": [
+          273,
+          290
+        ],
+        "original_gap_float": 9.999999999999993e-191,
+        "ok": false,
+        "reason": "pair-overlap"
+      }
+    },
+    "elapsed_seconds": 7.604
+  },
+  "algebraic_n297_minpoly": {
+    "ok": true,
+    "n": 297,
+    "field_degree": 70,
+    "s_poly_degree": 70,
+    "f_descartes_variations": 1,
+    "s_poly_descartes_variations": 1,
+    "s_formula_exact_mod_f": true,
+    "s_poly_divisible_by_f": true,
+    "bivariate_angular_equations_zero_mod_f": [
+      true,
+      true
+    ],
+    "s_approx_float": 17.739455512003524,
+    "s_interval": [
+      "35478911024007047519134915529620341494003/2000000000000000000000000000000000000000",
+      "35478911024007047519134915929620341494003/2000000000000000000000000000000000000000"
+    ],
+    "s_ceil_12": "17.739455512004",
+    "strictly_below_alg_cert": true,
+    "strictly_below_rat_cert": true,
+    "gap_rat_minus_alg_approx": "1.773946e-67",
+    "gap_algcert_minus_alg_approx": "1.773946e-189",
+    "dyadic_bits": 1024,
+    "vertex_checks": 1188,
+    "wall_strict_inequalities": 4638,
+    "wall_exact_contacts": 114,
+    "pairs_total": 43956,
+    "pairs_coord_strict": 43166,
+    "pairs_coord_exact_contact": 488,
+    "pairs_edge_strict": 98,
+    "pairs_edge_exact_contact": 204,
+    "controls": {
+      "wall_shrink_1e_90_reject": {
+        "ok": false,
+        "witness": [
+          0,
+          2,
+          "y=S"
+        ]
+      },
+      "duplicate_square_reject": {
+        "ok": false,
+        "pair": [
+          0,
+          0
+        ]
+      },
+      "outside_box_reject": {
+        "ok": false,
+        "square": 0
+      },
+      "touching_pair_inward_1e_90_reject": {
+        "ok": false,
+        "pair": [
+          0,
+          1
+        ]
+      }
+    },
+    "elapsed_seconds": 15.713,
+    "members": {
+      "n297.minpoly.json": {
+        "bytes": 2603357,
+        "sha256": "ef867893ec0dd3c69c9b78646e4b5f69fcb21732717020aa474e6e5e04b88734"
+      },
+      "n297_side_polynomial.json": {
+        "bytes": 11847,
+        "sha256": "ea4189ed5cbd82801cc0545faf7d89fd0b6b21c1469f2f1193f0d21ad2b3813d"
+      },
+      "n297_dominant_tilt.json": {
+        "bytes": 1995,
+        "sha256": "4d762f2feb9ce256324198504dc0da231e27c819c1364b389f7c0f0e0e9ffdb3"
+      },
+      "n297.bivariate.json": {
+        "bytes": 249766,
+        "sha256": "1219abc6f8b34267f7dcb743d9e84dad67839fc267ef7cbc222120435056fd7d"
+      }
+    }
+  },
+  "total_elapsed_seconds": 31.184
+}

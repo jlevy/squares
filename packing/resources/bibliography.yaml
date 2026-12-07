@@ -6260,7 +6260,9 @@ sources:
       Sergio Fernández Rubio published the seven packings. Joost de Winter refined
       and certified them for issue 1037 using Evan Daniel's solver. The source
       identifies Asterios Panoras's compilation as a donor for 66 squares at 297.
-      Exact release geometry and an independent review at 202 and 263 are retained.
+      Exact certificates and independent reviews for all seven counts (quadratic at
+      202 and 263 in T-344; rational at 204, 210, 264, 295, and 297 plus degree-70
+      algebraic at 297 in T-370) are retained.
   - key: '[de Winter issue 1042 public replay 2026-11-20]'
     authors:
     - de Winter

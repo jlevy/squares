@@ -14119,7 +14119,7 @@ sources:
     - 264
     - 295
     - 297
-  reviewed: '2026-11-22'
+  reviewed: '2026-12-07'
   source_date: '2026-11-18'
   disposition: current-report
   replay_disposition: case-specific
@@ -14129,19 +14129,22 @@ sources:
   - resources/web/geiserx-exact-1037-2026-11-22/receipts/native-rational.json.xz
   - resources/web/geiserx-exact-1037-2026-11-22/receipts/native-quadratic-202-263.json.xz
   - docs/project/reviews/review-2026-11-22-geiserx-1037-202-263.md
+  - docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
   evidence:
   - E-geiserx-1037-original-report
   - E-geiserx-1037-quadratic-report
   - E-geiserx-1037-quadratic-feasibility
   - E-geiserx-1037-quadratic-independent-feasibility
+  - E-geiserx-1037-five-rational-feasibility
+  - E-geiserx-1037-five-independent-feasibility
   notes: >-
     The source identifies Sergio Fernández Rubio as the finder and Joost de Winter as the
-    certificate author. T-344 registers the independently reviewed standalone quadratic
-    upper bounds at 202 and 263, separately from the seven literal rational ceilings
-    retained in E-geiserx-1037-original-report. The native field route and independent
-    review each cover both quadratic configurations completely. The other five rational
-    counts and the degree-70 algebraic claim at 297 remain on think-36ui. Direct-source
-    historical pose identity and the house/drawing decisions remain separate.
+    certificate author (with 66 lower squares at 297 donated from Asterios Panoras's
+    version 17 compilation). T-344 registers the independently reviewed standalone quadratic
+    upper bounds at 202 and 263; T-370 registers the remaining five counts (204, 210, 264,
+    295, and 297) along with the independently verified degree-70 algebraic 297-square
+    realization, adopting 204, 210, 295, and 297 as houses and keeping 264 historical
+    (superseded by T-343 and T-346).
 - id: squares-project-regularized-n127-2026-11-23
   title: The Squares Project’s verified regularization of Joost de Winter’s 127-square packing
   role: first-party-release
@@ -14510,11 +14513,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-22 (T-344).
 - n: 204
-  source_id: joegun-upper-bounds-2026-11-16
-  value: '14.8026468431066121'
-  evidence: E-joegun-1001-certificate-report
+  source_id: geiserx-exact-1037-2026-11-22
+  value: '14.8024360414613543'
+  evidence: E-geiserx-1037-original-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-11-16 (T-306).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-370).
 - n: 206
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '14.8601586633919032367'
@@ -14540,11 +14543,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-10-17 (T-174).
 - n: 210
-  source_id: mishapolk-issue1009-2026-11-16
-  value: '14.9712146015881915'
-  evidence: E-mishapolk-1009-certificate-report
+  source_id: geiserx-exact-1037-2026-11-22
+  value: '14.9712106622156907'
+  evidence: E-geiserx-1037-original-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-11-18 (T-317).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-370).
 - n: 211
   source_id: couzo-verified-bounds-2026-10-14-in-corpus
   value: '14.9935496262994211'
@@ -14714,17 +14717,17 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-05 (T-271).
 - n: 295
-  source_id: mishapolk-issue1009-2026-11-16
-  value: '17.6981150186993945'
-  evidence: E-mishapolk-1009-certificate-report
+  source_id: geiserx-exact-1037-2026-11-22
+  value: '17.6980429293570371'
+  evidence: E-geiserx-1037-original-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-11-18 (T-324).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-370).
 - n: 297
-  source_id: de-winter-s297-upper-bound-2026-11-14
-  value: '17.7394555582889518'
-  evidence: E-de-winter-s297-certificate-report
+  source_id: geiserx-exact-1037-2026-11-22
+  value: '17.7394555120035238'
+  evidence: E-geiserx-1037-original-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-11-14 (T-299).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-370).
 - n: 299
   source_id: de-winter-s299-upper-bound-2026-11-18
   value: '17.7936369917430406'
@@ -15397,7 +15400,7 @@ superseded_reports:
 - n: 204
   source_id: evand-square-packing-2026-10-05
   value: '14.822875655532295295399036633375'
-  superseded_by: joegun-upper-bounds-2026-11-16
+  superseded_by: geiserx-exact-1037-2026-11-22
   reason: Certifies the catalogue's packing at a side 5.3e-15 above the one it prints, which stays
     the report; since 2026-10-06 it is the verified upper bound, rounded up at the printed precision
     (T-101).
@@ -15464,14 +15467,14 @@ superseded_reports:
 - n: 210
   source_id: casson-square-packing-2026
   value: '14.97381035691250695'
-  superseded_by: mishapolk-issue1009-2026-11-16
+  superseded_by: geiserx-exact-1037-2026-11-22
   reason: Larger than Francisco Couzo's side at this count; the case record states both sources' dates
     and values; since 2026-10-05 the selected report is Evan Daniel's exact optimum of that packing
     (T-098).
 - n: 210
   source_id: franciscouzo-square-packing-2026
   value: '14.973001116591412'
-  superseded_by: mishapolk-issue1009-2026-11-16
+  superseded_by: geiserx-exact-1037-2026-11-22
   reason: Superseded on 2026-10-05 by Evan Daniel's exact optimum of the same packing, certified here
     (T-098).
 - n: 211
@@ -15847,7 +15850,7 @@ superseded_reports:
 - n: 295
   source_id: evand-square-packing-2026-10-05
   value: '17.707106781186547524577915429917'
-  superseded_by: mishapolk-issue1009-2026-11-16
+  superseded_by: geiserx-exact-1037-2026-11-22
   reason: Certifies the catalogue's packing at a side 7.5e-15 above the one it prints, which stays
     the report; since 2026-10-06 it is the verified upper bound, rounded up at the printed precision
     (T-101).
@@ -15861,14 +15864,14 @@ superseded_reports:
 - n: 297
   source_id: casson-square-packing-2026
   value: '17.74092885618564353'
-  superseded_by: de-winter-s297-upper-bound-2026-11-14
+  superseded_by: geiserx-exact-1037-2026-11-22
   reason: Larger than Francisco Couzo's side at this count; the case record states both sources' dates
     and values; since 2026-10-05 the selected report is Evan Daniel's exact optimum of that packing
     (T-098).
 - n: 297
   source_id: franciscouzo-square-packing-2026
   value: '17.740417287548325'
-  superseded_by: de-winter-s297-upper-bound-2026-11-14
+  superseded_by: geiserx-exact-1037-2026-11-22
   reason: Superseded on 2026-10-05 by Evan Daniel's exact optimum of the same packing, certified here
     (T-098).
 - n: 298
@@ -16477,9 +16480,9 @@ superseded_reports:
 - n: 295
   source_id: ry-xu-new-packings-2026-10-08
   value: '17.7042327915177043'
-  reason: The house until 2026-10-11; its certificate stays retained and verified, and T-324's exact
+  reason: The house until 2026-10-11; its certificate stays retained and verified, and T-370's exact
     side is smaller.
-  superseded_by: mishapolk-issue1009-2026-11-16
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 303
   source_id: squish-ten-packings-2026-10-07
   value: '17.9203123729203498'
@@ -16736,8 +16739,8 @@ superseded_reports:
   source_id: dostashev-compositions-2026-10-12
   value: '14.8086632343869566'
   reason: The house from 2026-10-15 until 2026-10-16; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 211
   source_id: couzo-certificates-2026-10-13-in-corpus
   value: '14.9935589139740062'
@@ -16909,9 +16912,9 @@ superseded_reports:
 - n: 210
   source_id: evand-square-packing-2026-10-05
   value: '14.973001116587625741983018050468'
-  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-317's exact
+  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-370's exact
     side is smaller.
-  superseded_by: mishapolk-issue1009-2026-11-16
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 228
   source_id: couzo-451-exact-refinements
   value: '15.6046014757296743'
@@ -16981,9 +16984,9 @@ superseded_reports:
 - n: 297
   source_id: evand-square-packing-2026-10-05
   value: '17.74041728754380185115320576776'
-  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-299's exact
+  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-370's exact
     side is smaller.
-  superseded_by: de-winter-s297-upper-bound-2026-11-14
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 305
   source_id: couzo-certificates-2026-10-11-in-corpus
   value: '17.9504664821377123'
@@ -17030,8 +17033,8 @@ superseded_reports:
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '14.80866323438695657'
   reason: The house from 2026-10-16 until 2026-10-20; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 154
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '12.92120657713263105'
@@ -17060,8 +17063,8 @@ superseded_reports:
   source_id: couzo-issue678-2026-10-18-in-corpus
   value: '14.8086428419812473'
   reason: The house from 2026-10-20 until 2026-10-22; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 229
   source_id: evand-n229-dilation-update-2026-10-18
   value: '15.6501615138955532'
@@ -17090,8 +17093,8 @@ superseded_reports:
   source_id: evand-regularized-2026-10-20
   value: '14.8086428405914940'
   reason: The house from 2026-10-22 until 2026-10-23; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 303
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '17.90995829106990799'
@@ -17144,8 +17147,8 @@ superseded_reports:
   source_id: evand-regularized-2026-10-10
   value: '17.7042327907360304'
   reason: The house from 2026-10-11 until 2026-10-23; its certificate stays retained and verified,
-    and T-324's exact side is smaller.
-  superseded_by: mishapolk-issue1009-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 302
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '17.87001385040446435'
@@ -17156,8 +17159,8 @@ superseded_reports:
   source_id: mishapolk-issue719-2026-10-22-in-corpus
   value: '14.8086428305278967'
   reason: The house from 2026-10-23 until 2026-10-24; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 303
   source_id: evand-n303-2026-10-22
   value: '17.9097722172743278'
@@ -17210,8 +17213,8 @@ superseded_reports:
   source_id: mishapolk-n204-2026-10-22
   value: '14.8086428305130872'
   reason: The house from 2026-10-24 until 2026-10-31; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 232
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '15.76417431748659663'
@@ -17234,8 +17237,8 @@ superseded_reports:
   source_id: evand-issue845-2026-10-29
   value: '14.8076274718815797'
   reason: The house from 2026-10-31 until 2026-11-04; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 299
   source_id: evand-n299-update-2026-10-29
   value: '17.8012385493885841'
@@ -17258,8 +17261,8 @@ superseded_reports:
   source_id: ozden-s204-upper-bound-2026-11-03
   value: '14.8076209955852081'
   reason: The house from 2026-11-04 until 2026-11-05; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 260
   source_id: yim-s260-upper-bound-2026-11-05
   value: '16.6339825019226142'
@@ -17402,8 +17405,8 @@ superseded_reports:
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '17.740417287543801851'
   reason: The house from 2026-10-17 until 2026-11-14; its certificate stays retained and verified,
-    and T-299's exact side is smaller.
-  superseded_by: de-winter-s297-upper-bound-2026-11-14
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 228
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '15.60460147572967429'
@@ -17432,8 +17435,8 @@ superseded_reports:
   source_id: evand-issue914-2026-11-05
   value: '14.8043613836518588'
   reason: The house from 2026-11-05 until 2026-11-16; its certificate stays retained and verified,
-    and T-306's exact side is smaller.
-  superseded_by: joegun-upper-bounds-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 232
   source_id: ozden-s232-upper-bound-2026-11-09
   value: '15.7614096448817244'
@@ -17474,8 +17477,8 @@ superseded_reports:
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '14.9730011165876257419'
   reason: The house from 2026-10-17 until 2026-11-18; its certificate stays retained and verified,
-    and T-317's exact side is smaller.
-  superseded_by: mishapolk-issue1009-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 260
   source_id: evand-issue914-2026-11-05-n260
   value: '16.6335209508885336'
@@ -17510,8 +17513,8 @@ superseded_reports:
   source_id: evand-exact-cur-2026-10-16
   value: '17.70423279073603036'
   reason: The house from 2026-10-23 until 2026-11-18; its certificate stays retained and verified,
-    and T-324's exact side is smaller.
-  superseded_by: mishapolk-issue1009-2026-11-16
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 - n: 299
   source_id: ozden-s299-upper-bound-2026-11-09
   value: '17.8010044342552937'
@@ -17626,6 +17629,30 @@ superseded_reports:
   reason: The house from 2026-11-23 until 2026-12-07; its certificate stays retained and verified,
     and T-346's exact side is smaller.
   superseded_by: yim-s264-upper-bound-2026-12-01
+- n: 204
+  source_id: joegun-upper-bounds-2026-11-16
+  value: '14.8026468431066121'
+  reason: The house from 2026-11-16 until 2026-12-07; its certificate stays retained and verified,
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
+- n: 210
+  source_id: mishapolk-issue1009-2026-11-16
+  value: '14.9712146015881915'
+  reason: The house from 2026-11-18 until 2026-12-07; its certificate stays retained and verified,
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
+- n: 295
+  source_id: mishapolk-issue1009-2026-11-16
+  value: '17.6981150186993945'
+  reason: The house from 2026-11-18 until 2026-12-07; its certificate stays retained and verified,
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
+- n: 297
+  source_id: de-winter-s297-upper-bound-2026-11-14
+  value: '17.7394555582889518'
+  reason: The house from 2026-11-14 until 2026-12-07; its certificate stays retained and verified,
+    and T-370's exact side is smaller.
+  superseded_by: geiserx-exact-1037-2026-11-22
 beyond_horizon_claims:
 - n: 327
   source_id: couzo-extended-range-reports-2026-10-08

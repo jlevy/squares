@@ -21675,10 +21675,10 @@ occurrences:
     path: packing/frontier/n-204.md
     record_key: '204'
     field: /reported_upper_bound/found_by/0
-  expected_text: Tomáš Kodaj
+  expected_text: Sergio Fernández Rubio
   start: 0
-  end: 11
-  label: Tomáš Kodaj
+  end: 22
+  label: Sergio Fernández Rubio
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -21687,10 +21687,10 @@ occurrences:
     path: packing/frontier/n-204.md
     record_key: '204'
     field: /reported_upper_bound/improved_by/0
-  expected_text: JoeGun
+  expected_text: Joost de Winter
   start: 0
-  end: 6
-  label: JoeGun
+  end: 15
+  label: Joost de Winter
   role: construction-improver
   disposition: unresolved
   evidence: []
@@ -21962,10 +21962,10 @@ occurrences:
     path: packing/frontier/n-210.md
     record_key: '210'
     field: /reported_upper_bound/found_by/0
-  expected_text: Mishapolk
+  expected_text: Sergio Fernández Rubio
   start: 0
-  end: 9
-  label: Mishapolk
+  end: 22
+  label: Sergio Fernández Rubio
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -21987,6 +21987,18 @@ occurrences:
   note: Reviewed packing/frontier/n-210.md [210] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+- origin:
+    path: packing/frontier/n-210.md
+    record_key: '210'
+    field: /reported_upper_bound/improved_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-211.md
     record_key: '211'
@@ -24162,10 +24174,10 @@ occurrences:
     path: packing/frontier/n-295.md
     record_key: '295'
     field: /reported_upper_bound/found_by/0
-  expected_text: Mishapolk
+  expected_text: Sergio Fernández Rubio
   start: 0
-  end: 9
-  label: Mishapolk
+  end: 22
+  label: Sergio Fernández Rubio
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -24188,6 +24200,18 @@ occurrences:
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
 - origin:
+    path: packing/frontier/n-295.md
+    record_key: '295'
+    field: /reported_upper_bound/improved_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
     path: packing/frontier/n-296.md
     record_key: '296'
     field: /reported_lower_bound/proved_by/0
@@ -24208,10 +24232,10 @@ occurrences:
     path: packing/frontier/n-297.md
     record_key: '297'
     field: /reported_upper_bound/found_by/0
-  expected_text: Joost de Winter
+  expected_text: Sergio Fernández Rubio
   start: 0
-  end: 15
-  label: Joost de Winter
+  end: 22
+  label: Sergio Fernández Rubio
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -24233,6 +24257,18 @@ occurrences:
   note: Reviewed packing/frontier/n-297.md [297] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+- origin:
+    path: packing/frontier/n-297.md
+    record_key: '297'
+    field: /reported_upper_bound/improved_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-298.md
     record_key: '298'
@@ -35735,7 +35771,11 @@ occurrences:
   role: source-author
   disposition: unresolved
   evidence: []
-  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954) is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665 (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human author; owner confirmation of contributor profile pending (issue #1143, review finding F4).'
+  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954)
+    is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665
+    (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human
+    author; owner confirmation of contributor profile pending (issue #1143, review
+    finding F4).'
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending
