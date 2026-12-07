@@ -10731,3 +10731,46 @@ verifiers:
     note: >-
       Written and run on 2 December 2026 by the blind stage 4 review of issue #1117
       (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
+  - id: V-de-winter-1061-review-exact
+    program: cleanroom_exact_1061.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room exact Q[t]/(f) number-field and side-relation verifier (Python stdlib,
+      gmpy2, mpmath.iv, sympy.polys.galoistools.gf_irreducible_p; zero imports from sqpack
+      or devtools) for all twelve retained #1061 .minpoly.json.gz files (ten low-degree
+      counts 129..295, dependency-only 259, and degree-44 n = 109 read directly without
+      the 8 MB reader ceiling): verifies SHA-256 custody, 9 synthetic Q(sqrt(2)) self-tests,
+      primitive irreducibility over Q mod p for all 24 minimal polynomials, unique root
+      isolation via exact endpoint signs and 1,200-bit outward-rounded derivative
+      enclosures (centered Taylor for degree-44 n = 109), S.poly(S.in_K) == 0 mod f,
+      exact unit norms, full zero-tolerance no-distance-filter geometry proving every wall
+      and pair contact identically zero mod f, 60 whole-configuration negative controls
+      (5 per count on full n-square layouts), and all three shifted-polynomial side
+      identities L199 = L172 + 1, L268 = L129 + 5, and L292 = L259 + 1 with shift controls.
+    source:
+      - packing/resources/web/de-winter-1061-review-2026-12-07/programs/cleanroom_exact_1061.py
+    independence_record: docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane import-1061 of 7 December 2026 (think-l9fk)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written clean-room by Gemini (Google) directly from the retained .minpoly.json.gz
+          mathematical data files without importing sqpack/devtools or reading any producer
+          verification script.
+    note: >-
+      Kept with receipts out/cleanroom-exact-1061-receipt.json and
+      out/cleanroom-relations-receipt.json in de-winter-1061-review-2026-12-07.

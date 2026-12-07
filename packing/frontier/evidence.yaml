@@ -69160,3 +69160,76 @@ evidence:
       A sample; it derives no rung. The driver was stopped by the host's limit during
       its last controls, which were rerun alone.
     source_reviewed: '2026-12-02'
+
+  - id: E-de-winter-1061-exact-report
+    claim: derived-structure
+    scope: {n_values: [109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295]}
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter exact constructions 1061 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      GitHub issue jlevy/squares#1061 (21 November 2026), attachment algebraic-12.zip
+      (4,231,049 bytes, SHA-256
+      3511b3144994bb32a52364c9728a807a7b0a8adec36345955173203c9845cc8b; all twelve
+      .minpoly.json.gz members retained in
+      packing/resources/web/de-winter-1060-1063-2026-11-21/algebraic/), reports exact
+      irreducible number-field realizations for eleven existing constructions at
+      n in {109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295} (degrees 5–12 and
+      degree 44 at n = 109, with n = 259 retained solely as a dependency) and three exact
+      construction-side identities: L199 = L172 + 1, L268 = L129 + 5, and L292 = L259 + 1.
+      No new layout or global optimality is claimed, and no standing house is replaced.
+      This entry records the external report; independent clean-room verification is in
+      E-de-winter-1061-review-replay.
+    source_reviewed: '2026-12-07'
+
+  - id: E-de-winter-1061-review-replay
+    claim: derived-structure
+    scope: {n_values: [109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter exact constructions 1061 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1061-review-2026-12-07/out/cleanroom-exact-1061-receipt.json
+    replay: >-
+      Run packing/.venv/bin/python3 -B
+      packing/resources/web/de-winter-1061-review-2026-12-07/programs/cleanroom_exact_1061.py
+      against the twelve retained .minpoly.json.gz files under
+      packing/resources/web/de-winter-1060-1063-2026-11-21/algebraic/ under Python 3.14.7
+      with gmpy2, mpmath, and sympy.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1061-review-exact
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          exact Q[t]/(f) number-field verification of all 11 requested counts
+          (109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295) plus dependency-only 259:
+          SHA-256 custody, 9 synthetic self-tests, primitive irreducibility mod p for all
+          24 minimal polynomials (including degree-44 n = 109 mod 743), unique root
+          isolation and centered-Taylor derivative enclosure, exact S.poly(S.in_K) == 0
+          mod f, exact unit norms, full zero-tolerance no-distance-filter wall and pair
+          geometry proving every contact identically zero mod f, 60 whole-configuration
+          negative controls (5 per count on full n-square layouts), and all three exact
+          shifted-polynomial side identities (L199 = L172 + 1, L268 = L129 + 5,
+          L292 = L259 + 1) with 6 shift controls
+    limitations: >-
+      Run on 7 December 2026 by the blind stage 4 review (lane import-1061, Gemini family)
+      with a clean-room verifier importing neither sqpack nor devtools and reading no
+      producer script. Trusts CPython 3.14.7, gmpy2 2.3.1, mpmath 1.3.0, and sympy 1.14.0.
+      All 12 exact algebraic sides lie strictly below main's standing houses (by 1.56e-319
+      at 172 up to 3.44e-12 at 237; 2.0257e-12 at 109), and at n = 295 the degree-12 side
+      matches GeiserX's #1037 layout bijectively within 4.28e-14 and sits 1.7698e-67 below
+      #1037's retained n295.cert.gz. Dependency-only n = 259 is verified for L292 = L259 + 1
+      and excluded from T-371's scope. No standing rational house is replaced.
+    source_reviewed: '2026-12-07'

@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **306** programs: **59** external and **247** first-party; **213** decide claims and **93** check premises.
-- **834** of **1082** evidence entries name the programs that verified them: 423 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **307** programs: **59** external and **248** first-party; **214** decide claims and **93** check premises.
+- **835** of **1084** evidence entries name the programs that verified them: 424 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -338,6 +338,7 @@ second implementation agrees.
 | [`V-karakus-asymptotic-lean`](#v-karakus-asymptotic-lean) | Hakkush-07/square-packing Lean 4 development (SquarePacking) | Hakan Karakuş | external | decides | 0 | 0 |
 | [`V-karakus-1117-review-bridge`](#v-karakus-1117-review-bridge) | Bridge.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-karakus-1117-review-manuscript-checks`](#v-karakus-1117-review-manuscript-checks) | r1117_manuscript_checks.py | Squares Project (Levy) | first-party | premises | 0 | 0 |
+| [`V-de-winter-1061-review-exact`](#v-de-winter-1061-review-exact) | cleanroom_exact_1061.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -6156,6 +6157,22 @@ Standard-library check of elementary manuscript steps for issue #1117: exact rat
 - Note: Written and run on 2 December 2026 by the blind stage 4 review of issue #1117 (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
 
 No evidence entry names it yet.
+
+### `V-de-winter-1061-review-exact`
+
+**cleanroom_exact_1061.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact Q[t]/(f) number-field and side-relation verifier (Python stdlib, gmpy2, mpmath.iv, sympy.polys.galoistools.gf_irreducible_p; zero imports from sqpack or devtools) for all twelve retained #1061 .minpoly.json.gz files (ten low-degree counts 129..295, dependency-only 259, and degree-44 n = 109 read directly without the 8 MB reader ceiling): verifies SHA-256 custody, 9 synthetic Q(sqrt(2)) self-tests, primitive irreducibility over Q mod p for all 24 minimal polynomials, unique root isolation via exact endpoint signs and 1,200-bit outward-rounded derivative enclosures (centered Taylor for degree-44 n = 109), S.poly(S.in_K) == 0 mod f, exact unit norms, full zero-tolerance no-distance-filter geometry proving every wall and pair contact identically zero mod f, 60 whole-configuration negative controls (5 per count on full n-square layouts), and all three shifted-polynomial side identities L199 = L172 + 1, L268 = L129 + 5, and L292 = L259 + 1 with shift controls.
+
+- Source: [`packing/resources/web/de-winter-1061-review-2026-12-07/programs/cleanroom_exact_1061.py`](../../packing/resources/web/de-winter-1061-review-2026-12-07/programs/cleanroom_exact_1061.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md`](../../docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane import-1061 of 7 December 2026 (think-l9fk)), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) directly from the retained .minpoly.json.gz mathematical data files without importing sqpack/devtools or reading any producer verification script.
+- Note: Kept with receipts out/cleanroom-exact-1061-receipt.json and out/cleanroom-relations-receipt.json in de-winter-1061-review-2026-12-07.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1061-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q[t]/(f) number-field verification of all 11 requested counts (109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295) plus dependency-only 259: SHA-256 custody, 9 synthetic self-tests, primitive irreducibility mod p for all 24 minimal polynomials (including degree-44 n = 109 mod 743), unique root isolation and centered-Taylor derivative enclosure, exact S.poly(S.in_K) == 0 mod f, exact unit norms, full zero-tolerance no-distance-filter wall and pair geometry proving every contact identically zero mod f, 60 whole-configuration negative controls (5 per count on full n-square layouts), and all three exact shifted-polynomial side identities (L199 = L172 + 1, L268 = L129 + 5, L292 = L259 + 1) with 6 shift controls | T-371 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

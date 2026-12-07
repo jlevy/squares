@@ -6430,6 +6430,29 @@ sources:
       Palomar receipts (Lean 4.35.0 clean build, standard axioms only, Comparator, NanoDa,
       and con-ron on 48,131 declarations); local Lean 4.35.0 replay (~5 min) remains queued
       to raise confirmation from C1 to C3.
+  - key: '[de Winter exact constructions 1061 2026-11-21]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-21'
+    lineage: builds-on-project
+    credit: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel, Ozden, Fernandez Rubio
+    short_credit: de Winter after Samanyu-dev, Ostashev et al.
+    note: >-
+      GitHub issue jlevy/squares#1061 (21 November 2026), attachment algebraic-12.zip
+      (4,231,049 bytes, SHA-256
+      3511b3144994bb32a52364c9728a807a7b0a8adec36345955173203c9845cc8b): exact irreducible
+      number-field realizations for eleven existing registered constructions at
+      n in {109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295} (degrees 5–12 for the
+      ten low-degree counts and degree 44 at n = 109, plus n = 259 retained solely as a
+      dependency), together with three exact algebraic identities between construction
+      sides: L199 = L172 + 1 (degree 5), L268 = L129 + 5 (degree 7), and L292 = L259 + 1
+      (degree 5). Claims no new layout or global optimality; design credits stay with the
+      published layouts (including Sergio Fernández Rubio / GeiserX at 295 via #1037), and
+      credits Evan Daniel for the contact solver, number-field reconstruction, and primary
+      verifier. All twelve .minpoly.json.gz files are retained in
+      web/de-winter-1060-1063-2026-11-21/algebraic/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

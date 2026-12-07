@@ -35735,7 +35735,127 @@ occurrences:
   role: source-author
   disposition: unresolved
   evidence: []
-  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954) is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665 (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human author; owner confirmation of contributor profile pending (issue #1143, review finding F4).'
+  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954)
+    is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665
+    (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human
+    author; owner confirmation of contributor profile pending (issue #1143, review
+    finding F4).'
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio
+  start: 16
+  end: 27
+  label: Samanyu-dev
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio
+  start: 29
+  end: 37
+  label: Ostashev
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio
+  start: 39
+  end: 50
+  label: PingYou Ltd
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio
+  start: 52
+  end: 61
+  label: Mishapolk
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio
+  start: 63
+  end: 69
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio
+  start: 71
+  end: 76
+  label: Ozden
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio
+  start: 78
+  end: 93
+  label: Fernandez Rubio
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

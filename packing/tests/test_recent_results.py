@@ -127,7 +127,10 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # T-345, from 2026-12-02: zengxiaohan66-ui's exclusion of one family at 18 squares,
     # which cites only its derived-structure proof entry and claims no bound.
     assert without["T-345"] == "case-exclusion"
-    assert len(without) == 15
+    # T-371, from 2026-12-07: Joost de Winter's exact number-field realizations for
+    # eleven existing constructions and three side identities; claims no bound.
+    assert without["T-371"] == "exact-side"
+    assert len(without) == 16
 
 
 def test_standing_agrees_with_the_recent_rows(
