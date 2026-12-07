@@ -1,0 +1,4 @@
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,11,13,20,24 used=0,1,2,3,4,5,6,8,9,10,12,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=456602 r0=25428 r1=87075 r2=219304 r4=124795 noop=0 splits=2 leaves=3 filt=654356952 exact=0 K=256

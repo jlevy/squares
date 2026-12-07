@@ -1,0 +1,66 @@
+{
+  "started_utc": "2026-12-07T01:08:39.506317+00:00",
+  "finished_utc": "2026-12-07T01:09:07.521286+00:00",
+  "wall_seconds": 28.015,
+  "source_repo": "/Volumes/spud-ext3/squares-intake-2026-12-06/sources/wlo2-1130",
+  "source_head": "679c718d91e3c7b2df69f1d180cf96c46df082ab",
+  "upstream_commit": "62c2534d67872d16757482f12a92a4a87c42ed75",
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug 25 2026, 13:50:14) [Clang 22.1.3 ]",
+  "compiler_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+  "gmp_prefix": "/opt/homebrew/opt/gmp",
+  "source_sha256": {
+    "e1check.cpp": "9078389d7c1a883d1a14f184f36bbea6605392993d8b0b9d87628dfb18b629e8",
+    "engine.cpp": "7adc4d911f67c2e75b2ed9dd792625eaf214f9192cd15a5e465e6bd7d0ae0b85",
+    "sqlib.py": "8ab7dcee5d11f49ed5ae1846411f2e1a6f598caff9607c779182aa6b6007aca2",
+    "check.cpp": "e9e55a8dc66947fd7a47c643152a687e0445b4474ce33701a757a48d954d10e0"
+  },
+  "compiled": {
+    "engine": {
+      "command": [
+        "c++",
+        "-O2",
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-o",
+        "engine",
+        "engine.cpp"
+      ],
+      "wall_seconds": 7.166,
+      "binary_sha256": "d8ea77a8382e7a44edb2bc6f0fc94807447329e697c1bff26d0d7ac7abdf5eb8",
+      "stderr": ""
+    },
+    "e1check": {
+      "command": [
+        "c++",
+        "-O2",
+        "-std=c++17",
+        "-I/opt/homebrew/opt/gmp/include",
+        "-L/opt/homebrew/opt/gmp/lib",
+        "e1check.cpp",
+        "-lgmp",
+        "-o",
+        "e1check"
+      ],
+      "wall_seconds": 7.964,
+      "binary_sha256": "1310c7070f42871bfc8e9bc06fc0b640d773b88b53bdea7f0beb0a6abca1a3a3",
+      "stderr": ""
+    },
+    "check": {
+      "command": [
+        "c++",
+        "-O2",
+        "-std=c++17",
+        "-I/opt/homebrew/opt/gmp/include",
+        "-L/opt/homebrew/opt/gmp/lib",
+        "check.cpp",
+        "-lgmp",
+        "-o",
+        "check"
+      ],
+      "wall_seconds": 11.397,
+      "binary_sha256": "bcbd5762d3a635034934b164e7fce7c3eaf84abca8f55f8b828111e3ef619a63",
+      "stderr": ""
+    }
+  }
+}

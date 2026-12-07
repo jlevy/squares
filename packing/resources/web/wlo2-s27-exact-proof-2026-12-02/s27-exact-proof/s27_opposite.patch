@@ -1,0 +1,63 @@
+--- e1check.cpp
++++ s27_opposite.cpp
+@@ -553,6 +553,51 @@
+             }
+             if (c.tr.on && savedtr.live && !anylive) trace_violation(c, "split loses the traced family in both children", ln);
+             return;
++        } else if (t[0] == "P") {
++            // Outside the four strict branch inequalities. Closed boundaries
++            // are allowed here, so this leaf makes no claim about equality.
++            if (t.size() != 1) rej("bad outside leaf");
++            bool outside = false;
++            const int marks[] = {6,6,7,25}, thresholds[] = {2198,2304,1937,3915};
++            const int signs[] = {1,-1,-1,1};
++            for (int h=0; h<4; ++h) {
++                int i=0;
++                while (i<c.nt && c.tiles[i]!=marks[h]) ++i;
++                if (i==c.nt) rej("missing branch mark");
++                bool all=true;
++                for (int a=0; a<c.K; ++a)
++                    for (const auto& v : c.poly(i,a))
++                        if (signs[h]*(Z(1024)*v.Y-Z(thresholds[h])*v.D).sgn()>0) all=false;
++                outside |= all;
++            }
++            if (!outside) rej("outside leaf intersects branch");
++            c.st.leaves++;
++            return;
++        } else if (t[0] == "G") {
++            if (t.size()!=1) rej("bad projection leaf");
++            auto scaled = [](const Z& num, const Z& den, bool upper) {
++                Z value, n=Z(100000)*num;
++                if (upper) mpz_cdiv_q(value.v,n.v,den.v);
++                else mpz_fdiv_q(value.v,n.v,den.v);
++                return mpz_get_si(value.v);
++            };
++            for (int i=0; i<c.nt; ++i) {
++                long xl=800001, xu=-1, yl=800001, yu=-1, sl=100001, su=-1;
++                for (int a=0; a<c.K; ++a) {
++                    const auto& poly=c.poly(i,a);
++                    if (poly.empty()) continue;
++                    for (const auto& v : poly) {
++                        xl=std::min(xl,scaled(v.X,v.D,false)); xu=std::max(xu,scaled(v.X,v.D,true));
++                        yl=std::min(yl,scaled(v.Y,v.D,false)); yu=std::max(yu,scaled(v.Y,v.D,true));
++                    }
++                    const auto& g=*c.geo;
++                    sl=std::min(sl,std::min(scaled(g.Uy[a],g.R[a],false),scaled(g.Ux[a+1],g.R[a+1],false)));
++                    su=std::max(su,std::min(scaled(g.Uy[a+1],g.R[a+1],true),scaled(g.Ux[a],g.R[a],true)));
++                }
++                printf("MARK %d %ld %ld %ld %ld %ld %ld\n",c.tiles[i],xl,xu,yl,yu,sl,su);
++            }
++            c.st.leaves++;
++            return;
+         } else if (t[0] == "E") {
+             if (t.size() != 2) rej("line " + std::to_string(ln) + ": leaf needs a tile");
+             int64_t i = need_i64(t[1], ln);
+@@ -772,7 +817,7 @@
+     }
+     snprintf(buf, sizeof buf, " cuts=%ld r0=%ld r1=%ld r2=%ld r4=%ld noop=%ld splits=%ld leaves=%ld filt=%ld exact=%ld K=%d",
+              c.st.cuts, c.st.r[0], c.st.r[1], c.st.r[2], c.st.r[4], c.st.noop, c.st.splits, c.st.leaves, c.st.filt, c.st.fb, c.K);
+-    return "ACCEPT " + path + " U=" + us + " used=" + used + buf;
++    return "ACCEPT PROJECTION " + path + " U=" + us + " used=" + used + buf;
+ }
+ 
+ static std::vector<int> parse_U(const std::string& s) {

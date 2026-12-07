@@ -1,0 +1,10 @@
+U=5,12,13,19,26 bins=256 extra=2 projection {'cuts': 518297, 'sampled': 300, 'core': 12, 'nearer': 56, 'avoid': 149, 'overlap': 83, 'splits': 11, 'leaves': 12} identical leaf enclosures: 8
+U=5,14,15,17,24 bins=256 extra=2 projection {'cuts': 676164, 'sampled': 300, 'core': 9, 'nearer': 45, 'avoid': 108, 'overlap': 138, 'splits': 5, 'leaves': 6} identical leaf enclosures: 2
+U=6,9,16,18,20 bins=256 extra=5 projection {'cuts': 560841, 'sampled': 300, 'core': 11, 'nearer': 55, 'avoid': 116, 'overlap': 118, 'splits': 6, 'leaves': 7} identical leaf enclosures: 0
+U=6,14,16,17,20 bins=256 extra=8 projection {'cuts': 736370, 'sampled': 300, 'core': 9, 'nearer': 39, 'avoid': 102, 'overlap': 150, 'splits': 8, 'leaves': 9} identical leaf enclosures: 0
+U=6,14,16,18,20 bins=256 extra=5 projection {'cuts': 631465, 'sampled': 300, 'core': 13, 'nearer': 44, 'avoid': 126, 'overlap': 117, 'splits': 6, 'leaves': 7} identical leaf enclosures: 0
+U=7,14,16,17,20 bins=256 extra=5 projection {'cuts': 793782, 'sampled': 300, 'core': 9, 'nearer': 43, 'avoid': 88, 'overlap': 160, 'splits': 13, 'leaves': 14} identical leaf enclosures: 8
+U=11,13,15,17,19 bins=256 extra=2 projection {'cuts': 1027089, 'sampled': 300, 'core': 8, 'nearer': 38, 'avoid': 76, 'overlap': 178, 'splits': 9, 'leaves': 10} identical leaf enclosures: 0
+U=5,6,8,19,20 bins=256 extra=0 projection {'cuts': 424640, 'sampled': 300, 'core': 22, 'nearer': 45, 'avoid': 168, 'overlap': 65, 'splits': 2, 'leaves': 3} identical leaf enclosures: 1
+U=5,6,8,24,26 bins=256 extra=0 projection {'cuts': 385675, 'sampled': 300, 'core': 22, 'nearer': 46, 'avoid': 175, 'overlap': 57, 'splits': 2, 'leaves': 3} identical leaf enclosures: 1
+SPOT CHECK PASSED on 9 projection certificates: {'cuts': 5754323, 'sampled': 2700, 'core': 115, 'nearer': 411, 'avoid': 1108, 'overlap': 1066, 'splits': 62, 'leaves': 71}

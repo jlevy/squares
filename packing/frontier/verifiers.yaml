@@ -11610,3 +11610,56 @@ verifiers:
     note: >-
       Receipt retained at
       packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json.
+
+  - id: V-li-e1check
+    program: e1check (e1check.cpp, GMP exact exclusion checker)
+    author: Michael Lingzhi Li
+    provenance: external
+    language: [C++]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Decides unavoidable-mark exclusion certificate trees (cut reasons 0, 1, 2, 4, branch
+      splits, and empty-tile E leaves) in exact GMP integer arithmetic.
+    source:
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/docs/REPLAY.md
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/build_receipt.json
+    versions:
+      - sha256: 9078389d7c1a883d1a14f184f36bbea6605392993d8b0b9d87628dfb18b629e8
+        revision: 62c2534d67872d16757482f12a92a4a87c42ed75
+        note: >-
+          Stock e1check.cpp from MichaelLLi/packing-26-unit-squares (MIT), compiled here
+          with Apple clang 21.0.0 and GMP (binary SHA-256
+          1310c7070f42871bfc8e9bc06fc0b640d773b88b53bdea7f0beb0a6abca1a3a3) for the T-367
+          complete replay of all 7,479 exclusion certificates (E-n027-wlo2-1130-replay).
+
+  - id: V-wlo2-s27-check
+    program: >-
+      s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) +
+      s27_opposite.py + s27_cover_check.py + data/recount.py
+    author: wlo2
+    provenance: external
+    language: [C++, Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Verifies the 32-mark rack cover in exact rationals, recounts all 201,376 five-mark
+      vacancy sets and 50,449 canonical orbits, orchestrates regeneration and exact GMP
+      checking of all 7,479 exclusion certificates and 92 projection trees, and verifies
+      every surviving projection leaf with the exact-rational nine-square Göbel corner test.
+    source:
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_verify_all.py
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.patch
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.py
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_cover_check.py
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/data/recount.py
+    versions:
+      - revision: 679c718d91e3c7b2df69f1d180cf96c46df082ab
+        note: >-
+          wlo2/s27-exact-proof@claim-2026-12-03 (MIT); patched check.cpp (SHA-256
+          e9e55a8dc66947fd7a47c643152a687e0445b4474ce33701a757a48d954d10e0, compiled binary
+          bcbd5762d3a635034934b164e7fce7c3eaf84abca8f55f8b828111e3ef619a63) plus exact
+          rational Python cover, recount, corner-test, and control checkers.
+    note: >-
+      Extends Michael Lingzhi Li's e1check.cpp via s27_opposite.patch to emit outward-rounded
+      exact pose enclosures at projection leaves for s27_opposite.py's rational corner test.

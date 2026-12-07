@@ -117,6 +117,19 @@ def rows(
     )
 
 
+def home_rows(overview: overview_data.Overview) -> list[str]:
+    """The ids of the capped recent-results subset the home page renders, sorted."""
+    reference = overview_sections.reference_date(overview)
+    selected = [
+        result
+        for result in overview_sections.recent_results(overview)
+        if overview_sections.shown_by_default(
+            result, overview_sections.RECENT_DEFAULTS, reference
+        )
+    ][: overview_sections.RECENT_LIMIT]
+    return sorted(result.id.lower() for result in selected)
+
+
 def count(shown: int, overview: overview_data.Overview) -> str:
     return overview_sections.count_text(shown, len(overview.results))
 
@@ -508,7 +521,7 @@ def test_home_includes_only_its_visible_recent_subset_and_ordinary_links(
     *,
     javascript: bool,
 ) -> None:
-    expected = rows(overview, overview_sections.RECENT_DEFAULTS)
+    expected = home_rows(overview)
     assert 0 < len(expected) < len(overview.results)
     page = browser.new_page(
         viewport={"width": width, "height": 900}, java_script_enabled=javascript
@@ -563,7 +576,7 @@ def test_legacy_home_query_and_registered_fragment_reach_the_complete_filtered_t
         page.goto(pages["index.html"].as_uri() + query + f"#{target}", wait_until="load")
         home = page.evaluate(HOME)
         assert home is not None
-        assert sorted(home["included"]) == rows(overview, defaults)
+        assert sorted(home["included"]) == home_rows(overview)
         assert home["bar_count"] == 0
         destination = urlsplit(home["destination"])
         assert destination.fragment == target
@@ -607,7 +620,7 @@ def test_unknown_home_fragments_and_unrelated_query_keys_do_not_change_the_subse
         )
         found = page.evaluate(HOME)
         assert found is not None
-        assert sorted(found["included"]) == rows(overview, overview_sections.RECENT_DEFAULTS)
+        assert sorted(found["included"]) == home_rows(overview)
         assert found["hidden"] == []
         assert found["controls"] == 0
         destination = urlsplit(found["destination"])

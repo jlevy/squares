@@ -672,6 +672,15 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " 5.978 (T-366)."
         ),
     ),
+    (
+        "https://github.com/wlo2/s27-exact-proof",
+        "wlo2",
+        (
+            "Exact optimality proof s(27) = 5 + \u221a2/2 extending Michael Lingzhi Li's"
+            " 32-mark method with a nine-square G\u00f6bel endpoint lemma; complete C++"
+            " replay passed here (T-367)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.

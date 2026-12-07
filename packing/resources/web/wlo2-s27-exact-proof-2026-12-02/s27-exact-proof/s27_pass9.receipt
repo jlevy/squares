@@ -1,0 +1,728 @@
+COVER VERIFIED: 43 closed bins tile t in [0,1]; B=71339/12500, RHO=9999/20000, marks=32
+s27_shared_exclusions.zip: 48 certificates accepted by stock e1check
+s27_pass2.recipes: 294 certificates regenerated, digests match, accepted by stock e1check
+s27_pass4_exclusions.recipes: 120 certificates regenerated, digests match, accepted by stock e1check
+s27_pass5_exclusions.recipes: 110 certificates regenerated, digests match, accepted by stock e1check
+s27_pass6_exclusions.recipes: 85 certificates regenerated, digests match, accepted by stock e1check
+s27_pass7_exclusions.recipes: 144 certificates regenerated, digests match, accepted by stock e1check
+s27_pass8_exclusions.recipes: 1124 certificates regenerated, digests match, accepted by stock e1check
+s27_pass9_exclusions.recipes: 5554 certificates regenerated, digests match, accepted by stock e1check
+86 projection certificates regenerated, digests match, every leaf closed
+6 stored certificates for the attained classes replayed, every leaf closed
+Distinct supports after rack symmetries: 29752
+Canonical vacancy classes: 50449
+  excluded on the reference board: 50357
+  closed by a projection tree only: 86
+    every leaf infeasible (also excluded on the reference board, patched checker): 8
+    lower bound H through the corner test, attainment open: 78
+  attained classes, lower bound H replayed: 6
+  uncovered: 0
+Independent recount of labelled vacancy sets: 201376 of 201376 covered
+Elapsed seconds: 5900
+RESULT: ALL CLASSES COVERED
+
+== 2,5,10,17,19
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=2,5,10,17,19 used=0,1,3,4,6,7,8,9,11,12,13,14,15,16,18,20,21,22,23,24,25,26,27,28,29,30,31, cuts=588787 r0=25337 r1=85330 r2=257583 r4=220537 noop=0 splits=3 leaves=4 filt=1275831072 exact=0 K=256
+
+== 5,6,8,19,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,6,8,19,20 used=0,1,2,3,4,7,9,10,11,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=424640 r0=25432 r1=77441 r2=224491 r4=97276 noop=0 splits=2 leaves=3 filt=493283088 exact=0 K=256
+
+== 5,6,8,19,26
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,6,8,19,26 used=0,1,2,3,4,7,9,10,11,12,13,14,15,16,17,18,20,21,22,23,24,25,27,28,29,30,31, cuts=409139 r0=25599 r1=76809 r2=224834 r4=81897 noop=0 splits=2 leaves=3 filt=415617024 exact=0 K=256
+
+== 5,6,8,20,24
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,6,8,20,24 used=0,1,2,3,4,7,9,10,11,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=393761 r0=25500 r1=79396 r2=205407 r4=83458 noop=0 splits=2 leaves=3 filt=421557456 exact=0 K=256
+
+== 5,6,8,24,26
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,6,8,24,26 used=0,1,2,3,4,7,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,27,28,29,30,31, cuts=385675 r0=25696 r1=75290 r2=209279 r4=75410 noop=0 splits=2 leaves=3 filt=372415536 exact=0 K=256
+
+== 5,6,13,19,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,6,13,19,20 used=0,1,2,3,4,7,8,9,10,11,12,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=468730 r0=25367 r1=75960 r2=241279 r4=126124 noop=0 splits=2 leaves=3 filt=633374040 exact=0 K=256
+
+== 5,6,13,19,26
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,6,13,19,26 used=0,1,2,3,4,7,8,9,10,11,12,14,15,16,17,18,20,21,22,23,24,25,27,28,29,30,31, cuts=442727 r0=25534 r1=75210 r2=241196 r4=100787 noop=0 splits=2 leaves=3 filt=515055480 exact=0 K=256
+
+== 5,6,13,20,24
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,6,13,20,24 used=0,1,2,3,4,7,8,9,10,11,12,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=427288 r0=25435 r1=80782 r2=221396 r4=99675 noop=0 splits=2 leaves=3 filt=511620048 exact=0 K=256
+
+== 5,6,13,24,26
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,6,13,24,26 used=0,1,2,3,4,7,8,9,10,11,12,14,15,16,17,18,19,20,21,22,23,25,27,28,29,30,31, cuts=423651 r0=25631 r1=77082 r2=224568 r4=96370 noop=0 splits=2 leaves=3 filt=490766184 exact=0 K=256
+
+== 5,7,8,19,20
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,8,19,20 used=0,1,2,3,4,6,9,10,11,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=414995 r0=25421 r1=76685 r2=223291 r4=89598 noop=0 splits=2 leaves=3 filt=450103176 exact=0 K=256
+
+== 5,7,8,19,26
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,8,19,26 used=0,1,2,3,4,6,9,10,11,12,13,14,15,16,17,18,20,21,22,23,24,25,27,28,29,30,31, cuts=408391 r0=25588 r1=77350 r2=223654 r4=81799 noop=0 splits=2 leaves=3 filt=416177016 exact=0 K=256
+
+== 5,7,8,20,24
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,8,20,24 used=0,1,2,3,4,6,9,10,11,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=393022 r0=25489 r1=79517 r2=204018 r4=83998 noop=0 splits=2 leaves=3 filt=425674224 exact=0 K=256
+
+== 5,7,8,24,26
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,8,24,26 used=0,1,2,3,4,6,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,25,27,28,29,30,31, cuts=379449 r0=25685 r1=75070 r2=207703 r4=70991 noop=0 splits=2 leaves=3 filt=350694552 exact=0 K=256
+
+== 5,7,10,18,19
+y6<=1890/1024 AND y25<=3915/1024 AND y4<=874/1024 AND y4<=693/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25<=3915/1024 AND y4<=874/1024 AND y4>=693/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25<=3915/1024 AND y4>=874/1024 AND y4<=1055/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25<=3915/1024 AND y4>=874/1024 AND y4>=1055/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,10,18,19 used=0,1,2,3,4,6,8,9,11,12,13,14,15,16,17,20,21,22,23,24,25,26,27,28,29,30,31, cuts=486026 r0=25503 r1=82768 r2=239078 r4=138677 noop=0 splits=5 leaves=6 filt=730414776 exact=0 K=256
+
+== 5,7,10,18,25
+y6<=1890/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,10,18,25 used=0,1,2,3,4,6,8,9,11,12,13,14,15,16,17,19,20,21,22,23,24,26,27,28,29,30,31, cuts=444087 r0=25469 r1=84836 r2=220855 r4=112927 noop=0 splits=1 leaves=2 filt=590378112 exact=0 K=256
+
+== 5,7,10,19,23
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,10,19,23 used=0,1,2,3,4,6,8,9,11,12,13,14,15,16,17,18,20,21,22,24,25,26,27,28,29,30,31, cuts=435904 r0=25564 r1=83798 r2=219633 r4=106909 noop=0 splits=2 leaves=3 filt=555186504 exact=0 K=256
+
+== 5,7,10,23,25
+y6<=1890/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,10,23,25 used=0,1,2,3,4,6,8,9,11,12,13,14,15,16,17,18,19,20,21,22,24,26,27,28,29,30,31, cuts=397407 r0=25548 r1=80710 r2=204518 r4=86631 noop=0 splits=1 leaves=2 filt=435802008 exact=0 K=256
+
+== 5,7,13,19,20
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), '1/4 for s<=0, 7/20 for s>=0'])
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,13,19,20 used=0,1,2,3,4,6,8,9,10,11,12,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=509924 r0=25490 r1=77318 r2=241483 r4=165633 noop=0 splits=2 leaves=3 filt=739053696 exact=0 K=256
+
+== 5,7,13,19,25
+y6<=1890/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), '1/4 for s<=0, 7/20 for s>=0'])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,13,19,25 used=0,1,2,3,4,6,8,9,10,11,12,14,15,16,17,18,20,21,22,23,24,26,27,28,29,30,31, cuts=410309 r0=25490 r1=74295 r2=223710 r4=86814 noop=0 splits=1 leaves=2 filt=433083048 exact=0 K=256
+
+== 5,7,13,19,26
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), '273/1000 for s<=0, 161/500 for s>=0'])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,13,19,26 used=0,1,2,3,4,6,8,9,10,11,12,14,15,16,17,18,20,21,22,23,24,25,27,28,29,30,31, cuts=440111 r0=25657 r1=75539 r2=241276 r4=97639 noop=0 splits=2 leaves=3 filt=491509968 exact=0 K=256
+
+== 5,7,13,20,24
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,13,20,24 used=0,1,2,3,4,6,8,9,10,11,12,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=429081 r0=25558 r1=80978 r2=221423 r4=101122 noop=0 splits=2 leaves=3 filt=519212856 exact=0 K=256
+
+== 5,7,13,24,26
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), '27/100 for s<=0, 8/25 for s>=0'])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,13,24,26 used=0,1,2,3,4,6,8,9,10,11,12,14,15,16,17,18,19,20,21,22,23,25,27,28,29,30,31, cuts=419037 r0=25754 r1=77293 r2=224226 r4=91764 noop=0 splits=2 leaves=3 filt=467361360 exact=0 K=256
+
+== 5,7,15,18,19
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,15,18,19 used=0,1,2,3,4,6,8,9,10,11,12,13,14,16,17,20,21,22,23,24,25,26,27,28,29,30,31, cuts=492470 r0=25370 r1=87280 r2=234982 r4=144838 noop=0 splits=2 leaves=3 filt=758083680 exact=0 K=256
+
+== 5,7,15,18,25
+y6<=1890/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,15,18,25 used=0,1,2,3,4,6,8,9,10,11,12,13,14,16,17,19,20,21,22,23,24,26,27,28,29,30,31, cuts=450537 r0=25343 r1=90115 r2=217304 r4=117775 noop=0 splits=1 leaves=2 filt=620365320 exact=0 K=256
+
+== 5,7,15,19,23
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,15,19,23 used=0,1,2,3,4,6,8,9,10,11,12,13,14,16,17,18,20,21,22,24,25,26,27,28,29,30,31, cuts=452778 r0=25431 r1=87430 r2=216110 r4=123807 noop=0 splits=2 leaves=3 filt=645606720 exact=0 K=256
+
+== 5,7,15,23,25
+y6<=1890/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,15,23,25 used=0,1,2,3,4,6,8,9,10,11,12,13,14,16,17,18,19,20,21,22,24,26,27,28,29,30,31, cuts=405445 r0=25422 r1=86432 r2=200848 r4=92743 noop=0 splits=1 leaves=2 filt=480103344 exact=0 K=256
+
+== 5,7,18,19,20
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 13/50 for s<=0, 8/25 for s>=0, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,18,19,20 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,21,22,23,24,25,26,27,28,29,30,31, cuts=520567 r0=25419 r1=83315 r2=238169 r4=173664 noop=0 splits=2 leaves=3 filt=830822424 exact=0 K=256
+
+== 5,7,18,19,26
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,18,19,26 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,20,21,22,23,24,25,27,28,29,30,31, cuts=492665 r0=25586 r1=82042 r2=238073 r4=146964 noop=0 splits=2 leaves=3 filt=665177352 exact=0 K=256
+
+== 5,7,18,20,24
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 13/50 for s<=0, 8/25 for s>=0, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,18,20,24 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,19,21,22,23,25,26,27,28,29,30,31, cuts=451709 r0=25513 r1=83740 r2=222063 r4=120393 noop=0 splits=2 leaves=3 filt=620279736 exact=0 K=256
+
+== 5,7,18,20,25
+y6<=1890/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,18,20,25 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,19,21,22,23,24,26,27,28,29,30,31, cuts=450025 r0=25352 r1=82828 r2=223875 r4=117970 noop=0 splits=1 leaves=2 filt=605223048 exact=0 K=256
+
+== 5,7,19,20,23
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 273/1000 for s<=0, 323/1000 for s>=0, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,19,20,23 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,18,21,22,24,25,26,27,28,29,30,31, cuts=452245 r0=25480 r1=81981 r2=219196 r4=125588 noop=0 splits=2 leaves=3 filt=586016040 exact=0 K=256
+
+== 5,7,19,23,26
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,19,23,26 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,28,29,30,31, cuts=441672 r0=25647 r1=82738 r2=218746 r4=114541 noop=0 splits=2 leaves=3 filt=501641856 exact=0 K=256
+
+== 5,7,20,23,24
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 27/100 for s<=0, 8/25 for s>=0, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,20,23,24 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,18,19,21,22,25,26,27,28,29,30,31, cuts=396418 r0=25452 r1=78534 r2=205629 r4=86803 noop=0 splits=2 leaves=3 filt=434852616 exact=0 K=256
+
+== 5,7,20,23,25
+y6<=1890/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,20,23,25 used=0,1,2,3,4,6,8,9,10,11,12,13,14,15,16,17,18,19,21,22,24,26,27,28,29,30,31, cuts=402161 r0=25431 r1=78907 r2=208166 r4=89657 noop=0 splits=1 leaves=2 filt=452101992 exact=0 K=256
+
+== 5,8,12,19,20
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 AND y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,8,12,19,20 used=0,1,2,3,4,6,7,9,10,11,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=518698 r0=25464 r1=87829 r2=232790 r4=172615 noop=0 splits=5 leaves=6 filt=802153368 exact=0 K=256
+
+== 5,8,12,19,26
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 AND y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,8,12,19,26 used=0,1,2,3,4,6,7,9,10,11,13,14,15,16,17,18,20,21,22,23,24,25,27,28,29,30,31, cuts=470610 r0=25631 r1=85046 r2=233115 r4=126818 noop=0 splits=5 leaves=6 filt=574118808 exact=0 K=256
+
+== 5,8,12,20,24
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 AND y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,8,12,20,24 used=0,1,2,3,4,6,7,9,10,11,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=477424 r0=25532 r1=88526 r2=213568 r4=149798 noop=0 splits=5 leaves=6 filt=670885968 exact=0 K=256
+
+== 5,8,15,17,18
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0<=874/1024 AND y0<=693/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0<=874/1024 AND y0>=693/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0>=874/1024 AND y0<=1055/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0>=874/1024 AND y0>=1055/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(7, 20), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,8,15,17,18 used=0,1,2,3,4,6,7,9,10,11,12,13,14,16,19,20,21,22,23,24,25,26,27,28,29,30,31, cuts=496750 r0=25370 r1=86813 r2=236408 r4=148159 noop=0 splits=6 leaves=7 filt=810331392 exact=0 K=256
+
+== 5,8,15,17,24
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(7, 20), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,8,15,17,24 used=0,1,2,3,4,6,7,9,10,11,12,13,14,16,18,19,20,21,22,23,25,26,27,28,29,30,31, cuts=479425 r0=25443 r1=89612 r2=215505 r4=148865 noop=0 splits=3 leaves=4 filt=796082424 exact=0 K=256
+
+== 5,8,15,18,22
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,8,15,18,22 used=0,1,2,3,4,6,7,9,10,11,12,13,14,16,17,19,20,21,23,24,25,26,27,28,29,30,31, cuts=471429 r0=25382 r1=89489 r2=218113 r4=138445 noop=0 splits=3 leaves=4 filt=731352264 exact=0 K=256
+
+== 5,8,15,22,24
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,8,15,22,24 used=0,1,2,3,4,6,7,9,10,11,12,13,14,16,17,18,19,20,21,23,25,26,27,28,29,30,31, cuts=420918 r0=25475 r1=84214 r2=199455 r4=111774 noop=0 splits=3 leaves=4 filt=547411248 exact=0 K=256
+
+== 5,10,12,18,19
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,10,12,18,19 used=0,1,2,3,4,6,7,8,9,11,13,14,15,16,17,20,21,22,23,24,25,26,27,28,29,30,31, cuts=563463 r0=25443 r1=82304 r2=253709 r4=202007 noop=0 splits=3 leaves=4 filt=1031149824 exact=0 K=256
+
+== 5,10,12,18,25
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,10,12,18,25 used=0,1,2,3,4,6,7,8,9,11,13,14,15,16,17,19,20,21,22,23,24,26,27,28,29,30,31, cuts=495324 r0=25409 r1=82521 r2=235548 r4=151846 noop=0 splits=2 leaves=3 filt=794581464 exact=0 K=256
+
+== 5,10,12,19,23
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,10,12,19,23 used=0,1,2,3,4,6,7,8,9,11,13,14,15,16,17,18,20,21,22,24,25,26,27,28,29,30,31, cuts=495130 r0=25504 r1=86923 r2=233323 r4=149380 noop=0 splits=3 leaves=4 filt=798653400 exact=0 K=256
+
+== 5,10,12,23,25
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,10,12,23,25 used=0,1,2,3,4,6,7,8,9,11,13,14,15,16,17,18,19,20,21,22,24,26,27,28,29,30,31, cuts=436616 r0=25488 r1=81649 r2=218398 r4=111081 noop=0 splits=2 leaves=3 filt=563989824 exact=0 K=256
+
+== 5,12,13,19,20
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), '1/4 for s<=0, 7/20 for s>=0'])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y6>=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 AND y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,13,19,20 used=0,1,2,3,4,6,7,8,9,10,11,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=675126 r0=25262 r1=87104 r2=252074 r4=310686 noop=0 splits=5 leaves=6 filt=1464959136 exact=0 K=256
+
+== 5,12,13,19,25
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), '1/4 for s<=0, 7/20 for s>=0'])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,13,19,25 used=0,1,2,3,4,6,7,8,9,10,11,14,15,16,17,18,20,21,22,23,24,26,27,28,29,30,31, cuts=455242 r0=25262 r1=75234 r2=233537 r4=121209 noop=0 splits=2 leaves=3 filt=597399432 exact=0 K=256
+
+== 5,12,13,19,26
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND x14<=3940/1024 AND x15<=4964/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), '273/1000 for s<=0, 161/500 for s>=0'])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND x14<=3940/1024 AND x15>=4964/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND x14>=3940/1024 AND y8<=1898/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND x14>=3940/1024 AND y8>=1898/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0<=874/1024 AND y0<=693/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0<=874/1024 AND y0>=693/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0>=874/1024 AND y0<=1055/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0>=874/1024 AND y0>=1055/1024 | northeast endpoint (middle 25, rows (30, 29, 28, 27) and (20, 15, 10, 4), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 AND y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,13,19,26 used=0,1,2,3,4,6,7,8,9,10,11,14,15,16,17,18,20,21,22,23,24,25,27,28,29,30,31, cuts=518297 r0=25429 r1=79034 r2=251946 r4=161888 noop=0 splits=11 leaves=12 filt=725148888 exact=0 K=256
+
+== 5,12,13,20,24
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y6>=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 AND y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,13,20,24 used=0,1,2,3,4,6,7,8,9,10,11,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=498899 r0=25330 r1=84842 r2=231480 r4=157247 noop=0 splits=5 leaves=6 filt=753052656 exact=0 K=256
+
+== 5,12,15,18,19
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,15,18,19 used=0,1,2,3,4,6,7,8,9,10,11,13,14,16,17,20,21,22,23,24,25,26,27,28,29,30,31, cuts=571958 r0=25310 r1=86156 r2=249838 r4=210654 noop=0 splits=3 leaves=4 filt=1103924016 exact=0 K=256
+
+== 5,12,15,18,25
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,15,18,25 used=0,1,2,3,4,6,7,8,9,10,11,13,14,16,17,19,20,21,22,23,24,26,27,28,29,30,31, cuts=518006 r0=25283 r1=89163 r2=232242 r4=171318 noop=0 splits=2 leaves=3 filt=875378712 exact=0 K=256
+
+== 5,12,15,19,23
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,15,19,23 used=0,1,2,3,4,6,7,8,9,10,11,13,14,16,17,18,20,21,22,24,25,26,27,28,29,30,31, cuts=520973 r0=25371 r1=91142 r2=229699 r4=174761 noop=0 splits=3 leaves=4 filt=866998248 exact=0 K=256
+
+== 5,12,15,23,25
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,15,23,25 used=0,1,2,3,4,6,7,8,9,10,11,13,14,16,17,18,19,20,21,22,24,26,27,28,29,30,31, cuts=489488 r0=25362 r1=89098 r2=214768 r4=160260 noop=0 splits=2 leaves=3 filt=775901064 exact=0 K=256
+
+== 5,12,16,18,20
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 | infeasible
+y6>=1890/1024 AND y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,16,18,20 used=0,1,2,3,4,6,7,8,9,10,11,13,14,15,17,19,21,22,23,24,25,26,27,28,29,30,31, cuts=603478 r0=25287 r1=90019 r2=253746 r4=234426 noop=0 splits=3 leaves=4 filt=1288873176 exact=0 K=256
+
+== 5,12,18,19,20
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 8/25, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,18,19,20 used=0,1,2,3,4,6,7,8,9,10,11,13,14,15,16,17,21,22,23,24,25,26,27,28,29,30,31, cuts=898121 r0=37859 r1=124133 r2=365727 r4=370402 noop=0 splits=3 leaves=4 filt=2641703448 exact=0 K=384
+
+== 5,12,18,20,24
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 13/50 for s<=0, 8/25 for s>=0, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,18,20,24 used=0,1,2,3,4,6,7,8,9,10,11,13,14,15,16,17,19,21,22,23,25,26,27,28,29,30,31, cuts=534743 r0=25453 r1=84350 r2=236521 r4=188419 noop=0 splits=3 leaves=4 filt=926509560 exact=0 K=256
+
+== 5,12,18,20,25
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,18,20,25 used=0,1,2,3,4,6,7,8,9,10,11,13,14,15,16,17,19,21,22,23,24,26,27,28,29,30,31, cuts=528900 r0=25292 r1=82943 r2=238669 r4=181996 noop=0 splits=2 leaves=3 filt=895483872 exact=0 K=256
+
+== 5,12,19,20,23
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 273/1000 for s<=0, 323/1000 for s>=0, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,19,20,23 used=0,1,2,3,4,6,7,8,9,10,11,13,14,15,16,17,18,21,22,24,25,26,27,28,29,30,31, cuts=534462 r0=25420 r1=86371 r2=232915 r4=189756 noop=0 splits=3 leaves=4 filt=850001640 exact=0 K=256
+
+== 5,12,20,23,24
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 27/100 for s<=0, 8/25 for s>=0, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,20,23,24 used=0,1,2,3,4,6,7,8,9,10,11,13,14,15,16,17,18,19,21,22,25,26,27,28,29,30,31, cuts=444577 r0=25392 r1=81014 r2=219427 r4=118744 noop=0 splits=3 leaves=4 filt=593175912 exact=0 K=256
+
+== 5,12,20,23,25
+y6<=1890/1024 AND y7<=1937/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,12,20,23,25 used=0,1,2,3,4,6,7,8,9,10,11,13,14,15,16,17,18,19,21,22,24,26,27,28,29,30,31, cuts=477113 r0=25371 r1=81990 r2=222098 r4=147654 noop=0 splits=2 leaves=3 filt=686444952 exact=0 K=256
+
+== 5,14,15,17,18
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y23<=3903/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y23>=3903/1024 AND y0<=874/1024 AND y0<=693/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y23>=3903/1024 AND y0<=874/1024 AND y0>=693/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y23>=3903/1024 AND y0>=874/1024 AND y0<=1055/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y23>=3903/1024 AND y0>=874/1024 AND y0>=1055/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(7, 20), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND y23<=3903/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND y23>=3903/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,14,15,17,18 used=0,1,2,3,4,6,7,8,9,10,11,12,13,16,19,20,21,22,23,24,25,26,27,28,29,30,31, cuts=804700 r0=25179 r1=89451 r2=255565 r4=434505 noop=0 splits=9 leaves=10 filt=2145981696 exact=0 K=256
+
+== 5,14,15,17,24
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y9<=1938/1024 AND y0<=874/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y9<=1938/1024 AND y0>=874/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(7, 20), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y9>=1938/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,14,15,17,24 used=0,1,2,3,4,6,7,8,9,10,11,12,13,16,18,19,20,21,22,23,25,26,27,28,29,30,31, cuts=676164 r0=25259 r1=91085 r2=233565 r4=326255 noop=0 splits=5 leaves=6 filt=1714247016 exact=0 K=256
+
+== 5,14,15,18,22
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,14,15,18,22 used=0,1,2,3,4,6,7,8,9,10,11,12,13,16,17,19,20,21,23,24,25,26,27,28,29,30,31, cuts=521296 r0=25191 r1=81975 r2=236237 r4=177893 noop=0 splits=3 leaves=4 filt=983520528 exact=0 K=256
+
+== 5,14,15,22,24
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,14,15,22,24 used=0,1,2,3,4,6,7,8,9,10,11,12,13,16,17,18,19,20,21,23,25,26,27,28,29,30,31, cuts=451387 r0=25291 r1=80873 r2=216687 r4=128536 noop=0 splits=3 leaves=4 filt=665530512 exact=0 K=256
+
+== 6,8,11,19,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,8,11,19,20 used=0,1,2,3,4,5,7,9,10,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=517341 r0=25312 r1=86487 r2=223284 r4=182258 noop=0 splits=2 leaves=3 filt=962468448 exact=0 K=256
+
+== 6,8,11,20,24
+root | northeast endpoint (row heights 1/4, 1/4)
+ACCEPT PROJECTION tree U=6,8,11,20,24 used=0,1,2,3,4,5,7,9,10,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=419474 r0=25380 r1=84827 r2=204075 r4=105192 noop=0 splits=0 leaves=1 filt=539478336 exact=0 K=256
+
+== 6,8,16,19,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 8/25, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,8,16,19,20 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=525605 r0=25204 r1=91945 r2=216482 r4=191974 noop=0 splits=2 leaves=3 filt=1013083080 exact=0 K=256
+
+== 6,8,16,20,24
+root | northeast endpoint (row heights 8/25, 1/4)
+ACCEPT PROJECTION tree U=6,8,16,20,24 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=422795 r0=25272 r1=91037 r2=197220 r4=109266 noop=0 splits=0 leaves=1 filt=562412304 exact=0 K=256
+
+== 6,9,16,18,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y3<=968/1024 AND x19<=3905/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y3<=968/1024 AND x19>=3905/1024 AND x17<=1933/1024 AND y24<=3932/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y3<=968/1024 AND x19>=3905/1024 AND x17<=1933/1024 AND y24>=3932/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y3<=968/1024 AND x19>=3905/1024 AND x17>=1933/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y3>=968/1024 | infeasible
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,9,16,18,20 used=0,1,2,3,4,5,7,8,10,11,12,13,14,15,17,19,21,22,23,24,25,26,27,28,29,30,31, cuts=560841 r0=25060 r1=98954 r2=215522 r4=221305 noop=0 splits=6 leaves=7 filt=1222817784 exact=0 K=256
+
+== 6,11,13,19,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,11,13,19,20 used=0,1,2,3,4,5,7,8,9,10,12,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=611828 r0=25248 r1=86870 r2=239157 r4=260553 noop=0 splits=2 leaves=3 filt=1355844528 exact=0 K=256
+
+== 6,11,13,20,24
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,11,13,20,24 used=0,1,2,3,4,5,7,8,9,10,12,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=460574 r0=25316 r1=87090 r2=219175 r4=128993 noop=0 splits=2 leaves=3 filt=677620992 exact=0 K=256
+
+== 6,11,15,19,24
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | infeasible
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,11,15,19,24 used=0,1,2,3,4,5,7,8,9,10,12,13,14,16,17,18,20,21,22,23,25,26,27,28,29,30,31, cuts=541330 r0=25186 r1=79670 r2=228223 r4=208251 noop=0 splits=2 leaves=3 filt=1115612424 exact=0 K=256
+
+== 6,12,18,19,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,12,18,19,20 used=0,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,21,22,23,24,25,26,27,28,29,30,31, cuts=463571 r0=25224 r1=75741 r2=235029 r4=127577 noop=0 splits=2 leaves=3 filt=641022288 exact=0 K=256
+
+== 6,12,18,20,24
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,12,18,20,24 used=0,1,2,3,4,5,7,8,9,10,11,13,14,15,16,17,19,21,22,23,25,26,27,28,29,30,31, cuts=427630 r0=25318 r1=78525 r2=218477 r4=105310 noop=0 splits=2 leaves=3 filt=540888888 exact=0 K=256
+
+== 6,13,16,19,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 8/25, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,13,16,19,20 used=0,1,2,3,4,5,7,8,9,10,11,12,14,15,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=540701 r0=25139 r1=90527 r2=232745 r4=192290 noop=0 splits=2 leaves=3 filt=1040092920 exact=0 K=256
+
+== 6,13,16,20,24
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 8/25, 1/4)
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,13,16,20,24 used=0,1,2,3,4,5,7,8,9,10,11,12,14,15,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=453778 r0=25207 r1=93055 r2=212861 r4=122655 noop=0 splits=2 leaves=3 filt=644512128 exact=0 K=256
+
+== 6,14,16,17,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22<=3915/1024 AND y9<=1974/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22<=3915/1024 AND y9>=1974/1024 AND y1<=932/1024 AND x19<=3956/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22<=3915/1024 AND y9>=1974/1024 AND y1<=932/1024 AND x19>=3956/1024 AND y24<=3980/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22<=3915/1024 AND y9>=1974/1024 AND y1<=932/1024 AND x19>=3956/1024 AND y24>=3980/1024 AND x30<=3949/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22<=3915/1024 AND y9>=1974/1024 AND y1<=932/1024 AND x19>=3956/1024 AND y24>=3980/1024 AND x30>=3949/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22<=3915/1024 AND y9>=1974/1024 AND y1>=932/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22>=3915/1024 | infeasible
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,14,16,17,20 used=0,1,2,3,4,5,7,8,9,10,11,12,13,15,18,19,21,22,23,24,25,26,27,28,29,30,31, cuts=736370 r0=25112 r1=98756 r2=232732 r4=379770 noop=0 splits=8 leaves=9 filt=1931896032 exact=0 K=256
+
+== 6,14,16,18,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22<=3952/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22>=3952/1024 AND x17<=1988/1024 AND x19<=3911/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22>=3952/1024 AND x17<=1988/1024 AND x19>=3911/1024 AND y24<=3932/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22>=3952/1024 AND x17<=1988/1024 AND x19>=3911/1024 AND y24>=3932/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 AND y22>=3952/1024 AND x17>=1988/1024 | infeasible
+y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=6,14,16,18,20 used=0,1,2,3,4,5,7,8,9,10,11,12,13,15,17,19,21,22,23,24,25,26,27,28,29,30,31, cuts=631465 r0=25103 r1=99324 r2=229087 r4=277951 noop=0 splits=6 leaves=7 filt=1498656600 exact=0 K=256
+
+== 7,8,11,19,20
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,8,11,19,20 used=0,1,2,3,4,5,6,9,10,12,13,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=462043 r0=25290 r1=83442 r2=221084 r4=132227 noop=0 splits=2 leaves=3 filt=691011456 exact=0 K=256
+
+== 7,8,11,20,24
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,8,11,20,24 used=0,1,2,3,4,5,6,9,10,12,13,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=425862 r0=25358 r1=85141 r2=202002 r4=113361 noop=0 splits=2 leaves=3 filt=587099232 exact=0 K=256
+
+== 7,11,13,19,20
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (row heights 1/4, 8/25)
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,11,13,19,20 used=0,1,2,3,4,5,6,8,9,10,12,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=613531 r0=25360 r1=88327 r2=239270 r4=260574 noop=0 splits=2 leaves=3 filt=1304584440 exact=0 K=256
+
+== 7,11,13,20,24
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,11,13,20,24 used=0,1,2,3,4,5,6,8,9,10,12,14,15,16,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=456602 r0=25428 r1=87075 r2=219304 r4=124795 noop=0 splits=2 leaves=3 filt=654356952 exact=0 K=256
+
+== 7,11,14,15,23
+root | infeasible
+ACCEPT PROJECTION tree U=7,11,14,15,23 used=0,1,2,3,4,5,6,8,9,10,12,13,16,17,18,19,20,21,22,24,25,26,27,28,29,30,31, cuts=445730 r0=25268 r1=87651 r2=215537 r4=117274 noop=0 splits=0 leaves=1 filt=683825568 exact=0 K=256
+
+== 7,11,15,18,19
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (row heights 7/20, 1/4)
+y6<=1890/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,11,15,18,19 used=0,1,2,3,4,5,6,8,9,10,12,13,14,16,17,20,21,22,23,24,25,26,27,28,29,30,31, cuts=509384 r0=25239 r1=91878 r2=232034 r4=160233 noop=0 splits=2 leaves=3 filt=871957368 exact=0 K=256
+
+== 7,11,15,19,23
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26<=4008/1024 AND y31<=5032/1024 AND y4<=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26<=4008/1024 AND y31<=5032/1024 AND y4>=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26<=4008/1024 AND y31>=5032/1024 AND y4<=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26<=4008/1024 AND y31>=5032/1024 AND y4>=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26>=4008/1024 AND y4<=693/1024 AND y10<=1717/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26>=4008/1024 AND y4<=693/1024 AND y10>=1717/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26>=4008/1024 AND y4>=693/1024 AND y26<=4158/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26>=4008/1024 AND y4>=693/1024 AND y26>=4158/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4<=693/1024 AND y10<=1717/1024 AND y26<=4158/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4<=693/1024 AND y10<=1717/1024 AND y26>=4158/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4<=693/1024 AND y10>=1717/1024 AND y26<=4158/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4<=693/1024 AND y10>=1717/1024 AND y26>=4158/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4>=693/1024 AND y26<=4158/1024 AND y31<=5182/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4>=693/1024 AND y26<=4158/1024 AND y31>=5182/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4>=693/1024 AND y26>=4158/1024 AND y20<=3134/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4>=693/1024 AND y26>=4158/1024 AND y20>=3134/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26<=4127/1024 AND y31<=5151/1024 AND y4<=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26<=4127/1024 AND y31<=5151/1024 AND y4>=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26<=4127/1024 AND y31>=5151/1024 AND y4<=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26<=4127/1024 AND y31>=5151/1024 AND y4>=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26>=4127/1024 AND y20<=3103/1024 AND y4<=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26>=4127/1024 AND y20<=3103/1024 AND y4>=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26>=4127/1024 AND y20>=3103/1024 AND y10<=2079/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26>=4127/1024 AND y20>=3103/1024 AND y10>=2079/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4>=874/1024 AND y26<=4127/1024 AND y31<=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4>=874/1024 AND y26<=4127/1024 AND y31>=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4>=874/1024 AND y26>=4127/1024 AND y20<=3103/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4>=874/1024 AND y26>=4127/1024 AND y20>=3103/1024 AND y10<=2079/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y10>=1898/1024 AND y4>=874/1024 AND y26>=4127/1024 AND y20>=3103/1024 AND y10>=2079/1024 | southwest endpoint (row heights 7/20, 1/4)
+y6<=1890/1024 AND y25>=3915/1024 AND y29<=4794/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y29>=4794/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,11,15,19,23 used=0,1,2,3,4,5,6,8,9,10,12,13,14,16,17,18,20,21,22,24,25,26,27,28,29,30,31, cuts=583616 r0=25300 r1=97252 r2=212470 r4=248594 noop=0 splits=31 leaves=32 filt=1296349032 exact=0 K=256
+
+== 7,11,18,19,20
+y6<=1890/1024 AND y25<=3915/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25>=3915/1024 | northeast endpoint (row heights 13/50 for s<=0, 8/25 for s>=0, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,11,18,19,20 used=0,1,2,3,4,5,6,8,9,10,12,13,14,15,16,17,21,22,23,24,25,26,27,28,29,30,31, cuts=522081 r0=25288 r1=87113 r2=235134 r4=174546 noop=0 splits=2 leaves=3 filt=858186840 exact=0 K=256
+
+== 7,11,19,20,23
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31<=4970/1024 AND y15<=2741/1024 AND y31<=4789/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31<=4970/1024 AND y15<=2741/1024 AND y31>=4789/1024 AND y26<=3765/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31<=4970/1024 AND y15<=2741/1024 AND y31>=4789/1024 AND y26>=3765/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31<=4970/1024 AND y15>=2741/1024 AND y10<=1717/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31<=4970/1024 AND y15>=2741/1024 AND y10>=1717/1024 AND y4<=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31<=4970/1024 AND y15>=2741/1024 AND y10>=1717/1024 AND y4>=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y15<=2741/1024 AND y26<=3765/1024 AND y31<=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y15<=2741/1024 AND y26<=3765/1024 AND y31>=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y15<=2741/1024 AND y26>=3765/1024 AND y31<=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y15<=2741/1024 AND y26>=3765/1024 AND y31>=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y15>=2741/1024 AND y10<=1717/1024 AND y31<=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y15>=2741/1024 AND y10<=1717/1024 AND y31>=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y15>=2741/1024 AND y10>=1717/1024 AND y4<=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y15>=2741/1024 AND y10>=1717/1024 AND y4>=693/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15<=2860/1024 AND y26<=4127/1024 AND y31<=5151/1024 AND y15<=2710/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15<=2860/1024 AND y26<=4127/1024 AND y31<=5151/1024 AND y15>=2710/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15<=2860/1024 AND y26<=4127/1024 AND y31>=5151/1024 AND y15<=2710/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15<=2860/1024 AND y26<=4127/1024 AND y31>=5151/1024 AND y15>=2710/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15<=2860/1024 AND y26>=4127/1024 AND y15<=2710/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15<=2860/1024 AND y26>=4127/1024 AND y15>=2710/1024 AND y10<=1686/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15<=2860/1024 AND y26>=4127/1024 AND y15>=2710/1024 AND y10>=1686/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15>=2860/1024 AND y4<=812/1024 AND y10<=1836/1024 AND y26<=4127/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15>=2860/1024 AND y4<=812/1024 AND y10<=1836/1024 AND y26>=4127/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15>=2860/1024 AND y4<=812/1024 AND y10>=1836/1024 AND y26<=4127/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15>=2860/1024 AND y4<=812/1024 AND y10>=1836/1024 AND y26>=4127/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15>=2860/1024 AND y4>=812/1024 AND y26<=4127/1024 AND y31<=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15>=2860/1024 AND y4>=812/1024 AND y26<=4127/1024 AND y31>=5151/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15>=2860/1024 AND y4>=812/1024 AND y26>=4127/1024 AND y4<=962/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25<=3915/1024 AND y26>=3946/1024 AND y15>=2860/1024 AND y4>=812/1024 AND y26>=4127/1024 AND y4>=962/1024 | southwest endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25>=3915/1024 AND y29<=4794/1024 | northeast endpoint (row heights 273/1000 for s<=0, 323/1000 for s>=0, 1/4)
+y6<=1890/1024 AND y25>=3915/1024 AND y29>=4794/1024 AND y29<=5063/1024 AND y29<=4928/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25>=3915/1024 AND y29>=4794/1024 AND y29<=5063/1024 AND y29>=4928/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25>=3915/1024 AND y29>=4794/1024 AND y29>=5063/1024 AND y29<=5198/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6<=1890/1024 AND y25>=3915/1024 AND y29>=4794/1024 AND y29>=5063/1024 AND y29>=5198/1024 | northeast endpoint (row heights 1/4, 1/4)
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,11,19,20,23 used=0,1,2,3,4,5,6,8,9,10,12,13,14,15,16,17,18,21,22,24,25,26,27,28,29,30,31, cuts=623401 r0=25349 r1=92715 r2=215594 r4=289743 noop=0 splits=34 leaves=35 filt=1376820528 exact=0 K=256
+
+== 7,14,15,16,17
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y9<=1893/1024 AND y22<=3905/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y9<=1893/1024 AND y22>=3905/1024 AND y2<=881/1024 AND y2<=697/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9<=1893/1024 AND y22>=3905/1024 AND y2<=881/1024 AND y2>=697/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9<=1893/1024 AND y22>=3905/1024 AND y2>=881/1024 AND y2<=1065/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9<=1893/1024 AND y22>=3905/1024 AND y2>=881/1024 AND y2>=1065/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22<=3905/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22>=3905/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26<=4008/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22>=3905/1024 AND y10<=1898/1024 AND y20<=2984/1024 AND y26>=4008/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22>=3905/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4<=693/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22>=3905/1024 AND y10<=1898/1024 AND y20>=2984/1024 AND y4>=693/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22>=3905/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26<=4127/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22>=3905/1024 AND y10>=1898/1024 AND y4<=874/1024 AND y26>=4127/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22>=3905/1024 AND y10>=1898/1024 AND y4>=874/1024 AND y4<=1055/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1893/1024 AND y22>=3905/1024 AND y10>=1898/1024 AND y4>=874/1024 AND y4>=1055/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,14,15,16,17 used=0,1,2,3,4,5,6,8,9,10,11,12,13,18,19,20,21,22,23,24,25,26,27,28,29,30,31, cuts=788202 r0=25094 r1=99051 r2=235534 r4=428523 noop=0 splits=15 leaves=16 filt=2103436776 exact=0 K=256
+
+== 7,14,16,17,20
+y6<=1890/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y9<=1860/1024 AND y22<=3905/1024 AND y2<=1050/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y9<=1860/1024 AND y22<=3905/1024 AND y2>=1050/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y9<=1860/1024 AND y22>=3905/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22<=3905/1024 | infeasible
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22>=3905/1024 AND y26<=3946/1024 AND y31<=4970/1024 AND y10<=1717/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(7, 20), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22>=3905/1024 AND y26<=3946/1024 AND y31<=4970/1024 AND y10>=1717/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22>=3905/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y10<=1717/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22>=3905/1024 AND y26<=3946/1024 AND y31>=4970/1024 AND y10>=1717/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22>=3905/1024 AND y26>=3946/1024 AND y4<=812/1024 AND y10<=1836/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22>=3905/1024 AND y26>=3946/1024 AND y4<=812/1024 AND y10>=1836/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22>=3905/1024 AND y26>=3946/1024 AND y4>=812/1024 AND y26<=4127/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 AND y9>=1860/1024 AND y22>=3905/1024 AND y26>=3946/1024 AND y4>=812/1024 AND y26>=4127/1024 | northwest endpoint (middle 22, rows (28, 29, 30, 31) and (21, 11, 5, 0), heights [Fraction(1, 4), Fraction(1, 4)])
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=7,14,16,17,20 used=0,1,2,3,4,5,6,8,9,10,11,12,13,15,18,19,21,22,23,24,25,26,27,28,29,30,31, cuts=793782 r0=25215 r1=104339 r2=231952 r4=432276 noop=0 splits=13 leaves=14 filt=2230486056 exact=0 K=256
+
+== 11,12,13,19,20
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (row heights 1/4, 8/25)
+y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+ACCEPT PROJECTION tree U=11,12,13,19,20 used=0,1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=834453 r0=24993 r1=94411 r2=252963 r4=462086 noop=0 splits=3 leaves=4 filt=2284255152 exact=0 K=256
+
+== 11,12,15,18,19
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (row heights 7/20, 1/4)
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6>=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 AND y7>=1937/1024 | infeasible
+ACCEPT PROJECTION tree U=11,12,15,18,19 used=0,1,2,3,4,5,6,7,8,9,10,13,14,16,17,20,21,22,23,24,25,26,27,28,29,30,31, cuts=860963 r0=25041 r1=97213 r2=250734 r4=487975 noop=0 splits=6 leaves=7 filt=2581626384 exact=0 K=256
+
+== 11,13,15,17,19
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 AND y9<=1895/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 AND y9>=1895/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y22<=3970/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y22>=3970/1024 AND y9<=1896/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y22>=3970/1024 AND y9>=1896/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND y9<=1895/1024 AND y29<=4816/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND y9<=1895/1024 AND y29>=4816/1024 | infeasible
+y6<=1890/1024 AND y7>=1937/1024 AND y25>=3915/1024 AND y9>=1895/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=11,13,15,17,19 used=0,1,2,3,4,5,6,7,8,9,10,12,14,16,18,20,21,22,23,24,25,26,27,28,29,30,31, cuts=1027089 r0=25122 r1=118445 r2=243495 r4=640027 noop=0 splits=9 leaves=10 filt=3478472400 exact=0 K=256

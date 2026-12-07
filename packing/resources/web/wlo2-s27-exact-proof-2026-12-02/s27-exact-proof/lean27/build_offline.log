@@ -1,0 +1,123 @@
+ok Sq26Lean.Defs 16s
+ok Sq26Lean.Framework 3s
+ok Sq26Lean.Framework.Basic 4s
+ok Sq26Lean.Framework.Classes 3s
+<build>/src/Sq26Lean/Framework/Classes.lean:37:4: warning: Unused tactic linter: `change ownNorm (g.f (c (σ.symm j))) (g.τ (θ (σ.symm j))) (mk' j) ≤ ρ` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+ok Sq26Lean.Framework.Concentric 3s
+ok Sq26Lean.Framework.AngleReduction 3s
+ok Sq26Lean.CP.CheckDefs 3s
+ok Sq26Lean.CP.MarksQ 3s
+ok Sq26Lean.CP.Marks 3s
+ok Sq26Lean.CP.Sound 4s
+<build>/src/Sq26Lean/CP/Sound.lean:56:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+<build>/src/Sq26Lean/CP/Sound.lean:67:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+<build>/src/Sq26Lean/CP/Sound.lean:80:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+<build>/src/Sq26Lean/CP/Sound.lean:86:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+ok SqCheck.Core 0s
+ok SqCheck.Ref 0s
+ok Sq26Lean.Checker.Defs 3s
+ok Sq26Lean.Checker.InnerVert 5s
+ok Sq26Lean.Checker.Inner 4s
+ok Sq26Lean.Checker.Pair 4s
+ok Sq26Lean.Checker.Local 5s
+ok Sq26Lean.Checker.Grid 4s
+ok Sq26Lean.Checker.Cut 4s
+ok Sq26Lean.Checker.State 3s
+ok Sq26Lean.Checker.Header 3s
+ok Sq26Lean.Checker.SoundDefs 3s
+ok Sq26Lean.Checker.Reason 3s
+ok Sq26Lean.Checker.StepCut 3s
+ok Sq26Lean.Checker.Run 3s
+ok SqCheck.Fast 0s
+ok Sq26Lean.Checker.Fast 7s
+ok Sq26Lean.Checker.Main 4s
+ok SqCheck.Tree 0s
+ok Sq26Lean.Tree.Needs 3s
+ok Sq26Lean.Checker.TreeInst 3s
+ok SqCheck.LeafCore 0s
+ok SqCheck.TreeCheck 0s
+ok SqCheck.TreeFast 0s
+ok Sq26Lean.Checker.TreeFastSound 3s
+ok Sq27.Marks 3s
+ok Sq27.CP 81s
+ok Sq27.Core 7s
+ok Sq27.Sym 3s
+ok Sq27.Cover 3s
+ok Sq27.Run 3s
+ok Sq27.Data 162s
+ok S27Endpoint 9s
+'S27Endpoint.captured_boxes_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.weighted_span_with_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.weighted_span_from_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.anchor_tilts_at_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.margins_at_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.anchor_position_of_tight_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.bisector_at_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.endpoint_from_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.endpoint_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.fourth_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+'S27Endpoint.cosine_lower_of_sine_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.tilted_diamond_face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.sum_tilted_diamond_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.diagonal_gap_between_axis_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.row_alignment_at_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.projected_row_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.projected_row_support_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.variable_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.variable_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.variable_support_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.chord_from_clearance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.offset_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.offset_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S27Endpoint.offset_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok SqLeaf27 0s
+ok SqLeaf27State 0s
+ok SqLeaf27Header 0s
+ok SqLeaf27Check 0s
+ok Sq27.LeafIv 3s
+ok Sq27.RowBound 1s
+ok Sq27.LeafRow 5s
+ok Sq27.LeafGeom 4s
+ok Sq27.LeafNE 5s
+ok Sq27.LeafSound 3s
+ok Sq27.LeafState 7s
+ok Sq27.Proj 3s
+'Sq27.sideGEH_of_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq27.projRun27_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq27.externalRun27_of_checks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ok Sq27.Final 3s
+Sq27.s27_lower_bound : Sq27.ExternalRun27 Sq27.supports27 →
+  Sq27.ExternalProj27 Sq27.projA27 → ∀ (s : ℝ), Sq26.Packs 27 s → Sq27.H ≤ s
+'Sq27.s27_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq27.projected_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq27.leafOk27_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq27.cp_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq27.excluded_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq27.cover_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq27.cover27' depends on axioms: [propext, Classical.choice, Quot.sound]

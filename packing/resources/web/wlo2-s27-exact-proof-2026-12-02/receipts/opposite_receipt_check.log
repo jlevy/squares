@@ -1,0 +1,8 @@
+$ /Users/levy/wrk/github/squares/packing/.venv/bin/python3 -B s27_opposite.py
+# started_utc=2026-12-07T01:12:34.602178+00:00 finished_utc=2026-12-07T01:12:34.718262+00:00 exit_code=0
+# wall_s=0.116 real_s=0.1 user_s=0.04 sys_s=0.01
+--- STDOUT ---
+Both offset rows and the northeastern middle square satisfy the endpoint inequalities.
+
+--- STDERR ---
+

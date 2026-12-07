@@ -1,0 +1,10 @@
+ldd (Ubuntu GLIBC 2.39-0ubuntu8.12) 2.39
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.12.3
+x86_64
+built
+5,6,8,19,20: digest EQUAL to recorded; patched checker + corner test: ACCEPT; ACCEPT PROJECTION tree U=5,6,8,19,20
+5,6,8,24,26: digest EQUAL to recorded; patched checker + corner test: ACCEPT; ACCEPT PROJECTION tree U=5,6,8,24,26
+5,14,15,17,24: digest EQUAL to recorded; patched checker + corner test: ACCEPT; ACCEPT PROJECTION tree U=5,14,15,17,24
+e1check accepted 300, refused 0
+300 equal, 0 different, of 300 regenerated in 936 s

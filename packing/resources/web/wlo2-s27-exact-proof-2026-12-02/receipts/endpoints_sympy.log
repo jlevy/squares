@@ -1,0 +1,12 @@
+$ /Users/levy/wrk/github/squares/packing/.venv/bin/python3 -B s27_endpoints.py
+# started_utc=2026-12-07T01:12:35.782808+00:00 finished_utc=2026-12-07T01:12:37.950682+00:00 exit_code=0
+# wall_s=2.168 real_s=2.16 user_s=0.99 sys_s=0.08
+--- STDOUT ---
+All four slide families satisfy the nine-square pose boxes with fixed role owners.
+20 placements passed 108 wall and 351 pair tests each.
+Distinct witnessed vacancy classes: 1
+11,12,13,19,20
+Upper bound on classes for all ordered longitudinal slides: 1
+
+--- STDERR ---
+

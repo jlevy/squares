@@ -40543,13 +40543,19 @@ issues:
     opened: '2026-12-02'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       wlo2 reports s(27) >= 5 + sqrt(2)/2 (about 5.7071068), closing the open case n = 27
       with Göbel's verified upper bound to give s(27) = 5 + sqrt(2)/2. The proof extends
       Michael Lingzhi Li's 32-mark method from s(26) over 50,449 vacancy classes (7,479
       exclusion certificates and 92 projection certificates) with a Lean 4 theorem
-      conditional on compiled checker runs of sqcheck, sqhead and sqproj.
+      conditional on compiled checker runs of sqcheck, sqhead and sqproj. Triaged, retained
+      (wlo2-s27-exact-proof-2026-12-02, OR-18), blind-reviewed
+      (review-2026-12-06-wlo2-1130-n27.md), and replayed in full here (6.1542 CPU-hours,
+      7,479/7,479 exclusions, 92/92 projections, 0 SHA-256 mismatches, positive and 25/25
+      negative controls): registered as T-367 at V3/C3, S5, promoting n-027.md to proved.
+      The ~161.2 CPU-hour Lean sqcheck/sqhead/sqproj replay is held above the 40 CPU-hour
+      cap.
     read_through: '2026-12-02T23:59:39Z'
     results:
     - key: n27-exact-value
@@ -40558,11 +40564,11 @@ issues:
         below 5 + sqrt(2)/2, combining the new lower bound with Göbel's verified upper
         bound.
       source: body
-      not_registered: >-
-        Triage is pending. The source is not yet retained, and no certificate, replay or
-        Lean build has been run here.
-      queued: true
-      bead: think-faql
+      register:
+      - T-367
+      evidence:
+      - E-n027-wlo2-1130-report
+      - E-n027-wlo2-1130-replay
     beads: [think-faql]
     answer_bead: think-faql
     replies:

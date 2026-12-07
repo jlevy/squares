@@ -218,7 +218,7 @@ def test_a_table_of_results_fits_its_track_at_1280(
             if overview_sections.shown_by_default(
                 result, overview_sections.RECENT_DEFAULTS, reference
             )
-        ]
+        ][: overview_sections.RECENT_LIMIT]
     assert table["shown_rows"] == len(selected)
     assert table["shown_ids"] == [result.id.lower() for result in selected]
     floors = laid[name, SCROLLS[0]].table["table_width"]

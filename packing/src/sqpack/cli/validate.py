@@ -129,10 +129,13 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # the formal-open count falls, by one in every corpus. 2026-11-14: Khalili and
     # Gharabaghi's reported family s(k^2 - 5) = k (T-298) made n = 116, 139, 164, 191,
     # 220, 251, 284 and 319 reported-proved, their verified lanes open, so only the
-    # reported-open count falls, by four up to 200 and by eight up to 324.
-    "n=1..100": (51, 49, 0),
-    "n=1..200": (135, 125, 0),
-    "n=1..324": (243, 225, 0),
+    # reported-open count falls, by four up to 200 and by eight up to 324. 2026-12-07:
+    # wlo2's exact 32-mark proof-tree replay (T-367) proved s(27) = 5 + sqrt(2)/2 in both
+    # lanes; n = 27 was open in both and not Nagamochi-bounded, so the formal-open and
+    # reported-open counts fall by one in every corpus.
+    "n=1..100": (50, 48, 0),
+    "n=1..200": (134, 124, 0),
+    "n=1..324": (242, 224, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the

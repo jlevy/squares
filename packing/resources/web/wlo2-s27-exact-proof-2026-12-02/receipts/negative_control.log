@@ -1,0 +1,32 @@
+[e1check negative control] certificate=s27_shared_exclusions.zip:0-1-2-4-6-9-10-11-12-13-14-15-16-17-19-20-21-22-23-24-26-28-29-30-31.cert N=25 U=3,5,7,8,18,25,27
+original: e1check ACCEPT (ACCEPT certificate U=3,5,7,8,18,25,27 used=0,1,2,4,6,9,10,11,12,13,14,15,16,17,19,20,21,22,23,24,26,)
+reason 0 line 18021: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 18021: reason 0 does not hold on the removed piece (tile )
+reason 0 line 13395: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 13395: reason 0 does not hold on the removed piece (tile )
+reason 0 line 7288: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 7288: reason 0 does not hold on the removed piece (tile 1)
+reason 1 line 12721: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 12721: reason 1 does not hold on the removed piece (tile )
+reason 1 line 3188: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 3188: reason 1 does not hold on the removed piece (tile 5)
+reason 1 line 2229: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 2229: reason 1 does not hold on the removed piece (tile 4)
+reason 2 line 691: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 691: reason 2 does not hold on the removed piece (tile 1,)
+reason 2 line 590: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 590: reason 2 does not hold on the removed piece (tile 1,)
+reason 2 line 2528: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 2528: reason 2 does not hold on the removed piece (tile 4)
+reason 4 line 23003: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 23003: reason 4 does not hold on the removed piece (tile )
+reason 4 line 21837: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 21837: reason 4 does not hold on the removed piece (tile )
+reason 4 line 19774: e1check refused (REJECT certificate U=3,5,7,8,18,25,27 line 19774: reason 4 does not hold on the removed piece (tile )
+E1CHECK NEGATIVE CONTROL PASSED: 12/12 mutants refused
+
+[patched check negative control] certificate=s27_class_6_8_11_20_24.cert.gz N=27 U=6,8,11,20,24
+original: check ACCEPT PROJECTION (ACCEPT PROJECTION /Volumes/spud-ext3/tmp/tmp1aak37l_/proj.cert U=6,8,11,20,24 used=0,1,2,3,4,5,7,9,10,12,13,14,15,16,17,18,19,21,22,23,25,26)
+reason 0 line 26581: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_0_26580.cert U=6,8,11,20,24 line 26581: reason 0 does not hold on the removed piece (tile)
+reason 0 line 19773: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_0_19772.cert U=6,8,11,20,24 line 19773: reason 0 does not hold on the removed piece (tile)
+reason 0 line 28986: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_0_28985.cert U=6,8,11,20,24 line 28986: reason 0 does not hold on the removed piece (tile)
+reason 1 line 2600: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_1_2599.cert U=6,8,11,20,24 line 2600: reason 1 does not hold on the removed piece (tile 0)
+reason 1 line 12773: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_1_12772.cert U=6,8,11,20,24 line 12773: reason 1 does not hold on the removed piece (tile)
+reason 1 line 2680: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_1_2679.cert U=6,8,11,20,24 line 2680: reason 1 does not hold on the removed piece (tile 0)
+reason 2 line 2015: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_2_2014.cert U=6,8,11,20,24 line 2015: reason 2 does not hold on the removed piece (tile 0)
+reason 2 line 933: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_2_932.cert U=6,8,11,20,24 line 933: reason 2 does not hold on the removed piece (tile 0, )
+reason 2 line 858: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_2_857.cert U=6,8,11,20,24 line 858: reason 2 does not hold on the removed piece (tile 0, )
+reason 4 line 296646: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_4_296645.cert U=6,8,11,20,24 line 296646: reason 4 does not hold on the removed piece (ti)
+reason 4 line 298980: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_4_298979.cert U=6,8,11,20,24 line 298980: reason 4 does not hold on the removed piece (ti)
+reason 4 line 297814: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_4_297813.cert U=6,8,11,20,24 line 297814: reason 4 does not hold on the removed piece (ti)
+leaf G->E 0 line 419771: check refused (REJECT /Volumes/spud-ext3/tmp/tmp1aak37l_/proj_mut_leaf.cert U=6,8,11,20,24 line 419771: leaf E but tile 0 has a non-empty polygon in bin 0)
+PATCHED CHECK NEGATIVE CONTROL PASSED: 13/13 mutants refused

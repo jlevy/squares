@@ -1,0 +1,7 @@
+$ c++ -O2 -std=c++17 -I/opt/homebrew/opt/gmp/include -L/opt/homebrew/opt/gmp/lib quadrant_check.cpp -lgmp -o quadrant_check
+# started_utc=2026-12-07T01:10:06.828786+00:00 finished_utc=2026-12-07T01:10:20.890562+00:00 exit_code=0
+# wall_s=14.042 real_s=14.05 user_s=3.23 sys_s=0.37
+--- STDOUT ---
+
+--- STDERR ---
+

@@ -1,0 +1,9 @@
+$ /Users/levy/wrk/github/squares/packing/.venv/bin/python3 -B portability/fpcheck.py /Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/work /Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine /Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine/engine 30 /Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/pilot_30_fpcheck.json /Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine/e1check
+# started_utc=2026-12-07T01:16:05.723219+00:00 finished_utc=2026-12-07T01:18:25.990675+00:00 exit_code=0
+# wall_s=140.267 real_s=140.25 user_s=65.46 sys_s=2.41
+--- STDOUT ---
+e1check accepted 30, refused 0
+30 equal, 0 different, of 30 regenerated in 140 s
+
+--- STDERR ---
+

@@ -1,0 +1,8 @@
+$ /Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine_extra/quadrant_check /Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/work/s27_quadrant.config /Volumes/spud-ext3/tmp/tmpofu0x3m1/quadrant.cert 11,12,13,19,20
+# started_utc=2026-12-07T01:15:58.157819+00:00 finished_utc=2026-12-07T01:16:05.721947+00:00 exit_code=0
+# wall_s=7.564 real_s=7.54 user_s=4.01 sys_s=0.09
+--- STDOUT ---
+ACCEPT QUADRANT /Volumes/spud-ext3/tmp/tmpofu0x3m1/quadrant.cert U=11,12,13,19,20 used=0,1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=165213 r0=7588 r1=19184 r2=61080 r4=77361 noop=0 splits=4 leaves=5 filt=117032832 exact=0 K=72
+
+--- STDERR ---
+

@@ -1,0 +1,253 @@
+{
+  "build_quadrant_check": {
+    "name": "build_quadrant_check",
+    "command": [
+      "c++",
+      "-O2",
+      "-std=c++17",
+      "-I/opt/homebrew/opt/gmp/include",
+      "-L/opt/homebrew/opt/gmp/lib",
+      "quadrant_check.cpp",
+      "-lgmp",
+      "-o",
+      "quadrant_check"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:10:06.828786+00:00",
+    "finished_utc": "2026-12-07T01:10:20.890562+00:00",
+    "wall_seconds": 14.042,
+    "user_seconds": 3.23,
+    "sys_seconds": 0.37,
+    "cpu_seconds": 3.6,
+    "cpu_hours": 0.001,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/build_quadrant_check.log",
+    "stdout_tail": [],
+    "stderr_tail": []
+  },
+  "recount": {
+    "name": "recount",
+    "command": [
+      "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+      "-B",
+      "data/recount.py"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:10:20.891869+00:00",
+    "finished_utc": "2026-12-07T01:10:28.062320+00:00",
+    "wall_seconds": 7.165,
+    "user_seconds": 2.58,
+    "sys_seconds": 0.09,
+    "cpu_seconds": 2.67,
+    "cpu_hours": 0.000742,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/recount.log",
+    "stdout_tail": [
+      "48 stored and 7431 regenerated exclusion supports",
+      "50357 classes are disjoint from some support",
+      "86 projection trees and 6 attained classes: 92 classes remain, all accounted for",
+      "{'excluded': 50357, 'projection-infeasible': 8, 'projection-bound': 78, 'attained': 6}",
+      "OK"
+    ],
+    "stderr_tail": []
+  },
+  "cover_check": {
+    "name": "cover_check",
+    "command": [
+      "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+      "-B",
+      "s27_cover_check.py"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:10:28.062937+00:00",
+    "finished_utc": "2026-12-07T01:12:34.599737+00:00",
+    "wall_seconds": 126.528,
+    "user_seconds": 25.82,
+    "sys_seconds": 0.74,
+    "cpu_seconds": 26.56,
+    "cpu_hours": 0.007378,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/cover_check.log",
+    "stdout_tail": [
+      "COVER VERIFIED: 43 closed bins tile t in [0,1]; B=71339/12500, RHO=9999/20000, marks=32"
+    ],
+    "stderr_tail": []
+  },
+  "opposite_receipt_check": {
+    "name": "opposite_receipt_check",
+    "command": [
+      "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+      "-B",
+      "s27_opposite.py"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:12:34.602178+00:00",
+    "finished_utc": "2026-12-07T01:12:34.718262+00:00",
+    "wall_seconds": 0.116,
+    "user_seconds": 0.04,
+    "sys_seconds": 0.01,
+    "cpu_seconds": 0.05,
+    "cpu_hours": 1.4e-05,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_receipt_check.log",
+    "stdout_tail": [
+      "Both offset rows and the northeastern middle square satisfy the endpoint inequalities."
+    ],
+    "stderr_tail": []
+  },
+  "endpoints_sympy": {
+    "name": "endpoints_sympy",
+    "command": [
+      "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+      "-B",
+      "s27_endpoints.py"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:12:35.782808+00:00",
+    "finished_utc": "2026-12-07T01:12:37.950682+00:00",
+    "wall_seconds": 2.168,
+    "user_seconds": 0.99,
+    "sys_seconds": 0.08,
+    "cpu_seconds": 1.07,
+    "cpu_hours": 0.000297,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/endpoints_sympy.log",
+    "stdout_tail": [
+      "All four slide families satisfy the nine-square pose boxes with fixed role owners.",
+      "20 placements passed 108 wall and 351 pair tests each.",
+      "Distinct witnessed vacancy classes: 1",
+      "11,12,13,19,20",
+      "Upper bound on classes for all ordered longitudinal slides: 1"
+    ],
+    "stderr_tail": []
+  },
+  "endpoint_570_replay": {
+    "name": "endpoint_570_replay",
+    "command": [
+      "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+      "-B",
+      "s27_endpoint_replay.py",
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine",
+      "5.70",
+      "192",
+      "--replay",
+      "s27_endpoint_570.cert.gz"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:12:37.951465+00:00",
+    "finished_utc": "2026-12-07T01:13:48.683696+00:00",
+    "wall_seconds": 70.732,
+    "user_seconds": 20.66,
+    "sys_seconds": 0.48,
+    "cpu_seconds": 21.14,
+    "cpu_hours": 0.005872,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/endpoint_570_replay.log",
+    "stdout_tail": [
+      "  ],",
+      "  \"plain_bytes\": 20077371,",
+      "  \"sha256\": \"495b37a8d4b1a82f480ccf231d2d89d3d74bf067b46ecbac4def5316ffe706f5\",",
+      "  \"checker\": \"ACCEPT certificate U=11,12,13,19,20 used=0,1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=494899 r0=18774 r1=48189 r2=180866 r4=247070 noop=0 splits=4 leaves=5 filt=898616160 exact=0 K=192\"",
+      "}"
+    ],
+    "stderr_tail": []
+  },
+  "opposite_cert_corner_check": {
+    "name": "opposite_cert_corner_check",
+    "command": [
+      "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+      "-B",
+      "s27_opposite.py",
+      "/Volumes/spud-ext3/tmp/tmpoz_wlufp/opp_replayed.receipt"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:15:57.986468+00:00",
+    "finished_utc": "2026-12-07T01:15:58.098116+00:00",
+    "wall_seconds": 0.112,
+    "user_seconds": 0.05,
+    "sys_seconds": 0.01,
+    "cpu_seconds": 0.06,
+    "cpu_hours": 1.7e-05,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_cert_corner_check.log",
+    "stdout_tail": [
+      "Both offset rows and the northeastern middle square satisfy the endpoint inequalities."
+    ],
+    "stderr_tail": []
+  },
+  "opposite_cert_replay": {
+    "name": "opposite_cert_replay",
+    "command": [
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine/check",
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/work/s27_quadrant.config",
+      "/Volumes/spud-ext3/tmp/tmpoz_wlufp/opposite.cert",
+      "11,12,13,19,20"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:13:48.775649+00:00",
+    "finished_utc": "2026-12-07T01:15:57.983745+00:00",
+    "wall_seconds": 129.208,
+    "user_seconds": 39.79,
+    "sys_seconds": 0.99,
+    "cpu_seconds": 40.78,
+    "cpu_hours": 0.011328,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_cert_replay.log",
+    "stdout_tail": [
+      "MARK 28 149455 150669 518975 520712 0 3661",
+      "MARK 29 249492 250669 518459 520712 0 3076",
+      "MARK 30 349512 350658 519574 520712 0 2442",
+      "MARK 31 519530 520712 519197 520712 0 1856",
+      "ACCEPT PROJECTION /Volumes/spud-ext3/tmp/tmpoz_wlufp/opposite.cert U=11,12,13,19,20 used=0,1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=644934 r0=24993 r1=82877 r2=252756 r4=284308 noop=0 splits=4 leaves=5 filt=1561384416 exact=0 K=256"
+    ],
+    "stderr_tail": []
+  },
+  "quadrant_cert_replay": {
+    "name": "quadrant_cert_replay",
+    "command": [
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine_extra/quadrant_check",
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/work/s27_quadrant.config",
+      "/Volumes/spud-ext3/tmp/tmpofu0x3m1/quadrant.cert",
+      "11,12,13,19,20"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:15:58.157819+00:00",
+    "finished_utc": "2026-12-07T01:16:05.721947+00:00",
+    "wall_seconds": 7.564,
+    "user_seconds": 4.01,
+    "sys_seconds": 0.09,
+    "cpu_seconds": 4.1,
+    "cpu_hours": 0.001139,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/quadrant_cert_replay.log",
+    "stdout_tail": [
+      "ACCEPT QUADRANT /Volumes/spud-ext3/tmp/tmpofu0x3m1/quadrant.cert U=11,12,13,19,20 used=0,1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=165213 r0=7588 r1=19184 r2=61080 r4=77361 noop=0 splits=4 leaves=5 filt=117032832 exact=0 K=72"
+    ],
+    "stderr_tail": []
+  },
+  "pilot_30_exclusions": {
+    "name": "pilot_30_exclusions",
+    "command": [
+      "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+      "-B",
+      "portability/fpcheck.py",
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/work",
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine",
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine/engine",
+      "30",
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/pilot_30_fpcheck.json",
+      "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine/e1check"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-12-07T01:16:05.723219+00:00",
+    "finished_utc": "2026-12-07T01:18:25.990675+00:00",
+    "wall_seconds": 140.267,
+    "user_seconds": 65.46,
+    "sys_seconds": 2.41,
+    "cpu_seconds": 67.87,
+    "cpu_hours": 0.018853,
+    "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/pilot_30_exclusions.log",
+    "stdout_tail": [
+      "e1check accepted 30, refused 0",
+      "30 equal, 0 different, of 30 regenerated in 140 s"
+    ],
+    "stderr_tail": []
+  },
+  "pilot_projection": {
+    "sample_size": 30,
+    "pilot_cpu_seconds": 67.87,
+    "cpu_seconds_per_exclusion": 2.262,
+    "projected_7431_exclusions_cpu_hours": 4.67
+  }
+}

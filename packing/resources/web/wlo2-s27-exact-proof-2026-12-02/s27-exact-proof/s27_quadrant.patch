@@ -1,0 +1,33 @@
+--- e1check.cpp
++++ s27_quadrant.cpp
+@@ -553,6 +553,21 @@
+             }
+             if (c.tr.on && savedtr.live && !anylive) trace_violation(c, "split loses the traced family in both children", ln);
+             return;
++        } else if (t[0] == "P") {
++            if (t.size() != 1) rej("unexpected projection arguments");
++            int i = 0;
++            while (i < c.nt && c.tiles[i] != 6) ++i;
++            if (i == c.nt) rej("mark 6 missing");
++            for (int a = 0; a < c.K; ++a) {
++                bool left = true, above = true;
++                for (const Vtx& v : c.poly(i,a)) {
++                    left &= (Z(1024)*v.X - Z(1595)*v.D).sgn() <= 0;
++                    above &= (Z(1024)*v.Y - Z(1595)*v.D).sgn() >= 0;
++                }
++                if (!left && !above) rej("polygon crosses the target quadrant");
++            }
++            c.st.leaves++;
++            return;
+         } else if (t[0] == "E") {
+             if (t.size() != 2) rej("line " + std::to_string(ln) + ": leaf needs a tile");
+             int64_t i = need_i64(t[1], ln);
+@@ -772,7 +787,7 @@
+     }
+     snprintf(buf, sizeof buf, " cuts=%ld r0=%ld r1=%ld r2=%ld r4=%ld noop=%ld splits=%ld leaves=%ld filt=%ld exact=%ld K=%d",
+              c.st.cuts, c.st.r[0], c.st.r[1], c.st.r[2], c.st.r[4], c.st.noop, c.st.splits, c.st.leaves, c.st.filt, c.st.fb, c.K);
+-    return "ACCEPT " + path + " U=" + us + " used=" + used + buf;
++    return "ACCEPT QUADRANT " + path + " U=" + us + " used=" + used + buf;
+ }
+ 
+ static std::vector<int> parse_U(const std::string& s) {

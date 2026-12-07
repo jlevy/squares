@@ -6811,7 +6811,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-04'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/270.html
   canonical: cases/270.html
@@ -27519,6 +27519,36 @@ urls:
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/premises_receipt.json
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/clean_coverage_receipt.json
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json
+- path: result/t-367.html
+  canonical: result/t-367.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 27
+    established: null
+    attribution:
+      source_keys:
+      - '[wlo2 s27 exact proof 2026-12-02]'
+      published: '2026-12-02'
+    builds_on: null
+    evidence:
+    - E-n027-wlo2-1130-report
+    - E-n027-wlo2-1130-replay
+    - E-gobel-strip-upper
+    artifacts:
+    - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/README.md
+    - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_portable.receipt
+    - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/replay-summary.json
+    - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/s27_verify_all.receipt
+    - packing/resources/web/wlo2-n27-1130-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md
 - path: results.html
   canonical: results.html
   kind: page

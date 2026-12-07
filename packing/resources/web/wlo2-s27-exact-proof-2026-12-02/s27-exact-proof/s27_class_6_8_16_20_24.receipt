@@ -1,0 +1,2 @@
+root | northeast endpoint (row heights 8/25, 1/4)
+ACCEPT PROJECTION tree U=6,8,16,20,24 used=0,1,2,3,4,5,7,9,10,11,12,13,14,15,17,18,19,21,22,23,25,26,27,28,29,30,31, cuts=422795 r0=25272 r1=91037 r2=197220 r4=109266 noop=0 splits=0 leaves=1 filt=562412304 exact=0 K=256

@@ -1,0 +1,13 @@
+Header check of the exclusion certificates with the Lean program sqhead, 2 December 2026.
+Command: python3 -B s27_lean_headers.py ENGINE_DIR SQHEAD --replay s27_lean_replay.jsonl --progress s27_lean_headers.jsonl --jobs 2 --summary
+sqhead: built by lean_checker/build_sqcheck.sh, SHA-256 4f9952641ea4de318daf3e5d2fbea2ec2b3e739e933f4bbeb726942364051396.
+s27_lean_replay.jsonl (the sqcheck run): SHA-256 fee7a11a2adfaab2007f27a7eaaea3ca448a131686369d80056df170acba31a2.
+Run: 17:53 to 18:52 on 2 December 2026 (59 minutes on 2 workers, 1.96 worker-hours, including the regeneration of every certificate).
+For each of the 7,479 certificates: SHA-256 equal to the recipe's and to the one recorded when sqcheck accepted it, sqhead accepts the
+header for the support of the recipe, and its parsed counts equal those of sqcheck.
+
+certificates accepted by sqcheck (replay progress file): 7479
+  header accepted by sqhead, same bytes and same counts: 7479
+  rejected: 0   not yet run: 0
+  supports accepted: 7479; the list supports27 of lean27/Sq27/Data.lean has 7479; the same multiset
+RESULT: ALL EXCLUSION HEADERS CHECKED
