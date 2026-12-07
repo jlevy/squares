@@ -14,7 +14,7 @@ on the 11 counts adopted under `T-369`
   - `130`, `299`: `regularize_grid_slack/3` at `5°`
     (`grid-slack-adopt-2026-12-07-n105-307-grid-5`)
   - `156`, `182`, `260`, `270`, `272`: `regularize_grid_slack/3` at `0.5°`
-    (`grid-slack-adopt-2026-12-07-n105-307-grid-0.5`)
+    (`grid-slack-adopt-2026-12-07-n105-307-grid-0p5`)
   - `180`: `evand-regularize` same-side
     (`evand-regularize-adopt-2026-12-07-n105-307-evand`)
   - `307`: `regularize_grid_slack/3` at `5°` with

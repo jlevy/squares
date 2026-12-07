@@ -913,7 +913,7 @@ SETTLED: dict[int, Settled] = {
         "604173805976352064917193243188726924007405619748408904984128599969935601191562"
         "3054895359177034740178783100829239253102966387118092564560506542214246840",
         (
-            ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-07-n105-307-grid-0.5"),
+            ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-07-n105-307-grid-0p5"),
             ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-07-n105-307-grid-1"),
             ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-07-n105-307-grid-5"),
             (EVAND_GENERATOR, "evand-regularize-adopt-2026-12-07-n105-307-evand"),
