@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **306** programs: **59** external and **247** first-party; **213** decide claims and **93** check premises.
-- **834** of **1082** evidence entries name the programs that verified them: 423 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **308** programs: **61** external and **247** first-party; **215** decide claims and **93** check premises.
+- **836** of **1084** evidence entries name the programs that verified them: 423 independently re-implemented, 331 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,7 +92,7 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 163 | 170 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 163 | 171 |
 | [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 153 | 168 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
@@ -338,6 +338,8 @@ second implementation agrees.
 | [`V-karakus-asymptotic-lean`](#v-karakus-asymptotic-lean) | Hakkush-07/square-packing Lean 4 development (SquarePacking) | Hakan Karakuş | external | decides | 0 | 0 |
 | [`V-karakus-1117-review-bridge`](#v-karakus-1117-review-bridge) | Bridge.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-karakus-1117-review-manuscript-checks`](#v-karakus-1117-review-manuscript-checks) | r1117_manuscript_checks.py | Squares Project (Levy) | first-party | premises | 0 | 0 |
+| [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 2 | 1 |
+| [`V-wlo2-s27-check`](#v-wlo2-s27-check) | s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) + s27_opposite.py + s27_cover_check.py + data/recount.py | wlo2 | external | decides | 2 | 1 |
 
 ## By Program
 
@@ -1522,7 +1524,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-n010-gobel-upper` | replayed here | independently re-implemented | not recorded | - |
 | `E-n040-gobel-upper` | replayed here | independently re-implemented | not recorded | - |
 | `E-gobel-family-upper` | replayed here | independently re-implemented | not recorded | - |
-| `E-gobel-strip-upper` | replayed here | independently re-implemented | not recorded | - |
+| `E-gobel-strip-upper` | replayed here | independently re-implemented | not recorded | T-367 |
 | `E-lifted-q2-upper` | replayed here | independently re-implemented | not recorded | - |
 | `E-lifted-q7-upper` | replayed here | independently re-implemented | not recorded | - |
 | `E-gobel-offcentre-upper` | replayed here | independently re-implemented | not recorded | - |
@@ -6156,6 +6158,35 @@ Standard-library check of elementary manuscript steps for issue #1117: exact rat
 - Note: Written and run on 2 December 2026 by the blind stage 4 review of issue #1117 (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
 
 No evidence entry names it yet.
+
+### `V-li-e1check`
+
+**e1check (e1check.cpp, GMP exact exclusion checker)** · Michael Lingzhi Li · external · decides · C++ · exact-algebraic
+
+Decides unavoidable-mark exclusion certificate trees (cut reasons 0, 1, 2, 4, branch splits, and empty-tile E leaves) in exact GMP integer arithmetic.
+
+- Source: [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/docs/REPLAY.md`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/docs/REPLAY.md), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/build_receipt.json`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/build_receipt.json)
+- Versions run: SHA-256 `9078389d7c1a…`, revision `62c2534d6787` (Stock e1check.cpp from MichaelLLi/packing-26-unit-squares (MIT), compiled here with Apple clang 21.0.0 and GMP (binary SHA-256 1310c7070f42871bfc8e9bc06fc0b640d773b88b53bdea7f0beb0a6abca1a3a3) for the T-367 complete replay of all 7,479 exclusion certificates (E-n027-wlo2-1130-replay).)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n027-wlo2-1130-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-367 |
+| `E-n027-wlo2-1130-replay` | replayed here | reproduced with the producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | T-367 |
+
+### `V-wlo2-s27-check`
+
+**s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) + s27_opposite.py + s27_cover_check.py + data/recount.py** · wlo2 · external · decides · C++, Python · exact-algebraic
+
+Verifies the 32-mark rack cover in exact rationals, recounts all 201,376 five-mark vacancy sets and 50,449 canonical orbits, orchestrates regeneration and exact GMP checking of all 7,479 exclusion certificates and 92 projection trees, and verifies every surviving projection leaf with the exact-rational nine-square Göbel corner test.
+
+- Source: [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_verify_all.py`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_verify_all.py), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.patch`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.patch), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.py`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.py), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_cover_check.py`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_cover_check.py), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/data/recount.py`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/data/recount.py)
+- Versions run: revision `679c718d91e3` (wlo2/s27-exact-proof@claim-2026-12-03 (MIT); patched check.cpp (SHA-256 e9e55a8dc66947fd7a47c643152a687e0445b4474ce33701a757a48d954d10e0, compiled binary bcbd5762d3a635034934b164e7fce7c3eaf84abca8f55f8b828111e3ef619a63) plus exact rational Python cover, recount, corner-test, and control checkers.)
+- Note: Extends Michael Lingzhi Li's e1check.cpp via s27_opposite.patch to emit outward-rounded exact pose enclosures at projection leaves for s27_opposite.py's rational corner test.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n027-wlo2-1130-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-367 |
+| `E-n027-wlo2-1130-replay` | replayed here | reproduced with the producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | T-367 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

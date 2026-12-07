@@ -1,0 +1,312 @@
+Endpoint evidence for 27 unit squares
+30 November 2026
+
+Two additional complete endpoint classes
+
+The exact side H = 5 + sqrt(2)/2 is attained and minimal separately in
+A = {6,8,11,20,24} and B' = {7,11,13,19,20}. These sets use the same
+centered rack and nearest-mark convention as the first class below.
+s27_split_endpoint.py verifies the 27-square construction at H and the
+nearest-mark orbits of the original and transposed layouts. A rack symmetry
+takes any witness in an orbit to its stated representative.
+
+For A, exact propagation on the full class already puts the nine squares
+in the northeast configuration. The two chord heights are both 1/4.
+For B', let y_j be the height of the centre of the tile assigned mark j.
+The entire half with y_6 >= 1890/1024 is infeasible. In the other half,
+splitting y_25 at 3915/1024 gives the southwest endpoint argument below
+the split and the northeast argument above it. Both use row heights 1/4
+and 8/25. Coordinate splits retain their boundary in both children.
+
+The pose checks allow 5.70 <= L < H. This suffices even for a hypothetical
+packing on a smaller board. Within the centered rack enclose that same
+packing in the concentric square of side 5.70. The tile centres, frames,
+rack marks, and nearest-mark assignments stay fixed. The endpoint argument
+would imply H <= 5.70. This gives the lower bound for all sides without a
+separate small-board certificate for either new class.
+
+Using the verifier built with s27_opposite.patch, run
+
+    python3 -B s27_branches.py TEMP/check s27_class_6_8_11_20_24.cert.gz --vacancies 6 8 11 20 24 --require-complete
+    python3 -B s27_branches.py TEMP/check s27_class_7_11_13_19_20.cert.gz --vacancies 7 11 13 19 20 --require-complete
+    python3 -B s27_split_endpoint.py
+
+Check S27Endpoint.lean with the pinned Lean and mathlib versions below.
+Each .receipt records an actual replay of its sibling .cert.gz. Comparing
+the exact distances for all marks, including ties, is part of the upper
+witness check. The original class is still the default for s27_branches.py.
+
+Completed endpoint-class result
+
+Among packings with nearest-mark vacancy class U = {11,12,13,19,20}, the
+minimum enclosing side is H = 5 + sqrt(2)/2. Coordinates are centered in
+the fixed rack of side B = 5.70712. Each tile chooses a nearest mark in its
+own frame's maximum norm, including ties. Marks are indexed from zero.
+The same result holds for every rack symmetry image of U.
+
+For sides at most 5.70, use the previously checked rational exclusion below.
+For 5.70 <= L < H, one tree on B covers the entire class. Write y_j for
+the height of the tile owning mark j, in rack coordinates. Split at
+y_7 = 1937/1024 and y_25 = 3915/1024. In low/low the checker eliminates
+a tile's entire pose domain. Low/high uses the northeast corner, high/low
+the southwest corner, and high/high the northeast corner. Both children
+of each coordinate split retain equality. There is no condition on y_6.
+The earlier strict-inequality result below is subsumed by this tree.
+
+At each surviving leaf the GMP verifier gives outward rational enclosures
+for every tile's centre and folded sine. The southwest uses middle tile 6
+and the northeast uses 25. Rotate the board by half a turn when changing
+corner. The true board translation amount lies in [0,0.00356]. For each
+row, s27_opposite.py checks a common chord height v among 1/4, 8/25 and
+7/20 in the innermost tile's frame. The vertical clearance inequality is
+
+    |(ty-v)/c'| + |s'|/2 < 1/2.
+
+It places a unit segment in every row tile with centre within 1/4 of
+its ordered index position. The far wall supplies tip depth
+4c-(1/2-v)s, and the anchor's two bottom vertices supply the other wall
+inequalities. The checked tilt limit is |s| <= 1/25 and the middle unit
+normal components in absolute value lie in [0.59,0.81]. The row estimates
+and the middle-square separation yield 1 <= (a+b)(L-5) with a+b <= sqrt(2).
+The row argument and its endpoint combination are in S27Endpoint.lean.
+The correspondence from the certificate polygons and physical poses to
+the theorem's input bounds uses the integer verifier, rational Python
+interval calculations and the coordinate identifications in these notes.
+The unrestricted 27-square theorem would require coverage of the other
+vacancy classes as well.
+
+Reproduction of this complete class
+
+Build the checker using s27_opposite.patch and the pinned upstream source
+as described below. After compiling it as TEMP/check, run from this directory
+
+    python3 -B s27_branches.py TEMP/check s27_endpoint_class.cert.gz --require-complete
+
+This command reconstructs the board configuration, replays every cut,
+reads the actual binary split tree, checks the projections in leaf order
+and fails if any leaf remains unresolved. The expected output is saved in
+s27_endpoint_class.receipt. The plaintext SHA-256 is
+aac31daa3e8d541d38fb81288bc548d5e74f3fb66a56a5ae3f4994902ae143ef.
+Also replay s27_endpoint_570.cert.gz as described below, check
+S27Endpoint.lean, and run s27_endpoints.py with SymPy. The last command
+verifies actual H-side packings in the orbit of U, giving attainment.
+The remaining sections record the development and earlier restricted tests.
+
+Let H = 5 + sqrt(2)/2 and L be the true enclosing side. Two separate results
+apply. The first uses only nine square poses. The second uses all 27 mark
+assignments in a specified class. Only the first has a Lean proof.
+
+Nine-square theorem
+
+S27Endpoint.captured_boxes_bound proves H <= L for 5.65 <= L <= 5.708
+whenever nine distinct squares in the board satisfy the following conditions.
+Their closed squares lie in the board and the closed square of each avoids the
+open interior of every other. Ordinary unit-square packings satisfy this
+condition, including when edges or vertices touch. Indeed, the interior of
+each square is dense in its closed square, and the other interior is open.
+
+Give the southeast corner coordinates (L-x,y) and the northwest corner
+coordinates (L-y,x). In each corner select a row of four squares. For
+i = 0,1,2,3 each centre differs from (7/2-i,1/2) by at most 1/32 in each
+coordinate, and an axis (c,s) in that corner frame has c >= 0 and |s| <= 1/32.
+The ninth square has centre in [1.30,1.56]^2 in the original board frame,
+and a unit normal (a,-b) with a,b in [3/5,4/5]. Rotations and translations
+are independent within those bounds. The other 18 tiles need no pose bounds.
+
+The Lean proof intersects a line through the innermost tile with each of the
+four squares in its row. It exhibits a unit segment in each such chord.
+Ordering, interiors and the far wall force depth on the row's actual inner
+vertex. In either corner frame this vertex (P,Q) satisfies
+
+    a P + b Q >= 4a + b.
+
+The opposite row admits the same inequality with the weights swapped. Both
+vertices fall within the span of the middle tile's two opposite faces in the
+tangential direction. Non-overlap keeps them on opposite sides, so their
+separation along its unit normal is at least one. Combining the inequalities
+gives 1 <= (a+b)(L-5). The unit-normal equation gives a+b <= sqrt(2).
+
+Where the hypotheses hold
+
+In a reference Göbel strip, the eight row tiles lie at their reference poses.
+The southeast owners in inner-to-outer order are 1, 2, 3, 4. The northwest
+owners are 5, 16, 21, 27. Mark 6 owns the middle diamond. These labels refer
+to the displayed strip orientation, centered in the rack of s27_feasibility.py.
+For either choice of occupancy at each end of the diagonal, every ordered
+longitudinal slide of the diamonds satisfies the nine pose ranges. In the
+SymPy check the allowable interval for any one diamond is bounded by placing
+all slack before or after it. Pose membership uses exact Q(sqrt(2)) arithmetic.
+Nearest-mark ownership is checked on the full closed slide intervals, including
+ties. The four families have one symmetry-reduced vacancy class.
+
+Rational exclusion
+
+U = {11,12,13,19,20} is a representative set of five unassigned rack marks.
+Each of the remaining 27 marks belongs to its own tile's concentric core of
+side 0.9999. With the rack and test board centered together, no such packing
+fits in a board of side 57/10. The certificate also excludes smaller centered
+boards with that assignment, by inclusion. Board symmetries preserving the
+rack transport this conclusion to the orbit of U. It is a class-specific
+exclusion and leaves the project's unrestricted lower bound unchanged.
+
+The certificate was generated with 192 angle bins and 9 nodes. The independent
+integer checker accepted 494899 cuts, 4 splits and 5 leaves. The digest of
+the 20077371-byte plaintext and checker output are in s27_endpoint_570.json.
+The saved gzip was independently decompressed and replayed.
+
+Remaining proof obligation
+
+For this vacancy class a smaller counterexample would have 5.70 < L < H and
+avoid the nine-square hypotheses under every applicable symmetry. The currently
+certified information does not exclude that possibility. For instance, a
+one-node producer run at reference side 5.70712 with 128 bins still allows all
+128 orientations for mark 6 and a centre-y enclosure of approximately
+[1.339,2.444]. These are search enclosures, not witnessed placements.
+An exact capture trace could cover branches by the physical pose boxes above,
+and send incompatible branches to geometric exclusion. If a branch reaches
+the test via a cover board, its row windows must be transformed back to the
+true board side before applying the theorem. The broader relative row boxes
+in nine_square_bound can also be used. The other vacancy classes still need
+coverage in an unrestricted proof.
+
+Reproduction
+
+In a mathlib project, use Lean 4.36.0 with mathlib revision
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842 and run
+
+    lake env lean /absolute/path/to/S27Endpoint.lean
+
+The axiom report for captured_boxes_bound lists propext, Classical.choice
+and Quot.sound. To reproduce the family and cover checks from this directory,
+using a Python environment with SymPy for the first command, run
+
+    python3 -B s27_endpoints.py
+    python3 -B s27_feasibility.py
+
+For the rational exclusion use Michael Lingzhi Li's repository
+https://github.com/MichaelLLi/packing-26-unit-squares/tree/replay-complete-2026-11-27
+Place exclusion/sqlib.py and the compiled independent_check/e1check.cpp
+binary named e1check in ENGINE_DIR. Use Python 3.11 or later. From this
+directory run
+
+    python3 -B s27_endpoint_replay.py ENGINE_DIR 5.70 192 --replay s27_endpoint_570.cert.gz
+
+The wrapper verifies the full certificate header against the reconstructed
+board, marks, assignments and angle grid before checking the tree. To generate
+a new tree, also compile exclusion/engine.cpp to ENGINE_DIR/engine, omit
+--replay and its argument, and optionally give --save with a new file path.
+
+Further branch checks, 30 November 2026
+
+On the centered rack board B = 5.70712 and for the original class U, let
+(x,y) be the centre of the square assigned mark 6 in B coordinates.
+Every packing in that class satisfies
+
+    x <= 1595/1024  or  y >= 1595/1024.
+
+Smaller boards embed by centering. Convert both coordinates to the rack
+frame before applying the test. This rules out one open quadrant, including
+poses arbitrarily close to the threshold. The disjunction alone imposes no
+upper bound on y. Two of the five terminal leaves retain poses outside the
+open quadrant and the other three prove infeasibility.
+
+The patch extends the pinned integer verifier with a projection leaf P.
+For each live angle bin, it checks all vertices of the mark-6 polygon
+against one closed half-plane. Convexity then covers every possible centre
+in that bin. Mark ownership, pair cuts, exhaustive splits and empty leaves
+use the pinned verifier's original checks. The theorem is a conditional
+geometric exclusion checked by this extended C++ verifier. Replay with the
+tag and GMP dependency listed above, from this directory, using
+
+    patch -o /tmp/s27_quadrant.cpp ENGINE_DIR/e1check.cpp < s27_quadrant.patch
+    c++ -std=c++17 -O2 /tmp/s27_quadrant.cpp -lgmp -o /tmp/s27_quadrant
+    gzip -dc s27_quadrant.cert.gz > /tmp/s27_quadrant.cert
+    /tmp/s27_quadrant s27_quadrant.config /tmp/s27_quadrant.cert 11,12,13,19,20
+
+On Homebrew add the GMP include and library directories to the compiler
+search paths. The accepted tree has 165213 cuts, 4 splits and 5 leaves.
+
+The search also suggested an exact endpoint layout with 25 axis-aligned
+squares and two diamonds. Its original and transposed forms yield the
+distinct vacancy representatives (6,8,11,20,24) and (7,11,13,19,20).
+The latter differs from U by one exchange. Both must survive a census at
+B, since they actually pack at H. The northeastern diamond and two rows
+satisfy the earlier local theorem after a half-turn (and transposition
+where appropriate). Replay with python3 -B s27_split_endpoint.py in the
+SymPy environment. The near-(1.50,2.20) branch in U is still undecided.
+
+Opposite corner for the separated-diamond branch
+
+Use B-frame centres and the original class U. Write y_j for the y-coordinate
+of the owner of mark j. There is no packing of side less than H satisfying
+
+    2198/1024 < y_6 < 2304/1024,
+    y_7 < 1937/1024, and y_25 > 3915/1024.
+
+The rational 5.70 class exclusion handles the smaller sides. For the rest
+write delta=(B-L)/2, between 0 and 0.00356. The projection replay establishes
+outward-rounded centre bounds and bounds for min(sin(theta),cos(theta)) in
+the quarter-turn parameterization. Each P leaf checks that one of the four
+strict branch conditions fails throughout its node. The single G leaf
+reports the enclosing intervals for every live tile. The ledger is only
+usable after the checker accepts the entire tree. Endpoints of the branch
+inequalities are outside the stated claim.
+
+The middle square is now 25. Turn the board by 180 degrees. The two rows,
+from their innermost tiles, have owners (30,29,28,27) and (26,15,10,4).
+In the first row the corner-frame coordinates are (x-delta,B-y-delta)
+and in the second they are (y-delta,B-x-delta). Mark 25 has both coordinate
+components of its unit face normal in absolute value between 3/5 and 4/5.
+Use its negative-slope normal (a,-b) in the rotated board frame. In a
+quarter-turn representation this always exists. The remaining tile at
+mark 27 can sit too far down the wall for the old centre-line test.
+
+In each row take coordinates (u,v) centred at its innermost tile, with the
+u-axis pointing into the board along the row and close to the positive
+corner X-axis. The other three tile centres are near negative u-values.
+Take the line v=1/4 inside the anchor square. Write (tx,ty) and (c',s')
+for any row tile's centre and orthonormal axes in the anchor frame.
+s27_opposite.py checks c' >= .99, |s'| <= .08, |ty-1/4| <= .45 and that
+
+    m = tx + (ty-1/4)s'/c'
+
+is within 1/4 of -i for row index i. These computations use only rational
+intervals and the accepted projections. The Lean lemma offset_chord places
+the entire segment from m-1/2 to m+1/2 on that line inside the closed tile,
+with interior segment points in its open interior. Since different tiles
+have disjoint interiors, the segments have disjoint interiors. The anchor
+has m=0. The lemma fourth_chord places the far endpoint f at or below -7/2.
+
+The far wall gives X+c*f-s/4 >= 0 for anchor centre (X,Y) and axis (c,s).
+The bottom wall holds at both bottom vertices. offset_depth then bounds
+the inner tip (P,Q) and offset_support gives aP+bQ >= 4a+b. Apply the
+same result with swapped weights in the opposite row. The interval script
+also bounds each corner tip within .05 of (4,1) and places the middle square
+in the required centre box. The tips are in their own closed squares and
+outside the open middle square by packing non-overlap. endpoint_support
+therefore gives H <= L. The calculation allows all the recorded positions
+of tile 27. The proof combines the C++ replay, rational Python interval
+calculations and Lean lemmas by the geometric identifications above.
+
+Reproduce from this directory using the same upstream source and compiler
+settings as for the quadrant test. With a fresh scratch directory TEMP run
+
+    patch -o TEMP/check.cpp ENGINE_DIR/e1check.cpp < s27_opposite.patch
+    c++ -std=c++17 -O2 TEMP/check.cpp -lgmp -o TEMP/check
+    gzip -dc s27_opposite.cert.gz > TEMP/certificate
+    TEMP/check s27_quadrant.config TEMP/certificate 11,12,13,19,20 > TEMP/receipt
+    python3 -B s27_opposite.py TEMP/receipt
+
+Check S27Endpoint.lean and S27Owner.lean as above. The stored receipt records
+644934 cuts, four splits and five leaves. Its six integers per mark give
+lower/upper x, y and folded sine, all in units of 1/100000. The plaintext
+certificate SHA-256 is
+53f1028dcb4c602d4edcb9315f23cd9315c86713ca95934008f6f547ffd93c7e.
+
+Mark 6 can be the nearest mark near the disputed centre. At rack position
+(1.5,2.2071) the unique nearest mark is 12 for an axis-aligned tile and
+6 for a tile of slope -1/40. The script checks all 32 marks in exact
+arithmetic and tests the core radius. S27Owner.mark6_vs_12 gives the
+two competing face inequalities for this comparison across a whole box.
+These are individual poses. Ruling out the branch above uses nine actual
+squares. The other branches of U and the rest of the census remain open.

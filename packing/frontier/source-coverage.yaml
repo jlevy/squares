@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:SourceCoverage/v1
   schema: source-coverage.schema.yaml
   status: enforced
-last_reviewed: '2026-10-16'
+last_reviewed: '2026-12-07'
 coverage_scope: 'Current public upper-bound catalogues and first-party result releases known to this
   project, the Schadt n=29 witness-contract regression source, and the September 2026 external executable
   lower-bound certificate releases, and every other source dated from 22 August 2026 that a registered
@@ -14263,6 +14263,33 @@ sources:
     controls and an accepted clean-room review. The one certificate is retained as the
     source wrote it, bound to the 1 December pin. Its exact side is below T-343 shrunk to
     first contact, a new result under option D, and it is T-343’s arrangement translated.
+- id: wlo2-s27-exact-proof-2026-12-02
+  title: 'wlo2’s exact optimality proof s(27) = 5 + √2/2, submitted in issue 1130'
+  role: source-repository
+  url: https://github.com/wlo2/s27-exact-proof/tree/679c718d91e3c7b2df69f1d180cf96c46df082ab
+  local: resources/web/wlo2-s27-exact-proof-2026-12-02/
+  source_key: '[wlo2 s27 exact proof 2026-12-02]'
+  scope:
+    n_values:
+    - 27
+  reviewed: '2026-12-07'
+  source_date: '2026-12-02'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-027.md
+  - resources/web/wlo2-s27-exact-proof-2026-12-02/README.md
+  evidence:
+  - E-n027-wlo2-1130-report
+  - E-n027-wlo2-1130-replay
+  notes: >-
+    T-367 registers s(27) = 5 + √2/2 at V3/C3, S5 and promotes n-027.md to proved. 160
+    compact source, Lean, script, recipe, and receipt files are retained verbatim; 13 bulk
+    data files (>= 1 MiB) are pinned by SHA-256 per OR-18. Complete exact C++ replay
+    (6.1542 CPU-h, 7,479 exclusions + 92 projections, 0 SHA-256 mismatches, positive and
+    25/25 negative controls) and blind stage 4 review (review-2026-12-06-wlo2-1130-n27.md)
+    passed.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

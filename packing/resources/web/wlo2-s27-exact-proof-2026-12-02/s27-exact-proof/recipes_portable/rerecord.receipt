@@ -1,0 +1,14 @@
+s27_pass2.recipes: 294 rows, 252 digests changed, 42 unchanged, 0 failed, 104 s
+s27_pass4_exclusions.recipes: 120 rows, 81 digests changed, 39 unchanged, 0 failed, 207 s
+s27_pass5_exclusions.recipes: 110 rows, 96 digests changed, 14 unchanged, 0 failed, 246 s
+s27_pass6_exclusions.recipes: 85 rows, 74 digests changed, 11 unchanged, 0 failed, 279 s
+s27_pass7_exclusions.recipes: 144 rows, 126 digests changed, 18 unchanged, 0 failed, 326 s
+s27_pass8_exclusions.recipes: 1124 rows, 1053 digests changed, 71 unchanged, 0 failed, 574 s
+s27_pass9_exclusions.recipes: 5554 rows, 5023 digests changed, 531 unchanged, 0 failed, 2333 s
+s27_pass3.recipes: 18 rows, 18 digests changed, 0 unchanged, 0 failed, 2745 s
+s27_pass4_projections.recipes: 9 rows, 9 digests changed, 0 unchanged, 0 failed, 2845 s
+s27_pass5_projections.recipes: 1 rows, 1 digests changed, 0 unchanged, 0 failed, 2864 s
+s27_pass7_projections.recipes: 1 rows, 1 digests changed, 0 unchanged, 0 failed, 2881 s
+s27_pass8_projections.recipes: 1 rows, 1 digests changed, 0 unchanged, 0 failed, 2928 s
+s27_pass9_projections.recipes: 56 rows, 56 digests changed, 0 unchanged, 0 failed, 3572 s
+RESULT: ALL ROWS RE-RECORDED

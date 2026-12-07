@@ -2043,6 +2043,24 @@ with complete native exact jobs and the independent review retained.
 - **[squares project regularized n305 2026-11-23]** records the
   [exact refinement at 305 squares](../cases/register_candidates/think-huum-2026-11-23/README.md).
 
+## wlo2’s Exact Optimality Proof for 27 Squares, 2 December 2026
+
+**[wlo2 s27 exact proof 2026-12-02]** records `wlo2`’s computer-assisted proof of
+$s(27) = 5 + \sqrt{2}/2$
+([jlevy/squares#1130](https://github.com/jlevy/squares/issues/1130)), extending Michael
+Lingzhi Li’s 32-mark proof-tree framework with a nine-square Göbel endpoint lemma to
+match Frits Göbel’s 1979 diagonal-strip packing.
+The [source packet](web/wlo2-s27-exact-proof-2026-12-02/README.md) retains 160 compact
+source, Lean, script, recipe, and receipt files from `wlo2/s27-exact-proof` at
+`679c718d91e3c7b2df69f1d180cf96c46df082ab` (tag `claim-2026-12-03`), pins the 13 bulk
+archives and logs (≥ 1 MiB) by exact byte size and SHA-256 per `OR-18`, and holds the
+receipts of this repository’s complete 6.1542 CPU-hour exact C++ replay (`T-367`,
+`V3/C3`, `S5`). The blind stage 4 review’s clean-room programs and receipts are retained
+in [wlo2-n27-1130-review-2026-12-06](web/wlo2-n27-1130-review-2026-12-06/README.md).
+`docs/AI_ASSISTANCE.md` states that Claude models (Anthropic, Claude Code) produced the
+non-upstream code, proofs, and computations under `wlo2`’s direction with no human
+review.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

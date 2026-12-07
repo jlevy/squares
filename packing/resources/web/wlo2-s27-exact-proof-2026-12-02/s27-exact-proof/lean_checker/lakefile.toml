@@ -1,0 +1,38 @@
+name = "sqcheck_build"
+version = "0.1.0"
+
+[[lean_lib]]
+name = "SqCheck"
+
+[[lean_lib]]
+name = "SqCli"
+
+[[lean_lib]]
+name = "SqProj"
+
+[[lean_lib]]
+name = "SqHead"
+
+[[lean_lib]]
+name = "SqLeaf27"
+
+[[lean_lib]]
+name = "SqLeaf27State"
+
+[[lean_lib]]
+name = "SqLeaf27Header"
+
+[[lean_lib]]
+name = "SqLeaf27Check"
+
+[[lean_exe]]
+name = "sqcheck"
+root = "Main"
+
+[[lean_exe]]
+name = "sqproj"
+root = "ProjMain"
+
+[[lean_exe]]
+name = "sqhead"
+root = "HeadMain"

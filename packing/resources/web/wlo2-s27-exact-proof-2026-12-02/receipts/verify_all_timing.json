@@ -1,0 +1,141 @@
+{
+  "command": [
+    "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+    "-B",
+    "s27_verify_all.py",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/engine",
+    "--jobs",
+    "3",
+    "--receipt",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.receipt",
+    "--write-excluded",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/excluded_classes.txt"
+  ],
+  "jobs": 3,
+  "exit_code": 0,
+  "started_utc": "2026-12-07T01:18:53.436772+00:00",
+  "finished_utc": "2026-12-07T06:28:29.646094+00:00",
+  "wall_seconds": 18576.12,
+  "real_seconds": 18576.19,
+  "user_seconds": 21020.91,
+  "sys_seconds": 669.67,
+  "cpu_seconds": 21690.58,
+  "cpu_hours": 6.025161,
+  "receipt_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.receipt",
+  "excluded_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/excluded_classes.txt",
+  "stdout_log": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.stdout.log",
+  "stderr_log": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.stderr.log",
+  "non_time_stderr": [],
+  "stage_events": [
+    {
+      "utc": "2026-12-07T01:20:35.216833+00:00",
+      "elapsed_seconds": 101.78,
+      "line": "COVER VERIFIED: 43 closed bins tile t in [0,1]; B=71339/12500, RHO=9999/20000, marks=32"
+    },
+    {
+      "utc": "2026-12-07T01:24:46.387300+00:00",
+      "elapsed_seconds": 352.949,
+      "line": "s27_shared_exclusions.zip: 48 certificates accepted by stock e1check"
+    },
+    {
+      "utc": "2026-12-07T01:58:42.935494+00:00",
+      "elapsed_seconds": 2389.455,
+      "line": "s27_pass2.recipes: 294 certificates regenerated, digests match, accepted by stock e1check"
+    },
+    {
+      "utc": "2026-12-07T02:23:16.482022+00:00",
+      "elapsed_seconds": 3862.987,
+      "line": "s27_pass4_exclusions.recipes: 120 certificates regenerated, digests match, accepted by stock e1check"
+    },
+    {
+      "utc": "2026-12-07T02:31:37.025883+00:00",
+      "elapsed_seconds": 4363.511,
+      "line": "s27_pass5_exclusions.recipes: 110 certificates regenerated, digests match, accepted by stock e1check"
+    },
+    {
+      "utc": "2026-12-07T02:35:07.882446+00:00",
+      "elapsed_seconds": 4574.365,
+      "line": "s27_pass6_exclusions.recipes: 85 certificates regenerated, digests match, accepted by stock e1check"
+    },
+    {
+      "utc": "2026-12-07T02:38:54.168164+00:00",
+      "elapsed_seconds": 4800.648,
+      "line": "s27_pass7_exclusions.recipes: 144 certificates regenerated, digests match, accepted by stock e1check"
+    },
+    {
+      "utc": "2026-12-07T02:55:09.197914+00:00",
+      "elapsed_seconds": 5775.664,
+      "line": "s27_pass8_exclusions.recipes: 1124 certificates regenerated, digests match, accepted by stock e1check"
+    },
+    {
+      "utc": "2026-12-07T05:23:40.663352+00:00",
+      "elapsed_seconds": 14687.091,
+      "line": "s27_pass9_exclusions.recipes: 5554 certificates regenerated, digests match, accepted by stock e1check"
+    },
+    {
+      "utc": "2026-12-07T06:27:33.523567+00:00",
+      "elapsed_seconds": 18519.998,
+      "line": "86 projection certificates regenerated, digests match, every leaf closed"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.555337+00:00",
+      "elapsed_seconds": 18574.029,
+      "line": "6 stored certificates for the attained classes replayed, every leaf closed"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.603450+00:00",
+      "elapsed_seconds": 18574.078,
+      "line": "Distinct supports after rack symmetries: 29752"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.603545+00:00",
+      "elapsed_seconds": 18574.078,
+      "line": "Canonical vacancy classes: 50449"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.603568+00:00",
+      "elapsed_seconds": 18574.078,
+      "line": "  excluded on the reference board: 50357"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.603807+00:00",
+      "elapsed_seconds": 18574.078,
+      "line": "  closed by a projection tree only: 86"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.603864+00:00",
+      "elapsed_seconds": 18574.078,
+      "line": "    every leaf infeasible (also excluded on the reference board, patched checker): 8"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.603910+00:00",
+      "elapsed_seconds": 18574.078,
+      "line": "    lower bound H through the corner test, attainment open: 78"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.603954+00:00",
+      "elapsed_seconds": 18574.078,
+      "line": "  attained classes, lower bound H replayed: 6"
+    },
+    {
+      "utc": "2026-12-07T06:28:27.603965+00:00",
+      "elapsed_seconds": 18574.078,
+      "line": "  uncovered: 0"
+    },
+    {
+      "utc": "2026-12-07T06:28:29.600235+00:00",
+      "elapsed_seconds": 18576.074,
+      "line": "Independent recount of labelled vacancy sets: 201376 of 201376 covered"
+    },
+    {
+      "utc": "2026-12-07T06:28:29.600313+00:00",
+      "elapsed_seconds": 18576.074,
+      "line": "Elapsed seconds: 18576"
+    },
+    {
+      "utc": "2026-12-07T06:28:29.600331+00:00",
+      "elapsed_seconds": 18576.074,
+      "line": "RESULT: ALL CLASSES COVERED"
+    }
+  ]
+}

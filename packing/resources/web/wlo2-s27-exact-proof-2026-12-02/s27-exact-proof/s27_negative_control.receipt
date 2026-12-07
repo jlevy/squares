@@ -1,0 +1,14 @@
+original: e1check ACCEPT, sqcheck ACCEPT
+reason 0 line 9394: e1check refused, sqcheck refused
+reason 0 line 6765: e1check refused, sqcheck refused
+reason 0 line 10113: e1check refused, sqcheck refused
+reason 1 line 3405: e1check refused, sqcheck refused
+reason 1 line 11283: e1check refused, sqcheck refused
+reason 1 line 3467: e1check refused, sqcheck refused
+reason 2 line 1497: e1check refused, sqcheck refused
+reason 2 line 737: e1check refused, sqcheck refused
+reason 2 line 691: e1check refused, sqcheck refused
+reason 4 line 12736: e1check refused, sqcheck refused
+reason 4 line 16682: e1check refused, sqcheck refused
+reason 4 line 15227: e1check refused, sqcheck refused
+NEGATIVE CONTROL PASSED: 12 mutants refused by both checkers

@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-07'
 results:
   - id: T-001
     kind: lower-bound
@@ -55204,6 +55204,118 @@ results:
       verdict: accepted
       covers:
       - T-346
+
+  - id: T-367
+    kind: optimality
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: '`s(27) = 5 + √2/2`'
+    claim: >-
+      `s(27) = 5 + √2/2 = 5.70710678118654752440084436210485…`, closing the open case
+      `n = 27` under unrestricted unit-square packing with independent rotations, disjoint
+      open interiors, and boundary contact allowed. The lower half `s(27) >= 5 + √2/2`
+      (non-strict; six vacancy classes attain `5 + √2/2`) is proved by `wlo2` after Michael
+      Lingzhi Li (`wlo2/s27-exact-proof`, 2 December 2026, #1130) via a 32-mark rack on
+      `[0, 71339/12500]²`, 7,479 exact exclusion certificates, 92 projection trees, and a
+      nine-square Göbel endpoint lemma; the matching upper half is Frits Göbel’s 1979
+      diagonal-strip packing (`E-gobel-strip-upper`). Confirmed here (`V3/C3`), reproduced
+      with the producer’s code (`e1check`, patched `check`, `s27_opposite.py`,
+      `s27_cover_check.py`, `data/recount.py`) in 6.1542 CPU-hours with zero SHA-256
+      mismatches, positive controls, 25/25 negative controls, and an accepted blind stage 4
+      mathematical review. The source states that Claude models (Anthropic, Claude Code)
+      produced the non-upstream code, proofs, and computations under `wlo2`’s direction with
+      no human review.
+    scope:
+      n_values: [27]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 5
+      rationale: >-
+        Closes global optimality for `n = 27`, open since Frits Göbel’s 1979 construction,
+        raising the verified lower bound from `1131/200 = 5.655` (`T-233`, Hosono) to
+        `5 + √2/2 ≈ 5.70710678` (a gain of `0.052107`, closing the gap completely) — only
+        the fourth non-integer exact value proved in the sequence after `n = 5, 10, 11`.
+      scored: '2026-12-07'
+      by: >-
+        docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md (blind stage 4 review lane
+        r1130-1206, confirmed at integration by think-faql)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[wlo2 s27 exact proof 2026-12-02]']
+      published: '2026-12-02'
+    composition: >-
+      Lower half: `E-n027-wlo2-1130-replay` (exact-algebraic, replayed here in 6.1542
+      CPU-hours across all 50,449 canonical five-mark vacancy classes / 201,376 labelled
+      sets: 50,357 excluded by 7,479 exact GMP exclusion certificates, 8 projection-infeasible,
+      78 lower-bounded by the nine-square Göbel corner test, and 6 stored attained classes,
+      with zero SHA-256 mismatches and 25/25 negative controls refused). Upper half:
+      `E-gobel-strip-upper` (exact-algebraic verification of Göbel’s 1979 diagonal-strip
+      packing over `Q(√2)`). Both halves are exact-algebraic and complete here: `V3/C3`,
+      reproduced with the producer’s code (`V-li-e1check`, `V-wlo2-s27-check`). The blind
+      stage 4 review (`review-2026-12-06-wlo2-1130-n27.md`, distinct AI model family)
+      independently proved 100% of the rack cover and orbit partition in clean-room Python,
+      spot-checked 8/48 stored exclusions and 2/6 attained projections end to end
+      (1,184,599 cuts), and audited every Lean module line by line (zero `sorry`, custom
+      axioms, or `native_decide`). The producer’s ~161.2 CPU-hour compiled-Lean replay
+      (`sqcheck`/`sqhead`/`sqproj`) and local Lean 4.36.0 rebuild are recorded as reported
+      and held above the 40 CPU-hour cap; they are not required for `V3/C3`.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google DeepMind, strongest tier, medium-high reasoning), blind stage 4
+          review lane r1130-1206 (think-faql), separate model family from the source’s
+          Claude authorship
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-06'
+        scope: >-
+          Complete mathematical and code audit of wlo2/s27-exact-proof at 679c718d:
+          clean-room exact proof of the 32-mark rack cover (245,714 cells, 6/6 controls),
+          independent symmetry/orbit census (201,376 sets, 50,449 orbits, 100% coverage
+          matching s27_classes.csv and Data.lean), exhaustive JSONL audit of all 7,479
+          exclusions and 92 projections, line-by-line re-derivation of S27Endpoint.lean,
+          SqLeaf27.lean, and lean27/Sq27/*.lean (zero sorry or native_decide), 200,000-trial
+          adversarial endpoint probe, and clean-room exact checking of 8/48 stored exclusions
+          and 2/6 attained projections end to end (1,184,599 cuts, 16/16 certificate and
+          5/5 corner-test controls).
+        verdict: accepted
+        covers:
+        - T-367
+    evidence:
+      - E-n027-wlo2-1130-report
+      - E-n027-wlo2-1130-replay
+      - E-gobel-strip-upper
+    artifacts:
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/README.md
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_portable.receipt
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/replay-summary.json
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/s27_verify_all.receipt
+      - packing/resources/web/wlo2-n27-1130-review-2026-12-06/README.md
+      - docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md
+    controls:
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/positive_control.log
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/negative_control.log
+      - packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/controls_receipt.json
+      - packing/resources/web/wlo2-n27-1130-review-2026-12-06/out/spot_checks.json
+    next_rung: >-
+      V4 and C4 require a second accepting adversarial review by a distinct reviewer and a
+      human oversight record. V5 requires a local Lean 4.36.0 kernel rebuild of lean27/,
+      replay of the compiled-Lean sqcheck/sqhead/sqproj suite (~161.2 CPU-hours, held above
+      the 40 CPU-hour cap), and an expert formalization review.
+    unfinished_confirmations:
+      - what: >-
+          a second accepting adversarial review by a distinct reviewer and a human oversight
+          record checking the trust boundary, the nine-square endpoint lemma, and the AI
+          review’s findings
+        rung: C4
+    notes: >-
+      Registered on 7 December 2026 at V3/C3, S5 from wlo2/s27-exact-proof@679c718d
+      (#1130, think-faql). Promotes packing/frontier/n-027.md to proved, superseding
+      T-233’s s(27) >= 1131/200 (Hosono, 4 November 2026) there. Per OR-18, the 13 bulk
+      upstream archives and logs (>= 1 MiB, 112.7 MB total) are pinned by SHA-256 in the
+      source packet rather than committed to Git.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

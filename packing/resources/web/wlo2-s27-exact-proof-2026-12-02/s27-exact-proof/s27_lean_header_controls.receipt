@@ -1,0 +1,14 @@
+Controls of the header check sqhead, 2 December 2026.
+Command: python3 -B s27_lean_headers.py ENGINE_DIR SQHEAD --replay s27_lean_replay.jsonl --control
+sqhead SHA-256 4f9952641ea4de318daf3e5d2fbea2ec2b3e739e933f4bbeb726942364051396. The certificate is the smallest stored exclusion
+certificate (s27_shared_exclusions.zip); each line is one mutation of its header or support and the verdict of sqhead.
+
+the original: ACCEPT
+board side 71339/12500 changed: REJECT <file> header: the header is not the rack for this support 
+rho changed: REJECT <file> header: the header is not the rack for this support 
+first mark changed: REJECT <file> header: the header is not the rack for this support 
+two marks exchanged: REJECT <file> header: the header is not the rack for this support 
+one mark missing: REJECT <file> step 0: mark line (parse) 
+support lacking an assigned mark: REJECT <file> header: the header is not the rack for this support 
+a different support with the same size: REJECT <file> header: the header is not the rack for this support 
+CONTROLS: the original is accepted and every mutation was rejected

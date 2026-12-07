@@ -6395,6 +6395,36 @@ sources:
       Quot.sound), ran verification/Axioms.lean and verification/replay.sh, proved independent
       packing-definition bridge theorems (Bridge.lean, BridgeConverse.lean) and refused four
       mutated controls.
+  - key: '[wlo2 s27 exact proof 2026-12-02]'
+    authors: [wlo2]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-02'
+    credit: wlo2 after Michael Lingzhi Li
+    lineage: independent
+    ai_assistance:
+      sentence: >-
+        docs/AI_ASSISTANCE.md states that Claude models (Anthropic, Claude Opus 5.5 and
+        Sonnet 5.5 in Claude Code) did the research, code, proofs, and computations under
+        wlo2’s direction, with no human review.
+      marker: 'Claude models'
+      anchor: 'wlo2'
+    note: >-
+      wlo2/s27-exact-proof at 679c718d91e3c7b2df69f1d180cf96c46df082ab
+      (2026-12-02T23:58:36Z / 2026-12-03T01:58:36+02:00, tag claim-2026-12-03), submitted on
+      jlevy/squares#1130. Extends Michael Lingzhi Li's 32-mark proof-tree method
+      (MichaelLLi/packing-26-unit-squares@62c2534d67872d16757482f12a92a4a87c42ed75, MIT) with
+      a nine-square Göbel endpoint lemma (S27Endpoint.lean) and rational corner test
+      (SqLeaf27.lean) to prove s(27) >= 5 + sqrt(2)/2 over all 50,449 canonical five-mark
+      vacancy classes (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by
+      7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6
+      attained), meeting Göbel's 1979 packing to give s(27) = 5 + sqrt(2)/2. Dual licence
+      (LICENSE): MIT (code, Lean sources, certificates, data) and CC BY 4.0 (documents,
+      receipts, records). Retained in web/wlo2-s27-exact-proof-2026-12-02/ (160 compact files
+      retained; 13 bulk files >= 1 MiB pinned by SHA-256 per OR-18). Blind stage 4 review
+      (docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md) and complete 6.1542 CPU-hour
+      exact C++ replay here (7,479/7,479 exclusions, 92/92 projections, 0 SHA-256 mismatches,
+      positive and 25/25 negative controls) establish T-367 at V3/C3, S5.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -6461,3 +6491,5 @@ credited_names:
   JoeGun: JoeGun
   Sergio Fernández Rubio: Fernández Rubio
   zengxiaohan66-ui: zengxiaohan66-ui
+  wlo2: wlo2
+  Michael Lingzhi Li: Michael Lingzhi Li

@@ -16925,19 +16925,14 @@ occurrences:
     path: packing/frontier/n-027.md
     record_key: '27'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: wlo2
   start: 0
-  end: 6
-  label: Hosono
+  end: 4
+  label: wlo2
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-027.md [27] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-028.md
     record_key: '28'
@@ -35722,8 +35717,44 @@ occurrences:
   - primary-byline
   - bibliography
   note: Reviewed 2026-12-07 against Hakkush-07/square-packing@258736fc (CITATION.cff,
-    README.md, manuscripts) and issue #1117; same author as [Karakuş 2026].
+    README.md, manuscripts) and issue
   contributor_id: hakan-karakus
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s27 exact proof 2026-12-02]'
+    field: /authors/0
+  expected_text: wlo2
+  start: 0
+  end: 4
+  label: wlo2
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s27 exact proof 2026-12-02]'
+    field: /credit
+  expected_text: wlo2 after Michael Lingzhi Li
+  start: 0
+  end: 4
+  label: wlo2
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s27 exact proof 2026-12-02]'
+    field: /credit
+  expected_text: wlo2 after Michael Lingzhi Li
+  start: 11
+  end: 29
+  label: Michael Lingzhi Li
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

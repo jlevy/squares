@@ -1,0 +1,9 @@
+5,8,15,17,18
+y6<=1890/1024 AND y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0<=874/1024 AND y0<=693/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0<=874/1024 AND y0>=693/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0>=874/1024 AND y0<=1055/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y7<=1937/1024 AND y25>=3915/1024 AND y0>=874/1024 AND y0>=1055/1024 | southeast endpoint (middle 9, rows (3, 2, 1, 0) and (10, 20, 26, 31), heights [Fraction(7, 20), Fraction(1, 4)])
+y6<=1890/1024 AND y7>=1937/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,8,15,17,18 used=0,1,2,3,4,6,7,9,10,11,12,13,14,16,19,20,21,22,23,24,25,26,27,28,29,30,31, cuts=496750 r0=25370 r1=86813 r2=236408 r4=148159 noop=0 splits=6 leaves=7 filt=810331392 exact=0 K=256

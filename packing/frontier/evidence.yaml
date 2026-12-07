@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:FrontierEvidenceSet/v1
   schema: frontier-evidence.schema.yaml
   status: enforced
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-07'
 evidence:
   - id: E-n017-kleddamag-rational-upper
     claim: upper-bound
@@ -69160,3 +69160,158 @@ evidence:
       A sample; it derives no rung. The driver was stopped by the host's limit during
       its last controls, which were rerun alone.
     source_reviewed: '2026-12-02'
+
+  - id: E-n027-wlo2-1130-report
+    claim: lower-bound
+    scope: {n_values: [27]}
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[wlo2 s27 exact proof 2026-12-02]'
+    certificate: packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_portable.receipt
+    replay_status: not-attempted
+    verifiers: [V-li-e1check, V-wlo2-s27-check]
+    limitations: >-
+      wlo2/s27-exact-proof at 679c718d91e3c7b2df69f1d180cf96c46df082ab (tag
+      claim-2026-12-03, committed 2026-12-02T23:58:36Z), submitted on jlevy/squares#1130,
+      reports s(27) >= 5 + sqrt(2)/2 (meeting Frits Göbel's 1979 packing to give
+      s(27) = 5 + sqrt(2)/2). The proof places 32 marks on [0, 71339/12500]^2 with
+      rho = 9999/20000 and partitions all C(32,5) = 201,376 five-mark vacancy sets under
+      4 rack symmetries into 50,449 canonical classes: 50,357 excluded by 7,479 exact
+      exclusion certificates (48 stored in s27_shared_exclusions.zip, 7,431 regenerated
+      from recipes_portable/) accepted by Michael Lingzhi Li's stock e1check, and 92
+      closed by projection trees (8 infeasible, 78 closed by the nine-square Göbel corner
+      test, 6 stored attained classes) accepted by patched check + s27_opposite.py
+      (s27_portable.receipt). The source also reports a Lean 4 formalization
+      (Sq27.s27_lower_bound, 56 modules, 3 standard axioms, zero native_decide)
+      conditional on compiled Lean checker runs of sqcheck (7,479/7,479, 115.1 CPU-h),
+      sqhead (7,479/7,479, 1.96 worker-h), and sqproj (92/92, 44.1 checker-h).
+      docs/AI_ASSISTANCE.md states that Claude models (Anthropic, Claude Opus 5.5 and
+      Sonnet 5.5 in Claude Code) did the research, code, proofs, and computations under
+      wlo2's direction with no human review. The complete exact C++ verification suite was
+      replayed here on 2026-12-07 (E-n027-wlo2-1130-replay).
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google DeepMind, strongest tier, medium-high reasoning), blind stage 4
+        review lane r1130-1206 (think-faql), separate model family from the source's
+        Claude authorship (docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md)
+      note: >-
+        No mathematical defect found. Clean-room Python 3.14 programs written from the
+        specifications independently proved the 32-mark rack cover property on
+        [0, 71339/12500]^2 (245,714 cells, depth 23, 6/6 negative controls uncovered),
+        verified the 4 symmetries, 201,376 sets, 50,449 orbits, and 100% coverage matching
+        s27_classes.csv and Data.lean, audited all 7,479 sqcheck + 7,479 sqhead + 92
+        sqproj JSONL rows with zero mismatches, probed S27Endpoint.lean across 200,000
+        adversarial trials (0 counterexamples), and checked 8/48 stored zip exclusions
+        (339,263 cuts) and 2/6 attained projection certificates (845,336 cuts, 2 splits,
+        2 E leaves, 2 G leaves) end to end through the nine-square Göbel corner test with
+        16/16 certificate and 5/5 corner-test controls passing. Line-by-line audit of
+        S27Endpoint.lean, lean27/Sq27/*.lean, and lean_checker/*.lean confirmed zero
+        sorry, custom axioms, or native_decide. Finding F1 (bulk replay boundary) was
+        subsequently discharged by E-n027-wlo2-1130-replay; no human oversight record yet.
+    source_reviewed: '2026-12-07'
+
+  - id: E-n027-wlo2-1130-replay
+    claim: lower-bound
+    scope: {n_values: [27]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[wlo2 s27 exact proof 2026-12-02]'
+    certificate: packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/replay-summary.json
+    replay: >-
+      From a clone of wlo2/s27-exact-proof@679c718d91e3c7b2df69f1d180cf96c46df082ab with
+      engine, stock e1check, and patched check (s27_opposite.patch) compiled from
+      MichaelLLi/packing-26-unit-squares@62c2534d67872d16757482f12a92a4a87c42ed75 with
+      -ffp-contract=off and GMP, run python3 -B s27_verify_all.py ENGINE_DIR --jobs 3
+      --receipt s27_verify_all.receipt (6.0252 CPU-h), plus s27_endpoints.py,
+      s27_positive_control.py --fuzz 200, and s27_negative_control.py (6.1542 CPU-h total);
+      confirm RESULT: ALL CLASSES COVERED, 201376 of 201376 covered, 0 SHA-256 mismatches,
+      and 25/25 mutant refusals (receipts in
+      packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/).
+    replay_status: passed
+    verifiers: [V-li-e1check, V-wlo2-s27-check]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2
+          (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479
+          exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6
+          attained)
+        checked: 50449
+        of: 50449
+    proof:
+      source: packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/README.md
+      theorem: >-
+        No 27 unit squares with pairwise disjoint interiors fit in a square of side below
+        5 + sqrt(2)/2; with Frits Göbel's 1979 packing (E-gobel-strip-upper),
+        s(27) = 5 + sqrt(2)/2.
+      scope: >-
+        Unrestricted unit-square packing with independent rotations, disjoint open
+        interiors, and boundary contact allowed.
+      pinpoints: >-
+        s27-exact-proof/REVIEW_GUIDE.md, docs/PREMISES.md, docs/PROJECTION_SPEC.md,
+        docs/REPLAY.md, S27Endpoint.lean, lean27/Sq27/Final.lean; blind stage 4 review
+        docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md (clean-room programs and
+        receipts in packing/resources/web/wlo2-n27-1130-review-2026-12-06/); full replay
+        receipts in packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/.
+      assumptions:
+        - >-
+          Board side B = 71339/12500 = 5.70712 satisfies (2B - 10)^2 = 78127921/39062500 > 2,
+          so H = 5 + sqrt(2)/2 < B; any packing of side s <= B embeds into [0, B]^2.
+        - >-
+          Every unit square in [0, B]^2 has at least one of the 32 marks of data/boards.json
+          within rho = 9999/20000 < 1/2 in its own L_infinity frame (proved in exact
+          rationals both by s27_cover_check.py and independently by clean-room
+          r1130_marks.py in 245,714 cells with 6/6 negative controls uncovered).
+        - >-
+          Disjoint interiors and rho < 1/2 force an injective assignment of the 27 squares to
+          27 of the 32 marks, leaving 5 vacant marks; the 4 rack symmetries partition all
+          C(32,5) = 201,376 five-mark subsets into 50,449 canonical orbits (verified by
+          data/recount.py and clean-room r1130_census.py).
+        - >-
+          50,357 canonical classes are excluded by 7,479 exact exclusion certificates
+          (48 stored + 7,431 regenerated from recipes_portable/) accepted by stock e1check
+          in exact GMP integer arithmetic with zero SHA-256 mismatches; the remaining 92
+          classes are closed by projection trees accepted by patched check + s27_opposite.py
+          (8 infeasible, 78 lower-bound H via the nine-square Göbel corner test, 6 stored
+          attained classes).
+        - >-
+          The nine-square Göbel endpoint lemma (S27Endpoint.lean) and outward-rounded
+          rational corner test (SqLeaf27.lean / s27_opposite.py), re-derived line by line in
+          review-2026-12-06-wlo2-1130-n27.md, prove every accepting G leaf forces L >= H
+          independently of container shift or lower side assumption.
+      audit_record: docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md
+    limitations: >-
+      Reproduces the source's complete exact C++ and Python verification suite here on
+      2026-12-07 UTC (Apple M1 Pro, macOS 26.5.2, Apple clang 21.0.0, GMP, CPython 3.14.7)
+      in 6.1542 CPU-hours total (6.0252 CPU-hours for s27_verify_all.py --jobs 3, 18,576 s
+      wall). Compiled engine, stock e1check, and patched check (s27_opposite.patch) from
+      pinned MichaelLLi/packing-26-unit-squares@62c2534d67872d16757482f12a92a4a87c42ed75
+      (build_receipt.json). All 7,479 exclusion certificates (48 stored + 7,431 regenerated)
+      and all 92 projection certificates (86 regenerated + 6 stored attained) passed with 0
+      SHA-256 mismatches; receipts/s27_verify_all.receipt matches s27_portable.receipt byte
+      for byte across all 727 lines excluding elapsed time (RESULT: ALL CLASSES COVERED,
+      201376 of 201376 covered). s27_endpoints.py and the three exploratory certificates
+      (s27_endpoint_570.cert.gz, s27_opposite.cert.gz, s27_quadrant.cert.gz) also passed.
+      Positive controls (s27_positive_control.py --fuzz 200) traced 7,680 placements across
+      all 6 attained classes with 0 contradictions against the 50,357 excluded classes, 6/6
+      complete trees with 0 violations, and 12/12 fuzz runs (200 cuts each) with 0 invalid
+      reasons held. Negative controls refused 25/25 certificate mutations (12/12 on stock
+      e1check, 13/13 on patched check). Trust boundary: reproduction with the producer's
+      exact checkers (same-implementation), paired with clean-room stage 4 review programs
+      that independently proved 100% of the rack cover, 100% of the orbit partition and
+      coverage, and spot-checked 8/48 stored exclusions and 2/6 attained projections end to
+      end (1,184,599 cuts). The ~161.2 CPU-hour compiled-Lean replay (sqcheck, sqhead,
+      sqproj) and local Lean 4.36.0 kernel rebuild were held above the 40 CPU-hour cap and
+      are not required for V3/C3; no human oversight record exists yet.
+    source_reviewed: '2026-12-07'

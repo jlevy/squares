@@ -1,0 +1,59 @@
+# Claims of this repository in checkable form. Written 2 December 2026.
+# s(n) is the smallest side of a square that holds n unit squares with pairwise disjoint interiors.
+# H = 5 + sqrt(2)/2 = 5.70710678...
+# The run of `sqproj` is complete (ended 22:20 on 2 December 2026); no count here is still moving.
+
+claims:
+  - id: lower-27-H
+    statement: "s(27) >= 5 + sqrt(2)/2"
+    proved_form: "no packing of 27 unit squares has side below 5 + sqrt(2)/2 (not strict: packings at exactly H are not excluded; six vacancy classes attain it)"
+    scope: {n: 27, rack_side: "71339/12500 (5.70712)", rho: "9999/20000", marks: 32, data: "data/boards.json"}
+    status: "complete at the level of the exact checkers; Lean theorem conditional on two families of certificate acceptances"
+    classes:
+      total: 50449            # orbits of the C(32,5) = 201,376 sets of five vacant marks under the four symmetries of the rack
+      excluded: 50357         # by 7,479 exclusion certificates (48 stored, 7,431 regenerated)
+      projection_infeasible: 8
+      projection_bound: 78
+      attained: 6
+      table: s27_classes.csv
+      recount: "python3 -B data/recount.py (standard library, reads only data/boards.json, recipes_portable/*.recipes, s27_shared_exclusions.zip and s27_classes.csv)"
+    evidence:
+      exclusions:
+        checker_of_record: {name: e1check, source: "stock, packing-26-unit-squares commit 62c2534d67872d16757482f12a92a4a87c42ed75", arithmetic: "exact integers (GMP)", result: "7,479 of 7,479 accepted, each regenerated certificate with its recorded SHA-256", receipt: s27_portable.receipt}
+        second_checker: {name: "sqcheck (Lean checker of packing-26-unit-squares, soundness proved in Lean)", result: "7,479 of 7,479 accepted, none rejected; 508,033,243 cuts; 115.1 CPU-hours; the 50,357 classes covered are those of the stock replay", receipt: s27_lean_replay.receipt, progress: s27_lean_replay.jsonl}
+        header: {name: "sqhead (lean_checker/SqHead.lean; rackHeaderOk on the file parsed by the parser of sqcheck; Sq27.externalRun27_of_checks)", driver: s27_lean_headers.py, result: "7,479 of 7,479 accepted, none rejected (1.96 worker-hours, 59 minutes on 2 workers)", receipt: s27_lean_headers.receipt, progress: s27_lean_headers.jsonl}
+        sample: {name: "s27_sample_check.py (second implementation)", result: "24 random exclusion certificates and the six attained ones accepted", receipt: s27_portable_sample_check.receipt}
+      projection_trees:
+        checker_of_record: {name: "check (e1check.cpp with s27_opposite.patch) and s27_opposite.py", arithmetic: "exact integers; exact rationals for the corner test", result: "86 trees, every leaf infeasible or passing the corner test; six stored attained certificates replayed", receipt: s27_portable.receipt}
+        lean_checker: {name: "sqproj (lean_checker/SqProj.lean; acceptance proved in Lean to give the class bound, Sq27.projRun27_sound)", arithmetic: "exact rationals", result: "92 of 92 accepted, none rejected; 47,249,592 cuts; 233 E leaves and 197 G leaves; 44.1 hours of checker time; no P leaf in any certificate", receipt: s27_lean_projections.receipt, progress: s27_lean_projections.jsonl}
+        second_implementation: {name: "s27_sample_check.py via s27_spot_projections.py", result: "all 92 projection certificates replayed (48.9 million cuts in all with the exclusion sample; 300 cuts per certificate justified from first principles); pose enclosures at every leaf G equal the patched checker's", receipts: [s27_portable_projection_spot.receipt, s27_portable_projection_all.receipt, s27_portable_sample_check.receipt]}
+      mark_property:
+        lean: "Sq27.cp_27 (61 angle bins by the kernel)"
+        python: "s27_cover_check.py (exact rationals)"
+      lean:
+        theorem: "Sq27.s27_lower_bound : ExternalRun27 supports27 -> ExternalProj27 projA27 -> forall s, Packs 27 s -> H <= s"
+        file: lean27/Sq27/Final.lean
+        axioms: "propext, Classical.choice, Quot.sound; the finite cover Sq27.cover27 is checked by the kernel (decide +kernel), no native_decide"
+        build: "lean27/build_offline.py (56 modules, no sorry; lean27/build_offline.log)"
+    replay: "python3 -B s27_verify_all.py ENGINE_DIR --jobs 4 --receipt FILE (docs/FILING_CHECKLIST.md, section 'Replay')"
+    replay_cost: {verify_all: "5,493 s wall with 4 workers (at most 6.1 CPU-hours)", lean_replay_exclusions: "115.1 CPU-hours", lean_replay_projections: "44.1 hours of checker time (wall clock of the checker processes), 47.1 worker-hours with regeneration, 5 h 53 min of running time on 8 workers", second_implementation_projections: "about 6.6 worker-hours, 3,053 s wall on 8 workers"}
+    not_done:
+      - "no human has reviewed any program, proof or document; no outside review"
+      - "the Lean theorem is conditional on ExternalRun27 and ExternalProj27, which were established by running the Lean checkers as compiled executables (this trusts the Lean compiler and the few lines that print ACCEPT); the parsers and the origin of the files do not matter for soundness, since a premise asks only that some accepted certificate exist; for the exclusions sqhead and sqcheck ran separately on the same bytes, compared by the driver through SHA-256 and parsed counts (docs/PREMISES.md)"
+      - "the search program is floating point; digests are those of a build with -ffp-contract=off on one machine and toolchain, with samples reproduced on Linux (portability/README.md); no full run elsewhere"
+      - "the corner test has one Python and one Lean implementation, by one author; the Lean one is proved sound (Sq27.leafOk27_sound), so the Lean theorem depends neither on the Python test nor on a human reading of S27Endpoint.lean, which has had none; sqcheck and sqproj share the upstream cut rules, which are proved sound upstream, so they are not independent of each other"
+      - "attainment of H is open for 78 of the 92 classes; it does not affect the value"
+
+  - id: exact-value
+    statement: "s(27) = 5 + sqrt(2)/2"
+    upper_half: "Goebel's 1979 packing of side H, verified exactly in the tracker's record (not formalised here)"
+    lower_half: "claim lower-27-H"
+    status: "as lower-27-H"
+
+shared_facts:
+  marks_and_board: data/boards.json
+  class_table: s27_classes.csv
+  recount: "python3 -B data/recount.py"
+  negative_control: "python3 -B s27_negative_control.py (receipt s27_negative_control.receipt); positive control s27_positive_control.py; sqproj: python3 -B s27_lean_projections.py ENGINE_DIR SQPROJ --control 5,6,8,19,20 (12 of 12 mutants refused, receipt s27_lean_projection_controls.receipt); sqhead: python3 -B s27_lean_headers.py ENGINE_DIR SQHEAD --replay s27_lean_replay.jsonl --control (7 header and support mutations refused, the original accepted, receipt s27_lean_header_controls.receipt)"
+  certificates_shipped: "partly: the 48 stored exclusion certificates (s27_shared_exclusions.zip, 30 MB) and the six attained certificates (about 44 MB). The other 7,431 exclusion certificates and the 86 projection trees are regenerated by the engine and compared by SHA-256 with recipes_portable/*.recipes"
+  digests: recipes_portable/

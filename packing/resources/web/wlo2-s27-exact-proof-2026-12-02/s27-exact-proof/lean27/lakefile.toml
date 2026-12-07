@@ -1,0 +1,38 @@
+name = "sq27_lean"
+version = "0.1.0"
+defaultTargets = ["Sq27"]
+
+# The Lean checker of packing-26-unit-squares (MIT licence), pinned at the commit of the
+# registration request jlevy/squares#1114.  Its lakefile requires Mathlib v4.36.0.
+# NOT TESTED: this lakefile has not been built with `lake`; the build that was run is
+# `build_offline.py`, which compiles the same modules with `lean` against a local Mathlib.
+[[require]]
+name = "sq26_lean"
+git = "https://github.com/MichaelLLi/packing-26-unit-squares"
+rev = "62c2534d67872d16757482f12a92a4a87c42ed75"
+subDir = "lean"
+
+# `Sq27` imports `S27Endpoint` (project root) and the leaf test of the projection checker
+# (`../lean_checker/SqLeaf27*.lean`, which imports `SqCheck` of the upstream project).
+[[lean_lib]]
+name = "S27Endpoint"
+srcDir = ".."
+
+[[lean_lib]]
+name = "SqLeaf27"
+srcDir = "../lean_checker"
+
+[[lean_lib]]
+name = "SqLeaf27State"
+srcDir = "../lean_checker"
+
+[[lean_lib]]
+name = "SqLeaf27Header"
+srcDir = "../lean_checker"
+
+[[lean_lib]]
+name = "SqLeaf27Check"
+srcDir = "../lean_checker"
+
+[[lean_lib]]
+name = "Sq27"

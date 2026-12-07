@@ -1,0 +1,17 @@
+Tests on macOS 27 (Darwin 27.2), Apple M4, Apple clang 21.0.0, 2 December 2026.
+"first digests" are those of the *.recipes files in the parent folder, made with the default
+(fused multiply-add) build. Row order: random.Random(101) over the exclusion manifests.
+
+control, default engine, 12 rows: 12 equal, 0 different
+-ffp-contract=off engine, 200 rows: 20 equal, 180 different (against the first digests)
+-ffp-contract=off engine, 100 rows: e1check accepted 100, refused 0; 10 equal, 90 different
+x86-64 build under Rosetta (default flags), 100 rows: 10 equal to the first digests
+arm64 -ffp-contract=off versus x86-64: 100 of 100 digests identical
+three projection trees (5,6,8,19,20; 5,6,8,24,26; 5,14,15,17,24) regenerated with
+-ffp-contract=off: digest differs from the first digests; patched checker and corner test ACCEPT
+
+libm variants, engine built with -ffp-contract=off, compared with the unaltered -ffp-contract=off engine:
+hypot correctly rounded (libm_cr.h), 100 rows: 100 of 100 identical
+hypot and atan2 moved by 1 ulp on half of all calls (libm_perturb.h), 100 rows: 100 of 100 identical
+the same, 300 rows: 300 of 300 identical
+control, hypot and atan2 off by about 4,500 ulp (libm_gross.h), 100 rows: 98 of 100 identical

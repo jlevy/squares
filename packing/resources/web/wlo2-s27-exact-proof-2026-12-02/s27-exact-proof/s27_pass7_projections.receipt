@@ -1,0 +1,8 @@
+5,7,10,18,19
+y6<=1890/1024 AND y25<=3915/1024 AND y4<=874/1024 AND y4<=693/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25<=3915/1024 AND y4<=874/1024 AND y4>=693/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25<=3915/1024 AND y4>=874/1024 AND y4<=1055/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(1, 4), Fraction(1, 4)])
+y6<=1890/1024 AND y25<=3915/1024 AND y4>=874/1024 AND y4>=1055/1024 | southwest endpoint (middle 6, rows (1, 2, 3, 4) and (11, 16, 21, 27), heights [Fraction(8, 25), Fraction(1, 4)])
+y6<=1890/1024 AND y25>=3915/1024 | infeasible
+y6>=1890/1024 | infeasible
+ACCEPT PROJECTION tree U=5,7,10,18,19 used=0,1,2,3,4,6,8,9,11,12,13,14,15,16,17,20,21,22,23,24,25,26,27,28,29,30,31, cuts=486026 r0=25503 r1=82768 r2=239078 r4=138677 noop=0 splits=5 leaves=6 filt=730414776 exact=0 K=256
