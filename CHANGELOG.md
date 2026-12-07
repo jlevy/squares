@@ -86,7 +86,7 @@ Extending Michael Lingzhi Li’s 32-mark proof-tree framework on [0, 71339/12500
 
 Published artifacts: [Result T-367 in the register](https://squaremath.org/results.html#t-367) · [27-square case record (proved)](https://squaremath.org/cases/27.html).
 
-[Publication evidence](https://github.com/jlevy/squares/actions/runs/47836634271).
+[Publication evidence](https://github.com/jlevy/squares/actions/runs/47854898712).
 
 Issues, PRs and supporting records: [Issue \#1130](https://github.com/jlevy/squares/issues/1130) · [PR \#1157](https://github.com/jlevy/squares/pull/1157) · [Retained source packet and replay receipts (OR-18)](packing/resources/web/wlo2-s27-exact-proof-2026-12-02/README.md) · [Blind stage 4 mathematical review (6 December 2026)](docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md) · [Clean-room review packet](packing/resources/web/wlo2-n27-1130-review-2026-12-06/README.md).
 

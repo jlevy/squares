@@ -40490,7 +40490,8 @@ issues:
     title: 'Exact side polynomials for 83, 84 and 86'
     author: JoostdeWinter
     opened: '2026-12-02'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40616,7 +40617,8 @@ issues:
     title: 's(27) = 5 + √2/2: exact value, closing the open case n = 27: registration request'
     author: wlo2
     opened: '2026-12-02'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40653,6 +40655,23 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-faql]
+    - url: https://github.com/jlevy/squares/issues/1130#issuecomment-7487533445
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n27-exact-value
+        id: T-367
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n27-exact-value
+        id: E-n027-wlo2-1130-report
+        status: confirmed
+      - result: n27-exact-value
+        id: E-n027-wlo2-1130-replay
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: wlo2/s27-exact-proof at

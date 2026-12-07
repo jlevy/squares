@@ -68,7 +68,7 @@ entries:
       - label: Clean-room review packet
         target: packing/resources/web/wlo2-n27-1130-review-2026-12-06/README.md
     publication:
-      evidence: https://github.com/jlevy/squares/actions/runs/47836634271
+      evidence: https://github.com/jlevy/squares/actions/runs/47854898712
   - id: de-winter-cut-and-insert-eight-lower-bounds
     date: '2026-12-07'
     title: Eight Strict Lower Bounds via Cut-and-Insert Empty Strips
@@ -3325,9 +3325,9 @@ entries:
 deliveries:
 - number: 1157
   title: 'intake(think-faql): register T-367 (wlo2 #1130 s(27) = 5 + sqrt(2)/2 exact optimality, V3/C3, S5)'
-  merged_at: '2026-12-07T15:15:00Z'
+  merged_at: '2026-12-07T15:30:25Z'
   base_ref: main
-  merge_commit: ad31ae339ab85d3030f25547e32f0c762a69d6b5
+  merge_commit: 5d84606770b135804cc4b86220a8bca778ff263f
 - number: 1154
   title: 'intake(think-qat9): register T-362 (de Winter #1134 eight cut-and-insert strict lower bounds, V3/C3, S4)'
   merged_at: '2026-12-07T10:48:51Z'
