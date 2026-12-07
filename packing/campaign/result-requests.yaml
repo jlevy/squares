@@ -40668,7 +40668,7 @@ issues:
         position: current
       - result: n27-exact-value
         id: E-n027-wlo2-1130-report
-        status: confirmed
+        status: reviewed
       - result: n27-exact-value
         id: E-n027-wlo2-1130-replay
         status: confirmed
