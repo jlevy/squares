@@ -757,7 +757,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/177.html | cases/177.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/178.html | cases/178.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/179.html | cases/179.html | record | overview | 2026-10-03 | 2026-11-21 | live |
-| cases/18.html | cases/18.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/18.html | cases/18.html | record | overview | 2026-10-03 | 2026-12-02 | live |
 | cases/180.html | cases/180.html | record | overview | 2026-10-03 | 2026-11-18 | live |
 | cases/181.html | cases/181.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/182.html | cases/182.html | record | overview | 2026-10-03 | 2026-10-25 | live |
@@ -1485,6 +1485,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-342.html | result/t-342.html | result | overview | 2026-11-23 | 2026-11-23 | live |
 | result/t-343.html | result/t-343.html | result | overview | 2026-11-23 | 2026-11-23 | live |
 | result/t-344.html | result/t-344.html | result | overview | 2026-11-22 | 2026-11-22 | live |
+| result/t-345.html | result/t-345.html | result | overview | 2026-12-02 | 2026-12-02 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |
