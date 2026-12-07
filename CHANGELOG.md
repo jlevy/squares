@@ -74,6 +74,22 @@ small-$n$ result register).
 
 Issues, PRs and supporting records: [Issue \#1117](https://github.com/jlevy/squares/issues/1117) · [PR \#1145](https://github.com/jlevy/squares/pull/1145) · [Retained source packet and Lean import closure](packing/resources/web/karakus-asymptotic-lean-2026-11-29/README.md) · [Blind stage 4 review (2 December 2026)](docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md) · [Asymptotic waste and deficiency register](packing/frontier/asymptotic-waste-bounds.yaml).
 
+<a id="changelog-entry-wlo2-s27-exact-optimality"></a>
+
+#### Global Optimality for 27 Unit Squares: s(27) = 5 + √2/2
+
+Significance S5: Closes global optimality for 27 unit squares, open since Frits Göbel&\#x27;s 1979 diagonal-strip construction, raising the verified lower bound from 1131/200 (T-233, Hosono) to 5 + sqrt(2)/2 (about 5.70710678) — only the fourth non-integer exact value proved in the sequence after 5, 10, and 11 — with complete exact C++ replay here in 6.15 CPU-h and an accepted blind stage 4 mathematical review (T-367, V3/C3).
+
+wlo2 (after Michael Lingzhi Li) has proved $s(27) = 5 + \tfrac{1}{2}\sqrt{2}$ (about 5.70710678), meeting [Frits Göbel](packing/contributors/people/f-gobel.md)’s 1979 diagonal-strip packing (`E-gobel-strip-upper`) to close an open case from 1979 (T-367, V3/C3, S5). The proof raises the verified lower bound from [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md)’s 1131/200 = 5.655 (T-233) by 0.052107 to zero gap — only the fourth non-integer exact value proved in the sequence after 5, 10, and 11, moving the corpus from 81 to 82 proved cases.
+
+Extending Michael Lingzhi Li’s 32-mark proof-tree framework on [0, 71339/12500]² (side 5.70712 > 5 + √2/2, radius 9999/20000 < 1/2), the proof partitions all 201,376 five-mark vacancy sets under 4 rack symmetries into 50,449 canonical classes: 50,357 excluded by 7,479 exact GMP exclusion certificates and 92 closed by projection trees (8 infeasible, 78 lower-bounded by a nine-square Göbel endpoint lemma in `S27Endpoint.lean` and exact-rational corner test `SqLeaf27.lean`, and 6 attained classes). Recompiled `engine`, stock `e1check`, and patched `check` from pinned upstream source and replayed all 7,479 exclusion certificates and 92 projection trees here in 6.15 CPU-h (zero SHA-256 mismatches, byte-identical 727-line receipt, positive controls including `--fuzz 200` and 6/6 attained classes, and 25/25 negative controls refused). A separate blind stage 4 review (Gemini, distinct model family) independently proved 100% of the rack cover and orbit partition in clean-room Python, checked 8/48 stored exclusions and 2/6 attained projections end to end (1,184,599 cuts), and audited every Lean module line by line (zero `sorry`, custom axioms, or `native_decide`). V3/C3 rests on full replay with the producer’s exact C++/Python checkers plus the blind review; the ~161.2 CPU-h compiled-Lean replay (`sqcheck`/`sqhead`/`sqproj`) and local Lean 4.36.0 rebuild were held above the 40 CPU-h cap. Source discloses Claude models under wlo2’s direction with no human review; V4/C4 requires a second accepting adversarial review and a human oversight record.
+
+Published artifacts: [Result T-367 in the register](https://squaremath.org/results.html#t-367) · [27-square case record (proved)](https://squaremath.org/cases/27.html).
+
+[Publication evidence](https://github.com/jlevy/squares/actions/runs/47836634271).
+
+Issues, PRs and supporting records: [Issue \#1130](https://github.com/jlevy/squares/issues/1130) · [PR \#1157](https://github.com/jlevy/squares/pull/1157) · [Retained source packet and replay receipts (OR-18)](packing/resources/web/wlo2-s27-exact-proof-2026-12-02/README.md) · [Blind stage 4 mathematical review (6 December 2026)](docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md) · [Clean-room review packet](packing/resources/web/wlo2-n27-1130-review-2026-12-06/README.md).
+
 <a id="changelog-date-2026-11-23"></a>
 
 ### 2026-11-23
