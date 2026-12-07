@@ -1,0 +1,1874 @@
+{
+  "kind": "lean-import-closure/v1",
+  "source_url": "https://github.com/ArabesE/unit-square-packing-palomar",
+  "commit": "67a53665dd04ffe0e9756e151dd235ce71fefb92",
+  "tree": "0964c2812c740de7f1a35450fd10d2560675fe3c",
+  "root": ".",
+  "targets": [
+    "Solution"
+  ],
+  "toolchain": "leanprover/lean4:v4.35.0",
+  "packages": [
+    {
+      "name": "plausible",
+      "rev": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "input_rev": "main"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "input_rev": "main"
+    },
+    {
+      "name": "importGraph",
+      "rev": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "input_rev": "main"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "input_rev": "main"
+    },
+    {
+      "name": "aesop",
+      "rev": "4a174c490d8707121c4a9290800489f105d85e07",
+      "input_rev": "master"
+    },
+    {
+      "name": "Qq",
+      "rev": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "input_rev": "master"
+    },
+    {
+      "name": "batteries",
+      "rev": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "input_rev": "main"
+    },
+    {
+      "name": "Cli",
+      "rev": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "input_rev": "v4.35.0"
+    },
+    {
+      "name": "mathlib",
+      "rev": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "input_rev": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+    }
+  ],
+  "libraries": [
+    "Audit",
+    "Challenge",
+    "PhaseIII",
+    "Semantics",
+    "Solution"
+  ],
+  "modules": [
+    {
+      "module": "Audit",
+      "path": "Audit.lean",
+      "blob": "d2f8543b813b5d425007d44dc27db34de061d7ec",
+      "bytes": 30731,
+      "lines": 612,
+      "imports": [
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Complex",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Analysis.Complex.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.FieldSimp"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII",
+      "path": "PhaseIII.lean",
+      "blob": "9dd57da40f61e88176a98cb2eb444b02b0d7d697",
+      "bytes": 98,
+      "lines": 6,
+      "imports": [
+        "PhaseIII.HalfIntegers",
+        "PhaseIII.Rows"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Active",
+      "path": "PhaseIII/Active.lean",
+      "blob": "aa810c48ceab9405d42e5b78aacebc0e1391bc46",
+      "bytes": 5039,
+      "lines": 105,
+      "imports": [
+        "PhaseIII.Order"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.AxialDerivative",
+      "path": "PhaseIII/AxialDerivative.lean",
+      "blob": "b7b75e2ea6041f935decedfadae23a67850d6347",
+      "bytes": 3975,
+      "lines": 66,
+      "imports": [
+        "PhaseIII.MacroBalance",
+        "Mathlib.Analysis.Calculus.ParametricIntegral"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Balance",
+      "path": "PhaseIII/Balance.lean",
+      "blob": "6b110390ba4e1dd4f59708f9ff171cef2b515f08",
+      "bytes": 7371,
+      "lines": 128,
+      "imports": [
+        "PhaseIII.WeakTile"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Budget",
+      "path": "PhaseIII/Budget.lean",
+      "blob": "7b366df1c22f6336cacc5ca2b3c1d8192ab15be7",
+      "bytes": 6235,
+      "lines": 112,
+      "imports": [
+        "PhaseIII.GeometricData"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.CellBudget",
+      "path": "PhaseIII/CellBudget.lean",
+      "blob": "895ba601c9f5df183c8a2638eae1b892709d4511",
+      "bytes": 7054,
+      "lines": 137,
+      "imports": [
+        "PhaseIII.Overlap"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.CellTilt",
+      "path": "PhaseIII/CellTilt.lean",
+      "blob": "9cba1252a5ee542730ed2df859ce8ed329648e10",
+      "bytes": 6347,
+      "lines": 119,
+      "imports": [
+        "PhaseIII.CellBudget"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Collar",
+      "path": "PhaseIII/Collar.lean",
+      "blob": "c2ece168c01260f7d35a78c29788baf71ec7a0c2",
+      "bytes": 4892,
+      "lines": 89,
+      "imports": [
+        "PhaseIII.Raster"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Commutator",
+      "path": "PhaseIII/Commutator.lean",
+      "blob": "2fded9ff37b0a3608c54fd13963a4fed697fb7a6",
+      "bytes": 5974,
+      "lines": 100,
+      "imports": [
+        "PhaseIII.Balance",
+        "PhaseIII.Translation"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Container",
+      "path": "PhaseIII/Container.lean",
+      "blob": "ebe8f38f16ec0a7eb8bf3f268aa648e5c6a00ce4",
+      "bytes": 4725,
+      "lines": 84,
+      "imports": [
+        "PhaseIII.Oscillation",
+        "PhaseIII.Translation"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.ControlledField",
+      "path": "PhaseIII/ControlledField.lean",
+      "blob": "01abf18f5b5f235ab0ec1943c15d2c4b3a5e5d6a",
+      "bytes": 6326,
+      "lines": 115,
+      "imports": [
+        "PhaseIII.Cutoff"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Corridor",
+      "path": "PhaseIII/Corridor.lean",
+      "blob": "5500ebb46434852c6ba9b9bba3a8e00faf5104ac",
+      "bytes": 4340,
+      "lines": 87,
+      "imports": [
+        "PhaseIII.Active"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Cutoff",
+      "path": "PhaseIII/Cutoff.lean",
+      "blob": "a25fb3177c2ace24fba4b8f6f98903cfb1a049cf",
+      "bytes": 6884,
+      "lines": 130,
+      "imports": [
+        "PhaseIII.EditPacking"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Density",
+      "path": "PhaseIII/Density.lean",
+      "blob": "7de55e0f33b71daddfbb9f45ac135e37bdfc9b3b",
+      "bytes": 7117,
+      "lines": 116,
+      "imports": [
+        "PhaseIII.FieldCells"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.DensitySignal",
+      "path": "PhaseIII/DensitySignal.lean",
+      "blob": "643cfcb7ddd78681a2aa3e0f297ff4b7b18390e8",
+      "bytes": 5366,
+      "lines": 92,
+      "imports": [
+        "PhaseIII.Signals"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Dilation",
+      "path": "PhaseIII/Dilation.lean",
+      "blob": "053f0ee0ab88cb6b3dd6a5e03ce7cbbbfb93bc6b",
+      "bytes": 2012,
+      "lines": 46,
+      "imports": [
+        "PhaseIII.Smoothing",
+        "Mathlib.MeasureTheory.Measure.Haar.NormedSpace",
+        "Mathlib.LinearAlgebra.Complex.FiniteDimensional"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.EdgeGraphs",
+      "path": "PhaseIII/EdgeGraphs.lean",
+      "blob": "068c1e423a6e07414c7f51221df9de993dd1e97e",
+      "bytes": 5811,
+      "lines": 117,
+      "imports": [
+        "PhaseIII.Profiles"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.EditPacking",
+      "path": "PhaseIII/EditPacking.lean",
+      "blob": "6a09d303f9f3282ee8ecfa89f253ca4e4dd3e86e",
+      "bytes": 7547,
+      "lines": 157,
+      "imports": [
+        "PhaseIII.Collar"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Energy",
+      "path": "PhaseIII/Energy.lean",
+      "blob": "fe6b464d47a27258c4c951f20a0f1f478f6920ab",
+      "bytes": 4456,
+      "lines": 86,
+      "imports": [
+        "PhaseIII.GridLines"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Errors",
+      "path": "PhaseIII/Errors.lean",
+      "blob": "11a59ce4f40607fcac9351f42cf75a487f3e9889",
+      "bytes": 3101,
+      "lines": 61,
+      "imports": [
+        "PhaseIII.Spread"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Faces",
+      "path": "PhaseIII/Faces.lean",
+      "blob": "6a65835cf35da1f7d729b11a8656777e30404b33",
+      "bytes": 3940,
+      "lines": 85,
+      "imports": [
+        "PhaseIII.Energy",
+        "PhaseIII.Mesh"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.FieldCells",
+      "path": "PhaseIII/FieldCells.lean",
+      "blob": "6d2dca3a2f545bbb14b5bf144e5c16252fc4f0e3",
+      "bytes": 4331,
+      "lines": 92,
+      "imports": [
+        "PhaseIII.ControlledField"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Forcing",
+      "path": "PhaseIII/Forcing.lean",
+      "blob": "01cac17cd110b0c77028e2916a87bdfc5e897205",
+      "bytes": 6128,
+      "lines": 110,
+      "imports": [
+        "PhaseIII.Traces"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Fraction",
+      "path": "PhaseIII/Fraction.lean",
+      "blob": "af26c169eef5af38e7ef7e475592071268e5bdca",
+      "bytes": 1736,
+      "lines": 36,
+      "imports": [
+        "PhaseIII.Forcing",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Log"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Frames",
+      "path": "PhaseIII/Frames.lean",
+      "blob": "1445639453b99b3e515c69bae005f477c9da756c",
+      "bytes": 4244,
+      "lines": 95,
+      "imports": [
+        "PhaseIII.TileCorridor"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.GeometricData",
+      "path": "PhaseIII/GeometricData.lean",
+      "blob": "40e6edfb7e884c61ca9c475f4926887e9574a7cf",
+      "bytes": 7159,
+      "lines": 130,
+      "imports": [
+        "PhaseIII.Selected",
+        "PhaseIII.GoodRows"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.GoodRows",
+      "path": "PhaseIII/GoodRows.lean",
+      "blob": "b442cb0301f21f97658cb5cd2b55a5c1cc0e79ab",
+      "bytes": 4252,
+      "lines": 79,
+      "imports": [
+        "PhaseIII.FieldCells"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.GridLines",
+      "path": "PhaseIII/GridLines.lean",
+      "blob": "605785b7f0a4cb07cab480ffdcaf196e62a0e99e",
+      "bytes": 4943,
+      "lines": 100,
+      "imports": [
+        "PhaseIII.CellTilt"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.HalfIntegers",
+      "path": "PhaseIII/HalfIntegers.lean",
+      "blob": "afa8ead65b11456e854545e09d4cf96ef161c82f",
+      "bytes": 1626,
+      "lines": 36,
+      "imports": [
+        "PhaseIII.Main"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Kernel",
+      "path": "PhaseIII/Kernel.lean",
+      "blob": "e3ce5cf5cd1f583800415e21b4d840098bd2e699",
+      "bytes": 5403,
+      "lines": 98,
+      "imports": [
+        "PhaseIII.MacroBalance",
+        "PhaseIII.Container",
+        "Mathlib.Analysis.Calculus.BumpFunction.InnerProduct",
+        "Mathlib.Analysis.Calculus.BumpFunction.Normed"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.KernelScale",
+      "path": "PhaseIII/KernelScale.lean",
+      "blob": "e4c8438e1ca60da47a01cc9067cb11543ef64642",
+      "bytes": 5786,
+      "lines": 110,
+      "imports": [
+        "PhaseIII.Kernel",
+        "Mathlib.Analysis.Calculus.Deriv.Support"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.LineMass",
+      "path": "PhaseIII/LineMass.lean",
+      "blob": "3e8ebfe6ab02f5fc7c8ef86821187a00a449a4a0",
+      "bytes": 7741,
+      "lines": 125,
+      "imports": [
+        "PhaseIII.Residuals"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.LocalGeometry",
+      "path": "PhaseIII/LocalGeometry.lean",
+      "blob": "cbe281a7ffcfcd6aa1be5eaba1fe8957e156a0cf",
+      "bytes": 3864,
+      "lines": 85,
+      "imports": [
+        "PhaseIII.Strip"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.LocalRigidity",
+      "path": "PhaseIII/LocalRigidity.lean",
+      "blob": "7073e684602931d85954c0968b345450308dc26c",
+      "bytes": 6407,
+      "lines": 122,
+      "imports": [
+        "PhaseIII.Frames"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.MacroBalance",
+      "path": "PhaseIII/MacroBalance.lean",
+      "blob": "cf3fd63f6949ba8553708e9a0cc7876f1c4266dc",
+      "bytes": 2780,
+      "lines": 57,
+      "imports": [
+        "PhaseIII.DensitySignal"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Main",
+      "path": "PhaseIII/Main.lean",
+      "blob": "b6953a4f6fd606a9268bc3b57b06c39b21510d3a",
+      "bytes": 3868,
+      "lines": 83,
+      "imports": [
+        "PhaseIII.Resolution",
+        "PhaseIII.Fraction",
+        "PhaseIII.Statement"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Mesh",
+      "path": "PhaseIII/Mesh.lean",
+      "blob": "455e80bf28b21bea8f3a9cb1978616c73ff9bf9e",
+      "bytes": 3245,
+      "lines": 68,
+      "imports": [
+        "Audit",
+        "Mathlib.MeasureTheory.Integral.Average"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Moments",
+      "path": "PhaseIII/Moments.lean",
+      "blob": "60b598905013094a414cdf59118542251def9dda",
+      "bytes": 5543,
+      "lines": 108,
+      "imports": [
+        "PhaseIII.Symbols"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Order",
+      "path": "PhaseIII/Order.lean",
+      "blob": "3da9139dff6d98729d5fef6361ed1c7c8f88866e",
+      "bytes": 4563,
+      "lines": 95,
+      "imports": [
+        "PhaseIII.EdgeGraphs"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Oscillation",
+      "path": "PhaseIII/Oscillation.lean",
+      "blob": "a18fa8a79b23688a7d1782334803906d7076e596",
+      "bytes": 6075,
+      "lines": 107,
+      "imports": [
+        "PhaseIII.PhysicalMoments"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Overlap",
+      "path": "PhaseIII/Overlap.lean",
+      "blob": "0d143a9ac5b5ce5b7afadb19d35138ce78e094bf",
+      "bytes": 3009,
+      "lines": 62,
+      "imports": [
+        "PhaseIII.Tilt"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.PhysicalMoments",
+      "path": "PhaseIII/PhysicalMoments.lean",
+      "blob": "8e9071f5dc22e28d4946b95fa2904a2d3fc5ae10",
+      "bytes": 3319,
+      "lines": 60,
+      "imports": [
+        "PhaseIII.Density",
+        "PhaseIII.Dilation",
+        "PhaseIII.Moments"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Profiles",
+      "path": "PhaseIII/Profiles.lean",
+      "blob": "7c220c4ecca0faa52bd2e663e0242e0153d99138",
+      "bytes": 7461,
+      "lines": 155,
+      "imports": [
+        "PhaseIII.Sections"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Raster",
+      "path": "PhaseIII/Raster.lean",
+      "blob": "b585a3976498c6ddb212f002e11840bb522df158",
+      "bytes": 5008,
+      "lines": 97,
+      "imports": [
+        "PhaseIII.Faces"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Residuals",
+      "path": "PhaseIII/Residuals.lean",
+      "blob": "76023ce8259192245321a2e709d4b99daf6379d8",
+      "bytes": 7342,
+      "lines": 115,
+      "imports": [
+        "PhaseIII.WallField",
+        "PhaseIII.RowPower"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Resolution",
+      "path": "PhaseIII/Resolution.lean",
+      "blob": "78f51b92865112cda71aca79b289e828dc6e49a7",
+      "bytes": 7688,
+      "lines": 140,
+      "imports": [
+        "PhaseIII.Budget"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.RowPower",
+      "path": "PhaseIII/RowPower.lean",
+      "blob": "6ab7f4e46b8fd28a729a9498c1724e1366332ab4",
+      "bytes": 4062,
+      "lines": 69,
+      "imports": [
+        "PhaseIII.AxialDerivative"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Rows",
+      "path": "PhaseIII/Rows.lean",
+      "blob": "c8256bfb0d02bd29d04eb1cdfb2f2b3270e6900f",
+      "bytes": 3547,
+      "lines": 72,
+      "imports": [
+        "Audit"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Sections",
+      "path": "PhaseIII/Sections.lean",
+      "blob": "95c581b565c4545d89251b21e2170003e8fc43ae",
+      "bytes": 6773,
+      "lines": 135,
+      "imports": [
+        "PhaseIII.LocalGeometry"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Selected",
+      "path": "PhaseIII/Selected.lean",
+      "blob": "4c30afc66f0f8a61dcbd202de66c958e04fd0cc8",
+      "bytes": 11227,
+      "lines": 171,
+      "imports": [
+        "PhaseIII.LineMass"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Signals",
+      "path": "PhaseIII/Signals.lean",
+      "blob": "ca70a30c52bfc28ce6bbb1b47e001fd1dd532937",
+      "bytes": 5223,
+      "lines": 100,
+      "imports": [
+        "PhaseIII.Commutator"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Smoothing",
+      "path": "PhaseIII/Smoothing.lean",
+      "blob": "7ff61d3eaf7e1b9b6abd8962b1da114d0bbb7943",
+      "bytes": 5531,
+      "lines": 96,
+      "imports": [
+        "Audit"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Spread",
+      "path": "PhaseIII/Spread.lean",
+      "blob": "319c240b677cf215f7aab225849bba6f9cb77f80",
+      "bytes": 6074,
+      "lines": 98,
+      "imports": [
+        "PhaseIII.TileFirst",
+        "PhaseIII.TileRemainder"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Statement",
+      "path": "PhaseIII/Statement.lean",
+      "blob": "e3e1763e07d10a1a97cc37338bd50bd98c8d7086",
+      "bytes": 1079,
+      "lines": 28,
+      "imports": [
+        "Audit"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.StepVariation",
+      "path": "PhaseIII/StepVariation.lean",
+      "blob": "9ebd54b3cd68be3c050e011199fe1bccd01efd3d",
+      "bytes": 4929,
+      "lines": 96,
+      "imports": [
+        "PhaseIII.FieldCells"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Strip",
+      "path": "PhaseIII/Strip.lean",
+      "blob": "5d3c2c79f1cca92bace29c87674a1d6dfe8b6989",
+      "bytes": 7834,
+      "lines": 153,
+      "imports": [
+        "Audit",
+        "Mathlib.MeasureTheory.Measure.Lebesgue.Integral"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Symbols",
+      "path": "PhaseIII/Symbols.lean",
+      "blob": "c5221a1d63731aee1347e765cec354502ccb546c",
+      "bytes": 5601,
+      "lines": 118,
+      "imports": [
+        "Audit",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.TileCorridor",
+      "path": "PhaseIII/TileCorridor.lean",
+      "blob": "81fb5ef2b219e03ce0592ddc4c0ad590f0230cbb",
+      "bytes": 6760,
+      "lines": 120,
+      "imports": [
+        "PhaseIII.Corridor"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.TileFirst",
+      "path": "PhaseIII/TileFirst.lean",
+      "blob": "ae6e943470d8cf847bbe6480bdffe517d8b25490",
+      "bytes": 6428,
+      "lines": 123,
+      "imports": [
+        "PhaseIII.TileModes"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.TileModes",
+      "path": "PhaseIII/TileModes.lean",
+      "blob": "66ceded577f8cfbada606aa78b376ca510085439",
+      "bytes": 5525,
+      "lines": 110,
+      "imports": [
+        "PhaseIII.PhysicalMoments"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.TileRemainder",
+      "path": "PhaseIII/TileRemainder.lean",
+      "blob": "32072b6f2a78f72d87b48bf4aabece65a6a98a57",
+      "bytes": 6470,
+      "lines": 107,
+      "imports": [
+        "PhaseIII.Dilation",
+        "PhaseIII.Sections"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Tilt",
+      "path": "PhaseIII/Tilt.lean",
+      "blob": "a924d75d55657524f8b15b4287177860ea796ef4",
+      "bytes": 4457,
+      "lines": 102,
+      "imports": [
+        "PhaseIII.Wall",
+        "PhaseIII.Symbols"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Traces",
+      "path": "PhaseIII/Traces.lean",
+      "blob": "2eda741a9b37034865ec2b2b42d6d36ffc892c01",
+      "bytes": 4623,
+      "lines": 94,
+      "imports": [
+        "PhaseIII.KernelScale",
+        "PhaseIII.AxialDerivative"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Translation",
+      "path": "PhaseIII/Translation.lean",
+      "blob": "d808f78f1b584235a6cf225921ee4246695349db",
+      "bytes": 5768,
+      "lines": 109,
+      "imports": [
+        "PhaseIII.StepVariation"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.Wall",
+      "path": "PhaseIII/Wall.lean",
+      "blob": "6566b0312c32ce32f648c4c7c2c4a23bb1f23db8",
+      "bytes": 4971,
+      "lines": 107,
+      "imports": [
+        "PhaseIII.LocalRigidity"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.WallField",
+      "path": "PhaseIII/WallField.lean",
+      "blob": "c71d071951a443858eab41720465190b9752e941",
+      "bytes": 5393,
+      "lines": 99,
+      "imports": [
+        "PhaseIII.Forcing"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "PhaseIII.WeakTile",
+      "path": "PhaseIII/WeakTile.lean",
+      "blob": "5abbe6272b1f7e3cbe4fde209c6f2befd0d33dac",
+      "bytes": 4331,
+      "lines": 83,
+      "imports": [
+        "PhaseIII.Errors"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Semantics",
+      "path": "Semantics.lean",
+      "blob": "592e96eac98f63bd4ac25d688f21198deab168be",
+      "bytes": 6014,
+      "lines": 130,
+      "imports": [
+        "PhaseIII"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "Solution",
+      "path": "Solution.lean",
+      "blob": "bd553b5f4ee5102ede082fcb8ad305607a500b03",
+      "bytes": 4575,
+      "lines": 105,
+      "imports": [
+        "Semantics"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    }
+  ],
+  "missing": [],
+  "external": {
+    "Mathlib": 20
+  },
+  "escapes": {
+    "\\bsorry\\b": 0,
+    "^\\s*axiom\\b": 0,
+    "\\bnative_decide\\b": 0,
+    "\\bofReduceBool\\b": 0,
+    "\\bimplemented_by\\b": 0,
+    "@\\[extern": 0,
+    "debug\\.skipKernelTC": 0,
+    "\\bunsafe\\b": 0,
+    "\\+native\\b": 0,
+    "\\bnative\\s*:=\\s*true\\b": 0,
+    "\\breduce(?:Bool|Nat)\\b": 0,
+    "\\btrustCompiler\\b": 0
+  },
+  "scope": [
+    "Audit.lean",
+    "PhaseIII.lean",
+    "PhaseIII/Active.lean",
+    "PhaseIII/AxialDerivative.lean",
+    "PhaseIII/Balance.lean",
+    "PhaseIII/Budget.lean",
+    "PhaseIII/CellBudget.lean",
+    "PhaseIII/CellTilt.lean",
+    "PhaseIII/Collar.lean",
+    "PhaseIII/Commutator.lean",
+    "PhaseIII/Container.lean",
+    "PhaseIII/ControlledField.lean",
+    "PhaseIII/Corridor.lean",
+    "PhaseIII/Cutoff.lean",
+    "PhaseIII/Density.lean",
+    "PhaseIII/DensitySignal.lean",
+    "PhaseIII/Dilation.lean",
+    "PhaseIII/EdgeGraphs.lean",
+    "PhaseIII/EditPacking.lean",
+    "PhaseIII/Energy.lean",
+    "PhaseIII/Errors.lean",
+    "PhaseIII/Faces.lean",
+    "PhaseIII/FieldCells.lean",
+    "PhaseIII/Forcing.lean",
+    "PhaseIII/Fraction.lean",
+    "PhaseIII/Frames.lean",
+    "PhaseIII/GeometricData.lean",
+    "PhaseIII/GoodRows.lean",
+    "PhaseIII/GridLines.lean",
+    "PhaseIII/HalfIntegers.lean",
+    "PhaseIII/Kernel.lean",
+    "PhaseIII/KernelScale.lean",
+    "PhaseIII/LineMass.lean",
+    "PhaseIII/LocalGeometry.lean",
+    "PhaseIII/LocalRigidity.lean",
+    "PhaseIII/MacroBalance.lean",
+    "PhaseIII/Main.lean",
+    "PhaseIII/Mesh.lean",
+    "PhaseIII/Moments.lean",
+    "PhaseIII/Order.lean",
+    "PhaseIII/Oscillation.lean",
+    "PhaseIII/Overlap.lean",
+    "PhaseIII/PhysicalMoments.lean",
+    "PhaseIII/Profiles.lean",
+    "PhaseIII/Raster.lean",
+    "PhaseIII/Residuals.lean",
+    "PhaseIII/Resolution.lean",
+    "PhaseIII/RowPower.lean",
+    "PhaseIII/Rows.lean",
+    "PhaseIII/Sections.lean",
+    "PhaseIII/Selected.lean",
+    "PhaseIII/Signals.lean",
+    "PhaseIII/Smoothing.lean",
+    "PhaseIII/Spread.lean",
+    "PhaseIII/Statement.lean",
+    "PhaseIII/StepVariation.lean",
+    "PhaseIII/Strip.lean",
+    "PhaseIII/Symbols.lean",
+    "PhaseIII/TileCorridor.lean",
+    "PhaseIII/TileFirst.lean",
+    "PhaseIII/TileModes.lean",
+    "PhaseIII/TileRemainder.lean",
+    "PhaseIII/Tilt.lean",
+    "PhaseIII/Traces.lean",
+    "PhaseIII/Translation.lean",
+    "PhaseIII/Wall.lean",
+    "PhaseIII/WallField.lean",
+    "PhaseIII/WeakTile.lean",
+    "Semantics.lean",
+    "Solution.lean",
+    "lake-manifest.json",
+    "lakefile.toml",
+    "lean-toolchain"
+  ]
+}

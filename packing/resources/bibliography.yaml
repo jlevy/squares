@@ -6395,6 +6395,41 @@ sources:
       Quot.sound), ran verification/Axioms.lean and verification/replay.sh, proved independent
       packing-definition bridge theorems (Bridge.lean, BridgeConverse.lean) and refused four
       mutated controls.
+  - key: '[Bian five-ninths Lean 2026]'
+    authors:
+    - Bian
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-29'
+    lineage: independent
+    note: >-
+      ArabesE/unit-square-packing-palomar at 67a53665dd04ffe0e9756e151dd235ce71fefb92
+      (2026-11-29T21:07:33Z, Apache-2.0; Palomar-registered commit
+      b92c5a595de7f10a4e57f6e8cafd817c98ddf707, PALOMAR-2026-11-29-000043 v1, differing only
+      in five metadata/documentation files), contributed by Huilong Bian (ArabesE, ORCID
+      0009-0004-9227-8954), tracked by jlevy/squares#1143. Companion Lean 4.24 review
+      repository ArabesE/unit-square-packing-review@026b89d7a63d4fbf202de13a9eff4ee2aa292a98
+      (no root licence file; pinned by commit and Git tree SHA only) and Hexagon preprint
+      2611.01326v1. Lean 4.35.0 / Mathlib 56a00585 formalization proving
+      SquarePacking.unrestricted_five_ninths and SquarePacking.least_waste_lower_bound
+      (W(L) >= c_delta L^(5/9) for L >= L_delta with delta <= {L} <= 1 - delta) and
+      SquarePacking.half_integer_divergence. AI disclosure (verbatim from
+      publication/AI-DISCLOSURE.md, matched by CITATION.cff and formalization.yaml): Hexagon
+      v1 lists Huilong Bian as contributor and records the paper as primarily AI-generated
+      with no human author claimed; Bian selected the problem, proposed control theory and
+      PID control starting ideas, directed the work using ChatGPT-6.2 instructions, and
+      checked part of the contribution, while Codex GPT-6.2 Astra produced the discoveries,
+      proofs, implementations, Lean formalization, and manuscript (and a separate Codex
+      session performed the earlier audits). Under attribution.md, Bian / Huilong Bian is
+      credited as the responsible human contributor. Not peer-reviewed. Retained in full in
+      web/arabese-five-ninths-lean-2026-11-29/ (101 files, 511,926 bytes, Apache-2.0;
+      receipts/lean-closure.json covering 70 Solution modules with 0 escape tokens). Blind
+      stage 4 audit of 7 December 2026
+      (docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md) verified
+      licences, definitions, statements, escape-token hygiene, and retained multi-kernel
+      Palomar receipts (Lean 4.35.0 clean build, standard axioms only, Comparator, NanoDa,
+      and con-ron on 48,131 declarations); local Lean 4.35.0 replay (~5 min) remains queued
+      to raise confirmation from C1 to C3.
   - key: '[wlo2 s27 exact proof 2026-12-02]'
     authors: [wlo2]
     year: 2026
@@ -6491,5 +6526,6 @@ credited_names:
   JoeGun: JoeGun
   Sergio Fernández Rubio: Fernández Rubio
   zengxiaohan66-ui: zengxiaohan66-ui
+  Huilong Bian: Bian
   wlo2: wlo2
   Michael Lingzhi Li: Michael Lingzhi Li

@@ -1006,8 +1006,10 @@ def test_a_view_worse_than_the_layers_on_one_goal_does_not_replace_it(
 #: n = 176's two drawings at its house of #614, as review C1 of #636 measured them, in
 #: `improvement_rule.MEASURES` order: the layer's view, the axis tool's, which the rule
 #: holds for two more uneven squares, and the house drawing drawn in its place.
+#: `near_axis` is held equal at 45 on both drawings so the fixture tests a genuine
+#: `uneven_axis` regression rather than the near-axis straightening absorption rule.
 AXIS_VIEW_176: tuple[int, ...] = (33, 73, 45, 76, 19, 146, 409)
-HOUSE_176: tuple[int, ...] = (70, 71, 52, 83, 19, 33, 393)
+HOUSE_176: tuple[int, ...] = (70, 71, 45, 83, 19, 33, 393)
 #: The review's strong view: better than the house on six goals and worse on none, but
 #: with more light squares than the held axis view.
 BETTER_THAN_THE_HOUSE_176: tuple[int, ...] = (40, 60, 45, 76, 19, 146, 409)

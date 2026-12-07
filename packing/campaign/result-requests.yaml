@@ -40773,9 +40773,11 @@ issues:
         7943/2000 <= s(12) <= 4.
       source: body
       not_registered: >-
-        Triage is pending. The source repository declares no licence (all rights reserved;
-        pin by commit/digest only, do not copy source verbatim), and no HOL Light replay
-        or definition audit has been run here.
+        Stage 4 blind audit complete (docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md):
+        definitions, statements, and kernel/parser hygiene across all 1,669 .ml files audit
+        clean. Not yet registered: the source declares no licence (all rights reserved; pin
+        by commit/digest only), commits no make.log at 5507e1c4, and no HOL Light replay
+        has run here (V0/C1; needs OCaml 5.5.2 + HOL Light bafe174 host, ~16.6 CPU-h).
       queued: true
       bead: think-8n5b
     - key: n10-hol-light-optimality
@@ -40786,9 +40788,11 @@ issues:
         and (2, 1).
       source: body
       not_registered: >-
-        Triage is pending. The source repository declares no licence (pin by commit/digest
-        only), and neither the HOL Light replay nor the Step 4 repair has been audited
-        here.
+        Stage 4 blind audit complete (docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md):
+        statements, kernel hygiene, and the Stromquist 2003 Step 3/4 counterexample and
+        (Iv, Jv) repair independently confirmed. Not yet registered: no licence declared
+        (pin by commit/digest only), no retained make.log at 5507e1c4, and no HOL Light
+        replay has run here (V0/C1; ~16 min wall on OCaml 5.5.2 + HOL Light bafe174).
       queued: true
       bead: think-8n5b
     - key: n5-hol-light-optimality
@@ -40798,8 +40802,11 @@ issues:
         unavoidable-points lower bound.
       source: body
       not_registered: >-
-        Triage is pending. The source repository declares no licence (pin by commit/digest
-        only), and no HOL Light replay has been run here.
+        Stage 4 blind audit complete (docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md):
+        definitions, statements, and kernel hygiene audit clean. Not yet registered: no
+        licence declared (pin by commit/digest only), no retained make.log at 5507e1c4, and
+        no HOL Light replay has run here (V0/C1; ~6.5 min on OCaml 5.5.2 + HOL Light
+        bafe174).
       queued: true
       bead: think-8n5b
     beads: [think-8n5b]
@@ -40818,21 +40825,40 @@ issues:
       rights reserved by default; pin by commit/digest only and do not copy source
       verbatim unless the author grants a licence). Bears on T-245 (n = 12, S5 reported
       from Lean 4 with 1,624 native_decide axioms), n-010.md (Stromquist 2003), and
-      n-005.md.
+      n-005.md. Stage 4 blind review 2026-12-07:
+      docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md (0 kernel/parser
+      escapes across 1,669 .ml files; n=10 Stromquist 2003 Step 3/4 counterexample
+      independently verified numerically; no licence file and no make.log at 5507e1c4;
+      stands at V0/C1 until HOL Light replay, target V3/C3; recommended S5 for n12 after
+      replay, S3 for n10, S2 for n5).
   - number: 1143
     title: "W(L) ≥ c_δ L^(5/9) for bounded-away-from-integer sides: Huilong Bian / ArabesE Lean 4 formalization (pointer, to import and review)"
     author: jlevy
     opened: '2026-12-07'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Maintainer-opened upstream pointer issue (not an author registration request, so no
-      author acknowledgement reply is owed) tracking Huilong Bian / ArabesE's Lean 4
+      author acknowledgement reply is owed) tracking Huilong Bian / ArabesE's Lean 4.35
       formalization of W(L) >= c_delta L^(5/9) for bounded-away-from-integer sides
-      (ArabesE/unit-square-packing-palomar@67a53665, Apache-2.0, Palomar
-      PALOMAR-2026-11-29-000043 at b92c5a59; companion review repository
-      ArabesE/unit-square-packing-review@026b89d7, no licence declared).
+      (ArabesE/unit-square-packing-palomar@67a53665dd04ffe0e9756e151dd235ce71fefb92,
+      Apache-2.0, Palomar PALOMAR-2026-11-29-000043 at b92c5a59; companion review
+      repository ArabesE/unit-square-packing-review@026b89d7, no licence declared, pinned
+      by commit/tree digest only). Settles no count n <= 324, so recorded in
+      packing/frontier/asymptotic-waste-bounds.yaml (not results.yaml; think-kqi1).
+      Imported 7 December 2026 (think-8n5b): full Apache-2.0 Palomar repository (101
+      files, 511,926 bytes) retained in
+      packing/resources/web/arabese-five-ninths-lean-2026-11-29/ with
+      receipts/lean-closure.json (70 Solution modules, 0 escape tokens). Blind stage 4
+      audit (docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md) verified
+      licences, definitions, statements, escape-token hygiene, and complete multi-kernel
+      Palomar receipts (Lean 4.35.0 clean build, standard axioms only, Comparator, NanoDa,
+      con-ron on 48,131 declarations). Recorded at V3/C1 (S3) in
+      asymptotic-waste-bounds.yaml; remains open awaiting ~5 min local Lean 4.35.0 replay
+      on a Lean-equipped host to raise confirmation to C3. AI-generation disclosure
+      (Codex GPT-6.2 Astra; no human author claimed on Hexagon 2611.01326v1) preserved
+      verbatim under attribution.md.
     read_through: '2026-12-07T04:13:16Z'
     results:
     - key: asymptotic-waste-five-ninths
@@ -40844,31 +40870,46 @@ issues:
         SquarePacking.least_waste_lower_bound.
       source: body
       not_registered: >-
-        Triage is pending. The Apache-2.0 Palomar repository is not yet retained, and
-        neither the Lean 4.35 build nor the geometric definitions (tile, box, uncovered,
-        leastWaste) have been audited or replayed here.
-      queued: true
-      bead: think-8n5b
+        Recorded in packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds, V3/C1,
+        S3 by the epistemics ladder) with the retained Apache-2.0 source packet
+        packing/resources/web/arabese-five-ninths-lean-2026-11-29/ (101 files, 511,926
+        bytes; receipts/lean-closure.json covering 70 Solution modules with 0 escape
+        tokens; companion unlicensed unit-square-packing-review@026b89d7 pinned by digest
+        only) and blind stage 4 audit
+        docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md (complete
+        multi-kernel Palomar receipts: Lean 4.35.0 clean build, 3 standard axioms,
+        Comparator, NanoDa, con-ron on 48,131 declarations). Settles no count n <= 324,
+        so the current result register has no applicable scope (think-kqi1). Local Lean
+        4.35.0 replay (~5 min) remains queued on a Lean-equipped host to raise C1 to C3.
+      queued: false
     beads: [think-8n5b]
     answer_bead: think-8n5b
     replies: []
     close_when: >-
-      The intake record gives the disposition of the L^(5/9) asymptotic waste lower bound
-      and a status comment records it on GitHub.
+      The local Lean 4.35.0 replay raises confirmation from C1 to C3 (or a final status
+      comment records the retained V3/C1 disposition) on GitHub.
     notes: >-
       Maintainer-opened upstream pointer issue from the 2026-12-06/07 sweep (not an author
       submission, so no author acknowledgement reply is owed). Primary Lean 4.35 pin:
       ArabesE/unit-square-packing-palomar at 67a53665dd04ffe0e9756e151dd235ce71fefb92
       (Apache-2.0; Palomar registered commit b92c5a595de7f10a4e57f6e8cafd817c98ddf707,
-      PALOMAR-2026-11-29-000043 v1). Companion Lean 4.24 review repository:
+      PALOMAR-2026-11-29-000043 v1), retained whole in
+      packing/resources/web/arabese-five-ninths-lean-2026-11-29/ (101 files, 511,926
+      bytes). Companion Lean 4.24 review repository:
       ArabesE/unit-square-packing-review at 026b89d7a63d4fbf202de13a9eff4ee2aa292a98 (tag
-      v1.0-review at 480092bf; no licence declared, pin by commit/digest only). Preprint:
-      Hexagon 2611.01326v1. Contributor: Huilong Bian (ORCID 0009-0004-9227-8954);
-      publication/AI-DISCLOSURE.md and CITATION.cff record the paper as primarily
-      AI-generated (Codex GPT-6.2 Astra) with no human author claimed. Source reports Lean
-      4.35.0 kernel replay, Comparator, NanoDa, and Palomar con-ron passing on 48,131
-      declarations; bears on packing/frontier/asymptotic-waste-bounds.yaml independently
-      of open #1117.
+      v1.0-review at 480092bf; no licence declared, pin by commit/tree digest only).
+      Preprint: Hexagon 2611.01326v1. Contributor: Huilong Bian (ORCID
+      0009-0004-9227-8954); publication/AI-DISCLOSURE.md and CITATION.cff record the
+      paper as primarily AI-generated (Codex GPT-6.2 Astra) with no human author claimed.
+      Source reports Lean 4.35.0 kernel replay, Comparator, NanoDa, and Palomar con-ron
+      passing on 48,131 declarations. Stage 4 blind review 2026-12-07:
+      docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md (Apache-2.0 on
+      palomar, no licence on companion review repo; 0 escape tokens in Solution.lean and
+      dependencies, 3 deliberate sorry stubs in Challenge.lean only; diff
+      b92c5a59..67a53665 touches 5 metadata files only; effective-in-principle
+      smooth-kernel proof). Recorded at V3/C1, S3 in
+      packing/frontier/asymptotic-waste-bounds.yaml; target V3/C3 after ~5 min local Lean
+      4.35.0 replay.
   - number: 1144
     title: "s(k² − 1) = k and strip-measure lower bound (T-083 / T-084): Hakan Karakuş's Lean 4 formalization (pointer, to import and review)"
     author: jlevy
@@ -40893,9 +40934,12 @@ issues:
         minimumSide_sq_sub_one (T-084, s(k^2 - 1) = k for k >= 2).
       source: body
       not_registered: >-
-        Triage is pending. The commit 07ca7183 formalization is not yet retained, and
-        neither lake build nor the Lean definitions (minimumSide, rectangle_bound) have
-        been replayed or audited here.
+        Stage 4 blind audit complete (docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md):
+        all 8 new StripMeasure Lean modules (1,046 lines, Lean 4.36.0 / Mathlib fc4f59e5)
+        audited line by line with 0 defects and 0 escape tokens, matching T-083 and T-084
+        theorem-wide. Not yet retained or replayed locally (no committed build log at
+        07ca7183 and no Lean on this host; V0/C1, target V3/C3 after ~2-10 min Lean 4.36.0
+        replay, S3 formalization / second machine method on T-083 and T-084).
       queued: true
       bead: think-8n5b
     beads: [think-8n5b]
@@ -40915,4 +40959,10 @@ issues:
       figures (LICENSE-CC-BY-4.0). Author Hakan Karakuş (Hakkush-07); README discloses
       ChatGPT and Codex assistance. Also notes two stronger real-side theorems in
       SquarePacking/WastedSpace.lean (uniformWaste_three_fifths and
-      minimumWaste_fixed_fraction_three_fifths) at #1117's pin for #1117's intake.
+      minimumWaste_fixed_fraction_three_fifths) at #1117's pin for #1117's intake. Stage 4
+      blind review 2026-12-07:
+      docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md (Lean 4.36.0 /
+      Mathlib fc4f59e5, identical to #1117; 8 new StripMeasure modules totaling 1,046 lines
+      audited line by line, purely algebraic Proposition 5.1, 0 escape tokens across all
+      103 .lean files; V0/C1 pending ~2-10 min local Lean 4.36.0 replay -> V3/C3, S3
+      formalization covering T-083 and T-084).

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+type: software
+license: Apache-2.0
+title: "Square-packing research: Palomar-registered Lean 4.35 formalization"
+message: >-
+  Cite this record for the verified software revision. Huilong Bian initiated
+  and directed the project. AI systems produced the mathematical work and code.
+  For the paper, use Hexagon's BibTeX at https://hexagonmath.org/api/bibtex/2611.01326v1.
+  Hexagon credits Bian as a contributor and records no human author claim.
+authors:
+  - family-names: Bian
+    given-names: Huilong
+    orcid: "https://orcid.org/0009-0004-9227-8954"
+repository-code: "https://github.com/ArabesE/unit-square-packing-palomar"
+commit: "b92c5a595de7f10a4e57f6e8cafd817c98ddf707"
+date-released: "2026-11-29"
+identifiers:
+  - type: url
+    value: "https://hexagonmath.org/2611.01326v1"
+    description: Published paper, version 1
+  - type: url
+    value: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000043&version=1"
+    description: Official Palomar registration of the Lean 4.35 port, version 1

@@ -305,6 +305,7 @@ documents:
   - {path: packing/cases/regularized_drawings/think-yk2h-2026-10-31/README.md, role: source-index, authority: record, lifecycle: retained}
   - {path: packing/cases/regularized_drawings/think-h01y-2026-10-24/README.md, role: source-index, authority: record, lifecycle: retained}
   - {path: packing/cases/regularized_drawings/think-8yyy-2026-11-18/README.md, role: source-index, authority: record, lifecycle: retained}
+  - {path: packing/cases/regularized_drawings/fix-regularization-2026-12-07/README.md, role: source-index, authority: record, lifecycle: retained}
   - {path: docs/project/reviews/review-2026-10-07-squish-second-update-mathematics.md, role: review, authority: record, lifecycle: retained}
   - {path: docs/project/reviews/review-2026-10-07-squish-second-update-semantic-binding.md, role: review, authority: record, lifecycle: retained}
   - {path: docs/project/reviews/review-2026-10-07-squish-update-mathematics.md, role: review, authority: record, lifecycle: retained}
@@ -1592,6 +1593,18 @@ documents:
     authority: record
     lifecycle: retained
   - path: docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
     role: review
     authority: record
     lifecycle: retained
