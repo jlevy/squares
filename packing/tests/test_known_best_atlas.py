@@ -2556,6 +2556,7 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # other counts, so this is one additional source.
     # In the 23 November pass, T-341 and T-342 replaced the sources of 127 and 305.
     # T-343 adds Özden's source at 264, while JoeGun's packet still holds 204.
+    # T-346 replaces it at 264 with Kaelan Yim's packet: one source for one.
     # T-344 adds the issue-1037 quadratic packet at 202 and 263. The earlier
     # sources retain other houses, so the poster adds one source and holds the
     # finder's name for the next poster edition.
@@ -2736,7 +2737,8 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     adds de Winter as the further improver at 305. His name already appears in the
     printed credit block. The cases for 127 and 305 credit Joshua Levy in prose for the
     regularization certificates, outside their construction credit fields.
-    T-343 adds Özden's improvement credit at 264 and the print holds his name there too."""
+    T-343 adds Özden's improvement credit at 264 and the print holds his name there too.
+    T-346 adds Kaelan Yim's at 264, a name the block does not print, held alike."""
     held = known_best_builder.PRINT_CREDIT_HELD
     assert held == {
         **dict.fromkeys((202, 259, 263), ("Sergio Fernández Rubio",)),
@@ -2748,7 +2750,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         90: ("jazivxt",),
         109: ("Samanyu-dev",),
         **dict.fromkeys((204, 232, 305), ("Tomáš Kodaj", "JoeGun")),
-        264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden"),
+        264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden", "Kaelan Yim"),
     }
     record = json.loads((ATLAS / "bound-citations.json").read_text(encoding="utf-8"))
     citations = {entry["n"]: entry for entry in record["citations"]["entries"]}
@@ -2768,7 +2770,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (127, ["Joost de Winter"], []),
         (204, ["Tomáš Kodaj"], ["JoeGun"]),
         (232, ["Tomáš Kodaj"], ["JoeGun"]),
-        (264, ["Tomáš Kodaj"], ["JoeGun", "Doğa Özden"]),
+        (264, ["Tomáš Kodaj"], ["JoeGun", "Doğa Özden", "Kaelan Yim"]),
         (305, ["Tomáš Kodaj"], ["JoeGun", "Joost de Winter"]),
         (237, ["Doğa Özden"], []),
         (268, ["Joost de Winter"], []),
@@ -2783,7 +2785,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     assert citations[299]["upper"]["text"] == "de Winter 2026, GitHub"
     assert citations[109]["upper"]["text"] == "Samanyu-dev 2026, GitHub"
     assert citations[109]["upper"]["confirmed_by"] == ["T-335"]
-    assert citations[264]["upper"]["confirmed_by"] == ["T-343"]
+    assert citations[264]["upper"]["confirmed_by"] == ["T-346"]
     for n in (260,):
         reported = build_bound_citations.load_case(n)["reported_upper_bound"]
         assert reported["found_by"] == ["Evan Daniel"]
@@ -2822,9 +2824,10 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         "JoeGun",
         "Samanyu-dev",
         "Fernández Rubio",
+        # T-346 credits Kaelan Yim as an improver at 264 from 7 December 2026.
+        "Yim",
     }
     assert all(name not in lines for name in released - names)
-    assert "Yim" not in released
     drawn = ET.fromstring((ATLAS / "known-best-1-100.svg").read_text(encoding="utf-8"))
     assert drawn.get("height") == str(height) == "3898"
 

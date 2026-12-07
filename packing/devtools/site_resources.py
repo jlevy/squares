@@ -440,8 +440,9 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         (
             "A further arrangement of Evan Daniel's packing, one to one with it,"
             " 1.99e-10 below it (T-265); eleven certificates beyond the case corpus,"
-            " 553 to 700, below Francisco Couzo's rows; and re-certifications at 130,"
-            " 299 and 303, held for the owner (T-280, T-281)."
+            " 553 to 700, below Francisco Couzo's rows; re-certifications at 130,"
+            " 299 and 303, restatements under option D (T-280, T-281); and an exact"
+            " compaction at 264 of Doğa Özden's T-343 packing, 5.02e-12 below it (T-346)."
         ),
     ),
     (

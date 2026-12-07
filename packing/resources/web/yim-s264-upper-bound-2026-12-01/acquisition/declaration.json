@@ -1,0 +1,20 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "yim-s264-upper-bound",
+  "source_url": "https://github.com/vitamoon/vitamoon",
+  "source_ref": "main",
+  "source_commit": "d8b657429a91d67d3f73ce006f116a3da8ffa328",
+  "retrieved_at_utc": "2026-12-02T09:25Z",
+  "git_scope": "A full clone of vitamoon/vitamoon, Kaelan Yim's GitHub profile repository, made for the import lane at 09:25Z on 2 December 2026, when main's head was d8b6574 (committed 2026-12-01T17:22:34Z, printed 09:22:34-08:00, 'Publish exact n264 directional-compaction certificate'); the watch lane had read the same head before 06:57Z and the review lane at 07:44Z. No issue reports the certificate: the repository is watched since jlevy/squares#895. Two commits past ac14112, the yim-certificates-2026-11-09 packet's pin, make the tree. e3d2bd5228d0d889f504dd23147626af286a7a17 (17:17:33Z, 'Remove duplicate packing archive documentation') deletes PACKINGS.md and the three .cert.txt copies, renames the two source licence files to LICENSE-n130 and LICENSE-n303 at unchanged content and edits SHA256SUMS and packing-certificates.json to match; it changes no certificate, and packing/campaign/intake-watch.yaml records that read. d8b6574 adds n264.cert and nothing else, and is the only commit that touches the file, so the file at the pin is the file first committed. The scope is that one file. SHA256SUMS, packing-certificates.json and README.md at the pin do not name it, so the source states no digest, no rounded bound and no prose for it: the commit's subject and the file's comment line are all the source says. GitHub's activity log for the repository was not readable from this session, so the push time is not recorded; the commit was public by 06:57Z on 2 December. No source program ran in writing this packet.",
+  "archived_dir": "source",
+  "license": "CC BY 4.0, by the certificate's own comment line, its only licence statement: 'CC BY 4.0 notice: https://creativecommons.org/licenses/by/4.0/'. The same line names the material it derives from with each licence: Tomas Kodaj's original coordinates (CC0, the Kaggle dataset tomkodaj/squares-strips-and-bands, version 2), JoeGun's packing (CC BY 4.0, jlevy/squares#1001) and Doga Ozden's T-343 (CC BY 4.0, jlevy/squares#1099), with the earlier optimizer by Evan Daniel. The repository carries no licence file for it: LICENSE-n130 and LICENSE-n303 are other files' notices. Attribution is to Kaelan Yim, with the antecedents the line names.",
+  "claims": [
+    "n264.cert is in Evan Daniel's certificate format: one comment line, the header '264 S' with S an exact fraction whose numerator has 334 digits and whose denominator has 333, then 264 rows 'x y t', a rational centre and the rational tangent of each unit square's half-angle. S is about 16.7721683050355245; the source prints no rounded bound, and the 12-place ceiling of S is 16.772168305036.",
+    "The comment line reads: 'Kaelan Yim — exact directional compaction (AI-assisted), after Tomas Kodaj (original coordinates, CC0: https://www.kaggle.com/datasets/tomkodaj/squares-strips-and-bands/versions/2), JoeGun (CC BY 4.0: https://github.com/jlevy/squares/issues/1001) and Doga Ozden (T-343, CC BY 4.0: https://github.com/jlevy/squares/issues/1099); earlier optimizer by Evan Daniel. CC BY 4.0 notice: https://creativecommons.org/licenses/by/4.0/ . Exact rows: x y tan(theta/2).' The commit's subject is 'Publish exact n264 directional-compaction certificate'.",
+    "The source names no checker for this file, the AI system that assisted is not named, and no optimality, rigidity or record claim is made. The file is absent from the source's SHA256SUMS and packing-certificates.json at the pin."
+  ],
+  "scope": [
+    "n264.cert"
+  ],
+  "pinned_only": []
+}

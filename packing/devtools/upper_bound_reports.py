@@ -2038,6 +2038,9 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     # centre-basis Witness/v2 of the public Kaggle snapshot published by jazivxt.
     "[Özden s228 upper bound 2026-11-18]": _import("ozden-s228-upper-bound-2026-11-18"),
     "[Özden s264 upper bound 2026-11-23]": _import("ozden-s264-upper-bound-2026-11-23"),
+    # The intake pass of 2 December 2026 (think-5wwa): Kaelan Yim's compaction of T-343's
+    # packing at 264, a publication in a watched repository with no issue.
+    "[Yim s264 upper bound 2026-12-01]": _import("yim-s264-upper-bound-2026-12-01"),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }

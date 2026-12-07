@@ -10181,6 +10181,50 @@ verifiers:
         note: The source says Claude handled repository files, checks and the figure. The review is
           also by Claude, but its checker was frozen before reading source or project verification code
           and reuses none of it. The overlap is of system family, not shared code or prompt.
+  - id: V-r264-review-check
+    program: r264_check.py with r264_reader.py, r264_sat.py, r264_clip.py and r264_decide.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+      - Python
+    methods:
+      - exact-algebraic
+    role: decides
+    summary: The accepted stage 4 review's exact checker for Kaelan Yim's certificate at 264, with
+      a strict reader of its own, separating axes in Python integers and exact convex clipping in
+      rationals. It decides every square, wall and pair by both methods and requires them to agree.
+      Its 43 controls are declared before the certificate is read. r264_against.py decides T-343's
+      certificate with the same checker and computes the option D figures.
+    source:
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_check.py
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_reader.py
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_sat.py
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_clip.py
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_decide.py
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_controls.py
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_selftest.py
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_reading_copy.py
+      - packing/resources/web/yim-n264-review-2026-12-02/programs/r264_against.py
+    independence_record: docs/project/reviews/review-2026-12-02-yim-n264.md
+    independence:
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+        - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Claude (Anthropic)
+          setting: Separately prompted stage 4 lane r264, strong tier (tbd-strong)
+      overlaps_producer:
+        extent: unknown
+        separate_prompt: true
+        separate_code: true
+        note: The source calls the compaction AI-assisted and does not name the system. The checker
+          was frozen before the file was fetched and before any program of the source or of this
+          repository was read, and reuses none of them.
   - id: V-r1040-n259-review
     program: verify_n259.py
     author: Squares Project (Levy)

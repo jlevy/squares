@@ -1,0 +1,62 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "(no issue)",
+  "author": "Kaelan Yim",
+  "source_key": "[Yim s264 upper bound 2026-12-01]",
+  "report_evidence": "E-yim-n264-certificate-report",
+  "receipt_format": "yim-n264-exact-replay-v1",
+  "witness_prefix": "W-yim-n264-n",
+  "claim_limitations": "Complete vitamoon/vitamoon d8b6574 rational centre/half-angle certificate in Evan Daniel's format, read exactly from the retained source file. Finite construction feasibility only; no KKT, local minimum, same-packing, rigidity, novelty, priority or global optimality claim.",
+  "read_on": "2026-12-02",
+  "read_at_main": "2c39b21fe761dd24e9cdb52b897f0baff1453741",
+  "certificates": [
+    {
+      "n": 264,
+      "path": "n264.cert",
+      "format": "evand-cert",
+      "offered": "6807010167861674423442345362971581053221927158733622211168271311032793351262153128303086533662058369399648259104636256998830702545905138631936675051617474721861905376727923194865207552939894886961566349184967710495985833524111241755620935531119816657400571907571712660546460968118834519328437522759982209268305523967962643386795593627/405851529990788316287855750663820710924303511084826530844320864044793788842076985315940155655213603754257746597736872717537642737023238479681978701201508517612801030182657926548477475990483695936099700197998668481014258042334682410073019769405068274884152701803588540111292321805113190634680372852175000000000000000000000000000000000",
+      "printed_in": "https://github.com/vitamoon/vitamoon/blob/d8b657429a91d67d3f73ce006f116a3da8ffa328/n264.cert",
+      "first_committed": "2026-12-01T17:22:34Z"
+    }
+  ],
+  "requested": [
+    264
+  ],
+  "replayed": [
+    264
+  ],
+  "houses": [
+    {
+      "n": 264,
+      "reader": "[Özden s264 upper bound 2026-11-23]",
+      "source_key": "[Özden s264 upper bound 2026-11-23]",
+      "holders": "Tomáš Kodaj, improved by JoeGun and Doğa Özden",
+      "result": "T-343",
+      "reported_value": "16.7721683050405464",
+      "verified_value": "16.7721683050405464",
+      "evidence": [
+        "E-ozden-1099-exact-feasibility",
+        "E-ozden-1099-review-exact-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Kaelan Yim's packing of 264 squares at vitamoon/vitamoon d8b6574, a publication in a watched repository with no issue",
+    "headline": "Yim's compaction at 264 of Özden's T-343 packing, 5.02e-12 below it",
+    "significance": 2,
+    "source_checks": "The source names no checker for this certificate and prints no rounded bound: its comment line and the commit's subject are all it says. The file is absent from the source's SHA256SUMS and packing-certificates.json at the pin. No source program ran here.",
+    "credit": "Credit Kaelan Yim (GitHub vitamoon), whose certificate's comment line calls it an exact directional compaction, AI-assisted, after Tomas Kodaj's original coordinates, JoeGun's packing and Doga Ozden's T-343, with the earlier optimizer by Evan Daniel. The AI system is not named. The line gives the certificate a CC BY 4.0 notice.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-5wwa",
+    "bibliography": {
+      "authors": [
+        "Yim"
+      ],
+      "lineage": "builds-on-project",
+      "credit": "Yim after Kodaj, JoeGun, Ozden, Daniel, Levy",
+      "short_credit": "Yim after Kodaj et al.",
+      "note": "vitamoon/vitamoon at d8b657429a91d67d3f73ce006f116a3da8ffa328 (2026-12-01T17:22:34Z), Kaelan Yim's certificate n264.cert, first committed at that commit, for s(264) <= 16.77216830503552452552…, a rational whose 12-place ceiling is 16.772168305036: a rational centre/half-angle certificate in Evan Daniel's format, a publication in a watched repository that no issue reports. Its comment line calls it an exact directional compaction, AI-assisted, after Tomáš Kodaj's original coordinates (CC0), JoeGun's packing (#1001) and Doğa Özden's T-343 (#1099), with the earlier optimizer by Evan Daniel. Measured here, it is T-343's arrangement with every orientation kept and 64 loose squares translated by up to 0.25. The lineage builds on this project: the source names T-343, which Özden's lab promoted with this project's rational promotion tool, and the chain through T-343 keeps that link. No global optimality claim. Licensed CC BY 4.0 by the comment line's notice. Ozden is Özden in the credit's ASCII. Retained in web/yim-s264-upper-bound-2026-12-01/."
+    }
+  }
+}

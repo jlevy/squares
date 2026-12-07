@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1079** evidence records. **634** are formal; **624** of those were established here. **22** are samples, counted separately.
-- **414** rest on an argument made elsewhere, of which **8** have been read by nobody here.
+- **1082** evidence records. **636** are formal; **626** of those were established here. **22** are samples, counted separately.
+- **415** rest on an argument made elsewhere, of which **8** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1091,9 +1091,12 @@ results, it is a statement about what this repository has itself examined.
 | `E-squares-project-regularized-n305-report` | 1 | upper-bound | reported | - | - | - | *not assessed* | producer’s code | not recorded | *none held* |
 | `E-squares-project-regularized-n305-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | *not assessed* | producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | `V-sqpack-verify`, `V-check-rational-witness-independent`, `V-check-half-angle-area` |
 | `E-squares-project-axis-regularizer-method` | 0 | derived-structure | reported | - | - | - | *not assessed* | no code | not recorded | - |
-| `E-ozden-1099-certificate-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
-| `E-ozden-1099-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | `V-sqpack-verify`, `V-check-rational-witness-independent` |
-| `E-ozden-1099-review-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | full, 1 of 1: Every square, wall and pair in the pinned rational-corners witness. | `V-ozden-1099-review-check` |
+| `E-ozden-1099-certificate-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-ozden-1099-exact-feasibility` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | `V-sqpack-verify`, `V-check-rational-witness-independent` |
+| `E-ozden-1099-review-exact-feasibility` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | full, 1 of 1: Every square, wall and pair in the pinned rational-corners witness. | `V-ozden-1099-review-check` |
+| `E-yim-n264-certificate-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-yim-n264-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | `V-sqpack-verify`, `V-check-rational-witness-independent` |
+| `E-yim-n264-review-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | full, 1 of 1: The certificate at 264, every square, wall and pair by both review methods. | `V-r264-review-check` |
 | `E-geiserx-1037-quadratic-report` | 2 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-geiserx-1037-quadratic-feasibility` | 2 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 2 of 2: Both original quadratic configurations and their two full-certificate gross controls. | `V-sqpack-verify`, `V-algebraic-witness-reports`, `V-geiserx-1037-algebraic-reader` |
 | `E-geiserx-1037-quadratic-independent-feasibility` | 2 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | full, 2 of 2: Both standalone quadratic certificates, every square, contained vertex and unordered pair. | `V-geiserx-1037-independent-review` |
@@ -1105,10 +1108,10 @@ results, it is a statement about what this repository has itself examined.
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 7, reported 418, verified 654
-- **method**: exact-algebraic 388, interval-certified 247, numerical-f64 2, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 9, reported 418
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1013
-- **relationship to the producer's code**: generator 7, independent-implementation 421, not-applicable 40, same-implementation 547, shared-components 58, unknown-historical 6
+- **assurance**: numerically-checked 7, reported 419, verified 656
+- **method**: exact-algebraic 390, interval-certified 247, numerical-f64 2, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 9, reported 419
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1016
+- **relationship to the producer's code**: generator 7, independent-implementation 423, not-applicable 40, same-implementation 548, shared-components 58, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

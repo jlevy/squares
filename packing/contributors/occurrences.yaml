@@ -23475,6 +23475,18 @@ occurrences:
   evidence: []
   note: Identity review pending.
 - origin:
+    path: packing/frontier/n-264.md
+    record_key: '264'
+    field: /reported_upper_bound/improved_by/2
+  expected_text: Kaelan Yim
+  start: 0
+  end: 10
+  label: Kaelan Yim
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
     path: packing/frontier/n-265.md
     record_key: '265'
     field: /reported_lower_bound/proved_by/0
@@ -35609,6 +35621,90 @@ occurrences:
   end: 16
   label: zengxiaohan66-ui
   role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yim s264 upper bound 2026-12-01]'
+    field: /authors/0
+  expected_text: Yim
+  start: 0
+  end: 3
+  label: Yim
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yim s264 upper bound 2026-12-01]'
+    field: /credit
+  expected_text: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy
+  start: 0
+  end: 3
+  label: Yim
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yim s264 upper bound 2026-12-01]'
+    field: /credit
+  expected_text: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy
+  start: 10
+  end: 15
+  label: Kodaj
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yim s264 upper bound 2026-12-01]'
+    field: /credit
+  expected_text: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy
+  start: 17
+  end: 23
+  label: JoeGun
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yim s264 upper bound 2026-12-01]'
+    field: /credit
+  expected_text: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy
+  start: 25
+  end: 30
+  label: Ozden
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yim s264 upper bound 2026-12-01]'
+    field: /credit
+  expected_text: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy
+  start: 32
+  end: 38
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Yim s264 upper bound 2026-12-01]'
+    field: /credit
+  expected_text: Yim after Kodaj, JoeGun, Ozden, Daniel, Levy
+  start: 40
+  end: 44
+  label: Levy
+  role: prerequisite
   disposition: unresolved
   evidence: []
   note: Identity review pending.

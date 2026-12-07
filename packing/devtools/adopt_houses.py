@@ -3247,6 +3247,49 @@ RESULTS: dict[str, Prose] = {
         ),
         squares="its four rational corners",
     ),
+    "T-346": Prose(
+        author="Kaelan Yim",
+        reported=(
+            "in his repository [vitamoon/vitamoon]"
+            "(https://github.com/vitamoon/vitamoon/tree/"
+            "d8b657429a91d67d3f73ce006f116a3da8ffa328), on no issue"
+        ),
+        producer_route=False,
+        ai=(
+            "The certificate’s comment line calls the compaction AI-assisted and does not "
+            "name the system."
+        ),
+        routes=(
+            "The source names no checker for this certificate. The two maintained routes "
+            "share parsing, half-angle conversion, exact rational arithmetic and separating "
+            "axes, so they are not two independent methods; the review’s checker shares no "
+            "code with either route or the source."
+        ),
+        lineage=(
+            "The certificate’s comment line calls it an exact directional compaction after "
+            "Tomáš Kodaj’s original coordinates, JoeGun’s packing and Doğa Özden’s T-343, "
+            "this case’s house best packing before this adoption, with the earlier "
+            "optimizer by Evan Daniel. Measured here and by the 2 December review, it is "
+            "T-343’s arrangement translated: nearest centres pair the squares one to one "
+            "under the identity, all 264 orientations are T-343’s exactly, 200 squares move "
+            "by at most $1.19 \\times 10^{-10}$ and 64 loose squares move left or down by up "
+            "to 0.25. T-343 contracts uniformly by $4.39 \\times 10^{-12}$ before squares 1 "
+            "and 6 touch; this certificate’s gain is 1.1435 times that, "
+            "$6.30 \\times 10^{-13}$ below T-343 shrunk until its squares first touch, so "
+            "under the owner’s option D of 17 November 2026 it is a new result, not a "
+            "restatement of the padding. Its own contraction margin is zero, since squares "
+            "1 and 6 touch. So Tomáš Kodaj keeps the packing, as JoeGun improved it and "
+            "Doğa Özden refined it, and Kaelan Yim is credited with the compaction."
+        ),
+        third_route=(
+            ", and the 2 December review’s clean-room checker, frozen before the file was "
+            "fetched and before any producer or repository verifier code was read, decided "
+            "it again by separating axes in integers and by exact clipping in rationals "
+            "over every square, wall and pair; its 43 controls, stated beforehand as rules, "
+            "were each decided as stated"
+        ),
+        diversity="by a Claude agent",
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -4629,10 +4672,13 @@ CREDITS: dict[int, Credit] = {
         "Joost de Winter’s quadratic certificate of Sergio Fernández Rubio’s packing",
     ),
     # T-343 refines the T-308 packing and retains its finder and improvement credit.
+    # The pass of 7 December 2026 (think-5wwa): Kaelan Yim's compaction of T-343's
+    # arrangement (T-346), every orientation kept, a new result under option D (think-b0w5).
     264: Credit(
         (KODAJ,),
-        (JOEGUN, OZDEN),
-        "Tomáš Kodaj’s packing, improved by JoeGun and further refined by Doğa Özden",
+        (JOEGUN, OZDEN, YIM),
+        "Kaelan Yim’s compaction of Tomáš Kodaj’s packing as JoeGun improved it and Doğa "
+        "Özden further refined it",
     ),
     267: _couzo("Xu"),
     # T-289 (adopted on 11 November 2026), Doğa Özden's issue 945: a new arrangement relative

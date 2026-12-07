@@ -561,6 +561,8 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-336",
         # T-343 superseded T-308 at its only count, 264, on 23 November 2026.
         "T-308",
+        # T-346 superseded T-343 at its only count, 264, on 7 December 2026.
+        "T-343",
     }
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets

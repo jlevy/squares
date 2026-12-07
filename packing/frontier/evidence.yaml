@@ -68648,6 +68648,150 @@ evidence:
       rigidity, composition history, leaderboard ranking and the unretained decimal pose.
     source_reviewed: '2026-11-23'
 
+  - id: E-yim-n264-certificate-report
+    claim: upper-bound
+    scope:
+      n_values: [264]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Yim s264 upper bound 2026-12-01]'
+    certificate: packing/resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert
+    replay_status: not-attempted
+    verifiers: []
+    source_reviewed: '2026-12-02'
+    limitations: >-
+      The source author's publication of one exact rational certificate in a watched
+      repository, with no issue. The source names no checker for it and prints no rounded
+      bound; its comment line and the commit's subject are all it says. No source program
+      ran here. The maintained replay and the independent review have separate evidence.
+
+  - id: E-yim-n264-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [264]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Yim s264 upper bound 2026-12-01]'
+    certificate: packing/resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert
+    replay: >-
+      The 2 December maintained import replay retained in
+      packing/resources/web/yim-s264-upper-bound-2026-12-01/receipts/exact-certification.json.xz:
+      the evand-cert reader, 264 squares and all 34,716 pairs on each route in the positive
+      and both gross controls, 208,296 pair decisions. Both routes accepted the certificate,
+      at wall clearance and least pair margin exactly 0, and refused the duplicate-square
+      and outside-container controls. The retained sharp-controls.json records all 11
+      controls as expected, at exact contact and 1e-30 beyond it.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    independence:
+      coverage:
+        extent: full
+        unit: The certificate at 264, every square, wall and pair on both maintained routes.
+        checked: 1
+        of: 1
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          The project's earlier verification and import lanes. Their individual tiers and
+          reasoning settings are unrecorded.
+      overlaps_producer:
+        extent: unknown
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The maintained routes predate this certificate. The source calls the compaction
+          AI-assisted without naming the system and names no checker, so no overlap of
+          system family can be stated and none of code is known.
+    limitations: >-
+      The two maintained routes share certificate parsing, half-angle conversion, exact
+      rational arithmetic and the separating-axis method with each other. The separately
+      retained stage 4 review uses different code and also decides separation by exact
+      clipping.
+    source_reviewed: '2026-12-02'
+
+  - id: E-yim-n264-review-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [264]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Yim s264 upper bound 2026-12-01]'
+    certificate: packing/resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert
+    replay: >-
+      The accepted review's CPython 3.14.7 run on 2 December, python -I -B under nice -n 19,
+      retained in packing/resources/web/yim-n264-review-2026-12-02/out/check-n264.json.
+      r264_check.py returned ACCEPT on the reading copy, which differs from the published
+      file in one comment character: every square, all 1,056 wall inequalities and all
+      34,716 pairs were decided by separating axes in Python integers and by exact convex
+      clipping in rationals, the two methods agreeing on every pair and wall.
+      out/controls-n264.json records all 43 predeclared controls as stated. The frozen
+      reader refuses the published bytes for one non-ASCII character of the comment line
+      (out/check-n264-as-published.json), and out/reading-copy.json shows the copy restores
+      to the published digest.
+    replay_status: passed
+    verifiers:
+    - V-r264-review-check
+    independence:
+      coverage:
+        extent: full
+        unit: The certificate at 264, every square, wall and pair by both review methods.
+        checked: 1
+        of: 1
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: Separately prompted stage 4 lane r264, strong tier (tbd-strong)
+      overlaps_producer:
+        extent: unknown
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The source calls the compaction AI-assisted and does not name the system. The
+          review's checker was frozen before the file was fetched and before any program of
+          the source or of this repository was read, and reuses none of them.
+    independence_record: docs/project/reviews/review-2026-12-02-yim-n264.md
+    external_review:
+      state: informally-verified
+      date: '2026-12-02'
+      reviewed_by: Claude AI agent, separately prompted stage 4 lane r264
+      note: >-
+        Accepted: complete finite feasibility at the exact side, all 43 controls as stated.
+        Its findings are notes, none blocking, major or minor; F1 is the comment line's one
+        non-ASCII character.
+    limitations: >-
+      One review with two methods sharing a reader, decided on a reading copy that differs
+      in one comment character. No human oversight, second distinct review or optimality is
+      established.
+    source_reviewed: '2026-12-02'
+
   - id: E-geiserx-1037-quadratic-report
     claim: upper-bound
     scope: {n_values: [202, 263]}

@@ -1794,19 +1794,19 @@
       "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/algebraic/n263.minpoly.json"
     },
     {
-      "attribution": "Doğa Özden, https://github.com/kenaznia-doga/s264-upper-bound-1677216830/blob/72c4d195c85b6099002ad6c675b27df40fdaceac/n-264-candidate.yaml at 72c4d195c85b6099002ad6c675b27df40fdaceac",
+      "attribution": "Kaelan Yim, https://github.com/vitamoon/vitamoon/blob/d8b657429a91d67d3f73ce006f116a3da8ffa328/n264.cert at d8b657429a91d67d3f73ce006f116a3da8ffa328",
       "kind": "packet-derived-facts",
       "license_status": "CC-BY-4.0",
       "listed_n": [
         264
       ],
       "n": 264,
-      "path": "resources/web/ozden-s264-upper-bound-2026-11-23/source/n-264-candidate.yaml.gz",
+      "path": "resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-23",
+      "retrieved": "2026-12-02",
       "source_n": 264,
-      "url": "https://github.com/kenaznia-doga/s264-upper-bound-1677216830/blob/72c4d195c85b6099002ad6c675b27df40fdaceac/n-264-candidate.yaml"
+      "url": "https://github.com/vitamoon/vitamoon/blob/d8b657429a91d67d3f73ce006f116a3da8ffa328/n264.cert"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",

@@ -1,0 +1,44 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/build_known_best_atlas.py
+  - packing/devtools/default_drawings.py
+  - packing/devtools/site_resources.py
+  - packing/devtools/upper_bound_houses.py
+  - packing/devtools/upper_bound_reports.py
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Lane i264-1207 (think-5wwa) registers T-346, Kaelan Yim's exact compaction at 264
+  (vitamoon/vitamoon@d8b6574), adopts it as the house at n=264 in the pass of 7 December
+  2026 in place of T-343, settles 264's default drawing as decided-no-better on the axis
+  tool's view, extends the print-credit hold at 264, updates the screen finding total for
+  n=264 and updates vitamoon/vitamoon's card in site_resources.OTHER_PROJECTS. Against
+  origin/main bdd69cf7929d16d95e54fb6c3494c9418e26a075, devtools.compare_paper_renders
+  rendered each of the four papers twice with this branch's eleven candidate inputs and
+  once with origin/main's bytes swapped in. The Optimality Review, the Threshold-Bound
+  Review and the Methods Survey are 43 files each, byte-identical across the three
+  renders. The Lower-Bounds Explainer is 55 files, deterministic, and differs from the
+  baseline in one sentence of papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md: the live register tally, 345 to 346 results, with
+  the apparently-new count still 34. A unified diff of the two renders shows no other
+  change. That tally follows the register, as in
+  2026-11-23-think-w0ca-n264-adoption.yaml and
+  2026-12-02-i1115-think-omud-n18-case-exclusion.yaml. All eleven inputs were restored
+  after each baseline render. No PDF was printed and no paper's version changes.
