@@ -5811,7 +5811,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-11'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/158.html
   canonical: cases/158.html
@@ -6011,7 +6011,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-02'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/180.html
   canonical: cases/180.html
@@ -7747,7 +7747,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/84.html
   canonical: cases/84.html
@@ -7755,7 +7755,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/85.html
   canonical: cases/85.html
@@ -7771,7 +7771,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/87.html
   canonical: cases/87.html
@@ -27134,6 +27134,211 @@ urls:
     - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
     - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
     - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+- path: result/t-355.html
+  canonical: result/t-355.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 264
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter s264 upper bound 2026-12-02]'
+      published: '2026-12-02'
+    builds_on: null
+    evidence:
+    - E-de-winter-1127-n264-certificate-report
+    - E-de-winter-1127-n264-exact-feasibility
+    - E-de-winter-1127-n264-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/README.md
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/acquisition/claims.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/source/attachments/n264-rational.zip
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/receipts/sharp-controls.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/identity.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/contraction-n264-t346.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/contraction-n264-t343.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/contraction-n264-own.json
+    - packing/devtools/upper_bound_reports.py
+    - packing/devtools/contraction_margin.py
+    - packing/devtools/measure_identity.py
+    - docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/README.md
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/clean-verify-receipt.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/compare-records-receipt.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/contraction-T343-vs-dewinter.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/contraction-dewinter.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/sqpack-routes-sharp-controls.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/sqpack-witness-verify-gmp.json
+- path: result/t-356.html
+  canonical: result/t-356.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: case-exclusion
+    scope:
+      n_values:
+      - 18
+    established: null
+    attribution:
+      source_keys:
+      - '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+      published: '2026-12-04'
+    builds_on: null
+    evidence:
+    - E-n018-zeng-1133-bc-transverse-report
+    artifacts:
+    - packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/README.md
+    - packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/acquisition/sources.json
+    - packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/source/PROOF.md
+    - packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/source/replay/n18_bc_transverse_witness_BC.json
+    - packing/resources/web/zeng-n18-1133-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md
+- path: result/t-357.html
+  canonical: result/t-357.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 157
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n157 exact side 2026-12-02]'
+      published: '2026-12-02'
+    builds_on: null
+    evidence:
+    - E-n157-de-winter-1129-exact-side-report
+    - E-n157-de-winter-1129-review-exact-side
+    artifacts:
+    - packing/resources/web/de-winter-n157-exact-side-2026-12-02/README.md
+    - packing/resources/web/de-winter-n157-exact-side-2026-12-02/acquisition/sources.json
+    - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+- path: result/t-358.html
+  canonical: result/t-358.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: case-exclusion
+    scope:
+      n_values:
+      - 18
+    established: null
+    attribution:
+      source_keys:
+      - '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+      published: '2026-12-03'
+    builds_on: null
+    evidence:
+    - E-n018-zeng-1131-four-tilted-report
+    artifacts:
+    - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/README.md
+    - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/acquisition/sources.json
+    - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/README.md
+    - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/n18_fifteen_verified.jsonl
+    - packing/resources/web/zeng-n18-1131-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
+- path: result/t-359.html
+  canonical: result/t-359.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 83
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+      published: '2026-12-02'
+    builds_on: null
+    evidence:
+    - E-n083-de-winter-1128-exact-side-report
+    artifacts:
+    - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+    - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/acquisition/sources.json
+    - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+- path: result/t-360.html
+  canonical: result/t-360.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 84
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+      published: '2026-12-02'
+    builds_on: null
+    evidence:
+    - E-n084-de-winter-1128-exact-side-report
+    artifacts:
+    - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+    - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/acquisition/sources.json
+    - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+- path: result/t-361.html
+  canonical: result/t-361.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 86
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+      published: '2026-12-02'
+    builds_on: null
+    evidence:
+    - E-n086-de-winter-1128-exact-side-report
+    artifacts:
+    - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+    - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/acquisition/sources.json
+    - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+    - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
 - path: results.html
   canonical: results.html
   kind: page

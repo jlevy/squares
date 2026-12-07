@@ -1,0 +1,53 @@
+18 个单位正方形，B、C 沿另一组边分隔
+
+范围和结论
+
+外框边长严格取 4.82287。14 块平放方块分别以内部覆盖原标记，
+第二列的第二、第三行留空。刻度横纵均为
+0.99999 + i × (4.82287 − 2 × 0.99999) / 3，i = 0, 1, 2, 3。
+四块斜方块的参考中心为 A=(1.31,1.39)、B=(2.13,1.96)、
+C=(1.69,2.86)、D=(2.46,3.51)，每个横纵坐标各可独立偏离 0.20。
+各斜方块的角度可独立从 −45° 到 0°，用 |tan(θ/2)| ≤ 0.41422
+稍向外包含端点。方向和方心范围与此前的全反转搜索一致。
+
+在原先边长 4.827781009987 的实摆中，B、C 几乎同为 −28.975°。
+以 B 的两组边法线分别量 B 到 C 的投影，分别约为 1.000 和 0.372。
+这次强制使用原来只有 0.372 投影的那组边法线，可以由 B 或 C 的边
+提供该分隔。四块角度都自由、18 块一起移动时，整个分支无解。
+
+只保留 B、C 和 14 块平放方块，找到一份真实的 16 块坐标，确实用所
+要求的边分隔。16 块的坐标经分数核验。把 A 单独加回，D 缺席，17 块
+在相同条件下仍无解；把 D 单独加回而 A 缺席，17 块同样无解。
+因此 A、D 两端各自都挡住这种换边方式。
+
+怎样把新分隔加进计算
+
+设 d_x=x_B−x_C，d_y=y_C−y_B。在所给活动框内两者始终为正。
+对 B 或 C 的反转幅度 θ，沿要求的分隔法线从 B 指向 C 的投影是
+d_y cos θ−d_x sin θ。反向投影的上界为 0.84 sin θ，小于 1。
+一块单位正方形沿任一方向的投影宽度至少是 1，所以反向无法分隔，
+正向至少要达到 1。进而 d_y 至少为 1。
+
+每个半角正切档以两端和端点切线交点形成外包三角形。若真实法线
+能让 B、C 分开，三角形中至少一个顶点能达到该档所要求的最小投影。
+角度档、方心和投影长度都向外放宽误差。还使用了外框、分隔、标记线
+剩余长度、平放方块必占区域，以及斜方块较长的中央截口。
+完整模型无解。独立切 B、C 角度各一次所得的四个子模型也全部无解。
+删除 A 或 D 后重新生成几何约束，得到两个 17 块无解结果。
+
+复算
+
+需要 Python 3.12 和 OR-Tools 9.15.6755。在解压目录运行以下命令。
+第一条检查角度覆盖、已保存的求解记录和 16 块坐标。后面各条重算模型。
+
+  python n18_bc_transverse_audit.py
+  python n18_reverse_cover.py --counts 4 --bc-transverse --full-chord --step .02 --seconds 95 --search-workers 3 --workers 1 --output fresh_full.jsonl
+  python n18_reverse_cover.py --counts 4 --bc-transverse --full-chord --split B C --step .015 --seconds 95 --search-workers 2 --workers 4 --output fresh_split.jsonl
+  python n18_bc_transverse_diagnose.py ABC fresh_abc.json --seconds 100
+  python n18_bc_transverse_diagnose.py BCD fresh_bcd.json --seconds 100
+
+重搜 16 块需要 NumPy、SciPy、Numba。已存的 16 块坐标不依赖这些库。
+
+  python n18_bc_transverse_fit.py n18_reverse_all_feasible.json fresh_bc.json --diagnostic-model n18_bc_transverse_diag_BC.json --trials 12
+
+所有结论限于所列外框、方心、标记、反转方向和 B/C 分隔方式。

@@ -55953,6 +55953,716 @@ results:
       covers:
       - T-354
 
+  - id: T-355
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: de Winter’s rational refinement at 264, 2.78e-9 below T-343 and T-346
+    claim: >-
+      Joost de Winter’s exact rational certificate (#1127 Part 2, published in
+      JoostdeWinter/square-packing) proves s(264) <=
+      83860841511300930363919790351832592188547902717167023535503201798017/5000000000000000000000000000000000000000000000000000000000000000000,
+      which terminates at 67 decimal places as
+      16.7721683022601860727839580703665184377095805434334047071006403596034.
+
+      The side rounds upward to 16.7721683022601861 at 16 places and to 16.772168302261 at
+      12 places, matching the 12-place ceiling reported in issue #1127 Part 2. Both
+      n264.cert (Evan Daniel’s half-angle rational format) and n264.yaml (Witness/v2
+      center-basis format) inside attachments/n264-rational.zip encode the exact same 264
+      unit squares.
+
+      The side is 2.78e-9 below T-343 (2.780360323479e-9 below Doğa Özden’s certificate,
+      16.7721683050405464) and 2.775968567208e-9 below T-343 uniformly contracted to first
+      contact — 633.09 times T-343’s contraction margin (4.391756e-12, within_margin:
+      false) — and 2.775338452737e-9 below T-346 (Kaelan Yim’s compaction,
+      16.7721683050355246, whose own contraction margin is 0). Under the owner’s option D
+      of 17 November 2026 (think-b0w5) it is decisively a new result, superseding T-346 at
+      264. The certificate’s own contraction margin is 1.677217e-57 (lambda* = 1 - 1e-58,
+      binding pair 65 and 66).
+
+      Measured here and by the 6 December review, it is T-343’s arrangement re-optimized in
+      both centres and angles. Nearest centres pair the squares one to one under the
+      identity symmetry with largest centre displacement 8.774e-3 (square 81), largest turn
+      0.6938 degrees (square 44; 19 squares turned beyond 1e-3 degrees, zero tilt
+      reversals), all 186 upright squares snapped to exact t = 0, all 578 near-contact pairs
+      of T-343 kept and 5 new contacts closed (583 total).
+
+      Both maintained exact routes accept the certificate, and the accepted blind stage 4
+      review of 6 December 2026 (Gemini agent, distinct model family from OpenAI GPT-6.2
+      Astra) decided all 264 unit norms, all 1,056 wall inequalities and all 34,716 pairs
+      with a clean-room standard-library checker by both separating axes and exact
+      Sutherland–Hodgman convex polygon clipping, confirming the bound at V3/C3.
+
+      The archive transparently traces its public decimal starting coordinates
+      (16.772168302260267..., already at the 12-place ceiling 16.772168302261, about
+      8.11e-14 above this certificate) through prvsiyan/squares-verified-best-of-1105 v51
+      and goodpjw2008’s Hopper Records to jazivxt’s Boxed In Sub, refined with successive
+      linear programs and Evan Daniel’s exactsolve.py (--dps 85 --eps 1e-58), with OpenAI
+      GPT-6.2 Astra assistance disclosed on #1127. Credit the packing to Tomáš Kodaj, as
+      JoeGun and Doğa Özden refined it (T-343), and Joost de Winter for the further
+      refinement and exact rational certificate. The modified packing data carry CC BY-SA
+      4.0 per the archive’s README.md and CC-BY-SA-4.0.txt (root repository LICENSE is MIT).
+      No global optimality or rigidity is claimed.
+    scope:
+      n_values:
+      - 264
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Refines the 264-square house by 2.780e-9 below T-343 (633.09x T-343’s contraction
+        margin) and 2.775e-9 below T-346, lowering the 12-place ceiling from
+        16.772168305036 to 16.772168302261, re-optimizing both centres and orientations and
+        closing five additional contacts as a clean 1e-58 exact rational witness. Scored S2
+        following the stage 4 review’s proposed draft (noting the S1 boundary because the
+        public Kaggle starting decimal layout already reached the 12-place ceiling
+        16.772168302261, about 8.11e-14 above this certificate). No new arrangement, lower
+        bound or optimality claim.
+      scored: '2026-12-07'
+      by: >-
+        think-g2jf import lane, following the stage 4 review of 6 December 2026
+        (review-2026-12-06-de-winter-1127-n264.md)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s264 upper bound 2026-12-02]'
+      published: '2026-12-02'
+    evidence:
+    - E-de-winter-1127-n264-certificate-report
+    - E-de-winter-1127-n264-exact-feasibility
+    - E-de-winter-1127-n264-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/README.md
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/acquisition/claims.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/source/attachments/n264-rational.zip
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/receipts/sharp-controls.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/identity.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/contraction-n264-t346.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/contraction-n264-t343.json
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/contraction-n264-own.json
+    - packing/devtools/upper_bound_reports.py
+    - packing/devtools/contraction_margin.py
+    - packing/devtools/measure_identity.py
+    - docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/README.md
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/clean-verify-receipt.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/compare-records-receipt.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/contraction-T343-vs-dewinter.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/contraction-dewinter.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/sqpack-routes-sharp-controls.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/sqpack-witness-verify-gmp.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/de-winter-s264-upper-bound-2026-12-02/receipts/sharp-controls.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/clean-verify-receipt.json
+    - packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/sqpack-routes-sharp-controls.json
+    notes: >-
+      The maintained replay (receipts/exact-certification.json.xz) holds one positive and
+      its duplicate-square and outside-container controls, each with the required outcome on
+      both routes: 208,296 pair decisions over the 3 jobs and 54.79 route CPU seconds. The
+      positive has minimum wall clearance exactly 5e-59 and minimum pair gap 1.000e-58.
+      n264.yaml inside the retained zip is checked identical to n264.cert through
+      same_packing (witness-center-basis). The replay is E-de-winter-1127-n264-exact-feasibility.
+
+      The packet’s sharp controls (receipts/sharp-controls.json) were each decided as
+      expected on both routes, at exact contact and 1e-30 past it.
+
+      The option D measurements are measure/contraction-n264-t343.json (633.09x T-343’s
+      margin, within_margin: false), measure/contraction-n264-t346.json (2.775e-9 below
+      T-346, whose margin is 0) and measure/contraction-n264-own.json (own margin
+      1.677e-57, lambda* = 1 - 1e-58, pair 65 and 66). The identity is
+      measure/identity.json; a measurement, which decides nothing about the bound.
+
+      The stage 4 review finds no blocking, major or minor defect; all seven findings are
+      notes. Per F7, the modified packing data inside attachments/n264-rational.zip carry
+      CC BY-SA 4.0 rather than the root repository’s MIT licence. No human oversight or
+      global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December, is
+      retained. It is the smallest validated side at 264, and the case adopted it there on
+      7 December 2026 under the house rule, superseding T-346, with both strong generators’
+      regularization of the new house; T-343 and T-346 keep their certificates as history.
+    regularizations:
+    - n: 264
+      of: T-343
+      by: '[de Winter s264 upper bound 2026-12-02]'
+      method: >-
+        successive linear programming on centres and angles followed by Evan Daniel’s
+        exactsolve.py (--dps 85 --eps 1e-58), snapping all 186 upright squares to t = 0 and
+        closing five additional contacts
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-s264-upper-bound-2026-12-02/measure/identity.json
+        one_to_one: true
+        moved: 9
+        max_move: 0.008773855
+        max_turn_deg: 0.6938
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier with standard reasoning, the stage 4 mathematical
+        review lane r1127-n264-1206 (think-g2jf), separately prompted and finished before
+        the import began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of n264.cert and n264.yaml at 264: every square, wall
+        and pair by a clean-room standard-library exact checker’s two geometric methods
+        (separating axes and Sutherland–Hodgman clipping), 12 synthetic self-tests and 10
+        certificate controls, maintained exact routes with 9 sharp controls, custody,
+        identity against T-343, contraction margins, option D against T-343 and T-346,
+        CC BY-SA 4.0 licensing (F7), credit and significance.
+      verdict: accepted
+      covers:
+      - T-355
+  - id: T-356
+    kind: case-exclusion
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: "18 squares at 4.82287: 14 parallel, +-0.20 boxes and transverse B/C separation excluded"
+    claim: >-
+      zengxiaohan66-ui's restricted branch analysis of 4 December 2026
+      (zengxiaohan33/n18-bc-transverse-exclusion) gives a conditional local statement at
+      n = 18 and fixed container side L = 4.82287 = 482287/100000: inside [0, L]^2, with
+      14 axis-parallel unit squares strictly covering the 4 by 4 mark array (t_i, t_j)
+      minus (t_1, t_1) and (t_1, t_2) (where t_i = 0.99999 + i(L - 2 * 0.99999)/3) and
+      four clockwise-rotated unit squares A, B, C, D whose centers lie independently
+      within +-0.20 of (1.31, 1.39), (2.13, 1.96), (1.69, 2.86), and (2.46, 3.51) with
+      angles in [-45°, 0°], requiring B and C to separate along a transverse edge normal
+      (-sin θ_i, cos θ_i) (i in {B, C}, either sign) admits an explicit 16-square BC
+      placement, while adding A alone (17 squares), adding D alone (17 squares), or adding
+      both A and D (18 squares) is infeasible.
+
+      Boundary contact is allowed. It is a case exclusion and no bound on s(18): it moves
+      neither bound of the 18-square case and leaves the longitudinal B/C separating-normal
+      family, tilted centers outside the fixed +-0.20 boxes, non-clockwise angles, and
+      unrestricted orientations outside its scope. Because L = 4.82287 lies 5.66e-6 below
+      the verified upper bound (7 + √7)/2 = 4.822875655532..., the exclusion does not reach
+      the known construction side.
+
+      The blind stage 4 review of 6 December 2026 re-derived every geometric inequality,
+      polygon-clipping band exclusion, arc-triangle enclosure, chord budget, and
+      integer-mesh rounding rule from first principles and found no soundness gap (verdict
+      PROVED, three minor findings and three notes). Its clean-room exact-rational checker
+      verified the 16-square BC witness and rejected 5/5 mutated controls, its clean-room
+      continuous-coordinate SciPy HiGHS MILP with +1e-5 outward slack independently proved
+      BCD, full ABCD, all four B/C bisected ABCD subproblems, and an exhaustive 19-leaf
+      adaptive angle partition of ABC infeasible (with three relaxed controls feasible),
+      and its 240-start continuous optimizer found zero counterexamples.
+
+      Because the infeasibility verdicts trust floating-point solvers without an exact
+      proof log, the entry stands conservatively at V3/C1 and cites only its
+      published-proof report evidence; the four review component entries are cited by the
+      18-square case record.
+    scope: {n_values: [18]}
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 2
+      rationale: >-
+        A citable detail that changes no theorem: a verified local exclusion of one
+        measure-zero 14-flat branch restricted to fixed +-0.20 center boxes, clockwise
+        angles, and transverse B/C normal separation at fixed side 4.82287. It moves
+        neither bound of s(18) and serves as a component step toward a broader 14-flat
+        case split rather than a standalone frontier theorem. Matches T-345 (S2).
+      scored: '2026-12-07'
+      by: >-
+        think-ofho import, confirming the S2 rating of the blind stage 4 review of
+        6 December 2026 (docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[zengxiaohan66-ui n18 bc transverse 2026-12-04]']
+      published: '2026-12-04'
+    composition: >-
+      Not compound. V3 is the published geometric proof and relaxation model of 4 December
+      2026; C1 is the blind stage 4 review of 6 December 2026 by one AI reviewer
+      (Gemini, Google), mapped as the external review of the reported entry. The review's
+      clean-room exact-rational witness check, geometric bounds audit, continuous SciPy
+      HiGHS MILP cross-solver confirmation (solver-trusted without proof log), and
+      counterexample search are kept as component evidence entries cited by n-018.md so
+      they derive no rung above the solver-trust boundary.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), an AI reviewer at the strongest tier and high reasoning, the
+          blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026
+          (think-ofho), prompted separately from the import lane
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-06'
+        scope: >-
+          First-principles re-derivation of every geometric inequality and rounding rule
+          in PROOF.md and replay/, clean-room exact-rational verification of the 16-square
+          BC witness with 5 mutated controls, clean-room continuous-coordinate SciPy HiGHS
+          MILP confirmation of BCD, ABCD (full and 4 splits), and 19-leaf ABC with +1e-5
+          outward slack and relaxed feasible controls, and 240-start continuous search.
+        verdict: accepted
+        covers: [T-356]
+    evidence:
+      - E-n018-zeng-1133-bc-transverse-report
+    artifacts:
+      - packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/README.md
+      - packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/acquisition/sources.json
+      - packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/source/PROOF.md
+      - packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/source/replay/n18_bc_transverse_witness_BC.json
+      - packing/resources/web/zeng-n18-1133-review-2026-12-06/README.md
+      - docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md
+    controls:
+      - packing/resources/web/zeng-n18-1133-review-2026-12-06/out/witness_exact.json
+      - packing/resources/web/zeng-n18-1133-review-2026-12-06/out/milp_verify.json
+    notes: >-
+      Reported on issue 1133 and imported on 7 December 2026 (think-ofho; allocated T-356
+      after parallel lanes T-347..T-354 for #1135 and T-355 for #1127 Part 2). The source
+      states no licence and the repository owner handle (zengxiaohan33) differs from the
+      issue submitter (zengxiaohan66-ui); retained under submitter presumption with
+      follow-up under think-mf48. Discloses OpenAI Codex assistance.
+    next_rung: >-
+      C2 and C3 would need an exact machine-checkable infeasibility certificate (such as a
+      rational LP/branch-and-bound proof log or proof-assistant formalization) rather than
+      floating-point MILP solver trust. V4 and C4 would also require a second adversarial
+      AI review by a distinct reviewer and a retained human oversight record.
+
+  - id: T-357
+    kind: exact-side
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: "Exact degree-734 minimal side polynomial and S_734 Galois group for T-293 at n = 157"
+    claim: >-
+      Joost de Winter's exact algebraic characterization of 2 December 2026
+      (JoostdeWinter/square-packing, attachments/exact-157-degree-734.zip) shows that the
+      exact side of the registered 157-square packing T-293 is the 27th of 44 real roots
+      of a primitive irreducible degree-734 integer polynomial P_157(W) (height 780
+      digits) with full symmetric Galois group S_734, about 12.9933026113432236413372794...
+      (1.3493302611e-59 below T-293's rational house side), so the side cannot be written
+      with radicals.
+
+      All 157 squares reconstruct exactly in Q(W) and satisfy all five contact equations
+      in Z[W]/(P_157), all 54 coordinate-circuit pivots, all 628 wall inequalities, and
+      all 12,246 pair inequalities (four free squares take explicit rational offsets in
+      Q subset Q(W) with minimum strict pair margin 4.90e-4). No new layout or global
+      optimality is claimed, and T-293 remains the rational house at n = 157.
+
+      The blind stage 4 review of 6 December 2026 independently and deterministically
+      verified every load-bearing step in clean-room Python (gmpy2, mpmath.iv, numpy,
+      sympy) with zero Monte Carlo steps: archive provenance, primitivity, exact global
+      real-root count (44) and index (27) via binary-splitting Mobius-Descartes,
+      irreducibility over Q, G = S_734 on disjoint fresh primes (2011, 2017, 2027, 2081),
+      width 2e-1750 root sub-bracket, all five exact Z[W] divisibilities Q_k P_157 = H_k
+      (up to degree 13,194 / 50,273 bits), Krawczyk uniqueness, all 54 coordinate-circuit
+      pivots, all 628 wall inequalities, and all 12,246 pair inequalities, with negative
+      controls refused.
+    scope: {n_values: [157]}
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A substantive case result and machine audit: determines the exact degree-734
+        minimal side polynomial, global real-root index (27 of 44), and non-solvable full
+        symmetric Galois group S_734 for the open-case record packing T-293 at n = 157,
+        with the first completely deterministic (zero-Monte-Carlo) high-degree side-field
+        reconstruction of all unit squares in Q(W). Matches T-246's S3 tier while reaching
+        V3/C3 clean-room verification; establishes no new bound family or optimality
+        value, so S4 does not apply.
+      scored: '2026-12-07'
+      by: >-
+        think-kmwe import, confirming the S3 rating of the blind stage 4 review of
+        6 December 2026 (docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter n157 exact side 2026-12-02]']
+      published: '2026-12-02'
+    composition: >-
+      Not compound. V3/C3 is earned by E-n157-de-winter-1129-review-exact-side, the four
+      clean-room deterministic verifiers written and run independently by the blind stage
+      4 review of 6 December 2026 (Gemini family, zero overlap with producer scripts and
+      zero Monte Carlo steps), covering every load-bearing step from P_157(W) through
+      G = S_734, all five Z[W] divisibilities, Krawczyk uniqueness, and all 628 wall and
+      12,246 pair inequalities.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), strong sub-agent tier and medium reasoning, blind stage 4
+          review lane r1128-1129-1206 (think-kmwe), prompted separately from the import
+          lane
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-06'
+        scope: >-
+          Deterministic clean-room verification of P_157(W) primitivity, global real-root
+          count and index, irreducibility, S_734 Galois group on fresh primes, width
+          2e-1750 root bracket, all five exact Z[W] divisibilities, Krawczyk uniqueness,
+          all 54 coordinate-circuit pivots, all 628 wall inequalities, and all 12,246 pair
+          inequalities, plus negative controls.
+        verdict: accepted
+        covers: [T-357]
+    evidence:
+      - E-n157-de-winter-1129-exact-side-report
+      - E-n157-de-winter-1129-review-exact-side
+    artifacts:
+      - packing/resources/web/de-winter-n157-exact-side-2026-12-02/README.md
+      - packing/resources/web/de-winter-n157-exact-side-2026-12-02/acquisition/sources.json
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+      - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+    controls:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/tight_roots_and_controls_receipt.json
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/geometry_and_contacts_receipt.json
+    notes: >-
+      Reported on issue 1129 and imported on 7 December 2026 (think-kmwe; allocated T-357
+      after parallel lanes T-347..T-354 for #1135, T-355 for #1127 Part 2, and T-356 for
+      #1133). Bulk 4.56 MiB archive attachments/exact-157-degree-734.zip is kept out of
+      Git under OR-18, pinned in the source packet. Licensed MIT (root LICENSE). Packing credit
+      stays Joost de Winter after Samanyu-dev; contact tools credit Evan Daniel.
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+
+  - id: T-358
+    kind: case-exclusion
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: "18 unit squares at side <= 4.82288 require at least four tilted squares (15-flat excluded)"
+    claim: >-
+      zengxiaohan66-ui's computational case exclusion of 3 December 2026
+      (zengxiaohan33/n18-at-least-four-tilted) shows that any packing of 18 unit squares
+      with pairwise disjoint interiors in a square of side L <= 60286/12500 = 4.82288
+      (boundary contact allowed) requires at least four tilted squares, excluding all
+      configurations with 15 or more strictly axis-parallel squares across 161
+      symmetry-reduced placement classes and 574 OR-Tools CP-SAT integer-relaxation
+      subproblems. Combined with Mats Gustafsson's 1981 14-flat plus 4-tilted construction
+      at side (7 + √7)/2 = 4.822875655532..., four tilted squares are necessary and
+      sufficient at that side. It is a conditional case exclusion on a codimension-15
+      family and moves neither bound of unrestricted s(18).
+
+      The blind stage 4 review of 6 December 2026 independently verified the geometric
+      reduction, the 4,900 -> 241 -> 161 symmetry census, the conservative integer
+      relaxation, and 100% coverage of all 574 leaves with zero soundness gaps. Its
+      clean-room SciPy HiGHS MILP independently decided 135 of 205 stratified leaves as
+      INFEASIBLE (including 51 of 51 tested group and pair leaves, 0 FEASIBLE, 4 of 4
+      sharp controls FEASIBLE), its 600-start SLP search found zero counterexamples and
+      established the exact rational bracket 4.82288 < s_15flat(18) <= 243853/50000 =
+      4.87706, and its archive literature check found no prior published proof.
+
+      Because 439 of the 574 CP-SAT leaves have not yet been independently re-solved here
+      (F1), the entry stands conservatively at V3/C1 and cites only its report entry while
+      the review's clean-room audit, stratified HiGHS sample, and counterexample search
+      sit on the 18-square case record.
+    scope: {n_values: [18]}
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 2
+      rationale: >-
+        A citable detail that changes no theorem: a case exclusion on a measure-zero
+        codimension-15 family at n = 18 that moves neither bound on unrestricted s(18).
+        Broader than T-345 (removing all angle restrictions on the tilted squares and
+        settling four as the exact minimum tilt count at (7 + √7)/2), placing it at S2
+        (borderline S3 pending full 574-leaf independent replay), matching the conservative
+        recommendation of the blind stage 4 review of 6 December 2026.
+      scored: '2026-12-07'
+      by: >-
+        think-3huz import, confirming the conservative S2 rating of the blind stage 4
+        review of 6 December 2026
+        (docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[zengxiaohan66-ui n18 four tilted 2026-12-03]']
+      published: '2026-12-03'
+    composition: >-
+      Not compound. V3 is the published geometric reduction, symmetry census, and 574-leaf
+      CP-SAT exclusion of 3 December 2026; C1 is the blind stage 4 review of
+      6 December 2026 by one AI reviewer (Gemini, Google), mapped as the external review.
+      The review's exact-rational geometry/cover audit, stratified 205-leaf HiGHS sample
+      (135 INFEASIBLE, 439 un-replayed), and 600-start search sit as component evidence
+      cited by n-018.md so they derive no rung above C1 until all 574 leaves are
+      independently replayed.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), strongest tier and high reasoning, blind stage 4 review lane
+          r1131-1206 of the intake pass of 6 December 2026 (think-3huz), prompted
+          separately from the import lane
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-06'
+        scope: >-
+          Exact-rational audit of the geometric reduction, 4,900 -> 241 -> 161 symmetry
+          census, and 100% 574-leaf cover; clean-room SciPy HiGHS MILP audit of 205
+          stratified leaves (135 INFEASIBLE, 4/4 sharp controls FEASIBLE); 600-start SLP
+          search and exact rational 15-flat witness at 243853/50000; literature search.
+        verdict: accepted
+        covers: [T-358]
+    evidence:
+      - E-n018-zeng-1131-four-tilted-report
+    artifacts:
+      - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/README.md
+      - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/acquisition/sources.json
+      - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/README.md
+      - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/n18_fifteen_verified.jsonl
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/README.md
+      - docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
+    controls:
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/out/highs-stratified-audit.json
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/out/best-15flat-exact.json
+    notes: >-
+      Reported on issue 1131 and imported on 7 December 2026 (think-3huz; allocated T-358
+      after parallel lanes T-347..T-354 for #1135, T-355 for #1127 Part 2, T-356 for
+      #1133, and T-357 for #1129). No licence is stated and the repo owner handle
+      (zengxiaohan33) differs from the issue submitter (zengxiaohan66-ui); retained under
+      submitter presumption with follow-up under think-5of4. Discloses OpenAI Codex
+      assistance.
+    next_rung: >-
+      Completing an independent replay of all 574 leaves (via OR-Tools or a ~40 CPU-minute
+      pose-split HiGHS pass) would close finding F1 and support C2/C3 (with proof-log
+      certification needed for solver-free exactness). V4 and C4 would also need a second
+      adversarial AI review by a distinct reviewer and a retained human oversight record.
+
+  - id: T-359
+    kind: exact-side
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: "Exact degree-672 minimal side polynomial and S_672 Galois group at n = 83"
+    claim: >-
+      Joost de Winter's exact algebraic characterization of 2 December 2026
+      (JoostdeWinter/square-packing, attachments/exact-83-84-86.zip) shows that
+      the exact side of the registered 83-square packing (T-101/T-155, Hajba, Cantrell,
+      Chang, and Ellsworth) is the 27th of 52 real roots of Allen Chang's primitive
+      irreducible degree-672 integer polynomial P_83(W) (height 724 digits, about
+      9.63475764863108202926, 9.6348e-20 below the rational house side) with full
+      symmetric Galois group S_672, so the side cannot be written with radicals. No new
+      layout or global optimality is claimed.
+
+      The blind stage 4 review of 6 December 2026 independently and deterministically
+      decided the packing geometry at the Krawczyk zero, active contacts, exact match to
+      Chang's polynomial, primitivity, global real-root count (52) and index (27),
+      irreducibility over Q, and G = S_672 on disjoint fresh primes (2011, 2017, 2027,
+      2039, 2137), while auditing and sampling the upstream 503-prime discriminant bridge
+      pending a deterministic python-flint replay (F-1).
+    scope: {n_values: [83]}
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: >-
+        A substantive case result and machine audit: resolves the previously unmeasured
+        irreducibility, global real-root index (27 of 52), and non-solvable full symmetric
+        Galois group S_672 of Allen Chang's degree-672 polynomial for the open-case record
+        packing at n = 83. Matches T-246's S3 tier; establishes no new bound family or
+        optimality value, so S4 does not apply.
+      scored: '2026-12-07'
+      by: >-
+        think-zd7q import, confirming the S3 rating of the blind stage 4 review of
+        6 December 2026 (docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter n83 n84 n86 exact sides 2026-12-02]']
+      published: '2026-12-02'
+    composition: >-
+      Not compound. V3/C1 rests on E-n083-de-winter-1128-exact-side-report and the blind
+      stage 4 review of 6 December 2026; clean-room geometry, polynomial, root-index, and
+      S_672 checks are kept on n-083.md while full confirmation awaits deterministic FLINT replay of
+      the elimination bridge (review F-1).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), strong sub-agent tier and medium reasoning, blind stage 4
+          review lane r1128-1129-1206 (think-zd7q), prompted separately from the import
+          lane
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-06'
+        scope: >-
+          Deterministic clean-room verification of n = 83 geometry, contacts, Chang's
+          polynomial match, primitivity, global real-root index (27/52), irreducibility,
+          and S_672 Galois group on fresh primes; audit and sampling of the 503-prime
+          discriminant bridge.
+        verdict: accepted
+        covers: [T-359]
+    evidence:
+      - E-n083-de-winter-1128-exact-side-report
+    artifacts:
+      - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+      - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/acquisition/sources.json
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+      - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+    controls:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/tight_roots_and_controls_receipt.json
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/n83_discriminant_sample_receipt.json
+    notes: >-
+      Reported on issue 1128 and imported on 7 December 2026 (think-zd7q). Bulk archive
+      attachments/exact-83-84-86.zip is kept out of Git under OR-18, pinned in the source
+      packet; third-party non-MIT n83/original.svg is not copied into Git.
+    next_rung: >-
+      Deterministic python-flint replay of the multivariate elimination and 503-prime
+      discriminant bridge (~10 CPU-min across 83, 84, 86) would raise T-359 to V3/C3.
+
+  - id: T-360
+    kind: exact-side
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: "Exact degree-640 minimal side polynomial and S_640 Galois group at n = 84"
+    claim: >-
+      Joost de Winter's exact algebraic characterization of 2 December 2026
+      (JoostdeWinter/square-packing, attachments/exact-83-84-86.zip) shows that
+      the exact side of the registered 84-square packing (T-174, Ryan Xu, refined by
+      Francisco Couzo and PingYou Ltd) is the 5th of 18 real roots of a primitive
+      irreducible degree-640 integer polynomial P_84(W) (height 585 digits, about
+      9.69793479901492130707, 7.7424e-95 below the rational house side) with full
+      symmetric Galois group S_640, so the side cannot be written with radicals. No new
+      layout or global optimality is claimed.
+
+      The blind stage 4 review of 6 December 2026 independently and deterministically
+      decided the packing geometry at the Krawczyk zero, active contacts, primitivity,
+      global real-root count (18) and index (5), irreducibility over Q, G = S_640 on
+      disjoint fresh primes (2011, 2017, 2027, 2029, 2039, 2089), and the Z[t_0]
+      generator divisibility, while leaving the upstream multivariate elimination bridge
+      pending a deterministic python-flint replay (F-1).
+    scope: {n_values: [84]}
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: >-
+        A substantive case result and machine audit: determines the exact degree-640
+        minimal side polynomial, global real-root index (5 of 18), and non-solvable full
+        symmetric Galois group S_640 for the open-case record packing T-174 at n = 84.
+        Matches T-246's S3 tier; establishes no new bound family or optimality value.
+      scored: '2026-12-07'
+      by: >-
+        think-zd7q import, confirming the S3 rating of the blind stage 4 review of
+        6 December 2026 (docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter n83 n84 n86 exact sides 2026-12-02]']
+      published: '2026-12-02'
+    composition: >-
+      Not compound. V3/C1 rests on E-n084-de-winter-1128-exact-side-report and the blind
+      stage 4 review of 6 December 2026; clean-room geometry, polynomial, root-index,
+      S_640, and Z[t_0] generator checks sit on n-084.md while full confirmation awaits
+      deterministic FLINT replay of the upstream elimination bridge (review F-1).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), strong sub-agent tier and medium reasoning, blind stage 4
+          review lane r1128-1129-1206 (think-zd7q), prompted separately from the import
+          lane
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-06'
+        scope: >-
+          Deterministic clean-room verification of n = 84 geometry, contacts, primitivity,
+          global real-root index (5/18), irreducibility, S_640 Galois group on fresh
+          primes, and Z[t_0] generator divisibility; audit of upstream elimination bridge.
+        verdict: accepted
+        covers: [T-360]
+    evidence:
+      - E-n084-de-winter-1128-exact-side-report
+    artifacts:
+      - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+      - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/acquisition/sources.json
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+      - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+    controls:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/tight_roots_and_controls_receipt.json
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/algebraic_bridges_receipt.json
+    notes: >-
+      Reported on issue 1128 and imported on 7 December 2026 (think-zd7q). Bulk archive
+      attachments/exact-83-84-86.zip is kept out of Git under OR-18, pinned in the source
+      packet.
+    next_rung: >-
+      Deterministic python-flint replay of the upstream multivariate elimination bridge
+      would raise T-360 to V3/C3.
+
+  - id: T-361
+    kind: exact-side
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: "Exact degree-258 minimal side polynomial and S_258 Galois group at n = 86"
+    claim: >-
+      Joost de Winter's exact algebraic characterization of 2 December 2026
+      (JoostdeWinter/square-packing, attachments/exact-83-84-86.zip) shows that
+      the exact side of the registered 86-square packing (T-174, Ryan Xu, refined by
+      Francisco Couzo and PingYou Ltd) is the 4th of 20 real roots of a primitive
+      irreducible degree-258 integer polynomial P_86(W) (height 318 digits, about
+      9.82053540749674220987, 7.8963e-95 below the rational house side) with full
+      symmetric Galois group S_258, so the side cannot be written with radicals. No new
+      layout or global optimality is claimed.
+
+      The blind stage 4 review of 6 December 2026 independently and deterministically
+      decided the packing geometry at the Krawczyk zero, active contacts, primitivity,
+      global real-root count (20) and index (4), irreducibility over Q, and G = S_258 on
+      disjoint fresh primes (2011, 2017, 2039, 2053, 2111, 2137), while sampling the
+      Sylvester elimination resultant on fresh primes pending a deterministic python-flint
+      replay (F-1).
+    scope: {n_values: [86]}
+    verification: V3
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: >-
+        A substantive case result and machine audit: determines the exact degree-258
+        minimal side polynomial, global real-root index (4 of 20), and non-solvable full
+        symmetric Galois group S_258 for the open-case record packing T-174 at n = 86.
+        Matches T-246's S3 tier; establishes no new bound family or optimality value.
+      scored: '2026-12-07'
+      by: >-
+        think-zd7q import, confirming the S3 rating of the blind stage 4 review of
+        6 December 2026 (docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter n83 n84 n86 exact sides 2026-12-02]']
+      published: '2026-12-02'
+    composition: >-
+      Not compound. V3/C1 rests on E-n086-de-winter-1128-exact-side-report and the blind
+      stage 4 review of 6 December 2026; clean-room geometry, polynomial, root-index, and
+      S_258 checks sit on n-086.md while full confirmation awaits deterministic FLINT replay of the
+      Sylvester elimination bridge (review F-1).
+    reviews:
+      - path: docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), strong sub-agent tier and medium reasoning, blind stage 4
+          review lane r1128-1129-1206 (think-zd7q), prompted separately from the import
+          lane
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-06'
+        scope: >-
+          Deterministic clean-room verification of n = 86 geometry, contacts, primitivity,
+          global real-root index (4/20), irreducibility, and S_258 Galois group on fresh
+          primes; fresh-prime sampling of the Sylvester elimination resultant.
+        verdict: accepted
+        covers: [T-361]
+    evidence:
+      - E-n086-de-winter-1128-exact-side-report
+    artifacts:
+      - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+      - packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/acquisition/sources.json
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/README.md
+      - docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+    controls:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/tight_roots_and_controls_receipt.json
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/algebraic_bridges_receipt.json
+    notes: >-
+      Reported on issue 1128 and imported on 7 December 2026 (think-zd7q). Bulk archive
+      attachments/exact-83-84-86.zip is kept out of Git under OR-18, pinned in the source
+      packet.
+    next_rung: >-
+      Deterministic python-flint replay of the Sylvester elimination resultant bridge
+      would raise T-361 to V3/C3.
+
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -57039,18 +57749,18 @@ regularized_drawings:
         max_turn_deg: 0.372208
       view: packing/atlas/known-best/regularized/n-263-regularized.yaml.gz
     - n: 264
-      of: T-346
+      of: T-355
       by: project
-      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 56
-        max_move: 0.3745107
-        max_turn_deg: 0.84066
+        moved: 69
+        max_move: 0.364489
+        max_turn_deg: 1.53444
       view: packing/atlas/known-best/regularized/n-264-regularized.yaml.gz
     - n: 266
       of: T-119

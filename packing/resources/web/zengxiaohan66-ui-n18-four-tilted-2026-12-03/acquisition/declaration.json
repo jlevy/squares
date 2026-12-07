@@ -1,0 +1,46 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "zengxiaohan66-ui-n18-four-tilted",
+  "source_url": "https://github.com/zengxiaohan33/n18-at-least-four-tilted",
+  "source_ref": "main",
+  "source_commit": "a0b24b275c08f97933ad5fca8af9ec82302e640a",
+  "retrieved_at_utc": "2026-12-06T21:13Z",
+  "git_scope": "A full clone of zengxiaohan33/n18-at-least-four-tilted at commit a0b24b275c08f97933ad5fca8af9ec82302e640a (committed 2026-12-03T07:25:30Z, 'Publish proof, diagrams, and all 574 replay results'), fetched for the import of jlevy/squares#1131. Scope covers all tracked files except .gitignore, with n18-15flat-complete-replay.zip pinned by SHA-256 only as an archive duplicate of the tracked replay files. No source CP-SAT script was executed in this repository; the blind Stage 4 review (docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md) audited the geometry, census, 574-leaf cover, and 205 stratified leaves using clean-room SciPy HiGHS programs kept in packing/resources/web/zeng-n18-1131-review-2026-12-06/.",
+  "archived_dir": "source",
+  "license": "None stated: the repository has no licence file and its README names none. The author submitted the source to this repository in jlevy/squares#1131, so the tracked proof, census, and replay files are retained under the presumption of permission the owner set on 24 October 2026 for a source its author submits (think-cnn7; packing/campaign/result-import.md, Stage 2). The licence and repository-owner handle split (zengxiaohan33 vs submitter zengxiaohan66-ui) are followed up on think-5of4, which does not hold the import.",
+  "claims": [
+    "Any packing of 18 unit squares with pairwise disjoint interiors in a square of side L <= 60286/12500 = 4.82288 (boundary contact allowed) requires at least four tilted squares, excluding all configurations with 15 or more axis-parallel squares over 161 symmetry classes and 574 OR-Tools CP-SAT integer-relaxation subproblems.",
+    "Combined with Gustafsson's 1981 14-flat + 4-tilted construction at side (7 + sqrt 7)/2 = 4.822875655532..., four tilted squares are necessary and sufficient at that side. It is a conditional case exclusion and moves neither bound on unrestricted s(18)."
+  ],
+  "scope": [
+    "README.md",
+    "README.txt",
+    "SHA256SUMS",
+    "census.csv",
+    "locations.png",
+    "n18-14flat-wide-contacts.png",
+    "n18-14flat-wide-exact.json",
+    "n18-15flat-complete-replay.zip",
+    "n18_fifteen_audit.py",
+    "n18_fifteen_census.py",
+    "n18_fifteen_controls.py",
+    "n18_fifteen_first.jsonl",
+    "n18_fifteen_pinned.jsonl",
+    "n18_fifteen_pinned.py",
+    "n18_fifteen_pinned_ordinary.jsonl",
+    "n18_fifteen_refine.jsonl",
+    "n18_fifteen_refine.py",
+    "n18_fifteen_second.jsonl",
+    "n18_fifteen_verified.jsonl",
+    "n18_interior_grid_cover.py",
+    "n18_wide_exact.py",
+    "n18_wide_support_check.py",
+    "requirements.txt"
+  ],
+  "pinned_only": [
+    {
+      "match": "n18-15flat-complete-replay.zip",
+      "reason": "zip archive duplicating the tracked replay scripts and JSONL outputs; pinned by SHA-256 digest only under OR-18"
+    }
+  ]
+}

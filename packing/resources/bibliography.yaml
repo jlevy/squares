@@ -6467,6 +6467,105 @@ sources:
       review). It has a key of its own so the other seven counts do not inherit 271's start
       credit. MIT-licensed; Claude assistance disclosed. No global optimality claim.
       Retained in web/evand-issue1135-2026-12-05/.
+  - key: '[de Winter s264 upper bound 2026-12-02]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-02'
+    lineage: independent
+    credit: de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel
+    short_credit: de Winter after Kodaj et al.
+    note: >-
+      JoostdeWinter/square-packing at f077f8770257bf3c6e0a313f656aefa1449df6e9
+      (2026-12-02T19:17:56Z), attachments/n264-rational.zip, reported in jlevy/squares#1127
+      Part 2: Joost de Winter's exact rational certificate n264.cert (and identical
+      Witness/v2 n264.yaml) for s(264) <= 16.77216830226018607278…, terminating at 67 decimal
+      places, 12-place ceiling 16.772168302261. Refines starting decimal coordinates from
+      prvsiyan/squares-verified-best-of-1105 v51 via goodpjw2008 and jazivxt's Boxed In Sub
+      (already at the 12-place ceiling 16.772168302261, about 8.11e-14 above this
+      certificate) using SLP and Evan Daniel's exactsolve.py (--dps 85 --eps 1e-58), with
+      OpenAI GPT-6.2 Astra assistance disclosed. Measured one to one with T-343 (Tomáš Kodaj,
+      JoeGun, Doğa Özden) with both centres and angles re-optimized and 5 new contacts closed,
+      2.780e-9 below T-343 (633.09x T-343's contraction margin) and 2.775e-9 below T-346.
+      Modified packing data licensed CC BY-SA 4.0 per the archive's README.md and
+      CC-BY-SA-4.0.txt (root repository LICENSE is MIT). Ozden is Özden in the credit's ASCII.
+      Retained in web/de-winter-s264-upper-bound-2026-12-02/.
+  - key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    authors:
+    - zengxiaohan66-ui
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-04'
+    lineage: independent
+    credit: zengxiaohan66-ui
+    note: >-
+      zengxiaohan33/n18-bc-transverse-exclusion at
+      ac1d077c530503332dbf0d5f7151b00cf8d03992 (2026-12-04T08:13:52Z), which
+      jlevy/squares#1133 names: a conditional local branch exclusion at n = 18 and fixed
+      side L = 4.82287 under 14 axis-parallel squares covering the 4x4 mark array minus
+      (t_1, t_1) and (t_1, t_2), four clockwise-rotated squares A, B, C, D in +-0.20
+      center boxes with angles in [-45 deg, 0 deg], and transverse B/C normal separation
+      (16-square BC feasible; ABC, BCD, and ABCD infeasible). Not a bound on s(18). The
+      issue discloses OpenAI Codex assistance. It states no licence and the repository
+      owner (zengxiaohan33) differs from the issue submitter (zengxiaohan66-ui); retained
+      in web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/ under the presumption for a
+      source its author submits (think-mf48).
+  - key: '[de Winter n157 exact side 2026-12-02]'
+    authors:
+    - Joost de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-02'
+    lineage: independent
+    credit: de Winter after Samanyu-dev, Daniel
+    note: >-
+      JoostdeWinter/square-packing at 443a5d2d090001780cb0eba149bb86e2515856a8
+      (2026-12-02T21:27:27Z), which jlevy/squares#1129 names: exact degree-734 minimal
+      side polynomial P_157(W) (27th of 44 real roots, height 780 digits), full symmetric
+      Galois group S_734, and exact side-field reconstruction of all 157 squares of the
+      registered packing T-293 in Q(W). Packing credit stays Joost de Winter after
+      Samanyu-dev; contact tooling builds on Evan Daniel's square-packing tools. Licensed
+      MIT (root LICENSE); archive attachments/exact-157-degree-734.zip pinned by commit
+      and SHA-256 under OR-18 in web/de-winter-n157-exact-side-2026-12-02/.
+  - key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    authors:
+    - zengxiaohan66-ui
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-03'
+    lineage: independent
+    credit: zengxiaohan66-ui
+    note: >-
+      zengxiaohan33/n18-at-least-four-tilted at
+      a0b24b275c08f97933ad5fca8af9ec82302e640a (2026-12-03T07:25:30Z), which
+      jlevy/squares#1131 names: a conditional case exclusion at n = 18 showing that any
+      packing in side L <= 60286/12500 = 4.82288 requires at least four tilted squares
+      (excluding all 15-or-more-flat configurations across 161 symmetry classes and 574
+      OR-Tools CP-SAT subproblems). Not a bound on s(18). Discloses OpenAI Codex
+      assistance. States no licence and carries a repository-owner handle split
+      (zengxiaohan33 vs submitter zengxiaohan66-ui); retained in
+      web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/ under submitter presumption
+      (think-5of4).
+  - key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-02'
+    lineage: independent
+    credit: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou Ltd, Daniel
+    short_credit: de Winter after Hajba et al.
+    note: >-
+      JoostdeWinter/square-packing at fb13a169352a830966c6f1909442771c7cd75d14
+      (2026-12-02T20:12:42Z), which jlevy/squares#1128 names: exact irreducible minimal
+      side polynomials over Q, global real-root indices, full symmetric Galois groups S_d,
+      and side-field coordinate reconstructions for the registered packings at n = 83
+      (degree 672, Chang's polynomial, S_672), n = 84 (degree 640, S_640), and n = 86
+      (degree 258, S_258). Design credits stay as registered; contact work builds on Evan
+      Daniel's tools. Licensed MIT (root LICENSE); archive attachments/exact-83-84-86.zip
+      (2.59 MiB, also bundling non-MIT n83/original.svg) pinned by commit and SHA-256 only
+      under OR-18 in web/de-winter-n83-n84-n86-exact-sides-2026-12-02/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

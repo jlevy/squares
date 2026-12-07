@@ -23362,10 +23362,10 @@ occurrences:
     path: packing/frontier/n-264.md
     record_key: '264'
     field: /reported_upper_bound/improved_by/2
-  expected_text: Kaelan Yim
+  expected_text: Joost de Winter
   start: 0
-  end: 10
-  label: Kaelan Yim
+  end: 15
+  label: Joost de Winter
   role: construction-improver
   disposition: unresolved
   evidence: []
@@ -35591,7 +35591,11 @@ occurrences:
   role: source-author
   disposition: unresolved
   evidence: []
-  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954) is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665 (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human author; owner confirmation of contributor profile pending (issue #1143, review finding F4).'
+  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954)
+    is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665
+    (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human
+    author; owner confirmation of contributor profile pending (issue #1143, review
+    finding F4).'
 - origin:
     path: packing/resources/bibliography.yaml
     record_key: '[Daniel issue 1135 2026-12-05]'
@@ -35672,6 +35676,315 @@ occurrences:
   start: 37
   end: 41
   label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s264 upper bound 2026-12-02]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s264 upper bound 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s264 upper bound 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel
+  start: 16
+  end: 21
+  label: Kodaj
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s264 upper bound 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel
+  start: 23
+  end: 29
+  label: JoeGun
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s264 upper bound 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel
+  start: 31
+  end: 36
+  label: Ozden
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s264 upper bound 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel
+  start: 38
+  end: 45
+  label: jazivxt
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s264 upper bound 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel
+  start: 47
+  end: 53
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    field: /authors/0
+  expected_text: zengxiaohan66-ui
+  start: 0
+  end: 16
+  label: zengxiaohan66-ui
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    field: /credit
+  expected_text: zengxiaohan66-ui
+  start: 0
+  end: 16
+  label: zengxiaohan66-ui
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n157 exact side 2026-12-02]'
+    field: /authors/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n157 exact side 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Daniel
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n157 exact side 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Daniel
+  start: 16
+  end: 27
+  label: Samanyu-dev
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n157 exact side 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Daniel
+  start: 29
+  end: 35
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    field: /authors/0
+  expected_text: zengxiaohan66-ui
+  start: 0
+  end: 16
+  label: zengxiaohan66-ui
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    field: /credit
+  expected_text: zengxiaohan66-ui
+  start: 0
+  end: 16
+  label: zengxiaohan66-ui
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 16
+  end: 21
+  label: Hajba
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 23
+  end: 31
+  label: Cantrell
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 33
+  end: 38
+  label: Chang
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 40
+  end: 49
+  label: Ellsworth
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 51
+  end: 53
+  label: Xu
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 55
+  end: 60
+  label: Couzo
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 62
+  end: 73
+  label: PingYou Ltd
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou
+    Ltd, Daniel
+  start: 75
+  end: 81
+  label: Daniel
   role: prerequisite
   disposition: unresolved
   evidence: []

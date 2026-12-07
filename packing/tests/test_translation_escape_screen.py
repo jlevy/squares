@@ -250,7 +250,8 @@ GOLDEN_UNSTABLE = {
         262,
         # T-344 at 263 changes the screen's outcome across tolerances.
         263,
-        264,
+        # 264 left on 7 December 2026: Joost de Winter's issue-1127 certificate there
+        # (T-355) is stable across tolerances.
         266,
         267,
         # 268 left on 5 November 2026, when the adoption of issue 914 (T-270) wrote a

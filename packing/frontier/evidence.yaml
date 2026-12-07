@@ -69340,3 +69340,776 @@ evidence:
       feasibility, custody, licence, identity, Option D margins and 234 conjecture
       refutation, and does not replay KKT, local-optimality or rigidity diagnostics.
     source_reviewed: '2026-12-06'
+
+  - id: E-de-winter-1127-n264-certificate-report
+    claim: upper-bound
+    scope:
+      n_values: [264]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter s264 upper bound 2026-12-02]'
+    certificate: packing/resources/web/de-winter-s264-upper-bound-2026-12-02/source/attachments/n264-rational.zip
+    replay_status: not-attempted
+    verifiers: []
+    source_reviewed: '2026-12-07'
+    limitations: >-
+      Joost de Winter's issue #1127 Part 2 submission at JoostdeWinter/square-packing@f077f87,
+      retaining attachments/n264-rational.zip (whose modified packing data n264.cert,
+      n264.yaml and packing.svg carry CC BY-SA 4.0 per the enclosed README.md and
+      CC-BY-SA-4.0.txt; root repository LICENSE is MIT). The archive encloses Evan Daniel's
+      two standalone verifiers, replay.py, first_contact.py and squaremath-verification.json.
+      No source program ran here. The maintained replay and the independent review have
+      separate evidence.
+
+  - id: E-de-winter-1127-n264-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [264]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter s264 upper bound 2026-12-02]'
+    certificate: packing/resources/web/de-winter-s264-upper-bound-2026-12-02/source/attachments/n264-rational.zip
+    replay: >-
+      The 7 December maintained import replay retained in
+      packing/resources/web/de-winter-s264-upper-bound-2026-12-02/receipts/exact-certification.json.xz:
+      n264.cert read through the zip-member (evand-cert) adapter with n264.yaml confirmed
+      identical through witness-center-basis, 264 squares and all 34,716 pairs on each route
+      in the positive and both gross controls, 208,296 pair decisions (54.79 route CPU
+      seconds). Both routes accepted the certificate at minimum wall clearance 5e-59 and
+      minimum pair gap 1.000e-58, and refused the duplicate-square and outside-container
+      controls. The retained sharp-controls.json records all sharp controls as expected, at
+      exact contact and 1e-30 beyond it.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    independence:
+      coverage:
+        extent: full
+        unit: The certificate at 264, every square, wall and pair on both maintained routes.
+        checked: 1
+        of: 1
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          The project's earlier verification and import lanes. Their individual tiers and
+          reasoning settings are unrecorded.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: false
+        note: >-
+          The archive records a packing-witness verify GMP run in
+          squaremath-verification.json, which is the first maintained route
+          (V-sqpack-verify), while the maintained routes were written by Claude and the
+          source discloses OpenAI GPT-6.2 Astra assistance (distinct model families).
+          The two maintained routes share parsing, half-angle conversion, exact rational
+          arithmetic and separating axes with each other; the stage 4 review uses separate
+          clean-room code.
+    limitations: >-
+      The first maintained route reproduces the source's packing-witness verify run, and the
+      two maintained routes share certificate parsing, half-angle conversion, exact rational
+      arithmetic and separating axes with each other. The separately retained stage 4 review
+      uses independent standard-library code and also decides separation by exact
+      Sutherland-Hodgman polygon clipping.
+    source_reviewed: '2026-12-07'
+
+  - id: E-de-winter-1127-n264-review-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [264]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter s264 upper bound 2026-12-02]'
+    certificate: packing/resources/web/de-winter-s264-upper-bound-2026-12-02/source/attachments/n264-rational.zip
+    replay: >-
+      The accepted stage 4 review's CPython 3.14.7 run on 6 December 2026 (python -I -B,
+      standard library only), retained in
+      packing/resources/web/de-winter-n264-1127-review-2026-12-06/out/clean-verify-receipt.json.
+      clean_verify_n264.py returned ACCEPT on n264.cert and confirmed n264.yaml encodes the
+      exact same 264 rational squares: all 264 unit norms, all 1,056 wall inequalities and
+      all 34,716 pairs were decided in exact fractions.Fraction arithmetic by both separating
+      axes (no distance filter) and exact Sutherland-Hodgman polygon clipping, agreeing value
+      for value, with all 12 synthetic self-tests and all 10 certificate controls passed.
+      compare_records.py independently verified all 11 Option D comparisons against T-343 and
+      T-346, and run_sqpack_routes.py confirmed both maintained routes and 9 sharp controls.
+    replay_status: passed
+    verifiers:
+    - V-r1127-n264-review-check
+    independence:
+      coverage:
+        extent: full
+        unit: The certificate at 264, every square, wall and pair by both clean-room methods.
+        checked: 1
+        of: 1
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: Separately prompted stage 4 lane r1127-n264-1206, strong tier with standard reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Issue #1127 discloses OpenAI GPT-6.2 Astra assistance. The review was performed by
+          a Gemini agent (distinct model family) whose clean-room verifier used only the
+          Python standard library and read or ran no code from the source archive.
+    independence_record: docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: Gemini AI agent, separately prompted stage 4 lane r1127-n264-1206
+      note: >-
+        Accepted: complete finite feasibility at the exact rational side terminating at 67
+        decimal places (12-place ceiling 16.772168302261), all 12 self-tests and 10
+        certificate controls passed, decisively new under Option D (633.09x T-343's margin).
+        All seven findings are notes; F7 notes CC BY-SA 4.0 licence on the packing data.
+    limitations: >-
+      One blind AI review with two exact geometric methods sharing a parser. No human
+      oversight, second distinct review, or global optimality is established.
+    source_reviewed: '2026-12-07'
+
+  - id: E-n018-zeng-1133-bc-transverse-report
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/source/PROOF.md
+      theorem: >-
+        In [0, 4.82287]^2 with 14 axis-parallel unit squares strictly covering the 4x4
+        mark array (t_i, t_j) minus (t_1, t_1) and (t_1, t_2) (where t_i = 0.99999 +
+        i(L - 2*0.99999)/3) and four clockwise-rotated unit squares A, B, C, D with
+        centers within +-0.20 of (1.31, 1.39), (2.13, 1.96), (1.69, 2.86), and
+        (2.46, 3.51) and angles in [-45 deg, 0 deg] under transverse B/C normal
+        separation, 16-square BC is feasible while 17-square ABC, 17-square BCD, and
+        18-square ABCD are infeasible.
+      scope: >-
+        One restricted local branch at n = 18 and fixed side L = 4.82287: 14 exact
+        axis-parallel squares covering 14 specified marks, four tilted squares restricted
+        to fixed +-0.20 center boxes and clockwise angles [-45 deg, 0 deg], and transverse
+        B/C normal separation. Boundary contact is allowed. It is no bound on s(18) and
+        does not cover the longitudinal B/C separating-normal family or unrestricted
+        orientations.
+      pinpoints: >-
+        PROOF.md and replay/n18_bc_transverse_fit.py, n18_bc_transverse_audit.py,
+        n18_bc_transverse_diagnose.py, and n18_bc_transverse_witness_BC.json: forced
+        axis-parallel rectangles, surviving angle bands, inscribed-core containment,
+        arc-triangle enclosures, transverse B/C normal sign and backward-exclusion bound,
+        d_y >= 1 deduction, eight mark-line chord budgets, integer-mesh rounding
+        allowances (mesh step 1/65536), explicit 16-square witness, and OR-Tools CP-SAT
+        infeasibility runs for ABC, BCD, and ABCD.
+      assumptions:
+        - Packed unit squares have pairwise disjoint interiors and lie in the closed container [0, L]^2.
+        - The source's OR-Tools CP-SAT 9.15.6755 integer-relaxation solver and the review's independent SciPy HiGHS MILP solver correctly decide the finite MILP subproblems (solver-trusted without a proof log).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md, the blind stage 4
+        mathematical review of 6 December 2026: every geometric bound and rounding rule
+        re-derived from first principles with zero soundness gaps, 16-square witness
+        checked in exact rational arithmetic (5/5 controls rejected), and all
+        infeasibility verdicts independently confirmed by a clean-room continuous SciPy
+        HiGHS MILP with +1e-5 outward slack; verdict PROVED, findings F1 to F6 with none
+        blocking or major. One AI review; no human oversight record.
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google), an AI reviewer at the strongest tier and high reasoning, the
+        blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026
+        (think-ofho), prompted separately from the import lane
+      note: >-
+        docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md verified every
+        geometric bound and conservative rounding rule in PROOF.md and replay/, checked
+        the 16-square BC witness in exact rational arithmetic, and independently confirmed
+        BCD, ABCD (full and four bisected splits), and ABC (exhaustive 19-leaf adaptive
+        partition covering 100% of [0, 0.41422]^3) infeasible with a clean-room
+        continuous-coordinate SciPy HiGHS MILP relaxed outward by +1e-5, with three
+        relaxed controls feasible and zero counterexamples across 240 continuous
+        multi-start searches. Minor findings and notes: solver-trusted without proof log
+        (F1), latent 45-degree boundary equality in line_budgets (F2), assert-based audit
+        and tight 6e-16 witness box margin on B (F3), measure-zero local scope (F4),
+        missing licence and zengxiaohan33/zengxiaohan66-ui handle split (F5), and
+        unreferenced archive scripts (F6).
+    limitations: >-
+      Published on GitHub by its author, unrefereed, with OpenAI Codex assistance
+      disclosed. It is a conditional local branch exclusion at fixed L = 4.82287 and
+      bounds no s(n). The infeasibility verdicts rest on agreement between two independent
+      black-box solvers (OR-Tools CP-SAT in the source; continuous SciPy HiGHS with +1e-5
+      outward slack in the review) rather than an exact proof log. The source states no
+      licence and its repository owner handle differs from the submitter handle
+      (think-mf48).
+    source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1133-review-witness-exact
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    certificate: resources/web/zeng-n18-1133-review-2026-12-06/out/witness_exact.json
+    replay: >-
+      From packing/, run .venv/bin/python3
+      resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_witness_exact.py on
+      resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/source/replay/n18_bc_transverse_witness_BC.json.
+    replay_status: passed
+    verifiers: [V-zeng-1133-review-witness-exact]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          all 64 wall inequalities, 120 pair separations, 14 strict interior marks,
+          center boxes, clockwise angles, and transverse B/C separation clearances of the
+          16-square BC witness, plus 5 mutated controls
+    limitations: >-
+      Certifies the positive 16-square BC witness part of issue 1133 in exact rational
+      arithmetic (minimum wall and pair margin 0.13095665, transverse B-normal gap
+      +0.1321051914, C-normal gap +0.1176114395, 5/5 mutated controls rejected); does not
+      decide the 17- and 18-square infeasibility claims.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1133-review-bounds-audit
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    certificate: resources/web/zeng-n18-1133-review-2026-12-06/out/bounds_audit.json
+    replay: >-
+      From packing/, run .venv/bin/python3
+      resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_bounds_audit.py.
+    replay_status: passed
+    verifiers: [V-zeng-1133-review-bounds-audit]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          all geometric bounds, surviving angle-band polygon clippings, chord budgets,
+          and integer-mesh rounding rules stated in PROOF.md
+    limitations: >-
+      Confirms the geometric inequalities and rounding soundness of PROOF.md with zero
+      violations (reproducing surviving band counts {A:21, B:21, C:21, D:17} at step 0.02
+      and {A:28, B:14, C:14, D:22} at step 0.015, 19,404 checks on pruned D bands, 9,471
+      chord-budget checks); does not by itself decide the MILP infeasibility verdicts.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1133-review-milp
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: numerically-checked
+    method: numerical-f64
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    precision: {binary_bits: 53, rounding: nearest-even}
+    tolerance: '1e-5'
+    certificate: resources/web/zeng-n18-1133-review-2026-12-06/out/milp_verify.json
+    replay: >-
+      From packing/, run .venv/bin/python3
+      resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_milp_verify.py
+      --workers 4 --time-limit 45.
+    replay_status: passed
+    verifiers: [V-zeng-1133-review-milp]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          BCD (17 squares), full ABCD (18 squares), four B/C bisected ABCD splits, and an
+          exhaustive 19-leaf adaptive angle partition of ABC covering 100% of [0, 0.41422]^3
+    limitations: >-
+      Clean-room continuous-coordinate SciPy HiGHS MILP with +1e-5 outward slack on every
+      constraint independently confirms every infeasibility claim (with three relaxed
+      negative controls returning FEASIBLE). Trusts floating-point HiGHS without an exact
+      proof log; cited by the case record rather than raising T-356 above V3/C1.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1133-review-search
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: numerically-checked
+    method: numerical-f64
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    precision: {binary_bits: 53, rounding: nearest-even}
+    tolerance: '1e-7'
+    certificate: resources/web/zeng-n18-1133-review-2026-12-06/out/search.json
+    replay: >-
+      From packing/, run .venv/bin/python3
+      resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_search.py --starts 80.
+    replay_status: passed
+    verifiers: [V-zeng-1133-review-search]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          random multi-start continuous L-BFGS-B plus Powell polish searches across ABC,
+          BCD, and ABCD (80 starts each) plus 30 positive-control starts for BC
+        checked: 240
+        of: 240
+    limitations: >-
+      Found 7/30 valid 16-square BC packings (positive control, best clearance +0.006351)
+      and 0/80 valid packings for each of ABC (-0.007388), BCD (-0.006711), and ABCD
+      (-0.053848). Local search sample only; derives no rung.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n157-de-winter-1129-exact-side-report
+    claim: derived-structure
+    scope: {n_values: [157]}
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n157 exact side 2026-12-02]'
+    certificate: packing/resources/web/de-winter-n157-exact-side-2026-12-02/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at 443a5d2d090001780cb0eba149bb86e2515856a8
+      (2026-12-02T21:27:27Z), archive attachments/exact-157-degree-734.zip (4,779,552
+      bytes, SHA-256 6d7dd304b79fb2291593f54092c66427bed67bcabba92a898a0243a00e5f1f51,
+      pinned by digest under OR-18), reports that the exact algebraic side of the
+      registered 157-square packing T-293 is the 27th of 44 real roots of a primitive
+      irreducible degree-734 integer polynomial P_157(W) (height 780 digits) with Galois
+      group S_734, together with an exact reconstruction of all 157 squares in Q(W). No
+      new layout or global optimality is claimed. This entry records the external report;
+      deterministic clean-room verification is in E-n157-de-winter-1129-review-exact-side.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n157-de-winter-1129-review-exact-side
+    claim: derived-structure
+    scope: {n_values: [157]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n157 exact side 2026-12-02]'
+    certificate: packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/algebraic_bridges_receipt.json
+    replay: >-
+      Extract attachments/exact-157-degree-734.zip at commit
+      443a5d2d090001780cb0eba149bb86e2515856a8 and run verify_polys_galois_roots.py,
+      verify_tight_roots_and_controls.py, verify_geometry_and_algebra.py, and
+      verify_algebraic_bridges.py from
+      packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/ under Python
+      3.14.7 with gmpy2, mpmath, numpy, and sympy.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1128-1129-review-polys
+      - V-de-winter-1128-1129-review-tight-roots
+      - V-de-winter-1128-1129-review-geometry
+      - V-de-winter-1128-1129-review-bridges
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          archive SHA-256 provenance, primitivity, global real-root count (44) and index
+          (27) via Mobius-Descartes, irreducibility over Q, Galois group S_734 on disjoint
+          fresh primes (2011, 2017, 2027, 2081), width 2e-1750 root sub-bracket, all five
+          exact Z[W] divisibilities Q_k P_157 = H_k (up to degree 13,194), Krawczyk
+          uniqueness, all 54 coordinate-circuit pivots, all 628 wall inequalities, and all
+          12,246 pair inequalities, plus polynomial, Galois, and geometry negative controls
+    limitations: >-
+      Run on 6 December 2026 by the blind stage 4 review (lane r1128-1129-1206, Gemini
+      family) with clean-room scripts written before reading any producer Python code,
+      zero Monte Carlo steps. Trusts CPython 3.14.7, gmpy2 2.3.1, mpmath 1.3.0, numpy
+      2.5.2 (bounded int64 with overflow guards), and sympy 1.14.0. Establishes exact
+      algebraic realization of T-293 at side 12.9933026113432236413372794... (1.3493e-59
+      below T-293's rational house side); establishes no lower bound or global optimality.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1131-four-tilted-report
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/README.md
+      theorem: >-
+        Any packing of 18 unit squares with pairwise disjoint interiors in a square of
+        side L <= 60286/12500 = 4.82288 (boundary contact allowed) has at least four
+        tilted squares; all configurations with 15 or more axis-parallel squares are
+        infeasible.
+      scope: >-
+        Conditional case exclusion over the codimension-15 family of 18-square packings
+        with at least 15 strictly axis-parallel squares at side L <= 60286/12500 =
+        4.82288, with no angle restriction on the remaining <= 3 tilted squares. Boundary
+        contact is allowed. Moves neither bound on unrestricted s(18).
+      pinpoints: >-
+        README.md, README.txt, census.csv, n18_fifteen_census.py, n18_fifteen_refine.py,
+        n18_fifteen_pinned.py, n18_fifteen_audit.py, n18_fifteen_controls.py, and the
+        574-leaf OR-Tools CP-SAT outputs (n18_fifteen_first.jsonl, second, refine, pinned,
+        pinned_ordinary, verified.jsonl).
+      assumptions:
+        - Packed unit squares have pairwise disjoint interiors and lie in the closed container [0, L]^2.
+        - The source's 574 OR-Tools CP-SAT 9.15.6755 integer-relaxation subproblems (135/205 stratified leaves independently confirmed INFEASIBLE by clean-room SciPy HiGHS; 439 leaves un-replayed here) correctly decide infeasibility.
+      audit_record: >-
+        docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md, the blind
+        stage 4 review of 6 December 2026: geometric reduction, 4,900 -> 241 -> 161
+        symmetry census, conservative integer relaxation, and 100% 574-leaf cover verified
+        with zero soundness gaps; 135/205 stratified leaves independently confirmed
+        INFEASIBLE via clean-room HiGHS MILP (0 FEASIBLE, 4/4 controls FEASIBLE);
+        600-start SLP search found zero counterexamples and proved exact bracket
+        4.82288 < s_15flat(18) <= 243853/50000 = 4.87706. One AI review; 439 leaves
+        un-replayed pending full solver pass (F1).
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google), strongest tier and high reasoning, blind stage 4 review lane
+        r1131-1206 of the intake pass of 6 December 2026 (think-3huz), prompted separately
+        from the import lane
+      note: >-
+        docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md found zero
+        soundness gaps in the geometric reduction, census, or 574-leaf cover, confirmed
+        135/205 stratified leaves INFEASIBLE via clean-room HiGHS MILP (51/51 tested group
+        and pair leaves INFEASIBLE, 4/4 sharp controls FEASIBLE), and found no prior
+        published proof in the archived literature. Moderate finding F1: 439 of 574 leaves
+        remain un-replayed pending a full OR-Tools or pose-split HiGHS pass (~40 CPU-min).
+        Minor findings: missing -O guard in audit/controls scripts (F2), fragile sentinel
+        and top-level ortools import (F3), missing licence and zengxiaohan33/zengxiaohan66-ui
+        handle split (F6).
+    limitations: >-
+      Published on GitHub by its author, unrefereed, with OpenAI Codex assistance
+      disclosed. Moves neither bound on unrestricted s(18). Only 135 of the 574 CP-SAT
+      leaves were independently re-solved here via clean-room HiGHS (leaving 439 leaves
+      resting on the source's archived CP-SAT outputs until a full 574-leaf replay runs).
+      No licence stated and repo-owner handle differs from submitter (think-5of4).
+    source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1131-review-audit
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    certificate: resources/web/zeng-n18-1131-review-2026-12-06/out/geometry-audit.json
+    replay: >-
+      From packing/, run .venv/bin/python3 on r1131_audit_inventory.py,
+      r1131_audit_geometry.py, and r1131_mutations.py in
+      resources/web/zeng-n18-1131-review-2026-12-06/programs/.
+    replay_status: passed
+    verifiers: [V-zeng-1131-review-audit]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          24-file SHA-256 inventory, 4,900 -> 241 -> 161 symmetry census, 100% 574-leaf
+          decision-tree cover, exact-rational marks/wall/chord/rounding inequalities, and
+          mutation tests of the 14-flat witness scripts
+    limitations: >-
+      Verifies the geometric reduction, census, and 574-leaf tree cover in exact rational
+      arithmetic; does not re-solve the 574 CP-SAT MILP leaves.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1131-review-highs-sample
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: numerically-checked
+    method: numerical-f64
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    precision: {binary_bits: 53, rounding: nearest-even}
+    tolerance: '1e-7'
+    certificate: resources/web/zeng-n18-1131-review-2026-12-06/out/highs-stratified-audit.json
+    replay: >-
+      From packing/, run .venv/bin/python3
+      resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_audit.py.
+    replay_status: passed
+    verifiers: [V-zeng-1131-review-highs-audit]
+    independence:
+      coverage:
+        extent: sample
+        unit: >-
+          stratified leaves of the 574-leaf proof (205 tested: 135 INFEASIBLE including
+          51/51 tested group and pair leaves, 0 FEASIBLE, 70 UNKNOWN at time cap; 4/4
+          sharp controls FEASIBLE)
+        checked: 135
+        of: 574
+    limitations: >-
+      Stratified clean-room HiGHS MILP sample confirming 135/574 leaves INFEASIBLE with 0
+      FEASIBLE and 4/4 controls FEASIBLE; 439 leaves remain un-replayed pending a full
+      OR-Tools or pose-split HiGHS pass. Sampled evidence; derives no rung above C1.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1131-review-search
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: numerically-checked
+    method: numerical-f64
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    precision: {binary_bits: 53, rounding: nearest-even}
+    tolerance: '1e-7'
+    certificate: resources/web/zeng-n18-1131-review-2026-12-06/out/counterexample-search.json
+    replay: >-
+      From packing/, run .venv/bin/python3
+      resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_search.py and
+      r1131_verify_best_15flat.py.
+    replay_status: passed
+    verifiers: [V-zeng-1131-review-search]
+    independence:
+      coverage:
+        extent: sample
+        unit: >-
+          600 two-phase SLP counterexample starts across 4 start modes (585 valid, 0
+          below 4.82288, least side 4.877008; rationalized exact 15-flat witness at
+          243853/50000 = 4.87706)
+        checked: 585
+        of: 600
+    limitations: >-
+      Local continuous counterexample search plus exact-rational 15-flat witness at
+      243853/50000 = 4.87706 (72 walls, 153 pairs); sample only, derives no rung.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n083-de-winter-1128-exact-side-report
+    claim: derived-structure
+    scope: {n_values: [83]}
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+      theorem: >-
+        The exact side of the registered 83-square packing (T-101/T-155, Hajba/Cantrell/
+        Chang/Ellsworth) is the 27th of 52 real roots of Allen Chang's primitive
+        irreducible degree-672 integer polynomial P_83(W) (height 724 digits, about
+        9.63475764863108202926) with full symmetric Galois group S_672.
+      scope: >-
+        Exact algebraic characterization of the registered 83-square configuration; no new
+        layout, lower bound, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@fb13a169352a830966c6f1909442771c7cd75d14,
+        attachments/exact-83-84-86.zip (n83/side-polynomial.json, geometry, active
+        contacts, and discriminant bridge).
+      assumptions:
+        - Deterministic replay of the upstream multivariate elimination and 503-prime discriminant bridge awaits a FLINT run (review F-1; sampled on fresh primes here).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md:
+        clean-room deterministic verification of packing geometry at the Krawczyk zero,
+        active contacts, polynomial primitivity, global real-root count (52) and index
+        (27), irreducibility over Q, and S_672 Galois group on disjoint fresh primes
+        (2011, 2017, 2027, 2039, 2137); elimination bridge audited and sampled (F-1).
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google), strong sub-agent tier and medium reasoning, blind stage 4 review
+        lane r1128-1129-1206 (think-zd7q), prompted separately from the import lane
+      note: >-
+        docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+        independently verified geometry, contacts, Chang's polynomial match, primitivity,
+        real-root index 27/52, irreducibility, and G = S_672 deterministically clean-room;
+        full elimination bridge replay in python-flint remains pending (F-1).
+    limitations: >-
+      Bulk archive attachments/exact-83-84-86.zip (2.59 MiB) is pinned by SHA-256 only
+      under OR-18 (non-MIT n83/original.svg is not copied into Git). Stands at V3/C1
+      until the ~10 CPU-minute python-flint elimination bridge replay runs.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n084-de-winter-1128-exact-side-report
+    claim: derived-structure
+    scope: {n_values: [84]}
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+      theorem: >-
+        The exact side of the registered 84-square packing (T-174, Xu/Couzo/PingYou Ltd)
+        is the 5th of 18 real roots of a primitive irreducible degree-640 integer
+        polynomial P_84(W) (height 585 digits, about 9.69793479901492130707) with full
+        symmetric Galois group S_640.
+      scope: >-
+        Exact algebraic characterization of the registered 84-square configuration; no new
+        layout, lower bound, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@fb13a169352a830966c6f1909442771c7cd75d14,
+        attachments/exact-83-84-86.zip (n84/side-polynomial.json, geometry, generator
+        divisibility, and elimination bridge).
+      assumptions:
+        - Deterministic replay of the upstream multivariate elimination from the contact equations to the generator polynomial awaits a FLINT run (review F-1; P_gen,84 | D^640 P_84(N/D) was verified deterministically in Z[t_0] here).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md:
+        clean-room deterministic verification of packing geometry at the Krawczyk zero,
+        active contacts, primitivity, global real-root count (18) and index (5),
+        irreducibility over Q, S_640 Galois group on disjoint fresh primes (2011, 2017,
+        2027, 2029, 2039, 2089), and Z[t_0] generator divisibility; upstream elimination
+        audited pending FLINT replay (F-1).
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google), strong sub-agent tier and medium reasoning, blind stage 4 review
+        lane r1128-1129-1206 (think-zd7q), prompted separately from the import lane
+      note: >-
+        docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+        independently verified geometry, contacts, primitivity, real-root index 5/18,
+        irreducibility, G = S_640, and Z[t_0] divisibility deterministically clean-room;
+        upstream multivariate elimination awaits FLINT replay (F-1).
+    limitations: >-
+      Bulk archive attachments/exact-83-84-86.zip is pinned by SHA-256 only under OR-18.
+      Stands at V3/C1 until the upstream FLINT elimination replay runs.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n086-de-winter-1128-exact-side-report
+    claim: derived-structure
+    scope: {n_values: [86]}
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/README.md
+      theorem: >-
+        The exact side of the registered 86-square packing (T-174, Xu/Couzo/PingYou Ltd)
+        is the 4th of 20 real roots of a primitive irreducible degree-258 integer
+        polynomial P_86(W) (height 318 digits, about 9.82053540749674220987) with full
+        symmetric Galois group S_258.
+      scope: >-
+        Exact algebraic characterization of the registered 86-square configuration; no new
+        layout, lower bound, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@fb13a169352a830966c6f1909442771c7cd75d14,
+        attachments/exact-83-84-86.zip (n86/side-polynomial.json, geometry, and
+        multivariate elimination bridge).
+      assumptions:
+        - Deterministic replay of the upstream Sylvester elimination resultant awaits a FLINT run (review F-1; sampled on fresh primes here).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md:
+        clean-room deterministic verification of packing geometry at the Krawczyk zero,
+        active contacts, primitivity, global real-root count (20) and index (4),
+        irreducibility over Q, and S_258 Galois group on disjoint fresh primes (2011, 2017,
+        2039, 2053, 2111, 2137); Sylvester bridge sampled on fresh primes pending FLINT
+        replay (F-1).
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google), strong sub-agent tier and medium reasoning, blind stage 4 review
+        lane r1128-1129-1206 (think-zd7q), prompted separately from the import lane
+      note: >-
+        docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+        independently verified geometry, contacts, primitivity, real-root index 4/20,
+        irreducibility, and G = S_258 deterministically clean-room; Sylvester resultant
+        bridge awaits FLINT replay (F-1).
+    limitations: >-
+      Bulk archive attachments/exact-83-84-86.zip is pinned by SHA-256 only under OR-18.
+      Stands at V3/C1 until the upstream FLINT elimination replay runs.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n083-n084-n086-de-winter-1128-review-components
+    claim: derived-structure
+    scope: {n_values: [83, 84, 86]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    certificate: packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/polys_galois_roots_receipt.json
+    replay: >-
+      Extract attachments/exact-83-84-86.zip at commit
+      fb13a169352a830966c6f1909442771c7cd75d14 and run verify_polys_galois_roots.py,
+      verify_tight_roots_and_controls.py, verify_geometry_and_algebra.py, and
+      verify_algebraic_bridges.py from
+      packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1128-1129-review-polys
+      - V-de-winter-1128-1129-review-tight-roots
+      - V-de-winter-1128-1129-review-geometry
+      - V-de-winter-1128-1129-review-bridges
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          deterministic clean-room verification of packing geometry, contacts, primitivity,
+          global real-root indices, irreducibility, and S_d Galois groups for n = 83, 84,
+          and 86, plus fresh-prime sampling of the multivariate elimination bridges
+        checked: 3
+        of: 3
+    limitations: >-
+      Decides the geometry, contacts, polynomials, global real-root indices,
+      irreducibility, and S_d Galois groups deterministically, while sampling (rather than
+      deterministically replaying) the upstream multivariate elimination bridges pending
+      python-flint; cited by n-083.md, n-084.md, and n-086.md so T-359..T-361 stay at
+      V3/C1 until the full FLINT replay runs.
+    source_reviewed: '2026-12-06'

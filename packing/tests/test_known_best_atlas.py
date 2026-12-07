@@ -98,9 +98,8 @@ from sqpack.yamlio import safe_load
 #: Francisco Couzo's issue 678 packet (T-223), and that of 15 November n = 147 onto Roberto
 #: Ono's issue 985 packet (T-302), and that of 18 November n = 262 onto Mykhailo
 #: Polkovskyi's issue 1009 packet (T-319). On 21 November n = 109 moved to Samanyu-dev's
-#: On 21 November n = 109 moved to Samanyu-dev's canonical packet (T-335); on 22 November
-#: n = 202 moved to the GeiserX quadratic packet (T-344); on 7 December n = 234 moved to
-#: Evan Daniel's issue-1135 packet (T-349).
+#: canonical packet (T-335); on 22 November n = 202 moved to the GeiserX quadratic packet
+#: (T-344); on 7 December n = 234 moved to Evan Daniel's issue-1135 packet (T-349).
 GOLDEN_DERIVED_ABOVE_100: dict[str, int] = {"n=1..100": 0, "n=1..200": 20, "n=1..324": 36}
 #: The cases whose retained upstream rendering is the UnitSquare release, per corpus.
 GOLDEN_UNITSQUARE: dict[str, set[int]] = {
@@ -2742,7 +2741,8 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     printed credit block. The cases for 127 and 305 credit Joshua Levy in prose for the
     regularization certificates, outside their construction credit fields.
     T-343 adds Özden's improvement credit at 264 and the print holds his name there too.
-    T-346 adds Kaelan Yim's at 264, a name the block does not print, held alike."""
+    T-346 briefly added Kaelan Yim's at 264, and T-355 replaces it with Joost de Winter's
+    refinement (a name already printed), leaving Kodaj, JoeGun and Özden held at 264."""
     held = known_best_builder.PRINT_CREDIT_HELD
     assert held == {
         **dict.fromkeys((202, 259, 263), ("Sergio Fernández Rubio",)),
@@ -2754,7 +2754,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         90: ("jazivxt",),
         109: ("Samanyu-dev",),
         **dict.fromkeys((204, 232, 305), ("Tomáš Kodaj", "JoeGun")),
-        264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden", "Kaelan Yim"),
+        264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden"),
     }
     record = json.loads((ATLAS / "bound-citations.json").read_text(encoding="utf-8"))
     citations = {entry["n"]: entry for entry in record["citations"]["entries"]}
@@ -2774,7 +2774,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (127, ["Joost de Winter"], []),
         (204, ["Tomáš Kodaj"], ["JoeGun"]),
         (232, ["Tomáš Kodaj"], ["JoeGun"]),
-        (264, ["Tomáš Kodaj"], ["JoeGun", "Doğa Özden", "Kaelan Yim"]),
+        (264, ["Tomáš Kodaj"], ["JoeGun", "Doğa Özden", "Joost de Winter"]),
         (305, ["Tomáš Kodaj"], ["JoeGun", "Joost de Winter"]),
         (237, ["Doğa Özden"], []),
         (268, ["Joost de Winter"], []),
@@ -2789,7 +2789,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     assert citations[299]["upper"]["text"] == "de Winter 2026, GitHub"
     assert citations[109]["upper"]["text"] == "Samanyu-dev 2026, GitHub"
     assert citations[109]["upper"]["confirmed_by"] == ["T-335"]
-    assert citations[264]["upper"]["confirmed_by"] == ["T-346"]
+    assert citations[264]["upper"]["confirmed_by"] == ["T-355"]
     for n in (260,):
         reported = build_bound_citations.load_case(n)["reported_upper_bound"]
         assert reported["found_by"] == ["Evan Daniel"]
@@ -2828,10 +2828,9 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         "JoeGun",
         "Samanyu-dev",
         "Fernández Rubio",
-        # T-346 credits Kaelan Yim as an improver at 264 from 7 December 2026.
-        "Yim",
     }
     assert all(name not in lines for name in released - names)
+    assert "Yim" not in released
     drawn = ET.fromstring((ATLAS / "known-best-1-100.svg").read_text(encoding="utf-8"))
     assert drawn.get("height") == str(height) == "3898"
 

@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **307** programs: **59** external and **248** first-party; **214** decide claims and **93** check premises.
-- **836** of **1086** evidence entries name the programs that verified them: 424 independently re-implemented, 329 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **319** programs: **59** external and **260** first-party; **226** decide claims and **93** check premises.
+- **847** of **1104** evidence entries name the programs that verified them: 435 independently re-implemented, 329 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 164 | 178 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 154 | 176 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 165 | 179 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 155 | 177 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -339,6 +339,18 @@ second implementation agrees.
 | [`V-karakus-1117-review-bridge`](#v-karakus-1117-review-bridge) | Bridge.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-karakus-1117-review-manuscript-checks`](#v-karakus-1117-review-manuscript-checks) | r1117_manuscript_checks.py | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-evand-1135-review-check`](#v-evand-1135-review-check) | cleanroom_verify.py | Squares Project (Levy) | first-party | decides | 1 | 8 |
+| [`V-r1127-n264-review-check`](#v-r1127-n264-review-check) | clean_verify_n264.py with compare_records.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-zeng-1133-review-witness-exact`](#v-zeng-1133-review-witness-exact) | r1133_witness_exact.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-zeng-1133-review-bounds-audit`](#v-zeng-1133-review-bounds-audit) | r1133_bounds_audit.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-zeng-1133-review-milp`](#v-zeng-1133-review-milp) | r1133_milp_verify.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-zeng-1133-review-search`](#v-zeng-1133-review-search) | r1133_search.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-de-winter-1128-1129-review-polys`](#v-de-winter-1128-1129-review-polys) | verify_polys_galois_roots.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
+| [`V-de-winter-1128-1129-review-tight-roots`](#v-de-winter-1128-1129-review-tight-roots) | verify_tight_roots_and_controls.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
+| [`V-de-winter-1128-1129-review-geometry`](#v-de-winter-1128-1129-review-geometry) | verify_geometry_and_algebra.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
+| [`V-de-winter-1128-1129-review-bridges`](#v-de-winter-1128-1129-review-bridges) | verify_algebraic_bridges.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
+| [`V-zeng-1131-review-audit`](#v-zeng-1131-review-audit) | r1131_audit_geometry.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-zeng-1131-review-highs-audit`](#v-zeng-1131-review-highs-audit) | r1131_highs_audit.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-zeng-1131-review-search`](#v-zeng-1131-review-search) | r1131_search.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 
 ## By Program
 
@@ -1683,6 +1695,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
 | `E-geiserx-1037-quadratic-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both original quadratic configurations and their two full-certificate gross controls. | T-344 |
 | `E-evand-1135-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 8 of 8: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
+| `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1851,6 +1864,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-ozden-1099-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | T-343 |
 | `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
 | `E-evand-1135-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 8 of 8: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
+| `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -6174,6 +6188,201 @@ The accepted stage 4 review's clean-room exact rational checker for Evan Daniel'
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-evand-1135-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All sixteen certificates of issue 1135 (eight primary and eight regularized views), every square, wall and pair by two exact methods with 112 controls. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
+
+### `V-r1127-n264-review-check`
+
+**clean_verify_n264.py with compare_records.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+The accepted stage 4 review's clean-room exact rational checker for Joost de Winter's 264-square certificate (#1127 Part 2), written using the Python standard library only before reading any source script or repository verifier. It decides all 264 unit norms, all 1,056 wall inequalities and all 34,716 pairs by two independent geometric methods (separating axes without distance filter and exact Sutherland-Hodgman polygon clipping) in fractions.Fraction, checks exact geometric equality with n264.yaml, and runs 12 synthetic self-tests and 10 full-packing controls. compare_records.py independently recomputes all Option D, contraction-margin, identity and contact-graph comparisons against T-343 and T-346.
+
+- Source: [`packing/resources/web/de-winter-n264-1127-review-2026-12-06/programs/clean_verify_n264.py`](../../packing/resources/web/de-winter-n264-1127-review-2026-12-06/programs/clean_verify_n264.py), [`packing/resources/web/de-winter-n264-1127-review-2026-12-06/programs/compare_records.py`](../../packing/resources/web/de-winter-n264-1127-review-2026-12-06/programs/compare_records.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md)
+- Independence: its authors read mathematics, specification, certificate-format, producer-output; it shares none of the producer’s code; written by Gemini (Google) (Separately prompted stage 4 review lane r1127-n264-1206, strong tier with standard reasoning), with its own prompt and code; authorship in common with the producer’s: none, Issue #1127 discloses OpenAI GPT-6.2 Astra assistance. This reviewer is a Gemini agent (distinct model family). None of the source archive's Python programs was read or run, and clean_verify_n264.py uses only the Python standard library.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1127-n264-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: The certificate at 264, every square, wall and pair by both clean-room methods. | T-355 |
+
+### `V-zeng-1133-review-witness-exact`
+
+**r1133_witness_exact.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact-rational verifier for the 16-square BC witness of issue 1133: checks all 64 wall inequalities, all 120 pair separations, strict interior coverage of all 14 marks, +-0.20 center boxes, clockwise angles, and transverse B/C normal separation clearance, plus five mutated negative controls.
+
+- Source: [`packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_witness_exact.py`](../../packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_witness_exact.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md`](../../docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026 (think-ofho), strongest tier and high reasoning), with its own prompt and code; authorship in common with the producer’s: none, The source discloses OpenAI Codex assistance; this clean-room program was written by Gemini (Google) from the mathematical statement and imports nothing from the source.
+- Note: Kept with its receipt out/witness_exact.json in the zeng-n18-1133-review-2026-12-06 packet.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1133-review-witness-exact` | replayed here | independently re-implemented, clean-room | full: all 64 wall inequalities, 120 pair separations, 14 strict interior marks, center boxes, clockwise angles, and transverse B/C separation clearances of the 16-square BC witness, plus 5 mutated controls | - |
+
+### `V-zeng-1133-review-bounds-audit`
+
+**r1133_bounds_audit.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room audit of all geometric bounds and conservative rounding rules in PROOF.md of issue 1133: forced rectangles, exact polygon clipping of surviving angle bands, dense checks of pruned bands, inscribed-core and arc-triangle enclosures, transverse B/C normal sign, d_y >= 1 commutation, mark-line chord budgets, and integer-mesh rounding allowances.
+
+- Source: [`packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_bounds_audit.py`](../../packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_bounds_audit.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md`](../../docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026 (think-ofho), strongest tier and high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written by Gemini (Google) independently of the OpenAI Codex-assisted source.
+- Note: Kept with its receipt out/bounds_audit.json in the zeng-n18-1133-review-2026-12-06 packet.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1133-review-bounds-audit` | replayed here | independently re-implemented, clean-room | full: all geometric bounds, surviving angle-band polygon clippings, chord budgets, and integer-mesh rounding rules stated in PROOF.md | - |
+
+### `V-zeng-1133-review-milp`
+
+**r1133_milp_verify.py** · Squares Project (Levy) · first-party · decides · Python · numerical-f64
+
+Clean-room continuous-coordinate SciPy HiGHS MILP verifier (outward slack +1e-5 on every constraint) for the infeasibility claims of issue 1133: decides BCD, full ABCD, four B/C angle-bisected ABCD subproblems, and an exhaustive 19-leaf adaptive angle partition of ABC, with relaxed feasible negative controls.
+
+- Source: [`packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_milp_verify.py`](../../packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_milp_verify.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md`](../../docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026 (think-ofho), strongest tier and high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Independent continuous formulation using SciPy HiGHS rather than the source's discretized OR-Tools CP-SAT model; solver-trusted without a proof log.
+- Note: Kept with its receipt out/milp_verify.json in the zeng-n18-1133-review-2026-12-06 packet.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1133-review-milp` | replayed here | independently re-implemented, clean-room | full: BCD (17 squares), full ABCD (18 squares), four B/C bisected ABCD splits, and an exhaustive 19-leaf adaptive angle partition of ABC covering 100% of [0, 0.41422]^3 | - |
+
+### `V-zeng-1133-review-search`
+
+**r1133_search.py** · Squares Project (Levy) · first-party · decides · Python · numerical-f64
+
+Multi-start continuous optimizer (L-BFGS-B plus Powell polish, 80 random starts per case plus 30 positive-control starts for BC) searching for counterexamples to the issue 1133 branch exclusion.
+
+- Source: [`packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_search.py`](../../packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_search.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md`](../../docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026 (think-ofho), strongest tier and high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Independent continuous counterexample search written by Gemini (Google) from the mathematical statement without importing producer code.
+- Note: Kept with its receipt out/search.json in the zeng-n18-1133-review-2026-12-06 packet.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1133-review-search` | replayed here | independently re-implemented, clean-room | full, 240 of 240: random multi-start continuous L-BFGS-B plus Powell polish searches across ABC, BCD, and ABCD (80 starts each) plus 30 positive-control starts for BC | - |
+
+### `V-de-winter-1128-1129-review-polys`
+
+**verify_polys_galois_roots.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room verifier for archive SHA-256 provenance, polynomial primitivity, exact global real-root count and index via binary-splitting Mobius-Descartes in Z[x] (gmpy2), irreducibility over Q, and full symmetric Galois group S_d via both author primes and disjoint fresh primes (> 2003) for n = 83, 84, 86, and 157 (side and half-angle polynomials).
+
+- Source: [`packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_polys_galois_roots.py`](../../packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_polys_galois_roots.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1128-1129-1206 of the intake pass of 6 December 2026 (think-zd7q, think-kmwe), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) from archive JSON schemas and mathematical definitions without reading producer Python scripts; producer credits OpenAI GPT-6.2 Astra / Codex (and Claude commit trailers).
+- Note: Kept with receipt out/polys_galois_roots_receipt.json in de-winter-1128-1129-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n157-de-winter-1129-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, global real-root count (44) and index (27) via Mobius-Descartes, irreducibility over Q, Galois group S_734 on disjoint fresh primes (2011, 2017, 2027, 2081), width 2e-1750 root sub-bracket, all five exact Z[W] divisibilities Q_k P_157 = H_k (up to degree 13,194), Krawczyk uniqueness, all 54 coordinate-circuit pivots, all 628 wall inequalities, and all 12,246 pair inequalities, plus polynomial, Galois, and geometry negative controls | T-357 |
+| `E-n083-n084-n086-de-winter-1128-review-components` | replayed here | independently re-implemented, clean-room | full, 3 of 3: deterministic clean-room verification of packing geometry, contacts, primitivity, global real-root indices, irreducibility, and S_d Galois groups for n = 83, 84, and 86, plus fresh-prime sampling of the multivariate elimination bridges | - |
+
+### `V-de-winter-1128-1129-review-tight-roots`
+
+**verify_tight_roots_and_controls.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room verifier certifying width 2e-1750 root sub-brackets (mpmath.iv at dps = 2400), opposite endpoint signs, non-zero derivative, strict positivity of r_house - alpha to 30+ digits, and six polynomial and Galois negative controls for n = 83, 84, 86, and 157.
+
+- Source: [`packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_tight_roots_and_controls.py`](../../packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_tight_roots_and_controls.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1128-1129-1206 of the intake pass of 6 December 2026 (think-zd7q, think-kmwe), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) independently of the producer scripts.
+- Note: Kept with receipt out/tight_roots_and_controls_receipt.json in de-winter-1128-1129-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n157-de-winter-1129-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, global real-root count (44) and index (27) via Mobius-Descartes, irreducibility over Q, Galois group S_734 on disjoint fresh primes (2011, 2017, 2027, 2081), width 2e-1750 root sub-bracket, all five exact Z[W] divisibilities Q_k P_157 = H_k (up to degree 13,194), Krawczyk uniqueness, all 54 coordinate-circuit pivots, all 628 wall inequalities, and all 12,246 pair inequalities, plus polynomial, Galois, and geometry negative controls | T-357 |
+| `E-n083-n084-n086-de-winter-1128-review-components` | replayed here | independently re-implemented, clean-room | full, 3 of 3: deterministic clean-room verification of packing geometry, contacts, primitivity, global real-root indices, irreducibility, and S_d Galois groups for n = 83, 84, and 86, plus fresh-prime sampling of the multivariate elimination bridges | - |
+
+### `V-de-winter-1128-1129-review-geometry`
+
+**verify_geometry_and_algebra.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room verifier certifying Krawczyk uniqueness, unit-square identities, all 4n wall inequalities, all C(n,2) pair inequalities, exact algebraic contact identities, n = 157 side-field embedding into the Krawczyk basin, all 54 coordinate-circuit pivots, and four geometry negative controls.
+
+- Source: [`packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_geometry_and_algebra.py`](../../packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_geometry_and_algebra.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1128-1129-1206 of the intake pass of 6 December 2026 (think-zd7q, think-kmwe), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) independently of the producer scripts.
+- Note: Kept with receipt out/geometry_and_contacts_receipt.json in de-winter-1128-1129-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n157-de-winter-1129-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, global real-root count (44) and index (27) via Mobius-Descartes, irreducibility over Q, Galois group S_734 on disjoint fresh primes (2011, 2017, 2027, 2081), width 2e-1750 root sub-bracket, all five exact Z[W] divisibilities Q_k P_157 = H_k (up to degree 13,194), Krawczyk uniqueness, all 54 coordinate-circuit pivots, all 628 wall inequalities, and all 12,246 pair inequalities, plus polynomial, Galois, and geometry negative controls | T-357 |
+| `E-n083-n084-n086-de-winter-1128-review-components` | replayed here | independently re-implemented, clean-room | full, 3 of 3: deterministic clean-room verification of packing geometry, contacts, primitivity, global real-root indices, irreducibility, and S_d Galois groups for n = 83, 84, and 86, plus fresh-prime sampling of the multivariate elimination bridges | - |
+
+### `V-de-winter-1128-1129-review-bridges`
+
+**verify_algebraic_bridges.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room verifier certifying exact deterministic Z[W] divisibility Q_k P_157 = H_k for all five equations of n = 157 (up to degree 13,194 / 50,273 bits) and nonrationality of coordinates in Q(W), plus algebraic bridges and controls for n = 83, 84, 86.
+
+- Source: [`packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_algebraic_bridges.py`](../../packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_algebraic_bridges.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md`](../../docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1128-1129-1206 of the intake pass of 6 December 2026 (think-zd7q, think-kmwe), strong tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) independently of the producer scripts.
+- Note: Kept with receipt out/algebraic_bridges_receipt.json in de-winter-1128-1129-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n157-de-winter-1129-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, global real-root count (44) and index (27) via Mobius-Descartes, irreducibility over Q, Galois group S_734 on disjoint fresh primes (2011, 2017, 2027, 2081), width 2e-1750 root sub-bracket, all five exact Z[W] divisibilities Q_k P_157 = H_k (up to degree 13,194), Krawczyk uniqueness, all 54 coordinate-circuit pivots, all 628 wall inequalities, and all 12,246 pair inequalities, plus polynomial, Galois, and geometry negative controls | T-357 |
+| `E-n083-n084-n086-de-winter-1128-review-components` | replayed here | independently re-implemented, clean-room | full, 3 of 3: deterministic clean-room verification of packing geometry, contacts, primitivity, global real-root indices, irreducibility, and S_d Galois groups for n = 83, 84, and 86, plus fresh-prime sampling of the multivariate elimination bridges | - |
+
+### `V-zeng-1131-review-audit`
+
+**r1131_audit_geometry.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact-rational audit of the geometric reduction, symmetry census (4,900 -> 241 -> 161), and 100% 574-leaf cover of issue 1131 (paired with r1131_audit_inventory.py and r1131_mutations.py).
+
+- Source: [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_audit_geometry.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_audit_geometry.py), [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_audit_inventory.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_audit_inventory.py), [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_mutations.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_mutations.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md`](../../docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1131-1206 of the intake pass of 6 December 2026 (think-3huz), strongest tier and high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) independently of the OpenAI Codex-assisted source.
+- Note: Kept with receipts out/geometry-audit.json, out/inventory-and-cover.json, and out/source-script-checks.json in zeng-n18-1131-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1131-review-audit` | replayed here | independently re-implemented, clean-room | full: 24-file SHA-256 inventory, 4,900 -> 241 -> 161 symmetry census, 100% 574-leaf decision-tree cover, exact-rational marks/wall/chord/rounding inequalities, and mutation tests of the 14-flat witness scripts | - |
+
+### `V-zeng-1131-review-highs-audit`
+
+**r1131_highs_audit.py** · Squares Project (Levy) · first-party · decides · Python · numerical-f64
+
+Clean-room SciPy HiGHS sparse MILP audit of 205 stratified leaves of issue 1131 (135/135 decided leaves INFEASIBLE, 0 FEASIBLE, 70 UNKNOWN at time cap, 4/4 sharp controls FEASIBLE; paired with r1131_highs_milp.py and r1131_highs_split.py).
+
+- Source: [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_audit.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_audit.py), [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_milp.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_milp.py), [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_split.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_split.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md`](../../docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1131-1206 of the intake pass of 6 December 2026 (think-3huz), strongest tier and high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Independent continuous-relaxed SciPy HiGHS formulation rather than the source's OR-Tools CP-SAT scripts; stratified sample leaving 439 leaves un-replayed.
+- Note: Kept with receipts out/highs-stratified-audit.json, out/highs-pilot.json, and out/highs-pair-test.json in zeng-n18-1131-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1131-review-highs-sample` | replayed here | independently re-implemented, clean-room | sample, 135 of 574: stratified leaves of the 574-leaf proof (205 tested: 135 INFEASIBLE including 51/51 tested group and pair leaves, 0 FEASIBLE, 70 UNKNOWN at time cap; 4/4 sharp controls FEASIBLE) | - |
+
+### `V-zeng-1131-review-search`
+
+**r1131_search.py** · Squares Project (Levy) · first-party · decides · Python · numerical-f64
+
+600-start two-phase SLP counterexample search for 15-flat + 3-tilted packings of 18 unit squares (paired with exact rational witness verifier r1131_verify_best_15flat.py giving 4.82288 < s_15flat(18) <= 243853/50000 = 4.87706).
+
+- Source: [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_search.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_search.py), [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_verify_best_15flat.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_verify_best_15flat.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md`](../../docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane r1131-1206 of the intake pass of 6 December 2026 (think-3huz), strongest tier and high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Independent two-phase SLP counterexample search and exact-rational witness verifier written by Gemini (Google) without importing producer code.
+- Note: Kept with receipts out/counterexample-search.json and out/best-15flat-exact.json in zeng-n18-1131-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1131-review-search` | replayed here | independently re-implemented, clean-room | sample, 585 of 600: 600 two-phase SLP counterexample starts across 4 start modes (585 valid, 0 below 4.82288, least side 4.877008; rationalized exact 15-flat witness at 243853/50000 = 4.87706) | - |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
