@@ -1,0 +1,110 @@
+{
+ "format": "measure-identity-v1",
+ "n": 273,
+ "inputs": {
+  "evand-1135-reg": {
+   "input": "evand-cert",
+   "path": "s273_1204_regularized.cert",
+   "outside_repository": true,
+   "sha256": "eeb5184965c96737cf54d24cd330f36cdd1586d4cbcea0235b7d1ac7b19a5c0d",
+   "side": "679124774537204479195882034159/40000000000000000000000000000"
+  },
+  "evand-1135": {
+   "input": "evand-cert",
+   "path": "s273_1204.cert",
+   "outside_repository": true,
+   "sha256": "533d987ccdc5ba2f08181e25eca3c1509d5d14c2398a13e18059a5bc50c89788",
+   "side": "679124774537204479195882034159/40000000000000000000000000000"
+  }
+ },
+ "tilts": {
+  "evand-1135-reg": {
+   "exactly_turned": 121,
+   "tilted_beyond_1_degree": 121,
+   "tilted_positive": 0,
+   "tilted_negative": 121,
+   "tilt_range_degrees": [
+    16.764275589392412,
+    17.623109237812514
+   ],
+   "near_upright": 0,
+   "near_upright_beyond_1e-3_degrees": []
+  },
+  "evand-1135": {
+   "exactly_turned": 121,
+   "tilted_beyond_1_degree": 121,
+   "tilted_positive": 0,
+   "tilted_negative": 121,
+   "tilt_range_degrees": [
+    16.764275589392412,
+    17.623109237812514
+   ],
+   "near_upright": 0,
+   "near_upright_beyond_1e-3_degrees": []
+  }
+ },
+ "pairs": [
+  {
+   "view": "evand-1135-reg",
+   "against": "evand-1135",
+   "side_difference": "0.000000e+00",
+   "side_difference_exact": "0",
+   "nearest_centre": {
+    "one_to_one": true,
+    "symmetry": 1,
+    "largest_displacement": "2.869899e-2",
+    "largest_turn_degrees": "0.2113",
+    "moved_beyond": {
+     "1e-9": 25,
+     "1e-6": 25,
+     "1e-3": 25,
+     "1e-2": 12,
+     "1e-1": 0
+    },
+    "turned_beyond_1e-6": 8
+   },
+   "assignment": {
+    "symmetry": 3,
+    "largest_move": "0.0297259",
+    "moved_beyond": {
+     "1e-9": 25,
+     "1e-6": 25,
+     "1e-3": 25,
+     "1e-2": 12,
+     "1e-1": 0
+    },
+    "largest_turn_degrees": "0.2252",
+    "turned_beyond_1e-6": 8
+   },
+   "bands": {
+    "assignment": "identity, least total squared centre displacement",
+    "tilted_paired_same_sign": 121,
+    "tilted_paired_same_sign_within_1e-1": 121,
+    "tilted_paired_opposite_sign": 0,
+    "tilted_paired_opposite_sign_beyond_1e-1": 0,
+    "tilted_paired_with_untilted": 0,
+    "tilt_angles_shared_within_1e-4_degrees": 121
+   },
+   "centred": {
+    "alignment": "box centres",
+    "symmetry": 3,
+    "total_squared": "0.0047879",
+    "runner_up_symmetry": 0,
+    "runner_up_total_squared": "0.00479214",
+    "largest_move": "0.0297259",
+    "rms_move": "0.00418785",
+    "bottleneck": "0.0297259",
+    "moved_beyond": {
+     "1e-9": 25,
+     "1e-6": 25,
+     "1e-3": 25,
+     "1e-2": 12,
+     "1e-1": 0
+    },
+    "nearest_one_to_one": true,
+    "turned_beyond_1_degree": 0,
+    "tilts_reversed_beyond_1_degree": 0
+   }
+  }
+ ]
+}

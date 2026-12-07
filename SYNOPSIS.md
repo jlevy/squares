@@ -1956,6 +1956,9 @@ case or experiment separately.
 | [Exact 305-Square Regularization Review](docs/project/reviews/review-2026-11-23-squares-project-regularized-n305.md) | dated review record | record | retained | — |
 | [Urim’s Packing for $s(6257) \le 79.554974962897$ (#1113): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-02-urim-1113-n6257.md) | dated review record | record | retained | — |
 | [Yim’s Certificate for $s(264) \le 16.772168305036$ (vitamoon `d8b6574`): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-02-yim-n264.md) | dated review record | record | retained | — |
+| [Evan Daniel’s Eight Certificates of #1135: Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-evand-1135-eight.md) | dated review record | record | retained | — |
+| [De Winter’s Certificate for $s(264) \le 16.772168302261$ (#1127 Part 2): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md) | dated review record | record | retained | — |
+| [zengxiaohan66-ui’s 18-Square Transverse B/C Exclusion (#1133): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Exact Regularization at 305 Squares](packing/cases/register_candidates/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Drawing Runs for the Exact 127 and 305 Houses](packing/cases/regularized_drawings/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |

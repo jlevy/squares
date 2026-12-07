@@ -1,0 +1,1710 @@
+{
+  "schema": "evand-1135-maintained-receipt/v1",
+  "source_commit": "e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
+  "rational_backend": "gmp",
+  "routes": [
+    "exact_verify",
+    "independent"
+  ],
+  "all_passed": true,
+  "total_controls_evaluated": 112,
+  "total_wall_seconds": 868.437,
+  "certificates": [
+    {
+      "n": 209,
+      "filename": "s209_1204.cert",
+      "is_primary": true,
+      "sha256": "580180f557d5fec601aa2a92fb35b4a52163a8925477e0f589d63720cc2462ff",
+      "side": "3735330610314825174168345231607/250000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2561819705954244781106956918388952312175492644087811335725759958958694112524282574113/256181970595424807200890876730221472721251784103653687692949987310736100000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2561819705954244781106956918388952312175492644087811335725759958958694112524282574113/256181970595424807200890876730221472721251784103653687692949987310736100000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 314.053
+    },
+    {
+      "n": 209,
+      "filename": "s209_1204_regularized.cert",
+      "is_primary": false,
+      "sha256": "a5553c9116bf3989bab0d154751df57738f38524936ac943229c4c66db242e47",
+      "side": "3735330610314825174168345231607/250000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2561819705954244781106956918388952312175492644087811335725759958958694112524282574113/256181970595424807200890876730221472721251784103653687692949987310736100000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2561819705954244781106956918388952312175492644087811335725759958958694112524282574113/256181970595424807200890876730221472721251784103653687692949987310736100000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 314.759
+    },
+    {
+      "n": 229,
+      "filename": "s229_1204.cert",
+      "is_primary": true,
+      "sha256": "04d7f86a9e61a22e761528b422fe1ff5ddba4b1c10abf72c2d00b64eff2bbe76",
+      "side": "15649818082209987009755870458561/1000000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2105362888917183473886322382539886801860969881189058732355636000068995130906229495531/210536288891718516973114319850116665767717666700182551662626886072676980000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2105362888917183473886322382539886801860969881189058732355636000068995130906229495531/210536288891718516973114319850116665767717666700182551662626886072676980000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 333.609
+    },
+    {
+      "n": 229,
+      "filename": "s229_1204_regularized.cert",
+      "is_primary": false,
+      "sha256": "5ab786a907a676c29f61c4bdc3136a5fcf95fffbd737358719c4ea00a7028f83",
+      "side": "15649818082209987009755870458561/1000000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "20576806132766196452435622985141461837320293405846447866151215253785822242756173291/2057680613276621693433604842832943505239120809576669129566458777005028125000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "20576806132766196452435622985141461837320293405846447866151215253785822242756173291/2057680613276621693433604842832943505239120809576669129566458777005028125000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 312.112
+    },
+    {
+      "n": 234,
+      "filename": "s234_1204.cert",
+      "is_primary": true,
+      "sha256": "707fec4a7cbb958989463b280dff44e3b4691ca2c042b580a7f98415557d9758",
+      "side": "1580455497748178104131245456063/100000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "41239897265036524972905063412581705078252375681292186125787305276530023504421004429/4123989726503656289053998574067784931174195085105424435974719506416900000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "41239897265036524972905063412581705078252375681292186125787305276530023504421004429/4123989726503656289053998574067784931174195085105424435974719506416900000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 201.084
+    },
+    {
+      "n": 234,
+      "filename": "s234_1204_regularized.cert",
+      "is_primary": false,
+      "sha256": "8f9c2e2a7d0a6821dd785b4518b8fc55474cc5f363f2062967ab7d0b5d9f54ec",
+      "side": "1580455497748178104131245456063/100000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "41239897265036521062171779911079704604933043770650391503636292428752379509467503969/4123989726503656289053998574067784931174195085105424435974719506416900000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "41239897265036521062171779911079704604933043770650391503636292428752379509467503969/4123989726503656289053998574067784931174195085105424435974719506416900000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 179.95
+    },
+    {
+      "n": 240,
+      "filename": "s240_1204.cert",
+      "is_primary": true,
+      "sha256": "c842b715b075157c8f7490b7fb8d3f0935de9e3b42924c9452deb0241470fba6",
+      "side": "3991148396884170024037178446587/250000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "650616505515784215990781208951680602354177412856538710159807273050604694767426598261/65061650551578476559371484096669495260756105132923385651392441848203225000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "650616505515784215990781208951680602354177412856538710159807273050604694767426598261/65061650551578476559371484096669495260756105132923385651392441848203225000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 189.032
+    },
+    {
+      "n": 240,
+      "filename": "s240_1204_regularized.cert",
+      "is_primary": false,
+      "sha256": "7b8d6dffe6e0b3902127c6506ae733e60d168ccc3da963a1b151551626dd671e",
+      "side": "3991148396884170024037178446587/250000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2606202125103835728162148976394784588435504037100849656591484793030315205319730745859/260620212510383675919512259003739267872043839093267948756790461129988100000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2606202125103835728162148976394784588435504037100849656591484793030315205319730745859/260620212510383675919512259003739267872043839093267948756790461129988100000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 194.684
+    },
+    {
+      "n": 261,
+      "filename": "s261_1204.cert",
+      "is_primary": true,
+      "sha256": "dc478d0deca4d654f37d2de8857db6e13c90dd6c9eef9f72b9670fd9c8a8d9bb",
+      "side": "16671025212808222243424797933341/1000000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2136563720174779344548320862226420945223159948200311814498490557945335412502524942691/213656372017478142088539622486299745023188982257388788674082016087392020000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "2136563720174779344548320862226420945223159948200311814498490557945335412502524942691/213656372017478142088539622486299745023188982257388788674082016087392020000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 168.888
+    },
+    {
+      "n": 261,
+      "filename": "s261_1204_regularized.cert",
+      "is_primary": false,
+      "sha256": "71ffd10c5fcda332c91be2bab6533aede5fd9ec7e260809a3f9ca3c2636b46b3",
+      "side": "16671025212808222243424797933341/1000000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "660052545387521985325732596473991757509857255503192537667973212740518588962036277447/66005254538752278722277932396195608802528773345895703777086674357920100000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "660052545387521985325732596473991757509857255503192537667973212740518588962036277447/66005254538752278722277932396195608802528773345895703777086674357920100000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 168.515
+    },
+    {
+      "n": 271,
+      "filename": "s271_1204.cert",
+      "is_primary": true,
+      "sha256": "44ce4c6c947b9d2aae3ed6fb968a10ea303589e206906e6e332738b4c7a376e5",
+      "side": "16948940028371125146630101077623/1000000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "676148791109146699257991694264900744883223337863367690870145096982465562847987673547/67614879110914751217490517713737554007480287738401445201931934360132100000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "676148791109146699257991694264900744883223337863367690870145096982465562847987673547/67614879110914751217490517713737554007480287738401445201931934360132100000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 143.688
+    },
+    {
+      "n": 271,
+      "filename": "s271_1204_regularized.cert",
+      "is_primary": false,
+      "sha256": "851ee9d69d809cc4573ed3bf2b7376090b34ca51eb0a19f2e0b9ecf687f44309",
+      "side": "16948940028371125146630101077623/1000000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "84518598888643359251639385604743112638402978045061650729837666411679282505826551757/8451859888864343902186314714217194250935035967300180650241491795016512500000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "84518598888643359251639385604743112638402978045061650729837666411679282505826551757/8451859888864343902186314714217194250935035967300180650241491795016512500000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 145.598
+    },
+    {
+      "n": 273,
+      "filename": "s273_1204.cert",
+      "is_primary": true,
+      "sha256": "533d987ccdc5ba2f08181e25eca3c1509d5d14c2398a13e18059a5bc50c89788",
+      "side": "679124774537204479195882034159/40000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "6385697589606635663814080366571511575673390356501533346216229835517679505958993121/638569758960664148085421092018973976942397618437817682825668134268100000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "6385697589606635663814080366571511575673390356501533346216229835517679505958993121/638569758960664148085421092018973976942397618437817682825668134268100000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 200.936
+    },
+    {
+      "n": 273,
+      "filename": "s273_1204_regularized.cert",
+      "is_primary": false,
+      "sha256": "eeb5184965c96737cf54d24cd330f36cdd1586d4cbcea0235b7d1ac7b19a5c0d",
+      "side": "679124774537204479195882034159/40000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "10236892803629176698422589994877196699120104808578973481378210945819208951973657326457/1023689280362918558442805034233578877721731234671033786301347192361172900000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "10236892803629176698422589994877196699120104808578973481378210945819208951973657326457/1023689280362918558442805034233578877721731234671033786301347192361172900000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 191.605
+    },
+    {
+      "n": 308,
+      "filename": "s308_1204.cert",
+      "is_primary": true,
+      "sha256": "0cf03bf52b5c820cae83dcc2abefdffa302c4549e25366d2499c18f2b03aedbc",
+      "side": "17995554047368946461081105844977/1000000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "1043105750576769050784622852303641797344900962328030837029261315257532021969600496821/104310575057676984668315933517507523455996697743295163615142752124459290000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "1043105750576769050784622852303641797344900962328030837029261315257532021969600496821/104310575057676984668315933517507523455996697743295163615142752124459290000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 190.552
+    },
+    {
+      "n": 308,
+      "filename": "s308_1204_regularized.cert",
+      "is_primary": false,
+      "sha256": "aaa68a044470b7c4b96fe4ac29fc35482839459eeb1c48e07e73750a78589ef4",
+      "side": "17995554047368946461081105844977/1000000000000000000000000000000",
+      "positive_passed": true,
+      "routes": {
+        "exact_verify": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "1043105750576769050784622852303641797344900962328030837029261315257532021969600496821/104310575057676984668315933517507523455996697743295163615142752124459290000000000000000000000000000000000",
+          "failures": []
+        },
+        "independent": {
+          "passed": true,
+          "wall": "1/200000000000000000000",
+          "gap": "1043105750576769050784622852303641797344900962328030837029261315257532021969600496821/104310575057676984668315933517507523455996697743295163615142752124459290000000000000000000000000000000000",
+          "failures": []
+        }
+      },
+      "controls_count": 7,
+      "controls_all_as_expected": true,
+      "controls": [
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "at-contact",
+          "as_expected": true,
+          "exact_verify_passed": true,
+          "exact_verify_failures": [],
+          "independent_passed": true,
+          "independent_failures": []
+        },
+        {
+          "control": "side-lowered-past-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "tightest-pair-closed-past-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        },
+        {
+          "control": "squares-moved-past-near-wall-contact",
+          "where": "past-contact",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "container"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "container"
+          ]
+        },
+        {
+          "control": "duplicate-square",
+          "where": "gross",
+          "as_expected": true,
+          "exact_verify_passed": false,
+          "exact_verify_failures": [
+            "overlap"
+          ],
+          "independent_passed": false,
+          "independent_failures": [
+            "overlap"
+          ]
+        }
+      ],
+      "elapsed_seconds": 189.652
+    }
+  ]
+}

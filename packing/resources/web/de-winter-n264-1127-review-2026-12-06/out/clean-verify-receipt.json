@@ -1,0 +1,303 @@
+{
+  "verdict": "ACCEPT",
+  "cert_file": {
+    "name": "n264.cert",
+    "sha256": "69a5d9e1fd9ecdb8411304635b65117e41edfed4a336aa1f673538d0025ce45e",
+    "bytes": 87646,
+    "comment_lines": [
+      "# exact certificate: unit squares, centre (x, y), rotation (c, s) = ((1-t^2)/(1+t^2), 2t/(1+t^2)); check with verify_cert.py"
+    ],
+    "n": 264,
+    "integer_scalars": 186,
+    "fraction_scalars": 607,
+    "unreduced_scalars": 0
+  },
+  "side": {
+    "exact": "83860841511300930363919790351832592188547902717167023535503201798017/5000000000000000000000000000000000000000000000000000000000000000000",
+    "numerator_digits": 68,
+    "denominator_digits": 67,
+    "decimal_60": "16.772168302260186072783958070366518437709580543433404707100640",
+    "ceil_12": "16.772168302261",
+    "ceil_12_gap_approx": "8.13927216042e-13",
+    "ceil_14": "16.77216830226019",
+    "ceil_16": "16.7721683022601861"
+  },
+  "method_a": {
+    "unit_norm_ok": true,
+    "distinct_squares": 264,
+    "wall_count": 1056,
+    "wall_violations": [],
+    "wall_zero_contacts": [],
+    "min_positive_wall": {
+      "square": 2,
+      "wall": "left",
+      "clearance_approx": "5e-59",
+      "clearance_exact": "1/20000000000000000000000000000000000000000000000000000000000"
+    },
+    "x_min_approx": "5e-59",
+    "side_minus_x_max_approx": "5.00000000041e-59",
+    "y_min_approx": "5e-59",
+    "side_minus_y_max_approx": "5.00000000041e-59",
+    "x_extent_gap_approx": "1.00000000004e-58",
+    "y_extent_gap_approx": "1.00000000004e-58",
+    "pair_count": 34716,
+    "pair_overlaps": [],
+    "pair_touching_count": 0,
+    "pair_touching": [],
+    "min_margin_approx": "1.00000000000e-58",
+    "min_margin_exact": "26528315668540588917004113235177674996765986202736707353327820872735359882071218069713272613966807217467655881042870441560514876898634476146267747999959285642437/265283156685406092922946039348363742933012063851356353428861498770554796349822191998378604404075593806451090618660347185814156146668795892655200410000000000000000000000000000000000000000000000000000000000000000000000000",
+    "min_margin_pair": [
+      57,
+      58
+    ],
+    "min_positive_margin_approx": "1.00000000000e-58",
+    "min_positive_margin_pair": [
+      57,
+      58
+    ],
+    "near_pair_count_1e8": 583,
+    "margins_by_decade": {
+      "negative": 0,
+      "exact_zero": 0,
+      "lt_1e-50": 583,
+      "1e-50_to_1e-30": 0,
+      "1e-30_to_1e-20": 0,
+      "1e-20_to_1e-10": 0,
+      "1e-10_to_1e-8": 0,
+      "1e-8_to_1e-5": 0,
+      "ge_1e-5": 34133
+    },
+    "lambda_star_exact": "1408386740396105170056009557175856680416579250185215547758359726966954509559167817002858724012624148732532189788433308977303937181997611588424236553292874512873887524005012935525950337738707538747433328898621676182498239441067389687746206294099509502149108824733597152792824079626175600262812500000000000000000000000000000000000000000000000000000000000000000000/1408386740396105170056009557175856680416579250185215547758500565640994119899799948253462919657145220571404103695827115051561261763184596971010835092636401414853829179459233917906749909245156672334010280573152000468710744962749860351386854089174598684799183083474160953302695162990034387991450203602728190641659306467725990522546350214723372390015452750957717589",
+    "one_minus_lambda_star_approx": "1.00000000000e-58",
+    "lambda_binding_pair": [
+      65,
+      66
+    ],
+    "contraction_margin_exact": "78093348766377822682864653178911884776038244055350574781184498216180077634150704725567840313472993717301123128681942496204205180285977823303078599565496497130590231075386827429851624736453195089439785494288995775765936975381049857746545320259264688270722043680651126749099031531008321531856459530971110445596886266220122925996970698470823187529819187237449316748488360653738311396672396575599302240720658227316052212977338369760495477086512412241817439303242801357852770327700193429742783548137236373167486298330133/46561271839647627310164811773936188356819782805352431263243931701203635602568635170556511593370828294861484550548384972021813786989352460535700063840671459917219995952150496461014922509435656593054486019115927966977799753495749071012622458680182830392809427834291278389438586111759036647581803148747736252859196493456814214225748975787573246059661487134718603852534668243912368426753845531274546751171093304814351149101929239726097724671330169201985808390203470435655158046355332966962621172675906901184745000000000000000000000000000000000000000000000000000000000000000000",
+    "contraction_margin_approx": "1.67721683023e-57"
+  },
+  "method_b": {
+    "wall_count": 1056,
+    "wall_violations": [],
+    "wall_clearances_match_a": true,
+    "pair_count": 34716,
+    "clipped_pairs": 209,
+    "aabb_disjoint_pairs": 34507,
+    "pair_overlaps": [],
+    "all_pairs_agreed_with_a": true
+  },
+  "tilts": {
+    "axis_aligned_t_zero": 186,
+    "axis_aligned_t_pm1": 0,
+    "axis_aligned_total": 186,
+    "non_axis_aligned_total": 78,
+    "tilted_gt_0p01_deg": 78,
+    "tilted_lt_1e-8_deg": 0,
+    "max_reduced_tilt_deg": 32.804802,
+    "max_reduced_tilt_square": 6
+  },
+  "yaml_consistency": {
+    "path": "n264.yaml",
+    "sha256": "bc835328d77233763c25f402995323986d83f6b1dd980a5e1fed9e4f428dbb36",
+    "bytes": 139183,
+    "parsed_squares": 264,
+    "exact_match_with_cert": true,
+    "mismatches": []
+  },
+  "selftest": {
+    "passed": 12,
+    "total": 12,
+    "all_passed": true,
+    "cases": [
+      {
+        "name": "two_touching_axis_aligned",
+        "expect_ok": true,
+        "actual_ok": true,
+        "passed": true
+      },
+      {
+        "name": "two_overlapping_1e-50",
+        "expect_ok": false,
+        "actual_ok": false,
+        "passed": true
+      },
+      {
+        "name": "wall_overshoot_1e-50",
+        "expect_ok": false,
+        "actual_ok": false,
+        "passed": true
+      },
+      {
+        "name": "tilted_345_exact_touch",
+        "expect_ok": true,
+        "actual_ok": true,
+        "passed": true
+      },
+      {
+        "name": "tilted_345_overlap_1e-50",
+        "expect_ok": false,
+        "actual_ok": false,
+        "passed": true
+      },
+      {
+        "name": "corner_to_corner_touch",
+        "expect_ok": true,
+        "actual_ok": true,
+        "passed": true
+      },
+      {
+        "name": "reader_refuse_non_ascii",
+        "expect_refused": true,
+        "passed": true
+      },
+      {
+        "name": "reader_refuse_zero_denom",
+        "expect_refused": true,
+        "passed": true
+      },
+      {
+        "name": "reader_refuse_nan_token",
+        "expect_refused": true,
+        "passed": true
+      },
+      {
+        "name": "reader_refuse_negative_side",
+        "expect_refused": true,
+        "passed": true
+      },
+      {
+        "name": "reader_refuse_wrong_row_count",
+        "expect_refused": true,
+        "passed": true
+      },
+      {
+        "name": "reader_refuse_extra_token",
+        "expect_refused": true,
+        "passed": true
+      }
+    ]
+  },
+  "controls": {
+    "passed": 10,
+    "total": 10,
+    "all_passed": true,
+    "top_or_right_touch": false,
+    "cases": [
+      {
+        "name": "side_minus_1e-30",
+        "expect_accept": false,
+        "accepted_a": false,
+        "accepted_b": false,
+        "methods_agree": true,
+        "wall_violations": 24,
+        "pair_overlaps": 0,
+        "min_margin_approx": "1.00000000000e-58",
+        "passed": true
+      },
+      {
+        "name": "side_minus_6e-59",
+        "expect_accept": false,
+        "accepted_a": false,
+        "accepted_b": false,
+        "methods_agree": true,
+        "wall_violations": 24,
+        "pair_overlaps": 0,
+        "min_margin_approx": "1.00000000000e-58",
+        "passed": true
+      },
+      {
+        "name": "side_minus_1_denom_unit",
+        "expect_accept": true,
+        "accepted_a": true,
+        "accepted_b": true,
+        "methods_agree": true,
+        "wall_violations": 0,
+        "pair_overlaps": 0,
+        "min_margin_approx": "1.00000000000e-58",
+        "passed": true
+      },
+      {
+        "name": "tightest_pair_57_58_overlap_1e-30",
+        "expect_accept": false,
+        "accepted_a": false,
+        "accepted_b": false,
+        "methods_agree": true,
+        "wall_violations": 0,
+        "pair_overlaps": 1,
+        "min_margin_approx": "-1e-30",
+        "passed": true
+      },
+      {
+        "name": "duplicate_row1_into_row264",
+        "expect_accept": false,
+        "accepted_a": false,
+        "accepted_b": false,
+        "methods_agree": true,
+        "wall_violations": 0,
+        "pair_overlaps": 1,
+        "min_margin_approx": "-1",
+        "passed": true
+      },
+      {
+        "name": "negate_tilt_square_6",
+        "expect_accept": false,
+        "accepted_a": false,
+        "accepted_b": false,
+        "methods_agree": true,
+        "wall_violations": 0,
+        "pair_overlaps": 4,
+        "min_margin_approx": "-0.141133503789",
+        "passed": true
+      },
+      {
+        "name": "uniform_contraction_below_lambda_star",
+        "expect_accept": false,
+        "accepted_a": false,
+        "accepted_b": false,
+        "methods_agree": true,
+        "wall_violations": 28,
+        "pair_overlaps": 583,
+        "min_margin_approx": "-1.19607180502e-30",
+        "passed": true
+      },
+      {
+        "name": "symmetry_mirror_x",
+        "expect_accept": true,
+        "accepted_a": true,
+        "accepted_b": true,
+        "methods_agree": true,
+        "wall_violations": 0,
+        "pair_overlaps": 0,
+        "min_margin_approx": "1.00000000000e-58",
+        "passed": true
+      },
+      {
+        "name": "symmetry_rot180",
+        "expect_accept": true,
+        "accepted_a": true,
+        "accepted_b": true,
+        "methods_agree": true,
+        "wall_violations": 0,
+        "pair_overlaps": 0,
+        "min_margin_approx": "1.00000000000e-58",
+        "passed": true
+      },
+      {
+        "name": "row_order_reversed",
+        "expect_accept": true,
+        "accepted_a": true,
+        "accepted_b": true,
+        "methods_agree": true,
+        "wall_violations": 0,
+        "pair_overlaps": 0,
+        "min_margin_approx": "1.00000000000e-58",
+        "passed": true
+      }
+    ]
+  },
+  "timings_wall_seconds": {
+    "selftest": 0.007,
+    "verify": 47.654,
+    "controls": 259.667
+  }
+}
