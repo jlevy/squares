@@ -68775,3 +68775,244 @@ evidence:
       local or global optimality, tightness for contact systems, or pose-by-pose
       attribution to upstream or earlier registered configurations. The 297
       polynomial and configuration are outside this review.
+
+  - id: E-n018-zeng-1115-case-exclusion-report
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/source/proof.md
+      theorem: >-
+        If a square of side L holds 18 unit squares with pairwise disjoint interiors, 16
+        of them parallel to the container and each of the other two of reduced tilt in
+        [36 degrees, 45 degrees], then L >= 603/125 = 4.824.
+      scope: >-
+        One family of configurations of 18 unit squares in a square: exactly 16 parallel
+        to the container and two of reduced tilt (the least angle between an edge
+        direction of the square and one of the container) in the closed interval from 36
+        to 45 degrees. The two tilts may differ and may turn either way, and contact
+        between squares and with the walls is allowed. It is no bound on s(18) and says
+        nothing of a packing with another number of tilted squares or a tilt below 36
+        degrees.
+      pinpoints: >-
+        proof.md, 101 lines: line 17, the reduction to 4.82 <= L < 4.824; lines 27 to 29,
+        the 16 marks (aL/5, bL/5) and the labelling of the parallel squares; line 35, the
+        offsets and the always-covered regions; line 45, the inscribed diamond of radius
+        0.618; lines 47 to 61, the nine gaps; lines 65 to 77, the four neighbour
+        inequalities; lines 81 to 83, the 43 pairs of gaps removed; lines 85 to 91, the
+        forced overlap of squares (1,1) and (2,2) for the last two pairs.
+      assumptions:
+        - Packed unit squares have pairwise disjoint interiors and lie in the closed container.
+        - Two convex sets with disjoint interiors are separated as the proof uses for a diamond and a parallel square.
+      audit_record: >-
+        docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md, the blind stage 4
+        mathematical review of 2 December 2026: every step re-derived by hand with no
+        assumption beyond the statement's (no general position, no equal tilts, no
+        restriction on contact), verdict proved, findings F1 to F6 with none blocking or
+        major. It is one AI review and not a human oversight record.
+    external_review:
+      state: informally-verified
+      date: '2026-12-02'
+      reviewed_by: >-
+        Claude (Anthropic), an AI reviewer at the strongest tier (tbd-strong-max) and
+        maximum reasoning, the blind stage 4 review lane r1115 of the intake pass of 2
+        December 2026 (think-8blv), prompted separately from the import lane
+      note: >-
+        docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md read proof.md in
+        full and re-derived each of its steps: the marks and the labelling, the offsets,
+        the diamond, the nine gaps, the four neighbour inequalities with their three
+        reflections, the 43 pairs removed (9 by overlap of the two diamonds, 34 by order)
+        and the final overlap. No gap was found. Three of the twelve inequalities the
+        review counts, all equivalent to 3d < 4r, reach equality exactly at L = 603/125.
+        Findings, none blocking or major: the source's verify.py passes whatever its
+        constants are under python -O (F1, minor); two inequalities of the proof are not
+        in it (F2); the proof gives 4 + 2/(3 cos theta) for every least tilt theta (F3);
+        the family's least side found by search is 4.9066926, so the claim has room (F4);
+        the family has measure zero among packings (F5); the source states no licence
+        (F6). Unchecked: no literature search for the statement, and no second reviewer.
+        This is a read with machine tests of parts, not a machine check of the whole.
+    limitations: >-
+      A written proof published on GitHub by its author, unrefereed, with language-model
+      assistance the source discloses without naming the model. It is a conditional
+      statement about one restricted family and bounds no s(n). The source's checker
+      verify.py covers only the arithmetic of the proof's steps 4 to 8 and the bookkeeping
+      of the 45 pairs (E-n018-zeng-1115-verify-replay); the geometry rests on the text and
+      on the one review. The review's own programs test or decide parts
+      (E-n018-zeng-1115-review-lemma-tests, E-n018-zeng-1115-review-reduced-problem,
+      E-n018-zeng-1115-review-search) and none decides the claim. The source states no
+      licence (think-4m4e).
+    source_reviewed: '2026-12-02'
+
+  - id: E-n018-zeng-1115-verify-replay
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+    certificate: resources/web/zeng-n18-1115-review-2026-12-02/out/verify-replay.json
+    replay: >-
+      From packing/, run .venv/bin/python3 -I
+      resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_mutations.py
+      resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/source/verify.py. The
+      run named as-published must exit 0 with the two PASS lines of the source's
+      replay.txt, and each of the twelve mutations run with assertions on must be
+      refused, as out/verify-replay.json records.
+    replay_status: passed
+    verifiers: [V-zeng-1115-verify-py, V-zeng-1115-review-mutations]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          the eight affine rational inequalities and the enumeration of the 45 unordered
+          pairs of gaps that verify.py asserts, which are the arithmetic of the proof's
+          steps 4 to 8 and no part of its geometry
+    limitations: >-
+      Run on 2 December 2026 by the stage 4 review (lane r1115) from its own clone of the
+      source at the pin, under CPython 3.14.7 as python -I: verify.py (SHA-256
+      3bcc959c407ca01b702b4c499a6c779a1f87f01acac599a735130d0f9619eb71) printed the two
+      PASS lines of replay.txt, and twelve one-line mutations were refused with assertions
+      on. It is a reproduction with the producer's code of a component: verify.py does not
+      check the marks, the labelling, the offsets, the diamond's inscription, the nine-gap
+      lemma, the neighbour inequalities' derivation or the final overlap, and two
+      inequalities the proof uses are not in it. Every check is an assert, so under
+      python -O the script prints PASS whatever its constants are (the review's F1). This
+      entry decides one part of the argument and is cited by the case record, not by the
+      result, so that it derives no rung.
+    source_reviewed: '2026-12-02'
+
+  - id: E-n018-zeng-1115-review-lemma-tests
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+    certificate: resources/web/zeng-n18-1115-review-2026-12-02/out/lemmas.json
+    replay: >-
+      From packing/, run .venv/bin/python3 -I
+      resources/web/zeng-n18-1115-review-2026-12-02/programs/r1115_lemmas.py and compare
+      its output with out/lemmas.json. It must print LEMMAS_HOLD with every control
+      refused.
+    replay_status: passed
+    verifiers: [V-zeng-1115-review-lemmas]
+    independence:
+      coverage:
+        extent: sample
+        unit: >-
+          the eight tests T1 to T8 of the proof's quantitative statements, of which T1
+          (twelve inequalities on the whole interval 4.82 <= L < 4.824) and T7 (the 45
+          pairs of gaps) are decided in full and the other six are tested on finite exact
+          grids or, for T3, by a Markov chain
+        checked: 2
+        of: 8
+    limitations: >-
+      Run twice on 2 December 2026 by the stage 4 review (lane r1115), with identical
+      receipts. T1 decides the twelve affine inequalities exactly on the half-open
+      interval and finds three at equality at L = 603/125. T2 and T4 to T8 test the mark
+      lemma, the diamond's inscription at 36 degrees, the nine-gap lemma (0 of 45,900 to
+      47,736 admissible centres outside the gaps at three sides), the four neighbour
+      inequalities (0 violations in 5.6 to 5.9 million positions each), the pair
+      enumeration and the final overlap on exact grids; each finds exceptions at side
+      4.83, so the tests can fail. T3 is a Markov chain over packings of 16 parallel
+      squares and is weak evidence. A grid test samples a statement and does not prove
+      it: the lemmas rest on the hand derivation in the review. Written from proof.md's
+      statements and frozen before the source's verify.py was opened. A sample; it
+      derives no rung.
+    source_reviewed: '2026-12-02'
+
+  - id: E-n018-zeng-1115-review-reduced-problem
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: numerically-checked
+    method: numerical-f64
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+    precision: {binary_bits: 53, rounding: nearest-even}
+    tolerance: '1e-7'
+    certificate: resources/web/zeng-n18-1115-review-2026-12-02/out/milp-r618-two.json
+    replay: >-
+      From packing/, with P = resources/web/zeng-n18-1115-review-2026-12-02, run
+      .venv/bin/python3 -I $P/programs/r1115_milp.py 618/1000 2 --out OUT.json and
+      compare OUT.json with $P/out/milp-r618-two.json: least_d 0.824 to the solver's
+      tolerance over 325 pairs of cells with none undecided. The packet's README lists
+      the other five runs.
+    replay_status: passed
+    verifiers: [V-zeng-1115-review-milp]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          the proof's reduced problem, 16 parallel unit squares obeying the labelling and
+          two diamonds of radius 0.618, over all 325 unordered pairs of the 25 unit cells
+          a diamond's centre can lie in, in floating point
+    limitations: >-
+      Run on 2 December 2026 by the stage 4 review (lane r1115) with SciPy 1.17.1's HiGHS:
+      the least side of the reduced problem is 4 + 4r/3 = 4.824 (0.823999999999998 above
+      4 as printed), every pair of cells solved to optimality; with the side fixed at
+      4.82 and at 4.8235 all 325 are infeasible. It takes the labelling of the 16
+      parallel squares (the proof's steps 1 to 3) and the diamond (step 4) from the
+      proof, so it tests the case analysis of steps 5 to 8 and nothing before it. It is
+      floating point, evidence and not a second proof. The program was frozen before the
+      list of six runs was chosen, and it is the second formulation tried, as the review
+      discloses.
+    source_reviewed: '2026-12-02'
+
+  - id: E-n018-zeng-1115-review-search
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: numerically-checked
+    method: numerical-f64
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+    precision: {binary_bits: 53, rounding: nearest-even}
+    tolerance: '1e-9'
+    certificate: resources/web/zeng-n18-1115-review-2026-12-02/out/search-summary.json
+    replay: >-
+      From the repository root, with R = packing/resources/web/zeng-n18-1115-review-2026-12-02
+      and PY = packing/.venv/bin/python3, run sh $R/programs/r1115_run_search.sh $PY
+      "$PWD" OUT (about 1.8 CPU-hours), then $PY -I $R/programs/r1115_summarize.py OUT
+      OUT-summary.json, which must print PACKING_VALID; compare with
+      $R/out/search-summary.json. Side values reproduce to the solver's tolerance, and
+      the number of basin-hopping moves depends on the host, since each run stops on CPU
+      time.
+    replay_status: passed
+    verifiers: [V-zeng-1115-review-search, V-zeng-1115-review-exact]
+    independence:
+      coverage:
+        extent: sample
+        unit: >-
+          starts of a local search over packings of the family (16 parallel squares and
+          two of reduced tilt at least 36 degrees), of which 8,690 ended valid
+        checked: 8690
+        of: 8880
+    limitations: >-
+      Run on 2 December 2026 by the stage 4 review (lane r1115): a search by successive
+      linear programs from 8,880 starts found no packing of the family below 603/125;
+      the least side reached is 4.9066926078, both tilts at 36 degrees, and a rational
+      packing of the family at side 4.9066937 passes the review's exact checker (72 wall
+      inequalities and 153 pairs). The search is local, as its controls K2 and K3 show,
+      so a packing below 603/125 that no start reached is not excluded by it: it is
+      evidence that the claim has no counterexample, and the proof is what excludes one.
+      A sample; it derives no rung. The driver was stopped by the host's limit during
+      its last controls, which were rerun alone.
+    source_reviewed: '2026-12-02'

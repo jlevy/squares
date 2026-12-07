@@ -6326,6 +6326,26 @@ sources:
       Claude agents assisted under Özden’s direction. The certificate and text are licensed
       CC BY 4.0. The source code and optimizer have MIT notices. Retained in
       web/ozden-s264-upper-bound-2026-11-23/.
+  - key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+    authors:
+    - zengxiaohan66-ui
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-27'
+    lineage: independent
+    credit: zengxiaohan66-ui
+    note: >-
+      zengxiaohan66-ui/square-packing-18-case-exclusion at
+      096d5e4aa92c365dabb3c4efbfbc0aa8972573b6 (2026-11-27T17:09:23Z, v0.2), the
+      repository's one commit, which jlevy/squares#1115 names: a written proof, with a
+      standard-library arithmetic checker, that 18 unit squares with 16 parallel to the
+      container and two of reduced tilt in [36°, 45°] need side at least 603/125. A
+      conditional statement about one family and no bound on s(18). The issue gives the
+      name for credit as the handle zengxiaohan66-ui. The source uses the classical point
+      method, names Friedman's survey and issue 1050 as related work, and says a
+      language model assisted with the derivation and the checker. It states no licence;
+      retained in web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/ under the
+      presumption for a source its author submits (think-4m4e).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -6391,3 +6411,4 @@ credited_names:
   Tomáš Kodaj: Kodaj
   JoeGun: JoeGun
   Sergio Fernández Rubio: Fernández Rubio
+  zengxiaohan66-ui: zengxiaohan66-ui

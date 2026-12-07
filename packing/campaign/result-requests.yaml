@@ -40067,13 +40067,14 @@ issues:
     opened: '2026-11-27'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      zengxiaohan66-ui reports a conditional bound at 18: when 16 of the 18 unit squares
-      are axis-parallel and each of the other two has reduced tilt in [36°, 45°], the
-      container side is at least 603/125 = 4.824. The source is a written proof with an
-      exact arithmetic checker. It states a bound for one family of configurations, not
-      for s(18).
+      zengxiaohan66-ui's conditional statement at 18 is registered as T-345, a case
+      exclusion at V3/C1, S2: when 16 of the 18 unit squares are axis-parallel and each
+      of the other two has reduced tilt in [36°, 45°], the container side is at least
+      603/125 = 4.824. The stage 4 review of 2 December re-derived the written proof in
+      full and found no gap. It is no bound on s(18), changes neither lane of the case
+      and excludes no known packing.
     read_through: '2026-11-27T17:11:23Z'
     results:
     - key: n18-two-tilt-case-exclusion
@@ -40082,24 +40083,34 @@ issues:
         tilt in [36°, 45°], L >= 603/125 = 4.824; the tilts may differ and boundary
         contact is allowed.
       source: body
-      not_registered: >-
-        Triage is pending. The source is not yet retained, and neither the checker nor
-        the written proof has been examined here.
-      queued: true
-      bead: think-omud
-    beads: [think-omud]
+      register:
+      - T-345
+    beads: [think-omud, think-8blv, think-4m4e]
     answer_bead: think-omud
-    replies: []
-    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1115#issuecomment-7336236156
+      date: '2026-12-02'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n18-two-tilt-case-exclusion
+      beads: [think-omud]
+    close_when: >-
+      The reply that states T-345 and shares the review's findings and questions is
+      posted; the licence follow-up is owned by think-4m4e.
     notes: >-
       Source pin by the issue: zengxiaohan66-ui/square-packing-18-case-exclusion at
       096d5e4aa92c365dabb3c4efbfbc0aa8972573b6, the v0.2 snapshot and the repository's
-      head on 2 December 2026, holding proof.md, proof.pdf, the figure, verify.py,
-      replay.txt and SHA256SUMS. It has no licence file. The issue says verify.py checks
-      the exact rational inequalities and enumerates the gap pairs, and that the
-      geometric argument is in proof.md. It names the classical point method, Friedman's
-      survey and #1050 as related work, and discloses language-model assistance. The
-      case record holds s(18) <= 4.82287566 and the verified s(18) >= 941/200 (T-102).
+      head on 2 December 2026, retained in
+      packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27. It has no
+      licence file; the packet rests on the presumption for a source its author submits,
+      and think-4m4e follows the licence up. The review is
+      docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md (think-8blv), with its
+      programs in packing/resources/web/zeng-n18-1115-review-2026-12-02. The source's
+      verify.py checks the proof's arithmetic and the pair enumeration only, so no
+      replay decides the claim and the confirmation is the read. The issue names the
+      classical point method, Friedman's survey and #1050 as related work, and discloses
+      language-model assistance. The case record's bounds are unchanged.
   - number: 1116
     title: 'Raised lower bound for 8 counts: n=110-112,122-126'
     author: Grotex

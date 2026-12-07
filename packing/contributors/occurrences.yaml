@@ -35588,6 +35588,30 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+    field: /authors/0
+  expected_text: zengxiaohan66-ui
+  start: 0
+  end: 16
+  label: zengxiaohan66-ui
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+    field: /credit
+  expected_text: zengxiaohan66-ui
+  start: 0
+  end: 16
+  label: zengxiaohan66-ui
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending
