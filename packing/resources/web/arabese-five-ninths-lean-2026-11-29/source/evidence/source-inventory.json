@@ -1,0 +1,13 @@
+{
+  "lean_sources": 71,
+  "challenge_deliberate_holes": 3,
+  "solution_and_dependencies_with_prohibited_tokens": 0,
+  "largest_source_lines": 612,
+  "hashes": {
+    "Challenge.lean": "f3e2410778f91de2a62cfa10edcaf8b4d304e581e322869a21ddb87b9f8ddc96",
+    "Solution.lean": "1f5cc156318630cc12cfdaf7d1017d4909f0bfdfff98534a25a88789ee9b8b07",
+    "lake-manifest.json": "9823fd77a95b207917c6c18321664597850007c88f9683d0dd9b89b6eab5f342",
+    "comparator.json": "bd80dbae28811cf6b73010ac8efc9842185de50361b0aa9c1868ec5c303d2456",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  }
+}

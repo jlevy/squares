@@ -1,0 +1,672 @@
+⚠ [2848/2944] Built Challenge (1.5s)
+warning: Challenge.lean:41:8: declaration uses `sorry`
+warning: Challenge.lean:52:8: declaration uses `sorry`
+warning: Challenge.lean:59:8: declaration uses `sorry`
+⚠ [2874/2944] Built Audit (5.7s)
+info: Audit.lean:120:0: 'PackingAudit.unitSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:121:0: 'PackingAudit.tileSymbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:122:0: 'PackingAudit.common_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:123:0: 'PackingAudit.resolution_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:180:0: 'PackingAudit.transport_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:181:0: 'PackingAudit.selected_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:182:0: 'PackingAudit.error_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:208:0: 'PackingAudit.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:249:0: 'PackingAudit.physical_tile_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:250:0: 'PackingAudit.exponent_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:251:0: 'PackingAudit.power_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:275:0: 'PackingAudit.superposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:307:0: 'PackingAudit.full_wall_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Audit.lean:318:8: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+info: Audit.lean:339:0: 'PackingAudit.cell_coherence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:340:0: 'PackingAudit.transport_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:398:0: 'PackingAudit.actual_tile_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:399:0: 'PackingAudit.planar_symbol' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Audit.lean:439:6: `MeasureTheory.measureReal_diff` has been deprecated: Use `MeasureTheory.measureReal_sdiff` instead
+
+Hint: Replace the deprecated name:
+  measureReal_s̲diff
+info: Audit.lean:465:0: 'PackingAudit.interior_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:466:0: 'PackingAudit.packing_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:467:0: 'PackingAudit.minimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Audit.lean:506:39: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  Set.s̲diff_subset
+info: Audit.lean:511:0: 'PackingAudit.global_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: Audit.lean:523:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Audit.lean:525:34: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  Set.s̲diff_subset
+warning: Audit.lean:524:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Audit.lean:554:0: 'PackingAudit.smoothed_void' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:611:0: 'PackingAudit.small_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2875/2944] Built PhaseIII.Statement (1.6s)
+⚠ [2876/2944] Built PhaseIII.Smoothing (2.9s)
+warning: PhaseIII/Smoothing.lean:19:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2877/2944] Built PhaseIII.Mesh (2.4s)
+warning: PhaseIII/Mesh.lean:36:28: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/Mesh.lean:48:8: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+✔ [2878/2944] Built PhaseIII.Rows (1.9s)
+⚠ [2879/2944] Built PhaseIII.Strip (2.5s)
+warning: PhaseIII/Strip.lean:89:68: Unused tactic linter: `fun_prop` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/Strip.lean:89:85: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [2880/2944] Built PhaseIII.Dilation (1.6s)
+✔ [2881/2944] Built PhaseIII.LocalGeometry (1.9s)
+✔ [2882/2944] Built PhaseIII.Symbols (7.3s)
+✔ [2883/2944] Built PhaseIII.Sections (2.7s)
+✔ [2884/2944] Built PhaseIII.Moments (2.3s)
+✔ [2885/2944] Built PhaseIII.Profiles (3.8s)
+⚠ [2886/2944] Built PhaseIII.TileRemainder (4.0s)
+warning: PhaseIII/TileRemainder.lean:40:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhaseIII/TileRemainder.lean:95:7: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/TileRemainder.lean:97:6: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+✔ [2887/2944] Built PhaseIII.EdgeGraphs (2.3s)
+⚠ [2888/2944] Built PhaseIII.Order (1.9s)
+warning: PhaseIII/Order.lean:29:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [2889/2944] Built PhaseIII.Active (3.6s)
+✔ [2890/2944] Built PhaseIII.Corridor (2.3s)
+⚠ [2891/2944] Built PhaseIII.TileCorridor (2.6s)
+warning: PhaseIII/TileCorridor.lean:94:20: Unused tactic linter: `change
+  bottom ∈ Icc ((A (e (e.symm P))).lower.atX x) ((A (e (e.symm P))).upper.atX x)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/TileCorridor.lean:95:20: Unused tactic linter: `change top ∈ Icc ((A (e (e.symm R))).lower.atX x) ((A (e (e.symm R))).upper.atX x)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+✔ [2892/2944] Built PhaseIII.Frames (1.8s)
+⚠ [2893/2944] Built PhaseIII.LocalRigidity (1.9s)
+warning: PhaseIII/LocalRigidity.lean:91:23: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+✔ [2894/2944] Built PhaseIII.Wall (2.0s)
+✔ [2895/2944] Built PhaseIII.Tilt (5.6s)
+⚠ [2896/2944] Built PhaseIII.Overlap (1.9s)
+warning: PhaseIII/Overlap.lean:33:68: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̲diff_subset
+warning: PhaseIII/Overlap.lean:35:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhaseIII/Overlap.lean:55:30: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/Overlap.lean:57:6: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+⚠ [2897/2944] Built PhaseIII.CellBudget (4.2s)
+warning: PhaseIII/CellBudget.lean:116:86: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̲diff_subset
+warning: PhaseIII/CellBudget.lean:118:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhaseIII/CellBudget.lean:130:30: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/CellBudget.lean:132:6: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+✔ [2898/2944] Built PhaseIII.CellTilt (2.6s)
+⚠ [2899/2944] Built PhaseIII.GridLines (2.5s)
+warning: PhaseIII/GridLines.lean:54:57: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/GridLines.lean:58:57: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/GridLines.lean:54:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhaseIII/GridLines.lean:58:57: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [2900/2944] Built PhaseIII.Energy (1.7s)
+warning: PhaseIII/Energy.lean:62:18: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+✔ [2901/2944] Built PhaseIII.Faces (2.3s)
+✔ [2902/2944] Built PhaseIII.Raster (1.0s)
+⚠ [2903/2944] Built PhaseIII.Collar (2.4s)
+warning: PhaseIII/Collar.lean:87:96: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/Collar.lean:87:96: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2904/2944] Built PhaseIII.EditPacking (2.5s)
+⚠ [2905/2944] Built PhaseIII.Cutoff (2.9s)
+warning: PhaseIII/Cutoff.lean:40:91: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̲diff_subset
+⚠ [2906/2944] Built PhaseIII.ControlledField (3.2s)
+warning: PhaseIII/ControlledField.lean:41:22: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: PhaseIII/ControlledField.lean:41:44: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+⚠ [2907/2944] Built PhaseIII.FieldCells (2.1s)
+warning: PhaseIII/FieldCells.lean:61:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhaseIII/FieldCells.lean:72:8: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/FieldCells.lean:76:38: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2908/2944] Built PhaseIII.StepVariation (2.3s)
+warning: PhaseIII/StepVariation.lean:85:5: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/StepVariation.lean:86:6: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+warning: PhaseIII/StepVariation.lean:92:87: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fin.cases_succ, Fin.lastCases_last, zero_sub, abs_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2909/2944] Built PhaseIII.GoodRows (3.1s)
+warning: PhaseIII/GoodRows.lean:61:61: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̲diff_subset
+warning: PhaseIII/GoodRows.lean:63:38: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̲diff_subset
+⚠ [2910/2944] Built PhaseIII.Density (2.4s)
+warning: PhaseIII/Density.lean:40:14: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/Density.lean:48:6: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+⚠ [2911/2944] Built PhaseIII.Translation (2.1s)
+warning: PhaseIII/Translation.lean:17:2: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/Translation.lean:75:7: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/Translation.lean:76:8: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+warning: PhaseIII/Translation.lean:88:24: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [A, B, advance]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [2912/2944] Built PhaseIII.PhysicalMoments (1.9s)
+warning: PhaseIII/PhysicalMoments.lean:19:93: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseIII/PhysicalMoments.lean:51:9: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseIII/PhysicalMoments.lean:51:32: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2913/2944] Built PhaseIII.Oscillation (2.5s)
+warning: PhaseIII/Oscillation.lean:47:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2914/2944] Built PhaseIII.TileModes (3.2s)
+warning: PhaseIII/TileModes.lean:104:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/TileModes.lean:106:23: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/TileModes.lean:104:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhaseIII/TileModes.lean:106:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2915/2944] Built PhaseIII.Container (2.6s)
+⚠ [2916/2944] Built PhaseIII.TileFirst (2.6s)
+warning: PhaseIII/TileFirst.lean:72:33: This simp argument is unused:
+  D
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [axisVector, centerTile, Tile.point, momentIntegrand, frequency, a, d, character_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2917/2944] Built PhaseIII.Spread (2.0s)
+warning: PhaseIII/Spread.lean:20:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhaseIII/Spread.lean:44:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2918/2944] Built PhaseIII.Errors (2.1s)
+warning: PhaseIII/Errors.lean:33:10: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/Errors.lean:35:5: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/Errors.lean:36:6: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+warning: PhaseIII/Errors.lean:59:20: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/Errors.lean:59:34: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhaseIII/Errors.lean:59:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhaseIII/Errors.lean:59:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [2919/2944] Built PhaseIII.WeakTile (2.2s)
+⚠ [2920/2944] Built PhaseIII.Balance (4.6s)
+warning: PhaseIII/Balance.lean:95:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhaseIII/Balance.lean:118:87: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+✔ [2921/2944] Built PhaseIII.Commutator (2.8s)
+⚠ [2922/2944] Built PhaseIII.Signals (2.5s)
+warning: PhaseIII/Signals.lean:22:48: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [g, hL.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/Signals.lean:27:10: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hL.ne']
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/Signals.lean:44:31: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseIII/Signals.lean:64:8: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/Signals.lean:87:14: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+⚠ [2923/2944] Built PhaseIII.DensitySignal (2.2s)
+warning: PhaseIII/DensitySignal.lean:27:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhaseIII/DensitySignal.lean:43:29: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integrable_finset_̵s̵S̲um
+warning: PhaseIII/DensitySignal.lean:51:14: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+
+Hint: Replace the deprecated name:
+  integral_finset_̵s̵S̲um
+✔ [2924/2944] Built PhaseIII.MacroBalance (1.9s)
+✔ [2925/2944] Built PhaseIII.AxialDerivative (2.1s)
+✔ [2926/2944] Built PhaseIII.Kernel (2.4s)
+✔ [2927/2944] Built PhaseIII.RowPower (2.5s)
+⚠ [2928/2944] Built PhaseIII.KernelScale (3.1s)
+warning: PhaseIII/KernelScale.lean:20:27: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow_succ, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/KernelScale.lean:22:38: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseIII/KernelScale.lean:24:25: This simp argument is unused:
+  Complex.smul_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [productK, kernel1, Complex.smul_im, smul_eq_mul, Complex.real_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/KernelScale.lean:24:41: This simp argument is unused:
+  Complex.smul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [productK, kernel1, Complex.smul_re, smul_eq_mul, Complex.real_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/KernelScale.lean:24:57: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [productK, kernel1, Complex.smul_re, Complex.smul_im, Complex.real_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/KernelScale.lean:74:31: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseIII/KernelScale.lean:79:27: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [kernelD, profileD, Function.comp_def, pow_two, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/KernelScale.lean:79:37: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [kernelD, profileD, smul_smul, pow_two, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/KernelScale.lean:86:27: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [kernelDD, profileDD, pow_succ, mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/KernelScale.lean:98:42: This simp argument is unused:
+  abs_of_nonneg (pow_nonneg (inv_nonneg.mpr h.le) _)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [norm_smul, Real.norm_eq_abs, integral_const_mul,
+    Measure.integral_comp_inv_mul_left (fun x => ‖f x‖) η, smul_eq_mul, abs_of_pos h, pow_succ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2929/2944] Built PhaseIII.Traces (1.9s)
+⚠ [2930/2944] Built PhaseIII.Forcing (2.0s)
+warning: PhaseIII/Forcing.lean:19:22: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [frequencyL, iw, abs_of_pos h, abs_of_nonneg fpos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/Forcing.lean:24:4: This simp argument is unused:
+  Complex.smul_re
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Mode.carrier, frequency, Mode.vector, character, modeFrequency, axisMode, frequencyL, iw, carrier,
+    ← Complex.exp_add, Complex.smul_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/Forcing.lean:24:20: This simp argument is unused:
+  Complex.smul_im
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Mode.carrier, frequency, Mode.vector, character, modeFrequency, axisMode, frequencyL, iw, carrier,
+    ← Complex.exp_add, Complex.smul_re]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/Forcing.lean:28:67: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+warning: PhaseIII/Forcing.lean:30:10: This simp argument is unused:
+  h.le
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [2931/2944] Built PhaseIII.Fraction (1.9s)
+⚠ [2932/2944] Built PhaseIII.WallField (2.3s)
+warning: PhaseIII/WallField.lean:52:58: This simp argument is unused:
+  norm_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [d, axisVector, abs_of_pos hη]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2933/2944] Built PhaseIII.Residuals (2.1s)
+warning: PhaseIII/Residuals.lean:34:74: This simp argument is unused:
+  abs_of_nonneg (nn _)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [productK, norm_mul, kernel1, Complex.norm_real, Real.norm_eq_abs, Complex.ofReal_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/Residuals.lean:58:60: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2934/2944] Built PhaseIII.LineMass (2.2s)
+warning: PhaseIII/LineMass.lean:14:96: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhaseIII/LineMass.lean:96:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhaseIII/LineMass.lean:122:48: This simp argument is unused:
+  intervalIntegral.integral_const_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [κ, abs_mul, abs_of_pos Real.pi_pos, intervalIntegral.integral_of_le ab,
+    restrict_Ioc_eq_restrict_Icc] at H
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [2935/2944] Built PhaseIII.Selected (3.4s)
+warning: PhaseIII/Selected.lean:23:42: This simp argument is unused:
+  show 0 ≤ 1 - (1 - η) by linarith
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [measureReal_def, Real.volume_Icc, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/Selected.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PhaseIII/Selected.lean:69:32: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [M, mixedResidual, abs_of_nonneg (n0 x)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhaseIII/Selected.lean:144:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [2936/2944] Built PhaseIII.GeometricData (4.9s)
+✔ [2937/2944] Built PhaseIII.Budget (3.7s)
+✔ [2938/2944] Built PhaseIII.Resolution (2.6s)
+✔ [2939/2944] Built PhaseIII.Main (3.3s)
+✔ [2940/2944] Built PhaseIII.HalfIntegers (1.0s)
+✔ [2941/2944] Built PhaseIII (1.5s)
+⚠ [2942/2944] Built Semantics (1.9s)
+warning: Semantics.lean:91:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Semantics.lean:118:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Semantics.lean:119:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Semantics.lean:125:0: 'IndependentAudit.finite_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Semantics.lean:126:0: 'IndependentAudit.arbitrary_family_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Semantics.lean:127:0: 'IndependentAudit.every_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Semantics.lean:128:0: 'IndependentAudit.actual_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Semantics.lean:129:0: 'IndependentAudit.area_outside_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [2943/2944] Built Solution (2.1s)
+Build completed successfully (2944 jobs).

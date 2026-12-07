@@ -1,0 +1,16 @@
+Build completed successfully (2944 jobs).
+'SquarePacking.unrestricted_five_ninths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.least_waste_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.half_integer_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Challenge.lean:41:8: warning: declaration uses `sorry`
+Challenge.lean:52:8: warning: declaration uses `sorry`
+Challenge.lean:59:8: warning: declaration uses `sorry`
+Challenge export bytes 154321098 sha256 d4c337a5ee3ee7f229962ab09bc0b935a33aff3ba224e309c5d760b1ba2da507
+Solution export bytes 346036800 sha256 b582b1ff958d0ed17ce671bb963acfd8e8950a30d63c1f1729e097940643afae
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+Mandatory Comparator comparison, permitted axioms, Lean and NanoDa: accepted
+{"name": "con-ron", "status": "accepted", "reason": "complete", "exit_code": 0, "detail": "con-ron: accepted 48131 declarations (--verified)\n\ncon-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)"}

@@ -1,0 +1,13 @@
+# Requirements used for the local check
+
+The following public documents and repositories were read on 28 November 2026 (Toronto time). The links to code and policy identify immutable revisions. Verify current policy again before a future public submission.
+
+| Authority | Revision or page | Applied here |
+| --- | --- | --- |
+| Registry and human submission instructions | [Registry](https://palomar-registry.org/) · [How to submit](https://palomar-registry.org/how-to-submit) · [Intake](https://submit.palomar-registry.org/) | Public exact GitHub commit, authority over substantive development, human consent for registration after review |
+| Binding submission standard | [PalomarPolicy 5bd35cd](https://github.com/PalomarRegistry/PalomarPolicy/blob/5bd35cddcfc940532bb5f55e399d68b49b0986a5/CONTRIBUTING.md) | Project layout, formal statement restrictions, module headers, source limits, allowed axioms, license and truthful provenance |
+| Official starter | [PalomarTemplate 2891de4](https://github.com/PalomarRegistry/PalomarTemplate/tree/2891de4c48955af824969a263d31b25e7a9a1406) | Separate Challenge and Solution roots, Comparator configuration and metadata format |
+| Verifier and toolchain policy | [PalomarSubmission 351a8fd](https://github.com/PalomarRegistry/PalomarSubmission/tree/351a8fde2398f75215fc3e4ada37061d0ef4f151) · [Checker update manifest](https://github.com/PalomarRegistry/PalomarSubmission/blob/351a8fde2398f75215fc3e4ada37061d0ef4f151/checker-revisions.json) | Minimum Lean 4.35.0-rc2; canonical libraries for Challenge; permitted axiom set; required Lean and NanoDa replay; separate con-ron attempt; reusable predictive preflight |
+| Metadata specification | [formalization.yaml 99c678e](https://github.com/mathlib-initiative/formalization.yaml/tree/99c678e569c7c4c0772db297c5ddd5e4c9b6322e) | v0.4 structured file and schema. Palomar overlays human-only authors/maintainers, supported taxonomies, provenance, and exact root license matching. |
+
+All Lean files must have a module header and no more than 10,000 physical lines. A Challenge must be at most 1,000 lines and 100 KiB. The proof project uses four direct Mathlib imports for the Challenge. Solution-only modules can import the rest of the local proof. None of the four geometric definitions is a Comparator definition hole. A configuration can compare several named theorems as one registry entry. The repository size cap is 500 MiB. A named, fully detected root license and the corresponding SPDX identifier are mandatory. The included workflow supports manual dispatch and the GitHub publication event. It pins the same verifier for both the reusable workflow and the pipeline input.
