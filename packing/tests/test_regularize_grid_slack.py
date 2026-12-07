@@ -929,3 +929,51 @@ def test_feasibility_holds_the_move_bound_and_a_zero_trust_is_refused() -> None:
         slack.Settings(trust=0.0)
     with pytest.raises(SystemExit):
         slack.parser().parse_args(["--n", "5", "--run-dir", "scratch", "--trust", "0"])
+
+
+def test_choose_snaps_straightens_sub_float64_underflow_tilt() -> None:
+    """A near-axis rational rotation tilted by `1e-30` from 90 degrees underflows binary64
+    `tilt_degrees()` to `0.0`, yet `canonical(rotation) != AXIS`; `choose_snaps` must still
+    straighten it rather than freezing it as a tilted square."""
+    t = Fraction(1, 10**30)
+    # Unit vector (c, s) rotated by ~2e-30 rad from (0, 1): float64 degrees_of == 90.0.
+    c = -2 * t / (1 + t * t)
+    s = (1 - t * t) / (1 + t * t)
+    assert c * c + s * s == 1
+    assert slack.tilt_degrees((c, s)) == 0.0
+    assert slack.canonical((c, s)) != slack.same.AXIS
+    witness = _basis_witness([(Fraction(6, 10), Fraction(6, 10), c, s)], side="2")
+    frame = slack.same.exact_frame(witness)
+    snapped, refused, _tilts = slack.choose_snaps(witness, frame, slack.Settings(), freeze=True)
+    assert snapped == [0]
+    assert refused == []
+
+
+def test_anchored_settle_variant_skips_both_anchored_pair_rows() -> None:
+    """In `anchored-tilted` / `anchored`, unchanged held squares already satisfy exact
+    witness separation; a pair row between two held squares is omitted rather than turned
+    into a constant relaxed row."""
+    witness = beside_a_tilted_square()
+    frame = slack.same.exact_frame(witness)
+    poses = slack.view_poses(frame, [])
+    matched = slack.same.match_rotations(frame, poses, own=True)
+    # Inject a synthetic negative-gap pair row between two unchanged squares (0 and 2).
+    bad_pair = slack.same.Row(
+        "pair",
+        {0: Fraction(-1), 4: Fraction(1)},
+        Fraction(100),
+        1,
+        {"squares": [1, 3]},
+        (0, 0, 2),
+    )
+    variant = slack.settle_variant(
+        "anchored",
+        frame=frame,
+        poses=poses,
+        matched=matched,
+        tight=[bad_pair],
+        watched=[],
+        changed=set(),
+    )
+    assert variant.refusal is None
+    assert variant.record["anchored"] == 3
