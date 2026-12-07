@@ -497,7 +497,9 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "band from an arrangement in Kaggle compilations, the lowest 9.60e-4 below "
             "T-305 (T-328 to T-330), are replayed here. The refinement at 305 of "
             "Kodaj and JoeGun\u2019s arrangement is replayed and reviewed as T-336 "
-            "and now supplies the house at 305."
+            "and now supplies the house at 305. A rational refinement at 264 (#1127 "
+            "Part 2, CC BY-SA 4.0 packing data), 2.78e-9 below T-343 and 2.775e-9 "
+            "below T-346, is replayed, reviewed and adopted as T-355."
         ),
     ),
     (
@@ -630,6 +632,35 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "A written proof that 18 squares with 16 parallel to the container and two"
             " tilted by at least 36° need side at least 603/125: a case exclusion, not a"
             " bound on s(18) (T-345)."
+        ),
+    ),
+    (
+        "https://github.com/zengxiaohan33/n18-bc-transverse-exclusion",
+        "zengxiaohan66-ui",
+        (
+            "A restricted local branch exclusion at n = 18 and fixed side 4.82287 under"
+            " 14 marked parallel squares, fixed +-0.20 tilted boxes, and transverse B/C"
+            " normal separation: a case exclusion, not a bound on s(18) (T-356)."
+        ),
+    ),
+    (
+        "https://github.com/zengxiaohan33/n18-at-least-four-tilted",
+        "zengxiaohan66-ui",
+        (
+            "A computational case exclusion at n = 18 showing side <= 4.82288 requires"
+            " at least four tilted squares across 574 CP-SAT subproblems: a case"
+            " exclusion, not a bound on s(18) (T-358)."
+        ),
+    ),
+    (
+        "https://github.com/ArabesE/unit-square-packing-palomar",
+        "Huilong Bian",
+        (
+            "A Palomar-registered Lean 4.35 formalization of W(L) \u2265 c_\u03b4 L^(5/9)"
+            " for bounded-away-from-integer sides (PALOMAR-2026-11-29-000043, Hexagon"
+            " 2611.01326v1; AI-generated with Codex GPT-6.2 Astra, no human author claimed"
+            " on Hexagon), recorded in the asymptotic waste register at V3/C1 pending local"
+            " Lean 4.35 replay (#1143)."
         ),
     ),
 )

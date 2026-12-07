@@ -1,0 +1,41 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-06T21:13Z",
+  "git_scope": "Detached checkout of JoostdeWinter/square-packing at commit fb13a169352a830966c6f1909442771c7cd75d14 (committed 2026-12-02T20:12:42Z, 'Add the exact polynomials for 83, 84 and 86'), which jlevy/squares#1128 names. Scope covers LICENSE, attachments/README.md, attachments/SHA256SUMS, and attachments/exact-83-84-86.zip (pinned by digest only under OR-18; the archive bundles third-party n83/original.svg from Kingbird, which is not copied into Git). No source program was executed in this repository; the blind Stage 4 review (docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md) verified every packing geometry, polynomial primitivity, global real-root index, irreducibility, and S_d Galois group deterministically clean-room in packing/resources/web/de-winter-1128-1129-review-2026-12-06/.",
+  "sources": [
+    {
+      "id": "de-winter-n83-n84-n86-exact-sides",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "fb13a169352a830966c6f1909442771c7cd75d14",
+      "source_commit": "fb13a169352a830966c6f1909442771c7cd75d14",
+      "committed_utc": "2026-12-02T20:12:42Z",
+      "git_tree": "4d912b2a00a1688ed1945241a4130e9ee308a5e7",
+      "archived_path": "packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/source",
+      "subtree_manifest": "packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "attachments/README.md",
+        "attachments/SHA256SUMS",
+        "attachments/exact-83-84-86.zip"
+      ],
+      "subtree_file_count": 4,
+      "subtree_total_bytes": 2717475,
+      "retained_file_count": 3,
+      "retained_total_bytes": 3200,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "attachments/exact-83-84-86.zip",
+          "bytes": 2714275,
+          "sha256": "dc1e456c7e1ecb9e970c24752a7a6e0c443c6f42f922c35680b05c313bb20d19",
+          "reason": "2,714,275-byte ZIP archive (~5.1 MiB unpacked, also bundling third-party non-MIT n83/original.svg) kept out of Git under OR-18 and pinned by upstream commit and SHA-256 digest"
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter (root LICENSE retained). Note that attachments/exact-83-84-86.zip (pinned only, not extracted into Git) bundles third-party n83/original.svg (David Ellsworth's Kingbird drawing, SHA-256 8f3274fa8ddd2c348eda4dc50e4c298438cc95afbd8d94b70bf693e53bb5020c), which is not covered by MIT and is not copied here.",
+      "claims": [
+        "Exact irreducible minimal side polynomials over Q, global real-root indices, full symmetric Galois groups S_d, and side-field coordinate reconstructions for three registered packings: n = 83 (degree 672, Chang's polynomial, 27th of 52 real roots, about 9.63475764863108202926, S_672), n = 84 (degree 640, 5th of 18 real roots, about 9.69793479901492130707, S_640), and n = 86 (degree 258, 4th of 20 real roots, about 9.82053540749674220987, S_258).",
+        "Shows none of the three sides is expressible by radicals. No new layout or global optimality is claimed."
+      ]
+    }
+  ]
+}

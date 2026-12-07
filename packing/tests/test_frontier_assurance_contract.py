@@ -423,7 +423,13 @@ def test_every_external_proof_in_the_register_declares_its_review() -> None:
     # read its proofs yet (not-reviewed).
     # 9 since 2026-12-02: zengxiaohan66-ui's case exclusion at 18 squares (T-345) declares
     # its read, the stage 4 review of that day (informally-verified).
-    assert len(external) == 9, "the count moved; check the new record declares its review"
+    # 10 since 2026-12-07: zengxiaohan66-ui's transverse B/C branch exclusion at 18 squares
+    # (T-356) declares its read, the stage 4 review of 6 December 2026 (informally-verified).
+    # 11 since 2026-12-07: zengxiaohan66-ui's four-tilted case exclusion at 18 squares
+    # (T-358) declares its read, the stage 4 review of 6 December 2026 (informally-verified).
+    # 14 since 2026-12-07: Joost de Winter's exact side polynomials for n = 83, 84, 86
+    # (T-359..T-361) declare their reads from the 6 December review (informally-verified).
+    assert len(external) == 14, "the count moved; check the new record declares its review"
     for record in external:
         assert record["external_review"]["state"] in {
             "not-reviewed",

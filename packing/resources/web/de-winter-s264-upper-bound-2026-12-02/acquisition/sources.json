@@ -1,0 +1,43 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-07T01:20Z",
+  "git_scope": "An isolated clone of JoostdeWinter/square-packing checked out at commit f077f8770257bf3c6e0a313f656aefa1449df6e9 (committed 2026-12-02T19:17:56Z, printed 2026-12-02T20:17:56+01:00, 'Add exact sides for eleven packings and the 264 refinement'), the commit named in jlevy/squares#1127 (filed 2026-12-02T19:27:19Z, superseding duplicate #1126 filed five minutes earlier). f077f87 is the first commit past dad9c3f and adds attachments/exact-sides-11.zip (Part 1, think-rtz9, out of scope here) and attachments/n264-rational.zip (Part 2, think-g2jf, 93,030 bytes, SHA-256 90e447c766008c37a563c2a6ff91ec13b0ac238a8fefb7ff8667addbc76bea6a), together with updates to attachments/README.md and attachments/SHA256SUMS (whose line 10 matches n264-rational.zip byte for byte). Later commits fb13a16, 443a5d2, 2b42727 and 8f47273 add other issue attachments (#1128, #1129, #1134) and do not touch n264-rational.zip. The scope is the root LICENSE (pinned identical_to the byte-identical MIT LICENSE retained by de-winter-upper-bounds-227-229-260-2026-10-17), attachments/README.md, attachments/SHA256SUMS and attachments/n264-rational.zip. No source program inside the archive ran in writing this packet.",
+  "sources": [
+    {
+      "id": "de-winter-s264-upper-bound-2026-12-02",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "f077f8770257bf3c6e0a313f656aefa1449df6e9",
+      "source_commit": "f077f8770257bf3c6e0a313f656aefa1449df6e9",
+      "committed_utc": "2026-12-02T19:17:56Z",
+      "git_tree": "ab7f7d6a36da470db3469236d14d68aa0e9e7ed2",
+      "archived_path": "packing/resources/web/de-winter-s264-upper-bound-2026-12-02/source",
+      "subtree_manifest": "packing/resources/web/de-winter-s264-upper-bound-2026-12-02/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "attachments/README.md",
+        "attachments/SHA256SUMS",
+        "attachments/n264-rational.zip"
+      ],
+      "subtree_file_count": 4,
+      "subtree_total_bytes": 96123,
+      "retained_file_count": 3,
+      "retained_total_bytes": 95051,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "LICENSE",
+          "bytes": 1072,
+          "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+          "reason": "Joost de Winter's root MIT licence, byte-identical to the LICENSE retained by de-winter-upper-bounds-227-229-260-2026-10-17; the packing data inside attachments/n264-rational.zip are licensed CC BY-SA 4.0.",
+          "identical_to": "packing/resources/web/de-winter-upper-bounds-227-229-260-2026-10-17/source/LICENSE"
+        }
+      ],
+      "license": "CC BY-SA 4.0 for the modified packing data (n264.cert, n264.yaml and packing.svg) inside attachments/n264-rational.zip, per its enclosed README.md and CC-BY-SA-4.0.txt, following prvsiyan/squares-verified-best-of-1105 version 51 (which notes Apache 2.0 on goodpjw2008's earlier notebook page). Inside the zip, Evan Daniel's standalone geometric verifiers carry MIT (Evan-Daniel-LICENSE.txt) and witness.schema.yaml carries The Squares Project's license (SquareMath-LICENSE.txt). The repository root LICENSE at JoostdeWinter/square-packing@f077f87 is MIT (copyright (c) 2026 Joost de Winter, 1,072 bytes, byte-identical to the LICENSE retained by de-winter-upper-bounds-227-229-260-2026-10-17); per Stage 4 finding F7, CC BY-SA 4.0 governs the retained packing data rather than MIT.",
+      "claims": [
+        "attachments/n264-rational.zip contains n264.cert (Evan Daniel's half-angle rational format, 87,646 bytes, SHA-256 69a5d9e1fd9ecdb8411304635b65117e41edfed4a336aa1f673538d0025ce45e) and n264.yaml (Witness/v2 center-basis format, 139,183 bytes, SHA-256 bc835328d77233763c25f402995323986d83f6b1dd980a5e1fed9e4f428dbb36), both declaring 264 unit squares in a square of exact rational side 83860841511300930363919790351832592188547902717167023535503201798017 / (5 * 10^66) = 16.7721683022601860727839580703665184377095805434334047071006403596034, whose 12-place ceiling is s(264) <= 16.772168302261.",
+        "The archive's README.md and comparison.json trace the public starting decimal coordinates (16.7721683022602671792313216914, about 8.11e-14 above this certificate) to prvsiyan/squares-verified-best-of-1105 version 51 via goodpjw2008's Hopper Records and jazivxt's Boxed In Sub, note SquareMath T-343 (Do\u011fa \u00d6zden after Tom\u00e1\u0161 Kodaj and JoeGun) and report a reduction of 2.78036032347944e-9 below T-343 (2.7759685672e-9 below T-343 uniformly contracted to first contact). Smaller uncertified numerical Kaggle scores are noted. Local search (SLP) and contact refinement with Evan Daniel's exactsolve.py (--dps 85 --eps 1e-58) were performed on 28 November 2026; issue #1127 discloses OpenAI GPT-6.2 Astra assistance.",
+        "The archive encloses two standalone geometric verifiers (verify_cert.py and verify_cert2.py, MIT by Evan Daniel), replay.py, first_contact.py and squaremath-verification.json recording a packing-witness verify GMP run. No global optimality or rigidity claim is made. Those statements are the author's; no source program ran here."
+      ]
+    }
+  ]
+}

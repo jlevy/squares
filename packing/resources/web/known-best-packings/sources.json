@@ -1410,19 +1410,19 @@
       "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n208.cert.json"
     },
     {
-      "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n209.cert.json at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s209_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         209
       ],
       "n": 209,
-      "path": "resources/web/pingyou-pr574-certificates-2026-10-13/facts/n-209.yaml.gz",
-      "raw_asset_retained": false,
-      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
-      "retrieved": "2026-10-14",
+      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s209_1204.cert",
+      "raw_asset_retained": true,
+      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retrieved": "2026-12-06",
       "source_n": 209,
-      "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n209.cert.json"
+      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s209_1204.cert"
     },
     {
       "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n210.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
@@ -1499,19 +1499,19 @@
       "url": "https://github.com/kenaznia-doga/s228-upper-bound-1559604311/blob/46ab8bf425f5cad886a8bc4023bfff904f43af99/n-228-candidate.yaml"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/0075967bace18a3deabcc0baa64c2fb294fc80a0/search/regularize/lists/certs/n-229.cert.gz at 0075967bace18a3deabcc0baa64c2fb294fc80a0",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s229_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         229
       ],
       "n": 229,
-      "path": "resources/web/evand-regularized-2026-10-20/source/search/regularize/lists/certs/n-229.cert.gz",
+      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s229_1204.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-10-21",
+      "retrieved": "2026-12-06",
       "source_n": 229,
-      "url": "https://github.com/evand/square-packing/blob/0075967bace18a3deabcc0baa64c2fb294fc80a0/search/regularize/lists/certs/n-229.cert.gz"
+      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s229_1204.cert"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -1572,18 +1572,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-233.svg"
     },
     {
-      "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
-      "kind": "kingbird-derived-facts",
-      "license_status": "no-express-reuse-terms-found",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s234_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
+      "kind": "packet-derived-facts",
+      "license_status": "MIT",
       "listed_n": [
         234
       ],
       "n": 234,
-      "raw_asset_retained": false,
-      "retention_policy": "metadata-and-derived-numerical-facts-only",
-      "retrieved": "2026-08-26",
+      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s234_1204.cert",
+      "raw_asset_retained": true,
+      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retrieved": "2026-12-06",
       "source_n": 234,
-      "url": "https://kingbird.myphotos.cc/packing/square-234.svg"
+      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s234_1204.cert"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -1660,19 +1661,19 @@
       "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n239.cert.json"
     },
     {
-      "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n240.cert.json at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s240_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         240
       ],
       "n": 240,
-      "path": "resources/web/pingyou-pr574-certificates-2026-10-13/facts/n-240.yaml.gz",
-      "raw_asset_retained": false,
-      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
-      "retrieved": "2026-10-14",
+      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s240_1204.cert",
+      "raw_asset_retained": true,
+      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retrieved": "2026-12-06",
       "source_n": 240,
-      "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n240.cert.json"
+      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s240_1204.cert"
     },
     {
       "attribution": "Francisco Couzo, https://github.com/franciscouzo/square-packing/blob/b85dee2b964e7f7fb9f765227e60c44cdcd3aa4d/certificates/n241.cert at b85dee2b964e7f7fb9f765227e60c44cdcd3aa4d",
@@ -1749,19 +1750,19 @@
       "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n260.cert"
     },
     {
-      "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/pingyou-algebraic-refinements-2026-10-13/n261/native.yaml at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s261_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         261
       ],
       "n": 261,
-      "path": "resources/web/pingyou-pr574-certificates-2026-10-13/facts/n-261.yaml.gz",
-      "raw_asset_retained": false,
-      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
-      "retrieved": "2026-10-14",
+      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s261_1204.cert",
+      "raw_asset_retained": true,
+      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retrieved": "2026-12-06",
       "source_n": 261,
-      "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/pingyou-algebraic-refinements-2026-10-13/n261/native.yaml"
+      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s261_1204.cert"
     },
     {
       "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n262.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
@@ -1794,19 +1795,19 @@
       "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/algebraic/n263.minpoly.json"
     },
     {
-      "attribution": "Kaelan Yim, https://github.com/vitamoon/vitamoon/blob/d8b657429a91d67d3f73ce006f116a3da8ffa328/n264.cert at d8b657429a91d67d3f73ce006f116a3da8ffa328",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/f077f8770257bf3c6e0a313f656aefa1449df6e9/attachments/n264-rational.zip at f077f8770257bf3c6e0a313f656aefa1449df6e9",
       "kind": "packet-derived-facts",
-      "license_status": "CC-BY-4.0",
+      "license_status": "CC-BY-SA-4.0",
       "listed_n": [
         264
       ],
       "n": 264,
-      "path": "resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert",
+      "path": "resources/web/de-winter-s264-upper-bound-2026-12-02/source/attachments/n264-rational.zip",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-12-02",
+      "retrieved": "2026-12-07",
       "source_n": 264,
-      "url": "https://github.com/vitamoon/vitamoon/blob/d8b657429a91d67d3f73ce006f116a3da8ffa328/n264.cert"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/f077f8770257bf3c6e0a313f656aefa1449df6e9/attachments/n264-rational.zip"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -1899,19 +1900,19 @@
       "url": "https://github.com/JoostdeWinter/square-packing/blob/a1ba5019e787e407646293d7bef81d63c9951b32/n270/n270_exact.json"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/757b40bc6c5f681033ff1572177d408afbf26dfe/search/packer/candidates/s271_ex1.cert at 757b40bc6c5f681033ff1572177d408afbf26dfe",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s271_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         271
       ],
       "n": 271,
-      "path": "resources/web/evand-n271-2026-10-17/source/search/packer/candidates/s271_ex1.cert",
+      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s271_1204.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-10-19",
+      "retrieved": "2026-12-06",
       "source_n": 271,
-      "url": "https://github.com/evand/square-packing/blob/757b40bc6c5f681033ff1572177d408afbf26dfe/search/packer/candidates/s271_ex1.cert"
+      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s271_1204.cert"
     },
     {
       "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n272.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
@@ -1929,19 +1930,19 @@
       "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n272.cert"
     },
     {
-      "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n273.cert.json at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s273_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         273
       ],
       "n": 273,
-      "path": "resources/web/pingyou-pr574-certificates-2026-10-13/facts/n-273.yaml.gz",
-      "raw_asset_retained": false,
-      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
-      "retrieved": "2026-10-14",
+      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s273_1204.cert",
+      "raw_asset_retained": true,
+      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retrieved": "2026-12-06",
       "source_n": 273,
-      "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n273.cert.json"
+      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s273_1204.cert"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -2211,19 +2212,19 @@
       "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n307.cert"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/bc0708fc75c84cffd241e1901c71fbdd120542a3/search/packer/candidates/s308_d308.cert at bc0708fc75c84cffd241e1901c71fbdd120542a3",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s308_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         308
       ],
       "n": 308,
-      "path": "resources/web/evand-n308-2026-10-19/source/search/packer/candidates/s308_d308.cert",
+      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s308_1204.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-10-20",
+      "retrieved": "2026-12-06",
       "source_n": 308,
-      "url": "https://github.com/evand/square-packing/blob/bc0708fc75c84cffd241e1901c71fbdd120542a3/search/packer/candidates/s308_d308.cert"
+      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s308_1204.cert"
     }
   ]
 }

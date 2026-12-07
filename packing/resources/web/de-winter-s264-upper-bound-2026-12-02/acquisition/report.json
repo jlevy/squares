@@ -1,0 +1,87 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1127",
+  "author": "Joost de Winter",
+  "source_key": "[de Winter s264 upper bound 2026-12-02]",
+  "report_evidence": "E-de-winter-1127-n264-certificate-report",
+  "receipt_format": "de-winter-1127-n264-exact-replay-v1",
+  "witness_prefix": "W-de-winter-1127-n264-n",
+  "claim_limitations": "Complete JoostdeWinter/square-packing f077f87 exact rational centre/half-angle certificate n264.cert (and identical Witness/v2 n264.yaml) inside attachments/n264-rational.zip, read directly from the retained zip archive. Finite construction feasibility only; no KKT, local minimum, same-packing, rigidity, novelty, priority or global optimality claim.",
+  "read_on": "2026-12-07",
+  "read_at_main": "2f1dfb8e659251a711cc53deb337ca3835a3db9d",
+  "certificates": [
+    {
+      "n": 264,
+      "path": "attachments/n264-rational.zip",
+      "format": "zip-member",
+      "options": [
+        {
+          "name": "member",
+          "value": "n264.cert"
+        },
+        {
+          "name": "format",
+          "value": "evand-cert"
+        }
+      ],
+      "offered": "16.772168302261",
+      "first_committed": "2026-12-02T19:17:56Z",
+      "same_packing": [
+        {
+          "path": "attachments/n264-rational.zip",
+          "format": "zip-member",
+          "options": [
+            {
+              "name": "member",
+              "value": "n264.yaml"
+            },
+            {
+              "name": "format",
+              "value": "witness-center-basis"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "requested": [
+    264
+  ],
+  "replayed": [
+    264
+  ],
+  "houses": [
+    {
+      "n": 264,
+      "reader": "[Yim s264 upper bound 2026-12-01]",
+      "source_key": "[Yim s264 upper bound 2026-12-01]",
+      "holders": "Tomáš Kodaj, improved by JoeGun, Doğa Özden and Kaelan Yim",
+      "result": "T-346",
+      "reported_value": "16.7721683050355246",
+      "verified_value": "16.7721683050355246",
+      "evidence": [
+        "E-yim-n264-exact-feasibility",
+        "E-yim-n264-review-exact-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Joost de Winter's rational refinement at 264 at JoostdeWinter/square-packing f077f87, issue 1127 Part 2",
+    "headline": "de Winter's rational refinement at 264, 2.78e-9 below T-343 and T-346",
+    "significance": 2,
+    "source_checks": "The source archive encloses Evan Daniel's two standalone exact verifiers (verify_cert.py and verify_cert2.py), replay.py, first_contact.py and squaremath-verification.json (a packing-witness verify GMP run). No source program ran here.",
+    "credit": "Credit Joost de Winter (GitHub JoostdeWinter), whose archive refines public starting coordinates traced via prvsiyan/squares-verified-best-of-1105 v51 and goodpjw2008 to jazivxt's Boxed In Sub and shares T-343's arrangement (Tomáš Kodaj, JoeGun, Doğa Özden), refined with SLP and Evan Daniel's exactsolve.py, with OpenAI GPT-6.2 Astra assistance disclosed on #1127. Packing data licensed CC BY-SA 4.0.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-g2jf",
+    "bibliography": {
+      "authors": [
+        "de Winter"
+      ],
+      "lineage": "independent",
+      "credit": "de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel",
+      "short_credit": "de Winter after Kodaj et al.",
+      "note": "JoostdeWinter/square-packing at f077f8770257bf3c6e0a313f656aefa1449df6e9 (2026-12-02T19:17:56Z), attachments/n264-rational.zip, reported in jlevy/squares#1127 Part 2: Joost de Winter's exact rational certificate n264.cert (and identical Witness/v2 n264.yaml) for s(264) <= 16.77216830226018607278…, terminating at 67 decimal places, 12-place ceiling 16.772168302261. Refines starting decimal coordinates from prvsiyan/squares-verified-best-of-1105 v51 via goodpjw2008 and jazivxt's Boxed In Sub (already at the 12-place ceiling 16.772168302261, about 8.11e-14 above this certificate) using SLP and Evan Daniel's exactsolve.py (--dps 85 --eps 1e-58), with OpenAI GPT-6.2 Astra assistance disclosed. Measured one to one with T-343 (Tomáš Kodaj, JoeGun, Doğa Özden) with both centres and angles re-optimized and 5 new contacts closed, 2.780e-9 below T-343 (633.09x T-343's contraction margin) and 2.775e-9 below T-346. Modified packing data licensed CC BY-SA 4.0 per the archive's README.md and CC-BY-SA-4.0.txt (root repository LICENSE is MIT). Retained in web/de-winter-s264-upper-bound-2026-12-02/."
+    }
+  }
+}

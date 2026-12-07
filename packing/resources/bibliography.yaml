@@ -6395,6 +6395,177 @@ sources:
       Quot.sound), ran verification/Axioms.lean and verification/replay.sh, proved independent
       packing-definition bridge theorems (Bridge.lean, BridgeConverse.lean) and refused four
       mutated controls.
+  - key: '[Bian five-ninths Lean 2026]'
+    authors:
+    - Bian
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-29'
+    lineage: independent
+    note: >-
+      ArabesE/unit-square-packing-palomar at 67a53665dd04ffe0e9756e151dd235ce71fefb92
+      (2026-11-29T21:07:33Z, Apache-2.0; Palomar-registered commit
+      b92c5a595de7f10a4e57f6e8cafd817c98ddf707, PALOMAR-2026-11-29-000043 v1, differing only
+      in five metadata/documentation files), contributed by Huilong Bian (ArabesE, ORCID
+      0009-0004-9227-8954), tracked by jlevy/squares#1143. Companion Lean 4.24 review
+      repository ArabesE/unit-square-packing-review@026b89d7a63d4fbf202de13a9eff4ee2aa292a98
+      (no root licence file; pinned by commit and Git tree SHA only) and Hexagon preprint
+      2611.01326v1. Lean 4.35.0 / Mathlib 56a00585 formalization proving
+      SquarePacking.unrestricted_five_ninths and SquarePacking.least_waste_lower_bound
+      (W(L) >= c_delta L^(5/9) for L >= L_delta with delta <= {L} <= 1 - delta) and
+      SquarePacking.half_integer_divergence. AI disclosure (verbatim from
+      publication/AI-DISCLOSURE.md, matched by CITATION.cff and formalization.yaml): Hexagon
+      v1 lists Huilong Bian as contributor and records the paper as primarily AI-generated
+      with no human author claimed; Bian selected the problem, proposed control theory and
+      PID control starting ideas, directed the work using ChatGPT-6.2 instructions, and
+      checked part of the contribution, while Codex GPT-6.2 Astra produced the discoveries,
+      proofs, implementations, Lean formalization, and manuscript (and a separate Codex
+      session performed the earlier audits). Under attribution.md, Bian / Huilong Bian is
+      credited as the responsible human contributor. Not peer-reviewed. Retained in full in
+      web/arabese-five-ninths-lean-2026-11-29/ (101 files, 511,926 bytes, Apache-2.0;
+      receipts/lean-closure.json covering 70 Solution modules with 0 escape tokens). Blind
+      stage 4 audit of 7 December 2026
+      (docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md) verified
+      licences, definitions, statements, escape-token hygiene, and retained multi-kernel
+      Palomar receipts (Lean 4.35.0 clean build, standard axioms only, Comparator, NanoDa,
+      and con-ron on 48,131 declarations); local Lean 4.35.0 replay (~5 min) remains queued
+      to raise confirmation from C1 to C3.
+  - key: '[Daniel issue 1135 2026-12-05]'
+    authors:
+    - Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-05'
+    lineage: independent
+    credit: Daniel
+    note: >-
+      Eight complete exact certificates at
+      evand/square-packing@e4fa0bc3cf12b7a3212a53608415cac8f541c0d8 (first committed
+      2026-12-05T09:14:13Z at 7691b76e for 209, 234, 240, 271, 273 and 308, and
+      2026-12-05T09:54:36Z at e4fa0bc3 for 229 and 261), reported on issue 1135, each with a
+      same-side regularized display view. This key credits the seven new arrangements (209,
+      229, 234, 240, 261, 273 and 308), where no public packing is a start or ancestor, and
+      names the release; 271 has its own key [Daniel issue 1135 n271 2026-12-05] carrying
+      its Couzo/Chaoweeraprasit start chain (F7 of the 6 December review). MIT-licensed;
+      Claude assistance disclosed. Disclosed non-KKT at 261; no global optimality claim at
+      any count. Retained in web/evand-issue1135-2026-12-05/.
+  - key: '[Daniel issue 1135 n271 2026-12-05]'
+    authors:
+    - Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-05'
+    lineage: builds-on-project
+    credit: Daniel after Couzo, Chaoweeraprasit, Levy
+    note: >-
+      The release's certificate at 271, search/packer/candidates/s271_1204.cert at
+      evand/square-packing@e4fa0bc3cf12b7a3212a53608415cac8f541c0d8 (first committed
+      2026-12-05T09:14:13Z at 7691b76e), reported on issue 1135: a further arrangement
+      (distinct local minimum, 7.71e-6 below T-219 and 4.55e13 times T-219's contraction
+      margin) continuing Francisco Couzo's #561 (T-161) and Nate Chaoweeraprasit's #500
+      SQUISH packing (T-151), matching T-219's antecedent chain (F7 of the 6 December
+      review). It has a key of its own so the other seven counts do not inherit 271's start
+      credit. MIT-licensed; Claude assistance disclosed. No global optimality claim.
+      Retained in web/evand-issue1135-2026-12-05/.
+  - key: '[de Winter s264 upper bound 2026-12-02]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-02'
+    lineage: independent
+    credit: de Winter after Kodaj, JoeGun, Ozden, jazivxt, Daniel
+    short_credit: de Winter after Kodaj et al.
+    note: >-
+      JoostdeWinter/square-packing at f077f8770257bf3c6e0a313f656aefa1449df6e9
+      (2026-12-02T19:17:56Z), attachments/n264-rational.zip, reported in jlevy/squares#1127
+      Part 2: Joost de Winter's exact rational certificate n264.cert (and identical
+      Witness/v2 n264.yaml) for s(264) <= 16.77216830226018607278…, terminating at 67 decimal
+      places, 12-place ceiling 16.772168302261. Refines starting decimal coordinates from
+      prvsiyan/squares-verified-best-of-1105 v51 via goodpjw2008 and jazivxt's Boxed In Sub
+      (already at the 12-place ceiling 16.772168302261, about 8.11e-14 above this
+      certificate) using SLP and Evan Daniel's exactsolve.py (--dps 85 --eps 1e-58), with
+      OpenAI GPT-6.2 Astra assistance disclosed. Measured one to one with T-343 (Tomáš Kodaj,
+      JoeGun, Doğa Özden) with both centres and angles re-optimized and 5 new contacts closed,
+      2.780e-9 below T-343 (633.09x T-343's contraction margin) and 2.775e-9 below T-346.
+      Modified packing data licensed CC BY-SA 4.0 per the archive's README.md and
+      CC-BY-SA-4.0.txt (root repository LICENSE is MIT). Ozden is Özden in the credit's ASCII.
+      Retained in web/de-winter-s264-upper-bound-2026-12-02/.
+  - key: '[zengxiaohan66-ui n18 bc transverse 2026-12-04]'
+    authors:
+    - zengxiaohan66-ui
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-04'
+    lineage: independent
+    credit: zengxiaohan66-ui
+    note: >-
+      zengxiaohan33/n18-bc-transverse-exclusion at
+      ac1d077c530503332dbf0d5f7151b00cf8d03992 (2026-12-04T08:13:52Z), which
+      jlevy/squares#1133 names: a conditional local branch exclusion at n = 18 and fixed
+      side L = 4.82287 under 14 axis-parallel squares covering the 4x4 mark array minus
+      (t_1, t_1) and (t_1, t_2), four clockwise-rotated squares A, B, C, D in +-0.20
+      center boxes with angles in [-45 deg, 0 deg], and transverse B/C normal separation
+      (16-square BC feasible; ABC, BCD, and ABCD infeasible). Not a bound on s(18). The
+      issue discloses OpenAI Codex assistance. It states no licence and the repository
+      owner (zengxiaohan33) differs from the issue submitter (zengxiaohan66-ui); retained
+      in web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04/ under the presumption for a
+      source its author submits (think-mf48).
+  - key: '[de Winter n157 exact side 2026-12-02]'
+    authors:
+    - Joost de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-02'
+    lineage: independent
+    credit: de Winter after Samanyu-dev, Daniel
+    note: >-
+      JoostdeWinter/square-packing at 443a5d2d090001780cb0eba149bb86e2515856a8
+      (2026-12-02T21:27:27Z), which jlevy/squares#1129 names: exact degree-734 minimal
+      side polynomial P_157(W) (27th of 44 real roots, height 780 digits), full symmetric
+      Galois group S_734, and exact side-field reconstruction of all 157 squares of the
+      registered packing T-293 in Q(W). Packing credit stays Joost de Winter after
+      Samanyu-dev; contact tooling builds on Evan Daniel's square-packing tools. Licensed
+      MIT (root LICENSE); archive attachments/exact-157-degree-734.zip pinned by commit
+      and SHA-256 under OR-18 in web/de-winter-n157-exact-side-2026-12-02/.
+  - key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    authors:
+    - zengxiaohan66-ui
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-03'
+    lineage: independent
+    credit: zengxiaohan66-ui
+    note: >-
+      zengxiaohan33/n18-at-least-four-tilted at
+      a0b24b275c08f97933ad5fca8af9ec82302e640a (2026-12-03T07:25:30Z), which
+      jlevy/squares#1131 names: a conditional case exclusion at n = 18 showing that any
+      packing in side L <= 60286/12500 = 4.82288 requires at least four tilted squares
+      (excluding all 15-or-more-flat configurations across 161 symmetry classes and 574
+      OR-Tools CP-SAT subproblems). Not a bound on s(18). Discloses OpenAI Codex
+      assistance. States no licence and carries a repository-owner handle split
+      (zengxiaohan33 vs submitter zengxiaohan66-ui); retained in
+      web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/ under submitter presumption
+      (think-5of4).
+  - key: '[de Winter n83 n84 n86 exact sides 2026-12-02]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-02'
+    lineage: independent
+    credit: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou Ltd, Daniel
+    short_credit: de Winter after Hajba et al.
+    note: >-
+      JoostdeWinter/square-packing at fb13a169352a830966c6f1909442771c7cd75d14
+      (2026-12-02T20:12:42Z), which jlevy/squares#1128 names: exact irreducible minimal
+      side polynomials over Q, global real-root indices, full symmetric Galois groups S_d,
+      and side-field coordinate reconstructions for the registered packings at n = 83
+      (degree 672, Chang's polynomial, S_672), n = 84 (degree 640, S_640), and n = 86
+      (degree 258, S_258). Design credits stay as registered; contact work builds on Evan
+      Daniel's tools. Licensed MIT (root LICENSE); archive attachments/exact-83-84-86.zip
+      (2.59 MiB, also bundling non-MIT n83/original.svg) pinned by commit and SHA-256 only
+      under OR-18 in web/de-winter-n83-n84-n86-exact-sides-2026-12-02/.
   - key: '[de Winter cut lower bounds 2026-12-05]'
     authors:
     - de Winter
@@ -6485,3 +6656,4 @@ credited_names:
   JoeGun: JoeGun
   Sergio Fernández Rubio: Fernández Rubio
   zengxiaohan66-ui: zengxiaohan66-ui
+  Huilong Bian: Bian

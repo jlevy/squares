@@ -10731,6 +10731,479 @@ verifiers:
     note: >-
       Written and run on 2 December 2026 by the blind stage 4 review of issue #1117
       (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
+  - id: V-evand-1135-review-check
+    program: cleanroom_verify.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+      - Python
+    methods:
+      - exact-algebraic
+    role: decides
+    summary: >-
+      The accepted stage 4 review's clean-room exact rational checker for Evan Daniel's
+      sixteen certificates of issue 1135 (eight primary certificates and eight regularized
+      views at 209, 229, 234, 240, 261, 271, 273 and 308), importing only Python's standard
+      library. It checks strict ASCII format, SHA-256 digests, unit norms, exact shoelace
+      areas, wall containment, and all 517,408 unordered pairs with no distance filter and
+      no tolerance by both separating axes (Method A) and exact Sutherland-Hodgman convex
+      clipping (Method B), requiring full agreement, plus 18 analytical self-tests and 112
+      pre-declared sharp and gross negative controls.
+    source:
+      - packing/resources/web/evand-1135-review-2026-12-06/programs/cleanroom_verify.py
+      - packing/resources/web/evand-1135-review-2026-12-06/programs/maintained_verify.py
+      - packing/resources/web/evand-1135-review-2026-12-06/programs/compare_houses.py
+    independence_record: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    independence:
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+        - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: Separately prompted stage 4 review lane r1135-1206, strong tier at medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The producer disclosed Claude (Anthropic) assistance under Evan Daniel's
+          direction; the review checker was written by a Gemini (Google) agent in a
+          separate session before opening any producer or repository verifier code,
+          importing only Python's standard library.
+  - id: V-r1127-n264-review-check
+    program: clean_verify_n264.py with compare_records.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+      - Python
+    methods:
+      - exact-algebraic
+    role: decides
+    summary: >-
+      The accepted stage 4 review's clean-room exact rational checker for Joost de Winter's
+      264-square certificate (#1127 Part 2), written using the Python standard library only
+      before reading any source script or repository verifier. It decides all 264 unit norms,
+      all 1,056 wall inequalities and all 34,716 pairs by two independent geometric methods
+      (separating axes without distance filter and exact Sutherland-Hodgman polygon clipping)
+      in fractions.Fraction, checks exact geometric equality with n264.yaml, and runs 12
+      synthetic self-tests and 10 full-packing controls. compare_records.py independently
+      recomputes all Option D, contraction-margin, identity and contact-graph comparisons
+      against T-343 and T-346.
+    source:
+      - packing/resources/web/de-winter-n264-1127-review-2026-12-06/programs/clean_verify_n264.py
+      - packing/resources/web/de-winter-n264-1127-review-2026-12-06/programs/compare_records.py
+    independence_record: docs/project/reviews/review-2026-12-06-de-winter-1127-n264.md
+    independence:
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+        - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: Separately prompted stage 4 review lane r1127-n264-1206, strong tier with standard reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Issue #1127 discloses OpenAI GPT-6.2 Astra assistance. This reviewer is a Gemini
+          agent (distinct model family). None of the source archive's Python programs was
+          read or run, and clean_verify_n264.py uses only the Python standard library.
+  - id: V-zeng-1133-review-witness-exact
+    program: r1133_witness_exact.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room exact-rational verifier for the 16-square BC witness of issue 1133:
+      checks all 64 wall inequalities, all 120 pair separations, strict interior coverage
+      of all 14 marks, +-0.20 center boxes, clockwise angles, and transverse B/C normal
+      separation clearance, plus five mutated negative controls.
+    source:
+      - packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_witness_exact.py
+    independence_record: docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026
+            (think-ofho), strongest tier and high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The source discloses OpenAI Codex assistance; this clean-room program was
+          written by Gemini (Google) from the mathematical statement and imports nothing
+          from the source.
+    note: >-
+      Kept with its receipt out/witness_exact.json in the
+      zeng-n18-1133-review-2026-12-06 packet.
+  - id: V-zeng-1133-review-bounds-audit
+    program: r1133_bounds_audit.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room audit of all geometric bounds and conservative rounding rules in
+      PROOF.md of issue 1133: forced rectangles, exact polygon clipping of surviving angle
+      bands, dense checks of pruned bands, inscribed-core and arc-triangle enclosures,
+      transverse B/C normal sign, d_y >= 1 commutation, mark-line chord budgets, and
+      integer-mesh rounding allowances.
+    source:
+      - packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_bounds_audit.py
+    independence_record: docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026
+            (think-ofho), strongest tier and high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written by Gemini (Google) independently of the OpenAI Codex-assisted source.
+    note: >-
+      Kept with its receipt out/bounds_audit.json in the
+      zeng-n18-1133-review-2026-12-06 packet.
+  - id: V-zeng-1133-review-milp
+    program: r1133_milp_verify.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [numerical-f64]
+    role: decides
+    summary: >-
+      Clean-room continuous-coordinate SciPy HiGHS MILP verifier (outward slack +1e-5 on
+      every constraint) for the infeasibility claims of issue 1133: decides BCD, full
+      ABCD, four B/C angle-bisected ABCD subproblems, and an exhaustive 19-leaf adaptive
+      angle partition of ABC, with relaxed feasible negative controls.
+    source:
+      - packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_milp_verify.py
+    independence_record: docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026
+            (think-ofho), strongest tier and high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Independent continuous formulation using SciPy HiGHS rather than the source's
+          discretized OR-Tools CP-SAT model; solver-trusted without a proof log.
+    note: >-
+      Kept with its receipt out/milp_verify.json in the
+      zeng-n18-1133-review-2026-12-06 packet.
+  - id: V-zeng-1133-review-search
+    program: r1133_search.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [numerical-f64]
+    role: decides
+    summary: >-
+      Multi-start continuous optimizer (L-BFGS-B plus Powell polish, 80 random starts per
+      case plus 30 positive-control starts for BC) searching for counterexamples to the
+      issue 1133 branch exclusion.
+    source:
+      - packing/resources/web/zeng-n18-1133-review-2026-12-06/programs/r1133_search.py
+    independence_record: docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1133-1206 of the intake pass of 6 December 2026
+            (think-ofho), strongest tier and high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Independent continuous counterexample search written by Gemini (Google) from
+          the mathematical statement without importing producer code.
+    note: >-
+      Kept with its receipt out/search.json in the zeng-n18-1133-review-2026-12-06
+      packet.
+  - id: V-de-winter-1128-1129-review-polys
+    program: verify_polys_galois_roots.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room verifier for archive SHA-256 provenance, polynomial primitivity, exact
+      global real-root count and index via binary-splitting Mobius-Descartes in Z[x]
+      (gmpy2), irreducibility over Q, and full symmetric Galois group S_d via both author
+      primes and disjoint fresh primes (> 2003) for n = 83, 84, 86, and 157 (side and
+      half-angle polynomials).
+    source:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_polys_galois_roots.py
+    independence_record: docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1128-1129-1206 of the intake pass of 6 December
+            2026 (think-zd7q, think-kmwe), strong tier and medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written clean-room by Gemini (Google) from archive JSON schemas and mathematical
+          definitions without reading producer Python scripts; producer credits OpenAI
+          GPT-6.2 Astra / Codex (and Claude commit trailers).
+    note: >-
+      Kept with receipt out/polys_galois_roots_receipt.json in
+      de-winter-1128-1129-review-2026-12-06.
+  - id: V-de-winter-1128-1129-review-tight-roots
+    program: verify_tight_roots_and_controls.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room verifier certifying width 2e-1750 root sub-brackets (mpmath.iv at dps =
+      2400), opposite endpoint signs, non-zero derivative, strict positivity of r_house -
+      alpha to 30+ digits, and six polynomial and Galois negative controls for n = 83, 84,
+      86, and 157.
+    source:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_tight_roots_and_controls.py
+    independence_record: docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1128-1129-1206 of the intake pass of 6 December
+            2026 (think-zd7q, think-kmwe), strong tier and medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written clean-room by Gemini (Google) independently of the producer scripts.
+    note: >-
+      Kept with receipt out/tight_roots_and_controls_receipt.json in
+      de-winter-1128-1129-review-2026-12-06.
+  - id: V-de-winter-1128-1129-review-geometry
+    program: verify_geometry_and_algebra.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room verifier certifying Krawczyk uniqueness, unit-square identities, all 4n
+      wall inequalities, all C(n,2) pair inequalities, exact algebraic contact identities,
+      n = 157 side-field embedding into the Krawczyk basin, all 54 coordinate-circuit
+      pivots, and four geometry negative controls.
+    source:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_geometry_and_algebra.py
+    independence_record: docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1128-1129-1206 of the intake pass of 6 December
+            2026 (think-zd7q, think-kmwe), strong tier and medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written clean-room by Gemini (Google) independently of the producer scripts.
+    note: >-
+      Kept with receipt out/geometry_and_contacts_receipt.json in
+      de-winter-1128-1129-review-2026-12-06.
+  - id: V-de-winter-1128-1129-review-bridges
+    program: verify_algebraic_bridges.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room verifier certifying exact deterministic Z[W] divisibility Q_k P_157 = H_k
+      for all five equations of n = 157 (up to degree 13,194 / 50,273 bits) and
+      nonrationality of coordinates in Q(W), plus algebraic bridges and controls for
+      n = 83, 84, 86.
+    source:
+      - packing/resources/web/de-winter-1128-1129-review-2026-12-06/programs/verify_algebraic_bridges.py
+    independence_record: docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1128-1129-1206 of the intake pass of 6 December
+            2026 (think-zd7q, think-kmwe), strong tier and medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written clean-room by Gemini (Google) independently of the producer scripts.
+    note: >-
+      Kept with receipt out/algebraic_bridges_receipt.json in
+      de-winter-1128-1129-review-2026-12-06.
+  - id: V-zeng-1131-review-audit
+    program: r1131_audit_geometry.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room exact-rational audit of the geometric reduction, symmetry census
+      (4,900 -> 241 -> 161), and 100% 574-leaf cover of issue 1131 (paired with
+      r1131_audit_inventory.py and r1131_mutations.py).
+    source:
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_audit_geometry.py
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_audit_inventory.py
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_mutations.py
+    independence_record: docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1131-1206 of the intake pass of 6 December
+            2026 (think-3huz), strongest tier and high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written clean-room by Gemini (Google) independently of the OpenAI Codex-assisted
+          source.
+    note: >-
+      Kept with receipts out/geometry-audit.json, out/inventory-and-cover.json, and
+      out/source-script-checks.json in zeng-n18-1131-review-2026-12-06.
+  - id: V-zeng-1131-review-highs-audit
+    program: r1131_highs_audit.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [numerical-f64]
+    role: decides
+    summary: >-
+      Clean-room SciPy HiGHS sparse MILP audit of 205 stratified leaves of issue 1131
+      (135/135 decided leaves INFEASIBLE, 0 FEASIBLE, 70 UNKNOWN at time cap, 4/4 sharp
+      controls FEASIBLE; paired with r1131_highs_milp.py and r1131_highs_split.py).
+    source:
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_audit.py
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_milp.py
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_highs_split.py
+    independence_record: docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1131-1206 of the intake pass of 6 December
+            2026 (think-3huz), strongest tier and high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Independent continuous-relaxed SciPy HiGHS formulation rather than the source's
+          OR-Tools CP-SAT scripts; stratified sample leaving 439 leaves un-replayed.
+    note: >-
+      Kept with receipts out/highs-stratified-audit.json, out/highs-pilot.json, and
+      out/highs-pair-test.json in zeng-n18-1131-review-2026-12-06.
+  - id: V-zeng-1131-review-search
+    program: r1131_search.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [numerical-f64]
+    role: decides
+    summary: >-
+      600-start two-phase SLP counterexample search for 15-flat + 3-tilted packings of
+      18 unit squares (paired with exact rational witness verifier
+      r1131_verify_best_15flat.py giving 4.82288 < s_15flat(18) <= 243853/50000 = 4.87706).
+    source:
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_search.py
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_verify_best_15flat.py
+    independence_record: docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane r1131-1206 of the intake pass of 6 December
+            2026 (think-3huz), strongest tier and high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Independent two-phase SLP counterexample search and exact-rational witness
+          verifier written by Gemini (Google) without importing producer code.
+    note: >-
+      Kept with receipts out/counterexample-search.json and out/best-15flat-exact.json in
+      zeng-n18-1131-review-2026-12-06.
   - id: V-de-winter-1134-cut-verifier
     program: gram.cpp, kernel.py and verify.py (cut-and-insert octagon-Gram verifier)
     author: Joost de Winter

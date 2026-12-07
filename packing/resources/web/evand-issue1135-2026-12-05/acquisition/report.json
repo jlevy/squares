@@ -1,0 +1,210 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1135",
+  "author": "Evan Daniel",
+  "source_key": "[Daniel issue 1135 2026-12-05]",
+  "report_evidence": "E-evand-1135-certificate-report",
+  "receipt_format": "evand-1135-exact-replay-v1",
+  "witness_prefix": "W-evand-1135-n",
+  "claim_limitations": "Complete e4fa0bc3 rational centre/half-angle certificates, read exactly from the retained source files. Finite construction feasibility only; no KKT, local minimum, same-packing, rigidity, novelty, priority or global optimality claim.",
+  "read_on": "2026-12-07",
+  "read_at_main": "2f1dfb8e65a34e18b272c8398fc6e35c690b829d",
+  "certificates": [
+    {
+      "n": 209,
+      "path": "search/packer/candidates/s209_1204.cert",
+      "format": "evand-cert",
+      "offered": "14.941322441260",
+      "first_committed": "2026-12-05T09:14:13Z"
+    },
+    {
+      "n": 229,
+      "path": "search/packer/candidates/s229_1204.cert",
+      "format": "evand-cert",
+      "offered": "15.649818082210",
+      "first_committed": "2026-12-05T09:54:36Z"
+    },
+    {
+      "n": 234,
+      "path": "search/packer/candidates/s234_1204.cert",
+      "format": "evand-cert",
+      "offered": "15.804554977482",
+      "first_committed": "2026-12-05T09:14:13Z"
+    },
+    {
+      "n": 240,
+      "path": "search/packer/candidates/s240_1204.cert",
+      "format": "evand-cert",
+      "offered": "15.964593587537",
+      "first_committed": "2026-12-05T09:14:13Z"
+    },
+    {
+      "n": 261,
+      "path": "search/packer/candidates/s261_1204.cert",
+      "format": "evand-cert",
+      "offered": "16.671025212809",
+      "first_committed": "2026-12-05T09:54:36Z"
+    },
+    {
+      "n": 271,
+      "path": "search/packer/candidates/s271_1204.cert",
+      "format": "evand-cert",
+      "offered": "16.948940028372",
+      "first_committed": "2026-12-05T09:14:13Z"
+    },
+    {
+      "n": 273,
+      "path": "search/packer/candidates/s273_1204.cert",
+      "format": "evand-cert",
+      "offered": "16.978119363431",
+      "first_committed": "2026-12-05T09:14:13Z"
+    },
+    {
+      "n": 308,
+      "path": "search/packer/candidates/s308_1204.cert",
+      "format": "evand-cert",
+      "offered": "17.995554047369",
+      "first_committed": "2026-12-05T09:14:13Z"
+    }
+  ],
+  "requested": [
+    209,
+    229,
+    234,
+    240,
+    261,
+    271,
+    273,
+    308
+  ],
+  "replayed": [
+    209,
+    229,
+    234,
+    240,
+    261,
+    271,
+    273,
+    308
+  ],
+  "houses": [
+    {
+      "n": 209,
+      "reader": "[PingYou PR 574 certificates 2026-10-13]",
+      "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+      "holders": "Nate Chaoweeraprasit (itsnaka), improved by Francisco Couzo and PingYou Ltd",
+      "result": "T-174",
+      "reported_value": "14.94622322644645106",
+      "verified_value": "14.94622322644645106",
+      "evidence": [
+        "E-pingyou-574-exact-feasibility"
+      ]
+    },
+    {
+      "n": 229,
+      "reader": "[Daniel regularized lists 2026-10-20]",
+      "source_key": "[Daniel regularized lists 2026-10-20]",
+      "holders": "Evan Daniel",
+      "result": "T-225",
+      "reported_value": "15.6501615138764311",
+      "verified_value": "15.6501615138764311",
+      "evidence": [
+        "E-evand-regularized-1020-exact-feasibility",
+        "E-evand-regularized-1020-review-exact-feasibility"
+      ]
+    },
+    {
+      "n": 234,
+      "reader": "[evand exact optima 2026-10-05]",
+      "source_key": "[Kingbird]",
+      "holders": "David Ellsworth (the Kingbird catalogue), verified by T-101's exact ceiling",
+      "result": "T-101",
+      "reported_value": "15.82287565553229",
+      "verified_value": "15.82287565553230",
+      "evidence": [
+        "E-evand-exact-ceilings-2026-10-05-exact-replay",
+        "E-evand-exact-ceilings-2026-10-05-source-replay",
+        "E-regularized-bounds-2026-10-12-exact-decision"
+      ],
+      "reported_rounding": "unstated"
+    },
+    {
+      "n": 240,
+      "reader": "[PingYou PR 574 certificates 2026-10-13]",
+      "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+      "holders": "Nate Chaoweeraprasit (itsnaka), improved by PingYou Ltd",
+      "result": "T-174",
+      "reported_value": "15.969685337530780336",
+      "verified_value": "15.969685337530780336",
+      "evidence": [
+        "E-pingyou-574-exact-feasibility"
+      ]
+    },
+    {
+      "n": 261,
+      "reader": "[PingYou PR 574 certificates 2026-10-13]",
+      "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+      "holders": "Ryan Xu, improved by Robert Barnett and PingYou Ltd",
+      "result": "T-174",
+      "reported_value": "16.67877987534290982",
+      "verified_value": "16.67877987534290982",
+      "evidence": [
+        "E-pingyou-574-exact-feasibility"
+      ]
+    },
+    {
+      "n": 271,
+      "reader": "[Daniel n271 2026-10-17]",
+      "source_key": "[Daniel n271 2026-10-17]",
+      "holders": "Evan Daniel, after Francisco Couzo and Nate Chaoweeraprasit",
+      "result": "T-219",
+      "reported_value": "16.9489477337136576",
+      "verified_value": "16.9489477337136576",
+      "evidence": [
+        "E-evand-664-n271-exact-feasibility"
+      ]
+    },
+    {
+      "n": 273,
+      "reader": "[PingYou PR 574 certificates 2026-10-13]",
+      "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+      "holders": "Francisco Couzo, improved by Evan Daniel and PingYou Ltd",
+      "result": "T-174",
+      "reported_value": "16.983925962650404316",
+      "verified_value": "16.983925962650404316",
+      "evidence": [
+        "E-pingyou-574-exact-feasibility"
+      ]
+    },
+    {
+      "n": 308,
+      "reader": "[Daniel n308 2026-10-19]",
+      "source_key": "[Daniel n308 2026-10-19]",
+      "holders": "Evan Daniel",
+      "result": "T-221",
+      "reported_value": "17.9971491212709088",
+      "verified_value": "17.9971491212709088",
+      "evidence": [
+        "E-evand-689-n308-exact-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Evan Daniel's certificates at 209, 229, 234, 240, 261, 271, 273 and 308 at e4fa0bc3, issue 1135",
+    "headline": "Daniel's eight new exact packings at 209, 229, 234, 240, 261, 271, 273 and 308, 7.71e-6 to 1.83e-2 below each house and refuting n = 234's conjectured optimum",
+    "significance": 3,
+    "source_checks": "Issue #1135 states that the source's two exact checkers (search/exact/verify_cert.py and verify_cert2.py, byte-identical to the n183 packet's copies) report VALID on all sixteen certificate files, that seven counts (all except 261) are exact KKT points by 80-digit numerical evidence, that 261 is not a KKT point and not claimed to be a local minimum (one contact open by 1.2e-6), and that 308 is rigid. On 5 December 2026 Joost de Winter commented confirming an independent replay of all eight certificates. Those statements are the authors'; no source program ran here.",
+    "credit": "Credit Evan Daniel (https://github.com/evand/square-packing) alone at the seven new arrangements (209, 229, 234, 240, 261, 273 and 308), where no public packing is a start or ancestor. At 271, credit Evan Daniel after Francisco Couzo (#561, T-161) and Nate Chaoweeraprasit (#500 SQUISH, T-151), matching T-219's antecedent chain (F7 of the 6 December review). Claude assistance under human direction is disclosed.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-kfx0",
+    "bibliography": {
+      "authors": [
+        "Daniel"
+      ],
+      "lineage": "independent",
+      "credit": "Daniel",
+      "note": "Eight complete exact certificates at evand/square-packing@e4fa0bc3cf12b7a3212a53608415cac8f541c0d8 (first committed 2026-12-05T09:14:13Z at 7691b76e for 209, 234, 240, 271, 273, 308 and 2026-12-05T09:54:36Z at e4fa0bc3 for 229, 261), reported on issue 1135, each with a same-side regularized display view. This key credits the seven new arrangements (209, 229, 234, 240, 261, 273 and 308) and names the release; 271 has its own key [Daniel issue 1135 n271 2026-12-05] carrying the Couzo/Chaoweeraprasit start chain (F7 of the 6 December review). MIT-licensed; Claude assistance disclosed. No local-optimality claim at 261; no global optimality claim at any count. Retained in web/evand-issue1135-2026-12-05/."
+    }
+  }
+}

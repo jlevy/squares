@@ -3290,6 +3290,335 @@ RESULTS: dict[str, Prose] = {
         ),
         diversity="by a Claude agent",
     ),
+    "T-347": Prose(
+        author="Evan Daniel",
+        reported="on [jlevy/squares#1135](https://github.com/jlevy/squares/issues/1135)",
+        producer_route=False,
+        ai=(
+            "Issue 1135 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the commit carries a Co-Authored-By "
+            "trailer naming Claude."
+        ),
+        routes=(
+            "The source’s two exact checkers (`verify_cert.py` and `verify_cert2.py`) share an "
+            "author and format, and did not run here. Both maintained routes read the "
+            "certificate through the `evand-cert` adapter whose line filter and corner "
+            "construction are transcribed from Evan Daniel’s checkers. The 6 December review’s "
+            "clean-room checker imports only Python’s standard library and shares no code with "
+            "either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 209 with no public packing as a start or "
+            "ancestor, $4.90 \\times 10^{-3}$ below T-174. Measured here and by the 6 December "
+            "review, no symmetry pairs it one to one with T-174 (136 squares move beyond 0.1, "
+            "126 turn beyond $1^\\circ$, zero shared tilt angles). The certificate is the "
+            "source’s 80-digit KKT point dilated by $1 + 10^{-20}$; local-optimality "
+            "diagnostics remain the source’s numerical evidence."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker decided every square, wall and "
+            "pair with no distance filter and no tolerance by both separating axes and exact "
+            "Sutherland–Hodgman clipping in `fractions.Fraction`, with seven pre-declared "
+            "sharp and gross controls all matching their expected verdicts"
+        ),
+        diversity="by a Gemini agent, a distinct system family from the producer’s",
+    ),
+    "T-348": Prose(
+        author="Evan Daniel",
+        reported="on [jlevy/squares#1135](https://github.com/jlevy/squares/issues/1135)",
+        producer_route=False,
+        ai=(
+            "Issue 1135 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the commit carries a Co-Authored-By "
+            "trailer naming Claude."
+        ),
+        routes=(
+            "The source’s two exact checkers (`verify_cert.py` and `verify_cert2.py`) share an "
+            "author and format, and did not run here. Both maintained routes read the "
+            "certificate through the `evand-cert` adapter whose line filter and corner "
+            "construction are transcribed from Evan Daniel’s checkers. The 6 December review’s "
+            "clean-room checker imports only Python’s standard library and shares no code with "
+            "either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 229 with no public packing as a start or "
+            "ancestor, $3.43 \\times 10^{-4}$ below T-225. Measured here and by the 6 December "
+            "review, no symmetry pairs it one to one with T-225 (87 squares move beyond 0.1, "
+            "74 turn beyond $1^\\circ$, zero shared tilt angles). The certificate is the "
+            "source’s 80-digit KKT point dilated by $1 + 10^{-20}$; local-optimality "
+            "diagnostics remain the source’s numerical evidence."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker decided every square, wall and "
+            "pair with no distance filter and no tolerance by both separating axes and exact "
+            "Sutherland–Hodgman clipping in `fractions.Fraction`, with seven pre-declared "
+            "sharp and gross controls all matching their expected verdicts"
+        ),
+        diversity="by a Gemini agent, a distinct system family from the producer’s",
+    ),
+    "T-349": Prose(
+        author="Evan Daniel",
+        reported="on [jlevy/squares#1135](https://github.com/jlevy/squares/issues/1135)",
+        producer_route=False,
+        ai=(
+            "Issue 1135 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the commit carries a Co-Authored-By "
+            "trailer naming Claude."
+        ),
+        routes=(
+            "The source’s two exact checkers (`verify_cert.py` and `verify_cert2.py`) share an "
+            "author and format, and did not run here. Both maintained routes read the "
+            "certificate through the `evand-cert` adapter whose line filter and corner "
+            "construction are transcribed from Evan Daniel’s checkers. The 6 December review’s "
+            "clean-room checker imports only Python’s standard library and shares no code with "
+            "either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 234 with no public packing as a start or "
+            "ancestor, $1.83 \\times 10^{-2}$ below T-101/T-155 and strictly below the "
+            "catalogued conjectured optimum $(29 + \\sqrt{7})/2$ (proved in exact integer "
+            "arithmetic by $(2 S_{234} - 29)^2 < 7$), so the conjecture is withdrawn. Measured "
+            "here and by the 6 December review, no symmetry pairs it one to one with T-101 "
+            "(111 squares move beyond 0.1, 113 turn beyond $1^\\circ$, zero shared tilt "
+            "angles). The certificate is the source’s 80-digit KKT point dilated by "
+            "$1 + 10^{-20}$; local-optimality diagnostics remain the source’s numerical "
+            "evidence."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker decided every square, wall and "
+            "pair with no distance filter and no tolerance by both separating axes and exact "
+            "Sutherland–Hodgman clipping in `fractions.Fraction`, with seven pre-declared "
+            "sharp and gross controls all matching their expected verdicts"
+        ),
+        diversity="by a Gemini agent, a distinct system family from the producer’s",
+    ),
+    "T-350": Prose(
+        author="Evan Daniel",
+        reported="on [jlevy/squares#1135](https://github.com/jlevy/squares/issues/1135)",
+        producer_route=False,
+        ai=(
+            "Issue 1135 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the commit carries a Co-Authored-By "
+            "trailer naming Claude."
+        ),
+        routes=(
+            "The source’s two exact checkers (`verify_cert.py` and `verify_cert2.py`) share an "
+            "author and format, and did not run here. Both maintained routes read the "
+            "certificate through the `evand-cert` adapter whose line filter and corner "
+            "construction are transcribed from Evan Daniel’s checkers. The 6 December review’s "
+            "clean-room checker imports only Python’s standard library and shares no code with "
+            "either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 240 with no public packing as a start or "
+            "ancestor, $5.09 \\times 10^{-3}$ below T-174. Measured here and by the 6 December "
+            "review, no symmetry pairs it one to one with T-174 (152 squares move beyond 0.1, "
+            "130 turn beyond $1^\\circ$, zero shared tilt angles). The certificate is the "
+            "source’s 80-digit KKT point dilated by $1 + 10^{-20}$; local-optimality "
+            "diagnostics remain the source’s numerical evidence."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker decided every square, wall and "
+            "pair with no distance filter and no tolerance by both separating axes and exact "
+            "Sutherland–Hodgman clipping in `fractions.Fraction`, with seven pre-declared "
+            "sharp and gross controls all matching their expected verdicts"
+        ),
+        diversity="by a Gemini agent, a distinct system family from the producer’s",
+    ),
+    "T-351": Prose(
+        author="Evan Daniel",
+        reported="on [jlevy/squares#1135](https://github.com/jlevy/squares/issues/1135)",
+        producer_route=False,
+        ai=(
+            "Issue 1135 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the commit carries a Co-Authored-By "
+            "trailer naming Claude."
+        ),
+        routes=(
+            "The source’s two exact checkers (`verify_cert.py` and `verify_cert2.py`) share an "
+            "author and format, and did not run here. Both maintained routes read the "
+            "certificate through the `evand-cert` adapter whose line filter and corner "
+            "construction are transcribed from Evan Daniel’s checkers. The 6 December review’s "
+            "clean-room checker imports only Python’s standard library and shares no code with "
+            "either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 261 with no public packing as a start or "
+            "ancestor, $7.75 \\times 10^{-3}$ below T-174, and explicitly discloses that it is "
+            "not a KKT point and not claimed to be a local minimum (squares 1 and 185 are open "
+            "by $1.17 \\times 10^{-6}$); a finite packing certificate proves the upper bound "
+            "without requiring local optimality. Measured here and by the 6 December review, "
+            "no symmetry pairs it one to one with T-174 (130 squares move beyond 0.1, 122 "
+            "turn beyond $1^\\circ$, zero shared tilt angles)."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker decided every square, wall and "
+            "pair with no distance filter and no tolerance by both separating axes and exact "
+            "Sutherland–Hodgman clipping in `fractions.Fraction`, with seven pre-declared "
+            "sharp and gross controls all matching their expected verdicts"
+        ),
+        diversity="by a Gemini agent, a distinct system family from the producer’s",
+    ),
+    "T-352": Prose(
+        author="Evan Daniel",
+        reported="on [jlevy/squares#1135](https://github.com/jlevy/squares/issues/1135)",
+        producer_route=False,
+        ai=(
+            "Issue 1135 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the commit carries a Co-Authored-By "
+            "trailer naming Claude."
+        ),
+        routes=(
+            "The source’s two exact checkers (`verify_cert.py` and `verify_cert2.py`) share an "
+            "author and format, and did not run here. Both maintained routes read the "
+            "certificate through the `evand-cert` adapter whose line filter and corner "
+            "construction are transcribed from Evan Daniel’s checkers. The 6 December review’s "
+            "clean-room checker imports only Python’s standard library and shares no code with "
+            "either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a further arrangement at 271 continuing Francisco Couzo’s #561 "
+            "(T-161), itself continuing Nate Chaoweeraprasit’s #500 SQUISH packing (T-151), "
+            "$7.71 \\times 10^{-6}$ below T-219 ($4.55 \\times 10^{13}$ times T-219’s "
+            "contraction margin $1.69 \\times 10^{-19}$, so not an option D restatement). "
+            "Measured here and by the 6 December review, it pairs one to one with T-219 under "
+            "a half turn, moving 5 squares beyond 0.1 (max 0.2757) and turning 34 beyond "
+            "$1^\\circ$. So Evan Daniel keeps finder credit as a distinct local minimum, with "
+            "Francisco Couzo and Nate Chaoweeraprasit kept in the start-credit chain (F7 of "
+            "the review)."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker decided every square, wall and "
+            "pair with no distance filter and no tolerance by both separating axes and exact "
+            "Sutherland–Hodgman clipping in `fractions.Fraction`, with seven pre-declared "
+            "sharp and gross controls all matching their expected verdicts"
+        ),
+        diversity="by a Gemini agent, a distinct system family from the producer’s",
+    ),
+    "T-353": Prose(
+        author="Evan Daniel",
+        reported="on [jlevy/squares#1135](https://github.com/jlevy/squares/issues/1135)",
+        producer_route=False,
+        ai=(
+            "Issue 1135 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the commit carries a Co-Authored-By "
+            "trailer naming Claude."
+        ),
+        routes=(
+            "The source’s two exact checkers (`verify_cert.py` and `verify_cert2.py`) share an "
+            "author and format, and did not run here. Both maintained routes read the "
+            "certificate through the `evand-cert` adapter whose line filter and corner "
+            "construction are transcribed from Evan Daniel’s checkers. The 6 December review’s "
+            "clean-room checker imports only Python’s standard library and shares no code with "
+            "either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 273 with no public packing as a start or "
+            "ancestor, $5.81 \\times 10^{-3}$ below T-174. Measured here and by the 6 December "
+            "review, no symmetry pairs it one to one with T-174 (178 squares move beyond 0.1, "
+            "169 turn beyond $1^\\circ$, zero shared tilt angles). The certificate is the "
+            "source’s 80-digit KKT point dilated by $1 + 10^{-20}$; local-optimality "
+            "diagnostics remain the source’s numerical evidence."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker decided every square, wall and "
+            "pair with no distance filter and no tolerance by both separating axes and exact "
+            "Sutherland–Hodgman clipping in `fractions.Fraction`, with seven pre-declared "
+            "sharp and gross controls all matching their expected verdicts"
+        ),
+        diversity="by a Gemini agent, a distinct system family from the producer’s",
+    ),
+    "T-354": Prose(
+        author="Evan Daniel",
+        reported="on [jlevy/squares#1135](https://github.com/jlevy/squares/issues/1135)",
+        producer_route=False,
+        ai=(
+            "Issue 1135 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the commit carries a Co-Authored-By "
+            "trailer naming Claude."
+        ),
+        routes=(
+            "The source’s two exact checkers (`verify_cert.py` and `verify_cert2.py`) share an "
+            "author and format, and did not run here. Both maintained routes read the "
+            "certificate through the `evand-cert` adapter whose line filter and corner "
+            "construction are transcribed from Evan Daniel’s checkers. The 6 December review’s "
+            "clean-room checker imports only Python’s standard library and shares no code with "
+            "either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new rigid arrangement at 308 with no public packing as a "
+            "start or ancestor, $1.60 \\times 10^{-3}$ below T-221 (issue 1135 printed "
+            "17.997149121275 from its binary64 prior store rather than T-221’s exact 12-place "
+            "ceiling 17.997149121271, minor finding F3 of the 6 December review). Measured "
+            "here and by the review, no symmetry pairs it one to one with T-221 (190 squares "
+            "move beyond 0.1, 178 turn beyond $1^\\circ$, zero shared tilt angles), and the "
+            "author’s regularized view is coordinate- and orientation-identical to the "
+            "primary certificate."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker decided every square, wall and "
+            "pair with no distance filter and no tolerance by both separating axes and exact "
+            "Sutherland–Hodgman clipping in `fractions.Fraction`, with seven pre-declared "
+            "sharp and gross controls all matching their expected verdicts"
+        ),
+        diversity="by a Gemini agent, a distinct system family from the producer’s",
+    ),
+    "T-355": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1127](https://github.com/jlevy/squares/issues/1127) (Part 2), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "f077f8770257bf3c6e0a313f656aefa1449df6e9/attachments)"
+        ),
+        producer_route=True,
+        ai=(
+            "Issue 1127 discloses OpenAI GPT-6.2 Astra assistance under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "The first route, `sqpack`’s rational witness verifier, reproduces the "
+            "`packing-witness verify` GMP run recorded in the archive’s "
+            "`squaremath-verification.json`, while the archive also encloses Evan Daniel’s "
+            "two standalone checkers (`verify_cert.py` and `verify_cert2.py`), which were "
+            "not run here. The two maintained routes share certificate parsing, half-angle "
+            "conversion, exact rational arithmetic and separating axes, so they are not "
+            "two independent methods; the 6 December review’s clean-room checker shares no "
+            "code with either route or the source."
+        ),
+        lineage=(
+            "The archive’s `README.md` traces the starting decimal coordinates "
+            "($16.772168302260267\\ldots$, already at the 12-place ceiling "
+            "$16.772168302261$, about $8.11 \\times 10^{-14}$ above this certificate) "
+            "through `prvsiyan/squares-verified-best-of-1105` v51 and `goodpjw2008`’s "
+            "Hopper Records to `jazivxt`’s *Boxed In Sub*, refined with successive linear "
+            "programs and Evan Daniel’s `exactsolve.py` (`--dps 85 --eps 1e-58`). Measured "
+            "here and by the 6 December review, it is T-343’s arrangement re-optimized in "
+            "both centres and angles: nearest centres pair the squares one to one under "
+            "the identity, largest displacement $8.774 \\times 10^{-3}$, largest turn "
+            "$0.6938^\\circ$, all 578 near-contact pairs of T-343 kept and 5 new contacts "
+            "closed, with all 186 upright squares snapped to exact $t = 0$. The side is "
+            "$2.780 \\times 10^{-9}$ below T-343 ($633.09$ times T-343’s contraction "
+            "margin of $4.392 \\times 10^{-12}$, `within_margin: false`) and "
+            "$2.775 \\times 10^{-9}$ below Kaelan Yim’s T-346 compaction (also adopted "
+            "and superseded on 7 December 2026), so under the owner’s option D of "
+            "17 November 2026 it is a new result. Its own contraction margin is "
+            "$1.677 \\times 10^{-57}$ ($\\lambda^{\\ast} \\approx 1 - 10^{-58}$). The modified "
+            "packing data carry CC BY-SA 4.0 rather than the root repository’s MIT "
+            "licence. So Tomáš Kodaj keeps the packing, as JoeGun and Doğa Özden refined "
+            "it, and Joost de Winter is credited with the further refinement and exact "
+            "rational certificate."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker, written using only the "
+            "Python standard library before any producer script or repository verifier was "
+            "read, decided all 264 unit norms, all 1,056 wall inequalities and all "
+            "34,716 pairs in exact rationals by separating axes and by Sutherland–Hodgman "
+            "convex polygon clipping, confirmed `n264.yaml` identical to `n264.cert`, and "
+            "passed all 12 self-tests and 10 certificate controls"
+        ),
+        diversity="by a Gemini agent, a distinct model family from OpenAI GPT-6.2 Astra",
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -4480,13 +4809,13 @@ CREDITS: dict[int, Credit] = {
         "PingYou Ltd’s refinement of Siddharth Gupta’s refinement of Nate Chaoweeraprasit’s "
         "SQUISH packing",
     ),
-    # T-174's regularization of T-140's packing, 23 squares moved beyond 1e-3, one to one;
-    # that it is that packing is the source's statement (the 14 October review of PR 574).
+    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-347), a new
+    # arrangement at 209 with no public start, 4.90e-3 below T-174.
     209: Credit(
-        (SQUISH,),
-        (COUZO, PINGYOU),
-        "PingYou Ltd’s refinement of Francisco Couzo’s refinement of Nate Chaoweeraprasit’s "
-        "SQUISH packing",
+        (DANIEL,),
+        (),
+        "Evan Daniel’s new arrangement at 209, below PingYou Ltd’s refinement of Francisco "
+        "Couzo’s refinement of Nate Chaoweeraprasit’s SQUISH packing",
     ),
     # T-174's regularization of T-098's packing, 33 squares moved beyond 1e-3, one to one;
     # that it is that packing is the source's statement (the 14 October review of PR 574).
@@ -4545,11 +4874,12 @@ CREDITS: dict[int, Credit] = {
     # dilation of a nearby configuration of his opening packing (T-198); the issue credits
     # Couzo's issue-672 packing, after de Winter's issue 668, as the start, which the
     # author's issue 673 reads as "based on".
+    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-348), a new
+    # arrangement at 229 with no public start, 3.43e-4 below T-225.
     229: Credit(
         (DANIEL,),
         (),
-        "Evan Daniel’s display regularization of his own packing from a search started from "
-        "Francisco Couzo’s refinement of Joost de Winter’s packing",
+        "Evan Daniel’s new arrangement at 229, below his earlier T-225 packing",
     ),
     # T-307 (adopted in the pass of 16 November 2026), JoeGun's issue 1001 at 232, a new
     # arrangement relative to T-275's packing (35 squares beyond a tenth, 25 tilts
@@ -4596,12 +4926,22 @@ CREDITS: dict[int, Credit] = {
         "from SQUISH’s n = 209 packing as Siddharth Gupta refined it and its own n = 240 "
         "packing",
     ),
-    # T-174's regularization of T-098's packing, 28 squares moved beyond 1e-3, one to one;
-    # that it is that packing is the source's statement (the 14 October review of PR 574).
+    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-349), a new
+    # arrangement at 234 with no public start, 1.83e-2 below T-101/T-155 and refuting the
+    # catalogued conjectured optimum (29 + sqrt(7))/2.
+    234: Credit(
+        (DANIEL,),
+        (),
+        "Evan Daniel’s new arrangement at 234, below David Ellsworth’s packing and refuting "
+        "its conjectured optimum (29 + √7)/2",
+    ),
+    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-350), a new
+    # arrangement at 240 with no public start, 5.09e-3 below T-174.
     240: Credit(
-        (COUZO,),
-        (DANIEL, PINGYOU),
-        "PingYou Ltd’s refinement of Evan Daniel’s exact optimum of Francisco Couzo’s packing",
+        (DANIEL,),
+        (),
+        "Evan Daniel’s new arrangement at 240, below PingYou Ltd’s refinement of Evan "
+        "Daniel’s exact optimum of Francisco Couzo’s packing",
     ),
     241: Credit(
         (OSTASHEV,),
@@ -4634,12 +4974,13 @@ CREDITS: dict[int, Credit] = {
         "Mykhailo Polkovskyi’s further arrangement of Evan Daniel’s packing built by his "
         "fault-line composer",
     ),
-    # T-174's regularization of T-169's re-solve, measured one to one, no square moved
-    # beyond 1e-12 (the 14 October review of PR 574).
+    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-351), a new
+    # arrangement at 261 with no public start (disclosed non-KKT), 7.75e-3 below T-174.
     261: Credit(
-        (XU,),
-        (BARNETT, PINGYOU),
-        "PingYou Ltd’s exact re-solve of Robert Barnett’s refinement of Ryan Xu’s packing",
+        (DANIEL,),
+        (),
+        "Evan Daniel’s new arrangement at 261, below PingYou Ltd’s exact re-solve of Robert "
+        "Barnett’s refinement of Ryan Xu’s packing",
     ),
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-319).
     # The owner's answer of 17 November 2026 (think-bx2a): "de Winter, improved by
@@ -4672,13 +5013,14 @@ CREDITS: dict[int, Credit] = {
         "Joost de Winter’s quadratic certificate of Sergio Fernández Rubio’s packing",
     ),
     # T-343 refines the T-308 packing and retains its finder and improvement credit.
-    # The pass of 7 December 2026 (think-5wwa): Kaelan Yim's compaction of T-343's
-    # arrangement (T-346), every orientation kept, a new result under option D (think-b0w5).
+    # T-346 (7 December 2026, think-5wwa) compacted T-343; T-355 (7 December 2026,
+    # think-g2jf) supersedes T-346 with Joost de Winter's refinement of T-343's arrangement
+    # (#1127 Part 2), re-optimizing both centres and angles (633.09x T-343's margin).
     264: Credit(
         (KODAJ,),
-        (JOEGUN, OZDEN, YIM),
-        "Kaelan Yim’s compaction of Tomáš Kodaj’s packing as JoeGun improved it and Doğa "
-        "Özden further refined it",
+        (JOEGUN, OZDEN, DE_WINTER),
+        "Joost de Winter’s refinement of Tomáš Kodaj’s packing as JoeGun and Doğa Özden "
+        "refined it",
     ),
     267: _couzo("Xu"),
     # T-289 (adopted on 11 November 2026), Doğa Özden's issue 945: a new arrangement relative
@@ -4737,11 +5079,14 @@ CREDITS: dict[int, Credit] = {
     # SQUISH's. The author's comment of 20 October (issuecomment-6302892909) says he meant a
     # different local minimum and asks to be the finder, with both credited as the start,
     # the issue 673 reading, as at 146, 236 and 308.
+    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-352), a further
+    # arrangement at 271 (distinct local minimum, 7.71e-6 below T-219 and 4.55e13 times its
+    # contraction margin) continuing Couzo's #561 and Chaoweeraprasit's #500 SQUISH packing.
     271: Credit(
         (DANIEL,),
         (),
-        "Evan Daniel’s packing from a search started from Francisco Couzo’s arrangement "
-        "of Nate Chaoweeraprasit’s SQUISH packing",
+        "Evan Daniel’s further arrangement at 271 from a search continuing Francisco Couzo’s "
+        "arrangement of Nate Chaoweeraprasit’s SQUISH packing",
     ),
     # T-174's regularization of T-151's packing, as T-171 re-solved it, measured one to
     # one, no square moved beyond 1.5e-4 (the 14 October review of PR 574).
@@ -4752,12 +5097,13 @@ CREDITS: dict[int, Credit] = {
         "Mykhailo Polkovskyi’s packing, below PingYou Ltd’s exact re-solve of Nate "
         "Chaoweeraprasit’s SQUISH packing",
     ),
-    # T-174's regularization of T-098's packing, 49 squares moved beyond 1e-3, one to one;
-    # that it is that packing is the source's statement (the 14 October review of PR 574).
+    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-353), a new
+    # arrangement at 273 with no public start, 5.81e-3 below T-174.
     273: Credit(
-        (COUZO,),
-        (DANIEL, PINGYOU),
-        "PingYou Ltd’s refinement of Evan Daniel’s exact optimum of Francisco Couzo’s packing",
+        (DANIEL,),
+        (),
+        "Evan Daniel’s new arrangement at 273, below PingYou Ltd’s refinement of Evan "
+        "Daniel’s exact optimum of Francisco Couzo’s packing",
     ),
     # Before the pass of 18 November 2026: Evan Daniel's display regularization of Nate
     # Chaoweeraprasit's SQUISH packing (T-146), _regularized(SQUISH, ...).
@@ -4871,11 +5217,12 @@ CREDITS: dict[int, Credit] = {
     # the issue credits as the ultimate start. Fang is named in the sentence as the design's
     # author, as the earlier house's credit named him, and not in the structured fields,
     # which is the owner's open decision under think-a95t (RW-1 of that review).
+    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-354), a new
+    # rigid arrangement at 308 with no public start, 1.60e-3 below T-221.
     308: Credit(
         (DANIEL,),
         (),
-        "Evan Daniel’s arrangement of Kevin Fang’s two-wedge design in a search started from "
-        "Nate Chaoweeraprasit’s n = 307 packing",
+        "Evan Daniel’s new rigid arrangement at 308, below his earlier T-221 packing",
     ),
 }
 

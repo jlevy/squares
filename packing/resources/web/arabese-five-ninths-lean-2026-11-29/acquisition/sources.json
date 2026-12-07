@@ -1,0 +1,53 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-07T07:05Z",
+  "git_scope": "Full clone of ArabesE/unit-square-packing-palomar checked out at the issue #1143 pin 67a53665dd04ffe0e9756e151dd235ce71fefb92 (2026-11-29T21:07:33Z, 'Link the registered Lean port to Hexagon v1 and its original proof'). Differs from the Palomar-registered commit b92c5a595de7f10a4e57f6e8cafd817c98ddf707 (PALOMAR-2026-11-29-000043 v1) only in five metadata/documentation files (CITATION.cff, README.md, REGISTER.md, VERIFICATION.md, formalization.yaml). The manifest covers all 101 tracked files (511,926 bytes) at the pin, all retained byte-identical under source/. The companion Lean 4.24 review repository ArabesE/unit-square-packing-review@026b89d7a63d4fbf202de13a9eff4ee2aa292a98 carries no root licence file and is pinned by URL, commit, and Git tree SHA in README.md only (no files copied). Nothing in this acquisition ran upstream code.",
+  "sources": [
+    {
+      "id": "arabese-five-ninths-lean",
+      "source_url": "https://github.com/ArabesE/unit-square-packing-palomar",
+      "source_ref": "67a53665dd04ffe0e9756e151dd235ce71fefb92",
+      "source_commit": "67a53665dd04ffe0e9756e151dd235ce71fefb92",
+      "committed_utc": "2026-11-29T21:07:33Z",
+      "git_tree": "0964c2812c740de7f1a35450fd10d2560675fe3c",
+      "archived_path": "packing/resources/web/arabese-five-ninths-lean-2026-11-29/source",
+      "subtree_manifest": "packing/resources/web/arabese-five-ninths-lean-2026-11-29/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        ".github",
+        ".gitignore",
+        "Audit.lean",
+        "CITATION.cff",
+        "Challenge.lean",
+        "LICENSE",
+        "MIGRATION.md",
+        "PhaseIII",
+        "PhaseIII.lean",
+        "README.md",
+        "REGISTER.md",
+        "Semantics.lean",
+        "Solution.lean",
+        "VERIFICATION.md",
+        "comparator.json",
+        "evidence",
+        "formalization.yaml",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain",
+        "scripts"
+      ],
+      "subtree_file_count": 101,
+      "subtree_total_bytes": 511926,
+      "retained_file_count": 101,
+      "retained_total_bytes": 511926,
+      "compressed": [],
+      "pinned_only": [],
+      "license": "Apache-2.0 (LICENSE, SHA-256 cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30). Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954) initiated and directed the project, proposed control theory and PID control starting ideas, and checked part of the work; CITATION.cff, formalization.yaml, and the companion Hexagon 2611.01326v1 AI disclosure state that AI systems (Codex GPT-6.2 Astra) produced the discoveries, proofs, Lean formalization, and manuscript, with no human author claimed for the paper.",
+      "claims": [
+        "Solution.lean (line 73) proves SquarePacking.unrestricted_five_ninths: for every 0 < \u03b4 \u2264 1/2, there exist k > 0 and T > 0 such that for all L \u2265 T with \u03b4 \u2264 L - \u230aL\u230b \u2264 1 - \u03b4 and every indexing type \u03b9, every interior-disjoint packing of unit squares in [0, L]^2 satisfies k * L^(5/9 : \u211d) \u2264 uncovered L c \u03b8.",
+        "Solution.lean (line 84) proves SquarePacking.least_waste_lower_bound: the same c_\u03b4 L^(5/9) lower bound for leastWaste L (proved equal to PackingAudit.minimumWaste L in leastWaste_eq, lines 39-70).",
+        "Solution.lean (line 96) proves SquarePacking.half_integer_divergence: for every C \u2208 \u211d, there exists k\u2080 \u2208 \u2115 such that C * Real.sqrt (k + 1/2) < leastWaste (k + 1/2) for all k \u2265 k\u2080.",
+        "Retained producer and Palomar verification receipts under evidence/ (clean-build.log, axioms.log, comparator.log, con-ron.json) report a clean 2,944-job Lean 4.35.0 / Mathlib 56a00585 build, standard axioms [propext, Classical.choice, Quot.sound] only, Comparator acceptance of Solution against Challenge, NanoDa acceptance, and Palomar con-ron acceptance of 48,131 declarations (exit 0; PALOMAR-2026-11-29-000043 v1 at b92c5a59)."
+      ]
+    }
+  ]
+}

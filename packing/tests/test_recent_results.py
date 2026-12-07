@@ -127,7 +127,21 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # T-345, from 2026-12-02: zengxiaohan66-ui's exclusion of one family at 18 squares,
     # which cites only its derived-structure proof entry and claims no bound.
     assert without["T-345"] == "case-exclusion"
-    assert len(without) == 15
+    # T-356, from 2026-12-07: zengxiaohan66-ui's transverse B/C local branch exclusion at
+    # 18 squares, which cites only its derived-structure proof entry and claims no bound.
+    assert without["T-356"] == "case-exclusion"
+    # T-357, from 2026-12-07: Joost de Winter's exact degree-734 side polynomial and
+    # S_734 Galois group for T-293 at 157 squares; exact-side entry claiming no new bound.
+    assert without["T-357"] == "exact-side"
+    # T-358, from 2026-12-07: zengxiaohan66-ui's four-tilted case exclusion at 18 squares,
+    # which cites only its derived-structure proof entry and claims no bound.
+    assert without["T-358"] == "case-exclusion"
+    # T-359..T-361, from 2026-12-07: Joost de Winter's exact side polynomials for n = 83,
+    # 84, and 86 (jlevy/squares#1128), which cite derived-structure entries and claim no bound.
+    assert without["T-359"] == "exact-side"
+    assert without["T-360"] == "exact-side"
+    assert without["T-361"] == "exact-side"
+    assert len(without) == 21
 
 
 def test_standing_agrees_with_the_recent_rows(
