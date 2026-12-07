@@ -150,10 +150,15 @@ NEXT_CANDIDATES = {
 }
 #: The next candidates a later pass moved after T-174 took them on 17 October 2026: the
 #: adoption of 23 October 2026 took 105 to Mykhailo Polkovskyi's re-solve of T-174's
-#: packing (T-229, issue 719), 5.18e-12 below it, and the pass of 18 November 2026 took
+#: packing (T-229, issue 719), 5.18e-12 below it, the pass of 18 November 2026 took
 #: 272 to Mykhailo Polkovskyi's issue-1009 certificate (T-322), a new arrangement 8.53e-5
-#: below it.
-NEXT_MOVED_LATER = {105: ("T-229", "2026-10-23"), 272: ("T-322", "2026-11-18")}
+#: below it, and the pass of 7 December 2026 took 261 to Evan Daniel's issue-1135
+#: certificate (T-351), a new arrangement 7.75e-3 below it.
+NEXT_MOVED_LATER = {
+    105: ("T-229", "2026-10-23"),
+    261: ("T-351", "2026-12-07"),
+    272: ("T-322", "2026-11-18"),
+}
 
 #: The counts of the 15 October next candidates that the 16 October review's adoption
 #: moved again, each with its house since then and the next candidate it replaced: T-186
@@ -182,7 +187,7 @@ MOVED_AGAIN = {
 #: T-186 to Doğa Özden's issue-943 certificate (T-287), a new arrangement, and the pass of 18
 #: November 2026 to Mykhailo Polkovskyi's re-solve of it (T-315).
 MOVED_LATER = {
-    271: ("T-219", "2026-10-19"),
+    271: ("T-352", "2026-12-07"),
     204: ("T-306", "2026-11-16"),
     303: ("T-278", "2026-11-09"),
     156: ("T-315", "2026-11-18"),
@@ -315,8 +320,10 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     # 292, staged for T-193, to his T-323 (`OVERTAKEN`). The pass of 21 November moved 172
     # on from T-282 to Joost de Winter's re-solve of it (T-286), which leaves the count
     # unchanged, as does lane i1038's move of 228 to Doğa Özden's issue-1038 certificate
-    # (T-334) in the same pass.
-    assert len(held_counts) == 23
+    # (T-334) in the same pass. 19 since the pass of 7 December 2026 moved 209, 240, 261 and
+    # 273 to Evan Daniel's issue-1135 certificates (T-347, T-350, T-351, T-353), below
+    # T-174's sides there.
+    assert len(held_counts) == 19
     previous_t174 = {n for n in previous if houses.ADOPTED[n] == "T-174"}
     # T-193's adopted counts below T-174's held sides left the hold with their adoption.
     t193 = {n for n, house in ALGEBRAIC_ADOPTED.items() if house == "T-193"}
@@ -353,17 +360,21 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
         179: "T-339",
         180: "T-316",
         182: "T-243",
+        209: "T-347",
         210: "T-317",
+        240: "T-350",
+        261: "T-351",
         263: "T-344",
         268: "T-331",
         269: "T-297",
         228: "T-334",
         270: "T-332",
         272: "T-322",
+        273: "T-353",
         297: "T-299",
         305: "T-342",
         307: "T-326",
-        308: "T-221",
+        308: "T-354",
     }
 
 
@@ -1784,8 +1795,10 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # issue-1001 certificates (T-305, T-309) in the pass of 16 November 2026; 18 since the
     # pass of 18 November 2026 moved 210 and 272 to Mykhailo Polkovskyi's issue-1009
     # certificates (T-317, T-322); 17 since the pass of 22 November moved 263 to
-    # GeiserX's quadratic certificate (T-344).
-    assert len(adopted) == 17
+    # GeiserX's quadratic certificate (T-344); 13 since the pass of 7 December 2026 moved
+    # 209, 240, 261 and 273 to Evan Daniel's issue-1135 certificates (T-347, T-350, T-351,
+    # T-353).
+    assert len(adopted) == 13
     assert not adopted & set(select.PENDING_ADOPTION)
     # The pass of 23 October 2026 took the writer's twelve off once it wrote an algebraic
     # side, at the nine counts a derived number-field fact holds (think-ot5c); the pass of
@@ -1894,8 +1907,10 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
     # The 22 November issue-1062 adoption moved 232 to de Winter's rational certificate
     # of the Kodaj-JoeGun packing (T-340). The 23 November pass moved 127 and 305 to
     # the project's first-party certificates T-341 and T-342, and 264 from JoeGun's
-    # T-308 to Doğa Özden's refinement (T-343). The 7 December pass moved 264 on to
-    # Kaelan Yim's compaction of that packing (T-346).
+    # T-308 to Doğa Özden's refinement (T-343). The 7 December pass moved 264 to
+    # Kaelan Yim's compaction (T-346) and then to Joost de Winter's refinement (T-355),
+    # and moved 209, 229, 234, 240, 261, 271, 273 and 308 to Evan Daniel's issue 1135
+    # certificates (T-347 to T-354).
     later = {
         **ALGEBRAIC_ADOPTED,
         202: "T-344",
@@ -1910,13 +1925,13 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         304: "T-273",
         155: "T-197",
         183: "T-220",
-        229: "T-225",
+        229: "T-348",
         236: "T-218",
-        271: "T-219",
+        271: "T-352",
         154: "T-222",
         204: "T-306",
         260: "T-318",
-        308: "T-221",
+        308: "T-354",
         227: "T-225",
         270: "T-332",
         130: "T-259",
@@ -1935,12 +1950,17 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         228: "T-334",
         90: "T-338",
         127: "T-341",
-        264: "T-346",
+        264: "T-355",
         305: "T-342",
         210: "T-317",
         272: "T-322",
         292: "T-323",
         295: "T-324",
+        209: "T-347",
+        234: "T-349",
+        240: "T-350",
+        261: "T-351",
+        273: "T-353",
     }
     before = {
         **houses.ADOPTED,
@@ -1985,12 +2005,16 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         210: "T-174",
         272: "T-174",
         292: "T-146",
+        209: "T-174",
+        240: "T-174",
+        261: "T-174",
+        273: "T-174",
     }
     # 199 was first adopted on 9 November 2026 (T-284), 157 on 11 November 2026 (T-293) and
     # 147 and 90 on 15 November 2026 (T-302, T-303) and 262 on 18 November 2026 (T-319),
-    # after this receipt was retained, as was 109 on 21 November 2026 (T-335), and
-    # 202 on 22 November 2026 (T-344).
-    for n in (90, 109, 147, 157, 183, 199, 202, 227, 229, 260, 262, 293, 299):
+    # after this receipt was retained, as was 109 on 21 November 2026 (T-335),
+    # 202 on 22 November 2026 (T-344), and 234 on 7 December 2026 (T-349).
+    for n in (90, 109, 147, 157, 183, 199, 202, 227, 229, 234, 260, 262, 293, 299):
         del before[n]
     assert "183" not in historical["houses"]
     assert "260" not in historical["houses"]
@@ -1998,7 +2022,29 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
     assert historical["houses"] == {str(n): result for n, result in before.items() if n != 29}
     assert {int(n) for n, result in historical["houses"].items() if result == "T-174"} == (
         set(houses.numbers_of("T-174")) - {70, 153, 207}
-        | {105, 127, 130, 132, 155, 172, 179, 180, 182, 210, 228, 268, 269, 270, 272, 297, 305}
+        | {
+            105,
+            127,
+            130,
+            132,
+            155,
+            172,
+            179,
+            180,
+            182,
+            209,
+            210,
+            228,
+            240,
+            261,
+            268,
+            269,
+            270,
+            272,
+            273,
+            297,
+            305,
+        }
         | {263, 307, 308}
     )
 
@@ -2508,6 +2554,30 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[str, ...], str, str]] =
         "[Daniel exact and local reports 2026-10-12]",
         "**Exact side, 25 October 2026.**",
     ),
+    (84, "T-174"): (
+        (
+            "E-n084-de-winter-1128-exact-side-report",
+            "E-n083-n084-n086-de-winter-1128-review-components",
+        ),
+        "[de Winter n83 n84 n86 exact sides 2026-12-02]",
+        "Since 7 December 2026 the register also holds [`T-360`]",
+    ),
+    (86, "T-174"): (
+        (
+            "E-n086-de-winter-1128-exact-side-report",
+            "E-n083-n084-n086-de-winter-1128-review-components",
+        ),
+        "[de Winter n83 n84 n86 exact sides 2026-12-02]",
+        "Since 7 December 2026 the register also holds [`T-361`]",
+    ),
+    (157, "T-293"): (
+        (
+            "E-n157-de-winter-1129-exact-side-report",
+            "E-n157-de-winter-1129-review-exact-side",
+        ),
+        "[de Winter n157 exact side 2026-12-02]",
+        "Since 7 December 2026 the register also holds [`T-357`]",
+    ),
     (305, "T-309"): (
         (
             "E-de-winter-1052-certificate-report",
@@ -2812,6 +2882,140 @@ def _t132_lower_projection(held: dict[str, Any], wrote: dict[str, Any], body: st
     return _flat(body)
 
 
+T362_SOURCE_LINK = (
+    "[cut-and-insert lower bound]("
+    "../resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/README.md)"
+)
+REVIEW_6_DECEMBER_1134_LINK = (
+    "[Stage 4 review](../../docs/project/reviews/"
+    "review-2026-12-06-de-winter-1134-eight-lower.md)"
+)
+#: T-362's cut-and-insert lower adoption of 7 December 2026 at n = 132, whose house is
+#: that of 11 November (T-292): the two paragraphs it adds, and the history it moved into
+#: the past tense, as the committed record has it and as the house pass left it.
+T362_LOWER_132_ADDED = (
+    """**External intake, 2026-12-07.** Joost de Winter’s
+"""
+    + T362_SOURCE_LINK
+    + """
+(issue #1134, `T-362`, `V3/C3`, `S4`) raises both lower lanes to
+$s(132) > 116518905809/10000000000 = 11.6518905809$, lifting this count cleanly past
+both Karakuş’s verified strip bound ($11.5113577727$, gain $+0.1405$) and Hosono’s
+unverified closed form `T-180` ($11.6$, gain $+0.0519$) with zero dependency on `T-180`.
+Both earlier bounds remain retained as history.
+The certificate replays an enclosed standalone full-board `octagon-gram` base measure
+from scratch, extends its boundary, and applies a symmetric cut-and-insert empty-strip
+reduction. Full end-to-end replay here passed on all eight counts ($472.4$ CPU-s at
+$n = 132$) with 4/4 $n = 58$ negative controls refused, and the blind
+"""
+    + REVIEW_6_DECEMBER_1134_LINK
+    + """
+accepted the theorem, code audit, 100% exact premises, and a 40/40 independent interval
+sample: confirmed, reproduced with the producer’s code.
+Issue #1134 discloses GPT-6.2 Astra and OpenAI Codex for search, certificates, and the
+checker, and Claude (Anthropic) for second-machine replay, under Joost de Winter’s
+direction.""",
+    """The verified field rests on a complete end-to-end replay here
+([`E-de-winter-1134-cut-lower-replay`](evidence.yaml), `V3/C3`, `T-362`) of Joost de
+Winter’s standalone cut-and-insert certificate ($s(132) > 116518905809/10000000000 =
+11.6518905809$), reproduced with the producer’s audited octagon-Gram verifier
+(`gram.cpp`, `kernel.py`) and backed by the Stage 4 review’s exact-rational premise
+audit and 40/40 independent interval sample
+([`E-de-winter-1134-review-sample`](evidence.yaml)), with zero dependency on `T-180`.""",
+)
+T362_LOWER_132_HISTORY = (
+    (
+        (
+            "so the reported lower bound here was $s(132) \\ge 11.600000000000$, rounded down, "
+            "above Nagamochi’s closed form, $11.53565375285$, until `T-362` superseded it on "
+            "7 December 2026. The source replayed its certificate with its own checker; no "
+            "record of it has been replayed here, and it remains a historical reported bound."
+        ),
+        (
+            "so the reported lower bound here is now $s(132) \\ge 11.600000000000$, rounded "
+            "down, above Nagamochi’s closed form, $11.53565375285$. The source replayed its "
+            "certificate with its own checker; no record of it has been replayed here, so the "
+            "verified lower bound is unchanged."
+        ),
+    ),
+    (
+        (
+            "Open. The current house packing (Joost de Winter, `T-292`) gives "
+            "$s(132) \\le 11.9760483836034076$, and the verified lower bound is "
+            "$s(132) > 116518905809/10000000000 = 11.6518905809$ (`T-362`, replayed here on "
+            "2026-12-07), leaving a gap of about $0.3242$. Previously, Francisco Couzo’s "
+            "packing at Evan Daniel’s exact optimum (`T-098`) gave "
+            "$11.9913278876915014117\\ldots$ and the verified lower bound was "
+            "$11.5113577727$ from Karakuş’s general theorem, "
+            "$s(N) \\ge 1/2 + \\sqrt{N - \\lfloor\\sqrt{N}\\rfloor + 1/4}$."
+        ),
+        (
+            "Open. Previously, the best known published packing, Francisco Couzo’s at Evan "
+            "Daniel’s exact optimum (T-098), gives "
+            "$s(132) \\le 11.9913278876915014117\\ldots$, "
+            "and the strongest lower bound independently verified here is $11.511357$ from "
+            "Karakuş’s general theorem, leaving a gap of $0.48$. General bound: s(N) >= 1/2 + "
+            "sqrt(N - floor(sqrt(N)) + 1/4)."
+        ),
+    ),
+    (
+        (
+            "Until `T-362` (7 December 2026), the strongest lower bound independently verified "
+            "in this record was Karakuş’s general bound"
+        ),
+        (
+            "The strongest lower bound independently verified in this record is Karakuş’s "
+            "general bound"
+        ),
+    ),
+)
+T362_RESOURCE = {
+    "key": "[de Winter cut lower bounds 2026-12-05]",
+    "role": "lower-bound-proof",
+    "local": "web/de-winter-n53-n133-cut-lower-bounds-2026-12-05",
+    "url": (
+        "https://github.com/JoostdeWinter/square-packing/tree/"
+        "8f472738aecd880d0e93445145a970d343331477/attachments"
+    ),
+    "retrieved": True,
+}
+
+
+def _t362_lower_projection(held: dict[str, Any], wrote: dict[str, Any], body: str) -> str:
+    """Check T-362's lower adoption at 132, then compare the house layer below it.
+
+    T-362's cut-and-insert replay raised both lower lanes at 132 on 7 December 2026,
+    after T-292's house pass of 11 November wrote the record; the writer owns neither
+    lane, so the adoption is checked exactly and projected out.
+    """
+    replay = "E-de-winter-1134-cut-lower-replay"
+    assert held["source_reviewed"] == "2026-12-07"
+    assert held["reported_lower_bound"]["exact_form"] == "116518905809/10000000000"
+    assert held["verified_lower_bound"] == {
+        "value": "11.6518905809",
+        "exact_form": "116518905809/10000000000",
+        "evidence": [replay],
+    }
+    added = [
+        "E-de-winter-1134-cut-lower-report",
+        replay,
+        "E-de-winter-1134-review-sample",
+    ]
+    assert [e for e in held["evidence"] if e not in added] == wrote["evidence"]
+    assert all(held["evidence"].count(e) == 1 for e in added)
+    assert held["resources"] == [*wrote["resources"], T362_RESOURCE]
+    for key in ("source_reviewed", "evidence", "resources"):
+        held[key] = wrote[key]
+    for addition in T362_LOWER_132_ADDED:
+        words = _flat(addition)
+        assert body.count(words) == 1, f"n=132: {words[:60]}"
+        body = body.replace(words, "", 1)
+    for current, prior in T362_LOWER_132_HISTORY:
+        assert body.count(current) == 1, f"n=132: {current}"
+        body = body.replace(current, prior, 1)
+    return _flat(body)
+
+
 def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
     replayed: list[adopt.Move],
 ) -> None:
@@ -2825,11 +3029,12 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
     after the adoption is replayed after it: `apply_closed_form`, of 14 October 2026,
     raises the reported lower lane, adds its evidence, resource and paragraph, and moves
     `source_reviewed` no earlier. The later lower adoptions, n108's fine-net bound of 18
-    October, n68's and n84's of 19 October, n146's linear bound (T-179) of 4 November and
-    n29's fine-net bound (T-132) of the pass of 17 November, are checked explicitly and
-    projected out before this historical upper-layer comparison, as is a registration
-    pending adoption entered after the count's last pass (`LATER_PENDING_REPORTS`) and a
-    citation added after it (`LATER_CITATIONS`).
+    October, n68's and n84's of 19 October, n146's linear bound (T-179) of 4 November,
+    n29's fine-net bound (T-132) of the pass of 17 November and n132's cut-and-insert
+    bound (T-362) of 7 December, are checked explicitly and projected out before this
+    historical upper-layer comparison, as is a registration pending adoption entered
+    after the count's last pass (`LATER_PENDING_REPORTS`) and a citation added after it
+    (`LATER_CITATIONS`).
     """
     assert [move.n for move in replayed] == sorted(houses.ADOPTED)
     body_mismatches = []
@@ -2860,6 +3065,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
             historical_body = _t179_lower_projection(held, wrote, historical_body)
         elif move.n == 29:
             historical_body = _t132_lower_projection(held, wrote, historical_body)
+        elif move.n == 132:
+            historical_body = _t362_lower_projection(held, wrote, historical_body)
         for key in OWNED:
             assert held.get(key) == wrote.get(key), f"n={move.n}: packing.{key}"
         body = _flat(committed.split("---\n", 2)[2])
@@ -3447,6 +3654,14 @@ def test_where_the_replaced_lanes_differ_the_margin_is_read_from_the_verified_ce
             "T-101, T-155",
             "[Kingbird]",
             "lies `3.55e-03` above the new side",
+        ),
+        234: (
+            Fraction("126583005244258362363272293067/8000000000000000000000000000"),
+            "15.82287565553229",
+            "15.82287565553230",
+            "T-101, T-155",
+            "[Kingbird]",
+            "lies `1.83e-02` above the new side",
         ),
         262: (
             Fraction("16707106781186547524567915429917/1000000000000000000000000000000"),

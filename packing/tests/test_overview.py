@@ -4185,8 +4185,9 @@ def test_only_t060_of_the_s5_results_still_holds(overview: overview_data.Overvie
     s5 = [r for r in overview.results if r.record["significance"]["score"] >= 5]
     holding = {r.id for r in s5 if r.standing == render_recent_results.HOLDS}
     # The audit's reading of the record; update it when the record moves on. T-060's
-    # exact n = 11 value superseded T-037's 31/8.
-    assert holding == {"T-060"}
+    # exact n = 11 value superseded T-037's 31/8, and T-367 proved s(27) = 5 + sqrt(2)/2
+    # on 2026-12-07.
+    assert holding == {"T-060", "T-367"}
 
 
 def test_recent_results_has_no_lead_line(page: str) -> None:

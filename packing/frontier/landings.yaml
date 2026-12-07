@@ -130,8 +130,8 @@ houses:
     result: T-174
     landed: '2026-10-19'
   - n: 209
-    result: T-174
-    landed: '2026-10-19'
+    result: T-347
+    landed: '2026-12-07'
   - n: 210
     result: T-317
     landed: '2026-11-18'
@@ -145,11 +145,14 @@ houses:
     result: T-334
     landed: '2026-11-21'
   - n: 229
-    result: T-225
-    landed: '2026-10-22'
+    result: T-348
+    landed: '2026-12-07'
   - n: 232
     result: T-340
     landed: '2026-11-22'
+  - n: 234
+    result: T-349
+    landed: '2026-12-07'
   - n: 236
     result: T-218
     landed: '2026-10-20'
@@ -163,8 +166,8 @@ houses:
     result: T-174
     landed: '2026-10-19'
   - n: 240
-    result: T-174
-    landed: '2026-10-19'
+    result: T-350
+    landed: '2026-12-07'
   - n: 241
     result: T-182
     landed: '2026-10-15'
@@ -178,8 +181,8 @@ houses:
     result: T-318
     landed: '2026-11-18'
   - n: 261
-    result: T-174
-    landed: '2026-10-19'
+    result: T-351
+    landed: '2026-12-07'
   - n: 262
     result: T-319
     landed: '2026-11-18'
@@ -187,7 +190,7 @@ houses:
     result: T-344
     landed: '2026-11-23'
   - n: 264
-    result: T-346
+    result: T-355
     landed: '2026-12-07'
   - n: 267
     result: T-134
@@ -202,14 +205,14 @@ houses:
     result: T-332
     landed: '2026-11-20'
   - n: 271
-    result: T-219
-    landed: '2026-10-20'
+    result: T-352
+    landed: '2026-12-07'
   - n: 272
     result: T-322
     landed: '2026-11-18'
   - n: 273
-    result: T-174
-    landed: '2026-10-19'
+    result: T-353
+    landed: '2026-12-07'
   - n: 292
     result: T-323
     landed: '2026-11-18'
@@ -244,8 +247,8 @@ houses:
     result: T-326
     landed: '2026-11-18'
   - n: 308
-    result: T-221
-    landed: '2026-10-20'
+    result: T-354
+    landed: '2026-12-07'
 sources:
   - id: alexchilton-fault-line-2026-10-23
     landed: '2026-10-24'

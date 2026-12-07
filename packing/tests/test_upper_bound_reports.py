@@ -1791,6 +1791,9 @@ def test_every_import_reader_is_the_packet_whose_source_key_names_it() -> None:
         #: read from that release's packet (F13 of the 5 November review).
         "[Daniel issue 914 n175 2026-11-05]": "[Daniel issue 914 2026-11-05]",
         "[Daniel issue 914 n260 2026-11-05]": "[Daniel issue 914 2026-11-05]",
+        #: T-352's 271 is issue 1135's certificate under a key of its own (preserving Couzo,
+        #: Chaoweeraprasit and Levy start credit), read from that release's packet.
+        "[Daniel issue 1135 n271 2026-12-05]": "[Daniel issue 1135 2026-12-05]",
     }
     for key, reader in readers.items():
         packet = reports.packet_path(reader.args[0])

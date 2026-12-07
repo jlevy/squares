@@ -43,10 +43,12 @@ from tests import site_browser
 #: both lanes, one more in every corpus. 2026-11-02: zm_mixed.py's scaled-cover controls
 #: brought Greff's covers (T-184, T-191) to C3, which proved n = 76 and 95, two more in
 #: every corpus, and the s(95) cover's total below 96 proved n = 96 too (T-191), one more.
+#: 2026-12-07: wlo2's exact 32-mark proof-tree replay (T-367) proved n = 27 in both lanes,
+#: one more in every corpus.
 FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (49, 51),
-    "n=1..200": (65, 135),
-    "n=1..324": (81, 243),
+    "n=1..100": (50, 50),
+    "n=1..200": (66, 134),
+    "n=1..324": (82, 242),
 }
 
 # Source-reported closures from T-062 to T-064, and T-066 and T-067 at n = 59 and 77,
@@ -59,11 +61,12 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # T-184 and T-191 at C3 close n = 76 and 95 in both lanes; n = 96, which T-191 also
 # closes, was reported-proved already (T-081), so this lane does not move for it.
 # 2026-11-14: Khalili and Gharabaghi's reported s(k^2 - 5) = k (T-298) closes n = 116,
-# 139, 164, 191, 220, 251, 284 and 319 in this lane only.
+# 139, 164, 191, 220, 251, 284 and 319 in this lane only. 2026-12-07: T-367 closes n = 27
+# in both lanes, so this one too.
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (51, 49),
-    "n=1..200": (75, 125),
-    "n=1..324": (99, 225),
+    "n=1..100": (52, 48),
+    "n=1..200": (76, 124),
+    "n=1..324": (100, 224),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"

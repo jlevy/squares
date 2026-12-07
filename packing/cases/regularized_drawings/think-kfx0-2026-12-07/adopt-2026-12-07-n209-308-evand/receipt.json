@@ -1,0 +1,755 @@
+{
+ "format": "evand-regularization-receipt-v1",
+ "generated_by": "python -m devtools.regularize_evand run",
+ "policy": "docs/project/policies/regularization-policy.md",
+ "finished": "2026-12-07T03:51:39Z",
+ "run_directory": "adopt-2026-12-07-n209-308-evand",
+ "generator": {
+  "name": "evand-regularize",
+  "source_url": "https://github.com/evand/square-packing",
+  "pin": "675a5ea",
+  "source_commit": "675a5eaa8712542daac8b4515b0f69ad7044df44",
+  "patches": [],
+  "interpreter": "CPython 3.14.7"
+ },
+ "parameters": {
+  "timeout": 600.0,
+  "regularize_timeout": 600.0,
+  "variant": "conservative",
+  "orient": "0",
+  "from_stage": "input",
+  "same_mode": "relax",
+  "frame": "kkt",
+  "style": "coincide",
+  "dps": 80,
+  "eps": "1e-20",
+  "workers": 2,
+  "counts": [
+   209,
+   229,
+   234,
+   240,
+   261,
+   271,
+   273,
+   308
+  ]
+ },
+ "counts": [
+  {
+   "n": 209,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "14.941322441259300696523967702014986639148462050630530555276216619",
+   "s_W": "14.941322441259300696673380926428",
+   "U": "14.9413224412593007",
+   "level": 2,
+   "moved": 56,
+   "groups": [
+    15,
+    2
+   ],
+   "symmetry": [
+    1,
+    2,
+    3
+   ],
+   "view": "same",
+   "s_V": "14.941322441259300696673380926428",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "7.943835e-2",
+   "house": [
+    [
+     75,
+     25,
+     31,
+     32,
+     46
+    ],
+    [
+     13,
+     32,
+     52,
+     32,
+     80
+    ]
+   ],
+   "stage": [
+    [
+     26,
+     35,
+     46,
+     29,
+     73
+    ],
+    [
+     13,
+     32,
+     52,
+     32,
+     80
+    ]
+   ],
+   "row": 10,
+   "decision": "admit",
+   "index_record": "regularized",
+   "refusal": null,
+   "after_registration": null,
+   "solved_row": 10,
+   "seconds": {
+    "input": 0.034,
+    "solve": 93.67,
+    "regularize": 34.85,
+    "import": 7.86,
+    "same": 27.37,
+    "measure": 0.648
+   },
+   "cost": {
+    "cpu_seconds": 112.17,
+    "wall_seconds": 164.58
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 229,
+   "status": "timeout",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "timeout",
+   "solve_gate": null,
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": null,
+   "s_W": "15.649818082209987009755870458561",
+   "U": "15.6498180822099871",
+   "level": null,
+   "moved": 0,
+   "groups": [
+    null,
+    null
+   ],
+   "symmetry": null,
+   "view": null,
+   "s_V": null,
+   "relation": null,
+   "same_refusal": null,
+   "one_to_one": null,
+   "max_move": null,
+   "house": [
+    null,
+    null
+   ],
+   "stage": [
+    null,
+    null
+   ],
+   "row": 1,
+   "decision": "no-view",
+   "index_record": null,
+   "refusal": "generator-failed",
+   "after_registration": null,
+   "solved_row": 1,
+   "seconds": {
+    "input": 0.053,
+    "solve": 1800.08
+   },
+   "cost": {
+    "cpu_seconds": 933.66,
+    "wall_seconds": 1800.32
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 234,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "15.804554977481781041154409010854471861503992128012738729339919315",
+   "s_W": "15.80455497748178104131245456063",
+   "U": "15.8045549774817811",
+   "level": 2,
+   "moved": 144,
+   "groups": [
+    43,
+    8
+   ],
+   "symmetry": [],
+   "view": "same",
+   "s_V": "15.80455497748178104131245456063",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "3.837348e-1",
+   "house": [
+    [
+     144,
+     53,
+     29,
+     8,
+     0
+    ],
+    [
+     27,
+     69,
+     90,
+     37,
+     11
+    ]
+   ],
+   "stage": [
+    [
+     14,
+     51,
+     84,
+     49,
+     36
+    ],
+    [
+     5,
+     58,
+     103,
+     49,
+     19
+    ]
+   ],
+   "row": 7,
+   "decision": "refuse",
+   "index_record": "refused",
+   "refusal": "regression",
+   "after_registration": null,
+   "solved_row": 7,
+   "seconds": {
+    "input": 0.019,
+    "solve": 88.64,
+    "regularize": 21.72,
+    "import": 10.771,
+    "same": 596.804,
+    "measure": 1.798
+   },
+   "cost": {
+    "cpu_seconds": 381.88,
+    "wall_seconds": 719.85
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 240,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "15.964593587536680095989067850472280474189628229980289222229594164",
+   "s_W": "15.964593587536680096148713786348",
+   "U": "15.9645935875366801",
+   "level": 2,
+   "moved": 63,
+   "groups": [
+    22,
+    6
+   ],
+   "symmetry": [
+    1,
+    2,
+    3
+   ],
+   "view": "same",
+   "s_V": "15.964593587536680096148713786348",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "1.694043e-2",
+   "house": [
+    [
+     95,
+     8,
+     22,
+     33,
+     82
+    ],
+    [
+     36,
+     8,
+     32,
+     36,
+     128
+    ]
+   ],
+   "stage": [
+    [
+     16,
+     28,
+     44,
+     32,
+     120
+    ],
+    [
+     16,
+     24,
+     36,
+     36,
+     128
+    ]
+   ],
+   "row": 10,
+   "decision": "admit",
+   "index_record": "regularized",
+   "refusal": null,
+   "after_registration": null,
+   "solved_row": 10,
+   "seconds": {
+    "input": 0.029,
+    "solve": 107.63,
+    "regularize": 44.5,
+    "import": 16.178,
+    "same": 225.709,
+    "measure": 2.736
+   },
+   "cost": {
+    "cpu_seconds": 236.76,
+    "wall_seconds": 396.91
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 261,
+   "status": "generator-failed",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "not jammed",
+   "solve_gate": null,
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": null,
+   "s_W": "16.671025212808222243424797933341",
+   "U": "16.6710252128082223",
+   "level": null,
+   "moved": 0,
+   "groups": [
+    null,
+    null
+   ],
+   "symmetry": null,
+   "view": null,
+   "s_V": null,
+   "relation": null,
+   "same_refusal": null,
+   "one_to_one": null,
+   "max_move": null,
+   "house": [
+    null,
+    null
+   ],
+   "stage": [
+    null,
+    null
+   ],
+   "row": 1,
+   "decision": "no-view",
+   "index_record": null,
+   "refusal": "generator-failed",
+   "after_registration": null,
+   "solved_row": 1,
+   "seconds": {
+    "input": 0.054,
+    "solve": 15.46
+   },
+   "cost": {
+    "cpu_seconds": 7.26,
+    "wall_seconds": 15.86
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 271,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "16.94894002837112514646061167733900677653579027257036427416372191",
+   "s_W": "16.948940028371125146630101077623",
+   "U": "16.9489400283711252",
+   "level": 2,
+   "moved": 46,
+   "groups": [
+    25,
+    23
+   ],
+   "symmetry": [],
+   "view": "solved",
+   "s_V": "16.948940028371125146630101077623",
+   "relation": "same",
+   "same_refusal": "same-side-refused: overlap",
+   "one_to_one": true,
+   "max_move": "4.099993e-2",
+   "house": [
+    [
+     106,
+     9,
+     17,
+     70,
+     69
+    ],
+    [
+     66,
+     8,
+     20,
+     16,
+     161
+    ]
+   ],
+   "stage": [
+    [
+     48,
+     34,
+     21,
+     19,
+     149
+    ],
+    [
+     46,
+     26,
+     22,
+     16,
+     161
+    ]
+   ],
+   "row": 7,
+   "decision": "review",
+   "index_record": null,
+   "refusal": "regression",
+   "after_registration": null,
+   "solved_row": 7,
+   "seconds": {
+    "input": 0.038,
+    "solve": 265.21,
+    "regularize": 20.65,
+    "import": 21.14,
+    "same": 377.806,
+    "measure": 0.446
+   },
+   "cost": {
+    "cpu_seconds": 226.13,
+    "wall_seconds": 685.55
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 273,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "16.978119363430111979727269660340028607059167919226057048160533317",
+   "s_W": "16.978119363430111979897050853975",
+   "U": "16.9781193634301120",
+   "level": 2,
+   "moved": 25,
+   "groups": [
+    14,
+    6
+   ],
+   "symmetry": [],
+   "view": "same",
+   "s_V": "16.978119363430111979897050853975",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "2.869899e-2",
+   "house": [
+    [
+     126,
+     3,
+     18,
+     26,
+     100
+    ],
+    [
+     101,
+     20,
+     20,
+     24,
+     108
+    ]
+   ],
+   "stage": [
+    [
+     32,
+     44,
+     50,
+     39,
+     108
+    ],
+    [
+     29,
+     32,
+     60,
+     40,
+     112
+    ]
+   ],
+   "row": 7,
+   "decision": "review",
+   "index_record": null,
+   "refusal": "regression",
+   "after_registration": null,
+   "solved_row": 7,
+   "seconds": {
+    "input": 0.065,
+    "solve": 209.92,
+    "regularize": 42.39,
+    "import": 28.314,
+    "same": 1232.336,
+    "measure": 6.552
+   },
+   "cost": {
+    "cpu_seconds": 486.04,
+    "wall_seconds": 1519.75
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 308,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "17.995554047368946460901150304503015089335176573569385128238641211",
+   "s_W": "17.995554047368946461081105844977",
+   "U": "17.9955540473689465",
+   "level": 0,
+   "moved": 0,
+   "groups": [
+    7,
+    7
+   ],
+   "symmetry": [
+    1,
+    2,
+    3
+   ],
+   "view": "same",
+   "s_V": "17.995554047368946461081105844977",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "2.474245e-19",
+   "house": [
+    [
+     44,
+     32,
+     48,
+     28,
+     156
+    ],
+    [
+     44,
+     32,
+     48,
+     28,
+     156
+    ]
+   ],
+   "stage": [
+    [
+     44,
+     32,
+     48,
+     28,
+     156
+    ],
+    [
+     44,
+     32,
+     48,
+     28,
+     156
+    ]
+   ],
+   "row": 10,
+   "decision": "no-change",
+   "index_record": "unchanged",
+   "refusal": null,
+   "after_registration": null,
+   "solved_row": 5,
+   "seconds": {
+    "input": 0.044,
+    "solve": 43.82,
+    "regularize": 67.06,
+    "import": 28.32,
+    "same": 1519.176,
+    "measure": 5.129
+   },
+   "cost": {
+    "cpu_seconds": 554.07,
+    "wall_seconds": 1663.67
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  }
+ ],
+ "candidates": [],
+ "review_queue": [
+  271,
+  273
+ ],
+ "index_records": {
+  "regularized": [
+   209,
+   240
+  ],
+  "refused": [
+   234
+  ],
+  "unchanged": [
+   308
+  ]
+ },
+ "solve_outputs": {
+  "209": {
+   "input.txt": "77951ab905c7a73915886cd78451a4c249b47ad0da34d63c2b9e8653350bd08a",
+   "solve/witness.exact.txt": "53d1b3a9fe313531e307c0f70556cd7fd0f58eb744e772e48ec12437f15687c9",
+   "solve/witness.contacts.json": "8929d8ed8c43326b3af8d9372c6bacecb2e52654ab77acfa15c0c244dc340a8a",
+   "regularize.cert": "a5553c9116bf3989bab0d154751df57738f38524936ac943229c4c66db242e47"
+  },
+  "229": {
+   "input.txt": "1983b6cac5d85f17764ae770a8ffefec22c8049cfd76384c340dc3dbd871cb6d"
+  },
+  "234": {
+   "input.txt": "43e10b5e0007efadca550c2f7dc69d3ae034c84b911604ee36358aedf0aa4d62",
+   "solve/witness.exact.txt": "05e57825548fd297fb4a66bd28fe0db97c22e334f9516f84a450d285d456c0f0",
+   "solve/witness.contacts.json": "83df4041c05eee8702e1a5e613936247962462d32f207d7fdf2141f11bb02d38",
+   "regularize.cert": "a91ee3e80c9b21d473b8e21e8e694d7010ca89c3129ce9b15eac8c35d3bd4465"
+  },
+  "240": {
+   "input.txt": "c8abf7655b24264d1e1a80a4fc99d7ce9269d86641ca0250b56a85ad06fc9454",
+   "solve/witness.exact.txt": "1f1545eaf43592d206ea940536d5bc7d9662a04d35a68a479e4479fdece9ced4",
+   "solve/witness.contacts.json": "88e0d0897e965221058eaf034d24ec9eee7272be6bf27f8300e7467b7192dc66",
+   "regularize.cert": "191c8d9733d83f2844a9e8f03b0eb28d70730670acd100f79cf1a11ba2eef28e"
+  },
+  "261": {
+   "input.txt": "c7196ac5d48c11623556e348a202355c77575cb89b0158713efb3292b8165249"
+  },
+  "271": {
+   "input.txt": "4715f94d54e7632e73939d4d14af91682e9bd74ccbec6cdbde2d4b15297ad12c",
+   "solve/witness.exact.txt": "ec6035af81586a9dbc82edac095ee051a91b2beaa0826a6d74ed97d1da5ee149",
+   "solve/witness.contacts.json": "f19af88ec2e816859c8519cc93b3f46f3b22a252bec82290407dc21ffe973521",
+   "regularize.cert": "fc0b0513518aaa642d230de18a31d9ca4f5184add784e3d530702b342d352d1b"
+  },
+  "273": {
+   "input.txt": "e1a9281d0ce897a96ae37a5d1db1bd97aedbccbd2740e6e07f5c017b8dd419c8",
+   "solve/witness.exact.txt": "9e249503c11c925e9e94576b34fefb35ee8f69b9c9638ff9ce217ec8bb1950ee",
+   "solve/witness.contacts.json": "b27dc1d50d9cc308cbe66339b5be34cefa49d121c7a500db920ae3f8c49b8ecd",
+   "regularize.cert": "9f11e3cc2b08367cc894197c7a7ca7e6afb046612213e2386619a832859f0223"
+  },
+  "308": {
+   "input.txt": "c0dc8d52cce5911d260aaa9ce42a4aed5cc9eb03ac90b56895becf972c8bba57",
+   "solve/witness.exact.txt": "57049383eb381a813658144b584d117416b70159afed2f34bd4b5025e9ff0702",
+   "solve/witness.contacts.json": "cca0071558a3c46757c73fe9cb5726ead3f837a888ecae1196a0f89ca3cd49a6",
+   "regularize.cert": "aaa68a044470b7c4b96fe4ac29fc35482839459eeb1c48e07e73750a78589ef4"
+  }
+ },
+ "cost": {
+  "wall_seconds": 3648.58,
+  "cpu_seconds": 2938.4,
+  "driver_cpu_seconds": 0.43,
+  "count_cpu_seconds": 2937.97,
+  "workers": 2,
+  "counts": 8,
+  "measured_by": "resource.getrusage: each count's worker RUSAGE_SELF plus RUSAGE_CHILDREN (its solve and shim), summed, plus the driver's RUSAGE_SELF"
+ },
+ "previous_runs": []
+}

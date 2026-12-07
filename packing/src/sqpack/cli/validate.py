@@ -129,10 +129,13 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # the formal-open count falls, by one in every corpus. 2026-11-14: Khalili and
     # Gharabaghi's reported family s(k^2 - 5) = k (T-298) made n = 116, 139, 164, 191,
     # 220, 251, 284 and 319 reported-proved, their verified lanes open, so only the
-    # reported-open count falls, by four up to 200 and by eight up to 324.
-    "n=1..100": (51, 49, 0),
-    "n=1..200": (135, 125, 0),
-    "n=1..324": (243, 225, 0),
+    # reported-open count falls, by four up to 200 and by eight up to 324. 2026-12-07:
+    # wlo2's exact 32-mark proof-tree replay (T-367) proved s(27) = 5 + sqrt(2)/2 in both
+    # lanes; n = 27 was open in both and not Nagamochi-bounded, so the formal-open and
+    # reported-open counts fall by one in every corpus.
+    "n=1..100": (50, 48, 0),
+    "n=1..200": (134, 124, 0),
+    "n=1..324": (242, 224, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the
@@ -328,12 +331,16 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
 #: T-344 changed 202 from 26 separating and 44 translating squares to 14 and 84,
 #: and 263 from 12 and 33 to 27 and 143.
 #: T-346 changed 264 from 72 separating and 91 translating squares to 37 and 57.
+#: T-347..T-354 (issue #1135, 7 December 2026) updated the houses at 209, 229, 234, 240,
+#: 261, 271, 273 and 308, moving n=1..324 to 127 separating counts (2647 squares) and 301
+#: translating counts (7750 squares).
+#: T-355 changed 264 from 37 separating and 57 translating squares to 16 and 88.
 SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
     "n=1..100": (29, 112, 86, 584),
     "n=1..200": (70, 536, 182, 2443),
-    "n=1..324": (128, 2593, 302, 7431),
+    "n=1..324": (127, 2626, 301, 7781),
 }
-UNDETERMINED_BY_MISS = (28,)
+UNDETERMINED_BY_MISS = (28, 308)
 #: The cases the two sampled sweeps re-derive on every pull request, computed here from
 #: the same constant the tools compute it from rather than re-typed. `sqpack.cli.validate`
 #: may not import `devtools`, so this is the shared definition both sides reach: a stride

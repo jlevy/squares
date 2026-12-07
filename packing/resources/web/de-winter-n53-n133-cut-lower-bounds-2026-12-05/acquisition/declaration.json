@@ -1,0 +1,43 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-n53-n133-cut-lower-bounds-2026-12-05",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "main",
+  "source_commit": "8f472738aecd880d0e93445145a970d343331477",
+  "retrieved_at_utc": "2026-12-06T21:13Z",
+  "git_scope": "A clone of JoostdeWinter/square-packing, a watched repository, pinned at commit 8f472738aecd880d0e93445145a970d343331477 (committed 2026-12-05T10:00:23Z, 'Add the lower bounds for 57, 93, 132 and 133'), which jlevy/squares#1134 names for eight strict rational lower bounds at n = 53, 55, 56, 57, 58, 93, 132 and 133 (bead think-qat9). The scope is the root MIT LICENSE, attachments/README.md, attachments/SHA256SUMS, and the three attachment ZIPs (1,103,910 bytes total). Under OR-18, the three ZIP archives are pinned by size and SHA-256 only and kept outside Git; the retained replay summary and Stage 4 review packet record the complete replay and independent clean-room checks.",
+  "archived_dir": "source",
+  "license": "MIT License, copyright (c) 2026 Joost de Winter, by root LICENSE at commit 8f472738aecd880d0e93445145a970d343331477 (SHA-256 324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a). None of the three ZIP archives carries an inner licence file.",
+  "claims": [
+    "s(53) > 76379974997/10000000000 = 7.6379974997 (cut-lower-bounds.zip, composed two-stage cut-and-insert from Hosono's T-091 mixed measure)",
+    "s(55) > 7746685803/1000000000 = 7.746685803 (cut-lower-bounds.zip, cut-and-insert from Hosono's T-082 mixed measure)",
+    "s(56) > 78210490767/10000000000 = 7.8210490767 (cut-lower-bounds.zip, cut-and-insert from Hosono's T-090 mixed measure)",
+    "s(57) > 78873343113/10000000000 = 7.8873343113 (SquareMath-57-93-132-133-standalone.zip, composed two-stage cut-and-insert on a standalone octagon-gram certificate)",
+    "s(58) > 7951759/1000000 = 7.951759 (n58-registration.zip, unequal-width cut-and-insert on a standalone 686-rectangle seed)",
+    "s(93) > 49468504101/5000000000 = 9.8937008202 (SquareMath-57-93-132-133-standalone.zip, cut-and-insert on a standalone octagon-gram certificate)",
+    "s(132) > 116518905809/10000000000 = 11.6518905809 (SquareMath-57-93-132-133-standalone.zip, cut-and-insert on a standalone octagon-gram certificate)",
+    "s(133) > 116841231317/10000000000 = 11.6841231317 (SquareMath-57-93-132-133-standalone.zip, cut-and-insert on a standalone octagon-gram certificate)"
+  ],
+  "scope": [
+    "LICENSE",
+    "attachments/README.md",
+    "attachments/SHA256SUMS",
+    "attachments/n58-registration.zip",
+    "attachments/cut-lower-bounds.zip",
+    "attachments/SquareMath-57-93-132-133-standalone.zip"
+  ],
+  "pinned_only": [
+    {
+      "match": "attachments/n58-registration.zip",
+      "reason": "External ZIP archive (99,968 bytes, SHA-256 8dcb5658097047322945db59e24ec24c90f6f886b8096f1749fef7bd74cbaae1) for n = 58; pinned by size and SHA-256 only under OR-18 rather than committed to Git."
+    },
+    {
+      "match": "attachments/cut-lower-bounds.zip",
+      "reason": "External ZIP archive (370,847 bytes, SHA-256 6f65cee4c7f7835b06074eae91a326193ff6641b8dc285e03f10a251aa62595a) for n = 53, 55 and 56; pinned by size and SHA-256 only under OR-18 rather than committed to Git."
+    },
+    {
+      "match": "attachments/SquareMath-57-93-132-133-standalone.zip",
+      "reason": "External ZIP archive (633,095 bytes, SHA-256 543b3335f09885a29c144a6b765df09bd6523203d0f23cc10578b808b66ce0de) for n = 57, 93, 132 and 133; pinned by size and SHA-256 only under OR-18 rather than committed to Git."
+    }
+  ]
+}

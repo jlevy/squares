@@ -234,8 +234,12 @@ GOLDEN_UNSTABLE = {
         210,
         227,
         228,
-        229,
+        # 229 left on 7 December 2026 (think-kfx0): Evan Daniel's issue-1135 certificate
+        # there (T-348) is stable across tolerances.
         232,
+        # 240 joined on 7 December 2026 (think-kfx0) with Evan Daniel's issue-1135
+        # certificate there (T-350).
+        240,
         241,
         259,
         # 260, 293 and 299 joined on 31 October 2026, with the new witnesses the adoption
@@ -246,7 +250,8 @@ GOLDEN_UNSTABLE = {
         262,
         # T-344 at 263 changes the screen's outcome across tolerances.
         263,
-        264,
+        # 264 left on 7 December 2026: Joost de Winter's issue-1127 certificate there
+        # (T-355) is stable across tolerances.
         266,
         267,
         # 268 left on 5 November 2026, when the adoption of issue 914 (T-270) wrote a
@@ -262,9 +267,9 @@ GOLDEN_UNSTABLE = {
         # packing (T-283, think-he66).
         270,
         # 272 and 292 joined on 18 November 2026 with Polkovskyi's certificates there
-        # (T-322, T-323).
+        # (T-322, T-323). 273 left on 7 December 2026 (think-kfx0): Evan Daniel's
+        # issue-1135 certificate there (T-353) is stable across tolerances.
         272,
-        273,
         292,
         293,
         297,

@@ -172,8 +172,9 @@ def test_the_register_counts_match_the_frontier_readme() -> None:
     # covers and families proved n = 59 to 61, 77, 78 and nine k^2 - 3 cases; 246 since
     # 2026-10-31, when the replayed s(44) cover (T-252) proved n = 44; 243 since 2026-11-02,
     # when zm_mixed.py's controls brought Greff's covers for 76 and 95 (T-184, T-191) to
-    # C3, which proved both, and the s(95) cover proved 96 as well.
-    assert (operative["all"], operative["open"], summary["open_cases"]) == (0, 0, 243)
+    # C3, which proved both, and the s(95) cover proved 96 as well; 242 since 2026-12-07,
+    # when wlo2's exact 32-mark proof-tree replay (T-367) proved n = 27.
+    assert (operative["all"], operative["open"], summary["open_cases"]) == (0, 0, 242)
     assert operative["outside_t007_registered_scope_n"] == ""
     assert summary["classes"] == {
         audit.UNAFFECTED: 324,

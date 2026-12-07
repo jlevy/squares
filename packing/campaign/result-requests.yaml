@@ -40331,13 +40331,15 @@ issues:
     opened: '2026-12-02'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports two parts at JoostdeWinter/square-packing@f077f87: exact
       algebraic-side certificates for eleven existing designs (55, 71, 83, 84, 86, 206,
       227, 234, 235, 236 and 261, with a local optimality proof at 261), and a rational
       refinement of T-343 at n = 264 certifying s(264) <= 16.772168302261, about 2.78e-9
-      below T-343.
+      below T-343 and 2.775e-9 below T-346. Part 2 (n = 264) is imported, confirmed at
+      V3/C3, and adopted as T-355; Part 1 (eleven exact sides and n = 261 local optimality)
+      remains queued under think-rtz9.
     read_through: '2026-12-02T19:27:19Z'
     results:
     - key: n264-rational-refinement
@@ -40345,11 +40347,12 @@ issues:
         s(264) <= 16.772168302261 (rounded up), a rational refinement of T-343 that
         improves T-343 by 2.78e-9 (2.776e-9 after contracting T-343 to first contact).
       source: body
-      not_registered: >-
-        Triage is pending. The source is not yet retained, and the certificate has not
-        been replayed or compared with T-343 here.
-      queued: true
-      bead: think-g2jf
+      register:
+      - T-355
+      evidence:
+      - E-de-winter-1127-n264-certificate-report
+      - E-de-winter-1127-n264-exact-feasibility
+      - E-de-winter-1127-n264-review-exact-feasibility
     - key: exact-sides-eleven-and-n261-local-opt
       claim: >-
         Exact algebraic-side certificates for eleven existing designs (55, 71, 83, 84,
@@ -40358,8 +40361,9 @@ issues:
         83, and Ellsworth and Cantrell's degree-83 root at 235.
       source: body
       not_registered: >-
-        Triage is pending. The source is not yet retained, and the eleven algebraic
-        certificates and the n = 261 local optimality proof have not been replayed here.
+        Part 1 (attachments/exact-sides-11.zip) is queued under think-rtz9; its eleven
+        algebraic certificates and n = 261 local optimality proof are not yet retained or
+        registered here.
       queued: true
       bead: think-rtz9
     beads: [think-g2jf, think-rtz9]
@@ -40377,22 +40381,29 @@ issues:
       f077f8770257bf3c6e0a313f656aefa1449df6e9 (attachments/). Replaces duplicate #1126,
       opened five minutes earlier and closed by the author. For Part 2 (n = 264), the
       issue traces the layout to jazivxt's Boxed In Sub (T-343, crediting Tomáš Kodaj,
-      JoeGun and Doğa Özden) and notes a smaller numerical score exists on Kaggle. For
-      Part 1, no new layout is claimed and design credits stay as registered; rational
-      enclosures can be checked with the Python standard library alone. Discloses GPT-6.2
-      Astra (OpenAI) assistance.
+      JoeGun and Doğa Özden) and notes a smaller numerical score exists on Kaggle; the
+      modified packing data inside attachments/n264-rational.zip carry CC BY-SA 4.0
+      (F7 of review-2026-12-06-de-winter-1127-n264.md). Part 2 is retained in
+      packing/resources/web/de-winter-s264-upper-bound-2026-12-02/, confirmed at V3/C3
+      (T-355), and adopted as the house at 264 in place of T-346. For Part 1, no new
+      layout is claimed and design credits stay as registered; rational enclosures can be
+      checked with the Python standard library alone. Discloses GPT-6.2 Astra (OpenAI)
+      assistance.
   - number: 1128
     title: 'Exact side polynomials for 83, 84 and 86'
     author: JoostdeWinter
     opened: '2026-12-02'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      Joost de Winter reports explicit irreducible minimal side polynomials over Q and
-      full symmetric Galois groups S_d for the registered packings at n = 83 (degree
-      672, Chang's polynomial), n = 84 (degree 640) and n = 86 (degree 258), showing none
-      of the three sides can be written with radicals. No new layout is claimed.
+      Joost de Winter's exact irreducible minimal side polynomials over Q and full
+      symmetric Galois groups S_d for the registered packings at n = 83 (degree 672,
+      Chang's polynomial, S_672), n = 84 (degree 640, S_640), and n = 86 (degree 258,
+      S_258) are registered as T-359, T-360, and T-361 (exact-side, V3/C1, S3). The blind
+      stage 4 review of 6 December 2026 deterministically decided every packing geometry,
+      polynomial primitivity, real-root index, irreducibility, and S_d Galois group
+      clean-room; full C3 awaits deterministic FLINT replay of the elimination bridges.
     read_through: '2026-12-02T20:14:51Z'
     results:
     - key: exact-side-polynomials-83-84-86
@@ -40403,12 +40414,10 @@ issues:
         9.69793479901492130707) and n = 86 (degree 258, 4th of 20 real roots, about
         9.82053540749674220987), with all coordinates in the side field.
       source: body
-      not_registered: >-
-        Triage is pending. The archive is not yet retained, and the polynomials,
-        irreducibility, Galois groups and field reconstructions have not been checked
-        here.
-      queued: true
-      bead: think-zd7q
+      register:
+      - T-359
+      - T-360
+      - T-361
     beads: [think-zd7q]
     answer_bead: think-zd7q
     replies:
@@ -40421,24 +40430,28 @@ issues:
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
-      fb13a169352a830966c6f1909442771c7cd75d14, file attachments/exact-83-84-86.zip.
-      Design credits stay as registered: 83 to Károly Hajba, David W. Cantrell, Allen
-      Chang and David Ellsworth (Chang for the polynomial), and 84 and 86 to Ryan Xu,
-      refined by Francisco Couzo and PingYou Ltd; contact systems build on Evan Daniel's
-      work. Discloses GPT-6.2 Astra (OpenAI) assistance. Global optimality remains open.
+      fb13a169352a830966c6f1909442771c7cd75d14, file attachments/exact-83-84-86.zip (2.59
+      MiB, pinned by commit and SHA-256 only under OR-18 in
+      packing/resources/web/de-winter-n83-n84-n86-exact-sides-2026-12-02/; non-MIT
+      n83/original.svg is not copied into Git). Clean-room review and receipts are in
+      docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md and
+      packing/resources/web/de-winter-1128-1129-review-2026-12-06/. Discloses GPT-6.2
+      Astra (OpenAI) assistance (commit trailer names Claude Opus 5.5; review F-4).
+      Global optimality remains open.
   - number: 1129
     title: 'Exact degree-734 side for the 157-square packing T-293'
     author: JoostdeWinter
     opened: '2026-12-02'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      Joost de Winter reports the exact algebraic side of the registered 157-square
-      packing T-293 as the 27th of 44 real roots of an irreducible primitive integer
-      polynomial of degree 734 with Galois group S_734, together with an exact
-      reconstruction of all 157 squares in the side field. No new layout or bound
-      improvement is claimed.
+      Joost de Winter's exact algebraic characterization of the registered 157-square
+      packing T-293 is registered as T-357 (exact-side, V3/C3, S3): the 27th of 44 real
+      roots of a primitive irreducible degree-734 integer polynomial with Galois group
+      S_734, together with an exact side-field reconstruction of all 157 squares in Q(W),
+      independently and deterministically verified clean-room by the blind stage 4 review
+      of 6 December 2026. No new layout or bound improvement is claimed.
     read_through: '2026-12-02T21:29:17Z'
     results:
     - key: n157-t293-degree-734-exact-side
@@ -40448,11 +40461,8 @@ issues:
         irreducible degree-734 integer polynomial with Galois group S_734, with all 157
         squares and contact equations verified in the side field.
       source: body
-      not_registered: >-
-        Triage is pending. The archive is not yet retained, and the degree-734
-        polynomial, Galois group and exact reconstruction have not been checked here.
-      queued: true
-      bead: think-kmwe
+      register:
+      - T-357
     beads: [think-kmwe]
     answer_bead: think-kmwe
     replies:
@@ -40466,9 +40476,14 @@ issues:
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
       443a5d2d090001780cb0eba149bb86e2515856a8, file
-      attachments/exact-157-degree-734.zip. Packing credit of T-293 stays Joost de Winter
-      after Samanyu-dev; contact work uses Evan Daniel's square-packing tools. Discloses
-      GPT-6.2 Astra (OpenAI) assistance. Global optimality remains open.
+      attachments/exact-157-degree-734.zip (4.56 MiB, pinned by commit and SHA-256 only
+      under OR-18 in packing/resources/web/de-winter-n157-exact-side-2026-12-02/). Packing
+      credit of T-293 stays Joost de Winter after Samanyu-dev; contact work uses Evan
+      Daniel's square-packing tools. Clean-room deterministic review and receipts are in
+      docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md and
+      packing/resources/web/de-winter-1128-1129-review-2026-12-06/. Discloses GPT-6.2
+      Astra (OpenAI) assistance (commit trailer names Claude Fable 5.2; review F-4).
+      Global optimality remains open.
   - number: 1130
     title: 's(27) = 5 + √2/2: exact value, closing the open case n = 27: registration request'
     author: wlo2
@@ -40527,13 +40542,16 @@ issues:
     opened: '2026-12-03'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      zengxiaohan66-ui reports a conditional case exclusion at n = 18: any packing of 18
-      unit squares in a square of side L <= 4.82288 = 60286/12500 requires at least four
-      tilted squares, excluding all configurations with 15 or more axis-parallel squares
-      over 574 CP-SAT integer-relaxation subproblems. The unrestricted minimum side
-      remains open.
+      zengxiaohan66-ui's conditional case exclusion at n = 18 is registered as T-358
+      (V3/C1, S2): any packing of 18 unit squares in side L <= 60286/12500 = 4.82288
+      requires at least four tilted squares, excluding all configurations with 15 or more
+      axis-parallel squares over 161 symmetry classes and 574 CP-SAT subproblems. The
+      blind stage 4 review of 6 December 2026 verified the geometry, census, and 100%
+      574-leaf cover with zero soundness gaps and independently confirmed 135/205
+      stratified leaves INFEASIBLE via clean-room HiGHS MILP (439 leaves un-replayed).
+      Moves neither bound on unrestricted s(18).
     read_through: '2026-12-03T07:25:46Z'
     results:
     - key: n18-at-least-four-tilted
@@ -40543,13 +40561,9 @@ issues:
         Gustafsson's 1981 construction at (7 + sqrt 7)/2, four tilts are necessary and
         sufficient at that side.
       source: body
-      not_registered: >-
-        Triage is pending. The source is not yet retained, and neither the geometric
-        relaxation nor the 574 OR-Tools CP-SAT verdicts have been reviewed or replayed
-        here.
-      queued: true
-      bead: think-3huz
-    beads: [think-3huz]
+      register:
+      - T-358
+    beads: [think-3huz, think-5of4]
     answer_bead: think-3huz
     replies:
     - url: https://github.com/jlevy/squares/issues/1131#issuecomment-7467689782
@@ -40558,14 +40572,19 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-3huz]
-    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    close_when: >-
+      The reply that states T-358 and shares the review's findings and literature answer
+      is posted; the licence and repo-owner handle follow-up is owned by think-5of4.
     notes: >-
       Source pin by the issue: zengxiaohan33/n18-at-least-four-tilted at
-      a0b24b275c08f97933ad5fca8af9ec82302e640a. Broadens the narrower n = 18 report in
-      #1115. Notes 161 symmetry-reduced placement cases across 574 final subproblems,
-      with audit, controls and fresh CP-SAT replay commands. Discloses OpenAI Codex
-      assistance; asks for references to any earlier proof excluding three or fewer
-      tilted squares and for independent replay and review.
+      a0b24b275c08f97933ad5fca8af9ec82302e640a, retained in
+      packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03 (with
+      n18-15flat-complete-replay.zip pinned by digest only). No licence is stated and the
+      repo owner is zengxiaohan33 vs submitter zengxiaohan66-ui; followed up on think-5of4.
+      The blind stage 4 review is
+      docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md, with clean-room
+      programs and receipts in packing/resources/web/zeng-n18-1131-review-2026-12-06.
+      Discloses OpenAI Codex assistance. The case record's bounds at n = 18 are unchanged.
   - number: 1132
     title: 's(31) = 6: exact value, closing the open case n = 31: registration request'
     author: wlo2
@@ -40618,13 +40637,15 @@ issues:
     opened: '2026-12-04'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      zengxiaohan66-ui reports a restricted case analysis at n = 18 and side L = 4.82287:
-      fourteen marked axis-parallel unit squares with two clockwise-rotated squares B and
-      C under a designated transverse B/C separation admit a rational 16-square
-      placement, while adding A, adding D, or adding both to reach 18 squares is reported
-      infeasible by an integer relaxation.
+      zengxiaohan66-ui's restricted local branch exclusion at n = 18 and side L = 4.82287
+      is registered as T-356, a case exclusion at V3/C1, S2: under 14 marked axis-parallel
+      unit squares, four clockwise-rotated squares A, B, C, D in fixed +-0.20 center boxes
+      with angles in [-45 deg, 0 deg], and transverse B/C normal separation, 16-square BC
+      is feasible while ABC, BCD, and ABCD are infeasible. The blind stage 4 review of
+      6 December 2026 returned verdict PROVED with independent continuous SciPy HiGHS MILP
+      confirmation. It is no bound on s(18) and changes neither lane of the case.
     read_through: '2026-12-04T08:15:20Z'
     results:
     - key: n18-bc-transverse-exclusion
@@ -40635,13 +40656,9 @@ issues:
         placement, while adding A, adding D, or forming the full 18-square branch is
         infeasible.
       source: body
-      not_registered: >-
-        Triage is pending. The source is not yet retained, and neither the 16-square
-        witness nor the integer relaxation infeasibility claims have been reviewed or
-        replayed here.
-      queued: true
-      bead: think-ofho
-    beads: [think-ofho]
+      register:
+      - T-356
+    beads: [think-ofho, think-mf48]
     answer_bead: think-ofho
     replies:
     - url: https://github.com/jlevy/squares/issues/1133#issuecomment-7467692406
@@ -40650,24 +40667,36 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-ofho]
-    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    close_when: >-
+      The reply that states T-356 and shares the review's findings is posted; the licence
+      and repo-owner handle follow-up is owned by think-mf48.
     notes: >-
       Source pin by the issue: zengxiaohan33/n18-bc-transverse-exclusion at
-      ac1d077c530503332dbf0d5f7151b00cf8d03992. Follow-up to #1131; the other B/C normal
-      family and unrestricted s(18) remain outside the claim. Discloses OpenAI Codex
-      assistance.
+      ac1d077c530503332dbf0d5f7151b00cf8d03992, retained in
+      packing/resources/web/zengxiaohan66-ui-n18-bc-transverse-2026-12-04 (with
+      n18-bc-transverse-replay.zip pinned by digest only). No licence is stated and the
+      repo owner is zengxiaohan33 vs submitter zengxiaohan66-ui; followed up on think-mf48.
+      The blind stage 4 review is
+      docs/project/reviews/review-2026-12-06-zeng-1133-n18-bc.md, with clean-room programs
+      and receipts in packing/resources/web/zeng-n18-1133-review-2026-12-06. Discloses
+      OpenAI Codex assistance. The case record's bounds at n = 18 are unchanged.
   - number: 1134
     title: 'Lower bounds for 53, 55, 56, 57, 58, 93, 132 and 133 unit squares'
     author: JoostdeWinter
     opened: '2026-12-05'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports eight strict rational lower bounds from
       cut-and-strip-inserted rectangle-density certificates at n = 53, 55, 56, 57, 58,
-      93, 132 and 133, each improving on his earlier #1060 endpoints. Each count is
-      reported to replay within an hour on two cores using Python and a C++17 verifier.
+      93, 132 and 133, each improving on his earlier #1060 endpoints. Blind Stage 4
+      mathematical review (docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md)
+      accepted the reduction, code audit, exact premises on all 8 counts, 40/40 independent
+      interval checks, and 6/6 negative controls (no blocking or major findings; minor F1–F2,
+      notes F3–F7). Full end-to-end replay ran on 7 December 2026 across all 8 counts
+      (8/8 PASS in 1.7039 CPU-h, 4/4 n = 58 negative controls refused; reproduced with the
+      producer's code). Registered as T-362 (V3/C3, S4); all eight case records updated.
     read_through: '2026-12-05T10:01:53Z'
     results:
     - key: eight-cut-lower-bounds
@@ -40678,10 +40707,7 @@ issues:
         s(93) > 49468504101/5000000000, s(132) > 116518905809/10000000000 and
         s(133) > 116841231317/10000000000.
       source: body
-      not_registered: >-
-        Triage is pending. The three archives are not yet retained, and none of the eight
-        lower-bound certificates has been replayed here.
-      queued: true
+      register: [T-362]
       bead: think-qat9
     beads: [think-qat9]
     answer_bead: think-qat9
@@ -40697,36 +40723,122 @@ issues:
       Source pin by the issue: JoostdeWinter/square-packing at
       8f472738aecd880d0e93445145a970d343331477, attachments/ (n58-registration.zip,
       cut-lower-bounds.zip for 53/55/56, SquareMath-57-93-132-133-standalone.zip for
-      57/93/132/133, and SHA256SUMS). Builds on Hiroaki Hosono's rectangle-density method
-      and earlier #1060 endpoints. Discloses GPT-6.2 Astra and OpenAI Codex for search,
-      certificates and checker, and Claude (Anthropic) for second-machine replay.
+      57/93/132/133, and SHA256SUMS), OR-18 digest-pinned in
+      packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/. Builds on
+      Hiroaki Hosono's rectangle-density method and earlier #1060 endpoints with zero
+      T-180 dependency. Discloses GPT-6.2 Astra and OpenAI Codex for search, certificates
+      and checker, and Claude (Anthropic) for second-machine replay.
   - number: 1135
     title: '209, 229, 234, 240, 261, 271, 273, 308: registration request'
     author: evand
     opened: '2026-12-05'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Evan Daniel reports eight new upper-bound packing certificates at n = 209, 229,
-      234, 240, 261, 271, 273 and 308, each with an exact rational certificate and a
-      regularized companion, improving the register by 7.71e-6 to 1.83e-2. JoostdeWinter
-      commented on 5 December confirming an independent replay of all eight certificates.
+      234, 240, 261, 271, 273 and 308 at evand/square-packing@e4fa0bc3, each with an exact
+      rational certificate and a same-side regularized display view, improving the register
+      by 7.71e-6 to 1.83e-2 (and refuting n = 234's conjectured optimum (29+sqrt(7))/2).
+      JoostdeWinter commented on 5 December confirming an independent replay of all eight
+      certificates. Retained in evand-issue1135-2026-12-05 (MIT), replayed on both
+      maintained exact routes with gross and sharp controls, accepted at V3/C3, S3 by the
+      blind stage 4 review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+      registered as T-347 to T-354, and adopted as the houses with full regularization.
     read_through: '2026-12-05T21:11:29Z'
     results:
-    - key: eight-upper-bounds-2026-12-05
+    - key: n209-daniel
       claim: >-
-        Eight exact rational upper bounds (rounded up at 12 places):
-        s(209) <= 14.941322441260, s(229) <= 15.649818082210,
-        s(234) <= 15.804554977482, s(240) <= 15.964593587537,
-        s(261) <= 16.671025212809, s(271) <= 16.948940028372,
-        s(273) <= 16.978119363431 and s(308) <= 17.995554047369.
+        s(209) <= 3735330610314825174168345231607/(2.5*10^29) (12-place ceiling
+        14.941322441260) by s209_1204.cert at e4fa0bc3, a new arrangement 4.90e-3 below T-174.
       source: body
-      not_registered: >-
-        Triage is pending. The certificates are not yet retained, and none of the eight
-        packings has been replayed or compared with the register here.
-      queued: true
-      bead: think-kfx0
+      register:
+      - T-347
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n229-daniel
+      claim: >-
+        s(229) <= 15649818082209987009755870458561/10^30 (12-place ceiling
+        15.649818082210) by s229_1204.cert at e4fa0bc3, a new arrangement 3.43e-4 below T-225.
+      source: body
+      register:
+      - T-348
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n234-daniel
+      claim: >-
+        s(234) <= 1580455497748178104131245456063/10^29 (12-place ceiling
+        15.804554977482) by s234_1204.cert at e4fa0bc3, a new arrangement 1.83e-2 below
+        T-101/T-155 and refuting the catalogued conjectured optimum (29+sqrt(7))/2.
+      source: body
+      register:
+      - T-349
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n240-daniel
+      claim: >-
+        s(240) <= 3991148396884170024037178446587/(2.5*10^29) (12-place ceiling
+        15.964593587537) by s240_1204.cert at e4fa0bc3, a new arrangement 5.09e-3 below T-174.
+      source: body
+      register:
+      - T-350
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n261-daniel
+      claim: >-
+        s(261) <= 16671025212808222243424797933341/10^30 (12-place ceiling
+        16.671025212809) by s261_1204.cert at e4fa0bc3, a new arrangement 7.75e-3 below
+        T-174 (disclosed non-KKT, no local-optimality claim).
+      source: body
+      register:
+      - T-351
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n271-daniel
+      claim: >-
+        s(271) <= 16948940028371125146630101077623/10^30 (12-place ceiling
+        16.948940028372) by s271_1204.cert at e4fa0bc3, a further arrangement 7.71e-6 below
+        T-219 continuing Couzo's #561 and Chaoweeraprasit's #500 SQUISH packing.
+      source: body
+      register:
+      - T-352
+      evidence:
+      - E-evand-1135-n271-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n273-daniel
+      claim: >-
+        s(273) <= 679124774537204479195882034159/(4*10^28) (12-place ceiling
+        16.978119363431) by s273_1204.cert at e4fa0bc3, a new arrangement 5.81e-3 below T-174.
+      source: body
+      register:
+      - T-353
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n308-daniel
+      claim: >-
+        s(308) <= 17995554047368946461081105844977/10^30 (12-place ceiling
+        17.995554047369) by s308_1204.cert at e4fa0bc3, a new rigid arrangement 1.60e-3 below
+        T-221.
+      source: body
+      register:
+      - T-354
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
     beads: [think-kfx0]
     answer_bead: think-kfx0
     replies:
@@ -40742,12 +40854,15 @@ issues:
       e4fa0bc3cf12b7a3212a53608415cac8f541c0d8 (search/packer/candidates/s*_1204.cert and
       regularized companions, with SHA-256 digests in the issue body). Notes all eight
       are new packings (271 from Daniel's registered s(271) after Francisco Couzo's
-      #561/#570; 261 is exact and certified but not a KKT point) and discloses prior
-      Kaggle leaderboard side-only entries including lower unlisted sides at 271 and 308.
-      Comment https://github.com/jlevy/squares/issues/1135#issuecomment-7445435982
+      #561/#570 and Nate Chaoweeraprasit's #500 SQUISH packing; 261 is exact and certified
+      but not a KKT point) and discloses prior Kaggle leaderboard side-only entries including
+      lower unlisted sides at 271 and 308. Comment
+      https://github.com/jlevy/squares/issues/1135#issuecomment-7445435982
       (2026-12-05T21:11:28Z) by JoostdeWinter reports replaying all eight certificates
       with an independent checker and passing. Discloses Claude (Claude Code) assistance
-      under Evan Daniel's direction.
+      under Evan Daniel's direction. Blind stage 4 review accepted all eight at V3/C3, S3
+      (minor finding F3 on 308's printed prior side); registered as T-347..T-354 and adopted
+      as houses on 7 December 2026.
   - number: 1142
     title: "s(12) = 4, s(10) = 3 + √2/2, s(5) = 2 + √2/2: Juneyoung Lee's HOL Light formalizations (pointer, to import and review)"
     author: jlevy
