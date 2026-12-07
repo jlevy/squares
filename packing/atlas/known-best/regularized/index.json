@@ -14,7 +14,7 @@
     "regularize_grid_slack/2": {"tool":"packing/devtools/regularize_grid_slack.py","generated_by":"python -m devtools.regularize_grid_slack --n N ... --run-dir DIR, admitted by python -m devtools.regularize_evand layer --grid-run DIR --grid-counts N ...","method":"regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve","credit":"Regularized by the Squares Project with Evan Daniel's regularizer (evand/square-packing, MIT)","settings":{"near_axis_degrees":0.5,"trust":0.45,"time_limit":120.0,"stage_margin":0.0099}},
     "evand-author-regularize/1": {"tool":"packing/devtools/regularize_author_view.py","generated_by":"python -m devtools.regularize_author_view --update","method":"Evan Daniel's original regularization, evand/square-packing@bb4cc78e5b35103c1f177db55e9cf08974e66563, imported and verified by devtools.regularize_author_view","credit":"Regularized by Evan Daniel (evand/square-packing, MIT)","source_url":"https://github.com/evand/square-packing","source_commit":"bb4cc78e5b35103c1f177db55e9cf08974e66563"},
     "regularize_local_stencil/1": {"tool":"packing/devtools/regularize_local_stencil.py","generated_by":"python -m devtools.regularize_local_stencil --n N --stack A B C","method":"regularize_local_stencil/1: exact axis-aligned stack from a fixed source square, with all other placements held and both exact verification routes applied","credit":"Regularized by the Squares Project with exact local placement"},
-    "regularize_local_stencil/2": {"tool":"packing/devtools/regularize_local_stencil.py","generated_by":"python -m devtools.regularize_local_stencil --n N --face MOVED ANCHOR","method":"regularize_local_stencil/2: aligned faces on the selected regularize_axis_components/2 drawing, with its other squares and all its rotations held at the registered side","credit":"Regularized by the Squares Project with exact local placement"}
+    "regularize_grid_slack/3": {"tool":"packing/devtools/regularize_grid_slack.py","generated_by":"python -m devtools.regularize_grid_slack --n N ... --run-dir DIR, admitted by python -m devtools.regularize_evand layer --grid-run DIR --grid-counts N ...","method":"regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve","credit":"Regularized by the Squares Project with Evan Daniel's regularizer (evand/square-packing, MIT)","settings":{"near_axis_degrees":0.5,"trust":0.45,"time_limit":120.0,"stage_margin":0.0099}}
   },
   "runs": [
     {"id":"evand-regularize-full","generator":"evand-regularize","finished":"2026-10-12","interpreter":"CPython 3.14.7","parameters":{"variant":"conservative","style":"coincide","orient":"0","frame":"kkt","same_mode":"relax","from_stage":"input","dps":80,"eps":"1e-20","timeout":1800.0,"regularize_timeout":1800.0,"workers":4},"counts":324,"decisions":{"admit":32,"held":30,"no-change":228,"no-view":18,"refuse":3,"review":13},"cost":{"cpu_seconds":49301.63,"wall_seconds":13812.25,"workers":4}},
@@ -73,22 +73,11 @@
     {"id":"evand-author-regularize-n304-2026-11-23","generator":"evand-author-regularize/1","finished":"2026-11-23","parameters":{"certificate":"packing/resources/web/evand-issue914-2026-11-05/source/search/packer/candidates/s304_1105_regularized.cert","admission_receipt":"packing/cases/regularized_drawings/think-dc96-2026-11-23/admission.json","verification_backends":["gmp","half-angle area"]},"counts":1,"decisions":{"admit":1},"cost":{"cpu_seconds":4.803,"wall_seconds":7.233,"workers":1,"note":"Measured import verification and admission checks. Author run cost was unreported."}},
     {"id":"grid-slack-adopt-2026-11-22-n202-263-grid-half-degree","generator":"regularize_grid_slack/2","finished":"2026-11-22","parameters":{"near_axis_degrees":0.5,"trust":0.45,"time_limit":120.0,"stage_margin":0.0099},"counts":2,"decisions":{"admit":2},"cost":{"cpu_seconds":38.77,"wall_seconds":38.77,"workers":1,"note":"per-count seconds the reports record, summed; no receipt of the run's own"}},
     {"id":"local-stencil-think-1po1-2026-11-23","generator":"regularize_local_stencil/1","finished":"2026-11-23","parameters":{"native_frame":true,"anchor":"108","right":"110","upper":"116","admission_receipt":"packing/cases/regularized_drawings/think-1po1-2026-11-23/receipt.json"},"counts":1,"decisions":{"admit":1},"cost":{"wall_seconds":6.128,"cpu_seconds":2.735,"workers":1}},
-    {
-      "id": "local-stencil-think-q3yr-2026-11-23",
-      "generator": "regularize_local_stencil/2",
-      "finished": "2026-11-24",
-      "parameters": {
-        "native_frame": true,
-        "base": {"generator":"regularize_axis_components/2","recipe":"devtools.regularize_axis_components.atlas_record","smallest_dilation":false,"source":{"witness":"packing/witnesses/known-best/n-259.yaml","id":"W-known-best-n259","scalar_kind":"rational","sha256":"7513f626ff1f55889d278d3b179cd9df1ac12bb5b1a85d81ddd5ed151716c9fb"},"id":"W-known-best-n259-regularized","path_at_selection":"packing/atlas/known-best/regularized/n-259-regularized.yaml.gz","sha256":"884e67e91ffe287a11da7d67b35c812f7d591ab8f25f1b845f24b3e1da09f1b2"},
-        "faces": [{"moved":"118","anchor":"114","offset":[1,0],"translation":["0","-5181133836787924663191541607545424489245870904810287823481750010362267673575849326383083215090848978491741809620575646963/125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"]},{"moved":"99","anchor":"101","offset":[-1,0],"translation":["188240998550098120720532296262673658556832974938676481364258562876481997100196241441064592525347317113665949877352962728517/31250000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","0"]},{"moved":"104","anchor":"108","offset":[-1,0],"translation":["484110395065329811882694685688793974804816105692417175035755750968220790130659623765389371377587949609632211384834350071511/125000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","0"]}],
-        "admission_receipt": "packing/cases/regularized_drawings/think-q3yr-2026-11-23/receipt.json"
-      },
-      "counts": 1,
-      "decisions": {"admit":1},
-      "cost": {"wall_seconds":23.718,"cpu_seconds":17.061,"workers":1}
-    }
+    {"id":"grid-slack-fix-2026-12-07-deg0p5","generator":"regularize_grid_slack/3","finished":"2026-12-07","parameters":{"near_axis_degrees":0.5,"trust":0.45,"time_limit":45.0,"stage_margin":0.0099,"wall_timeout":180.0},"counts":14,"decisions":{"admit":8,"no-change":3,"no-view":1,"refuse":1,"review":1},"cost":{"cpu_seconds":729.53,"wall_seconds":729.53,"workers":1,"note":"per-count seconds the reports record, summed; no receipt of the run's own"}},
+    {"id":"grid-slack-fix-2026-12-07-deg1","generator":"regularize_grid_slack/3","finished":"2026-12-07","parameters":{"near_axis_degrees":1.0,"trust":0.45,"time_limit":45.0,"stage_margin":0.0099,"wall_timeout":180.0},"counts":14,"decisions":{"admit":8,"no-change":3,"no-view":1,"refuse":1,"review":1},"cost":{"cpu_seconds":728.97,"wall_seconds":728.97,"workers":1,"note":"per-count seconds the reports record, summed; no receipt of the run's own"}},
+    {"id":"grid-slack-fix-2026-12-07-deg5","generator":"regularize_grid_slack/3","finished":"2026-12-07","parameters":{"near_axis_degrees":5.0,"trust":0.45,"time_limit":45.0,"stage_margin":0.0099,"wall_timeout":180.0},"counts":14,"decisions":{"admit":8,"no-change":3,"no-view":1,"refuse":1,"review":1},"cost":{"cpu_seconds":773.34,"wall_seconds":773.34,"workers":1,"note":"per-count seconds the reports record, summed; no receipt of the run's own"}}
   ],
-  "totals": {"records":324,"statuses":{"refused":44,"regularized":102,"unchanged":178},"refusals":{"promotion-overlap":42,"unsupported-scalar-kind":2},"shades":{"house":{"green_before":44417,"light_before":8695,"green_after":45392,"light_after":5682},"stage":{"green_before":45428,"light_before":6779,"green_after":45452,"light_after":5579}},"shades_of_regularized_records":{"house":{"green_before":12380,"light_before":6450,"green_after":13355,"light_after":3437},"stage":{"green_before":13391,"light_before":4534,"green_after":13415,"light_after":3334}},"residual_regressions":{"house":0,"stage":0},"held_squares":3,"views_by_generator":{"regularize_axis_components/2":20,"evand-regularize":41,"evand-author-regularize/1":1,"regularize_grid_slack/1":11,"regularize_grid_slack/2":27,"regularize_local_stencil/1":1,"regularize_local_stencil/2":1}},
+  "totals": {"records":324,"statuses":{"refused":44,"regularized":102,"unchanged":178},"refusals":{"promotion-overlap":42,"unsupported-scalar-kind":2},"shades":{"house":{"green_before":44417,"light_before":8695,"green_after":45446,"light_after":5482},"stage":{"green_before":45428,"light_before":6779,"green_after":45454,"light_after":5477}},"shades_of_regularized_records":{"house":{"green_before":12380,"light_before":6450,"green_after":13409,"light_after":3237},"stage":{"green_before":13391,"light_before":4534,"green_after":13417,"light_after":3232}},"residual_regressions":{"house":0,"stage":0},"held_squares":0,"views_by_generator":{"regularize_axis_components/2":15,"evand-regularize":41,"evand-author-regularize/1":1,"regularize_grid_slack/1":11,"regularize_grid_slack/2":27,"regularize_grid_slack/3":6,"regularize_local_stencil/1":1}},
   "entries": [
     {"n":1,"status":"unchanged","generator":"regularize_axis_components/2","source":{"witness":"packing/witnesses/known-best/n-001.yaml","id":"W-known-best-n001","scalar_kind":"rational","sha256":"86e76492e6c04df19a39f17ef65ca043e1a4d4d07703ffadee79ba665f6af8cd"},"exact_frame":{"derivation":"the witness's own rational corners","retained_certificate":null,"matches_retained_certificate":null},"moves":{"accepted":0,"snaps":0,"compactions":0,"rejected":0,"largest_move_decimal":"0.000e+00"},"statuses":{"exact-axis":1},"non_regression":{"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},"side":{"reported":"1","view_minus_reported":"0.000e+00","fits_reported_side":true},"shades":{"house":{"green_before":1,"light_before":0,"green_after":1,"light_after":0},"stage":{"green_before":1,"light_before":0,"green_after":1,"light_after":0}}},
     {"n":2,"status":"unchanged","generator":"regularize_axis_components/2","source":{"witness":"packing/witnesses/known-best/n-002.yaml","id":"W-known-best-n002","scalar_kind":"rational","sha256":"3737a43bc9c8ae594f484b4c9a3e87123cd0d3333ab8ea0ce7ce2c76547b2bb9"},"exact_frame":{"derivation":"the witness's own rational corners","retained_certificate":null,"matches_retained_certificate":null},"moves":{"accepted":0,"snaps":0,"compactions":0,"rejected":0,"largest_move_decimal":"0.000e+00"},"statuses":{"exact-axis":2},"non_regression":{"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},"side":{"reported":"2","view_minus_reported":"0.000e+00","fits_reported_side":true},"shades":{"house":{"green_before":2,"light_before":2,"green_after":2,"light_after":2},"stage":{"green_before":2,"light_before":2,"green_after":2,"light_after":2}}},
@@ -685,18 +674,32 @@
     {
       "n": 109,
       "status": "regularized",
-      "generator": "regularize_axis_components/2",
+      "generator": "regularize_grid_slack/3",
+      "run": {"id":"grid-slack-fix-2026-12-07-deg0p5","output":"grid"},
       "source": {"witness":"packing/witnesses/known-best/n-109.yaml","id":"W-known-best-n109","scalar_kind":"rational","sha256":"8002a5e6e7d5bd345f51ebe05aa75a1352fd1ad1d953edf8034c59b46a1e8772"},
-      "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":null,"matches_retained_certificate":null},
-      "moves": {"accepted":172,"snaps":148,"compactions":24,"rejected":0,"largest_move_decimal":"3.985e-03"},
-      "statuses": {"exact-axis":60,"near-axis-untouched":4,"tilted":45},
-      "non_regression": {"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
-      "side": {"reported":"77048775744870704249016736832610469086415324701767622918617757120832774961909650280840034508088021596621011577705828367416028128550435308160178796822943658853681668010745854836758324550270597468978493787420957347623/7036874417766398006615713414024855066367484336951114500387011858924703216896760814081444756051720693947120279336617047992243690757003605247166108605326334229018965414512158055871100786464723368461728873374141120512","view_minus_reported":"0.000e+00","fits_reported_side":true},
-      "changed_squares": 60,
-      "view": {"path":"packing/atlas/known-best/regularized/n-109-regularized.yaml.gz","sha256":"a54e335f80f1f011135bbb2b9ae1a116598c89dc2fb2a40562c05f355a1cd69a"},
-      "shades": {"house":{"green_before":60,"light_before":40,"green_after":60,"light_after":24},"stage":{"green_before":64,"light_before":24,"green_after":64,"light_after":24}},
-      "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":5886,"passed":true},
-      "regularization": {"n":109,"of_witness":"W-known-best-n109","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":12,"max_move":0.008237086,"max_turn_deg":1.5e-14}}
+      "side": {"reported":"77048775744870704249016736832610469086415324701767622918617757120832774961909650280840034508088021596621011577705828367416028128550435308160178796822943658853681668010745854836758324550270597468978493787420957347623/7036874417766398006615713414024855066367484336951114500387011858924703216896760814081444756051720693947120279336617047992243690757003605247166108605326334229018965414512158055871100786464723368461728873374141120512","view":"77048775744870704249016736832610469086415324701767622918617757120832774961909650280840034508088021596621011577705828367416028128550435308160178796822943658853681668010745854836758324550270597468978493787420957347623/7036874417766398006615713414024855066367484336951114500387011858924703216896760814081444756051720693947120279336617047992243690757003605247166108605326334229018965414512158055871100786464723368461728873374141120512","relation":"same","view_minus_reported":"0.000e+00","view_minus_verified_upper_bound":"0.000e+00"},
+      "view": {"path":"packing/atlas/known-best/regularized/n-109-regularized.yaml.gz","sha256":"a24ac6c063957b47774436d8612e3dd8e5bdb6677ec07d1cf7fb98938524acb4"},
+      "shades": {"house":{"green_before":60,"light_before":40,"green_after":64,"light_after":24},"stage":{"green_before":64,"light_before":24,"green_after":64,"light_after":24}},
+      "exact_verification": {"repository_verifier":true,"independent_checker":true,"passed":true},
+      "decision": {"row":10,"decision":"admit","reason":"every admission condition holds; the pose changes: squares [76, 77, 78, 79] turned without a recorded angle change"},
+      "measured": {"identity_by":"devtools.check_half_angle_area.arrangement_gap, nearest centres under the box's eight symmetries, in devtools.regularize_grid_slack, again at admission against this checkout's witness","shades_by":"devtools.census_atlas_contact_shades: edge_rule_contacts (house) and centre_rule_contacts (stage) on packings_from_witness, in devtools.regularize_grid_slack, again at admission against this checkout's witness","contacts":{"house":{"before":[49,12,16,12,20],"after":[45,0,16,8,40]},"stage":{"before":[24,8,24,12,41],"after":[24,8,24,12,41]}},"symmetry":2,"regressions":0,"level":null,"groups":[]},
+      "regularization": {"n":109,"of_witness":"W-known-best-n109","provenance":{"source_key":"[Samanyu-dev square packing 2026-11-07]","found_by":["Samanyu-dev"],"improved_by":[]},"by":"project","method":"regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":16,"max_move":0.009839684,"max_turn_deg":0.0220678}},
+      "reference": {
+        "n": 109,
+        "status": "regularized",
+        "generator": "regularize_axis_components/2",
+        "source": {"witness":"packing/witnesses/known-best/n-109.yaml","id":"W-known-best-n109","scalar_kind":"rational","sha256":"8002a5e6e7d5bd345f51ebe05aa75a1352fd1ad1d953edf8034c59b46a1e8772"},
+        "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":null,"matches_retained_certificate":null},
+        "moves": {"accepted":172,"snaps":148,"compactions":24,"rejected":0,"largest_move_decimal":"3.985e-03"},
+        "statuses": {"exact-axis":60,"near-axis-untouched":4,"tilted":45},
+        "non_regression": {"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
+        "side": {"reported":"77048775744870704249016736832610469086415324701767622918617757120832774961909650280840034508088021596621011577705828367416028128550435308160178796822943658853681668010745854836758324550270597468978493787420957347623/7036874417766398006615713414024855066367484336951114500387011858924703216896760814081444756051720693947120279336617047992243690757003605247166108605326334229018965414512158055871100786464723368461728873374141120512","view_minus_reported":"0.000e+00","fits_reported_side":true},
+        "changed_squares": 60,
+        "view": {"path":"packing/atlas/known-best/regularized/n-109-regularized.yaml.gz","sha256":"a54e335f80f1f011135bbb2b9ae1a116598c89dc2fb2a40562c05f355a1cd69a"},
+        "shades": {"house":{"green_before":60,"light_before":40,"green_after":60,"light_after":24},"stage":{"green_before":64,"light_before":24,"green_after":64,"light_after":24}},
+        "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":5886,"passed":true},
+        "regularization": {"n":109,"of_witness":"W-known-best-n109","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":12,"max_move":0.008237086,"max_turn_deg":1.5e-14}}
+      }
     },
     {
       "n": 110,
@@ -1897,23 +1900,42 @@
     {
       "n": 232,
       "status": "regularized",
-      "generator": "regularize_axis_components/2",
+      "generator": "regularize_grid_slack/3",
+      "run": {"id":"grid-slack-fix-2026-12-07-deg0p5","output":"grid"},
       "source": {"witness":"packing/witnesses/known-best/n-232.yaml","id":"W-known-best-n232","scalar_kind":"rational","sha256":"88ab8af6151220a25f6ec813de3854af1d4ac9604f2d2a0578998bfe34351442"},
-      "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":null,"matches_retained_certificate":null},
-      "moves": {"accepted":395,"snaps":280,"compactions":115,"rejected":170,"largest_move_decimal":"5.849e-02"},
-      "statuses": {"exact-axis":133,"near-axis-untouched":12,"rotation-blocked":22,"tilted":65},
-      "non_regression": {"rounds":4,"held_slides":3,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
       "side": {
         "reported": "9270312719729485877929206373413320495989325279994356754585588147902018110587184487947819712951080632778709877682641406525792984329872459482528829890785707061495821652810135547219579412757666012237586186337567217147007172617278098900363758100631329826464590734619989869582960875654445897909426117736054289275225019721874998198402417524487688089553767430972198452589477200328335963025106448602551664593698321331048229820084561043844787089034096067234445374813673746729769564689079169200687625618289234191131919898927220533576604045243998141553076352626536963615334791811819997/588235294117647058823529411764705882352941176470588235294117660139747159257401467336361151193546869151109875535820966285100341240999861309741583087078902320472176017647058823529411764701813789837722598667956670720086238899315152071578554137848370269991690764572029136234457299724620019118270213963949020037979710625751269519498023451143979303872982865313425336527741723515308701458447866907525455056948131000838712795944865753708999227849401207650378790704223290535374100416479150656560741613024941133941238391330897600414405049312657790600260891462129807065622784225881935",
+        "view": "9270312719729485877929206373413320495989325279994356754585588147902018110587184487947819712951080632778709877682641406525792984329872459482528829890785707061495821652810135547219579412757666012237586186337567217147007172617278098900363758100631329826464590734619989869582960875654445897909426117736054289275225019721874998198402417524487688089553767430972198452589477200328335963025106448602551664593698321331048229820084561043844787089034096067234445374813673746729769564689079169200687625618289234191131919898927220533576604045243998141553076352626536963615334791811819997/588235294117647058823529411764705882352941176470588235294117660139747159257401467336361151193546869151109875535820966285100341240999861309741583087078902320472176017647058823529411764701813789837722598667956670720086238899315152071578554137848370269991690764572029136234457299724620019118270213963949020037979710625751269519498023451143979303872982865313425336527741723515308701458447866907525455056948131000838712795944865753708999227849401207650378790704223290535374100416479150656560741613024941133941238391330897600414405049312657790600260891462129807065622784225881935",
+        "relation": "same",
         "view_minus_reported": "0.000e+00",
-        "fits_reported_side": true
+        "view_minus_verified_upper_bound": "0.000e+00"
       },
-      "changed_squares": 133,
-      "view": {"path":"packing/atlas/known-best/regularized/n-232-regularized.yaml.gz","sha256":"e83c70273230cd9f56ce044a566957053efe40e1aec61e799810a1ceb5f4c9cc"},
-      "shades": {"house":{"green_before":146,"light_before":133,"green_after":147,"light_after":115},"stage":{"green_before":167,"light_before":53,"green_after":167,"light_after":53}},
-      "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":26796,"passed":true},
-      "regularization": {"n":232,"of_witness":"W-known-best-n232","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":28,"max_move":0.058492,"max_turn_deg":6.49041e-05}},
-      "lapsed": {"generator":"regularize_grid_slack/2","run":"grid-slack-adopt-2026-11-16-n127-305-grid-deg05","witness_sha256":"3e73f681325f2edafcc37abe2364f7d2f5faf805a58f10284ac694d066133de9"}
+      "view": {"path":"packing/atlas/known-best/regularized/n-232-regularized.yaml.gz","sha256":"f4b9189771ae3a0556e6ace9ed17609c85d2a6657b1770885f90688d52946d4b"},
+      "shades": {"house":{"green_before":146,"light_before":133,"green_after":167,"light_after":50},"stage":{"green_before":167,"light_before":53,"green_after":167,"light_after":50}},
+      "exact_verification": {"repository_verifier":true,"independent_checker":true,"passed":true},
+      "decision": {"row":10,"decision":"admit","reason":"every admission condition holds"},
+      "measured": {"identity_by":"devtools.check_half_angle_area.arrangement_gap, nearest centres under the box's eight symmetries, in devtools.regularize_grid_slack, again at admission against this checkout's witness","shades_by":"devtools.census_atlas_contact_shades: edge_rule_contacts (house) and centre_rule_contacts (stage) on packings_from_witness, in devtools.regularize_grid_slack, again at admission against this checkout's witness","contacts":{"house":{"before":[111,43,36,29,13],"after":[52,16,23,24,117]},"stage":{"before":[46,31,17,24,114],"after":[40,28,23,24,117]}},"symmetry":0,"regressions":0,"level":null,"groups":[]},
+      "regularization": {"n":232,"of_witness":"W-known-best-n232","provenance":{"source_key":"[de Winter n232 rational certificate 2026-11-21]","found_by":["Tomáš Kodaj"],"improved_by":["JoeGun"]},"by":"project","method":"regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":119,"max_move":0.4075205,"max_turn_deg":0.491345}},
+      "reference": {
+        "n": 232,
+        "status": "regularized",
+        "generator": "regularize_axis_components/2",
+        "source": {"witness":"packing/witnesses/known-best/n-232.yaml","id":"W-known-best-n232","scalar_kind":"rational","sha256":"88ab8af6151220a25f6ec813de3854af1d4ac9604f2d2a0578998bfe34351442"},
+        "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":null,"matches_retained_certificate":null},
+        "moves": {"accepted":395,"snaps":280,"compactions":115,"rejected":170,"largest_move_decimal":"5.849e-02"},
+        "statuses": {"exact-axis":133,"near-axis-untouched":12,"rotation-blocked":22,"tilted":65},
+        "non_regression": {"rounds":4,"held_slides":3,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
+        "side": {
+          "reported": "9270312719729485877929206373413320495989325279994356754585588147902018110587184487947819712951080632778709877682641406525792984329872459482528829890785707061495821652810135547219579412757666012237586186337567217147007172617278098900363758100631329826464590734619989869582960875654445897909426117736054289275225019721874998198402417524487688089553767430972198452589477200328335963025106448602551664593698321331048229820084561043844787089034096067234445374813673746729769564689079169200687625618289234191131919898927220533576604045243998141553076352626536963615334791811819997/588235294117647058823529411764705882352941176470588235294117660139747159257401467336361151193546869151109875535820966285100341240999861309741583087078902320472176017647058823529411764701813789837722598667956670720086238899315152071578554137848370269991690764572029136234457299724620019118270213963949020037979710625751269519498023451143979303872982865313425336527741723515308701458447866907525455056948131000838712795944865753708999227849401207650378790704223290535374100416479150656560741613024941133941238391330897600414405049312657790600260891462129807065622784225881935",
+          "view_minus_reported": "0.000e+00",
+          "fits_reported_side": true
+        },
+        "changed_squares": 133,
+        "view": {"path":"packing/atlas/known-best/regularized/n-232-regularized.yaml.gz","sha256":"e83c70273230cd9f56ce044a566957053efe40e1aec61e799810a1ceb5f4c9cc"},
+        "shades": {"house":{"green_before":146,"light_before":133,"green_after":147,"light_after":115},"stage":{"green_before":167,"light_before":53,"green_after":167,"light_after":53}},
+        "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":26796,"passed":true},
+        "regularization": {"n":232,"of_witness":"W-known-best-n232","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":28,"max_move":0.058492,"max_turn_deg":6.49041e-05}}
+      }
     },
     {"n":233,"status":"refused","generator":"regularize_axis_components/2","source":{"witness":"packing/witnesses/known-best/n-233.yaml","id":"W-known-best-n233","scalar_kind":"decimal","sha256":"9437b885bc96cfdb445a58c4b16ba3e808a97d46e1f98f97fed1d531444279e0"},"refusal":{"kind":"promotion-overlap","reason":"the 36-digit rational pose at dilation 1 is not a packing (154 failures, first [('overlap', 'squares 12 and 114 overlap'), ('overlap', 'squares 6 and 113 overlap')]); only a dilated pose would be, and that is not the author's packing"},"shades":{"house":{"green_before":112,"light_before":28,"green_after":112,"light_after":28},"stage":{"green_before":112,"light_before":28,"green_after":112,"light_after":28}}},
     {
@@ -2157,16 +2179,16 @@
     {
       "n": 259,
       "status": "regularized",
-      "generator": "regularize_local_stencil/2",
-      "run": {"id":"local-stencil-think-q3yr-2026-11-23","output":"same"},
+      "generator": "regularize_grid_slack/3",
+      "run": {"id":"grid-slack-fix-2026-12-07-deg0p5","output":"grid"},
       "source": {"witness":"packing/witnesses/known-best/n-259.yaml","id":"W-known-best-n259","scalar_kind":"rational","sha256":"7513f626ff1f55889d278d3b179cd9df1ac12bb5b1a85d81ddd5ed151716c9fb"},
       "side": {"reported":"8295008219614994781143527184138157614865452268963473035780950495090016439229989562287054368276315229730904537926946071561900959/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","view":"8295008219614994781143527184138157614865452268963473035780950495090016439229989562287054368276315229730904537926946071561900959/500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","relation":"same","view_minus_reported":"0.000e+00","view_minus_verified_upper_bound":"0.000e+00"},
-      "view": {"path":"packing/atlas/known-best/regularized/n-259-regularized.yaml.gz","sha256":"0710f1ee98e0f1184dedfbe32fda1f9bdd4c134775243139098c09427c37c950"},
-      "shades": {"house":{"green_before":139,"light_before":136,"green_after":178,"light_after":81},"stage":{"green_before":200,"light_before":64,"green_after":200,"light_after":59}},
+      "view": {"path":"packing/atlas/known-best/regularized/n-259-regularized.yaml.gz","sha256":"8488756787b2dc7af3adaacf23c942cd7f0a96a9a80077e70383be7dba26d614"},
+      "shades": {"house":{"green_before":139,"light_before":136,"green_after":200,"light_after":36},"stage":{"green_before":200,"light_before":64,"green_after":200,"light_after":36}},
       "exact_verification": {"repository_verifier":true,"independent_checker":true,"passed":true},
-      "decision": {"row":10,"decision":"admit","reason":"every admission condition holds; the pose changes: squares [62, 63, 70, 71, 79, 82, 90, 91, 109, 110, 113, 116, 117, 118, 123, 124, 127, 129, 130, 131, 132, 136, 176, 181, 182, 186, 187, 188, 192, 210, 211, 212, 213, 214, 215, 216, 217, 257, 258] turned without a recorded angle change"},
-      "measured": {"identity_by":"devtools.check_half_angle_area.arrangement_gap, nearest centres under the box's eight symmetries","shades_by":"devtools.census_atlas_contact_shades: edge_rule_contacts (house) and centre_rule_contacts (stage) on packings_from_witness","contacts":{"house":{"before":[194,37,13,12,3],"after":[86,14,37,25,97]},"stage":{"before":[34,34,28,27,136],"after":[34,31,27,26,141]}},"symmetry":0,"regressions":0,"level":null,"groups":[]},
-      "regularization": {"n":259,"of_witness":"W-known-best-n259","provenance":{"source_key":"[GeiserX issue 1040 2026-11-19]","found_by":["Sergio Fernández Rubio"],"improved_by":["Joost de Winter"]},"by":"project","method":"regularize_local_stencil/2: aligned faces on the selected regularize_axis_components/2 drawing, with its other squares and all its rotations held at the registered side","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":8,"max_move":0.01229227,"max_turn_deg":0.0017205}},
+      "decision": {"row":10,"decision":"admit","reason":"every admission condition holds"},
+      "measured": {"identity_by":"devtools.check_half_angle_area.arrangement_gap, nearest centres under the box's eight symmetries, in devtools.regularize_grid_slack, again at admission against this checkout's witness","shades_by":"devtools.census_atlas_contact_shades: edge_rule_contacts (house) and centre_rule_contacts (stage) on packings_from_witness, in devtools.regularize_grid_slack, again at admission against this checkout's witness","contacts":{"house":{"before":[194,37,13,12,3],"after":[47,9,31,8,164]},"stage":{"before":[34,34,28,27,136],"after":[31,25,31,8,164]}},"symmetry":0,"regressions":0,"level":null,"groups":[]},
+      "regularization": {"n":259,"of_witness":"W-known-best-n259","provenance":{"source_key":"[GeiserX issue 1040 2026-11-19]","found_by":["Sergio Fernández Rubio"],"improved_by":["Joost de Winter"]},"by":"project","method":"regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":26,"max_move":0.07244301,"max_turn_deg":0.320804}},
       "reference": {
         "n": 259,
         "status": "regularized",
@@ -2292,19 +2314,38 @@
     {
       "n": 264,
       "status": "regularized",
-      "generator": "regularize_axis_components/2",
+      "generator": "regularize_grid_slack/3",
+      "run": {"id":"grid-slack-fix-2026-12-07-deg1","output":"grid"},
       "source": {"witness":"packing/witnesses/known-best/n-264.yaml","id":"W-known-best-n264","scalar_kind":"rational","sha256":"e093877faa7a12f839fe35dbe9a42839adddf4933bc310995b4afb989871bec7"},
-      "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":null,"matches_retained_certificate":null},
-      "moves": {"accepted":258,"snaps":252,"compactions":6,"rejected":8,"largest_move_decimal":"3.745e-01"},
-      "statuses": {"exact-axis":95,"near-axis-untouched":4,"rotation-blocked":91,"tilted":74},
-      "non_regression": {"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
-      "side": {"reported":"6807010167861674423442345362971581053221927158733622211168271311032793351262153128303086533662058369399648259104636256998830702545905138631936675051617474721861905376727923194865207552939894886961566349184967710495985833524111241755620935531119816657400571907571712660546460968118834519328437522759982209268305523967962643386795593627/405851529990788316287855750663820710924303511084826530844320864044793788842076985315940155655213603754257746597736872717537642737023238479681978701201508517612801030182657926548477475990483695936099700197998668481014258042334682410073019769405068274884152701803588540111292321805113190634680372852175000000000000000000000000000000000","view_minus_reported":"0.000e+00","fits_reported_side":true},
-      "changed_squares": 95,
-      "view": {"path":"packing/atlas/known-best/regularized/n-264-regularized.yaml.gz","sha256":"9a437c24830bcf219881c2a0595e5cd298d35fd4f77f21a632843949b5bdb102"},
-      "shades": {"house":{"green_before":186,"light_before":154,"green_after":186,"light_after":150},"stage":{"green_before":190,"light_before":135,"green_after":190,"light_after":134}},
-      "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":34716,"passed":true},
-      "regularization": {"n":264,"of_witness":"W-known-best-n264","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":5,"max_move":0.3745107,"max_turn_deg":3.94389e-13}},
-      "lapsed": {"generator":"regularize_grid_slack/2","run":"grid-slack-adopt-2026-11-23-n264-grid-deg1","witness_sha256":"00ba6d8ec1de9d7cba7f300e2965b9e421559ea4abd88d0506ec9a3f467fe8ba"}
+      "side": {
+        "reported": "6807010167861674423442345362971581053221927158733622211168271311032793351262153128303086533662058369399648259104636256998830702545905138631936675051617474721861905376727923194865207552939894886961566349184967710495985833524111241755620935531119816657400571907571712660546460968118834519328437522759982209268305523967962643386795593627/405851529990788316287855750663820710924303511084826530844320864044793788842076985315940155655213603754257746597736872717537642737023238479681978701201508517612801030182657926548477475990483695936099700197998668481014258042334682410073019769405068274884152701803588540111292321805113190634680372852175000000000000000000000000000000000",
+        "view": "6807010167861674423442345362971581053221927158733622211168271311032793351262153128303086533662058369399648259104636256998830702545905138631936675051617474721861905376727923194865207552939894886961566349184967710495985833524111241755620935531119816657400571907571712660546460968118834519328437522759982209268305523967962643386795593627/405851529990788316287855750663820710924303511084826530844320864044793788842076985315940155655213603754257746597736872717537642737023238479681978701201508517612801030182657926548477475990483695936099700197998668481014258042334682410073019769405068274884152701803588540111292321805113190634680372852175000000000000000000000000000000000",
+        "relation": "same",
+        "view_minus_reported": "0.000e+00",
+        "view_minus_verified_upper_bound": "0.000e+00"
+      },
+      "view": {"path":"packing/atlas/known-best/regularized/n-264-regularized.yaml.gz","sha256":"652347d0b6135e5d092a519b14f0d78e1b74daa13e9eabaa2d51f5b3dad0bf66"},
+      "shades": {"house":{"green_before":186,"light_before":154,"green_after":191,"light_after":59},"stage":{"green_before":190,"light_before":135,"green_after":191,"light_after":59}},
+      "exact_verification": {"repository_verifier":true,"independent_checker":true,"passed":true},
+      "decision": {"row":10,"decision":"admit","reason":"every admission condition holds"},
+      "measured": {"identity_by":"devtools.check_half_angle_area.arrangement_gap, nearest centres under the box's eight symmetries, in devtools.regularize_grid_slack, again at admission against this checkout's witness","shades_by":"devtools.census_atlas_contact_shades: edge_rule_contacts (house) and centre_rule_contacts (stage) on packings_from_witness, in devtools.regularize_grid_slack, again at admission against this checkout's witness","contacts":{"house":{"before":[72,41,38,81,32],"after":[43,25,38,26,132]},"stage":{"before":[26,53,57,73,55],"after":[18,39,49,26,132]}},"symmetry":0,"regressions":0,"level":null,"groups":[]},
+      "regularization": {"n":264,"of_witness":"W-known-best-n264","provenance":{"source_key":"[Yim s264 upper bound 2026-12-01]","found_by":["Tomáš Kodaj"],"improved_by":["JoeGun","Doğa Özden","Kaelan Yim"]},"by":"project","method":"regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":56,"max_move":0.3745107,"max_turn_deg":0.84066}},
+      "reference": {
+        "n": 264,
+        "status": "regularized",
+        "generator": "regularize_axis_components/2",
+        "source": {"witness":"packing/witnesses/known-best/n-264.yaml","id":"W-known-best-n264","scalar_kind":"rational","sha256":"e093877faa7a12f839fe35dbe9a42839adddf4933bc310995b4afb989871bec7"},
+        "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":null,"matches_retained_certificate":null},
+        "moves": {"accepted":258,"snaps":252,"compactions":6,"rejected":8,"largest_move_decimal":"3.745e-01"},
+        "statuses": {"exact-axis":95,"near-axis-untouched":4,"rotation-blocked":91,"tilted":74},
+        "non_regression": {"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
+        "side": {"reported":"6807010167861674423442345362971581053221927158733622211168271311032793351262153128303086533662058369399648259104636256998830702545905138631936675051617474721861905376727923194865207552939894886961566349184967710495985833524111241755620935531119816657400571907571712660546460968118834519328437522759982209268305523967962643386795593627/405851529990788316287855750663820710924303511084826530844320864044793788842076985315940155655213603754257746597736872717537642737023238479681978701201508517612801030182657926548477475990483695936099700197998668481014258042334682410073019769405068274884152701803588540111292321805113190634680372852175000000000000000000000000000000000","view_minus_reported":"0.000e+00","fits_reported_side":true},
+        "changed_squares": 95,
+        "view": {"path":"packing/atlas/known-best/regularized/n-264-regularized.yaml.gz","sha256":"9a437c24830bcf219881c2a0595e5cd298d35fd4f77f21a632843949b5bdb102"},
+        "shades": {"house":{"green_before":186,"light_before":154,"green_after":186,"light_after":150},"stage":{"green_before":190,"light_before":135,"green_after":190,"light_after":134}},
+        "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":34716,"passed":true},
+        "regularization": {"n":264,"of_witness":"W-known-best-n264","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":5,"max_move":0.3745107,"max_turn_deg":3.94389e-13}}
+      }
     },
     {"n":265,"status":"refused","generator":"regularize_axis_components/2","source":{"witness":"packing/witnesses/known-best/n-265.yaml","id":"W-known-best-n265","scalar_kind":"decimal","sha256":"1a358be0e8365d99b406d5fc3bfde2c6aa4f385001bc333502b8da5941cec378"},"refusal":{"kind":"promotion-overlap","reason":"the 36-digit rational pose at dilation 1 is not a packing (158 failures, first [('overlap', 'squares 7 and 144 overlap'), ('overlap', 'squares 20 and 147 overlap')]); only a dilated pose would be, and that is not the author's packing"},"shades":{"house":{"green_before":144,"light_before":32,"green_after":144,"light_after":32},"stage":{"green_before":144,"light_before":32,"green_after":144,"light_after":32}}},
     {
@@ -2572,19 +2613,32 @@
     {
       "n": 293,
       "status": "regularized",
-      "generator": "regularize_axis_components/2",
+      "generator": "regularize_grid_slack/3",
+      "run": {"id":"grid-slack-fix-2026-12-07-deg0p5","output":"grid"},
       "source": {"witness":"packing/witnesses/known-best/n-293.yaml","id":"W-known-best-n293","scalar_kind":"rational","sha256":"f2602086d96c18d9081c0ec17fb0e3077e456780908073a8a4359bdaaa97a28f"},
-      "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":null,"matches_retained_certificate":null},
-      "moves": {"accepted":821,"snaps":816,"compactions":5,"rejected":0,"largest_move_decimal":"9.769e-06"},
-      "statuses": {"exact-axis":237,"near-axis-untouched":2,"tilted":54},
-      "non_regression": {"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
-      "side": {"reported":"17623065212060701770633564247069/1000000000000000000000000000000","view_minus_reported":"0.000e+00","fits_reported_side":true},
-      "changed_squares": 237,
-      "view": {"path":"packing/atlas/known-best/regularized/n-293-regularized.yaml.gz","sha256":"d30384bac1e0c57c9f661166ca8ca814c7cc6e572aa00184784ccc8baf3ed370"},
-      "shades": {"house":{"green_before":237,"light_before":55,"green_after":237,"light_after":53},"stage":{"green_before":239,"light_before":55,"green_after":239,"light_after":55}},
-      "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":42778,"passed":true},
-      "regularization": {"n":293,"of_witness":"W-known-best-n293","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":0,"max_move":9.768757e-06,"max_turn_deg":0.0}},
-      "lapsed": {"generator":"regularize_grid_slack/2","run":"grid-slack-adopt-2026-10-31-n130-307-grid-deg05","witness_sha256":"76496d476e1b04fd8235fca5ddc4a065ed579017f02608446fc7ebfb211244f4"}
+      "side": {"reported":"17623065212060701770633564247069/1000000000000000000000000000000","view":"17623065212060701770633564247069/1000000000000000000000000000000","relation":"same","view_minus_reported":"0.000e+00","view_minus_verified_upper_bound":"0.000e+00"},
+      "view": {"path":"packing/atlas/known-best/regularized/n-293-regularized.yaml.gz","sha256":"432ce81ef91078c229c376912d7709e4a1ee89abdb6ba2657fd423099cade2de"},
+      "shades": {"house":{"green_before":237,"light_before":55,"green_after":239,"light_after":55},"stage":{"green_before":239,"light_before":55,"green_after":239,"light_after":55}},
+      "exact_verification": {"repository_verifier":true,"independent_checker":true,"passed":true},
+      "decision": {"row":10,"decision":"admit","reason":"every admission condition holds"},
+      "measured": {"identity_by":"devtools.check_half_angle_area.arrangement_gap, nearest centres under the box's eight symmetries, in devtools.regularize_grid_slack, again at admission against this checkout's witness","shades_by":"devtools.census_atlas_contact_shades: edge_rule_contacts (house) and centre_rule_contacts (stage) on packings_from_witness, in devtools.regularize_grid_slack, again at admission against this checkout's witness","contacts":{"house":{"before":[58,11,22,20,182],"after":[58,7,24,20,184]},"stage":{"before":[58,7,24,20,184],"after":[58,7,24,20,184]}},"symmetry":0,"regressions":0,"level":null,"groups":[]},
+      "regularization": {"n":293,"of_witness":"W-known-best-n293","provenance":{"source_key":"[Daniel issue 914 2026-11-05]","found_by":["Evan Daniel"],"improved_by":[]},"by":"project","method":"regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":0,"max_move":9.768757e-06,"max_turn_deg":0.0349364}},
+      "reference": {
+        "n": 293,
+        "status": "regularized",
+        "generator": "regularize_axis_components/2",
+        "source": {"witness":"packing/witnesses/known-best/n-293.yaml","id":"W-known-best-n293","scalar_kind":"rational","sha256":"f2602086d96c18d9081c0ec17fb0e3077e456780908073a8a4359bdaaa97a28f"},
+        "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":null,"matches_retained_certificate":null},
+        "moves": {"accepted":821,"snaps":816,"compactions":5,"rejected":0,"largest_move_decimal":"9.769e-06"},
+        "statuses": {"exact-axis":237,"near-axis-untouched":2,"tilted":54},
+        "non_regression": {"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
+        "side": {"reported":"17623065212060701770633564247069/1000000000000000000000000000000","view_minus_reported":"0.000e+00","fits_reported_side":true},
+        "changed_squares": 237,
+        "view": {"path":"packing/atlas/known-best/regularized/n-293-regularized.yaml.gz","sha256":"d30384bac1e0c57c9f661166ca8ca814c7cc6e572aa00184784ccc8baf3ed370"},
+        "shades": {"house":{"green_before":237,"light_before":55,"green_after":237,"light_after":53},"stage":{"green_before":239,"light_before":55,"green_after":239,"light_after":55}},
+        "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":42778,"passed":true},
+        "regularization": {"n":293,"of_witness":"W-known-best-n293","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":0,"max_move":9.768757e-06,"max_turn_deg":0.0}}
+      }
     },
     {"n":294,"status":"refused","generator":"regularize_axis_components/2","source":{"witness":"packing/witnesses/known-best/n-294.yaml","id":"W-known-best-n294","scalar_kind":"decimal","sha256":"3095387c3473e727a69dea53af29bd74e3eb05f45dc2fb28b0783d5081549d5e"},"refusal":{"kind":"promotion-overlap","reason":"the 36-digit rational pose at dilation 1 is not a packing (100 failures, first [('overlap', 'squares 10 and 174 overlap'), ('overlap', 'squares 177 and 178 overlap')]); only a dilated pose would be, and that is not the author's packing"},"shades":{"house":{"green_before":174,"light_before":34,"green_after":174,"light_after":34},"stage":{"green_before":174,"light_before":34,"green_after":174,"light_after":34}}},
     {
@@ -2811,23 +2865,42 @@
     {
       "n": 306,
       "status": "regularized",
-      "generator": "regularize_axis_components/2",
+      "generator": "regularize_grid_slack/3",
+      "run": {"id":"grid-slack-fix-2026-12-07-deg5","output":"grid"},
       "source": {"witness":"packing/witnesses/known-best/n-306.yaml","id":"W-known-best-n306","scalar_kind":"rational","sha256":"82310b0b77fbb3fdf67fb141260a827e86fc012c1525fc240c09c317414639f6"},
-      "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":"packing/witnesses/franciscouzo-2026/n-306-rational.yaml.gz","matches_retained_certificate":false},
-      "moves": {"accepted":880,"snaps":880,"compactions":0,"rejected":0,"largest_move_decimal":"1.626e-94"},
-      "statuses": {"exact-axis":203,"tilted":103},
-      "non_regression": {"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
       "side": {
         "reported": "29747339450171653545008860529794416101216303998098829142486124250849477755542914625528498168416930564051291075686116391787703140088694262453013108930369115158777878435008618578568308635728571495158387601978088486878435237832882689178268953726564586929353872155049826720229944317464703085875724533851689863304957799490416163159089129091282975925243427730794412578004022324035379756337487230092040093417589331850626413967734466708228921045763733837083780870375348067856131978025337372248863958565260298999061526650230293711805354626155737995813623527714033737335299672612160249566426072867238386269291963639747879316827836146118448929282630348382648623549134290095/1655994055368487623867789972457693481616317502481527369459694729869469116633538656901972030565213924794115303335535553169872853841290933108193291991356698832123156317488907756350952781009057155438435195047963841429204179446422034407826401505877014348050762142817975377406515794070008894931802767217007571784935190351388303428206536819574776498880887340010056873014202242606937576008427643647228766407310970568949378384348206368419790195716281562373687235455916631577207434055194446021539227868242283260583205210665246598210826316974012824860260418943319260875408169291819367548230084426091466458204363536274929507794187250417898151315185644790468268681051384162",
+        "view": "29747339450171653545008860529794416101216303998098829142486124250849477755542914625528498168416930564051291075686116391787703140088694262453013108930369115158777878435008618578568308635728571495158387601978088486878435237832882689178268953726564586929353872155049826720229944317464703085875724533851689863304957799490416163159089129091282975925243427730794412578004022324035379756337487230092040093417589331850626413967734466708228921045763733837083780870375348067856131978025337372248863958565260298999061526650230293711805354626155737995813623527714033737335299672612160249566426072867238386269291963639747879316827836146118448929282630348382648623549134290095/1655994055368487623867789972457693481616317502481527369459694729869469116633538656901972030565213924794115303335535553169872853841290933108193291991356698832123156317488907756350952781009057155438435195047963841429204179446422034407826401505877014348050762142817975377406515794070008894931802767217007571784935190351388303428206536819574776498880887340010056873014202242606937576008427643647228766407310970568949378384348206368419790195716281562373687235455916631577207434055194446021539227868242283260583205210665246598210826316974012824860260418943319260875408169291819367548230084426091466458204363536274929507794187250417898151315185644790468268681051384162",
+        "relation": "same",
         "view_minus_reported": "0.000e+00",
-        "fits_reported_side": true
+        "view_minus_verified_upper_bound": "0.000e+00"
       },
-      "changed_squares": 203,
-      "view": {"path":"packing/atlas/known-best/regularized/n-306-regularized.yaml.gz","sha256":"428e0b9f801bdeb0f97c72dc612e1f4fc7ddac5c55961a1344a5fc0c3c4c891f"},
-      "shades": {"house":{"green_before":203,"light_before":42,"green_after":203,"light_after":42},"stage":{"green_before":203,"light_before":42,"green_after":203,"light_after":42}},
-      "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":46665,"passed":true},
-      "regularization": {"n":306,"of_witness":"W-known-best-n306","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":0,"max_move":1.908211e-94,"max_turn_deg":0.0}},
-      "lapsed": {"generator":"regularize_grid_slack/1","run":"grid-slack-deg5-1013-c","witness_sha256":"e4ac717b16098dd7c32ff42de9bbc2010f69efb7cf0857b1375effe4d78770df"}
+      "view": {"path":"packing/atlas/known-best/regularized/n-306-regularized.yaml.gz","sha256":"ed89f9047a1a99d4891485f798b2535efca84bc87379e6d938a314e2e8eb8a45"},
+      "shades": {"house":{"green_before":203,"light_before":42,"green_after":204,"light_after":41},"stage":{"green_before":203,"light_before":42,"green_after":204,"light_after":41}},
+      "exact_verification": {"repository_verifier":true,"independent_checker":true,"passed":true},
+      "decision": {"row":10,"decision":"admit","reason":"every admission condition holds"},
+      "measured": {"identity_by":"devtools.check_half_angle_area.arrangement_gap, nearest centres under the box's eight symmetries, in devtools.regularize_grid_slack, again at admission against this checkout's witness","shades_by":"devtools.census_atlas_contact_shades: edge_rule_contacts (house) and centre_rule_contacts (stage) on packings_from_witness, in devtools.regularize_grid_slack, again at admission against this checkout's witness","contacts":{"house":{"before":[87,20,20,18,161],"after":[82,24,21,16,163]},"stage":{"before":[69,34,24,18,161],"after":[68,34,25,16,163]}},"symmetry":0,"regressions":0,"level":null,"groups":[]},
+      "regularization": {"n":306,"of_witness":"W-known-best-n306","provenance":{"source_key":"[PingYou PR 574 certificates 2026-10-13]","found_by":["Francisco Couzo"],"improved_by":["PingYou Ltd"]},"by":"project","method":"regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":3,"max_move":0.05759676,"max_turn_deg":4.88063}},
+      "reference": {
+        "n": 306,
+        "status": "regularized",
+        "generator": "regularize_axis_components/2",
+        "source": {"witness":"packing/witnesses/known-best/n-306.yaml","id":"W-known-best-n306","scalar_kind":"rational","sha256":"82310b0b77fbb3fdf67fb141260a827e86fc012c1525fc240c09c317414639f6"},
+        "exact_frame": {"derivation":"the witness's exact rational pose expansion","retained_certificate":"packing/witnesses/franciscouzo-2026/n-306-rational.yaml.gz","matches_retained_certificate":false},
+        "moves": {"accepted":880,"snaps":880,"compactions":0,"rejected":0,"largest_move_decimal":"1.626e-94"},
+        "statuses": {"exact-axis":203,"tilted":103},
+        "non_regression": {"rounds":1,"held_slides":0,"held_pose":0,"residual_regressions":{"house":0,"stage":0}},
+        "side": {
+          "reported": "29747339450171653545008860529794416101216303998098829142486124250849477755542914625528498168416930564051291075686116391787703140088694262453013108930369115158777878435008618578568308635728571495158387601978088486878435237832882689178268953726564586929353872155049826720229944317464703085875724533851689863304957799490416163159089129091282975925243427730794412578004022324035379756337487230092040093417589331850626413967734466708228921045763733837083780870375348067856131978025337372248863958565260298999061526650230293711805354626155737995813623527714033737335299672612160249566426072867238386269291963639747879316827836146118448929282630348382648623549134290095/1655994055368487623867789972457693481616317502481527369459694729869469116633538656901972030565213924794115303335535553169872853841290933108193291991356698832123156317488907756350952781009057155438435195047963841429204179446422034407826401505877014348050762142817975377406515794070008894931802767217007571784935190351388303428206536819574776498880887340010056873014202242606937576008427643647228766407310970568949378384348206368419790195716281562373687235455916631577207434055194446021539227868242283260583205210665246598210826316974012824860260418943319260875408169291819367548230084426091466458204363536274929507794187250417898151315185644790468268681051384162",
+          "view_minus_reported": "0.000e+00",
+          "fits_reported_side": true
+        },
+        "changed_squares": 203,
+        "view": {"path":"packing/atlas/known-best/regularized/n-306-regularized.yaml.gz","sha256":"428e0b9f801bdeb0f97c72dc612e1f4fc7ddac5c55961a1344a5fc0c3c4c891f"},
+        "shades": {"house":{"green_before":203,"light_before":42,"green_after":203,"light_after":42},"stage":{"green_before":203,"light_before":42,"green_after":203,"light_after":42}},
+        "exact_verification": {"repository_verifier":true,"independent_checker":true,"pairs_tested_independently":46665,"passed":true},
+        "regularization": {"n":306,"of_witness":"W-known-best-n306","by":"project","method":"regularize_axis_components/2","side":"same","identity":{"basis":"measured","measured_in":"packing/atlas/known-best/regularized/index.json","one_to_one":true,"moved":0,"max_move":1.908211e-94,"max_turn_deg":0.0}}
+      }
     },
     {
       "n": 307,

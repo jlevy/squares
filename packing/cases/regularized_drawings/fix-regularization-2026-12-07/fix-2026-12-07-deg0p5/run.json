@@ -1,0 +1,26 @@
+{
+  "id": "grid-slack-fix-2026-12-07-deg0p5",
+  "generator": "regularize_grid_slack/3",
+  "finished": "2026-12-07",
+  "parameters": {
+    "near_axis_degrees": 0.5,
+    "trust": 0.45,
+    "time_limit": 45.0,
+    "stage_margin": 0.0099,
+    "wall_timeout": 180.0
+  },
+  "counts": 14,
+  "decisions": {
+    "admit": 8,
+    "no-change": 3,
+    "no-view": 1,
+    "refuse": 1,
+    "review": 1
+  },
+  "cost": {
+    "cpu_seconds": 729.53,
+    "wall_seconds": 729.53,
+    "workers": 1,
+    "note": "per-count seconds the reports record, summed; no receipt of the run's own"
+  }
+}

@@ -160,3 +160,52 @@ def test_worse_on_none_and_better_on_one(
 def test_only_the_rule_s_measures_are_judged() -> None:
     with pytest.raises(ValueError, match="not measures"):
         rule.judge(["symmetry"], [], smaller=False, larger=False, exact_gain=False)
+
+
+def test_straightening_near_axis_squares_is_not_penalized_as_light_or_uneven_regression() -> (
+    None
+):
+    """Straightening `k` near-axis squares moves them from `near_axis` into `axis`, where
+    they can add at most `k` to `light_axis` or `uneven_axis` without increasing combined
+    irregularity (`measure + near_axis`). Genuine regressions beyond `k` still fail."""
+    # n = 293 scenario: 2 near-axis squares straightened, light +2, uneven +2, hues -4.
+    drawing = {
+        "light_axis": 9,
+        "uneven_axis": 24,
+        "near_axis": 2,
+        "classes": 13,
+        "hues": 13,
+        "house_total": 700,
+        "stage_total": 750,
+    }
+    straightened = {
+        **drawing,
+        "light_axis": 11,
+        "uneven_axis": 26,
+        "near_axis": 0,
+        "classes": 9,
+        "hues": 9,
+    }
+    gains, worse = rule.compare(straightened, drawing)
+    assert worse == []
+    assert "near_axis" in gains
+    assert "hues" in gains
+    assert rule.judge(gains, worse, smaller=False, larger=False, exact_gain=False).improves
+
+    # n = 307 scenario: 2 near-axis squares straightened, light +1, uneven -2, house +30.
+    view_307 = {
+        **drawing,
+        "light_axis": 10,
+        "uneven_axis": 22,
+        "near_axis": 0,
+        "house_total": 730,
+    }
+    gains, worse = rule.compare(view_307, drawing)
+    assert worse == []
+    assert {"uneven_axis", "near_axis", "house_total"} <= set(gains)
+
+    # Genuine regression past the straightened count (+3 > 2) is still rejected.
+    regressed = {**straightened, "light_axis": 12}
+    gains, worse = rule.compare(regressed, drawing)
+    assert worse == ["light_axis"]
+    assert not rule.judge(gains, worse, smaller=False, larger=False, exact_gain=False).improves

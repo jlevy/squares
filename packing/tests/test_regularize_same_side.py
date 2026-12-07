@@ -504,3 +504,29 @@ def test_the_survey_tallies_by_kind_and_reason(capsys: pytest.CaptureFixture[str
     out = capsys.readouterr().out
     assert "rational-corners:" in out
     assert "same: 2" in out
+
+
+def test_tight_rows_selects_exact_separating_normal_on_valid_rational_witnesses() -> None:
+    """When touching tilted squares differ by less than binary64 ULP, `tight_rows` resolves
+    the separating face normal in exact arithmetic so unmodified valid rational witnesses
+    never yield negative exact tight-row gaps."""
+    for n in (84, 232, 259, 264):
+        witness = load_witness(KNOWN_BEST / f"n-{n:03d}.yaml")
+        frame = exact_frame(witness, number_field=True)
+        poses = [
+            same_side.GeneratorPose(
+                same_side.plain_decimal(x, 50),
+                same_side.plain_decimal(y, 50),
+                repr(same_side.degrees_of(rotation)),
+            )
+            for (x, y), rotation in zip(frame.centers, frame.rotations, strict=True)
+        ]
+        matched = match_rotations(frame, poses, own=True)
+        rows = tight_rows(frame, poses, matched)
+        values = {
+            2 * i + axis: frame.centers[i][axis]
+            for i in range(len(frame.centers))
+            for axis in (0, 1)
+        }
+        negatives = [row for row in rows if row.gap(values) < 0]
+        assert negatives == [], f"n={n}: {len(negatives)} negative tight rows on valid witness"

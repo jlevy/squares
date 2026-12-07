@@ -165,11 +165,30 @@ def problems(policy: Path = POLICY) -> list[str]:
     return found
 
 
+#: Axis-only measures that a straightened near-axis square enters when `near_axis` falls.
+#: Straightening `k` near-axis squares can add at most `k` to each of these without making
+#: combined irregularity (`measure + near_axis`) worse.
+_NEAR_AXIS_ABSORBED = frozenset({"light_axis", "uneven_axis"})
+
+
 def compare(
     view: Mapping[str, int | None], drawing: Mapping[str, int | None]
 ) -> tuple[list[str], list[str]]:
     """The measures on which a view is better and worse than a drawing; a measure either
-    side lacks is not compared."""
+    side lacks is not compared.
+
+    Because `light_axis` and `uneven_axis` count only axis squares (`tilt <= 1e-6 rad`),
+    straightening `k` near-axis squares moves them from `near_axis` into `axis`, where each
+    can add at most 1 to `light_axis` or `uneven_axis`. When `near_axis` decreases by `k`,
+    an increase of at most `k` in `light_axis` or `uneven_axis` keeps `measure + near_axis`
+    non-increasing and is treated as a tie rather than a regression.
+    """
+    view_near, drawing_near = view.get("near_axis"), drawing.get("near_axis")
+    straightened = (
+        max(0, drawing_near - view_near)
+        if view_near is not None and drawing_near is not None
+        else 0
+    )
     gains: list[str] = []
     worse: list[str] = []
     for key in MEASURES:
@@ -177,7 +196,12 @@ def compare(
         if mine is None or theirs is None or mine == theirs:
             continue
         better = mine < theirs if key in FEWER_IS_BETTER else mine > theirs
-        (gains if better else worse).append(key)
+        if better:
+            gains.append(key)
+        elif key in _NEAR_AXIS_ABSORBED and mine - theirs <= straightened:
+            continue
+        else:
+            worse.append(key)
     return gains, worse
 
 

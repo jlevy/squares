@@ -1617,6 +1617,30 @@ def _regularization_owed(
         f"{_count(len(exempt) - worded, 'exemption')} without it, until "
         f"{default_drawings.UNRATIFIED_UNTIL}."
     )
+    near_axis_counts = sorted(
+        int(row["n"])
+        for row in rows
+        if int((row.get("measures") or {}).get("near_axis", 0)) > 0
+    )
+    decided_uneven = sorted(
+        int(row["n"])
+        for row in rows
+        if row.get("state") == default_drawings.DECIDED
+        and int((row.get("measures") or {}).get("uneven_axis", 0)) > 0
+    )
+    if near_axis_counts or decided_uneven:
+        parts: list[str] = []
+        if near_axis_counts:
+            parts.append(
+                f"{_count(len(near_axis_counts), 'active drawing')} with near_axis > 0 "
+                f"({', '.join(map(str, near_axis_counts))})"
+            )
+        if decided_uneven:
+            label = _count(len(decided_uneven), "decided-no-better drawing")
+            parts.append(
+                f"{label} with uneven_axis > 0 ({', '.join(map(str, decided_uneven))})"
+            )
+        section.notes.append("Residual regularity audit: " + "; ".join(parts) + ".")
     return section
 
 
