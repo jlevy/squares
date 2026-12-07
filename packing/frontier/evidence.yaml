@@ -71250,3 +71250,1003 @@ evidence:
     limitations: >-
       Single clean-room exact Fraction implementation (complemented by both maintained GMP
       routes in E-de-winter-1063-exact-feasibility). No human oversight or optimality claim.
+  - id: E-de-winter-1039-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 19
+      - 20
+      - 26
+      - 27
+      - 29
+      - 30
+      - 31
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 43
+      - 50
+      - 51
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 101
+      - 102
+      - 104
+      - 105
+      - 107
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 122
+      - 123
+      - 124
+      - 125
+      - 145
+      - 146
+      - 147
+      - 148
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter lower bounds 1039 2026-11-19]'
+    certificate: packing/resources/web/de-winter-lower-bounds-2026-11-19/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers:
+    - V-de-winter-21d944c-octagon-square-checker
+    - V-de-winter-1039-mixedproj-checker
+    limitations: 'Joost de Winter (jlevy/squares#1039, 19 November 2026, lower-bounds-56.zip SHA-256 9641ca15ac63213db22ad32854efb0bc0575d7c0beeb646fd6931f50ae183452,
+      retained by digest from JoostdeWinter/square-packing 21d944c4) reports 56 lower bounds (49 direct
+      and 7 by monotonicity: 102, 123–125, 146–148) from reweighted rectangle, heterogeneous-core, adaptive-core,
+      and mixed-projection measures after Hiroaki Hosono. Discloses GPT-6.2 Astra under his direction; MIT
+      licence. 55 counts are later superseded by #1041/#1042/#1060/T-362/T-367, while n = 19 (exact 207-digit
+      rational ≈ 4.827518289696) remains current on the frontier. Complete replay is registered separately
+      as E-de-winter-1039-lower-replay.'
+    source_reviewed: '2026-12-07'
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Stage 4 mathematical review lane for Wave B1 (#1039/#1041/#1042, think-fv42)
+      note: Accepted in docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md with zero
+        blocking or major findings.
+  - id: E-de-winter-1039-lower-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 19
+      - 20
+      - 26
+      - 27
+      - 29
+      - 30
+      - 31
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 43
+      - 50
+      - 51
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 101
+      - 102
+      - 104
+      - 105
+      - 107
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 122
+      - 123
+      - 124
+      - 125
+      - 145
+      - 146
+      - 147
+      - 148
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter lower bounds 1039 2026-11-19]'
+    certificate: packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/wave-b-master-summary.json
+    replay: 'Verify lower-bounds-56.zip against SHA-256 9641ca15ac63213db22ad32854efb0bc0575d7c0beeb646fd6931f50ae183452
+      from JoostdeWinter/square-packing 21d944c4, run P2 premise verification (exit 0, 29.17 CPU-s), replay
+      all #1039 K1 rectangle and heterogeneous-core folders (p1-batch1c 20 folders / 11,644 dirs, p2-batch2b
+      75 folders / 34,638 dirs, plus shared het folders in p1-batch1a and p2-batch2a; 100% PASS and archive
+      match) and all 13/13 K2 mixedproj runs (9,671/9,671 dirs PASS, 0.7734 CPU-h), plus quarter-mass controls
+      (Q), 99/100 controls (N), and mixedproj Control X refused.'
+    replay_status: passed
+    verifiers:
+    - V-de-winter-21d944c-octagon-square-checker
+    - V-de-winter-1039-mixedproj-checker
+    independence:
+      coverage:
+        extent: full
+        unit: 'all 56 #1039 lower-bound counts (95 rectangle + heterogeneous K1 folders and 13 K2 mixedproj
+          runs, plus 7 monotonicity consequences)'
+        checked: 56
+        of: 56
+    proof:
+      source: docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
+      theorem: 'Complete exact-integer replay of Joost de Winter''s #1039 rectangle, heterogeneous-core,
+        and mixed-projection lower-bound measures across 56 counts (n = 19..148), including the current
+        frontier lower bound at n = 19 (≈ 4.827518289696), with zero T-180 dependency.'
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: Wave B1 master receipt (packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/wave-b-master-summary.json),
+        K2 mixedproj receipt (packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/k2-and-x.json),
+        and docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md.
+      assumptions:
+      - Standard Euclidean geometry and compactness of the unit-square packing space.
+      - Exactness of C++17 signed int64_t/__int128_t arithmetic within the checked kernel bounds.
+      - Exact Python Fraction arithmetic for measure mass and endpoint verification.
+      audit_record: docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
+    limitations: 'Confirmed, reproduced with the producer''s code across all #1039 K1 folders and all 13/13
+      K2 mixedproj runs with Q/N/X controls refused; full independent re-implementation of all 56 counts
+      and proof-assistant formalization remain open.'
+    source_reviewed: '2026-12-07'
+  - id: E-de-winter-1041-octagon-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 50
+      - 52
+      - 54
+      - 57
+      - 58
+      - 65
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 85
+      - 87
+      - 88
+      - 89
+      - 93
+      - 103
+      - 104
+      - 105
+      - 107
+      - 109
+      - 111
+      - 113
+      - 114
+      - 115
+      - 130
+      - 131
+      - 134
+      - 135
+      - 137
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter octagon lower bounds 1041 2026-11-19]'
+    certificate: packing/resources/web/de-winter-lower-bounds-2026-11-19/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers:
+    - V-de-winter-21d944c-octagon-square-checker
+    limitations: Joost de Winter (jlevy/squares#1041, 19 November 2026, lower_bounds.csv and proof/nNNN/
+      at JoostdeWinter/square-packing 21d944c4) reports 34 standalone exact-rational octagon-gram lower
+      bounds across n = 50..137 after Hiroaki Hosono, including s(114) >= 87/8 = 10.875. Discloses OpenAI
+      GPT-6.2 Astra under his direction; MIT licence. All 34 counts are superseded on main by T-362 (57,
+      58, 93, 132, 133) and T-374/T-375 (the other 29). Complete replay is registered separately as E-de-winter-1041-octagon-replay.
+    source_reviewed: '2026-12-07'
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Stage 4 mathematical review lanes R1 (think-dhjz) and Wave B1 (think-fv42)
+      note: Accepted in docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md alongside
+        completed 8/9 R1 independent sample in docs/project/reviews/review-2026-11-20-de-winter-lower-r1-octagon.md.
+  - id: E-de-winter-1041-octagon-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 50
+      - 52
+      - 54
+      - 57
+      - 58
+      - 65
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 85
+      - 87
+      - 88
+      - 89
+      - 93
+      - 103
+      - 104
+      - 105
+      - 107
+      - 109
+      - 111
+      - 113
+      - 114
+      - 115
+      - 130
+      - 131
+      - 134
+      - 135
+      - 137
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter octagon lower bounds 1041 2026-11-19]'
+    certificate: packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/wave-b-master-summary.json
+    replay: Verify the 964-file subtree at JoostdeWinter/square-packing 21d944c4 against upstream-subtree.sha256,
+      run P1 verify.py (exit 0, 183.28 CPU-s), and replay all 34 proof/nNNN/ standalone octagon-gram folders
+      across p1-batch1a and p2-batch2a (100% directions verified and archive-matched) with all quarter-mass
+      controls (Q) refused.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-21d944c-octagon-square-checker
+    independence:
+      coverage:
+        extent: full
+        unit: 'all 34 standalone #1041 octagon-gram certificates'
+        checked: 34
+        of: 34
+    proof:
+      source: docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
+      theorem: 'Complete exact-integer octagon-gram replay of all 34 standalone lower-bound certificates
+        of issue #1041 (n = 50..137), corroborated by independent frozen R1 completion of 4/4 #1041 sample
+        certificates (n = 107, 111, 114, 115).'
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: Wave B1 master receipt (packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/wave-b-master-summary.json),
+        independent frozen R1 receipts (packing/resources/web/de-winter-lower-r1-review-2026-11-20/out/wave-b-2026-12-07/),
+        docs/project/reviews/review-2026-11-20-de-winter-lower-r1-octagon.md, and docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md.
+      assumptions:
+      - Standard Euclidean geometry and compactness of the unit-square packing space.
+      - Exactness of C++17 signed int64_t/__int128_t octagon-Gram arithmetic.
+      audit_record: docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
+    limitations: 'Confirmed, reproduced with the producer''s code across all 34 certificates, corroborated
+      by independent frozen R1 completion on 4/4 sampled #1041 certificates (n = 107, 111, 114, 115).'
+    source_reviewed: '2026-12-07'
+  - id: E-de-winter-1041-1042-r1-independent-sample
+    claim: lower-bound
+    scope:
+      n_values:
+      - 107
+      - 111
+      - 114
+      - 115
+      - 129
+      - 132
+      - 135
+      - 136
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter octagon lower bounds 1041 2026-11-19]'
+    certificate: packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/wave-b-master-summary.json
+    replay: 'Run frozen Stage 4 R1 independent checker (rr1_sample_resumed.py) over the 9-certificate stratified
+      sample (4 from #1041: n = 107, 111, 114, 115; 5 from #1042: n = 115, 129, 132, 135, 136): 8/9 complete
+      certificates DECIDED (1,465/1,800 bins accepted, 0 refusals, 0 gaps; only 1042/n136 partial at 54/389
+      under 1,800 s cap).'
+    replay_status: passed
+    verifiers:
+    - V-de-winter-r1-independent-octagon-checker
+    independence:
+      coverage:
+        extent: sample
+        unit: 'stratified 9-certificate sample of 77 standalone #1041/#1042 certificates (8/9 complete DECIDED,
+          1,465/1,800 bins accepted)'
+        checked: 1465
+        of: 1800
+    limitations: Sampled independent confirmation (8 of 9 sample certificates complete DECIDED, 1042/n136
+      partial at 54/389 bins under wall cap); supports but does not independently set C3 beyond full producer-code
+      replay.
+    source_reviewed: '2026-12-07'
+    independence_record: docs/project/reviews/review-2026-11-20-de-winter-lower-r1-octagon.md
+  - id: E-de-winter-1042-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 18
+      - 20
+      - 50
+      - 52
+      - 54
+      - 57
+      - 58
+      - 65
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 91
+      - 93
+      - 103
+      - 104
+      - 107
+      - 109
+      - 112
+      - 113
+      - 114
+      - 115
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 161
+      - 162
+      - 188
+      - 189
+      - 217
+      - 218
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1042 public replay 2026-11-20]'
+    certificate: packing/resources/web/de-winter-1042-public-replay-2026-11-20/acquisition/comment-archive.json
+    replay_status: not-attempted
+    verifiers:
+    - V-de-winter-21d944c-octagon-square-checker
+    - V-de-winter-1060-lower-suite
+    limitations: 'Joost de Winter (jlevy/squares#1042, 19 November 2026 body at 21d944c4 + 161 four-region
+      comment 7020627554 + 19/20 November public-replay comment 7022143149 exclusive counts n = 18 and n
+      = 20) reports 50 verified non-T-180 lower bounds: 43 standalone octagon-gram certificates in followup/lower/,
+      5 derived repeated-strip/envelope/corner counts (137, 188, 189, 217, 218) plus the 161 four-region
+      transfer, and exclusive public-replay counts s(18) >= 117633327/25000000 = 4.70533308 and s(20) >=
+      491274373/100000000 = 4.91274373. 61 T-180-dependent family_cut rows of comment 7022143149 remain
+      explicitly held and unregistered, and the remaining 92 non-T-180 rows of comment 7022143149 are strictly
+      superseded by #1060 Attachment D (T-375). Discloses GPT-6.2 Astra under his direction; MIT licence.
+      Complete replay is registered separately as E-de-winter-1042-lower-replay.'
+    source_reviewed: '2026-12-07'
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Stage 4 mathematical review lanes R1 (think-dhjz), R2 (think-bgi2), and Wave B1 (think-fv42)
+      note: Accepted in docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md and docs/project/reviews/review-2026-12-07-de-winter-1042-r2-derived-lower.md
+        with zero blocking or major findings.
+  - id: E-de-winter-1042-lower-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 18
+      - 20
+      - 50
+      - 52
+      - 54
+      - 57
+      - 58
+      - 65
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 91
+      - 93
+      - 103
+      - 104
+      - 107
+      - 109
+      - 112
+      - 113
+      - 114
+      - 115
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 161
+      - 162
+      - 188
+      - 189
+      - 217
+      - 218
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1042 public replay 2026-11-20]'
+    certificate: packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/wave-b-master-summary.json
+    replay: 'Replay all 43 standalone followup/lower/ certificates in p1-batch1b (11,430/11,430 dirs PASS,
+      3.0912 CPU-h, 100% archive match, Q controls refused), run P1 and P3 (161 snippet) premise checks,
+      complete R2 C2+C3+C6+C7 on derived counts (137, 161, 188, 189, 217, 218; 240/240 local corner replay
+      PASS and 6/6 mutations refused), and replay exclusive counts n = 18 (17.74 CPU-s, registered_boundary
+      on T-102) and n = 20 (552.57 CPU-s, archived_boundary on #1039) in Wave B2.1 (b2-all-summary.json,
+      0.1584 CPU-h + controls).'
+    replay_status: passed
+    verifiers:
+    - V-de-winter-21d944c-octagon-square-checker
+    - V-de-winter-r2-independent-derived-checker
+    - V-de-winter-1060-lower-suite
+    independence:
+      coverage:
+        extent: full
+        unit: 'all 50 verified non-T-180 #1042 lower-bound counts (43 standalone + 5 derived + 161 + exclusive
+          18, 20)'
+        checked: 50
+        of: 50
+    proof:
+      source: docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
+      theorem: 'Complete exact-integer replay of all 50 verified non-T-180 #1042 lower-bound counts (43
+        standalone octagon-gram + 5 derived strip/envelope/corner + 161 four-region + exclusive s(18) >=
+        117633327/25000000 = 4.70533308 and s(20) >= 491274373/100000000 = 4.91274373), with 61 T-180 rows
+        strictly excluded.'
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: Wave B1 master receipt (packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/wave-b-master-summary.json),
+        Wave B2.1 receipt (packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/b2-all-summary.json),
+        docs/project/reviews/review-2026-12-07-de-winter-1042-r2-derived-lower.md, and docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md.
+      assumptions:
+      - Standard Euclidean geometry and compactness of the unit-square packing space.
+      - Exactness of C++17 signed int64_t/__int128_t arithmetic across octagon-gram and boundary kernels.
+      - Soundness of committed V3/C3 T-102 base certificate at n = 18 and V3/C3 T-372 base at n = 20.
+      audit_record: docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
+    limitations: 'Confirmed, reproduced with the producer''s code across all 50 verified counts, supported
+      by independent frozen R1 completion on 4/5 sampled #1042 standalone certificates and independent frozen
+      R2 verification of C2+C3 (Apple Clang 21 arm64 disclosed for C3) plus C6/C7. Zero T-180 rows are claimed
+      or promoted.'
+    source_reviewed: '2026-12-07'
+  - id: E-de-winter-1042-r2-derived-verify
+    claim: lower-bound
+    scope:
+      n_values:
+      - 137
+      - 161
+      - 188
+      - 189
+      - 217
+      - 218
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1042 lower bounds 2026-11-19]'
+    certificate: packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/r2-c3-clang.json
+    replay: Run frozen Stage 4 R2 independent checkers C2 (rr2_strips.py, 6/6 controls refused), C3 (rr2_envelope.py/cpp
+      compiled with Apple Clang 21 arm64, REGION_CLAIMS_DECIDED, ALL_CONTROLS_REFUSED, cross-check T = S
+      - 1 passed, 61.24 CPU-s), C6 (anchor D0 identity and corner-trim local coverage), and C7 (240/240
+      local corner replay PASS, 36.745 CPU-s, 6/6 mutations refused).
+    replay_status: passed
+    verifiers:
+    - V-de-winter-r2-independent-derived-checker
+    independence:
+      coverage:
+        extent: full
+        unit: 'all 6 #1042 derived strip, four-region envelope, and corner-reweighting counts (137, 161,
+          188, 189, 217, 218)'
+        checked: 6
+        of: 6
+    proof:
+      source: docs/project/reviews/review-2026-12-07-de-winter-1042-r2-derived-lower.md
+      theorem: 'Independent R2 verification (C2+C3+C6+C7) of #1042''s repeated-strip, four-region envelope,
+        and corner-reweighting reductions across n = 137, 161, 188, 189, 217, 218.'
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: C2 receipt (packing/resources/web/de-winter-1042-r2-review-2026-11-20/out/resume-2026-11-21/c2-confirmed/c2.json),
+        C3 receipt (packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/r2-c3-clang.json),
+        C6/C7 receipt (packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/r2-c6-c7.json),
+        and docs/project/reviews/review-2026-12-07-de-winter-1042-r2-derived-lower.md.
+      assumptions:
+      - Standard Euclidean geometry and exact Python Fraction periodicity/mass arithmetic.
+      - Disclosed Apple Clang 21 arm64 long-double widening for C3 disk-area envelopes.
+      audit_record: docs/project/reviews/review-2026-12-07-de-winter-1042-r2-derived-lower.md
+    limitations: Independently verifies the transfer reductions (C2, C3, C6, C7; Apple Clang 21 arm64 disclosed
+      for C3's long-double disk-area widening); underlying anchor coverages rest on producer-code replay
+      in E-de-winter-1042-lower-replay.
+    source_reviewed: '2026-12-07'
+    independence_record: docs/project/reviews/review-2026-12-07-de-winter-1042-r2-derived-lower.md
+  - id: E-de-winter-1060-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 26
+      - 29
+      - 30
+      - 31
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 43
+      - 50
+      - 51
+      - 52
+      - 54
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 94
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 122
+      - 123
+      - 124
+      - 125
+      - 128
+      - 129
+      - 130
+      - 131
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 145
+      - 146
+      - 147
+      - 148
+      - 160
+      - 161
+      - 162
+      - 163
+      - 187
+      - 188
+      - 189
+      - 190
+      - 216
+      - 217
+      - 218
+      - 219
+      - 247
+      - 248
+      - 249
+      - 250
+      - 279
+      - 280
+      - 281
+      - 282
+      - 283
+      - 314
+      - 315
+      - 316
+      - 317
+      - 318
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1060 lower bounds 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+    replay_status: not-attempted
+    verifiers:
+    - V-de-winter-1060-lower-suite
+    limitations: 'Joost de Winter (jlevy/squares#1060, 21 November 2026, Attachment D claims-final.csv across
+      lower-bounds-{A,B,C,D}.zip, 57,826,763 bytes total, pinned external by SHA-256 under OR-18) reports
+      166 lower bounds, of which 95 are active non-T-180, non-V0-base, non-superseded counts (35 strict
+      ''>'' and 60 weak ''>='' across six proof families: wall-bounds [14], overnight-combined [2], fine-verify
+      & reserve [9], wallplus & baseline L0/L1 [11], wall & small-search [10], and L2–L5 mixed/edges/boundaries/additional
+      [49]). 60 T-180 family_cut rows, 2 wand125 V0-base rows (n = 28, 42), and 9 rows already beaten by
+      V3/C3 theorems T-362 and T-367 (27, 53, 55–58, 93, 132, 133) are strictly excluded. MIT licence; credits
+      Hiroaki Hosono, Mohsen Khalili, Sara Gharabaghi, and Doğa Özden (T-266 at n = 94) for underlying measures,
+      and discloses GPT-6.2 Astra / Codex under de Winter''s direction. Complete replay is registered separately
+      as E-de-winter-1060-lower-replay.'
+    source_reviewed: '2026-12-07'
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Gemini (Google, AI review), Stage 4 blind mathematical review lane (think-uz7g), separately
+        prompted
+      note: Accepted in docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md with zero blocking
+        or major findings (three minor F1–F3, four notes F4–F7). Independently verified 95/95 exact clean-room
+        premises, 86,256 parallel-chord interval boxes, zero T-180/V0 contamination, and 12/12 clean-room
+        negative controls refused.
+  - id: E-de-winter-1060-lower-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 26
+      - 29
+      - 30
+      - 31
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 43
+      - 50
+      - 51
+      - 52
+      - 54
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 94
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 122
+      - 123
+      - 124
+      - 125
+      - 128
+      - 129
+      - 130
+      - 131
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 145
+      - 146
+      - 147
+      - 148
+      - 160
+      - 161
+      - 162
+      - 163
+      - 187
+      - 188
+      - 189
+      - 190
+      - 216
+      - 217
+      - 218
+      - 219
+      - 247
+      - 248
+      - 249
+      - 250
+      - 279
+      - 280
+      - 281
+      - 282
+      - 283
+      - 314
+      - 315
+      - 316
+      - 317
+      - 318
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1060 lower bounds 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/b2-all-summary.json
+    replay: 'Verify lower-bounds-{A,B,C,D}.zip against packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json,
+      unpack outside Git, compile all C++17 integer kernels with Apple clang -O3 -std=c++17 under packing/.venv/bin/python3
+      (CPython 3.14.7), and run the full Wave B2 replay suite across all 95 active non-T-180 #1060 counts
+      (B2.1 wall-bounds --full-core & overnight/combined --full; B2.2 baseline L0/L1, fine-verify, reserve,
+      wallplus; B2.3 mixed --full-foundations, small-search --full, wall --replay-foundations; B2.4 L2–L5
+      edges, boundaries, additional with local_corner replay=True, first66 --replay-existing, nearsq): 95/95
+      counts PASS in 37,773.09 CPU-s (10.4925 CPU-h), 34/34 native negative controls refused in 532.61 CPU-s
+      (0.1480 CPU-h), linked with Wave B1 k2-and-x.json (9,671/9,671 base mixedproj directions PASS) and
+      committed T-266 at n = 94.'
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1060-lower-suite
+    - V-de-winter-1060-review-clean-premises
+    independence:
+      coverage:
+        extent: full
+        unit: 'all 95 active non-T-180 #1060 Attachment D lower-bound counts across all 6 proof families
+          and 15 sub-families'
+        checked: 95
+        of: 95
+    proof:
+      source: docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md
+      theorem: 'Complete exact-integer and exact-rational verification of 95 active non-T-180 lower bounds
+        (35 strict ''>'', 60 weak ''>='') across six proof families of Joost de Winter''s issue #1060 Attachment
+        D (n = 26..318), freeing n = 279 from T-180 onto a standalone periodic regional proof (3400000/202389),
+        raising n = 31 verified to > 149447/25000 = 5.97788, and establishing strict ''>'' at n = 162 and
+        n = 318.'
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: First-principles derivation and five-kernel audit in docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md;
+        Wave B2 replay summary in packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/b2-all-summary.json;
+        clean-room premise receipt in packing/resources/web/de-winter-1060-review-2026-12-07/out/b2-clean-room-receipt.json.
+      assumptions:
+      - Standard Euclidean geometry and compactness of the unit-square packing space.
+      - Exactness of C++17 signed int64_t/__int128_t arithmetic across the five audited kernels.
+      - Exact Python Fraction arithmetic for all 95 clean-room premise checks and 86,256 chord boxes.
+      - Soundness of committed V3/C3 T-266 at n = 94 and V3/C3 T-372 K2 base runs at 101, 122, 145.
+      audit_record: docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md
+    limitations: Confirmed, reproduced with the producer's code across all 95 active counts (plus full clean-room
+      premise verification of all 95 counts and 46/46 combined negative controls refused). Full independent
+      re-implementation of all five C++17 integer kernels, proof-assistant formalization, and a human oversight
+      record remain open.
+    source_reviewed: '2026-12-07'
+  - id: E-de-winter-1060-review-premises
+    claim: lower-bound
+    scope:
+      n_values:
+      - 26
+      - 29
+      - 30
+      - 31
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 43
+      - 50
+      - 51
+      - 52
+      - 54
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 94
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 122
+      - 123
+      - 124
+      - 125
+      - 128
+      - 129
+      - 130
+      - 131
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 145
+      - 146
+      - 147
+      - 148
+      - 160
+      - 161
+      - 162
+      - 163
+      - 187
+      - 188
+      - 189
+      - 190
+      - 216
+      - 217
+      - 218
+      - 219
+      - 247
+      - 248
+      - 249
+      - 250
+      - 279
+      - 280
+      - 281
+      - 282
+      - 283
+      - 314
+      - 315
+      - 316
+      - 317
+      - 318
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1060 lower bounds 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-review-2026-12-07/out/b2-clean-room-receipt.json
+    replay: 'Run frozen stdlib-only verify_b2_premises.py.txt (SHA-256 729851233b8a363b89e2a10daeab17714abc3935baf9b43f896bd647163f0451)
+      under packing/.venv/bin/python3 against unpacked lower-bounds-{A,B,C,D}.zip and b2-all-summary.json:
+      95/95 counts PASS and 12/12 mutated clean-room controls refused in 12.75 s.'
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1060-review-clean-premises
+    independence:
+      coverage:
+        extent: full
+        unit: 'all 95 active #1060 counts'' exact premises, 86,256 parallel-chord boxes, n = 279 Abel sum,
+          mixed gaps/overrides, T-266 binding, and 12 negative controls'
+        checked: 95
+        of: 95
+    limitations: Independently verifies 100% of geometric, analytic, interval-table, and dependency premises
+      across all 95 counts, while leaving the five C++17 branch-and-bound kernels to full producer-code
+      replay in E-de-winter-1060-lower-replay; therefore classified as sampled/premise confirmation and
+      sets no independent C3 rung on its own.
+    source_reviewed: '2026-12-07'

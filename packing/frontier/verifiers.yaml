@@ -11879,3 +11879,190 @@ verifiers:
     note: >-
       Written, frozen, and run on 7 December 2026 for issue #1063 (think-3iqa);
       receipt at web/de-winter-1060-1063-2026-11-21/supplements/review/results/independent-feasibility.json.
+  - id: V-de-winter-21d944c-octagon-square-checker
+    program: proof/verify_certificate.py + proof/octagon.cpp + proof/gram.cpp + proof/square.cpp
+    author: Joost de Winter (with OpenAI GPT-6.2 Astra)
+    provenance: external
+    language:
+    - Python
+    - C++
+    methods:
+    - interval-certified
+    role: decides
+    summary: 'Exact integer octagon, octagon-Gram, and square branch-and-bound coverage kernels for D4-symmetric
+      rectangle-density lower-bound certificates in JoostdeWinter/square-packing at 21d944c4 (issues #1039,
+      #1041, and #1042).'
+    source:
+    - packing/resources/web/de-winter-lower-bounds-2026-11-19/source/lower_bounds_2026_11_19/proof/octagon.cpp
+    - packing/resources/web/de-winter-lower-bounds-2026-11-19/source/lower_bounds_2026_11_19/proof/gram.cpp
+    - packing/resources/web/de-winter-lower-bounds-2026-11-19/source/lower_bounds_2026_11_19/verify.py
+    versions:
+    - revision: 21d944c43098e2261ab7d713cd10f02a5eb13f3d
+      note: Pinned upstream subtree at JoostdeWinter/square-packing 21d944c4 (964 files verified against
+        upstream-subtree.sha256) and lower-bounds-56.zip (SHA-256 9641ca15ac63213db22ad32854efb0bc0575d7c0beeb646fd6931f50ae183452).
+    note: MIT licence. Replayed end-to-end across all 197 K1 certificate folders (73,234 directions, 1,250,245,386
+      nodes, 10.16 CPU-h) with 100% archive match plus 346/346 quarter-mass controls (Q) and 99/100 controls
+      (N) refused.
+  - id: V-de-winter-1039-mixedproj-checker
+    program: mixedproj.cpp (from lower-bounds-56.zip)
+    author: Joost de Winter (with OpenAI GPT-6.2 Astra)
+    provenance: external
+    language:
+    - C++
+    - Python
+    methods:
+    - interval-certified
+    role: decides
+    summary: 'Exact integer mixed-angle outward projection kernel deciding the 13 base mixed-measure direction
+      runs (n = 101, 122, 145; 9,671 directions) in issue #1039 (lower-bounds-56.zip) and inherited by #1060
+      mixed-L2/L3.'
+    source:
+    - packing/resources/web/de-winter-lower-bounds-2026-11-19/acquisition/sources.json
+    - packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/k2-and-x.json
+    versions:
+    - revision: 21d944c43098e2261ab7d713cd10f02a5eb13f3d
+      note: Contained inside followup/mass_reserve/lower-bounds-56.zip (SHA-256 9641ca15ac63213db22ad32854efb0bc0575d7c0beeb646fd6931f50ae183452).
+    note: MIT licence. Replayed across all 13/13 K2 runs (9,671/9,671 directions PASS, 0.7734 CPU-h) with
+      Control X (quarter-weight mutation) refused (UNDECIDED).
+  - id: V-de-winter-r1-independent-octagon-checker
+    program: rr1_sample_resumed.py + independent C++ exact octagon decider
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    - C++
+    methods:
+    - interval-certified
+    role: decides
+    summary: 'Independent frozen Stage 4 R1 exact-integer octagon decider covering the nine-certificate
+      stratified sample across issues #1041 and #1042 (8/9 complete certificates DECIDED, 1,465/1,800 bins
+      accepted, 0 gaps).'
+    source:
+    - packing/resources/web/de-winter-lower-r1-review-2026-11-20/programs/rr1_sample_resumed.py
+    - packing/resources/web/de-winter-lower-r1-review-2026-11-20/README.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: OpenAI Codex
+        setting: Stage 4 R1 blind review freeze (think-dhjz), separately prompted
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: 'Frozen before reading producer C++ sources; decides 8/9 complete sample certificates independently
+          (4/4 #1041 and 4/5 #1042) as a sample corroboration beside full producer-code replay.'
+    note: Receipts retained in packing/resources/web/de-winter-lower-r1-review-2026-11-20/ and wave-b-master-summary.json.
+  - id: V-de-winter-r2-independent-derived-checker
+    program: rr2_strips.py + rr2_envelope.py + rr2_envelope.cpp + rr2_selftest.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    - C++
+    methods:
+    - interval-certified
+    role: decides
+    summary: 'Independent frozen Stage 4 R2 checker for #1042 repeated-strip, four-region envelope, and
+      corner-reweighting transfers (C2, C3, C6, C7) plus six mutated controls.'
+    source:
+    - packing/resources/web/de-winter-1042-r2-review-2026-11-20/programs/rr2_strips.py
+    - packing/resources/web/de-winter-1042-r2-review-2026-11-20/programs/rr2_envelope.py
+    - packing/resources/web/de-winter-1042-r2-review-2026-11-20/programs/rr2_envelope.cpp
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: OpenAI Codex
+        setting: Stage 4 R2 blind review freeze (think-bgi2), separately prompted
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: C2, C3, and self-test ran strictly from the frozen independent checker (Apple Clang 21 arm64
+          disclosed for C3 long-double widening); C6 and C7 audited anchor D0 identity and replayed the
+          240-interval local corner repair.
+    note: Receipts retained in packing/resources/web/de-winter-1042-r2-review-2026-11-20/ and wave-b-master-summary.json.
+  - id: V-de-winter-1060-lower-suite
+    program: wall-bounds/replay.py, overnight/combined.py, fine_verify, reserve, wallplus, baseline, mixed,
+      wall, small_search + C++17 kernels (gram.cpp, octagon.cpp, mixedproj.cpp, regional.cpp, weighted.cpp,
+      intervals.cpp, footprints.cpp)
+    author: Joost de Winter (with OpenAI GPT-6.2 Astra / Codex)
+    provenance: external
+    language:
+    - Python
+    - C++
+    methods:
+    - interval-certified
+    role: decides
+    summary: 'Producer exact-integer and exact-rational verification suite across all six proof families
+      of issue #1060 Attachment D (lower-bounds-{A,B,C,D}.zip) and the two issue #1042 exclusive counts
+      (n = 18, 20).'
+    source:
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/b2-all-summary.json
+    versions:
+    - sha256: efc7a02b00b4231145c971295e94fbaec6820c18d00700b45dcc7da6b9dbf8bd
+      note: lower-bounds-A.zip (24,406,568 bytes, OR-18 external digest pin in acquisition.json).
+    - sha256: fbe704a02d7834ddbb93c2e71bb231824e2f40a2b256a241e219be4cd1cd5a7a
+      note: lower-bounds-B.zip (20,941,393 bytes, OR-18 external digest pin in acquisition.json).
+    - sha256: a671a2cba6152d3c38efef350a2b1abea3dab6ba7eebdb35b56273c9021dea4d
+      note: lower-bounds-C.zip (8,422,901 bytes, OR-18 external digest pin in acquisition.json).
+    - sha256: 1e1fd7ec9a42342f895434891e2b1a70be7e7bdffe7d612fb20e49a5e05aaf83
+      note: lower-bounds-D.zip (4,055,901 bytes, OR-18 external digest pin in acquisition.json; shared gram.cpp
+        97ba749f… and octagon.cpp 372cb24b…).
+    note: 'MIT licence. All four upstream ZIP archives (57,826,763 bytes total) remain external and digest-pinned
+      under OR-18. Replayed 97/97 counts PASS (95 #1060 + 2 #1042) in 10.6509 CPU-h plus 34/34 negative
+      controls refused in 0.1480 CPU-h.'
+  - id: V-de-winter-1060-review-clean-premises
+    program: verify_b2_premises.py.txt
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - interval-certified
+    - exact-algebraic
+    role: premises
+    summary: 'Frozen stdlib-only Python 3.14 clean-room verifier of the Stage 4 review of issue #1060: independently
+      verifies exact rational endpoints, relations, angular covers, wall cutoffs, all 86,256 parallel-chord
+      interval boxes, periodic weight reconstruction, line-gap losses, n = 279 Abel summation, mixed half-angle
+      gaps and overrides, local_corner premises, T-266 binding at n = 94, zero T-180/V0 contamination, and
+      12 mutated negative controls across all 95 active counts.'
+    source:
+    - packing/resources/web/de-winter-1060-review-2026-12-07/frozen/verify_b2_premises.py.txt
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      - producer-code
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: Stage 4 blind mathematical review lane (think-uz7g), separately prompted
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Stdlib-only Python 3.14 importing nothing from producer archives or sqpack. Because the same
+          Stage 4 review lane audited the five C++17 kernels, clean_room is false and the program sits at
+          after-reading on the independence ladder.
+    note: SHA-256 729851233b8a363b89e2a10daeab17714abc3935baf9b43f896bd647163f0451. Receipt retained at
+      packing/resources/web/de-winter-1060-review-2026-12-07/out/b2-clean-room-receipt.json.

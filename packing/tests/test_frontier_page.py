@@ -240,8 +240,10 @@ def test_a_correcting_bound_keeps_its_recency_and_names_what_it_corrects(
     # took n = 109 by monotonicity from 108; 210 since 7 December, when de Winter's
     # replayed and reviewed #1134 cut-and-insert bounds (T-362) took n = 132 and n = 133
     # above Karakuş's floor; 202 since 7 December, when Jiahao He's derived lower
-    # bounds (#1116, T-365) took n = 110 to 112 and 122 to 126 above Karakuş's floor.
-    assert len(corrected) == 202
+    # bounds (#1116, T-365) took n = 110 to 112 and 122 to 126 above Karakuş's floor;
+    # 162 since 7 December, when de Winter's replayed #1060 non-T-180 bounds (T-375)
+    # lifted 40 more counts off Karakuş's strip floor.
+    assert len(corrected) == 162
     seen = 0
     for attributes, cells in rows:
         n = int(attributes["data-n"] or 0)
@@ -258,11 +260,12 @@ def test_a_correcting_bound_keeps_its_recency_and_names_what_it_corrects(
         assert star["words"] == f"corrects {corrected[n]['credit']}", n
     assert seen == len(corrected)
     # n = 38 was the example until the merge of 2026-10-03 put Hosono's replayed
-    # certificate (T-074) above its corrected floor, and n = 82 until the third merge that
-    # day put T-076's replayed linear certificate above its own; n = 106, the least open
-    # case on Karakuş's floor, still stands on it.
-    case = next(case for case in tables.load_cases() if case["n"] == 106)
-    row = frontier.case_row(case, recent=True, corrects=corrected[106])
+    # certificate (T-074) above its corrected floor, n = 82 until the third merge that
+    # day put T-076's replayed linear certificate above its own, and n = 106 until
+    # 2026-12-07 put T-375 above its own; n = 127, the least open case remaining on
+    # Karakuş's verified floor with T-180 on its reported lane, still stands on it.
+    case = next(case for case in tables.load_cases() if case["n"] == 127)
+    row = frontier.case_row(case, recent=True, corrects=corrected[127])
     assert (
         '<td data-value="1"><span class="site-corrects">corrects Nagamochi 2005</span></td>'
     ) in row
@@ -270,7 +273,7 @@ def test_a_correcting_bound_keeps_its_recency_and_names_what_it_corrects(
     plain = frontier.case_row(case, recent=True)
     assert '<td data-value="1"></td>' in plain
     assert 'class="is-new-result"' not in plain
-    assert 'aria-label="n = 106: recent result; open its case record"' in plain
+    assert 'aria-label="n = 127: recent result; open its case record"' in plain
     assert "site-star" not in row + plain
     assert "data-corrects" not in plain
     # The heading still explains the correction tags; each recency marker now has its meaning.
@@ -403,12 +406,12 @@ def test_status_names_each_verified_lane_and_marks_a_reported_defect(cases) -> N
     assert tables.verification_origins(cases[5], evidence) == (
         "upper: replayed here; lower: external proof (not read here), audited here"
     )
-    assert tables.verification_origins(cases[106], evidence) == (
+    assert tables.verification_origins(cases[127], evidence) == (
         "upper: replayed here; lower: external proof (read here), audited here"
     )
-    # At 106 the reported lane is the closed form's since 2026-10-14 (T-180); at 123 it is
+    # At 127 the reported lane is the closed form's since 2026-10-14 (T-180); at 170 it is
     # still Green's DS7 value, whose argument is found defective.
-    assert "defect recorded" not in tables.case_disposition(cases[106], evidence)
+    assert "defect recorded" not in tables.case_disposition(cases[127], evidence)
     assert "reported lower: defect recorded" in tables.case_disposition(cases[170], evidence)
     assert "defect recorded" not in tables.case_disposition(cases[23], evidence)
     status = tables.STATUS.read_text(encoding="utf-8")
@@ -500,8 +503,8 @@ def test_a_closed_form_carries_its_decimal_and_the_decimal_is_the_exact_value(
         '<span class="site-approx">= 3.9716</span>'
     )
     assert frontier.bound_approx_html(cases[12]["reported_lower_bound"]) == ""
-    assert frontier.bound_approx_html(cases[18]["reported_lower_bound"]) == (
-        '<span class="site-approx">= 4.705</span>'
+    assert frontier.bound_approx_html(cases[94]["reported_lower_bound"]) == (
+        '<span class="site-approx">= 9.97225</span>'
     )
     assert frontier.bound_approx_html(cases[5]["reported_upper_bound"]) == (
         '<span class="site-approx">≈ 2.70710678…</span>'

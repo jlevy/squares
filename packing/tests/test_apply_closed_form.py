@@ -31,8 +31,24 @@ def test_the_lanes_it_raises_and_the_ones_it_leaves() -> None:
     # 2026-12-07: de Winter's replayed #1134 cut-and-insert bounds (T-362) hold stronger
     # reported and verified lanes at 132 and 133; Jiahao He's derived lower bounds
     # (#1116, T-365) hold a stronger reported and verified lane at 110 (while 111, 112
-    # and 126 keep T-180 on the reported lane above T-365's verified floor).
-    assert len(raised) == 141
+    # and 126 keep T-180 on the reported lane above T-365's verified floor); de Winter's
+    # replayed #1060 non-T-180 lower bounds (T-375) lift 44 counts cleanly above T-180
+    # (104-107, 111-115, 128-131, 134-138, 160-163, 187-190, 216-219, 247-250, 279-283,
+    # 314-318), bringing the remaining T-180 closed-form lanes from 141 to 97.
+    assert len(raised) == 97
+    t375_lifted = {
+        *range(104, 108),
+        *range(111, 116),
+        *range(128, 132),
+        *range(134, 139),
+        *range(160, 164),
+        *range(187, 191),
+        *range(216, 220),
+        *range(247, 251),
+        *range(279, 284),
+        *range(314, 319),
+    }
+    assert not t375_lifted & raised
     assert not {110, 116, 132, 133, 139, 164, 191, 220, 251, 284, 319} & raised
     # The later fine-net adoption now holds a stronger lane at 108.
     assert 108 not in raised
@@ -166,7 +182,7 @@ def test_the_generator_redrafts_a_raised_record_as_held_and_a_fresh_one_without_
     knows nothing of it, leaves the lane to this tool."""
     from devtools import generate_frontier_case as generator  # noqa: PLC0415
 
-    n = 106
+    n = 127
     held = (tool.FRONTIER / f"n-{n:03d}.md").read_text(encoding="utf-8")
     assert tool.carried(held)
     availability = generator.load_availability()

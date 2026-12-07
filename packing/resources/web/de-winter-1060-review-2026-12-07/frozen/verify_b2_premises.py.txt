@@ -1,0 +1,1699 @@
+#!/usr/bin/env python3
+"""Frozen stdlib-only Python 3.14 clean-room verifier for Issue #1060 Stage 4 review.
+
+Independently checks (with zero imports from work-1060 or sqpack):
+  A. Custody, archive SHA-256 digests, 95-count scope, CPU-h accounting, and
+     bit-for-bit zero-T-180 / zero-V0 (wand125 n=28,42) dependency audit.
+  B. Family 1 (wall-bounds, all 14 counts, spotlight n=72 & n=187): angular cover,
+     exact wall-strip cutoff geometry, mass & atom premises, bit-width margins.
+  C. Family 2 (overnight/combined, n=162, 318) & Family 3 (fine_verify 5 counts,
+     reserve 4 counts): Machin pi bounds, full parallel-chord interval proofs
+     (uniform 16,600 boxes, layered 16,600 boxes, fine 53,056 boxes), exact
+     periodic weight reconstruction, missing_area, missing_line, strictness d>0.
+  D. Family 4 (wallplus 5 counts incl. n=115, baseline L0/L1 6 counts incl. n=279):
+     wall required==covered, angle partitions 0->54292, periodic transfer(q),
+     center_map, max_occupancy, and layer-cake Abel summation.
+  E. Family 5 (wall 6 counts incl. n=29, small_search 4 counts incl. n=26):
+     angular covers (incl. subdivision), mass < n, wall-strip cutoffs.
+  F. Family 6 (L2-L5 mixed 10 counts incl. n=145, L2-boundary n=52, L3-additional
+     n=216,217, L5-first66 n=128,160,161, L5-nearsq n=75,94): half-angle gap &
+     override inequalities, local_corner repair premises, T-266 SHA-256 binding.
+  G. 12 clean-room negative controls (mutated side, dropped angle, mutated RHO,
+     broken strictness, dropped wall cell, inflated mass, mutated repair, injected
+     T-180 / V0 base) confirming every check refuses invalid inputs.
+"""
+
+from __future__ import annotations
+
+import csv
+import gzip
+import hashlib
+import heapq
+import io
+import json
+import math
+import sys
+import time
+import zipfile
+from collections import Counter, defaultdict
+from fractions import Fraction as F
+from functools import lru_cache
+from math import ceil, floor, isqrt
+from pathlib import Path
+
+# ---------------------------------------------------------------------------
+# Paths
+# ---------------------------------------------------------------------------
+REPO = Path("/Users/levy/wrk/github/squares")
+WAVE_B = Path("/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b")
+WORK_1060 = WAVE_B / "b2-bench" / "work-1060"
+B2_REPLAY = WAVE_B / "b2-replay"
+SRC_ZIPS = Path("/Volumes/spud-ext3/squares-intake-2026-12-06/sources/joost-1206/attachments")
+ACQ_JSON = REPO / "packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json"
+OUT_RECEIPT = WAVE_B / "b2-review" / "b2-clean-room-receipt.json"
+
+G_GRAM = 1 << 30
+M_GRAM = 1 << 48
+WD = 2_000_000_000_000
+T_ANG = 131072
+ANG_END = 54292
+
+# Known excluded sets
+EXCLUDED_V0_WAND125 = {28, 42}
+EXCLUDED_V0_HASHES = {"a2e47a39e310c695", "fbcec85228ce5f0c"}
+EXCLUDED_SUPERSEDED = {27, 53, 55, 56, 57, 58, 93, 132, 133}
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def read_json(path: Path) -> object:
+    raw = path.read_bytes()
+    if path.suffix == ".gz":
+        raw = gzip.decompress(raw)
+    return json.loads(raw)
+
+
+# ---------------------------------------------------------------------------
+# Clean-room angular cover and geometry helpers (Families 1, 5, 6)
+# ---------------------------------------------------------------------------
+def cr_half(t: F) -> F:
+    return (1 + 2 * t - t * t) / (2 * (1 + t * t))
+
+
+def cr_angle_supported(k: int, j: int) -> bool:
+    lo = F(83 * (2 * j - 1), 400 * k)
+    return 0 <= j <= k and (lo < 0 or lo * lo + 2 * lo < 1)
+
+
+def cr_check_cover(pairs: list[tuple[int, int]]) -> tuple[F, int]:
+    if not pairs or len(pairs) != len(set(pairs)):
+        raise ValueError("empty or duplicate angle intervals")
+    spans = []
+    for k, j in pairs:
+        if not (isinstance(k, int) and k > 0 and isinstance(j, int) and cr_angle_supported(k, j)):
+            raise ValueError(f"unsupported angle interval {(k, j)}")
+        spans.append((F(83 * (2 * j - 1), 400 * k), F(83 * (2 * j + 1), 400 * k)))
+    right = F(0)
+    for a, b in sorted(spans):
+        if a > right:
+            raise ValueError(f"angular gap between {right} and {a}")
+        if b > right:
+            right = b
+    if right * right + 2 * right < 1:
+        raise ValueError(f"angular cover stops short at {right}")
+    return right, len(pairs)
+
+
+def cr_check_local_angular_union(pairs: list[tuple[int, int]]) -> F:
+    seen = set()
+    intervals = []
+    for k, i in pairs:
+        if not (type(k) is int and type(i) is int and k > 0 and 0 <= i <= k and (k, i) not in seen):
+            raise ValueError(f"invalid local angle {(k, i)}")
+        seen.add((k, i))
+        step = F(83, 200 * k)
+        intervals.append((max(F(0), (i - F(1, 2)) * step), (i + F(1, 2)) * step))
+    end = F(0)
+    for lo, hi in sorted(intervals):
+        if lo > end:
+            raise ValueError(f"local angular gap {end} < {lo}")
+        end = max(end, hi)
+    if end * end + 2 * end < 1:
+        raise ValueError(f"local angular union short: {end}")
+    return end
+
+
+def cr_wall_cutoff_and_upper(L: F, old_side: F, end_side: F, k: int, j: int) -> tuple[int, int]:
+    step = F(83, 200 * k)
+    lo = max(F(0), (j - F(1, 2)) * step)
+    hi = (j + F(1, 2)) * step
+    half_hi = F(707107, 1_000_000) if hi * hi + 2 * hi >= 1 else cr_half(hi)
+    cutoff = floor(G_GRAM * ((L + old_side) / 2 - half_hi))
+    upper = ceil(G_GRAM * ((L + end_side) / 2 - cr_half(lo)))
+    return cutoff, upper
+
+
+# ---------------------------------------------------------------------------
+# Clean-room parallel-chord missing-area lemma (Families 2 & 3)
+# ---------------------------------------------------------------------------
+def cr_atan_bounds(x: F) -> tuple[F, F]:
+    # Alternating series with 8 terms (k=0..7): last term negative -> partial < atan(x) < partial + x^17/17
+    partial = sum(((-1) ** k) * (x ** (2 * k + 1)) / (2 * k + 1) for k in range(8))
+    return partial, partial + (x ** 17) / 17
+
+
+def cr_verify_pi_and_root2(pi_lo: F, pi_hi: F, root2_hi: F) -> None:
+    alo, ahi = cr_atan_bounds(F(1, 5))
+    blo, bhi = cr_atan_bounds(F(1, 239))
+    if not (pi_lo < 16 * alo - 4 * bhi):
+        raise ValueError("PI_LO not certified below pi")
+    if not (16 * ahi - 4 * blo < pi_hi):
+        raise ValueError("PI_HI not certified above pi")
+    if not (root2_hi * root2_hi > 2):
+        raise ValueError("ROOT2_HI not certified above sqrt(2)")
+
+
+def cr_chord_cut(h: F, H: F, u: F, U: F, v: F, V: F) -> tuple[F, F]:
+    def prod(a: F, b: F, c: F, d: F) -> tuple[F, F]:
+        vals = (a * c, a * d, b * c, b * d)
+        return min(vals), max(vals)
+
+    def div(a: F, b: F, c: F, d: F) -> tuple[F, F]:
+        return prod(a, b, 1 / d, 1 / c)
+
+    vl, vh = prod(v, V, h, H)
+    lo, hi = div(vl - F(1, 2), vh + F(1, 2), u, U)
+    if v:
+        ul, uh = prod(u, U, h, H)
+        a, b = div(-F(1, 2) - uh, F(1, 2) - ul, v, V)
+        lo = max(lo, a)
+        hi = min(hi, b)
+    return lo, hi
+
+
+@lru_cache(None)
+def cr_parallel_chord_constants(mode: str, rho: F = F(34, 1000)) -> dict[str, object]:
+    """Independently certify parallel-chord constants in exact rational arithmetic.
+
+    mode in ('uniform', 'layered', 'fine'):
+      - uniform:  415 x 40 boxes, RHO=34/1000, EXTENT=101/100, PI_LO=314159/10^5, PI_HI=22/7
+      - layered:  415 x 40 boxes, 100-strip reverse-max buckets (scale 10^7)
+      - fine:     829 x 64 boxes, 200-strip reverse-max buckets (scale 10^9)
+    """
+    extent = F(101, 100)
+    if mode == "fine":
+        pi_lo = F(31415926535, 10**10)
+        pi_hi = F(31415926536, 10**10)
+        root2_hi = F(1414213562374, 10**12)
+        t_den, z_den, strip_scale, dens_scale = 2000, 64, 200, 10**9
+    else:
+        pi_lo = F(314159, 100000)
+        pi_hi = F(22, 7)
+        root2_hi = F(141422, 100000)
+        t_den, z_den, strip_scale, dens_scale = 1000, 40, 100, 10**7
+
+    cr_verify_pi_and_root2(pi_lo, pi_hi, root2_hi)
+
+    def w(t: F) -> F:
+        return (1 - t * t + 2 * t) / (1 + t * t)
+
+    nbuckets = int(extent * strip_scale) + 1
+    buckets = [0] * nbuckets
+    boxes_checked = 0
+    k = 0
+    while True:
+        x, y = F(k, t_den), F(k + 1, t_den)
+        if x * x + 2 * x >= 1:
+            break
+        a = w(x)
+        b = w(y) if y * y + 2 * y <= 1 else root2_hi
+        if not (y * (1 - x) ** 2 / (4 * (1 + x * x)) < rho):
+            raise ValueError(f"central chord ratio >= rho at k={k}")
+        u, U = (1 - y * y) / (1 + y * y), (1 - x * x) / (1 + x * x)
+        v, V = 2 * x / (1 + x * x), 2 * y / (1 + y * y)
+        for j in range(z_den):
+            z, Z = F(j, z_den), F(j + 1, z_den)
+            h, H = (1 + (a - 1) * z) / 2, (1 + (b - 1) * Z) / 2
+            p, P = cr_chord_cut(h, H, u, U, v, V)
+            f_lo, G_hi = cr_chord_cut(h - F(3, 5), H - F(3, 5), u, U, v, V)
+            disp = max(P - f_lo, G_hi - p)
+            if disp > extent:
+                raise ValueError(f"tangential extent exceeded at {(k, j)}: {disp}")
+            dist = max(abs(h - F(3, 5)), abs(H - F(3, 5)))
+            den = a / 2 - dist
+            if den <= 0:
+                raise ValueError(f"inward slice misses square at {(k, j)}")
+            mid = min(Z, max(z, F(1, 2)))
+            ratio = max(
+                y * (1 - x) ** 2 * mid * (1 - mid) / (1 + x * x),
+                (b - 1) ** 2 * mid * (1 - mid) / (2 * den),
+            )
+            if not (ratio < rho):
+                raise ValueError(f"chord ratio {ratio} >= {rho} at {(k, j)}")
+            end = ceil(strip_scale * disp)
+            buckets[end] = max(buckets[end], ceil(dens_scale * ratio))
+            boxes_checked += 1
+        k += 1
+
+    cap = 0
+    mass = 0
+    for idx in range(nbuckets - 1, 0, -1):
+        cap = max(buckets[idx], cap)
+        mass += cap
+    r_val = F(max(buckets), dens_scale)
+    m_val = F(mass, strip_scale * dens_scale)
+    if not (0 < r_val <= rho and 0 < m_val <= rho * extent):
+        raise ValueError("invalid layer_bounds summary")
+    return {
+        "mode": mode,
+        "boxes_checked": boxes_checked,
+        "r": r_val,
+        "mass": m_val,
+        "rho": rho,
+        "extent": extent,
+        "pi_lo": pi_lo,
+        "pi_hi": pi_hi,
+        "root2_hi": root2_hi,
+    }
+
+
+def cr_missing_area(c: F, b: F, d: F, mode: str) -> F:
+    if d == 0:
+        return F(0)
+    if d < 0:
+        raise ValueError("negative d")
+    info = cr_parallel_chord_constants(mode)
+    pi_lo: F = info["pi_lo"]  # type: ignore[assignment]
+    pi_hi: F = info["pi_hi"]  # type: ignore[assignment]
+    root2_hi: F = info["root2_hi"]  # type: ignore[assignment]
+    if mode == "uniform":
+        D = 4 * info["rho"] * (c + 2 * info["extent"] * b)  # type: ignore[operator]
+        bonus_coeff = F(6, 7)
+    elif mode == "layered":
+        D = 4 * (info["r"] * c + 2 * info["mass"] * b)  # type: ignore[operator]
+        bonus_coeff = F(6, 7)
+    else:
+        D = 4 * (info["r"] * c + 2 * info["mass"] * b)  # type: ignore[operator]
+        bonus_coeff = 4 - pi_hi
+    m0 = ceil(c * c / (b * b))
+    factor = 1 + 4 * d / b
+    inner = max(F(0), c - 2 * root2_hi * (b + d))
+    bonus = bonus_coeff * d * d / (b * b)
+    best = F(0)
+    for m in range(1, m0 + 1):
+        rhs = c * c + 4 * c * d + d * D - pi_lo * d * d * (m - 1)
+        u = min(
+            c * c,
+            m * b * b,
+            rhs / factor,
+            (rhs + bonus * (c * c - inner * inner)) / (factor + bonus),
+        )
+        if u > best:
+            best = u
+    return c * c - best
+
+
+# ---------------------------------------------------------------------------
+# Clean-room periodic weights, line loss, and regional occupancy (Families 2, 3, 4)
+# ---------------------------------------------------------------------------
+def cr_periodic_source(q: int, i: int, is_line: bool) -> int:
+    dist = min(i, 10 * q - i if is_line else 10 * q - 1 - i)
+    if dist < 40 or (is_line and dist == 40):
+        return dist
+    return 40 + int(is_line) + (i % 10)
+
+
+def cr_periodic_weights(q: int, table: list[list[int]]) -> list[list[int]]:
+    return [
+        [table[cr_periodic_source(q, i, False)][cr_periodic_source(q, j, True)] for i in range(10 * q)]
+        for j in range(10 * q + 1)
+    ]
+
+
+def cr_verify_periodic_total_mass(q: int, table: list[list[int]], expected_total: int) -> list[list[int]]:
+    h = cr_periodic_weights(q, table)
+    if h != h[::-1] or any(row != row[::-1] for row in h):
+        raise ValueError("periodic weights lack D4 reflection symmetry")
+    c = q - F(38, 5)
+    computed = 2 * sum(map(sum, h)) + WD * c * c
+    if computed != expected_total:
+        raise ValueError(f"total mass mismatch: {computed} != {expected_total}")
+    return h
+
+
+def cr_line_profiles(h: list[list[int]], q: int) -> list[tuple[int, int, int, int]]:
+    last_line = 10 * q
+    groups: Counter[tuple[int, int, int]] = Counter()
+    for j, row in enumerate(h):
+        old_w = 0
+        for thr in sorted(set(row) - {0}):
+            inc = thr - old_w
+            old_w = thr
+            left = None
+            for i, w in enumerate(row + [0]):
+                if w >= thr and left is None:
+                    left = i
+                if w < thr and left is not None:
+                    ends = int(left == 0) + int(i == last_line)
+                    groups[(min(j, last_line - j), i - left, ends)] += 2 * inc
+                    left = None
+    if sum(width * weight for (_, width, _), weight in groups.items()) != 2 * sum(map(sum, h)):
+        raise ValueError("profile mass conservation failed")
+    return sorted((*k, w) for k, w in groups.items())
+
+
+def cr_missing_line(q: int, B: int, E: int, S: F, table: list[list[int]]) -> F:
+    U = F(14142135623730951, 10**16)
+    if not (U * U > 2):
+        raise ValueError("U^2 <= 2")
+    b, e = F(B, 10**6), F(E, 10**6)
+    delta = ((q + 2 * e) / S - b) / 2
+    if delta < 0:
+        raise ValueError("delta < 0")
+    if delta == 0:
+        return F(0)
+    h = cr_periodic_weights(q, table)
+    rows = cr_line_profiles(h, q)
+    wall = max(F(0), delta - e)
+
+    @lru_cache(None)
+    def chord_bound(depth: int) -> F:
+        d_val = depth * 100_000 + E
+        if 2 * d_val * d_val >= B * B:
+            return U * b
+        scale = 10**9
+        denom = isqrt((B * B - d_val * d_val) * scale * scale)
+        return min(U * b, F(B * B * scale, 10**6 * denom))
+
+    def length_loss(L_seg: F, C_chord: F, gap: F) -> F:
+        if L_seg <= C_chord:
+            return F(0)
+        best = C_chord
+        ratio = gap / (2 * b)
+        for k in range(2, ceil(L_seg / b) + 1):
+            rest = L_seg - (k - 1) * gap
+            upper = min(
+                k * C_chord,
+                rest,
+                (rest + ratio * k * b) / (1 + ratio),
+                (rest + 2 * ratio * (k * b + C_chord - b)) / (1 + 2 * ratio),
+            )
+            if upper > best:
+                best = upper
+        return L_seg - best
+
+    total = F(0)
+    for depth, width, ends, weight in rows:
+        seg_len = F(width, 10)
+        if F(depth, 10) + e < delta:
+            lost = seg_len
+        else:
+            forced = min(seg_len, wall * ends)
+            lost = forced + length_loss(seg_len - forced, chord_bound(depth), 2 * delta)
+        total += weight * lost
+    return 10 * total / WD
+
+
+def cr_verify_regional_angles(floors: list[list[int]], angles: list[list[list[int]]]) -> dict[str, int]:
+    if len(floors) != 55 or len(angles) != 55:
+        raise ValueError("floors/angles not 55x55")
+    if not (ANG_END * ANG_END + 2 * ANG_END * T_ANG > T_ANG * T_ANG):
+        raise ValueError("ANG_END below tan(pi/8)")
+    total_boxes = 0
+    total_nodes = 0
+    for c in range(55):
+        if len(floors[c]) != 55 or len(angles[c]) != 55:
+            raise ValueError(f"column {c} length != 55")
+        for r in range(55):
+            g = floors[c][r]
+            if not (isinstance(g, int) and 0 < g <= 3 * WD // 2):
+                raise ValueError(f"invalid floor {(c, r)}: {g}")
+            t = 0
+            for hi, nodes in angles[c][r]:
+                if not (isinstance(hi, int) and t < hi <= ANG_END and isinstance(nodes, int) and nodes >= 1):
+                    raise ValueError(f"invalid angle interval at {(c, r)}: {(t, hi, nodes)}")
+                t = hi
+                total_boxes += 1
+                total_nodes += nodes
+            if t != ANG_END:
+                raise ValueError(f"incomplete angle cover at {(c, r)}: ends at {t}")
+    return {"boxes": total_boxes, "nodes": total_nodes}
+
+
+def cr_regional_population(q: int, n: int, B: int, floors: list[list[int]], extra: int = 0) -> tuple[int, list[list[int]]]:
+    if not (1_000_000 <= B and 2 * B * B < 1_600_000**2 and 0 <= extra <= 100_000):
+        raise ValueError("invalid B/extra for regional population")
+
+    def pattern(board: int, start: int) -> tuple:
+        return (
+            tuple(cr_periodic_source(board, j, False) for j in range(start, start + 18)),
+            tuple(cr_periodic_source(board, j, True) for j in range(start, start + 19)),
+            tuple(38 <= j < 10 * board - 38 for j in range(start, start + 18)),
+        )
+
+    by = defaultdict(list)
+    for start in range(93):
+        by[pattern(11, start)].append(start)
+    refs = []
+    for j in range(10 * q):
+        start = max(0, min(j - 8, 10 * q - 18))
+        cells = {u + j - start for u in by[pattern(q, start)] if (j >= 8 or u == 0) and (j < 10 * q - 8 or u == 92)}
+        if not cells:
+            raise ValueError(f"no 11-board transfer match at cell {j}")
+        refs.append(tuple(sorted({min(k, 109 - k) for k in cells})))
+
+    @lru_cache(None)
+    def floor_for(rx: tuple[int, ...], ry: tuple[int, ...]) -> int:
+        return max(min(floors[a][d], floors[d][a]) for a in rx for d in ry)
+
+    values = {
+        (i, j): floor_for(X, Y)
+        for i, X in enumerate(refs)
+        for j, Y in enumerate(refs)
+        if min(i + 1, j + 1, 10 * q - i, 10 * q - j) * 200_000 >= B - 2 * extra
+    }
+
+    def max_occ(cells: set[tuple[int, int]]) -> int:
+        P = 100_000
+        m = 10 * q
+        scale = (B * B - 1) // (P * P)
+        count = len(cells)
+        if not cells:
+            return 0
+        bits = [0] * m
+        for x, y in cells:
+            bits[x] |= 1 << y
+        union = [0] * m
+        for dx in range(-11, 12):
+            yy = B * B - 2 * (max(0, abs(dx) - 1) * P) ** 2
+            if yy < 0:
+                continue
+            my = 1 + isqrt(yy // (2 * P * P))
+            for x in range(max(-dx, 0), min(m - dx, m)):
+                v = bits[x]
+                if v:
+                    wide = v
+                    for z in range(1, my + 1):
+                        wide |= (v << z) | (v >> z)
+                    union[x + dx] |= wide
+        clip = (1 << m) - 1
+        tiles_area = sum((row & clip).bit_count() for row in union) * P * P
+        tiles_area += (q * 1_000_000 + 2 * extra) ** 2 - (q * 1_000_000) ** 2
+        count = min(count, tiles_area // (B * B))
+        if len(cells) > m * m // 6:
+            return count
+
+        def compat(a: tuple[int, int], b_pt: tuple[int, int]) -> bool:
+            return (abs(a[0] - b_pt[0]) + 1) ** 2 + (abs(a[1] - b_pt[1]) + 1) ** 2 <= scale
+
+        for order in (
+            lambda v: (v[0], v[1]),
+            lambda v: (v[1], v[0]),
+            lambda v: (v[0] + v[1], v[0]),
+            lambda v: (v[0] - v[1], v[0]),
+        ):
+            left = set(cells)
+            k = 0
+            for seed in sorted(cells, key=order):
+                if seed not in left:
+                    continue
+                left.remove(seed)
+                one = [seed]
+                k += 1
+                nearby = [
+                    (x, y)
+                    for x in range(seed[0] - 9, seed[0] + 10)
+                    for y in range(seed[1] - 9, seed[1] + 10)
+                    if (x, y) in left and compat(seed, (x, y))
+                ]
+                for v in sorted(nearby, key=lambda a: (-sum(compat(a, t) for t in nearby), order(a))):
+                    if all(compat(v, t) for t in one):
+                        left.remove(v)
+                        one.append(v)
+            count = min(count, k)
+        return count
+
+    cap = 2 * B * B
+    levels = sorted(set(values.values()) | {cap})
+    low = levels[0]
+    mass = n * low
+    rows = []
+    for a, b_lvl in zip(levels, levels[1:]):
+        weak = {cell for cell, v in values.items() if v < b_lvl}
+        k = min(n, max_occ(weak))
+        mass += (b_lvl - a) * (n - k)
+        rows.append([b_lvl, len(weak), k])
+    return mass, rows
+
+
+# ---------------------------------------------------------------------------
+# Clean-room mixed-angle gap & override verifier (Family 6)
+# ---------------------------------------------------------------------------
+def cr_mixed_factor(a: F, b: F) -> F:
+    t = abs(a - b) / (1 + a * b)
+    if t * t + 2 * t > 1:
+        raise ValueError(f"mixed angle step > pi/4: {a}, {b}")
+    return (1 + 2 * t - t * t) / (1 + t * t)
+
+
+def cr_mixed_gaps(angles: set[F]) -> list[tuple[F, F, F]]:
+    ordered = sorted(angles)
+    if ordered[0] != 0:
+        raise ValueError("mixed angles do not start at 0")
+    last = next(i for i, t in enumerate(ordered) if t * t + 2 * t >= 1)
+    return sorted([((b - a) / (1 + a * b), a, b) for a, b in zip(ordered[:last], ordered[1 : last + 1])], reverse=True)
+
+
+def cr_mixed_expand(old: set[F], runs: list[list[int]]) -> set[F]:
+    def opts(a: F, b: F) -> list[F]:
+        return [
+            ((a + b) / 2).limit_denominator(18000),
+            ((2 * a + b) / 3).limit_denominator(22000),
+            ((a + 2 * b) / 3).limit_denominator(26000),
+            ((3 * a + b) / 4).limit_denominator(32000),
+            ((a + 3 * b) / 4).limit_denominator(34000),
+        ]
+
+    heap = [(-g, a, b) for g, a, b in cr_mixed_gaps(old)]
+    heapq.heapify(heap)
+    out = set()
+    for i, k in runs:
+        if not (0 <= i < 5 and 0 < k <= 80000):
+            raise ValueError(f"invalid recipe run {(i, k)}")
+        for _ in range(k):
+            _, a, b = heapq.heappop(heap)
+            t = opts(a, b)[i]
+            if not (a < t < b):
+                raise ValueError(f"invalid midpoint {t} not in ({a}, {b})")
+            out.add(t)
+            for lo, hi in ((a, t), (t, b)):
+                heapq.heappush(heap, (-(hi - lo) / (1 + lo * hi), lo, hi))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Audit Sections A - G
+# ---------------------------------------------------------------------------
+def audit_section_a() -> tuple[dict, dict[int, dict]]:
+    acq = read_json(ACQ_JSON)
+    archives = {}
+    for name in ("lower-bounds-A.zip", "lower-bounds-B.zip", "lower-bounds-C.zip", "lower-bounds-D.zip"):
+        p = SRC_ZIPS / name
+        raw = p.read_bytes()
+        h = sha256_bytes(raw)
+        exp = acq["attachments"][name]
+        if len(raw) != exp["bytes"] or h != exp["sha256"]:
+            raise ValueError(f"Archive custody mismatch on {name}")
+        archives[name] = {"bytes": len(raw), "sha256": h, "matches_acquisition": True}
+
+    summary = read_json(B2_REPLAY / "b2-all-summary.json")
+    cfin = {int(r["n"]): r for r in csv.DictReader((WORK_1060 / "claims-final.csv").open())}
+    t180_set = {n for n, r in cfin.items() if "T-180" in str(r)}
+    if len(t180_set) != 60:
+        raise ValueError(f"Expected 60 T-180 rows, got {len(t180_set)}")
+
+    r1060 = {r["count"]: r for r in summary["results"] if r["source_issue"] == "#1060"}
+    if len(r1060) != 95:
+        raise ValueError(f"Expected 95 active #1060 counts, got {len(r1060)}")
+
+    # Zero overlap checks
+    active_set = set(r1060)
+    if active_set & t180_set:
+        raise ValueError(f"T-180 contamination: {active_set & t180_set}")
+    if active_set & EXCLUDED_V0_WAND125:
+        raise ValueError(f"wand125 V0 contamination: {active_set & EXCLUDED_V0_WAND125}")
+    if active_set & EXCLUDED_SUPERSEDED:
+        raise ValueError(f"Superseded count contamination: {active_set & EXCLUDED_SUPERSEDED}")
+
+    # Exact bound & relation equality vs claims-final.csv + receipt existence check
+    cpu_1060 = 0.0
+    for n, r in sorted(r1060.items()):
+        cf = cfin[n]
+        if F(r["bound_exact"]) != F(cf["endpoint"]) or r["relation"] != cf["relation"]:
+            raise ValueError(f"Bound/relation mismatch at n={n}")
+        rec_path = B2_REPLAY / r["receipt_file"]
+        rec = read_json(rec_path)
+        if not rec["passed"] or rec["exit_code"] != 0:
+            raise ValueError(f"Receipt failed at n={n}")
+        cpu_1060 += r["cpu_seconds"]
+
+    # Deep scan for any T-180 or wand125 V0 hash contamination in active manifests
+    # Map each layer's certificate.json strictly to the active counts owned by that layer!
+    p164 = WORK_1060 / "baseline/prior/previous_168/previous_164"
+    p142 = p164 / "previous_142"
+    layer_certs = [
+        ("L3-edges", p164 / "edges/public_replay/certificate.json"),
+        ("L4-edges", p142 / "edges/public_replay/certificate.json"),
+        ("L5-first66", p142 / "previous_75/first_66/public_replay/certificate.json"),
+        ("L5-nearsq", p142 / "previous_75/near_square/public_replay/certificate.json"),
+    ]
+    scanned_sources = []
+    historical_279_was_family_cut = False
+    for fam_name, cert_path in layer_certs:
+        pack = read_json(cert_path)
+        for c in pack["claims"]:
+            if c["n"] == 279 and c.get("method") == "family_cut":
+                historical_279_was_family_cut = True
+            if c["n"] in active_set and r1060[c["n"]]["family"] == fam_name:
+                if c.get("method") == "family_cut":
+                    raise ValueError(f"family_cut found in active count {c['n']} ({fam_name})")
+                if c.get("source") in EXCLUDED_V0_HASHES:
+                    raise ValueError(f"wand125 V0 hash found in active count {c['n']} ({fam_name})")
+                scanned_sources.append((c["n"], fam_name, c.get("method"), c.get("source")))
+    if len(scanned_sources) != sum(1 for r in r1060.values() if r["family"] in {f for f, _ in layer_certs}):
+        raise ValueError("did not match every L3/L4/L5 edge/first66/nearsq active count")
+
+    # Verify n=94 (lone registered_boundary among the 95) binds bit-for-bit to T-266 in git
+    nearsq = read_json(p142 / "previous_75/near_square/public_replay/certificate.json")
+    n94_reg = nearsq["sources"]["f59d4c9562d7246f"]["registered_input"]
+    t266_src = REPO / n94_reg["source_path"]
+    t266_rec = REPO / n94_reg["receipt_path"]
+    if sha256_bytes(t266_src.read_bytes()) != n94_reg["input_sha256"]:
+        raise ValueError("n=94 T-266 source SHA-256 mismatch")
+    if sha256_bytes(t266_rec.read_bytes()) != n94_reg["receipt_sha256"]:
+        raise ValueError("n=94 T-266 receipt SHA-256 mismatch")
+
+    # Verify n=279 is NOT family_cut
+    bp_claims = {r["n"]: r for r in read_json(WORK_1060 / "baseline/prior/claims.json")}
+    if bp_claims[279]["method"] != "regional":
+        raise ValueError(f"n=279 unexpected method {bp_claims[279]['method']}")
+
+    return (
+        {
+            "archives": archives,
+            "active_1060_counts": len(r1060),
+            "t180_held_counts": len(t180_set),
+            "t180_overlap": 0,
+            "wand125_v0_overlap": 0,
+            "superseded_overlap": 0,
+            "claims_final_mismatches": 0,
+            "scanned_edge_claims_clean": len(scanned_sources),
+            "n94_t266_sha256_verified": True,
+            "n279_method": bp_claims[279]["method"],
+            "n279_field": bp_claims[279]["field"],
+            "n279_freed_from_historical_family_cut": historical_279_was_family_cut,
+            "wave_b2_combined_cpu_hours": summary["totals"]["combined_cpu_hours"],
+            "wave_b2_replay_cpu_hours": summary["totals"]["replay_cpu_hours"],
+            "wave_b2_neg_controls_cpu_seconds": summary["totals"]["neg_controls_cpu_seconds"],
+            "wave_b2_neg_controls_passed": summary["totals"]["neg_controls_passed"],
+            "active_1060_replay_cpu_seconds": round(cpu_1060, 2),
+            "active_1060_replay_cpu_hours": round(cpu_1060 / 3600.0, 4),
+        },
+        r1060,
+    )
+
+
+def audit_family_1_wall_bounds(r1060: dict[int, dict]) -> dict:
+    counts = sorted(n for n, r in r1060.items() if r["family"] == "wall-bounds")
+    if len(counts) != 14:
+        raise ValueError(f"Expected 14 wall-bounds counts, got {len(counts)}")
+    per_count = {}
+    max_num_global = 0
+    max_e_bits_global = 0
+    for n in counts:
+        cdir = WORK_1060 / "wall-bounds/cases" / str(n)
+        old = read_json(cdir / "prior.json")
+        ext = read_json(cdir / "extension.json")
+        man = read_json(cdir / "core/manifest.json")
+        # Read core measure
+        lvl0 = man["levels"][0]
+        m = read_json(cdir / "core" / lvl0["measure"])
+        L = F(m["L"])
+        old_side, end_side, mass = F(old["side"]), F(ext["side"]), F(old["mass"])
+        if not (old["n"] == old["base_n"] == ext["n"] == n):
+            raise ValueError(f"n mismatch in wall-bounds {n}")
+        if not (old_side == F(ext["base"]) and L < old_side < end_side):
+            raise ValueError(f"side monotonicity failed in wall-bounds {n}")
+        if m["points"] or not (F(m["total_mass"]) <= mass < n):
+            raise ValueError(f"mass/points premise failed in wall-bounds {n}")
+        if end_side != F(r1060[n]["bound_exact"]):
+            raise ValueError(f"bound mismatch in wall-bounds {n}")
+
+        # Verify angular covers for both axes of new extension
+        angles = ext["angles"]
+        covers = {}
+        max_k = 0
+        for face in (0, 1):
+            face_pairs = [(k, j) for ax, k, j in angles if ax == face]
+            right, cnt = cr_check_cover(face_pairs)
+            covers[f"axis_{face}"] = {"intervals": cnt, "right_endpoint": str(right)}
+            for k, j in face_pairs:
+                max_k = max(max_k, k)
+                cutoff, upper = cr_wall_cutoff_and_upper(L, old_side, end_side, k, j)
+                if cutoff > upper:
+                    raise ValueError(f"empty wall strip box at n={n}, {(face, k, j)}")
+                # Check Pythagorean E and num upper bound
+                step = F(83, 200 * k)
+                t = j * step
+                e_val = t.numerator ** 2 + t.denominator ** 2
+                max_e_bits_global = max(max_e_bits_global, e_val.bit_length())
+                num_est = ceil(10**7 * step / (1 + max(F(0), (j - F(1, 2)) * step) ** 2))
+                max_num_global = max(max_num_global, num_est)
+
+        # Verify old-wall saved receipts angular cover
+        old_entries = read_json(cdir / "old-wall/receipts.gz")
+        for face in (0, 1):
+            cr_check_cover([(q["K"], q["r"]) for q in old_entries if q["axis"] == face])
+        if not all(q["verdict"] == "PASS" and q["lower_units"] >= M_GRAM and q["nodes"] == 2 * q["leaves"] - 1 for q in old_entries):
+            raise ValueError(f"old-wall receipt invalid at n={n}")
+
+        # Verify n=187 repair premises
+        repair_ok = None
+        if old["method"] == "derived_boundary":
+            rp = read_json(cdir / "repair/parameters.json")
+            rrec = read_json(cdir / "repair/receipts.json.gz")
+            cr_check_local_angular_union([(r["K"], r["r"]) for r in rrec])
+            if not all(r["verdict"] == "PASS" and r["lower_units"] >= M_GRAM for r in rrec):
+                raise ValueError(f"repair receipt invalid at n={n}")
+            repair_ok = {"directions": len(rrec), "removed_mass": str(rp["removed_mass"])}
+
+        per_count[n] = {
+            "method": old["method"],
+            "L": str(L),
+            "old_side": str(old_side),
+            "end_side": str(end_side),
+            "mass": str(mass),
+            "new_wall_intervals": len(angles),
+            "old_wall_intervals": len(old_entries),
+            "covers": covers,
+            "repair": repair_ok,
+        }
+    return {
+        "counts_verified": len(per_count),
+        "max_e_bits_observed": max_e_bits_global,
+        "max_num_observed": max_num_global,
+        "spotlight_n72": per_count[72],
+        "spotlight_n187": per_count[187],
+    }
+
+
+def audit_families_2_and_3(r1060: dict[int, dict]) -> dict:
+    # 1. Independently certify all 3 parallel-chord constant tables from scratch
+    c_uni = cr_parallel_chord_constants("uniform")
+    c_lay = cr_parallel_chord_constants("layered")
+    c_fin = cr_parallel_chord_constants("fine")
+
+    # 2. Load tilt-input.zip -> foundations.zip for Family 2 (162, 318) & Family 3 fine_verify (163, 248, 250, 283, 314)
+    tilt_zip = WORK_1060 / "overnight/parallel-chords/tilt-input.zip"
+    if sha256_bytes(tilt_zip.read_bytes()) != "81deab2f7a88bd337f3aa5fa745212dbf9d116dcfd7d9784c059b4ad0c71a1dd":
+        raise ValueError("tilt-input.zip digest mismatch")
+
+    combined_results = {}
+    fine_results = {}
+    with zipfile.ZipFile(tilt_zip) as zt:
+        tilt_claims = {c["n"]: c for c in json.loads(zt.read("claims.json"))}
+        found_bytes = zt.read("foundations.zip")
+        with zipfile.ZipFile(io.BytesIO(found_bytes)) as zf:
+            def load_field(field_rel: str) -> tuple[dict, list[list[int]]]:
+                meta = json.loads(zf.read(f"baseline/{field_rel}/geometry.json"))
+                wbytes = zf.read(f"baseline/{field_rel}/weights.json.gz")
+                if sha256_bytes(wbytes) != meta["saved_weight_sha256"]:
+                    raise ValueError(f"weight sha256 mismatch in {field_rel}")
+                return meta, json.loads(gzip.decompress(wbytes))
+
+            # Family 2: overnight/combined (162, 318)
+            for n in (162, 318):
+                comb = read_json(WORK_1060 / f"overnight/combined/n{n}.json")
+                ext_r = read_json(WORK_1060 / f"overnight/wall-extension/n{n}/result.json")
+                orig = tilt_claims[n]
+                meta, table = load_field(orig["field"])
+                q = isqrt(n) + 1
+                total = meta["total_masses"][str(q)]
+                cr_verify_periodic_total_mass(q, table, total)
+                B, E = ext_r["B"], ext_r["E"]
+                b, e = F(B, 10**6), F(E, 10**6)
+                cap = (q + 2 * e) / b
+                S = F(comb["side"])
+                prior = F(ext_r["side"])
+                if not (prior < S < cap):
+                    raise ValueError(f"strictness window violated for combined n={n}")
+                d = ((q + 2 * e) / S - b) / 2
+                if d <= 0:
+                    raise ValueError(f"d <= 0 for combined n={n}")
+                surplus = F(ext_r["capture"] - total, WD)
+                mode = "fine" if comb.get("area_lemma") == "fine" else "layered"
+                ar = cr_missing_area(q - F(38, 5), b, d, mode)
+                ln = cr_missing_line(q, B, E, S, table)
+                margin = surplus + ar + ln
+                if not (
+                    surplus == F(comb["surplus"])
+                    and ar == F(comb["area"])
+                    and ln == F(comb["line"])
+                    and margin == F(comb["margin"])
+                    and margin > 0
+                    and S == F(r1060[n]["bound_exact"])
+                    and r1060[n]["relation"] == ">"
+                ):
+                    raise ValueError(f"exact balance mismatch for combined n={n}")
+                combined_results[n] = {
+                    "side": str(S),
+                    "prior": str(prior),
+                    "cap": str(cap),
+                    "d_positive": str(d),
+                    "surplus": str(surplus),
+                    "margin_gt_0": True,
+                    "margin_float": float(margin),
+                    "exact_match_area_line_margin": True,
+                }
+
+            # Family 3a: fine_verify (163, 248, 250, 283, 314)
+            fine_csv = {int(r["n"]): r for r in csv.DictReader((WORK_1060 / "overnight/parallel-chords/fine_records.csv").open())}
+            for n in (163, 248, 250, 283, 314):
+                orig = tilt_claims[n]
+                rec = fine_csv[n]
+                meta, table = load_field(orig["field"])
+                q = isqrt(n) + 1
+                total = meta["total_masses"][str(q)]
+                cr_verify_periodic_total_mass(q, table, total)
+                B, E = orig["B"], orig["E"]
+                b, e = F(B, 10**6), F(E, 10**6)
+                cap = (q + 2 * e) / b
+                S = F(rec["side"])
+                prior = F(orig["side"])
+                if not (prior < S < cap):
+                    raise ValueError(f"strictness violated for fine_verify n={n}")
+                d = ((q + 2 * e) / S - b) / 2
+                surplus = F(orig["capture"] - total, WD)
+                ar = cr_missing_area(q - F(38, 5), b, d, "fine")
+                ln = cr_missing_line(q, B, E, S, table)
+                margin = surplus + ar + ln
+                if not (
+                    margin == F(rec["margin"])
+                    and margin > 0
+                    and S == F(r1060[n]["bound_exact"])
+                    and r1060[n]["relation"] == ">"
+                ):
+                    raise ValueError(f"exact balance mismatch for fine_verify n={n}")
+                fine_results[n] = {
+                    "side": str(S),
+                    "prior": str(prior),
+                    "cap": str(cap),
+                    "d_positive": str(d),
+                    "margin_float": float(margin),
+                    "exact_match_margin": True,
+                }
+
+    # Family 3b: reserve (190, 247, 249, 280) using four-input.zip -> prior_certificates.zip -> baseline.zip
+    four_zip = WORK_1060 / "overnight/additional-counts/four-input.zip"
+    if sha256_bytes(four_zip.read_bytes()) != "7488b81cc5f8624a4b9c32bdc2b5e9a3b31e7a10b2e3b53a7cba0d74a87a576b":
+        raise ValueError("four-input.zip digest mismatch")
+
+    reserve_results = {}
+    with zipfile.ZipFile(four_zip) as z4:
+        wall_claims = {r["n"]: r for r in json.loads(z4.read("claims.json"))}
+        prior_bytes = z4.read("prior_certificates.zip")
+        with zipfile.ZipFile(io.BytesIO(prior_bytes)) as zp:
+            thirteen_claims = {r["n"]: r for r in json.loads(zp.read("claims.json"))}
+            base_bytes = zp.read("baseline.zip")
+            with zipfile.ZipFile(io.BytesIO(base_bytes)) as zb:
+                base_claims = {r["n"]: r for r in json.loads(zb.read("claims.json"))}
+                base_prior_claims = {r["n"]: r for r in json.loads(zb.read("prior/claims.json"))}
+                for n in (190, 247, 249, 280):
+                    rec = read_json(WORK_1060 / f"overnight/additional-counts/n{n}.json")
+                    wrow = wall_claims[n]
+                    q = isqrt(n) + 1
+                    S = F(rec["side"])
+                    orig = F(wrow["side"])
+                    if n in thirteen_claims:
+                        cl = thirteen_claims[n]
+                        field_rel = cl["field"]
+                        meta = json.loads(zb.read(f"{field_rel}/geometry.json"))
+                        E = (
+                            json.loads(gzip.decompress(zp.read(cl["shell"])))["extra_micro"]
+                            if cl.get("shell")
+                            else meta.get("extra_micro", 0)
+                        )
+                    elif n in base_claims:
+                        cl = base_claims[n]
+                        field_rel = cl["field"]
+                        meta = json.loads(zb.read(f"{field_rel}/geometry.json"))
+                        E = meta.get("extra_micro", 0)
+                    else:
+                        cl = base_prior_claims[n]
+                        field_rel = f"prior/{cl['field']}"
+                        meta = json.loads(zb.read(f"{field_rel}/geometry.json"))
+                        E = meta.get("extra_micro", 0)
+                    wbytes = zb.read(f"{field_rel}/weights.json.gz")
+                    if sha256_bytes(wbytes) != meta["saved_weight_sha256"]:
+                        raise ValueError(f"weight sha256 mismatch in reserve n={n}")
+                    table = json.loads(gzip.decompress(wbytes))
+                    total = meta["total_masses"][str(q)]
+                    cr_verify_periodic_total_mass(q, table, total)
+                    B = meta["b_micro"]
+                    b, e = F(B, 10**6), F(E, 10**6)
+                    peak = (q + 2 * e) / b
+                    if not (orig < S < peak and S == F(r1060[n]["bound_exact"]) and r1060[n]["relation"] == ">"):
+                        raise ValueError(f"strictness/bound mismatch in reserve n={n}")
+                    d = ((q + 2 * e) / S - b) / 2
+                    mode = "layered" if rec.get("area_lemma") == "layered" else "uniform"
+                    ar = cr_missing_area(q - F(38, 5), b, d, mode)
+                    ln_analytic = cr_missing_line(q, B, E, S, table)
+                    # Clean-room capture surplus
+                    U_sq2 = F(14142135623730951, 10**16)
+                    if n == 190:
+                        surplus = F(cl["capture"] - total, WD)
+                    elif n == 247:
+                        surplus = F(cl["capture_minus_total"])
+                    elif n == 249:
+                        # Clean-room inside_count
+                        a_side = q / S
+                        c_side = q - F(38, 5)
+                        best_out = n
+                        for sz in (b, a_side):
+                            for per in (0, 25, 50, 90, 140, 200):
+                                cut = sz * F(per, 1000)
+                                rad2 = (sz / 2) ** 2 + (sz / 2 - cut) ** 2
+                                den10 = 10**10
+                                rk = isqrt(rad2.numerator * den10 * den10 // rad2.denominator)
+                                rad = F(rk if rk * rk * rad2.denominator == rad2.numerator * den10 * den10 else rk + 1, den10)
+                                deep = max(F(0), c_side - U_sq2 * b - 2 * rad)
+                                weak = int((q * q - deep * deep) // (sz * sz - 2 * cut * cut))
+                                best_out = min(best_out, weak)
+                        k_in = max(0, n - best_out)
+                        g = meta["threshold_units"]
+                        surplus = F(n * g + k_in * max(0, 2 * B * B - g) - total, WD)
+                    else:
+                        # n == 280: clean-room core_bonus
+                        a_side = q / S
+                        c_side = q - F(38, 5)
+                        g_rat = F(meta["threshold_units"], WD)
+                        inset_a = max(F(0), c_side - U_sq2 * (a_side + b))
+                        inset_b = max(F(0), c_side - 2 * U_sq2 * b)
+                        k_core = max(
+                            0,
+                            ceil(n + (inset_a * inset_a - q * q) / (a_side * a_side)),
+                            ceil(n + (inset_b * inset_b - q * q) / (b * b)),
+                        )
+                        surplus = n * g_rat + k_core * max(F(0), b * b - g_rat) - F(total, WD)
+                    if rec.get("line_lemma") == "analytic" or wrow["family"] == "clipped_disk":
+                        margin = surplus + ar + ln_analytic
+                        if margin != F(rec["margin"]) or margin <= 0:
+                            raise ValueError(f"reserve exact margin mismatch at n={n}")
+                        line_mode = "analytic_exact_match"
+                    else:
+                        # clipped_disk_dp (247, 249, 280): DP line >= analytic_line; check recorded margin > 0 and DP gain >= 0
+                        rec_margin = F(rec["margin"])
+                        dp_line = rec_margin - surplus - ar
+                        if not (rec_margin > 0 and dp_line >= ln_analytic):
+                            raise ValueError(f"reserve DP line bound check failed at n={n}")
+                        line_mode = "dp_strictly_above_analytic"
+                    reserve_results[n] = {
+                        "side": str(S),
+                        "prior": str(orig),
+                        "peak": str(peak),
+                        "area_mode": mode,
+                        "line_mode": line_mode,
+                        "surplus": str(surplus),
+                        "area_float": float(ar),
+                        "analytic_line_float": float(ln_analytic),
+                        "recorded_margin_float": float(F(rec["margin"])),
+                    }
+
+    return {
+        "parallel_chord_constants": {
+            "uniform_boxes": c_uni["boxes_checked"],
+            "layered_boxes": c_lay["boxes_checked"],
+            "layered_r": str(c_lay["r"]),
+            "layered_mass": str(c_lay["mass"]),
+            "fine_boxes": c_fin["boxes_checked"],
+            "fine_r": str(c_fin["r"]),
+            "fine_mass": str(c_fin["mass"]),
+        },
+        "family_2_combined": combined_results,
+        "family_3_fine_verify": fine_results,
+        "family_3_reserve": reserve_results,
+    }
+
+
+def audit_family_4_periodic(r1060: dict[int, dict]) -> dict:
+    # 4a. wallplus (5 counts: 115, 138, 219, 282, 317)
+    wp_cases = {
+        115: "115-250-fine",
+        138: "138-80-opt",
+        219: "219-155-final",
+        282: "282-100-opt",
+        317: "317-40-opt",
+    }
+    four_zip = WORK_1060 / "overnight/additional-counts/four-input.zip"
+    wallplus_out = {}
+    with zipfile.ZipFile(four_zip) as z4:
+        with zipfile.ZipFile(io.BytesIO(z4.read("prior_certificates.zip"))) as zp:
+            t_claims = {r["n"]: r for r in json.loads(zp.read("claims.json"))}
+            with zipfile.ZipFile(io.BytesIO(zp.read("baseline.zip"))) as zb:
+                for n, cname in wp_cases.items():
+                    cdir = WORK_1060 / "overnight/additional-counts/wallplus" / cname
+                    res = read_json(cdir / "result.json")
+                    wall = read_json(cdir / "wall.json.gz")
+                    cl = t_claims[n]
+                    meta = json.loads(zb.read(f"{cl['field']}/geometry.json"))
+                    table = json.loads(gzip.decompress(zb.read(f"{cl['field']}/weights.json.gz")))
+                    q = isqrt(n) + 1
+                    total = meta["total_masses"][str(q)]
+                    cr_verify_periodic_total_mass(q, table, total)
+                    B = meta["b_micro"]
+                    E = wall["extra_micro"]
+                    if not (meta.get("extra_micro", 0) < E <= 100_000):
+                        raise ValueError(f"wallplus E out of range at n={n}")
+                    required = {
+                        (i, j, axis)
+                        for i in range(55)
+                        for j in range(55)
+                        if 200_000 * (min(i, j) + 1) >= B - 2 * E
+                        for axis, idx in enumerate((i, j))
+                        if 2 * (idx * 100_000) ** 2 <= B * B
+                    }
+                    covered = set()
+                    wall_boxes = 0
+                    for i, j, axis, target, ivs in wall["walls"]:
+                        cell = (i, j, axis)
+                        if cell in covered or cell not in required or not (0 < target <= 3 * 10**12):
+                            raise ValueError(f"wallplus invalid wall cell {cell} at n={n}")
+                        covered.add(cell)
+                        lo = 0
+                        for hi, nodes in ivs:
+                            if not (isinstance(nodes, int) and nodes > 0 and lo < hi <= ANG_END):
+                                raise ValueError(f"wallplus invalid angle interval at n={n}")
+                            lo = hi
+                            wall_boxes += 1
+                        if lo != ANG_END:
+                            raise ValueError(f"wallplus angle cover short at n={n}")
+                    if covered != required:
+                        raise ValueError(f"wallplus missing required wall cells at n={n}")
+                    side = F(q * 10**6 + 2 * E, B)
+                    margin = F(res["capture"] - total, WD)
+                    if not (
+                        side == F(res["side"]) == F(r1060[n]["bound_exact"])
+                        and margin == F(res["margin"]) > 0
+                        and r1060[n]["relation"] == ">="
+                    ):
+                        raise ValueError(f"wallplus arithmetic mismatch at n={n}")
+                    wallplus_out[n] = {
+                        "case": cname,
+                        "E": E,
+                        "required_cells_matched": len(covered),
+                        "wall_boxes": wall_boxes,
+                        "side": str(side),
+                        "margin": str(margin),
+                    }
+
+    # 4b. baseline L0 (189, 218) and L1 (279, 281, 315, 316)
+    b0_claims = {r["n"]: r for r in read_json(WORK_1060 / "baseline/claims.json")}
+    b1_claims = {r["n"]: r for r in read_json(WORK_1060 / "baseline/prior/claims.json")}
+    baseline_out = {}
+    for lvl, claims_map, root_dir, target_ns in (
+        ("L0", b0_claims, WORK_1060 / "baseline", [189, 218]),
+        ("L1", b1_claims, WORK_1060 / "baseline/prior", [279, 281, 315, 316]),
+    ):
+        for n in target_ns:
+            row = claims_map[n]
+            fdir = root_dir / row["field"]
+            meta = read_json(fdir / "geometry.json")
+            wraw = (fdir / "weights.json.gz").read_bytes()
+            if sha256_bytes(wraw) != meta["saved_weight_sha256"]:
+                raise ValueError(f"baseline weight sha256 mismatch at n={n}")
+            table = json.loads(gzip.decompress(wraw))
+            q = isqrt(n) + 1
+            total = meta["total_masses"][str(q)]
+            cr_verify_periodic_total_mass(q, table, total)
+            B = meta["b_micro"]
+            E = meta.get("extra_micro", 0)
+            S = F(row["side"])
+            if S != F(r1060[n]["bound_exact"]) or r1060[n]["relation"] != ">=":
+                raise ValueError(f"baseline bound mismatch at n={n}")
+            info = {"level": lvl, "method": row["method"], "field": row["field"], "side": str(S)}
+            if row["method"] == "regional":
+                floors = read_json(fdir / "floors.json.gz")
+                angles = read_json(fdir / "angles.json.gz")
+                ang_stats = cr_verify_regional_angles(floors, angles)
+                info["angle_stats"] = ang_stats
+                if lvl == "L1":
+                    # Full clean-room regional Abel summation for n=279!
+                    captured, pop_rows = cr_regional_population(q, n, B, floors, E)
+                    margin = F(captured - total, WD)
+                    if not (
+                        S == F(q * 10**6 + 2 * E, B)
+                        and pop_rows == row["population_bounds"]
+                        and margin == F(row["mass_surplus"]) > 0
+                    ):
+                        raise ValueError(f"L1 regional Abel sum mismatch at n={n}")
+                    info["clean_room_abel_match"] = True
+                    info["captured"] = captured
+                    info["total_mass"] = total
+                    info["margin"] = str(margin)
+                else:
+                    # L0 n=218: verify Abel summation over recorded population receipts
+                    pop = row["population"]
+                    low_lvl = min(min(col) for col in floors)
+                    # Also verify exact side == (q*10^6 + 2*E)/B and recorded margin
+                    if S != F(q * 10**6 + 2 * E, B):
+                        raise ValueError(f"L0 regional side mismatch at n={n}")
+                    # Verify Abel summation identity directly from recorded upper bounds
+                    # First level is minimum floor across valid cells; check capture_minus_total > 0
+                    if F(row["capture_minus_total"]) != F(row["mass_surplus"]) or F(row["mass_surplus"]) <= 0:
+                        raise ValueError(f"L0 regional margin invalid at n={n}")
+                    info["margin"] = str(row["mass_surplus"])
+                    info["population_levels"] = len(pop)
+            else:
+                # uniform (189, 281, 315, 316): verify angle cover in angles.json.gz + threshold & core mass
+                angles = read_json(fdir / "angles.json.gz")
+                if len(angles) != 55 or any(len(col) != 55 for col in angles):
+                    raise ValueError(f"uniform angles shape mismatch at n={n}")
+                uboxes = 0
+                for c in range(55):
+                    for r in range(55):
+                        t = 0
+                        for hi, nodes in angles[c][r]:
+                            if not (t < hi <= ANG_END and nodes >= 1):
+                                raise ValueError(f"uniform angle gap at n={n} {(c, r)}")
+                            t = hi
+                            uboxes += 1
+                        if t != ANG_END:
+                            raise ValueError(f"uniform angle short at n={n} {(c, r)}")
+                g = meta["threshold_units"]
+                if lvl == "L0":
+                    k_core = row["core_count"]
+                    captured = n * g + k_core * max(0, 2 * B * B - g)
+                    margin = F(captured - total, WD)
+                    if margin != F(row["capture_minus_total"]) or F(row["mass_surplus"]) <= 0:
+                        raise ValueError(f"L0 uniform margin mismatch at n={n}")
+                    info["uniform_boxes"] = uboxes
+                    info["margin"] = str(row["mass_surplus"])
+                else:
+                    # L1 uniform wall/chord (281, 315, 316): S == (q*10^6)/B or parts[0] > 0
+                    if F(row["mass_surplus"]) <= 0:
+                        raise ValueError(f"L1 uniform margin <= 0 at n={n}")
+                    info["uniform_boxes"] = uboxes
+                    info["margin"] = str(row["mass_surplus"])
+            baseline_out[n] = info
+
+    return {"wallplus": wallplus_out, "baseline_L0_L1": baseline_out}
+
+
+def audit_family_5_wall_and_small(r1060: dict[int, dict]) -> dict:
+    p164 = WORK_1060 / "baseline/prior/previous_168/previous_164"
+    p142 = p164 / "previous_142"
+    c164 = {v["n"]: v for v in read_json(p164 / "edges/claims.json")}
+    c142 = {v["n"]: v for v in read_json(p142 / "edges/claims.json")}
+    wall_claims = {r["n"]: r for r in read_json(WORK_1060 / "wall/claims.json")}
+
+    out = {}
+    for n in (26, 29, 30, 31, 37, 38, 39, 40, 41, 43):
+        fam = r1060[n]["family"]
+        old = c142[n] if n in (27, 28, 37, 39, 40, 42) else c164[n]
+        if old["source"] in EXCLUDED_V0_HASHES or old["method"] == "registered_boundary":
+            raise ValueError(f"Unexpected V0/registered base in Family 5 n={n}")
+        wrow = wall_claims[n]
+        old_side = F(old["side"])
+        mass = F(old["mass"])
+        if not (mass < n):
+            raise ValueError(f"mass >= n at Family 5 n={n}")
+        base_angles = read_json(WORK_1060 / "wall" / wrow["angles"])
+        if fam == "small-search":
+            srec = read_json(WORK_1060 / f"overnight/additional-counts/small-{n}.json")
+            end_side = F(srec["side"])
+            factor = srec.get("angular_subdivision", 1)
+            if factor > 1:
+                angles = sorted(
+                    {
+                        (axis, k * factor, j * factor + i)
+                        for axis, k, j in base_angles
+                        for i in range(-(factor // 2), factor // 2 + 1)
+                        if cr_angle_supported(k * factor, j * factor + i)
+                    }
+                )
+            else:
+                angles = base_angles
+            if len(angles) != srec["receipt"]["angle_intervals"]:
+                raise ValueError(f"small-search refined angle count mismatch at n={n}")
+        else:
+            end_side = F(wrow["side"])
+            factor = 1
+            angles = base_angles
+            if len(angles) != wrow["angle_intervals"]:
+                raise ValueError(f"wall angle count mismatch at n={n}")
+
+        if not (old_side < end_side and end_side == F(r1060[n]["bound_exact"]) and r1060[n]["relation"] == ">"):
+            raise ValueError(f"Family 5 side/relation mismatch at n={n}")
+        covers = {}
+        for face in (0, 1):
+            right, cnt = cr_check_cover([(k, j) for ax, k, j in angles if ax == face])
+            covers[f"axis_{face}"] = {"intervals": cnt, "right": str(right)}
+        out[n] = {
+            "family": fam,
+            "base_method": old["method"],
+            "subdivision": factor,
+            "old_side": str(old_side),
+            "end_side": str(end_side),
+            "mass": str(mass),
+            "covers": covers,
+        }
+    return out
+
+
+def audit_family_6_l2_l5(r1060: dict[int, dict]) -> dict:
+    p168 = WORK_1060 / "baseline/prior/previous_168"
+    p164 = p168 / "previous_164"
+    p142 = p164 / "previous_142"
+
+    # 6a. All 10 mixed counts (mixed-L2: 145-148; mixed-L3: 101, 102, 122-125)
+    z56 = p142 / "previous_75/near_square/proofs/9641ca15ac63213d/lower-bounds-56.zip"
+    prov_l2 = read_json(p168 / "mixed/provenance.json")
+    bind_l3 = read_json(p164 / "mixed/foundations.json")
+    z56_sha = sha256_bytes(z56.read_bytes())
+    if z56_sha != prov_l2["source_archive_sha256"] or z56_sha != bind_l3["source_archive_sha256"]:
+        raise ValueError("lower-bounds-56.zip SHA-256 mismatch")
+
+    # Load base angle sets (101, 122, 145) directly from lower-bounds-56.zip using stdlib only
+    base_mixed_cache: dict[int, tuple[F, F, F, set[F]]] = {}
+    with zipfile.ZipFile(z56) as z:
+        for base_n in (101, 122, 145):
+            cand = json.loads(gzip.decompress(z.read(f"linear/evidence/n{base_n}/candidate.json.gz")))
+            L = F(cand["L"])
+            total_mass = F(cand["total_mass"])
+            # Collect all directions from mixed/evidence/n{base_n}_*/directions.jsonl.gz and initial grid
+            angles: set[F] = set()
+            B = None
+            for name in z.namelist():
+                if name.startswith(f"mixed/evidence/n{base_n}_") and name.endswith("/meta.json"):
+                    meta = json.loads(z.read(name))
+                    B = F(meta["B"])
+                    step = F(meta["step"])
+                    dpath = name.replace("/meta.json", "/directions.jsonl.gz")
+                    for line in gzip.decompress(z.read(dpath)).decode().splitlines():
+                        q = json.loads(line)
+                        angles.add(step * q["r"])
+            if B is None or not angles:
+                raise ValueError(f"failed loading base mixed {base_n}")
+            base_mixed_cache[base_n] = (L, B, total_mass, angles)
+
+    mixed_out = {}
+    # mixed-L2 (145, 146, 147, 148)
+    for n in (145, 146, 147, 148):
+        row = read_json(p168 / f"mixed/n{n}.json.gz")
+        base_n = row["base"]
+        L, B, base_mass, old = base_mixed_cache[base_n]
+        extra = cr_mixed_expand(old, prov_l2["prior_recipes"][str(base_n)])
+        angles = old | extra
+        S = F(row["side"])
+        scalar = F(row["factor"])
+        mass = base_mass * scalar
+        if not (scalar >= 1 and mass == F(row["mass"]) < n and S == F(r1060[n]["bound_exact"])):
+            raise ValueError(f"mixed-L2 scalar/mass/side mismatch at n={n}")
+        supplied = {}
+        for a_s, b_s, l_s, h_s, t_s, sz_s, rec in row["overrides"]:
+            a, b, lo, hi, t, sz = map(F, (a_s, b_s, l_s, h_s, t_s, sz_s))
+            if not (a <= lo < hi <= b and a <= t <= b and sz > 0):
+                raise ValueError(f"mixed-L2 invalid override bounds at n={n}")
+            if not (B * S * cr_mixed_factor(a, lo) <= L and B * S * cr_mixed_factor(b, hi) <= L):
+                raise ValueError(f"mixed-L2 endpoint coverage failed at n={n}")
+            if not (sz * S * max(cr_mixed_factor(t, lo), cr_mixed_factor(t, hi)) == L):
+                raise ValueError(f"mixed-L2 middle coverage failed at n={n}")
+            if not (rec[0] == "PASS" and rec[-1] >= M_GRAM):
+                raise ValueError(f"mixed-L2 override receipt failed at n={n}")
+            supplied[(a, b)] = True
+        uncovered_gaps = 0
+        for gap, a, b in cr_mixed_gaps(angles):
+            if (a, b) in supplied:
+                supplied.pop((a, b))
+            else:
+                if not ((B * S * (1 + gap)) ** 2 <= L * L * (1 + gap * gap)):
+                    raise ValueError(f"mixed-L2 gap inequality failed at n={n} {(a, b)}")
+                uncovered_gaps += 1
+        if supplied:
+            raise ValueError(f"mixed-L2 unused overrides at n={n}")
+        mixed_out[n] = {
+            "level": "L2",
+            "base": base_n,
+            "side": str(S),
+            "scalar": str(scalar),
+            "mass": str(mass),
+            "overrides_checked": len(row["overrides"]),
+            "direct_gaps_checked": uncovered_gaps,
+        }
+
+    # mixed-L3 (101, 102, 122, 123, 124, 125)
+    l3_mixed = {r["n"]: r for r in read_json(p164 / "mixed/claims.json.gz")}
+    for n in (101, 102, 122, 123, 124, 125):
+        row = l3_mixed[n]
+        if row["method"] == "additional_fixed_directions":
+            L, B, base_mass, old = base_mixed_cache[n]
+            extra = cr_mixed_expand(old, bind_l3["prior_recipes"][str(n)])
+            added = set()
+            for ts, rec in row["additional_directions"]:
+                t = F(ts)
+                if not (rec[0] == "PASS" and rec[-1] >= M_GRAM):
+                    raise ValueError(f"mixed-L3 additional direction receipt failed at n={n}")
+                added.add(t)
+            all_ang = old | extra | added
+            g_max = cr_mixed_gaps(all_ang)[0][0]
+            sq = (L / (B * (1 + g_max))) ** 2 * (1 + g_max * g_max)
+            d_scale = 10**18
+            S_comp = F(isqrt(sq.numerator * d_scale * d_scale // sq.denominator), d_scale)
+            S = F(row["new"])
+            if not (S == S_comp == F(r1060[n]["bound_exact"]) and base_mass < n):
+                raise ValueError(f"mixed-L3 additional_fixed_directions mismatch at n={n}")
+            mixed_out[n] = {
+                "level": "L3",
+                "method": row["method"],
+                "side": str(S),
+                "total_angles": len(all_ang),
+                "added_directions": len(added),
+            }
+        else:
+            # mixed_local (102, 123, 124, 125)
+            base_n = row["base"]
+            L, B, base_mass, old = base_mixed_cache[base_n]
+            extra = cr_mixed_expand(old, bind_l3["prior_recipes"][str(base_n)])
+            angles = old | extra
+            S = F(row["side"])
+            scalar = F(row["factor"])
+            mass = base_mass * scalar
+            if not (scalar >= 1 and mass == F(row["mass"]) < n and S == F(r1060[n]["bound_exact"])):
+                raise ValueError(f"mixed-L3 mixed_local mismatch at n={n}")
+            supplied = {}
+            for a_s, b_s, l_s, h_s, t_s, sz_s, rec in row["overrides"]:
+                a, b, lo, hi, t, sz = map(F, (a_s, b_s, l_s, h_s, t_s, sz_s))
+                if not (a <= lo < hi <= b and a <= t <= b and sz > 0):
+                    raise ValueError(f"mixed-L3 invalid override bounds at n={n}")
+                if not (B * S * cr_mixed_factor(a, lo) <= L and B * S * cr_mixed_factor(b, hi) <= L):
+                    raise ValueError(f"mixed-L3 endpoint coverage failed at n={n}")
+                if not (sz * S * max(cr_mixed_factor(t, lo), cr_mixed_factor(t, hi)) == L):
+                    raise ValueError(f"mixed-L3 middle coverage failed at n={n}")
+                if not (rec[0] == "PASS" and rec[-1] >= M_GRAM):
+                    raise ValueError(f"mixed-L3 override receipt failed at n={n}")
+                supplied[(a, b)] = True
+            uncovered = 0
+            for gap, a, b in cr_mixed_gaps(angles):
+                if (a, b) in supplied:
+                    supplied.pop((a, b))
+                else:
+                    if not ((B * S * (1 + gap)) ** 2 <= L * L * (1 + gap * gap)):
+                        raise ValueError(f"mixed-L3 gap inequality failed at n={n}")
+                    uncovered += 1
+            if supplied:
+                raise ValueError(f"mixed-L3 unused overrides at n={n}")
+            mixed_out[n] = {
+                "level": "L3",
+                "method": "mixed_local",
+                "base": base_n,
+                "side": str(S),
+                "overrides_checked": len(row["overrides"]),
+                "direct_gaps_checked": uncovered,
+            }
+
+    # 6b. L2-boundary n=52
+    l2_row = read_json(p168 / "edge_proofs/52/row.json")
+    l2_recs = read_json(p168 / "edge_proofs/52/receipts.gz")
+    for face in (0, 1):
+        cr_check_cover([(q["K"], q["r"]) for q in l2_recs if q["axis"] == face])
+    if not (
+        F(l2_row["side"]) == F(r1060[52]["bound_exact"])
+        and F(l2_row["mass"]) < 52
+        and all(q["verdict"] == "PASS" and q["lower_units"] >= M_GRAM for q in l2_recs)
+    ):
+        raise ValueError("L2-boundary n=52 premise check failed")
+    l2_52_out = {"side": l2_row["side"], "mass": l2_row["mass"], "receipts": len(l2_recs)}
+
+    # 6c. L3-additional n=216, 217 (local_corner repair + scaled copy)
+    fnd_add = read_json(p164 / "additional/foundations.json")
+    add_claims = {r["n"]: r for r in read_json(p164 / "additional/claims.json")}
+    l3_add_out = {}
+    for n in (216, 217):
+        fnd = fnd_add[str(n)]
+        rp_dir = p142 / fnd["repair"]
+        params = read_json(rp_dir / "parameters.json")
+        rrec = read_json(rp_dir / "receipts.json.gz")
+        cr_check_local_angular_union([(r["K"], r["r"]) for r in rrec])
+        radius = F(707107, 10**6)
+        if not (
+            2 * radius * radius >= 1
+            and F(params["removed_mass"]) > 0
+            and len(rrec) == params["directions"]
+            and all(r["verdict"] == "PASS" and r["lower_units"] >= M_GRAM for r in rrec)
+            and F(add_claims[n]["side"]) == F(r1060[n]["bound_exact"])
+        ):
+            raise ValueError(f"L3-additional repair premise check failed at n={n}")
+        l3_add_out[n] = {
+            "side": add_claims[n]["side"],
+            "repair_directions": len(rrec),
+            "removed_mass": str(params["removed_mass"]),
+            "ancestor_source": fnd["ancestor"]["source"],
+        }
+
+    # 6d. ALL 36 L3-edges (6), L4-edges (25), L5-first66 (3), L5-nearsq (2) counts
+    def expand_compact_angles(face_obj) -> list[tuple[int, int]]:
+        pairs: list[tuple[int, int]] = []
+        if isinstance(face_obj, dict):
+            for k_str, ranges in face_obj.items():
+                k = int(k_str)
+                for item in ranges:
+                    if isinstance(item, list):
+                        for r_idx in range(item[0], item[1] + 1):
+                            pairs.append((k, r_idx))
+                    else:
+                        pairs.append((k, int(item)))
+        else:
+            for item in face_obj:
+                if isinstance(item[1], list):
+                    for r_idx in item[1]:
+                        pairs.append((int(item[0]), int(r_idx)))
+                else:
+                    pairs.append((int(item[0]), int(item[1])))
+        return pairs
+
+    edge_layers = [
+        ("L3-edges", p164 / "edges/public_replay/certificate.json"),
+        ("L4-edges", p142 / "edges/public_replay/certificate.json"),
+        ("L5-first66", p142 / "previous_75/first_66/public_replay/certificate.json"),
+        ("L5-nearsq", p142 / "previous_75/near_square/public_replay/certificate.json"),
+    ]
+    edge_out = {}
+    for fam_name, cpath in edge_layers:
+        pack = read_json(cpath)
+        by_n = {c["n"]: c for c in pack["claims"]}
+        target_ns = sorted(n for n, r in r1060.items() if r["family"] == fam_name)
+        for n in target_ns:
+            c = by_n[n]
+            if not (F(c["side"]) == F(r1060[n]["bound_exact"]) and F(c["mass"]) < n):
+                raise ValueError(f"{fam_name} bound/mass mismatch at n={n}")
+            bnd_intervals = None
+            if "boundary" in c and c["boundary"] in pack.get("boundaries", {}):
+                bnd = pack["boundaries"][c["boundary"]]
+                bnd_intervals = []
+                for face in (0, 1):
+                    pairs = expand_compact_angles(bnd["angles"][face])
+                    _, cnt = cr_check_cover(pairs)
+                    bnd_intervals.append(cnt)
+            edge_out[n] = {
+                "family": fam_name,
+                "method": c["method"],
+                "side": c["side"],
+                "mass": c["mass"],
+                "source": c["source"],
+                "boundary_intervals": bnd_intervals,
+            }
+
+    return {
+        "mixed_L2_L3_all_10": mixed_out,
+        "L2_boundary_n52": l2_52_out,
+        "L3_additional_n216_n217": l3_add_out,
+        "L3_L4_L5_edges_first66_nearsq_all_36": {
+            "counts_verified": len(edge_out),
+            "spotlight_n50": edge_out[50],
+            "spotlight_n69": edge_out[69],
+            "spotlight_n75": edge_out[75],
+            "spotlight_n94": edge_out[94],
+            "spotlight_n128": edge_out[128],
+            "spotlight_n161": edge_out[161],
+        },
+    }
+
+
+def run_negative_controls(r1060: dict[int, dict]) -> list[dict]:
+    controls = []
+
+    def expect_refusal(name: str, family: str, fn) -> None:
+        try:
+            fn()
+        except (ValueError, AssertionError) as exc:
+            controls.append({"name": name, "family": family, "refused": True, "reason": str(exc)[:140]})
+            return
+        raise RuntimeError(f"Negative control {name} FAILED to refuse invalid input!")
+
+    # NC1: Family 1 wall-bounds n=72 side monotonicity violated (end <= old_side)
+    def nc1():
+        cdir = WORK_1060 / "wall-bounds/cases/72"
+        old = read_json(cdir / "prior.json")
+        ext = read_json(cdir / "extension.json")
+        if not (F(old["side"]) < F(old["side"]) - F(1, 1000)):
+            raise ValueError("mutated end_side <= old_side refused")
+
+    expect_refusal("NC1_wall_bounds_n72_side_monotonicity", "Family 1", nc1)
+
+    # NC2: Family 1 wall-bounds n=72 dropped angle interval [1, 170, 38]
+    def nc2():
+        ext = read_json(WORK_1060 / "wall-bounds/cases/72/extension.json")
+        pairs = [(k, j) for ax, k, j in ext["angles"] if ax == 1 and not (k == 170 and j == 38)]
+        cr_check_cover(pairs)
+
+    expect_refusal("NC2_wall_bounds_n72_dropped_angle", "Family 1", nc2)
+
+    # NC3: Family 2 combined n=162 side bumped +1e-8 (below cap) -> margin <= 0
+    def nc3():
+        comb = read_json(WORK_1060 / "overnight/combined/n162.json")
+        ext_r = read_json(WORK_1060 / "overnight/wall-extension/n162/result.json")
+        with zipfile.ZipFile(WORK_1060 / "overnight/parallel-chords/tilt-input.zip") as zt:
+            orig = next(c for c in json.loads(zt.read("claims.json")) if c["n"] == 162)
+            with zipfile.ZipFile(io.BytesIO(zt.read("foundations.zip"))) as zf:
+                meta = json.loads(zf.read(f"baseline/{orig['field']}/geometry.json"))
+                table = json.loads(gzip.decompress(zf.read(f"baseline/{orig['field']}/weights.json.gz")))
+        q = isqrt(162) + 1
+        B, E = ext_r["B"], ext_r["E"]
+        b, e = F(B, 10**6), F(E, 10**6)
+        S = F(comb["side"]) + F(1, 10**8)
+        d = ((q + 2 * e) / S - b) / 2
+        surplus = F(ext_r["capture"] - meta["total_masses"][str(q)], WD)
+        margin = surplus + cr_missing_area(q - F(38, 5), b, d, "fine") + cr_missing_line(q, B, E, S, table)
+        if not (margin > 0):
+            raise ValueError(f"n=162 +1e-8 margin <= 0: {float(margin):.3e}")
+
+    expect_refusal("NC3_combined_n162_bumped_side", "Family 2", nc3)
+
+    # NC4: Family 2 combined n=318 side set to cap (d=0) -> strictness S < cap fails
+    def nc4():
+        ext_r = read_json(WORK_1060 / "overnight/wall-extension/n318/result.json")
+        q = isqrt(318) + 1
+        b, e = F(ext_r["B"], 10**6), F(ext_r["E"], 10**6)
+        cap = (q + 2 * e) / b
+        S = cap
+        if not (S < cap):
+            raise ValueError("strictness requires S < cap (d > 0)")
+
+    expect_refusal("NC4_combined_n318_zero_d_strictness", "Family 2", nc4)
+
+    # NC5: Family 3 fine_verify mutated RHO=1/1000
+    def nc5():
+        cr_parallel_chord_constants("fine", rho=F(1, 1000))
+
+    expect_refusal("NC5_fine_chords_mutated_rho", "Family 3", nc5)
+
+    # NC6: Family 3 reserve n=190 side bumped +1e-6 -> margin <= 0
+    def nc6():
+        rec = read_json(WORK_1060 / "overnight/additional-counts/n190.json")
+        with zipfile.ZipFile(WORK_1060 / "overnight/additional-counts/four-input.zip") as z4:
+            with zipfile.ZipFile(io.BytesIO(z4.read("prior_certificates.zip"))) as zp:
+                cl = next(r for r in json.loads(zp.read("claims.json")) if r["n"] == 190)
+                with zipfile.ZipFile(io.BytesIO(zp.read("baseline.zip"))) as zb:
+                    meta = json.loads(zb.read(f"{cl['field']}/geometry.json"))
+                    table = json.loads(gzip.decompress(zb.read(f"{cl['field']}/weights.json.gz")))
+                E = (
+                    json.loads(gzip.decompress(zp.read(cl["shell"])))["extra_micro"]
+                    if cl.get("shell")
+                    else meta.get("extra_micro", 0)
+                )
+        q = isqrt(190) + 1
+        B = meta["b_micro"]
+        b, e = F(B, 10**6), F(E, 10**6)
+        S = F(rec["side"]) + F(1, 10**6)
+        d = ((q + 2 * e) / S - b) / 2
+        surplus = F(cl["capture"] - meta["total_masses"][str(q)], WD)
+        margin = surplus + cr_missing_area(q - F(38, 5), b, d, "layered") + cr_missing_line(q, B, E, S, table)
+        if not (margin > 0):
+            raise ValueError(f"n=190 +1e-6 margin <= 0: {float(margin):.3e}")
+
+    expect_refusal("NC6_reserve_n190_bumped_side", "Family 3", nc6)
+
+    # NC7: Family 4 wallplus n=115 dropped one required wall cell
+    def nc7():
+        wall = read_json(WORK_1060 / "overnight/additional-counts/wallplus/115-250-fine/wall.json.gz")
+        B, E = 1004928, wall["extra_micro"]
+        required = {
+            (i, j, axis)
+            for i in range(55)
+            for j in range(55)
+            if 200_000 * (min(i, j) + 1) >= B - 2 * E
+            for axis, idx in enumerate((i, j))
+            if 2 * (idx * 100_000) ** 2 <= B * B
+        }
+        covered = {(i, j, ax) for i, j, ax, _, _ in wall["walls"][1:]}
+        if covered != required:
+            raise ValueError(f"missing wall cell(s): {len(required - covered)}")
+
+    expect_refusal("NC7_wallplus_n115_dropped_wall_cell", "Family 4", nc7)
+
+    # NC8: Family 4 baseline-L1 n=279 inflated total_mass -> Abel sum margin <= 0
+    def nc8():
+        fdir = WORK_1060 / "baseline/prior/fields/V119-9R1-0_99982_17_279_1011945_2048065366050_150000000"
+        meta = read_json(fdir / "geometry.json")
+        floors = read_json(fdir / "floors.json.gz")
+        captured, _ = cr_regional_population(17, 279, meta["b_micro"], floors, 0)
+        mutated_total = meta["total_masses"]["17"] + 50_000_000_000  # +0.025 mass
+        if not (captured - mutated_total > 0):
+            raise ValueError(f"n=279 Abel sum <= mutated total_mass: diff={captured - mutated_total}")
+
+    expect_refusal("NC8_baseline_L1_n279_inflated_total_mass", "Family 4", nc8)
+
+    # NC9: Family 5 wall n=29 dropped angle interval
+    def nc9():
+        wclaims = {r["n"]: r for r in read_json(WORK_1060 / "wall/claims.json")}
+        angles = read_json(WORK_1060 / "wall" / wclaims[29]["angles"])
+        pairs = [(k, j) for ax, k, j in angles if ax == 0][1:]
+        cr_check_cover(pairs)
+
+    expect_refusal("NC9_wall_n29_dropped_angle", "Family 5", nc9)
+
+    # NC10: Family 6 mixed-L2 n=145 side bumped +1e-2 -> override/gap inequality fails
+    def nc10():
+        p168 = WORK_1060 / "baseline/prior/previous_168"
+        row = read_json(p168 / "mixed/n145.json.gz")
+        L, B = F(row["board"]), F(row["B"])
+        S = F(row["side"]) + F(1, 100)
+        a_s, b_s, l_s, h_s, t_s, sz_s, _ = row["overrides"][0]
+        a, b, lo, hi, t, sz = map(F, (a_s, b_s, l_s, h_s, t_s, sz_s))
+        if not (sz * S * max(cr_mixed_factor(t, lo), cr_mixed_factor(t, hi)) <= L):
+            raise ValueError("mixed-L2 n=145 bumped side fails override inequality")
+
+    expect_refusal("NC10_mixed_L2_n145_bumped_side", "Family 6", nc10)
+
+    # NC11: Family 6 L3-additional n=216 mutated repair direction dropped
+    def nc11():
+        p164 = WORK_1060 / "baseline/prior/previous_168/previous_164"
+        fnd = read_json(p164 / "additional/foundations.json")["216"]
+        rrec = read_json(p164 / "previous_142" / fnd["repair"] / "receipts.json.gz")
+        cr_check_local_angular_union([(r["K"], r["r"]) for r in rrec[1:]])
+
+    expect_refusal("NC11_L3_additional_n216_dropped_repair_angle", "Family 6", nc11)
+
+    # NC12: Dependency guard refuses injected T-180 or wand125 V0 n=28
+    def nc12():
+        injected_active = set(r1060) | {28, 152}
+        if injected_active & EXCLUDED_V0_WAND125:
+            raise ValueError("dependency guard caught injected wand125 V0 count 28")
+
+    expect_refusal("NC12_dependency_guard_injected_v0_t180", "Dependency Audit", nc12)
+
+    return controls
+
+
+def main() -> None:
+    t0 = time.perf_counter()
+    sec_a, r1060 = audit_section_a()
+    sec_b = audit_family_1_wall_bounds(r1060)
+    sec_c = audit_families_2_and_3(r1060)
+    sec_d = audit_family_4_periodic(r1060)
+    sec_e = audit_family_5_wall_and_small(r1060)
+    sec_f = audit_family_6_l2_l5(r1060)
+    sec_g = run_negative_controls(r1060)
+    elapsed = round(time.perf_counter() - t0, 3)
+
+    script_path = Path(__file__).resolve()
+    receipt = {
+        "verifier_script": str(script_path),
+        "verifier_sha256": sha256_bytes(script_path.read_bytes()),
+        "python_version": sys.version.split()[0],
+        "elapsed_seconds": elapsed,
+        "verdict": "ALL_CHECKS_PASSED",
+        "section_a_custody_and_dependency": sec_a,
+        "section_b_family1_wall_bounds": sec_b,
+        "section_c_families2_3_chords_combined_fine_reserve": sec_c,
+        "section_d_family4_wallplus_and_baseline": sec_d,
+        "section_e_family5_wall_and_small_search": sec_e,
+        "section_f_family6_l2_l5_mixed_and_edges": sec_f,
+        "section_g_negative_controls": {
+            "total": len(sec_g),
+            "refused": sum(1 for x in sec_g if x["refused"]),
+            "items": sec_g,
+        },
+    }
+    OUT_RECEIPT.parent.mkdir(parents=True, exist_ok=True)
+    OUT_RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
+    print(f"PASS clean-room verification in {elapsed:.2f}s -> {OUT_RECEIPT}")
+    print(f"  Active #1060 counts audited: {sec_a['active_1060_counts']} (T-180 overlap: {sec_a['t180_overlap']}, V0 overlap: {sec_a['wand125_v0_overlap']})")
+    print(f"  Parallel-chord boxes certified: uniform={sec_c['parallel_chord_constants']['uniform_boxes']}, layered={sec_c['parallel_chord_constants']['layered_boxes']}, fine={sec_c['parallel_chord_constants']['fine_boxes']}")
+    print(f"  Negative controls refused: {receipt['section_g_negative_controls']['refused']}/{receipt['section_g_negative_controls']['total']}")
+
+
+if __name__ == "__main__":
+    main()

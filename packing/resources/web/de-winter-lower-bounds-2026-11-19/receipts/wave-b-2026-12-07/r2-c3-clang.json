@@ -1,0 +1,273 @@
+{
+ "program": "rr2_envelope.py",
+ "E": 40,
+ "claims": {
+  "K137e": {
+   "n": 137,
+   "side": "59406523/5000000",
+   "seam": "59406523/10000000",
+   "r": "707107/1000000",
+   "disk": false,
+   "hypotheses": {
+    "r_squared_at_least_half": true,
+    "regions_fit_in_anchor": true,
+    "overlap_inside_board": true,
+    "on_grid": true
+   },
+   "mass_upper": {
+    "exact": "94144003366475584595611845421/687194767360000000000000000",
+    "approx": 136.99755562480362
+   },
+   "mass_lower": {
+    "exact": "188288006732151956571698195799/1374389534720000000000000000",
+    "approx": 136.99755562422212
+   },
+   "bracket_width": 5.815037144388007e-10,
+   "slack_upper": {
+    "exact": "1679761844415404388154579/687194767360000000000000000",
+    "approx": 0.0024443751963778115
+   },
+   "slabs": 24924,
+   "cells": 47020860,
+   "straddling_cells": 0,
+   "stated_mass": {
+    "exact": "856248861612082059903249/6250000000000000000000",
+    "approx": 136.99981785793312
+   },
+   "lower_at_most_stated": true,
+   "upper_at_most_stated": true,
+   "stated_minus_upper": 0.002262233129507396,
+   "decided": true,
+   "refused": false,
+   "anchor": "followup/envelopes/162--719881-12.881-100-uniform_finish/proof/k100.json.gz",
+   "anchor_side": "12881/1000",
+   "anchor_mass": {
+    "exact": "6195294667572573961101/38313604031114600000",
+    "approx": 161.69960577296135
+   },
+   "same_primitives_as_repeated_anchor": true
+  },
+  "K138e": {
+   "n": 138,
+   "side": "59410049/5000000",
+   "seam": "59410049/10000000",
+   "r": "707107/1000000",
+   "disk": true,
+   "hypotheses": {
+    "r_squared_at_least_half": true,
+    "regions_fit_in_anchor": true,
+    "overlap_inside_board": true,
+    "on_grid": true
+   },
+   "mass_upper": {
+    "exact": "189662578441751906976950045587/1374389534720000000000000000",
+    "approx": 137.9976881738926
+   },
+   "mass_lower": {
+    "exact": "94831289220475184843735375819/687194767360000000000000000",
+    "approx": 137.9976881733094
+   },
+   "bracket_width": 5.831951344438814e-10,
+   "slack_upper": {
+    "exact": "3177349608093023049954413/1374389534720000000000000000",
+    "approx": 0.0023118261073927157
+   },
+   "slabs": 24924,
+   "cells": 47121924,
+   "straddling_cells": 104,
+   "stated_mass": {
+    "exact": "862499976939436770424411/6250000000000000000000",
+    "approx": 137.99999631030988
+   },
+   "lower_at_most_stated": true,
+   "upper_at_most_stated": true,
+   "stated_minus_upper": 0.0023081364172759834,
+   "decided": true,
+   "refused": false,
+   "anchor": "followup/envelopes/162--719881-12.881-100-uniform_finish/proof/k100.json.gz",
+   "anchor_side": "12881/1000",
+   "anchor_mass": {
+    "exact": "6195294667572573961101/38313604031114600000",
+    "approx": 161.69960577296135
+   },
+   "same_primitives_as_repeated_anchor": true
+  },
+  "K162e": {
+   "n": 162,
+   "side": "2576221/200000",
+   "seam": "2576221/400000",
+   "r": "707107/1000000",
+   "disk": true,
+   "hypotheses": {
+    "r_squared_at_least_half": true,
+    "regions_fit_in_anchor": true,
+    "overlap_inside_board": true,
+    "on_grid": true
+   },
+   "mass_upper": {
+    "exact": "111323517798519999450327212753/687194767360000000000000000",
+    "approx": 161.99703939276515
+   },
+   "mass_lower": {
+    "exact": "3478859931187342834719789239/21474836480000000000000000",
+    "approx": 161.99703939200114
+   },
+   "bracket_width": 7.640173706661984e-10,
+   "slack_upper": {
+    "exact": "2034513800000549672787247/687194767360000000000000000",
+    "approx": 0.002960607234855051
+   },
+   "slabs": 27808,
+   "cells": 60348764,
+   "straddling_cells": 140,
+   "stated_mass": {
+    "exact": "4049990903333908078118291/25000000000000000000000",
+    "approx": 161.99963613335632
+   },
+   "lower_at_most_stated": true,
+   "upper_at_most_stated": true,
+   "stated_minus_upper": 0.0025967405911781756,
+   "decided": true,
+   "refused": false,
+   "anchor": "followup/envelopes/162--719881-12.881-100-uniform_finish/proof/k100.json.gz",
+   "anchor_side": "12881/1000",
+   "anchor_mass": {
+    "exact": "6195294667572573961101/38313604031114600000",
+    "approx": 161.69960577296135
+   },
+   "same_primitives_as_repeated_anchor": true
+  },
+  "K161f": {
+   "n": 161,
+   "side": "8036307/625000",
+   "seam": "18553/5000",
+   "r": "707107/1000000",
+   "disk": false,
+   "hypotheses": {
+    "r_squared_at_least_half": true,
+    "regions_fit_in_anchor": true,
+    "overlap_inside_board": true,
+    "on_grid": true
+   },
+   "mass_upper": {
+    "exact": "221273045229773785914804358383/1374389534720000000000000000",
+    "approx": 160.99732982531262
+   },
+   "mass_lower": {
+    "exact": "442546090458130386864423875363/2748779069440000000000000000",
+    "approx": 160.99732982479705
+   },
+   "bracket_width": 5.15568886907146e-10,
+   "slack_upper": {
+    "exact": "3669860146214085195641617/1374389534720000000000000000",
+    "approx": 0.0026701746873834674
+   },
+   "slabs": 21331,
+   "cells": 29197378,
+   "straddling_cells": 0,
+   "stated_mass": {
+    "exact": "4024992052429083498016487/25000000000000000000000",
+    "approx": 160.99968209716334
+   },
+   "lower_at_most_stated": true,
+   "upper_at_most_stated": true,
+   "stated_minus_upper": 0.002352271850723388,
+   "decided": true,
+   "refused": false,
+   "anchor": "followup/repeated/161--749858-12.858-100-uniform/proof/k100.json.gz",
+   "anchor_side": "6429/500",
+   "anchor_mass": {
+    "exact": "30546508420499823367121/189918864259654000000",
+    "approx": 160.8397803955753
+   }
+  }
+ },
+ "cross_check_T_equals_S_minus_1": {
+  "strip_mass_M_minus_1": {
+   "exact": "26152688030583751524033/191568020155573000000",
+   "approx": 136.51907040300918
+  },
+  "mass_upper": {
+   "exact": "187630381652012137005347858869/1374389534720000000000000000",
+   "approx": 136.51907040331
+  },
+  "mass_lower": {
+   "exact": "93815190825607128810663724671/687194767360000000000000000",
+   "approx": 136.51907040272945
+  },
+  "contains": true
+ },
+ "controls": {
+  "r_707106": {
+   "refused": true,
+   "hypotheses": {
+    "r_squared_at_least_half": false,
+    "regions_fit_in_anchor": true,
+    "overlap_inside_board": true,
+    "on_grid": true
+   }
+  },
+  "seam_one_half": {
+   "refused": true,
+   "hypotheses": {
+    "r_squared_at_least_half": true,
+    "regions_fit_in_anchor": false,
+    "overlap_inside_board": false,
+    "on_grid": true
+   }
+  },
+  "all_refused": true,
+  "side_plus_one_thousandth": {
+   "K137e": {
+    "side": "59411523/5000000",
+    "mass_upper": {
+     "exact": "190169721315714661310281568967/1374389534720000000000000000",
+     "approx": 138.36668317942141
+    },
+    "mass_lower": {
+     "exact": "380339442629824594308002264739/2748779069440000000000000000",
+     "approx": 138.36668317883763
+    },
+    "refused": true
+   },
+   "K138e": {
+    "side": "59415049/5000000",
+    "mass_upper": {
+     "exact": "382130156178305031690984327069/2748779069440000000000000000",
+     "approx": 139.018140972732
+    },
+    "mass_lower": {
+     "exact": "47766269522087114550288691157/343597383680000000000000000",
+     "approx": 139.018140972147
+    },
+    "refused": true
+   },
+   "K162e": {
+    "side": "2576421/200000",
+    "mass_upper": {
+     "exact": "452021631460930296325228140927/2748779069440000000000000000",
+     "approx": 164.44451156018852
+    },
+    "mass_lower": {
+     "exact": "452021631458807694139975975333/2748779069440000000000000000",
+     "approx": 164.4445115594163
+    },
+    "refused": true
+   },
+   "K161f": {
+    "side": "2009233/156250",
+    "mass_upper": {
+     "exact": "893245452638369822759420031227/5497558138880000000000000000",
+     "approx": 162.4804013114717
+    },
+    "mass_lower": {
+     "exact": "178649090527105445581228983641/1099511627776000000000000000",
+     "approx": 162.48040131095462
+    },
+    "refused": true
+   }
+  }
+ },
+ "controls_verdict": "ALL_CONTROLS_REFUSED",
+ "verdict": "REGION_CLAIMS_DECIDED"
+}

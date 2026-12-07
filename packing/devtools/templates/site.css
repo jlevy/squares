@@ -1796,15 +1796,14 @@ body {
      a short list had none: n = 11 stood a word to a line across the rungs (`think-uer5`,
      2026-10-03). */
   .site-results .site-col-s {
-    grid-area: 2 / 1 / auto / 3;
+    grid-area: 2 / 1;
   }
-  /* The status stands right under the rungs, in their track, on the card's second line,
-     as it did when it was in their cell. The track is as wide as its content, and a
-     status line of three chips (`recorded`, `waiting on third party`, `superseded`)
-     would take the whole card and leave the cases and the credit no room. So the cell
-     stops at two chips' width, and a third chip wraps under them. */
+  /* The status stands right-aligned under the rungs on the card's second line, spanning
+     columns 2..3 so a wide status line (`confirmed`, `superseded by T-375`) cannot widen
+     column 3's auto track and squeeze row 1's `.site-col-n` on 390 px phones. */
   .site-results .site-col-status {
-    grid-area: 2 / 3;
+    grid-area: 2 / 2 / auto / -1;
+    justify-self: end;
   }
   .kpress .site-results td.site-col-status {
     max-width: 14.5rem;

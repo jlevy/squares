@@ -1,0 +1,124 @@
+{
+  "k2_runs": [
+    {
+      "run": "n101_r1600_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 800 directions",
+      "stderr": "",
+      "wall_seconds": 42.344,
+      "cpu_seconds": 143.666
+    },
+    {
+      "run": "n101_r3200_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 1600 directions",
+      "stderr": "",
+      "wall_seconds": 86.035,
+      "cpu_seconds": 285.587
+    },
+    {
+      "run": "n101_r400_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 401 directions",
+      "stderr": "",
+      "wall_seconds": 19.729,
+      "cpu_seconds": 66.601
+    },
+    {
+      "run": "n101_r6400_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 102 directions",
+      "stderr": "",
+      "wall_seconds": 26.124,
+      "cpu_seconds": 91.112
+    },
+    {
+      "run": "n101_r800_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 400 directions",
+      "stderr": "",
+      "wall_seconds": 20.859,
+      "cpu_seconds": 70.948
+    },
+    {
+      "run": "n122_r1600_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 800 directions",
+      "stderr": "",
+      "wall_seconds": 95.995,
+      "cpu_seconds": 221.454
+    },
+    {
+      "run": "n122_r3200_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 1600 directions",
+      "stderr": "",
+      "wall_seconds": 212.383,
+      "cpu_seconds": 432.21
+    },
+    {
+      "run": "n122_r400_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 401 directions",
+      "stderr": "",
+      "wall_seconds": 44.022,
+      "cpu_seconds": 103.509
+    },
+    {
+      "run": "n122_r800_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 400 directions",
+      "stderr": "",
+      "wall_seconds": 46.865,
+      "cpu_seconds": 107.129
+    },
+    {
+      "run": "n145_r1600_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 800 directions",
+      "stderr": "",
+      "wall_seconds": 139.067,
+      "cpu_seconds": 319.108
+    },
+    {
+      "run": "n145_r3200_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 1566 directions",
+      "stderr": "",
+      "wall_seconds": 264.591,
+      "cpu_seconds": 622.801
+    },
+    {
+      "run": "n145_r400_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 401 directions",
+      "stderr": "",
+      "wall_seconds": 75.942,
+      "cpu_seconds": 156.456
+    },
+    {
+      "run": "n145_r800_s12_proj",
+      "exit": 0,
+      "stdout": "PASS 400 directions",
+      "stderr": "",
+      "wall_seconds": 121.407,
+      "cpu_seconds": 163.755
+    }
+  ],
+  "k2_passed": 13,
+  "k2_total": 13,
+  "k2_total_cpu_seconds": 2784.336,
+  "k2_total_wall_seconds": 1195.68,
+  "control_X": {
+    "control": "X",
+    "run": "n101_r400_s12_proj",
+    "r": 2,
+    "factor": "1/4",
+    "exit": 1,
+    "stdout": "UNDECIDED 74 0 4682 63 0",
+    "stderr": "unresolved 5541889337 5496081561 84036038605028",
+    "verdict": "UNDECIDED",
+    "wall_seconds": 0.042,
+    "cpu_seconds": 0.023
+  }
+}

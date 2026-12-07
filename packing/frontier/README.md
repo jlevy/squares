@@ -681,11 +681,11 @@ Ranked by gap—the best-known packing minus the verified lower bound, which is 
 | $n$ | gap | record | note |
 | --- | --- | --- | --- |
 | 17 | 0.0151 | Bidwell | carried to $\frac{18641771}{4000000}$ by Guzhou0806 after Overbeck |
-| 31 | 0.0225 | grid | $6^2 - 5$, carried to $\frac{2391}{400}$ by Hosono after Tokoharu and Levy (T-232) |
-| 94 | 0.0280 | grid | $10^2 - 6$, carried to $\frac{2493}{250}$ by Özden after Hosono, Tokoharu and Levy (T-266) |
+| 31 | 0.0221 | grid | $6^2 - 5$, carried to $\frac{149447}{25000}$ by de Winter after Hosono, Tokoharu and Levy (T-375) |
+| 94 | 0.0278 | grid | $10^2 - 6$, carried to $\frac{39889}{4000}$ by de Winter after Özden, Hosono, Tokoharu and Levy (T-375) |
 | 12 | 0.0284 | grid | $4^2 - 4$, carried to $\frac{9929}{2500}$ by unnir after Daniel, Ryu and Levy (T-274) |
+| 75 | 0.0469 | grid | $9^2 - 6$, carried to $\frac{1790613}{200000}$ by de Winter after Hosono, Tokoharu and Levy (T-375) |
 | 58 | 0.0482 | grid | $8^2 - 6$, carried to $\frac{7951759}{1000000}$ by de Winter after Hosono, Tokoharu and Levy (T-362) |
-| 19 | 0.0581 | Wainwright | $5^2 - 6$, carried to $\frac{1931}{400}$ by Hosono after Tokoharu and Levy (T-233) |
 
 The $n = 17$ bound is Guzhou0806 / N17 project’s R071, continuing Overbeck’s charge
 (Overbeck building on Squares Project (Joshua Levy), Mira and Guzhou0806): an exact
@@ -729,6 +729,10 @@ raised its verified floor to $7951759/1000000$ (T-362), and $n = 19$ left the ta
 Later that day $n = 27$, sixth at $0.0521$, left the table when `wlo2`’s 32-mark
 proof-tree certificate and nine-square Göbel endpoint lemma proved
 $s(27) = 5 + \tfrac{1}{2}\sqrt{2}$ (T-367), and $n = 19$ returned to sixth.
+Also on 2026-12-07, Joost de Winter’s 95 verified non-`T-180` lower bounds in `#1060`
+(T-375) narrowed $n = 31$ from $0.0225$ to $0.0221$ and $n = 94$ from $0.0280$ to
+$0.0278$, brought $n = 75$ into fifth at $0.0469$, moved $n = 58$ ($0.0482$) to sixth,
+and pushed $n = 19$ ($0.0581$, raised by T-372) out of the $n \le 100$ table.
 
 With Bentz’s $s(6)$, $s(13)$ and $s(22)$, Evan Daniel’s family $s(m^2 - 3) = m$ is now
 **proved exactly for every $m \ge 3$**.
