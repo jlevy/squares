@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Stage 4 blind reviews for upstream pointer issues #1142, #1143, and #1144 update
+  review pointers and notes in packing/campaign/result-requests.yaml without changing any
+  registered result or public text. Against origin/main c0ebb89acc,
+  devtools.compare_paper_renders rendered paper:square-packing-methods-survey twice with
+  this branch's packing/campaign/result-requests.yaml and once with origin/main's bytes
+  swapped in: all 43 files are byte-identical across the three renders. No paper's
+  version changes.

@@ -1,0 +1,20 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records Stage 1 pending request entries for the three maintainer-opened upstream
+  pointer issues #1142 (hol-light-family/SquarePacking@5507e1c4), #1143
+  (ArabesE/unit-square-packing-palomar@67a53665 and unit-square-packing-review@026b89d7)
+  and #1144 (Hakkush-07/square-packing@07ca7183) in
+  packing/campaign/result-requests.yaml (and updates last_reviewed to 2026-12-07), and
+  updates packing/campaign/intake-watch.yaml with the ten newly discovered and
+  open-issue repositories, the Mira-Cult/math non-packing bump to 9859bcb9, and the
+  2026-12-07 HTTP 404 note on Samanyu-dev/squares_in_squares. Registers no result and
+  changes no rung. Against origin/main 9ddeb68e8d7e131154a28949a5196bf47afad428,
+  devtools.compare_paper_renders rendered paper:square-packing-methods-survey twice with
+  this ledger and once with origin/main's swapped in: 43 files, byte-identical across
+  the three renders. The paper keeps v0.2.7.

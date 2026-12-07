@@ -6369,6 +6369,32 @@ sources:
       tool, and the chain through T-343 keeps that link, as T-343's own credit states it. No
       global optimality claim. Licensed CC BY 4.0 by the comment line's notice. Ozden is
       Özden in the credit's ASCII. Retained in web/yim-s264-upper-bound-2026-12-01/.
+  - key: '[Karakuş half-integer and deficiency 2026]'
+    authors:
+    - Karakuş
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-29'
+    lineage: independent
+    note: >-
+      Hakkush-07/square-packing at 258736fca644fadeb8b562fccb0b3fea76d844e6
+      (2026-11-29T14:51:15Z, "add c*(k) result"), by Hakan Karakuş (Hakkush-07), reported on
+      jlevy/squares#1117. Contains two unpublished manuscripts ("The cost of half a unit in
+      square packing" and "The cost of shrinking a perfectly tiled square", CC BY 4.0) and a
+      Lean 4.36.0 / Mathlib fc4f59e5 formalization (Apache-2.0) proving
+      SquarePacking.WastedSpace.halfInteger_three_fifths (W(k + 1/2) >= c k^(3/5) for every
+      natural k) and SquarePacking.Deficiency.cStar_three_eighths (c*(k) >= c k^(3/8) for all
+      sufficiently large k), plus three further public theorems (uniformWaste_three_fifths,
+      minimumWaste_fixed_fraction_three_fifths and tendsto_minimumWaste_left_cStar). README.md
+      states: "ChatGPT assisted in developing the mathematical argument. Codex assisted with
+      the Lean formalization." Neither manuscript is peer-reviewed. Retained in
+      web/karakus-asymptotic-lean-2026-11-29/ (112 of 114 files; two decorative README GIFs
+      pinned by SHA-256). Blind stage 4 review of 2 December 2026
+      (docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md) built all 94 modules
+      from this pin, confirmed only the three standard axioms (propext, Classical.choice,
+      Quot.sound), ran verification/Axioms.lean and verification/replay.sh, proved independent
+      packing-definition bridge theorems (Bridge.lean, BridgeConverse.lean) and refused four
+      mutated controls.
   - key: '[de Winter cut lower bounds 2026-12-05]'
     authors:
     - de Winter

@@ -1,0 +1,21 @@
+{
+  "exact_gobel_attainment": {
+    "H_float": 5.707106781186548,
+    "r1_exact": "sqrt(2)/4",
+    "r2_exact": "sqrt(2)/4",
+    "face_N_dot": "1/2 (tight)",
+    "face_E_dot": "1/2 (tight)",
+    "row_N_support_slack": "0 (tight)",
+    "row_E_support_slack": "0 (tight)",
+    "weighted_span_lhs": 1.0,
+    "weighted_span_rhs": "(a+b)*(H-5) = sqrt(2)*(sqrt(2)/2) = 1 (tight)"
+  },
+  "adversarial_search": {
+    "trials": 200000,
+    "valid_configurations": 80510,
+    "min_L_found": 5.736597896778387,
+    "min_L_minus_H": 0.029491115591839367,
+    "counterexample_found": false
+  },
+  "control_9_squares_without_corner_hypotheses_L": 4.0
+}

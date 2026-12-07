@@ -1,0 +1,59 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-07T03:48Z",
+  "git_scope": "Full clone of Hakkush-07/square-packing checked out at the issue #1117 pin 258736fca644fadeb8b562fccb0b3fea76d844e6 (2026-11-29T14:51:15Z, 'add c*(k) result'). The manifest covers all 114 tracked files at the pin: the 95 Lean files (SquarePacking.lean, 93 modules under SquarePacking/, verification/Axioms.lean), lakefile.toml, lake-manifest.json, lean-toolchain, verification/replay.sh, .github/workflows/verify.yml, both manuscripts (LaTeX and PDF) and citations.bib under papers/, docs/wasted-space.md, docs/assets/, README.md, CITATION.cff, .gitignore, LICENSE and LICENSE-CC-BY-4.0. Only the two decorative README animations (docs/assets/*.gif, including packing-sweep.gif at 2,009,062 bytes) are pinned by digest rather than copied. The blind stage 4 review (docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md) built all 94 modules and replayed verification/Axioms.lean and verification/replay.sh from this pin; nothing in this acquisition ran upstream code.",
+  "sources": [
+    {
+      "id": "karakus-asymptotic-lean",
+      "source_url": "https://github.com/Hakkush-07/square-packing",
+      "source_ref": "258736fca644fadeb8b562fccb0b3fea76d844e6",
+      "source_commit": "258736fca644fadeb8b562fccb0b3fea76d844e6",
+      "committed_utc": "2026-11-29T14:51:15Z",
+      "git_tree": "726919feacba1330207df3def236c3431ae70bf9",
+      "archived_path": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing",
+      "subtree_manifest": "packing/resources/web/karakus-asymptotic-lean-2026-11-29/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        ".github",
+        ".gitignore",
+        "CITATION.cff",
+        "LICENSE",
+        "LICENSE-CC-BY-4.0",
+        "README.md",
+        "SquarePacking.lean",
+        "SquarePacking",
+        "docs",
+        "lake-manifest.json",
+        "lakefile.toml",
+        "lean-toolchain",
+        "papers",
+        "verification"
+      ],
+      "subtree_file_count": 114,
+      "subtree_total_bytes": 4289145,
+      "retained_file_count": 112,
+      "retained_total_bytes": 1958914,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "docs/assets/packing-sweep.gif",
+          "bytes": 2009062,
+          "sha256": "74243a96ca73bb14eb51d027a67b41ec9fcbc6437076e97a786cf00d14f25cee",
+          "reason": "Decorative README animated GIFs (including packing-sweep.gif at 2,009,062 bytes, above 1 MiB); pinned by SHA-256 to keep bulk binary media out of Git (OR-18)"
+        },
+        {
+          "path": "docs/assets/shrinking-square.gif",
+          "bytes": 321169,
+          "sha256": "edf17346a3d4b387a6e2d86115b645d0dada3dc84a346de97ffe7f8f47b49ad4",
+          "reason": "Decorative README animated GIFs (including packing-sweep.gif at 2,009,062 bytes, above 1 MiB); pinned by SHA-256 to keep bulk binary media out of Git (OR-18)"
+        }
+      ],
+      "license": "Apache-2.0 for the Lean source, verification scripts and build configuration (LICENSE); Creative Commons Attribution 4.0 International (CC BY 4.0) for both manuscripts (PDF and LaTeX), README.md, docs/wasted-space.md and original figures and animations (LICENSE-CC-BY-4.0), by Hakan Karaku\u015f (README.md). README.md states: 'ChatGPT assisted in developing the mathematical argument. Codex assisted with the Lean formalization.'",
+      "claims": [
+        "SquarePacking/WastedSpace.lean (line 18) proves theorem SquarePacking.WastedSpace.halfInteger_three_fifths : \u2203 c > (0 : \u211d), \u2200 k : \u2115, c * (k : \u211d) ^ (3 / 5 : \u211d) \u2264 minimumWaste ((k : \u211d) + 1 / 2), giving W(k + 1/2) = Omega(k^(3/5)) for every natural k with no threshold (manuscript: papers/the-cost-of-half-a-unit-in-square-packing.tex, Theorem 1). Paired with the unformalized upper bounds W(x) = O(x^(3/5)) of Bui (2025) and McClenagan (2026), this yields W(k + 1/2) = Theta(k^(3/5)).",
+        "SquarePacking/Deficiency.lean (line 23) proves theorem SquarePacking.Deficiency.cStar_three_eighths : \u2203 c > (0 : \u211d), \u2200\u1da0 k : \u2115 in atTop, c * (k : \u211d) ^ (3 / 8 : \u211d) \u2264 (cStar k : \u211d), giving c*(k) = Omega(k^(3/8)) where c*(k) = max{c >= 0 : s(k^2 - c) = k} (manuscript: papers/the-cost-of-shrinking-a-perfectly-tiled-square.tex, Theorem 1). Paired with Ryu's reported unrefereed upper bound c*(k) = O(k^(3/8)), this gives c*(k) = Theta(k^(3/8)).",
+        "Three further public theorems at the pin (audited in the stage 4 review only for statements and axioms): SquarePacking.WastedSpace.uniformWaste_three_fifths (W(x) >= c min(p, p^(3/5)) for p = x ||x|| and the rectangle analogue), SquarePacking.WastedSpace.minimumWaste_fixed_fraction_three_fifths (W(k + r) >= c_r k^(3/5) for fixed 0 < r < 1), and SquarePacking.Deficiency.tendsto_minimumWaste_left_cStar (lim_{x -> k^-} W(x) = c*(k) + 1).",
+        "verification/Axioms.lean verifies via #guard_msgs that all five public theorems depend only on the three standard Lean axioms [propext, Classical.choice, Quot.sound]; verification/replay.sh runs Lean's replayFromImports on every project module in a fresh process. Build pins: leanprover/lean4:v4.36.0 and Mathlib v4.36.0 (fc4f59e5)."
+      ]
+    }
+  ]
+}

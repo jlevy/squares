@@ -1,0 +1,128 @@
+{
+  "symmetries": [
+    "id",
+    "fx",
+    "fy",
+    "rot180"
+  ],
+  "symmetry_group_order": 4,
+  "total_5_subsets": 201376,
+  "burnside_orbits": 50449,
+  "enumerated_orbits": 50449,
+  "exclusion_supports_total": 7479,
+  "exclusion_supports_recipes": 7431,
+  "exclusion_supports_zip": 48,
+  "exclusion_support_size_histogram": {
+    "12": 3,
+    "14": 10,
+    "15": 23,
+    "16": 10,
+    "17": 13,
+    "18": 16,
+    "19": 16,
+    "20": 38,
+    "21": 55,
+    "22": 53,
+    "23": 52,
+    "24": 80,
+    "25": 65,
+    "26": 38,
+    "27": 7007
+  },
+  "orbits_covered_by_partial_supports": 43504,
+  "full_supports_redundant_with_partial": 154,
+  "full_supports_duplicate_orbits": 0,
+  "excluded_orbits": 50357,
+  "remaining_orbits": 92,
+  "projection_tree_orbits": 86,
+  "attained_orbits": 6,
+  "attained_files_verified": [
+    {
+      "file": "s27_class_6_8_11_20_24.cert.gz",
+      "vacancies": [
+        6,
+        8,
+        11,
+        20,
+        24
+      ],
+      "support_mask": 4277139135
+    },
+    {
+      "file": "s27_class_6_8_16_20_24.cert.gz",
+      "vacancies": [
+        6,
+        8,
+        16,
+        20,
+        24
+      ],
+      "support_mask": 4277075647
+    },
+    {
+      "file": "s27_class_7_11_13_19_20.cert.gz",
+      "vacancies": [
+        7,
+        11,
+        13,
+        19,
+        20
+      ],
+      "support_mask": 4293384063
+    },
+    {
+      "file": "s27_class_7_11_13_20_24.cert.gz",
+      "vacancies": [
+        7,
+        11,
+        13,
+        20,
+        24
+      ],
+      "support_mask": 4277131135
+    },
+    {
+      "file": "s27_class_7_8_11_20_24.cert.gz",
+      "vacancies": [
+        7,
+        8,
+        11,
+        20,
+        24
+      ],
+      "support_mask": 4277139071
+    },
+    {
+      "file": "s27_endpoint_class.cert.gz",
+      "vacancies": [
+        11,
+        12,
+        13,
+        19,
+        20
+      ],
+      "support_mask": 4293380095
+    }
+  ],
+  "csv_status_counts": {
+    "excluded": 50357,
+    "projection-infeasible": 8,
+    "projection-bound": 78,
+    "attained": 6
+  },
+  "csv_mismatches": 0,
+  "lean_data_supports27_match": true,
+  "lean_data_projA27_match": true,
+  "controls": {
+    "drop_unique_full_exclusion_rep": [
+      5,
+      7,
+      9,
+      15,
+      23
+    ],
+    "drop_unique_full_exclusion_still_covered": false,
+    "drop_one_attained_missing_count": 1
+  },
+  "elapsed_s": 16.817
+}

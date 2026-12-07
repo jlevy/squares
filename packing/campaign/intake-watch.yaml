@@ -2405,7 +2405,9 @@ repositories:
       The changes add research and larger-core plans, candidate structures and search
       code. All committed coordinate banks remain unchanged, including the n109 rows;
       neither newly claimed score has a corresponding updated bank in this tree.
-      No new certificate or per-count result to import.
+      No new certificate or per-count result to import. Checked on 2026-12-07:
+      repository returned HTTP 404 (deleted or made private since the 2026-11-21
+      read); T-335 already retains the n = 109 packing.
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: dad9c3fd3443bcb9f8950bc302445bdf1e3fbbcc
     read_on: '2026-11-21'
@@ -2584,3 +2586,101 @@ repositories:
       f077f87 (#1127, owned by think-g2jf and think-rtz9), fb13a16 (#1128, think-zd7q),
       443a5d2 (#1129, think-kmwe) and 8f47273 (#1134, think-qat9). Held on think-g2jf
       until packets pin them.
+  # The upstream sweep of 6 to 7 December 2026 (think-8n5b): Mira-Cult/math bump,
+  # newly discovered external repositories (#1142 to #1144), and open-issue repositories
+  # (#1112, #1114, #1117, #1130 to #1133) not yet pinned by a landed packet on main.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 9859bcb9ffe82ca7e50e8a904fead81ec017e38e
+    read_on: '2026-12-07'
+    note: >-
+      One commit of 7 December (02:35:01Z) past the 2d64f510 read: "Publish the
+      Lean-certified ternary Stair-36 beeper", touching only
+      turing-machines/pa-independent-beepers/extensions/. Zero square-packing files
+      changed. Nothing to import.
+  - url: https://github.com/hol-light-family/SquarePacking
+    read_through: 5507e1c4915593ad19f65afc483e48d3a054db5e
+    read_on: '2026-12-07'
+    bead: think-8n5b
+    note: >-
+      Newly discovered repository tracked by maintainer pointer issue #1142 (Juneyoung
+      Lee): pure-kernel HOL Light formalizations of s(12) = 4 (porting Jatloe et al.'s
+      T-245 without native_decide), s(10) = 3 + sqrt(2)/2 (repairing Stromquist 2003
+      Step 4), and s(5) = 2 + sqrt(2)/2. No LICENSE file declared (pin by commit/digest
+      only; do not copy source verbatim). Held on think-8n5b until intake lands.
+  - url: https://github.com/ArabesE/unit-square-packing-palomar
+    read_through: 67a53665dd04ffe0e9756e151dd235ce71fefb92
+    read_on: '2026-12-07'
+    bead: think-8n5b
+    note: >-
+      Newly discovered repository tracked by maintainer pointer issue #1143 (Huilong Bian
+      / ArabesE, Apache-2.0): Lean 4.35 Palomar port (registered commit b92c5a59,
+      PALOMAR-2026-11-29-000043) proving W(L) >= c_delta L^(5/9) for
+      bounded-away-from-integer sides. Held on think-8n5b until intake lands.
+  - url: https://github.com/ArabesE/unit-square-packing-review
+    read_through: 026b89d7a63d4fbf202de13a9eff4ee2aa292a98
+    read_on: '2026-12-07'
+    bead: think-8n5b
+    note: >-
+      Newly discovered companion review repository tracked by maintainer pointer issue
+      #1143 (Huilong Bian / ArabesE; tag v1.0-review at 480092bf, original Lean 4.24
+      proof, manuscript, and audits). No licence declared (pin by commit/digest only).
+      Held on think-8n5b until intake lands.
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 56e7e0f37158f4ea6fb0d35c1437c653e3aaf4e7
+    read_on: '2026-12-07'
+    bead: think-8n5b
+    note: >-
+      Repository for settled #1117 (pin 258736fc: W(k+1/2) = Omega(k^(3/5)) and
+      c*(k) = Omega(k^(3/8)), retained in karakus-asymptotic-lean-2026-11-29 in PR #1145)
+      and open maintainer pointer issue #1144 (commit 07ca7183: Lean 4 formalization of
+      T-083 and T-084 in StripMeasure.lean, tracked on think-8n5b). Head commit 56e7e0f3
+      ("add cube packing results") adds 3D cube-packing transfer bounds outside 2D
+      unit-square scope. Apache-2.0 code and CC BY 4.0 papers.
+  - url: https://github.com/MichaelLLi/packing-26-unit-squares
+    read_through: 23f8aac3dac08d53ded8e7d563c2901c3f3829a0
+    read_on: '2026-12-07'
+    bead: think-ie0h
+    note: >-
+      Open-issue repository for #1114 (s(26) = (7 + 3 sqrt 2)/2 and strict lower bounds
+      1113/200, 279/50, 28/5; pins 62c2534d and replay-complete 00d2fe1a). Subsequent
+      commits 45333fbf (manuscript PDF/TeX) and 23f8aac3 (reading disclaimer) add
+      exposition only. Held on think-ie0h until a packet pins it.
+  - url: https://github.com/wlo2/s31-lower-bound-5978
+    read_through: e637aa6afdc1a645b2c850655fce5752f63303c4
+    read_on: '2026-12-07'
+    bead: think-cmzb
+    note: >-
+      Open-issue repository for #1112 (s(31) >= 2989/500 = 5.978 Format M certificate).
+      Head matches #1112's pin; zero newer commits. Held on think-cmzb until a packet
+      pins it.
+  - url: https://github.com/wlo2/s27-exact-proof
+    read_through: 679c718d91e3c7b2df69f1d180cf96c46df082ab
+    read_on: '2026-12-07'
+    bead: think-faql
+    note: >-
+      Open-issue repository for #1130 (s(27) = 5 + sqrt(2)/2 exact value, tag
+      claim-2026-12-03). Head matches #1130's pin; zero newer commits. Held on
+      think-faql until a packet pins it.
+  - url: https://github.com/wlo2/s31-exact-proof
+    read_through: c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9
+    read_on: '2026-12-07'
+    bead: think-t2ex
+    note: >-
+      Open-issue repository for #1132 (s(31) = 6 exact value, tag claim-2026-12-03). Head
+      matches #1132's pin; zero newer commits. Held on think-t2ex until a packet pins it.
+  - url: https://github.com/zengxiaohan33/n18-at-least-four-tilted
+    read_through: a0b24b275c08f97933ad5fca8af9ec82302e640a
+    read_on: '2026-12-07'
+    bead: think-3huz
+    note: >-
+      Open-issue repository for #1131 (n = 18 at side 4.82288 requires at least four
+      tilted squares). Head matches #1131's pin; zero newer commits. Held on think-3huz
+      until a packet pins it.
+  - url: https://github.com/zengxiaohan33/n18-bc-transverse-exclusion
+    read_through: ac1d077c530503332dbf0d5f7151b00cf8d03992
+    read_on: '2026-12-07'
+    bead: think-ofho
+    note: >-
+      Open-issue repository for #1133 (n = 18 restricted case at side 4.82287 with
+      transverse B/C separation). Head matches #1133's pin; zero newer commits. Held on
+      think-ofho until a packet pins it.

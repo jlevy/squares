@@ -147,16 +147,19 @@ REPO = ROOT.parent
 KNOWN_BEST = ROOT / "witnesses/known-best"
 WITNESS_SCHEMA = ROOT / "witnesses/witness.schema.yaml"
 FORBIDDEN_OUTPUT_ROOTS = (ROOT / "witnesses", ROOT / "atlas")
-GENERATOR = "regularize_grid_slack/2"
+GENERATOR = "regularize_grid_slack/3"
 """A prototype's version: changed by hand with any change that changes a view. Version 2
 (think-mbdw, 26 October 2026) draws a witness over a number field in its own field, where
 version 1 found no exact frame; tries a number-field witness's own contacts first, as a
 rational witness's; and keeps each unchanged tilted square's own exact rotation rather
 than its class representative's (`regularize_same_side.match_rotations(..., own=True)`).
-Version 1's views stay in the layer under their own name."""
+Version 3 (7 December 2026) snaps sub-float64-underflow near-axis rotations (`canonical(r)
+!= AXIS`), selects tight-row normals in exact arithmetic near zero gap, and drops already-
+certified both-anchored pair rows in anchored re-solve fallbacks. Earlier versions' views
+stay in the layer under their own names."""
 
 METHOD = (
-    "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing "
+    "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing "
     "search/regularize reg.coincidences and reg.place, MIT), ported to start from the "
     "witness's exact frame, over its number field where it has one, and to keep its "
     "contacts, then the same-side exact re-solve"
@@ -166,6 +169,12 @@ METHODS = {
         "regularize_grid_slack/1: Evan Daniel's coincidence placement (evand/square-packing "
         "search/regularize reg.coincidences and reg.place, MIT), ported to start from the "
         "witness's exact frame and to keep its contacts, then the same-side exact re-solve"
+    ),
+    "regularize_grid_slack/2": (
+        "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing "
+        "search/regularize reg.coincidences and reg.place, MIT), ported to start from the "
+        "witness's exact frame, over its number field where it has one, and to keep its "
+        "contacts, then the same-side exact re-solve"
     ),
     GENERATOR: METHOD,
 }
@@ -890,7 +899,11 @@ def choose_snaps(
     """The near-axis squares that can be straightened, those that cannot, and the tilts."""
     tilts = [tilt_degrees(rotation) for rotation in frame.rotations]
     near = sorted(
-        (index for index, tilt in enumerate(tilts) if 0 < tilt < settings.near_axis_degrees),
+        (
+            index
+            for index, (rotation, tilt) in enumerate(zip(frame.rotations, tilts, strict=True))
+            if canonical(rotation) != same.AXIS and tilt < settings.near_axis_degrees
+        ),
         key=lambda index: (tilts[index], index),
     )
     if not near:
@@ -1228,8 +1241,37 @@ def settle_variant(
         closing, left = closable(tight, frame, changed)
     left = [*left, *watched]
     held = anchored_squares(rows, frame, matched, changed)
+    if held:
+        held_set = set(held)
+        closing = [
+            row for row in closing if not (row.kind == "pair" and _squares_of(row) <= held_set)
+        ]
+        left = [
+            row for row in left if not (row.kind == "pair" and _squares_of(row) <= held_set)
+        ]
     fixed = {2 * index + axis: frame.centers[index][axis] for index in held for axis in (0, 1)}
-    solution, promoted, rounds, reopened = settle_reopening(closing, left, generator, fixed)
+    try:
+        solution, promoted, rounds, reopened = settle_reopening(closing, left, generator, fixed)
+    except same.SameSideError as error:
+        if error.reason != "literal-too-large":
+            raise
+        refusal = f"literal-too-long: {error}"
+        empty = same.Solution({}, [], [], [], [])
+        refused_record: dict[str, Any] = {
+            "rows": rows,
+            "closed": len(closing),
+            "left_open": len(left),
+            "reopened": 0,
+            "used": 0,
+            "dependent": 0,
+            "relaxed": 0,
+            "promoted": 0,
+            "rounds": 0,
+            "free_coordinates": 0,
+            "anchored": len(held),
+            "refusal": refusal,
+        }
+        return Settled(rows, empty, [], refused_record, refusal)
     centers = [(solution.values[2 * i], solution.values[2 * i + 1]) for i in range(len(poses))]
     distances = (
         math.hypot(float(x) - float(p.x), float(y) - float(p.y))
@@ -1295,6 +1337,16 @@ def verified_variant(
     return variant, document
 
 
+def _high_precision_rational(frame: same.Frame) -> bool:
+    """Whether a rational frame carries large exact literals (>256 bits) where unanchored
+    elimination across unchanged tilted squares risks exponential fill-in."""
+    return (
+        frame.kind == "rational"
+        and isinstance(frame.side, Fraction)
+        and max(frame.side.numerator.bit_length(), frame.side.denominator.bit_length()) > 256
+    )
+
+
 def exact_view(
     witness: Mapping[str, Any],
     frame: same.Frame,
@@ -1343,11 +1395,12 @@ def exact_view(
         for row in same.tight_rows(frame, poses, matched, tight=WATCH)
         if row.priority not in keys
     ]
-    order = (
-        ("witness-contacts", "all-tight", *ANCHORED)
-        if frame.kind in ("rational", scalars.NUMBER_FIELD)
-        else ("all-tight", "witness-contacts", *ANCHORED)
-    )
+    if _high_precision_rational(frame):
+        order: tuple[str, ...] = (*ANCHORED, "witness-contacts", "all-tight")
+    elif frame.kind in ("rational", scalars.NUMBER_FIELD):
+        order = ("witness-contacts", "all-tight", *ANCHORED)
+    else:
+        order = ("all-tight", "witness-contacts", *ANCHORED)
     report["watched"] = len(watched)
     tried: list[Settled] = []
     found: tuple[Settled, dict[str, Any]] | None = None

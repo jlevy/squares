@@ -133,6 +133,9 @@ ROTATION_TOLERANCE_DEGREES = math.degrees(math.asin(ROTATION_TOLERANCE_SINE))
 FREE_COORDINATE_PLACES = 30
 #: Default gap below which a contact at the generator's pose is proposed as tight.
 TIGHT = 1e-9
+#: Float64 gap below which pair separating-axis selection is resolved in exact arithmetic,
+#: preventing binary64 rounding from picking a wrong face normal with a negative exact gap.
+EXACT_NORMAL_THRESHOLD = 1e-10
 #: Squared centre distance within which two unit squares can touch, with a margin.
 REACH_SQUARED = 2.01
 HALF = Fraction(1, 2)
@@ -523,6 +526,60 @@ def _best_normal(
     return best
 
 
+def _pose_center(
+    index: int,
+    frame: Frame,
+    view: Sequence[GeneratorPose],
+    x: Sequence[float],
+    y: Sequence[float],
+) -> Point:
+    """Exact centre of square `index` for exact separating-axis selection.
+
+    Where `view[index]` matches `frame.centers[index]` as serialized by `plain_decimal(..., 50)`
+    (unchanged witness squares), uses the witness's exact coordinate so sub-1e-50 gaps resolve
+    without decimal truncation; otherwise parses `view[index]`'s exact decimal literals.
+    """
+    if index < len(frame.centers):
+        fx, fy = frame.centers[index]
+        if (
+            abs(x[index] - float(fx)) < 1e-12
+            and abs(y[index] - float(fy)) < 1e-12
+            and view[index].x == plain_decimal(fx, 50)
+            and view[index].y == plain_decimal(fy, 50)
+        ):
+            return fx, fy
+    return Fraction(view[index].x), Fraction(view[index].y)
+
+
+def _best_normal_exact(
+    i: int,
+    j: int,
+    ci: Point,
+    cj: Point,
+    matched: Sequence[Matched],
+) -> tuple[Fraction, int, int, int]:
+    """Exact face normal of either square maximizing the exact separating gap."""
+    dx, dy = cj[0] - ci[0], cj[1] - ci[1]
+    best: tuple[Fraction, int, int, int] | None = None
+    for own in (i, j):
+        rotation = matched[own].rotation
+        for face in (0, 1):
+            fx, fy = turn(rotation, face)
+            sign = -1 if fx * dx + fy * dy < 0 else 1
+            normal: Rotation = (sign * fx, sign * fy)
+            along = normal[0] * dx + normal[1] * dy
+            gap = (
+                along
+                - support(matched[i].rotation, normal)
+                - support(matched[j].rotation, normal)
+            )
+            if best is None or gap > best[0]:
+                best = (gap, own, face, sign)
+    if best is None:  # Defensive: two squares always have four normals.
+        raise ValueError("no normal")
+    return best
+
+
 def _sparse(entries: Iterable[tuple[int, Fraction]]) -> dict[int, Fraction]:
     return {column: value for column, value in entries if value != 0}
 
@@ -570,6 +627,7 @@ def tight_rows(
                         (2, i, axis),
                     )
                 )
+    exact_centers: dict[int, Point] = {}
     for i in range(n):
         for j in range(i + 1, n):
             if (x[i] - x[j]) ** 2 + (y[i] - y[j]) ** 2 > REACH_SQUARED:
@@ -577,6 +635,17 @@ def tight_rows(
             gap, own, face, sign = _best_normal(i, j, x, y, cs)
             if gap >= tight:
                 continue
+            if gap < EXACT_NORMAL_THRESHOLD:
+                ci = exact_centers.get(i)
+                if ci is None:
+                    ci = exact_centers[i] = _pose_center(i, frame, view, x, y)
+                cj = exact_centers.get(j)
+                if cj is None:
+                    cj = exact_centers[j] = _pose_center(j, frame, view, x, y)
+                exact_gap, own, face, sign = _best_normal_exact(i, j, ci, cj, matched)
+                gap = float(exact_gap)
+                if gap >= tight:
+                    continue
             nx, ny = turn(matched[own].rotation, face)
             nx, ny = sign * nx, sign * ny
             normal: Rotation = (nx, ny)
@@ -610,6 +679,21 @@ class Solution:
     dependent: list[Row]
     relaxed: list[Row]
     free_columns: list[int]
+
+
+#: Maximum Fraction bit-length allowed during Gaussian elimination before aborting as
+#: `literal-too-large`. Python caps decimal integer text at 4,300 digits (~14,284 bits), so
+#: an intermediate literal past 60,000 bits (~18,000 digits) cannot be serialized and would
+#: otherwise spend minutes in exponential fill-in on 500-digit rational certificates.
+ELIMINATION_MAX_BITS = 60_000
+
+
+def _too_large(value: Any) -> bool:
+    return (
+        isinstance(value, Fraction)
+        and max(value.numerator.bit_length(), value.denominator.bit_length())
+        > ELIMINATION_MAX_BITS
+    )
 
 
 def solve_rows(
@@ -649,6 +733,12 @@ def solve_rows(
             else:
                 relaxed.append(row)
             continue
+        if _too_large(rhs) or any(_too_large(value) for value in reduced.values()):
+            raise SameSideError(
+                "literal-too-large",
+                f"elimination fill-in exceeded {ELIMINATION_MAX_BITS} bits at {row.label}",
+                row=row.label,
+            )
         pivots.append((min(reduced), reduced, rhs))
         used.append(row)
     pinned = {column for column, _c, _r in pivots}

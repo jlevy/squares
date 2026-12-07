@@ -25,7 +25,7 @@ second implementation agrees.
 
 ## The Short Version
 
-- **306** programs: **59** external and **247** first-party; **214** decide claims and **92** check premises.
+- **309** programs: **60** external and **249** first-party; **215** decide claims and **94** check premises.
 - **837** of **1085** evidence entries name the programs that verified them: 424 independently re-implemented, 331 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
@@ -335,6 +335,9 @@ second implementation agrees.
 | [`V-zeng-1115-review-milp`](#v-zeng-1115-review-milp) | r1115_milp.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-zeng-1115-review-search`](#v-zeng-1115-review-search) | r1115_search.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-zeng-1115-review-exact`](#v-zeng-1115-review-exact) | r1115_exact.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
+| [`V-karakus-asymptotic-lean`](#v-karakus-asymptotic-lean) | Hakkush-07/square-packing Lean 4 development (SquarePacking) | Hakan Karakuş | external | decides | 0 | 0 |
+| [`V-karakus-1117-review-bridge`](#v-karakus-1117-review-bridge) | Bridge.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
+| [`V-karakus-1117-review-manuscript-checks`](#v-karakus-1117-review-manuscript-checks) | r1117_manuscript_checks.py | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-de-winter-1134-cut-verifier`](#v-de-winter-1134-cut-verifier) | gram.cpp | Joost de Winter | external | decides | 2 | 1 |
 | [`V-de-winter-1134-review-premises`](#v-de-winter-1134-review-premises) | audit_premises.py | Squares Project (Levy) | first-party | premises | 2 | 1 |
 | [`V-de-winter-1134-review-decider`](#v-de-winter-1134-review-decider) | clean_decider.cpp driven by clean_verify_and_controls.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
@@ -6120,6 +6123,42 @@ The exact checker of the stage 4 review of issue 1115: for a rational packing of
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n018-zeng-1115-review-search` | replayed here | independently re-implemented, clean-room | sample, 8,690 of 8,880: starts of a local search over packings of the family (16 parallel squares and two of reduced tilt at least 36 degrees), of which 8,690 ended valid | - |
+
+### `V-karakus-asymptotic-lean`
+
+**Hakkush-07/square-packing Lean 4 development (SquarePacking), built by lake at leanprover/lean4:v4.36.0 with verification/Axioms.lean and verification/replay.sh** · Hakan Karakuş · external · decides · Lean 4, Shell · proof-assistant-checked
+
+Kernel-checks SquarePacking.WastedSpace.halfInteger_three_fifths (W(k + 1/2) >= c k^(3/5) for every natural k), SquarePacking.Deficiency.cStar_three_eighths (c*(k) >= c k^(3/8) eventually), and three companion theorems across 94 project modules against Mathlib v4.36.0 (fc4f59e5); verification/Axioms.lean guards the three standard axioms and verification/replay.sh runs replayFromImports on every module.
+
+- Source: [`packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking.lean`](../../packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking.lean), [`packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace.lean`](../../packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/WastedSpace.lean), [`packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency.lean`](../../packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/SquarePacking/Deficiency.lean), [`packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/verification/Axioms.lean`](../../packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/verification/Axioms.lean), [`packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/verification/replay.sh`](../../packing/resources/web/karakus-asymptotic-lean-2026-11-29/square-packing/verification/replay.sh)
+- Versions run: revision `258736fca644` (built and replayed here in the 2 December 2026 stage 4 review (think-xmjq, Lean 4.36.0, Mathlib fc4f59e5 official cache; 94 modules, exit 0, no warning; receipts in web/karakus-1117-review-2026-12-02/receipts/))
+- Note: Apache-2.0. All 95 Lean files at the pin are retained byte for byte in web/karakus-asymptotic-lean-2026-11-29/square-packing/, with import closure receipts/lean-closure.json (93 imported modules, 0 of 12 escape tokens).
+
+No evidence entry names it yet.
+
+### `V-karakus-1117-review-bridge`
+
+**Bridge.lean, BridgeConverse.lean, Probe.lean, ProbeTilted.lean and Controls (r1117_lean_replay.sh)** · Squares Project (Levy) · first-party · checks premises · Lean 4, Shell · proof-assistant-checked
+
+Independently defines square packings via Mathlib's topological interior without referencing Karakuş's definitions, proves equivalence (R1117.packs_iff) and non-emptiness (R1117.packs_grid, R1117.tiltedPacking), derives Claims A and B from Karakuş's theorems with the three standard axioms, and refuses four mutated controls while detecting sorryAx on ControlSorry.
+
+- Source: [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/Bridge.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/Bridge.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/BridgeConverse.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/BridgeConverse.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/Probe.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/Probe.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ProbeTilted.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ProbeTilted.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlTwin.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlTwin.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlAExponent.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlAExponent.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlASide.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlASide.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlBExponent.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlBExponent.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlBQuantity.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlBQuantity.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlSorry.lean`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/lean/ControlSorry.lean), [`packing/resources/web/karakus-1117-review-2026-12-02/programs/r1117_lean_replay.sh`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/r1117_lean_replay.sh)
+- Versions run: this repository's commits, which Git holds
+- Note: Written and run on 2 December 2026 by the blind stage 4 review of issue #1117 (think-xmjq, docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md). Checks statement fidelity, axioms and controls; leaves proof checking to Lean's kernel on V-karakus-asymptotic-lean.
+
+No evidence entry names it yet.
+
+### `V-karakus-1117-review-manuscript-checks`
+
+**r1117_manuscript_checks.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Standard-library check of elementary manuscript steps for issue #1117: exact rational exponent optimisations with certificates, mixed-mode Fourier identity against quadrature at 108 cases, chord profile and end-section area, marked-tile lemma on 17,438 configurations, drift identity and four-copy parity, with four refused controls.
+
+- Source: [`packing/resources/web/karakus-1117-review-2026-12-02/programs/r1117_manuscript_checks.py`](../../packing/resources/web/karakus-1117-review-2026-12-02/programs/r1117_manuscript_checks.py)
+- Versions run: this repository's commits, which Git holds
+- Note: Written and run on 2 December 2026 by the blind stage 4 review of issue #1117 (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
+
+No evidence entry names it yet.
 
 ### `V-de-winter-1134-cut-verifier`
 
