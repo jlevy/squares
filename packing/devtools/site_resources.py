@@ -791,7 +791,8 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Joost de Winter",
         (
             "Rational certificates for Sergio Fernández Rubio's packings, with "
-            "quadratic certificates at 202 and 263."
+            "quadratic certificates at 202 and 263 (T-344) and a degree-70 algebraic "
+            "certificate at 297 (T-370)."
         ),
     ),
     (

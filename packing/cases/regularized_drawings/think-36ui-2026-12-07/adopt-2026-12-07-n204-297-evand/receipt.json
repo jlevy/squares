@@ -1,0 +1,342 @@
+{
+ "format": "evand-regularization-receipt-v1",
+ "generated_by": "python -m devtools.regularize_evand run",
+ "policy": "docs/project/policies/regularization-policy.md",
+ "finished": "2026-12-07T09:11:10Z",
+ "run_directory": "adopt-2026-12-07-n204-297-evand",
+ "generator": {
+  "name": "evand-regularize",
+  "source_url": "https://github.com/evand/square-packing",
+  "pin": "675a5ea",
+  "source_commit": "675a5eaa8712542daac8b4515b0f69ad7044df44",
+  "patches": [],
+  "interpreter": "CPython 3.14.7"
+ },
+ "parameters": {
+  "timeout": 600.0,
+  "regularize_timeout": 600.0,
+  "variant": "conservative",
+  "orient": "0",
+  "from_stage": "input",
+  "same_mode": "relax",
+  "frame": "kkt",
+  "style": "coincide",
+  "dps": 80,
+  "eps": "1e-20",
+  "workers": 2,
+  "counts": [
+   204,
+   210,
+   295,
+   297
+  ]
+ },
+ "counts": [
+  {
+   "n": 204,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "14.802436041461354223146747464528405977167516208570570031000679789",
+   "s_W": "14.80243604146135422314674746452840597717",
+   "U": "14.8024360414613543",
+   "level": 2,
+   "moved": 113,
+   "groups": [
+    30,
+    8
+   ],
+   "symmetry": [],
+   "view": "same",
+   "s_V": "14.80243604146135422314674746452840597717",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "3.903931e-1",
+   "house": [
+    [
+     94,
+     55,
+     36,
+     11,
+     8
+    ],
+    [
+     16,
+     44,
+     48,
+     21,
+     75
+    ]
+   ],
+   "stage": [
+    [
+     30,
+     53,
+     54,
+     31,
+     36
+    ],
+    [
+     8,
+     45,
+     54,
+     22,
+     75
+    ]
+   ],
+   "row": 10,
+   "decision": "admit",
+   "index_record": "regularized",
+   "refusal": null,
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.208,
+    "solve": 201.78,
+    "regularize": 83.04,
+    "import": 20.333,
+    "same": 613.798,
+    "measure": 4.325
+   },
+   "cost": {
+    "cpu_seconds": 556.15,
+    "wall_seconds": 923.73
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 210,
+   "status": "generator-failed",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "14.971210662215690697676428404983383369893977942817536021190216316",
+   "s_W": "14.97121066221569069767642840498338336989",
+   "U": "14.9712106622156907",
+   "level": 2,
+   "moved": 50,
+   "groups": [
+    27,
+    20
+   ],
+   "symmetry": [],
+   "view": null,
+   "s_V": null,
+   "relation": null,
+   "same_refusal": null,
+   "one_to_one": null,
+   "max_move": null,
+   "house": [
+    null,
+    null
+   ],
+   "stage": [
+    null,
+    null
+   ],
+   "row": 1,
+   "decision": "no-view",
+   "index_record": null,
+   "refusal": "generator-failed",
+   "after_registration": null,
+   "solved_row": 1,
+   "seconds": {
+    "input": 0.127,
+    "solve": 135.74,
+    "regularize": 19.66
+   },
+   "cost": {
+    "cpu_seconds": 60.64,
+    "wall_seconds": 155.85
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 295,
+   "status": "generator-failed",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "certificate invalid",
+   "solve_gate": null,
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "17.69804292935703704681608429206218093585914151038179900883426836",
+   "s_W": "17.69804292935703704681608429206218093586",
+   "U": "17.6980429293570371",
+   "level": null,
+   "moved": 0,
+   "groups": [
+    null,
+    null
+   ],
+   "symmetry": null,
+   "view": null,
+   "s_V": null,
+   "relation": null,
+   "same_refusal": null,
+   "one_to_one": null,
+   "max_move": null,
+   "house": [
+    null,
+    null
+   ],
+   "stage": [
+    null,
+    null
+   ],
+   "row": 1,
+   "decision": "no-view",
+   "index_record": null,
+   "refusal": "generator-failed",
+   "after_registration": null,
+   "solved_row": 1,
+   "seconds": {
+    "input": 0.056,
+    "solve": 309.86
+   },
+   "cost": {
+    "cpu_seconds": 116.46,
+    "wall_seconds": 310.06
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 297,
+   "status": "generator-failed",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "17.739455512003523759567457864810170747001529640737990756766503511",
+   "s_W": "17.73945551200352375956745786481017074700",
+   "U": "17.7394555120035238",
+   "level": 1,
+   "moved": 18,
+   "groups": [
+    22,
+    4
+   ],
+   "symmetry": [],
+   "view": null,
+   "s_V": null,
+   "relation": null,
+   "same_refusal": null,
+   "one_to_one": null,
+   "max_move": null,
+   "house": [
+    null,
+    null
+   ],
+   "stage": [
+    null,
+    null
+   ],
+   "row": 1,
+   "decision": "no-view",
+   "index_record": null,
+   "refusal": "generator-failed",
+   "after_registration": null,
+   "solved_row": 1,
+   "seconds": {
+    "input": 0.052,
+    "solve": 241.8,
+    "regularize": 15.52
+   },
+   "cost": {
+    "cpu_seconds": 215.04,
+    "wall_seconds": 257.49
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  }
+ ],
+ "candidates": [],
+ "review_queue": [],
+ "index_records": {
+  "regularized": [
+   204
+  ],
+  "refused": [],
+  "unchanged": []
+ },
+ "solve_outputs": {
+  "204": {
+   "input.txt": "56cac6de11cb401f28af2157c3e73702fc9dbdd6a874cee71f3bab065f5a5f4b",
+   "solve/witness.exact.txt": "04990b69414412b8c9ffcae7fae8e913caa6af3d921261badafcc236b5f91f04",
+   "solve/witness.contacts.json": "e1307d8f45cf2069b5ec2bf199bff249e19b612caddbc70f34f3717fbc00f247",
+   "regularize.cert": "30e55c7e959bed20572339eb97478813165121400d38e95aa52888ed3c62e4b6"
+  },
+  "210": {
+   "input.txt": "7c87a88e94f9c5ec6e56d4adb63830f5141b4e8878cb94dc41b1de4f49ae5b21",
+   "solve/witness.exact.txt": "32ecf49fe402e7c699064e3ceb35c2f4a78d74f974c3a7852c535f050251f3d5",
+   "solve/witness.contacts.json": "377ed1f53067f630ffd6ab7cdeddc6ca85d58e66c165a3d0196e303df03af995",
+   "regularize.cert": "57946e0afb74b5358917bacb76c5b38b2f41d6c95c8e551cda014484d85c113a"
+  },
+  "295": {
+   "input.txt": "f62b54af32b64e3ce61888496f23f9fff2f2657f35d33aada78b94af79739dd7",
+   "solve/witness.exact.txt": "16d3ee5b2da70c8a03f5e003d4c2e827e3ee392b046c088c1f4d25ab580f1fa4",
+   "solve/witness.contacts.json": "82795707117bf17b6de500be9b6025ec81e5d90d2268cfa26f2e80b46cce4f99"
+  },
+  "297": {
+   "input.txt": "bb3feeaa58effb81f2ef9d1ddfa14f860b032af3a0031397a939a1cc44b871fa",
+   "solve/witness.exact.txt": "a47cf4f4fb181aaee9437dd90d5d870b3101d123639d8fc2fa6f8efc43def1dc",
+   "solve/witness.contacts.json": "2cd668e38ea7ff2c88c6ba7b236185ecf99d37365dfea4c60db283daafd457a6",
+   "regularize.cert": "26bf656dd2ca930bcac739107dd41f77fa103636978ed415f9ac75b8f99b561d"
+  }
+ },
+ "cost": {
+  "wall_seconds": 925.53,
+  "cpu_seconds": 948.48,
+  "driver_cpu_seconds": 0.19,
+  "count_cpu_seconds": 948.29,
+  "workers": 2,
+  "counts": 4,
+  "measured_by": "resource.getrusage: each count's worker RUSAGE_SELF plus RUSAGE_CHILDREN (its solve and shim), summed, plus the driver's RUSAGE_SELF"
+ },
+ "previous_runs": []
+}

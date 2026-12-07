@@ -3175,6 +3175,72 @@ RESULTS: dict[str, Prose] = {
             ),
         },
     ),
+    "T-370": Prose(
+        author="Joost de Winter",
+        reported="on [jlevy/squares#1037](https://github.com/jlevy/squares/issues/1037)",
+        producer_route=False,
+        ai=(
+            "The issue states that OpenAI’s GPT-6.2 Sol produced the certificates under "
+            "de Winter’s direction and Anthropic’s Claude checked them; a separately "
+            "prompted Gemini (Google) lane wrote the clean-room Stage 4 checker."
+        ),
+        retained="the original gzip rational certificate",
+        routes=(
+            "Both maintained exact rational routes accepted all five remaining rational "
+            "certificates and refused both full-certificate controls at every count "
+            "(receipts/native-rational.json.xz). The two maintained routes share rational "
+            "parsing, half-angle conversion and separating axes; the clean-room Stage 4 "
+            "checker shares no code with either route or the source."
+        ),
+        third_route=(
+            ", and the 7 December clean-room checker independently verified every square, "
+            "wall, unordered pair, alternate YAML corner encoding and all 40 predeclared "
+            "sharp controls (plus the degree-70 algebraic 297-square realization over "
+            "Q[t]/(f(t)))"
+        ),
+        diversity="by a Gemini agent",
+        lineage_at={
+            204: (
+                "Sergio Fernández Rubio (GeiserX) published the packing in "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
+                "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
+                "contact solver. The exact side beats the former house (T-306) by "
+                "$2.108 \\times 10^{-4}$ ($1.363 \\times 10^{6}$ times T-306’s contraction "
+                "margin of $1.546 \\times 10^{-10}$), and beats GeiserX’s published "
+                "coordinates contracted to first contact."
+            ),
+            210: (
+                "Sergio Fernández Rubio (GeiserX) published the packing in "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
+                "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
+                "contact solver. The exact side beats the former house (T-317) by "
+                "$3.939 \\times 10^{-6}$ ($1.315 \\times 10^{21}$ times T-317’s contraction "
+                "margin of $2.995 \\times 10^{-27}$), and beats GeiserX’s published "
+                "coordinates contracted to first contact."
+            ),
+            295: (
+                "Sergio Fernández Rubio (GeiserX) published the packing in "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
+                "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
+                "contact solver. The exact side beats the former house (T-324) by "
+                "$7.209 \\times 10^{-5}$ ($2.430 \\times 10^{14}$ times T-324’s contraction "
+                "margin of $2.966 \\times 10^{-19}$), and beats GeiserX’s published "
+                "coordinates contracted to first contact."
+            ),
+            297: (
+                "Sergio Fernández Rubio (GeiserX) published the primary layout in "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
+                "(CC BY 4.0); Joost de Winter substituted 66 lower squares from Asterios "
+                "Panoras’s version 17 compilation (`source/rational/n297_origins.json`), "
+                "relaxed the hybrid with Evan Daniel’s solver, and supplied both this "
+                "rational certificate and a degree-70 algebraic realization ($1.774 \\times "
+                "10^{-67}$ smaller, independently verified in the Stage 4 review). The "
+                "exact side beats the former house (T-299) by $4.629 \\times 10^{-8}$ "
+                "($2.538 \\times 10^{51}$ times T-299’s contraction margin of "
+                "$1.824 \\times 10^{-59}$)."
+            ),
+        },
+    ),
     "T-340": Prose(
         author="Joost de Winter",
         reported="on [jlevy/squares#1062](https://github.com/jlevy/squares/issues/1062)",
@@ -4832,10 +4898,12 @@ CREDITS: dict[int, Credit] = {
     # arrangement relative to T-268's packing (73 squares beyond a tenth); the issue says
     # JoeGun's part of the gain is 6.41e-8 and credit to Kodaj alone would be fair, an offer
     # the record leaves to the owner, keeping JoeGun as the improver of the certified side.
+    # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
+    # certified by Joost de Winter in issue #1037.
     204: Credit(
-        (KODAJ,),
-        (JOEGUN,),
-        "Tomáš Kodaj’s public Kaggle packing, as JoeGun improved it by a fault-line DP",
+        ("Sergio Fernández Rubio",),
+        (DE_WINTER,),
+        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
     ),
     # T-174's regularization of T-098's packing, measured one to one, no square moved
     # beyond 1e-12 (the 14 October review of PR 574).
@@ -4873,11 +4941,12 @@ CREDITS: dict[int, Credit] = {
     # T-174's regularization of T-098's packing, 33 squares moved beyond 1e-3, one to one;
     # that it is that packing is the source's statement (the 14 October review of PR 574).
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-317).
+    # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
+    # certified by Joost de Winter in issue #1037.
     210: Credit(
-        (POLKOVSKYI,),
-        (),
-        "Mykhailo Polkovskyi’s packing, below PingYou Ltd’s refinement of Evan Daniel’s "
-        "exact optimum of Francisco Couzo’s packing",
+        ("Sergio Fernández Rubio",),
+        (DE_WINTER,),
+        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
     ),
     # Couzo's further arrangement of Ostashev's issue-575 design, five squares beyond a
     # tenth against T-182 and T-175 (RT-1 of the 16 October review; T-188 records no
@@ -5057,11 +5126,12 @@ CREDITS: dict[int, Credit] = {
         "after Evan Daniel’s and Ryan Xu’s n = 146 packing",
     ),
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-324).
+    # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
+    # certified by Joost de Winter in issue #1037.
     295: Credit(
-        (POLKOVSKYI,),
-        (),
-        "Mykhailo Polkovskyi’s packing, his n = 262 arrangement in an L-shaped border "
-        "solved again",
+        ("Sergio Fernández Rubio",),
+        (DE_WINTER,),
+        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
     ),
     263: Credit(
         ("Sergio Fernández Rubio",),
@@ -5180,11 +5250,14 @@ CREDITS: dict[int, Credit] = {
     # lean changing direction once; a new arrangement relative to T-174's packing, 55
     # squares beyond a tenth. The issue asks that it be credited to him as a packing that
     # builds on T-174, so the phrase names the layout's finder and its improvers.
+    # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's primary layout with 66
+    # lower squares from Asterios Panoras's v17 compilation, refined and certified by
+    # Joost de Winter in issue #1037.
     297: Credit(
+        ("Sergio Fernández Rubio",),
         (DE_WINTER,),
-        (),
-        "Joost de Winter’s packing with a double step in each staircase of Francisco Couzo’s "
-        "layout, below Couzo’s packing as Evan Daniel and PingYou Ltd improved it",
+        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing (with 66 "
+        "lower squares from Asterios Panoras’s compilation)",
     ),
     # T-263 (adopted on 4 November 2026), Doğa Özden's further arrangement of issue 893 of
     # T-258's packing, one to one with it under the identity (the 4 November review): the

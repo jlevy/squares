@@ -226,7 +226,8 @@ GOLDEN_UNSTABLE = {
         179,
         180,
         181,
-        204,
+        # 204 left on 7 December 2026: T-370's issue-1037 certificate there (think-36ui)
+        # is stable across tolerances.
         206,
         # 207 left on 23 October 2026: T-174's algebraic witness there is stable across
         # tolerances (think-ot5c). 210 joined on 18 November 2026 with Mykhailo Polkovskyi's
@@ -272,6 +273,8 @@ GOLDEN_UNSTABLE = {
         272,
         292,
         293,
+        # 295 joined on 7 December 2026 with T-370's issue-1037 certificate (think-36ui).
+        295,
         297,
         299,
         301,
