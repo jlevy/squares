@@ -40122,6 +40122,16 @@ issues:
       reported:
       - result: n18-two-tilt-case-exclusion
       beads: [think-omud]
+    - url: https://github.com/jlevy/squares/issues/1115#issuecomment-7468024253
+      date: '2026-12-07'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n18-two-tilt-case-exclusion
+        id: T-345
+        verification: V3
+        confirmation: C1
+      beads: [think-omud]
     close_when: >-
       The reply that states T-345 and shares the review's findings and questions is
       posted; the licence follow-up is owned by think-4m4e.
@@ -40320,7 +40330,13 @@ issues:
       bead: think-rtz9
     beads: [think-g2jf, think-rtz9]
     answer_bead: think-g2jf
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1127#issuecomment-7467685001
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-g2jf, think-rtz9]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -40361,7 +40377,13 @@ issues:
       bead: think-zd7q
     beads: [think-zd7q]
     answer_bead: think-zd7q
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1128#issuecomment-7467686179
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-zd7q]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -40399,7 +40421,13 @@ issues:
       bead: think-kmwe
     beads: [think-kmwe]
     answer_bead: think-kmwe
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1129#issuecomment-7467687306
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-kmwe]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -40435,7 +40463,13 @@ issues:
       bead: think-faql
     beads: [think-faql]
     answer_bead: think-faql
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1130#issuecomment-7467688486
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-faql]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: wlo2/s27-exact-proof at
@@ -40477,7 +40511,13 @@ issues:
       bead: think-3huz
     beads: [think-3huz]
     answer_bead: think-3huz
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1131#issuecomment-7467689782
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-3huz]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: zengxiaohan33/n18-at-least-four-tilted at
@@ -40513,7 +40553,13 @@ issues:
       bead: think-t2ex
     beads: [think-t2ex]
     answer_bead: think-t2ex
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1132#issuecomment-7467691018
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-t2ex]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: wlo2/s31-exact-proof at
@@ -40557,7 +40603,13 @@ issues:
       bead: think-ofho
     beads: [think-ofho]
     answer_bead: think-ofho
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1133#issuecomment-7467692406
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-ofho]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: zengxiaohan33/n18-bc-transverse-exclusion at
@@ -40593,7 +40645,13 @@ issues:
       bead: think-qat9
     beads: [think-qat9]
     answer_bead: think-qat9
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1134#issuecomment-7467693992
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-qat9]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -40631,7 +40689,13 @@ issues:
       bead: think-kfx0
     beads: [think-kfx0]
     answer_bead: think-kfx0
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1135#issuecomment-7467695717
+      date: '2026-12-07'
+      by: jlevy
+      kind: acknowledgement
+      reported: []
+      beads: [think-kfx0]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: evand/square-packing at

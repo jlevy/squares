@@ -54933,7 +54933,7 @@ results:
   - id: T-345
     kind: case-exclusion
     registered: '2026-12-02'
-    landed: '2026-12-06'
+    landed: '2026-12-07'
     headline: "18 unit squares, 16 parallel and two of reduced tilt in [36°, 45°], need side at least 603/125"
     claim: >-
       zengxiaohan66-ui's written proof of 27 November 2026
