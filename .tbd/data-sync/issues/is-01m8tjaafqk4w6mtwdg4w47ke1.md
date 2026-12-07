@@ -3,16 +3,21 @@ type: is
 id: is-01m8tjaafqk4w6mtwdg4w47ke1
 title: "Import Jiahao He (Grotex): derived lower bounds at n = 110-112 and 122-126 (issue 1116)"
 kind: task
-status: open
+status: closed
 priority: 2
-version: 2
+version: 3
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+review: null
 created_at: 2026-12-02T05:05:57.751Z
-updated_at: 2026-12-02T05:22:10.622Z
+updated_at: 2026-12-07T16:26:09.358Z
+closed_at: 2026-12-07T16:26:09.358Z
+close_reason: "Settled on main: T-365 (#1116, Grotex/He 8 derived lower bounds, V3/C3, S3) merged in PR #1156, deployed live, #1116 closed, receipt recorded in PR #1158."
+resolution: null
+duplicate_of: null
 ---
 Stage 1-2 triage of jlevy/squares issue 1116 (Grotex, opened 2026-11-28, no comments). Facts only; no verdict.
 
