@@ -777,24 +777,30 @@ def settle(
     decimal witness with squares at 45 degrees the 36-digit rotation has `c != s`, so of
     the corners that touch one tilted edge at `S*` only one can touch it exactly, and the
     order can close the wrong one, leaving the other `1e-36` inside the square. A relaxed
-    row with negative slack is therefore promoted ahead of every other row and the solve
-    repeated, so that one of the rows it conflicted with opens instead; the loop ends when
-    every relaxed row has non-negative slack, when a promotion would repeat, or after
-    `max_rounds`. Returns the solution, the promoted rows and the rounds taken. In
-    `refuse` mode there is one round.
+    row with negative slack is therefore moved to the front of the promoted prefix and the
+    solve repeated, so that one of the rows it conflicted with opens instead; the loop
+    ends when every relaxed row has non-negative slack, when the promoted order would
+    cycle back to one already tried, or after `max_rounds`. Returns the solution, the
+    promoted rows and the rounds taken. In `refuse` mode there is one round.
     """
     promoted: list[Row] = []
+    seen: set[tuple[tuple[int, ...], ...]] = set()
     rounds = 0
     while True:
         rounds += 1
-        keys = {row.priority for row in promoted}
+        state = tuple(row.priority for row in promoted)
+        seen.add(state)
+        keys = set(state)
         order = [*promoted, *(row for row in rows if row.priority not in keys)]
         solution = solve_rows(order, n, generator, mode=mode)
         negative = [row for row in solution.relaxed if row.gap(solution.values) < 0]
-        repeated = any(row.priority in keys for row in negative)
-        if mode == "refuse" or not negative or repeated or rounds >= max_rounds:
+        if mode == "refuse" or not negative or rounds >= max_rounds:
             return solution, promoted, rounds
-        promoted = [*negative, *promoted]
+        neg_keys = {row.priority for row in negative}
+        next_promoted = [*negative, *(row for row in promoted if row.priority not in neg_keys)]
+        if tuple(row.priority for row in next_promoted) in seen:
+            return solution, promoted, rounds
+        promoted = next_promoted
 
 
 # --------------------------------------------------------------------------------------
