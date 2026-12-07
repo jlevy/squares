@@ -10,6 +10,7 @@ paths:
   - packing/devtools/adopt_houses.py
   - packing/devtools/build_known_best_atlas.py
   - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
   - packing/devtools/upper_bound_houses.py
   - packing/devtools/upper_bound_reports.py
   - packing/frontier/n-084.md
@@ -37,6 +38,8 @@ reason: >-
   updates to the translation-escape screen totals, print-credit hold, zip-member
   adapter, CC-BY-SA-4.0 licence recognition, site_resources.OTHER_PROJECTS,
   site_urls.PAGE_BUDGET_EXCEPTIONS for result/t-174.html (400,000 to 425,000 bytes),
+  cases/18.html (350,000 to 400,000 bytes), result/t-180.html (575,000 to 625,000
+  bytes), and result/t-261.html (525,000 to 575,000 bytes),
   refreshed case verification-code tables (including n-209.md and n-261.md), and
   result-requests.yaml. Against baseline 953e2cdcc7b8afdb20461bc6fd0471abe0fb779c,
   devtools.compare_paper_renders rendered each of the four papers twice with this
@@ -46,5 +49,8 @@ reason: >-
   files, deterministic, and differs from the baseline only in
   papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md,
   where the live register tally moves from 354 to 361 results (matching
-  2026-12-07-evand1135-eight-packings.yaml). All sixteen inputs were restored after
-  each baseline render. No PDF was printed and no paper's version changes.
+  2026-12-07-evand1135-eight-packings.yaml). A follow-up compare_paper_renders run
+  against origin/main for packing/devtools/site_urls.py confirmed all four papers (55,
+  43, 43, and 43 files) are byte-identical across the three renders. All candidate
+  inputs were restored after each baseline render. No PDF was printed and no paper's
+  version changes.

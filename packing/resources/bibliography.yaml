@@ -6517,7 +6517,7 @@ sources:
     year: 2026
     venue: GitHub
     dated: '2026-12-02'
-    lineage: builds-on-project
+    lineage: independent
     credit: de Winter after Samanyu-dev, Daniel
     note: >-
       JoostdeWinter/square-packing at 443a5d2d090001780cb0eba149bb86e2515856a8
@@ -6553,7 +6553,7 @@ sources:
     year: 2026
     venue: GitHub
     dated: '2026-12-02'
-    lineage: builds-on-project
+    lineage: independent
     credit: de Winter after Hajba, Cantrell, Chang, Ellsworth, Xu, Couzo, PingYou Ltd, Daniel
     short_credit: de Winter after Hajba et al.
     note: >-

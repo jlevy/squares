@@ -56128,24 +56128,23 @@ results:
     headline: "18 squares at 4.82287: 14 parallel, +-0.20 boxes and transverse B/C separation excluded"
     claim: >-
       zengxiaohan66-ui's restricted branch analysis of 4 December 2026
-      (zengxiaohan33/n18-bc-transverse-exclusion, commit ac1d077) gives a conditional
-      local statement at n = 18 and fixed container side L = 4.82287 = 482287/100000:
-      inside [0, L]^2, with 14 axis-parallel unit squares strictly covering the 4 by 4
-      mark array (t_i, t_j) minus (t_1, t_1) and (t_1, t_2) (where t_i = 0.99999 +
-      i(L - 2 * 0.99999)/3) and four clockwise-rotated unit squares A, B, C, D whose
-      centers lie independently within +-0.20 of (1.31, 1.39), (2.13, 1.96),
-      (1.69, 2.86), and (2.46, 3.51) with angles in [-45°, 0°], requiring B and C to
-      separate along a transverse edge normal (-sin θ_i, cos θ_i) (i in {B, C}, either
-      sign) admits an explicit 16-square BC placement, while adding A alone (17 squares),
-      adding D alone (17 squares), or adding both A and D (18 squares) is infeasible.
-      Boundary contact is allowed.
+      (zengxiaohan33/n18-bc-transverse-exclusion) gives a conditional local statement at
+      n = 18 and fixed container side L = 4.82287 = 482287/100000: inside [0, L]^2, with
+      14 axis-parallel unit squares strictly covering the 4 by 4 mark array (t_i, t_j)
+      minus (t_1, t_1) and (t_1, t_2) (where t_i = 0.99999 + i(L - 2 * 0.99999)/3) and
+      four clockwise-rotated unit squares A, B, C, D whose centers lie independently
+      within +-0.20 of (1.31, 1.39), (2.13, 1.96), (1.69, 2.86), and (2.46, 3.51) with
+      angles in [-45°, 0°], requiring B and C to separate along a transverse edge normal
+      (-sin θ_i, cos θ_i) (i in {B, C}, either sign) admits an explicit 16-square BC
+      placement, while adding A alone (17 squares), adding D alone (17 squares), or adding
+      both A and D (18 squares) is infeasible.
 
-      It is a case exclusion and no bound on s(18): it moves neither bound of the
-      18-square case and leaves the longitudinal B/C separating-normal family, tilted
-      centers outside the fixed +-0.20 boxes, non-clockwise angles, and unrestricted
-      orientations outside its scope. Because L = 4.82287 lies 5.66e-6 below the verified
-      upper bound (7 + √7)/2 = 4.822875655532..., the exclusion does not reach the known
-      construction side.
+      Boundary contact is allowed. It is a case exclusion and no bound on s(18): it moves
+      neither bound of the 18-square case and leaves the longitudinal B/C separating-normal
+      family, tilted centers outside the fixed +-0.20 boxes, non-clockwise angles, and
+      unrestricted orientations outside its scope. Because L = 4.82287 lies 5.66e-6 below
+      the verified upper bound (7 + √7)/2 = 4.822875655532..., the exclusion does not reach
+      the known construction side.
 
       The blind stage 4 review of 6 December 2026 re-derived every geometric inequality,
       polygon-clipping band exclusion, arc-triangle enclosure, chord budget, and
@@ -56155,10 +56154,12 @@ results:
       continuous-coordinate SciPy HiGHS MILP with +1e-5 outward slack independently proved
       BCD, full ABCD, all four B/C bisected ABCD subproblems, and an exhaustive 19-leaf
       adaptive angle partition of ABC infeasible (with three relaxed controls feasible),
-      and its 240-start continuous optimizer found zero counterexamples. Because the
-      infeasibility verdicts trust floating-point solvers without an exact proof log, the
-      entry stands conservatively at V3/C1 and cites only its published-proof report
-      evidence; the four review component entries are cited by the 18-square case record.
+      and its 240-start continuous optimizer found zero counterexamples.
+
+      Because the infeasibility verdicts trust floating-point solvers without an exact
+      proof log, the entry stands conservatively at V3/C1 and cites only its
+      published-proof report evidence; the four review component entries are cited by the
+      18-square case record.
     scope: {n_values: [18]}
     verification: V3
     confirmation: C1
@@ -56179,8 +56180,8 @@ results:
       source_keys: ['[zengxiaohan66-ui n18 bc transverse 2026-12-04]']
       published: '2026-12-04'
     composition: >-
-      Not compound. V3 is the published geometric proof and relaxation model retained at
-      commit ac1d077; C1 is the blind stage 4 review of 6 December 2026 by one AI reviewer
+      Not compound. V3 is the published geometric proof and relaxation model of 4 December
+      2026; C1 is the blind stage 4 review of 6 December 2026 by one AI reviewer
       (Gemini, Google), mapped as the external review of the reported entry. The review's
       clean-room exact-rational witness check, geometric bounds audit, continuous SciPy
       HiGHS MILP cross-solver confirmation (solver-trusted without proof log), and
@@ -56235,22 +56236,23 @@ results:
     headline: "Exact degree-734 minimal side polynomial and S_734 Galois group for T-293 at n = 157"
     claim: >-
       Joost de Winter's exact algebraic characterization of 2 December 2026
-      (JoostdeWinter/square-packing@443a5d2, attachments/exact-157-degree-734.zip) shows
-      that the exact side of the registered 157-square packing T-293 is the 27th of 44
-      real roots of a primitive irreducible degree-734 integer polynomial P_157(W) (height
-      780 digits) with full symmetric Galois group S_734, about
-      12.9933026113432236413372794... (1.3493302611e-59 below T-293's rational house
-      side), so the side cannot be written with radicals. All 157 squares reconstruct
-      exactly in Q(W) and satisfy all five contact equations in Z[W]/(P_157), all 54
-      coordinate-circuit pivots, all 628 wall inequalities, and all 12,246 pair
-      inequalities (four free squares take explicit rational offsets in Q subset Q(W) with
-      minimum strict pair margin 4.90e-4). No new layout or global optimality is claimed,
-      and T-293 remains the rational house at n = 157.
+      (JoostdeWinter/square-packing, attachments/exact-157-degree-734.zip) shows that the
+      exact side of the registered 157-square packing T-293 is the 27th of 44 real roots
+      of a primitive irreducible degree-734 integer polynomial P_157(W) (height 780
+      digits) with full symmetric Galois group S_734, about 12.9933026113432236413372794...
+      (1.3493302611e-59 below T-293's rational house side), so the side cannot be written
+      with radicals.
+
+      All 157 squares reconstruct exactly in Q(W) and satisfy all five contact equations
+      in Z[W]/(P_157), all 54 coordinate-circuit pivots, all 628 wall inequalities, and
+      all 12,246 pair inequalities (four free squares take explicit rational offsets in
+      Q subset Q(W) with minimum strict pair margin 4.90e-4). No new layout or global
+      optimality is claimed, and T-293 remains the rational house at n = 157.
 
       The blind stage 4 review of 6 December 2026 independently and deterministically
       verified every load-bearing step in clean-room Python (gmpy2, mpmath.iv, numpy,
-      sympy) with zero Monte Carlo steps: archive SHA-256 provenance, primitivity, exact
-      global real-root count (44) and index (27) via binary-splitting Mobius-Descartes,
+      sympy) with zero Monte Carlo steps: archive provenance, primitivity, exact global
+      real-root count (44) and index (27) via binary-splitting Mobius-Descartes,
       irreducibility over Q, G = S_734 on disjoint fresh primes (2011, 2017, 2027, 2081),
       width 2e-1750 root sub-bracket, all five exact Z[W] divisibilities Q_k P_157 = H_k
       (up to degree 13,194 / 50,273 bits), Krawczyk uniqueness, all 54 coordinate-circuit
@@ -56316,8 +56318,8 @@ results:
     notes: >-
       Reported on issue 1129 and imported on 7 December 2026 (think-kmwe; allocated T-357
       after parallel lanes T-347..T-354 for #1135, T-355 for #1127 Part 2, and T-356 for
-      #1133). Bulk 4.56 MiB archive attachments/exact-157-degree-734.zip is pinned by
-      commit and SHA-256 only under OR-18. Licensed MIT (root LICENSE). Packing credit
+      #1133). Bulk 4.56 MiB archive attachments/exact-157-degree-734.zip is kept out of
+      Git under OR-18, pinned in the source packet. Licensed MIT (root LICENSE). Packing credit
       stays Joost de Winter after Samanyu-dev; contact tools credit Evan Daniel.
     next_rung: >-
       None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
@@ -56330,15 +56332,15 @@ results:
     headline: "18 unit squares at side <= 4.82288 require at least four tilted squares (15-flat excluded)"
     claim: >-
       zengxiaohan66-ui's computational case exclusion of 3 December 2026
-      (zengxiaohan33/n18-at-least-four-tilted, commit a0b24b2) shows that any packing of
-      18 unit squares with pairwise disjoint interiors in a square of side
-      L <= 60286/12500 = 4.82288 (boundary contact allowed) requires at least four tilted
-      squares, excluding all configurations with 15 or more strictly axis-parallel squares
-      across 161 symmetry-reduced placement classes and 574 OR-Tools CP-SAT
-      integer-relaxation subproblems. Combined with Mats Gustafsson's 1981 14-flat plus
-      4-tilted construction at side (7 + √7)/2 = 4.822875655532..., four tilted squares
-      are necessary and sufficient at that side. It is a conditional case exclusion on a
-      codimension-15 family and moves neither bound of unrestricted s(18).
+      (zengxiaohan33/n18-at-least-four-tilted) shows that any packing of 18 unit squares
+      with pairwise disjoint interiors in a square of side L <= 60286/12500 = 4.82288
+      (boundary contact allowed) requires at least four tilted squares, excluding all
+      configurations with 15 or more strictly axis-parallel squares across 161
+      symmetry-reduced placement classes and 574 OR-Tools CP-SAT integer-relaxation
+      subproblems. Combined with Mats Gustafsson's 1981 14-flat plus 4-tilted construction
+      at side (7 + √7)/2 = 4.822875655532..., four tilted squares are necessary and
+      sufficient at that side. It is a conditional case exclusion on a codimension-15
+      family and moves neither bound of unrestricted s(18).
 
       The blind stage 4 review of 6 December 2026 independently verified the geometric
       reduction, the 4,900 -> 241 -> 161 symmetry census, the conservative integer
@@ -56347,11 +56349,12 @@ results:
       INFEASIBLE (including 51 of 51 tested group and pair leaves, 0 FEASIBLE, 4 of 4
       sharp controls FEASIBLE), its 600-start SLP search found zero counterexamples and
       established the exact rational bracket 4.82288 < s_15flat(18) <= 243853/50000 =
-      4.87706, and its archive literature check found no prior published proof. Because
-      439 of the 574 CP-SAT leaves have not yet been independently re-solved here (F1),
-      the entry stands conservatively at V3/C1 and cites only its report entry while the
-      review's clean-room audit, stratified HiGHS sample, and counterexample search sit on
-      the 18-square case record.
+      4.87706, and its archive literature check found no prior published proof.
+
+      Because 439 of the 574 CP-SAT leaves have not yet been independently re-solved here
+      (F1), the entry stands conservatively at V3/C1 and cites only its report entry while
+      the review's clean-room audit, stratified HiGHS sample, and counterexample search
+      sit on the 18-square case record.
     scope: {n_values: [18]}
     verification: V3
     confirmation: C1
@@ -56375,7 +56378,7 @@ results:
       published: '2026-12-03'
     composition: >-
       Not compound. V3 is the published geometric reduction, symmetry census, and 574-leaf
-      CP-SAT exclusion retained at commit a0b24b2; C1 is the blind stage 4 review of
+      CP-SAT exclusion of 3 December 2026; C1 is the blind stage 4 review of
       6 December 2026 by one AI reviewer (Gemini, Google), mapped as the external review.
       The review's exact-rational geometry/cover audit, stratified 205-leaf HiGHS sample
       (135 INFEASIBLE, 439 un-replayed), and 600-start search sit as component evidence
@@ -56430,7 +56433,7 @@ results:
     headline: "Exact degree-672 minimal side polynomial and S_672 Galois group at n = 83"
     claim: >-
       Joost de Winter's exact algebraic characterization of 2 December 2026
-      (JoostdeWinter/square-packing@fb13a16, attachments/exact-83-84-86.zip) shows that
+      (JoostdeWinter/square-packing, attachments/exact-83-84-86.zip) shows that
       the exact side of the registered 83-square packing (T-101/T-155, Hajba, Cantrell,
       Chang, and Ellsworth) is the 27th of 52 real roots of Allen Chang's primitive
       irreducible degree-672 integer polynomial P_83(W) (height 724 digits, about
@@ -56497,8 +56500,8 @@ results:
       - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/n83_discriminant_sample_receipt.json
     notes: >-
       Reported on issue 1128 and imported on 7 December 2026 (think-zd7q). Bulk archive
-      attachments/exact-83-84-86.zip is pinned by commit and SHA-256 only under OR-18;
-      third-party non-MIT n83/original.svg is not copied into Git.
+      attachments/exact-83-84-86.zip is kept out of Git under OR-18, pinned in the source
+      packet; third-party non-MIT n83/original.svg is not copied into Git.
     next_rung: >-
       Deterministic python-flint replay of the multivariate elimination and 503-prime
       discriminant bridge (~10 CPU-min across 83, 84, 86) would raise T-359 to V3/C3.
@@ -56510,7 +56513,7 @@ results:
     headline: "Exact degree-640 minimal side polynomial and S_640 Galois group at n = 84"
     claim: >-
       Joost de Winter's exact algebraic characterization of 2 December 2026
-      (JoostdeWinter/square-packing@fb13a16, attachments/exact-83-84-86.zip) shows that
+      (JoostdeWinter/square-packing, attachments/exact-83-84-86.zip) shows that
       the exact side of the registered 84-square packing (T-174, Ryan Xu, refined by
       Francisco Couzo and PingYou Ltd) is the 5th of 18 real roots of a primitive
       irreducible degree-640 integer polynomial P_84(W) (height 585 digits, about
@@ -56575,7 +56578,8 @@ results:
       - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/algebraic_bridges_receipt.json
     notes: >-
       Reported on issue 1128 and imported on 7 December 2026 (think-zd7q). Bulk archive
-      attachments/exact-83-84-86.zip is pinned by commit and SHA-256 only under OR-18.
+      attachments/exact-83-84-86.zip is kept out of Git under OR-18, pinned in the source
+      packet.
     next_rung: >-
       Deterministic python-flint replay of the upstream multivariate elimination bridge
       would raise T-360 to V3/C3.
@@ -56587,7 +56591,7 @@ results:
     headline: "Exact degree-258 minimal side polynomial and S_258 Galois group at n = 86"
     claim: >-
       Joost de Winter's exact algebraic characterization of 2 December 2026
-      (JoostdeWinter/square-packing@fb13a16, attachments/exact-83-84-86.zip) shows that
+      (JoostdeWinter/square-packing, attachments/exact-83-84-86.zip) shows that
       the exact side of the registered 86-square packing (T-174, Ryan Xu, refined by
       Francisco Couzo and PingYou Ltd) is the 4th of 20 real roots of a primitive
       irreducible degree-258 integer polynomial P_86(W) (height 318 digits, about
@@ -56652,7 +56656,8 @@ results:
       - packing/resources/web/de-winter-1128-1129-review-2026-12-06/out/algebraic_bridges_receipt.json
     notes: >-
       Reported on issue 1128 and imported on 7 December 2026 (think-zd7q). Bulk archive
-      attachments/exact-83-84-86.zip is pinned by commit and SHA-256 only under OR-18.
+      attachments/exact-83-84-86.zip is kept out of Git under OR-18, pinned in the source
+      packet.
     next_rung: >-
       Deterministic python-flint replay of the Sylvester elimination resultant bridge
       would raise T-361 to V3/C3.
