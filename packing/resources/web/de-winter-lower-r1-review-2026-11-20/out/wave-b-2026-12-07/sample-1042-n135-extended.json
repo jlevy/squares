@@ -1,0 +1,3684 @@
+{
+ "program": "rr1_sample_resumed.py",
+ "label": "1042/n135",
+ "verdict": "DECIDED",
+ "complete": true,
+ "bins": 183,
+ "bins_run": 183,
+ "bins_accepted_unsplit": 183,
+ "bins_split": 0,
+ "bins_not_run": [],
+ "partition_gaps": [],
+ "wall_cap_seconds": 7200.0,
+ "nodes": 5200471,
+ "c_seconds": 4376.01,
+ "cpu_seconds": 4383.475,
+ "wall_seconds": 2204.3,
+ "killed_inside_a_batch": false,
+ "lattice_Q": 34359738368,
+ "lattice_rounded": true,
+ "G": 110,
+ "bin_order_seed": "697814744833687949785798692356485683745068243049",
+ "results": [
+  {
+   "id": "K336r22",
+   "K": 336,
+   "r": 22,
+   "l": "3569/134400",
+   "h": "249/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 26937,
+   "clips": 80143600,
+   "tree_depth": 22,
+   "seconds": 20.616,
+   "min_accepted": "18446753650572850034",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987688335385437,
+   "domain": [
+    201880642781,
+    385693846867
+   ]
+  },
+  {
+   "id": "K112r104",
+   "K": 112,
+   "r": 104,
+   "l": "17181/44800",
+   "h": "17347/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13763,
+   "clips": 93379400,
+   "tree_depth": 17,
+   "seconds": 24.069,
+   "min_accepted": "18446758242337104371",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996794466650428,
+   "domain": [
+    201880642781,
+    379499380245
+   ]
+  },
+  {
+   "id": "K336r30",
+   "K": 336,
+   "r": 30,
+   "l": "4897/134400",
+   "h": "5063/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 23869,
+   "clips": 75575732,
+   "tree_depth": 21,
+   "seconds": 19.142,
+   "min_accepted": "18446814818106509175",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987696118755579,
+   "domain": [
+    201880642781,
+    385376699308
+   ]
+  },
+  {
+   "id": "K1008r10",
+   "K": 1008,
+   "r": 10,
+   "l": "1577/403200",
+   "h": "83/19200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 72771,
+   "clips": 155350804,
+   "tree_depth": 26,
+   "seconds": 42.081,
+   "min_accepted": "18446785041269678227",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886393817347,
+   "domain": [
+    201880642781,
+    386447555884
+   ]
+  },
+  {
+   "id": "K112r52",
+   "K": 112,
+   "r": 52,
+   "l": "8549/44800",
+   "h": "249/1280",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11899,
+   "clips": 71382904,
+   "tree_depth": 17,
+   "seconds": 16.972,
+   "min_accepted": "18447020105073287920",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964526834535339,
+   "domain": [
+    201880642781,
+    381462292500
+   ]
+  },
+  {
+   "id": "K1008r18",
+   "K": 1008,
+   "r": 18,
+   "l": "83/11520",
+   "h": "3071/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 48887,
+   "clips": 116532524,
+   "tree_depth": 24,
+   "seconds": 31.174,
+   "min_accepted": "18446748118900951145",
+   "polygon_vertices": 16,
+   "polygon_area": 0.999588654977883,
+   "domain": [
+    201880642781,
+    386335655608
+   ]
+  },
+  {
+   "id": "K1008r26",
+   "K": 1008,
+   "r": 26,
+   "l": "1411/134400",
+   "h": "4399/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 43957,
+   "clips": 111057940,
+   "tree_depth": 24,
+   "seconds": 29.845,
+   "min_accepted": "18446774462686817631",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886794893002,
+   "domain": [
+    201880642781,
+    386224516681
+   ]
+  },
+  {
+   "id": "K112r66",
+   "K": 112,
+   "r": 66,
+   "l": "10873/44800",
+   "h": "1577/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11487,
+   "clips": 73468476,
+   "tree_depth": 19,
+   "seconds": 19.035,
+   "min_accepted": "18446750139377239680",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965280714956812,
+   "domain": [
+    201880642781,
+    380617491127
+   ]
+  },
+  {
+   "id": "K336r23",
+   "K": 336,
+   "r": 23,
+   "l": "249/8960",
+   "h": "3901/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 26649,
+   "clips": 80325964,
+   "tree_depth": 22,
+   "seconds": 21.101,
+   "min_accepted": "18446746034880558714",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987689177680578,
+   "domain": [
+    201880642781,
+    385653805323
+   ]
+  },
+  {
+   "id": "K1008r43",
+   "K": 1008,
+   "r": 43,
+   "l": "1411/80640",
+   "h": "2407/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 31833,
+   "clips": 88373244,
+   "tree_depth": 24,
+   "seconds": 22.58,
+   "min_accepted": "18446810051756533768",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887611534443,
+   "domain": [
+    201880642781,
+    385990906655
+   ]
+  },
+  {
+   "id": "K336r55",
+   "K": 336,
+   "r": 55,
+   "l": "9047/134400",
+   "h": "3071/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13979,
+   "clips": 58374432,
+   "tree_depth": 20,
+   "seconds": 14.053,
+   "min_accepted": "18446796448651082269",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987735723903782,
+   "domain": [
+    201880642781,
+    384433945838
+   ]
+  },
+  {
+   "id": "K112r33",
+   "K": 112,
+   "r": 33,
+   "l": "1079/8960",
+   "h": "5561/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11949,
+   "clips": 61663540,
+   "tree_depth": 18,
+   "seconds": 15.981,
+   "min_accepted": "18446761283155475747",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963757505178577,
+   "domain": [
+    201880642781,
+    382993984126
+   ]
+  },
+  {
+   "id": "K112r31",
+   "K": 112,
+   "r": 31,
+   "l": "5063/44800",
+   "h": "747/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11967,
+   "clips": 60706464,
+   "tree_depth": 18,
+   "seconds": 15.264,
+   "min_accepted": "18446856254118949999",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963695101082214,
+   "domain": [
+    201880642781,
+    383180584786
+   ]
+  },
+  {
+   "id": "K1008r25",
+   "K": 1008,
+   "r": 25,
+   "l": "581/57600",
+   "h": "1411/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 44013,
+   "clips": 108614932,
+   "tree_depth": 24,
+   "seconds": 28.291,
+   "min_accepted": "18446753197219111715",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886759283515,
+   "domain": [
+    201880642781,
+    386238367167
+   ]
+  },
+  {
+   "id": "K112r35",
+   "K": 112,
+   "r": 35,
+   "l": "5727/44800",
+   "h": "5893/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11691,
+   "clips": 62114108,
+   "tree_depth": 18,
+   "seconds": 15.885,
+   "min_accepted": "18446751678812053904",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963823575297918,
+   "domain": [
+    201880642781,
+    382812139868
+   ]
+  },
+  {
+   "id": "K112r36",
+   "K": 112,
+   "r": 36,
+   "l": "5893/44800",
+   "h": "6059/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11719,
+   "clips": 62404924,
+   "tree_depth": 18,
+   "seconds": 15.028,
+   "min_accepted": "18446845063630063199",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963857972040191,
+   "domain": [
+    201880642781,
+    382723011851
+   ]
+  },
+  {
+   "id": "K3024r2",
+   "K": 3024,
+   "r": 2,
+   "l": "83/403200",
+   "h": "83/241920",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 183725,
+   "clips": 314758708,
+   "tree_depth": 28,
+   "seconds": 91.007,
+   "min_accepted": "18446770281796537806",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9998628021328291,
+   "domain": [
+    201880642781,
+    386574344774
+   ]
+  },
+  {
+   "id": "K112r105",
+   "K": 112,
+   "r": 105,
+   "l": "17347/44800",
+   "h": "17513/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13843,
+   "clips": 93954136,
+   "tree_depth": 18,
+   "seconds": 24.851,
+   "min_accepted": "18446784712891778959",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9968024043165788,
+   "domain": [
+    201880642781,
+    379491582514
+   ]
+  },
+  {
+   "id": "K336r50",
+   "K": 336,
+   "r": 50,
+   "l": "2739/44800",
+   "h": "8383/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14475,
+   "clips": 58018900,
+   "tree_depth": 20,
+   "seconds": 14.591,
+   "min_accepted": "18446759239749752864",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987725962473948,
+   "domain": [
+    201880642781,
+    384616495253
+   ]
+  },
+  {
+   "id": "K1008r27",
+   "K": 1008,
+   "r": 27,
+   "l": "4399/403200",
+   "h": "913/80640",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 42245,
+   "clips": 105797824,
+   "tree_depth": 24,
+   "seconds": 27.8,
+   "min_accepted": "18446746275718402459",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886831595017,
+   "domain": [
+    201880642781,
+    386210678202
+   ]
+  },
+  {
+   "id": "K112r61",
+   "K": 112,
+   "r": 61,
+   "l": "10043/44800",
+   "h": "10209/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11695,
+   "clips": 73784012,
+   "tree_depth": 18,
+   "seconds": 18.059,
+   "min_accepted": "18446817396386814269",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964994758577796,
+   "domain": [
+    201880642781,
+    380891508829
+   ]
+  },
+  {
+   "id": "K1008r32",
+   "K": 1008,
+   "r": 32,
+   "l": "83/6400",
+   "h": "1079/80640",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 35965,
+   "clips": 95624872,
+   "tree_depth": 23,
+   "seconds": 25.304,
+   "min_accepted": "18446787434030347730",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887037410509,
+   "domain": [
+    201880642781,
+    386141666395
+   ]
+  },
+  {
+   "id": "K112r49",
+   "K": 112,
+   "r": 49,
+   "l": "8051/44800",
+   "h": "8217/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11763,
+   "clips": 69451604,
+   "tree_depth": 17,
+   "seconds": 16.668,
+   "min_accepted": "18446809370854531898",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964384994862601,
+   "domain": [
+    201880642781,
+    381674766290
+   ]
+  },
+  {
+   "id": "K112r103",
+   "K": 112,
+   "r": 103,
+   "l": "3403/8960",
+   "h": "17181/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13691,
+   "clips": 92754512,
+   "tree_depth": 18,
+   "seconds": 23.378,
+   "min_accepted": "18446812510524758055",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967865659912206,
+   "domain": [
+    201880642781,
+    379508211220
+   ]
+  },
+  {
+   "id": "K112r38",
+   "K": 112,
+   "r": 38,
+   "l": "249/1792",
+   "h": "913/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11651,
+   "clips": 63110692,
+   "tree_depth": 17,
+   "seconds": 16.721,
+   "min_accepted": "18446963647494215918",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963929462718368,
+   "domain": [
+    201880642781,
+    382548363143
+   ]
+  },
+  {
+   "id": "K112r73",
+   "K": 112,
+   "r": 73,
+   "l": "2407/8960",
+   "h": "1743/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11569,
+   "clips": 75679620,
+   "tree_depth": 19,
+   "seconds": 20.146,
+   "min_accepted": "18446802044150024900",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965709929598549,
+   "domain": [
+    201880642781,
+    380285081496
+   ]
+  },
+  {
+   "id": "K112r58",
+   "K": 112,
+   "r": 58,
+   "l": "1909/8960",
+   "h": "9711/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11699,
+   "clips": 72522228,
+   "tree_depth": 18,
+   "seconds": 19.577,
+   "min_accepted": "18447015476561380994",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964831915032238,
+   "domain": [
+    201880642781,
+    381070667989
+   ]
+  },
+  {
+   "id": "K1008r36",
+   "K": 1008,
+   "r": 36,
+   "l": "5893/403200",
+   "h": "6059/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 37145,
+   "clips": 99107176,
+   "tree_depth": 24,
+   "seconds": 25.875,
+   "min_accepted": "18446791320332405965",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887227065566,
+   "domain": [
+    201880642781,
+    386086674473
+   ]
+  },
+  {
+   "id": "K112r110",
+   "K": 112,
+   "r": 110,
+   "l": "18177/44800",
+   "h": "18343/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14151,
+   "clips": 95960220,
+   "tree_depth": 18,
+   "seconds": 24.894,
+   "min_accepted": "18446768286696415816",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996842618795508,
+   "domain": [
+    201880642781,
+    379467840681
+   ]
+  },
+  {
+   "id": "K112r27",
+   "K": 112,
+   "r": 27,
+   "l": "4399/44800",
+   "h": "913/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12523,
+   "clips": 59836316,
+   "tree_depth": 18,
+   "seconds": 15.636,
+   "min_accepted": "18446852888165449665",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963581443698286,
+   "domain": [
+    201880642781,
+    383567906399
+   ]
+  },
+  {
+   "id": "K1008r7",
+   "K": 1008,
+   "r": 7,
+   "l": "1079/403200",
+   "h": "83/26880",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 83501,
+   "clips": 169221924,
+   "tree_depth": 25,
+   "seconds": 46.771,
+   "min_accepted": "18446754214106954623",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886357960688,
+   "domain": [
+    201880642781,
+    386489713306
+   ]
+  },
+  {
+   "id": "K336r47",
+   "K": 336,
+   "r": 47,
+   "l": "2573/44800",
+   "h": "1577/26880",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 15073,
+   "clips": 58653448,
+   "tree_depth": 20,
+   "seconds": 14.249,
+   "min_accepted": "18446767574221500080",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987720545626954,
+   "domain": [
+    201880642781,
+    384727485028
+   ]
+  },
+  {
+   "id": "K112r51",
+   "K": 112,
+   "r": 51,
+   "l": "8383/44800",
+   "h": "8549/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11975,
+   "clips": 71291620,
+   "tree_depth": 17,
+   "seconds": 18.617,
+   "min_accepted": "18446792052888602327",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964478745100479,
+   "domain": [
+    201880642781,
+    381531883685
+   ]
+  },
+  {
+   "id": "K1008r2",
+   "K": 1008,
+   "r": 2,
+   "l": "83/134400",
+   "h": "83/80640",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 176001,
+   "clips": 298632100,
+   "tree_depth": 30,
+   "seconds": 87.92,
+   "min_accepted": "18446753875106025380",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886326700768,
+   "domain": [
+    201880642781,
+    386560210307
+   ]
+  },
+  {
+   "id": "K112r60",
+   "K": 112,
+   "r": 60,
+   "l": "1411/6400",
+   "h": "10043/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11675,
+   "clips": 73129808,
+   "tree_depth": 18,
+   "seconds": 20.113,
+   "min_accepted": "18446773955221248568",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964939734306273,
+   "domain": [
+    201880642781,
+    380949996818
+   ]
+  },
+  {
+   "id": "K336r54",
+   "K": 336,
+   "r": 54,
+   "l": "8881/134400",
+   "h": "9047/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14103,
+   "clips": 58054264,
+   "tree_depth": 20,
+   "seconds": 14.93,
+   "min_accepted": "18446858250908717328",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987733698571911,
+   "domain": [
+    201880642781,
+    384470211073
+   ]
+  },
+  {
+   "id": "K112r88",
+   "K": 112,
+   "r": 88,
+   "l": "83/256",
+   "h": "14691/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11989,
+   "clips": 80948172,
+   "tree_depth": 17,
+   "seconds": 23.228,
+   "min_accepted": "18446797899303712078",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966730753583856,
+   "domain": [
+    201880642781,
+    379769245399
+   ]
+  },
+  {
+   "id": "K112r85",
+   "K": 112,
+   "r": 85,
+   "l": "14027/44800",
+   "h": "14193/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11727,
+   "clips": 79137572,
+   "tree_depth": 18,
+   "seconds": 21.564,
+   "min_accepted": "18446816049077136248",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966516532200879,
+   "domain": [
+    201880642781,
+    379851449174
+   ]
+  },
+  {
+   "id": "K112r24",
+   "K": 112,
+   "r": 24,
+   "l": "3901/44800",
+   "h": "581/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13259,
+   "clips": 60050036,
+   "tree_depth": 19,
+   "seconds": 15.562,
+   "min_accepted": "18446833893908013590",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963506098319365,
+   "domain": [
+    201880642781,
+    383870588343
+   ]
+  },
+  {
+   "id": "K112r81",
+   "K": 112,
+   "r": 81,
+   "l": "1909/6400",
+   "h": "13529/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11467,
+   "clips": 76830136,
+   "tree_depth": 18,
+   "seconds": 19.51,
+   "min_accepted": "18446758669111763466",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966238404472839,
+   "domain": [
+    201880642781,
+    379977184875
+   ]
+  },
+  {
+   "id": "K336r26",
+   "K": 336,
+   "r": 26,
+   "l": "1411/44800",
+   "h": "4399/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 25383,
+   "clips": 78176896,
+   "tree_depth": 22,
+   "seconds": 20.606,
+   "min_accepted": "18446759692790684242",
+   "polygon_vertices": 16,
+   "polygon_area": 0.998769192913782,
+   "domain": [
+    201880642781,
+    385534360446
+   ]
+  },
+  {
+   "id": "K1008r9",
+   "K": 1008,
+   "r": 9,
+   "l": "1411/403200",
+   "h": "1577/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 77115,
+   "clips": 159611300,
+   "tree_depth": 26,
+   "seconds": 44.13,
+   "min_accepted": "18446795037824464697",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886380445848,
+   "domain": [
+    201880642781,
+    386461596593
+   ]
+  },
+  {
+   "id": "K336r43",
+   "K": 336,
+   "r": 43,
+   "l": "1411/26880",
+   "h": "2407/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 16169,
+   "clips": 59935228,
+   "tree_depth": 20,
+   "seconds": 16.371,
+   "min_accepted": "18447069802409184397",
+   "polygon_vertices": 16,
+   "polygon_area": 0.99877138373367,
+   "domain": [
+    201880642781,
+    384877158983
+   ]
+  },
+  {
+   "id": "K112r19",
+   "K": 112,
+   "r": 19,
+   "l": "3071/44800",
+   "h": "3237/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 15203,
+   "clips": 62029932,
+   "tree_depth": 22,
+   "seconds": 16.912,
+   "min_accepted": "18446838680684307747",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963399693111655,
+   "domain": [
+    201880642781,
+    384397803472
+   ]
+  },
+  {
+   "id": "K112r100",
+   "K": 112,
+   "r": 100,
+   "l": "16517/44800",
+   "h": "16683/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13345,
+   "clips": 90564392,
+   "tree_depth": 18,
+   "seconds": 25.386,
+   "min_accepted": "18446832185633622900",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967630945336573,
+   "domain": [
+    201880642781,
+    379540973635
+   ]
+  },
+  {
+   "id": "K1008r28",
+   "K": 1008,
+   "r": 28,
+   "l": "913/80640",
+   "h": "1577/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 41369,
+   "clips": 107120192,
+   "tree_depth": 23,
+   "seconds": 30.512,
+   "min_accepted": "18446843179556655827",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886869845706,
+   "domain": [
+    201880642781,
+    386196851744
+   ]
+  },
+  {
+   "id": "K336r52",
+   "K": 336,
+   "r": 52,
+   "l": "8549/134400",
+   "h": "83/1280",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14405,
+   "clips": 58134936,
+   "tree_depth": 20,
+   "seconds": 15.703,
+   "min_accepted": "18446765628641133358",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987729757361639,
+   "domain": [
+    201880642781,
+    384543109063
+   ]
+  },
+  {
+   "id": "K112r59",
+   "K": 112,
+   "r": 59,
+   "l": "9711/44800",
+   "h": "1411/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11731,
+   "clips": 73075676,
+   "tree_depth": 18,
+   "seconds": 20.615,
+   "min_accepted": "18446809953730311315",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964885450520581,
+   "domain": [
+    201880642781,
+    381009716198
+   ]
+  },
+  {
+   "id": "K112r44",
+   "K": 112,
+   "r": 44,
+   "l": "7221/44800",
+   "h": "7387/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11795,
+   "clips": 66964868,
+   "tree_depth": 17,
+   "seconds": 18.508,
+   "min_accepted": "18446757987655011255",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964165100670775,
+   "domain": [
+    201880642781,
+    382053509342
+   ]
+  },
+  {
+   "id": "K1008r3",
+   "K": 1008,
+   "r": 3,
+   "l": "83/80640",
+   "h": "83/57600",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 123733,
+   "clips": 223005304,
+   "tree_depth": 30,
+   "seconds": 65.473,
+   "min_accepted": "18446744367884767773",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886330403639,
+   "domain": [
+    201880642781,
+    386546087510
+   ]
+  },
+  {
+   "id": "K112r67",
+   "K": 112,
+   "r": 67,
+   "l": "1577/6400",
+   "h": "2241/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11533,
+   "clips": 73971452,
+   "tree_depth": 19,
+   "seconds": 20.226,
+   "min_accepted": "18446799908266100965",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965340017237501,
+   "domain": [
+    201880642781,
+    380566359765
+   ]
+  },
+  {
+   "id": "K336r41",
+   "K": 336,
+   "r": 41,
+   "l": "2241/44800",
+   "h": "6889/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 15721,
+   "clips": 58368956,
+   "tree_depth": 20,
+   "seconds": 14.865,
+   "min_accepted": "18446801209973728265",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987710704341246,
+   "domain": [
+    201880642781,
+    384952713953
+   ]
+  },
+  {
+   "id": "K1008r35",
+   "K": 1008,
+   "r": 35,
+   "l": "1909/134400",
+   "h": "5893/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 37533,
+   "clips": 99335692,
+   "tree_depth": 24,
+   "seconds": 25.852,
+   "min_accepted": "18446774660188599942",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887177047664,
+   "domain": [
+    201880642781,
+    386100404272
+   ]
+  },
+  {
+   "id": "K1008r40",
+   "K": 1008,
+   "r": 40,
+   "l": "6557/403200",
+   "h": "747/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 32307,
+   "clips": 89418308,
+   "tree_depth": 24,
+   "seconds": 23.66,
+   "min_accepted": "18446754097272448754",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887438284654,
+   "domain": [
+    201880642781,
+    386031876848
+   ]
+  },
+  {
+   "id": "K112r77",
+   "K": 112,
+   "r": 77,
+   "l": "12699/44800",
+   "h": "2573/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11647,
+   "clips": 77363380,
+   "tree_depth": 18,
+   "seconds": 21.272,
+   "min_accepted": "18446764485467330221",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965969354408539,
+   "domain": [
+    201880642781,
+    380121637656
+   ]
+  },
+  {
+   "id": "K1008r20",
+   "K": 1008,
+   "r": 20,
+   "l": "1079/134400",
+   "h": "3403/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 45977,
+   "clips": 111813308,
+   "tree_depth": 24,
+   "seconds": 30.639,
+   "min_accepted": "18446749001988090177",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886602729419,
+   "domain": [
+    201880642781,
+    386307799221
+   ]
+  },
+  {
+   "id": "K1008r4",
+   "K": 1008,
+   "r": 4,
+   "l": "83/57600",
+   "h": "83/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 114915,
+   "clips": 209795620,
+   "tree_depth": 26,
+   "seconds": 60.695,
+   "min_accepted": "18446746661878150655",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886335083689,
+   "domain": [
+    201880642781,
+    386531976398
+   ]
+  },
+  {
+   "id": "K3024r3",
+   "K": 3024,
+   "r": 3,
+   "l": "83/241920",
+   "h": "83/172800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 183121,
+   "clips": 309053044,
+   "tree_depth": 28,
+   "seconds": 91.494,
+   "min_accepted": "18446748899832016693",
+   "polygon_vertices": 16,
+   "polygon_area": 0.999862802174679,
+   "domain": [
+    201880642781,
+    386569631989
+   ]
+  },
+  {
+   "id": "K336r49",
+   "K": 336,
+   "r": 49,
+   "l": "8051/134400",
+   "h": "2739/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14389,
+   "clips": 57774584,
+   "tree_depth": 20,
+   "seconds": 14.978,
+   "min_accepted": "18446752915014259990",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987724120237589,
+   "domain": [
+    201880642781,
+    384653370728
+   ]
+  },
+  {
+   "id": "K112r87",
+   "K": 112,
+   "r": 87,
+   "l": "14359/44800",
+   "h": "83/256",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11843,
+   "clips": 79826268,
+   "tree_depth": 18,
+   "seconds": 19.554,
+   "min_accepted": "18446849857888486515",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966658827734797,
+   "domain": [
+    201880642781,
+    379795504747
+   ]
+  },
+  {
+   "id": "K112r96",
+   "K": 112,
+   "r": 96,
+   "l": "15853/44800",
+   "h": "16019/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12829,
+   "clips": 86790716,
+   "tree_depth": 18,
+   "seconds": 23.278,
+   "min_accepted": "18446764773625824117",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967323688204702,
+   "domain": [
+    201880642781,
+    379599539986
+   ]
+  },
+  {
+   "id": "K336r51",
+   "K": 336,
+   "r": 51,
+   "l": "8383/134400",
+   "h": "8549/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14197,
+   "clips": 57658928,
+   "tree_depth": 20,
+   "seconds": 14.311,
+   "min_accepted": "18447293991522324083",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987727841881734,
+   "domain": [
+    201880642781,
+    384579741271
+   ]
+  },
+  {
+   "id": "K336r21",
+   "K": 336,
+   "r": 21,
+   "l": "3403/134400",
+   "h": "3569/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 26663,
+   "clips": 79001744,
+   "tree_depth": 22,
+   "seconds": 20.661,
+   "min_accepted": "18446796956315228723",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987687530211163,
+   "domain": [
+    201880642781,
+    385734001133
+   ]
+  },
+  {
+   "id": "K1008r31",
+   "K": 1008,
+   "r": 31,
+   "l": "5063/403200",
+   "h": "83/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 39303,
+   "clips": 101675972,
+   "tree_depth": 24,
+   "seconds": 27.075,
+   "min_accepted": "18446807566356853409",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886993608567,
+   "domain": [
+    201880642781,
+    386155444632
+   ]
+  },
+  {
+   "id": "K336r44",
+   "K": 336,
+   "r": 44,
+   "l": "2407/44800",
+   "h": "7387/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 15447,
+   "clips": 58898836,
+   "tree_depth": 20,
+   "seconds": 14.964,
+   "min_accepted": "18446745519133366285",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987715459024786,
+   "domain": [
+    201880642781,
+    384839560552
+   ]
+  },
+  {
+   "id": "K336r25",
+   "K": 336,
+   "r": 25,
+   "l": "581/19200",
+   "h": "1411/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 26211,
+   "clips": 79521400,
+   "tree_depth": 22,
+   "seconds": 20.642,
+   "min_accepted": "18446775663584922299",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987690974643234,
+   "domain": [
+    201880642781,
+    385574061772
+   ]
+  },
+  {
+   "id": "K112r71",
+   "K": 112,
+   "r": 71,
+   "l": "11703/44800",
+   "h": "11869/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11467,
+   "clips": 74909864,
+   "tree_depth": 19,
+   "seconds": 18.977,
+   "min_accepted": "18446926834085864681",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996558399535163,
+   "domain": [
+    201880642781,
+    380374000256
+   ]
+  },
+  {
+   "id": "K1008r45",
+   "K": 1008,
+   "r": 45,
+   "l": "7387/403200",
+   "h": "1079/57600",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 29843,
+   "clips": 84935392,
+   "tree_depth": 23,
+   "seconds": 23.11,
+   "min_accepted": "18446808878937087381",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887734298559,
+   "domain": [
+    201880642781,
+    385963654358
+   ]
+  },
+  {
+   "id": "K112r23",
+   "K": 112,
+   "r": 23,
+   "l": "747/8960",
+   "h": "3901/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13491,
+   "clips": 59900912,
+   "tree_depth": 19,
+   "seconds": 16.006,
+   "min_accepted": "18447111846791928631",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963482890558917,
+   "domain": [
+    201880642781,
+    383973773771
+   ]
+  },
+  {
+   "id": "K112r53",
+   "K": 112,
+   "r": 53,
+   "l": "249/1280",
+   "h": "8881/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11849,
+   "clips": 71331580,
+   "tree_depth": 17,
+   "seconds": 19.035,
+   "min_accepted": "18446834740526117913",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964575723627007,
+   "domain": [
+    201880642781,
+    381393935500
+   ]
+  },
+  {
+   "id": "K112r62",
+   "K": 112,
+   "r": 62,
+   "l": "10209/44800",
+   "h": "415/1792",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11685,
+   "clips": 73851480,
+   "tree_depth": 18,
+   "seconds": 20.506,
+   "min_accepted": "18446744407616047211",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965050516155469,
+   "domain": [
+    201880642781,
+    380834251025
+   ]
+  },
+  {
+   "id": "K1008r5",
+   "K": 1008,
+   "r": 5,
+   "l": "83/44800",
+   "h": "913/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 100047,
+   "clips": 193383572,
+   "tree_depth": 26,
+   "seconds": 55.009,
+   "min_accepted": "18446763660119509514",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886341518587,
+   "domain": [
+    201880642781,
+    386517876983
+   ]
+  },
+  {
+   "id": "K112r28",
+   "K": 112,
+   "r": 28,
+   "l": "913/8960",
+   "h": "4731/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12631,
+   "clips": 61205064,
+   "tree_depth": 19,
+   "seconds": 16.197,
+   "min_accepted": "18446825565044560835",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963608452514746,
+   "domain": [
+    201880642781,
+    383469323500
+   ]
+  },
+  {
+   "id": "K112r42",
+   "K": 112,
+   "r": 42,
+   "l": "6889/44800",
+   "h": "1411/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11751,
+   "clips": 65800528,
+   "tree_depth": 18,
+   "seconds": 16.472,
+   "min_accepted": "18446765879692400135",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964083073643043,
+   "domain": [
+    201880642781,
+    382213588836
+   ]
+  },
+  {
+   "id": "K112r37",
+   "K": 112,
+   "r": 37,
+   "l": "6059/44800",
+   "h": "249/1792",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11797,
+   "clips": 63483032,
+   "tree_depth": 18,
+   "seconds": 17.202,
+   "min_accepted": "18446766860390206967",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996389326954179,
+   "domain": [
+    201880642781,
+    382635085073
+   ]
+  },
+  {
+   "id": "K112r82",
+   "K": 112,
+   "r": 82,
+   "l": "13529/44800",
+   "h": "2739/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11511,
+   "clips": 77081076,
+   "tree_depth": 18,
+   "seconds": 21.714,
+   "min_accepted": "18446927292868136365",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966307106899254,
+   "domain": [
+    201880642781,
+    379944007733
+   ]
+  },
+  {
+   "id": "K1008r11",
+   "K": 1008,
+   "r": 11,
+   "l": "83/19200",
+   "h": "1909/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 67547,
+   "clips": 148197732,
+   "tree_depth": 26,
+   "seconds": 40.869,
+   "min_accepted": "18446747808147343634",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886408078763,
+   "domain": [
+    201880642781,
+    386433526958
+   ]
+  },
+  {
+   "id": "K336r16",
+   "K": 336,
+   "r": 16,
+   "l": "2573/134400",
+   "h": "913/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 31463,
+   "clips": 87537184,
+   "tree_depth": 28,
+   "seconds": 23.731,
+   "min_accepted": "18446830687493052765",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987684065532233,
+   "domain": [
+    201880642781,
+    385936451118
+   ]
+  },
+  {
+   "id": "K112r32",
+   "K": 112,
+   "r": 32,
+   "l": "747/6400",
+   "h": "1079/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11995,
+   "clips": 61201740,
+   "tree_depth": 18,
+   "seconds": 15.509,
+   "min_accepted": "18446754243941304611",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996372584246444,
+   "domain": [
+    201880642781,
+    383086692103
+   ]
+  },
+  {
+   "id": "K112r57",
+   "K": 112,
+   "r": 57,
+   "l": "9379/44800",
+   "h": "1909/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11717,
+   "clips": 72285636,
+   "tree_depth": 18,
+   "seconds": 19.481,
+   "min_accepted": "18446823832095510316",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964779134925813,
+   "domain": [
+    201880642781,
+    381132853021
+   ]
+  },
+  {
+   "id": "K336r31",
+   "K": 336,
+   "r": 31,
+   "l": "5063/134400",
+   "h": "249/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 24129,
+   "clips": 76909180,
+   "tree_depth": 21,
+   "seconds": 19.746,
+   "min_accepted": "18446762324624108917",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987697259207616,
+   "domain": [
+    201880642781,
+    385337571722
+   ]
+  },
+  {
+   "id": "K3024r4",
+   "K": 3024,
+   "r": 4,
+   "l": "83/172800",
+   "h": "83/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 170707,
+   "clips": 290611316,
+   "tree_depth": 28,
+   "seconds": 83.776,
+   "min_accepted": "18446748705231494326",
+   "polygon_vertices": 16,
+   "polygon_area": 0.99986280217498,
+   "domain": [
+    201880642781,
+    386564920500
+   ]
+  },
+  {
+   "id": "K112r95",
+   "K": 112,
+   "r": 95,
+   "l": "2241/6400",
+   "h": "15853/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12793,
+   "clips": 86602176,
+   "tree_depth": 17,
+   "seconds": 20.564,
+   "min_accepted": "18446793380176864462",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967247947499517,
+   "domain": [
+    201880642781,
+    379616883339
+   ]
+  },
+  {
+   "id": "K1008r44",
+   "K": 1008,
+   "r": 44,
+   "l": "2407/134400",
+   "h": "7387/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 31561,
+   "clips": 89182436,
+   "tree_depth": 24,
+   "seconds": 22.832,
+   "min_accepted": "18446847673326601959",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887672159046,
+   "domain": [
+    201880642781,
+    385977274381
+   ]
+  },
+  {
+   "id": "K336r36",
+   "K": 336,
+   "r": 36,
+   "l": "5893/134400",
+   "h": "6059/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 21631,
+   "clips": 72530000,
+   "tree_depth": 22,
+   "seconds": 17.697,
+   "min_accepted": "18446786190540788506",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987703518418306,
+   "domain": [
+    201880642781,
+    385143676258
+   ]
+  },
+  {
+   "id": "K112r20",
+   "K": 112,
+   "r": 20,
+   "l": "3237/44800",
+   "h": "3403/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14409,
+   "clips": 60729784,
+   "tree_depth": 20,
+   "seconds": 14.781,
+   "min_accepted": "18446785553510875448",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963419040559136,
+   "domain": [
+    201880642781,
+    384290116246
+   ]
+  },
+  {
+   "id": "K1008r8",
+   "K": 1008,
+   "r": 8,
+   "l": "83/26880",
+   "h": "1411/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 79359,
+   "clips": 164758220,
+   "tree_depth": 26,
+   "seconds": 44.31,
+   "min_accepted": "18446750379583567170",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886368802351,
+   "domain": [
+    201880642781,
+    386475649072
+   ]
+  },
+  {
+   "id": "K336r27",
+   "K": 336,
+   "r": 27,
+   "l": "4399/134400",
+   "h": "913/26880",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 24561,
+   "clips": 77445944,
+   "tree_depth": 22,
+   "seconds": 19.824,
+   "min_accepted": "18446904182808218990",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987692920581043,
+   "domain": [
+    201880642781,
+    385494773203
+   ]
+  },
+  {
+   "id": "K112r65",
+   "K": 112,
+   "r": 65,
+   "l": "10707/44800",
+   "h": "10873/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11575,
+   "clips": 73465976,
+   "tree_depth": 19,
+   "seconds": 18.431,
+   "min_accepted": "18446765488884919555",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965222105721291,
+   "domain": [
+    201880642781,
+    380669843912
+   ]
+  },
+  {
+   "id": "K112r97",
+   "K": 112,
+   "r": 97,
+   "l": "16019/44800",
+   "h": "3237/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13009,
+   "clips": 88035504,
+   "tree_depth": 18,
+   "seconds": 23.43,
+   "min_accepted": "18446755581862202865",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967399866867709,
+   "domain": [
+    201880642781,
+    379583283808
+   ]
+  },
+  {
+   "id": "K112r76",
+   "K": 112,
+   "r": 76,
+   "l": "12533/44800",
+   "h": "12699/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11585,
+   "clips": 76842860,
+   "tree_depth": 18,
+   "seconds": 18.758,
+   "min_accepted": "18446765085902094662",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965903574552458,
+   "domain": [
+    201880642781,
+    380160708325
+   ]
+  },
+  {
+   "id": "K1008r13",
+   "K": 1008,
+   "r": 13,
+   "l": "83/16128",
+   "h": "249/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 62563,
+   "clips": 143128684,
+   "tree_depth": 26,
+   "seconds": 39.095,
+   "min_accepted": "18446763462474234041",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886441568865,
+   "domain": [
+    201880642781,
+    386405504515
+   ]
+  },
+  {
+   "id": "K112r54",
+   "K": 112,
+   "r": 54,
+   "l": "8881/44800",
+   "h": "9047/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11835,
+   "clips": 72150068,
+   "tree_depth": 18,
+   "seconds": 17.368,
+   "min_accepted": "18446870103645802797",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964625405350942,
+   "domain": [
+    201880642781,
+    381326813016
+   ]
+  },
+  {
+   "id": "K336r35",
+   "K": 336,
+   "r": 35,
+   "l": "1909/44800",
+   "h": "5893/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 22307,
+   "clips": 73203864,
+   "tree_depth": 20,
+   "seconds": 19.221,
+   "min_accepted": "18446773785385098549",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987702192621192,
+   "domain": [
+    201880642781,
+    385182221955
+   ]
+  },
+  {
+   "id": "K336r20",
+   "K": 336,
+   "r": 20,
+   "l": "1079/44800",
+   "h": "3403/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 28677,
+   "clips": 83762664,
+   "tree_depth": 24,
+   "seconds": 21.44,
+   "min_accepted": "18446774412450203141",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987686762828172,
+   "domain": [
+    201880642781,
+    385774267775
+   ]
+  },
+  {
+   "id": "K1008r34",
+   "K": 1008,
+   "r": 34,
+   "l": "5561/403200",
+   "h": "1909/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 37969,
+   "clips": 100078260,
+   "tree_depth": 24,
+   "seconds": 26.369,
+   "min_accepted": "18446760232946413892",
+   "polygon_vertices": 16,
+   "polygon_area": 0.999588712929626,
+   "domain": [
+    201880642781,
+    386114146201
+   ]
+  },
+  {
+   "id": "K1008r15",
+   "K": 1008,
+   "r": 15,
+   "l": "2407/403200",
+   "h": "2573/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 56419,
+   "clips": 132878520,
+   "tree_depth": 24,
+   "seconds": 34.573,
+   "min_accepted": "18446781701863546866",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886480887032,
+   "domain": [
+    201880642781,
+    386377529376
+   ]
+  },
+  {
+   "id": "K336r38",
+   "K": 336,
+   "r": 38,
+   "l": "83/1792",
+   "h": "913/19200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 17891,
+   "clips": 62922144,
+   "tree_depth": 20,
+   "seconds": 14.951,
+   "min_accepted": "18446911935018373112",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987706281964792,
+   "domain": [
+    201880642781,
+    385066937170
+   ]
+  },
+  {
+   "id": "K112r94",
+   "K": 112,
+   "r": 94,
+   "l": "15521/44800",
+   "h": "2241/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12591,
+   "clips": 85157144,
+   "tree_depth": 18,
+   "seconds": 21.745,
+   "min_accepted": "18446779439803094953",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967172653678767,
+   "domain": [
+    201880642781,
+    379635320189
+   ]
+  },
+  {
+   "id": "K1008r22",
+   "K": 1008,
+   "r": 22,
+   "l": "3569/403200",
+   "h": "83/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 46145,
+   "clips": 114811008,
+   "tree_depth": 24,
+   "seconds": 29.222,
+   "min_accepted": "18446754121322055957",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886660996475,
+   "domain": [
+    201880642781,
+    386279990530
+   ]
+  },
+  {
+   "id": "K112r80",
+   "K": 112,
+   "r": 80,
+   "l": "13197/44800",
+   "h": "1909/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11475,
+   "clips": 76844540,
+   "tree_depth": 18,
+   "seconds": 18.745,
+   "min_accepted": "18446890827334960975",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966170269392742,
+   "domain": [
+    201880642781,
+    380011532010
+   ]
+  },
+  {
+   "id": "K1008r42",
+   "K": 1008,
+   "r": 42,
+   "l": "6889/403200",
+   "h": "1411/80640",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 31839,
+   "clips": 88966544,
+   "tree_depth": 24,
+   "seconds": 22.023,
+   "min_accepted": "18446746747585340185",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887552443811,
+   "domain": [
+    201880642781,
+    386004551166
+   ]
+  },
+  {
+   "id": "K336r45",
+   "K": 336,
+   "r": 45,
+   "l": "7387/134400",
+   "h": "1079/19200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 15201,
+   "clips": 58405496,
+   "tree_depth": 20,
+   "seconds": 14.129,
+   "min_accepted": "18446871508396892334",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987717117494245,
+   "domain": [
+    201880642781,
+    384802081888
+   ]
+  },
+  {
+   "id": "K112r55",
+   "K": 112,
+   "r": 55,
+   "l": "9047/44800",
+   "h": "9213/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11697,
+   "clips": 71485168,
+   "tree_depth": 18,
+   "seconds": 17.086,
+   "min_accepted": "18446851278974821527",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964675872598491,
+   "domain": [
+    201880642781,
+    381260925182
+   ]
+  },
+  {
+   "id": "K336r53",
+   "K": 336,
+   "r": 53,
+   "l": "83/1280",
+   "h": "8881/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14041,
+   "clips": 57881032,
+   "tree_depth": 20,
+   "seconds": 14.343,
+   "min_accepted": "18446799731647739382",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987731709540066,
+   "domain": [
+    201880642781,
+    384506598905
+   ]
+  },
+  {
+   "id": "K112r99",
+   "K": 112,
+   "r": 99,
+   "l": "16351/44800",
+   "h": "16517/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13235,
+   "clips": 89734244,
+   "tree_depth": 18,
+   "seconds": 22.097,
+   "min_accepted": "18446763991189034339",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967553504221347,
+   "domain": [
+    201880642781,
+    379554007197
+   ]
+  },
+  {
+   "id": "K112r98",
+   "K": 112,
+   "r": 98,
+   "l": "3237/8960",
+   "h": "16351/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13111,
+   "clips": 88807460,
+   "tree_depth": 18,
+   "seconds": 22.681,
+   "min_accepted": "18446760244933855766",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967476474893352,
+   "domain": [
+    201880642781,
+    379568108384
+   ]
+  },
+  {
+   "id": "K112r64",
+   "K": 112,
+   "r": 64,
+   "l": "10541/44800",
+   "h": "10707/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11625,
+   "clips": 73575412,
+   "tree_depth": 18,
+   "seconds": 17.598,
+   "min_accepted": "18446913967388955321",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965164197601758,
+   "domain": [
+    201880642781,
+    380723420230
+   ]
+  },
+  {
+   "id": "K112r91",
+   "K": 112,
+   "r": 91,
+   "l": "15023/44800",
+   "h": "15189/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12243,
+   "clips": 82702052,
+   "tree_depth": 17,
+   "seconds": 22.553,
+   "min_accepted": "18446851865731878428",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966949538477893,
+   "domain": [
+    201880642781,
+    379697253364
+   ]
+  },
+  {
+   "id": "K112r93",
+   "K": 112,
+   "r": 93,
+   "l": "3071/8960",
+   "h": "15521/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12505,
+   "clips": 84267940,
+   "tree_depth": 18,
+   "seconds": 20.89,
+   "min_accepted": "18446754127695765422",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967097815299787,
+   "domain": [
+    201880642781,
+    379654856752
+   ]
+  },
+  {
+   "id": "K112r102",
+   "K": 112,
+   "r": 102,
+   "l": "2407/6400",
+   "h": "3403/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13623,
+   "clips": 92389124,
+   "tree_depth": 18,
+   "seconds": 24.233,
+   "min_accepted": "18447024854696009271",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967787031892825,
+   "domain": [
+    201880642781,
+    379518082482
+   ]
+  },
+  {
+   "id": "K112r69",
+   "K": 112,
+   "r": 69,
+   "l": "11371/44800",
+   "h": "11537/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11433,
+   "clips": 74147296,
+   "tree_depth": 19,
+   "seconds": 18.622,
+   "min_accepted": "18446802813081522426",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965460669049512,
+   "domain": [
+    201880642781,
+    380467751997
+   ]
+  },
+  {
+   "id": "K112r75",
+   "K": 112,
+   "r": 75,
+   "l": "12367/44800",
+   "h": "12533/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11499,
+   "clips": 76049876,
+   "tree_depth": 18,
+   "seconds": 19.811,
+   "min_accepted": "18446884256985842805",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965838404777995,
+   "domain": [
+    201880642781,
+    380200970039
+   ]
+  },
+  {
+   "id": "K1008r23",
+   "K": 1008,
+   "r": 23,
+   "l": "83/8960",
+   "h": "3901/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 45269,
+   "clips": 112342580,
+   "tree_depth": 24,
+   "seconds": 29.589,
+   "min_accepted": "18446772750491757735",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886692404428,
+   "domain": [
+    201880642781,
+    386266104105
+   ]
+  },
+  {
+   "id": "K112r50",
+   "K": 112,
+   "r": 50,
+   "l": "8217/44800",
+   "h": "8383/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11933,
+   "clips": 70562020,
+   "tree_depth": 17,
+   "seconds": 18.765,
+   "min_accepted": "18446848389002995678",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964431462935107,
+   "domain": [
+    201880642781,
+    381602708525
+   ]
+  },
+  {
+   "id": "K112r22",
+   "K": 112,
+   "r": 22,
+   "l": "3569/44800",
+   "h": "747/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13593,
+   "clips": 59163196,
+   "tree_depth": 20,
+   "seconds": 14.681,
+   "min_accepted": "18447179105287310375",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963460642525553,
+   "domain": [
+    201880642781,
+    384078094597
+   ]
+  },
+  {
+   "id": "K112r30",
+   "K": 112,
+   "r": 30,
+   "l": "4897/44800",
+   "h": "5063/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12309,
+   "clips": 61759324,
+   "tree_depth": 18,
+   "seconds": 16.193,
+   "min_accepted": "18446929572695539354",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963665285903384,
+   "domain": [
+    201880642781,
+    383275657522
+   ]
+  },
+  {
+   "id": "K112r26",
+   "K": 112,
+   "r": 26,
+   "l": "4233/44800",
+   "h": "4399/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12681,
+   "clips": 59701024,
+   "tree_depth": 18,
+   "seconds": 14.218,
+   "min_accepted": "18446943848230965443",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996355537902595,
+   "domain": [
+    201880642781,
+    383667648664
+   ]
+  },
+  {
+   "id": "K112r112",
+   "K": 112,
+   "r": 112,
+   "l": "18509/44800",
+   "h": "747/1792",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13069,
+   "clips": 89344640,
+   "tree_depth": 17,
+   "seconds": 20.128,
+   "min_accepted": "18446753660688634934",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9990912125533007,
+   "domain": [
+    201880642781,
+    379465321841
+   ]
+  },
+  {
+   "id": "K112r111",
+   "K": 112,
+   "r": 111,
+   "l": "18343/44800",
+   "h": "18509/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14143,
+   "clips": 95867344,
+   "tree_depth": 18,
+   "seconds": 25.455,
+   "min_accepted": "18446800308660001778",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9968507611188304,
+   "domain": [
+    201880642781,
+    379466090311
+   ]
+  },
+  {
+   "id": "K336r28",
+   "K": 336,
+   "r": 28,
+   "l": "913/26880",
+   "h": "1577/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 23969,
+   "clips": 76157448,
+   "tree_depth": 22,
+   "seconds": 18.858,
+   "min_accepted": "18446951437017888701",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987693949456156,
+   "domain": [
+    201880642781,
+    385455300377
+   ]
+  },
+  {
+   "id": "K1008r6",
+   "K": 1008,
+   "r": 6,
+   "l": "913/403200",
+   "h": "1079/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 88831,
+   "clips": 178297428,
+   "tree_depth": 26,
+   "seconds": 47.725,
+   "min_accepted": "18446784485107785681",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886349001244,
+   "domain": [
+    201880642781,
+    386503789281
+   ]
+  },
+  {
+   "id": "K336r17",
+   "K": 336,
+   "r": 17,
+   "l": "913/44800",
+   "h": "83/3840",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 29573,
+   "clips": 84182720,
+   "tree_depth": 28,
+   "seconds": 21.276,
+   "min_accepted": "18446751642109708998",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987684683573158,
+   "domain": [
+    201880642781,
+    385895738470
+   ]
+  },
+  {
+   "id": "K112r89",
+   "K": 112,
+   "r": 89,
+   "l": "14691/44800",
+   "h": "14857/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12081,
+   "clips": 81388484,
+   "tree_depth": 18,
+   "seconds": 20.207,
+   "min_accepted": "18446756420419408459",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966803186318226,
+   "domain": [
+    201880642781,
+    379744120770
+   ]
+  },
+  {
+   "id": "K336r24",
+   "K": 336,
+   "r": 24,
+   "l": "3901/134400",
+   "h": "581/19200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 25309,
+   "clips": 76540984,
+   "tree_depth": 22,
+   "seconds": 19.089,
+   "min_accepted": "18446812721007602284",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987690057786451,
+   "domain": [
+    201880642781,
+    385613876844
+   ]
+  },
+  {
+   "id": "K336r39",
+   "K": 336,
+   "r": 39,
+   "l": "913/19200",
+   "h": "6557/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 16479,
+   "clips": 59618056,
+   "tree_depth": 20,
+   "seconds": 14.146,
+   "min_accepted": "18446754015789712918",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987707718957506,
+   "domain": [
+    201880642781,
+    385028744402
+   ]
+  },
+  {
+   "id": "K1008r0",
+   "K": 1008,
+   "r": 0,
+   "l": "-83/403200",
+   "h": "83/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 216795,
+   "clips": 342961312,
+   "tree_depth": 29,
+   "seconds": 94.744,
+   "min_accepted": "18446750224845830288",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9997942315116013,
+   "domain": [
+    201880642781,
+    386581416379
+   ]
+  },
+  {
+   "id": "K336r42",
+   "K": 336,
+   "r": 42,
+   "l": "6889/134400",
+   "h": "1411/26880",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 15917,
+   "clips": 59301020,
+   "tree_depth": 20,
+   "seconds": 14.057,
+   "min_accepted": "18446752171473018460",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987712252400288,
+   "domain": [
+    201880642781,
+    384914876883
+   ]
+  },
+  {
+   "id": "K112r68",
+   "K": 112,
+   "r": 68,
+   "l": "2241/8960",
+   "h": "11371/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11433,
+   "clips": 73709672,
+   "tree_depth": 19,
+   "seconds": 18.885,
+   "min_accepted": "18446784657755774381",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996540000500883,
+   "domain": [
+    201880642781,
+    380516447542
+   ]
+  },
+  {
+   "id": "K1008r21",
+   "K": 1008,
+   "r": 21,
+   "l": "3403/403200",
+   "h": "3569/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 47143,
+   "clips": 114580752,
+   "tree_depth": 24,
+   "seconds": 30.228,
+   "min_accepted": "18446761160199207065",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886631296195,
+   "domain": [
+    201880642781,
+    386293888907
+   ]
+  },
+  {
+   "id": "K1008r39",
+   "K": 1008,
+   "r": 39,
+   "l": "913/57600",
+   "h": "6557/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 32265,
+   "clips": 89442408,
+   "tree_depth": 23,
+   "seconds": 22.451,
+   "min_accepted": "18446808988284412661",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887383138139,
+   "domain": [
+    201880642781,
+    386045557992
+   ]
+  },
+  {
+   "id": "K1008r16",
+   "K": 1008,
+   "r": 16,
+   "l": "2573/403200",
+   "h": "913/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 52337,
+   "clips": 122568740,
+   "tree_depth": 24,
+   "seconds": 31.624,
+   "min_accepted": "18446770513166137748",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886502260375,
+   "domain": [
+    201880642781,
+    386363559580
+   ]
+  },
+  {
+   "id": "K336r34",
+   "K": 336,
+   "r": 34,
+   "l": "5561/134400",
+   "h": "1909/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 23249,
+   "clips": 75560204,
+   "tree_depth": 20,
+   "seconds": 18.954,
+   "min_accepted": "18446777988638412683",
+   "polygon_vertices": 16,
+   "polygon_area": 0.998770090363173,
+   "domain": [
+    201880642781,
+    385220884667
+   ]
+  },
+  {
+   "id": "K112r83",
+   "K": 112,
+   "r": 83,
+   "l": "2739/8960",
+   "h": "13861/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11585,
+   "clips": 77791780,
+   "tree_depth": 18,
+   "seconds": 21.909,
+   "min_accepted": "18446952342365990435",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966376367613982,
+   "domain": [
+    201880642781,
+    379911995943
+   ]
+  },
+  {
+   "id": "K1008r41",
+   "K": 1008,
+   "r": 41,
+   "l": "747/44800",
+   "h": "6889/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 31663,
+   "clips": 87388032,
+   "tree_depth": 24,
+   "seconds": 21.824,
+   "min_accepted": "18446851028954848464",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887494608569,
+   "domain": [
+    201880642781,
+    386018207902
+   ]
+  },
+  {
+   "id": "K112r41",
+   "K": 112,
+   "r": 41,
+   "l": "6723/44800",
+   "h": "6889/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11715,
+   "clips": 65000096,
+   "tree_depth": 17,
+   "seconds": 16.467,
+   "min_accepted": "18446791787409708152",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964043356658431,
+   "domain": [
+    201880642781,
+    382295459431
+   ]
+  },
+  {
+   "id": "K1008r46",
+   "K": 1008,
+   "r": 46,
+   "l": "1079/57600",
+   "h": "2573/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 30885,
+   "clips": 87753488,
+   "tree_depth": 22,
+   "seconds": 21.736,
+   "min_accepted": "18446792100231193064",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887798165951,
+   "domain": [
+    201880642781,
+    385950046599
+   ]
+  },
+  {
+   "id": "K112r92",
+   "K": 112,
+   "r": 92,
+   "l": "15189/44800",
+   "h": "3071/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12381,
+   "clips": 83631724,
+   "tree_depth": 18,
+   "seconds": 23.181,
+   "min_accepted": "18446887533107690552",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996702344085185,
+   "domain": [
+    201880642781,
+    379675499142
+   ]
+  },
+  {
+   "id": "K112r72",
+   "K": 112,
+   "r": 72,
+   "l": "11869/44800",
+   "h": "2407/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11439,
+   "clips": 74852760,
+   "tree_depth": 19,
+   "seconds": 19.697,
+   "min_accepted": "18447367549759534118",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965646640619705,
+   "domain": [
+    201880642781,
+    380328938298
+   ]
+  },
+  {
+   "id": "K336r29",
+   "K": 336,
+   "r": 29,
+   "l": "1577/44800",
+   "h": "4897/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 24063,
+   "clips": 75703180,
+   "tree_depth": 21,
+   "seconds": 18.98,
+   "min_accepted": "18446964506092436145",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987695015331461,
+   "domain": [
+    201880642781,
+    385415942302
+   ]
+  },
+  {
+   "id": "K112r86",
+   "K": 112,
+   "r": 86,
+   "l": "14193/44800",
+   "h": "14359/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11761,
+   "clips": 79193420,
+   "tree_depth": 18,
+   "seconds": 20.343,
+   "min_accepted": "18447011907966247234",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966587417991837,
+   "domain": [
+    201880642781,
+    379822904238
+   ]
+  },
+  {
+   "id": "K1008r19",
+   "K": 1008,
+   "r": 19,
+   "l": "3071/403200",
+   "h": "1079/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 46361,
+   "clips": 113348684,
+   "tree_depth": 24,
+   "seconds": 29.085,
+   "min_accepted": "18446783347394359670",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886575572622,
+   "domain": [
+    201880642781,
+    386321721460
+   ]
+  },
+  {
+   "id": "K1008r33",
+   "K": 1008,
+   "r": 33,
+   "l": "1079/80640",
+   "h": "5561/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 37759,
+   "clips": 100154208,
+   "tree_depth": 24,
+   "seconds": 25.475,
+   "min_accepted": "18446767186646326617",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887082737936,
+   "domain": [
+    201880642781,
+    386127900247
+   ]
+  },
+  {
+   "id": "K112r78",
+   "K": 112,
+   "r": 78,
+   "l": "2573/8960",
+   "h": "13031/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11517,
+   "clips": 76755028,
+   "tree_depth": 18,
+   "seconds": 19.952,
+   "min_accepted": "18446787172263033009",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966035735932219,
+   "domain": [
+    201880642781,
+    380083754114
+   ]
+  },
+  {
+   "id": "K336r18",
+   "K": 336,
+   "r": 18,
+   "l": "83/3840",
+   "h": "3071/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 29171,
+   "clips": 83172504,
+   "tree_depth": 23,
+   "seconds": 20.706,
+   "min_accepted": "18446751317260114425",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987685339145059,
+   "domain": [
+    201880642781,
+    385855136795
+   ]
+  },
+  {
+   "id": "K1008r30",
+   "K": 1008,
+   "r": 30,
+   "l": "4897/403200",
+   "h": "5063/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 39929,
+   "clips": 104527160,
+   "tree_depth": 24,
+   "seconds": 26.41,
+   "min_accepted": "18446836327911054264",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886951055867,
+   "domain": [
+    201880642781,
+    386169234945
+   ]
+  },
+  {
+   "id": "K1008r37",
+   "K": 1008,
+   "r": 37,
+   "l": "6059/403200",
+   "h": "83/5376",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 36791,
+   "clips": 98030424,
+   "tree_depth": 24,
+   "seconds": 24.895,
+   "min_accepted": "18446784757147054059",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995887277504375,
+   "domain": [
+    201880642781,
+    386072956818
+   ]
+  },
+  {
+   "id": "K1008r14",
+   "K": 1008,
+   "r": 14,
+   "l": "249/44800",
+   "h": "2407/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 57855,
+   "clips": 134380540,
+   "tree_depth": 25,
+   "seconds": 34.839,
+   "min_accepted": "18446759107149863483",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886460717806,
+   "domain": [
+    201880642781,
+    386391511025
+   ]
+  },
+  {
+   "id": "K336r40",
+   "K": 336,
+   "r": 40,
+   "l": "6557/134400",
+   "h": "2241/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 16569,
+   "clips": 59576840,
+   "tree_depth": 20,
+   "seconds": 14.376,
+   "min_accepted": "18446795341755122825",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987709193414092,
+   "domain": [
+    201880642781,
+    384990669894
+   ]
+  },
+  {
+   "id": "K112r39",
+   "K": 112,
+   "r": 39,
+   "l": "913/6400",
+   "h": "6557/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11627,
+   "clips": 63777060,
+   "tree_depth": 18,
+   "seconds": 15.679,
+   "min_accepted": "18446750869743772303",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963966544941979,
+   "domain": [
+    201880642781,
+    382462849465
+   ]
+  },
+  {
+   "id": "K336r46",
+   "K": 336,
+   "r": 46,
+   "l": "1079/19200",
+   "h": "2573/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 15297,
+   "clips": 59031648,
+   "tree_depth": 20,
+   "seconds": 14.242,
+   "min_accepted": "18447077974369875459",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987718813382865,
+   "domain": [
+    201880642781,
+    384764723282
+   ]
+  },
+  {
+   "id": "K112r56",
+   "K": 112,
+   "r": 56,
+   "l": "9213/44800",
+   "h": "9379/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11583,
+   "clips": 71315700,
+   "tree_depth": 18,
+   "seconds": 17.62,
+   "min_accepted": "18447351066845773947",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996472711822315,
+   "domain": [
+    201880642781,
+    381196271936
+   ]
+  },
+  {
+   "id": "K112r84",
+   "K": 112,
+   "r": 84,
+   "l": "13861/44800",
+   "h": "14027/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11705,
+   "clips": 78874856,
+   "tree_depth": 18,
+   "seconds": 19.504,
+   "min_accepted": "18446760004872125497",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966446179323922,
+   "domain": [
+    201880642781,
+    379881144727
+   ]
+  },
+  {
+   "id": "K112r107",
+   "K": 112,
+   "r": 107,
+   "l": "17679/44800",
+   "h": "3569/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13977,
+   "clips": 94831068,
+   "tree_depth": 18,
+   "seconds": 24.912,
+   "min_accepted": "18446811070743858736",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9968183873774102,
+   "domain": [
+    201880642781,
+    379479058223
+   ]
+  },
+  {
+   "id": "K112r29",
+   "K": 112,
+   "r": 29,
+   "l": "4731/44800",
+   "h": "4897/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12435,
+   "clips": 61270788,
+   "tree_depth": 18,
+   "seconds": 15.606,
+   "min_accepted": "18446745762979163946",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963636401493047,
+   "domain": [
+    201880642781,
+    383371905450
+   ]
+  },
+  {
+   "id": "K112r90",
+   "K": 112,
+   "r": 90,
+   "l": "14857/44800",
+   "h": "15023/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12139,
+   "clips": 81878056,
+   "tree_depth": 17,
+   "seconds": 21.44,
+   "min_accepted": "18447043170266761943",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966876117338944,
+   "domain": [
+    201880642781,
+    379720125313
+   ]
+  },
+  {
+   "id": "K1008r12",
+   "K": 1008,
+   "r": 12,
+   "l": "1909/403200",
+   "h": "83/16128",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 67185,
+   "clips": 151032432,
+   "tree_depth": 25,
+   "seconds": 39.536,
+   "min_accepted": "18446756827843597934",
+   "polygon_vertices": 16,
+   "polygon_area": 0.999588642410392,
+   "domain": [
+    201880642781,
+    386419509831
+   ]
+  },
+  {
+   "id": "K336r37",
+   "K": 336,
+   "r": 37,
+   "l": "6059/134400",
+   "h": "83/1792",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 21079,
+   "clips": 69376464,
+   "tree_depth": 22,
+   "seconds": 16.533,
+   "min_accepted": "18446924822802745222",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987704881731172,
+   "domain": [
+    201880642781,
+    385105247893
+   ]
+  },
+  {
+   "id": "K1008r17",
+   "K": 1008,
+   "r": 17,
+   "l": "913/134400",
+   "h": "83/11520",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 51489,
+   "clips": 121772928,
+   "tree_depth": 24,
+   "seconds": 31.381,
+   "min_accepted": "18446761371833680969",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886525274335,
+   "domain": [
+    201880642781,
+    386349601653
+   ]
+  },
+  {
+   "id": "K336r33",
+   "K": 336,
+   "r": 33,
+   "l": "1079/26880",
+   "h": "5561/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 23779,
+   "clips": 76699288,
+   "tree_depth": 20,
+   "seconds": 18.777,
+   "min_accepted": "18446830723828811172",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987699651486592,
+   "domain": [
+    201880642781,
+    385259664079
+   ]
+  },
+  {
+   "id": "K112r34",
+   "K": 112,
+   "r": 34,
+   "l": "5561/44800",
+   "h": "5727/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11793,
+   "clips": 61757056,
+   "tree_depth": 18,
+   "seconds": 14.984,
+   "min_accepted": "18447030412371066015",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996379008434386,
+   "domain": [
+    201880642781,
+    382902465302
+   ]
+  },
+  {
+   "id": "K336r32",
+   "K": 336,
+   "r": 32,
+   "l": "249/6400",
+   "h": "1079/26880",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 23287,
+   "clips": 74845072,
+   "tree_depth": 21,
+   "seconds": 18.469,
+   "min_accepted": "18446869242481509754",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987698436989417,
+   "domain": [
+    201880642781,
+    385298559872
+   ]
+  },
+  {
+   "id": "K112r21",
+   "K": 112,
+   "r": 21,
+   "l": "3403/44800",
+   "h": "3569/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13969,
+   "clips": 59866948,
+   "tree_depth": 20,
+   "seconds": 14.56,
+   "min_accepted": "18446830436610214115",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963439358184778,
+   "domain": [
+    201880642781,
+    384183544321
+   ]
+  },
+  {
+   "id": "K112r106",
+   "K": 112,
+   "r": 106,
+   "l": "17513/44800",
+   "h": "17679/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13905,
+   "clips": 94522132,
+   "tree_depth": 18,
+   "seconds": 25.162,
+   "min_accepted": "18446832666458577536",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9968103781692506,
+   "domain": [
+    201880642781,
+    379484810906
+   ]
+  },
+  {
+   "id": "K1008r24",
+   "K": 1008,
+   "r": 24,
+   "l": "3901/403200",
+   "h": "581/57600",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 44397,
+   "clips": 112629516,
+   "tree_depth": 23,
+   "seconds": 28.92,
+   "min_accepted": "18446779442731245104",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886725193345,
+   "domain": [
+    201880642781,
+    386252229647
+   ]
+  },
+  {
+   "id": "K1008r29",
+   "K": 1008,
+   "r": 29,
+   "l": "1577/134400",
+   "h": "4897/403200",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 40829,
+   "clips": 105179680,
+   "tree_depth": 24,
+   "seconds": 26.731,
+   "min_accepted": "18446757825539551601",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9995886910021503,
+   "domain": [
+    201880642781,
+    386183037321
+   ]
+  },
+  {
+   "id": "K112r101",
+   "K": 112,
+   "r": 101,
+   "l": "16683/44800",
+   "h": "2407/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 13503,
+   "clips": 91636472,
+   "tree_depth": 18,
+   "seconds": 24.245,
+   "min_accepted": "18446826555026599741",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9967708790730349,
+   "domain": [
+    201880642781,
+    379529000994
+   ]
+  },
+  {
+   "id": "K112r47",
+   "K": 112,
+   "r": 47,
+   "l": "7719/44800",
+   "h": "1577/8960",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11831,
+   "clips": 68907836,
+   "tree_depth": 18,
+   "seconds": 16.82,
+   "min_accepted": "18446790200644842510",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964294527562436,
+   "domain": [
+    201880642781,
+    381822576672
+   ]
+  },
+  {
+   "id": "K112r48",
+   "K": 112,
+   "r": 48,
+   "l": "1577/8960",
+   "h": "8051/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11855,
+   "clips": 69405440,
+   "tree_depth": 17,
+   "seconds": 16.956,
+   "min_accepted": "18446826545690800545",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996433934728303,
+   "domain": [
+    201880642781,
+    381748056050
+   ]
+  },
+  {
+   "id": "K112r63",
+   "K": 112,
+   "r": 63,
+   "l": "415/1792",
+   "h": "10541/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11663,
+   "clips": 73904504,
+   "tree_depth": 18,
+   "seconds": 17.026,
+   "min_accepted": "18447263231677179579",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965106998336023,
+   "domain": [
+    201880642781,
+    380778222017
+   ]
+  },
+  {
+   "id": "K112r45",
+   "K": 112,
+   "r": 45,
+   "l": "7387/44800",
+   "h": "1079/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11825,
+   "clips": 67503080,
+   "tree_depth": 18,
+   "seconds": 16.931,
+   "min_accepted": "18446915132263953662",
+   "polygon_vertices": 16,
+   "polygon_area": 0.996420739784733,
+   "domain": [
+    201880642781,
+    381975304960
+   ]
+  },
+  {
+   "id": "K112r46",
+   "K": 112,
+   "r": 46,
+   "l": "1079/6400",
+   "h": "7719/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11847,
+   "clips": 68278152,
+   "tree_depth": 17,
+   "seconds": 16.211,
+   "min_accepted": "18446860618853353131",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964250542301305,
+   "domain": [
+    201880642781,
+    381898326822
+   ]
+  },
+  {
+   "id": "K112r108",
+   "K": 112,
+   "r": 108,
+   "l": "3569/8960",
+   "h": "2573/6400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14063,
+   "clips": 95427516,
+   "tree_depth": 18,
+   "seconds": 25.26,
+   "min_accepted": "18446871471153924616",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9968264310863963,
+   "domain": [
+    201880642781,
+    379474317196
+   ]
+  },
+  {
+   "id": "K112r74",
+   "K": 112,
+   "r": 74,
+   "l": "1743/6400",
+   "h": "12367/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11465,
+   "clips": 75567468,
+   "tree_depth": 19,
+   "seconds": 19.406,
+   "min_accepted": "18447180836189122398",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965773853870965,
+   "domain": [
+    201880642781,
+    380242426560
+   ]
+  },
+  {
+   "id": "K336r48",
+   "K": 336,
+   "r": 48,
+   "l": "1577/26880",
+   "h": "8051/134400",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14877,
+   "clips": 58073584,
+   "tree_depth": 20,
+   "seconds": 13.94,
+   "min_accepted": "18446746828884702311",
+   "polygon_vertices": 16,
+   "polygon_area": 0.998772231464793,
+   "domain": [
+    201880642781,
+    384690367415
+   ]
+  },
+  {
+   "id": "K112r70",
+   "K": 112,
+   "r": 70,
+   "l": "11537/44800",
+   "h": "11703/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11577,
+   "clips": 75197000,
+   "tree_depth": 19,
+   "seconds": 17.234,
+   "min_accepted": "18446807172488734303",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9965522002354708,
+   "domain": [
+    201880642781,
+    380420270501
+   ]
+  },
+  {
+   "id": "K336r19",
+   "K": 336,
+   "r": 19,
+   "l": "3071/134400",
+   "h": "1079/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 28521,
+   "clips": 81282644,
+   "tree_depth": 24,
+   "seconds": 20.001,
+   "min_accepted": "18446802402554074780",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9987686032272451,
+   "domain": [
+    201880642781,
+    385814646446
+   ]
+  },
+  {
+   "id": "K1008r38",
+   "K": 1008,
+   "r": 38,
+   "l": "83/5376",
+   "h": "913/57600",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 32951,
+   "clips": 90247980,
+   "tree_depth": 24,
+   "seconds": 22.859,
+   "min_accepted": "18446783048330727195",
+   "polygon_vertices": 16,
+   "polygon_area": 0.999588732967138,
+   "domain": [
+    201880642781,
+    386059251320
+   ]
+  },
+  {
+   "id": "K112r25",
+   "K": 112,
+   "r": 25,
+   "l": "581/6400",
+   "h": "4233/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 12947,
+   "clips": 59739720,
+   "tree_depth": 18,
+   "seconds": 13.743,
+   "min_accepted": "18446861517029997046",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9963530262393333,
+   "domain": [
+    201880642781,
+    383768544609
+   ]
+  },
+  {
+   "id": "K112r40",
+   "K": 112,
+   "r": 40,
+   "l": "6557/44800",
+   "h": "6723/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11611,
+   "clips": 64027412,
+   "tree_depth": 18,
+   "seconds": 15.919,
+   "min_accepted": "18446761066655858502",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964004511804835,
+   "domain": [
+    201880642781,
+    382378547233
+   ]
+  },
+  {
+   "id": "K112r43",
+   "K": 112,
+   "r": 43,
+   "l": "1411/8960",
+   "h": "7221/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11827,
+   "clips": 66728836,
+   "tree_depth": 18,
+   "seconds": 16.241,
+   "min_accepted": "18446789357806576995",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9964123657517931,
+   "domain": [
+    201880642781,
+    382132938020
+   ]
+  },
+  {
+   "id": "K112r109",
+   "K": 112,
+   "r": 109,
+   "l": "2573/6400",
+   "h": "18177/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 14125,
+   "clips": 95733552,
+   "tree_depth": 17,
+   "seconds": 24.783,
+   "min_accepted": "18446745730246871287",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9968345084989167,
+   "domain": [
+    201880642781,
+    379470580485
+   ]
+  },
+  {
+   "id": "K112r79",
+   "K": 112,
+   "r": 79,
+   "l": "13031/44800",
+   "h": "13197/44800",
+   "depth": 0,
+   "verdict": "ACCEPT",
+   "nodes": 11485,
+   "clips": 76714476,
+   "tree_depth": 18,
+   "seconds": 19.999,
+   "min_accepted": "18446862484584006707",
+   "polygon_vertices": 16,
+   "polygon_area": 0.9966102710192393,
+   "domain": [
+    201880642781,
+    380047053637
+   ]
+  }
+ ]
+}

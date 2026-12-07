@@ -820,6 +820,30 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         ),
     ),
     (
+        "https://github.com/jlevy/squares/issues/1039",
+        "Issue #1039 Lower Bounds (19 to 148)",
+        "Joost de Winter",
+        "56 reweighted lower bounds replayed here (T-372; n = 19 current).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1041",
+        "Issue #1041 Octagon Bounds (50 to 137)",
+        "Joost de Winter",
+        "34 standalone octagon-gram lower bounds replayed here (T-373).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1042",
+        "Issue #1042 Non-T-180 Lower Bounds",
+        "Joost de Winter",
+        "50 non-T-180 lower bounds replayed here (T-374; 61 T-180 held).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1060",
+        "Issue #1060 Lower Bounds (26 to 318)",
+        "Joost de Winter",
+        "95 active lower bounds replayed here (T-375; 62 rows held).",
+    ),
+    (
         "https://github.com/jlevy/squares/issues/1061",
         "Exact Number-Field Constructions (109 to 295)",
         "Joost de Winter",

@@ -1,0 +1,81 @@
+{
+  "batch": "control-N",
+  "mutant": "99/100",
+  "first_per_level": false,
+  "workers": 3,
+  "folders_count": 3,
+  "any_nonzero_exit": false,
+  "total_directions": 1225,
+  "total_verified": 3,
+  "total_matches_archive": 0,
+  "total_refused_on_coverage": 1170,
+  "total_nodes": 1549875,
+  "total_cpu_seconds": 140.289,
+  "total_cpu_hours": 0.039,
+  "total_wall_seconds": 92.859,
+  "folders": [
+    {
+      "index": 1,
+      "folder": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19/followup/lower/n114",
+      "name": "n114",
+      "exit": 0,
+      "cpu_seconds": 107.373,
+      "wall_seconds": 75.718,
+      "summary": {
+        "cpu_seconds_approx": 291.599,
+        "directions": 152,
+        "kernel": "octagon-gram",
+        "matches_archive": 0,
+        "mutant": "99/100",
+        "n": 114,
+        "nodes": 921846,
+        "refused_on_coverage": 120,
+        "side": "10887/1000",
+        "verified": 3
+      },
+      "stderr": ""
+    },
+    {
+      "index": 2,
+      "folder": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19/proof/n105",
+      "name": "n105",
+      "exit": 0,
+      "cpu_seconds": 12.79,
+      "wall_seconds": 7.065,
+      "summary": {
+        "cpu_seconds_approx": 29.761,
+        "directions": 273,
+        "kernel": "octagon",
+        "matches_archive": 0,
+        "mutant": "99/100",
+        "n": 105,
+        "nodes": 159538,
+        "refused_on_coverage": 250,
+        "side": "10499/1000",
+        "verified": 0
+      },
+      "stderr": ""
+    },
+    {
+      "index": 3,
+      "folder": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/zip-1039/rectangles/evidence/partial_n19_4144",
+      "name": "partial_n19_4144",
+      "exit": 0,
+      "cpu_seconds": 20.127,
+      "wall_seconds": 10.076,
+      "summary": {
+        "cpu_seconds_approx": 48.439,
+        "directions": 800,
+        "kernel": "square",
+        "matches_archive": 0,
+        "mutant": "99/100",
+        "n": 19,
+        "nodes": 468491,
+        "refused_on_coverage": 800,
+        "side": "4.8275",
+        "verified": 0
+      },
+      "stderr": ""
+    }
+  ]
+}

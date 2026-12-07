@@ -1,0 +1,549 @@
+{
+  "generated_utc": "2026-12-07T12:34:17.507712+00:00",
+  "total_controls": 17,
+  "all_passed": true,
+  "total_cpu_seconds": 271.54,
+  "total_wall_seconds": 609.37,
+  "controls": [
+    {
+      "name": "wall_bounds_mutated_side",
+      "verifier": "wall-bounds/replay.py + gram.cpp",
+      "count": 72,
+      "mutation": "extension.json side bumped 10973/1250 -> 5549/625 (+0.1)",
+      "expected": "refuse (C++ gram kernel nonzero exit)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wall_bounds_mutated_side/replay.py",
+        "--only",
+        "72",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wall_bounds_mutated_side",
+      "exit_code": 1,
+      "wall_seconds": 7.7,
+      "cpu_seconds": 7.47,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "    result = ctx.run(self.task)",
+        "  File \"/Users/levy/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/concurrent/futures/thread.py\", line 73, in run",
+        "    return fn(*args, **kwargs)",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wall_bounds_mutated_side/replay.py\", line 69, in test",
+        "    run=subprocess.run([executable,directory/f'grid{axis}',path,'2200000'],",
+        "                       text=True,capture_output=True,check=True)",
+        "  File \"/Users/levy/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/subprocess.py\", line 578, in run",
+        "    raise CalledProcessError(retcode, process.args,",
+        "                             output=stdout, stderr=stderr)",
+        "subprocess.CalledProcessError: Command '[PosixPath('/Volumes/spud-ext3/tmp/tmp2o9moyl9/geometry'), PosixPath('/Volumes/spud-ext3/tmp/tmpycytdxtq/grid0'), PosixPath('/Volumes/spud-ext3/tmp/tmpycytdxtq/h480'), '2200000']' returned non-zero exit status 1."
+      ]
+    },
+    {
+      "name": "wall_bounds_missing_angle",
+      "verifier": "wall-bounds/replay.py (check_cover)",
+      "count": 72,
+      "mutation": "dropped angle interval [1, 170, 38] from extension.json",
+      "expected": "refuse (angular gap AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wall_bounds_missing_angle/replay.py",
+        "--only",
+        "72",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wall_bounds_missing_angle",
+      "exit_code": 1,
+      "wall_seconds": 2.68,
+      "cpu_seconds": 1.39,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wall_bounds_missing_angle/replay.py\", line 96, in main",
+        "    row=check_case(ROOT/'cases'/str(n),executable,args.workers,args.full_core)",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wall_bounds_missing_angle/replay.py\", line 52, in check_case",
+        "    boundary.check_cover([(k, j) for axis, k, j in angles if axis == face])",
+        "    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wall_bounds_missing_angle/checker/boundary.py\", line 102, in check_cover",
+        "    assert a<=right,'boundary certificate has an angular gap'",
+        "           ^^^^^^^^",
+        "AssertionError: boundary certificate has an angular gap"
+      ]
+    },
+    {
+      "name": "combined_mutated_side",
+      "verifier": "overnight/combined.py",
+      "count": 162,
+      "mutation": "combined/n162.json side bumped 12896484854176723/1000000000000000 -> 12896484864176723/1000000000000000 (+1e-8, below cap)",
+      "expected": "refuse (ar+ln+surplus <= 0)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_side/combined.py",
+        "162",
+        "--saved-capture"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_side",
+      "exit_code": 1,
+      "wall_seconds": 20.73,
+      "cpu_seconds": 7.32,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_side/combined.py\", line 62, in <module>",
+        "    if __name__=='__main__':main()",
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_side/combined.py\", line 55, in main",
+        "    ar,ln=pieces(S);assert ln==audited_line(table,q,b,e,S) and prior<S<cap and ar+ln+surplus>0",
+        "                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "combined_mutated_capture",
+      "verifier": "overnight/combined.py + wall-extension/replay.py",
+      "count": 162,
+      "mutation": "wall-extension/n162/result.json capture inflated 329337583290328 -> 329337584290328",
+      "expected": "refuse (wall-extension/replay.py nonzero exit)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_capture/combined.py",
+        "162"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_capture",
+      "exit_code": 1,
+      "wall_seconds": 70.25,
+      "cpu_seconds": 82.33,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_capture/combined.py\", line 62, in <module>",
+        "    if __name__=='__main__':main()",
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_capture/combined.py\", line 30, in main",
+        "    subprocess.run([sys.executable,'-B',str(root/'wall-extension/replay.py'),str(ext),'--receipt',str(dst),*(() if a.full else ('--pinned-floors',))],check=True)",
+        "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Users/levy/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/subprocess.py\", line 578, in run",
+        "    raise CalledProcessError(retcode, process.args,",
+        "                             output=stdout, stderr=stderr)",
+        "subprocess.CalledProcessError: Command '['/Users/levy/wrk/github/squares/packing/.venv/bin/python3', '-B', '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_capture/wall-extension/replay.py', '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/combined_mutated_capture/wall-extension/n162', '--receipt', '/Volumes/spud-ext3/tmp/tmp0xnw39gr/receipt162.json', '--pinned-floors']' returned non-zero exit status 1."
+      ]
+    },
+    {
+      "name": "fine_verify_mutated_side",
+      "verifier": "overnight/parallel-chords/fine_verify.py",
+      "count": 163,
+      "mutation": "fine_records.csv n=163 side bumped 6478971774234513/500000000000000 -> 6478971779234513/500000000000000 (+1e-8, below cap)",
+      "expected": "refuse (surplus+ln+ar <= 0)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_side/fine_verify.py",
+        "--only",
+        "163"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_side",
+      "exit_code": 1,
+      "wall_seconds": 26.13,
+      "cpu_seconds": 6.22,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_side/fine_verify.py\", line 71, in <module>",
+        "    if __name__=='__main__':main()",
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_side/fine_verify.py\", line 62, in main",
+        "    assert prev<S<(q+2*e)/b and ln==audited_line(table,q,b,e,S) and surplus+ln+ar>0",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "fine_verify_mutated_coeff",
+      "verifier": "overnight/parallel-chords/fine_verify.py + fine_chords.py",
+      "count": 163,
+      "mutation": "fine_chords.py RHO changed Q(34,1000) -> Q(1,1000)",
+      "expected": "refuse (check_constants AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_coeff/fine_verify.py",
+        "--only",
+        "163"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_coeff",
+      "exit_code": 1,
+      "wall_seconds": 0.65,
+      "cpu_seconds": 0.13,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_coeff/fine_verify.py\", line 18, in main",
+        "    assert check_constants()",
+        "           ~~~~~~~~~~~~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_coeff/fine_chords.py\", line 64, in check_constants",
+        "    r,m=layer_bounds()",
+        "        ~~~~~~~~~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/fine_verify_mutated_coeff/fine_chords.py\", line 41, in layer_bounds",
+        "    assert y*(1-x)**2/(4*(1+x*x))<RHO",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "wallplus_mutated_capture",
+      "verifier": "overnight/additional-counts/wallplus.py (capture_certificate)",
+      "count": 115,
+      "mutation": "115-250-fine result.json capture inflated 232234510904792 -> 232235510904792",
+      "expected": "refuse (reference/verify.py nonzero exit)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wallplus_mutated_capture/wallplus.py",
+        "115-250-fine"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wallplus_mutated_capture",
+      "exit_code": 1,
+      "wall_seconds": 23.51,
+      "cpu_seconds": 7.71,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wallplus_mutated_capture/wallplus.py\", line 132, in <module>",
+        "    if __name__=='__main__':main()",
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wallplus_mutated_capture/wallplus.py\", line 128, in main",
+        "    subprocess.run(cmd,check=True)",
+        "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^",
+        "  File \"/Users/levy/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/subprocess.py\", line 578, in run",
+        "    raise CalledProcessError(retcode, process.args,",
+        "                             output=stdout, stderr=stderr)",
+        "subprocess.CalledProcessError: Command '['/Users/levy/wrk/github/squares/packing/.venv/bin/python3', '-B', '/Volumes/spud-ext3/tmp/tmps9c5fngq/reference/verify.py', '--only', '115', '--workers', '2', '--receipt', '/Volumes/spud-ext3/tmp/tmps9c5fngq/115-250-fine/receipt.json', '--reuse-baseline']' returned non-zero exit status 1."
+      ]
+    },
+    {
+      "name": "wallplus_mutated_wall_floor",
+      "verifier": "overnight/additional-counts/wallplus.py + regional.cpp",
+      "count": 115,
+      "mutation": "wall.json.gz walls[0] target inflated 2019760570368 -> 3019760570368",
+      "expected": "refuse (reference/verify.py + regional.cpp nonzero exit)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wallplus_mutated_wall_floor/wallplus.py",
+        "115-250-fine"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wallplus_mutated_wall_floor",
+      "exit_code": 1,
+      "wall_seconds": 16.73,
+      "cpu_seconds": 4.57,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wallplus_mutated_wall_floor/wallplus.py\", line 132, in <module>",
+        "    if __name__=='__main__':main()",
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/wallplus_mutated_wall_floor/wallplus.py\", line 128, in main",
+        "    subprocess.run(cmd,check=True)",
+        "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^",
+        "  File \"/Users/levy/.local/share/uv/python/cpython-3.14.7-macos-aarch64-none/lib/python3.14/subprocess.py\", line 578, in run",
+        "    raise CalledProcessError(retcode, process.args,",
+        "                             output=stdout, stderr=stderr)",
+        "subprocess.CalledProcessError: Command '['/Users/levy/wrk/github/squares/packing/.venv/bin/python3', '-B', '/Volumes/spud-ext3/tmp/tmp4nbv3vat/reference/verify.py', '--only', '115', '--workers', '2', '--receipt', '/Volumes/spud-ext3/tmp/tmp4nbv3vat/115-250-fine/receipt.json', '--reuse-baseline']' returned non-zero exit status 1."
+      ]
+    },
+    {
+      "name": "reserve_mutated_side",
+      "verifier": "overnight/additional-counts/verify.py",
+      "count": 247,
+      "mutation": "n247.json side bumped 791159/50000 -> 197791/12500 (+1e-4, below peak)",
+      "expected": "refuse (mrg <= 0)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_side/verify.py",
+        "--only",
+        "247",
+        "--lemma",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/overnight/parallel-chords"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_side",
+      "exit_code": 1,
+      "wall_seconds": 215.38,
+      "cpu_seconds": 43.3,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_side/verify.py\", line 110, in <module>",
+        "    if __name__=='__main__':main()",
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_side/verify.py\", line 102, in main",
+        "    mrg=margin(S,True) if known_margin is None else known_margin;assert orig<S<peak and mrg>0",
+        "                                                                        ^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "reserve_mutated_coeff",
+      "verifier": "overnight/additional-counts/verify.py + chords.py",
+      "count": 247,
+      "mutation": "chords.py RHO changed Q(34,1000) -> Q(1,1000)",
+      "expected": "refuse (check_constants AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_coeff/verify.py",
+        "--only",
+        "247",
+        "--lemma",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/overnight/parallel-chords"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_coeff",
+      "exit_code": 1,
+      "wall_seconds": 0.35,
+      "cpu_seconds": 0.12,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_coeff/verify.py\", line 110, in <module>",
+        "    if __name__=='__main__':main()",
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_coeff/verify.py\", line 21, in main",
+        "    assert check_constants()",
+        "           ~~~~~~~~~~~~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/reserve_mutated_coeff/chords.py\", line 38, in check_constants",
+        "    assert y*(1-x)**2/(4*(1+x*x))<RHO",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "baseline_builtin_controls",
+      "verifier": "baseline/prior/check_controls.py + regional.cpp",
+      "count": 318,
+      "mutation": "built-in wall-crossing OPEN, central-area 2*B^2+1 OPEN, next-grid-point margin<=0",
+      "expected": "pass (exit 0 confirming all internal negative controls refused)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/check_controls.py"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior",
+      "exit_code": 0,
+      "wall_seconds": 12.36,
+      "cpu_seconds": 2.07,
+      "stdout_tail": [
+        "Passed both wall controls, both central-area controls and both constant-floor counts.",
+        "Passed the positive surplus and next-grid-point negative control at 247 squares.",
+        "Passed the positive surplus and next-grid-point negative control at 318 squares."
+      ],
+      "stderr_tail": []
+    },
+    {
+      "name": "baseline_L0_manifest_tamper",
+      "verifier": "baseline/verify.py (SHA256SUMS manifest)",
+      "count": 189,
+      "mutation": "mutated n=189 side in full copy of baseline/claims.json without updating SHA256SUMS",
+      "expected": "refuse (AssertionError: claims.json)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L0_manifest_tamper/verify.py",
+        "--n",
+        "189",
+        "--tables-only"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L0_manifest_tamper",
+      "exit_code": 1,
+      "wall_seconds": 2.86,
+      "cpu_seconds": 0.49,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L0_manifest_tamper/verify.py\", line 220, in <module>",
+        "    if __name__ == '__main__':main()",
+        "                              ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L0_manifest_tamper/verify.py\", line 215, in main",
+        "    check_files(ROOT,ROOT/'SHA256SUMS')",
+        "    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L0_manifest_tamper/verify.py\", line 30, in check_files",
+        "    assert sha(path) == digest, name",
+        "           ^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: claims.json"
+      ]
+    },
+    {
+      "name": "baseline_L0_mutated_side_math",
+      "verifier": "baseline/verify.py (verify_group + weighted.cpp)",
+      "count": 189,
+      "mutation": "mutated n=189 side +0.01 passed directly to verify_group",
+      "expected": "refuse (S <= max_side AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "-c",
+        "\nimport sys, json, tempfile, subprocess\nfrom pathlib import Path\nfrom fractions import Fraction as F\nsys.path.insert(0, '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline')\nimport verify as bl_verify\nclaims = json.loads((Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline') / 'claims.json').read_bytes())\nrow = next(r for r in claims if r['n'] == 189).copy()\nrow['side'] = str(F(row['side']) + F(1, 100))\nwith tempfile.TemporaryDirectory() as td:\n    here = Path(td)\n    subprocess.run(['c++', '-O3', '-std=c++17', str(bl_verify.previous.WEIGHTED / 'weighted.cpp'), '-o', str(here / 'weighted')], check=True)\n    bl_verify.verify_group((('uniform', row['field']), [row], None, here, 2))\n"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline",
+      "exit_code": 1,
+      "wall_seconds": 193.47,
+      "cpu_seconds": 102.89,
+      "stdout_tail": [
+        "v7target281_A75-10R1-0_99957_17_281_1007272: 26872 complete center/angle boxes, 37738152 integer subdivision nodes."
+      ],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"<string>\", line 13, in <module>",
+        "    bl_verify.verify_group((('uniform', row['field']), [row], None, here, 2))",
+        "    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/verify.py\", line 125, in verify_group",
+        "    assert S <= max_side == F(row['max_side'])",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "baseline_L1_inflated_floor_regional_cpp",
+      "verifier": "baseline/prior/regional.cpp (real n=279 field)",
+      "count": 279,
+      "mutation": "interior cell (27,27) floor inflated by +1e11 on real n=279 V119-9R1 field (after confirming true floor PASS)",
+      "expected": "refuse (OPEN verdict from regional.cpp)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "-c",
+        "\nimport sys, json, tempfile, subprocess\nfrom pathlib import Path\nsys.path.insert(0, '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior')\nfrom baseline import ROOT, coverage\nclaims = json.loads((ROOT / 'claims.json').read_bytes())\nrow = next(r for r in claims if r['n'] == 279)\nfield = ROOT / row['field']\nmeta = coverage.read(field / 'geometry.json')\nB = meta['b_micro']\nextra = meta.get('extra_micro', 0)\nfloors = coverage.read(field / 'floors.json.gz')\nangles = coverage.read(field / 'angles.json.gz')\nwith tempfile.TemporaryDirectory() as td:\n    d = Path(td)\n    exe = d / 'regional'\n    subprocess.run(['c++', '-O3', '-std=c++17', str(ROOT / 'regional.cpp'), '-o', str(exe)], check=True)\n    coverage.once(field, None, d, exe, 1, False)\n    col, row_idx = 27, 27\n    lo = 0\n    hi, k_nodes = angles[col][row_idx][0]\n    true_floor = floors[col][row_idx]\n    cmd_ok = [str(exe), str(d / 'measure11.txt'), str(B), str(true_floor), str(col), str(k_nodes + 100), '-1']\n    if extra: cmd_ok += [str(extra), '2']\n    out_ok = subprocess.check_output(cmd_ok, input=f'{row_idx} {lo} {hi}\\n', text=True).strip()\n    print('positive sanity:', out_ok)\n    assert out_ok.split()[4] == 'PASS', out_ok\n    inflated_floor = true_floor + 100_000_000_000\n    cmd_bad = [str(exe), str(d / 'measure11.txt'), str(B), str(inflated_floor), str(col), str(k_nodes + 100), '-1']\n    if extra: cmd_bad += [str(extra), '2']\n    out_bad = subprocess.check_output(cmd_bad, input=f'{row_idx} {lo} {hi}\\n', text=True).strip()\n    print('negative control:', out_bad)\n    verdict = out_bad.split()[4]\n    assert verdict == 'PASS', f'REFUSED_OPEN: {out_bad}'\n"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior",
+      "exit_code": 1,
+      "wall_seconds": 4.81,
+      "cpu_seconds": 1.7,
+      "stdout_tail": [
+        "positive sanity: 27 27 0 8192 PASS 151 76 9",
+        "negative control: 27 27 0 8192 OPEN 46 0 45 2700000 2700001 2700000 2700001 0 1"
+      ],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"<string>\", line 34, in <module>",
+        "    assert verdict == 'PASS', f'REFUSED_OPEN: {out_bad}'",
+        "           ^^^^^^^^^^^^^^^^^",
+        "AssertionError: REFUSED_OPEN: 27 27 0 8192 OPEN 46 0 45 2700000 2700001 2700000 2700001 0 1"
+      ]
+    },
+    {
+      "name": "baseline_L1_manifest_tamper",
+      "verifier": "baseline/prior/verify.py (SHA256SUMS manifest)",
+      "count": 279,
+      "mutation": "mutated n=279 side in claims.json without updating SHA256SUMS",
+      "expected": "refuse (AssertionError: claims.json)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L1_manifest_tamper/verify.py",
+        "--n",
+        "279",
+        "--tables-only"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L1_manifest_tamper",
+      "exit_code": 1,
+      "wall_seconds": 1.49,
+      "cpu_seconds": 0.48,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L1_manifest_tamper/verify.py\", line 109, in <module>",
+        "    if __name__=='__main__':main()",
+        "                            ~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L1_manifest_tamper/verify.py\", line 92, in main",
+        "    manifest();claims,allrows=tables()",
+        "    ~~~~~~~~^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/baseline_L1_manifest_tamper/verify.py\", line 82, in manifest",
+        "    digest,rel=line.split('  ',1);assert hashlib.sha256((ROOT/rel).read_bytes()).hexdigest()==digest,rel",
+        "                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: claims.json"
+      ]
+    },
+    {
+      "name": "1042_mutated_side_identity",
+      "verifier": "work-1042/verify_public.py (boundary identity)",
+      "count": 18,
+      "mutation": "certificate.json n=18 side bumped 117633327/25000000 -> 120133327/25000000 (+0.1)",
+      "expected": "refuse (identity AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side/verify_public.py",
+        "--base",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19",
+        "--counts",
+        "18",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side",
+      "exit_code": 1,
+      "wall_seconds": 4.36,
+      "cpu_seconds": 1.64,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side/registered_transfer.py\", line 114, in prove",
+        "    boundary(field,row)",
+        "    ~~~~~~~~^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side/verify_public.py\", line 167, in edges",
+        "    verify_compact(pack['boundaries'][r['boundary']],measure,r,check,replay,angle_jobs)",
+        "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side/boundary.py\", line 108, in verify_compact",
+        "    assert identity(row)==row['boundary'] and row['base_n']==source['n']",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "1042_mutated_side_binding",
+      "verifier": "work-1042/verify_public.py (binding digest)",
+      "count": 18,
+      "mutation": "certificate.json n=18 side +0.1 with boundary identity re-keyed",
+      "expected": "refuse (binding digest AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side_binding/verify_public.py",
+        "--base",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19",
+        "--counts",
+        "18",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side_binding",
+      "exit_code": 1,
+      "wall_seconds": 5.91,
+      "cpu_seconds": 1.71,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side_binding/registered_transfer.py\", line 114, in prove",
+        "    boundary(field,row)",
+        "    ~~~~~~~~^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side_binding/verify_public.py\", line 167, in edges",
+        "    verify_compact(pack['boundaries'][r['boundary']],measure,r,check,replay,angle_jobs)",
+        "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls/1042_mutated_side_binding/boundary.py\", line 118, in verify_compact",
+        "    if digests:assert sha256(b''.join(digests)).hexdigest()==extra['binding']",
+        "                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    }
+  ]
+}

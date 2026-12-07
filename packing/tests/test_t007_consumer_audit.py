@@ -230,10 +230,11 @@ def test_case_rows_carry_each_kind_of_support_separately() -> None:
     assert n62["support"]["chelokot_lean"]["verified"] is True
     assert by_n[63]["support"]["karakus_k2_minus_1"]["value"] == 8
     # T-044's 861/100 until the merge of 2026-10-03; Hosono's replayed n = 71 rectangle
-    # certificate (T-070), carried by monotonicity, until 5 October; since, Hosono's own
-    # n = 73 mixed certificate (T-091), decided here by sqverify-fast.
-    assert by_n[73]["operative_lower_bound"]["exact_form"] == "8813/1000"
-    assert by_n[73]["operative_lower_bound"]["results"] == ["T-091"]
+    # certificate (T-070), carried by monotonicity, until 5 October; Hosono's own n = 73
+    # mixed certificate (T-091) until 7 December 2026; since, Joost de Winter's issue-1060
+    # certificate (T-375), replayed here.
+    assert by_n[73]["operative_lower_bound"]["exact_form"] == "8833119/1000000"
+    assert by_n[73]["operative_lower_bound"]["results"] == ["T-375"]
     # T-007 was scoped 4 to 100 until 2026-10-06, when it took the scope of its evidence,
     # E-nagamochi-lower, 4 to 324.
     assert by_n[150]["operative_lower_bound"]["t007_scope_covers_n"] is True

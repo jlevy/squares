@@ -3466,6 +3466,418 @@ def _t365_lower_projection(
     return _flat(body)
 
 
+T375_RESOURCE = {
+    "key": "[de Winter issue 1060 lower bounds 2026-11-21]",
+    "role": "lower-bound-proof",
+    "local": "web/de-winter-1060-1063-2026-11-21",
+    "url": "https://github.com/jlevy/squares/issues/1060",
+    "retrieved": True,
+}
+T375_EVIDENCE = (
+    "E-de-winter-1060-lower-report",
+    "E-de-winter-1060-lower-replay",
+    "E-de-winter-1060-review-premises",
+)
+#: Each adopted count raised by T-375 on 7 December 2026: value, exact form, prior review
+#: date, prior verified lower bound, prior reported exact form, and history prose pairs.
+T375_LOWER_BY_N: dict[
+    int,
+    tuple[
+        str,
+        str,
+        str,
+        dict[str, Any],
+        str,
+        tuple[tuple[str, str], ...],
+    ],
+] = {
+    29: (
+        "5.82065",
+        "116413/20000",
+        "2026-11-04",
+        {
+            "value": "5.82",
+            "exact_form": "291/50",
+            "evidence": ["E-wand125-fine-net-n29-582-followup-sqverify-fast-replay"],
+        },
+        "291/50",
+        (),
+    ),
+    68: (
+        "8.545746",
+        "4272873/500000",
+        "2026-10-19",
+        {
+            "value": "8.53",
+            "exact_form": "853/100",
+            "evidence": ["E-wand125-fine-net-n68-853-sqverify-fast-replay"],
+        },
+        "853/100",
+        (),
+    ),
+    70: (
+        "8.676378",
+        "4338189/500000",
+        "2026-10-23",
+        {
+            "value": "8.6575",
+            "exact_form": "3463/400",
+            "evidence": ["E-n070-wand125-mixed-86575-sqverify-fast-replay"],
+        },
+        "3463/400",
+        (
+            (
+                "the verified lower bound was previously $s(70) \\ge 3463/400 = 8.",
+                "the verified lower bound is $s(70) \\ge 3463/400 = 8.",
+            ),
+        ),
+    ),
+    84: (
+        "9.4381",
+        "94381/10000",
+        "2026-10-19",
+        {
+            "value": "9.4225",
+            "exact_form": "3769/400",
+            "evidence": ["E-wand125-fine-net-n84-94225-sqverify-fast-replay"],
+        },
+        "3769/400",
+        (),
+    ),
+    86: (
+        "9.541668",
+        "2385417/250000",
+        "2026-10-17",
+        {
+            "value": "9.503",
+            "exact_form": "9503/1000",
+            "evidence": ["E-n086-wand125-mixed-9503-sqverify-fast-replay"],
+        },
+        "9503/1000",
+        (
+            (
+                "the verified lower bound was previously $s(86) \\ge 9503/1000 = 9",
+                "the verified lower bound is $s(86) \\ge 9503/1000 = 9",
+            ),
+        ),
+    ),
+    90: (
+        "9.793158",
+        "4896579/500000",
+        "2026-11-21",
+        {
+            "value": "9.73",
+            "exact_form": "973/100",
+            "evidence": ["E-n090-wand125-mixed-973-sqverify-fast-replay"],
+        },
+        "973/100",
+        (
+            (
+                "the verified lower bound was previously $s(90) \\ge 973/100 = 9.7",
+                "the verified lower bound is $s(90) \\ge 973/100 = 9.7",
+            ),
+        ),
+    ),
+    102: (
+        "10.30255",
+        "206051/20000",
+        "2026-10-23",
+        {
+            "value": "10.28",
+            "exact_form": "257/25",
+            "evidence": ["E-n101-wand125-linear-1028-source-replay"],
+        },
+        "257/25",
+        (
+            (
+                "the verified lower bound was previously $s(102) \\ge 257/25 = 10.",
+                "the verified lower bound is $s(102) \\ge 257/25 = 10.",
+            ),
+        ),
+    ),
+    103: (
+        "10.315649",
+        "10315649/1000000",
+        "2026-10-17",
+        {
+            "value": "10.28",
+            "exact_form": "257/25",
+            "evidence": ["E-n101-wand125-linear-1028-source-replay"],
+        },
+        "257/25",
+        (
+            (
+                "the verified lower bound was previously $s(103) \\ge 257/25 = 10.",
+                "the verified lower bound is $s(103) \\ge 257/25 = 10.",
+            ),
+        ),
+    ),
+    105: (
+        "10.504172",
+        "2626043/250000",
+        "2026-12-07",
+        {
+            "value": "10.28",
+            "exact_form": "257/25",
+            "evidence": ["E-n101-wand125-linear-1028-source-replay"],
+        },
+        "10354760059211635897156128812338/1000000000000000000000000000000",
+        (
+            (
+                "reported lower bound here was previously $s(105) \\ge 10.354760059",
+                "reported lower bound here is now $s(105) \\ge 10.354760059",
+            ),
+            (
+                "the verified lower bound was then unchanged. The source st",
+                "the verified lower bound is unchanged. The source st",
+            ),
+            (
+                "the verified lower bound was previously $s(105) \\ge 257/25 = 10.",
+                "the verified lower bound is $s(105) \\ge 257/25 = 10.",
+            ),
+        ),
+    ),
+    108: (
+        "10.640731",
+        "10640731/1000000",
+        "2026-11-18",
+        {
+            "value": "10.630037940829",
+            "exact_form": N108_DE_WINTER_EXACT,
+            "evidence": ["E-de-winter-1018-n108-sqverify-fast-replay"],
+        },
+        N108_DE_WINTER_EXACT,
+        (
+            (
+                "his issue #1018 reports, previously raised both lower lanes to $s(1",
+                "his issue #1018 reports, raises both lower lanes to $s(1",
+            ),
+            (
+                "step $83/80000$, which previously proved $s(108) \\ge 10.63$, and ",
+                "step $83/80000$, which proves $s(108) \\ge 10.63$, and ",
+            ),
+            (
+                "ent verified lower bound was previously $s(108) \\ge 170079952613",
+                "ent verified lower bound is $s(108) \\ge 170079952613",
+            ),
+        ),
+    ),
+    109: (
+        "10.705571",
+        "10705571/1000000",
+        "2026-11-21",
+        {
+            "value": "10.630037940829",
+            "exact_form": N108_DE_WINTER_EXACT,
+            "evidence": ["E-de-winter-1018-n108-sqverify-fast-replay"],
+        },
+        N108_DE_WINTER_EXACT,
+        (
+            (
+                "his issue #1018 reports, previously bounded 109 too, since a packing",
+                "his issue #1018 reports, bounds 109 too, since a packing",
+            ),
+            (
+                "bound by $0.1676$, so it was then the reported and the ver",
+                "bound by $0.1676$, so it is the reported and the ver",
+            ),
+        ),
+    ),
+    110: (
+        "10.750902",
+        "5375451/500000",
+        "2026-12-07",
+        {
+            "value": "10.630037940829",
+            "exact_form": N108_DE_WINTER_EXACT,
+            "evidence": ["E-grotex-1116-derived-lower-exact-verify"],
+        },
+        N108_DE_WINTER_EXACT,
+        (
+            (
+                "1116), 28 November 2026) previously derived $s(110) \\ge 170079952613",
+                "1116), 28 November 2026) derives $s(110) \\ge 170079952613",
+            ),
+            (
+                "the verified lower bound was previously $s(110) \\ge 170079952613",
+                "the verified lower bound is $s(110) \\ge 170079952613",
+            ),
+            (
+                "The verified lower bound was previously $s(110) \\ge 170079952613",
+                "The verified lower bound is $s(110) \\ge 170079952613",
+            ),
+        ),
+    ),
+    123: (
+        "11.28455",
+        "225691/20000",
+        "2026-12-07",
+        {
+            "value": "11.24",
+            "exact_form": "281/25",
+            "evidence": ["E-grotex-1116-derived-lower-exact-verify"],
+        },
+        "281/25",
+        (
+            (
+                "1116), 28 November 2026) previously derived $s(123) \\ge 281/25 = 11.",
+                "1116), 28 November 2026) derives $s(123) \\ge 281/25 = 11.",
+            ),
+            (
+                "the verified lower bound was previously $s(123) \\ge 281/25 = 11.",
+                "the verified lower bound is $s(123) \\ge 281/25 = 11.",
+            ),
+            (
+                "The verified lower bound was previously $s(123) \\ge 281/25 = 11.",
+                "The verified lower bound is $s(123) \\ge 281/25 = 11.",
+            ),
+        ),
+    ),
+    129: (
+        "11.49685",
+        "229937/20000",
+        "2026-10-16",
+        {
+            "value": "11.3742815854",
+            "exact_form": "1/2 + sqrt(129 - floor(sqrt(129)) + 1/4)",
+            "evidence": ["E-karakus-strip-lower", "E-karakus-strip-measure-interval"],
+        },
+        "11442206611833467509308480874205/1000000000000000000000000000000",
+        (
+            (
+                "reported lower bound here was previously $s(129) \\ge 11.442206611",
+                "reported lower bound here is now $s(129) \\ge 11.442206611",
+            ),
+            (
+                "the verified lower bound was then unchanged. The source st",
+                "the verified lower bound is unchanged. The source st",
+            ),
+        ),
+    ),
+    130: (
+        "11.500721",
+        "11500721/1000000",
+        "2026-12-07",
+        {
+            "value": "11.4201648339",
+            "exact_form": "1/2 + sqrt(130 - floor(sqrt(130)) + 1/4)",
+            "evidence": ["E-karakus-strip-lower", "E-karakus-strip-measure-interval"],
+        },
+        "11485540560656512573001434419806/1000000000000000000000000000000",
+        (
+            (
+                "reported lower bound here was previously $s(130) \\ge 11.485540560",
+                "reported lower bound here is now $s(130) \\ge 11.485540560",
+            ),
+            (
+                "the verified lower bound was then unchanged. The source st",
+                "the verified lower bound is unchanged. The source st",
+            ),
+        ),
+    ),
+    131: (
+        "11.564984",
+        "1445623/125000",
+        "2026-10-17",
+        {
+            "value": "11.4658560997",
+            "exact_form": "1/2 + sqrt(131 - floor(sqrt(131)) + 1/4)",
+            "evidence": ["E-karakus-strip-lower", "E-karakus-strip-measure-interval"],
+        },
+        "11545544735188575285759371528017/1000000000000000000000000000000",
+        (
+            (
+                "reported lower bound here was previously $s(131) \\ge 11.545544735",
+                "reported lower bound here is now $s(131) \\ge 11.545544735",
+            ),
+            (
+                "the verified lower bound was then unchanged. The source st",
+                "the verified lower bound is unchanged. The source st",
+            ),
+            (
+                "ependently verified here was previously $11.465856$ from Karakuş",
+                "ependently verified here is $11.465856$ from Karakuş",
+            ),
+        ),
+    ),
+    146: (
+        "12.26668",
+        "306667/25000",
+        "2026-11-04",
+        {
+            "value": "12.24",
+            "exact_form": "306/25",
+            "evidence": ["E-wand125-linear-n145-1224-source-replay"],
+        },
+        "306/25",
+        (),
+    ),
+    147: (
+        "12.26682",
+        "613341/50000",
+        "2026-11-18",
+        {
+            "value": "12.24",
+            "exact_form": "306/25",
+            "evidence": ["E-wand125-linear-n145-1224-source-replay"],
+        },
+        "306/25",
+        (
+            (
+                "the verified lower bound was previously $s(147) \\ge 306/25 = 12.",
+                "the verified lower bound is $s(147) \\ge 306/25 = 12.",
+            ),
+        ),
+    ),
+}
+T375_PARAGRAPH_RE = re.compile(
+    r"\*\*External intake, 2026-12-07 \(T-375\)\.\*\*.*?"
+    r"Earlier lower bounds remain retained as history\."
+)
+
+
+def _t375_lower_front_projection(n: int, held: dict[str, Any]) -> None:
+    """Check T-375's front-matter lower adoption on 7 December 2026 and project it out."""
+    value, exact, prior_sr, prior_vlb, prior_rlb_exact, _history = T375_LOWER_BY_N[n]
+    assert held["source_reviewed"] == "2026-12-07"
+    assert held["reported_lower_bound"]["exact_form"] == exact
+    assert held["verified_lower_bound"] == {
+        "value": value,
+        "exact_form": exact,
+        "evidence": ["E-de-winter-1060-lower-replay"],
+    }
+    assert all(held["evidence"].count(e) == 1 for e in T375_EVIDENCE)
+    assert held["resources"][-1] == T375_RESOURCE
+    held["source_reviewed"] = prior_sr
+    held["verified_lower_bound"] = prior_vlb
+    held["reported_lower_bound"] = {
+        **held["reported_lower_bound"],
+        "exact_form": prior_rlb_exact,
+    }
+    held["evidence"] = [e for e in held["evidence"] if e not in T375_EVIDENCE]
+    held["resources"] = held["resources"][:-1]
+
+
+def _t375_lower_body_projection(n: int, body: str) -> str:
+    """Strip T-375's added paragraph and historical tense rewrites from the body."""
+    _value, _exact, _prior_sr, _prior_vlb, _prior_rlb_exact, history = T375_LOWER_BY_N[n]
+    matches = list(T375_PARAGRAPH_RE.finditer(body))
+    assert len(matches) == 1, f"n={n}: expected 1 T-375 paragraph, got {len(matches)}"
+    body = T375_PARAGRAPH_RE.sub("", body, count=1)
+    for current, prior in history:
+        assert body.count(current) == 1, f"n={n}: {current[:60]}"
+        body = body.replace(current, prior, 1)
+    return _flat(body)
+
+
+def _t375_lower_projection(
+    n: int, held: dict[str, Any], _wrote: dict[str, Any], body: str
+) -> str:
+    """Check T-375's lower adoption on 7 December 2026, then project back to the prior state."""
+    _t375_lower_front_projection(n, held)
+    return _t375_lower_body_projection(n, body)
+
+
 def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
     replayed: list[adopt.Move],
 ) -> None:
@@ -3498,6 +3910,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         for old, new in LATER_FINDERS:
             written = written.replace(old, new)
         held, wrote = _front(committed), _front(written)
+        if move.n in T375_LOWER_BY_N:
+            _t375_lower_front_projection(move.n, held)
         if (move.n, move.house.result) in LATER_PENDING_REPORTS:
             committed = _later_pending_projection((move.n, move.house.result), held, committed)
         if (move.n, move.house.result) in LATER_CITATIONS:
@@ -3507,6 +3921,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
             historical_body = _later_rewrite_projection(
                 (move.n, move.house.result), historical_body
             )
+        if move.n in T375_LOWER_BY_N:
+            historical_body = _t375_lower_body_projection(move.n, historical_body)
         if move.n == 108:
             historical_body = _n108_later_lower_projection(held, wrote, historical_body)
         elif move.n in FINE_NET_LOWER_19_OCTOBER:
@@ -3776,9 +4192,12 @@ def test_an_opening_only_refresh_keeps_later_lower_bound_evidence_and_prose(
     assert new_before == old_before
     assert new_after.split("\n\n", 1)[1] == old_after.split("\n\n", 1)[1]
     assert _flat(marker + new_after.split("\n\n", 1)[0]) == _flat(adopt.opening(move))
-    _n108_later_lower_projection(
-        _front(refreshed), _front(adopt.replayed_text(move)), _body(refreshed)
+    refreshed_front = _front(refreshed)
+    replayed_front = _front(adopt.replayed_text(move))
+    refreshed_body = _t375_lower_projection(
+        108, refreshed_front, replayed_front, _body(refreshed)
     )
+    _n108_later_lower_projection(refreshed_front, replayed_front, refreshed_body)
     assert adopt.refreshed_opening(move, refreshed) == refreshed
 
 
@@ -3808,15 +4227,16 @@ def test_a_refresh_limited_to_named_counts_leaves_the_others_unread(
     replayed: list[adopt.Move], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """`--refresh --n` writes the named records and does not replay n108's later layer,
-    which the full refresh refuses (review A1 of #692). The named record is n = 70's: n
-    = 29's was until T-132 raised its lower lanes in the pass of 17 November 2026, and its
-    full refresh now refuses that later layer as n108's does."""
-    moves = [move for move in replayed if move.n in (70, 108)]
-    marker = f"**House adoption, {adopt.day_words(70)}.**"
+    which the full refresh refuses (review A1 of #692). The named record is n = 153's:
+    n = 70's was until T-375 raised its lower lanes on 7 December 2026 (as n = 29's was
+    until T-132 raised its lower lanes in the pass of 17 November 2026), and its full
+    refresh now refuses that later layer as n108's does."""
+    moves = [move for move in replayed if move.n in (108, 153)]
+    marker = f"**House adoption, {adopt.day_words(153)}.**"
     paths = {}
     for move in moves:
         text = select.case_path(move.n).read_text(encoding="utf-8")
-        if move.n == 70:
+        if move.n == 153:
             before, after = text.split(marker, 1)
             text = before + marker + " Stale opening.\n\n" + after.split("\n\n", 1)[1]
         paths[move.n] = tmp_path / f"n-{move.n:03d}.md"
@@ -3826,12 +4246,12 @@ def test_a_refresh_limited_to_named_counts_leaves_the_others_unread(
     monkeypatch.setattr(adopt, "held_counts", lambda: [108])
     monkeypatch.setattr(select, "case_path", lambda n: tmp_path / f"n-{n:03d}.md")
     monkeypatch.setattr(adopt, "COVERAGE", _coverage_copy(tmp_path))
-    assert adopt.main(["--refresh", "--n", "70"]) == 0
-    assert "Stale opening." not in paths[70].read_text()
-    assert _flat(adopt.opening(moves[0])) in _flat(paths[70].read_text())
+    assert adopt.main(["--refresh", "--n", "153"]) == 0
+    assert "Stale opening." not in paths[153].read_text()
+    assert _flat(adopt.opening(moves[1])) in _flat(paths[153].read_text())
     assert paths[108].read_bytes() == untouched
     with pytest.raises(SystemExit):
-        adopt.main(["--check", "--n", "70"])
+        adopt.main(["--check", "--n", "153"])
 
 
 def _coverage_copy(directory: Path) -> Path:

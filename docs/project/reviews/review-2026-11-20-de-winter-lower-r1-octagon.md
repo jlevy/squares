@@ -90,6 +90,30 @@ interrupted run. Later expenditure remains unrecorded.
 The remaining sample awaits surviving host evidence or a new controlled run with
 external scratch.
 
+## Addendum (2026-12-07): Independent Sample Completion (`8/9` Complete)
+
+On 7 December 2026 the frozen R1 checker ran in full against the nine-certificate
+stratified sample on macOS arm64 (Apple clang 21.0.0, CPython 3.14.7) after passing
+`selftest-arm64.json` (`SHA-256 71df9420…`). Receipts are retained in
+[`out/wave-b-2026-12-07/`](../../../packing/resources/web/de-winter-lower-r1-review-2026-11-20/out/wave-b-2026-12-07/selftest-arm64.json)
+and summarized in
+[`wave-b-master-summary.json`](../../../packing/resources/web/de-winter-lower-bounds-2026-11-19/receipts/wave-b-2026-12-07/wave-b-master-summary.json):
+
+- **Under the frozen 1,800 s per-certificate cap (`11,328.728 CPU-s`):** `7/9`
+  certificates independently returned `DECIDED` with `0` partition gaps and `0` bin
+  splits: all `4/4` `#1041` samples (`1041/n114` `100/100`, `1041/n115` `118/118`,
+  `1041/n107` `244/244`, `1041/n111` `423/423`) and `3/5` `#1042` samples (`1042/n129`
+  `111/111`, `1042/n132` `113/113`, `1042/n115` `119/119`).
+- **Extended run on `1042/n135` (`4,383.475 CPU-s`, `2,204.3 s` wall):** completed all
+  `183/183` bins (`5,200,471` nodes, `0` gaps, verdict `DECIDED`), lifting independent
+  completion to **`8/9` complete certificates** (`4/4` `#1041` and `4/5` `#1042`).
+- **Remaining partial certificate (`1042/n136`):** reached `54/389` bins accepted with
+  `0` gaps (`1,222,674` nodes, `1,425.582 CPU-s`) before hitting the 1,800 s wall cap.
+- **Combined independent sample coverage:** `1,465/1,800` bins independently accepted
+  with `0` partition gaps and `0` refusals, corroborating the full producer-code replay
+  of `T-373` and `T-374` audited in
+  [review-2026-12-07-de-winter-1039-1041-1042-lower.md](review-2026-12-07-de-winter-1039-1041-1042-lower.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
