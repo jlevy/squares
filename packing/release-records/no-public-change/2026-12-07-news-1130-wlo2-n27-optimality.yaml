@@ -1,0 +1,18 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Publishes the S5 News item for wlo2's global optimality proof at n = 27
+  (s(27) = 5 + sqrt(2)/2, T-367, PR #1157) in packing/site-changelog.yaml and
+  CHANGELOG.md, records Stage 7 reply receipts and closures from PR #1156
+  (deploy run 47836634271; #1127, #1116, and #1112) in
+  packing/campaign/result-requests.yaml, and clears settled watch beads in
+  packing/campaign/intake-watch.yaml. Against baseline ad31ae339a,
+  devtools.compare_paper_renders rendered paper:square-packing-methods-survey twice
+  with this branch's packing/campaign/result-requests.yaml and once with ad31ae339a's
+  bytes swapped in: all 43 files are byte-identical across the three renders. No
+  paper's version changes.

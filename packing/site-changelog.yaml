@@ -6,6 +6,69 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: wlo2-s27-exact-optimality
+    date: '2026-12-07'
+    title: Global Optimality Proved for 27 Unit Squares
+    significance:
+      score: 5
+      rationale: >-
+        Closes global optimality for 27 unit squares, open since Frits Göbel's 1979
+        diagonal-strip construction, raising the verified lower bound from 1131/200
+        (T-233, Hosono) to 5 + sqrt(2)/2 (about 5.70710678) — only the fourth
+        non-integer exact value proved in the sequence after 5, 10, and 11 — with
+        complete exact C++ replay here in 6.15 CPU-h and an accepted blind stage 4
+        mathematical review (T-367, V3/C3).
+    topics: [optimality, lower-bound, verification]
+    categories: [records]
+    pull_requests: [1157]
+    issues: [1130]
+    result_ids: [T-367]
+    summary: >-
+      wlo2 (after Michael Lingzhi Li) has proved $s(27) = 5 + \tfrac{1}{2}\sqrt{2}$
+      (about 5.70710678), meeting
+      [Frits Göbel](packing/contributors/people/f-gobel.md)’s 1979 diagonal-strip
+      packing (`E-gobel-strip-upper`) to close an open case from 1979 (T-367, V3/C3,
+      S5). The proof raises the verified lower bound from
+      [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md)’s 1131/200 = 5.655
+      (T-233) by 0.052107 to zero gap — only the fourth non-integer exact value proved
+      in the sequence after 5, 10, and 11, moving the corpus from 81 to 82 proved cases.
+    details: >-
+      Extending Michael Lingzhi Li’s 32-mark proof-tree framework on [0, 71339/12500]²
+      (side 5.70712 > 5 + √2/2, radius 9999/20000 < 1/2), the proof partitions all
+      201,376 five-mark vacancy sets under 4 rack symmetries into 50,449 canonical
+      classes: 50,357 excluded by 7,479 exact GMP exclusion certificates and 92 closed
+      by projection trees (8 infeasible, 78 lower-bounded by a nine-square Göbel
+      endpoint lemma in `S27Endpoint.lean` and exact-rational corner test
+      `SqLeaf27.lean`, and 6 attained classes). Recompiled `engine`, stock `e1check`,
+      and patched `check` from pinned upstream source and replayed all 7,479 exclusion
+      certificates and 92 projection trees here in 6.15 CPU-h (zero SHA-256 mismatches,
+      byte-identical 727-line receipt, positive controls including `--fuzz 200` and 6/6
+      attained classes, and 25/25 negative controls refused). A separate blind stage 4
+      review (Gemini, distinct model family) independently proved 100% of the rack cover
+      and orbit partition in clean-room Python, checked 8/48 stored exclusions and 2/6
+      attained projections end to end (1,184,599 cuts), and audited every Lean module
+      line by line (zero `sorry`, custom axioms, or `native_decide`). V3/C3 rests on
+      full replay with the producer’s exact C++/Python checkers plus the blind review;
+      the ~161.2 CPU-h compiled-Lean replay (`sqcheck`/`sqhead`/`sqproj`) and local Lean
+      4.36.0 rebuild were held above the 40 CPU-h cap. Source discloses Claude models
+      under wlo2’s direction with no human review; V4/C4 requires a second accepting
+      adversarial review and a human oversight record.
+    artifacts:
+      - kind: page
+        label: Result T-367 in the register
+        target: https://squaremath.org/results.html#t-367
+      - kind: page
+        label: 27-square case record (proved)
+        target: https://squaremath.org/cases/27.html
+    references:
+      - label: Retained source packet and replay receipts (OR-18)
+        target: packing/resources/web/wlo2-s27-exact-proof-2026-12-02/README.md
+      - label: Blind stage 4 mathematical review (6 December 2026)
+        target: docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md
+      - label: Clean-room review packet
+        target: packing/resources/web/wlo2-n27-1130-review-2026-12-06/README.md
+    publication:
+      evidence: https://github.com/jlevy/squares/actions/runs/47854898712
   - id: de-winter-cut-and-insert-eight-lower-bounds
     date: '2026-12-07'
     title: Eight Strict Lower Bounds via Cut-and-Insert Empty Strips
@@ -3260,6 +3323,11 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1157
+  title: 'intake(think-faql): register T-367 (wlo2 #1130 s(27) = 5 + sqrt(2)/2 exact optimality, V3/C3, S5)'
+  merged_at: '2026-12-07T15:30:25Z'
+  base_ref: main
+  merge_commit: 5d84606770b135804cc4b86220a8bca778ff263f
 - number: 1154
   title: 'intake(think-qat9): register T-362 (de Winter #1134 eight cut-and-insert strict lower bounds, V3/C3, S4)'
   merged_at: '2026-12-07T10:48:51Z'
@@ -4085,6 +4153,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1157
   - 1154
   - 1145
   - 1090

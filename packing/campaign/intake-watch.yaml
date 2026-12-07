@@ -2571,21 +2571,19 @@ repositories:
   - url: https://github.com/evand/square-packing
     read_through: 06d9a4590005b3d9a75f71d902584cd2862e57b0
     read_on: '2026-12-06'
-    bead: think-kfx0
     note: >-
       The 20 commits of 23 November to 5 December past the cebf0e1 read. The candidate
-      packets at 209, 229, 234, 240, 261, 271, 273 and 308 (e4fa0bc3) are issue #1135,
-      owned by think-kfx0; the remaining commits change the search engine, scheduler and
-      Frontier site page. Nothing else to import.
+      packets at 209, 229, 234, 240, 261, 271, 273 and 308 (e4fa0bc3, issue #1135) are
+      now imported, deployed, and settled as T-347 to T-354 (PR #1151); the remaining
+      commits through 06d9a4590005 change only the search engine, scheduler and Frontier
+      site page. Nothing else to import.
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 8f472738aecd880d0e93445145a970d343331477
     read_on: '2026-12-06'
-    bead: think-g2jf
     note: >-
-      Five commits of 2 to 5 December past the dad9c3f read, all mapping to open issues:
-      f077f87 (#1127, owned by think-g2jf and think-rtz9), fb13a16 (#1128, think-zd7q),
-      443a5d2 (#1129, think-kmwe) and 8f47273 (#1134, think-qat9). Held on think-g2jf
-      until packets pin them.
+      Five commits of 2 to 5 December past the dad9c3f read, all now pinned by landed
+      packets: f077f87 (#1127, T-355/T-363/T-364), fb13a16 (#1128, T-359 to T-361),
+      443a5d2 (#1129, T-357) and 8f47273 (#1134, T-362). Nothing else to import.
   # The upstream sweep of 6 to 7 December 2026 (think-8n5b): Mira-Cult/math bump,
   # newly discovered external repositories (#1142 to #1144), and open-issue repositories
   # (#1112, #1114, #1117, #1130 to #1133) not yet pinned by a landed packet on main.
@@ -2659,11 +2657,10 @@ repositories:
   - url: https://github.com/wlo2/s27-exact-proof
     read_through: 679c718d91e3c7b2df69f1d180cf96c46df082ab
     read_on: '2026-12-07'
-    bead: think-faql
     note: >-
-      Open-issue repository for #1130 (s(27) = 5 + sqrt(2)/2 exact value, tag
-      claim-2026-12-03). Head matches #1130's pin; zero newer commits. Held on
-      think-faql until a packet pins it.
+      Repository for #1130 (s(27) = 5 + sqrt(2)/2 exact value, tag claim-2026-12-03),
+      now retained and pinned in packing/resources/web/wlo2-s27-exact-proof-2026-12-02/
+      (T-367, PR #1157). Zero newer commits; nothing else to import.
   - url: https://github.com/wlo2/s31-exact-proof
     read_through: c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9
     read_on: '2026-12-07'

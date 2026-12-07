@@ -39966,6 +39966,17 @@ issues:
       reported:
       - result: n31-lower-2989-over-500
       beads: [think-cmzb]
+    - url: https://github.com/jlevy/squares/issues/1112#issuecomment-7484747223
+      date: '2026-12-07'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n31-lower-2989-over-500
+        id: T-366
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
     close_when: >-
       A reply stating T-366 (V0/C1, S3) and sharing the stage 4 review and optional
       10.55 CPU-h C3 replay pricing is posted on GitHub, and any optional C3 replay
@@ -40168,7 +40179,8 @@ issues:
     title: 'Raised lower bound for 8 counts: n=110-112,122-126'
     author: Grotex
     opened: '2026-11-28'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40216,6 +40228,29 @@ issues:
       - result: n122-l-extension-contrapositive
       - result: n123-n126-monotone-from-122
       beads: [think-2tyt]
+    - url: https://github.com/jlevy/squares/issues/1116#issuecomment-7484745581
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n110-n112-monotone-from-t327
+        id: T-365
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n122-l-extension-contrapositive
+        id: T-365
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n123-n126-monotone-from-122
+        id: T-365
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       The source is the issue body, LF UTF-8 SHA-256
@@ -40349,7 +40384,8 @@ issues:
     title: 'Exact sides for eleven existing packings and a rational refinement at 264'
     author: JoostdeWinter
     opened: '2026-12-02'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40397,6 +40433,45 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-g2jf, think-rtz9]
+    - url: https://github.com/jlevy/squares/issues/1127#issuecomment-7484744064
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n264-rational-refinement
+        id: T-355
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n264-rational-refinement
+        id: E-de-winter-1127-n264-certificate-report
+      - result: n264-rational-refinement
+        id: E-de-winter-1127-n264-exact-feasibility
+        status: confirmed
+      - result: n264-rational-refinement
+        id: E-de-winter-1127-n264-review-exact-feasibility
+        status: confirmed
+      - result: exact-sides-eleven-and-n261-local-opt
+        id: T-363
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: exact-sides-eleven-and-n261-local-opt
+        id: T-364
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: exact-sides-eleven-and-n261-local-opt
+        id: E-de-winter-1127-exact11-report
+      - result: exact-sides-eleven-and-n261-local-opt
+        id: E-de-winter-1127-exact11-review-replay
+        status: confirmed
+      - result: exact-sides-eleven-and-n261-local-opt
+        id: E-n261-de-winter-1127-local-opt-report
+      - result: exact-sides-eleven-and-n261-local-opt
+        id: E-n261-de-winter-1127-local-opt-review-replay
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -40415,7 +40490,8 @@ issues:
     title: 'Exact side polynomials for 83, 84 and 86'
     author: JoostdeWinter
     opened: '2026-12-02'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40541,7 +40617,8 @@ issues:
     title: 's(27) = 5 + √2/2: exact value, closing the open case n = 27: registration request'
     author: wlo2
     opened: '2026-12-02'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40578,6 +40655,23 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-faql]
+    - url: https://github.com/jlevy/squares/issues/1130#issuecomment-7487533445
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n27-exact-value
+        id: T-367
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n27-exact-value
+        id: E-n027-wlo2-1130-report
+        status: reviewed
+      - result: n27-exact-value
+        id: E-n027-wlo2-1130-replay
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: wlo2/s27-exact-proof at
