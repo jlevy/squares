@@ -55210,18 +55210,20 @@ results:
     registered: '2026-12-07'
     landed: '2026-12-07'
     headline: An exact degree-seven certificate at 228, below T-334 at first contact
-    claim: 'The 20 November follow-up to issue #1038 supplies 228 unit squares in a square of exact side
+    claim: >-
+      The 20 November follow-up to issue #1038 supplies 228 unit squares in a square of exact side
       S=15+t, where t is the root of t^7+11*t^6-153*t^5-1433*t^4-1250*t^3+4706*t^2-6839*t+2861 in the original
-      certificate''s rational isolating interval. S is approximately 15.5960431166316699196273538420768613246790453853753557119850.
+      certificate's rational isolating interval. S is approximately 15.5960431166316699196273538420768613246790453853753557119850.
       The complete independent checker proves 228 unit bases, 3,648 corner-wall inequalities and separation
       for all 25,878 unordered pairs, with all eleven predeclared controls behaving as expected. The maintained
       exact field route separately accepts the original geometry and rejects both full-size gross mutations.
+
       The exact side comparison places this certificate below its rational sibling, which is about 9.6587073354e-14
       below T-334 contracted to first contact. Both forms belong to this one dated contribution. The public
       compilation is credited to jazivxt, the starting exact certificate to Doğa Özden, and refinement and
-      algebraic reconstruction to Codex under Joost de Winter''s direction. The original finder and the
-      connection to Nevska''s side-only leaderboard entry remain unresolved. No optimum or historical-priority
-      conclusion is claimed.'
+      algebraic reconstruction to Codex under Joost de Winter's direction. The original finder and the
+      connection to Nevska's side-only leaderboard entry remain unresolved. No optimum or historical-priority
+      conclusion is claimed.
     scope:
       n_values:
       - 228
