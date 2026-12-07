@@ -1595,6 +1595,18 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    role: review
+    authority: record
+    lifecycle: retained
 
 
   - {path: packing/cases/register_candidates/think-4z8z-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}
