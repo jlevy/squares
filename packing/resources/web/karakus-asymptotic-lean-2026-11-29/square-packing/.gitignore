@@ -1,0 +1,8 @@
+/.lake/
+.DS_Store
+/papers/*.aux
+/papers/*.fdb_latexmk
+/papers/*.fls
+/papers/*.log
+/papers/*.out
+/papers/*.synctex.gz

@@ -1,0 +1,109 @@
+{
+  "side": "71339/12500",
+  "rho": "9999/20000",
+  "marks_count": 32,
+  "side_gt_H_check": {
+    "(2*side-10)^2": "78127921/39062500",
+    "gt_2": true
+  },
+  "main_cover": {
+    "status": "COVERED",
+    "captured_cells": 245714,
+    "angle_splits": 27072,
+    "spatial_splits": 218578,
+    "max_depth": 23,
+    "elapsed_s": 104.933
+  },
+  "controls": [
+    {
+      "control": "drop_mark_0",
+      "status": "UNCOVERED",
+      "witness": {
+        "x": "108839/100000",
+        "y": "108839/100000",
+        "t": "31/32",
+        "x_float": 1.08839,
+        "y_float": 1.08839,
+        "t_float": 0.96875
+      },
+      "captured_cells": 0,
+      "max_depth": 4,
+      "elapsed_s": 0.057
+    },
+    {
+      "control": "drop_mark_5",
+      "status": "UNCOVERED",
+      "witness": {
+        "x": "158839/200000",
+        "y": "78839/40000",
+        "t": "31/32",
+        "x_float": 0.794195,
+        "y_float": 1.970975,
+        "t_float": 0.96875
+      },
+      "captured_cells": 15,
+      "max_depth": 6,
+      "elapsed_s": 0.223
+    },
+    {
+      "control": "drop_mark_13",
+      "status": "UNCOVERED",
+      "witness": {
+        "x": "511873/200000",
+        "y": "226517/100000",
+        "t": "31/32",
+        "x_float": 2.559365,
+        "y_float": 2.26517,
+        "t_float": 0.96875
+      },
+      "captured_cells": 0,
+      "max_depth": 5,
+      "elapsed_s": 0.102
+    },
+    {
+      "control": "drop_mark_31",
+      "status": "UNCOVERED",
+      "witness": {
+        "x": "461873/100000",
+        "y": "461873/100000",
+        "t": "31/32",
+        "x_float": 4.61873,
+        "y_float": 4.61873,
+        "t_float": 0.96875
+      },
+      "captured_cells": 0,
+      "max_depth": 4,
+      "elapsed_s": 0.078
+    },
+    {
+      "control": "rho_49_100",
+      "status": "UNCOVERED",
+      "witness": {
+        "x": "679567/200000",
+        "y": "679567/200000",
+        "t": "9/32",
+        "x_float": 3.397835,
+        "y_float": 3.397835,
+        "t_float": 0.28125
+      },
+      "captured_cells": 0,
+      "max_depth": 4,
+      "elapsed_s": 0.091
+    },
+    {
+      "control": "side_plus_0.1",
+      "status": "UNCOVERED",
+      "witness": {
+        "x": "8431303/1600000",
+        "y": "3945251/800000",
+        "t": "31/32",
+        "x_float": 5.269564375,
+        "y_float": 4.93156375,
+        "t_float": 0.96875
+      },
+      "captured_cells": 4685,
+      "max_depth": 11,
+      "elapsed_s": 3.091
+    }
+  ]
+}

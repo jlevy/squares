@@ -1,0 +1,18 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Publishes the S5 News item for Hakan Karakuş's Lean 4 asymptotic lower bounds
+  (PR #1145, live deploy run 47751395646) in packing/site-changelog.yaml and
+  CHANGELOG.md, records #1117's Stage 7 closing reply (issuecomment-7472276309) and
+  closed state in packing/campaign/result-requests.yaml, and hands
+  Hakkush-07/square-packing's watch pointer in packing/campaign/intake-watch.yaml
+  to think-8n5b (#1144) so think-rdf4 can close cleanly. Against origin/main
+  87bb5745ba, devtools.compare_paper_renders rendered paper:square-packing-methods-survey
+  twice with this branch's packing/campaign/result-requests.yaml and once with
+  origin/main's bytes swapped in: all 43 files are byte-identical across the three
+  renders. No paper's version changes.

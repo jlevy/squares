@@ -1,0 +1,249 @@
+{
+  "wall_seconds": 209.175,
+  "witness_v2_audit": {
+    "n261_exact": {
+      "file": "n261/witness-v2/n261-exact.yaml",
+      "in_place_ok": true,
+      "touching_pairs": 685,
+      "container_contacts": 119,
+      "pairs_tested": 33930,
+      "field_certificate": {
+        "normalized_minimal_polynomial": [
+          "1",
+          "0",
+          "-337"
+        ],
+        "irreducible_over_q": true,
+        "irreducibility_method": "irreducible-reduction-mod-prime",
+        "irreducibility_prime": 5,
+        "declared_isolating_interval": [
+          "18",
+          "19"
+        ],
+        "root_count_method": "sturm-sequence-over-q",
+        "root_count_in_open_interval": 1,
+        "endpoints_are_not_roots": true
+      }
+    },
+    "n261_rational": {
+      "file": "n261/witness-v2/n261-rational.yaml",
+      "in_place_ok": true,
+      "touching_pairs": 0,
+      "container_contacts": 58,
+      "pairs_tested": 33930,
+      "field_certificate": {
+        "field": "Q",
+        "preconditions": "degree-one rational field"
+      }
+    },
+    "n083_rational": {
+      "file": "n83/n083_exact_limit/n083.yaml",
+      "in_place_ok": false,
+      "in_place_error": "WitnessError: witness schema not found at /Volumes/spud-ext3/tmp/r1127_exact11/inner/n83/n083_exact_limit/witness.schema.yaml",
+      "with_schema_ok": true,
+      "touching_pairs": 0,
+      "container_contacts": 0,
+      "pairs_tested": 3403,
+      "field_certificate": {
+        "field": "Q",
+        "preconditions": "degree-one rational field"
+      }
+    },
+    "n234_exact": {
+      "file": "n234/n234-witness.yaml",
+      "in_place_ok": false,
+      "in_place_error": "WitnessError: witness schema not found at /Volumes/spud-ext3/tmp/r1127_exact11/inner/n234/witness.schema.yaml",
+      "with_schema_ok": false,
+      "with_schema_error": "WitnessError: verified claims require a replayable certificate record"
+    },
+    "n234_diagnostic": {
+      "with_cert_ascending_poly_ok": false,
+      "with_cert_ascending_poly_error": "FieldPreconditionError: isolating interval must contain exactly one real root; found 0",
+      "with_cert_descending_poly_ok": true,
+      "with_cert_descending_touching_pairs": 735,
+      "with_cert_descending_field_cert": {
+        "normalized_minimal_polynomial": [
+          "1",
+          "0",
+          "-7"
+        ],
+        "irreducible_over_q": true,
+        "irreducibility_method": "irreducible-reduction-mod-prime",
+        "irreducibility_prime": 5,
+        "declared_isolating_interval": [
+          "2",
+          "3"
+        ],
+        "root_count_method": "sturm-sequence-over-q",
+        "root_count_in_open_interval": 1,
+        "endpoints_are_not_roots": true
+      }
+    }
+  },
+  "contraction_margins": {
+    "55": {
+      "ok": true,
+      "margin_float": "7.945771e-20",
+      "one_minus_lambda_star": "1.000000e-20",
+      "binding_pair": [
+        46,
+        48
+      ],
+      "against_gain_float": "7.945771e-20",
+      "within_margin": false,
+      "gain_over_margin": "1.0000"
+    },
+    "83": {
+      "ok": true,
+      "margin_float": "9.634758e-20",
+      "one_minus_lambda_star": "1.000000e-20",
+      "binding_pair": [
+        56,
+        57
+      ],
+      "against_gain_float": "9.634758e-20",
+      "within_margin": false,
+      "gain_over_margin": "1.0000"
+    },
+    "84": {
+      "ok": true,
+      "margin_float": "0.000000e+00",
+      "one_minus_lambda_star": "0.000000e+00",
+      "binding_pair": [
+        77,
+        78
+      ],
+      "against_gain_float": null,
+      "within_margin": null,
+      "gain_over_margin": null
+    },
+    "86": {
+      "ok": true,
+      "margin_float": "0.000000e+00",
+      "one_minus_lambda_star": "0.000000e+00",
+      "binding_pair": [
+        13,
+        70
+      ],
+      "against_gain_float": "-9.820535e-82",
+      "within_margin": true,
+      "gain_over_margin": null
+    },
+    "206": {
+      "ok": true,
+      "margin_float": "0.000000e+00",
+      "one_minus_lambda_star": "0.000000e+00",
+      "binding_pair": [
+        190,
+        206
+      ],
+      "against_gain_float": "1.158210e-64",
+      "within_margin": false,
+      "gain_over_margin": null
+    },
+    "227": {
+      "ok": true,
+      "margin_float": "1.556363e-19",
+      "one_minus_lambda_star": "1.000000e-20",
+      "binding_pair": [
+        170,
+        181
+      ],
+      "against_gain_float": null,
+      "within_margin": null,
+      "gain_over_margin": null
+    },
+    "234": {
+      "ok": true,
+      "margin_float": "1.582288e-19",
+      "one_minus_lambda_star": "1.000000e-20",
+      "binding_pair": [
+        226,
+        227
+      ],
+      "against_gain_float": null,
+      "within_margin": null,
+      "gain_over_margin": null
+    },
+    "236": {
+      "ok": true,
+      "margin_float": "1.586193e-19",
+      "one_minus_lambda_star": "1.000000e-20",
+      "binding_pair": [
+        40,
+        42
+      ],
+      "against_gain_float": "1.586193e-19",
+      "within_margin": false,
+      "gain_over_margin": "1.0000"
+    },
+    "261": {
+      "ok": true,
+      "margin_float": "7.186570e-88",
+      "one_minus_lambda_star": "4.583628e-89",
+      "binding_pair": [
+        25,
+        153
+      ],
+      "against_gain_float": "1.656894e-16",
+      "within_margin": false,
+      "gain_over_margin": "230554172808793304037412405793181958890443852273874565431831370492018688.0000"
+    }
+  },
+  "identity_checks": {
+    "55": {
+      "ok": true,
+      "one_to_one": true,
+      "largest_displacement": "1.771514e-16",
+      "largest_turn_degrees": "1.3e-15",
+      "centred_largest_move": "4.44089e-16",
+      "centred_rms_move": "8.98215e-17",
+      "centred_turned_beyond_1deg": null
+    },
+    "83": {
+      "ok": true,
+      "one_to_one": true,
+      "largest_displacement": "1.159553e-16",
+      "largest_turn_degrees": "4.311e-34",
+      "centred_largest_move": "0",
+      "centred_rms_move": "0",
+      "centred_turned_beyond_1deg": null
+    },
+    "86": {
+      "ok": true,
+      "one_to_one": true,
+      "largest_displacement": "4.949747e-4",
+      "largest_turn_degrees": "0.02005",
+      "centred_largest_move": "0.000494975",
+      "centred_rms_move": "0.00014912",
+      "centred_turned_beyond_1deg": null
+    },
+    "206": {
+      "ok": true,
+      "one_to_one": true,
+      "largest_displacement": "7.989844e-16",
+      "largest_turn_degrees": "5.908e-15",
+      "centred_largest_move": "8.88178e-16",
+      "centred_rms_move": "7.08951e-17",
+      "centred_turned_beyond_1deg": null
+    },
+    "236": {
+      "ok": true,
+      "one_to_one": true,
+      "largest_displacement": "8.585479e-16",
+      "largest_turn_degrees": "7.3e-15",
+      "centred_largest_move": "0",
+      "centred_rms_move": "0",
+      "centred_turned_beyond_1deg": null
+    },
+    "261": {
+      "ok": true,
+      "one_to_one": true,
+      "largest_displacement": "2.802459e-1",
+      "largest_turn_degrees": "0.0001471",
+      "centred_largest_move": "0.280246",
+      "centred_rms_move": "0.0529485",
+      "centred_turned_beyond_1deg": null
+    }
+  }
+}

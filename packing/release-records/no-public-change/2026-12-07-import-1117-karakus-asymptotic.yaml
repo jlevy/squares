@@ -1,0 +1,19 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Retains Hakan Karakuş's pinned Lean 4 asymptotic lower-bound repository
+  (Hakkush-07/square-packing@258736fca644fadeb8b562fccb0b3fea76d844e6, Apache-2.0 and
+  CC BY 4.0) with its 93-module import closure receipt, records both verified theorems
+  (W(k + 1/2) = Omega(k^(3/5)) and c*(k) = Omega(k^(3/8))) in
+  packing/frontier/asymptotic-waste-bounds.yaml at V3/C3, and settles issue #1117
+  (think-rdf4) in packing/campaign/result-requests.yaml. Touches no finite-count result
+  in packing/frontier/results.yaml. Against origin/main 9ddeb68e8d,
+  devtools.compare_paper_renders rendered paper:square-packing-methods-survey twice with
+  this branch's packing/campaign/result-requests.yaml and once with origin/main's bytes
+  swapped in: all 43 files are byte-identical across the three renders. No paper's
+  version changes.
