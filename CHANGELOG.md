@@ -13,6 +13,20 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ### 2026-12-07
 
+<a id="changelog-entry-de-winter-cut-and-insert-eight-lower-bounds"></a>
+
+#### Eight Strict Lower Bounds via Cut-and-Insert Empty Strips
+
+Significance S4: A reusable, composable post-processing technique (symmetric cut-and-insert empty-strip reduction) applicable verbatim to any D4-symmetric rectangle-density certificate without re-solving its LP, demonstrated across eight counts and three base-certificate lineages, raising verified lower bounds by +0.0105 to +0.1405 and lifting n = 132 and n = 133 past both Karakuş and unverified T-180 with zero T-180 dependency.
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) raised verified lower bounds for eight counts — $n = 53, 55, 56, 57, 58, 93, 132$, and $133$ — using a symmetric cut-and-insert empty-strip reduction that splits a $D_4$-symmetric rectangle-density measure along symmetric cut lines, inserts open zero-density strips, and certifies every strip-crossing square with an exact integer octagon-Gram verifier. Gains range from $+0.0105$ ($n = 53$) to $+0.1405$ ($n = 132$), lifting $n = 132$ ($s(132) > 11.6518905809$) and $n = 133$ ($s(133) > 11.6841231317$) past both Karakuş’s verified strip bounds and unverified T-180 with zero T-180 dependency, and narrowing $n = 58$ to $s(58) > 7.951759$ (gap $0.048241$ below $8$). The technique composes across two cut stages ($n = 53, 57$) and supports unequal strip widths ($n = 58$). Full end-to-end replay here passed all eight counts (1.70 CPU-h, 4/4 $n = 58$ negative controls refused; reproduced with the producer’s code), alongside a blind stage 4 mathematical review with 100% exact premises and a 40/40 independent clean-room interval sample.
+
+Published artifacts: [Result T-362 in the register](https://squaremath.org/results.html#t-362) · [58-square case record](https://squaremath.org/cases/58.html) · [132-square case record](https://squaremath.org/cases/132.html) · [133-square case record](https://squaremath.org/cases/133.html).
+
+[Publication evidence](https://github.com/jlevy/squares/actions/runs/47803857801).
+
+Issues, PRs and supporting records: [Issue \#1134](https://github.com/jlevy/squares/issues/1134) · [PR \#1154](https://github.com/jlevy/squares/pull/1154) · [Source packet and replay receipt](packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/README.md) · [Blind stage 4 mathematical review (6 December 2026)](docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md).
+
 <a id="changelog-entry-karakus-asymptotic-waste-and-deficiency-lean"></a>
 
 #### Karakuş Formalizes Asymptotic Lower Bounds on Wasted Space and Packing Deficiency in Lean

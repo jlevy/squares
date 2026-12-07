@@ -6,6 +6,58 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: de-winter-cut-and-insert-eight-lower-bounds
+    date: '2026-12-07'
+    title: Eight Strict Lower Bounds via Cut-and-Insert Empty Strips
+    significance:
+      score: 4
+      rationale: >-
+        A reusable, composable post-processing technique (symmetric cut-and-insert
+        empty-strip reduction) applicable verbatim to any D4-symmetric rectangle-density
+        certificate without re-solving its LP, demonstrated across eight counts and three
+        base-certificate lineages, raising verified lower bounds by +0.0105 to +0.1405 and
+        lifting n = 132 and n = 133 past both Karakuş and unverified T-180 with zero T-180
+        dependency.
+    topics: [lower-bound, verification]
+    categories: [records]
+    pull_requests: [1154]
+    issues: [1134]
+    result_ids: [T-362]
+    summary: >-
+      [Joost de Winter](packing/contributors/people/joost-de-winter.md) raised verified
+      lower bounds for eight counts — $n = 53, 55, 56, 57, 58, 93, 132$, and $133$ — using
+      a symmetric cut-and-insert empty-strip reduction that splits a $D_4$-symmetric
+      rectangle-density measure along symmetric cut lines, inserts open zero-density
+      strips, and certifies every strip-crossing square with an exact integer
+      octagon-Gram verifier. Gains range from $+0.0105$ ($n = 53$) to $+0.1405$
+      ($n = 132$), lifting $n = 132$ ($s(132) > 11.6518905809$) and $n = 133$
+      ($s(133) > 11.6841231317$) past both Karakuş’s verified strip bounds and unverified
+      T-180 with zero T-180 dependency, and narrowing $n = 58$ to $s(58) > 7.951759$
+      (gap $0.048241$ below $8$). The technique composes across two cut stages
+      ($n = 53, 57$) and supports unequal strip widths ($n = 58$). Full end-to-end replay
+      here passed all eight counts (1.70 CPU-h, 4/4 $n = 58$ negative controls refused;
+      reproduced with the producer’s code), alongside a blind stage 4 mathematical review
+      with 100% exact premises and a 40/40 independent clean-room interval sample.
+    artifacts:
+      - kind: page
+        label: Result T-362 in the register
+        target: https://squaremath.org/results.html#t-362
+      - kind: page
+        label: 58-square case record
+        target: https://squaremath.org/cases/58.html
+      - kind: page
+        label: 132-square case record
+        target: https://squaremath.org/cases/132.html
+      - kind: page
+        label: 133-square case record
+        target: https://squaremath.org/cases/133.html
+    references:
+      - label: Source packet and replay receipt
+        target: packing/resources/web/de-winter-n53-n133-cut-lower-bounds-2026-12-05/README.md
+      - label: Blind stage 4 mathematical review (6 December 2026)
+        target: docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md
+    publication:
+      evidence: https://github.com/jlevy/squares/actions/runs/47803857801
   - id: karakus-asymptotic-waste-and-deficiency-lean
     date: '2026-12-07'
     title: Karakuş Formalizes Asymptotic Lower Bounds on Wasted Space and Packing Deficiency in Lean
@@ -3207,6 +3259,11 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1154
+  title: 'intake(think-qat9): register T-362 (de Winter #1134 eight cut-and-insert strict lower bounds, V3/C3, S4)'
+  merged_at: '2026-12-07T10:48:51Z'
+  base_ref: main
+  merge_commit: 5dbdad60df6e4affccd8598b01b656ff37f772ad
 - number: 1145
   title: 'intake(think-rdf4): retain Karakuş Lean asymptotic lower bounds (#1117) and update asymptotic register'
   merged_at: '2026-12-07T04:44:34Z'
@@ -4027,6 +4084,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1154
   - 1145
   - 1090
   - 1102
