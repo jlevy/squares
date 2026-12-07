@@ -1,0 +1,96 @@
+version: v0.4
+project:
+  name: A five-ninths lower bound for waste in packing a square with unit squares
+  description: >-
+    For every fixed separation of the fractional part of the side length from
+    zero and one, the area left uncovered by any packing of independently
+    rotated unit squares is bounded below by a positive constant times the side
+    length to the power 5/9 for all sufficiently large sides. The same bound
+    holds for the optimal packing. Along half-integer sides the optimal waste
+    divided by the square root of the side length tends to infinity.
+  authors: [Huilong Bian]
+  responsible_maintainers: [Huilong Bian]
+  license: Apache-2.0
+classification:
+  arxiv: [math.MG, math.CA]
+  msc2020: [52C15, 42B10]
+sources:
+  - title: A five-ninths lower bound for waste in packing a square with unit squares
+    type: paper
+    relationship: formalizes
+    contributors:
+      - name: Huilong Bian
+        role: Research initiator and director
+    id: "hexagon:2611.01326v1"
+    location: https://hexagonmath.org/2611.01326v1
+    note: >-
+      Original result of the same AI research project. The present project
+      ports the existing public formalization of this already written argument.
+      Hexagon published version 1 on 29 November 2026 and lists the investigator
+      as contributor with no human author claimed for the paper.
+  - title: On packing squares with equal squares
+    type: article
+    authors: [P. Erdős, R. L. Graham]
+    id: 10.1016/0097-3165(75)90099-0
+    relationship: background
+  - title: Inefficiency in packing squares with unit squares
+    type: article
+    authors: [K. F. Roth, R. C. Vaughan]
+    id: 10.1016/0097-3165(78)90005-5
+    relationship: background
+related_formalizations:
+  - id: https://github.com/ArabesE/unit-square-packing-review/tree/480092bf18b1402d94a22acd4227b9b73b6828fb/formalization
+    relationship: adapts
+    note: Lean 4.24 reference implementation and the geometric semantics audited at that release.
+status:
+  scope: >-
+    Literal area lower bound over arbitrary indexing types, its optimal-waste
+    consequence, and divergence along half-integers. Constants may depend on
+    the separation parameter. The optimal unrestricted exponent remains open.
+    The zero hole counts refer to the Solution and its proof dependencies. The
+    three deliberate Challenge holes specify the statements for Comparator.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: autonomous
+      models: [Codex GPT-6.2 Astra]
+      tool_setup: Original mathematical research and Lean 4.24 proof, as disclosed in Hexagon v1.
+      prompting_notes: >-
+        The human investigator selected the problem, proposed control theory
+        including PID control and directed the research, independent auditing,
+        complete formalization and publication preparation with instructions
+        developed using ChatGPT-6.2.
+    - method: autonomous
+      models: []
+      tool_setup: Migration to Lean 4.35 with Mathlib, Comparator and kernel replay.
+  notes: >-
+    Huilong Bian (GitHub ArabesE, ORCID 0009-0004-9227-8954) initiated and
+    directed the research and is responsible for maintaining this project.
+    AI systems produced the mathematical discoveries, proofs, experiments,
+    original Lean formalization, manuscript and this compatibility port.
+    The Hexagon disclosure credits a separate Codex GPT-6.2 session with the
+    earlier mathematical and formal verification audits.
+    The investigator reports understanding some central ideas and the overall
+    proof structure and having checked only part of the contribution.
+fidelity:
+  divergences: >-
+    The Challenge uses center-angle images of the closed unit square and
+    Lebesgue area instead of the implementation's unit-direction structures
+    and count formula. Solution proves equality of the optimal-waste
+    quantities at nonnegative side length.
+review:
+  status: agent-reviewed
+  reviewers: [Separate AI audit sessions]
+  notes: >-
+    The linked audit checked the reference development and the geometric
+    interpretation. In a separate local comparison of this port, Comparator,
+    the Lean kernel, NanoDa and con-ron accepted all three targets. Human
+    academic peer review and definitive priority confirmation remain outstanding.
+alignment:
+  namespace: SquarePacking
+  statements:
+    - {source: Theorem 1.1, lean: SquarePacking.unrestricted_five_ninths, module: Solution}
+    - {source: Optimal waste in the abstract, lean: SquarePacking.least_waste_lower_bound, module: Solution}
+    - {source: Corollary 1.2, lean: SquarePacking.half_integer_divergence, module: Solution}

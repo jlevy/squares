@@ -1,0 +1,15 @@
+{
+  "source_count": 4251,
+  "dependencies": [
+    {
+      "repository": "leanprover-community/mathlib4",
+      "provenance": "allowlisted"
+    }
+  ],
+  "untrusted_sources": [],
+  "trust_level": "high",
+  "source": "Challenge.lean",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "pipeline": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+  "core_sources": 1656
+}
