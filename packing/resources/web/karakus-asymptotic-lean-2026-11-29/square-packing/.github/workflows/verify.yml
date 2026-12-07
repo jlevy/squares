@@ -1,0 +1,20 @@
+name: Verify wasted-space theorems
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: "true"
+          use-mathlib-cache: "true"
+      - name: Check theorem axioms
+        run: lake env lean verification/Axioms.lean
+      - name: Replay project modules through the Lean kernel
+        run: lake env bash verification/replay.sh

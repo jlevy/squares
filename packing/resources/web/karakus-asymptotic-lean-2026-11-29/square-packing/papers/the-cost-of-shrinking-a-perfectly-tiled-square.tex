@@ -1,0 +1,409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm,top=27mm,bottom=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf,skip=5pt]{caption}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{ink}{HTML}{20334B}
+\definecolor{flowgreen}{HTML}{26766B}
+\definecolor{softblue}{HTML}{E9F1F7}
+\definecolor{gaporange}{HTML}{B66B2A}
+\newcommand{\papertitle}{The cost of shrinking a perfectly tiled square}
+\hypersetup{colorlinks=true,linkcolor=flowgreen,citecolor=flowgreen,urlcolor=flowgreen,
+  pdftitle={\papertitle},pdfauthor={Hakan Karakuş},
+  pdfsubject={A three-eighths lower bound for the deletion threshold in square packing}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Hakan Karakuş}
+\fancyhead[R]{\small\papertitle}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.2pt}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{2pt plus .5pt}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{11pt plus 3pt minus 3pt}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cs}{c^{*}}
+
+\title{\bfseries\papertitle}
+\author{Hakan Karakuş}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Start with a \(k\times k\) square tiled by \(k^2\) unit squares. How many
+tiles must be removed before the rest can be rearranged, with arbitrary
+rotations, inside a strictly smaller square? Write \(\cs(k)+1\) for the
+minimum number of deletions. We prove that \(\cs(k)+1\ge c k^{3/8}\)
+for an absolute \(c>0\).
+Together with a construction of Sungjoon Ryu, this gives
+\(\cs(k)=\Theta(k^{3/8})\). The proof counts horizontal sections in
+an integer rectangle whose width has decreased by an arbitrarily small
+amount. An end section at a height far from the integers reveals a
+vertical offset throughout a nearly aligned tile. Combining this
+observation with angular rigidity gives the exponent \(3/8\). The lower
+bound is formalized in Lean.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Shrink a square of integer side \(k\) to side \(k-\varepsilon\). For fixed
+\(k\), the area lost, \(2k\varepsilon-\varepsilon^2\), can be arbitrarily
+small. Removing a single unit tile then leaves enough area for the rest.
+Can they be rearranged to fit? In a \(3\times3\) grid, even three
+deletions leave six unit squares, which still require side \(3\)
+\cite[Theorem~1]{KearneyShiu}. After the fourth deletion the center tile
+can turn and the four corner tiles can move inward. These five fit at side
+\(2+1/\sqrt{2}\) \cite{Friedman}.
+
+Let \(s(n)\) be the least side length of a square containing \(n\) unit
+squares with disjoint interiors. Tiles may rotate independently and their
+boundaries may touch. Put \(s(0)=0\). The minimum is attained. With the
+containers based at the origin, the tile centers and orientations in a
+minimizing sequence have a convergent subsequence. Containment passes to the
+limit, and any overlap of limiting interiors would persist along the subsequence.
+
+For a positive integer \(k\), define
+\[
+   \cs(k)=\max\{d\in\{0,\ldots,k^2\}\mid s(k^2-d)=k\}.
+\]
+The grid gives \(s(k^2)=k\), and \(s(n)\) is nondecreasing. Thus
+\(\cs(k)+1\) is the first number of deletions that permits any decrease
+in side length. The example above gives \(\cs(3)=3\), and \(s(2)=2\)
+similarly gives \(\cs(2)=2\) \cite[\S1]{Friedman}.
+
+Friedman conjectured that \(\cs(k)\) is nondecreasing
+\cite[Conjecture~1]{Friedman}. To bound its rate of growth, Ryu proved a
+lower bound of order \(k^{1/3}\) in one preprint \cite{RyuLower} and
+constructed packings giving an upper bound of order \(k^{3/8}\) in another
+\cite{RyuUpper}. We prove the matching lower bound.
+
+\begin{theorem}[Deletion threshold]\label{thm:main}
+There is an absolute \(c>0\) such that for every positive integer \(k\),
+\[
+                       \cs(k)+1\ge c k^{3/8}.
+\]
+In particular, \(\cs(k)=\Omega(k^{3/8})\).
+\end{theorem}
+
+Together with Ryu's upper bound \cite[Theorem~1.1]{RyuUpper},
+Theorem~\ref{thm:main} gives \(\cs(k)=\Theta(k^{3/8})\) as \(k\to\infty\).
+
+\subsection{The jump in wasted space}
+For \(x>0\),
+write \(N(x)\) for the maximum number of unit squares that fit in a square
+of side \(x\), and \(W(x)=x^2-N(x)\).
+
+\begin{proposition}\label{prop:left}
+At every positive integer \(k\),
+\[
+                \lim_{x\uparrow k}W(x)=\cs(k)+1,\qquad W(k)=0 .
+\]
+\end{proposition}
+\begin{proof}
+Let \(m\) be the largest tile count attained at some side smaller than \(k\).
+The set of such counts contains zero and lies in \(\{0,\ldots,k^2-1\}\)
+by area. For \(m<n\le k^2\), the grid accommodates \(n\) tiles and
+every square of smaller side accommodates fewer than \(n\). Hence
+\(\cs(k)=k^2-m-1\). Take \(x_0<k\) at which \(m\) tiles fit. Then
+\(N(x)=m\) throughout \([x_0,k)\), so \(W(x)\) tends to \(k^2-m\)
+from the left. At \(k\) the grid fills the container.
+\end{proof}
+Thus the downward jump of \(W\) at an integer \(k\) has size
+\(\Theta(k^{3/8})\) as \(k\to\infty\).
+
+We prove the lower bound by shortening just the width \(a\) of an
+integer-sided rectangle (Section~\ref{sec:rectangle}). A horizontal cut
+through opposite sides of a tile has length at least one. In width strictly
+less than \(a\), at most \(a-1\) such cuts fit side by side
+(Section~\ref{sec:chords}). Consider a line whose height is at least
+\(1/4\) from every integer. If it cuts near a corner of a nearly aligned
+tile, the whole tile has a vertical offset from the grid. This lets us
+apply the phase and angle estimates of \cite{HalfUnit} to bound the total
+contribution of the corner cuts (Section~\ref{sec:finish}).
+
+\section{Compression of an integer rectangle}\label{sec:rectangle}
+
+Fix positive integers \(a,b\). An arrangement of \(n\) tiles in
+\(R=[0,a]\times[0,b]\) is \emph{strictly compressed in width} if all its
+tiles lie in \([0,a-\varepsilon]\times[0,b]\) for some \(0<\varepsilon<a\).
+Write \(E=ab-n\) for the uncovered area measured in \(R\). Area gives
+\(n\le(a-\varepsilon)b<ab\), so \(E\) is an integer at least one.
+
+\begin{theorem}\label{thm:rectangle}
+Every such packing satisfies \(E\ge c b^{3/8}\) for an absolute \(c>0\),
+uniformly in the width \(a\) and the amount of compression \(\varepsilon\).
+\end{theorem}
+
+Taking \(a=b=k\) proves the lower bound in Theorem~\ref{thm:main}.
+Indeed, a packing of \(m\) tiles in a square of side \(x_0<k\), as in
+Proposition~\ref{prop:left}, is strictly compressed in width inside the
+\(k\times k\) square. Its waste is \(E=k^2-m=\cs(k)+1\). Subtracting
+one gives \(\cs(k)\ge(c/2)k^{3/8}\) for all sufficiently large \(k\).
+
+\subsection{Estimates for the original packing}
+We recall three estimates from \cite{HalfUnit} with the normalizations
+used below. Write \(\theta_Q\in[-\pi/4,\pi/4)\) for the orientation of a
+tile \(Q\) modulo a quarter turn and \(\alpha_Q=|\theta_Q|\) for its
+inclination. Set
+\[
+   \A=\sum_Q\alpha_Q^2,\qquad
+   \A_{\le u}=\sum_{\alpha_Q\le u}\alpha_Q^2,\qquad
+   \beta(y)=\max\bigl(\{0\}\cup
+             \{\alpha_Q\mid Q\cap(\R\times\{y\})\ne\varnothing\}\bigr).
+\]
+The sums run over the original tiles. Completing the plane outside \(R\)
+with the integer grid, as in \cite{HalfUnit}, adds zero inclination and
+leaves \(E\) unchanged. We write \(X\lesssim Y\) for \(X\le CY\) with
+an absolute constant \(C\). The energy and row estimates of
+\cite[Lemma~6, (9)--(10)]{HalfUnit} give
+\begin{equation}\label{eq:row}
+          \A\lesssim E^2,\qquad \int_0^b\beta(y)\dd y\lesssim E .
+\end{equation}
+For the nearly aligned tiles, Proposition~4 of \cite{HalfUnit} gives
+\begin{equation}\label{eq:rigidity}
+          \A_{\le E^{-2/3}}\lesssim E^{5/3}.
+\end{equation}
+
+The third estimate detects tiles displaced from the integer grid.
+Use centered coordinates \((u,v)\in[-1/2,1/2]^2\) along the rotated axes
+of \(Q\), so that \(v+1/2\) is height measured from its intrinsic lower
+edge. For points \(p=(x,y)\) in the interior of a tile with
+\(\alpha_Q\le\theta_0\), where \(\theta_0>0\) is the fixed cutoff in
+\cite[\S3]{HalfUnit}, define
+\[
+       h(p)=y-(v+1/2),\qquad z(p)=\exp(2\pi i h(p)).
+\]
+At the other points use \(z(p)=\exp(2\pi i y)\). An aligned tile whose lower
+edge has integer height has \(z=1\) throughout its interior. Let
+\[
+       B(y)=\{x\in[0,a]\mid |z(x,y)-1|\ge 1/2\}.
+\]
+By \cite[Corollary~8]{HalfUnit} there are absolute constants \(K\ge1\)
+and \(t_0>0\) such that, for every \(y\) and \(0<t\le t_0\),
+\begin{equation}\label{eq:phase}
+                    |B(y)|\lesssim E/t+\A_{\le Kt}.
+\end{equation}
+Here \(|B(y)|\) is length. All three estimates apply in the original
+integer rectangle, with any unused strip included in its waste.
+
+\section{Counting horizontal chords}\label{sec:chords}
+
+Let \(y_Q\) be the height of the center of \(Q\) and let \(\ell_Q(y)\)
+be the length cut from its interior by the line at height \(y\). With
+\(\alpha=\alpha_Q\), put
+\[
+   r_Q=\tfrac12(\cos\alpha-\sin\alpha),\qquad
+   R_Q=\tfrac12(\cos\alpha+\sin\alpha),\qquad
+   I_Q=(y_Q-r_Q,y_Q+r_Q).
+\]
+The two extreme vertices have heights \(y_Q\pm R_Q\). Between the other
+two vertex heights, \(y_Q\pm r_Q\), the line crosses the two sides
+parallel to the intrinsic vertical axis. Their perpendicular separation
+is one, so \(\ell_Q(y)=\sec\alpha\) on \(I_Q\)
+(Figure~\ref{fig:chord}). We call sections outside \(I_Q\) \emph{end
+sections}. Subtracting the area of the central band from the area of the tile gives
+\begin{equation}\label{eq:endarea}
+  \int_{\R\setminus I_Q}\ell_Q(y)\dd y
+    =1-2r_Q\sec\alpha=\tan\alpha\le 2\alpha .
+\end{equation}
+The last inequality follows by integrating \(\sec^2 u\le2\) on
+\([0,\pi/4]\). The formula includes both \(\alpha=0\) and \(\alpha=\pi/4\).
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.35cm,y=2.35cm,font=\footnotesize,
+  line cap=round,line join=round,>=Stealth]
+\pgfmathsetmacro{\cc}{cos(19)}
+\pgfmathsetmacro{\ssin}{sin(19)}
+\pgfmathsetmacro{\rr}{(\cc-\ssin)/2}
+\pgfmathsetmacro{\RR}{(\cc+\ssin)/2}
+\pgfmathsetmacro{\LL}{1/\cc}
+\begin{scope}[rotate=19]
+  \coordinate (A) at (-.5,-.5); \coordinate (B) at (.5,-.5);
+  \coordinate (C) at (.5,.5);   \coordinate (D) at (-.5,.5);
+\end{scope}
+\begin{scope}
+  \clip (A)--(B)--(C)--(D)--cycle;
+  \fill[gaporange!20] (-1,-1) rectangle (1,1);
+  \fill[softblue] (-1,-\rr) rectangle (1,\rr);
+\end{scope}
+\draw[ink,thick] (A)--(B)--(C)--(D)--cycle;
+\draw[flowgreen,line width=1.5pt] ({-.5/\cc},0)--({.5/\cc},0);
+\draw[gaporange,line width=1.5pt] ({-\ssin/2},{\cc/2})--({.5/\cc-\ssin/2},{\cc/2});
+\draw[ink!45,dashed] (-.8,\rr)--(.82,\rr) (-.8,-\rr)--(.82,-\rr);
+\node[below,text=ink] at (0,-.72){Tilted unit square};
+\begin{scope}[shift={(2.1,0)}]
+  \fill[gaporange!20] (0,-\RR)--(\LL,-\rr)--(\LL,\rr)--(0,\RR)--cycle;
+  \fill[softblue] (0,-\rr) rectangle (\LL,\rr);
+  \draw[ink,thick] (0,-\RR)--(\LL,-\rr)--(\LL,\rr)--(0,\RR);
+  \draw[ink!45,dashed] (0,\rr)--(\LL,\rr) (0,-\rr)--(\LL,-\rr);
+  \draw[flowgreen,line width=1.5pt] (0,0)--(\LL,0);
+  \draw[gaporange,line width=1.5pt] (0,{\cc/2})--({.5/\cc},{\cc/2});
+  \draw[->,ink] (0,-.70)--(0,.80) node[above] {\(y-y_Q\)};
+  \node[left] at (0,\rr) {\(r_Q\)}; \node[left] at (0,-\rr) {\(-r_Q\)};
+  \node[right,flowgreen] at (\LL,0) {\(\sec\alpha\)};
+  \node[below,text=ink] at ({.5*\LL},-.72){Chord length \(\ell_Q(y)\)};
+\end{scope}
+\end{tikzpicture}
+\caption{Each horizontal slice of the tile has the length shown at the same
+height in the diagram on the right. The two shaded triangular ends of the
+length profile have total area \(\tan\alpha\).}
+\label{fig:chord}
+\end{figure}
+
+The integrality of \(a\) enters on each horizontal line. If
+\(m(y)=\#\{Q\mid y\in I_Q\}\), these \(m(y)\) chords each have length
+at least one and their disjoint interiors fit in width \(a-\varepsilon\).
+Hence \(m(y)\le a-1\). Write
+\(\omega(y)=a-\sum_Q\ell_Q(y)\) for the uncovered length at height \(y\),
+up to tile boundaries, so that \(\int_0^b\omega(y)\dd y=E\). For
+\(0\le y\le b\) the missing unit of width gives
+\begin{equation}\label{eq:missing}
+ 1\le a-m(y)
+   =\omega(y)+\sum_{y\in I_Q}(\ell_Q(y)-1)
+                 +\sum_{y\notin I_Q}\ell_Q(y).
+\end{equation}
+
+Integrate over the middle halves of the integer height intervals,
+\[
+    H=\bigcup_{j=0}^{b-1}[j+1/4,j+3/4],\qquad |H|=b/2 .
+\]
+On \(I_Q\) the excess \(\ell_Q-1=(1-\cos\alpha_Q)\ell_Q\) is at most
+\(\alpha_Q^2\ell_Q\). Since each tile has area one, the integral of
+the first sum in \eqref{eq:missing} is at most \(\A\).
+
+For the end sections fix \(\eta=\min(\theta_0,1/16)\). A tile with
+\(\alpha_Q>\eta\) contributes at most its area \(1\le\eta^{-2}\alpha_Q^2\).
+Let \(\M\) consist of the tiles with \(\alpha_Q\le\eta\) having a positive
+length end section at some height in \(H\). By \eqref{eq:endarea}, each
+such tile contributes at most \(2\alpha_Q\). The integral of
+\eqref{eq:missing} therefore gives
+\begin{equation}\label{eq:count}
+      b/2\le E+(1+\eta^{-2})\A+2\sum_{Q\in\M}\alpha_Q .
+\end{equation}
+The remaining sum involves a first power of inclination. Its control uses
+where the end section occurs.
+
+\section{From end sections to the exponent}\label{sec:finish}
+
+\begin{lemma}\label{lem:marked}
+If \(Q\in\M\), every interior point \((x,y)\) of \(Q\) satisfies \(x\in B(y)\).
+\end{lemma}
+\begin{proof}
+Choose \(y_*\in H\setminus I_Q\) with \(\ell_Q(y_*)>0\), and set
+\(h_Q=y_Q-1/2\). Since \(r_Q\le |y_*-y_Q|\le R_Q\),
+\[
+  \bigl|\,|y_*-y_Q|-1/2\,\bigr|
+        \le \tfrac12(1-\cos\alpha_Q+\sin\alpha_Q)\le\alpha_Q .
+\]
+Thus \(y_*\) is within \(\alpha_Q\) of \(h_Q\) or \(h_Q+1\).
+In the centered tile coordinates of Section~\ref{sec:rectangle},
+\[
+     h(p)-h_Q=u\sin\theta_Q+v(\cos\theta_Q-1),\qquad
+     |h(p)-h_Q|\le\alpha_Q .
+\]
+Every height in \(H\) has distance at least \(1/4\) from \(\Z\).
+The two inequalities imply
+\(\dist(h(p),\Z)\ge 1/4-2\alpha_Q\ge1/8\) throughout the tile.
+Consequently \(|z(p)-1|=2\sin(\pi\dist(h(p),\Z))\ge2\sin(\pi/8)>1/2\)
+at every interior point.
+\end{proof}
+
+We can now integrate over the \emph{entire} area of each tile in \(\M\).
+At any height \(y\), their disjoint horizontal sections lie in \(B(y)\)
+by Lemma~\ref{lem:marked}, and their inclinations are at most \(\beta(y)\)
+whenever those sections are nonempty. Therefore
+\begin{align}
+ \sum_{Q\in\M}\alpha_Q
+    &=\int_0^b\sum_{Q\in\M}\alpha_Q\,\ell_Q(y)\dd y
+      \le\int_0^b\beta(y)|B(y)|\dd y \notag\\
+    &\lesssim E\bigl(E/t+\A_{\le Kt}\bigr)
+             \qquad (0<t\le t_0),\label{eq:charge}
+\end{align}
+by \eqref{eq:row} and \eqref{eq:phase}. Combining \eqref{eq:count} and
+\eqref{eq:charge}, and using \(\A\lesssim E^2\) and \(E\ge1\), yields
+\begin{equation}\label{eq:necessity}
+                 b\lesssim E^2+E^2/t+E\A_{\le Kt}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rectangle}]
+Take \(t=\gamma E^{-2/3}\) with \(\gamma=\min(t_0,1/K)\). Then \(t\le t_0\)
+and \(Kt\le E^{-2/3}\), so \eqref{eq:rigidity} gives
+\(\A_{\le Kt}\lesssim E^{5/3}\). In \eqref{eq:necessity} the second term
+is \(\gamma^{-1}E^{8/3}\) and the third is at most a constant times
+\(E\,E^{5/3}=E^{8/3}\). Since \(E\ge1\), this proves \(b\lesssim E^{8/3}\).
+\end{proof}
+
+\section*{Formalization}
+\pdfbookmark[1]{Formalization}{formalization}
+The file \path{SquarePacking/Deficiency.lean} contains the two public
+theorems. The names below are relative to the
+\mbox{\path{SquarePacking.Deficiency}} namespace.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{thm:main}, asymptotic lower bound & \texttt{cStar\_three\_eighths}\\
+Proposition~\ref{prop:left}, left limit & \texttt{tendsto\_minimumWaste\_left\_cStar}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The height estimate \eqref{eq:necessity} is
+\mbox{\path{SquarePacking.exists_smallAngleNecessity}}. Ryu's construction
+\cite{RyuUpper} gives the matching upper bound. The
+\href{https://github.com/Hakkush-07/square-packing}{project~README}
+gives the verification commands.
+
+\section*{Acknowledgments}
+ChatGPT assisted in developing the mathematical argument. Codex assisted
+with the Lean formalization and the preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Friedman}
+E.~Friedman, \emph{Packing unit squares in squares: a survey and new results},
+Electronic Journal of Combinatorics, Dynamic Survey DS7, updated 2009.
+\href{https://erich-friedman.github.io/papers/squares/squares.html}{Survey}.
+\bibitem{HalfUnit}
+H.~Karakuş, \emph{The cost of half a unit in square packing}, 2026.
+\href{https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf}{Companion manuscript}.
+\bibitem{KearneyShiu}
+M.~J.~Kearney and P.~Shiu, \emph{Efficient packing of unit squares in a
+square}, Electronic Journal of Combinatorics \textbf{9} (2002), R14.
+\href{https://doi.org/10.37236/1631}{doi:10.37236/1631}.
+\bibitem{RyuLower}
+S.~Ryu, \emph{Packing \(k^2-c\) unit squares: a lower bound of order
+\(k^{1/3}\) for the deficiency}, preprint, version 1.0, 2026.
+\href{https://doi.org/10.5281/zenodo.23213564}{doi:10.5281/zenodo.23213564}.
+\bibitem{RyuUpper}
+S.~Ryu, \emph{Packing \(k^2-c\) unit squares: an upper bound of order
+\(k^{3/8}\) for the deficiency}, preprint, version 1.1, 2026.
+\href{https://doi.org/10.5281/zenodo.23278927}{doi:10.5281/zenodo.23278927}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite Square Packing when using the Lean formalization. For a mathematical result, cite the corresponding paper listed in references."
+type: software
+title: Square Packing
+authors:
+  - given-names: Hakan
+    family-names: Karakuş
+version: "0.1.0"
+license: Apache-2.0
+repository-code: "https://github.com/Hakkush-07/square-packing"
+references:
+  - type: unpublished
+    title: The cost of half a unit in square packing
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-half-a-unit-in-square-packing.pdf"
+  - type: unpublished
+    title: The cost of shrinking a perfectly tiled square
+    authors:
+      - given-names: Hakan
+        family-names: Karakuş
+    year: 2026
+    url: "https://github.com/Hakkush-07/square-packing/blob/main/papers/the-cost-of-shrinking-a-perfectly-tiled-square.pdf"

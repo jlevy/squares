@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-06'
+last_reviewed: '2026-12-07'
 issues:
   - number: 420
     title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -40218,13 +40218,28 @@ issues:
     opened: '2026-11-30'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Hakan Karakuş reports two asymptotic lower bounds, each with a manuscript and a
-      Lean formalization: W(k + 1/2) = Omega(k^(3/5)) for the wasted area at
-      half-integer sides, and c*(k) = Omega(k^(3/8)) for the deficiency. The issue says
-      they match the upper bounds of Bui and McClenagan and Ryu's reported upper bound,
-      which the source does not formalize.
+      Lean 4 formalization at Hakkush-07/square-packing@258736fca644fadeb8b562fccb0b3fea76d844e6:
+      W(k + 1/2) = Omega(k^(3/5)) for the wasted area at half-integer sides, and
+      c*(k) = Omega(k^(3/8)) for the deficiency. Neither settles a count n <= 324, so
+      both are recorded in packing/frontier/asymptotic-waste-bounds.yaml (not in
+      results.yaml, which holds finite counts; think-kqi1). Imported 7 December 2026
+      (think-rdf4): the source is retained in
+      packing/resources/web/karakus-asymptotic-lean-2026-11-29/ (112 of 114 files; two
+      decorative README GIFs pinned by SHA-256; receipts/lean-closure.json with 93
+      imported modules and 0 escape tokens). The blind stage 4 review of 2 December
+      2026 (docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md, receipts
+      in packing/resources/web/karakus-1117-review-2026-12-02/) built all 94 modules
+      under Lean 4.36.0 and Mathlib fc4f59e5, confirmed only the three standard axioms
+      (propext, Classical.choice, Quot.sound), ran verification/Axioms.lean and
+      verification/replay.sh, proved independent packing-definition bridge theorems
+      (Bridge.lean, BridgeConverse.lean) and refused four mutated controls. Both rows
+      are recorded at V3/C3 by the epistemics ladder (no human oversight record or
+      second kernel yet); Ryu's explicit lower bounds keep their ranges because
+      Karakuş's constants are ineffective (review finding F2). ChatGPT and Codex
+      assistance disclosed.
     read_through: '2026-11-30T22:47:39Z'
     results:
     - key: wasted-space-half-integer-three-fifths
@@ -40233,20 +40248,30 @@ issues:
         SquarePacking.WastedSpace.halfInteger_three_fifths.
       source: body
       not_registered: >-
-        Triage is pending. The source is not yet retained, and neither the manuscript
-        nor the Lean build has been examined here.
-      queued: true
-      bead: think-rdf4
+        Recorded in packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds, V3/C3
+        by the epistemics ladder) with the retained source packet
+        packing/resources/web/karakus-asymptotic-lean-2026-11-29/ and the blind stage 4
+        review docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md (Lean
+        4.36.0 build, 3 standard axioms, independent packing bridge, 4 refused
+        controls). Settles no count n <= 324, so the current result register has no
+        applicable scope (think-kqi1).
+      queued: false
     - key: deficiency-three-eighths
       claim: >-
         c*(k) = Omega(k^(3/8)), where c*(k) is the largest c with s(k^2 - c) = k, Lean
         declaration SquarePacking.Deficiency.cStar_three_eighths.
       source: body
       not_registered: >-
-        Triage is pending. The source is not yet retained, and neither the manuscript
-        nor the Lean build has been examined here.
-      queued: true
-      bead: think-rdf4
+        Recorded in packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds, V3/C3
+        by the epistemics ladder, preserving Ryu's explicit lower bounds on their
+        stated ranges because the constant and threshold are ineffective) with the
+        retained source packet packing/resources/web/karakus-asymptotic-lean-2026-11-29/
+        and the blind stage 4 review
+        docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md (Lean 4.36.0
+        build, 3 standard axioms, independent packing bridge, 4 refused controls).
+        Settles no count n <= 324, so the current result register has no applicable
+        scope (think-kqi1).
+      queued: false
     beads: [think-rdf4]
     answer_bead: think-rdf4
     replies:
@@ -40708,3 +40733,171 @@ issues:
       (2026-12-05T21:11:28Z) by JoostdeWinter reports replaying all eight certificates
       with an independent checker and passing. Discloses Claude (Claude Code) assistance
       under Evan Daniel's direction.
+  - number: 1142
+    title: "s(12) = 4, s(10) = 3 + √2/2, s(5) = 2 + √2/2: Juneyoung Lee's HOL Light formalizations (pointer, to import and review)"
+    author: jlevy
+    opened: '2026-12-07'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Maintainer-opened upstream pointer issue (not an author registration request, so no
+      author acknowledgement reply is owed) tracking Juneyoung Lee's pure-kernel HOL Light
+      formalizations at hol-light-family/SquarePacking@5507e1c4 (2026-12-03): an
+      independent port of Jatloe et al.'s s(12) = 4 (T-245) without native_decide, plus
+      HOL Light proofs of s(10) = 3 + sqrt(2)/2 (repairing a Step 4 gap in Stromquist
+      2003) and s(5) = 2 + sqrt(2)/2.
+    read_through: '2026-12-07T04:13:14Z'
+    results:
+    - key: n12-hol-light-optimality
+      claim: >-
+        Pure-kernel HOL Light proof (SQUARE_PACKING_SIDE_12 and PACKS_12 in n12/) that
+        s(12) = 4 using only HOL Light's three standard axioms (INFINITY_AX, SELECT_AX,
+        ETA_AX), independently porting Jatloe et al.'s Lean 4 proof (T-245) with zero
+        native_decide and a reported 1.5 h fresh build, plus n12/bounds/ proving
+        7943/2000 <= s(12) <= 4.
+      source: body
+      not_registered: >-
+        Triage is pending. The source repository declares no licence (all rights reserved;
+        pin by commit/digest only, do not copy source verbatim), and no HOL Light replay
+        or definition audit has been run here.
+      queued: true
+      bead: think-8n5b
+    - key: n10-hol-light-optimality
+      claim: >-
+        Pure-kernel HOL Light proof (SQUARE_PACKING_SIDE_10 and PACKS_10 in n10/) that
+        s(10) = 3 + sqrt(2)/2, formalizing Stromquist 1984/2003 with computer-found cell
+        trees (nav.ml) and repairing a Step 4 gap where a rotated square slips between I
+        and (2, 1).
+      source: body
+      not_registered: >-
+        Triage is pending. The source repository declares no licence (pin by commit/digest
+        only), and neither the HOL Light replay nor the Step 4 repair has been audited
+        here.
+      queued: true
+      bead: think-8n5b
+    - key: n5-hol-light-optimality
+      claim: >-
+        Pure-kernel HOL Light proof (SQUARE_PACKING_SIDE_5 and PACKS_5 in n5/) that
+        s(5) = 2 + sqrt(2)/2, formalizing Göbel's packing and the Göbel–Friedman
+        unavoidable-points lower bound.
+      source: body
+      not_registered: >-
+        Triage is pending. The source repository declares no licence (pin by commit/digest
+        only), and no HOL Light replay has been run here.
+      queued: true
+      bead: think-8n5b
+    beads: [think-8n5b]
+    answer_bead: think-8n5b
+    replies: []
+    close_when: >-
+      The intake record gives the disposition of the HOL Light formalizations and a status
+      comment records it on GitHub.
+    notes: >-
+      Maintainer-opened upstream pointer issue from the 2026-12-06/07 sweep (not an author
+      submission, so no author acknowledgement reply is owed). Source pin:
+      hol-light-family/SquarePacking at 5507e1c4915593ad19f65afc483e48d3a054db5e
+      (2026-12-03, "n10: s(10) = 3 + sqrt(2)/2"); author Juneyoung Lee
+      (hol-light-family). Earlier milestones: e8bb6e70, ac6931ec (HOL Light 096417c), and
+      af8bd8f3 (1.5 h parallelized n12 build). No LICENSE file in repository root (all
+      rights reserved by default; pin by commit/digest only and do not copy source
+      verbatim unless the author grants a licence). Bears on T-245 (n = 12, S5 reported
+      from Lean 4 with 1,624 native_decide axioms), n-010.md (Stromquist 2003), and
+      n-005.md.
+  - number: 1143
+    title: "W(L) ≥ c_δ L^(5/9) for bounded-away-from-integer sides: Huilong Bian / ArabesE Lean 4 formalization (pointer, to import and review)"
+    author: jlevy
+    opened: '2026-12-07'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Maintainer-opened upstream pointer issue (not an author registration request, so no
+      author acknowledgement reply is owed) tracking Huilong Bian / ArabesE's Lean 4
+      formalization of W(L) >= c_delta L^(5/9) for bounded-away-from-integer sides
+      (ArabesE/unit-square-packing-palomar@67a53665, Apache-2.0, Palomar
+      PALOMAR-2026-11-29-000043 at b92c5a59; companion review repository
+      ArabesE/unit-square-packing-review@026b89d7, no licence declared).
+    read_through: '2026-12-07T04:13:16Z'
+    results:
+    - key: asymptotic-waste-five-ninths
+      claim: >-
+        For every fixed 0 < delta <= 1/2, there exist c_delta, L_delta > 0 such that every
+        packing of unit squares into [0, L]^2 with L >= L_delta and delta <= {L} <= 1 -
+        delta has uncovered area W(L) >= c_delta L^(5/9) (including half-integers L = k +
+        1/2); Lean 4 declarations SquarePacking.unrestricted_five_ninths and
+        SquarePacking.least_waste_lower_bound.
+      source: body
+      not_registered: >-
+        Triage is pending. The Apache-2.0 Palomar repository is not yet retained, and
+        neither the Lean 4.35 build nor the geometric definitions (tile, box, uncovered,
+        leastWaste) have been audited or replayed here.
+      queued: true
+      bead: think-8n5b
+    beads: [think-8n5b]
+    answer_bead: think-8n5b
+    replies: []
+    close_when: >-
+      The intake record gives the disposition of the L^(5/9) asymptotic waste lower bound
+      and a status comment records it on GitHub.
+    notes: >-
+      Maintainer-opened upstream pointer issue from the 2026-12-06/07 sweep (not an author
+      submission, so no author acknowledgement reply is owed). Primary Lean 4.35 pin:
+      ArabesE/unit-square-packing-palomar at 67a53665dd04ffe0e9756e151dd235ce71fefb92
+      (Apache-2.0; Palomar registered commit b92c5a595de7f10a4e57f6e8cafd817c98ddf707,
+      PALOMAR-2026-11-29-000043 v1). Companion Lean 4.24 review repository:
+      ArabesE/unit-square-packing-review at 026b89d7a63d4fbf202de13a9eff4ee2aa292a98 (tag
+      v1.0-review at 480092bf; no licence declared, pin by commit/digest only). Preprint:
+      Hexagon 2611.01326v1. Contributor: Huilong Bian (ORCID 0009-0004-9227-8954);
+      publication/AI-DISCLOSURE.md and CITATION.cff record the paper as primarily
+      AI-generated (Codex GPT-6.2 Astra) with no human author claimed. Source reports Lean
+      4.35.0 kernel replay, Comparator, NanoDa, and Palomar con-ron passing on 48,131
+      declarations; bears on packing/frontier/asymptotic-waste-bounds.yaml independently
+      of open #1117.
+  - number: 1144
+    title: "s(k² − 1) = k and strip-measure lower bound (T-083 / T-084): Hakan Karakuş's Lean 4 formalization (pointer, to import and review)"
+    author: jlevy
+    opened: '2026-12-07'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Maintainer-opened upstream pointer issue (not an author registration request, so no
+      author acknowledgement reply is owed) tracking Hakan Karakuş's Lean 4 formalization
+      of T-083 (strip-measure lower bound) and T-084 (s(k^2 - 1) = k) added in
+      Hakkush-07/square-packing@07ca7183 (Apache-2.0 code, CC BY 4.0 papers), one commit
+      past #1117's pin 258736fc.
+    read_through: '2026-12-07T04:13:17Z'
+    results:
+    - key: strip-measure-lean-formalization
+      claim: >-
+        Complete Lean 4 formalization (SquarePacking/StripMeasure.lean and seven
+        supporting modules, standard axioms [propext, Classical.choice, Quot.sound] only)
+        of karakus-2026 (arXiv:2609.37410): rectangle_bound, minimumSide_lower (T-083,
+        s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) for nonsquare N >= 8), and
+        minimumSide_sq_sub_one (T-084, s(k^2 - 1) = k for k >= 2).
+      source: body
+      not_registered: >-
+        Triage is pending. The commit 07ca7183 formalization is not yet retained, and
+        neither lake build nor the Lean definitions (minimumSide, rectangle_bound) have
+        been replayed or audited here.
+      queued: true
+      bead: think-8n5b
+    beads: [think-8n5b]
+    answer_bead: think-8n5b
+    replies: []
+    close_when: >-
+      The intake record gives the disposition of the StripMeasure.lean formalization for
+      T-083 and T-084 and a status comment records it on GitHub.
+    notes: >-
+      Maintainer-opened upstream pointer issue from the 2026-12-06/07 sweep (not an author
+      submission, so no author acknowledgement reply is owed). Source pin:
+      Hakkush-07/square-packing at 07ca71838f80616c9dafb20c8385cfc28ef3f78a (2026-11-29,
+      "add s(k^2-1)=k paper and formalization"), one commit past #1117's pin 258736fc;
+      subsequent head 56e7e0f3 adds 3D cube-packing transfer results outside this
+      project's 2D unit-square scope. Licence: Apache-2.0 for Lean source, verification
+      scripts, and build configuration (LICENSE); CC BY 4.0 for papers, README, and
+      figures (LICENSE-CC-BY-4.0). Author Hakan Karakuş (Hakkush-07); README discloses
+      ChatGPT and Codex assistance. Also notes two stronger real-side theorems in
+      SquarePacking/WastedSpace.lean (uniformWaste_three_fifths and
+      minimumWaste_fixed_fraction_three_fifths) at #1117's pin for #1117's intake.
