@@ -441,7 +441,7 @@ def test_the_exact_algebraic_houses_are_regularized_and_nothing_is_owed() -> Non
         assert n not in defaults.SETTLED, n
     assert rows[259]["state"] == defaults.REGULARIZED_STATE
     assert rows[259]["drawn"] == defaults.VIEW
-    assert rows[259]["generator"] == defaults.LOCAL_FACE_GENERATOR
+    assert rows[259]["generator"] == "regularize_grid_slack/3"
     assert 259 not in defaults.SETTLED
     totals = record["totals"]["states"]
     assert totals[defaults.OWED] == 0
@@ -2053,3 +2053,29 @@ def test_the_base_record_is_read_from_the_merge_base(
     monkeypatch.setattr(defaults, "REPO", shallow)
     with pytest.raises(SystemExit, match="git fetch --unshallow"):
         defaults.base_record("main")
+
+
+def test_timed_out_grid_slack_settlement_fails_the_state_gate() -> None:
+    """Bug 6: a timed-out / incomplete grid-slack run cannot settle a count as
+    `decided-no-better` (as n = 305's think-huum runs previously did)."""
+    n = 305
+    held = defaults.SETTLED[n]
+    timed_out = held._replace(
+        runs=(
+            ("evand-regularize", "evand-regularize-adopt-2026-11-23-n305-evand-terminal"),
+            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-23-n127-305-grid-0.5"),
+            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-23-n127-305-grid-1"),
+            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-23-n127-305-grid-5"),
+        )
+    )
+    found, _listed = defaults.state_problems(settled={**defaults.SETTLED, n: timed_out})
+    assert any("timed out or was incomplete" in problem for problem in found), found
+    assert any("every cited run timed out" in problem for problem in found), found
+
+
+def test_local_face_generator_is_not_a_strong_generator() -> None:
+    """Bug 6: partial face-tweak patches (`regularize_local_stencil/2`) must not confer
+    `state = regularized` on an otherwise unregularized grid."""
+    from devtools.regularize_axis_components import LOCAL_FACE_GENERATOR  # noqa: PLC0415
+
+    assert LOCAL_FACE_GENERATOR not in defaults.STRONG_GENERATORS

@@ -177,7 +177,6 @@ from devtools.regularize_axis_components import (
     EVAND_AUTHOR_GENERATOR,
     EVAND_GENERATOR,
     LAPSED,
-    LOCAL_FACE_GENERATOR,
     LOCAL_STENCIL_GENERATOR,
 )
 from sqpack import retained_json
@@ -239,16 +238,18 @@ RETIRED = frozenset({OWED})
 EXEMPTION_REVIEW_DAYS = 14
 #: The generators whose drawn view makes a count `regularized`: Evan Daniel's regularizer,
 #: the grid-slack port of his placement, and exact local placement. The axis tool supplies
-#: the reference and fallback drawing (policy section 4).
+#: the reference and fallback drawing (policy section 4). `regularize_local_stencil/2`
+#: (partial face-tweak patches on top of the axis view) is intentionally excluded so a
+#: partial patch cannot mask an unregularized grid as `regularized`.
 STRONG_GENERATORS = frozenset(
     {
         EVAND_GENERATOR,
         EVAND_AUTHOR_GENERATOR,
         LOCAL_STENCIL_GENERATOR,
-        LOCAL_FACE_GENERATOR,
         "regularize_grid_slack/0",
         "regularize_grid_slack/1",
         "regularize_grid_slack/2",
+        "regularize_grid_slack/3",
     }
 )
 #: A bead id, which every `PENDING_ALLOWED` entry and exemption names.
@@ -334,20 +335,6 @@ def _daniel(n: int) -> str:
     )
 
 
-#: Both generators ran on the fifteen witnesses the adoption of 16 October 2026 moved
-#: (think-z7wn): Evan Daniel's regularizer and grid-slack at 0.5, 1 and 5 degrees, the
-#: counts 129 to 211 selected that day; their receipts and reports are in
-#: packing/cases/regularized_drawings/think-z7wn-2026-10-16/.
-_RUNZ7WN = (
-    ("evand-regularize", "evand-regularize-z7wn-a-1016"),
-    ("regularize_grid_slack/1", "grid-slack-z7wn-a-deg05-1016"),
-    ("regularize_grid_slack/1", "grid-slack-z7wn-a-deg1-1016"),
-    ("regularize_grid_slack/1", "grid-slack-z7wn-a-deg5-1016"),
-)
-_README_Z7WN = (
-    "packing/cases/regularized_drawings/think-z7wn-2026-10-16/selection-z7wn-a.md, the "
-    "selection of 16 October 2026"
-)
 #: The same generators on the re-housed counts 232 to 304, whose selection did not finish
 #: by that pass's stop time; selected the same day (think-r3cl), they draw grid-slack's
 #: views at 232, 264, 271 and 302, and decide 237, 303 and 304 no better. The selection's
@@ -535,21 +522,6 @@ _README_LRJ4 = (
 )
 
 
-#: Both generators on the thirteen witnesses the pass of 18 November 2026 adopted from
-#: Mykhailo Polkovskyi's issue 1009 (think-i38n): Evan Daniel's regularizer and grid-slack
-#: at 0.5, 1 and 5 degrees. The selection draws a view at eleven and decides 270 and 307.
-_RUNI38N = (
-    ("evand-regularize", "evand-regularize-adopt-2026-11-18-n147-307-evand"),
-    ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-18-n147-307-grid-deg05"),
-    ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-18-n147-307-grid-deg1"),
-    ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-18-n147-307-grid-deg5"),
-)
-_README_I38N = (
-    "packing/cases/regularized_drawings/think-i38n-2026-11-18/README.md and "
-    "selection-adopt-2026-11-18-n147-307.md, the selection of 18 November 2026 "
-    "(think-i38n), beside the runs' receipt, blocks and reports"
-)
-
 #: Both strong generators on the witnesses the pass of 20 November 2026 adopted at 268 and
 #: 270 (think-78aj): grid-slack at 0.5, 1 and 5 degrees and Evan Daniel's driver.
 _RUN78AJ = (
@@ -627,19 +599,6 @@ _N232_DE_WINTER_SIDE = (
 #: has changed or whose count no longer needs it.
 
 SETTLED: dict[int, Settled] = {
-    232: Settled(
-        DECIDED,
-        "[de Winter n232 rational certificate 2026-11-21]",
-        "resources/web/de-winter-1060-1063-2026-11-21/n232/candidate.json.gz",
-        "n232-rational.zip, issue 1062 attachment 35205219",
-        _N232_DE_WINTER_SIDE,
-        _RUNEUMC,
-        "on the T-340 witness grid-slack finds no view at 0.5, 1 or 5 degrees because "
-        "the relaxed rows overlap; Evan Daniel's solved view passes both exact routes "
-        "but is held at row 4, about 1.58e-19 above the exact upper bound; no strong "
-        "view is adoptable and the axis tool's view stays drawn",
-        "packing/cases/regularized_drawings/think-eumc-2026-11-21/README.md",
-    ),
     29: Settled(
         DECIDED,
         "[PingYou PR 622 certificate 2026-10-15]",
@@ -747,28 +706,6 @@ SETTLED: dict[int, Settled] = {
         "change), and grid-slack's views at 0.5, 1 and 5 degrees draw no change",
         _README_3MRY,
     ),
-    109: Settled(
-        DECIDED,
-        "[Samanyu-dev square packing 2026-11-07]",
-        "resources/web/samanyu-n109-2026-11-07/facts/n-109.yaml.gz",
-        "53551d77513a9f5c180a731f291baf7eda7c3009",
-        "770487757448707042490167368326104690864153247017676229186177571208327749619096502808"
-        "400345080880215966210115777058283674160281285504353081601787968229436588536816680107"
-        "45854836758324550270597468978493787420957347623/703687441776639800661571341402485506"
-        "636748433695111450038701185892470321689676081408144475605172069394712027933661704799"
-        "224369075700360524716610860532633422901896541451215805587110078646472336846172887337"
-        "4141120512",
-        (
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-21-n109-grid-deg05"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-21-n109-grid-1"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-21-n109-grid-5"),
-            (EVAND_GENERATOR, "evand-regularize-adopt-2026-11-21-n109-evand"),
-        ),
-        "Grid-slack found no view at 0.5, 1 or 5 degrees. Evan Daniel's same-side solve "
-        "refused on unmatched rotation. The solved view is held at row 3 for separate "
-        "review under think-26s0. The axis view draws T-335 at its exact side.",
-        "packing/cases/regularized_drawings/think-wvr8-2026-11-21/README.md",
-    ),
     110: Settled(
         DECIDED,
         "[PingYou PR 574 certificates 2026-10-13]",
@@ -797,21 +734,6 @@ SETTLED: dict[int, Settled] = {
         "the axis tool's view on light and uneven squares and both totals of shared "
         "sides",
         _README_3MRY,
-    ),
-    176: Settled(
-        DECIDED,
-        "[Mishapolk KKT refinements 2026-10-14]",
-        "resources/web/mishapolk-kkt-refinements-2026-10-14/facts/n-176.yaml.gz",
-        "70a033f0ecfa9e643cd5fb5dbac190cb7f4ffb94",
-        "13795872318436407263173895330727713371233106699551510374450211701529164297205177"
-        "6912348029686675350647263/100000000000000000000000000000000000000000000000000000"
-        "00000000000000000000000000000000000000000000000000",
-        _RUNZ7WN,
-        "grid-slack's views, admitted at row 10 at all three thresholds, draw more uneven "
-        "squares than the axis tool's view of this witness (worse on uneven, better on both "
-        "totals); Evan Daniel's same-side view is refused (its literal is too large) and his "
-        "solved view is held at row 4 (solved above U)",
-        _README_Z7WN,
     ),
     208: Settled(
         DECIDED,
@@ -935,20 +857,6 @@ SETTLED: dict[int, Settled] = {
         "earn the picture is the owner's question (think-j68m)",
         _README_YK2H,
     ),
-    293: Settled(
-        DECIDED,
-        "[Daniel issue 914 2026-11-05]",
-        "resources/web/evand-issue914-2026-11-05/source/search/packer/candidates/"
-        "s293_1105.cert",
-        "bb4cc78e5b35103c1f177db55e9cf08974e66563",
-        "17623065212060701770633564247069/1000000000000000000000000000000",
-        _RUNLRJ4,
-        "every view, Evan Daniel's regularizer's certified KKT view at the witness's side "
-        "and grid-slack's at 0.5, 1 and 5 degrees, is admitted at row 10 but draws more "
-        "light and uneven squares than the axis tool's view of this witness (11 and 26 "
-        "against 9 and 24), so that view stays drawn",
-        _README_LRJ4,
-    ),
     305: Settled(
         DECIDED,
         "[squares project regularized n305 2026-11-23]",
@@ -956,71 +864,15 @@ SETTLED: dict[int, Settled] = {
         "think-huum-2026-11-23",
         "44864389596853971677645995840034572507912162990586880878860956041536014514347204438234416389597/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
         (
-            ("evand-regularize", "evand-regularize-adopt-2026-11-23-n305-evand-terminal"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-23-n127-305-grid-0.5"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-23-n127-305-grid-1"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-23-n127-305-grid-5"),
+            (EVAND_GENERATOR, "evand-regularize-fix-2026-12-07-n305-evand"),
+            ("regularize_grid_slack/3", "grid-slack-fix-2026-12-07-deg0p5"),
+            ("regularize_grid_slack/3", "grid-slack-fix-2026-12-07-deg1"),
+            ("regularize_grid_slack/3", "grid-slack-fix-2026-12-07-deg5"),
         ),
-        "Daniel's post-adoption solve and all three grid-slack attempts time out. "
-        "The exact house certificate supplies the selected drawing.",
-        "packing/cases/regularized_drawings/think-huum-2026-11-23/README.md",
-    ),
-    306: Settled(
-        DECIDED,
-        "[PingYou PR 574 certificates 2026-10-13]",
-        "resources/web/pingyou-pr574-certificates-2026-10-13/facts/n-306.yaml.gz",
-        "4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
-        "297473394501716535450088605297944161012163039980988291424861242508494777555429"
-        "146255284981684169305640512910756861163917877031400886942624530131089303691151"
-        "587778784350086185785683086357285714951583876019780884868784352378328826891782"
-        "689537265645869293538721550498267202299443174647030858757245338516898633049577"
-        "994904161631590891290912829759252434277307944125780040223240353797563374872300"
-        "920400934175893318506264139677344667082289210457637338370837808703753480678561"
-        "319780253373722488639585652602989990615266502302937118053546261557379958136235"
-        "277140337373352996726121602495664260728672383862692919636397478793168278361461"
-        "18448929282630348382648623549134290095/165599405536848762386778997245769348161"
-        "631750248152736945969472986946911663353865690197203056521392479411530333553555"
-        "316987285384129093310819329199135669883212315631748890775635095278100905715543"
-        "843519504796384142920417944642203440782640150587701434805076214281797537740651"
-        "579407000889493180276721700757178493519035138830342820653681957477649888088734"
-        "001005687301420224260693757600842764364722876640731097056894937838434820636841"
-        "979019571628156237368723545591663157720743405519444602153922786824228326058320"
-        "521066524659821082631697401282486026041894331926087540816929181936754823008442"
-        "6091466458204363536274929507794187250417898151315185644790468268681051384162",
-        _RUN3MRY,
-        "Evan Daniel's solved view is held at row 4 (solved about 1e-19 above U), and "
-        "grid-slack finds no view at 0.5, 1 or 5 degrees (relaxed rows overlap at this "
-        "side)",
-        _README_3MRY,
-    ),
-    # The pass of 7 December 2026 (think-5wwa) re-housed 264 on T-346, Kaelan Yim's
-    # compaction of T-343's packing. Its squares touch at margin exactly 0, so neither
-    # strong generator draws it; the drawing follow-up is think-5hn7.
-    264: Settled(
-        DECIDED,
-        "[Yim s264 upper bound 2026-12-01]",
-        "resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert",
-        "d8b657429a91d67d3f73ce006f116a3da8ffa328",
-        "680701016786167442344234536297158105322192715873362221116827131103279335126215"
-        "312830308653366205836939964825910463625699883070254590513863193667505161747472"
-        "186190537672792319486520755293989488696156634918496771049598583352411124175562"
-        "093553111981665740057190757171266054646096811883451932843752275998220926830552"
-        "3967962643386795593627/4058515299907883162878557506638207109243035110848265308"
-        "443208640447937888420769853159401556552136037542577465977368727175376427370232"
-        "384796819787012015085176128010301826579265484774759904836959360997001979986684"
-        "810142580423346824100730197694050682748841527018035885401112923218051131906346"
-        "80372852175000000000000000000000000000000000",
-        (
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-02-n264-grid-0.5"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-02-n264-grid-1"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-02-n264-grid-5"),
-            (EVAND_GENERATOR, "evand-regularize-adopt-2026-12-02-n264-evand"),
-        ),
-        "on the T-346 witness grid-slack finds no view at 0.5, 1 or 5 degrees because the "
-        "relaxed rows overlap at this side; Evan Daniel's driver solves nothing, its "
-        "smooth-contact solve reporting not jammed and both retries failing; no strong "
-        "view is adoptable and the axis tool's view stays drawn",
-        "packing/cases/regularized_drawings/think-5wwa-2026-12-02/README.md",
+        "regularize_grid_slack/3 completes cleanly at 0.5, 1 and 5 degrees (row 10 "
+        "no-change, tying the house drawing on every goal of the improvement rule); "
+        "Evan Daniel's driver times out at 180 s. The exact house certificate stays drawn.",
+        "packing/cases/regularized_drawings/fix-regularization-2026-12-07/README.md",
     ),
     268: Settled(
         DECIDED,
@@ -1034,19 +886,6 @@ SETTLED: dict[int, Settled] = {
         "centre moves 10.2, or relaxed rows overlap at this side), and Evan Daniel's solved "
         "view is held at row 4, 1.69e-19 above the side; the axis tool's view stays drawn",
         _README_78AJ,
-    ),
-    307: Settled(
-        DECIDED,
-        "[Mishapolk issue 1009 2026-11-16]",
-        "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n307.cert",
-        "b637e6cf59c23781c813e8442bfdccb5aa5f3954",
-        "898961548019194230217753151937/50000000000000000000000000000",
-        _RUNI38N,
-        "on T-326's witness grid-slack's views at all three thresholds go to review at "
-        "row 7, 11 per-square counts falling while no total does, and Evan Daniel's KKT "
-        "solve, verified exactly 1.34e-15 below the side, is held at row 3 as a "
-        "register candidate, never admitted here; the axis tool's view stays drawn",
-        _README_I38N,
     ),
 }
 
@@ -1703,6 +1542,14 @@ def state_problems(
         for n in waiting
         if today.isoformat() <= UNRATIFIED_UNTIL
     )
+    residual_near = sorted(
+        n for n, row in rows.items() if int((row.get("measures") or {}).get("near_axis", 0)) > 0
+    )
+    if residual_near:
+        listed.append(
+            f"residual near-axis drawings: {len(residual_near)} counts "
+            f"({', '.join(map(str, residual_near))})"
+        )
     summary = f"regularization states: {_states_summary(list(rows.values()))}"
     return problems, [*listed, f"PENDING_ALLOWED: {len(allowed)} counts", summary]
 
@@ -1886,13 +1733,16 @@ def recorded_poses() -> dict[int, dict[str, Any]]:
 
 class RunRecord(NamedTuple):
     """What the records say of one run: its generator; whether the retained evidence
-    holds it, rather than the layer's index alone; and the counts it covered, where a
+    holds it, rather than the layer's index alone; the counts it covered, where a
     record lists them (`None` where none does, as an index block, which keeps only how
-    many)."""
+    many); and the retained evidence directories / receipt files holding its per-count
+    outcomes."""
 
     generator: str
     retained: bool
     counts: frozenset[int] | None
+    evidence_dirs: tuple[Path, ...] = ()
+    receipts: tuple[Path, ...] = ()
 
 
 def run_records(index: Path = INDEX, evidence: Path = EVIDENCE) -> dict[str, RunRecord]:
@@ -1908,11 +1758,24 @@ def run_records(index: Path = INDEX, evidence: Path = EVIDENCE) -> dict[str, Run
         str(block["id"]): str(block["generator"]) for block in document.get("runs") or []
     }
     retained: dict[str, set[int] | None] = {}
+    evidence_dirs: dict[str, list[Path]] = {}
+    receipts: dict[str, list[Path]] = {}
 
-    def hold(run: str, generator: str, counts: set[int] | None) -> None:
+    def hold(
+        run: str,
+        generator: str,
+        counts: set[int] | None,
+        *,
+        evidence_dir: Path | None = None,
+        receipt_path: Path | None = None,
+    ) -> None:
         generators.setdefault(run, generator)
         known = retained.get(run)
         retained[run] = known if counts is None else counts | (known or set())
+        if evidence_dir is not None:
+            evidence_dirs.setdefault(run, []).append(evidence_dir)
+        if receipt_path is not None:
+            receipts.setdefault(run, []).append(receipt_path)
 
     for path in sorted(evidence.glob("*/*/run.json")):
         block = json.loads(path.read_text(encoding="utf-8"))
@@ -1921,20 +1784,58 @@ def run_records(index: Path = INDEX, evidence: Path = EVIDENCE) -> dict[str, Run
             for pattern in ("n-*/report.json", "n-*/report.json.gz")
             for report in path.parent.glob(pattern)
         }
-        hold(str(block["id"]), str(block["generator"]), reports or None)
+        hold(
+            str(block["id"]),
+            str(block["generator"]),
+            reports or None,
+            evidence_dir=path.parent,
+        )
     for path in sorted(evidence.glob("*/*/receipt.json")):
         receipt = json.loads(path.read_text(encoding="utf-8"))
         directory = str(receipt.get("run_directory") or path.parent.name)
         counts = {int(count["n"]) for count in receipt.get("counts") or []}
-        hold(f"{EVAND_GENERATOR}-{directory}", EVAND_GENERATOR, counts or None)
+        hold(
+            f"{EVAND_GENERATOR}-{directory}",
+            EVAND_GENERATOR,
+            counts or None,
+            receipt_path=path,
+        )
     return {
         run: RunRecord(
             generator,
             run in retained,
             None if (counts := retained.get(run)) is None else frozenset(counts),
+            tuple(evidence_dirs.get(run) or ()),
+            tuple(receipts.get(run) or ()),
         )
         for run, generator in generators.items()
     }
+
+
+def _run_timed_out(n: int, record: RunRecord) -> bool:
+    """Whether the retained evidence for `record` shows a timeout or incomplete run on `n`."""
+    for directory in record.evidence_dirs:
+        for name in (f"n-{n:03d}/report.json", f"n-{n:03d}/report.json.gz"):
+            report_path = directory / name
+            if not report_path.is_file():
+                continue
+            raw = (
+                gzip.decompress(report_path.read_bytes()).decode("utf-8")
+                if report_path.suffix == ".gz"
+                else report_path.read_text(encoding="utf-8")
+            )
+            report = json.loads(raw)
+            refusal = str(report.get("refusal") or "").lower()
+            if "timeout" in refusal or "incomplete" in refusal:
+                return True
+    for receipt_path in record.receipts:
+        if not receipt_path.is_file():
+            continue
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        for entry in receipt.get("counts") or []:
+            if int(entry["n"]) == n and str(entry.get("status") or "").lower() == "timeout":
+                return True
+    return False
 
 
 def recorded_runs(index: Path = INDEX, evidence: Path = EVIDENCE) -> dict[str, str]:
@@ -2004,6 +1905,8 @@ def _settled_problems(
     the runs a record holds (`run_records`)."""
     witness = row.get("witness") or {}
     problems: list[str] = []
+    checked_runs = 0
+    timed_out_runs = 0
     for generator, run in held.runs:
         found = recorded.get(run)
         if found is None:
@@ -2029,6 +1932,21 @@ def _settled_problems(
                 f"n={n}: SETTLED names run {run}, whose record shows it ran "
                 f"{', '.join(str(count) for count in sorted(found.counts))}, not {n}"
             )
+        elif held.state == DECIDED:
+            checked_runs += 1
+            if _run_timed_out(n, found):
+                timed_out_runs += 1
+                if generator.startswith("regularize_grid_slack/"):
+                    problems.append(
+                        f"n={n}: SETTLED cites {run}, which timed out or was incomplete on "
+                        f"n={n}; a timed-out grid-slack run does not settle a count "
+                        "decided-no-better"
+                    )
+    if held.state == DECIDED and checked_runs > 0 and timed_out_runs == checked_runs:
+        problems.append(
+            f"n={n}: SETTLED is decided-no-better, but every cited run timed out or was "
+            f"incomplete on n={n}; re-run the strong generators to completion"
+        )
     if _settled_here(held, witness) is None:
         moved = ", ".join(
             f"{key} {str(getattr(held, key))[:24]!r} to {str(witness.get(key))[:24]!r}"

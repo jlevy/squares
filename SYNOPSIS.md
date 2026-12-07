@@ -1109,6 +1109,7 @@ case or experiment separately.
 | [Regularization Runs on the Four Decimal Kingbird Witnesses (think-yk2h)](packing/cases/regularized_drawings/think-yk2h-2026-10-31/README.md) | source retention and archive policy | record | retained | — |
 | [Regularization Runs After the 24 October Adoption of T-231 (think-h01y)](packing/cases/regularized_drawings/think-h01y-2026-10-24/README.md) | source retention and archive policy | record | retained | — |
 | [Regularization Runs After the Adoption at 172 and 199 (think-8yyy)](packing/cases/regularized_drawings/think-8yyy-2026-11-18/README.md) | source retention and archive policy | record | retained | — |
+| [Regularization Bug-Fix Pass (2026-12-07)](packing/cases/regularized_drawings/fix-regularization-2026-12-07/README.md) | source retention and archive policy | record | retained | — |
 | [Issue 422 Exact Feasibility Review](docs/project/reviews/review-2026-10-07-squish-second-update-mathematics.md) | dated review record | record | retained | — |
 | [Second SQUISH Update: Complete Semantic Binding Review](docs/project/reviews/review-2026-10-07-squish-second-update-semantic-binding.md) | dated review record | record | retained | — |
 | [Mathematical review of the SQUISH October 7 follow-up](docs/project/reviews/review-2026-10-07-squish-update-mathematics.md) | dated review record | record | retained | — |
@@ -1970,6 +1971,9 @@ case or experiment separately.
 | [Stage 4 Review: Joost de Winter’s Exact Minimal Side Polynomials and $S_d$ Galois Certificates for $n = 83, 84, 86$ (#1128) and $n = 157$ (#1129)](docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md) | dated review record | record | retained | — |
 | [wlo2’s Computer-Assisted Proof of $s(27) = 5+\sqrt2/2$ (#1130): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md) | dated review record | record | retained | — |
 | [De Winter’s Exact Sides for Eleven Existing Packings and n = 261 Local Optimality (#1127 Part 1): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md) | dated review record | record | retained | — |
+| [Juneyoung Lee’s HOL Light Formalizations of $s(12) = 4$, $s(10) = 3 + \sqrt{2}/2$, and $s(5) = 2 + \sqrt{2}/2$ (#1142): Stage 4 Review](docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md) | dated review record | record | retained | — |
+| [Huilong Bian / ArabesE’s $W(L) \ge c_\delta L^{5/9}$ Asymptotic Waste Lower Bound in Lean 4 (#1143): Stage 4 Review](docs/project/reviews/review-2026-12-07-arabese-1143-five-ninths.md) | dated review record | record | retained | — |
+| [Hakan Karakuş’s Lean 4 Formalization of the Strip-Measure Lower Bound and $s(k^2 - 1) = k$ (T-083 / T-084, #1144): Stage 4 Review](docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md) | dated review record | record | retained | — |
 | [Jiahao He’s Eight Derived Lower Bounds (#1116): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md) | dated review record | record | retained | — |
 | [wlo2’s Dilated Rectangle-Measure Lower Bound $s(31) \ge 2989/500 = 5.978$ (#1112): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |

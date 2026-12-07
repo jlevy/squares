@@ -1,0 +1,342 @@
+--- normalized-original/Audit.lean
++++ ported/Audit.lean
+@@ -216,7 +216,7 @@
+     w^(j+1)*x = w*(w^j*x) := by ring
+     _ ≤ w*(x^j*x) := by gcongr
+     _ = w*x^(j+1) := by ring
+-    _ ≤ w*x^k := by gcongr; assumption
++    _ ≤ w*x^k := by gcongr
+ 
+ theorem exponent_conversion {L : ℝ} (hL : 0 < L) :
+     L^(1/18 : ℝ)*Real.sqrt L = L^(5/9 : ℝ) ∧
+@@ -288,7 +288,7 @@
+   have ce' : Continuous (fun x => c*carrier c x) := continuous_const.mul ce
+   have H := intervalIntegral.integral_deriv_mul_eq_sub (a := (0:ℝ)) (b := 1)
+     (fun x _ => he x) (fun x _ => h x) (ce'.intervalIntegrable _ _) (hc.intervalIntegrable _ _)
+-  rw [intervalIntegral.integral_add ((ce'.mul cf).intervalIntegrable _ _) ((ce.mul hc).intervalIntegrable _ _)] at H
++  rw [intervalIntegral.integral_add (f := fun x => c * carrier c x * f x) (g := fun x => carrier c x * df x) ((ce'.mul cf).intervalIntegrable _ _) ((ce.mul hc).intervalIntegrable _ _)] at H
+   simp_rw [mul_assoc c] at H
+   rw [intervalIntegral.integral_const_mul] at H
+   simpa [measured, carrier] using H
+@@ -320,7 +320,7 @@
+   dsimp only
+   simp_rw [h]
+   apply common_weights _ _ _ (fun _ => measureReal_nonneg) _ hz hv
+-  rw [← measureReal_iUnion_fintype hdis hs, ← measureReal_univ_eq_one (μ := μ)]
++  rw [← measureReal_iUnion_fintype hdis hs, ← probReal_univ (μ := μ)]
+   exact measureReal_mono (Set.subset_univ _)
+ 
+ /-- Sum across all constant pieces of any cut row, up to any endpoint.
+@@ -493,7 +493,7 @@
+   have hi (i : Fin n) := setIntegral_congr_set (f := f) (tile_ae (P.tile i))
+   simp_rw [← hi]
+   rw [← integral_iUnion_fintype hm P.separate (fun i => hf.mono_set (hs i)),
+-    integral_diff (MeasurableSet.iUnion hm) hf (Set.iUnion_subset hs)]
++    setIntegral_sdiff (MeasurableSet.iUnion hm) hf (Set.iUnion_subset hs)]
+ 
+ /-- Exact unsmoothed global balance for arbitrary integrable tests. The
+ physical kernel-modulated Fourier test is one instance. -/
+--- normalized-original/PhaseIII/AxialDerivative.lean
++++ ported/PhaseIII/AxialDerivative.lean
+@@ -57,7 +57,7 @@
+     exact (norm_mul _ _).le.trans (mul_le_mul_of_nonneg_right bd (norm_nonneg _))
+   have iF : Integrable (F x) := (fi.norm.const_mul B).mono' (fm x).aestronglyMeasurable (Filter.Eventually.of_forall fun z =>
+     (norm_mul _ _).le.trans (mul_le_mul_of_nonneg_right (bb _) (norm_nonneg _)))
+-  have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (F:=F) (F':=G) (x₀:=x) (show (0:ℝ)<1 by norm_num)
++  have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (F:=F) (F':=G) (x₀:=x) (s := Set.univ) Filter.univ_mem
+     (Filter.Eventually.of_forall fun r => (fm r).aestronglyMeasurable) iF (gm x).aestronglyMeasurable
+     (Filter.Eventually.of_forall fun z r _ => mag r z) (fi.norm.const_mul D) (Filter.Eventually.of_forall fun z r _ => fd r z)
+   simp_rw [smooth_source]
+--- normalized-original/PhaseIII/CellBudget.lean
++++ ported/PhaseIII/CellBudget.lean
+@@ -76,7 +76,7 @@
+     have e := (touches P s C i).mpr ⟨z,inside_closed _ hi,hz⟩
+     simp [empty] at e
+   have h := measureReal_mono sub (budget_finite _ _)
+-  simpa only [cell,measureReal_def,box_area _ (show 0≤s/2 by positivity),show 2*(s/2)=s by ring,
++  simpa only [cell,cellBudget,measureReal_def,box_area _ (show 0≤s/2 by positivity),show 2*(s/2)=s by ring,
+     ENNReal.toReal_ofReal (sq_nonneg _)] using h
+ 
+ /-- The overlap of radius-eight cell budgets is at most 10000 even at
+--- normalized-original/PhaseIII/Commutator.lean
++++ ported/PhaseIII/Commutator.lean
+@@ -36,6 +36,7 @@
+     (fun t => ‖K t‖*(∫ z, ‖f z‖)) (ik.norm.mul_const _)
+     (fun t => (fi.comp_sub_right t).const_mul (K t)) (fun t => by
+       simp only [F,norm_mul,integral_const_mul,integral_sub_right_eq_self (fun z => ‖f z‖) t,le_refl])
++  change MassBound (fun z => ∫ t, F (z,t)) _
+   simpa only [integral_mul_const] using H
+ 
+ theorem smooth_exists (K f : ℂ→ℂ) {B : ℝ} (mk : Measurable K) (mf : Measurable f) (ik : Integrable K)
+--- normalized-original/PhaseIII/Container.lean
++++ ported/PhaseIII/Container.lean
+@@ -75,9 +75,10 @@
+   have prim (x : ℝ) : HasDerivAt (primitiveKernel a k) (k x) x :=
+     intervalIntegral.integral_hasDerivAt_right (ck.intervalIntegrable _ _) ck.aestronglyMeasurable.stronglyMeasurableAtFilter ck.continuousAt
+   have trans : HasDerivAt (fun z => primitiveKernel a k (z-1)) (k (x-1)) x := by
+-    simpa using (prim (x-1)).scomp x ((hasDerivAt_id x).sub_const 1)
++    simpa [Function.comp_def] using (prim (x-1)).scomp x ((hasDerivAt_id x).sub_const 1)
+   have H := (((prim x).const_sub 1).add (trans.const_mul (cexp c))).mul_const (wave 0 k y)
+   convert H using 1
+-  unfold flux; ring
++  · funext z; rfl
++  · unfold flux; ring
+ 
+ end PackingPhaseIII
+--- normalized-original/PhaseIII/Corridor.lean
++++ ported/PhaseIII/Corridor.lean
+@@ -69,6 +69,7 @@
+     have bd := gap_pays_phase h ((u i).atX a) (u i).slope ((l j).atX a) (l j).slope hh.le
+       (order _ ha _ _ ij) (by rw [shift,shift]; exact order _ hb _ _ ij)
+     rw [pu,pl] at bd
++    rw [dist_eq_norm]
+     change ‖phase i-phase j‖ ≤ 8*volume.real V/h^2
+     apply (le_div_iff₀ (sq_pos_of_pos hh)).mpr
+     have mono := measureReal_mono subset finite
+--- normalized-original/PhaseIII/Cutoff.lean
++++ ported/PhaseIII/Cutoff.lean
+@@ -36,14 +36,14 @@
+     waste L (Fintype.card (EditIndex P s U)) ≤ waste L n + 64*perimeterCount U := by
+   let Q := editPacking P side hs U
+   have ae : voidSet Q =ᵐ[volume] (container L \ ⋃ i, (Q.tile i).closed) :=
+-    Filter.EventuallyEq.rfl.diff (EventuallyEq.countable_iUnion (fun i => interior_ae_closed (Q.tile i)))
++    Filter.EventuallyEqSet.diff Filter.EventuallyEq.rfl (Filter.EventuallyEqSet.iUnion (fun i => interior_ae_closed (Q.tile i)))
+   have oldFin : volume (voidSet P) ≠ ⊤ := (measure_mono (show voidSet P ⊆ container L from Set.diff_subset)).trans_lt
+     (by rw [container_area]; finiteness) |>.ne
+   have bd : volume (voidSet Q) ≤ volume (voidSet P)+(perimeterCount U:ℝ≥0∞)*64 := calc
+     volume (voidSet Q) = _ := measure_congr ae
+     _ ≤ _ := measure_mono (lost_in_collar P side hs hs' U)
+     _ ≤ _ := measure_union_le _ _
+-    _ ≤ _ := add_le_add_left (collar_area U s) _
++    _ ≤ _ := add_le_add le_rfl (collar_area U s)
+   have finite : volume (voidSet P)+(perimeterCount U:ℝ≥0∞)*64 ≠ ⊤ := by finiteness
+   have realbd := ENNReal.toReal_mono finite bd
+   rw [ENNReal.toReal_add oldFin (by finiteness),ENNReal.toReal_mul] at realbd
+@@ -124,7 +124,7 @@
+     edited_energy P side sp U⟩
+   have actual := edited_waste P h0 side sp hs' U
+   change (perimeterCount U:ℝ) ≤ _ at per
+-  apply actual.trans (add_le_add_left _ _)
++  apply actual.trans (add_le_add le_rfl _)
+   exact (mul_le_mul_of_nonneg_left per (by norm_num : (0:ℝ)≤64)).trans_eq (by ring)
+ 
+ end PackingPhaseIII
+--- normalized-original/PhaseIII/Density.lean
++++ ported/PhaseIII/Density.lean
+@@ -80,7 +80,6 @@
+     have local_bd := mul_le_of_le_one_right (abs_nonneg (tilt (P.tile i)-cellTilt (s:=s) P C)) hj
+     have single := Finset.single_le_sum (s:=Finset.univ) (f:=fun D : Cell (m+1) => (patch s D).indicator (fun _ => g i D) z)
+           (fun D _ => indicator_nonneg (fun _ _ => g0 _ _) _) (Finset.mem_univ C)
+-    dsimp only at single
+     rw [Set.indicator_of_mem hc,show g i C=L*|tilt (P.tile i)-cellTilt (s:=s) P C| by simp [g,idx]] at single
+     simpa only [mul_comm (tilt (P.tile i)+cellTilt (s:=s) P C)] using (mul_le_mul_of_nonneg_left local_bd hL).trans single
+   have fresh_bound (i : ↥(filled L s U)) : densityCost L s β (gridTile i.val)≤0 := by
+--- normalized-original/PhaseIII/GeometricData.lean
++++ ported/PhaseIII/GeometricData.lean
+@@ -86,7 +86,7 @@
+   refine ⟨⟨_,Q,m,s,v,spos,side,fun i => (st i).trans d0,?_,lin,e,cube,?_,?_,G,mG,mid,vol,?_,?_⟩⟩
+   · have loss := edited_waste P lp.le side spos hs' U
+     change (perimeterCount U:ℝ)≤_ at per
+-    have bound := loss.trans (add_le_add_left (mul_le_mul_of_nonneg_left per (by norm_num : (0:ℝ)≤64)) _)
++    have bound := loss.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left per (by norm_num : (0:ℝ)≤64)))
+     have ds : D≤S := by linarith only [(div_le_iff₀ sp).mp d0,sp]
+     have raw : waste L n*D≤L*w := by
+       have hh := mul_le_mul w0 ds dp.le (mul_nonneg sp.le wp.le)
+--- normalized-original/PhaseIII/GridLines.lean
++++ ported/PhaseIII/GridLines.lean
+@@ -29,7 +29,7 @@
+       have prior (i : Fin (a+1)) := ih v' i
+       rw [Fin.sum_univ_castSucc]
+       rcases Fin.eq_castSucc_or_eq_last j with ⟨i,rfl⟩|rfl
+-      · exact (prior i).trans (by dsimp [v']; simp only [Fin.succ_castSucc]; exact add_le_add_left (le_add_of_nonneg_right (abs_nonneg _)) _)
++      · exact (prior i).trans (by dsimp [v']; simp only [Fin.succ_castSucc]; gcongr; exact le_add_of_nonneg_right (abs_nonneg _))
+       · have tri := abs_add_le (f k.castSucc) (f k.succ-f k.castSucc)
+         rw [add_sub_cancel] at tri
+         have hh := prior k
+--- normalized-original/PhaseIII/Kernel.lean
++++ ported/PhaseIII/Kernel.lean
+@@ -62,7 +62,7 @@
+   have eq := (Complex.volume_preserving_equiv_real_prod.integral_comp' g).trans
+     (integral_prod_mul (μ:=volume) (ν:=volume) (fun x => ‖kernel1 η x‖) (fun x => ‖kernel1 η x‖))
+   simp only [kernel1_mass h,one_mul] at eq
+-  simpa only [productK,norm_mul] using eq
++  simpa only [productK, norm_mul, g, Complex.measurableEquivRealProd_apply] using eq
+ 
+ noncomputable def compactJet (K : ℂ→ℂ) (diff : ContDiff ℝ ∞ K) (supp : HasCompactSupport K) : KernelJet where
+   value := K
+--- normalized-original/PhaseIII/KernelScale.lean
++++ ported/PhaseIII/KernelScale.lean
+@@ -15,6 +15,7 @@
+     HasFDerivAt (fun z : ℂ => c^k • f (c • z)) (c^(k+1) • A) x := by
+   have H := (h.comp x ((hasFDerivAt_id x).const_smul c)).const_smul (c^k)
+   convert H using 1
++  · rfl
+   ext z
+   simp [pow_succ,smul_smul,Function.comp_def]
+ 
+@@ -49,6 +50,7 @@
+   refine ⟨productK_mass h,?_,?_⟩
+   · change (∫ z, ‖J'.gradient z‖)=_
+     simp_rw [grad]
++    change (∫ z : ℂ, ‖(η⁻¹)^3 • J.gradient (η⁻¹ • z)‖) = η⁻¹ * ∫ z, ‖J.gradient z‖
+     simpa only [pow_one] using size_scale h 1 J.gradient
+   · change (∫ z, ‖J'.hessian z‖)=_
+     simp_rw [second]
+@@ -80,6 +82,7 @@
+   have base := ((contDiff_infty_iff_deriv.mp profileD_diff).1 (η⁻¹*x)).hasDerivAt
+   have chain := (base.scomp x ((hasDerivAt_id' x).const_mul η⁻¹)).const_smul ((η⁻¹)^2)
+   convert chain using 1
++  · rfl
+   simp [kernelDD,profileDD,smul_smul,pow_succ,mul_assoc]
+ 
+ theorem oneD_sizes {η : ℝ} (h : 0<η) :
+@@ -97,9 +100,11 @@
+     field_simp
+     rw [abs_of_nonneg (by positivity : 0≤(1/η)^n/η)]
+     field_simp
+-  refine ⟨?_,(hD.comp_smul (inv_ne_zero h.ne')).smul _,(hDD.comp_smul (inv_ne_zero h.ne')).smul _,?_,?_,si profileDD 2⟩
+-  · rw [funext eq]; exact (raw.comp_smul (inv_ne_zero h.ne')).smul _
+-  · exact (profileDD_diff.continuous.comp (continuous_const.mul continuous_id)).const_smul _
+-  · simpa only [pow_one] using si profileD 1
++  refine ⟨?_,?_,?_,?_,?_,si profileDD 2⟩
++  · rw [funext eq]; exact (raw.comp_smul (inv_ne_zero h.ne')).smul η⁻¹
++  · exact (hD.comp_smul (inv_ne_zero h.ne')).smul ((η⁻¹)^2)
++  · exact (hDD.comp_smul (inv_ne_zero h.ne')).smul ((η⁻¹)^3)
++  · exact (profileDD_diff.continuous.comp (continuous_const (y := η⁻¹) |>.mul continuous_id)).const_smul ((η⁻¹)^3)
++  · simpa only [kernelD, pow_one] using si profileD 1
+ 
+ end PackingPhaseIII
+--- normalized-original/PhaseIII/LineMass.lean
++++ ported/PhaseIII/LineMass.lean
+@@ -104,7 +104,7 @@
+     apply Filter.Eventually.of_forall
+     intro t
+     rw [Real.norm_eq_abs,abs_norm]
+-    apply (norm_add_le _ _).trans (add_le_add_left _ _)
++    apply (norm_add_le _ _).trans (add_le_add le_rfl _)
+     rw [norm_mul,norm_mul,norm_I,mul_one,Complex.norm_real,Real.norm_eq_abs]
+     exact mul_le_mul (k0 t) (bound t) (norm_nonneg _) (mul_nonneg Real.pi_pos.le (Finset.sum_nonneg fun _ _ => abs_nonneg _))
+   have ik : IntervalIntegrable (fun t => |κ t|) volume (-1) 2 := by
+--- normalized-original/PhaseIII/MacroBalance.lean
++++ ported/PhaseIII/MacroBalance.lean
+@@ -49,7 +49,6 @@
+   have add := H.add E
+   convert add using 1
+   · funext Z
+-    dsimp only
+     rw [mul_sub,spread_eq_smooth hL Q]
+     unfold occupiedMode
+     ring
+--- normalized-original/PhaseIII/Oscillation.lean
++++ ported/PhaseIII/Oscillation.lean
+@@ -22,7 +22,7 @@
+     apply (Complex.hasDerivAt_exp _).comp x
+     simpa using ((hasDerivAt_id (x:ℂ)).const_mul c).comp_ofReal
+   have hd (x : ℝ) : HasDerivAt (fun y => k (z-y)) (-d (z-x)) x := by
+-    simpa using (h (z-x)).scomp x ((hasDerivAt_id x).const_sub z)
++    simpa [Function.comp_def] using (h (z-x)).scomp x ((hasDerivAt_id x).const_sub z)
+   have ce : Continuous (carrier c) := continuous_iff_continuousAt.mpr fun x => (he x).continuousAt
+   have ck : Continuous k := continuous_iff_continuousAt.mpr fun x => (h x).continuousAt
+   have a : Continuous (fun x : ℝ => c*carrier c x*k (z-x)) := by fun_prop
+--- normalized-original/PhaseIII/Residuals.lean
++++ ported/PhaseIII/Residuals.lean
+@@ -26,7 +26,7 @@
+   have f := exterior_derivative (-η) (frequencyL L) (kernel1 η) (kernel1_diff η).continuous x y
+   have eq (r : ℝ) : coord b (slicePoint b r y)=r ∧ coord (!b) (slicePoint b r y)=y := by
+     cases b <;> simp [slicePoint_coordinates,coord]
+-  simpa only [completeMode,completeSlope,occupiedMode,wallField,axialFlux,(eq _).1,(eq _).2] using h.add f
++  simpa only [Pi.add_def, show (averagingJet hη).value = productK η from rfl, completeMode,completeSlope,occupiedMode,wallField,axialFlux,(eq _).1,(eq _).2] using h.add f
+ 
+ theorem kernel_real {η : ℝ} (hη : 0<η) (Z : ℂ) :
+     productK η Z=((‖productK η Z‖:ℝ):ℂ) := by
+--- normalized-original/PhaseIII/Rows.lean
++++ ported/PhaseIII/Rows.lean
+@@ -64,6 +64,7 @@
+   refine (intervalIntegral.norm_integral_le_integral_norm step).trans ?_
+   have hm := intervalIntegral.integral_mono_on (μ := volume) step (hc.norm.intervalIntegrable _ _)
+     ((ci.add continuous_const).intervalIntegrable _ _) (fun x _ => maj x)
++  simp only [Pi.add_apply] at hm
+   rw [intervalIntegral.integral_add (ci.intervalIntegrable _ _)
+     (continuous_const.intervalIntegrable _ _), intervalIntegral.integral_const, smul_eq_mul] at hm
+   exact hm
+--- normalized-original/PhaseIII/Selected.lean
++++ ported/PhaseIII/Selected.lean
+@@ -111,7 +111,7 @@
+   have total : (∫ x in lineWindow, |β (z x)|) ≤ 2*η*cap+lineMass true M y+16*cap*(3*a+(∫ z, ‖R false z‖)) := by
+     change _≤cap*_+lineMass true M y+16*cap*(3*a+_) at H
+     linarith [mul_le_mul_of_nonneg_left edge hc,mul_le_mul_of_nonneg_left col (show 0≤16*cap by linarith)]
+-  exact hh.2.trans (add_le_add_left (mul_le_mul_of_nonneg_left total (by positivity)) _)
++  exact hh.2.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left total (by positivity)))
+ 
+ 
+ /-- The endpoint mismatch for a set of entire rows of macroscopic length
+--- normalized-original/PhaseIII/Smoothing.lean
++++ ported/PhaseIII/Smoothing.lean
+@@ -57,7 +57,7 @@
+   have eq (z : ℂ) : K (z+v)-K z = ∫ t in (0:ℝ)..1, F z t := by
+     have h := intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun t : ℝ => K (z+t • v))
+       (fun t _ => (hk _).comp_hasDerivAt t (path_deriv z v t)) ((cf z).intervalIntegrable 0 1)
+-    simpa using h.symm
++    simpa [F] using h.symm
+   simp_rw [eq]
+   have h := segment_cost (fun z => ‖v‖*‖A z‖) (ia.const_mul _) (continuous_const.mul ca.norm)
+     (fun _ => by positivity) v F (fun z t _ => by simpa [F,mul_comm] using (A (z+t • v)).le_opNorm v)
+--- normalized-original/PhaseIII/Spread.lean
++++ ported/PhaseIII/Spread.lean
+@@ -30,6 +30,7 @@
+     (Filter.Eventually.of_forall (fun Z => norm_integral_le_integral_norm (fun x => F (Z,x))))
+   rw [integral_integral_swap prod.norm] at hi
+   simp_rw [trans] at hi
++  change (∫ Z : ℂ, ‖∫ x : ℂ, F (Z,x) ∂ν‖) ≤ _
+   simpa only [integral_const,smul_eq_mul,measureReal_def,mass,ENNReal.toReal_one,one_mul] using hi
+ 
+ /-- Move a point evaluation to the whole physical tile with a quantitative
+--- normalized-original/PhaseIII/Symbols.lean
++++ ported/PhaseIII/Symbols.lean
+@@ -15,7 +15,7 @@
+   · rcases hx.eq_or_lt with he|he
+     · simp [← he]
+     · rw [sinc_of_ne_zero he.ne']
+-      have p := (sin_gt_sub_cube he h).le
++      have p := (sin_gt_sub_cube he).le
+       have h3 := mul_le_mul_of_nonneg_left h (sq_nonneg x)
+       have h2 := mul_le_mul_of_nonneg_left h hx
+       have r : 1-2*x ≤ sin x / x := (le_div_iff₀ he).mpr (by nlinarith)
+--- normalized-original/PhaseIII/TileCorridor.lean
++++ ported/PhaseIII/TileCorridor.lean
+@@ -108,7 +108,6 @@
+         rw [e.apply_symm_apply] at H
+         exact H (((A t).closed _ ax y).mp hit)
+       · exact off i hi _ ax y hit)
+-  dsimp only at transport
+   simp only [Equiv.apply_symm_apply,ph,measureReal_def,mes] at transport
+   change h^2 * ‖(T p).direction^4-(T q).direction^4‖ ≤ 8*(Fintype.card ↥S:ℝ)*(volume V).toReal at transport
+   have card : (Fintype.card ↥S:ℝ) ≤ m := by exact_mod_cast (Fintype.card_le_of_injective (fun s : ↥S => s.val) Subtype.val_injective)
+--- normalized-original/PhaseIII/TileModes.lean
++++ ported/PhaseIII/TileModes.lean
+@@ -9,7 +9,11 @@
+ 
+ namespace PackingPhaseIII
+ 
+-inductive Mode where | horizontal | vertical | diagonal deriving DecidableEq, Fintype
++inductive Mode where | horizontal | vertical | diagonal deriving DecidableEq
++
++instance : Fintype Mode where
++  elems := {.horizontal, .vertical, .diagonal}
++  complete p := by cases p <;> simp
+ 
+ noncomputable def freq := 2*Real.pi
+ noncomputable def Mode.vector (p : Mode) : ℂ := match p with
+--- normalized-original/Semantics.lean
++++ ported/Semantics.lean
+@@ -49,8 +49,8 @@
+ 
+ theorem closed_waste {L : ℝ} {n : ℕ} (P : Packing L n) (hL : 0≤L) :
+     volume.real (container L \ ⋃ i, (P.tile i).closed) = L^2 - n := by
+-  have h : (container L \ ⋃ i, (P.tile i).inside) =ᵐ[volume] (container L \ ⋃ i, (P.tile i).closed) := Filter.EventuallyEq.rfl.diff
+-    (EventuallyEq.countable_iUnion (fun i => interior_ae_closed (P.tile i)))
++  have h : (container L \ ⋃ i, (P.tile i).inside) =ᵐ[volume] (container L \ ⋃ i, (P.tile i).closed) := Filter.EventuallyEqSet.diff Filter.EventuallyEq.rfl
++    (Filter.EventuallyEqSet.iUnion (fun i => interior_ae_closed (P.tile i)))
+   change _ = waste L n
+   rw [←packing_area P hL]
+   exact congrArg ENNReal.toReal (measure_congr h.symm)

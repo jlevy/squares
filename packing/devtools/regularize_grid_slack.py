@@ -147,16 +147,19 @@ REPO = ROOT.parent
 KNOWN_BEST = ROOT / "witnesses/known-best"
 WITNESS_SCHEMA = ROOT / "witnesses/witness.schema.yaml"
 FORBIDDEN_OUTPUT_ROOTS = (ROOT / "witnesses", ROOT / "atlas")
-GENERATOR = "regularize_grid_slack/2"
+GENERATOR = "regularize_grid_slack/3"
 """A prototype's version: changed by hand with any change that changes a view. Version 2
 (think-mbdw, 26 October 2026) draws a witness over a number field in its own field, where
 version 1 found no exact frame; tries a number-field witness's own contacts first, as a
 rational witness's; and keeps each unchanged tilted square's own exact rotation rather
 than its class representative's (`regularize_same_side.match_rotations(..., own=True)`).
-Version 1's views stay in the layer under their own name."""
+Version 3 (7 December 2026) snaps sub-float64-underflow near-axis rotations (`canonical(r)
+!= AXIS`), selects tight-row normals in exact arithmetic near zero gap, and drops already-
+certified both-anchored pair rows in anchored re-solve fallbacks. Earlier versions' views
+stay in the layer under their own names."""
 
 METHOD = (
-    "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing "
+    "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing "
     "search/regularize reg.coincidences and reg.place, MIT), ported to start from the "
     "witness's exact frame, over its number field where it has one, and to keep its "
     "contacts, then the same-side exact re-solve"
@@ -166,6 +169,12 @@ METHODS = {
         "regularize_grid_slack/1: Evan Daniel's coincidence placement (evand/square-packing "
         "search/regularize reg.coincidences and reg.place, MIT), ported to start from the "
         "witness's exact frame and to keep its contacts, then the same-side exact re-solve"
+    ),
+    "regularize_grid_slack/2": (
+        "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing "
+        "search/regularize reg.coincidences and reg.place, MIT), ported to start from the "
+        "witness's exact frame, over its number field where it has one, and to keep its "
+        "contacts, then the same-side exact re-solve"
     ),
     GENERATOR: METHOD,
 }
@@ -184,6 +193,13 @@ re-solve may add up to `BLOWUP`. The policy measures the move and no longer gate
 TIME_LIMIT = 120.0
 STAGE_MARGIN = 0.0099
 """A kept stage contact stays this close; the stage's frame rounds centres to `1e-6`."""
+STAGE_LP_MARGIN = 0.00995
+"""Slightly wider stage box for re-placement LP so `1e-6` MILP slack stays feasible."""
+CONTACT_MODE_PAIR = "pair"
+CONTACT_MODE_PER_SQUARE = "per-square"
+CONTACT_MODES = (CONTACT_MODE_PAIR, CONTACT_MODE_PER_SQUARE)
+CORNER_GAP = 0.25
+"""Gap band for `--disjunctive-corners`: near-corner pairs with two near-separating axes."""
 DEFAULT_SETTINGS = {
     "near_axis_degrees": NEAR_AXIS_DEGREES,
     "trust": TRUST,
@@ -254,12 +270,22 @@ class Settings:
     near_axis_degrees: float = NEAR_AXIS_DEGREES
     trust: float = TRUST
     time_limit: float = TIME_LIMIT
+    contact_mode: str = CONTACT_MODE_PAIR
+    disjunctive_corners: bool = False
+    from_current: bool = False
 
     def __post_init__(self) -> None:
         # The tie-break's weight divides by the trust region (`place`), and a region of
         # no width moves nothing (review B of #530, B5).
         if not self.trust > 0:
             raise GridSlackError(f"the trust region must be positive, not {self.trust}")
+        if self.contact_mode not in CONTACT_MODES:
+            raise GridSlackError(f"unknown contact mode {self.contact_mode!r}")
+
+
+def move_bound_for(trust: float) -> float:
+    """L1 move limit: `MOVE_BOUND` at default trust, scaling when `--trust` exceeds it."""
+    return max(MOVE_BOUND, trust * (MOVE_BOUND / TRUST))
 
 
 def positive(text: str) -> float:
@@ -587,7 +613,7 @@ class Placement:
     detail: dict[str, Any] = field(default_factory=dict)
 
 
-def _l1_rows(rows: Rows, g: Geometry) -> None:
+def _l1_rows(rows: Rows, g: Geometry, *, move_bound: float = MOVE_BOUND) -> None:
     """`u_k >= |v_k - v0_k|` for each coordinate, auxiliaries after the coordinates."""
     n = len(g.rotation)
     for k in range(2 * n):
@@ -596,7 +622,7 @@ def _l1_rows(rows: Rows, g: Geometry) -> None:
         rows.add({aux: 1.0, k: -1.0}, -start, math.inf, "move")
         rows.add({aux: 1.0, k: 1.0}, start, math.inf, "move")
     for i in range(n):
-        rows.add({2 * n + 2 * i: 1.0, 2 * n + 2 * i + 1: 1.0}, 0.0, MOVE_BOUND, "move bound")
+        rows.add({2 * n + 2 * i: 1.0, 2 * n + 2 * i + 1: 1.0}, 0.0, move_bound, "move bound")
 
 
 def feasible(g: Geometry, kept: Rows, trust: float) -> bool:
@@ -609,7 +635,7 @@ def feasible(g: Geometry, kept: Rows, trust: float) -> bool:
     n = len(g.rotation)
     rows = separation_rows(g, trust)
     _extend(rows, kept)
-    _l1_rows(rows, g)
+    _l1_rows(rows, g, move_bound=move_bound_for(trust))
     lo, hi = coordinate_bounds(g, trust)
     result = linprog(
         np.zeros(4 * n),
@@ -704,15 +730,278 @@ def _milp(
     return result
 
 
-def place(g: Geometry, kept: Rows, settings: Settings) -> Placement:
+@dataclass(frozen=True)
+class _DisjunctivePair:
+    """A near-corner pair separated along either of two roughly orthogonal face normals."""
+
+    i: int
+    j: int
+    first_normal: Vector
+    first_reach: float
+    second_normal: Vector
+    second_reach: float
+
+
+@dataclass(frozen=True)
+class _StageChoice:
+    """One witness stage-only contact kept conditionally by binary variable `w_s`."""
+
+    key: tuple[Any, ...]
+    squares: tuple[int, ...]
+    lp_rows: tuple[tuple[dict[int, float], float, float, str], ...]
+    milp_rows: tuple[tuple[dict[int, float], float, float, str], ...]
+
+
+def _candidate_key(candidate: Candidate) -> tuple[Any, ...]:
+    if candidate.kind == "pair":
+        return ("pair", min(candidate.i, candidate.j), max(candidate.i, candidate.j))
+    return ("wall", candidate.i, candidate.j, candidate.high)
+
+
+def _separation_model(
+    g: Geometry,
+    trust: float,
+    *,
+    disjunctive: bool,
+    house_degrees: Sequence[int] | None = None,
+) -> tuple[Rows, list[_DisjunctivePair]]:
+    """Pair separation rows, using two-axis disjunction on open near-corner pairs when asked."""
+    if not disjunctive:
+        return separation_rows(g, trust), []
+    fixed = Rows()
+    pairs: list[_DisjunctivePair] = []
+    for i, j in near_pairs(g, math.sqrt(2) + 2 * math.sqrt(2) * trust + 0.05):
+        dx, dy = g.x0[j] - g.x0[i], g.y0[j] - g.y0[i]
+        normals: list[tuple[float, Vector, float]] = []
+        for own in (i, j):
+            c, s = g.rotation[own]
+            for fx, fy in ((c, s), (-s, c)):
+                sign = -1.0 if fx * dx + fy * dy < 0 else 1.0
+                normal = (sign * fx, sign * fy)
+                reach = _support(g.rotation[i], normal) + _support(g.rotation[j], normal)
+                gap = normal[0] * dx + normal[1] * dy - reach
+                normals.append((gap, normal, reach))
+        normals.sort(key=lambda item: -item[0])
+        gap1, n1, r1 = normals[0]
+        allow = house_degrees is None or house_degrees[i] < 4 or house_degrees[j] < 4
+        second: tuple[float, Vector, float] | None = None
+        if allow and gap1 < CORNER_GAP:
+            for gap2, n2, r2 in normals[1:]:
+                if abs(n1[0] * n2[0] + n1[1] * n2[1]) < 0.7:
+                    second = (gap2, n2, r2)
+                    break
+        if second is not None and second[0] >= -CORNER_GAP:
+            pairs.append(_DisjunctivePair(i, j, n1, r1, second[1], second[2]))
+        else:
+            fixed.add(_pair_form(i, j, n1), r1, math.inf, f"apart {i + 1} {j + 1}")
+    return fixed, pairs
+
+
+def _stage_choice(
+    g: Geometry, item: tuple[Any, ...], column: int, move_bound: float
+) -> _StageChoice:
+    """Build conditional big-M rows (MILP) and LP box rows for one stage-only contact."""
+    if item[0] == "wall":
+        _, i, axis, high = item
+        start = float((g.x0, g.y0)[axis][i])
+        offset = (g.side - 0.5 - start) if high else (start - 0.5)
+        bound = max(abs(offset), STAGE_MARGIN)
+        lp_bound = max(abs(offset), STAGE_LP_MARGIN)
+        centre = g.side - 0.5 if high else 0.5
+        margin = abs(start - centre) + move_bound + 0.01
+        label = f"stage {i + 1} wall"
+        return _StageChoice(
+            key=item,
+            squares=(i,),
+            lp_rows=(({2 * i + axis: 1.0}, centre - lp_bound, centre + lp_bound, label),),
+            milp_rows=(
+                (
+                    {2 * i + axis: 1.0, column: margin},
+                    -math.inf,
+                    centre + bound + margin,
+                    label,
+                ),
+                (
+                    {2 * i + axis: 1.0, column: -margin},
+                    centre - bound - margin,
+                    math.inf,
+                    label,
+                ),
+            ),
+        )
+    _, i, j = item
+    dx, dy = float(g.x0[j] - g.x0[i]), float(g.y0[j] - g.y0[i])
+    u, v_vec = _class_axes(g.rotation[i])
+    along, across = u[0] * dx + u[1] * dy, v_vec[0] * dx + v_vec[1] * dy
+    if abs(abs(across) - 1) < abs(abs(along) - 1):
+        u, v_vec, along, across = v_vec, u, across, along
+    sign = 1.0 if along >= 0 else -1.0
+    reach_s = max(abs(abs(along) - 1), STAGE_MARGIN)
+    shift_s = max(abs(across), STAGE_MARGIN)
+    lp_reach = max(abs(abs(along) - 1), STAGE_LP_MARGIN)
+    lp_shift = max(abs(across), STAGE_LP_MARGIN)
+    pf_u = _pair_form(i, j, (sign * u[0], sign * u[1]))
+    pf_v = _pair_form(i, j, v_vec)
+    m_u = abs(abs(along) - 1) + 2 * move_bound + 0.01
+    m_v = abs(across) + 2 * move_bound + 0.01
+    label = f"stage {i + 1} {j + 1}"
+    return _StageChoice(
+        key=item,
+        squares=(i, j),
+        lp_rows=(
+            (pf_u, 1 - lp_reach, 1 + lp_reach, label),
+            (pf_v, -lp_shift, lp_shift, label),
+        ),
+        milp_rows=(
+            ({**pf_u, column: m_u}, -math.inf, 1 + reach_s + m_u, label),
+            ({**pf_u, column: -m_u}, 1 - reach_s - m_u, math.inf, label),
+            ({**pf_v, column: m_v}, -math.inf, shift_s + m_v, label),
+            ({**pf_v, column: -m_v}, -shift_s - m_v, math.inf, label),
+        ),
+    )
+
+
+def _per_square_contacts(
+    source: Mapping[str, Any],
+    g: Geometry,
+    found: Sequence[Candidate],
+    stage_offset: int,
+    move_bound: float,
+) -> tuple[list[_StageChoice], Rows, list[int]]:
+    """Encode Policy Row 7 per-square contact non-regression without hard-locking every pair.
+
+    House contacts reuse the coincidence binaries `z_k` so a square may trade one flush
+    contact for another as long as its house contact count does not fall. Stage-only
+    contacts (existing `0.01` stage contacts not covered by a house coincidence) receive
+    conditional binaries `w_s`, so an accidental near-miss may relax whenever every square
+    keeps its stage contact count through kept or newly closed contacts.
+    """
+    n = len(g.rotation)
+    exact, frame, _degrees = shades.packings_from_witness(dict(source))
+    index = _id_index(source)
+    house = shades.edge_rule_contacts(exact, HOUSE)
+    stage = shades.centre_rule_contacts(frame, STAGE)
+    house_degrees = [len(found_i) for found_i in house]
+    cand_by_key: dict[tuple[Any, ...], list[int]] = {}
+    for k, candidate in enumerate(found):
+        cand_by_key.setdefault(_candidate_key(candidate), []).append(k)
+
+    house_keys: set[tuple[Any, ...]] = set()
+    h_req = [0] * n
+    for i, found_i in enumerate(house):
+        statable = 0
+        for contact in found_i:
+            if contact.other in WALL_FACES:
+                axis, high = WALL_FACES[contact.other]
+                key: tuple[Any, ...] = ("wall", i, axis, high)
+                if g.axis[i] and key in cand_by_key:
+                    house_keys.add(key)
+                    statable += 1
+            else:
+                j = index[contact.other]
+                key = ("pair", min(i, j), max(i, j))
+                if g.key[i] == g.key[j] and key in cand_by_key:
+                    house_keys.add(key)
+                    statable += 1
+        h_req[i] = min(4, statable)
+
+    stage_only_keys: dict[tuple[Any, ...], None] = {}
+    s_req = [0] * n
+    for i, found_i in enumerate(stage):
+        representable = 0
+        for contact in found_i:
+            if contact.other in WALL_FACES:
+                axis, high = WALL_FACES[contact.other]
+                key = ("wall", i, axis, high)
+            else:
+                j = index[contact.other]
+                key = ("pair", min(i, j), max(i, j))
+            if key not in house_keys:
+                stage_only_keys[key] = None
+            representable += 1
+        s_req[i] = min(4, representable)
+
+    choices = [
+        _stage_choice(g, key, stage_offset + idx, move_bound)
+        for idx, key in enumerate(stage_only_keys)
+    ]
+    stage_key_to_col = {choice.key: stage_offset + idx for idx, choice in enumerate(choices)}
+
+    rows = Rows()
+    for idx, choice in enumerate(choices):
+        col = stage_offset + idx
+        for coeffs, lo_v, hi_v, label in choice.milp_rows:
+            rows.add(coeffs, lo_v, hi_v, label)
+        for k in cand_by_key.get(choice.key, ()):
+            rows.add({4 * n + k: 1.0, col: -1.0}, -math.inf, 0.0, "coincide-implies-stage")
+
+    inc_z: list[list[int]] = [[] for _ in range(n)]
+    for k, candidate in enumerate(found):
+        inc_z[candidate.i].append(k)
+        if candidate.kind == "pair":
+            inc_z[candidate.j].append(k)
+    inc_w: list[list[int]] = [[] for _ in range(n)]
+    for idx, choice in enumerate(choices):
+        col = stage_offset + idx
+        for sq in choice.squares:
+            inc_w[sq].append(col)
+
+    for i in range(n):
+        if h_req[i] > 0 and inc_z[i]:
+            req = min(h_req[i], len(inc_z[i]))
+            rows.add(
+                {4 * n + k: 1.0 for k in inc_z[i]}, float(req), math.inf, f"house-req {i + 1}"
+            )
+        if s_req[i] > 0:
+            coeffs: dict[int, float] = dict.fromkeys(inc_w[i], 1.0)
+            for k in inc_z[i]:
+                if _candidate_key(found[k]) not in stage_key_to_col:
+                    coeffs[4 * n + k] = 1.0
+            if coeffs:
+                req = min(s_req[i], len(coeffs))
+                rows.add(coeffs, float(req), math.inf, f"stage-req {i + 1}")
+
+    return choices, rows, house_degrees
+
+
+def place(
+    g: Geometry,
+    kept: Rows,
+    settings: Settings,
+    *,
+    source: Mapping[str, Any] | None = None,
+) -> Placement:
     """Maximize full shared sides within the trust region, then re-place exactly flush."""
     started = time.perf_counter()
     n = len(g.rotation)
+    move_bound = move_bound_for(settings.trust)
     found = candidates(g, settings.trust)
-    columns = 4 * n + len(found)
-    rows = separation_rows(g, settings.trust)
-    _extend(rows, kept)
-    _l1_rows(rows, g)
+    n_z = len(found)
+    use_per_square = settings.contact_mode == CONTACT_MODE_PER_SQUARE and source is not None
+    stage_choices: list[_StageChoice] = []
+    per_square_rows = Rows()
+    house_degrees: list[int] | None = None
+    if use_per_square and source is not None:
+        stage_choices, per_square_rows, house_degrees = _per_square_contacts(
+            source, g, found, 4 * n + n_z, move_bound
+        )
+    elif settings.disjunctive_corners and source is not None:
+        exact_s, _frame_s, _deg_s = shades.packings_from_witness(dict(source))
+        house_degrees = [len(f) for f in shades.edge_rule_contacts(exact_s, HOUSE)]
+
+    sep_fixed, disj_pairs = _separation_model(
+        g, settings.trust, disjunctive=settings.disjunctive_corners, house_degrees=house_degrees
+    )
+    n_w = len(stage_choices)
+    n_d = len(disj_pairs)
+    columns = 4 * n + n_z + n_w + n_d
+    rows = Rows()
+    _extend(rows, sep_fixed)
+    if use_per_square:
+        _extend(rows, per_square_rows)
+    else:
+        _extend(rows, kept)
+    _l1_rows(rows, g, move_bound=move_bound)
     for k, candidate in enumerate(found):
         z = 4 * n + k
         if candidate.kind == "pair":
@@ -720,9 +1009,9 @@ def place(g: Geometry, kept: Rows, settings: Settings) -> Placement:
             along = _pair_form(i, j, candidate.along)
             across = _pair_form(i, j, candidate.across)
             dx, dy = g.x0[j] - g.x0[i], g.y0[j] - g.y0[i]
-            # Big-M per candidate: two centres within MOVE_BOUND each change a projection
-            # of their difference by at most 2 * MOVE_BOUND, and tight M keeps HiGHS honest.
-            reach = 2 * MOVE_BOUND + 0.01
+            # Big-M per candidate: two centres within move_bound each change a projection
+            # of their difference by at most 2 * move_bound, and tight M keeps HiGHS honest.
+            reach = 2 * move_bound + 0.01
             m_along = abs(candidate.along[0] * dx + candidate.along[1] * dy - 1) + reach
             m_across = abs(candidate.across[0] * dx + candidate.across[1] * dy) + reach
             rows.add({**along, z: m_along}, -math.inf, 1 + m_along, "coincide")
@@ -733,11 +1022,39 @@ def place(g: Geometry, kept: Rows, settings: Settings) -> Placement:
             column = 2 * candidate.i + candidate.j
             start = (g.x0, g.y0)[candidate.j][candidate.i]
             if candidate.high:  # s - 1/2 - v <= M (1 - z)
-                m_wall = abs(g.side - 0.5 - start) + MOVE_BOUND + 0.01
+                m_wall = abs(g.side - 0.5 - start) + move_bound + 0.01
                 rows.add({column: -1.0, z: m_wall}, -math.inf, m_wall - g.side + 0.5, "wall")
             else:  # v - 1/2 <= M (1 - z)
-                m_wall = abs(start - 0.5) + MOVE_BOUND + 0.01
+                m_wall = abs(start - 0.5) + move_bound + 0.01
                 rows.add({column: 1.0, z: m_wall}, -math.inf, m_wall + 0.5, "wall")
+    for idx, pair in enumerate(disj_pairs):
+        d = 4 * n + n_z + n_w + idx
+        dx, dy = float(g.x0[pair.j] - g.x0[pair.i]), float(g.y0[pair.j] - g.y0[pair.i])
+        m1 = (
+            max(0.0, pair.first_reach - (pair.first_normal[0] * dx + pair.first_normal[1] * dy))
+            + 2 * move_bound
+            + 0.05
+        )
+        m2 = (
+            max(
+                0.0,
+                pair.second_reach - (pair.second_normal[0] * dx + pair.second_normal[1] * dy),
+            )
+            + 2 * move_bound
+            + 0.05
+        )
+        rows.add(
+            {**_pair_form(pair.i, pair.j, pair.first_normal), d: m1},
+            pair.first_reach,
+            math.inf,
+            f"disj1 {pair.i + 1} {pair.j + 1}",
+        )
+        rows.add(
+            {**_pair_form(pair.i, pair.j, pair.second_normal), d: -m2},
+            pair.second_reach - m2,
+            math.inf,
+            f"disj2 {pair.i + 1} {pair.j + 1}",
+        )
     lo, hi = coordinate_bounds(g, settings.trust)
     weight = 0.5 / (2 * n * settings.trust)
     objective = np.concatenate(
@@ -745,6 +1062,7 @@ def place(g: Geometry, kept: Rows, settings: Settings) -> Placement:
             np.zeros(2 * n),
             np.full(2 * n, weight),
             np.array([-2.0 if c.kind == "pair" else -1.0 for c in found]),
+            np.zeros(n_w + n_d),
         ]
     )
     _phase("coincidence-milp")
@@ -753,23 +1071,27 @@ def place(g: Geometry, kept: Rows, settings: Settings) -> Placement:
         rows,
         columns,
         bounds=(
-            np.concatenate([lo, np.zeros(2 * n), np.zeros(len(found))]),
-            np.concatenate([hi, np.full(2 * n, np.inf), np.ones(len(found))]),
+            np.concatenate([lo, np.zeros(2 * n), np.zeros(n_z + n_w + n_d)]),
+            np.concatenate([hi, np.full(2 * n, np.inf), np.ones(n_z + n_w + n_d)]),
         ),
-        integrality=np.concatenate([np.zeros(4 * n), np.ones(len(found))]),
+        integrality=np.concatenate([np.zeros(4 * n), np.ones(n_z + n_w + n_d)]),
         settings=settings,
     )
     milp_seconds = time.perf_counter() - started
     detail: dict[str, Any] = {
-        "candidates": len(found),
+        "candidates": n_z,
         "rows": len(rows.entries),
         "milp_status": int(result.status),
         "milp_message": str(result.message),
         "milp_seconds": round(milp_seconds, 2),
     }
+    if n_w:
+        detail["stage_binaries"] = n_w
+    if n_d:
+        detail["disjunctive_pairs"] = n_d
     if result.x is None:
         return Placement("milp-failed", None, None, [], None, None, milp_seconds, detail)
-    chosen = [c for c, z in zip(found, result.x[4 * n :], strict=True) if z > 0.5]
+    chosen = [c for c, z in zip(found, result.x[4 * n : 4 * n + n_z], strict=True) if z > 0.5]
     bound = getattr(result, "mip_dual_bound", None)
     detail["sides_switched_on"] = sum(2 if c.kind == "pair" else 1 for c in chosen)
     progress = _TIMED_RUN.get()
@@ -781,8 +1103,29 @@ def place(g: Geometry, kept: Rows, settings: Settings) -> Placement:
             "coincidences": len(chosen),
             **detail,
         }
+    lp_separation: Rows | None = None
+    if disj_pairs:
+        lp_separation = Rows()
+        _extend(lp_separation, sep_fixed)
+        for idx, pair in enumerate(disj_pairs):
+            use_second = result.x[4 * n + n_z + n_w + idx] > 0.5
+            normal = pair.second_normal if use_second else pair.first_normal
+            reach = pair.second_reach if use_second else pair.first_reach
+            lp_separation.add(
+                _pair_form(pair.i, pair.j, normal),
+                reach,
+                math.inf,
+                f"apart {pair.i + 1} {pair.j + 1}",
+            )
+    lp_kept = kept
+    if use_per_square:
+        lp_kept = Rows()
+        for idx, choice in enumerate(stage_choices):
+            if result.x[4 * n + n_z + idx] > 0.5:
+                for coeffs, lo_v, hi_v, label in choice.lp_rows:
+                    lp_kept.add(coeffs, lo_v, hi_v, label)
     _phase("re-placement-lp")
-    replaced = replace_flush(g, kept, chosen, settings)
+    replaced = replace_flush(g, lp_kept, chosen, settings, separation=lp_separation)
     detail.update(replaced.detail)
     replaced.objective = float(result.fun)
     replaced.bound = None if bound is None else float(bound)
@@ -804,14 +1147,21 @@ def _flush(g: Geometry, candidate: Candidate) -> list[tuple[dict[int, float], fl
 
 
 def _flush_lp(
-    g: Geometry, kept: Rows, chosen: Sequence[Candidate], settings: Settings, *, elastic: bool
+    g: Geometry,
+    kept: Rows,
+    chosen: Sequence[Candidate],
+    settings: Settings,
+    *,
+    elastic: bool,
+    separation: Rows | None = None,
 ) -> Any:
     """The L1-nearest placement with `chosen` flush: exactly, or, `elastic`, with a priced
     slack on each equality so that an inconsistent set still solves and shows which."""
     n = len(g.rotation)
-    rows = separation_rows(g, settings.trust)
+    rows = Rows()
+    _extend(rows, separation if separation is not None else separation_rows(g, settings.trust))
     _extend(rows, kept)
-    _l1_rows(rows, g)
+    _l1_rows(rows, g, move_bound=move_bound_for(settings.trust))
     equalities = [row for candidate in chosen for row in _flush(g, candidate)]
     columns = 4 * n + (2 * len(equalities) if elastic else 0)
     for k, (coefficients, target) in enumerate(equalities):
@@ -839,7 +1189,12 @@ def _flush_lp(
 
 
 def replace_flush(
-    g: Geometry, kept: Rows, chosen: Sequence[Candidate], settings: Settings
+    g: Geometry,
+    kept: Rows,
+    chosen: Sequence[Candidate],
+    settings: Settings,
+    *,
+    separation: Rows | None = None,
 ) -> Placement:
     """The LP with the chosen coincidences as equalities, nearest the witness in L1.
 
@@ -851,10 +1206,10 @@ def replace_flush(
     started = time.perf_counter()
     n = len(g.rotation)
     kept_set = list(chosen)
-    result = _flush_lp(g, kept, kept_set, settings, elastic=False)
+    result = _flush_lp(g, kept, kept_set, settings, elastic=False, separation=separation)
     detail: dict[str, Any] = {"lp_status": int(result.status), "dropped": 0}
     if result.status != 0:
-        relaxed = _flush_lp(g, kept, kept_set, settings, elastic=True)
+        relaxed = _flush_lp(g, kept, kept_set, settings, elastic=True, separation=separation)
         if relaxed.status == 0:
             slacks = np.asarray(relaxed.x)[4 * n :]
             position, survivors = 0, []
@@ -865,7 +1220,9 @@ def replace_flush(
                 position += width
             detail["dropped"] = len(kept_set) - len(survivors)
             kept_set = survivors
-            result = _flush_lp(g, kept, kept_set, settings, elastic=False)
+            result = _flush_lp(
+                g, kept, kept_set, settings, elastic=False, separation=separation
+            )
             detail["lp_status"] = int(result.status)
     seconds = time.perf_counter() - started
     detail["lp_seconds"] = round(seconds, 2)
@@ -890,19 +1247,33 @@ def choose_snaps(
     """The near-axis squares that can be straightened, those that cannot, and the tilts."""
     tilts = [tilt_degrees(rotation) for rotation in frame.rotations]
     near = sorted(
-        (index for index, tilt in enumerate(tilts) if 0 < tilt < settings.near_axis_degrees),
+        (
+            index
+            for index, (rotation, tilt) in enumerate(zip(frame.rotations, tilts, strict=True))
+            if canonical(rotation) != same.AXIS and tilt < settings.near_axis_degrees
+        ),
         key=lambda index: (tilts[index], index),
     )
     if not near:
         return [], [], tilts
     g = geometry(frame, near, freeze=freeze)
-    if feasible(g, kept_contacts(witness, g).rows, settings.trust):
+    snap_kept = (
+        Rows()
+        if settings.contact_mode == CONTACT_MODE_PER_SQUARE
+        else kept_contacts(witness, g).rows
+    )
+    if feasible(g, snap_kept, settings.trust):
         return near, [], tilts
     kept_snaps: list[int] = []
     refused: list[int] = []
     for index in near:
         trial = geometry(frame, [*kept_snaps, index], freeze=freeze)
-        if feasible(trial, kept_contacts(witness, trial).rows, settings.trust):
+        trial_kept = (
+            Rows()
+            if settings.contact_mode == CONTACT_MODE_PER_SQUARE
+            else kept_contacts(witness, trial).rows
+        )
+        if feasible(trial, trial_kept, settings.trust):
             kept_snaps.append(index)
         else:
             refused.append(index)
@@ -1228,8 +1599,37 @@ def settle_variant(
         closing, left = closable(tight, frame, changed)
     left = [*left, *watched]
     held = anchored_squares(rows, frame, matched, changed)
+    if held:
+        held_set = set(held)
+        closing = [
+            row for row in closing if not (row.kind == "pair" and _squares_of(row) <= held_set)
+        ]
+        left = [
+            row for row in left if not (row.kind == "pair" and _squares_of(row) <= held_set)
+        ]
     fixed = {2 * index + axis: frame.centers[index][axis] for index in held for axis in (0, 1)}
-    solution, promoted, rounds, reopened = settle_reopening(closing, left, generator, fixed)
+    try:
+        solution, promoted, rounds, reopened = settle_reopening(closing, left, generator, fixed)
+    except same.SameSideError as error:
+        if error.reason != "literal-too-large":
+            raise
+        refusal = f"literal-too-long: {error}"
+        empty = same.Solution({}, [], [], [], [])
+        refused_record: dict[str, Any] = {
+            "rows": rows,
+            "closed": len(closing),
+            "left_open": len(left),
+            "reopened": 0,
+            "used": 0,
+            "dependent": 0,
+            "relaxed": 0,
+            "promoted": 0,
+            "rounds": 0,
+            "free_coordinates": 0,
+            "anchored": len(held),
+            "refusal": refusal,
+        }
+        return Settled(rows, empty, [], refused_record, refusal)
     centers = [(solution.values[2 * i], solution.values[2 * i + 1]) for i in range(len(poses))]
     distances = (
         math.hypot(float(x) - float(p.x), float(y) - float(p.y))
@@ -1295,6 +1695,16 @@ def verified_variant(
     return variant, document
 
 
+def _high_precision_rational(frame: same.Frame) -> bool:
+    """Whether a rational frame carries large exact literals (>256 bits) where unanchored
+    elimination across unchanged tilted squares risks exponential fill-in."""
+    return (
+        frame.kind == "rational"
+        and isinstance(frame.side, Fraction)
+        and max(frame.side.numerator.bit_length(), frame.side.denominator.bit_length()) > 256
+    )
+
+
 def exact_view(
     witness: Mapping[str, Any],
     frame: same.Frame,
@@ -1343,11 +1753,12 @@ def exact_view(
         for row in same.tight_rows(frame, poses, matched, tight=WATCH)
         if row.priority not in keys
     ]
-    order = (
-        ("witness-contacts", "all-tight", *ANCHORED)
-        if frame.kind in ("rational", scalars.NUMBER_FIELD)
-        else ("all-tight", "witness-contacts", *ANCHORED)
-    )
+    if _high_precision_rational(frame):
+        order: tuple[str, ...] = (*ANCHORED, "witness-contacts", "all-tight")
+    elif frame.kind in ("rational", scalars.NUMBER_FIELD):
+        order = ("witness-contacts", "all-tight", *ANCHORED)
+    else:
+        order = ("all-tight", "witness-contacts", *ANCHORED)
     report["watched"] = len(watched)
     tried: list[Settled] = []
     found: tuple[Settled, dict[str, Any]] | None = None
@@ -1411,6 +1822,26 @@ BOUND_FIRST = (("bound", False), ("bound", True), ("same", False), ("same", True
 """The order where the witness's side is above the bound (`attempts_for`)."""
 
 
+def _starting_source(
+    witness: Mapping[str, Any], frame: same.Frame, relation: str, settings: Settings
+) -> tuple[Mapping[str, Any], same.Frame, bool]:
+    """The starting pose for placement: `witness` by default, or the layer's current
+    same-side view when `--from-current` is set and its exact side matches `frame.side`."""
+    if not settings.from_current or relation != "same":
+        return witness, frame, False
+    current = driver.current_view(int(witness["n"]))
+    if current is None:
+        return witness, frame, False
+    _path, document = current
+    try:
+        cur_frame = same.exact_frame(document, number_field=True)
+    except same.SameSideError:
+        return witness, frame, False
+    if not scalars.equal(cur_frame.side, frame.side):
+        return witness, frame, False
+    return document, cur_frame, True
+
+
 def attempt(
     witness: Mapping[str, Any],
     frame: same.Frame,
@@ -1421,25 +1852,45 @@ def attempt(
 ) -> tuple[Exact | None, dict[str, Any], list[int]]:
     """One placement and its exact re-solve in one frame."""
     started = time.perf_counter()
+    source, start_frame, used_current = _starting_source(witness, frame, relation, settings)
     record: dict[str, Any] = {"relation": relation, "frozen_tilted": freeze}
+    if used_current:
+        record["started_from_current"] = True
     progress = _TIMED_RUN.get()
     if progress is not None:
         progress.attempts.append(record)
     _phase("choose-snaps")
-    snaps, unsnapped, tilts = choose_snaps(witness, frame, settings, freeze=freeze)
+    snaps, unsnapped, tilts = choose_snaps(source, start_frame, settings, freeze=freeze)
+    wit_tilts = [tilt_degrees(rotation) for rotation in frame.rotations]
+    prior_snaps = (
+        [
+            index
+            for index, (w_rot, s_rot) in enumerate(
+                zip(frame.rotations, start_frame.rotations, strict=True)
+            )
+            if canonical(w_rot) != canonical(s_rot)
+        ]
+        if used_current
+        else []
+    )
+    all_snaps = sorted(set(snaps) | set(prior_snaps))
     record["straightened"] = [
-        {"square": index + 1, "degrees": round(tilts[index], 6)} for index in snaps
+        {"square": index + 1, "degrees": round(wit_tilts[index], 6)} for index in all_snaps
     ]
     record["not_straightened"] = [
         {"square": index + 1, "degrees": round(tilts[index], 6)} for index in unsnapped
     ]
     _phase("placement-geometry")
-    g = geometry(frame, snaps, freeze=freeze)
-    kept = kept_contacts(witness, g)
+    g = geometry(start_frame, snaps, freeze=freeze)
+    kept = (
+        Kept(Rows(), [])
+        if settings.contact_mode == CONTACT_MODE_PER_SQUARE
+        else kept_contacts(source, g)
+    )
     record["kept_rows"] = len(kept.rows.entries)
     record["unstated_contacts"] = kept.unstated
     _phase("placement-model")
-    placement = place(g, kept.rows, settings)
+    placement = place(g, kept.rows, settings, source=source)
     record["placement"] = {
         "status": placement.status,
         "objective": placement.objective,
@@ -1451,32 +1902,39 @@ def attempt(
     if placement.status != "placed" or placement.x is None or placement.y is None:
         record["refusal"] = f"placement: {placement.status}"
         record["seconds"] = round(time.perf_counter() - started, 2)
-        return None, record, snaps
+        return None, record, all_snaps
     moves = np.hypot(np.asarray(placement.x) - g.x0, np.asarray(placement.y) - g.y0)
     record["float_moves"] = {
         "max": float(moves.max()),
         "moved_beyond_1e-6": int((moves > 1e-6).sum()),
     }
     _phase("reconstruct-pose")
-    poses, changed = float_poses(frame, g, placement)
+    poses, changed = float_poses(start_frame, g, placement)
     record["changed_squares"] = len(changed)
-    exact = exact_view(witness, frame, poses, changed, relation)
+    exact = exact_view(witness, start_frame, poses, changed, relation)
     record["exact"] = exact.report
     if exact.witness is None:
         record["refusal"] = exact.report.get("refusal")
     record["seconds"] = round(time.perf_counter() - started, 2)
-    return exact, record, snaps
+    return exact, record, all_snaps
 
 
 def _new_report(settings: Settings) -> dict[str, Any]:
+    recorded: dict[str, Any] = {
+        "near_axis_degrees": settings.near_axis_degrees,
+        "trust": settings.trust,
+        "time_limit": settings.time_limit,
+        "stage_margin": STAGE_MARGIN,
+    }
+    if settings.contact_mode != CONTACT_MODE_PAIR:
+        recorded["contact_mode"] = settings.contact_mode
+    if settings.disjunctive_corners:
+        recorded["disjunctive_corners"] = True
+    if settings.from_current:
+        recorded["from_current"] = True
     return {
         "generator": GENERATOR,
-        "settings": {
-            "near_axis_degrees": settings.near_axis_degrees,
-            "trust": settings.trust,
-            "time_limit": settings.time_limit,
-            "stage_margin": STAGE_MARGIN,
-        },
+        "settings": recorded,
         "attempts": [],
     }
 
@@ -2108,6 +2566,22 @@ def parser() -> argparse.ArgumentParser:
     command.add_argument("--trust", type=positive, default=TRUST)
     command.add_argument("--time-limit", type=float, default=TIME_LIMIT)
     command.add_argument(
+        "--contact-mode",
+        choices=CONTACT_MODES,
+        default=CONTACT_MODE_PAIR,
+        help="keep contacts per pair (default) or per square (Policy Row 7)",
+    )
+    command.add_argument(
+        "--disjunctive-corners",
+        action="store_true",
+        help="allow two-axis disjunctive separation on open near-corner pairs",
+    )
+    command.add_argument(
+        "--from-current",
+        action="store_true",
+        help="start same-side placement from the layer's current same-side view when present",
+    )
+    command.add_argument(
         "--wall-timeout",
         type=positive,
         help="wall-clock seconds per count for generation and drawing",
@@ -2117,7 +2591,14 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = parser().parse_args(argv)
-    settings = Settings(args.near_axis_degrees, args.trust, args.time_limit)
+    settings = Settings(
+        args.near_axis_degrees,
+        args.trust,
+        args.time_limit,
+        contact_mode=args.contact_mode,
+        disjunctive_corners=args.disjunctive_corners,
+        from_current=args.from_current,
+    )
     failed = 0
     for n in args.n:
         try:

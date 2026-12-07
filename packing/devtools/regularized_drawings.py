@@ -172,6 +172,7 @@ GENERATOR_KINDS = {
     "regularize_grid_slack/0": "grid",
     "regularize_grid_slack/1": "grid",
     "regularize_grid_slack/2": "grid",
+    "regularize_grid_slack/3": "grid",
 }
 #: The credit line of a view this project's axis tool made (policy section 7); the other
 #: generators' lines are their index blocks' `credit`.

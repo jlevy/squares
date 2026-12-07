@@ -69,6 +69,7 @@ from devtools.regularize_axis_components import (
     GRID_GENERATOR,
     GRID_GENERATOR_V1,
     GRID_GENERATOR_V2,
+    GRID_GENERATOR_V3,
     LOCAL_FACE_GENERATOR,
     LOCAL_STENCIL_GENERATOR,
 )
@@ -107,7 +108,7 @@ MADE_BY = {
         "its axis-regularized drawing with selected shared sides aligned at the exact side"
     ),
     **dict.fromkeys(
-        (GRID_GENERATOR, GRID_GENERATOR_V1, GRID_GENERATOR_V2),
+        (GRID_GENERATOR, GRID_GENERATOR_V1, GRID_GENERATOR_V2, GRID_GENERATOR_V3),
         "its exact frame with the free grid slack closed and the near-axis squares "
         "straightened at the record's side",
     ),

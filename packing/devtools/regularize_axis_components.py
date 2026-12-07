@@ -182,7 +182,11 @@ version that made them, so the layer names both."""
 GRID_GENERATOR_V2 = "regularize_grid_slack/2"
 """Its third version (think-mbdw, 26 October 2026): a witness over a number field is drawn
 in its own field, and each unchanged tilted square keeps its own exact rotation."""
-GRID_GENERATORS = (GRID_GENERATOR, GRID_GENERATOR_V1, GRID_GENERATOR_V2)
+GRID_GENERATOR_V3 = "regularize_grid_slack/3"
+"""Its fourth version (7 December 2026): snaps sub-float64-underflow near-axis rotations,
+resolves near-zero tight-row separating normals in exact arithmetic, and omits already-
+certified both-anchored pair rows in anchored re-solve fallbacks."""
+GRID_GENERATORS = (GRID_GENERATOR, GRID_GENERATOR_V1, GRID_GENERATOR_V2, GRID_GENERATOR_V3)
 LOCAL_STENCIL_GENERATOR = "regularize_local_stencil/1"
 LOCAL_FACE_GENERATOR = "regularize_local_stencil/2"
 LOCAL_STENCIL_CREDIT = "Regularized by the Squares Project with exact local placement"
@@ -2575,6 +2579,7 @@ METHOD_MARKS = {
     GRID_GENERATOR: GRID_GENERATOR,
     GRID_GENERATOR_V1: GRID_GENERATOR_V1,
     GRID_GENERATOR_V2: GRID_GENERATOR_V2,
+    GRID_GENERATOR_V3: GRID_GENERATOR_V3,
 }
 """What each generator's regularization `method` names, so a record says who made it."""
 
