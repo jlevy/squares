@@ -146,7 +146,10 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # optimality proof for Ryan Xu's n = 261 packing; neither claims a new bound.
     assert without["T-363"] == "exact-side"
     assert without["T-364"] == "restricted-optimality"
-    assert len(without) == 23
+    # T-371, from 2026-12-07: Joost de Winter's exact number-field realizations for
+    # eleven existing constructions and three side identities; claims no bound.
+    assert without["T-371"] == "exact-side"
+    assert len(without) == 24
 
 
 def test_standing_agrees_with_the_recent_rows(

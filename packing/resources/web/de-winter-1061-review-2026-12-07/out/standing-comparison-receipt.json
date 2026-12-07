@@ -1,0 +1,352 @@
+{
+  "schema": "standing-comparison-1061-v1",
+  "issue": 1061,
+  "bead": "think-l9fk",
+  "elapsed_seconds": 7.565,
+  "counts": {
+    "109": {
+      "n": 109,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Samanyu-dev"
+        ],
+        "improved_by": [],
+        "source_key": "[Samanyu-dev square packing 2026-11-07]"
+      },
+      "main_house_ceil_12": "10.949289580946",
+      "alg_ceil_12": "10.949289580944",
+      "display_12_changes_vs_main": true,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "2.025696191e-12",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 1,
+        "one_to_one": true,
+        "matched_unique": 109,
+        "max_center_move": 0.0255808557450532,
+        "max_nonfree_center_move": 0.0255808557450532,
+        "mean_center_move": 0.00247629369605436,
+        "max_turn_deg_mod90": 0.007860032218772517,
+        "max_nonfree_turn_deg_mod90": 0.0036010092090350554
+      }
+    },
+    "129": {
+      "n": 129,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Daniil Ostashev"
+        ],
+        "improved_by": [
+          "PingYou Ltd",
+          "Mishapolk"
+        ],
+        "source_key": "[Mishapolk KKT refinements 2026-10-14]"
+      },
+      "main_house_ceil_12": "11.870013850405",
+      "alg_ceil_12": "11.870013850405",
+      "display_12_changes_vs_main": false,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "1.187001385e-39",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 129,
+        "max_center_move": 0.0005303302186029378,
+        "max_nonfree_center_move": 1.5042512078192703e-10,
+        "mean_center_move": 1.218541016358309e-05,
+        "max_turn_deg_mod90": 0.021485923047563915,
+        "max_nonfree_turn_deg_mod90": 6.5210059574383195e-09
+      }
+    },
+    "172": {
+      "n": 172,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Evan Daniel"
+        ],
+        "improved_by": [
+          "Do\u011fa \u00d6zden",
+          "Joost de Winter"
+        ],
+        "source_key": "[de Winter s172 upper bound 2026-11-10]"
+      },
+      "main_house_ceil_12": "13.614689853284",
+      "alg_ceil_12": "13.614689853284",
+      "display_12_changes_vs_main": false,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "1.561468985e-319",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 172,
+        "max_center_move": 1.4241171945780659e-08,
+        "max_nonfree_center_move": 1.4050674488075694e-08,
+        "mean_center_move": 6.116691868824749e-09,
+        "max_turn_deg_mod90": 5.74104404904574e-07,
+        "max_nonfree_turn_deg_mod90": 7.105427357601002e-15
+      }
+    },
+    "175": {
+      "n": 175,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Evan Daniel"
+        ],
+        "improved_by": [],
+        "source_key": "[Daniel issue 914 n175 2026-11-05]"
+      },
+      "main_house_ceil_12": "13.764050051544",
+      "alg_ceil_12": "13.764050051544",
+      "display_12_changes_vs_main": false,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "1.376405005e-19",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 175,
+        "max_center_move": 0.08243159818763204,
+        "max_nonfree_center_move": 0.08243159818763204,
+        "mean_center_move": 0.013187835746978238,
+        "max_turn_deg_mod90": 0.03437861362395722,
+        "max_nonfree_turn_deg_mod90": 0.000442392124654134
+      }
+    },
+    "199": {
+      "n": 199,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Evan Daniel"
+        ],
+        "improved_by": [
+          "Do\u011fa \u00d6zden",
+          "Joost de Winter"
+        ],
+        "source_key": "[de Winter s199 upper bound 2026-11-09]"
+      },
+      "main_house_ceil_12": "14.614689853284",
+      "alg_ceil_12": "14.614689853284",
+      "display_12_changes_vs_main": false,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "1.361468985e-99",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 199,
+        "max_center_move": 0.0002096009519661417,
+        "max_nonfree_center_move": 0.00013951351702412871,
+        "mean_center_move": 4.2843970892175714e-05,
+        "max_turn_deg_mod90": 0.012188204589932639,
+        "max_nonfree_turn_deg_mod90": 7.105427357601002e-15
+      }
+    },
+    "237": {
+      "n": 237,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Do\u011fa \u00d6zden"
+        ],
+        "improved_by": [],
+        "source_key": "[\u00d6zden s237 upper bound 2026-11-11]"
+      },
+      "main_house_ceil_12": "15.893805580573",
+      "alg_ceil_12": "15.893805580570",
+      "display_12_changes_vs_main": true,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "3.436057813e-12",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 237,
+        "max_center_move": 0.00014418349255122706,
+        "max_nonfree_center_move": 3.174141537197518e-12,
+        "mean_center_move": 4.118039948786384e-05,
+        "max_turn_deg_mod90": 0.005841483770723244,
+        "max_nonfree_turn_deg_mod90": 2.2737367544323206e-11
+      }
+    },
+    "259": {
+      "n": 259,
+      "dependency_only": true,
+      "main_house_credit": {
+        "found_by": [
+          "Sergio Fern\u00e1ndez Rubio"
+        ],
+        "improved_by": [
+          "Joost de Winter"
+        ],
+        "source_key": "[GeiserX issue 1040 2026-11-19]"
+      },
+      "main_house_ceil_12": "16.590016439230",
+      "alg_ceil_12": "16.590016439230",
+      "display_12_changes_vs_main": false,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "3.15165992e-62",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 259,
+        "max_center_move": 4.706035431315463e-05,
+        "max_nonfree_center_move": 2.626847741171539e-06,
+        "mean_center_move": 1.479082733398329e-05,
+        "max_turn_deg_mod90": 0.001994608911914497,
+        "max_nonfree_turn_deg_mod90": 0.0
+      }
+    },
+    "262": {
+      "n": 262,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Joost de Winter"
+        ],
+        "improved_by": [
+          "Mishapolk"
+        ],
+        "source_key": "[Mishapolk issue 1009 2026-11-16]"
+      },
+      "main_house_ceil_12": "16.698115018700",
+      "alg_ceil_12": "16.698115018700",
+      "display_12_changes_vs_main": false,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "3.340241972e-27",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 262,
+        "max_center_move": 3.260957681782951e-14,
+        "max_nonfree_center_move": 3.260957681782951e-14,
+        "mean_center_move": 1.001895037436261e-14,
+        "max_turn_deg_mod90": 5.684341886080802e-14,
+        "max_nonfree_turn_deg_mod90": 0.0
+      }
+    },
+    "268": {
+      "n": 268,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Joost de Winter"
+        ],
+        "improved_by": [],
+        "source_key": "[de Winter s268 upper bound 2026-11-17]"
+      },
+      "main_house_ceil_12": "16.870013850405",
+      "alg_ceil_12": "16.870013850405",
+      "display_12_changes_vs_main": false,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "2.192680661e-53",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 268,
+        "max_center_move": 0.000141435512421705,
+        "max_nonfree_center_move": 1.2896742759789366e-08,
+        "mean_center_move": 8.881545803501177e-06,
+        "max_turn_deg_mod90": 0.0057301514821404,
+        "max_nonfree_turn_deg_mod90": 3.410605131648481e-13
+      }
+    },
+    "269": {
+      "n": 269,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Do\u011fa \u00d6zden"
+        ],
+        "improved_by": [],
+        "source_key": "[\u00d6zden s269 upper bound 2026-11-12]"
+      },
+      "main_house_ceil_12": "16.889730073596",
+      "alg_ceil_12": "16.889730073593",
+      "display_12_changes_vs_main": true,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "3.362756854e-12",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 5,
+        "one_to_one": true,
+        "matched_unique": 269,
+        "max_center_move": 0.04976488535533159,
+        "max_nonfree_center_move": 0.043704761666053304,
+        "mean_center_move": 0.0046882038352378105,
+        "max_turn_deg_mod90": 0.010833640689050128,
+        "max_nonfree_turn_deg_mod90": 6.942002528376179e-12
+      }
+    },
+    "292": {
+      "n": 292,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Joost de Winter"
+        ],
+        "improved_by": [
+          "Mishapolk"
+        ],
+        "source_key": "[Mishapolk issue 1009 2026-11-16]"
+      },
+      "main_house_ceil_12": "17.590016439231",
+      "alg_ceil_12": "17.590016439230",
+      "display_12_changes_vs_main": true,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "1.026575955e-13",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 0,
+        "one_to_one": true,
+        "matched_unique": 292,
+        "max_center_move": 0.00025636864865636596,
+        "max_nonfree_center_move": 3.961402564171787e-08,
+        "mean_center_move": 5.71829263974464e-05,
+        "max_turn_deg_mod90": 0.01038600652540822,
+        "max_nonfree_turn_deg_mod90": 1.2992984466109192e-10
+      }
+    },
+    "295": {
+      "n": 295,
+      "dependency_only": false,
+      "main_house_credit": {
+        "found_by": [
+          "Mishapolk"
+        ],
+        "improved_by": [],
+        "source_key": "[Mishapolk issue 1009 2026-11-16]"
+      },
+      "main_house_ceil_12": "17.698115018700",
+      "alg_ceil_12": "17.698042929358",
+      "display_12_changes_vs_main": true,
+      "relation_vs_main_house": "strictly-below-main-house",
+      "gain_below_main_house": "7.208934236e-5",
+      "pose_match_vs_main": {
+        "d4_symmetry_index": 2,
+        "one_to_one": false,
+        "matched_unique": 294,
+        "max_center_move": 0.6596911747718776,
+        "max_nonfree_center_move": 0.6596911747718776,
+        "mean_center_move": 0.03324996368956596,
+        "max_turn_deg_mod90": 2.429557939147969,
+        "max_nonfree_turn_deg_mod90": 0.3882279403305944
+      },
+      "comparison_vs_1037_geiserx_cert": {
+        "cert_path": "packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n295.cert.gz",
+        "cert_ceil_12": "17.698042929358",
+        "display_12_changes_vs_1037": false,
+        "relation": "strictly-below-1037-geiserx-cert",
+        "gain_below_1037_cert": "1.769804293e-67",
+        "pose_match_vs_1037": {
+          "d4_symmetry_index": 0,
+          "one_to_one": true,
+          "matched_unique": 295,
+          "max_center_move": 4.2780337774645346e-14,
+          "max_nonfree_center_move": 3.2171190647067566e-14,
+          "mean_center_move": 1.8428467786314615e-14,
+          "max_turn_deg_mod90": 5.684341886080802e-14,
+          "max_nonfree_turn_deg_mod90": 4.218847493575595e-15
+        }
+      }
+    }
+  }
+}

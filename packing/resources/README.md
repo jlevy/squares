@@ -2044,6 +2044,19 @@ support [T-340](../frontier/RESULTS.md).
 The maintained writer adopted the original exact source as T-340 on 22 November 2026,
 with complete native exact jobs and the independent review retained.
 
+## Exact number-field realizations and side identities (#1061)
+
+**[de Winter exact constructions 1061 2026-11-21]** records Joost de Winter’s
+[submission](https://github.com/jlevy/squares/issues/1061) of twelve exact irreducible
+number-field realizations (eleven requested counts `109, 129, 172, 175, 199, 237, 262,
+268, 269, 292, 295` of degrees 5–12 and degree 44 at `n = 109`, plus dependency-only
+`259`) and three exact construction-side identities (`L199 = L172 + 1`,
+`L268 = L129 + 5`, `L292 = L259 + 1`), retained in
+[`web/de-winter-1060-1063-2026-11-21/algebraic/`](web/de-winter-1060-1063-2026-11-21/README.md).
+The clean-room exact $\mathbb{Q}[t]/(f)$ review programs and receipts live in
+[`web/de-winter-1061-review-2026-12-07/`](web/de-winter-1061-review-2026-12-07/README.md)
+and support [T-371](../frontier/RESULTS.md).
+
 ## Project Regularization Certificates
 
 - **[squares project regularized n127 2026-11-23]** records the

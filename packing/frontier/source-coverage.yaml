@@ -14623,6 +14623,33 @@ sources:
     and eleven controls. Exact report-order and side-comparison receipts place both siblings below T-334
     at first contact. Earlier T-334 attribution remains unchanged; the original finder and a Nevska side-only
     leaderboard connection remain unresolved. Adopted as T-368 on 7 December 2026.
+- id: de-winter-1061-exact-constructions-2026-11-21
+  title: Joost de Winter's exact number-field realizations for eleven constructions and three side identities (#1061)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1061
+  local: resources/web/de-winter-1060-1063-2026-11-21/algebraic/
+  source_key: '[de Winter exact constructions 1061 2026-11-21]'
+  scope: {n_values: [109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295]}
+  reviewed: '2026-12-07'
+  source_date: '2026-11-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+  - resources/web/de-winter-1061-review-2026-12-07/README.md
+  - docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md
+  evidence:
+  - E-de-winter-1061-exact-report
+  - E-de-winter-1061-review-replay
+  notes: >-
+    T-371 registers the exact irreducible number-field realizations across eleven existing
+    constructions (109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295; degrees 5–12 and
+    degree 44 at n = 109) and three exact construction-side identities (L199 = L172 + 1,
+    L268 = L129 + 5, L292 = L259 + 1) at V3/C3, S2 after the blind stage 4 review of
+    7 December 2026. No standing house or upper bound is replaced; n = 259 is kept
+    dependency-only (#1040/#1047), and n = 295 is ordered after #1037 GeiserX (exact
+    degree-12 side lies 1.7698e-67 below #1037's retained n295.cert.gz).
 
 selected_overrides:
 - n: 29

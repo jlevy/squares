@@ -1,0 +1,59 @@
+{
+  "schema": "cleanroom-relations-1061-v1",
+  "issue": 1061,
+  "bead": "think-l9fk",
+  "all_proved": true,
+  "relations": [
+    {
+      "relation": "L199 = L172 + 1",
+      "smaller_n": 172,
+      "larger_n": 199,
+      "shift": 1,
+      "involves_dependency_only_n259": false,
+      "degree": 5,
+      "shifted_minimal_polynomial_exact_match": true,
+      "shifted_refined_interval_inside_unique_root_bracket": true,
+      "shifted_refined_interval_overlaps_larger_refined_root": true,
+      "identical_field_polynomial": true,
+      "controls": {
+        "wrong_integer_shift_rejected": true,
+        "perturbed_1e-30_interval_disjoint": true
+      },
+      "verdict": "proved-exact-algebraic-identity"
+    },
+    {
+      "relation": "L268 = L129 + 5",
+      "smaller_n": 129,
+      "larger_n": 268,
+      "shift": 5,
+      "involves_dependency_only_n259": false,
+      "degree": 7,
+      "shifted_minimal_polynomial_exact_match": true,
+      "shifted_refined_interval_inside_unique_root_bracket": true,
+      "shifted_refined_interval_overlaps_larger_refined_root": true,
+      "identical_field_polynomial": false,
+      "controls": {
+        "wrong_integer_shift_rejected": true,
+        "perturbed_1e-30_interval_disjoint": true
+      },
+      "verdict": "proved-exact-algebraic-identity"
+    },
+    {
+      "relation": "L292 = L259 + 1",
+      "smaller_n": 259,
+      "larger_n": 292,
+      "shift": 1,
+      "involves_dependency_only_n259": true,
+      "degree": 5,
+      "shifted_minimal_polynomial_exact_match": true,
+      "shifted_refined_interval_inside_unique_root_bracket": true,
+      "shifted_refined_interval_overlaps_larger_refined_root": true,
+      "identical_field_polynomial": false,
+      "controls": {
+        "wrong_integer_shift_rejected": true,
+        "perturbed_1e-30_interval_disjoint": true
+      },
+      "verdict": "proved-exact-algebraic-identity"
+    }
+  ]
+}
