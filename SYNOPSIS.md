@@ -1964,6 +1964,8 @@ case or experiment separately.
 | [zengxiaohan66-ui’s Four-Tilted-Squares Requirement for $n = 18$ (#1131): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md) | dated review record | record | retained | — |
 | [De Winter’s Eight Cut-and-Insert Lower Bounds (#1134): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md) | dated review record | record | retained | — |
 | [Stage 4 Review: Joost de Winter’s Exact Minimal Side Polynomials and $S_d$ Galois Certificates for $n = 83, 84, 86$ (#1128) and $n = 157$ (#1129)](docs/project/reviews/review-2026-12-06-de-winter-1128-1129-exact-polys.md) | dated review record | record | retained | — |
+| [wlo2’s Computer-Assisted Proof of $s(27) = 5+\sqrt2/2$ (#1130): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md) | dated review record | record | retained | — |
+| [De Winter’s Exact Sides for Eleven Existing Packings and n = 261 Local Optimality (#1127 Part 1): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Exact Regularization at 305 Squares](packing/cases/register_candidates/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Drawing Runs for the Exact 127 and 305 Houses](packing/cases/regularized_drawings/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |

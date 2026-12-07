@@ -1,0 +1,156 @@
+{
+  "outer_zip": {
+    "name": "exact-sides-11.zip",
+    "bytes": 5461747,
+    "sha256": "2ecae2c34c431be85d6be76af4b7ee2352baab41282390d276ee9319fe0f42ad"
+  },
+  "inner_zips": [
+    {
+      "name": "n234.zip",
+      "bytes": 7305,
+      "uncompressed_bytes": 73979,
+      "member_count": 6,
+      "sha256": "5f359c9ee503b67993267f22d7e1296a0242e77e0e8b63c5d227a69aff545be7",
+      "large_members": [],
+      "gz_members": []
+    },
+    {
+      "name": "n261.zip",
+      "bytes": 456627,
+      "uncompressed_bytes": 781956,
+      "member_count": 45,
+      "sha256": "0de92fa9741e73a78981250844c14bf5f76414bde21e319588ea2ded8444ec46",
+      "large_members": [
+        [
+          "261-chain.png",
+          250944,
+          234883
+        ],
+        [
+          "witness-v2/n261-rational.yaml",
+          154058,
+          10326
+        ]
+      ],
+      "gz_members": []
+    },
+    {
+      "name": "n83.zip",
+      "bytes": 189935,
+      "uncompressed_bytes": 291624,
+      "member_count": 21,
+      "sha256": "e97b02d5e2515a1928f7a0b3c0dbdc4df85e771ecd775736102743406c62e912",
+      "large_members": [
+        [
+          "n083_exact_limit/chang-coefficients.json.gz",
+          160354,
+          160404
+        ]
+      ],
+      "gz_members": [
+        [
+          "n083_exact_limit/chang-coefficients.json.gz",
+          160354,
+          338963
+        ]
+      ]
+    },
+    {
+      "name": "extra_exact_sides_55_71_86_206_236.zip",
+      "bytes": 1065943,
+      "uncompressed_bytes": 2730917,
+      "member_count": 50,
+      "sha256": "a9998199438a697b33a7868333de4d0d2e22a4ac909b2924b51f177f3fc0a13d",
+      "large_members": [
+        [
+          "n55/stationary.json",
+          561141,
+          84233
+        ],
+        [
+          "n71/system.json",
+          531882,
+          84086
+        ],
+        [
+          "n86/system.json",
+          170894,
+          35029
+        ],
+        [
+          "n206/field-coordinates.json.gz",
+          657452,
+          651324
+        ],
+        [
+          "n236/angle-field-map.json",
+          214429,
+          76163
+        ],
+        [
+          "n236/system.json",
+          139722,
+          22830
+        ]
+      ],
+      "gz_members": [
+        [
+          "n206/field-coordinates.json.gz",
+          657452,
+          2446789
+        ]
+      ]
+    },
+    {
+      "name": "extra_exact_sides_84_86_227_235.zip",
+      "bytes": 3740790,
+      "uncompressed_bytes": 4422088,
+      "member_count": 39,
+      "sha256": "9056eab7b3f3ac9f10fcc2b74c01b79a74e91ccc5bd0a1a06f0df1f0a8fe3247",
+      "large_members": [
+        [
+          "235/n235.minpoly.json.gz",
+          3489586,
+          3479918
+        ],
+        [
+          "attained/227/coordinates.json",
+          205122,
+          27770
+        ],
+        [
+          "attained/84/coordinates.json",
+          178750,
+          23585
+        ],
+        [
+          "attained/86/coordinates.json",
+          254213,
+          28040
+        ]
+      ],
+      "gz_members": [
+        [
+          "235/n235.minpoly.json.gz",
+          3489586,
+          10561236
+        ],
+        [
+          "attained/227/input-witness.yaml.gz",
+          5741,
+          60682
+        ],
+        [
+          "attained/84/input-witness.yaml.gz",
+          18250,
+          124907
+        ],
+        [
+          "attained/86/input-witness.yaml.gz",
+          22247,
+          173993
+        ]
+      ]
+    }
+  ]
+}
