@@ -3290,6 +3290,62 @@ RESULTS: dict[str, Prose] = {
         ),
         diversity="by a Claude agent",
     ),
+    "T-355": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1127](https://github.com/jlevy/squares/issues/1127) (Part 2), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "f077f8770257bf3c6e0a313f656aefa1449df6e9/attachments)"
+        ),
+        producer_route=True,
+        ai=(
+            "Issue 1127 discloses OpenAI GPT-6.2 Astra assistance under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "The first route, `sqpack`’s rational witness verifier, reproduces the "
+            "`packing-witness verify` GMP run recorded in the archive’s "
+            "`squaremath-verification.json`, while the archive also encloses Evan Daniel’s "
+            "two standalone checkers (`verify_cert.py` and `verify_cert2.py`), which were "
+            "not run here. The two maintained routes share certificate parsing, half-angle "
+            "conversion, exact rational arithmetic and separating axes, so they are not "
+            "two independent methods; the 6 December review’s clean-room checker shares no "
+            "code with either route or the source."
+        ),
+        lineage=(
+            "The archive’s `README.md` traces the starting decimal coordinates "
+            "($16.772168302260267\\ldots$, already at the 12-place ceiling "
+            "$16.772168302261$, about $8.11 \\times 10^{-14}$ above this certificate) "
+            "through `prvsiyan/squares-verified-best-of-1105` v51 and `goodpjw2008`’s "
+            "Hopper Records to `jazivxt`’s *Boxed In Sub*, refined with successive linear "
+            "programs and Evan Daniel’s `exactsolve.py` (`--dps 85 --eps 1e-58`). Measured "
+            "here and by the 6 December review, it is T-343’s arrangement re-optimized in "
+            "both centres and angles: nearest centres pair the squares one to one under "
+            "the identity, largest displacement $8.774 \\times 10^{-3}$, largest turn "
+            "$0.6938^\\circ$, all 578 near-contact pairs of T-343 kept and 5 new contacts "
+            "closed, with all 186 upright squares snapped to exact $t = 0$. The side is "
+            "$2.780 \\times 10^{-9}$ below T-343 ($633.09$ times T-343’s contraction "
+            "margin of $4.392 \\times 10^{-12}$, `within_margin: false`) and "
+            "$2.775 \\times 10^{-9}$ below Kaelan Yim’s T-346 compaction (also adopted "
+            "and superseded on 7 December 2026), so under the owner’s option D of "
+            "17 November 2026 it is a new result. Its own contraction margin is "
+            "$1.677 \\times 10^{-57}$ ($\\lambda^{\\ast} \\approx 1 - 10^{-58}$). The modified "
+            "packing data carry CC BY-SA 4.0 rather than the root repository’s MIT "
+            "licence. So Tomáš Kodaj keeps the packing, as JoeGun and Doğa Özden refined "
+            "it, and Joost de Winter is credited with the further refinement and exact "
+            "rational certificate."
+        ),
+        third_route=(
+            ", and the 6 December review’s clean-room checker, written using only the "
+            "Python standard library before any producer script or repository verifier was "
+            "read, decided all 264 unit norms, all 1,056 wall inequalities and all "
+            "34,716 pairs in exact rationals by separating axes and by Sutherland–Hodgman "
+            "convex polygon clipping, confirmed `n264.yaml` identical to `n264.cert`, and "
+            "passed all 12 self-tests and 10 certificate controls"
+        ),
+        diversity="by a Gemini agent, a distinct model family from OpenAI GPT-6.2 Astra",
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -4672,13 +4728,14 @@ CREDITS: dict[int, Credit] = {
         "Joost de Winter’s quadratic certificate of Sergio Fernández Rubio’s packing",
     ),
     # T-343 refines the T-308 packing and retains its finder and improvement credit.
-    # The pass of 7 December 2026 (think-5wwa): Kaelan Yim's compaction of T-343's
-    # arrangement (T-346), every orientation kept, a new result under option D (think-b0w5).
+    # T-346 (7 December 2026, think-5wwa) compacted T-343; T-355 (7 December 2026,
+    # think-g2jf) supersedes T-346 with Joost de Winter's refinement of T-343's arrangement
+    # (#1127 Part 2), re-optimizing both centres and angles (633.09x T-343's margin).
     264: Credit(
         (KODAJ,),
-        (JOEGUN, OZDEN, YIM),
-        "Kaelan Yim’s compaction of Tomáš Kodaj’s packing as JoeGun improved it and Doğa "
-        "Özden further refined it",
+        (JOEGUN, OZDEN, DE_WINTER),
+        "Joost de Winter’s refinement of Tomáš Kodaj’s packing as JoeGun and Doğa Özden "
+        "refined it",
     ),
     267: _couzo("Xu"),
     # T-289 (adopted on 11 November 2026), Doğa Özden's issue 945: a new arrangement relative

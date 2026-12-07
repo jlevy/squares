@@ -1794,19 +1794,19 @@
       "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/algebraic/n263.minpoly.json"
     },
     {
-      "attribution": "Kaelan Yim, https://github.com/vitamoon/vitamoon/blob/d8b657429a91d67d3f73ce006f116a3da8ffa328/n264.cert at d8b657429a91d67d3f73ce006f116a3da8ffa328",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/f077f8770257bf3c6e0a313f656aefa1449df6e9/attachments/n264-rational.zip at f077f8770257bf3c6e0a313f656aefa1449df6e9",
       "kind": "packet-derived-facts",
-      "license_status": "CC-BY-4.0",
+      "license_status": "CC-BY-SA-4.0",
       "listed_n": [
         264
       ],
       "n": 264,
-      "path": "resources/web/yim-s264-upper-bound-2026-12-01/source/n264.cert",
+      "path": "resources/web/de-winter-s264-upper-bound-2026-12-02/source/attachments/n264-rational.zip",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-12-02",
+      "retrieved": "2026-12-07",
       "source_n": 264,
-      "url": "https://github.com/vitamoon/vitamoon/blob/d8b657429a91d67d3f73ce006f116a3da8ffa328/n264.cert"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/f077f8770257bf3c6e0a313f656aefa1449df6e9/attachments/n264-rational.zip"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",

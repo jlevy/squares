@@ -732,7 +732,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/154.html | cases/154.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/155.html | cases/155.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/156.html | cases/156.html | record | overview | 2026-10-03 | 2026-11-18 | live |
-| cases/157.html | cases/157.html | record | overview | 2026-10-03 | 2026-11-11 | live |
+| cases/157.html | cases/157.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/158.html | cases/158.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/159.html | cases/159.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/16.html | cases/16.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -757,7 +757,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/177.html | cases/177.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/178.html | cases/178.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/179.html | cases/179.html | record | overview | 2026-10-03 | 2026-11-21 | live |
-| cases/18.html | cases/18.html | record | overview | 2026-10-03 | 2026-12-02 | live |
+| cases/18.html | cases/18.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/180.html | cases/180.html | record | overview | 2026-10-03 | 2026-11-18 | live |
 | cases/181.html | cases/181.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/182.html | cases/182.html | record | overview | 2026-10-03 | 2026-10-25 | live |
@@ -974,10 +974,10 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/80.html | cases/80.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/81.html | cases/81.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/82.html | cases/82.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/83.html | cases/83.html | record | overview | 2026-10-03 | 2026-10-14 | live |
-| cases/84.html | cases/84.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/83.html | cases/83.html | record | overview | 2026-10-03 | 2026-12-07 | live |
+| cases/84.html | cases/84.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/85.html | cases/85.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/86.html | cases/86.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/86.html | cases/86.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/87.html | cases/87.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/88.html | cases/88.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/89.html | cases/89.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -1487,6 +1487,13 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-344.html | result/t-344.html | result | overview | 2026-11-22 | 2026-11-22 | live |
 | result/t-345.html | result/t-345.html | result | overview | 2026-12-02 | 2026-12-02 | live |
 | result/t-346.html | result/t-346.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-355.html | result/t-355.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-356.html | result/t-356.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-357.html | result/t-357.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-358.html | result/t-358.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-359.html | result/t-359.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-360.html | result/t-360.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-361.html | result/t-361.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |

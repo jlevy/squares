@@ -1,0 +1,45 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/build_known_best_atlas.py
+  - packing/devtools/default_drawings.py
+  - packing/devtools/site_resources.py
+  - packing/devtools/upper_bound_houses.py
+  - packing/devtools/upper_bound_reports.py
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Lane import-1127-n264 (think-g2jf) registers T-355, Joost de Winter's exact rational
+  refinement at 264 (JoostdeWinter/square-packing@f077f87, #1127 Part 2, CC BY-SA 4.0
+  packing data), adopts it as the house at n=264 on 7 December 2026 superseding T-346,
+  admits its grid-slack 5-degree regularized view (grid-slack-adopt-2026-12-07-n264-grid-5)
+  and removes 264 from default_drawings.SETTLED, updates the print-credit hold at 264,
+  updates the screen finding total for n=264, adds the zip-member adapter and CC-BY-SA-4.0
+  licence recognition, updates JoostdeWinter/square-packing in site_resources.OTHER_PROJECTS,
+  and updates issue #1127 in result-requests.yaml. Against branch base
+  2f1dfb8e659251a711cc53deb337ca3835a3db9d, devtools.compare_paper_renders rendered each of
+  the four papers twice with this branch's candidate inputs and once with the baseline bytes
+  swapped in. The Optimality Review, the Threshold-Bound Review and the Methods Survey are
+  43 files each, byte-identical across the three renders. The Lower-Bounds Explainer is 55
+  files, deterministic, and differs from the baseline only in
+  papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md, where the
+  live register tally moves from 346 to 347 results (matching
+  2026-12-07-i264-think-5wwa-yim-n264.yaml). All inputs were restored after each baseline
+  render. No PDF was printed and no paper's version changes.
