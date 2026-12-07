@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **331** programs: **60** external and **271** first-party; **235** decide claims and **96** check premises.
-- **854** of **1115** evidence entries name the programs that verified them: 438 independently re-implemented, 332 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **335** programs: **60** external and **275** first-party; **238** decide claims and **97** check premises.
+- **859** of **1122** evidence entries name the programs that verified them: 443 independently re-implemented, 332 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 165 | 179 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 155 | 177 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 167 | 181 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 156 | 178 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -363,6 +363,10 @@ second implementation agrees.
 | [`V-wlo2-1112-review-premises`](#v-wlo2-1112-review-premises) | r1112_premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-wlo2-1112-review-clean-coverage`](#v-wlo2-1112-review-clean-coverage) | r1112_clean_coverage.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-wlo2-1112-review-replay`](#v-wlo2-1112-review-replay) | r1112_replay_and_audit.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
+| [`V-n228-algebraic-reader`](#v-n228-algebraic-reader) | devtools.n228_algebraic_report | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-n228-independent-review`](#v-n228-independent-review) | checker.py.txt (frozen degree-seven full-corpus successor) | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-geiserx-1037-five-independent-review`](#v-geiserx-1037-five-independent-review) | verify_five_and_alg297.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1061-review-exact`](#v-de-winter-1061-review-exact) | cleanroom_exact_1061.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -1708,6 +1712,8 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-geiserx-1037-quadratic-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both original quadratic configurations and their two full-certificate gross controls. | T-344 |
 | `E-evand-1135-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 8 of 8: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
 | `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
+| `E-de-winter-1038-algebraic-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The original n228 degree-seven certificate and both full-n228 gross mutations through the maintained exact field route. | T-368 |
+| `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1877,6 +1883,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
 | `E-evand-1135-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 8 of 8: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
 | `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
+| `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -6583,6 +6590,66 @@ Post-freeze comparison and audit harness for issue #1112: verifies bit-for-bit a
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n031-wlo2-1112-review-sample` | replayed here | re-implemented, sharing named components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+
+### `V-n228-algebraic-reader`
+
+**devtools.n228_algebraic_report** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Admits only the n228 attachment, binds its decoded original JSON to the retained ZIP member and comment, preserves its exact degree-seven field, side and all 228 centered bases, and compares the rebuilt Witness/v2 fact and declaration. It supplies the existing exact-side and house interfaces and decides no geometric inequality.
+
+- Source: [`packing/devtools/n228_algebraic_report.py`](../../packing/devtools/n228_algebraic_report.py)
+- Versions run: this repository's commits, which Git holds
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1038-algebraic-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The original n228 degree-seven certificate and both full-n228 gross mutations through the maintained exact field route. | T-368 |
+
+### `V-n228-independent-review`
+
+**checker.py.txt (frozen degree-seven full-corpus successor)** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Independently written GMP-rational quotient arithmetic, Rabin irreducibility modulo 3, rational Sturm root isolation and interval signs; exact unit bases, all 3,648 corner-wall inequalities, four axes for every one of 25,878 pairs, and eleven predeclared controls. The full successor preserves all 32 arithmetic, geometry and control definitions from the frozen sample.
+
+- Source: [`packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/checker.py.txt`](../../packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/checker.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md`](../../docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md)
+- Independence: its authors read mathematics, specification, certificate-format, producer-output, earlier-review; it shares none of the producer’s code; written by Codex (OpenAI) (Separately prompted independent-checker author resume_228_review; the frozen record does not identify a precise model or reasoning tier.), with its own prompt and code; authorship in common with the producer’s: system-family, The contributor credits Codex under de Winter's direction. The independent author disclosed exposure to the earlier independent rational implementation, maintained verdict and field metadata, some original encoding and the successful frozen sample. No contributor or maintained geometry program was read or reused during this assignment. The full successor preserves all 32 arithmetic, geometry and control definitions from the frozen sample. Shared general-purpose GMP rational arithmetic is not contributor geometry code.
+- Note: The existing retained freeze and admission records bind scientific execution bytes. No new first-party Git-blob or source-hash acceptance gate is introduced by registration.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1038-independent-algebraic-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The original degree-seven 228-square certificate, with every unit, wall and unordered pair plus all eleven predeclared controls. | T-368 |
+
+### `V-geiserx-1037-five-independent-review`
+
+**verify_five_and_alg297.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room Python verifier for the five remaining rational certificates of issue #1037 (n = 204, 210, 264, 295, 297), their alternate corner YAML encodings, the 200-digit algebraic/n297.cert, and the degree-70 algebraic certificate n297.minpoly.json.gz over Q[t]/(f(t)). Verifies attachment and member custody, exact unit-squareness, all vertex containment bounds, all unordered pairs (exact Fraction separating axes for rationals; 1024-bit certified dyadic intervals plus exact denominator-cleared polynomial zeros mod f(t) for degree-70 contacts), exact Mobius-Descartes root isolation, the rational side formula S_297 = (7t^2+28t-19)/(t^2+2t-1), exact divisibility of the degree-70 side polynomial by f(t), both bivariate angular equations, and 40 predeclared controls.
+
+- Source: [`packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt`](../../packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md`](../../docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (Isolated Stage 4 mathematical review lane (think-36ui).), with its own prompt and code; authorship in common with the producer’s: none, Producer used OpenAI GPT-6.2 Sol and Anthropic Claude; this clean-room reviewer ran on Gemini (Google) with zero sqpack imports and without reading producer verification scripts.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-geiserx-1037-five-independent-feasibility` | replayed here | independently re-implemented, clean-room | full, 7 of 7: All five remaining rational certificates, alternate YAML corner encodings, algebraic/n297.cert, and the complete degree-70 algebraic n297.minpoly.json.gz configuration plus all 40 predeclared controls. | T-370 |
+
+### `V-de-winter-1061-review-exact`
+
+**cleanroom_exact_1061.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact Q[t]/(f) number-field and side-relation verifier (Python stdlib, gmpy2, mpmath.iv, sympy.polys.galoistools.gf_irreducible_p; zero imports from sqpack or devtools) for all twelve retained #1061 .minpoly.json.gz files (ten low-degree counts 129..295, dependency-only 259, and degree-44 n = 109 read directly without the 8 MB reader ceiling): verifies SHA-256 custody, 9 synthetic Q(sqrt(2)) self-tests, primitive irreducibility over Q mod p for all 24 minimal polynomials, unique root isolation via exact endpoint signs and 1,200-bit outward-rounded derivative enclosures (centered Taylor for degree-44 n = 109), S.poly(S.in_K) == 0 mod f, exact unit norms, full zero-tolerance no-distance-filter geometry proving every wall and pair contact identically zero mod f, 60 whole-configuration negative controls (5 per count on full n-square layouts), and all three shifted-polynomial side identities L199 = L172 + 1, L268 = L129 + 5, and L292 = L259 + 1 with shift controls.
+
+- Source: [`packing/resources/web/de-winter-1061-review-2026-12-07/programs/cleanroom_exact_1061.py`](../../packing/resources/web/de-winter-1061-review-2026-12-07/programs/cleanroom_exact_1061.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md`](../../docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the blind stage 4 review lane import-1061 of 7 December 2026 (think-l9fk)), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) directly from the retained .minpoly.json.gz mathematical data files without importing sqpack/devtools or reading any producer verification script.
+- Note: Kept with receipts out/cleanroom-exact-1061-receipt.json and out/cleanroom-relations-receipt.json in de-winter-1061-review-2026-12-07.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1061-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q[t]/(f) number-field verification of all 11 requested counts (109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295) plus dependency-only 259: SHA-256 custody, 9 synthetic self-tests, primitive irreducibility mod p for all 24 minimal polynomials (including degree-44 n = 109 mod 743), unique root isolation and centered-Taylor derivative enclosure, exact S.poly(S.in_K) == 0 mod f, exact unit norms, full zero-tolerance no-distance-filter wall and pair geometry proving every contact identically zero mod f, 60 whole-configuration negative controls (5 per count on full n-square layouts), and all three exact shifted-polynomial side identities (L199 = L172 + 1, L268 = L129 + 5, L292 = L259 + 1) with 6 shift controls | T-371 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

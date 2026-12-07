@@ -21613,10 +21613,10 @@ occurrences:
     path: packing/frontier/n-204.md
     record_key: '204'
     field: /reported_upper_bound/found_by/0
-  expected_text: Tomáš Kodaj
+  expected_text: Sergio Fernández Rubio
   start: 0
-  end: 11
-  label: Tomáš Kodaj
+  end: 22
+  label: Sergio Fernández Rubio
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -21625,10 +21625,10 @@ occurrences:
     path: packing/frontier/n-204.md
     record_key: '204'
     field: /reported_upper_bound/improved_by/0
-  expected_text: JoeGun
+  expected_text: Joost de Winter
   start: 0
-  end: 6
-  label: JoeGun
+  end: 15
+  label: Joost de Winter
   role: construction-improver
   disposition: unresolved
   evidence: []
@@ -21863,10 +21863,10 @@ occurrences:
     path: packing/frontier/n-210.md
     record_key: '210'
     field: /reported_upper_bound/found_by/0
-  expected_text: Mishapolk
+  expected_text: Sergio Fernández Rubio
   start: 0
-  end: 9
-  label: Mishapolk
+  end: 22
+  label: Sergio Fernández Rubio
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -21888,6 +21888,18 @@ occurrences:
   note: Reviewed packing/frontier/n-210.md [210] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+- origin:
+    path: packing/frontier/n-210.md
+    record_key: '210'
+    field: /reported_upper_bound/improved_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-211.md
     record_key: '211'
@@ -22248,6 +22260,18 @@ occurrences:
   note: Reviewed 2026-10-21 against the named profile sources; the printed source
     text and credit role are retained.
   contributor_id: trevor-green
+- origin:
+    path: packing/frontier/n-228.md
+    record_key: '228'
+    field: /reported_upper_bound/improved_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-229.md
     record_key: '229'
@@ -23956,10 +23980,10 @@ occurrences:
     path: packing/frontier/n-295.md
     record_key: '295'
     field: /reported_upper_bound/found_by/0
-  expected_text: Mishapolk
+  expected_text: Sergio Fernández Rubio
   start: 0
-  end: 9
-  label: Mishapolk
+  end: 22
+  label: Sergio Fernández Rubio
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -23982,6 +24006,18 @@ occurrences:
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
 - origin:
+    path: packing/frontier/n-295.md
+    record_key: '295'
+    field: /reported_upper_bound/improved_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
     path: packing/frontier/n-296.md
     record_key: '296'
     field: /reported_lower_bound/proved_by/0
@@ -24002,10 +24038,10 @@ occurrences:
     path: packing/frontier/n-297.md
     record_key: '297'
     field: /reported_upper_bound/found_by/0
-  expected_text: Joost de Winter
+  expected_text: Sergio Fernández Rubio
   start: 0
-  end: 15
-  label: Joost de Winter
+  end: 22
+  label: Sergio Fernández Rubio
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -24027,6 +24063,18 @@ occurrences:
   note: Reviewed packing/frontier/n-297.md [297] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+- origin:
+    path: packing/frontier/n-297.md
+    record_key: '297'
+    field: /reported_upper_bound/improved_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-298.md
     record_key: '298'
@@ -36268,6 +36316,183 @@ occurrences:
   expected_text: wlo2 after Hosono, Tokoharu, Ozden, Levy
   start: 36
   end: 40
+  label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    field: /credit
+  expected_text: de Winter after jazivxt, Ozden
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    field: /credit
+  expected_text: de Winter after jazivxt, Ozden
+  start: 16
+  end: 23
+  label: jazivxt
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    field: /credit
+  expected_text: de Winter after jazivxt, Ozden
+  start: 25
+  end: 30
+  label: Ozden
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 16
+  end: 27
+  label: Samanyu-dev
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 29
+  end: 37
+  label: Ostashev
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 39
+  end: 50
+  label: PingYou Ltd
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 52
+  end: 61
+  label: Mishapolk
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 63
+  end: 69
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 71
+  end: 76
+  label: Ozden
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 78
+  end: 93
+  label: Fernandez Rubio
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 95
+  end: 99
   label: Levy
   role: prerequisite
   disposition: unresolved

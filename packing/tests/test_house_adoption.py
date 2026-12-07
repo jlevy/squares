@@ -867,11 +867,19 @@ def test_a_refresh_brings_a_lane_to_the_writers_text_of_the_same_side() -> None:
     assert isinstance(side, Fraction)
     literal = adopt.exact_form(side)
     assert committed.count(f"exact_form: {literal}\n") == 2
-    assert adopt.refreshed(move, committed) == committed
+    # T-371 (#1061, think-l9fk) added an exact-side section and two evidence entries after
+    # T-370's adoption pass; strip that post-adoption registration before testing `refreshed`.
+    ev_tail = "  - E-de-winter-1061-exact-report\n  - E-de-winter-1061-review-replay\n"
+    assert ev_tail in committed
+    adopted = committed.replace(ev_tail, "", 1)
+    sec_start = adopted.index("\n## Exact Algebraic Side\n")
+    sec_end = adopted.index("\n<!-- This document follows common-doc-guidelines.md.", sec_start)
+    adopted = adopted[:sec_start] + adopted[sec_end:]
+    assert adopt.refreshed(move, adopted) == adopted
     unreduced = f"{side.numerator * 2}/{side.denominator * 2}"
     assert adopt.form_side(unreduced) == side
-    restated = committed.replace(f"exact_form: {literal}\n", f"exact_form: {unreduced}\n")
-    assert adopt.refreshed(move, restated) == committed
+    restated = adopted.replace(f"exact_form: {literal}\n", f"exact_form: {unreduced}\n")
+    assert adopt.refreshed(move, restated) == adopted
     # A lane that differs in more than its form is not this refresh's to rewrite.
     moved = restated.replace("    - E-geiserx-1037-original-report\n", "    - E-elsewhere\n", 1)
     assert f"exact_form: {unreduced}" in adopt.refreshed(move, moved)
@@ -2592,6 +2600,26 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "Since 7 December 2026 the register also holds [`T-363`]",
         ),
     ),
+    (109, "T-335"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
+    (129, "T-186"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
     (157, "T-293"): (
         (
             (
@@ -2600,6 +2628,36 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             ),
             "[de Winter n157 exact side 2026-12-02]",
             "Since 7 December 2026 the register also holds [`T-357`]",
+        ),
+    ),
+    (172, "T-286"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
+    (175, "T-267"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
+    (199, "T-285"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
         ),
     ),
     (206, "T-174"): (
@@ -2642,6 +2700,16 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "Since 7 December 2026 the register also holds [`T-363`]",
         ),
     ),
+    (237, "T-295"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
     (261, "T-351"): (
         (
             (
@@ -2652,6 +2720,56 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             ),
             "[de Winter exact sides 11 2026-12-02]",
             "## Exact Algebraic Side and Local Optimality (T-363, T-364)",
+        ),
+    ),
+    (262, "T-319"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
+    (268, "T-331"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
+    (269, "T-297"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
+    (292, "T-323"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
+        ),
+    ),
+    (295, "T-370"): (
+        (
+            (
+                "E-de-winter-1061-exact-report",
+                "E-de-winter-1061-review-replay",
+            ),
+            "[de Winter exact constructions 1061 2026-11-21]",
+            "## Exact Algebraic Side",
         ),
     ),
     (305, "T-309"): (
