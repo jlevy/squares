@@ -76,7 +76,7 @@ Issues, PRs and supporting records: [Issue \#1117](https://github.com/jlevy/squa
 
 <a id="changelog-entry-wlo2-s27-exact-optimality"></a>
 
-#### Global Optimality for 27 Unit Squares: s(27) = 5 + √2/2
+#### Global Optimality Proved for 27 Unit Squares
 
 Significance S5: Closes global optimality for 27 unit squares, open since Frits Göbel&\#x27;s 1979 diagonal-strip construction, raising the verified lower bound from 1131/200 (T-233, Hosono) to 5 + sqrt(2)/2 (about 5.70710678) — only the fourth non-integer exact value proved in the sequence after 5, 10, and 11 — with complete exact C++ replay here in 6.15 CPU-h and an accepted blind stage 4 mathematical review (T-367, V3/C3).
 

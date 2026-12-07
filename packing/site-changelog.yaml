@@ -8,7 +8,7 @@ repository: https://github.com/jlevy/squares
 entries:
   - id: wlo2-s27-exact-optimality
     date: '2026-12-07'
-    title: 'Global Optimality for 27 Unit Squares: s(27) = 5 + √2/2'
+    title: Global Optimality Proved for 27 Unit Squares
     significance:
       score: 5
       rationale: >-
