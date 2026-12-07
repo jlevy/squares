@@ -1,0 +1,304 @@
+{
+  "schema": "r1134-replay-pricing/v1",
+  "host": "Apple Silicon arm64 (10 cores, Apple clang 21.0.0 -O3)",
+  "benchmark_wall_sec": 303.97,
+  "benchmark_child_cpu_sec": 260.94,
+  "n58_7953_exact_counterexample": {
+    "found": false,
+    "side": "7953/1000",
+    "px": "5855493595/1073741824",
+    "py": "4695373617/1073741824",
+    "px_float": 5.453353370539844,
+    "py_float": 4.372907445766032,
+    "t": "0",
+    "legal_in_board_at_t0": true,
+    "exact_true_square_mass_float": 1.0045945857815546,
+    "exact_true_square_deficit": -0.004594585781554644,
+    "exact_octagon_mass_float": 1.0000008329190522,
+    "gram_stderr_line": "unresolved 5855493595 4695373617 bound 127557114380947"
+  },
+  "per_count": {
+    "53": {
+      "pre_cut": {
+        "registered_201_measured_cpu_sec": 5.733,
+        "registered_201_est_cpu_sec": 54.87,
+        "registered_201_sampled_nodes": 389849,
+        "filed_boundary_100pct_cpu_sec": 1.054,
+        "filed_boundary_100pct_nodes": 77900,
+        "boundary_steps_total": 7,
+        "boundary_refined_children": 588,
+        "estimated_boundary_all_with_single_cpu_sec": 18.27,
+        "estimated_pre_cut_cpu_sec": 73.14
+      },
+      "cut_stages": {
+        "total_cut_intervals": 4262,
+        "sampled_cut_intervals": 123,
+        "estimated_cut_cpu_sec": 301.83,
+        "stages": [
+          {
+            "stage": 0,
+            "total_intervals": 1448,
+            "sampled_intervals": 42,
+            "measured_cpu_sec": 1.97,
+            "sampled_nodes": 126910,
+            "estimated_stage_cpu_sec": 67.91
+          },
+          {
+            "stage": 1,
+            "total_intervals": 2814,
+            "sampled_intervals": 81,
+            "measured_cpu_sec": 6.733,
+            "sampled_nodes": 309871,
+            "estimated_stage_cpu_sec": 233.92
+          }
+        ]
+      },
+      "estimated_total_cpu_sec": 375.0,
+      "estimated_total_cpu_min": 6.25,
+      "estimated_total_cpu_hours": 0.104
+    },
+    "55": {
+      "pre_cut": {
+        "registered_201_measured_cpu_sec": 2.857,
+        "registered_201_est_cpu_sec": 27.35,
+        "registered_201_sampled_nodes": 228759,
+        "filed_boundary_100pct_cpu_sec": 0.549,
+        "filed_boundary_100pct_nodes": 40596,
+        "boundary_steps_total": 7,
+        "boundary_refined_children": 332,
+        "estimated_boundary_all_with_single_cpu_sec": 9.3,
+        "estimated_pre_cut_cpu_sec": 36.65
+      },
+      "cut_stages": {
+        "total_cut_intervals": 6806,
+        "sampled_cut_intervals": 198,
+        "estimated_cut_cpu_sec": 546.22,
+        "stages": [
+          {
+            "stage": 0,
+            "total_intervals": 6806,
+            "sampled_intervals": 198,
+            "measured_cpu_sec": 15.891,
+            "sampled_nodes": 1050036,
+            "estimated_stage_cpu_sec": 546.22
+          }
+        ]
+      },
+      "estimated_total_cpu_sec": 582.9,
+      "estimated_total_cpu_min": 9.71,
+      "estimated_total_cpu_hours": 0.162
+    },
+    "56": {
+      "pre_cut": {
+        "registered_201_measured_cpu_sec": 4.355,
+        "registered_201_est_cpu_sec": 41.68,
+        "registered_201_sampled_nodes": 269379,
+        "filed_boundary_100pct_cpu_sec": 0.999,
+        "filed_boundary_100pct_nodes": 81060,
+        "boundary_steps_total": 7,
+        "boundary_refined_children": 724,
+        "estimated_boundary_all_with_single_cpu_sec": 17.78,
+        "estimated_pre_cut_cpu_sec": 59.46
+      },
+      "cut_stages": {
+        "total_cut_intervals": 6876,
+        "sampled_cut_intervals": 200,
+        "estimated_cut_cpu_sec": 731.3,
+        "stages": [
+          {
+            "stage": 0,
+            "total_intervals": 6876,
+            "sampled_intervals": 200,
+            "measured_cpu_sec": 21.271,
+            "sampled_nodes": 1026446,
+            "estimated_stage_cpu_sec": 731.3
+          }
+        ]
+      },
+      "estimated_total_cpu_sec": 790.8,
+      "estimated_total_cpu_min": 13.18,
+      "estimated_total_cpu_hours": 0.22
+    },
+    "57": {
+      "pre_cut": {
+        "base_proof_dirs": 221,
+        "base_proof_sampled": 45,
+        "base_proof_measured_cpu_sec": 8.957,
+        "base_proof_sampled_nodes": 426287,
+        "base_proof_est_cpu_sec": 43.99,
+        "base_proof_full_replay_exact_node_match": false,
+        "filed_boundary_100pct_cpu_sec": 1.095,
+        "filed_boundary_100pct_nodes": 85684,
+        "boundary_steps_total": 8,
+        "boundary_refined_children": 1809,
+        "estimated_boundary_all_cpu_sec": 11.55,
+        "estimated_pre_cut_cpu_sec": 55.55
+      },
+      "cut_stages": {
+        "total_cut_intervals": 4194,
+        "sampled_cut_intervals": 124,
+        "estimated_cut_cpu_sec": 590.61,
+        "stages": [
+          {
+            "stage": 0,
+            "total_intervals": 1344,
+            "sampled_intervals": 40,
+            "measured_cpu_sec": 4.972,
+            "sampled_nodes": 225702,
+            "estimated_stage_cpu_sec": 167.07
+          },
+          {
+            "stage": 1,
+            "total_intervals": 2850,
+            "sampled_intervals": 84,
+            "measured_cpu_sec": 12.483,
+            "sampled_nodes": 515716,
+            "estimated_stage_cpu_sec": 423.54
+          }
+        ]
+      },
+      "estimated_total_cpu_sec": 646.2,
+      "estimated_total_cpu_min": 10.77,
+      "estimated_total_cpu_hours": 0.179
+    },
+    "58": {
+      "pre_cut": {
+        "seed_intervals": 1491,
+        "seed_cover": {
+          "count": 1491,
+          "max_k": 11232,
+          "right_endpoint": "68973/166400",
+          "covers_pi_over_4": true
+        },
+        "seed_sampled": 60,
+        "seed_measured_cpu_sec": 19.749,
+        "seed_sampled_nodes": 570740,
+        "estimated_pre_cut_cpu_sec": 490.76
+      },
+      "cut_stages": {
+        "total_cut_intervals": 7042,
+        "sampled_cut_intervals": 204,
+        "estimated_cut_cpu_sec": 784.81,
+        "stages": [
+          {
+            "stage": 0,
+            "total_intervals": 7042,
+            "sampled_intervals": 204,
+            "measured_cpu_sec": 22.735,
+            "sampled_nodes": 675690,
+            "estimated_stage_cpu_sec": 784.81
+          }
+        ]
+      },
+      "estimated_total_cpu_sec": 1275.6,
+      "estimated_total_cpu_min": 21.26,
+      "estimated_total_cpu_hours": 0.354
+    },
+    "93": {
+      "pre_cut": {
+        "base_proof_dirs": 160,
+        "base_proof_sampled": 32,
+        "base_proof_measured_cpu_sec": 6.789,
+        "base_proof_sampled_nodes": 342038,
+        "base_proof_est_cpu_sec": 33.95,
+        "base_proof_full_replay_exact_node_match": false,
+        "filed_boundary_100pct_cpu_sec": 0.755,
+        "filed_boundary_100pct_nodes": 60308,
+        "boundary_steps_total": 5,
+        "boundary_refined_children": 193,
+        "estimated_boundary_all_cpu_sec": 4.04,
+        "estimated_pre_cut_cpu_sec": 37.99
+      },
+      "cut_stages": {
+        "total_cut_intervals": 1372,
+        "sampled_cut_intervals": 40,
+        "estimated_cut_cpu_sec": 134.49,
+        "stages": [
+          {
+            "stage": 0,
+            "total_intervals": 1372,
+            "sampled_intervals": 40,
+            "measured_cpu_sec": 3.921,
+            "sampled_nodes": 203680,
+            "estimated_stage_cpu_sec": 134.49
+          }
+        ]
+      },
+      "estimated_total_cpu_sec": 172.5,
+      "estimated_total_cpu_min": 2.87,
+      "estimated_total_cpu_hours": 0.048
+    },
+    "132": {
+      "pre_cut": {
+        "base_proof_dirs": 113,
+        "base_proof_sampled": 113,
+        "base_proof_measured_cpu_sec": 79.718,
+        "base_proof_sampled_nodes": 1225355,
+        "base_proof_est_cpu_sec": 79.72,
+        "base_proof_full_replay_exact_node_match": true,
+        "filed_boundary_100pct_cpu_sec": 1.56,
+        "filed_boundary_100pct_nodes": 52654,
+        "boundary_steps_total": 7,
+        "boundary_refined_children": 250,
+        "estimated_boundary_all_cpu_sec": 12.15,
+        "estimated_pre_cut_cpu_sec": 91.87
+      },
+      "cut_stages": {
+        "total_cut_intervals": 1298,
+        "sampled_cut_intervals": 38,
+        "estimated_cut_cpu_sec": 222.24,
+        "stages": [
+          {
+            "stage": 0,
+            "total_intervals": 1298,
+            "sampled_intervals": 38,
+            "measured_cpu_sec": 6.506,
+            "sampled_nodes": 128192,
+            "estimated_stage_cpu_sec": 222.24
+          }
+        ]
+      },
+      "estimated_total_cpu_sec": 314.1,
+      "estimated_total_cpu_min": 5.24,
+      "estimated_total_cpu_hours": 0.087
+    },
+    "133": {
+      "pre_cut": {
+        "base_proof_dirs": 121,
+        "base_proof_sampled": 25,
+        "base_proof_measured_cpu_sec": 20.228,
+        "base_proof_sampled_nodes": 323455,
+        "base_proof_est_cpu_sec": 97.9,
+        "base_proof_full_replay_exact_node_match": false,
+        "filed_boundary_100pct_cpu_sec": 1.331,
+        "filed_boundary_100pct_nodes": 43132,
+        "boundary_steps_total": 6,
+        "boundary_refined_children": 179,
+        "estimated_boundary_all_cpu_sec": 8.87,
+        "estimated_pre_cut_cpu_sec": 106.77
+      },
+      "cut_stages": {
+        "total_cut_intervals": 1348,
+        "sampled_cut_intervals": 39,
+        "estimated_cut_cpu_sec": 254.91,
+        "stages": [
+          {
+            "stage": 0,
+            "total_intervals": 1348,
+            "sampled_intervals": 39,
+            "measured_cpu_sec": 7.375,
+            "sampled_nodes": 163261,
+            "estimated_stage_cpu_sec": 254.91
+          }
+        ]
+      },
+      "estimated_total_cpu_sec": 361.7,
+      "estimated_total_cpu_min": 6.03,
+      "estimated_total_cpu_hours": 0.1
+    }
+  },
+  "grand_total_estimated_cpu_sec": 4518.6,
+  "grand_total_estimated_cpu_min": 75.31,
+  "grand_total_estimated_cpu_hours": 1.255,
+  "grand_total_estimated_cpu_hours_high_1_5x": 1.883
+}

@@ -1,0 +1,55 @@
+{
+  "initial_64": {
+    "status": "VALID_ALL_64_ROWS",
+    "bins": 64,
+    "tiles": 33,
+    "core_vertices_total": 552,
+    "init_polygons_checked": 2112,
+    "min_v1_slack_grid_units": 0.052830188679245285,
+    "min_v2_slack_scaled_units": 0.0
+  },
+  "fine_128_spec_5_6": {
+    "G": 128,
+    "D": 1000000,
+    "M": 100000,
+    "kappa": 50391625000,
+    "rho_c": "63999616/129",
+    "variants": {
+      "exact_half_away": {
+        "status": "VALID_ALL_128_ROWS",
+        "non_centrally_symmetric_cores": 0,
+        "min_v1_slack_grid_units": 18.0,
+        "min_v2_slack_scaled_units": 2157340.74,
+        "min_wall_d0_slack_grid_units": 0.0
+      },
+      "exact_half_up": {
+        "status": "VALID_ALL_128_ROWS",
+        "non_centrally_symmetric_cores": 0,
+        "min_v1_slack_grid_units": 18.0,
+        "min_v2_slack_scaled_units": 2157340.74,
+        "min_wall_d0_slack_grid_units": 0.0
+      },
+      "exact_half_even": {
+        "status": "VALID_ALL_128_ROWS",
+        "non_centrally_symmetric_cores": 0,
+        "min_v1_slack_grid_units": 18.0,
+        "min_v2_slack_scaled_units": 2157340.74,
+        "min_wall_d0_slack_grid_units": 0.0
+      },
+      "double_trig_llround": {
+        "status": "VALID_ALL_128_ROWS",
+        "non_centrally_symmetric_cores": 0,
+        "min_v1_slack_grid_units": 18.0,
+        "min_v2_slack_scaled_units": 2157340.74,
+        "min_wall_d0_slack_grid_units": 0.0
+      }
+    },
+    "controls": {
+      "inflated_core_rejected": true,
+      "inflated_core_slack": -35.0,
+      "lowered_kappa_rejected": true,
+      "lowered_kappa_slack": -7599778.76
+    }
+  },
+  "elapsed_seconds": 0.838
+}

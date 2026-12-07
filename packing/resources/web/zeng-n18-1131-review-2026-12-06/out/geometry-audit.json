@@ -1,0 +1,32 @@
+{
+  "marks_and_wall_exclusion": {
+    "L_exact": "30143/6250",
+    "L_gt_H": true,
+    "pitch_exact": "28229/30000",
+    "marks_grid_tested": 2001,
+    "f_at_1": "1",
+    "f_at_sqrt2_lower_bound": 1.0027735612704531,
+    "edge": "99999/100000",
+    "rho_sqrt2_lower_bound": 0.29566649072121376,
+    "wall_exclusion_holds": true,
+    "wall_exclusion_control_fails_at_4p9": true
+  },
+  "angle_bands_and_cores": {
+    "THIRD_EDGES": {
+      "bands": 6,
+      "samples_verified": 250,
+      "max_core_corner_proj_le_half": 0.49846172050644894
+    },
+    "REFINE_EDGES": {
+      "bands": 11,
+      "samples_verified": 460,
+      "max_core_corner_proj_le_half": 0.4996078491680251
+    }
+  },
+  "separation_and_rounding": {
+    "disk_axes_contacts_verified": 328,
+    "flat_tilted_contacts_verified": 196,
+    "shared_line_chords_verified": 2192,
+    "pair_support_angle_pairs_verified": 1296
+  }
+}

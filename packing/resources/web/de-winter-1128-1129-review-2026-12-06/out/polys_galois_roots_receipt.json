@@ -1,0 +1,1336 @@
+{
+  "schema": "clean-room-poly-galois-roots-v1",
+  "elapsed_seconds": 359.981,
+  "provenance": {
+    "exact_83_84_86_zip": {
+      "bytes": 2714275,
+      "sha256": "dc1e456c7e1ecb9e970c24752a7a6e0c443c6f42f922c35680b05c313bb20d19",
+      "matches_source_sha256sums": true
+    },
+    "exact_157_degree_734_zip": {
+      "bytes": 4779552,
+      "sha256": "6d7dd304b79fb2291593f54092c66427bed67bcabba92a898a0243a00e5f1f51",
+      "matches_source_sha256sums": true
+    },
+    "n83_original_svg": {
+      "bytes": 350947,
+      "sha256": "8f3274fa8ddd2c348eda4dc50e4c298438cc95afbd8d94b70bf693e53bb5020c",
+      "matches_repo_kingbird_pin": true
+    },
+    "n83_svg_polynomial_matches_side_json": true,
+    "n83_svg_sign_relation": 1,
+    "n157_candidate_S_matches_side_json": true
+  },
+  "cases": {
+    "n83_side": {
+      "label": "n83_side",
+      "degree": 672,
+      "coefficients_count": 673,
+      "content": 1,
+      "is_primitive": true,
+      "leading_sign": 1,
+      "height_digits": 724,
+      "local_isolation": {
+        "center_prefix": "9.634757648631082029260083793795313931964028324405",
+        "radius": "1e-95",
+        "endpoint_signs": [
+          1,
+          -1
+        ],
+        "descartes_sign_variations": 1,
+        "derivative_excludes_zero_on_interval": false,
+        "unique_simple_root_proved": false
+      },
+      "global_real_roots": {
+        "claimed_total": 52,
+        "verified_total": 52,
+        "claimed_index": 27,
+        "verified_index": 27,
+        "matches_claim": true,
+        "isolation_seconds": 21.962
+      },
+      "house_comparison": {
+        "relation": "house_strictly_above_root",
+        "root_80_digits": "9.6347576486310820292600837937953139319640283244057932322048456426253847090417231",
+        "root_interval_width": "2.0e-95",
+        "gap_house_minus_root": "9.6347576486686068036e-20",
+        "gap_interval_width": "2.0e-95",
+        "gap_strictly_positive": true
+      },
+      "author_primes_check": {
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 1033,
+          "factor_degrees": [
+            1,
+            1,
+            2,
+            3,
+            8,
+            9,
+            39,
+            176,
+            433
+          ],
+          "factor_count": 9,
+          "odd_permutation": true,
+          "long_prime_cycle": 433
+        },
+        "odd_permutation": {
+          "prime": 1019,
+          "factor_degrees": [
+            1,
+            1,
+            4,
+            24,
+            37,
+            275,
+            330
+          ],
+          "factor_count": 7,
+          "odd_permutation": true,
+          "long_prime_cycle": null
+        },
+        "primes": [
+          {
+            "prime": 1009,
+            "factor_degrees": [
+              2,
+              2,
+              4,
+              18,
+              22,
+              624
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1013,
+            "factor_degrees": [
+              4,
+              45,
+              89,
+              534
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1019,
+            "factor_degrees": [
+              1,
+              1,
+              4,
+              24,
+              37,
+              275,
+              330
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1021,
+            "factor_degrees": [
+              1,
+              10,
+              111,
+              550
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1033,
+            "factor_degrees": [
+              1,
+              1,
+              2,
+              3,
+              8,
+              9,
+              39,
+              176,
+              433
+            ],
+            "factor_count": 9,
+            "odd_permutation": true,
+            "long_prime_cycle": 433
+          }
+        ]
+      },
+      "fresh_primes_check": {
+        "primes_scanned": 18,
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 2137,
+          "factor_degrees": [
+            1,
+            5,
+            19,
+            647
+          ],
+          "long_prime_cycle": 647
+        },
+        "odd_permutation": {
+          "prime": 2011,
+          "factor_degrees": [
+            5,
+            8,
+            14,
+            21,
+            51,
+            101,
+            472
+          ],
+          "factor_count": 7
+        },
+        "witness_primes": [
+          {
+            "prime": 2011,
+            "factor_degrees": [
+              5,
+              8,
+              14,
+              21,
+              51,
+              101,
+              472
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2017,
+            "factor_degrees": [
+              5,
+              12,
+              137,
+              195,
+              323
+            ],
+            "factor_count": 5,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2027,
+            "factor_degrees": [
+              1,
+              1,
+              5,
+              122,
+              174,
+              369
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2039,
+            "factor_degrees": [
+              18,
+              315,
+              339
+            ],
+            "factor_count": 3,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2137,
+            "factor_degrees": [
+              1,
+              5,
+              19,
+              647
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": 647
+          }
+        ]
+      },
+      "galois_seconds": 97.519,
+      "total_seconds": 127.909
+    },
+    "n84_side": {
+      "label": "n84_side",
+      "degree": 640,
+      "coefficients_count": 641,
+      "content": 1,
+      "is_primitive": true,
+      "leading_sign": 1,
+      "height_digits": 585,
+      "local_isolation": {
+        "center_prefix": "9.697934799014921307066840780660284537936916763420",
+        "radius": "1e-70",
+        "endpoint_signs": [
+          1,
+          -1
+        ],
+        "descartes_sign_variations": 1,
+        "derivative_excludes_zero_on_interval": false,
+        "unique_simple_root_proved": false
+      },
+      "global_real_roots": {
+        "claimed_total": 18,
+        "verified_total": 18,
+        "claimed_index": 5,
+        "verified_index": 5,
+        "matches_claim": true,
+        "isolation_seconds": 12.622
+      },
+      "house_comparison": {
+        "relation": "house_strictly_above_root",
+        "root_80_digits": "9.697934799014921307066840780660284537936916763420312797224875970974160164008639",
+        "root_interval_width": "2.0e-70",
+        "gap_house_minus_root": "8.6681689037281217782e-80",
+        "gap_interval_width": "2.0e-70",
+        "gap_strictly_positive": false
+      },
+      "author_primes_check": {
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 1031,
+          "factor_degrees": [
+            1,
+            6,
+            8,
+            10,
+            95,
+            111,
+            409
+          ],
+          "factor_count": 7,
+          "odd_permutation": true,
+          "long_prime_cycle": 409
+        },
+        "odd_permutation": {
+          "prime": 1009,
+          "factor_degrees": [
+            3,
+            9,
+            12,
+            13,
+            19,
+            38,
+            70,
+            175,
+            301
+          ],
+          "factor_count": 9,
+          "odd_permutation": true,
+          "long_prime_cycle": null
+        },
+        "primes": [
+          {
+            "prime": 1009,
+            "factor_degrees": [
+              3,
+              9,
+              12,
+              13,
+              19,
+              38,
+              70,
+              175,
+              301
+            ],
+            "factor_count": 9,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1013,
+            "factor_degrees": [
+              1,
+              1,
+              6,
+              7,
+              22,
+              45,
+              52,
+              506
+            ],
+            "factor_count": 8,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1019,
+            "factor_degrees": [
+              1,
+              1,
+              1,
+              2,
+              2,
+              5,
+              6,
+              117,
+              123,
+              136,
+              246
+            ],
+            "factor_count": 11,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1021,
+            "factor_degrees": [
+              4,
+              10,
+              117,
+              133,
+              152,
+              224
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1031,
+            "factor_degrees": [
+              1,
+              6,
+              8,
+              10,
+              95,
+              111,
+              409
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": 409
+          },
+          {
+            "prime": 1033,
+            "factor_degrees": [
+              3,
+              40,
+              58,
+              65,
+              474
+            ],
+            "factor_count": 5,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          }
+        ]
+      },
+      "fresh_primes_check": {
+        "primes_scanned": 12,
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 2089,
+          "factor_degrees": [
+            2,
+            12,
+            21,
+            103,
+            113,
+            389
+          ],
+          "long_prime_cycle": 389
+        },
+        "odd_permutation": {
+          "prime": 2029,
+          "factor_degrees": [
+            1,
+            1,
+            8,
+            18,
+            20,
+            35,
+            43,
+            50,
+            69,
+            89,
+            306
+          ],
+          "factor_count": 11
+        },
+        "witness_primes": [
+          {
+            "prime": 2011,
+            "factor_degrees": [
+              3,
+              8,
+              36,
+              72,
+              108,
+              413
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2017,
+            "factor_degrees": [
+              1,
+              1,
+              1,
+              2,
+              3,
+              4,
+              6,
+              65,
+              159,
+              398
+            ],
+            "factor_count": 10,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2027,
+            "factor_degrees": [
+              1,
+              1,
+              80,
+              558
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2029,
+            "factor_degrees": [
+              1,
+              1,
+              8,
+              18,
+              20,
+              35,
+              43,
+              50,
+              69,
+              89,
+              306
+            ],
+            "factor_count": 11,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2039,
+            "factor_degrees": [
+              1,
+              1,
+              4,
+              12,
+              52,
+              158,
+              412
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2089,
+            "factor_degrees": [
+              2,
+              12,
+              21,
+              103,
+              113,
+              389
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": 389
+          }
+        ]
+      },
+      "galois_seconds": 68.408,
+      "total_seconds": 84.697
+    },
+    "n86_side": {
+      "label": "n86_side",
+      "degree": 258,
+      "coefficients_count": 259,
+      "content": 1,
+      "is_primitive": true,
+      "leading_sign": 1,
+      "height_digits": 318,
+      "local_isolation": {
+        "center_prefix": "9.820535407496742209873072925963247160958651665972",
+        "radius": "1e-70",
+        "endpoint_signs": [
+          -1,
+          1
+        ],
+        "descartes_sign_variations": 1,
+        "derivative_excludes_zero_on_interval": false,
+        "unique_simple_root_proved": false
+      },
+      "global_real_roots": {
+        "claimed_total": 20,
+        "verified_total": 20,
+        "claimed_index": 4,
+        "verified_index": 4,
+        "matches_claim": true,
+        "isolation_seconds": 1.948
+      },
+      "house_comparison": {
+        "relation": "house_strictly_above_root",
+        "root_80_digits": "9.820535407496742209873072925963247160958651665972782257264166640400919227263194",
+        "root_interval_width": "2.0e-70",
+        "gap_house_minus_root": "1.7967468865966492444e-85",
+        "gap_interval_width": "2.0e-70",
+        "gap_strictly_positive": false
+      },
+      "author_primes_check": {
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 1279,
+          "factor_degrees": [
+            2,
+            5,
+            6,
+            16,
+            16,
+            24,
+            52,
+            137
+          ],
+          "factor_count": 8,
+          "odd_permutation": false,
+          "long_prime_cycle": 137
+        },
+        "odd_permutation": {
+          "prime": 1019,
+          "factor_degrees": [
+            1,
+            2,
+            4,
+            8,
+            39,
+            62,
+            142
+          ],
+          "factor_count": 7,
+          "odd_permutation": true,
+          "long_prime_cycle": null
+        },
+        "primes": [
+          {
+            "prime": 1013,
+            "factor_degrees": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              3,
+              46,
+              53,
+              73,
+              77
+            ],
+            "factor_count": 10,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1019,
+            "factor_degrees": [
+              1,
+              2,
+              4,
+              8,
+              39,
+              62,
+              142
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1021,
+            "factor_degrees": [
+              1,
+              3,
+              12,
+              112,
+              130
+            ],
+            "factor_count": 5,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1031,
+            "factor_degrees": [
+              2,
+              3,
+              4,
+              6,
+              58,
+              77,
+              108
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1033,
+            "factor_degrees": [
+              1,
+              4,
+              24,
+              49,
+              180
+            ],
+            "factor_count": 5,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1039,
+            "factor_degrees": [
+              1,
+              5,
+              6,
+              15,
+              52,
+              79,
+              100
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1279,
+            "factor_degrees": [
+              2,
+              5,
+              6,
+              16,
+              16,
+              24,
+              52,
+              137
+            ],
+            "factor_count": 8,
+            "odd_permutation": false,
+            "long_prime_cycle": 137
+          }
+        ]
+      },
+      "fresh_primes_check": {
+        "primes_scanned": 18,
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 2137,
+          "factor_degrees": [
+            5,
+            13,
+            15,
+            32,
+            193
+          ],
+          "long_prime_cycle": 193
+        },
+        "odd_permutation": {
+          "prime": 2053,
+          "factor_degrees": [
+            1,
+            10,
+            27,
+            28,
+            192
+          ],
+          "factor_count": 5
+        },
+        "witness_primes": [
+          {
+            "prime": 2011,
+            "factor_degrees": [
+              1,
+              1,
+              4,
+              12,
+              90,
+              150
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2017,
+            "factor_degrees": [
+              1,
+              4,
+              7,
+              54,
+              62,
+              130
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2039,
+            "factor_degrees": [
+              1,
+              7,
+              20,
+              230
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2053,
+            "factor_degrees": [
+              1,
+              10,
+              27,
+              28,
+              192
+            ],
+            "factor_count": 5,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2111,
+            "factor_degrees": [
+              2,
+              3,
+              20,
+              65,
+              72,
+              96
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2137,
+            "factor_degrees": [
+              5,
+              13,
+              15,
+              32,
+              193
+            ],
+            "factor_count": 5,
+            "odd_permutation": true,
+            "long_prime_cycle": 193
+          }
+        ]
+      },
+      "galois_seconds": 11.204,
+      "total_seconds": 13.653
+    },
+    "n157_side": {
+      "label": "n157_side",
+      "degree": 734,
+      "coefficients_count": 735,
+      "content": 1,
+      "is_primitive": true,
+      "leading_sign": 1,
+      "height_digits": 780,
+      "local_isolation": {
+        "center_prefix": "12.99330261134322364133727935496577166311874424252",
+        "radius": "1e-70",
+        "endpoint_signs": [
+          1,
+          -1
+        ],
+        "descartes_sign_variations": 1,
+        "derivative_excludes_zero_on_interval": false,
+        "unique_simple_root_proved": false
+      },
+      "global_real_roots": {
+        "claimed_total": 44,
+        "verified_total": 44,
+        "claimed_index": 27,
+        "verified_index": 27,
+        "matches_claim": true,
+        "isolation_seconds": 12.781
+      },
+      "house_comparison": {
+        "relation": "house_strictly_above_root",
+        "root_80_digits": "12.993302611343223641337279354965771663118744242524580174428347186094810527782252",
+        "root_interval_width": "2.0e-70",
+        "gap_house_minus_root": "1.3493302611343223641e-59",
+        "gap_interval_width": "2.0e-70",
+        "gap_strictly_positive": true
+      },
+      "author_primes_check": {
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 1087,
+          "factor_degrees": [
+            1,
+            2,
+            78,
+            653
+          ],
+          "factor_count": 4,
+          "odd_permutation": false,
+          "long_prime_cycle": 653
+        },
+        "odd_permutation": {
+          "prime": 1031,
+          "factor_degrees": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            7,
+            12,
+            65,
+            638
+          ],
+          "factor_count": 9,
+          "odd_permutation": true,
+          "long_prime_cycle": null
+        },
+        "primes": [
+          {
+            "prime": 1009,
+            "factor_degrees": [
+              11,
+              11,
+              38,
+              45,
+              304,
+              325
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1013,
+            "factor_degrees": [
+              5,
+              14,
+              15,
+              56,
+              59,
+              77,
+              211,
+              297
+            ],
+            "factor_count": 8,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1019,
+            "factor_degrees": [
+              1,
+              1,
+              2,
+              2,
+              4,
+              19,
+              138,
+              567
+            ],
+            "factor_count": 8,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1031,
+            "factor_degrees": [
+              2,
+              2,
+              2,
+              3,
+              3,
+              7,
+              12,
+              65,
+              638
+            ],
+            "factor_count": 9,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1087,
+            "factor_degrees": [
+              1,
+              2,
+              78,
+              653
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": 653
+          }
+        ]
+      },
+      "fresh_primes_check": {
+        "primes_scanned": 9,
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 2081,
+          "factor_degrees": [
+            1,
+            1,
+            2,
+            2,
+            28,
+            61,
+            190,
+            449
+          ],
+          "long_prime_cycle": 449
+        },
+        "odd_permutation": {
+          "prime": 2011,
+          "factor_degrees": [
+            1,
+            5,
+            29,
+            32,
+            62,
+            62,
+            543
+          ],
+          "factor_count": 7
+        },
+        "witness_primes": [
+          {
+            "prime": 2011,
+            "factor_degrees": [
+              1,
+              5,
+              29,
+              32,
+              62,
+              62,
+              543
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2017,
+            "factor_degrees": [
+              7,
+              28,
+              68,
+              79,
+              149,
+              183,
+              220
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2027,
+            "factor_degrees": [
+              6,
+              28,
+              186,
+              514
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2081,
+            "factor_degrees": [
+              1,
+              1,
+              2,
+              2,
+              28,
+              61,
+              190,
+              449
+            ],
+            "factor_count": 8,
+            "odd_permutation": false,
+            "long_prime_cycle": 449
+          }
+        ]
+      },
+      "galois_seconds": 61.095,
+      "total_seconds": 78.969
+    },
+    "n157_angle_u": {
+      "label": "n157_angle_u",
+      "degree": 734,
+      "coefficients_count": 735,
+      "content": 1,
+      "is_primitive": true,
+      "leading_sign": 1,
+      "height_digits": 169,
+      "local_isolation": {
+        "center_prefix": "0.212738697859095799031863159269842864534043292708",
+        "radius": "1e-70",
+        "endpoint_signs": [
+          1,
+          -1
+        ],
+        "descartes_sign_variations": 1,
+        "derivative_excludes_zero_on_interval": true,
+        "unique_simple_root_proved": true
+      },
+      "global_real_roots": {
+        "claimed_total": 44,
+        "verified_total": 44,
+        "claimed_index": 25,
+        "verified_index": 25,
+        "matches_claim": true,
+        "isolation_seconds": 5.951
+      },
+      "house_comparison": null,
+      "author_primes_check": {
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 1087,
+          "factor_degrees": [
+            1,
+            2,
+            78,
+            653
+          ],
+          "factor_count": 4,
+          "odd_permutation": false,
+          "long_prime_cycle": 653
+        },
+        "odd_permutation": {
+          "prime": 1031,
+          "factor_degrees": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            7,
+            12,
+            65,
+            638
+          ],
+          "factor_count": 9,
+          "odd_permutation": true,
+          "long_prime_cycle": null
+        },
+        "primes": [
+          {
+            "prime": 1009,
+            "factor_degrees": [
+              11,
+              11,
+              38,
+              45,
+              304,
+              325
+            ],
+            "factor_count": 6,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1013,
+            "factor_degrees": [
+              5,
+              14,
+              15,
+              56,
+              59,
+              77,
+              211,
+              297
+            ],
+            "factor_count": 8,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1019,
+            "factor_degrees": [
+              1,
+              1,
+              2,
+              2,
+              4,
+              19,
+              138,
+              567
+            ],
+            "factor_count": 8,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1031,
+            "factor_degrees": [
+              2,
+              2,
+              2,
+              3,
+              3,
+              7,
+              12,
+              65,
+              638
+            ],
+            "factor_count": 9,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 1087,
+            "factor_degrees": [
+              1,
+              2,
+              78,
+              653
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": 653
+          }
+        ]
+      },
+      "fresh_primes_check": {
+        "primes_scanned": 9,
+        "irreducible_over_Q": true,
+        "galois_group_S_d": true,
+        "long_prime_cycle": {
+          "prime": 2081,
+          "factor_degrees": [
+            1,
+            1,
+            2,
+            2,
+            28,
+            61,
+            190,
+            449
+          ],
+          "long_prime_cycle": 449
+        },
+        "odd_permutation": {
+          "prime": 2011,
+          "factor_degrees": [
+            1,
+            5,
+            29,
+            32,
+            62,
+            62,
+            543
+          ],
+          "factor_count": 7
+        },
+        "witness_primes": [
+          {
+            "prime": 2011,
+            "factor_degrees": [
+              1,
+              5,
+              29,
+              32,
+              62,
+              62,
+              543
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2017,
+            "factor_degrees": [
+              7,
+              28,
+              68,
+              79,
+              149,
+              183,
+              220
+            ],
+            "factor_count": 7,
+            "odd_permutation": true,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2027,
+            "factor_degrees": [
+              6,
+              28,
+              186,
+              514
+            ],
+            "factor_count": 4,
+            "odd_permutation": false,
+            "long_prime_cycle": null
+          },
+          {
+            "prime": 2081,
+            "factor_degrees": [
+              1,
+              1,
+              2,
+              2,
+              28,
+              61,
+              190,
+              449
+            ],
+            "factor_count": 8,
+            "odd_permutation": false,
+            "long_prime_cycle": 449
+          }
+        ]
+      },
+      "galois_seconds": 42.611,
+      "total_seconds": 52.828
+    }
+  },
+  "negative_controls": {
+    "non_primitive_2P_rejected": true,
+    "mutated_coeff_fails_isolation": false,
+    "reducible_x_plus_1_times_P_refused": true,
+    "prime_dividing_leading_coeff_refused": true,
+    "non_squarefree_mod_p_refused": true,
+    "wrong_interval_refused": true,
+    "all_controls_passed": false
+  }
+}

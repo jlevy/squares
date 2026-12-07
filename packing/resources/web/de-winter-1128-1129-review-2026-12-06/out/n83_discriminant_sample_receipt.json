@@ -1,0 +1,39 @@
+{
+  "schema": "clean-room-n83-disc-v1",
+  "n83": {
+    "curve_bidegree": [
+      96,
+      32
+    ],
+    "curve_vanishes_on_box": true,
+    "curve_dA_vanishes_on_box": true,
+    "cofactor_degree": 2072,
+    "cofactor_strictly_positive_on_side_interval": true,
+    "cofactor_interval_lower": "1.03865083534886e+1767",
+    "cofactor_interval_upper": "1.03865083534886e+1767",
+    "independent_sylvester_bound_bits": 30637,
+    "fresh_prime_discriminant_checks": [
+      {
+        "prime": 1000003,
+        "points_checked": 5,
+        "all_points_matched": true,
+        "mutated_P_plus_1_rejected": true
+      },
+      {
+        "prime": 1000033,
+        "points_checked": 5,
+        "all_points_matched": true,
+        "mutated_P_plus_1_rejected": true
+      },
+      {
+        "prime": 1000037,
+        "points_checked": 5,
+        "all_points_matched": true,
+        "mutated_P_plus_1_rejected": true
+      }
+    ],
+    "measured_seconds_per_sylvester_point_pure_python": 0.0697,
+    "estimated_full_503_prime_pure_python_cpu_hours": 59.25,
+    "elapsed_seconds": 1.425
+  }
+}
