@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-07'
 results:
   - id: T-001
     kind: lower-bound
@@ -19730,6 +19730,7 @@ results:
         by: project
         method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
         modifications: []
+        modifications_unrecorded: ["retry rungs"]
         side: solved
         first_certified_in: T-101
         identity:
@@ -55205,6 +55206,753 @@ results:
       covers:
       - T-346
 
+  - id: T-347
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: Daniel’s new packing of 209 squares, 4.90e-3 below T-174
+    claim: >-
+      Evan Daniel’s exact rational certificate proves s(209) <= 3735330610314825174168345231607/250000000000000000000000000000
+      (14.941322441259300696673380926428), rounding upward to 14.9413224412593007 at 16 places and to
+      14.941322441260 at 12 places as printed on issue 1135. It is 4.90e-3 below
+      T-174 (PingYou Ltd’s refinement of Francisco Couzo’s refinement of Nate Chaoweeraprasit’s SQUISH packing), the case’s house best packing before this pass.
+
+      Measured here and by the 6 December review, it is a new arrangement: no symmetry pairs it one to one with T-174 (136 squares move beyond 0.1, 126 turn beyond 1°, zero shared tilt angles).
+
+      Both maintained exact routes accept the certificate and refuse its duplicate-square,
+      outside-container and sharp controls, and the accepted blind stage 4 review of
+      6 December 2026 (Gemini, distinct system family from the producer’s Claude) decided
+      every square, wall and pair by a clean-room standard-library checker using both exact
+      separating axes and exact Sutherland-Hodgman convex clipping, with all pre-declared
+      controls matching, so the bound is confirmed, independently re-implemented (V3/C3).
+
+      The source reports an exact KKT point (80-digit numerical evidence, not an interval proof) and publishes s209_1204_regularized.cert at the exact same side.
+
+      Credit Evan Daniel (https://github.com/evand/square-packing); no public packing is a start or ancestor. Claude (Claude Code) assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 209
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new arrangement at 209, 4.90e-3 below T-174: no symmetry pairs it one to one with T-174, moving 136 squares beyond 0.1 and turning 126 beyond 1°, squarely in the register’s S3 family. No lower bound or optimum.
+      scored: '2026-12-06'
+      by: >-
+        the 6 December review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+        lane r1135-1206, confirming S3 for the eight-count batch (think-kfx0)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Daniel issue 1135 2026-12-05]'
+      published: '2026-12-05'
+    evidence:
+    - E-evand-1135-certificate-report
+    - E-evand-1135-exact-feasibility
+    - E-evand-1135-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1135-2026-12-05/README.md
+    - packing/resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+    - packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s209_1204.cert
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n209.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/identity-n209.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    - packing/resources/web/evand-1135-review-2026-12-06/README.md
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n209.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    notes: >-
+      Maintained replay (packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz): 3 jobs (positive plus
+      duplicate-square and outside-container controls), 130416 pair decisions
+      and 23.89 route CPU seconds across both routes; all sharp
+      controls in packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n209.json matched on both routes. Exact gain over T-174:
+      4.900785e-3. Licensed MIT in the pinned evand/square-packing source packet. No human
+      oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December,
+      is retained. Adopted as the house at 209 in the pass of 7 December 2026 under the
+      house rule, with both strong generators’ regularization of the new house.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier at medium reasoning, the stage 4 mathematical review
+        lane r1135-1206 (think-kfx0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of all sixteen certificates of issue 1135 (eight
+        primary and eight regularized views) by a clean-room standard-library exact checker
+        using both separating axes and Sutherland-Hodgman convex clipping, with 18
+        self-tests and 112 sharp and gross controls, plus maintained cross-checks, custody,
+        MIT licence, identity, Option D contraction margins, 234 conjecture refutation,
+        credit and significance.
+      verdict: accepted
+      covers:
+      - T-347
+  - id: T-348
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: Daniel’s new packing of 229 squares, 3.43e-4 below T-225
+    claim: >-
+      Evan Daniel’s exact rational certificate proves s(229) <= 15649818082209987009755870458561/1000000000000000000000000000000
+      (15.649818082209987009755870458561), rounding upward to 15.6498180822099871 at 16 places and to
+      15.649818082210 at 12 places as printed on issue 1135. It is 3.43e-4 below
+      T-225 (Evan Daniel’s earlier display-regularized packing at 229), the case’s house best packing before this pass.
+
+      Measured here and by the 6 December review, it is a new arrangement: no symmetry pairs it one to one with T-225 (87 squares move beyond 0.1, 74 turn beyond 1°, zero shared tilt angles).
+
+      Both maintained exact routes accept the certificate and refuse its duplicate-square,
+      outside-container and sharp controls, and the accepted blind stage 4 review of
+      6 December 2026 (Gemini, distinct system family from the producer’s Claude) decided
+      every square, wall and pair by a clean-room standard-library checker using both exact
+      separating axes and exact Sutherland-Hodgman convex clipping, with all pre-declared
+      controls matching, so the bound is confirmed, independently re-implemented (V3/C3).
+
+      The source reports an exact KKT point (80-digit numerical evidence, not an interval proof) and publishes s229_1204_regularized.cert at the exact same side.
+
+      Credit Evan Daniel (https://github.com/evand/square-packing); no public packing is a start or ancestor. Claude (Claude Code) assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 229
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new arrangement at 229, 3.43e-4 below T-225: no symmetry pairs it one to one with T-225, moving 87 squares beyond 0.1 and turning 74 beyond 1°, squarely in the register’s S3 family. No lower bound or optimum.
+      scored: '2026-12-06'
+      by: >-
+        the 6 December review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+        lane r1135-1206, confirming S3 for the eight-count batch (think-kfx0)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Daniel issue 1135 2026-12-05]'
+      published: '2026-12-05'
+    evidence:
+    - E-evand-1135-certificate-report
+    - E-evand-1135-exact-feasibility
+    - E-evand-1135-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1135-2026-12-05/README.md
+    - packing/resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+    - packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s229_1204.cert
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n229.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/identity-n229.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    - packing/resources/web/evand-1135-review-2026-12-06/README.md
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n229.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    notes: >-
+      Maintained replay (packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz): 3 jobs (positive plus
+      duplicate-square and outside-container controls), 156636 pair decisions
+      and 24.68 route CPU seconds across both routes; all sharp
+      controls in packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n229.json matched on both routes. Exact gain over T-225:
+      3.434317e-4. Licensed MIT in the pinned evand/square-packing source packet. No human
+      oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December,
+      is retained. Adopted as the house at 229 in the pass of 7 December 2026 under the
+      house rule, with both strong generators’ regularization of the new house.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier at medium reasoning, the stage 4 mathematical review
+        lane r1135-1206 (think-kfx0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of all sixteen certificates of issue 1135 (eight
+        primary and eight regularized views) by a clean-room standard-library exact checker
+        using both separating axes and Sutherland-Hodgman convex clipping, with 18
+        self-tests and 112 sharp and gross controls, plus maintained cross-checks, custody,
+        MIT licence, identity, Option D contraction margins, 234 conjecture refutation,
+        credit and significance.
+      verdict: accepted
+      covers:
+      - T-348
+  - id: T-349
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: Daniel’s new packing of 234 squares, 1.83e-2 below T-101 and refuting (29+√7)/2
+    claim: >-
+      Evan Daniel’s exact rational certificate proves s(234) <= 1580455497748178104131245456063/100000000000000000000000000000
+      (15.80455497748178104131245456063), rounding upward to 15.8045549774817811 at 16 places and to
+      15.804554977482 at 12 places as printed on issue 1135. It is 1.83e-2 below
+      T-101 (David Ellsworth’s catalogue packing (verified by T-101/T-155)), the case’s house best packing before this pass.
+
+      Exact integer arithmetic proves (2*S_234 - 29)^2 < 7, refuting the catalogued conjectured optimum (29 + sqrt(7))/2 = 15.822875655532295... by 1.832e-2. Measured here and by the 6 December review, it is a new arrangement: no symmetry pairs it one to one with T-101 (111 squares move beyond 0.1, 113 turn beyond 1°, zero shared tilt angles).
+
+      Both maintained exact routes accept the certificate and refuse its duplicate-square,
+      outside-container and sharp controls, and the accepted blind stage 4 review of
+      6 December 2026 (Gemini, distinct system family from the producer’s Claude) decided
+      every square, wall and pair by a clean-room standard-library checker using both exact
+      separating axes and exact Sutherland-Hodgman convex clipping, with all pre-declared
+      controls matching, so the bound is confirmed, independently re-implemented (V3/C3).
+
+      The source reports an exact KKT point (80-digit numerical evidence, not an interval proof) and publishes s234_1204_regularized.cert at the exact same side.
+
+      Credit Evan Daniel (https://github.com/evand/square-packing); no public packing is a start or ancestor. Claude (Claude Code) assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 234
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new arrangement at 234, 1.83e-2 below T-101/T-155, refuting the catalogued conjectured optimum (29 + sqrt(7))/2 by exact integer arithmetic; no symmetry pairs it one to one with T-101 (111 squares move beyond 0.1). Clearly S3. No lower bound or optimum.
+      scored: '2026-12-06'
+      by: >-
+        the 6 December review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+        lane r1135-1206, confirming S3 for the eight-count batch (think-kfx0)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Daniel issue 1135 2026-12-05]'
+      published: '2026-12-05'
+    evidence:
+    - E-evand-1135-certificate-report
+    - E-evand-1135-exact-feasibility
+    - E-evand-1135-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1135-2026-12-05/README.md
+    - packing/resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+    - packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s234_1204.cert
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n234.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/identity-n234.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    - packing/resources/web/evand-1135-review-2026-12-06/README.md
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n234.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    notes: >-
+      Maintained replay (packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz): 3 jobs (positive plus
+      duplicate-square and outside-container controls), 163566 pair decisions
+      and 32.55 route CPU seconds across both routes; all sharp
+      controls in packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n234.json matched on both routes. Exact gain over T-101:
+      1.832068e-2. Licensed MIT in the pinned evand/square-packing source packet. No human
+      oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December,
+      is retained. Adopted as the house at 234 in the pass of 7 December 2026 under the
+      house rule, with both strong generators’ regularization of the new house.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier at medium reasoning, the stage 4 mathematical review
+        lane r1135-1206 (think-kfx0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of all sixteen certificates of issue 1135 (eight
+        primary and eight regularized views) by a clean-room standard-library exact checker
+        using both separating axes and Sutherland-Hodgman convex clipping, with 18
+        self-tests and 112 sharp and gross controls, plus maintained cross-checks, custody,
+        MIT licence, identity, Option D contraction margins, 234 conjecture refutation,
+        credit and significance.
+      verdict: accepted
+      covers:
+      - T-349
+  - id: T-350
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: Daniel’s new packing of 240 squares, 5.09e-3 below T-174
+    claim: >-
+      Evan Daniel’s exact rational certificate proves s(240) <= 3991148396884170024037178446587/250000000000000000000000000000
+      (15.964593587536680096148713786348), rounding upward to 15.9645935875366801 at 16 places and to
+      15.964593587537 at 12 places as printed on issue 1135. It is 5.09e-3 below
+      T-174 (PingYou Ltd’s refinement of Evan Daniel’s exact optimum of Francisco Couzo’s packing), the case’s house best packing before this pass.
+
+      Measured here and by the 6 December review, it is a new arrangement: no symmetry pairs it one to one with T-174 (152 squares move beyond 0.1, 130 turn beyond 1°, zero shared tilt angles).
+
+      Both maintained exact routes accept the certificate and refuse its duplicate-square,
+      outside-container and sharp controls, and the accepted blind stage 4 review of
+      6 December 2026 (Gemini, distinct system family from the producer’s Claude) decided
+      every square, wall and pair by a clean-room standard-library checker using both exact
+      separating axes and exact Sutherland-Hodgman convex clipping, with all pre-declared
+      controls matching, so the bound is confirmed, independently re-implemented (V3/C3).
+
+      The source reports an exact KKT point (80-digit numerical evidence, not an interval proof) and publishes s240_1204_regularized.cert at the exact same side.
+
+      Credit Evan Daniel (https://github.com/evand/square-packing); no public packing is a start or ancestor. Claude (Claude Code) assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 240
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new arrangement at 240, 5.09e-3 below T-174: no symmetry pairs it one to one with T-174, moving 152 squares beyond 0.1 and turning 130 beyond 1°, squarely in the register’s S3 family. No lower bound or optimum.
+      scored: '2026-12-06'
+      by: >-
+        the 6 December review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+        lane r1135-1206, confirming S3 for the eight-count batch (think-kfx0)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Daniel issue 1135 2026-12-05]'
+      published: '2026-12-05'
+    evidence:
+    - E-evand-1135-certificate-report
+    - E-evand-1135-exact-feasibility
+    - E-evand-1135-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1135-2026-12-05/README.md
+    - packing/resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+    - packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s240_1204.cert
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n240.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/identity-n240.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    - packing/resources/web/evand-1135-review-2026-12-06/README.md
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n240.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    notes: >-
+      Maintained replay (packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz): 3 jobs (positive plus
+      duplicate-square and outside-container controls), 172080 pair decisions
+      and 24.12 route CPU seconds across both routes; all sharp
+      controls in packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n240.json matched on both routes. Exact gain over T-174:
+      5.091750e-3. Licensed MIT in the pinned evand/square-packing source packet. No human
+      oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December,
+      is retained. Adopted as the house at 240 in the pass of 7 December 2026 under the
+      house rule, with both strong generators’ regularization of the new house.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier at medium reasoning, the stage 4 mathematical review
+        lane r1135-1206 (think-kfx0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of all sixteen certificates of issue 1135 (eight
+        primary and eight regularized views) by a clean-room standard-library exact checker
+        using both separating axes and Sutherland-Hodgman convex clipping, with 18
+        self-tests and 112 sharp and gross controls, plus maintained cross-checks, custody,
+        MIT licence, identity, Option D contraction margins, 234 conjecture refutation,
+        credit and significance.
+      verdict: accepted
+      covers:
+      - T-350
+  - id: T-351
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: Daniel’s new packing of 261 squares, 7.75e-3 below T-174
+    claim: >-
+      Evan Daniel’s exact rational certificate proves s(261) <= 16671025212808222243424797933341/1000000000000000000000000000000
+      (16.671025212808222243424797933341), rounding upward to 16.6710252128082223 at 16 places and to
+      16.671025212809 at 12 places as printed on issue 1135. It is 7.75e-3 below
+      T-174 (PingYou Ltd’s exact re-solve of Robert Barnett’s refinement of Ryan Xu’s packing), the case’s house best packing before this pass.
+
+      Measured here and by the 6 December review, it is a new arrangement: no symmetry pairs it one to one with T-174 (130 squares move beyond 0.1, 122 turn beyond 1°, zero shared tilt angles).
+
+      Both maintained exact routes accept the certificate and refuse its duplicate-square,
+      outside-container and sharp controls, and the accepted blind stage 4 review of
+      6 December 2026 (Gemini, distinct system family from the producer’s Claude) decided
+      every square, wall and pair by a clean-room standard-library checker using both exact
+      separating axes and exact Sutherland-Hodgman convex clipping, with all pre-declared
+      controls matching, so the bound is confirmed, independently re-implemented (V3/C3).
+
+      The source explicitly discloses that s261_1204.cert is not a KKT point and makes no local-optimality claim (squares 1 and 185 are open by 1.171138e-6, measured by exact separating-axis arithmetic in the 6 December review, F4); a finite packing certificate proves the upper bound without requiring local optimality. s261_1204_regularized.cert is published at the exact same side.
+
+      Credit Evan Daniel (https://github.com/evand/square-packing); no public packing is a start or ancestor. Claude (Claude Code) assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 261
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new arrangement at 261, 7.75e-3 below T-174: no symmetry pairs it one to one with T-174, moving 130 squares beyond 0.1 and turning 122 beyond 1°, squarely in the register’s S3 family. No local-optimality, lower-bound or optimum claim.
+      scored: '2026-12-06'
+      by: >-
+        the 6 December review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+        lane r1135-1206, confirming S3 for the eight-count batch (think-kfx0)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Daniel issue 1135 2026-12-05]'
+      published: '2026-12-05'
+    evidence:
+    - E-evand-1135-certificate-report
+    - E-evand-1135-exact-feasibility
+    - E-evand-1135-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1135-2026-12-05/README.md
+    - packing/resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+    - packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s261_1204.cert
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n261.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/identity-n261.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    - packing/resources/web/evand-1135-review-2026-12-06/README.md
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n261.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    notes: >-
+      Maintained replay (packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz): 3 jobs (positive plus
+      duplicate-square and outside-container controls), 203580 pair decisions
+      and 27.77 route CPU seconds across both routes; all sharp
+      controls in packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n261.json matched on both routes. Exact gain over T-174:
+      7.754663e-3. Licensed MIT in the pinned evand/square-packing source packet. No human
+      oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December,
+      is retained. Adopted as the house at 261 in the pass of 7 December 2026 under the
+      house rule, with both strong generators’ regularization of the new house.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier at medium reasoning, the stage 4 mathematical review
+        lane r1135-1206 (think-kfx0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of all sixteen certificates of issue 1135 (eight
+        primary and eight regularized views) by a clean-room standard-library exact checker
+        using both separating axes and Sutherland-Hodgman convex clipping, with 18
+        self-tests and 112 sharp and gross controls, plus maintained cross-checks, custody,
+        MIT licence, identity, Option D contraction margins, 234 conjecture refutation,
+        credit and significance.
+      verdict: accepted
+      covers:
+      - T-351
+  - id: T-352
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: Daniel’s further arrangement of 271 squares, 7.71e-6 below T-219
+    claim: >-
+      Evan Daniel’s exact rational certificate proves s(271) <= 16948940028371125146630101077623/1000000000000000000000000000000
+      (16.948940028371125146630101077623), rounding upward to 16.9489400283711252 at 16 places and to
+      16.948940028372 at 12 places as printed on issue 1135. It is 7.71e-6 below
+      T-219 (Evan Daniel’s earlier arrangement continuing Francisco Couzo’s #561 and Nate Chaoweeraprasit’s #500 SQUISH packing), the case’s house best packing before this pass.
+
+      Measured here and by the 6 December review, it is a further arrangement (distinct local minimum) continuing the Couzo/SQUISH lineage: nearest centres pair one to one with T-219 under a half turn, moving 5 squares beyond 0.1 (max 0.2757) and turning 34 beyond 1° (and similarly against T-161 and T-151). T-219’s uniform contraction margin is 1.694895e-19 (devtools.contraction_margin, both routes accepting); this gain is 4.55e13 times that slack, ruling out any option D restatement.
+
+      Both maintained exact routes accept the certificate and refuse its duplicate-square,
+      outside-container and sharp controls, and the accepted blind stage 4 review of
+      6 December 2026 (Gemini, distinct system family from the producer’s Claude) decided
+      every square, wall and pair by a clean-room standard-library checker using both exact
+      separating axes and exact Sutherland-Hodgman convex clipping, with all pre-declared
+      controls matching, so the bound is confirmed, independently re-implemented (V3/C3).
+
+      The source reports an exact KKT point (80-digit numerical evidence, not an interval proof) and publishes s271_1204_regularized.cert at the exact same side. A Kaggle per-puzzle leaderboard side below this states no packing and is no report.
+
+      Credit Evan Daniel (https://github.com/evand/square-packing) after Francisco Couzo (#561, T-161) and Nate Chaoweeraprasit (#500 SQUISH, T-151), matching T-219’s antecedent chain (F7 of the 6 December review). Claude (Claude Code) assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 271
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A further arrangement (distinct local minimum) at 271, 7.71e-6 below T-219 (4.55e13 times T-219’s slack, 5 squares moved beyond 0.1 and 34 turned beyond 1°), confirmed at S3 by the 6 December review matching T-219’s precedent in the same lineage (with F8 noting the S2/S3 boundary if scored standalone). No lower bound or optimum.
+      scored: '2026-12-06'
+      by: >-
+        the 6 December review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+        lane r1135-1206, confirming S3 for the eight-count batch (think-kfx0)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Daniel issue 1135 n271 2026-12-05]'
+      published: '2026-12-05'
+    evidence:
+    - E-evand-1135-n271-certificate-report
+    - E-evand-1135-exact-feasibility
+    - E-evand-1135-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1135-2026-12-05/README.md
+    - packing/resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+    - packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s271_1204.cert
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n271.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/identity-n271.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/contraction-n271.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    - packing/resources/web/evand-1135-review-2026-12-06/README.md
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/contraction-n271-T219-vs-1135.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n271.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    notes: >-
+      Maintained replay (packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz): 3 jobs (positive plus
+      duplicate-square and outside-container controls), 219510 pair decisions
+      and 30.46 route CPU seconds across both routes; all sharp
+      controls in packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n271.json matched on both routes. Exact gain over T-219:
+      7.705343e-6. Licensed MIT in the pinned evand/square-packing source packet. No human
+      oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December,
+      is retained. Adopted as the house at 271 in the pass of 7 December 2026 under the
+      house rule, with both strong generators’ regularization of the new house.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier at medium reasoning, the stage 4 mathematical review
+        lane r1135-1206 (think-kfx0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of all sixteen certificates of issue 1135 (eight
+        primary and eight regularized views) by a clean-room standard-library exact checker
+        using both separating axes and Sutherland-Hodgman convex clipping, with 18
+        self-tests and 112 sharp and gross controls, plus maintained cross-checks, custody,
+        MIT licence, identity, Option D contraction margins, 234 conjecture refutation,
+        credit and significance.
+      verdict: accepted
+      covers:
+      - T-352
+  - id: T-353
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: Daniel’s new packing of 273 squares, 5.81e-3 below T-174
+    claim: >-
+      Evan Daniel’s exact rational certificate proves s(273) <= 679124774537204479195882034159/40000000000000000000000000000
+      (16.978119363430111979897050853975), rounding upward to 16.9781193634301120 at 16 places and to
+      16.978119363431 at 12 places as printed on issue 1135. It is 5.81e-3 below
+      T-174 (PingYou Ltd’s refinement of Evan Daniel’s exact optimum of Francisco Couzo’s packing), the case’s house best packing before this pass.
+
+      Measured here and by the 6 December review, it is a new arrangement: no symmetry pairs it one to one with T-174 (178 squares move beyond 0.1, 169 turn beyond 1°, zero shared tilt angles).
+
+      Both maintained exact routes accept the certificate and refuse its duplicate-square,
+      outside-container and sharp controls, and the accepted blind stage 4 review of
+      6 December 2026 (Gemini, distinct system family from the producer’s Claude) decided
+      every square, wall and pair by a clean-room standard-library checker using both exact
+      separating axes and exact Sutherland-Hodgman convex clipping, with all pre-declared
+      controls matching, so the bound is confirmed, independently re-implemented (V3/C3).
+
+      The source reports an exact KKT point (80-digit numerical evidence, not an interval proof) and publishes s273_1204_regularized.cert at the exact same side.
+
+      Credit Evan Daniel (https://github.com/evand/square-packing); no public packing is a start or ancestor. Claude (Claude Code) assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 273
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new arrangement at 273, 5.81e-3 below T-174: no symmetry pairs it one to one with T-174, moving 178 squares beyond 0.1 and turning 169 beyond 1°, squarely in the register’s S3 family. No lower bound or optimum.
+      scored: '2026-12-06'
+      by: >-
+        the 6 December review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+        lane r1135-1206, confirming S3 for the eight-count batch (think-kfx0)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Daniel issue 1135 2026-12-05]'
+      published: '2026-12-05'
+    evidence:
+    - E-evand-1135-certificate-report
+    - E-evand-1135-exact-feasibility
+    - E-evand-1135-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1135-2026-12-05/README.md
+    - packing/resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+    - packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s273_1204.cert
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n273.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/identity-n273.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    - packing/resources/web/evand-1135-review-2026-12-06/README.md
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n273.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    notes: >-
+      Maintained replay (packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz): 3 jobs (positive plus
+      duplicate-square and outside-container controls), 222768 pair decisions
+      and 42.48 route CPU seconds across both routes; all sharp
+      controls in packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n273.json matched on both routes. Exact gain over T-174:
+      5.806599e-3. Licensed MIT in the pinned evand/square-packing source packet. No human
+      oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December,
+      is retained. Adopted as the house at 273 in the pass of 7 December 2026 under the
+      house rule, with both strong generators’ regularization of the new house.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier at medium reasoning, the stage 4 mathematical review
+        lane r1135-1206 (think-kfx0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of all sixteen certificates of issue 1135 (eight
+        primary and eight regularized views) by a clean-room standard-library exact checker
+        using both separating axes and Sutherland-Hodgman convex clipping, with 18
+        self-tests and 112 sharp and gross controls, plus maintained cross-checks, custody,
+        MIT licence, identity, Option D contraction margins, 234 conjecture refutation,
+        credit and significance.
+      verdict: accepted
+      covers:
+      - T-353
+  - id: T-354
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: Daniel’s new rigid packing of 308 squares, 1.60e-3 below T-221
+    claim: >-
+      Evan Daniel’s exact rational certificate proves s(308) <= 17995554047368946461081105844977/1000000000000000000000000000000
+      (17.995554047368946461081105844977), rounding upward to 17.9955540473689465 at 16 places and to
+      17.995554047369 at 12 places as printed on issue 1135. It is 1.60e-3 below
+      T-221 (Evan Daniel’s earlier two-wedge packing at 308), the case’s house best packing before this pass.
+
+      Measured here and by the 6 December review, it is a new arrangement: no symmetry pairs it one to one with T-221 (190 squares move beyond 0.1, 178 turn beyond 1°, zero shared tilt angles). Issue 1135 printed 17.997149121275 as the prior side from its binary64 store rather than T-221’s exact 12-place ceiling 17.997149121271 (minor finding F3 of the 6 December review); the claimed new bound and gain are unaffected.
+
+      Both maintained exact routes accept the certificate and refuse its duplicate-square,
+      outside-container and sharp controls, and the accepted blind stage 4 review of
+      6 December 2026 (Gemini, distinct system family from the producer’s Claude) decided
+      every square, wall and pair by a clean-room standard-library checker using both exact
+      separating axes and exact Sutherland-Hodgman convex clipping, with all pre-declared
+      controls matching, so the bound is confirmed, independently re-implemented (V3/C3).
+
+      The source reports a rigid exact KKT point (80-digit numerical evidence, not an interval proof); s308_1204_regularized.cert has identical coordinates and orientations to s308_1204.cert. A Kaggle per-puzzle leaderboard side below this states no packing and is no report.
+
+      Credit Evan Daniel (https://github.com/evand/square-packing); no public packing is a start or ancestor. Claude (Claude Code) assistance under human direction is disclosed. No global optimality is claimed.
+    scope:
+      n_values:
+      - 308
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        A new rigid arrangement at 308, 1.60e-3 below T-221: no symmetry pairs it one to one with T-221, moving 190 squares beyond 0.1 and turning 178 beyond 1°, squarely in the register’s S3 family. No lower bound or optimum.
+      scored: '2026-12-06'
+      by: >-
+        the 6 December review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+        lane r1135-1206, confirming S3 for the eight-count batch (think-kfx0)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Daniel issue 1135 2026-12-05]'
+      published: '2026-12-05'
+    evidence:
+    - E-evand-1135-certificate-report
+    - E-evand-1135-exact-feasibility
+    - E-evand-1135-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1135-2026-12-05/README.md
+    - packing/resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+    - packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s308_1204.cert
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n308.json
+    - packing/resources/web/evand-issue1135-2026-12-05/measure/identity-n308.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    - packing/resources/web/evand-1135-review-2026-12-06/README.md
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/maintained-receipt.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/house-comparison.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n308.json
+    - packing/resources/web/evand-1135-review-2026-12-06/out/cleanroom-receipt.json
+    notes: >-
+      Maintained replay (packing/resources/web/evand-issue1135-2026-12-05/receipts/exact-certification.json.xz): 3 jobs (positive plus
+      duplicate-square and outside-container controls), 283668 pair decisions
+      and 46.46 route CPU seconds across both routes; all sharp
+      controls in packing/resources/web/evand-issue1135-2026-12-05/receipts/sharp-controls-n308.json matched on both routes. Exact gain over T-221:
+      1.595074e-3. Licensed MIT in the pinned evand/square-packing source packet. No human
+      oversight or global optimality is claimed.
+    next_rung: >-
+      None for the bound. V4 and C4 need a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record; one blind AI review, of 6 December,
+      is retained. Adopted as the house at 308 in the pass of 7 December 2026 under the
+      house rule, with both strong generators’ regularization of the new house.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, strong tier at medium reasoning, the stage 4 mathematical review
+        lane r1135-1206 (think-kfx0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Complete finite feasibility of all sixteen certificates of issue 1135 (eight
+        primary and eight regularized views) by a clean-room standard-library exact checker
+        using both separating axes and Sutherland-Hodgman convex clipping, with 18
+        self-tests and 112 sharp and gross controls, plus maintained cross-checks, custody,
+        MIT licence, identity, Option D contraction margins, 234 conjecture refutation,
+        credit and significance.
+      verdict: accepted
+      covers:
+      - T-354
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -56002,17 +56750,19 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-208-regularized.yaml.gz
     - n: 209
-      of: T-174
+      of: T-347
       by: project
-      method: regularize_axis_components/2
+      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
+      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
+      changes: {straightened: 13}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 0
-        max_move: 1.21578e-94
-        max_turn_deg: 0.0
+        moved: 55
+        max_move: 0.07943835
+        max_turn_deg: 0.226676
       view: packing/atlas/known-best/regularized/n-209-regularized.yaml.gz
     - n: 210
       of: T-317
@@ -56073,18 +56823,18 @@ regularized_drawings:
         max_turn_deg: 0.201949
       view: packing/atlas/known-best/regularized/n-228-regularized.yaml.gz
     - n: 229
-      of: T-225
+      of: T-348
       by: project
-      method: "regularize_grid_slack/1: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/1) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 58
-        max_move: 0.03812811
-        max_turn_deg: 0.0
+        moved: 88
+        max_move: 0.04899172
+        max_turn_deg: 0.0724143
       view: packing/atlas/known-best/regularized/n-229-regularized.yaml.gz
     - n: 230
       of: T-155
@@ -56114,18 +56864,18 @@ regularized_drawings:
         max_turn_deg: 6.49041e-05
       view: packing/atlas/known-best/regularized/n-232-regularized.yaml.gz
     - n: 234
-      of: T-155
+      of: T-349
       by: project
-      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
-      modifications: []
-      side: solved
+      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 6
-        max_move: 0.09869176
-        max_turn_deg: 5.47587e-34
+        moved: 100
+        max_move: 0.1163318
+        max_turn_deg: 0.266238
       view: packing/atlas/known-best/regularized/n-234-regularized.yaml.gz
     - n: 236
       of: T-218
@@ -56186,17 +56936,19 @@ regularized_drawings:
         max_turn_deg: 0.00572958
       view: packing/atlas/known-best/regularized/n-239-regularized.yaml.gz
     - n: 240
-      of: T-174
+      of: T-350
       by: project
-      method: regularize_axis_components/2
+      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
+      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
+      changes: {straightened: 4, re_angled: 12}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 0
-        max_move: 1.652168e-94
-        max_turn_deg: 0.0
+        moved: 40
+        max_move: 0.01694043
+        max_turn_deg: 0.0397751
       view: packing/atlas/known-best/regularized/n-240-regularized.yaml.gz
     - n: 258
       of: T-193
@@ -56240,18 +56992,18 @@ regularized_drawings:
         max_turn_deg: 0.019679
       view: packing/atlas/known-best/regularized/n-260-regularized.yaml.gz
     - n: 261
-      of: T-174
+      of: T-351
       by: project
-      method: "regularize_grid_slack/1: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/1) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 23
-        max_move: 0.0777529
-        max_turn_deg: 4.92095e-10
+        moved: 100
+        max_move: 0.04174797
+        max_turn_deg: 0.254829
       view: packing/atlas/known-best/regularized/n-261-regularized.yaml.gz
     - n: 262
       of: T-319
@@ -56366,19 +57118,18 @@ regularized_drawings:
         max_turn_deg: 0.313105
       view: packing/atlas/known-best/regularized/n-270-regularized.yaml.gz
     - n: 271
-      of: T-219
+      of: T-352
       by: project
-      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
-      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
-      changes: {straightened: 2, re_angled: 2}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 19
-        max_move: 0.03393265
-        max_turn_deg: 0.143387
+        moved: 35
+        max_move: 0.04099993
+        max_turn_deg: 0.266422
       view: packing/atlas/known-best/regularized/n-271-regularized.yaml.gz
     - n: 272
       of: T-322
@@ -56396,17 +57147,18 @@ regularized_drawings:
         max_turn_deg: 0.235977
       view: packing/atlas/known-best/regularized/n-272-regularized.yaml.gz
     - n: 273
-      of: T-174
+      of: T-353
       by: project
-      method: regularize_axis_components/2
+      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
         moved: 16
-        max_move: 0.3593178
-        max_turn_deg: 0.0
+        max_move: 0.01398977
+        max_turn_deg: 0.206312
       view: packing/atlas/known-best/regularized/n-273-regularized.yaml.gz
     - n: 292
       of: T-323
@@ -56574,16 +57326,15 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-307-regularized.yaml.gz
     - n: 308
-      of: T-221
+      of: T-354
       by: project
-      method: "regularize_grid_slack/1: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/1) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: regularize_axis_components/2
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 33
-        max_move: 0.3128276
+        moved: 0
+        max_move: 9.513149e-20
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-308-regularized.yaml.gz

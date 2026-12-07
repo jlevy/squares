@@ -739,9 +739,10 @@ def test_every_run_a_settlement_names_is_one_a_record_holds(tmp_path: Path) -> N
     assert recorded["grid-slack-3a-rerun-deg1-1016"] == "regularize_grid_slack/1"
     assert recorded["evand-regularize-3a-rerun-303-1016"] == "evand-regularize"
     assert "grid-slack-3a-deg1-1016" not in recorded
-    # 273 rests on the adoption's runs of 17 October 2026 (think-3mry), as 272 did until
-    # the pass of 18 November 2026 regularized its new witness (T-322, think-i38n).
-    n = 273
+    # 208 rests on the adoption's runs of 17 October 2026 (think-3mry), as 273 did until
+    # the pass of 7 December 2026 regularized its new witness (T-353, think-kfx0) and 272
+    # did until the pass of 18 November 2026 (T-322, think-i38n).
+    n = 208
     held = defaults.SETTLED[n]
     named = (
         *held.runs,
@@ -882,8 +883,8 @@ def test_a_settled_run_covered_the_count_where_its_record_says_which() -> None:
     )
     assert records["evand-regularize-adopt174-c-1017"].counts == frozenset({103, 261})
     assert len(records["grid-slack-adopt174-deg5-1017"].counts or ()) == 35
-    # 273, as 272 was until the pass of 18 November 2026 regularized its new witness.
-    n = 273
+    # 208, as 273 was until the pass of 7 December 2026 regularized its new witness.
+    n = 208
     held = defaults.SETTLED[n]
     named = (*held.runs, ("evand-regularize", "evand-regularize-adopt174-c-1017"))
     found, _listed = defaults.state_problems(
