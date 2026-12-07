@@ -259,9 +259,9 @@ Method A, `exact_verify`, and `independent` (`32/32` route pairs, zero mismatche
 
 ## Against the Standing Houses
 
-Every certificate strictly lowers both `verified_upper_bound` and `reported_upper_bound`
-on `main` (`da68599e60`), and none falls inside its predecessor’s contraction margin
-under Option D (`devtools.contraction_margin`):
+Every certificate strictly lowers both the verified upper bound and the reported upper
+bound on `main` (`da68599e60`), and none falls inside its predecessor’s contraction
+margin under Option D (`devtools.contraction_margin`):
 
 | n | Standing house on `main` | House 12-place ceiling | Exact gain over verified | House contraction margin | Gain / margin | Option D restatement |
 | ---: | --- | --- | --- | --- | --- | --- |
