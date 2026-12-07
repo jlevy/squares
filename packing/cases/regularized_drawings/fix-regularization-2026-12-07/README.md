@@ -25,6 +25,24 @@ the regularized atlas layer (`packing/atlas/known-best/regularized/`):
   `13 -> 11` (unblocked by near-axis straightening credit).
 - `n = 306` (`fix-2026-12-07-deg5`): house/stage sides `758/780 -> 766/784`.
 
+## Category B / Bug 3 Follow-Up Pass
+
+Added Policy Row 7 per-square contact retention (`--contact-mode per-square`), two-axis
+disjunctive corner separation (`--disjunctive-corners`), trust-scaled L1 move bounds
+(`move_bound_for(trust)`), and same-side current-view warm-start (`--from-current`) to
+`regularize_grid_slack/3`. Four additional exact-verified, Row-10-admitted views were
+admitted (promoting `n = 176` and `n = 307` from `decided-no-better` to `regularized`):
+
+- `n = 176` (`bug3-2026-12-07-persq`): uneven `8 -> 4`, light `4 -> 2`, house/stage
+  sides `403/425 -> 419/439` (`decided-no-better -> regularized`).
+- `n = 239` (`bug3-2026-12-07-disj`): light `7 -> 6`, house/stage sides
+  `603/623 -> 607/625`.
+- `n = 295` (`bug3-2026-12-07-persq`): uneven `11 -> 4`, light `5 -> 1`, house/stage
+  sides `815/897 -> 825/907`.
+- `n = 307` (`bug3-2026-12-07-fromcur`): uneven `19 -> 12`, near-axis `2 -> 0`, light
+  `5 -> 4`, classes `27 -> 25`, house/stage sides `709/791 -> 749/805`
+  (`decided-no-better -> regularized`).
+
 ## Settled Count Retained Here (`n = 305`)
 
 Previously all four settlement runs on `n = 305` timed out (`think-huum-2026-11-23`).
