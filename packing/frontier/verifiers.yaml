@@ -10731,3 +10731,47 @@ verifiers:
     note: >-
       Written and run on 2 December 2026 by the blind stage 4 review of issue #1117
       (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
+  - id: V-evand-1135-review-check
+    program: cleanroom_verify.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+      - Python
+    methods:
+      - exact-algebraic
+    role: decides
+    summary: >-
+      The accepted stage 4 review's clean-room exact rational checker for Evan Daniel's
+      sixteen certificates of issue 1135 (eight primary certificates and eight regularized
+      views at 209, 229, 234, 240, 261, 271, 273 and 308), importing only Python's standard
+      library. It checks strict ASCII format, SHA-256 digests, unit norms, exact shoelace
+      areas, wall containment, and all 517,408 unordered pairs with no distance filter and
+      no tolerance by both separating axes (Method A) and exact Sutherland-Hodgman convex
+      clipping (Method B), requiring full agreement, plus 18 analytical self-tests and 112
+      pre-declared sharp and gross negative controls.
+    source:
+      - packing/resources/web/evand-1135-review-2026-12-06/programs/cleanroom_verify.py
+      - packing/resources/web/evand-1135-review-2026-12-06/programs/maintained_verify.py
+      - packing/resources/web/evand-1135-review-2026-12-06/programs/compare_houses.py
+    independence_record: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    independence:
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+        - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: Separately prompted stage 4 review lane r1135-1206, strong tier at medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The producer disclosed Claude (Anthropic) assistance under Evan Daniel's
+          direction; the review checker was written by a Gemini (Google) agent in a
+          separate session before opening any producer or repository verifier code,
+          importing only Python's standard library.

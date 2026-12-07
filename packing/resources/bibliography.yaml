@@ -6430,6 +6430,43 @@ sources:
       Palomar receipts (Lean 4.35.0 clean build, standard axioms only, Comparator, NanoDa,
       and con-ron on 48,131 declarations); local Lean 4.35.0 replay (~5 min) remains queued
       to raise confirmation from C1 to C3.
+  - key: '[Daniel issue 1135 2026-12-05]'
+    authors:
+    - Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-05'
+    lineage: independent
+    credit: Daniel
+    note: >-
+      Eight complete exact certificates at
+      evand/square-packing@e4fa0bc3cf12b7a3212a53608415cac8f541c0d8 (first committed
+      2026-12-05T09:14:13Z at 7691b76e for 209, 234, 240, 271, 273 and 308, and
+      2026-12-05T09:54:36Z at e4fa0bc3 for 229 and 261), reported on issue 1135, each with a
+      same-side regularized display view. This key credits the seven new arrangements (209,
+      229, 234, 240, 261, 273 and 308), where no public packing is a start or ancestor, and
+      names the release; 271 has its own key [Daniel issue 1135 n271 2026-12-05] carrying
+      its Couzo/Chaoweeraprasit start chain (F7 of the 6 December review). MIT-licensed;
+      Claude assistance disclosed. Disclosed non-KKT at 261; no global optimality claim at
+      any count. Retained in web/evand-issue1135-2026-12-05/.
+  - key: '[Daniel issue 1135 n271 2026-12-05]'
+    authors:
+    - Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-05'
+    lineage: builds-on-project
+    credit: Daniel after Couzo, Chaoweeraprasit, Levy
+    note: >-
+      The release's certificate at 271, search/packer/candidates/s271_1204.cert at
+      evand/square-packing@e4fa0bc3cf12b7a3212a53608415cac8f541c0d8 (first committed
+      2026-12-05T09:14:13Z at 7691b76e), reported on issue 1135: a further arrangement
+      (distinct local minimum, 7.71e-6 below T-219 and 4.55e13 times T-219's contraction
+      margin) continuing Francisco Couzo's #561 (T-161) and Nate Chaoweeraprasit's #500
+      SQUISH packing (T-151), matching T-219's antecedent chain (F7 of the 6 December
+      review). It has a key of its own so the other seven counts do not inherit 271's start
+      credit. MIT-licensed; Claude assistance disclosed. No global optimality claim.
+      Retained in web/evand-issue1135-2026-12-05/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

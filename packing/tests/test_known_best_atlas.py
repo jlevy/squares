@@ -98,9 +98,10 @@ from sqpack.yamlio import safe_load
 #: Francisco Couzo's issue 678 packet (T-223), and that of 15 November n = 147 onto Roberto
 #: Ono's issue 985 packet (T-302), and that of 18 November n = 262 onto Mykhailo
 #: Polkovskyi's issue 1009 packet (T-319). On 21 November n = 109 moved to Samanyu-dev's
-#: canonical packet (T-335); on 22 November n = 202 moved to the GeiserX quadratic
-#: packet (T-344).
-GOLDEN_DERIVED_ABOVE_100: dict[str, int] = {"n=1..100": 0, "n=1..200": 20, "n=1..324": 37}
+#: On 21 November n = 109 moved to Samanyu-dev's canonical packet (T-335); on 22 November
+#: n = 202 moved to the GeiserX quadratic packet (T-344); on 7 December n = 234 moved to
+#: Evan Daniel's issue-1135 packet (T-349).
+GOLDEN_DERIVED_ABOVE_100: dict[str, int] = {"n=1..100": 0, "n=1..200": 20, "n=1..324": 36}
 #: The cases whose retained upstream rendering is the UnitSquare release, per corpus.
 GOLDEN_UNITSQUARE: dict[str, set[int]] = {
     # 68, 103, 105, 110 and 131 moved onto Francisco Couzo's packet on 2026-09-29, and 69
@@ -145,10 +146,11 @@ GOLDEN_SOURCE_KINDS: dict[str, dict[str, int]] = {
     # Kingbird), to Mykhailo Polkovskyi's issue 1009 packet (T-319). On 21 November 109
     # moved from Kingbird to Samanyu-dev's canonical packet (T-335).
     # On 22 November n = 202 moved from Kingbird to the GeiserX quadratic packet.
+    # On 7 December n = 234 moved from Kingbird to Evan Daniel's issue-1135 packet (T-349).
     "n=1..324": {
         "exact-grid": 172,
-        "kingbird-derived-facts": 66,
-        "packet-derived-facts": 86,
+        "kingbird-derived-facts": 65,
+        "packet-derived-facts": 87,
     },
 }
 
@@ -2464,7 +2466,10 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # The pass of 16 November 2026 (think-0y9m) draws 127, 204, 232, 264 and 305 from
     # JoeGun's packings of Tomáš Kodaj's, two new names the print holds back
     # (think-tj4o), and Chilton's name, which only 232 credited, leaves it.
-    assert len(expected_names) == 27
+    # The pass of 7 December 2026 (think-kfx0, T-347..T-354) replaces T-174 at 261 with
+    # Evan Daniel's own packing (T-351), so Barnett's name, which only 261 credited,
+    # leaves it.
+    assert len(expected_names) == 26
     # The adoption of 19 October draws from five more, Evan Daniel's packets at 155, 183
     # (T-220, think-jh4w), 229, 236 and 271, with no new name, and every source it
     # re-housed still holds another count. The adoption of 20 October draws from three
@@ -2597,7 +2602,6 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
         "Ostashev",
         "PingYou Ltd",
         "Xu",
-        "Barnett",
         "Chang",
         "DeVincentis",
         "hmbelvedere",
@@ -4931,11 +4935,12 @@ def test_print_information_shares_content_style_and_measured_block_gaps(data_dat
     ]
     assert credit_text[0] == credit_text[1]
     # 30 since the adoption at 232 and 307 of 31 October 2026, 28 since the adoption of
-    # issue 914 of 5 November 2026 took Lavrentev's and Tymchishin's names off, and 27 since
-    # the pass of 16 November 2026 took Chilton's off at 232 (see the credits test above).
+    # issue 914 of 5 November 2026 took Lavrentev's and Tymchishin's names off, 27 since
+    # the pass of 16 November 2026 took Chilton's off at 232, and 26 since the pass of
+    # 7 December 2026 took Barnett's off at 261 (see the credits test above).
     assert (
         len(credit_text[0].removeprefix("Best packings due to ").removesuffix(".").split(", "))
-        == 27
+        == 26
     )
 
 

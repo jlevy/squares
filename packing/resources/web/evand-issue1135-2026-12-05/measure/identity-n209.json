@@ -1,0 +1,191 @@
+{
+ "format": "measure-identity-v1",
+ "n": 209,
+ "inputs": {
+  "#1135": {
+   "input": "packet",
+   "packet": "evand-issue1135-2026-12-05",
+   "side": "3735330610314825174168345231607/250000000000000000000000000000"
+  },
+  "T-174": {
+   "input": "witness-center-basis",
+   "path": "packing/witnesses/known-best/n-209.yaml",
+   "sha256": "0a276d577a02c602cf881f879c75b54887e9e5c8736bff3b50c3a4fc69d6f116",
+   "side": "371631425503885720434685536400475957243021764553498251652441268436843733965091811718257636557969551571857281735323653226234550389543493188239500235588160281967509005018047099289179848152690079289283917705906247582656270052153612689325849097613198456443699192332658697524476361933328333939613081819258513207809401109590211276754214098153911388606128195686134934083594307620823814826880068362880836684184910359830122101328544270693925096721371549390278745943748448859035945911/24864570793128933465141343508302379246129312968503956629644145329043816714219147352879048448267869086566630755890929539102829705799918153795190652564872530053067236690704358356563853740672920852310662909032793813002983761060395909535209506891166278496027720227080792399400581984949467518382332715498075703639634776049775740958054888473304487100637155338515082484497957619279274318887264329553422773232265767872549954847406053847733483992092413452674122091791373846780644819"
+  },
+  "regularized": {
+   "input": "evand-cert",
+   "path": "packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s209_1204_regularized.cert",
+   "sha256": "a5553c9116bf3989bab0d154751df57738f38524936ac943229c4c66db242e47",
+   "side": "3735330610314825174168345231607/250000000000000000000000000000"
+  }
+ },
+ "tilts": {
+  "#1135": {
+   "exactly_turned": 110,
+   "tilted_beyond_1_degree": 97,
+   "tilted_positive": 0,
+   "tilted_negative": 97,
+   "tilt_range_degrees": [
+    17.873275533647842,
+    17.873275533647842
+   ],
+   "near_upright": 13,
+   "near_upright_beyond_1e-3_degrees": [
+    -0.22667585782645006,
+    -0.20542781878883432,
+    -0.10884472858640493,
+    -0.042679952444359515,
+    -0.03810592086827569,
+    -0.037575119460910855,
+    -0.027132327892019248,
+    -0.014417897858194806,
+    -0.013632321444745799,
+    -0.01254054123059234,
+    -0.010132331967625419,
+    -0.0030937898039269385,
+    0.028171028918876
+   ]
+  },
+  "T-174": {
+   "exactly_turned": 59,
+   "tilted_beyond_1_degree": 58,
+   "tilted_positive": 33,
+   "tilted_negative": 25,
+   "tilt_range_degrees": [
+    10.385554576449593,
+    40.51667081787126
+   ],
+   "near_upright": 1,
+   "near_upright_beyond_1e-3_degrees": []
+  },
+  "regularized": {
+   "exactly_turned": 97,
+   "tilted_beyond_1_degree": 97,
+   "tilted_positive": 0,
+   "tilted_negative": 97,
+   "tilt_range_degrees": [
+    17.873275533647842,
+    17.873275533647842
+   ],
+   "near_upright": 0,
+   "near_upright_beyond_1e-3_degrees": []
+  }
+ },
+ "pairs": [
+  {
+   "view": "#1135",
+   "against": "T-174",
+   "side_difference": "-4.900785e-03",
+   "side_difference_exact": "-30463980056954429107589305456838583862714864178808064899603738774284001009715956167227954896149094484398513715097408123117455486248302782400071819300147877305520645076625903546848977470273837059700001899732742828392376594962400822525814383637386005641804461127604563506670772816497811197847664501268736793962578167353365994144884016917797997019466303557587511976359749890974346343776546804727213357043272608328955812409185580325236145005069347412936317615668198842303069751610421265116310620640405867/6216142698282233366285335877075594811532328242125989157411036332260954178554786838219762112066967271641657688972732384775707426449979538448797663141218132513266809172676089589140963435168230213077665727258198453250745940265098977383802376722791569624006930056770198099850145496237366879595583178874518925909908694012443935239513722118326121775159288834628770621124489404819818579721816082388355693308066441968137488711851513461933370998023103363168530522947843461695161204750000000000000000000000000000",
+   "nearest_centre": {
+    "one_to_one": false,
+    "refusal": "no symmetry matches the two packings square for square"
+   },
+   "assignment": {
+    "symmetry": 5,
+    "largest_move": "1.0389",
+    "moved_beyond": {
+     "1e-9": 186,
+     "1e-6": 186,
+     "1e-3": 186,
+     "1e-2": 160,
+     "1e-1": 136
+    },
+    "largest_turn_degrees": "44.41",
+    "turned_beyond_1e-6": 135
+   },
+   "bands": {
+    "assignment": "identity, least total squared centre displacement",
+    "tilted_paired_same_sign": 8,
+    "tilted_paired_same_sign_within_1e-1": 0,
+    "tilted_paired_opposite_sign": 20,
+    "tilted_paired_opposite_sign_beyond_1e-1": 20,
+    "tilted_paired_with_untilted": 69,
+    "tilt_angles_shared_within_1e-4_degrees": 0
+   },
+   "centred": {
+    "alignment": "box centres",
+    "symmetry": 5,
+    "total_squared": "51.8183",
+    "runner_up_symmetry": 6,
+    "runner_up_total_squared": "51.8835",
+    "largest_move": "1.04046",
+    "rms_move": "0.49793",
+    "bottleneck": "1.03353",
+    "moved_beyond": {
+     "1e-9": 209,
+     "1e-6": 209,
+     "1e-3": 209,
+     "1e-2": 156,
+     "1e-1": 136
+    },
+    "nearest_one_to_one": false,
+    "turned_beyond_1_degree": 126,
+    "tilts_reversed_beyond_1_degree": 13
+   }
+  },
+  {
+   "view": "#1135",
+   "against": "regularized",
+   "side_difference": "0.000000e+00",
+   "side_difference_exact": "0",
+   "nearest_centre": {
+    "one_to_one": true,
+    "symmetry": 0,
+    "largest_displacement": "7.943835e-2",
+    "largest_turn_degrees": "0.2267",
+    "moved_beyond": {
+     "1e-9": 56,
+     "1e-6": 56,
+     "1e-3": 55,
+     "1e-2": 16,
+     "1e-1": 0
+    },
+    "turned_beyond_1e-6": 13
+   },
+   "assignment": {
+    "symmetry": 0,
+    "largest_move": "0.0794383",
+    "moved_beyond": {
+     "1e-9": 56,
+     "1e-6": 56,
+     "1e-3": 55,
+     "1e-2": 16,
+     "1e-1": 0
+    },
+    "largest_turn_degrees": "0.2267",
+    "turned_beyond_1e-6": 13
+   },
+   "bands": {
+    "assignment": "identity, least total squared centre displacement",
+    "tilted_paired_same_sign": 97,
+    "tilted_paired_same_sign_within_1e-1": 97,
+    "tilted_paired_opposite_sign": 0,
+    "tilted_paired_opposite_sign_beyond_1e-1": 0,
+    "tilted_paired_with_untilted": 0,
+    "tilt_angles_shared_within_1e-4_degrees": 97
+   },
+   "centred": {
+    "alignment": "box centres",
+    "symmetry": 0,
+    "total_squared": "0.0170909",
+    "runner_up_symmetry": 1,
+    "runner_up_total_squared": "0.0170909",
+    "largest_move": "0.0794383",
+    "rms_move": "0.00904294",
+    "bottleneck": "0.0794383",
+    "moved_beyond": {
+     "1e-9": 56,
+     "1e-6": 56,
+     "1e-3": 55,
+     "1e-2": 16,
+     "1e-1": 0
+    },
+    "nearest_one_to_one": true,
+    "turned_beyond_1_degree": 0,
+    "tilts_reversed_beyond_1_degree": 0
+   }
+  }
+ ]
+}
