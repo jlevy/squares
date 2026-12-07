@@ -338,7 +338,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-180.html": (
-        575_000,
+        625_000,
         (
             "The closed form's result, its scope of 264 counts and prepared math measure "
             "341,524 bytes, and 402,418 on 22 October 2026, when its register list on those "
@@ -366,7 +366,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "overview job 136860280935, measures 550,770 bytes on 21 November 2026 after "
             "T-336 is listed at 305, 770 bytes above the 550,000 ceiling. This path alone "
             "moves to 575,000 as a measured choice, leaving 24,230 bytes of room while "
-            "preserving the complete result chain. This is a byte measurement only; "
+            "preserving the complete result chain. On 7 December 2026, once T-363 to T-366 "
+            "(#1127 Part 1, #1116, #1112) join T-347 to T-354 (#1135), the fragment "
+            "measures 577,217 bytes, past 575,000, so the ceiling moves to 625,000 as a "
+            "measured choice (~48 KB of room). This is a byte measurement only; "
             "the timing remains owed under think-v4me."
         ),
     ),
@@ -398,14 +401,17 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-101.html": (
-        325_000,
+        375_000,
         (
             "The exact certificate at 109, its register list there and prepared math "
             "measure 300,939 bytes on 18 November 2026 at PR #1029's db76300d2 (hosted run "
             "44247789006), past the result budget of 300,000 once that list names T-327 "
             "(#1018), about 2.6 KB with its headline's prepared math. The ceiling moves to "
-            "325,000 as a measured choice, room for about nine more such rows. A byte "
-            "measurement only; the page's timing is owed under think-v4me."
+            "325,000 as a measured choice, room for about nine more such rows. On 7 December "
+            "2026, once T-363 to T-366 join T-347 to T-354 (#1135, which also updates 234 "
+            "and 261), the fragment measures 325,735 bytes, past 325,000, so the ceiling "
+            "moves to 375,000 as a measured choice (~49 KB of room). A byte measurement "
+            "only; the page's timing is owed under think-v4me."
         ),
     ),
     "tutorial-advanced.html": (

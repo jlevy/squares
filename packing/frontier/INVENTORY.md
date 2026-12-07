@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1086** evidence records. **638** are formal; **628** of those were established here. **22** are samples, counted separately.
-- **417** rest on an argument made elsewhere, of which **8** have been read by nobody here.
+- **1094** evidence records. **641** are formal; **631** of those were established here. **23** are samples, counted separately.
+- **421** rest on an argument made elsewhere, of which **8** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -195,7 +195,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-tokoharu-density-monotone-report` | 0 | lower-bound | reported | - | here | - | previously-published | no code | not recorded | `V-tokoharu-verify-cpp` |
 | `E-wand125-point-monotone-report` | 0 | lower-bound | reported | - | here | - | previously-published | no code | not recorded | `V-wand125-check-with-sqpack`, `V-sqpack-fractional-exact` |
 | `E-tokoharu-density-source-replay` | 0 | lower-bound | verified | strict inequalities only | here | informally-verified | previously-published | producer’s code | not recorded | `V-tokoharu-verify-cpp`, `V-audit-tokoharu-density` |
-| `E-green-ds7-theorem9-reported-lower` | 23 | lower-bound | reported | - | elsewhere | defect-found | previously-published | unknown | not recorded | - |
+| `E-green-ds7-theorem9-reported-lower` | 19 | lower-bound | reported | - | elsewhere | defect-found | previously-published | unknown | not recorded | - |
 | `E-green-ds7-theorem10-reported-lower` | 0 | lower-bound | reported | - | elsewhere | not-reviewed | previously-published | unknown | not recorded | - |
 | `E-friedman-ds7-table2-opaque-lower` | 0 | lower-bound | reported | - | elsewhere | - | previously-published | unknown | not recorded | - |
 | `E-n017-maciver-reported-lower` | 0 | lower-bound | reported | - | elsewhere | not-reviewed | previously-published | unknown | not recorded | *none held* |
@@ -206,8 +206,8 @@ results, it is a statement about what this repository has itself examined.
 | `E-basic-grid-upper` | 172 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | common-knowledge | independent | not recorded | `V-check-basic-bounds` |
 | `E-basic-area-lower` | 18 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | common-knowledge | independent | not recorded | `V-check-basic-bounds` |
 | `E-nagamochi-lower` | 26 | lower-bound | reported | - | elsewhere | defect-found | previously-published | no code | not recorded | - |
-| `E-karakus-strip-lower` | 196 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
-| `E-karakus-strip-measure-interval` | 196 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | not recorded | `V-check-karakus-strip-measure` |
+| `E-karakus-strip-lower` | 188 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-karakus-strip-measure-interval` | 188 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | not recorded | `V-check-karakus-strip-measure` |
 | `E-nagamochi-lemma1-counterexample` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | not recorded | `V-check-nagamochi-lemma1-counterexample` |
 | `E-chelokot-square-minus-two-lean` | 16 | exact-value | verified | its theorem, within the recorded execution trust boundary | here | - | previously-published | producer’s code | not recorded | `V-chelokot-lean`, `V-replay-chelokot-lean` |
 | `E-basic-slivkova-piercing-lower` | 0 | lower-bound | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
@@ -679,7 +679,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-fang-excess-lean-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-wand125-linear-n145-1224-report` | 4 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-wand125-unified-linear-verify-cpp` |
 | `E-wand125-linear-n145-1224-source-replay` | 5 | lower-bound | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 201 of 201: net angles, each decided by the source's checker over its quadrant of centres | `V-wand125-unified-linear-verify-cpp`, `V-audit-wand125-linear` |
-| `E-wand125-closed-form-report` | 144 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-wand125-replay4d` |
+| `E-wand125-closed-form-report` | 143 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-wand125-replay4d` |
 | `E-mishapolk-593-certificate-report` | 0 | upper-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-mishapolk-593-exact-feasibility` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | full, 1 of 1: the certificate at n = 237 that T-183 cites, every wall and every pair decided by both maintained routes and again by the third route; the kernel's and the third route's controls are retained separately | `V-sqpack-verify`, `V-check-rational-witness-independent`, `V-evand-arrangement-receipts`, `V-upper-bound-reports`, `V-check-half-angle-area`, `V-evand-exact-certificates` |
 | `E-bengreff-594-cover-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-evand-zmx2`, `V-evand-zm-mixed-py` |
@@ -826,7 +826,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-evand-gradec-local-minima-233-report` | 0 | derived-structure | reported | - | elsewhere | defect-found | previously-published | producer’s code | not recorded | `V-evand-gradec-py`, `V-evand-verify-exact` |
 | `E-evand-gradec-local-minima-233-review-check` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full: the 233 configurations the release's grade-C archive certifies, each decided in full: the record's packing property, every kept row, the multipliers, null L0 and the flat family, the affine null vectors and the reduced Hessian | `V-evand-gradec-review-check`, `V-evand-gradec-review-compare`, `V-evand-gradec-review-derivatives` |
 | `E-evand-gradec-n10-recompute` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full: the n = 10 certificate, recomputed with the source's checker from the committed exact form and the published contacts | `V-evand-gradec-py` |
-| `E-wand125-fine-net-n31-59775-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-wand125-sqverify-proof-net` |
+| `E-wand125-fine-net-n31-59775-report` | 0 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-wand125-sqverify-proof-net` |
 | `E-wand125-fine-net-446-n19-n20-n26-report` | 3 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-wand125-sqverify-proof-net` |
 | `E-wand125-fine-net-446-review-premises` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | not applicable | full: the exact premises of each of the four candidates: custody, the claim, the field order, the measure and its D4 expansion, lemma N0 (a) to (e), the sharp extent, the last bin, the per-bin domains, F3's caps and the semantic digest; the net's coverage at 10,363 exact orientations; the archived verifier's files against this repository's crate by digest | `V-wand125-446-review-premises` |
 | `E-wand125-fine-net-446-review-axis-direction` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | independent | sample, 4 of 8,292: net directions (index 0 of each of the four certificates, decided over its whole per-bin quadrant) | `V-wand125-446-review-axis-decision` |
@@ -1109,13 +1109,21 @@ results, it is a statement about what this repository has itself examined.
 | `E-evand-1135-n271-certificate-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-evand-1135-exact-feasibility` | 8 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | shared components | full, 8 of 8: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes. | `V-sqpack-verify`, `V-check-rational-witness-independent` |
 | `E-evand-1135-review-exact-feasibility` | 8 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | full, 8 of 8: All sixteen certificates of issue 1135 (eight primary and eight regularized views), every square, wall and pair by two exact methods with 112 controls. | `V-evand-1135-review-check` |
+| `E-de-winter-1127-exact11-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-de-winter-1127-exact11-review-replay` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full: exact Q(sqrt(7)) and Q(sqrt(337)) verification of all walls and pairs at 234 and 261 (plus exact rational n261-rational.yaml), exact Q[t]/(f) geometry and mod-f zero contacts at 206 (deg 56, irred mod 29) and 235 (deg 83, irred mod 113), degree-110 irreducibility (mod 11) and angle-field-map contact identities at 236, Chang degree-672 match and narrower 1e-102 sign change at 83, 700-bit outward-rounded Krawczyk root isolation and non-contact separation across all eight multivariate systems (plus n = 55 curvature d^2S/dt_6^2 > 0 and >140-digit overlap of both n = 86 archives), exact gmpy2.mpq checks of all six .cert files and n083.yaml, and sharp negative controls throughout | `V-de-winter-1127-exact11-review-quadratic`, `V-de-winter-1127-exact11-review-rational`, `V-de-winter-1127-exact11-review-krawczyk`, `V-de-winter-1127-exact11-review-number-fields` |
+| `E-n261-de-winter-1127-local-opt-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-n261-de-winter-1127-local-opt-review-replay` | 0 | derived-structure | verified | strict inequalities only | here | - | previously-published | independent | full: exact Q(sqrt(337)) feasibility of all 261 squares and nominal geometry of all four 26-square obstructions (paths 0-3), independent 261-tile anchor-pair census (25 pairs, 13 axis-matching, 4 crossing), outward-rounded 200-bit mpmath.iv certification (multilinear vertex theorem plus adaptive angle bisection) of all four elementary radii (1/70, 1/200, 1/40, 1/25) and all four sharpened radii (1/60, 1/136, 1/32, 1/20), four radius-0.2 negative controls, and all union and two-tile hitting-set counts (72, 92, 144, 12) | `V-de-winter-1127-exact11-review-local-opt-261`, `V-de-winter-1127-exact11-review-quadratic` |
+| `E-grotex-1116-derived-lower-report` | 5 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-grotex-1116-derived-lower-exact-verify` | 8 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 8 of 8: derived lower-bound counts (n = 110..112 from T-327 monotonicity and n = 122..126 from T-179 one-layer L-extension contrapositive), plus full n = 1..324 corpus closure audit and 6/6 negative controls | `V-grotex-1116-review-verify` |
+| `E-n031-wlo2-1112-5978-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
+| `E-n031-wlo2-1112-review-sample` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | `V-wlo2-1112-review-premises`, `V-wlo2-1112-review-clean-coverage`, `V-wlo2-1112-review-replay`, `V-sqverify-fast` |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 7, reported 421, verified 658
-- **method**: exact-algebraic 392, interval-certified 247, numerical-f64 2, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 9, reported 421
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1020
-- **relationship to the producer's code**: generator 7, independent-implementation 424, not-applicable 40, same-implementation 550, shared-components 59, unknown-historical 6
+- **assurance**: numerically-checked 7, reported 425, verified 662
+- **method**: exact-algebraic 394, interval-certified 249, numerical-f64 2, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 9, reported 425
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1028
+- **relationship to the producer's code**: generator 7, independent-implementation 426, not-applicable 41, same-implementation 554, shared-components 60, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 
@@ -1173,13 +1181,13 @@ The `n` column is what each covers and `cases` is how many frontier records cite
 
 | evidence | cases | whose work | read here |
 | --- | ---: | --- | --- |
-| `E-karakus-strip-lower` | 196 | elsewhere | informally-verified |
-| `E-karakus-strip-measure-interval` | 196 | here | - |
+| `E-karakus-strip-lower` | 188 | elsewhere | informally-verified |
+| `E-karakus-strip-measure-interval` | 188 | here | - |
 | `E-basic-grid-upper` | 172 | here | - |
 | `E-regularized-bounds-2026-10-12-exact-decision` | 46 | here | - |
 | `E-evand-exact-ceilings-2026-10-05-exact-replay` | 26 | here | - |
 
-The most-cited argument this repository did not produce is `E-karakus-strip-lower`, carrying 196 frontier cases. It is an external proof, and it has been read here: its record carries the review, what was re-derived, and the four things that were not. The arithmetic is what picked it out for reading -- being cited this heavily is the reason to open an argument, not a reason to trust it.
+The most-cited argument this repository did not produce is `E-karakus-strip-lower`, carrying 188 frontier cases. It is an external proof, and it has been read here: its record carries the review, what was re-derived, and the four things that were not. The arithmetic is what picked it out for reading -- being cited this heavily is the reason to open an argument, not a reason to trust it.
 
 `[Stromquist 2003]` is why that matters rather than being a formality: its `n = 11` argument needed a source-distinct repair, which `E-n011-repaired-lower` supplies.
 

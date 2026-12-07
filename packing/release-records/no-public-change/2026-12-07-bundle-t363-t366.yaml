@@ -34,14 +34,14 @@ reason: >-
   rectangle-measure lower bound s(31) >= 2989/500 = 5.978 (T-366) from #1112, together
   with their retained sources, Stage 4 reviews, verifiers, bibliography, contributor
   census, bound-citations/composite-figure metadata, and site-url / site-resources
-  entries. Against origin/main 2e24d0d3bd7eec82cffebe8d82e3b6a43ed038de,
+  entries. Against origin/main abb76833d2 (which includes PR #1151, T-347 through T-354),
   devtools.compare_paper_renders rendered each of the four papers twice with this branch's
   thirteen candidate inputs and once with origin/main's bytes swapped in. The Optimality
   Review, the Threshold-Bound Review, and the Methods Survey are 43 files each,
   byte-identical across the three renders. The Lower-Bounds Explainer is 55 files,
   deterministic, and differs from the baseline in one sentence of
   papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md: the
-  live register tally, 346 to 350 results, with the apparently-new count still 34. A
+  live register tally, 354 to 358 results, with the apparently-new count unchanged. A
   unified diff of the two renders shows no other change. That tally follows the register,
   as in 2026-11-23-think-w0ca-n264-adoption.yaml,
   2026-12-02-i1115-think-omud-n18-case-exclusion.yaml, and
