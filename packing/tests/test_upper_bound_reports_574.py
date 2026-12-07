@@ -547,11 +547,15 @@ def test_the_574_algebraic_sides_against_the_case_records() -> None:
     for n in (229, 234):
         assert rows[n]["case"]["reported_source_key"] == "[Daniel issue 1135 2026-12-05]"
         assert rows[n]["case"]["reported_relation"] == "above"
-    for n in (147, 260, 262):
+    for n in (147, 262):
         assert rows[n]["case"]["reported_source_key"] == "[Mishapolk issue 1009 2026-11-16]"
-    # The pass of 20 November 2026 (think-78aj) moved 299 to Joost de Winter's issue-1031
-    # certificate (T-333), lower again.
-    assert rows[299]["case"]["reported_source_key"] == "[de Winter s299 upper bound 2026-11-18]"
+    # The pass of 7 December 2026 (think-3iqa) moved 260 and 299 to Joost de Winter's
+    # issue-1063 rational enclosures (T-369), lower again.
+    for n in (260, 299):
+        assert (
+            rows[n]["case"]["reported_source_key"]
+            == "[de Winter rational enclosures 1063 2026-11-21]"
+        )
     for n in (109, 147, 202, 260, 262, 299):
         assert rows[n]["case"]["reported_relation"] == "above"
     assert all(

@@ -1790,6 +1790,13 @@ def _de_winter_n232_side(n: int) -> Fraction:
     return side
 
 
+def _de_winter_1063_side(n: int) -> Fraction:
+    """Read only one issue-1063 original certificate's exact side; create no receipt."""
+    from devtools import de_winter_1063_source  # noqa: PLC0415
+
+    return de_winter_1063_source.side(n)
+
+
 def _geiserx_1040_side(n: int) -> Fraction:
     """Read the exact side of the digest-bound issue 1040 attachment."""
     from devtools import upper_bound_houses as houses  # noqa: PLC0415 -- reader cycle
@@ -1834,6 +1841,7 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
         for key in PROJECT_CANDIDATE_BATCHES
     },
     "[de Winter n232 rational certificate 2026-11-21]": _de_winter_n232_side,
+    "[de Winter rational enclosures 1063 2026-11-21]": _de_winter_1063_side,
     "[de Winter issue 997 follow-up 2026-11-21]": _de_winter_997_followup_side,
     "grid": grid_side,
     "[evand exact optima 2026-10-05]": _evand_optima,

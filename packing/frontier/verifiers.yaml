@@ -11747,3 +11747,41 @@ verifiers:
     note: >-
       Kept with receipts out/cleanroom-exact-1061-receipt.json and
       out/cleanroom-relations-receipt.json in de-winter-1061-review-2026-12-07.
+  - id: V-de-winter-1063-review-check
+    program: verify.py.txt (frozen source and portable copy)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    source:
+      - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/tools/verify.py.txt
+      - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/frozen/verify.py.txt
+    summary: >-
+      Clean-room standard-library Python Fraction verifier checking all 13 rational
+      enclosures of issue #1063: exact unit-square construction from half-angle tangents,
+      all 46,400 vertex-wall inequalities, all 358,214 unordered pairs via strict AABB
+      separation or four-edge-normal SAT, 78 per-count sharp and gross controls
+      (eps = 10^-30), and 4 synthetic boundary controls (eps = 10^-80).
+    independence_record: packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/README.md
+    independence:
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: Stage 4 clean-room review lane (think-3iqa, 7 December 2026), isolated Python -I -B.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          No producer, sqpack, or devtools code was imported or shared. Frozen before
+          execution (sha256 03b1a0ad461889b072b831b654ae4835e3024911ec93d4985fda17d65710a63b).
+    note: >-
+      Written, frozen, and run on 7 December 2026 for issue #1063 (think-3iqa);
+      receipt at web/de-winter-1060-1063-2026-11-21/supplements/review/results/independent-feasibility.json.

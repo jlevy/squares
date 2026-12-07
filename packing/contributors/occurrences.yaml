@@ -36498,6 +36498,51 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter rational enclosures 1063 2026-11-21]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: resolved
+  evidence:
+  - source-intake
+  - bibliography
+  contributor_id: joost-de-winter
+  note: Reviewed author byline matches the retained source intake and bibliography
+    identity.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter rational enclosures 1063 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Levy
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: resolved
+  evidence:
+  - source-intake
+  - bibliography
+  contributor_id: joost-de-winter
+  note: Reviewed credit matches the retained source intake and bibliography identity.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter rational enclosures 1063 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Levy
+  start: 16
+  end: 20
+  label: Levy
+  role: prerequisite
+  disposition: resolved
+  evidence:
+  - primary-byline
+  contributor_id: joshua-levy
+  note: Project author credit for builds-on-project lineage.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

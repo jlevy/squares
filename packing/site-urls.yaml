@@ -5355,7 +5355,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/106.html
   canonical: cases/106.html
@@ -5547,7 +5547,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-23'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/128.html
   canonical: cases/128.html
@@ -5579,7 +5579,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-09'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/131.html
   canonical: cases/131.html
@@ -5803,7 +5803,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-18'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/157.html
   canonical: cases/157.html
@@ -6019,7 +6019,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-18'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/181.html
   canonical: cases/181.html
@@ -6035,7 +6035,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-25'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/183.html
   canonical: cases/183.html
@@ -6731,7 +6731,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-18'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/261.html
   canonical: cases/261.html
@@ -6819,7 +6819,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-20'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/271.html
   canonical: cases/271.html
@@ -6835,7 +6835,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-18'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/273.html
   canonical: cases/273.html
@@ -7067,7 +7067,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-20'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/3.html
   canonical: cases/3.html
@@ -7123,7 +7123,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-05'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/305.html
   canonical: cases/305.html
@@ -7147,7 +7147,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-18'
+  lastmod: '2026-12-07'
   status: live
 - path: cases/308.html
   canonical: cases/308.html
@@ -27554,6 +27554,55 @@ urls:
     - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/README.md
     - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/full-1-admission.json
     - docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+- path: result/t-369.html
+  canonical: result/t-369.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 105
+      - 127
+      - 130
+      - 156
+      - 180
+      - 182
+      - 260
+      - 270
+      - 272
+      - 299
+      - 304
+      - 307
+      - 308
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter rational enclosures 1063 2026-11-21]'
+      published: '2026-11-21'
+    builds_on: null
+    evidence:
+    - E-de-winter-1063-enclosures-report
+    - E-de-winter-1063-exact-feasibility
+    - E-de-winter-1063-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/README.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-exact-source-reading.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-first-contact-comparison.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-finite-rational-replay.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/105/sharp-controls.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/README.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/controls.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/frozen/freeze.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/results/independent-feasibility.json
+    - docs/project/reviews/review-2026-12-07-de-winter-1063-enclosures.md
+    - packing/devtools/de_winter_1063_source.py
 - path: result/t-370.html
   canonical: result/t-370.html
   kind: result

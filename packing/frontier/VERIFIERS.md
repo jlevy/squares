@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **335** programs: **60** external and **275** first-party; **238** decide claims and **97** check premises.
-- **859** of **1122** evidence entries name the programs that verified them: 443 independently re-implemented, 332 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **336** programs: **60** external and **276** first-party; **239** decide claims and **97** check premises.
+- **861** of **1125** evidence entries name the programs that verified them: 445 independently re-implemented, 332 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 167 | 181 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 156 | 178 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 168 | 182 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 157 | 179 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -367,6 +367,7 @@ second implementation agrees.
 | [`V-n228-independent-review`](#v-n228-independent-review) | checker.py.txt (frozen degree-seven full-corpus successor) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-geiserx-1037-five-independent-review`](#v-geiserx-1037-five-independent-review) | verify_five_and_alg297.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-1061-review-exact`](#v-de-winter-1061-review-exact) | cleanroom_exact_1061.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1063-review-check`](#v-de-winter-1063-review-check) | verify.py.txt (frozen source and portable copy) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -1714,6 +1715,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
 | `E-de-winter-1038-algebraic-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The original n228 degree-seven certificate and both full-n228 gross mutations through the maintained exact field route. | T-368 |
 | `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
+| `E-de-winter-1063-exact-feasibility` | replayed here | independently re-implemented | full, 13 of 13: All 13 enclosures (every square, wall inequality, and unordered pair on both maintained GMP routes). | T-369 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1884,6 +1886,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-evand-1135-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 8 of 8: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
 | `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
 | `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
+| `E-de-winter-1063-exact-feasibility` | replayed here | independently re-implemented | full, 13 of 13: All 13 enclosures (every square, wall inequality, and unordered pair on both maintained GMP routes). | T-369 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -6650,6 +6653,22 @@ Clean-room exact Q[t]/(f) number-field and side-relation verifier (Python stdlib
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1061-review-replay` | replayed here | independently re-implemented, clean-room | full: exact Q[t]/(f) number-field verification of all 11 requested counts (109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295) plus dependency-only 259: SHA-256 custody, 9 synthetic self-tests, primitive irreducibility mod p for all 24 minimal polynomials (including degree-44 n = 109 mod 743), unique root isolation and centered-Taylor derivative enclosure, exact S.poly(S.in_K) == 0 mod f, exact unit norms, full zero-tolerance no-distance-filter wall and pair geometry proving every contact identically zero mod f, 60 whole-configuration negative controls (5 per count on full n-square layouts), and all three exact shifted-polynomial side identities (L199 = L172 + 1, L268 = L129 + 5, L292 = L259 + 1) with 6 shift controls | T-371 |
+
+### `V-de-winter-1063-review-check`
+
+**verify.py.txt (frozen source and portable copy)** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room standard-library Python Fraction verifier checking all 13 rational enclosures of issue #1063: exact unit-square construction from half-angle tangents, all 46,400 vertex-wall inequalities, all 358,214 unordered pairs via strict AABB separation or four-edge-normal SAT, 78 per-count sharp and gross controls (eps = 10^-30), and 4 synthetic boundary controls (eps = 10^-80).
+
+- Source: [`packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/tools/verify.py.txt`](../../packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/tools/verify.py.txt), [`packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/frozen/verify.py.txt`](../../packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/frozen/verify.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/README.md`](../../packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/README.md)
+- Independence: its authors read mathematics, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (Stage 4 clean-room review lane (think-3iqa, 7 December 2026), isolated Python -I -B.), with its own prompt and code; authorship in common with the producer’s: none, No producer, sqpack, or devtools code was imported or shared. Frozen before execution (sha256 03b1a0ad461889b072b831b654ae4835e3024911ec93d4985fda17d65710a63b).
+- Note: Written, frozen, and run on 7 December 2026 for issue #1063 (think-3iqa); receipt at web/de-winter-1060-1063-2026-11-21/supplements/review/results/independent-feasibility.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1063-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 13 of 13: All 13 enclosures: every square, all 46,400 wall inequalities, all 358,214 unordered pairs, and 82 controls. | T-369 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

@@ -571,6 +571,19 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-346",
         # T-368 superseded T-334 at its only count, 228, on 7 December 2026.
         "T-334",
+        # T-369 superseded the single-house predecessors at 105, 130, 156, 180, 182, 260,
+        # 270, 272, 299, 304 and 307 on 7 December 2026 (issue 1063, think-3iqa).
+        "T-229",
+        "T-243",
+        "T-259",
+        "T-273",
+        "T-315",
+        "T-316",
+        "T-318",
+        "T-322",
+        "T-326",
+        "T-332",
+        "T-333",
         # T-370 superseded T-306 (204), T-317 (210), T-324 (295), and T-299 (297) at
         # their only counts on 7 December 2026 (issue 1037, think-36ui).
         "T-299",
@@ -855,7 +868,7 @@ def test_a_bound_better_than_its_cases_hold_is_pending_adoption_not_superseded()
     )
     assert view.standing(worse, records) == view.SUPERSEDED
     assert view.position_marks(worse, view.SUPERSEDED, records) == [
-        "superseded by T-174 and T-229"
+        "superseded by T-174 and T-369"
     ]
     # A tie is no improvement: use the case's complete current exact side.
     tie = stating(records, {105: records.cases[105]["verified_upper_bound"]["exact_form"]})
@@ -983,9 +996,9 @@ def test_a_superseded_bound_names_only_the_lanes_that_replaced_it() -> None:
     assert view.standing(report, split) == view.SUPERSEDED
     assert view.lane_holders(105, split, "upper", ["verified", "reported"]) == {
         "T-117",
-        "T-229",
+        "T-369",
     }
     assert view.superseding(report, split) == ("T-117",)
     # A bound whose words state nothing at the case is named by both lanes' holders.
     silent = {**report, "claim": "Reported an improvement at n = 105."}
-    assert view.superseding(silent, split) == ("T-117", "T-229")
+    assert view.superseding(silent, split) == ("T-117", "T-369")

@@ -170,6 +170,9 @@ GOLDEN_UNSTABLE = {
         # T-309, opened the same way.
         127,
         129,
+        # 130 joined on 7 December 2026 with Joost de Winter's issue-1063 enclosure (T-369,
+        # think-3iqa).
+        130,
         # 132 left on 11 November 2026: Joost de Winter's certificate there (T-292,
         # think-bcfs) is stable across tolerances.
         146,
@@ -205,6 +208,9 @@ GOLDEN_UNSTABLE = {
         # T-309, opened the same way.
         127,
         129,
+        # 130 joined on 7 December 2026 with Joost de Winter's issue-1063 enclosure (T-369,
+        # think-3iqa).
+        130,
         # 132 left on 11 November 2026: Joost de Winter's certificate there (T-292,
         # think-bcfs) is stable across tolerances.
         146,

@@ -796,6 +796,12 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         ),
     ),
     (
+        "https://github.com/jlevy/squares/issues/1038#issuecomment-7046716722",
+        "Exact Degree-Seven 228-Square Certificate",
+        "Joost de Winter",
+        "Degree-seven algebraic certificate for n = 228 (T-368).",
+    ),
+    (
         "https://github.com/jlevy/squares/issues/1040",
         "GeiserX's public 259-square packing is below the register (pointer)",
         "Joost de Winter",
@@ -803,6 +809,24 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             "Sergio Fernández Rubio's tilted-band construction, with Joost de Winter's "
             "verified rational refinement."
         ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1061",
+        "Exact Number-Field Constructions (109 to 295)",
+        "Joost de Winter",
+        "Eleven irreducible realizations and three side identities (T-371).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1063",
+        "13 Supplementary Exact Rational Enclosures",
+        "Joost de Winter",
+        "Thirteen rational enclosures for n = 105 to 308 (T-369).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1116",
+        "Eight Derived Lower Bounds (110-112, 122-126)",
+        "Jiahao He",
+        "Derived rational lower bounds from T-327 and T-179 (T-365).",
     ),
     (
         "https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/",

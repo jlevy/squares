@@ -39838,15 +39838,12 @@ issues:
         Exact rational enclosures for 105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304,
         307 and 308, each with the same 12-place upward print as the submitted input.
       source: body
-      not_registered: >-
-        All 13 candidates pass full exact geometry and fall strictly below their current house
-        witnesses contracted to first contact. All nearest-center matches are bijective,
-        the largest movement is 0.04834, and no turn exceeds a degree. Preserve the
-        standing construction credits. At 105 the independent check accepted all
-        5,460 pairs, and both maintained routes passed the eleven source-bound sharp
-        controls. The remaining independent, registration and drawing work stays open.
-      queued: true
-      bead: think-3iqa
+      register:
+      - T-369
+      evidence:
+      - E-de-winter-1063-enclosures-report
+      - E-de-winter-1063-exact-feasibility
+      - E-de-winter-1063-review-exact-feasibility
     beads: [think-3iqa]
     answer_bead: think-3iqa
     replies:

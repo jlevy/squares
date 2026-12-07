@@ -590,19 +590,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-104.svg"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/12fc46678fa8eefa3f156ff37dfffd84c8f3a580/certificates/n-105.cert at 12fc46678fa8eefa3f156ff37dfffd84c8f3a580",
+      "attribution": "Joost de Winter (enclosure) after Ryan Xu, Francisco Couzo, PingYou Ltd, Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#105/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
       "license_status": "no-licence-published",
       "listed_n": [
         105
       ],
       "n": 105,
-      "path": "resources/web/mishapolk-issue719-2026-10-22/facts/n-105.yaml.gz",
-      "raw_asset_retained": false,
-      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
-      "retrieved": "2026-10-22",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/105/candidate.json.gz",
+      "raw_asset_retained": true,
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 105,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/12fc46678fa8eefa3f156ff37dfffd84c8f3a580/certificates/n-105.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#105/candidate.json.gz"
     },
     {
       "attribution": "Francisco Couzo, https://github.com/franciscouzo/square-packing at f3c5a529c255b546db18605702b8da298132309f",
@@ -795,19 +795,19 @@
       "url": "https://github.com/Mishapolk/square-packing-records/blob/70a033f0ecfa9e643cd5fb5dbac190cb7f4ffb94/certificates/n129.cert"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/52aa2672c74c91931686d60a49bdf97ec798291c/certificates/0000-0999/n130.cert at 52aa2672c74c91931686d60a49bdf97ec798291c",
+      "attribution": "Joost de Winter (enclosure) after Francisco Couzo, Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#130/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         130
       ],
       "n": 130,
-      "path": "resources/web/mishapolk-issue846-2026-10-30/source/certificates/0000-0999/n130.cert",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/130/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-10-31",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 130,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/52aa2672c74c91931686d60a49bdf97ec798291c/certificates/0000-0999/n130.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#130/candidate.json.gz"
     },
     {
       "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n131.cert.json at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
@@ -1001,19 +1001,19 @@
       "url": "https://github.com/evand/square-packing/blob/59326b86291b76c39d843f3f156e8f25fa0f6e3f/search/packer/candidates/s155_ex2.cert"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n156.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
+      "attribution": "Joost de Winter (enclosure) after Doğa Özden, Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#156/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         156
       ],
       "n": 156,
-      "path": "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n156.cert",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/156/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-17",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 156,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n156.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#156/candidate.json.gz"
     },
     {
       "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/6617869a3491b5872c6ecdff55db05cbee57d516/n157/n157_witness.yaml at 6617869a3491b5872c6ecdff55db05cbee57d516",
@@ -1176,19 +1176,19 @@
       "url": "https://github.com/user-attachments/files/35184249/n179-exact-construction.zip#algebraic/n179/n179.minpoly.json.gz"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n180.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
+      "attribution": "Joost de Winter (enclosure) after Doğa Özden, Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#180/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         180
       ],
       "n": 180,
-      "path": "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n180.cert",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/180/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-17",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 180,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n180.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#180/candidate.json.gz"
     },
     {
       "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n181.cert.json at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
@@ -1206,19 +1206,19 @@
       "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n181.cert.json"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/d99925d1298262c4ddb81c95abbb6f45adca8d3d/search/packer/candidates/s182-1024.cert at d99925d1298262c4ddb81c95abbb6f45adca8d3d",
+      "attribution": "Joost de Winter (enclosure) after Evan Daniel, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#182/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         182
       ],
       "n": 182,
-      "path": "resources/web/evand-n182-2026-10-25/source/search/packer/candidates/s182-1024.cert",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/182/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-10-25",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 182,
-      "url": "https://github.com/evand/square-packing/blob/d99925d1298262c4ddb81c95abbb6f45adca8d3d/search/packer/candidates/s182-1024.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#182/candidate.json.gz"
     },
     {
       "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/3a9948c781be668b1547cc2bf64a0d1e614f9bca/search/packer/candidates/s183_h183b.cert at 3a9948c781be668b1547cc2bf64a0d1e614f9bca",
@@ -1735,19 +1735,19 @@
       "url": "https://github.com/user-attachments/files/35066502/packing-259.zip#upper/n259/packing.json.gz"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n260.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
+      "attribution": "Joost de Winter (enclosure) after Evan Daniel, Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#260/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         260
       ],
       "n": 260,
-      "path": "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n260.cert",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/260/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-17",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 260,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n260.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#260/candidate.json.gz"
     },
     {
       "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s261_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
@@ -1885,19 +1885,19 @@
       "url": "https://github.com/kenaznia-doga/s269-upper-bound-1688973007/blob/f496016d3ebccb00c00cbf146efe85e0cc952dda/n-269-candidate.yaml"
     },
     {
-      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/a1ba5019e787e407646293d7bef81d63c9951b32/n270/n270_exact.json at a1ba5019e787e407646293d7bef81d63c9951b32",
+      "attribution": "Joost de Winter, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#270/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         270
       ],
       "n": 270,
-      "path": "resources/web/de-winter-s270-upper-bound-2026-11-17/source/n270/n270_exact.json.gz",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/270/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-18",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 270,
-      "url": "https://github.com/JoostdeWinter/square-packing/blob/a1ba5019e787e407646293d7bef81d63c9951b32/n270/n270_exact.json"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#270/candidate.json.gz"
     },
     {
       "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s271_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
@@ -1915,19 +1915,19 @@
       "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s271_1204.cert"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n272.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
+      "attribution": "Joost de Winter (enclosure) after Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#272/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         272
       ],
       "n": 272,
-      "path": "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n272.cert",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/272/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-17",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 272,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n272.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#272/candidate.json.gz"
     },
     {
       "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s273_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
@@ -2078,19 +2078,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-298.svg"
     },
     {
-      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/497eb478b790175ea8690671b66785b70c97f9f2/n299/n299_exact.json at 497eb478b790175ea8690671b66785b70c97f9f2",
+      "attribution": "Joost de Winter, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#299/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         299
       ],
       "n": 299,
-      "path": "resources/web/de-winter-s299-upper-bound-2026-11-18/source/n299/n299_exact.json.gz",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/299/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-20",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 299,
-      "url": "https://github.com/JoostdeWinter/square-packing/blob/497eb478b790175ea8690671b66785b70c97f9f2/n299/n299_exact.json"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#299/candidate.json.gz"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -2152,19 +2152,19 @@
       "url": "https://github.com/kenaznia-doga/s303-upper-bound/blob/b43ca090fc2ff5e750fecc71d8514298fe164514/n-303-candidate.yaml"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/bb4cc78e5b35103c1f177db55e9cf08974e66563/search/packer/candidates/s304_1105.cert at bb4cc78e5b35103c1f177db55e9cf08974e66563",
+      "attribution": "Joost de Winter (enclosure) after Evan Daniel, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#304/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         304
       ],
       "n": 304,
-      "path": "resources/web/evand-issue914-2026-11-05/source/search/packer/candidates/s304_1105.cert",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/304/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-05",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 304,
-      "url": "https://github.com/evand/square-packing/blob/bb4cc78e5b35103c1f177db55e9cf08974e66563/search/packer/candidates/s304_1105.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#304/candidate.json.gz"
     },
     {
       "attribution": "Joost de Winter, regularized by the Squares Project with Evan Daniel's solver, https://github.com/jlevy/squares/blob/main/packing/cases/register_candidates/think-huum-2026-11-23/certificates/n-305.cert at think-huum-2026-11-23",
@@ -2197,19 +2197,19 @@
       "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n306.cert.json"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n307.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
+      "attribution": "Joost de Winter (enclosure) after ntumlnoob, Francisco Couzo, Doğa Özden, Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#307/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
       "kind": "packet-derived-facts",
-      "license_status": "MIT",
+      "license_status": "no-licence-published",
       "listed_n": [
         307
       ],
       "n": 307,
-      "path": "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n307.cert",
+      "path": "resources/web/de-winter-1060-1063-2026-11-21/supplements/307/candidate.json.gz",
       "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-17",
+      "retention_policy": "Original gzip member retained byte-for-byte; acquisition manifest pins the upstream archive and member.",
+      "retrieved": "2026-11-21",
       "source_n": 307,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n307.cert"
+      "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#307/candidate.json.gz"
     },
     {
       "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s308_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",

@@ -6247,6 +6247,24 @@ sources:
       measurement does not erase the historical credits. The exact side is below T-307 and JoeGun's
       earlier rational recorded certificate, each contracted to first contact. There is no ordering
       against an unrounded local or optimal limit and no optimality claim.
+  - key: '[de Winter rational enclosures 1063 2026-11-21]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-21'
+    lineage: builds-on-project
+    credit: de Winter after Levy
+    note: >-
+      Issue 1063 (rational-enclosures.zip, attachment 35205234, SHA-256
+      872959c5a48a2fa785184030aefaa975c0b3fad2a5632c17db5f012e42d75390) supplies Joost de
+      Winter's 13 exact rational enclosures at n = 105, 127, 130, 156, 180, 182, 260, 270,
+      272, 299, 304, 307 and 308, each formed by uniform center scaling and translation with
+      fixed orientations, leaving every count's 12-place upward ceiling unchanged and
+      preserving all standing construction credits. Every enclosure lies strictly below the
+      prior registered house contracted to first contact (Option D, think-b0w5). At n = 127
+      it also lies 1.180e-19 below T-341 (1.257e-34 below T-341 at first contact). All 13
+      original gzip members are retained in web/de-winter-1060-1063-2026-11-21/supplements/.
   - key: '[GeiserX issue 1037 2026-11-18]'
     authors:
       - Sergio Fernández Rubio (GeiserX)

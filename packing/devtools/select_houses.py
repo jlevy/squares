@@ -233,6 +233,10 @@ PENDING_ADOPTION: dict[int, Pending] = {
         n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
         for n in (88, 126, 266, 267, 301)
     },
+    # T-369 (issue #1063): n=127 lies 1.180e-19 below T-341 (1.257e-34 below T-341 at
+    # first contact) and is staged here rather than adopted in this pass; n=308 is
+    # superseded by T-354 (#1135, 1.6e-3 lower), which remains the house there.
+    127: Pending(house="T-369", bead="think-3iqa", why=NEXT_PULL_REQUEST),
 }
 
 

@@ -675,7 +675,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/102.html | cases/102.html | record | overview | 2026-10-03 | 2026-10-23 | live |
 | cases/103.html | cases/103.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/104.html | cases/104.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/105.html | cases/105.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/105.html | cases/105.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/106.html | cases/106.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/107.html | cases/107.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/108.html | cases/108.html | record | overview | 2026-10-03 | 2026-11-18 | live |
@@ -699,11 +699,11 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/124.html | cases/124.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/125.html | cases/125.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/126.html | cases/126.html | record | overview | 2026-10-03 | 2026-12-07 | live |
-| cases/127.html | cases/127.html | record | overview | 2026-10-03 | 2026-11-23 | live |
+| cases/127.html | cases/127.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/128.html | cases/128.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/129.html | cases/129.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/13.html | cases/13.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/130.html | cases/130.html | record | overview | 2026-10-03 | 2026-11-09 | live |
+| cases/130.html | cases/130.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/131.html | cases/131.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/132.html | cases/132.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/133.html | cases/133.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -731,7 +731,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/153.html | cases/153.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/154.html | cases/154.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/155.html | cases/155.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/156.html | cases/156.html | record | overview | 2026-10-03 | 2026-11-18 | live |
+| cases/156.html | cases/156.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/157.html | cases/157.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/158.html | cases/158.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/159.html | cases/159.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -758,9 +758,9 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/178.html | cases/178.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/179.html | cases/179.html | record | overview | 2026-10-03 | 2026-11-21 | live |
 | cases/18.html | cases/18.html | record | overview | 2026-10-03 | 2026-12-07 | live |
-| cases/180.html | cases/180.html | record | overview | 2026-10-03 | 2026-11-18 | live |
+| cases/180.html | cases/180.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/181.html | cases/181.html | record | overview | 2026-10-03 | 2026-10-17 | live |
-| cases/182.html | cases/182.html | record | overview | 2026-10-03 | 2026-10-25 | live |
+| cases/182.html | cases/182.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/183.html | cases/183.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/184.html | cases/184.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/185.html | cases/185.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -847,7 +847,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/258.html | cases/258.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/259.html | cases/259.html | record | overview | 2026-10-03 | 2026-11-21 | live |
 | cases/26.html | cases/26.html | record | overview | 2026-10-03 | 2026-11-04 | live |
-| cases/260.html | cases/260.html | record | overview | 2026-10-03 | 2026-11-18 | live |
+| cases/260.html | cases/260.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/261.html | cases/261.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/262.html | cases/262.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/263.html | cases/263.html | record | overview | 2026-10-03 | 2026-11-22 | live |
@@ -858,9 +858,9 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/268.html | cases/268.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/269.html | cases/269.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/27.html | cases/27.html | record | overview | 2026-10-03 | 2026-11-04 | live |
-| cases/270.html | cases/270.html | record | overview | 2026-10-03 | 2026-11-20 | live |
+| cases/270.html | cases/270.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/271.html | cases/271.html | record | overview | 2026-10-03 | 2026-12-07 | live |
-| cases/272.html | cases/272.html | record | overview | 2026-10-03 | 2026-11-18 | live |
+| cases/272.html | cases/272.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/273.html | cases/273.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/274.html | cases/274.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/275.html | cases/275.html | record | overview | 2026-10-03 | 2026-10-14 | live |
@@ -889,17 +889,17 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/296.html | cases/296.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/297.html | cases/297.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/298.html | cases/298.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/299.html | cases/299.html | record | overview | 2026-10-03 | 2026-11-20 | live |
+| cases/299.html | cases/299.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/3.html | cases/3.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/30.html | cases/30.html | record | overview | 2026-10-03 | 2026-11-04 | live |
 | cases/300.html | cases/300.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/301.html | cases/301.html | record | overview | 2026-10-03 | 2026-10-16 | live |
 | cases/302.html | cases/302.html | record | overview | 2026-10-03 | 2026-10-23 | live |
 | cases/303.html | cases/303.html | record | overview | 2026-10-03 | 2026-11-09 | live |
-| cases/304.html | cases/304.html | record | overview | 2026-10-03 | 2026-11-05 | live |
+| cases/304.html | cases/304.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/305.html | cases/305.html | record | overview | 2026-10-03 | 2026-11-23 | live |
 | cases/306.html | cases/306.html | record | overview | 2026-10-03 | 2026-10-17 | live |
-| cases/307.html | cases/307.html | record | overview | 2026-10-03 | 2026-11-18 | live |
+| cases/307.html | cases/307.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/308.html | cases/308.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/309.html | cases/309.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/31.html | cases/31.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -1508,6 +1508,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-365.html | result/t-365.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | result/t-366.html | result/t-366.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | result/t-368.html | result/t-368.html | result | overview | 2026-12-07 | 2026-12-07 | live |
+| result/t-369.html | result/t-369.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | result/t-370.html | result/t-370.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | result/t-371.html | result/t-371.html | result | overview | 2026-12-07 | 2026-12-07 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
@@ -1567,8 +1568,10 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/18.html | 400,000 | Complete n=18 certificate record; prepared HTML measured 326,548 bytes before T-356 and T-358 were registered, and 360,136 bytes in hosted run 47785501977 on 7 December 2026 once both exclusions joined the case page, past 350,000. The ceiling moves to 400,000 as a measured choice, leaving 39,864 bytes of headroom; its timing was not re-measured. |
 | cases/204.html | 475,000 | Twelve verified certificates and a section for each of the eight that have been the house, each listing every other side; prepared HTML measures 320,903 bytes on 23 October 2026 after T-231's adoption, 353,884 on 31 October 2026 after T-257's, whose section is 15,409 bytes, and 380,607 on 4 November 2026 after T-264's, 26,723 bytes more, since the new section lists every other side and every earlier section gains the new one. The record keeps every earlier house's section as history, so each adoption grows the page by 27 to 33 KB (32,981 bytes at T-257's). The ceiling moved to 430,000 as a measured choice for one more adoption at that growth. T-268's adoption (#914, think-lrj4) used it on 5 November 2026: the page measures 410,384 bytes, 19,616 below the ceiling, less than one more adoption, so the next adoption at 204 moves the ceiling as its own measured choice (think-w64i's candidate, above T-268's side, is no longer one). Its timing was not re-measured. How a page that grows with every adoption scales is the question think-rp0d asks of result/t-046.html and of these case pages. The adoption of T-306 (#1001, think-0y9m) on 16 November 2026 took it to 437,813 bytes in the hosted published build (run 43829225469), 27,429 bytes more, past 430,000, so the ceiling moves to 475,000 as a measured choice for one more adoption at that growth; its timing was not re-measured. |
 | cases/237.html | 340,000 | Full house history plus the exact algebraic realization section from T-371 (#1061, think-l9fk); prepared HTML measures 301,546 bytes on 7 December 2026, past the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 as a measured choice, 38,454 above the page, for one more adoption at the larger growth. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
-| cases/260.html | 355,000 | A section for each packing that has been the house, each listing every other side; prepared HTML measures 305,912 bytes in hosted run 42112356624 on 5 November 2026, past the 300,000 record ceiling, once T-269 (#914) is registered beside T-265's house section, before any adoption. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 355,000 as a measured choice, for T-269's adoption. After that adoption, on 6 November 2026 (think-lrj4), the page measures 326,413 bytes, 28,587 below the ceiling, less than one more adoption at the larger growth. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
+| cases/260.html | 405,000 | A section for each packing that has been the house, each listing every other side; prepared HTML measures 305,912 bytes in hosted run 42112356624 on 5 November 2026, past the 300,000 record ceiling, once T-269 (#914) is registered beside T-265's house section, before any adoption. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 355,000 as a measured choice, for T-269's adoption. After that adoption, on 6 November 2026 (think-lrj4), the page measures 326,413 bytes, 28,587 below the ceiling, less than one more adoption at the larger growth. T-369's adoption (#1063, think-3iqa, 7 December 2026) takes 260 to 365,633 bytes locally, past 355,000, so the ceiling moves to 405,000 as a measured choice, leaving 39,367 bytes of room for one more adoption. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
 | cases/268.html | 340,000 | A section for each packing that has been the house, eleven at 268, each listing every other side; prepared HTML measures 306,086 bytes in hosted run 44736390989 on 20 November 2026, past the 300,000 record ceiling, after T-331's adoption (think-78aj). An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 as a measured choice, 33,914 above the page, for one more adoption at the larger growth. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
+| cases/270.html | 355,000 | A section for each packing that has been the house, each listing every other side; prepared HTML measures 316,138 bytes locally on 7 December 2026 after T-369's adoption (#1063, think-3iqa), past the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 355,000 as a measured choice, 38,862 above the page, for one more adoption. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
+| cases/299.html | 340,000 | A section for each packing that has been the house, each listing every other side; prepared HTML measures 300,415 bytes locally on 7 December 2026 after T-369's adoption (#1063, think-3iqa), past the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 340,000 as a measured choice, 39,585 above the page, for one more adoption. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
 | cases/303.html | 360,000 | A section for each packing that has been the house, each listing every other side; prepared HTML measures 307,154 bytes in hosted run 42586831248 on 9 November 2026, past the 300,000 record ceiling, once T-278 (#930) is registered beside T-272's house section, before any adoption, and 326,923 bytes locally after T-278's adoption that day (think-463r). An adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling moves to 360,000 as a measured choice, 33,077 above the page, for one more adoption at the larger growth. Its timing was not re-measured; how a page that grows with every adoption scales is think-rp0d's question. |
 | frontier.html | 900,000 | On 22 October 2026 the standalone Frontier Survey measures 731,612 bytes for all 324 rows, exact native MathML, credit links, the concise reading key and the shared shell. The 900,000-byte ceiling leaves 168,388 bytes above that measurement; row details remain fetched on demand. Timing has not been re-measured for the split. |
 | index.html | 1,300,000 | The shared 100-case Atlas preview includes all 324 canonical case links and per-case SVG references, with common controls, reading and documentation cards. Retained desktop/mobile expansion checks cover the prepared shared row layout. The page-specific ceiling remains below the global two-megabyte limit. |

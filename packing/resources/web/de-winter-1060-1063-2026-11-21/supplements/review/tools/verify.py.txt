@@ -1,0 +1,561 @@
+#!/usr/bin/env python3
+"""Clean-room exact rational verifier and sharp controls for issue #1063.
+
+Self-contained standard-library Python (no sqpack, devtools, or producer imports).
+Verifies all 13 retained supplementary rational enclosures from issue #1063
+(n = 105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307, 308):
+  - exact unit-square construction from rational centers and half-angle tangents
+  - exact containment in [0, S] x [0, S] for all 4n vertices (16n wall inequalities)
+  - exact pairwise interior disjointness for all n(n-1)/2 unordered pairs via AABB + 4-axis SAT
+  - exact upward 12-place and 16-place decimal ceilings matching input ceilings
+  - per-count sharp boundary and gross negative controls, plus synthetic unit controls.
+"""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+import sys
+import time
+from dataclasses import dataclass
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+COUNTS: tuple[int, ...] = (105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307, 308)
+EPS_SHARP = Fraction(1, 10**30)
+EPS_SYNTH = Fraction(1, 10**80)
+HALF = Fraction(1, 2)
+
+
+@dataclass(frozen=True)
+class Square:
+    index: int
+    cx: Fraction
+    cy: Fraction
+    t: Fraction
+    ux: Fraction
+    uy: Fraction
+    vx: Fraction
+    vy: Fraction
+    half_edge: Fraction
+    verts: tuple[tuple[Fraction, Fraction], ...]
+    min_x: Fraction
+    max_x: Fraction
+    min_y: Fraction
+    max_y: Fraction
+
+
+def make_square(index: int, cx: Fraction, cy: Fraction, t: Fraction, half_edge: Fraction = HALF) -> Square:
+    """Build an exact square from center (cx, cy), half-angle tangent t, and half-edge."""
+    tt = t * t
+    denom = 1 + tt
+    c = (1 - tt) / denom
+    s = (2 * t) / denom
+    if c * c + s * s != 1:
+        raise AssertionError(f"square {index}: non-unit rotation c^2+s^2 != 1")
+    ux, uy = c, s
+    vx, vy = -s, c
+    if ux * vx + uy * vy != 0:
+        raise AssertionError(f"square {index}: non-orthogonal basis")
+    hx_u, hy_u = ux * half_edge, uy * half_edge
+    hx_v, hy_v = vx * half_edge, vy * half_edge
+    verts = (
+        (cx + hx_u + hx_v, cy + hy_u + hy_v),
+        (cx + hx_u - hx_v, cy + hy_u - hy_v),
+        (cx - hx_u - hx_v, cy - hy_u - hy_v),
+        (cx - hx_u + hx_v, cy - hy_u + hy_v),
+    )
+    xs = (verts[0][0], verts[1][0], verts[2][0], verts[3][0])
+    ys = (verts[0][1], verts[1][1], verts[2][1], verts[3][1])
+    return Square(
+        index=index,
+        cx=cx,
+        cy=cy,
+        t=t,
+        ux=ux,
+        uy=uy,
+        vx=vx,
+        vy=vy,
+        half_edge=half_edge,
+        verts=verts,
+        min_x=min(xs),
+        max_x=max(xs),
+        min_y=min(ys),
+        max_y=max(ys),
+    )
+
+
+def pair_sat_gap(a: Square, b: Square) -> tuple[Fraction, tuple[Fraction, Fraction]]:
+    """Exact maximum projection gap over the 4 unit edge normals of squares a and b.
+
+    Returns (best_gap, unit_axis) where unit_axis points from a toward b (so
+    (b.c - a.c) . unit_axis >= 0). Interiors are disjoint iff best_gap >= 0.
+    """
+    dx = b.cx - a.cx
+    dy = b.cy - a.cy
+    axes = ((a.ux, a.uy), (a.vx, a.vy), (b.ux, b.uy), (b.vx, b.vy))
+    best_gap: Fraction | None = None
+    best_axis: tuple[Fraction, Fraction] = (Fraction(1), Fraction(0))
+    for ax, ay in axes:
+        proj = dx * ax + dy * ay
+        if proj < 0:
+            ax, ay = -ax, -ay
+            proj = -proj
+        ra = a.half_edge * (abs(a.ux * ax + a.uy * ay) + abs(a.vx * ax + a.vy * ay))
+        rb = b.half_edge * (abs(b.ux * ax + b.uy * ay) + abs(b.vx * ax + b.vy * ay))
+        gap = proj - ra - rb
+        if best_gap is None or gap > best_gap:
+            best_gap = gap
+            best_axis = (ax, ay)
+    assert best_gap is not None
+    return best_gap, best_axis
+
+
+def check_packing(
+    squares: list[Square],
+    side: Fraction,
+    *,
+    stop_on_failure: bool = False,
+) -> dict[str, Any]:
+    """Verify unit-square shape, container containment, and all-pair non-overlap."""
+    shape_failures: list[int] = []
+    for sq in squares:
+        if sq.half_edge != HALF:
+            shape_failures.append(sq.index)
+
+    wall_failures: list[tuple[int, str, str]] = []
+    min_wall: Fraction | None = None
+    wall_equalities: list[tuple[int, int, str]] = []
+    binding_wall: tuple[int, str] | None = None
+
+    for sq in squares:
+        for vi, (vx, vy) in enumerate(sq.verts):
+            checks = (
+                ("left", vx),
+                ("right", side - vx),
+                ("bottom", vy),
+                ("top", side - vy),
+            )
+            for wall_name, clearance in checks:
+                if min_wall is None or clearance < min_wall:
+                    min_wall = clearance
+                    binding_wall = (sq.index, wall_name)
+                if clearance == 0:
+                    wall_equalities.append((sq.index, vi, wall_name))
+                elif clearance < 0:
+                    wall_failures.append((sq.index, wall_name, str(clearance)))
+
+    n = len(squares)
+    total_pairs = n * (n - 1) // 2
+    strict_aabb = 0
+    sat_checked = 0
+    touching_pairs: list[tuple[int, int]] = []
+    overlap_failures: list[tuple[int, int, str]] = []
+    min_sat_gap: Fraction | None = None
+    tightest_pair: tuple[int, int] | None = None
+    tightest_axis: tuple[Fraction, Fraction] | None = None
+
+    for i in range(n):
+        si = squares[i]
+        for j in range(i + 1, n):
+            sj = squares[j]
+            if (
+                si.max_x < sj.min_x
+                or sj.max_x < si.min_x
+                or si.max_y < sj.min_y
+                or sj.max_y < si.min_y
+            ):
+                strict_aabb += 1
+                continue
+            sat_checked += 1
+            gap, axis = pair_sat_gap(si, sj)
+            if min_sat_gap is None or gap < min_sat_gap:
+                min_sat_gap = gap
+                tightest_pair = (i, j)
+                tightest_axis = axis
+            if gap == 0:
+                touching_pairs.append((i, j))
+            elif gap < 0:
+                overlap_failures.append((i, j, str(gap)))
+                if stop_on_failure:
+                    break
+        if stop_on_failure and overlap_failures:
+            break
+
+    failures: list[str] = []
+    if shape_failures:
+        failures.append("shape")
+    if wall_failures:
+        failures.append("container")
+    if overlap_failures:
+        failures.append("overlap")
+
+    return {
+        "passed": len(failures) == 0,
+        "failures": failures,
+        "n": n,
+        "wall_inequalities": 16 * n,
+        "wall_equalities_count": len(wall_equalities),
+        "min_wall_clearance": str(min_wall) if min_wall is not None else None,
+        "binding_wall": list(binding_wall) if binding_wall is not None else None,
+        "pairs_total": total_pairs,
+        "strict_aabb_separated": strict_aabb,
+        "sat_checked": sat_checked,
+        "touching_pairs": [list(p) for p in touching_pairs],
+        "min_sat_gap": str(min_sat_gap) if min_sat_gap is not None else None,
+        "tightest_pair": list(tightest_pair) if tightest_pair is not None else None,
+        "tightest_axis": [str(tightest_axis[0]), str(tightest_axis[1])] if tightest_axis else None,
+        "shape_failure_count": len(shape_failures),
+        "wall_failure_count": len(wall_failures),
+        "overlap_failure_count": len(overlap_failures),
+    }
+
+
+def ceil_decimal(value: Fraction, places: int) -> str:
+    """Exact upward rounding of a positive Fraction to `places` decimal places."""
+    scale = 10**places
+    scaled = value * scale
+    q, r = divmod(scaled.numerator, scaled.denominator)
+    if r != 0:
+        q += 1
+    whole, frac = divmod(q, scale)
+    return f"{whole}.{frac:0{places}d}"
+
+
+def run_synthetic_controls() -> list[dict[str, Any]]:
+    """Run predeclared synthetic boundary controls independent of submission files."""
+    controls: list[dict[str, Any]] = []
+
+    # 1. Axis-aligned touching at gap 0 -> accepted
+    s0 = make_square(0, HALF, HALF, Fraction(0))
+    s1 = make_square(1, Fraction(3, 2), HALF, Fraction(0))
+    res = check_packing([s0, s1], Fraction(2))
+    controls.append({
+        "name": "synthetic_axis_touching_zero",
+        "expected_passed": True,
+        "actual_passed": res["passed"],
+        "min_wall_clearance": res["min_wall_clearance"],
+        "min_sat_gap": res["min_sat_gap"],
+        "as_expected": res["passed"] and res["min_wall_clearance"] == "0" and res["min_sat_gap"] == "0",
+    })
+
+    # 2. Axis-aligned overlap by 1e-80 -> refused with exact gap -1e-80
+    s1_in = make_square(1, Fraction(3, 2) - EPS_SYNTH, HALF, Fraction(0))
+    res = check_packing([s0, s1_in], Fraction(2))
+    controls.append({
+        "name": "synthetic_axis_inward_1e-80",
+        "expected_passed": False,
+        "actual_passed": res["passed"],
+        "failures": res["failures"],
+        "min_sat_gap": res["min_sat_gap"],
+        "as_expected": (not res["passed"]) and res["failures"] == ["overlap"] and res["min_sat_gap"] == str(-EPS_SYNTH),
+    })
+
+    # 3. Axis-aligned gap +1e-80 in side 2 + 1e-80 -> accepted
+    s1_out = make_square(1, Fraction(3, 2) + EPS_SYNTH, HALF, Fraction(0))
+    res = check_packing([s0, s1_out], Fraction(2) + EPS_SYNTH)
+    controls.append({
+        "name": "synthetic_axis_outward_1e-80",
+        "expected_passed": True,
+        "actual_passed": res["passed"],
+        "min_wall_clearance": res["min_wall_clearance"],
+        "as_expected": res["passed"] and res["min_wall_clearance"] == "0",
+    })
+
+    # 4. Rotated (t = 1/3 -> 4/5, 3/5) touching along rotated normal (4/5, 3/5)
+    t_rot = Fraction(1, 3)
+    ux, uy = Fraction(4, 5), Fraction(3, 5)
+    r0 = make_square(0, Fraction(2), Fraction(2), t_rot)
+    r1 = make_square(1, Fraction(2) + ux, Fraction(2) + uy, t_rot)
+    res_touch = check_packing([r0, r1], Fraction(5))
+    r1_in = make_square(1, Fraction(2) + ux * (1 - EPS_SYNTH), Fraction(2) + uy * (1 - EPS_SYNTH), t_rot)
+    res_in = check_packing([r0, r1_in], Fraction(5))
+    controls.append({
+        "name": "synthetic_rotated_touching_and_inward_1e-80",
+        "expected_passed": [True, False],
+        "actual_passed": [res_touch["passed"], res_in["passed"]],
+        "touch_gap": res_touch["min_sat_gap"],
+        "inward_gap": res_in["min_sat_gap"],
+        "as_expected": (
+            res_touch["passed"]
+            and res_touch["min_sat_gap"] == "0"
+            and (not res_in["passed"])
+            and res_in["failures"] == ["overlap"]
+            and res_in["min_sat_gap"] == str(-EPS_SYNTH)
+        ),
+    })
+
+    return controls
+
+
+def run_case_controls(squares: list[Square], side: Fraction, base_result: dict[str, Any]) -> list[dict[str, Any]]:
+    """Run sharp boundary controls and gross controls on one verified enclosure."""
+    controls: list[dict[str, Any]] = []
+    min_wall = Fraction(base_result["min_wall_clearance"])
+    binding_wall = base_result["binding_wall"]
+    tightest_pair = base_result["tightest_pair"]
+    assert binding_wall is not None
+    assert tightest_pair is not None
+
+    # Control 1: shrink container side by min_wall + eps -> refused (container), exact margin -eps
+    res_shrink = check_packing(squares, side - min_wall - EPS_SHARP, stop_on_failure=True)
+    controls.append({
+        "control": "side_shrink_past_wall_contact",
+        "eps": str(EPS_SHARP),
+        "expected_passed": False,
+        "actual_passed": res_shrink["passed"],
+        "failures": res_shrink["failures"],
+        "min_wall_clearance": res_shrink["min_wall_clearance"],
+        "as_expected": (
+            (not res_shrink["passed"])
+            and res_shrink["failures"] == ["container"]
+            and res_shrink["min_wall_clearance"] == str(-EPS_SHARP)
+        ),
+    })
+
+    # Control 2: translate binding-wall square outward by min_wall + eps -> refused (container)
+    w_idx, w_name = int(binding_wall[0]), str(binding_wall[1])
+    delta = min_wall + EPS_SHARP
+    dx_w, dy_w = {
+        "left": (-delta, Fraction(0)),
+        "right": (delta, Fraction(0)),
+        "bottom": (Fraction(0), -delta),
+        "top": (Fraction(0), delta),
+    }[w_name]
+    moved_wall_squares = list(squares)
+    w_sq = squares[w_idx]
+    moved_wall_squares[w_idx] = make_square(w_sq.index, w_sq.cx + dx_w, w_sq.cy + dy_w, w_sq.t)
+    res_wall_push = check_packing(moved_wall_squares, side, stop_on_failure=True)
+    controls.append({
+        "control": "square_push_past_wall_contact",
+        "square": w_idx,
+        "wall": w_name,
+        "eps": str(EPS_SHARP),
+        "expected_passed": False,
+        "actual_passed": res_wall_push["passed"],
+        "failures": res_wall_push["failures"],
+        "min_wall_clearance": res_wall_push["min_wall_clearance"],
+        "as_expected": (
+            (not res_wall_push["passed"])
+            and "container" in res_wall_push["failures"]
+            and res_wall_push["min_wall_clearance"] == str(-EPS_SHARP)
+        ),
+    })
+
+    # Control 3: move tightest pair square i toward square j along unit separating axis by gap + eps
+    pi, pj = int(tightest_pair[0]), int(tightest_pair[1])
+    gap0, (ax, ay) = pair_sat_gap(squares[pi], squares[pj])
+    shift = gap0 + EPS_SHARP
+    si = squares[pi]
+    si_moved = make_square(si.index, si.cx + ax * shift, si.cy + ay * shift, si.t)
+    new_pair_gap, _ = pair_sat_gap(si_moved, squares[pj])
+    moved_pair_squares = list(squares)
+    moved_pair_squares[pi] = si_moved
+    res_pair_push = check_packing(moved_pair_squares, side, stop_on_failure=True)
+    controls.append({
+        "control": "tightest_pair_closed_past_contact",
+        "pair": [pi, pj],
+        "initial_gap": str(gap0),
+        "eps": str(EPS_SHARP),
+        "pair_gap_after": str(new_pair_gap),
+        "expected_passed": False,
+        "actual_passed": res_pair_push["passed"],
+        "failures": res_pair_push["failures"],
+        "as_expected": (
+            (not res_pair_push["passed"])
+            and "overlap" in res_pair_push["failures"]
+            and new_pair_gap == -EPS_SHARP
+        ),
+    })
+
+    # Control 4: enlarge square pi half-edge by eps -> refused (shape and overlap)
+    enlarged = list(squares)
+    enlarged[pi] = make_square(si.index, si.cx, si.cy, si.t, half_edge=HALF + EPS_SHARP)
+    enlarged_pair_gap, _ = pair_sat_gap(enlarged[pi], squares[pj])
+    res_enlarge = check_packing(enlarged, side, stop_on_failure=True)
+    controls.append({
+        "control": "square_enlarged_past_pair_contact",
+        "square": pi,
+        "partner": pj,
+        "eps": str(EPS_SHARP),
+        "pair_gap_after": str(enlarged_pair_gap),
+        "expected_passed": False,
+        "actual_passed": res_enlarge["passed"],
+        "failures": res_enlarge["failures"],
+        "as_expected": (
+            (not res_enlarge["passed"])
+            and "shape" in res_enlarge["failures"]
+            and "overlap" in res_enlarge["failures"]
+            and enlarged_pair_gap <= -EPS_SHARP
+        ),
+    })
+
+    # Control 5: gross duplicate square (copy square 0 onto square 1) -> refused (overlap = -1)
+    dup_squares = list(squares)
+    s0 = squares[0]
+    dup_squares[1] = make_square(1, s0.cx, s0.cy, s0.t)
+    res_dup = check_packing(dup_squares, side, stop_on_failure=True)
+    controls.append({
+        "control": "duplicate_square",
+        "expected_passed": False,
+        "actual_passed": res_dup["passed"],
+        "failures": res_dup["failures"],
+        "min_sat_gap": res_dup["min_sat_gap"],
+        "as_expected": (
+            (not res_dup["passed"])
+            and "overlap" in res_dup["failures"]
+            and res_dup["min_sat_gap"] == "-1"
+        ),
+    })
+
+    # Control 6: gross outside-container square -> refused (container)
+    out_squares = list(squares)
+    out_squares[0] = make_square(0, side + 1, s0.cy, s0.t)
+    res_out = check_packing(out_squares, side, stop_on_failure=True)
+    controls.append({
+        "control": "outside_container",
+        "expected_passed": False,
+        "actual_passed": res_out["passed"],
+        "failures": res_out["failures"],
+        "as_expected": (not res_out["passed"]) and "container" in res_out["failures"],
+    })
+
+    return controls
+
+
+def verify_all(packet_dir: Path) -> dict[str, Any]:
+    t0 = time.monotonic()
+    acq = json.loads((packet_dir / "acquisition.json").read_text(encoding="utf-8"))
+    pinned_by_path = {
+        row["retained"]: (int(row["source_stored_bytes"]), str(row["source_stored_sha256"]))
+        for row in acq["facts"]
+        if row.get("archive") == "rational-enclosures.zip"
+    }
+
+    synth = run_synthetic_controls()
+    cases: list[dict[str, Any]] = []
+
+    for n in COUNTS:
+        c_t0 = time.monotonic()
+        rel_cand = f"supplements/{n}/candidate.json.gz"
+        rel_in = f"supplements/{n}/input.json.gz"
+        cand_path = packet_dir / rel_cand
+        in_path = packet_dir / rel_in
+
+        cand_bytes = cand_path.read_bytes()
+        in_bytes = in_path.read_bytes()
+        cand_sha = hashlib.sha256(cand_bytes).hexdigest()
+        in_sha = hashlib.sha256(in_bytes).hexdigest()
+
+        exp_cand_bytes, exp_cand_sha = pinned_by_path[rel_cand]
+        exp_in_bytes, exp_in_sha = pinned_by_path[rel_in]
+        if len(cand_bytes) != exp_cand_bytes or cand_sha != exp_cand_sha:
+            raise AssertionError(f"n={n}: candidate.json.gz digest mismatch")
+        if len(in_bytes) != exp_in_bytes or in_sha != exp_in_sha:
+            raise AssertionError(f"n={n}: input.json.gz digest mismatch")
+
+        cand = json.loads(gzip.decompress(cand_bytes).decode("utf-8"))
+        inp = json.loads(gzip.decompress(in_bytes).decode("utf-8"))
+
+        if int(cand["n"]) != n or len(cand["squares"]) != n:
+            raise AssertionError(f"n={n}: candidate square count mismatch")
+        if str(cand.get("input_sha256")) != in_sha:
+            raise AssertionError(f"n={n}: candidate input_sha256 mismatch")
+
+        side = Fraction(str(cand["side"]))
+        orig_side = Fraction(str(inp["side"]))
+        if side <= 0 or not (side < orig_side):
+            raise AssertionError(f"n={n}: candidate side is not strictly below input side")
+
+        ceil12_cand = ceil_decimal(side, 12)
+        ceil12_in = ceil_decimal(orig_side, 12)
+        ceil16_cand = ceil_decimal(side, 16)
+        if ceil12_cand != ceil12_in:
+            raise AssertionError(f"n={n}: 12-place upward ceiling changed ({ceil12_cand} != {ceil12_in})")
+
+        squares = [
+            make_square(i, Fraction(str(row[0])), Fraction(str(row[1])), Fraction(str(row[2])))
+            for i, row in enumerate(cand["squares"])
+        ]
+
+        base = check_packing(squares, side)
+        if not base["passed"]:
+            raise AssertionError(f"n={n}: candidate FAILED exact verification: {base['failures']}")
+
+        case_controls = run_case_controls(squares, side, base)
+        controls_ok = all(c["as_expected"] for c in case_controls)
+        if not controls_ok:
+            raise AssertionError(f"n={n}: one or more controls did not behave as expected")
+
+        elapsed = round(time.monotonic() - c_t0, 3)
+        cases.append({
+            "n": n,
+            "candidate_sha256": cand_sha,
+            "input_sha256": in_sha,
+            "side": str(side),
+            "ceil_12": ceil12_cand,
+            "ceil_16": ceil16_cand,
+            "input_ceil_12": ceil12_in,
+            "below_input_side": True,
+            "verification": base,
+            "controls": case_controls,
+            "all_controls_as_expected": controls_ok,
+            "wall_seconds": elapsed,
+        })
+        print(
+            f"n={n:3d}: PASS  pairs={base['pairs_total']:5d} "
+            f"(aabb={base['strict_aabb_separated']:5d}, sat={base['sat_checked']:4d}, "
+            f"touch={len(base['touching_pairs'])}) "
+            f"walls_eq={base['wall_equalities_count']:3d} "
+            f"controls={len(case_controls)}/{len(case_controls)} "
+            f"ceil12={ceil12_cand} ({elapsed:.2f}s)",
+            flush=True,
+        )
+
+    total_elapsed = round(time.monotonic() - t0, 3)
+    return {
+        "format": "de-winter-1063-independent-exact-review-v1",
+        "method": (
+            "Clean-room exact Python Fraction verifier (stdlib only): unit squares from "
+            "rational half-angle tangents, 16n exact vertex-wall inequalities, strict AABB "
+            "separating-axis certificates plus complete 4-edge-normal SAT on all remaining pairs."
+        ),
+        "python_version": sys.version.split()[0],
+        "counts": list(COUNTS),
+        "sharp_epsilon": str(EPS_SHARP),
+        "synthetic_epsilon": str(EPS_SYNTH),
+        "synthetic_controls": synth,
+        "all_synthetic_as_expected": all(c["as_expected"] for c in synth),
+        "cases": cases,
+        "all_cases_passed": all(c["verification"]["passed"] for c in cases),
+        "all_case_controls_as_expected": all(c["all_controls_as_expected"] for c in cases),
+        "total_pairs_verified": sum(c["verification"]["pairs_total"] for c in cases),
+        "total_wall_inequalities_verified": sum(c["verification"]["wall_inequalities"] for c in cases),
+        "total_case_controls_passed": sum(len(c["controls"]) for c in cases),
+        "wall_seconds": total_elapsed,
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packet_dir", type=Path, help="Path to de-winter-1060-1063-2026-11-21 packet")
+    parser.add_argument("receipt_out", type=Path, help="Output path for JSON receipt")
+    args = parser.parse_args()
+    receipt = verify_all(args.packet_dir)
+    args.receipt_out.parent.mkdir(parents=True, exist_ok=True)
+    args.receipt_out.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+    print(
+        f"ALL {len(receipt['cases'])} COUNTS VERIFIED: "
+        f"pairs={receipt['total_pairs_verified']}, "
+        f"walls={receipt['total_wall_inequalities_verified']}, "
+        f"controls={receipt['total_case_controls_passed']} case + {len(receipt['synthetic_controls'])} synthetic, "
+        f"wall={receipt['wall_seconds']:.2f}s"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

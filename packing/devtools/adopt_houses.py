@@ -3265,6 +3265,33 @@ RESULTS: dict[str, Prose] = {
             "all 26,796 pairs, every wall and the predeclared sharp controls"
         ),
     ),
+    "T-369": Prose(
+        author="Joost de Winter",
+        reported="on [jlevy/squares#1063](https://github.com/jlevy/squares/issues/1063)",
+        producer_route=False,
+        ai="A clean-room Stage 4 review agent verified all 13 enclosures independently.",
+        retained="the original gzip certificate",
+        lineage=(
+            "Joost de Winter formed this exact rational enclosure by uniform center scaling "
+            "and translation with fixed orientations from the standing house witness, "
+            "preserving its 12-place upward decimal ceiling and all standing construction "
+            "credits. Exact first-contact comparison confirms the enclosure lies strictly "
+            "below the prior house contracted to first contact (Option D, think-b0w5), and "
+            "measured nearest-center correspondence is bijective with every turn below "
+            "0.06 degrees. The standing finder and improvers keep their construction credits; "
+            "Joost de Winter is credited with the exact rational enclosure."
+        ),
+        routes=(
+            "Both maintained exact checkers accepted the original certificate and refused "
+            "the duplicate-square and outside-container controls using exact GMP rationals "
+            "(gmpy2 2.3.1, devtools.de_winter_1063_source)."
+        ),
+        third_route=(
+            ", and a clean-room standard-library Python Fraction verifier frozen before "
+            "execution independently verified every square, wall inequality, unordered pair, "
+            "and all six per-count sharp and gross controls at eps = 1e-30"
+        ),
+    ),
     "T-307": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",

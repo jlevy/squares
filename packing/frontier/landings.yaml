@@ -34,8 +34,8 @@ houses:
     result: T-174
     landed: '2026-10-19'
   - n: 105
-    result: T-229
-    landed: '2026-10-23'
+    result: T-369
+    landed: '2026-12-07'
   - n: 108
     result: T-174
     landed: '2026-10-19'
@@ -58,8 +58,8 @@ houses:
     result: T-186
     landed: '2026-10-17'
   - n: 130
-    result: T-259
-    landed: '2026-10-31'
+    result: T-369
+    landed: '2026-12-07'
   - n: 131
     result: T-174
     landed: '2026-10-19'
@@ -82,8 +82,8 @@ houses:
     result: T-197
     landed: '2026-10-20'
   - n: 156
-    result: T-315
-    landed: '2026-11-18'
+    result: T-369
+    landed: '2026-12-07'
   - n: 157
     result: T-293
     landed: '2026-11-12'
@@ -100,14 +100,14 @@ houses:
     result: T-339
     landed: '2026-11-22'
   - n: 180
-    result: T-316
-    landed: '2026-11-18'
+    result: T-369
+    landed: '2026-12-07'
   - n: 181
     result: T-174
     landed: '2026-10-19'
   - n: 182
-    result: T-243
-    landed: '2026-10-25'
+    result: T-369
+    landed: '2026-12-07'
   - n: 183
     result: T-220
     landed: '2026-10-20'
@@ -178,8 +178,8 @@ houses:
     result: T-337
     landed: '2026-11-21'
   - n: 260
-    result: T-318
-    landed: '2026-11-18'
+    result: T-369
+    landed: '2026-12-07'
   - n: 261
     result: T-351
     landed: '2026-12-07'
@@ -202,14 +202,14 @@ houses:
     result: T-297
     landed: '2026-11-13'
   - n: 270
-    result: T-332
-    landed: '2026-11-20'
+    result: T-369
+    landed: '2026-12-07'
   - n: 271
     result: T-352
     landed: '2026-12-07'
   - n: 272
-    result: T-322
-    landed: '2026-11-18'
+    result: T-369
+    landed: '2026-12-07'
   - n: 273
     result: T-353
     landed: '2026-12-07'
@@ -226,8 +226,8 @@ houses:
     result: T-370
     landed: '2026-12-07'
   - n: 299
-    result: T-333
-    landed: '2026-11-20'
+    result: T-369
+    landed: '2026-12-07'
   - n: 302
     result: T-193
     landed: '2026-10-24'
@@ -235,8 +235,8 @@ houses:
     result: T-278
     landed: '2026-11-09'
   - n: 304
-    result: T-273
-    landed: '2026-11-06'
+    result: T-369
+    landed: '2026-12-07'
   - n: 305
     result: T-342
     landed: '2026-11-23'
@@ -244,8 +244,8 @@ houses:
     result: T-174
     landed: '2026-10-19'
   - n: 307
-    result: T-326
-    landed: '2026-11-18'
+    result: T-369
+    landed: '2026-12-07'
   - n: 308
     result: T-354
     landed: '2026-12-07'
