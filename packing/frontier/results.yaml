@@ -55205,7 +55205,6 @@ results:
       verdict: accepted
       covers:
       - T-346
-
   - id: T-347
     kind: upper-bound
     registered: '2026-12-07'
@@ -57427,6 +57426,569 @@ results:
       upstream archives and logs (>= 1 MiB, 112.7 MB total) are pinned by digest in the
       source packet rather than committed to Git.
 
+  - id: T-368
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: An exact degree-seven certificate at 228, below T-334 at first contact
+    claim: >-
+      The 20 November follow-up to issue #1038 supplies 228 unit squares in a square of exact side
+      S=15+t, where t is the root of t^7+11*t^6-153*t^5-1433*t^4-1250*t^3+4706*t^2-6839*t+2861 in the original
+      certificate's rational isolating interval. S is approximately 15.5960431166316699196273538420768613246790453853753557119850.
+      The complete independent checker proves 228 unit bases, 3,648 corner-wall inequalities and separation
+      for all 25,878 unordered pairs, with all eleven predeclared controls behaving as expected. The maintained
+      exact field route separately accepts the original geometry and rejects both full-size gross mutations.
+
+      The exact side comparison places this certificate below its rational sibling, which is about 9.6587073354e-14
+      below T-334 contracted to first contact. Both forms belong to this one dated contribution. The public
+      compilation is credited to jazivxt, the starting exact certificate to Doğa Özden, and refinement and
+      algebraic reconstruction to Codex under Joost de Winter's direction. The original finder and the
+      connection to Nevska's side-only leaderboard entry remain unresolved. No optimum or historical-priority
+      conclusion is claimed.
+    scope:
+      n_values:
+      - 228
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      scored: '2026-12-07'
+      rationale: An exact algebraic certificate with a small strict improvement beyond T-334 at first contact,
+        comparable to the S2 assessment of T-334 and T-339. The degree-seven reconstruction and complete
+        independent feasibility check make the result citable; neither a new packing discovery nor optimality
+        is established.
+      by: think-d4b0 registration, confirmed by the complete independent degree-seven review of 22 November 2026
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n228 algebraic certificate 2026-11-20]'
+      published: '2026-11-20'
+    evidence:
+    - E-de-winter-1038-algebraic-report
+    - E-de-winter-1038-algebraic-feasibility
+    - E-de-winter-1038-independent-algebraic-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/README.md
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/acquisition/source.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/acquisition/inventory.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/source/n228_algebraic.json.gz
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/source/n228_rational.json.gz
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/receipts/side-comparison.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/receipts/native-algebraic.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/report-order.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/README.md
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/full-1-admission.json
+    - docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+    controls:
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/receipts/native-algebraic.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/full-1.receipt.json.gz
+    reviews:
+    - path: docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+      kind: adversarial
+      reviewer: Codex AI agent, separately prompted independent-checker author resume_228_review
+      reviewer_kind: ai
+      relation: project
+      date: '2026-11-22'
+      scope: 'Complete degree-seven finite feasibility from the original mathematical input: field, all
+        units, walls and pairs, eleven frozen controls, source binding and full roster; prior exposure is
+        disclosed.'
+      verdict: accepted
+      covers:
+      - T-368
+    notes: The maintained and independent checks use separate geometry implementations of the same separating-axis
+      mathematics. The frozen independent implementation uses GMP rational scalars with its own parser,
+      quotient arithmetic and predicates. Its disclosed earlier rational review, metadata and sample exposure
+      prevent an entirely blind authoring claim. The rational sibling is supporting evidence for this one
+      contribution. T-334 and its earlier credit remain unchanged; supplied licence notices do not establish
+      a separate licence for the new contribution.
+    next_rung: V4/C4 requires a second distinct adversarial review and human oversight.
+
+  - id: T-369
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: De Winter’s 13 exact rational enclosures (105 to 308), keeping credits and 12-place ceilings
+    claim: >-
+      Joost de Winter’s 13 exact rational certificates in jlevy/squares#1063
+      (rational-enclosures.zip, attachment 35205234) prove finite upper bounds s(n) <= S at
+      n = 105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307 and 308, each formed by
+      uniform center scaling and translation with fixed orientations. Every enclosure
+      preserves the 12-place upward decimal ceiling of its submitted input and standing
+      house: 10.789303783743 (105), 11.800793726615 (127), 11.902430645983 (130),
+      12.977053087495 (156), 13.915618502788 (180), 13.970916436215 (182), 16.633520939840
+      (260), 16.927314216352 (270), 16.965501175831 (272), 17.793636991744 (299),
+      17.920944093341 (304), 17.979230960384 (307), and 17.997149121271 (308).
+
+      Exact comparison against the prior registered houses contracted to first contact
+      (receipts/1063-first-contact-comparison.json) shows every enclosure lies strictly
+      below its prior house at first contact (by 5.09e-69 at 299 up to 3.17e-14 at 130), so
+      all 13 are new finite results under the owner’s option D (think-b0w5) rather than
+      restatements of padding. At n = 127, exact rational comparison shows this enclosure is
+      also 1.180e-19 smaller than T-341 (and 1.257e-34 below T-341 contracted to first
+      contact); n = 127 is staged in
+      select_houses.PENDING_ADOPTION rather than adopted in this pass, while n = 308 is
+      superseded by T-354 (#1135, 1.6e-3 lower).
+
+      Measured pose comparisons (receipts/1063-prior-house-pose-identity.json.gz) confirm
+      bijective nearest-center matches at all 13 counts, with largest center move 0.0483329
+      (at 130) and no turn exceeding 0.06 degrees. As requested by the author, all standing
+      construction credits remain unchanged; Joost de Winter is credited with the exact
+      rational enclosures.
+
+      A clean-room standard-library Python 3.14.7 Fraction verifier frozen before execution
+      (V-de-winter-1063-review-check, 137.24 wall s) accepted all 13 enclosures (2,900
+      squares, 46,400 wall inequalities, 358,214 unordered pairs, exact wall clearance 0 and
+      1 touching pair per count) and passed all 78 per-count sharp and gross controls
+      (eps = 10^-30) plus 4 synthetic controls (eps = 10^-80). Both maintained exact GMP
+      routes (exact_verify and independent, gmpy2 2.3.1) also accepted all 13 original
+      certificates and refused both standard gross controls at every count, complementing
+      the 11-control maintained sharp-control receipt at 105. No local or global optimality
+      is claimed.
+    scope:
+      n_values:
+      - 105
+      - 127
+      - 130
+      - 156
+      - 180
+      - 182
+      - 260
+      - 270
+      - 272
+      - 299
+      - 304
+      - 307
+      - 308
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 1
+      rationale: >-
+        Thirteen exact rational enclosures strictly below their predecessors contracted to
+        first contact (Option D, think-b0w5), each leaving the displayed 12-place ceiling
+        and standing construction credits unchanged. Scored S1 consistently with T-285,
+        T-286, T-315, T-316, T-321, T-325, T-326, T-341, T-342 and T-346.
+      scored: '2026-12-07'
+      by: think-3iqa stage 4 review and intake
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter rational enclosures 1063 2026-11-21]'
+      published: '2026-11-21'
+    evidence:
+    - E-de-winter-1063-enclosures-report
+    - E-de-winter-1063-exact-feasibility
+    - E-de-winter-1063-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/README.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-exact-source-reading.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-first-contact-comparison.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-finite-rational-replay.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/105/sharp-controls.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/README.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/controls.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/frozen/freeze.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/results/independent-feasibility.json
+    - docs/project/reviews/review-2026-12-07-de-winter-1063-enclosures.md
+    - packing/devtools/de_winter_1063_source.py
+    controls:
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/controls.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/results/independent-feasibility.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/105/sharp-controls.json
+    notes: >-
+      All 13 original candidate.json.gz members are retained byte-for-byte under
+      packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/<n>/, alongside
+      per-count maintained GMP receipts (native-exact-gmp.json.xz and
+      native-exact-gmp-execution.json). Eleven counts (105, 130, 156, 180, 182, 260, 270,
+      272, 299, 304, 307) are adopted as houses in the pass of 7 December 2026 with
+      mandatory regularization; 127 (1.180e-19 below T-341) is staged in
+      select_houses.PENDING_ADOPTION while 308 is superseded by T-354 (#1135).
+    next_rung: >-
+      None for the bounds. V4 and C4 require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+    regularizations:
+    - n: 105
+      of: T-229
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 2.857023e-12
+        max_turn_deg: 1.158e-10
+    - n: 127
+      of: T-330
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 4.24269e-4
+        max_turn_deg: 0.01719
+    - n: 130
+      of: T-259
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 15
+        max_move: 0.0483329
+        max_turn_deg: 0.05728
+    - n: 156
+      of: T-315
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 2.82843e-17
+        max_turn_deg: 1.146e-15
+    - n: 180
+      of: T-316
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 2.85674e-16
+        max_turn_deg: 1.157e-14
+    - n: 182
+      of: T-243
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 4.284893e-6
+        max_turn_deg: 0.0001157
+    - n: 260
+      of: T-318
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 1.442424e-4
+        max_turn_deg: 0.01968
+    - n: 270
+      of: T-332
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 1.414214e-4
+        max_turn_deg: 0.00573
+    - n: 272
+      of: T-322
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 4.386892e-4
+        max_turn_deg: 0.01204
+    - n: 299
+      of: T-333
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 5.656854e-67
+        max_turn_deg: 1.719e-65
+    - n: 304
+      of: T-273
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 6.646479e-6
+        max_turn_deg: 0.0001921
+    - n: 307
+      of: T-326
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 1.020874e-7
+        max_turn_deg: 6.43e-6
+    - n: 308
+      of: T-221
+      by: '[de Winter rational enclosures 1063 2026-11-21]'
+      method: uniform center scaling and translation with fixed orientations (issue 1063 rational enclosure)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/1063-prior-house-pose-identity.json.gz
+        one_to_one: true
+        moved: 0
+        max_move: 2.829064e-8
+        max_turn_deg: 1.146e-6
+    reviews:
+    - path: docs/project/reviews/review-2026-12-07-de-winter-1063-enclosures.md
+      kind: adversarial
+      reviewer: >-
+        Gemini AI agent, Stage 4 blind clean-room review lane (think-3iqa, 7 December 2026)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-07'
+      scope: >-
+        Clean-room exact Fraction verification of all 13 supplementary rational enclosures
+        (2,900 squares, 46,400 wall inequalities, 358,214 unordered pairs) with 78 per-count
+        sharp and gross controls (eps = 10^-30) and 4 synthetic controls (eps = 10^-80), plus
+        Option D comparison, exact n = 127 comparison against T-341, and attribution review.
+      verdict: accepted
+      covers:
+      - T-369
+  - id: T-370
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: >-
+      GeiserX's 204, 210, 264, 295 and 297 packings, with de Winter's exact certificates
+    claim: >-
+      Complete exact rational configurations prove s(204) <= 14.8024360414613542…,
+      s(210) <= 14.9712106622156906…, s(264) <= 16.7728431526775331…,
+      s(295) <= 17.6980429293570370…, and s(297) <= 17.7394555120035237….
+      Their exact rational sides round upward at 12 decimal places to
+      14.802436041462, 14.971210662216, 16.772843152678, 17.698042929358, and
+      17.739455512004, respectively.
+
+      In addition, a complete degree-70 algebraic configuration at n = 297 over
+      Q[t]/(f(t)) realizes the exact side S_297 = (7*t^2 + 28*t - 19)/(t^2 + 2*t - 1) =
+      17.739455512003523759567457864810170747001529640738..., a root of the retained
+      degree-70 polynomial n297_side_polynomial.json, 1.774e-67 strictly below the
+      rational 297-square certificate (and 1.774e-189 below the 200-digit rational
+      certificate algebraic/n297.cert).
+
+      Both maintained exact rational routes accept all five rational certificates
+      (164,688 unordered pairs total) and refuse both full-certificate gross controls at
+      every count (receipts/native-rational.json.xz). The accepted clean-room Stage 4
+      review of 7 December 2026 independently verifies all five rational certificates,
+      exact corner-set agreement with all five alternate YAML encodings, algebraic/n297.cert,
+      the full degree-70 algebraic n297.minpoly.json.gz configuration (exact Mobius-Descartes
+      root isolation, exact rational side formula and degree-70 side-polynomial divisibility
+      mod f(t), both bivariate angular equations, all 1,188 vertices with 114 exact
+      polynomial-zero wall contacts, and all 43,956 pairs with 692 exact polynomial-zero
+      pair contacts), and all 40 predeclared sharp controls.
+
+      Every one of the five certificates improves strictly beyond its predecessor's uniform
+      contraction margin (option D, think-b0w5): 204 beats T-306 by 2.108e-4 (margin
+      1.546e-10), 210 beats T-317 by 3.939e-6 (margin 2.995e-27), 295 beats T-324 by
+      7.209e-5 (margin 2.966e-19), and 297 beats T-299 by 4.629e-8 (margin 1.824e-59);
+      all four are adopted as new houses. At n = 264, the 18 November submission beat
+      T-308 by 9.644e-4 (margin 1.893e-11) in report order and was later superseded by
+      T-343 (23 November) and T-346 (1 December, 16.7721683050355246), so n = 264 is
+      recorded here as a historical superseded bound without displacing T-346.
+
+      Sergio Fernández Rubio (GeiserX) published the underlying packings in
+      GeiserX/squares-in-squares (CC BY 4.0); at 297, 66 lower squares were substituted
+      from Asterios Panoras's version 17 compilation (source/rational/n297_origins.json).
+      Joost de Winter tightened and certified all five packings using Evan Daniel's
+      contact solver. No global optimality or contact-system rigidity is claimed.
+    scope:
+      n_values: [204, 210, 264, 295, 297]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Five independently verified finite upper bounds completing issue #1037, four of
+        which improve the standing houses (204 by 2.11e-4, 210 by 3.94e-6, 295 by 7.21e-5,
+        and 297 by 4.63e-8, accompanied by an independently verified degree-70 exact
+        algebraic realization of the 297-square side) and one of which (264) improved T-308
+        by 9.64e-4 in report order before being superseded by T-343 and T-346. Comparable
+        to T-344 (S3) from the same issue; no lower bound or global optimum follows.
+      scored: '2026-12-07'
+      by: Antigravity (Gemini), intake assessment for think-36ui
+    novelty: previously-published
+    attribution:
+      source_keys: ['[GeiserX issue 1037 2026-11-18]']
+      published: '2026-11-18'
+    evidence:
+    - E-geiserx-1037-original-report
+    - E-geiserx-1037-five-rational-feasibility
+    - E-geiserx-1037-five-independent-feasibility
+    artifacts:
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/README.md
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/acquisition/sources.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n204.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n210.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n264.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n295.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n297.cert.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/rational/n297_origins.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297.minpoly.json.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297.bivariate.json.gz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297_side_polynomial.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/source/algebraic/n297_dominant_tilt.json
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/native-rational.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n204-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n210-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n264-vs-t308-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n295-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/n297-first-contact.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verification-five-and-alg297.json
+    - docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
+    controls:
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/receipts/native-rational.json.xz
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verification-five-and-alg297.json
+    notes: >-
+      Completes issue #1037 alongside T-344 (202, 263). At n = 297, the adopted house
+      witness uses the retained rational certificate source/rational/n297.cert.gz (verified
+      on both maintained exact routes), while the strictly stronger degree-70 algebraic
+      realization (1.774e-67 below) is retained in source/algebraic/ and independently
+      verified in the Stage 4 review. At n = 264, T-370 is historical and superseded by
+      T-343 and T-346; the standing n = 264 house remains T-346.
+    next_rung: V4/C4 requires a second distinct adversarial review and documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
+      kind: adversarial
+      reviewer: Antigravity (Gemini, Google), isolated Stage 4 mathematical review lane (think-36ui)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-07'
+      scope: >-
+        Complete clean-room exact verification of all five remaining rational certificates
+        (204, 210, 264, 295, 297), exact corner equivalence with all five alternate YAML
+        encodings, algebraic/n297.cert, the complete degree-70 algebraic n297.minpoly.json.gz
+        configuration over Q[t]/(f(t)) (Mobius-Descartes root isolation, rational side
+        formula, side-polynomial divisibility, bivariate angular equations, all 1,188
+        vertices and 43,956 pairs), all 40 predeclared controls, and exact first-contact
+        predecessor comparisons.
+      verdict: accepted
+      covers: [T-370]
+
+  - id: T-371
+    kind: exact-side
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: "Exact number-field realizations for eleven constructions (degrees 5–44) and three side identities"
+    claim: >-
+      Joost de Winter's issue #1061 submission of 21 November 2026 (algebraic-12.zip, using
+      Evan Daniel's contact solver and number-field reconstruction tooling) provides exact
+      irreducible number-field realizations for eleven existing registered constructions at
+      n in {109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295} — degrees 5 to 12 across
+      the ten low-degree counts and degree 44 at n = 109, with n = 259 retained solely as a
+      dependency — together with three exact algebraic identities between construction
+      sides: L199 = L172 + 1 (degree 5), L268 = L129 + 5 (degree 7), and L292 = L259 + 1
+      (degree 5). No new packing layout or global optimality is claimed, and no standing
+      rational house or upper bound is modified.
+
+      Independent clean-room Q[t]/(f) replay verified primitive irreducibility over Q
+      for all 24 minimal polynomials, unique real root isolation, exact unit norms and
+      zero-tolerance wall and pair geometry across all eleven requested counts and
+      dependency-only 259 (including degree-44 n = 109), 60/60 whole-configuration negative
+      controls refused, and all three construction-side identities with 6/6 shift controls
+      refused. Every realized count matches its registered design by bijective D4 pose
+      correspondence, including n = 295 against Sergio Fernández Rubio (GeiserX)'s earlier
+      #1037 rational certificate.
+    scope: {n_values: [109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295]}
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        A verified exact-algebraic characterization across eleven existing designs —
+        including full exact Q[t]/(f_44) geometry for degree-44 n = 109 — together with
+        three proved exact identities between construction sides (L199 = L172 + 1,
+        L268 = L129 + 5, L292 = L259 + 1). Matches the stage 4 review's S2 tier: no new
+        packing layout or global optimality is claimed, and no standing house is replaced.
+      scored: '2026-12-07'
+      by: >-
+        think-l9fk import, matching the S2 rating of the blind stage 4 review of
+        7 December 2026 (docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md)
+    novelty: previously-published
+    attribution:
+      source_keys: ['[de Winter exact constructions 1061 2026-11-21]']
+      published: '2026-11-21'
+    composition: >-
+      Not compound. V3/C3 is earned by E-de-winter-1061-review-replay, the clean-room
+      exact Q[t]/(f) verifier V-de-winter-1061-review-exact written and run independently
+      by the blind stage 4 review of 7 December 2026 (Gemini family, zero imports from
+      sqpack/devtools and zero overlap with producer scripts), deciding all eleven
+      requested realizations (including degree-44 n = 109), dependency-only 259, all 60
+      whole-configuration negative controls, and all three construction-side identities.
+    reviews:
+      - path: docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md
+        kind: adversarial
+        reviewer: >-
+          Gemini (Google), blind stage 4 review lane import-1061 (think-l9fk)
+        reviewer_kind: ai
+        relation: project
+        date: '2026-12-07'
+        scope: >-
+          Clean-room exact Q[t]/(f) verification of all 11 requested counts (109, 129,
+          172, 175, 199, 237, 262, 268, 269, 292, 295) plus dependency-only 259,
+          irreducibility certificates, root isolation, centered-Taylor derivative check
+          for degree-44 n = 109, full zero-tolerance geometry with exact mod-f contacts,
+          60 whole-configuration negative controls, all 3 shifted-polynomial side
+          identities, and exact standing-house / #1037 n295.cert.gz comparisons.
+        verdict: accepted
+        covers: [T-371]
+    evidence:
+      - E-de-winter-1061-exact-report
+      - E-de-winter-1061-review-replay
+    artifacts:
+      - packing/resources/web/de-winter-1060-1063-2026-11-21/README.md
+      - packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+      - packing/resources/web/de-winter-1061-review-2026-12-07/README.md
+      - docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md
+    controls:
+      - packing/resources/web/de-winter-1061-review-2026-12-07/out/cleanroom-exact-1061-receipt.json
+      - packing/resources/web/de-winter-1061-review-2026-12-07/out/cleanroom-relations-receipt.json
+    notes: >-
+      Reported on issue 1061 (21 November 2026) and imported on 7 December 2026
+      (think-l9fk). All twelve original .minpoly.json.gz members were already retained in
+      packing/resources/web/de-winter-1060-1063-2026-11-21/algebraic/. Existing design
+      credits stay as registered on their case pages (ordering n = 295 after #1037
+      GeiserX, 18 Nov -> 21 Nov, and keeping n = 259 dependency-only).
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -57670,16 +58232,16 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-103-regularized.yaml.gz
     - n: 105
-      of: T-229
+      of: T-369
       by: project
-      method: "regularize_grid_slack/1: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/1) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 14
+        moved: 13
         max_move: 0.1220432
         max_turn_deg: 0.836456
       view: packing/atlas/known-best/regularized/n-105-regularized.yaml.gz
@@ -57810,18 +58372,18 @@ regularized_drawings:
         max_turn_deg: 4.72707
       view: packing/atlas/known-best/regularized/n-129-regularized.yaml.gz
     - n: 130
-      of: T-259
+      of: T-369
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 9
-        max_move: 0.02716758
-        max_turn_deg: 1.84033
+        moved: 30
+        max_move: 0.07195548
+        max_turn_deg: 2.79642
       view: packing/atlas/known-best/regularized/n-130-regularized.yaml.gz
     - n: 131
       of: T-174
@@ -57939,10 +58501,10 @@ regularized_drawings:
         max_turn_deg: 0.00904477
       view: packing/atlas/known-best/regularized/n-155-regularized.yaml.gz
     - n: 156
-      of: T-315
+      of: T-369
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
@@ -58069,7 +58631,7 @@ regularized_drawings:
         max_turn_deg: 0.639656
       view: packing/atlas/known-best/regularized/n-179-regularized.yaml.gz
     - n: 180
-      of: T-316
+      of: T-369
       by: project
       method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
       modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
@@ -58098,19 +58660,18 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-181-regularized.yaml.gz
     - n: 182
-      of: T-243
+      of: T-369
       by: project
-      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
-      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
-      changes: {re_angled: 5}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 37
-        max_move: 0.3806931
-        max_turn_deg: 0.364276
+        moved: 19
+        max_move: 0.263389
+        max_turn_deg: 5.27121e-79
       view: packing/atlas/known-best/regularized/n-182-regularized.yaml.gz
     - n: 183
       of: T-220
@@ -58171,18 +58732,19 @@ regularized_drawings:
         max_turn_deg: 0.152273
       view: packing/atlas/known-best/regularized/n-202-regularized.yaml.gz
     - n: 204
-      of: T-306
+      of: T-370
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea, conservative, coincide, through devtools.regularize_evand"
+      modifications: ["same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
+      changes: {straightened: 11, re_angled: 11}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 52
-        max_move: 0.3167781
-        max_turn_deg: 1.37914
+        moved: 102
+        max_move: 0.3903931
+        max_turn_deg: 0.570123
       view: packing/atlas/known-best/regularized/n-204-regularized.yaml.gz
     - n: 206
       of: T-174
@@ -58241,18 +58803,17 @@ regularized_drawings:
         max_turn_deg: 0.226676
       view: packing/atlas/known-best/regularized/n-209-regularized.yaml.gz
     - n: 210
-      of: T-317
+      of: T-370
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: regularize_axis_components/2
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 20
-        max_move: 0.3542056
-        max_turn_deg: 0.00472423
+        moved: 26
+        max_move: 0.3554878
+        max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-210-regularized.yaml.gz
     - n: 211
       of: T-188
@@ -58285,18 +58846,18 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-227-regularized.yaml.gz
     - n: 228
-      of: T-334
+      of: T-368
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
         moved: 56
-        max_move: 0.1990877
-        max_turn_deg: 0.201949
+        max_move: 0.1990878
+        max_turn_deg: 0.201959
       view: packing/atlas/known-best/regularized/n-228-regularized.yaml.gz
     - n: 229
       of: T-348
@@ -58456,18 +59017,18 @@ regularized_drawings:
         max_turn_deg: 0.320804
       view: packing/atlas/known-best/regularized/n-259-regularized.yaml.gz
     - n: 260
-      of: T-318
+      of: T-369
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 62
-        max_move: 0.4465108
-        max_turn_deg: 0.019679
+        moved: 50
+        max_move: 0.4464103
+        max_turn_deg: 2.29183e-49
       view: packing/atlas/known-best/regularized/n-260-regularized.yaml.gz
     - n: 261
       of: T-351
@@ -58583,18 +59144,18 @@ regularized_drawings:
         max_turn_deg: 0.265586
       view: packing/atlas/known-best/regularized/n-269-regularized.yaml.gz
     - n: 270
-      of: T-332
+      of: T-369
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 44
+        moved: 42
         max_move: 0.3380873
-        max_turn_deg: 0.313105
+        max_turn_deg: 0.307375
       view: packing/atlas/known-best/regularized/n-270-regularized.yaml.gz
     - n: 271
       of: T-352
@@ -58611,19 +59172,18 @@ regularized_drawings:
         max_turn_deg: 0.266422
       view: packing/atlas/known-best/regularized/n-271-regularized.yaml.gz
     - n: 272
-      of: T-322
+      of: T-369
       by: project
-      method: "Evan Daniel's search/regularize (MIT), evand/square-packing@675a5ea+probe-flat-stall-stop, conservative, coincide, through devtools.regularize_evand"
-      modifications: ["replica patch probe-flat-stall-stop", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
-      changes: {straightened: 3, re_angled: 1}
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 17
-        max_move: 0.3333264
-        max_turn_deg: 0.235977
+        moved: 14
+        max_move: 0.3336366
+        max_turn_deg: 0.0246404
       view: packing/atlas/known-best/regularized/n-272-regularized.yaml.gz
     - n: 273
       of: T-353
@@ -58668,7 +59228,7 @@ regularized_drawings:
         max_turn_deg: 0.0349364
       view: packing/atlas/known-best/regularized/n-293-regularized.yaml.gz
     - n: 295
-      of: T-324
+      of: T-370
       by: project
       method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
       modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
@@ -58677,35 +59237,35 @@ regularized_drawings:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 198
-        max_move: 0.4901891
-        max_turn_deg: 0.334741
+        moved: 213
+        max_move: 0.2433632
+        max_turn_deg: 0.353675
       view: packing/atlas/known-best/regularized/n-295-regularized.yaml.gz
     - n: 297
-      of: T-299
+      of: T-370
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 15
-        max_move: 0.01721845
-        max_turn_deg: 0.0
+        moved: 35
+        max_move: 0.05798928
+        max_turn_deg: 0.0431143
       view: packing/atlas/known-best/regularized/n-297-regularized.yaml.gz
     - n: 299
-      of: T-333
+      of: T-369
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 34
+        moved: 33
         max_move: 0.3739581
         max_turn_deg: 2.3191
       view: packing/atlas/known-best/regularized/n-299-regularized.yaml.gz
@@ -58753,18 +59313,17 @@ regularized_drawings:
         max_turn_deg: 0.168398
       view: packing/atlas/known-best/regularized/n-303-regularized.yaml.gz
     - n: 304
-      of: T-273
-      by: "[Daniel issue 914 2026-11-05]"
-      method: "Evan Daniel's original regularization, evand/square-packing@bb4cc78e5b35103c1f177db55e9cf08974e66563, imported and verified by devtools.regularize_author_view"
-      modifications: []
+      of: T-369
+      by: project
+      method: regularize_axis_components/2
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 83
-        max_move: 0.4126673
-        max_turn_deg: 2.46738
+        moved: 43
+        max_move: 0.4038693
+        max_turn_deg: 0.00520219
       view: packing/atlas/known-best/regularized/n-304-regularized.yaml.gz
     - n: 305
       of: T-342
@@ -58794,7 +59353,7 @@ regularized_drawings:
         max_turn_deg: 4.88063
       view: packing/atlas/known-best/regularized/n-306-regularized.yaml.gz
     - n: 307
-      of: T-326
+      of: T-369
       by: project
       method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
       modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
@@ -58803,9 +59362,9 @@ regularized_drawings:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 29
-        max_move: 0.2173154
-        max_turn_deg: 0.290487
+        moved: 30
+        max_move: 0.2173152
+        max_turn_deg: 0.290485
       view: packing/atlas/known-best/regularized/n-307-regularized.yaml.gz
     - n: 308
       of: T-354

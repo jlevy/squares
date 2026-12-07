@@ -280,6 +280,59 @@ REVIEW_1031 = (
 
 #: Each adopted result, as its register entry and its review describe it.
 RESULTS: dict[str, Prose] = {
+    "T-368": Prose(
+        author="Joost de Winter",
+        reported=(
+            "in the [20 November follow-up to issue 1038]"
+            "(https://github.com/jlevy/squares/issues/1038#issuecomment-7046716722)"
+        ),
+        producer_route=False,
+        ai=(
+            "The source credits Codex under Joost de Winter’s direction with the "
+            "refinement and algebraic reconstruction."
+        ),
+        lineage=(
+            "The source identifies jazivxt’s public Kaggle submission as the layout and "
+            "Doğa Özden’s T-334 as the starting exact certificate. The original input in "
+            "the new attachment is byte-identical to the retained T-334 source. T-334 "
+            "and its earlier certificate credit remain history. The rational and "
+            "degree-seven certificates in the later follow-up are two forms of one "
+            "dated contribution; this house uses the stronger degree-seven side. The "
+            "[exact scalar comparison]"
+            "(../resources/web/de-winter-1038-followup-2026-11-20/"
+            "receipts/side-comparison.json) "
+            "places it about 1.72780877985e-61 below its rational sibling, which is "
+            "about 9.6587073354e-14 below T-334 contracted to first contact. The "
+            "[report-order disposition]"
+            "(../resources/web/de-winter-1038-followup-2026-11-20/review/report-order.json) "
+            "admits that later contribution under Option D.\n\n"
+            "An earlier held local solve printed a limiting side agreeing with this "
+            "algebraic side through 63 fractional places, but its exact-limit output "
+            "has no valid certificate. Its retained rational view is above both "
+            "submitted sides. The earlier scalar check proved root isolation, "
+            "irreducibility and ordering; the complete executions cited here establish "
+            "finite geometry. Scalar agreement does not establish pose identity with "
+            "the held solve. The original finder and the connection to Nevska’s "
+            "side-only leaderboard entry remain unresolved; no historical priority "
+            "or superiority over an unrounded leaderboard value is claimed."
+        ),
+        third_route=False,
+        confirmation="independently re-implemented, with prior exposure disclosed",
+        field_routes=(
+            "`sqpack`’s maintained exact field verifier accepted the original "
+            "degree-seven witness and rejected its whole-input duplicate-square and "
+            "outside-box controls, each after 25,878 pair decisions. The separately "
+            "authored degree-seven checker proved all 228 unit bases, 3,648 corner-wall "
+            "inequalities and all four axes for each of the 25,878 unordered pairs; "
+            "its eleven predeclared controls behaved as expected. It uses separate "
+            "parser, quotient-field arithmetic and separation code. Its frozen "
+            "authoring record discloses exposure to the earlier independent rational "
+            "implementation, the maintained verdict and field metadata, and a small "
+            "part of the source encoding. This is an independent implementation with "
+            "prior exposure, not an entirely blind authoring claim."
+        ),
+        field_squares="its centre and two orthonormal unit edge vectors",
+    ),
     "T-338": Prose(
         author="Joost de Winter",
         reported=(
@@ -3122,6 +3175,72 @@ RESULTS: dict[str, Prose] = {
             ),
         },
     ),
+    "T-370": Prose(
+        author="Joost de Winter",
+        reported="on [jlevy/squares#1037](https://github.com/jlevy/squares/issues/1037)",
+        producer_route=False,
+        ai=(
+            "The issue states that OpenAI’s GPT-6.2 Sol produced the certificates under "
+            "de Winter’s direction and Anthropic’s Claude checked them; a separately "
+            "prompted Gemini (Google) lane wrote the clean-room Stage 4 checker."
+        ),
+        retained="the original gzip rational certificate",
+        routes=(
+            "Both maintained exact rational routes accepted all five remaining rational "
+            "certificates and refused both full-certificate controls at every count "
+            "(receipts/native-rational.json.xz). The two maintained routes share rational "
+            "parsing, half-angle conversion and separating axes; the clean-room Stage 4 "
+            "checker shares no code with either route or the source."
+        ),
+        third_route=(
+            ", and the 7 December clean-room checker independently verified every square, "
+            "wall, unordered pair, alternate YAML corner encoding and all 40 predeclared "
+            "sharp controls (plus the degree-70 algebraic 297-square realization over "
+            "Q[t]/(f(t)))"
+        ),
+        diversity="by a Gemini agent",
+        lineage_at={
+            204: (
+                "Sergio Fernández Rubio (GeiserX) published the packing in "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
+                "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
+                "contact solver. The exact side beats the former house (T-306) by "
+                "$2.108 \\times 10^{-4}$ ($1.363 \\times 10^{6}$ times T-306’s contraction "
+                "margin of $1.546 \\times 10^{-10}$), and beats GeiserX’s published "
+                "coordinates contracted to first contact."
+            ),
+            210: (
+                "Sergio Fernández Rubio (GeiserX) published the packing in "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
+                "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
+                "contact solver. The exact side beats the former house (T-317) by "
+                "$3.939 \\times 10^{-6}$ ($1.315 \\times 10^{21}$ times T-317’s contraction "
+                "margin of $2.995 \\times 10^{-27}$), and beats GeiserX’s published "
+                "coordinates contracted to first contact."
+            ),
+            295: (
+                "Sergio Fernández Rubio (GeiserX) published the packing in "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
+                "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
+                "contact solver. The exact side beats the former house (T-324) by "
+                "$7.209 \\times 10^{-5}$ ($2.430 \\times 10^{14}$ times T-324’s contraction "
+                "margin of $2.966 \\times 10^{-19}$), and beats GeiserX’s published "
+                "coordinates contracted to first contact."
+            ),
+            297: (
+                "Sergio Fernández Rubio (GeiserX) published the primary layout in "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
+                "(CC BY 4.0); Joost de Winter substituted 66 lower squares from Asterios "
+                "Panoras’s version 17 compilation (`source/rational/n297_origins.json`), "
+                "relaxed the hybrid with Evan Daniel’s solver, and supplied both this "
+                "rational certificate and a degree-70 algebraic realization ($1.774 \\times "
+                "10^{-67}$ smaller, independently verified in the Stage 4 review). The "
+                "exact side beats the former house (T-299) by $4.629 \\times 10^{-8}$ "
+                "($2.538 \\times 10^{51}$ times T-299’s contraction margin of "
+                "$1.824 \\times 10^{-59}$)."
+            ),
+        },
+    ),
     "T-340": Prose(
         author="Joost de Winter",
         reported="on [jlevy/squares#1062](https://github.com/jlevy/squares/issues/1062)",
@@ -3144,6 +3263,33 @@ RESULTS: dict[str, Prose] = {
         third_route=(
             ", and a separately implemented source-only checker independently verified "
             "all 26,796 pairs, every wall and the predeclared sharp controls"
+        ),
+    ),
+    "T-369": Prose(
+        author="Joost de Winter",
+        reported="on [jlevy/squares#1063](https://github.com/jlevy/squares/issues/1063)",
+        producer_route=False,
+        ai="A clean-room Stage 4 review agent verified all 13 enclosures independently.",
+        retained="the original gzip certificate",
+        lineage=(
+            "Joost de Winter formed this exact rational enclosure by uniform center scaling "
+            "and translation with fixed orientations from the standing house witness, "
+            "preserving its 12-place upward decimal ceiling and all standing construction "
+            "credits. Exact first-contact comparison confirms the enclosure lies strictly "
+            "below the prior house contracted to first contact (Option D, think-b0w5), and "
+            "measured nearest-center correspondence is bijective with every turn below "
+            "0.06 degrees. The standing finder and improvers keep their construction credits; "
+            "Joost de Winter is credited with the exact rational enclosure."
+        ),
+        routes=(
+            "Both maintained exact checkers accepted the original certificate and refused "
+            "the duplicate-square and outside-container controls using exact GMP rationals "
+            "(gmpy2 2.3.1, devtools.de_winter_1063_source)."
+        ),
+        third_route=(
+            ", and a clean-room standard-library Python Fraction verifier frozen before "
+            "execution independently verified every square, wall inequality, unordered pair, "
+            "and all six per-count sharp and gross controls at eps = 1e-30"
         ),
     ),
     "T-307": Prose(
@@ -4779,10 +4925,12 @@ CREDITS: dict[int, Credit] = {
     # arrangement relative to T-268's packing (73 squares beyond a tenth); the issue says
     # JoeGun's part of the gain is 6.41e-8 and credit to Kodaj alone would be fair, an offer
     # the record leaves to the owner, keeping JoeGun as the improver of the certified side.
+    # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
+    # certified by Joost de Winter in issue #1037.
     204: Credit(
-        (KODAJ,),
-        (JOEGUN,),
-        "Tomáš Kodaj’s public Kaggle packing, as JoeGun improved it by a fault-line DP",
+        ("Sergio Fernández Rubio",),
+        (DE_WINTER,),
+        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
     ),
     # T-174's regularization of T-098's packing, measured one to one, no square moved
     # beyond 1e-12 (the 14 October review of PR 574).
@@ -4820,11 +4968,12 @@ CREDITS: dict[int, Credit] = {
     # T-174's regularization of T-098's packing, 33 squares moved beyond 1e-3, one to one;
     # that it is that packing is the source's statement (the 14 October review of PR 574).
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-317).
+    # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
+    # certified by Joost de Winter in issue #1037.
     210: Credit(
-        (POLKOVSKYI,),
-        (),
-        "Mykhailo Polkovskyi’s packing, below PingYou Ltd’s refinement of Evan Daniel’s "
-        "exact optimum of Francisco Couzo’s packing",
+        ("Sergio Fernández Rubio",),
+        (DE_WINTER,),
+        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
     ),
     # Couzo's further arrangement of Ostashev's issue-575 design, five squares beyond a
     # tenth against T-182 and T-175 (RT-1 of the 16 October review; T-188 records no
@@ -4862,11 +5011,14 @@ CREDITS: dict[int, Credit] = {
     # 96 squares beyond a tenth. The issue asks that Couzo's packing be credited as the start,
     # so the phrase names it, as the 156 and 268 phrases name the packings their strip cuts
     # were taken from, and names the packing it is below, as the 179 and 269 phrases do.
-    # The pass of 21 November 2026 adopted T-334 from issue 1038 (think-91fu). The
-    # case names jazivxt's public snapshot and Özden's certificate. Finder and priority
-    # need evidence beyond the measured assignment to T-301.
+    # T-334 records Özden's starting exact certificate of jazivxt's public snapshot.
+    # T-368 records de Winter's later refinement and degree-seven reconstruction.
+    # The finder and leaderboard priority remain unresolved; no pose identity is assumed.
     228: Credit(
-        (), (), "the packing in jazivxt’s public Kaggle submission as Doğa Özden certified it"
+        (),
+        ("Joost de Winter",),
+        "the packing in jazivxt’s public Kaggle submission, certified by Doğa Özden "
+        "and refined and algebraically reconstructed by Joost de Winter with Codex",
     ),
     # Evan Daniel's display regularization (T-225, adopted on 22 October 2026) of his own
     # issue-674 packing (T-199), polished to its exact side 1.91e-11 below #674's
@@ -5001,11 +5153,12 @@ CREDITS: dict[int, Credit] = {
         "after Evan Daniel’s and Ryan Xu’s n = 146 packing",
     ),
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-324).
+    # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
+    # certified by Joost de Winter in issue #1037.
     295: Credit(
-        (POLKOVSKYI,),
-        (),
-        "Mykhailo Polkovskyi’s packing, his n = 262 arrangement in an L-shaped border "
-        "solved again",
+        ("Sergio Fernández Rubio",),
+        (DE_WINTER,),
+        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
     ),
     263: Credit(
         ("Sergio Fernández Rubio",),
@@ -5124,11 +5277,14 @@ CREDITS: dict[int, Credit] = {
     # lean changing direction once; a new arrangement relative to T-174's packing, 55
     # squares beyond a tenth. The issue asks that it be credited to him as a packing that
     # builds on T-174, so the phrase names the layout's finder and its improvers.
+    # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's primary layout with 66
+    # lower squares from Asterios Panoras's v17 compilation, refined and certified by
+    # Joost de Winter in issue #1037.
     297: Credit(
+        ("Sergio Fernández Rubio",),
         (DE_WINTER,),
-        (),
-        "Joost de Winter’s packing with a double step in each staircase of Francisco Couzo’s "
-        "layout, below Couzo’s packing as Evan Daniel and PingYou Ltd improved it",
+        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing (with 66 "
+        "lower squares from Asterios Panoras’s compilation)",
     ),
     # T-263 (adopted on 4 November 2026), Doğa Özden's further arrangement of issue 893 of
     # T-258's packing, one to one with it under the identity (the 4 November review): the

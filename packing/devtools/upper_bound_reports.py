@@ -1790,11 +1790,25 @@ def _de_winter_n232_side(n: int) -> Fraction:
     return side
 
 
+def _de_winter_1063_side(n: int) -> Fraction:
+    """Read only one issue-1063 original certificate's exact side; create no receipt."""
+    from devtools import de_winter_1063_source  # noqa: PLC0415
+
+    return de_winter_1063_source.side(n)
+
+
 def _geiserx_1040_side(n: int) -> Fraction:
     """Read the exact side of the digest-bound issue 1040 attachment."""
     from devtools import upper_bound_houses as houses  # noqa: PLC0415 -- reader cycle
 
     return houses.geiserx_1040_source("T-337").certificate(n).side
+
+
+def _geiserx_1037_rational_side(n: int) -> Fraction:
+    """Read the exact rational side of issue 1037's five remaining attachment certificates."""
+    from devtools import upper_bound_houses as houses  # noqa: PLC0415 -- reader cycle
+
+    return houses.geiserx_1037_rational_source("T-370").certificate(n).side
 
 
 def _de_winter_997_followup_side(n: int) -> Fraction:
@@ -1827,6 +1841,7 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
         for key in PROJECT_CANDIDATE_BATCHES
     },
     "[de Winter n232 rational certificate 2026-11-21]": _de_winter_n232_side,
+    "[de Winter rational enclosures 1063 2026-11-21]": _de_winter_1063_side,
     "[de Winter issue 997 follow-up 2026-11-21]": _de_winter_997_followup_side,
     "grid": grid_side,
     "[evand exact optima 2026-10-05]": _evand_optima,
@@ -2069,6 +2084,7 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     "[Samanyu-dev square packing 2026-11-07]": _import("samanyu-n109-2026-11-07"),
     "[de Winter n305 certificate 2026-11-20]": _import("de-winter-n305-2026-11-20"),
     "[GeiserX issue 1040 2026-11-19]": _geiserx_1040_side,
+    "[GeiserX issue 1037 2026-11-18]": _geiserx_1037_rational_side,
     # Lane w6-dewinter-1118 of 18 November (think-gqzz): Joost de Winter's issues 1021 at 268,
     # nine diagonal slices of published packings, and 1022 at 270, Panoras's compilation's
     # packing re-solved by regions, both at JoostdeWinter/square-packing a1ba501.
@@ -2102,9 +2118,12 @@ def import_packet(reader: str) -> Path | None:
     """The import packet a house reader reads its sides from, or None for another reader."""
     from devtools import geiserx_1037_algebraic_report as geiserx  # noqa: PLC0415
     from devtools import n179_algebraic_report as n179  # noqa: PLC0415
+    from devtools import n228_algebraic_report as n228  # noqa: PLC0415
 
     if reader == geiserx.SOURCE_KEY:
         return packet_path(geiserx.PACKET_NAME)
+    if reader == n228.SOURCE_KEY:
+        return packet_path(n228.PACKET_NAME)
     if reader == n179.SOURCE_KEY:
         return packet_path(n179.PACKET_NAME)
     function = HOUSES.get(reader)

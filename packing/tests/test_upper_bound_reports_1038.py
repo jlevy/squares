@@ -95,10 +95,11 @@ def test_the_record_keeps_geometry_and_finder_credit_distinct() -> None:
     assert "packing" not in ledger["counts"][0]["steps"][0]
 
     lane = citations.load_case(228)["reported_upper_bound"]
-    assert lane["found_by"] == lane["improved_by"] == []
+    assert lane["found_by"] == []
+    assert lane["improved_by"] == ["Joost de Winter"]
     row = next(entry for entry in citations.load_record()["entries"] if entry["n"] == 228)
-    assert row["upper"]["text"] == "Ozden after jazivxt, Levy 2026, GitHub"
-    assert row["upper"]["confirmed_by"] == ["T-334"]
+    assert row["upper"]["text"] == "de Winter, GitHub"
+    assert row["upper"]["confirmed_by"] == ["T-368"]
 
 
 def test_the_control_plan_is_the_one_hashed_on_the_bead() -> None:

@@ -2835,6 +2835,9 @@ def _credit_date_key(value: date | int | None) -> tuple[int, int, int, int]:
 #: T-355 (7 December 2026, think-g2jf) supersedes T-346 at 264 with Joost de Winter's
 #: refinement of the Kodaj-JoeGun-Özden arrangement. De Winter is already in the printed
 #: credit block, so the print hold at 264 holds Kodaj, JoeGun and Özden.
+#: T-368 (7 December 2026, think-d4b0) replaces T-334 at 228 and credits Joost de Winter
+#: as improver, a name the block already prints, so 228 no longer falls back to Doğa
+#: Özden and leaves the hold.
 #: T-341 and T-342 credit Levy for the certificates in case prose, outside the poster
 #: construction credit block.
 PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {
@@ -2842,11 +2845,10 @@ PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {
         (156, 172, 179, 180, 199, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)
     ),
     147: ("Roberto Ono",),
-    228: ("Doğa Özden",),
     90: ("jazivxt",),
     109: ("Samanyu-dev",),
-    **dict.fromkeys((202, 259, 263), ("Sergio Fernández Rubio",)),
-    **dict.fromkeys((204, 232, 305), ("Tomáš Kodaj", "JoeGun")),
+    **dict.fromkeys((202, 204, 210, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
+    **dict.fromkeys((232, 305), ("Tomáš Kodaj", "JoeGun")),
     264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden"),
 }
 #: The infographic edition the hold was set under. While the hold is not empty, a version

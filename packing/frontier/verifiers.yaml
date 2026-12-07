@@ -11663,3 +11663,179 @@ verifiers:
     note: >-
       Extends Michael Lingzhi Li's e1check.cpp via s27_opposite.patch to emit outward-rounded
       exact pose enclosures at projection leaves for s27_opposite.py's rational corner test.
+
+  - id: V-n228-algebraic-reader
+    program: devtools.n228_algebraic_report
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: premises
+    source:
+    - packing/devtools/n228_algebraic_report.py
+    summary: Admits only the n228 attachment, binds its decoded original JSON to the retained ZIP member
+      and comment, preserves its exact degree-seven field, side and all 228 centered bases, and compares
+      the rebuilt Witness/v2 fact and declaration. It supplies the existing exact-side and house interfaces
+      and decides no geometric inequality.
+  - id: V-n228-independent-review
+    program: checker.py.txt (frozen degree-seven full-corpus successor)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    source:
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/checker.py.txt
+    summary: Independently written GMP-rational quotient arithmetic, Rabin irreducibility modulo 3, rational
+      Sturm root isolation and interval signs; exact unit bases, all 3,648 corner-wall inequalities, four
+      axes for every one of 25,878 pairs, and eleven predeclared controls. The full successor preserves
+      all 32 arithmetic, geometry and control definitions from the frozen sample.
+    independence_record: docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      - earlier-review
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Codex (OpenAI)
+        setting: Separately prompted independent-checker author resume_228_review; the frozen record does
+          not identify a precise model or reasoning tier.
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: The contributor credits Codex under de Winter's direction. The independent author disclosed
+          exposure to the earlier independent rational implementation, maintained verdict and field metadata,
+          some original encoding and the successful frozen sample. No contributor or maintained geometry
+          program was read or reused during this assignment. The full successor preserves all 32 arithmetic,
+          geometry and control definitions from the frozen sample. Shared general-purpose GMP rational
+          arithmetic is not contributor geometry code.
+    note: The existing retained freeze and admission records bind scientific execution bytes. No new first-party
+      Git-blob or source-hash acceptance gate is introduced by registration.
+
+  - id: V-geiserx-1037-five-independent-review
+    program: verify_five_and_alg297.py.txt
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    source:
+    - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verify_five_and_alg297.py.txt
+    summary: >-
+      Clean-room Python verifier for the five remaining rational certificates of issue #1037
+      (n = 204, 210, 264, 295, 297), their alternate corner YAML encodings, the 200-digit
+      algebraic/n297.cert, and the degree-70 algebraic certificate n297.minpoly.json.gz over
+      Q[t]/(f(t)). Verifies attachment and member custody, exact unit-squareness, all vertex
+      containment bounds, all unordered pairs (exact Fraction separating axes for rationals;
+      1024-bit certified dyadic intervals plus exact denominator-cleared polynomial zeros mod
+      f(t) for degree-70 contacts), exact Mobius-Descartes root isolation, the rational side
+      formula S_297 = (7t^2+28t-19)/(t^2+2t-1), exact divisibility of the degree-70 side
+      polynomial by f(t), both bivariate angular equations, and 40 predeclared controls.
+    independence_record: docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md
+    independence:
+      read: [mathematics, proof-text, specification, certificate-format]
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: Isolated Stage 4 mathematical review lane (think-36ui).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Producer used OpenAI GPT-6.2 Sol and Anthropic Claude; this clean-room reviewer
+          ran on Gemini (Google) with zero sqpack imports and without reading producer
+          verification scripts.
+  - id: V-de-winter-1061-review-exact
+    program: cleanroom_exact_1061.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    summary: >-
+      Clean-room exact Q[t]/(f) number-field and side-relation verifier (Python stdlib,
+      gmpy2, mpmath.iv, sympy.polys.galoistools.gf_irreducible_p; zero imports from sqpack
+      or devtools) for all twelve retained #1061 .minpoly.json.gz files (ten low-degree
+      counts 129..295, dependency-only 259, and degree-44 n = 109 read directly without
+      the 8 MB reader ceiling): verifies SHA-256 custody, 9 synthetic Q(sqrt(2)) self-tests,
+      primitive irreducibility over Q mod p for all 24 minimal polynomials, unique root
+      isolation via exact endpoint signs and 1,200-bit outward-rounded derivative
+      enclosures (centered Taylor for degree-44 n = 109), S.poly(S.in_K) == 0 mod f,
+      exact unit norms, full zero-tolerance no-distance-filter geometry proving every wall
+      and pair contact identically zero mod f, 60 whole-configuration negative controls
+      (5 per count on full n-square layouts), and all three shifted-polynomial side
+      identities L199 = L172 + 1, L268 = L129 + 5, and L292 = L259 + 1 with shift controls.
+    source:
+      - packing/resources/web/de-winter-1061-review-2026-12-07/programs/cleanroom_exact_1061.py
+    independence_record: docs/project/reviews/review-2026-12-07-de-winter-1061-exact-constructions.md
+    independence:
+      read: [mathematics, proof-text]
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: >-
+            the blind stage 4 review lane import-1061 of 7 December 2026 (think-l9fk)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written clean-room by Gemini (Google) directly from the retained .minpoly.json.gz
+          mathematical data files without importing sqpack/devtools or reading any producer
+          verification script.
+    note: >-
+      Kept with receipts out/cleanroom-exact-1061-receipt.json and
+      out/cleanroom-relations-receipt.json in de-winter-1061-review-2026-12-07.
+  - id: V-de-winter-1063-review-check
+    program: verify.py.txt (frozen source and portable copy)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language: [Python]
+    methods: [exact-algebraic]
+    role: decides
+    source:
+      - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/tools/verify.py.txt
+      - packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/frozen/verify.py.txt
+    summary: >-
+      Clean-room standard-library Python Fraction verifier checking all 13 rational
+      enclosures of issue #1063: exact unit-square construction from half-angle tangents,
+      all 46,400 vertex-wall inequalities, all 358,214 unordered pairs via strict AABB
+      separation or four-edge-normal SAT, 78 per-count sharp and gross controls
+      (eps = 10^-30), and 4 synthetic boundary controls (eps = 10^-80).
+    independence_record: packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/README.md
+    independence:
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: Stage 4 clean-room review lane (think-3iqa, 7 December 2026), isolated Python -I -B.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          No producer, sqpack, or devtools code was imported or shared. Frozen before
+          execution (sha256 03b1a0ad461889b072b831b654ae4835e3024911ec93d4985fda17d65710a63b).
+    note: >-
+      Written, frozen, and run on 7 December 2026 for issue #1063 (think-3iqa);
+      receipt at web/de-winter-1060-1063-2026-11-21/supplements/review/results/independent-feasibility.json.

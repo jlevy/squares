@@ -81,8 +81,7 @@ from pathlib import Path
 from typing import Any, cast
 
 from devtools import algebraic_witness_reports as algebraic_reports
-from devtools import exact_sides, n179_algebraic_report
-from devtools import geiserx_1037_algebraic_report as geiserx_1037
+from devtools import exact_sides, n179_algebraic_report, n228_algebraic_report
 from devtools import upper_bound_reports as reports
 from devtools.check_results import scope_values
 from devtools.exact_sides import Side
@@ -234,6 +233,10 @@ PENDING_ADOPTION: dict[int, Pending] = {
         n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
         for n in (88, 126, 266, 267, 301)
     },
+    # T-369 (issue #1063): n=127 lies 1.180e-19 below T-341 (1.257e-34 below T-341 at
+    # first contact) and is staged here rather than adopted in this pass; n=308 is
+    # superseded by T-354 (#1135, 1.6e-3 lower), which remains the house there.
+    127: Pending(house="T-369", bead="think-3iqa", why=NEXT_PULL_REQUEST),
 }
 
 
@@ -637,8 +640,8 @@ def evand_exact_side(n: int) -> Side:
 #: whose source has no reader here or there is unread, and `--check` fails where it states
 #: a side below its case (`unread_pending`): the cure is a reader, never a hold.
 ALGEBRAIC_READERS: dict[str, Callable[[int], Side]] = {
-    geiserx_1037.SOURCE_KEY: geiserx_1037.exact_side,
     n179_algebraic_report.SOURCE_KEY: n179_algebraic_report.exact_side,
+    n228_algebraic_report.SOURCE_KEY: n228_algebraic_report.exact_side,
     "[Daniel exact current records 2026-10-16]": evand_exact_side,
 }
 

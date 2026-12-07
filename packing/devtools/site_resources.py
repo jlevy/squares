@@ -800,8 +800,15 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Joost de Winter",
         (
             "Rational certificates for Sergio Fernández Rubio's packings, with "
-            "quadratic certificates at 202 and 263."
+            "quadratic certificates at 202 and 263 (T-344) and a degree-70 algebraic "
+            "certificate at 297 (T-370)."
         ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1038#issuecomment-7046716722",
+        "Exact Degree-Seven 228-Square Certificate",
+        "Joost de Winter",
+        "Degree-seven algebraic certificate for n = 228 (T-368).",
     ),
     (
         "https://github.com/jlevy/squares/issues/1040",
@@ -811,6 +818,18 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
             "Sergio Fernández Rubio's tilted-band construction, with Joost de Winter's "
             "verified rational refinement."
         ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1061",
+        "Exact Number-Field Constructions (109 to 295)",
+        "Joost de Winter",
+        "Eleven irreducible realizations and three side identities (T-371).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1063",
+        "13 Supplementary Exact Rational Enclosures",
+        "Joost de Winter",
+        "Thirteen rational enclosures for n = 105 to 308 (T-369).",
     ),
     (
         "https://github.com/jlevy/squares/issues/1116",

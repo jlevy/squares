@@ -384,16 +384,35 @@ def _assert_file_retains(row: dict[str, Any], path: Path) -> None:
         if record.get("format") == "issue-attachment-sources-v1":
             archive, marker, name = row["url"].partition("#")
             assert marker, row["url"]
-            assert archive == record["attachment"]["url"], row["url"]
-            (member,) = (entry for entry in record["members"] if entry["path"] == name)
-            assert path == packet / member["retained_at"], row["url"]
-            data = (
-                read_retained_bytes(path, limit=member["bytes"])
-                if member.get("storage") == "deterministic-gzip"
-                else path.read_bytes()
+            if archive == record["attachment"]["url"]:
+                (member,) = (entry for entry in record["members"] if entry["path"] == name)
+                assert path == packet / member["retained_at"], row["url"]
+                data = (
+                    read_retained_bytes(path, limit=member["bytes"])
+                    if member.get("storage") == "deterministic-gzip"
+                    else path.read_bytes()
+                )
+                assert len(data) == member["bytes"], row["url"]
+                assert hashlib.sha256(data).hexdigest() == member["sha256"], row["url"]
+                return
+    multi_acquisition = packet / "acquisition.json"
+    if multi_acquisition.is_file():
+        record = json.loads(multi_acquisition.read_text(encoding="utf-8"))
+        if "attachments" in record and "facts" in record:
+            archive, marker, name = row["url"].partition("#")
+            assert marker, row["url"]
+            (archive_name,) = (
+                key for key, info in record["attachments"].items() if info["url"] == archive
             )
-            assert len(data) == member["bytes"], row["url"]
-            assert hashlib.sha256(data).hexdigest() == member["sha256"], row["url"]
+            (entry,) = (
+                item
+                for item in record["facts"]
+                if item.get("archive") == archive_name and item.get("archive_member") == name
+            )
+            assert path == packet / entry["retained"], row["url"]
+            data = path.read_bytes()
+            assert len(data) == entry["source_stored_bytes"], row["url"]
+            assert hashlib.sha256(data).hexdigest() == entry["source_stored_sha256"], row["url"]
             return
     revision, digests = _packet_acquisition(packet)
     _, marker, upstream = row["url"].partition(f"/blob/{revision}/")
@@ -2566,7 +2585,13 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # T-344 adds the issue-1037 quadratic packet at 202 and 263. The earlier
     # sources retain other houses, so the poster adds one source and holds the
     # finder's name for the next poster edition.
-    assert len(expected_sources) == 49
+    # T-370 draws 204, 210, 295 and 297 from that same issue-1037 source key,
+    # retiring JoeGun's issue-1001 packet (which held only 204) and de Winter's
+    # issue-977 packet (which held only 297): two sources fewer (49 -> 47).
+    # T-369 (7 December 2026) consolidates 11 houses (105, 130, 156, 180, 182, 260,
+    # 270, 272, 299, 304, 307) onto de Winter's issue-1063 supplementary enclosures,
+    # replacing five single-source packets (net -4 sources: 47 -> 43).
+    assert len(expected_sources) == 43
     assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_names
     assert set(json.loads(credit_block.attrib["data-source-keys"])) == expected_sources
     assert credit_block.find("svg:text[@data-feature='packing-credits-heading']", SVG) is None
@@ -2744,18 +2769,19 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     regularization certificates, outside their construction credit fields.
     T-343 adds Özden's improvement credit at 264 and the print holds his name there too.
     T-346 briefly added Kaelan Yim's at 264, and T-355 replaces it with Joost de Winter's
-    refinement (a name already printed), leaving Kodaj, JoeGun and Özden held at 264."""
+    refinement (a name already printed), leaving Kodaj, JoeGun and Özden held at 264.
+    T-368 replaces T-334 at 228 and credits Joost de Winter as improver, a name already
+    printed, so 228 no longer falls back to Özden and leaves the hold."""
     held = known_best_builder.PRINT_CREDIT_HELD
     assert held == {
-        **dict.fromkeys((202, 259, 263), ("Sergio Fernández Rubio",)),
+        **dict.fromkeys((202, 204, 210, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
         **dict.fromkeys(
             (156, 172, 179, 180, 199, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)
         ),
         147: ("Roberto Ono",),
-        228: ("Doğa Özden",),
         90: ("jazivxt",),
         109: ("Samanyu-dev",),
-        **dict.fromkeys((204, 232, 305), ("Tomáš Kodaj", "JoeGun")),
+        **dict.fromkeys((232, 305), ("Tomáš Kodaj", "JoeGun")),
         264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden"),
     }
     record = json.loads((ATLAS / "bound-citations.json").read_text(encoding="utf-8"))
@@ -2769,12 +2795,15 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (90, ["jazivxt"], ["Joost de Winter"]),
         (109, ["Samanyu-dev"], []),
         (202, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (204, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (210, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (259, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (263, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (295, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (297, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (147, ["Roberto Ono"], ["Mishapolk"]),
-        (228, [], []),
+        (228, [], ["Joost de Winter"]),
         (127, ["Joost de Winter"], []),
-        (204, ["Tomáš Kodaj"], ["JoeGun"]),
         (232, ["Tomáš Kodaj"], ["JoeGun"]),
         (264, ["Tomáš Kodaj"], ["JoeGun", "Doğa Özden", "Joost de Winter"]),
         (305, ["Tomáš Kodaj"], ["JoeGun", "Joost de Winter"]),

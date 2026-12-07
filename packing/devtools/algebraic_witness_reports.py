@@ -515,9 +515,22 @@ def evand_minpoly_geometry(raw: bytes, row: Witness) -> dict[str, Any]:
     }
 
 
+def witness_json_gzip_geometry(raw: bytes, row: Witness) -> dict[str, Any]:
+    """Read a retained Witness/v2 JSON member without changing its exact scalars."""
+    try:
+        document = json.loads(
+            retained_data.gunzip_bytes(raw, limit=reports.MAX_SOURCE_BYTES, name=row["path"]),
+            object_pairs_hook=kernel.unique_object,
+        )
+    except (OSError, ValueError) as error:
+        raise ReportError(f"n={row['n']}: unreadable Witness/v2 JSON: {error}") from error
+    return _geometry(_validated(document, row["n"]), row)
+
+
 #: The formats a retained exact form may be declared in, each with its reader.
 FORMS: dict[str, Callable[[bytes, Witness], dict[str, Any]]] = {
     "evand-exact-minpoly-v1": evand_minpoly_geometry,
+    "witness-v2-json-gzip": witness_json_gzip_geometry,
 }
 
 
@@ -545,11 +558,14 @@ def read_fact(packet: Path, declaration: Declaration, row: Witness) -> dict[str,
     """Admit one algebraic fact: a valid witness that rebuilds itself from its geometry."""
     from devtools import geiserx_1037_algebraic_report as geiserx  # noqa: PLC0415
     from devtools import n179_algebraic_report as n179  # noqa: PLC0415
+    from devtools import n228_algebraic_report as n228  # noqa: PLC0415
 
     if geiserx.accepts(packet):
         return geiserx.read_witness(packet, row["n"])
     if n179.accepts(packet):
         return n179.read_witness(packet, row["n"])
+    if n228.accepts(packet):
+        return n228.read_witness(packet, row["n"])
     path = packet / row["fact"]
     reports.ensure_private(retained_data.compressed_path(path))
     try:
@@ -569,11 +585,14 @@ def read_facts(packet: Path, numbers: set[int] | None = None) -> dict[int, dict[
     """Admit the declared witnesses, or those of ``numbers``, after the custody check."""
     from devtools import geiserx_1037_algebraic_report as geiserx  # noqa: PLC0415
     from devtools import n179_algebraic_report as n179  # noqa: PLC0415
+    from devtools import n228_algebraic_report as n228  # noqa: PLC0415
 
     if geiserx.accepts(packet):
         return geiserx.read_facts(packet, numbers)
     if n179.accepts(packet):
         return n179.read_facts(packet, numbers)
+    if n228.accepts(packet):
+        return n228.read_facts(packet, numbers)
     reports.ensure_private(packet)
     declaration = load_declaration(packet)
     reports.acquisition(packet)

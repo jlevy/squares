@@ -2444,14 +2444,14 @@ def test_the_index_records_a_view_without_the_pairing() -> None:
 
 
 def test_author_view_keeps_its_source_geometry_and_credit() -> None:
+    # T-369 (#1063, 7 December 2026) re-housed n = 304 onto a tighter rational packing
+    # settled on regularize_axis_components/2, superseding T-273's evand-author view in
+    # the live index; the retained source certificate and source_problems guard remain.
     entry = next(item for item in drawings.regularized_entries() if item["n"] == author.N)
-    assert entry["generator"] == axis.EVAND_AUTHOR_GENERATOR
-    assert entry["run"] == {"id": author.RUN, "output": author.OUTPUT}
-    assert entry["side"]["relation"] == "same"
-    assert entry["regularization"]["by"] == axis.EVAND_AUTHOR_SOURCE_KEY
-    assert entry["decision"]["row"] == axis.ADMITTING_ROW
-    assert entry["exact_verification"]["half_angle"] is True
-    view = drawings.view_witness(entry)
+    assert entry["generator"] == "regularize_axis_components/2"
+    certificate, _report, provenance, _text = author.retained_source(author.REPO)
+    view = author.evand.basis_witness(certificate)
+    view["certificate"] = {"credit": axis.EVAND_AUTHOR_CREDIT, "generated": provenance}
     assert view["certificate"]["credit"] == axis.EVAND_AUTHOR_CREDIT
     assert not author.source_problems(author.REPO, view)
     view["squares"][0]["center"][0] = "0"

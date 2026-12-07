@@ -101,7 +101,12 @@ def test_each_certificate_is_below_its_case_and_every_report_it_names() -> None:
 def test_each_side_is_below_the_verified_bound_at_the_next_count() -> None:
     for n, side in SIDES.items():
         case = coverage.parse_case(reports.ROOT / f"frontier/n-{n + 1:03d}.md")
-        bound = Fraction(str(case["verified_upper_bound"]["exact_form"]))
+        exact = str(case["verified_upper_bound"]["exact_form"])
+        if exact.startswith("root(") and exact.endswith(")"):
+            # Algebraic root bracket root(poly, lo, hi): side < lo implies side < root.
+            bound = Fraction(exact[:-1].split(",")[1].strip())
+        else:
+            bound = Fraction(exact)
         assert side < bound
 
 

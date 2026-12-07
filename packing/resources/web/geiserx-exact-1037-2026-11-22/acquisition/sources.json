@@ -13,7 +13,7 @@
     "sha256_stated_by_issue": false,
     "raw_asset_retained": false,
     "raw_asset_custody": "Original GitHub attachment preserved intact in external evidence storage.",
-    "members_retained": "Seven numerical rational pose certificates, three quadratic geometry and corner data files, and two alternate rational corner encodings used in the independent review.",
+    "members_retained": "Seven numerical rational pose certificates, the 297-square donor origin map, three quadratic geometry and corner data files, four degree-70 algebraic 297-square certificate and polynomial files, and two alternate rational corner encodings used in the independent review.",
     "licence": "The issue calls the underlying GeiserX coordinates CC BY 4.0. The selected exact certificate files are retained as submitted mathematical data under the retained-factual-data policy. This record makes no new licence grant.",
     "checking_scope": "Retained members are byte-identical after decompression. The packet excludes producer programs, prose and checker outputs."
   },
@@ -23,7 +23,7 @@
     "license_as_attributed_in_issue": "CC BY 4.0"
   },
   "credit": {
-    "original_packing": "Sergio Fernández Rubio (GeiserX), per the issue",
+    "original_packing": "Sergio Fern\u00e1ndez Rubio (GeiserX), per the issue",
     "certificate_submission": "Joost de Winter",
     "contact_solver": "Evan Daniel, per the issue",
     "source_ai_attribution": "The submitter discloses OpenAI GPT-6.2 Sol for production and Anthropic Claude for checking, under his direction."
@@ -147,6 +147,56 @@
       "storage": "deterministic-gzip",
       "stored_bytes": 14966,
       "stored_sha256": "7fba720c9bcc5349d05a8f2b58a5bf8cdb186390401d0fa7a660fa3820b19f52",
+      "role": "numerical-source"
+    },
+    {
+      "path": "GeiserX_exact/algebraic/n297.bivariate.json",
+      "bytes": 249766,
+      "sha256": "1219abc6f8b34267f7dcb743d9e84dad67839fc267ef7cbc222120435056fd7d",
+      "retained_at": "source/algebraic/n297.bivariate.json.gz",
+      "storage": "deterministic-gzip",
+      "stored_bytes": 42542,
+      "stored_sha256": "d652c38f06f6cf54b928a83e1a0a0fb2bf9078d79bd636ddb5a496e242c6ca4b",
+      "role": "numerical-source"
+    },
+    {
+      "path": "GeiserX_exact/algebraic/n297.minpoly.json",
+      "bytes": 2603357,
+      "sha256": "ef867893ec0dd3c69c9b78646e4b5f69fcb21732717020aa474e6e5e04b88734",
+      "retained_at": "source/algebraic/n297.minpoly.json.gz",
+      "storage": "deterministic-gzip",
+      "stored_bytes": 575259,
+      "stored_sha256": "8b025514818c43e353733ec9ad46a2749f7abfd45156cfade8aab40f4b607ffd",
+      "role": "numerical-source"
+    },
+    {
+      "path": "GeiserX_exact/algebraic/n297_dominant_tilt.json",
+      "bytes": 1995,
+      "sha256": "4d762f2feb9ce256324198504dc0da231e27c819c1364b389f7c0f0e0e9ffdb3",
+      "retained_at": "source/algebraic/n297_dominant_tilt.json",
+      "storage": "raw",
+      "stored_bytes": 1995,
+      "stored_sha256": "4d762f2feb9ce256324198504dc0da231e27c819c1364b389f7c0f0e0e9ffdb3",
+      "role": "numerical-source"
+    },
+    {
+      "path": "GeiserX_exact/algebraic/n297_side_polynomial.json",
+      "bytes": 11847,
+      "sha256": "ea4189ed5cbd82801cc0545faf7d89fd0b6b21c1469f2f1193f0d21ad2b3813d",
+      "retained_at": "source/algebraic/n297_side_polynomial.json",
+      "storage": "raw",
+      "stored_bytes": 11847,
+      "stored_sha256": "ea4189ed5cbd82801cc0545faf7d89fd0b6b21c1469f2f1193f0d21ad2b3813d",
+      "role": "numerical-source"
+    },
+    {
+      "path": "GeiserX_exact/rational/n297_origins.json",
+      "bytes": 2371,
+      "sha256": "a4b05b2b2293c2efbc198f983587f9fb47bbf57ea262bdd7b4d92b1139172014",
+      "retained_at": "source/rational/n297_origins.json",
+      "storage": "raw",
+      "stored_bytes": 2371,
+      "stored_sha256": "a4b05b2b2293c2efbc198f983587f9fb47bbf57ea262bdd7b4d92b1139172014",
       "role": "numerical-source"
     }
   ]

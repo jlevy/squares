@@ -74,7 +74,7 @@ from typing import Any, Literal, NamedTuple, cast
 from devtools import algebraic_witness_reports as fields
 from devtools import couzo_678_replay as couzo_678
 from devtools import evand_arrangement_reports as kernel
-from devtools import exact_sides, n179_algebraic_report, retained_data
+from devtools import exact_sides, n179_algebraic_report, n228_algebraic_report, retained_data
 from devtools import geiserx_1037_algebraic_report as geiserx_1037
 from devtools import squish_second_update_house_links as house
 from devtools import upper_bound_reports as reports
@@ -485,6 +485,20 @@ def _field_origin(packet: Path, n: int) -> Origin:
             raw_asset_retained=False,
             retention_policy=DERIVED_RETENTION,
         )
+    if n228_algebraic_report.accepts(packet):
+        witness = n228_algebraic_report.read_witness(packet, n)
+        metadata = witness["source"]
+        return Origin(
+            key=n228_algebraic_report.SOURCE_KEY,
+            path=_field_stored(packet, n),
+            url=metadata["url"],
+            revision=metadata["revision"],
+            retrieved=metadata["retrieved"],
+            author="jazivxt; Doğa Özden; refinement by Joost de Winter with Codex",
+            licence_status=NO_LICENCE,
+            raw_asset_retained=False,
+            retention_policy=DERIVED_RETENTION,
+        )
     record = _record(packet)
     source = record["sources"][0]
     declaration = _fields(packet)
@@ -514,6 +528,10 @@ def _field_inputs(packet: Path, numbers: Sequence[int]) -> tuple[Path, ...]:
         for n in numbers:
             n179_algebraic_report.require_count(n)
         return n179_algebraic_report.inputs(packet)
+    if n228_algebraic_report.accepts(packet):
+        for n in numbers:
+            n228_algebraic_report.require_count(n)
+        return n228_algebraic_report.inputs(packet)
     paths = [packet / fields.DECLARATION, packet / reports.acquire_source.RECORD]
     if any("form" in _field_row(packet, n) for n in numbers):
         paths.append(REPO / _record(packet)["sources"][0]["subtree_manifest"])
@@ -749,6 +767,129 @@ def geiserx_1040_source(result: str) -> Source:
     )
 
 
+def geiserx_1037_rational_source(result: str) -> Source:
+    """Issue 1037's five remaining attachment-backed rational certificates.
+
+    Covers 204, 210, 264, 295, and 297. Each retained ``source/rational/n{n}.cert.gz``
+    is bound to its pinned uncompressed digest in ``acquisition/sources.json``. Native
+    jobs from ``receipts/native-rational.json.xz`` supply feasibility on both maintained
+    exact routes.
+    """
+    packet = reports.packet_path(geiserx_1037.PACKET_NAME)
+    acquisition = packet / "acquisition/sources.json"
+    receipt = packet / "receipts/native-rational.json.xz"
+    key = geiserx_1037.SOURCE_KEY
+    counts = frozenset({204, 210, 264, 295, 297})
+    witness_prefix = "W-geiserx-1037-n"
+    claim_limitations = "Finite rational feasibility at the submitted side."
+
+    def require_count(n: int) -> None:
+        _require(
+            type(n) is int and n in counts,
+            f"n={n}: issue 1037 rational source covers only {sorted(counts)}",
+        )
+
+    def path(n: int) -> Path:
+        require_count(n)
+        return packet / f"source/rational/n{n}.cert.gz"
+
+    def receipt_path(n: int) -> Path:
+        require_count(n)
+        return receipt
+
+    def record() -> Mapping[str, Any]:
+        reports.ensure_private(acquisition)
+        value = json.loads(acquisition.read_text(encoding="utf-8"))
+        message = f"{packet.name}: not issue 1037's attachment acquisition record"
+        _require(type(value) is dict, message)
+        document = cast("dict[str, Any]", value)
+        members = document.get("members")
+        attachment = document.get("attachment")
+        _require(
+            document.get("format") == "issue-attachment-sources-v1"
+            and document.get("issue") == geiserx_1037.ISSUE
+            and isinstance(members, list)
+            and all(type(row) is dict for row in members)
+            and isinstance(attachment, dict)
+            and attachment.get("url") == geiserx_1037.ARCHIVE_URL
+            and attachment.get("sha256") == geiserx_1037.ARCHIVE_SHA256
+            and type(document.get("retrieved_utc")) is str,
+            message,
+        )
+        return document
+
+    def certificate(n: int) -> legacy.Certificate:
+        stored = path(n)
+        reports.ensure_private(stored)
+        member_path = f"GeiserX_exact/rational/n{n}.cert"
+        rows = [row for row in record()["members"] if row.get("path") == member_path]
+        _require(len(rows) == 1, f"n={n}: attachment member {member_path} is not unique")
+        row = rows[0]
+        with stored.open("rb") as stream:
+            compressed = stream.read(reports.MAX_SOURCE_BYTES + 1)
+        _require(
+            len(compressed) <= reports.MAX_SOURCE_BYTES
+            and row.get("retained_at") == stored.relative_to(packet).as_posix()
+            and row.get("storage") == "deterministic-gzip"
+            and len(compressed) == row.get("stored_bytes")
+            and hashlib.sha256(compressed).hexdigest() == row.get("stored_sha256"),
+            f"n={n}: stored gzip differs from pinned bytes",
+        )
+        raw = retained_data.gunzip_bytes(
+            compressed,
+            limit=reports.MAX_SOURCE_BYTES,
+            name=f"issue 1037 n{n}.cert.gz",
+        )
+        _require(
+            len(raw) == row.get("bytes")
+            and hashlib.sha256(raw).hexdigest() == row.get("sha256"),
+            f"n={n}: decompressed certificate differs from pinned digest",
+        )
+        return reports.parse_certificate(raw, n, "evand-cert")
+
+    def jobs(n: int, exact: legacy.Certificate) -> Mapping[str, Any]:
+        require_count(n)
+        _require(n == exact.n, f"n={n}: the certificate is another count's")
+        return _validated_jobs(
+            receipt_cases(receipt, "geiserx-1037-native-rational-v1"),
+            exact,
+            witness_prefix=witness_prefix,
+            claim_limitations=claim_limitations,
+        )
+
+    def origin(n: int) -> Origin:
+        return Origin(
+            key=key,
+            path=path(n),
+            url=f"{geiserx_1037.ARCHIVE_URL}#GeiserX_exact/rational/n{n}.cert",
+            revision=f"attachment-sha256:{geiserx_1037.ARCHIVE_SHA256}",
+            retrieved=str(record()["retrieved_utc"])[:10],
+            author="Sergio Fernández Rubio (GeiserX); rational certificates by Joost de Winter",
+            licence_status=NO_LICENCE,
+            raw_asset_retained=True,
+            retention_policy=RAW_RETENTION,
+        )
+
+    def inputs(numbers: Sequence[int]) -> tuple[Path, ...]:
+        for n in numbers:
+            require_count(n)
+        return (acquisition, *(path(n) for n in numbers), receipt)
+
+    return Source(
+        result=result,
+        key=key,
+        packet=packet,
+        certificate=certificate,
+        jobs=jobs,
+        origin=origin,
+        inputs=inputs,
+        witness_prefix=witness_prefix,
+        claim_limitations=claim_limitations,
+        stored=path,
+        receipt=receipt_path,
+    )
+
+
 def de_winter_997_followup_source(result: str) -> Source:
     """Read issue 997's original n90 attachment through its reversible encoding.
 
@@ -955,12 +1096,16 @@ FIELD_COUNTS: dict[str, tuple[int, ...]] = {
 
 
 def _sources() -> dict[str, Source]:
-    from devtools import n232_rational_source  # noqa: PLC0415 -- source factory uses Source
+    from devtools import (  # noqa: PLC0415 -- source factory uses Source
+        de_winter_1063_source,
+        n232_rational_source,
+    )
 
     sources = [
         project_candidate_source("T-341", reports.PROJECT_N127_KEY),
         project_candidate_source("T-342", reports.PROJECT_N305_KEY),
         n232_rational_source.house_source("T-340"),
+        de_winter_1063_source.house_source("T-369"),
         packet_source("T-134", "couzo-exact-certificates-2026-10-09"),
         packet_source("T-139", "evand-trio126-2026-10-09"),
         # The pass of 18 November 2026 (think-i38n) moved 292, T-146's only house, to Mykhailo
@@ -983,7 +1128,7 @@ def _sources() -> dict[str, Source]:
         # The adoption of 9 November 2026 (think-he66) moved 270, T-224's only count, to
         # T-283, so T-224 is no source here now.
         packet_source("T-225", "evand-regularized-2026-10-20"),
-        packet_source("T-229", "mishapolk-issue719-2026-10-22"),
+        # The pass of 7 December 2026 (think-3iqa) moved 105, T-229's only house, to T-369.
         # The adoption of 31 October 2026 moved 204, T-231's only count, to T-257, so T-231
         # is no source here now, as T-230 and T-239 left before it.
         # The adoption of 24 October 2026 moved 303, T-230's only count, to T-239, and the
@@ -996,14 +1141,14 @@ def _sources() -> dict[str, Source]:
         # The adoption of 25 October 2026 moved 182 from T-174 to T-243, Evan Daniel's
         # packing of issue 806 from an L-cut of Francisco Couzo's 211; T-174 keeps its
         # other houses.
-        packet_source("T-243", "evand-n182-2026-10-25"),
+        # The pass of 7 December 2026 (think-3iqa) moved 182, T-243's only house, to T-369.
         # The adoption of 31 October 2026 moved 232 and 307 to T-256, Francisco Couzo's
         # certificates of issue 844; 172, 204, 260 and 293 to T-257, Evan Daniel's of issue
         # 845; 299 to T-258, his update to issue 824; and 130 to T-259, Mykhailo
         # Polkovskyi's re-solve of Couzo's packing of issue 843.
         # The adoption of 9 November 2026 (think-he66) moved 172, T-257's last house, to
         # T-282, so T-257 is no source here now.
-        packet_source("T-259", "mishapolk-issue846-2026-10-30"),
+        # The pass of 7 December 2026 (think-3iqa) moved 130, T-259's only house, to T-369.
         # The adoption of 4 November 2026 moved 299 to T-263 and 204 to T-264, Doğa Özden's
         # further arrangements of issues 893 and 894 of Evan Daniel's T-258 and T-257
         # packings. 299 was T-258's only count, so T-258 is no source here now, as T-231
@@ -1024,7 +1169,7 @@ def _sources() -> dict[str, Source]:
         # The pass of 18 November 2026 (think-i38n) moved 260, T-269's only house, to Mykhailo
         # Polkovskyi's further arrangement of it (T-318), so T-269 is no source here now.
         packet_source("T-271", "evand-issue914-2026-11-05"),
-        packet_source("T-273", "evand-issue914-2026-11-05"),
+        # The pass of 7 December 2026 (think-3iqa) moved 304, T-273's only house, to T-369.
         # The adoption of 9 November 2026 (think-463r) moved 232 and 307 from T-256, 268 from
         # T-270, 299 from T-263 and 303 from T-272 to Doğa Özden's further arrangements of
         # issues 927 to 931, T-275 to T-279, one packet each; T-256, T-263, T-270 and T-272
@@ -1082,9 +1227,8 @@ def _sources() -> dict[str, Source]:
         # 269 was T-296's only count, so T-296 is no source here now.
         packet_source("T-297", "ozden-s269-upper-bound-2026-11-12"),
         # Lane L154 of 14 November 2026 (think-g2ax) moved 297 from T-174 to Joost de Winter's
-        # issue 977 (T-299), T-174's layout with a double step in each staircase, a new
-        # arrangement relative to T-174's packing; T-174 still houses other counts.
-        packet_source("T-299", "de-winter-s297-upper-bound-2026-11-14"),
+        # issue 977 (T-299); the pass of 7 December 2026 (think-36ui) moved 297 to T-370, so
+        # T-299 is no source here now.
         # Lane L160 of 14 November 2026 (think-14i2) moved 228 from T-174 to Doğa Özden's issue
         # 983 (T-300), a new arrangement relative to T-174's packing from his lab's column-band
         # proposal designer; T-174 still houses other counts. Lane L164 (think-17ex) moved 228
@@ -1094,8 +1238,10 @@ def _sources() -> dict[str, Source]:
         # i1038 (think-91fu) moved 228 on to Doğa Özden's issue 1038 (T-334) in the pass of 21
         # November 2026. His exact certificate of the public snapshot jazivxt published
         # lies below T-301 contracted to first contact (Option D, think-b0w5). 228 was
-        # T-301's only count, so T-301 is no source here now.
-        packet_source("T-334", "ozden-s228-upper-bound-2026-11-18"),
+        # T-301's only count, so T-301 is no source here now. The pass of 7 December 2026
+        # (think-d4b0) moved 228 on to Joost de Winter's degree-seven algebraic follow-up
+        # (T-368), 9.6587e-14 below T-334 contracted to first contact; 228 was T-334's only
+        # count, so T-334 is no source here now.
         # The same lane moved 147, first adopted here, from the case record's own house (the
         # Kingbird catalogue's 45-degree packing, verified by T-155's exact ceiling) to his
         # issue 985 (T-302), one band period cut from Evan Daniel's n = 229 packing.
@@ -1116,8 +1262,8 @@ def _sources() -> dict[str, Source]:
         # relative to the house it replaces, one result a count read from one packet. T-174
         # and T-186 keep their other houses.
         # The pass of 20 November 2026 (think-zqot) moved 127, T-305's only house, to T-330, so
-        # T-305 is no source here now.
-        packet_source("T-306", "joegun-upper-bounds-2026-11-16"),
+        # T-305 is no source here now. The pass of 7 December 2026 (think-36ui) moved 204,
+        # T-306's only house, to T-370, so T-306 is no source here now.
         # T-340 replaced T-307 at its only house.
         # T-343, Özden's refinement of the packing by Kodaj and JoeGun, housed 264 from 23
         # November until 7 December 2026, when T-346 (Kaelan Yim's compaction) and then
@@ -1158,20 +1304,25 @@ def _sources() -> dict[str, Source]:
         # The pass of 20 November 2026 (think-78aj) moved 268, 270 and 299 from T-320, T-321 and
         # T-325 to Joost de Winter's issues 1021, 1022 and 1031 (T-331 to T-333), new
         # arrangements relative to each, so T-320, T-321 and T-325 are no sources here now.
+        # The pass of 7 December 2026 moved 210 and 295 from T-317 and T-324 to T-370
+        # (think-36ui), and moved 156, 180, 260, 272 and 307 from T-315, T-316, T-318,
+        # T-322 and T-326 to T-369 (think-3iqa), and 270 and 299 from T-332 and T-333 to
+        # T-369.
         *(
             packet_source(f"T-{number}", "mishapolk-issue1009-2026-11-16")
-            for number in (*range(314, 320), 322, 323, 324, 326)
+            for number in (314, 319, 323)
         ),
         packet_source("T-331", "de-winter-s268-upper-bound-2026-11-17"),
-        packet_source("T-332", "de-winter-s270-upper-bound-2026-11-17"),
-        packet_source("T-333", "de-winter-s299-upper-bound-2026-11-18"),
         packet_source("T-335", "samanyu-n109-2026-11-07"),
         geiserx_1040_source("T-337"),
+        geiserx_1037_rational_source("T-370"),
     ]
     if result := n179_algebraic_report.registered_result():
         sources.append(field_source(result, n179_algebraic_report.PACKET_NAME, (179,)))
     if result := geiserx_1037.registered_result():
         sources.append(field_source(result, geiserx_1037.PACKET_NAME, geiserx_1037.COUNTS))
+    if result := n228_algebraic_report.registered_result():
+        sources.append(field_source(result, n228_algebraic_report.PACKET_NAME, (228,)))
     found = {source.result: source for source in sources}
     # Two results may read one packet (T-181 and T-182 both read issue 586's), so the
     # sources are keyed by result, not by source key.
@@ -1317,7 +1468,7 @@ ADOPTED: dict[int, str] = {
     90: "T-338",
     102: "T-193",
     103: "T-174",
-    105: "T-229",
+    105: "T-369",
     108: "T-174",
     109: "T-335",
     110: "T-174",
@@ -1325,7 +1476,7 @@ ADOPTED: dict[int, str] = {
     126: "T-139",
     127: "T-341",
     129: "T-186",
-    130: "T-259",
+    130: "T-369",
     131: "T-174",
     132: "T-292",
     146: "T-187",
@@ -1333,27 +1484,27 @@ ADOPTED: dict[int, str] = {
     153: "T-174",
     154: "T-222",
     155: "T-197",
-    156: "T-315",
+    156: "T-369",
     157: "T-293",
     172: "T-286",
     175: "T-267",
     176: "T-186",
     179: "T-339",
-    180: "T-316",
+    180: "T-369",
     181: "T-174",
-    182: "T-243",
+    182: "T-369",
     183: "T-220",
     199: "T-285",
     202: "T-344",
-    204: "T-306",
+    204: "T-370",
     206: "T-174",
     207: "T-174",
     208: "T-174",
     209: "T-347",
-    210: "T-317",
+    210: "T-370",
     211: "T-188",
     227: "T-225",
-    228: "T-334",
+    228: "T-368",
     229: "T-348",
     232: "T-340",
     234: "T-349",
@@ -1365,7 +1516,7 @@ ADOPTED: dict[int, str] = {
     241: "T-182",
     258: "T-193",
     259: "T-337",
-    260: "T-318",
+    260: "T-369",
     261: "T-351",
     262: "T-319",
     263: "T-344",
@@ -1373,21 +1524,21 @@ ADOPTED: dict[int, str] = {
     267: "T-134",
     268: "T-331",
     269: "T-297",
-    270: "T-332",
+    270: "T-369",
     271: "T-352",
-    272: "T-322",
+    272: "T-369",
     273: "T-353",
     292: "T-323",
     293: "T-271",
-    295: "T-324",
-    297: "T-299",
-    299: "T-333",
+    295: "T-370",
+    297: "T-370",
+    299: "T-369",
     302: "T-193",
     303: "T-278",
-    304: "T-273",
+    304: "T-369",
     305: "T-342",
     306: "T-174",
-    307: "T-326",
+    307: "T-369",
     308: "T-354",
 }
 NUMBERS = tuple(sorted(ADOPTED))
@@ -1644,7 +1795,35 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-11-21": frozenset({90, 109, 172, 179, 199, 228, 259, 305}),
     "2026-11-22": frozenset({202, 232, 263}),
     "2026-11-23": frozenset({127, 264, 305}),
-    "2026-12-07": frozenset({209, 229, 234, 240, 261, 264, 271, 273, 308}),
+    "2026-12-07": frozenset(
+        {
+            105,
+            130,
+            156,
+            180,
+            182,
+            204,
+            209,
+            210,
+            228,
+            229,
+            234,
+            240,
+            260,
+            261,
+            264,
+            270,
+            271,
+            272,
+            273,
+            295,
+            297,
+            299,
+            304,
+            307,
+            308,
+        }
+    ),
 }
 
 

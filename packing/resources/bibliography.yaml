@@ -6247,6 +6247,24 @@ sources:
       measurement does not erase the historical credits. The exact side is below T-307 and JoeGun's
       earlier rational recorded certificate, each contracted to first contact. There is no ordering
       against an unrounded local or optimal limit and no optimality claim.
+  - key: '[de Winter rational enclosures 1063 2026-11-21]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-21'
+    lineage: builds-on-project
+    credit: de Winter after Levy
+    note: >-
+      Issue 1063 (rational-enclosures.zip, attachment 35205234, SHA-256
+      872959c5a48a2fa785184030aefaa975c0b3fad2a5632c17db5f012e42d75390) supplies Joost de
+      Winter's 13 exact rational enclosures at n = 105, 127, 130, 156, 180, 182, 260, 270,
+      272, 299, 304, 307 and 308, each formed by uniform center scaling and translation with
+      fixed orientations, leaving every count's 12-place upward ceiling unchanged and
+      preserving all standing construction credits. Every enclosure lies strictly below the
+      prior registered house contracted to first contact (Option D, think-b0w5). At n = 127
+      it also lies 1.180e-19 below T-341 (1.257e-34 below T-341 at first contact). All 13
+      original gzip members are retained in web/de-winter-1060-1063-2026-11-21/supplements/.
   - key: '[GeiserX issue 1037 2026-11-18]'
     authors:
       - Sergio Fernández Rubio (GeiserX)
@@ -6260,7 +6278,9 @@ sources:
       Sergio Fernández Rubio published the seven packings. Joost de Winter refined
       and certified them for issue 1037 using Evan Daniel's solver. The source
       identifies Asterios Panoras's compilation as a donor for 66 squares at 297.
-      Exact release geometry and an independent review at 202 and 263 are retained.
+      Exact certificates and independent reviews for all seven counts (quadratic at
+      202 and 263 in T-344; rational at 204, 210, 264, 295, and 297 plus degree-70
+      algebraic at 297 in T-370) are retained.
   - key: '[de Winter issue 1042 public replay 2026-11-20]'
     authors:
     - de Winter
@@ -6690,6 +6710,42 @@ sources:
       (docs/project/reviews/review-2026-12-06-wlo2-1130-n27.md) and complete 6.1542 CPU-hour
       exact C++ replay here (7,479/7,479 exclusions, 92/92 projections, 0 SHA-256 mismatches,
       positive and 25/25 negative controls) establish T-367 at V3/C3, S5.
+  - key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-20'
+    lineage: independent
+    credit: de Winter after jazivxt, Ozden
+    note: Joost de Winter's unedited 20 November issue 1038 follow-up credits jazivxt's public layout, Doğa
+      Özden's starting exact certificate, and refinement and algebraic reconstruction to Codex under de
+      Winter's direction. The original finder and the connection to Nevska's leaderboard entry remain unresolved.
+      The rational and algebraic siblings are one contribution. Preserve supplied Apache 2.0, CC BY 4.0
+      and Özden notices; a separate explicit licence for the new contribution is unresolved.
+  - key: '[de Winter exact constructions 1061 2026-11-21]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-21'
+    lineage: builds-on-project
+    credit: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel, Ozden, Fernandez Rubio, Levy
+    short_credit: de Winter after Samanyu-dev, Ostashev et al.
+    note: >-
+      GitHub issue jlevy/squares#1061 (21 November 2026), attachment algebraic-12.zip
+      (4,231,049 bytes, SHA-256
+      3511b3144994bb32a52364c9728a807a7b0a8adec36345955173203c9845cc8b): exact irreducible
+      number-field realizations for eleven existing registered constructions at
+      n in {109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295} (degrees 5–12 for the
+      ten low-degree counts and degree 44 at n = 109, plus n = 259 retained solely as a
+      dependency), together with three exact algebraic identities between construction
+      sides: L199 = L172 + 1 (degree 5), L268 = L129 + 5 (degree 7), and L292 = L259 + 1
+      (degree 5). Claims no new layout or global optimality; design credits stay with the
+      published layouts (including Sergio Fernández Rubio / GeiserX at 295 via #1037), and
+      credits Evan Daniel for the contact solver, number-field reconstruction, and primary
+      verifier. All twelve .minpoly.json.gz files are retained in
+      web/de-winter-1060-1063-2026-11-21/algebraic/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

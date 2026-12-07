@@ -92,8 +92,20 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "headroom; its timing was not re-measured."
         ),
     ),
+    "cases/237.html": (
+        340_000,
+        (
+            "Full house history plus the exact algebraic realization section from T-371 "
+            "(#1061, think-l9fk); prepared HTML measures 301,546 bytes on 7 December 2026, "
+            "past the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB "
+            "(cases/204.html's measurements), so the ceiling moves to 340,000 as a measured "
+            "choice, 38,454 above the page, for one more adoption at the larger growth. Its "
+            "timing was not re-measured; how a page that grows with every adoption scales "
+            "is think-rp0d's question."
+        ),
+    ),
     "cases/260.html": (
-        355_000,
+        405_000,
         (
             "A section for each packing that has been the house, each listing every other "
             "side; prepared HTML measures 305,912 bytes in hosted "
@@ -103,8 +115,11 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "the ceiling moves to 355,000 as a measured choice, for T-269's adoption. After "
             "that adoption, on 6 November 2026 (think-lrj4), the page measures 326,413 "
             "bytes, 28,587 below the ceiling, less than one more adoption at the larger "
-            "growth. Its timing was not re-measured; how a page that grows with every "
-            "adoption scales is think-rp0d's question."
+            "growth. T-369's adoption (#1063, think-3iqa, 7 December 2026) takes 260 to "
+            "365,633 bytes locally, past 355,000, so the ceiling moves to 405,000 as a "
+            "measured choice, leaving 39,367 bytes of room for one more adoption. Its "
+            "timing was not re-measured; how a page that grows with every adoption scales "
+            "is think-rp0d's question."
         ),
     ),
     "cases/268.html": (
@@ -118,6 +133,30 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "above the page, for one more adoption at the larger growth. Its timing was not "
             "re-measured; how a page that grows with every adoption scales is think-rp0d's "
             "question."
+        ),
+    ),
+    "cases/270.html": (
+        355_000,
+        (
+            "A section for each packing that has been the house, each listing every other "
+            "side; prepared HTML measures 316,138 bytes locally on 7 December 2026 after "
+            "T-369's adoption (#1063, think-3iqa), past the 300,000 record ceiling. An "
+            "adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so "
+            "the ceiling moves to 355,000 as a measured choice, 38,862 above the page, for "
+            "one more adoption. Its timing was not re-measured; how a page that grows with "
+            "every adoption scales is think-rp0d's question."
+        ),
+    ),
+    "cases/299.html": (
+        340_000,
+        (
+            "A section for each packing that has been the house, each listing every other "
+            "side; prepared HTML measures 300,415 bytes locally on 7 December 2026 after "
+            "T-369's adoption (#1063, think-3iqa), past the 300,000 record ceiling. An "
+            "adoption grows a case page by 27 to 33 KB (cases/204.html's measurements), so "
+            "the ceiling moves to 340,000 as a measured choice, 39,585 above the page, for "
+            "one more adoption. Its timing was not re-measured; how a page that grows with "
+            "every adoption scales is think-rp0d's question."
         ),
     ),
     "cases/303.html": (

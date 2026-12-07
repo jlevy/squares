@@ -651,6 +651,7 @@ key remain bound to the bytes they originally named.
 | [Samanyu-dev/squares_in_squares, 53551d7](https://github.com/Samanyu-dev/squares_in_squares/tree/53551d77513a9f5c180a731f291baf7eda7c3009) | Samanyu-dev’s public 109-square pinwheel of 7 November, 4.58e-04 below the catalogue packing. The [canonical rational derivation](web/samanyu-n109-2026-11-07/README.md) gives [T-335](../frontier/RESULTS.md), V3/C3. Both maintained routes and the independent corners checker accepted it | **[Samanyu-dev square packing 2026-11-07]**; upstream CSV and README pinned by digest; the source distinguishes its own code from third-party work |
 | [JoostdeWinter/square-packing, aae089c](https://github.com/JoostdeWinter/square-packing/tree/aae089c37a2d3fb91b161a1b3a45f06a41277d18/n109_kaggle) | de Winter’s exact transcription of Tomáš Kodaj’s 13 November Kaggle rows, attached to issue #1012 on 18 November. Its gain is 0.9723 of the canonical Samanyu-dev packing’s contraction margin. Option D leaves it as a restatement of T-335 | **[de Winter Kodaj n109 2026-11-18]**; [packet](web/de-winter-kodaj-n109-2026-11-18/README.md), credited to de Winter after Kodaj, Samanyu-dev. CC0 for the coordinates per the source and MIT for the retained licence. Both maintained routes, the sharp controls and the [independent review](../../docs/project/reviews/review-2026-11-20-de-winter-1012-n109.md) accepted the exact certificate |
 | [JoostdeWinter/square-packing, db8efcb](https://github.com/JoostdeWinter/square-packing/tree/db8efcb6bf05906e977bc62f1f6d8ccfcaa296ef/n305) | Joost de Winter’s refinement of Kodaj and JoeGun’s arrangement at 305, about 6.52e-06 below T-309; [T-336](../frontier/RESULTS.md), S2/V3/C3, a new result under option D after the [accepted review](../../docs/project/reviews/review-2026-11-20-de-winter-1052-n305.md). House adoption remains pending under think-kzwl | **[de Winter n305 certificate 2026-11-20]**; [packet](web/de-winter-n305-2026-11-20/README.md), MIT at the pin, credited to de Winter after Kodaj, JoeGun. The primary rational JSON, original corner file, maintained replay and sharp controls are retained; the review discloses the corner metadata defect and independently checks the primary certificate |
+| [Issue 1038 later attachment](https://github.com/jlevy/squares/issues/1038#issuecomment-7046716722) | Exact degree-seven finite certificate at 228, independently checked for all 25,878 pairs and eleven controls; [T-368](../frontier/RESULTS.md), S2/V3/C3, strictly below T-334 at first contact | **[de Winter n228 algebraic certificate 2026-11-20]**; [packet](web/de-winter-1038-followup-2026-11-20/README.md), public compilation by jazivxt, starting certificate by Doğa Özden, refinement and algebraic reconstruction by Codex under Joost de Winter’s direction. Original finder and Nevska leaderboard connection unresolved |
 | [Issue 959 algebraic attachment](https://github.com/jlevy/squares/issues/959#issuecomment-7050119161) | Exact finite certificate at 179, S=L70+5=L207-1; [T-339](../frontier/RESULTS.md), S2/V3/C3, independently replayed, strictly below T-294 at first contact | **[de Winter n179 algebraic certificate 2026-11-20]**; [packet](web/de-winter-959-followup-2026-11-20/README.md), construction by Doğa Özden after Ryan Xu and Evan Daniel; algebraic certificate by Joost de Winter. Original mathematical attachment retained; reported GeiserX input identity unresolved |
 | [Joost de Winter, issue 997 follow-up](https://github.com/jlevy/squares/issues/997#issuecomment-7058975230) | Exact rational enclosure at 90, about 2.69816e-11 below T-304 and below its first-contact bound; [T-338](../frontier/RESULTS.md), S2/V3/C3 after the [independent review](../../docs/project/reviews/review-2026-11-21-de-winter-997-n90-rational-followup.md). The [earlier project KKT receipt](../cases/regularized_drawings/think-32cl-2026-11-16/README.md) already reported the matching limiting-side display; no pose identity is established | **[de Winter issue 997 follow-up 2026-11-21]**; [packet](web/de-winter-997-followup-2026-11-21/README.md), jazivxt, improved and refined by Joost de Winter. The four factual attachment members, native exact replay, sharp controls and bounded row 3 comparison are retained. No specific licence is stated |
 | [Joost de Winter, issue 1037](https://github.com/jlevy/squares/issues/1037) | Sergio Fernández Rubio’s seven packings at 202, 204, 210, 263, 264, 295 and 297, refined and certified by Joost de Winter. The packet holds the rational replays and the independent review of the rational and quadratic witnesses at 202 and 263. | **[GeiserX issue 1037 2026-11-18]**; [certificate data and scoped review](web/geiserx-exact-1037-2026-11-22/README.md) |
@@ -2042,6 +2043,33 @@ The
 support [T-340](../frontier/RESULTS.md).
 The maintained writer adopted the original exact source as T-340 on 22 November 2026,
 with complete native exact jobs and the independent review retained.
+
+## Exact number-field realizations and side identities (#1061)
+
+**[de Winter exact constructions 1061 2026-11-21]** records Joost de Winter’s
+[submission](https://github.com/jlevy/squares/issues/1061) of twelve exact irreducible
+number-field realizations (eleven requested counts `109, 129, 172, 175, 199, 237, 262,
+268, 269, 292, 295` of degrees 5–12 and degree 44 at `n = 109`, plus dependency-only
+`259`) and three exact construction-side identities (`L199 = L172 + 1`,
+`L268 = L129 + 5`, `L292 = L259 + 1`), retained in
+[`web/de-winter-1060-1063-2026-11-21/algebraic/`](web/de-winter-1060-1063-2026-11-21/README.md).
+The clean-room exact $\mathbb{Q}[t]/(f)$ review programs and receipts live in
+[`web/de-winter-1061-review-2026-12-07/`](web/de-winter-1061-review-2026-12-07/README.md)
+and support [T-371](../frontier/RESULTS.md).
+
+## Supplementary exact rational enclosures (#1063)
+
+**[de Winter rational enclosures 1063 2026-11-21]** records Joost de Winter’s
+[submission](https://github.com/jlevy/squares/issues/1063) of 13 supplementary exact
+rational enclosures ($n = 105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307,$
+and $308$) tightening the standing register houses by $10^{-16}$ to $10^{-13}$ while
+keeping every 12-place upward ceiling and standing construction credit unchanged.
+The
+[clean-room exact review](web/de-winter-1060-1063-2026-11-21/supplements/review/README.md)
+and per-count native exact GMP receipts support [T-369](../frontier/RESULTS.md).
+The maintained writer adopted the 11 improving houses ($105, 130, 156, 180, 182, 260,
+270, 272, 299, 304,$ and $307$) as T-369 on 7 December 2026, staging $n = 127$ under
+`think-3iqa` while $n = 308$ remains housed on T-354.
 
 ## Project Regularization Certificates
 

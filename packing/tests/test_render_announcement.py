@@ -803,12 +803,13 @@ def test_a_new_best_credits_the_case_records_finder_and_improver(
     record's `found_by`, improved by its `improved_by`, where the case cites the result's
     own source, and names Polkovskyi by his full name, not the handle the case keeps.
     T-320 left 268 in the pass of 20 November 2026 (T-331), so T-314 at 147, Roberto Ono's
-    packing as he improved it, stands in for it."""
+    packing as he improved it, stands in for it. T-318 left 260 in the pass of 7 December
+    2026 (T-369), leaving T-314, T-319, and T-323."""
     lines, _ = run(
         capsys,
         [
             "--ids",
-            *("T-314", "T-318", "T-319", "T-323"),
+            *("T-314", "T-319", "T-323"),
             "--date",
             "2026-11-18",
             "--min-significance",
@@ -817,7 +818,6 @@ def test_a_new_best_credits_the_case_records_finder_and_improver(
     )
     credited = {line.rsplit("#", 1)[-1].upper(): line.split(": ", 1)[1] for line in lines[1:]}
     polkovskyi = "improved by Mykhailo Polkovskyi https://"
-    assert credited["T-318"].startswith(f"Evan Daniel, {polkovskyi}")
     assert credited["T-319"].startswith(f"Joost de Winter, {polkovskyi}")
     assert credited["T-314"].startswith(f"Roberto Ono, {polkovskyi}")
     assert credited["T-323"].startswith(f"Joost de Winter, {polkovskyi}")

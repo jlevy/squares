@@ -1,0 +1,1065 @@
+{
+ "format": "evand-regularization-receipt-v1",
+ "generated_by": "python -m devtools.regularize_evand run",
+ "policy": "docs/project/policies/regularization-policy.md",
+ "finished": "2026-12-07T10:02:20Z",
+ "run_directory": "adopt-2026-12-07-n105-307-evand",
+ "generator": {
+  "name": "evand-regularize",
+  "source_url": "https://github.com/evand/square-packing",
+  "pin": "675a5ea",
+  "source_commit": "675a5eaa8712542daac8b4515b0f69ad7044df44",
+  "patches": [
+   {
+    "name": "probe-flat-stall-stop",
+    "path": "search/exact/exactsolve.py",
+    "kind": "replica",
+    "patch": "packing/devtools/regularize_evand_patches/probe-flat-stall-stop.patch",
+    "date": "2026-10-12",
+    "bead": "think-ux1v",
+    "reason": "probe_flat also stops at its stall floor (residual below 1e-34, falling less than tenfold a step), applied by devtools.regularize_evand to a copy of search/exact in its scratch replica on the retry after a solve timeout only; the acceptance test, the KKT point and the certificate are unchanged (n = 290 certifies in 222 s).",
+    "counts": [
+     272
+    ]
+   }
+  ],
+  "interpreter": "CPython 3.14.7"
+ },
+ "parameters": {
+  "timeout": 600.0,
+  "regularize_timeout": 600.0,
+  "variant": "conservative",
+  "orient": "0",
+  "from_stage": "input",
+  "same_mode": "relax",
+  "frame": "kkt",
+  "style": "coincide",
+  "dps": 80,
+  "eps": "1e-20",
+  "workers": 2,
+  "counts": [
+   105,
+   130,
+   156,
+   180,
+   182,
+   260,
+   270,
+   272,
+   299,
+   304,
+   307
+  ]
+ },
+ "counts": [
+  {
+   "n": 105,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "10.789303783742975392376674283906214292002134707147643085918400953",
+   "s_W": "10.78930378374297539237667428390621429200",
+   "U": "10.789303783742975393",
+   "level": 2,
+   "moved": 21,
+   "groups": [
+    15,
+    9
+   ],
+   "symmetry": [],
+   "view": "same",
+   "s_V": "10.78930378374297539237667428390621429200",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "5.412275e-1",
+   "house": [
+    [
+     36,
+     21,
+     14,
+     9,
+     25
+    ],
+    [
+     29,
+     15,
+     17,
+     15,
+     29
+    ]
+   ],
+   "stage": [
+    [
+     23,
+     24,
+     23,
+     10,
+     25
+    ],
+    [
+     15,
+     23,
+     23,
+     15,
+     29
+    ]
+   ],
+   "row": 7,
+   "decision": "refuse",
+   "index_record": "refused",
+   "refusal": "regression",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.057,
+    "solve": 27.99,
+    "regularize": 18.55,
+    "import": 2.774,
+    "same": 107.954,
+    "measure": 0.765
+   },
+   "cost": {
+    "cpu_seconds": 62.34,
+    "wall_seconds": 158.24
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 130,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "11.902430645982015739679322567356006576017487289561077355084476966",
+   "s_W": "11.90243064598201573967932256735600657602",
+   "U": "11.9024306459820158",
+   "level": 2,
+   "moved": 25,
+   "groups": [
+    18,
+    12
+   ],
+   "symmetry": [],
+   "view": "solved",
+   "s_V": "11.902430645982015739798346873816",
+   "relation": "solved",
+   "same_refusal": "same-side-refused: unmatched-rotation",
+   "one_to_one": true,
+   "max_move": "9.180000e-2",
+   "house": [
+    [
+     34,
+     3,
+     15,
+     25,
+     53
+    ],
+    [
+     30,
+     4,
+     17,
+     6,
+     73
+    ]
+   ],
+   "stage": [
+    [
+     29,
+     6,
+     16,
+     9,
+     70
+    ],
+    [
+     26,
+     4,
+     21,
+     6,
+     73
+    ]
+   ],
+   "row": 4,
+   "decision": "held",
+   "index_record": null,
+   "refusal": "dilated-side",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.093,
+    "solve": 30.19,
+    "regularize": 9.49,
+    "import": 4.706,
+    "same": 0.086,
+    "measure": 0.509
+   },
+   "cost": {
+    "cpu_seconds": 15.92,
+    "wall_seconds": 45.22
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 156,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "12.977053087494616205652876710797526206806656992644329392461382917",
+   "s_W": "12.97705308749461620565287671079752620681",
+   "U": "12.97705308749461621",
+   "level": 2,
+   "moved": 16,
+   "groups": [
+    19,
+    18
+   ],
+   "symmetry": [],
+   "view": "solved",
+   "s_V": "12.977053087494616205782647241673",
+   "relation": "solved",
+   "same_refusal": "same-side-refused: literal-too-large",
+   "one_to_one": true,
+   "max_move": "3.012174e-1",
+   "house": [
+    [
+     56,
+     16,
+     12,
+     9,
+     63
+    ],
+    [
+     44,
+     18,
+     14,
+     10,
+     70
+    ]
+   ],
+   "stage": [
+    [
+     39,
+     27,
+     13,
+     14,
+     63
+    ],
+    [
+     32,
+     30,
+     14,
+     10,
+     70
+    ]
+   ],
+   "row": 4,
+   "decision": "held",
+   "index_record": null,
+   "refusal": "dilated-side",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.109,
+    "solve": 23.89,
+    "regularize": 12.32,
+    "import": 10.586,
+    "same": 49.272,
+    "measure": 0.859
+   },
+   "cost": {
+    "cpu_seconds": 37.93,
+    "wall_seconds": 97.21
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 180,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "13.915618502787316117970633604306527519528977173275993221955897773",
+   "s_W": "13.91561850278731611797063360430652751953",
+   "U": "13.91561850278731612",
+   "level": 2,
+   "moved": 77,
+   "groups": [
+    27,
+    8
+   ],
+   "symmetry": [],
+   "view": "same",
+   "s_V": "13.91561850278731611797063360430652751953",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "3.868754e-2",
+   "house": [
+    [
+     69,
+     24,
+     14,
+     20,
+     53
+    ],
+    [
+     26,
+     18,
+     18,
+     13,
+     105
+    ]
+   ],
+   "stage": [
+    [
+     29,
+     27,
+     20,
+     28,
+     76
+    ],
+    [
+     24,
+     20,
+     18,
+     13,
+     105
+    ]
+   ],
+   "row": 10,
+   "decision": "admit",
+   "index_record": "regularized",
+   "refusal": null,
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.078,
+    "solve": 52.03,
+    "regularize": 7.81,
+    "import": 5.845,
+    "same": 155.817,
+    "measure": 0.765
+   },
+   "cost": {
+    "cpu_seconds": 137.12,
+    "wall_seconds": 222.48
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 182,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "13.970916436214678735246016689770216761387128199672189143915867972",
+   "s_W": "13.97091643621467873524601668977021676139",
+   "U": "13.97091643621467874",
+   "level": 2,
+   "moved": 49,
+   "groups": [
+    20,
+    15
+   ],
+   "symmetry": [],
+   "view": "solved",
+   "s_V": "13.970916436214678735385725854133",
+   "relation": "solved",
+   "same_refusal": "same-side-refused: literal-too-large",
+   "one_to_one": true,
+   "max_move": "3.806964e-1",
+   "house": [
+    [
+     89,
+     12,
+     25,
+     23,
+     33
+    ],
+    [
+     46,
+     20,
+     20,
+     15,
+     81
+    ]
+   ],
+   "stage": [
+    [
+     44,
+     29,
+     18,
+     14,
+     77
+    ],
+    [
+     33,
+     26,
+     22,
+     19,
+     82
+    ]
+   ],
+   "row": 4,
+   "decision": "held",
+   "index_record": null,
+   "refusal": "dilated-side",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.109,
+    "solve": 40.84,
+    "regularize": 14.02,
+    "import": 6.667,
+    "same": 45.235,
+    "measure": 0.514
+   },
+   "cost": {
+    "cpu_seconds": 63.26,
+    "wall_seconds": 107.55
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 260,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "16.633520939839750616275670078762444272743137397129737224517613054",
+   "s_W": "16.63352093983975061627782850944476026958",
+   "U": "16.6335209398397507",
+   "level": 2,
+   "moved": 98,
+   "groups": [
+    29,
+    24
+   ],
+   "symmetry": [],
+   "view": "solved",
+   "s_V": "16.633520939839750616442005288161",
+   "relation": "solved",
+   "same_refusal": "same-side-refused: unmatched-rotation",
+   "one_to_one": true,
+   "max_move": "4.568396e-1",
+   "house": [
+    [
+     129,
+     36,
+     39,
+     28,
+     28
+    ],
+    [
+     56,
+     54,
+     68,
+     35,
+     47
+    ]
+   ],
+   "stage": [
+    [
+     38,
+     44,
+     73,
+     30,
+     75
+    ],
+    [
+     37,
+     48,
+     81,
+     40,
+     54
+    ]
+   ],
+   "row": 4,
+   "decision": "held",
+   "index_record": null,
+   "refusal": "dilated-side",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.346,
+    "solve": 228.32,
+    "regularize": 68.5,
+    "import": 13.727,
+    "same": 0.204,
+    "measure": 1.761
+   },
+   "cost": {
+    "cpu_seconds": 210.42,
+    "wall_seconds": 313.36
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 270,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "16.927314216351701359370380004985400189185148532592139180158785452",
+   "s_W": "16.92731421635170135937038000498540018919",
+   "U": "16.92731421635170136",
+   "level": 2,
+   "moved": 55,
+   "groups": [
+    19,
+    12
+   ],
+   "symmetry": [],
+   "view": "solved",
+   "s_V": "16.927314216351701359539653147149",
+   "relation": "solved",
+   "same_refusal": "same-side-refused: literal-too-large",
+   "one_to_one": true,
+   "max_move": "3.380873e-1",
+   "house": [
+    [
+     78,
+     41,
+     30,
+     48,
+     73
+    ],
+    [
+     36,
+     36,
+     33,
+     25,
+     140
+    ]
+   ],
+   "stage": [
+    [
+     43,
+     40,
+     34,
+     33,
+     120
+    ],
+    [
+     36,
+     36,
+     33,
+     25,
+     140
+    ]
+   ],
+   "row": 4,
+   "decision": "held",
+   "index_record": null,
+   "refusal": "dilated-side",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 1.202,
+    "solve": 115.08,
+    "regularize": 15.83,
+    "import": 10.818,
+    "same": 16.286,
+    "measure": 5.53
+   },
+   "cost": {
+    "cpu_seconds": 116.7,
+    "wall_seconds": 165.9
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 272,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [
+    "stall-stop"
+   ],
+   "replica_patches": [
+    "probe-flat-stall-stop"
+   ],
+   "S_exact": "16.96550117583021501686792787601816046703518296990979543489802989",
+   "s_W": "16.96550117583021501686792787601816046704",
+   "U": "16.96550117583021502",
+   "level": 2,
+   "moved": 42,
+   "groups": [
+    28,
+    24
+   ],
+   "symmetry": [],
+   "view": "solved",
+   "s_V": "16.965501175830215017037582887777",
+   "relation": "solved",
+   "same_refusal": "same-side-refused: literal-too-large",
+   "one_to_one": true,
+   "max_move": "3.336366e-1",
+   "house": [
+    [
+     93,
+     23,
+     26,
+     36,
+     94
+    ],
+    [
+     66,
+     24,
+     23,
+     13,
+     146
+    ]
+   ],
+   "stage": [
+    [
+     38,
+     38,
+     35,
+     14,
+     147
+    ],
+    [
+     38,
+     36,
+     36,
+     15,
+     147
+    ]
+   ],
+   "row": 4,
+   "decision": "held",
+   "index_record": null,
+   "refusal": "dilated-side",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.126,
+    "solve": 1086.32,
+    "regularize": 18.94,
+    "import": 11.556,
+    "same": 39.974,
+    "measure": 0.607
+   },
+   "cost": {
+    "cpu_seconds": 841.87,
+    "wall_seconds": 1157.75
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 299,
+   "status": "timeout",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "timeout",
+   "solve_gate": null,
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": null,
+   "s_W": "17.79363699174304058032582538422561370395",
+   "U": "17.79363699174304059",
+   "level": null,
+   "moved": 0,
+   "groups": [
+    null,
+    null
+   ],
+   "symmetry": null,
+   "view": null,
+   "s_V": null,
+   "relation": null,
+   "same_refusal": null,
+   "one_to_one": null,
+   "max_move": null,
+   "house": [
+    null,
+    null
+   ],
+   "stage": [
+    null,
+    null
+   ],
+   "row": 1,
+   "decision": "no-view",
+   "index_record": null,
+   "refusal": "generator-failed",
+   "after_registration": null,
+   "solved_row": 1,
+   "seconds": {
+    "input": 0.138,
+    "solve": 1800.09
+   },
+   "cost": {
+    "cpu_seconds": 1354.68,
+    "wall_seconds": 1800.53
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 304,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "17.920944093340242061018812711569167161021602198995472455640682303",
+   "s_W": "17.92094409334024206101881271156916716102",
+   "U": "17.92094409334024207",
+   "level": 2,
+   "moved": 108,
+   "groups": [
+    24,
+    7
+   ],
+   "symmetry": [],
+   "view": "same",
+   "s_V": "17.92094409334024206101881271156916716102",
+   "relation": "same",
+   "same_refusal": null,
+   "one_to_one": true,
+   "max_move": "4.126673e-1",
+   "house": [
+    [
+     86,
+     52,
+     70,
+     48,
+     48
+    ],
+    [
+     29,
+     46,
+     106,
+     47,
+     76
+    ]
+   ],
+   "stage": [
+    [
+     32,
+     54,
+     97,
+     56,
+     65
+    ],
+    [
+     24,
+     48,
+     105,
+     46,
+     81
+    ]
+   ],
+   "row": 7,
+   "decision": "refuse",
+   "index_record": "refused",
+   "refusal": "regression",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.212,
+    "solve": 243.45,
+    "regularize": 27.57,
+    "import": 28.278,
+    "same": 380.823,
+    "measure": 3.228
+   },
+   "cost": {
+    "cpu_seconds": 508.86,
+    "wall_seconds": 683.85
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  },
+  {
+   "n": 307,
+   "status": "ok",
+   "error": null,
+   "kind": "rational",
+   "solve_status": "KKT local min",
+   "solve_gate": "certified",
+   "solve_rungs": [],
+   "replica_patches": [],
+   "S_exact": "17.979230960383883266825439189407340189225475108780309807630627824",
+   "s_W": "17.97923096038388326682543918940734018923",
+   "U": "17.9792309603838833",
+   "level": 2,
+   "moved": 54,
+   "groups": [
+    27,
+    24
+   ],
+   "symmetry": [],
+   "view": "solved",
+   "s_V": "17.979230960383883267005231499012",
+   "relation": "solved",
+   "same_refusal": "same-side-refused: literal-too-large",
+   "one_to_one": true,
+   "max_move": "4.394885e-1",
+   "house": [
+    [
+     118,
+     22,
+     21,
+     19,
+     127
+    ],
+    [
+     73,
+     52,
+     49,
+     35,
+     98
+    ]
+   ],
+   "stage": [
+    [
+     53,
+     49,
+     43,
+     14,
+     148
+    ],
+    [
+     39,
+     59,
+     50,
+     27,
+     132
+    ]
+   ],
+   "row": 4,
+   "decision": "held",
+   "index_record": null,
+   "refusal": "dilated-side",
+   "after_registration": null,
+   "solved_row": 4,
+   "seconds": {
+    "input": 0.109,
+    "solve": 112.94,
+    "regularize": 25.25,
+    "import": 11.694,
+    "same": 43.186,
+    "measure": 0.625
+   },
+   "cost": {
+    "cpu_seconds": 186.28,
+    "wall_seconds": 194.05
+   },
+   "parameters": {
+    "variant": "conservative",
+    "style": "coincide",
+    "orient": "0",
+    "frame": "kkt",
+    "same_mode": "relax",
+    "timeout": 600.0,
+    "regularize_timeout": 600.0,
+    "from_stage": "input"
+   }
+  }
+ ],
+ "candidates": [],
+ "review_queue": [],
+ "index_records": {
+  "regularized": [
+   180
+  ],
+  "refused": [
+   105,
+   304
+  ],
+  "unchanged": []
+ },
+ "solve_outputs": {
+  "105": {
+   "input.txt": "42dd2507a6cbafd3b8107fe3dcd71f559868e4232af0d32e7ab88eccce6bc312",
+   "solve/witness.exact.txt": "99e0cb5e99b21666b7af0e400233ae51ad1645f375fe8ac44e21065b067a1dae",
+   "solve/witness.contacts.json": "b6b32a891ef466cc9502fdc963bdc20b8b15b3e4e01306644750dd5d161dc5bf",
+   "regularize.cert": "84d86fef7d90d37e7e8be80206d3a7b1f60ee4a028e80c34f4f282e7c2fa03bd"
+  },
+  "130": {
+   "input.txt": "3814f8a678c040260508adde4b4f4eb7fcb19926bcc6ef8f264f1833d2c73975",
+   "solve/witness.exact.txt": "c58768fbf401773f9be0afc6194fefa10a069f94803c38d29968325fc8fc70bc",
+   "solve/witness.contacts.json": "8b0e8b83c161cfaac268d0d298ff6434923c573c8f128d4429c3eff20f3169a1",
+   "regularize.cert": "3cc974ea4148167fd11baf36f85f122906d55aa52733d57430b20bc9413de7c0"
+  },
+  "156": {
+   "input.txt": "e9644a976f48b1a0451b1a85af8231969f1c2903e74e4313d36968695471a639",
+   "solve/witness.exact.txt": "932282cf7111983f4b6e63356492c61dd28c969b60ed7950b69d7964dd215daf",
+   "solve/witness.contacts.json": "d1ec4252f6449453f641be4cd75d5fa31367bdd527a27efea99568c21d6bc42f",
+   "regularize.cert": "ba2d8a5c9a4243da0ac869a89a6301c6fdd3dd31d44272fc5c97760aa047eb5e"
+  },
+  "180": {
+   "input.txt": "b248615564a358899fc4e0bbcf29196bb7b5e1dc19bce4bb7d44a515023ef2f6",
+   "solve/witness.exact.txt": "8b096f415e8bcef4828ca92b9f5acfbadd847ad76a79236e7f0a5a878d91ad8a",
+   "solve/witness.contacts.json": "eb7d3be4f81d017cd5307b32d732097af1b690e6911393244da1ee3696f3cc4a",
+   "regularize.cert": "85942ba347d0bb9af6d719f6d4013834b8a41dfa90686fa227c3978c1fce519a"
+  },
+  "182": {
+   "input.txt": "8ad4ae3be91ba0984f4d47a3a40a119508e7ac670c0e10517ebb3814b108c28c",
+   "solve/witness.exact.txt": "bccbca16773bb40a958facb8330f5413bd81c2b460573f740da20aac31e3ee16",
+   "solve/witness.contacts.json": "9c920882e4a534814c1f78395c4749bd1f64766bb8b362a8c0ca2216e99234ca",
+   "regularize.cert": "de5efc014e55a0228d204c3f567c0b95a5a0dfe69d7542f73da4166a1577000e"
+  },
+  "260": {
+   "input.txt": "c7c674b03d03f96c0f57410f8a93ac5bd8b2b71e35a63764db86dfa25355db33",
+   "solve/witness.exact.txt": "63528eccbec8a76eaf422c09a9a249a829878a67bf7abee6ade10f569b0e4af2",
+   "solve/witness.contacts.json": "6f481e8446b67ebbcea48cd7f7870a1feaa96bf54fe1530164f33cd5d246c91c",
+   "regularize.cert": "57a1ae70ef7988f81ee2c76b958e13e27083e0afd6958cc01f32461d00a8f0c7"
+  },
+  "270": {
+   "input.txt": "0ca7646abf053129b8a8978a220b6152497ee828269bb6c0056dfa2953389d73",
+   "solve/witness.exact.txt": "38204290c7d9e392ef3b8ba49dc3a882484e2ef94bcf9df735af85a6f64a690c",
+   "solve/witness.contacts.json": "0096ff6c3e0523f5288ed03d941920b05955662eef035b4e4357b5c394eef122",
+   "regularize.cert": "ed94b1ae50966b1497b80901026447507349262bfbcc97fea2c52cb6a51902bf"
+  },
+  "272": {
+   "input.txt": "79614479383a45b6e27eb2e627c82c1e19fdbba3335504b2007f5f6c76e63f1e",
+   "solve/witness.exact.txt": "2a52373af410c70519fb7f07c3ce05f62f71cf1f5e980ff79466958345bef79b",
+   "solve/witness.contacts.json": "b13092a85d05948ac348f12bac16138e9ddbbeb5a8e32b784c6ff9df35a764c1",
+   "regularize.cert": "ea5f0f0e4c630e19890e593f446441c4a2f3763fd758479f878d2c98aee66512"
+  },
+  "299": {
+   "input.txt": "c9694757d76c10af65ef6f82fc813d1cf32513265bf32e4224cb6e0440958f9a"
+  },
+  "304": {
+   "input.txt": "91083f0aa65deca922a6368533df136aa64c9429ccbe82d3d2afc6889bc518c7",
+   "solve/witness.exact.txt": "ca3a7d0cecee0dd867c29a15f248e99fee20ca51292822c4dd7120ad2e3e36b8",
+   "solve/witness.contacts.json": "76fbc45dab92ea73f9d4f5c4faa9409e327f2b916263325f1653fde1b3a7c020",
+   "regularize.cert": "50d1ec38074f8a0413a1e509baf08a6c8f517c130aa7f4595ee49a1b28e2accd"
+  },
+  "307": {
+   "input.txt": "57f0c2a2bc96d1c8f0716fb7ab8273fc4e349e8bd4aee6a0964c5db7aa263a4f",
+   "solve/witness.exact.txt": "b1e551cc4f007fcf30d13bb8e19c78a8af9b501b748a110b75e0070edb78f9a5",
+   "solve/witness.contacts.json": "9267c13b6d1f9f9b43d3a047a8365f2200acc2557173a0231599c6fd2c0d35bd",
+   "regularize.cert": "21446017406996da34279768980bc16380844d5efcf71ecaf37155d6d24d39b8"
+  }
+ },
+ "cost": {
+  "wall_seconds": 2569.33,
+  "cpu_seconds": 3536.0,
+  "driver_cpu_seconds": 0.62,
+  "count_cpu_seconds": 3535.38,
+  "workers": 2,
+  "counts": 11,
+  "measured_by": "resource.getrusage: each count's worker RUSAGE_SELF plus RUSAGE_CHILDREN (its solve and shim), summed, plus the driver's RUSAGE_SELF"
+ },
+ "previous_runs": []
+}

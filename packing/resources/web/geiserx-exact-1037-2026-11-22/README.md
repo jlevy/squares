@@ -67,13 +67,19 @@ refused both whole-certificate controls for each.
 [Maintained rational replay](receipts/native-rational.json.xz),
 [quadratic field replay](receipts/native-quadratic-202-263.json.xz)
 
-The 297-square algebraic witness, whose side is reported as a root of a degree-70
-polynomial, still awaits replay.
-At 297, the issue attributes a 66-square bottom portion to Asterios Panoras’s version 17
-compilation.
-Pose identity with the pinned upstream input and earlier registered packings
-remains open.
-[Issue #1037](https://github.com/jlevy/squares/issues/1037)
+The independent Stage 4 review of 7 December 2026 accepts finite feasibility of all five
+remaining rational configurations ($204, 210, 264, 295, 297$, matching their alternate
+YAML corner encodings exactly), the 200-digit rational certificate `algebraic/n297.cert`,
+and the degree-70 algebraic configuration `source/algebraic/n297.minpoly.json.gz` over
+$\mathbb{Q}[t]/(f(t))$, including exact Möbius-Descartes root isolation, the rational
+side identity $S_{297}=(7t^2+28t-19)/(t^2+2t-1)$, exact divisibility of the degree-70
+side polynomial by $f(t)$, both bivariate angular equations in
+`source/algebraic/n297.bivariate.json.gz`, and all 40 predeclared controls.
+At 297, `source/rational/n297_origins.json` records the 66-square bottom portion donated
+from Asterios Panoras’s version 17 compilation.
+[Stage 4 review (five remaining + degree-70 n=297)](../../../../docs/project/reviews/review-2026-12-07-de-winter-1037-five-geiserx.md),
+[clean-room checker](review/verify_five_and_alg297.py.txt),
+[clean-room receipt](review/verification-five-and-alg297.json)
 
 ## Comparison with the Current Retained Certificates
 
@@ -84,10 +90,22 @@ These comparisons check the predecessor's exact wall and pair inequalities.
 T-344 adopts both quadratic certificates. The two default drawings use the
 selected half-degree grid-slack views at their exact certificate sides.
 The [drawing record](../../../cases/regularized_drawings/think-36ui-2026-11-22/README.md)
-retains the candidate runs and the selection. Report order for the remaining
-counts and the degree-70 verification at 297 remain open.
+retains the candidate runs and the selection.
 [202 comparison](receipts/n202-first-contact.json.xz),
 [263 comparison](receipts/n263-first-contact.json.xz)
+
+For the remaining five counts (`T-370`), the submitted rational sides at 204, 210, 295
+and 297 lie strictly below the standing houses at first contact (`2.108e-4`, `3.939e-6`,
+`7.209e-5`, and `4.629e-8`, each far outside the prior contraction margin); `T-370`
+adopts all four. At 264, the 18 November submission beat `T-308` at first contact by
+`9.644e-4` in report order and was later superseded by `T-343` (23 November) and `T-346`
+(1 December), so $n = 264$ is recorded as a historical superseded bound without
+overwriting the standing house.
+[204 comparison](receipts/n204-first-contact.json.xz),
+[210 comparison](receipts/n210-first-contact.json.xz),
+[264 vs T-308 comparison](receipts/n264-vs-t308-first-contact.json.xz),
+[295 comparison](receipts/n295-first-contact.json.xz),
+[297 comparison](receipts/n297-first-contact.json.xz)
 
 ## Reproduce the Independent Review
 
@@ -143,6 +161,8 @@ the original three job records for each witness.
 | `source/algebraic/n202.minpoly.json.gz` | upstream | `060a9012956ba6950a26c7fb5976f15966b397a0` | `f588cdc40027ff01c4b49f8ad1dbadacb50449b4941133a242e70974be908ffc` |
 | `source/algebraic/n202_corner.json.gz` | upstream | `ba60650887dd9d78427c1d119d73a073a5e1a292` | `2c2e42b94bfd12d8166118b7c9e67dae48c08d3ef1d8f0935ec571fb3d75b674` |
 | `source/algebraic/n263.minpoly.json.gz` | upstream | `d5b787cbfbb710dc22f481794d296e035363ffe2` | `092d7599ff0b3ead6d5281cd7bd3ffaef4b4a950eda22118e151b18b183b200e` |
+| `source/algebraic/n297.bivariate.json.gz` | upstream | `0257dfae394c11d140da4e3934a82cf102d6bef0` | `1219abc6f8b34267f7dcb743d9e84dad67839fc267ef7cbc222120435056fd7d` |
+| `source/algebraic/n297.minpoly.json.gz` | upstream | `475bf0925d994f6b207f52013a438569dc455902` | `ef867893ec0dd3c69c9b78646e4b5f69fcb21732717020aa474e6e5e04b88734` |
 | `source/rational/n202.cert.gz` | upstream | `32b440add36328207f76f21e7664e132156e96cf` | `9366d463b9f51cc6ea573673ef44056e6a6cfb2fe5c6315055613c5cfeb60d1c` |
 | `source/rational/n204.cert.gz` | upstream | `d8d786821ffe8a08d9988d45a422a055514becf8` | `a603c189bf4e0fb340106774966701f676f3ef24f3917e089c026be29b0bdbd7` |
 | `source/rational/n210.cert.gz` | upstream | `e83e95e16d62fe5c2ec17ac5179b2e641bc0ea19` | `7d5ceffded302ef593a86e1a60f67ce595871f6094c1feccff201c587bf062c0` |

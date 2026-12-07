@@ -38680,8 +38680,14 @@ issues:
       plus sign in the stated common tilt identity uses the positive tilt magnitude.
       The two submitted standalone quadratic packings and the restriction are
       distinct provenance claims despite their compatible sides. T-344 registers
-      only the two independently reviewed standalone quadratic bounds. The other
-      five rational counts and the algebraic 297 claim remain queued separately.
+      the two independently reviewed standalone quadratic bounds at 202 and 263.
+      The 7 December clean-room Stage 4 review independently verifies all five
+      remaining rational certificates (204, 210, 264, 295, 297), their alternate
+      YAML corner encodings, algebraic/n297.cert, and the complete degree-70
+      algebraic 297-square configuration over Q[t]/(f(t)), with 40/40 controls.
+      T-370 registers all five remaining counts at V3/C3 (adopting 204, 210, 295,
+      and 297 as new houses and recording 264 as historical and superseded by T-343
+      and T-346). Only the closing GitHub reply remains before issue closure.
     read_through: '2026-11-18T20:06:25Z'
     results:
     - key: geiserx-rational-202
@@ -38696,14 +38702,20 @@ issues:
     - key: geiserx-rational-204
       claim: s(204) <= 14.802436041462, rounded upward from the exact rational witness.
       source: body
-      not_registered: Exact report order, registration and the drawing decision remain queued.
-      queued: true
+      register: [T-370]
+      evidence:
+      - E-geiserx-1037-original-report
+      - E-geiserx-1037-five-rational-feasibility
+      - E-geiserx-1037-five-independent-feasibility
       bead: think-36ui
     - key: geiserx-rational-210
       claim: s(210) <= 14.971210662216, rounded upward from the exact rational witness.
       source: body
-      not_registered: Exact report order, registration and the drawing decision remain queued.
-      queued: true
+      register: [T-370]
+      evidence:
+      - E-geiserx-1037-original-report
+      - E-geiserx-1037-five-rational-feasibility
+      - E-geiserx-1037-five-independent-feasibility
       bead: think-36ui
     - key: geiserx-rational-263
       claim: s(263) <= 16.724372709109, rounded upward from the exact rational witness.
@@ -38717,20 +38729,29 @@ issues:
     - key: geiserx-rational-264
       claim: s(264) <= 16.772843152678, rounded upward from the exact rational witness.
       source: body
-      not_registered: Exact report order, registration and the drawing decision remain queued.
-      queued: true
+      register: [T-370]
+      evidence:
+      - E-geiserx-1037-original-report
+      - E-geiserx-1037-five-rational-feasibility
+      - E-geiserx-1037-five-independent-feasibility
       bead: think-36ui
     - key: geiserx-rational-295
       claim: s(295) <= 17.698042929358, rounded upward from the exact rational witness.
       source: body
-      not_registered: Exact report order, registration and the drawing decision remain queued.
-      queued: true
+      register: [T-370]
+      evidence:
+      - E-geiserx-1037-original-report
+      - E-geiserx-1037-five-rational-feasibility
+      - E-geiserx-1037-five-independent-feasibility
       bead: think-36ui
     - key: geiserx-rational-297
       claim: s(297) <= 17.739455512004, rounded upward from the exact rational witness.
       source: body
-      not_registered: Exact report order, registration and the drawing decision remain queued.
-      queued: true
+      register: [T-370]
+      evidence:
+      - E-geiserx-1037-original-report
+      - E-geiserx-1037-five-rational-feasibility
+      - E-geiserx-1037-five-independent-feasibility
       bead: think-36ui
     - key: geiserx-quadratic-202-263
       claim: >-
@@ -38749,8 +38770,10 @@ issues:
         The source reports that the 297-square side is a root of a degree-70 polynomial
         and supplies a corresponding algebraic witness.
       source: body
-      not_registered: The algebraic replay and comparison with competing 297 reports are queued.
-      queued: true
+      register: [T-370]
+      evidence:
+      - E-geiserx-1037-original-report
+      - E-geiserx-1037-five-independent-feasibility
       bead: think-36ui
     beads:
     - think-36ui
@@ -38821,9 +38844,11 @@ issues:
       November 2026 UTC in place of T-301, regularized with both strong generators. Ono retains
       T-301's credit; jazivxt is credited for the public notebook and decimal snapshot, and
       Özden for this certificate. This packing's finder and publication order remain unresolved.
-      The driver's KKT solve 9.66e-14 below it stays a candidate (think-4z8z), and the later
-      related de Winter attachment now has two independent finite-feasibility checks.
-      Registration and drawings stay on think-d4b0.
+      The driver's KKT solve 9.66e-14 below it stays a candidate (think-4z8z). Joost de
+      Winter's 20 November follow-up (rational and degree-7 algebraic certificates for the
+      same layout, 9.6587e-14 below T-334 contracted to first contact) is registered on
+      7 December 2026 as T-368 (V3/C3, S2) and adopted at 228 in place of T-334; issue
+      stays open until the closing Stage 7 reply is posted.
     read_through: '2026-11-20T17:53:48Z'
     results:
     - key: n228-kaggle-certificate
@@ -38853,17 +38878,12 @@ issues:
         layout. The new rational side is about 9.6587073354e-14 below T-334 contracted
         to first contact. The algebraic side is smaller again.
       source: https://github.com/jlevy/squares/issues/1038#issuecomment-7046716722
-      not_registered: >-
-        The original witness bytes and maintained replay receipts are retained in
-        packing/resources/web/de-winter-1038-followup-2026-11-20/. Both rational routes
-        accepted the packing and refused both gross controls. The maintained field
-        route also accepted the algebraic packing and refused both gross controls.
-        A separate checker accepted the rational packing and its six controls. The dated
-        report-order walk places this follow-up below T-334 for either form, as one
-        report. Independent degree-seven verification accepted all 25,878 pairs and the
-        eleven predeclared controls. Registration and drawing stay on think-d4b0.
-      queued: true
-      bead: think-d4b0
+      register:
+      - T-368
+      evidence:
+      - E-de-winter-1038-algebraic-report
+      - E-de-winter-1038-algebraic-feasibility
+      - E-de-winter-1038-independent-algebraic-feasibility
     beads:
     - think-91fu
     - think-3ape
@@ -39675,28 +39695,20 @@ issues:
         Algebraic construction witnesses at 109, 129, 172, 175, 199, 237, 262, 268, 269, 292
         and 295. The 259 witness is a dependency.
       source: body
-      not_registered: >-
-        The maintained field route accepts all pairs at 129, 172, 175, 199, 237, 262,
-        268, 269, 292 and 295, plus dependency-only 259. Its duplicate and outside
-        controls are two-square slices, not whole-configuration controls. The degree-44
-        n109 side is independently below T-335; full geometry remains undecided above
-        the reader's size ceiling. Report order, complete controls and independent
-        mathematical review remain open. At 295 preserve GeiserX credit and compare
-        the algebraic reconstruction against the earlier #1037 rational certificate
-        before assigning another result.
-      queued: true
-      bead: think-l9fk
+      register:
+      - T-371
+      evidence:
+      - E-de-winter-1061-exact-report
+      - E-de-winter-1061-review-replay
     - key: three-construction-side-identities
       claim: >-
         L199 = L172 + 1, L268 = L129 + 5, and L292 = L259 + 1 for the stated constructions.
       source: body
-      not_registered: >-
-        Exact polynomial shifts and isolated-root comparisons hold, and the maintained
-        checker accepts all six source configurations. These are relations between
-        construction sides, not optimal-packing values. The n259 input remains a
-        dependency. Independent review and exact-side register integration remain open.
-      queued: true
-      bead: think-l9fk
+      register:
+      - T-371
+      evidence:
+      - E-de-winter-1061-exact-report
+      - E-de-winter-1061-review-replay
     beads: [think-l9fk]
     answer_bead: think-l9fk
     replies:
@@ -39826,15 +39838,12 @@ issues:
         Exact rational enclosures for 105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304,
         307 and 308, each with the same 12-place upward print as the submitted input.
       source: body
-      not_registered: >-
-        All 13 candidates pass full exact geometry and fall strictly below their current house
-        witnesses contracted to first contact. All nearest-center matches are bijective,
-        the largest movement is 0.04834, and no turn exceeds a degree. Preserve the
-        standing construction credits. At 105 the independent check accepted all
-        5,460 pairs, and both maintained routes passed the eleven source-bound sharp
-        controls. The remaining independent, registration and drawing work stays open.
-      queued: true
-      bead: think-3iqa
+      register:
+      - T-369
+      evidence:
+      - E-de-winter-1063-enclosures-report
+      - E-de-winter-1063-exact-feasibility
+      - E-de-winter-1063-review-exact-feasibility
     beads: [think-3iqa]
     answer_bead: think-3iqa
     replies:

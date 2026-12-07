@@ -1121,7 +1121,6 @@ def test_one_tile_a_case_is_drawn_from_its_regularized_view_where_it_has_one() -
     the Original credit stays the packing as published."""
     from devtools import render_frontier_page as frontier  # noqa: PLC0415
     from devtools.default_drawings import credit_line, regularized_defaults  # noqa: PLC0415
-    from devtools.regularize_axis_components import EVAND_AUTHOR_CREDIT  # noqa: PLC0415
 
     page = overview_sections.atlas_grid()
     regularized = overview_sections.atlas_regularized()
@@ -1179,8 +1178,15 @@ def test_one_tile_a_case_is_drawn_from_its_regularized_view_where_it_has_one() -
         "Packing as published, turned to its canonical pose, John Bidwell 1998, [Kingbird]",
     )
 
+    # On 7 December 2026 (think-3iqa), T-369 re-housed 304 and settled it on the axis
+    # tool's same-side view, replacing T-273's author-regularized view.
     assert titles[304][1].startswith("Regularized drawing at the published side,")
-    assert titles[304][1].endswith(f". {EVAND_AUTHOR_CREDIT}")
+    assert titles[304][1].endswith(f". {credit_line(304)}")
+    assert titles[88][1].startswith("Regularized drawing at the published side,")
+    assert titles[88][1].endswith(
+        ". Regularized by the Squares Project with Evan Daniel's regularizer"
+        " (evand/square-packing, MIT)"
+    )
 
     identical_thumbnails: set[int] = set()
     for n in regularized:
