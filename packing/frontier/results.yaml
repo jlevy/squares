@@ -56540,14 +56540,15 @@ regularized_drawings:
     - n: 176
       of: T-186
       by: project
-      method: regularize_axis_components/2
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 8
-        max_move: 0.03404042
+        moved: 14
+        max_move: 0.5088851
         max_turn_deg: 0.00572958
       view: packing/atlas/known-best/regularized/n-176-regularized.yaml.gz
     - n: 177
@@ -56926,14 +56927,14 @@ regularized_drawings:
     - n: 239
       of: T-174
       by: project
-      method: "regularize_grid_slack/1: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/1) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 14
+        moved: 16
         max_move: 0.1352992
         max_turn_deg: 0.00572958
       view: packing/atlas/known-best/regularized/n-239-regularized.yaml.gz
@@ -57195,15 +57196,15 @@ regularized_drawings:
     - n: 295
       of: T-324
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 196
-        max_move: 0.4280067
+        moved: 198
+        max_move: 0.4901891
         max_turn_deg: 0.334741
       view: packing/atlas/known-best/regularized/n-295-regularized.yaml.gz
     - n: 297
@@ -57321,15 +57322,16 @@ regularized_drawings:
     - n: 307
       of: T-326
       by: project
-      method: regularize_axis_components/2
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 15
-        max_move: 0.08989271
-        max_turn_deg: 0.0
+        moved: 29
+        max_move: 0.2173154
+        max_turn_deg: 0.290487
       view: packing/atlas/known-best/regularized/n-307-regularized.yaml.gz
     - n: 308
       of: T-354

@@ -977,3 +977,90 @@ def test_anchored_settle_variant_skips_both_anchored_pair_rows() -> None:
     )
     assert variant.refusal is None
     assert variant.record["anchored"] == 3
+
+
+def test_per_square_contact_mode_relaxes_accidental_stage_contact_when_counts_hold() -> None:
+    """Bug 3: `kept_contacts` (`pair` mode) hard-locks an accidental `0.008` stage contact
+    even when both squares can trade it for flush contacts without losing per-square counts.
+    In `per-square` mode, the accidental stage pair relaxes while Policy Row 7 holds."""
+    one, zero = Fraction(1), Fraction(0)
+    # Side 3.05 box:
+    # sq1 at (0.5, 0.508), sq2 at (1.5, 0.5) -> accidental 0.008 stage contact (not house).
+    # sq3 at (0.5, 1.56) -> sq1 can slide up +0.052 to touch sq3 flush (keeping wall-left)
+    # while sq2 slides right to wall-right (2.55, 0.5) to touch bottom + right walls (2 >= 2)!
+    # Under `pair` mode, sq1 and sq2 are locked within 0.0099 in x/y so sq1 cannot slide +0.052
+    # to touch sq3 unless sq2 leaves the bottom wall.
+    witness = _basis_witness(
+        [
+            (HALF, Fraction(508, 1000), one, zero),
+            (Fraction(3, 2), HALF, one, zero),
+            (HALF, Fraction(156, 100), one, zero),
+            (Fraction(255, 100), Fraction(156, 100), one, zero),
+        ],
+        side="61/20",
+    )
+    pair_view, _ = slack.regularize(
+        witness, slack.Settings(contact_mode=slack.CONTACT_MODE_PAIR)
+    )
+    ps_view, ps_report = slack.regularize(
+        witness, slack.Settings(contact_mode=slack.CONTACT_MODE_PER_SQUARE)
+    )
+    assert pair_view is not None
+    assert ps_view is not None
+    assert ps_report["settings"]["contact_mode"] == slack.CONTACT_MODE_PER_SQUARE
+    ps_shades = driver.contact_shades(4, witness, ps_view, "witness")
+    pair_shades = driver.contact_shades(4, witness, pair_view, "witness")
+    assert ps_shades["regressions"] == []
+    ps_house = sum(k * c for k, c in enumerate(ps_shades["house"]["after"]))
+    pair_house = sum(k * c for k, c in enumerate(pair_shades["house"]["after"]))
+    assert ps_house >= pair_house
+
+
+def test_disjunctive_corners_unblocks_corner_adjacent_slide() -> None:
+    """When two axis squares sit diagonally adjacent with `dx > dy >= 1`, `best_normal`
+    locks the x-axis separating row and blocks an x-slide even though `dy >= 1` already
+    separates them; `disjunctive_corners=True` allows switching to the y-axis separator."""
+    one, zero = Fraction(1), Fraction(0)
+    # Side 2.05 box: sq1 at (0.5, 0.55) and sq2 at (1.505, 1.55) sit diagonally adjacent
+    # with dx = 1.005 > dy = 1.000, so `best_normal` picks the x-axis separator even though
+    # dy >= 1 already separates them; sq3 at (1.55, 0.55) sits on the right wall.
+    witness = _basis_witness(
+        [
+            (HALF, Fraction(55, 100), one, zero),
+            (Fraction(1505, 1000), Fraction(155, 100), one, zero),
+            (Fraction(155, 100), Fraction(55, 100), one, zero),
+            (HALF, Fraction(155, 100), one, zero),
+        ],
+        side="41/20",
+    )
+    frame = slack.same.exact_frame(witness)
+    g = slack.geometry(frame, [])
+    # Verify best_normal picks x-axis on diagonal pair (sq1, sq2)
+    normal, _reach, _gap = slack.best_normal(g, 0, 1)
+    assert abs(normal[0]) == pytest.approx(1.0)
+    view, report = slack.regularize(witness, slack.Settings(disjunctive_corners=True))
+    assert view is not None
+    assert report["settings"]["disjunctive_corners"] is True
+    assert report["attempts"][-1]["placement"]["disjunctive_pairs"] >= 1
+    assert report["attempts"][-1]["exact"]["verdicts"]["exact_verify"]["passed"]
+    assert report["attempts"][-1]["exact"]["verdicts"]["independent"]["passed"]
+
+
+def test_move_bound_scales_with_trust_and_settings_validate() -> None:
+    """`move_bound_for` equals `MOVE_BOUND` at default trust and scales above it so a
+    larger `--trust` is not silently capped at 0.5; unknown contact modes are refused."""
+    assert slack.move_bound_for(slack.TRUST) == pytest.approx(slack.MOVE_BOUND)
+    assert slack.move_bound_for(0.9) == pytest.approx(1.0)
+    one, zero = Fraction(1), Fraction(0)
+    # Single square at (0.98, 0.98) in a side-2 box: needs 0.48 move per axis (0.96 L1)
+    # to seat in the (0.5, 0.5) corner.
+    witness = _basis_witness([(Fraction(98, 100), Fraction(98, 100), one, zero)], side="2")
+    v_default, _ = slack.regularize(witness, slack.Settings(trust=slack.TRUST))
+    v_wide, rep_wide = slack.regularize(witness, slack.Settings(trust=0.9))
+    assert v_default is not None
+    assert v_wide is not None
+    assert _centres(v_default) == [(Fraction(98, 100), Fraction(98, 100))]
+    assert _centres(v_wide) == [(HALF, HALF)]
+    assert rep_wide["settings"]["trust"] == 0.9
+    with pytest.raises(slack.GridSlackError, match="unknown contact mode"):
+        slack.Settings(contact_mode="invalid")
