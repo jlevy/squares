@@ -68,7 +68,7 @@ refused both whole-certificate controls for each.
 [quadratic field replay](receipts/native-quadratic-202-263.json.xz)
 
 The independent Stage 4 review of 7 December 2026 accepts finite feasibility of all five
-remaining rational configurations (`204, 210, 264, 295, 297`, matching their alternate
+remaining rational configurations ($204, 210, 264, 295, 297$, matching their alternate
 YAML corner encodings exactly), the 200-digit rational certificate `algebraic/n297.cert`,
 and the degree-70 algebraic configuration `source/algebraic/n297.minpoly.json.gz` over
 $\mathbb{Q}[t]/(f(t))$, including exact Möbius-Descartes root isolation, the rational
@@ -99,7 +99,7 @@ and 297 lie strictly below the standing houses at first contact (`2.108e-4`, `3.
 `7.209e-5`, and `4.629e-8`, each far outside the prior contraction margin); `T-370`
 adopts all four. At 264, the 18 November submission beat `T-308` at first contact by
 `9.644e-4` in report order and was later superseded by `T-343` (23 November) and `T-346`
-(1 December), so `n = 264` is recorded as a historical superseded bound without
+(1 December), so $n = 264$ is recorded as a historical superseded bound without
 overwriting the standing house.
 [204 comparison](receipts/n204-first-contact.json.xz),
 [210 comparison](receipts/n210-first-contact.json.xz),

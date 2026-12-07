@@ -3149,7 +3149,7 @@ RESULTS: dict[str, Prose] = {
         lineage_at={
             204: (
                 "Sergio Fernández Rubio (GeiserX) published the packing in "
-                "GeiserX/squares-in-squares at c00281c2fb4b42a1c7071dc4fd493347cfd5a87b "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
                 "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
                 "contact solver. The exact side beats the former house (T-306) by "
                 "$2.108 \\times 10^{-4}$ ($1.363 \\times 10^{6}$ times T-306’s contraction "
@@ -3158,7 +3158,7 @@ RESULTS: dict[str, Prose] = {
             ),
             210: (
                 "Sergio Fernández Rubio (GeiserX) published the packing in "
-                "GeiserX/squares-in-squares at c00281c2fb4b42a1c7071dc4fd493347cfd5a87b "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
                 "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
                 "contact solver. The exact side beats the former house (T-317) by "
                 "$3.939 \\times 10^{-6}$ ($1.315 \\times 10^{21}$ times T-317’s contraction "
@@ -3167,7 +3167,7 @@ RESULTS: dict[str, Prose] = {
             ),
             295: (
                 "Sergio Fernández Rubio (GeiserX) published the packing in "
-                "GeiserX/squares-in-squares at c00281c2fb4b42a1c7071dc4fd493347cfd5a87b "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
                 "(CC BY 4.0). Joost de Winter tightened and certified it with Evan Daniel’s "
                 "contact solver. The exact side beats the former house (T-324) by "
                 "$7.209 \\times 10^{-5}$ ($2.430 \\times 10^{14}$ times T-324’s contraction "
@@ -3176,7 +3176,7 @@ RESULTS: dict[str, Prose] = {
             ),
             297: (
                 "Sergio Fernández Rubio (GeiserX) published the primary layout in "
-                "GeiserX/squares-in-squares at c00281c2fb4b42a1c7071dc4fd493347cfd5a87b "
+                "[GeiserX/squares-in-squares](https://github.com/GeiserX/squares-in-squares) "
                 "(CC BY 4.0); Joost de Winter substituted 66 lower squares from Asterios "
                 "Panoras’s version 17 compilation (`source/rational/n297_origins.json`), "
                 "relaxed the hybrid with Evan Daniel’s solver, and supplied both this "

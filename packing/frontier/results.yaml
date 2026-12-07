@@ -55212,16 +55212,13 @@ results:
     headline: >-
       GeiserX's 204, 210, 264, 295 and 297 packings, with de Winter's exact certificates
     claim: >-
-      Complete exact rational configurations prove s(204) <= 14.802436041462
-      (296048720829227084462934949290568119543350324171411400620013595789253825750703/2e76),
-      s(210) <= 14.971210662216
-      (14971210662215690697676428404983383369893977942817536021190216261561265748360293/1e78),
-      s(264) <= 16.772843152678
-      (2096605394084691647035338392711285276607620369060594544882589/125e57),
-      s(295) <= 17.698042929358
-      (553063841542407407713002634126943154245598172199431219026070886235005022643269/3125e73),
-      and s(297) <= 17.739455512004
-      (2217431939000440469945932233101271343375191205092248844595812938921979545760527/125e75).
+      Complete exact rational configurations prove s(204) <= 14.8024360414613542…,
+      s(210) <= 14.9712106622156906…, s(264) <= 16.7728431526775331…,
+      s(295) <= 17.6980429293570370…, and s(297) <= 17.7394555120035237….
+      Their exact rational sides round upward at 12 decimal places to
+      14.802436041462, 14.971210662216, 16.772843152678, 17.698042929358, and
+      17.739455512004, respectively.
+
       In addition, a complete degree-70 algebraic configuration at n = 297 over
       Q[t]/(f(t)) realizes the exact side S_297 = (7*t^2 + 28*t - 19)/(t^2 + 2*t - 1) =
       17.739455512003523759567457864810170747001529640738..., a root of the retained
@@ -55249,12 +55246,11 @@ results:
       T-343 (23 November) and T-346 (1 December, 16.7721683050355246), so n = 264 is
       recorded here as a historical superseded bound without displacing T-346.
 
-      Sergio Fernández Rubio (GeiserX) published the underlying packings at
-      GeiserX/squares-in-squares@c00281c2fb4b42a1c7071dc4fd493347cfd5a87b (CC BY 4.0); at
-      297, 66 lower squares were substituted from Asterios Panoras's version 17 compilation
-      (source/rational/n297_origins.json). Joost de Winter tightened and certified all five
-      packings using Evan Daniel's contact solver. No global optimality or contact-system
-      rigidity is claimed.
+      Sergio Fernández Rubio (GeiserX) published the underlying packings in
+      GeiserX/squares-in-squares (CC BY 4.0); at 297, 66 lower squares were substituted
+      from Asterios Panoras's version 17 compilation (source/rational/n297_origins.json).
+      Joost de Winter tightened and certified all five packings using Evan Daniel's
+      contact solver. No global optimality or contact-system rigidity is claimed.
     scope:
       n_values: [204, 210, 264, 295, 297]
     verification: V3

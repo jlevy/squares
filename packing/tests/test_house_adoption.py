@@ -862,9 +862,7 @@ def test_a_refresh_brings_a_lane_to_the_writers_text_of_the_same_side() -> None:
     restated = committed.replace(f"exact_form: {literal}\n", f"exact_form: {unreduced}\n")
     assert adopt.refreshed(move, restated) == committed
     # A lane that differs in more than its form is not this refresh's to rewrite.
-    moved = restated.replace(
-        "    - E-geiserx-1037-original-report\n", "    - E-elsewhere\n", 1
-    )
+    moved = restated.replace("    - E-geiserx-1037-original-report\n", "    - E-elsewhere\n", 1)
     assert f"exact_form: {unreduced}" in adopt.refreshed(move, moved)
     # T-193's side at 295, of degree two, reads the same in its root and closed forms.
     t193 = select.evand_exact_side(295)

@@ -74,7 +74,7 @@ without calling any repository verifier or external computer algebra system:
    arithmetic confirms
    $$S_{\text{in }K}(t) \cdot (t^2 + 2t - 1) \equiv 7t^2 + 28t - 19 \pmod{f(t)},$$ and
    exact polynomial division confirms
-   $$f(t) \mid (t^2 + 2t - 1)^{70} P_S\!\left(\frac{7t^2 + 28t - 19}{t^2 + 2t - 1}\right).$$
+   $$f(t) \mid (t^2 + 2t - 1)^{70} P_S\negthinspace\left(\frac{7t^2 + 28t - 19}{t^2 + 2t - 1}\right).$$
    Both bivariate angular equations in `n297.bivariate.json.gz` vanish identically
    modulo $f(t)$ when evaluated at $(t_1, t_2) = (t, u_2(t))$.
 3. **Certified ordering.** Refining $t$ by exact integer Horner bisection to a certified
@@ -85,7 +85,7 @@ without calling any repository verifier or external computer algebra system:
    respectively.
 4. **Complete geometry over $K$.** The 297 squares have 22 distinct half-angle tangents
    (181 axis-aligned $u = 0$, 50 with $u = +t$, 42 with $u = -t$, 6 with the degree-70
-   tilt $u = u_2(t)$, and 18 free squares with rational $u$; all rows have `m = 0`).
+   tilt $u = u_2(t)$, and 18 free squares with rational $u$; all rows have $m = 0$).
    Representing $(\cos\theta, \sin\theta) = ((1-u^2)/D, 2u/D)$ with $D = 1 + u^2 > 0$
    avoids polynomial inversion in $K$ while checking
    $(1-u^2)^2 + (2u)^2 \equiv D^2 \pmod{f(t)}$ for every orientation.
@@ -106,15 +106,15 @@ uniform contraction margin (satisfying option D, `think-b0w5`):
 
 | Count | Reference house | Predecessor margin | Gain below predecessor | Gain / margin | Standing disposition |
 | ---: | --- | ---: | ---: | ---: | --- |
-| 204 | `T-306` (`14.8026468431066121`) | $1.546 \times 10^{-10}$ | $2.108016 \times 10^{-4}$ | $1.363 \times 10^{6}$ | Adopt as new house (`T-370`) |
-| 210 | `T-317` (`14.9712146015881915`) | $2.995 \times 10^{-27}$ | $3.939373 \times 10^{-6}$ | $1.315 \times 10^{21}$ | Adopt as new house (`T-370`) |
-| 264 | `T-308` (pre-18 Nov, `16.7738075980019989`) | $1.893 \times 10^{-11}$ | $9.644453 \times 10^{-4}$ | $5.095 \times 10^{7}$ | Historical superseded (`T-343` / `T-346` lower) |
-| 295 | `T-324` (`17.6981150186993945`) | $2.966 \times 10^{-19}$ | $7.208934 \times 10^{-5}$ | $2.430 \times 10^{14}$ | Adopt as new house (`T-370`) |
-| 297 | `T-299` (`17.7394555582889518`) | $1.824 \times 10^{-59}$ | $4.628543 \times 10^{-8}$ | $2.538 \times 10^{51}$ | Adopt as new house (`T-370`) |
+| 204 | `T-306` ($14.8026468431066121$) | $1.546 \times 10^{-10}$ | $2.108016 \times 10^{-4}$ | $1.363 \times 10^{6}$ | Adopt as new house (`T-370`) |
+| 210 | `T-317` ($14.9712146015881915$) | $2.995 \times 10^{-27}$ | $3.939373 \times 10^{-6}$ | $1.315 \times 10^{21}$ | Adopt as new house (`T-370`) |
+| 264 | `T-308` (pre-18 Nov, $16.7738075980019989$) | $1.893 \times 10^{-11}$ | $9.644453 \times 10^{-4}$ | $5.095 \times 10^{7}$ | Historical superseded (`T-343` / `T-346` lower) |
+| 295 | `T-324` ($17.6981150186993945$) | $2.966 \times 10^{-19}$ | $7.208934 \times 10^{-5}$ | $2.430 \times 10^{14}$ | Adopt as new house (`T-370`) |
+| 297 | `T-299` ($17.7394555582889518$) | $1.824 \times 10^{-59}$ | $4.628543 \times 10^{-8}$ | $2.538 \times 10^{51}$ | Adopt as new house (`T-370`) |
 
 At $n = 264$, issue #1037 arrived on 18 November 2026 and beat `T-308` (16 November) in
 report order; Doğa Özden’s `T-343` (23 November) and Kaelan Yim’s `T-346` (1 December,
-`16.7721683050355246`) later beat #1037 by $6.748 \times 10^{-4}$. Therefore `T-370`
+$16.7721683050355246$) later beat #1037 by $6.748 \times 10^{-4}$. Therefore `T-370`
 records $n = 264$ as a historical superseded bound without displacing `T-346`.
 
 ## Findings and Clarifications
@@ -159,13 +159,13 @@ All 40 predeclared controls behaved as specified:
 
 - For each of the five rational certificates and `algebraic/n297.cert` (36 controls):
   exact measured maximum vertex coordinate accepted; box shrunk by $10^{-90}$ rejected
-  on the binding vertex; duplicate square (`n-1` copied from `0`) rejected on pair
-  `(0, n-1)`; square `0` shifted by $+S$ rejected on containment; exact edge-touching
+  on the binding vertex; duplicate square ($n-1$ copied from $0$) rejected on pair
+  $(0, n-1)$; square $0$ shifted by $+S$ rejected on containment; exact edge-touching
   pair accepted while $10^{-90}$ inward shift rejected; and tightest edge-separated pair
   in each packing rejected when shifted inward by its exact gap plus $10^{-90}$.
 - For the degree-70 algebraic configuration (4 controls): shrinking $S$ by $10^{-90}$
-  rejected at square `0` vertex `2` ($y = S$); duplicate square `0` rejected; shifting
-  square `0` by $+S$ rejected on containment; and shifting touching pair `(0, 1)` inward
+  rejected at square $0$ vertex $2$ ($y = S$); duplicate square $0$ rejected; shifting
+  square $0$ by $+S$ rejected on containment; and shifting touching pair $(0, 1)$ inward
   by $10^{-90}$ along its contact normal rejected.
 
 ## Reproduction and Custody

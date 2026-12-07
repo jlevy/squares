@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:FrontierEvidenceSet/v1
   schema: frontier-evidence.schema.yaml
   status: enforced
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-11-23'
 evidence:
   - id: E-n017-kleddamag-rational-upper
     claim: upper-bound
