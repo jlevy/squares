@@ -6430,6 +6430,20 @@ sources:
       Palomar receipts (Lean 4.35.0 clean build, standard axioms only, Comparator, NanoDa,
       and con-ron on 48,131 declarations); local Lean 4.35.0 replay (~5 min) remains queued
       to raise confirmation from C1 to C3.
+  - key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-20'
+    lineage: independent
+    credit: de Winter after jazivxt, Ozden
+    note: Joost de Winter's unedited 20 November issue 1038 follow-up credits jazivxt's public layout, Doğa
+      Özden's starting exact certificate, and refinement and algebraic reconstruction to Codex under de
+      Winter's direction. The original finder and the connection to Nevska's leaderboard entry remain unresolved.
+      The rational and algebraic siblings are one contribution. Preserve supplied Apache 2.0, CC BY 4.0
+      and Özden notices; a separate explicit licence for the new contribution is unresolved.
+
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

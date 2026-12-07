@@ -2834,6 +2834,9 @@ def _credit_date_key(value: date | int | None) -> tuple[int, int, int, int]:
 #: T-346 (7 December 2026, think-5wwa) adds Kaelan Yim as a further improver at 264, a
 #: name the block does not print. The case, site and citations credit him now and the
 #: hold keeps the existing edition until the next cut.
+#: T-368 (7 December 2026, think-d4b0) replaces T-334 at 228 and credits Joost de Winter
+#: as improver, a name the block already prints, so 228 no longer falls back to Doğa
+#: Özden and leaves the hold.
 #: T-341 and T-342 credit Levy for the certificates in case prose, outside the poster
 #: construction credit block.
 PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {
@@ -2841,7 +2844,6 @@ PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {
         (156, 172, 179, 180, 199, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)
     ),
     147: ("Roberto Ono",),
-    228: ("Doğa Özden",),
     90: ("jazivxt",),
     109: ("Samanyu-dev",),
     **dict.fromkeys((202, 259, 263), ("Sergio Fernández Rubio",)),

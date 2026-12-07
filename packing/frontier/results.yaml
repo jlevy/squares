@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-02'
+last_reviewed: '2026-12-07'
 results:
   - id: T-001
     kind: lower-bound
@@ -55205,6 +55205,81 @@ results:
       covers:
       - T-346
 
+  - id: T-368
+    kind: upper-bound
+    registered: '2026-12-07'
+    landed: '2026-12-07'
+    headline: An exact degree-seven certificate at 228, below T-334 at first contact
+    claim: 'The 20 November follow-up to issue #1038 supplies 228 unit squares in a square of exact side
+      S=15+t, where t is the root of t^7+11*t^6-153*t^5-1433*t^4-1250*t^3+4706*t^2-6839*t+2861 in the original
+      certificate''s rational isolating interval. S is approximately 15.5960431166316699196273538420768613246790453853753557119850.
+      The complete independent checker proves 228 unit bases, 3,648 corner-wall inequalities and separation
+      for all 25,878 unordered pairs, with all eleven predeclared controls behaving as expected. The maintained
+      exact field route separately accepts the original geometry and rejects both full-size gross mutations.
+      The exact side comparison places this certificate below its rational sibling, which is about 9.6587073354e-14
+      below T-334 contracted to first contact. Both forms belong to this one dated contribution. The public
+      compilation is credited to jazivxt, the starting exact certificate to Doğa Özden, and refinement and
+      algebraic reconstruction to Codex under Joost de Winter''s direction. The original finder and the
+      connection to Nevska''s side-only leaderboard entry remain unresolved. No optimum or historical-priority
+      conclusion is claimed.'
+    scope:
+      n_values:
+      - 228
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      scored: '2026-12-07'
+      rationale: An exact algebraic certificate with a small strict improvement beyond T-334 at first contact,
+        comparable to the S2 assessment of T-334 and T-339. The degree-seven reconstruction and complete
+        independent feasibility check make the result citable; neither a new packing discovery nor optimality
+        is established.
+      by: think-d4b0 registration, confirmed by the complete independent degree-seven review of 22 November 2026
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n228 algebraic certificate 2026-11-20]'
+      published: '2026-11-20'
+    evidence:
+    - E-de-winter-1038-algebraic-report
+    - E-de-winter-1038-algebraic-feasibility
+    - E-de-winter-1038-independent-algebraic-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/README.md
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/acquisition/source.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/acquisition/inventory.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/source/n228_algebraic.json.gz
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/source/n228_rational.json.gz
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/receipts/side-comparison.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/receipts/native-algebraic.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/report-order.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/README.md
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/full-1-admission.json
+    - docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+    controls:
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/receipts/native-algebraic.json
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/full-1.receipt.json.gz
+    reviews:
+    - path: docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+      kind: adversarial
+      reviewer: Codex AI agent, separately prompted independent-checker author resume_228_review
+      reviewer_kind: ai
+      relation: project
+      date: '2026-11-22'
+      scope: 'Complete degree-seven finite feasibility from the original mathematical input: field, all
+        units, walls and pairs, eleven frozen controls, source binding and full roster; prior exposure is
+        disclosed.'
+      verdict: accepted
+      covers:
+      - T-368
+    notes: The maintained and independent checks use separate geometry implementations of the same separating-axis
+      mathematics. The frozen independent implementation uses GMP rational scalars with its own parser,
+      quotient arithmetic and predicates. Its disclosed earlier rational review, metadata and sample exposure
+      prevent an entirely blind authoring claim. The rational sibling is supporting evidence for this one
+      contribution. T-334 and its earlier credit remain unchanged; supplied licence notices do not establish
+      a separate licence for the new contribution.
+    next_rung: V4/C4 requires a second distinct adversarial review and human oversight.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -56061,18 +56136,18 @@ regularized_drawings:
         max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-227-regularized.yaml.gz
     - n: 228
-      of: T-334
+      of: T-368
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
         moved: 56
-        max_move: 0.1990877
-        max_turn_deg: 0.201949
+        max_move: 0.1990878
+        max_turn_deg: 0.201959
       view: packing/atlas/known-best/regularized/n-228-regularized.yaml.gz
     - n: 229
       of: T-225

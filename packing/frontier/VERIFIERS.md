@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **306** programs: **59** external and **247** first-party; **213** decide claims and **93** check premises.
-- **834** of **1082** evidence entries name the programs that verified them: 423 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **308** programs: **59** external and **249** first-party; **214** decide claims and **94** check premises.
+- **836** of **1085** evidence entries name the programs that verified them: 425 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,7 +92,7 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 163 | 170 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 164 | 171 |
 | [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 153 | 168 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
@@ -338,6 +338,8 @@ second implementation agrees.
 | [`V-karakus-asymptotic-lean`](#v-karakus-asymptotic-lean) | Hakkush-07/square-packing Lean 4 development (SquarePacking) | Hakan Karakuş | external | decides | 0 | 0 |
 | [`V-karakus-1117-review-bridge`](#v-karakus-1117-review-bridge) | Bridge.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-karakus-1117-review-manuscript-checks`](#v-karakus-1117-review-manuscript-checks) | r1117_manuscript_checks.py | Squares Project (Levy) | first-party | premises | 0 | 0 |
+| [`V-n228-algebraic-reader`](#v-n228-algebraic-reader) | devtools.n228_algebraic_report | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-n228-independent-review`](#v-n228-independent-review) | checker.py.txt (frozen degree-seven full-corpus successor) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -1681,6 +1683,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-ozden-1099-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | T-343 |
 | `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
 | `E-geiserx-1037-quadratic-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both original quadratic configurations and their two full-certificate gross controls. | T-344 |
+| `E-de-winter-1038-algebraic-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The original n228 degree-seven certificate and both full-n228 gross mutations through the maintained exact field route. | T-368 |
 
 ### `V-check-rational-witness-independent`
 
@@ -6156,6 +6159,35 @@ Standard-library check of elementary manuscript steps for issue #1117: exact rat
 - Note: Written and run on 2 December 2026 by the blind stage 4 review of issue #1117 (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
 
 No evidence entry names it yet.
+
+### `V-n228-algebraic-reader`
+
+**devtools.n228_algebraic_report** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Admits only the n228 attachment, binds its decoded original JSON to the retained ZIP member and comment, preserves its exact degree-seven field, side and all 228 centered bases, and compares the rebuilt Witness/v2 fact and declaration. It supplies the existing exact-side and house interfaces and decides no geometric inequality.
+
+- Source: [`packing/devtools/n228_algebraic_report.py`](../../packing/devtools/n228_algebraic_report.py)
+- Versions run: this repository's commits, which Git holds
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1038-algebraic-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The original n228 degree-seven certificate and both full-n228 gross mutations through the maintained exact field route. | T-368 |
+
+### `V-n228-independent-review`
+
+**checker.py.txt (frozen degree-seven full-corpus successor)** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Independently written GMP-rational quotient arithmetic, Rabin irreducibility modulo 3, rational Sturm root isolation and interval signs; exact unit bases, all 3,648 corner-wall inequalities, four axes for every one of 25,878 pairs, and eleven predeclared controls. The full successor preserves all 32 arithmetic, geometry and control definitions from the frozen sample.
+
+- Source: [`packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/checker.py.txt`](../../packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/checker.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md`](../../docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md)
+- Independence: its authors read mathematics, specification, certificate-format, producer-output, earlier-review; it shares none of the producer’s code; written by Codex (OpenAI) (Separately prompted independent-checker author resume_228_review; the frozen record does not identify a precise model or reasoning tier.), with its own prompt and code; authorship in common with the producer’s: system-family, The contributor credits Codex under de Winter's direction. The independent author disclosed exposure to the earlier independent rational implementation, maintained verdict and field metadata, some original encoding and the successful frozen sample. No contributor or maintained geometry program was read or reused during this assignment. The full successor preserves all 32 arithmetic, geometry and control definitions from the frozen sample. Shared general-purpose GMP rational arithmetic is not contributor geometry code.
+- Note: The existing retained freeze and admission records bind scientific execution bytes. No new first-party Git-blob or source-hash acceptance gate is introduced by registration.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1038-independent-algebraic-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The original degree-seven 228-square certificate, with every unit, wall and unordered pair plus all eleven predeclared controls. | T-368 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

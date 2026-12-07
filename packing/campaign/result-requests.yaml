@@ -38821,9 +38821,11 @@ issues:
       November 2026 UTC in place of T-301, regularized with both strong generators. Ono retains
       T-301's credit; jazivxt is credited for the public notebook and decimal snapshot, and
       Özden for this certificate. This packing's finder and publication order remain unresolved.
-      The driver's KKT solve 9.66e-14 below it stays a candidate (think-4z8z), and the later
-      related de Winter attachment now has two independent finite-feasibility checks.
-      Registration and drawings stay on think-d4b0.
+      The driver's KKT solve 9.66e-14 below it stays a candidate (think-4z8z). Joost de
+      Winter's 20 November follow-up (rational and degree-7 algebraic certificates for the
+      same layout, 9.6587e-14 below T-334 contracted to first contact) is registered on
+      7 December 2026 as T-368 (V3/C3, S2) and adopted at 228 in place of T-334; issue
+      stays open until the closing Stage 7 reply is posted.
     read_through: '2026-11-20T17:53:48Z'
     results:
     - key: n228-kaggle-certificate
@@ -38853,17 +38855,12 @@ issues:
         layout. The new rational side is about 9.6587073354e-14 below T-334 contracted
         to first contact. The algebraic side is smaller again.
       source: https://github.com/jlevy/squares/issues/1038#issuecomment-7046716722
-      not_registered: >-
-        The original witness bytes and maintained replay receipts are retained in
-        packing/resources/web/de-winter-1038-followup-2026-11-20/. Both rational routes
-        accepted the packing and refused both gross controls. The maintained field
-        route also accepted the algebraic packing and refused both gross controls.
-        A separate checker accepted the rational packing and its six controls. The dated
-        report-order walk places this follow-up below T-334 for either form, as one
-        report. Independent degree-seven verification accepted all 25,878 pairs and the
-        eleven predeclared controls. Registration and drawing stay on think-d4b0.
-      queued: true
-      bead: think-d4b0
+      register:
+      - T-368
+      evidence:
+      - E-de-winter-1038-algebraic-report
+      - E-de-winter-1038-algebraic-feasibility
+      - E-de-winter-1038-independent-algebraic-feasibility
     beads:
     - think-91fu
     - think-3ape
