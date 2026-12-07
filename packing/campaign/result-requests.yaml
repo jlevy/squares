@@ -38981,10 +38981,11 @@ issues:
         SHA-256 9641ca15ac63213db22ad32854efb0bc0575d7c0beeb646fd6931f50ae183452), 49 direct
         and 7 by monotonicity, from s(19) >= 4.827518289696 to s(145) >= 12.265486628825.
       source: body
-      not_registered: >-
-        Triaged and retained on 20 November 2026; registration follows the replay plan of
-        think-fv42, which prices the certificate classes against the owner's cap.
-      queued: true
+      register:
+      - T-372
+      evidence:
+      - E-de-winter-1039-lower-report
+      - E-de-winter-1039-lower-replay
       bead: think-fv42
     beads:
     - think-fv42
@@ -39108,10 +39109,12 @@ issues:
         lower_bounds_2026_11_19 at JoostdeWinter/square-packing 21d944c), from s(50) >=
         1483/200 to s(137) >= 1478/125, with s(114) >= s(115)'s 87/8.
       source: body
-      not_registered: >-
-        Triaged and retained on 20 November 2026; registration follows the replay plan of
-        think-fv42.
-      queued: true
+      register:
+      - T-373
+      evidence:
+      - E-de-winter-1041-octagon-report
+      - E-de-winter-1041-octagon-replay
+      - E-de-winter-1041-1042-r1-independent-sample
       bead: think-fv42
     beads:
     - think-fv42
@@ -39161,10 +39164,13 @@ issues:
         Lower bounds at 48 counts from 50 to 218 (CLAIM.md and followup/best_by_count.csv of
         lower_bounds_2026_11_19 at 21d944c), from s(50) >= 7417/1000 to s(218) >= 7433/500.
       source: body
-      not_registered: >-
-        Triaged and retained on 20 November 2026; registration follows the replay plan of
-        think-fv42.
-      queued: true
+      register:
+      - T-374
+      evidence:
+      - E-de-winter-1042-lower-report
+      - E-de-winter-1042-lower-replay
+      - E-de-winter-1042-r2-derived-verify
+      - E-de-winter-1041-1042-r1-independent-sample
       bead: think-fv42
     - key: n161-four-region-follow-up
       claim: >-
@@ -39172,10 +39178,12 @@ issues:
         followup/repeated/161--749858-12.858-100-uniform with a four-region transfer split at
         18553/5000.
       source: https://github.com/jlevy/squares/issues/1042#issuecomment-7020627554
-      not_registered: >-
-        Triaged on 20 November 2026; it is recorded after the issue's 161 in report order,
-        and registration follows the replay plan of think-fv42.
-      queued: true
+      register:
+      - T-374
+      evidence:
+      - E-de-winter-1042-lower-report
+      - E-de-winter-1042-lower-replay
+      - E-de-winter-1042-r2-derived-verify
       bead: think-fv42
     - key: n18-n313-public-replay
       claim: >-
@@ -39186,13 +39194,11 @@ issues:
         unchanged-region coverage. The withdrawn 19-square row is absent.
       source: https://github.com/jlevy/squares/issues/1042#issuecomment-7022143149
       not_registered: >-
-        The exact archive and all four members are retained. A scoped exact comparison
-        verifies all 155 stated endpoint gains and all 94 stated mass inequalities.
-        Against the earlier three reports and 161 follow-up, there are 148 new report
-        rows and seven same-report monotonicity consequences. Attachment D of issue
-        1060 later raises all 153 shared endpoints; 18 and 20 are absent there.
-        This is scalar triage, not coverage verification. Current-case admission,
-        per-method review and registration remain open on think-4iec.
+        Exclusive non-T-180 counts n = 18 and n = 20 were replayed and registered at V3/C3
+        in T-374 on 7 December 2026, and the remaining 92 non-T-180 rows are strictly
+        superseded by T-375 (#1060). All 61 T-180-dependent family_cut rows remain
+        explicitly held and unregistered behind V0/C1 T-180 on think-4iec (with n = 279
+        independently freed onto a periodic regional proof in T-375).
       queued: true
       bead: think-4iec
     beads:
@@ -39633,14 +39639,28 @@ issues:
     results:
     - key: n26-n318-final-lower-166
       claim: >-
-        The 166 lower bounds in attachment D’s claims-final.csv, with its stated strict or
-        weak sign for each count.
+        The 95 active non-T-180 lower bounds in attachment D’s claims-final.csv (35 strict
+        '>' and 60 weak '>=', n = 26–318; 9 additional rows are already superseded by V3/C3
+        T-362 and T-367).
+      source: body
+      register:
+      - T-375
+      evidence:
+      - E-de-winter-1060-lower-report
+      - E-de-winter-1060-lower-replay
+      - E-de-winter-1060-review-premises
+      bead: think-uz7g
+    - key: n28-n313-held-t180-and-v0-bases
+      claim: >-
+        The 60 T-180-dependent family_cut rows (152–159, 179–186, 207–215, 235–240,
+        242–246, 267–272, 274–278, 301–313) and 2 wand125 V0-base rows (n = 28, 42) in
+        attachment D’s claims-final.csv.
       source: body
       not_registered: >-
-        The 22 strengthenings over attachment C pass exact endpoint comparisons. A
-        separate review proves the coarse parallel-chord lemma and verifies the n162
-        and n318 arithmetic conditional on the claimed area bounds. Sixty unchanged
-        rows still rely on T-180 coverage. Complete geometric replay remains open.
+        Explicitly held and excluded from T-375: 60 family_cut rows remain held behind
+        unverified V0/C1 T-180, and 2 wand125 V0-base rows (n = 28 extending V0/C1 T-192;
+        n = 42 extending unregistered mixed_n42_L68725) remain held pending independent
+        base-certificate verification on think-uz7g.
       queued: true
       bead: think-uz7g
     beads: [think-uz7g]

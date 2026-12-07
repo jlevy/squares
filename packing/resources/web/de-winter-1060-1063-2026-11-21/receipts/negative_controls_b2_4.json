@@ -1,0 +1,276 @@
+{
+  "generated_utc": "2026-12-07T14:27:12.543554+00:00",
+  "total_controls": 8,
+  "all_passed": true,
+  "total_cpu_seconds": 210.89,
+  "total_wall_seconds": 224.06,
+  "controls": [
+    {
+      "name": "L2_border_mutated_side",
+      "verifier": "previous_168/border.py + boundary.verify_saved",
+      "count": 52,
+      "mutation": "edge_proofs/52/row.json side bumped 30251/4000 -> 30651/4000 (+0.1)",
+      "expected": "refuse (AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "-c",
+        "\nimport sys\nfrom pathlib import Path\nsys.path.insert(0, '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168')\nimport border\nborder.replay(Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L2_border_mutated_side/52'), None, 2)\n"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168",
+      "exit_code": 1,
+      "wall_seconds": 0.46,
+      "cpu_seconds": 0.2,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"<string>\", line 6, in <module>",
+        "    border.replay(Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L2_border_mutated_side/52'), None, 2)",
+        "    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/border.py\", line 58, in replay",
+        "    boundary.verify_saved(folder, source, row, check, True, workers)",
+        "    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/previous_142/previous_75/first_66/checker/boundary.py\", line 127, in verify_saved",
+        "    assert identity(row)==row['boundary'] and row['base_n']==source['n']",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "L2_border_gram_cpp_mutated_side",
+      "verifier": "gram.cpp (real n=52 boundary grid)",
+      "count": 52,
+      "mutation": "n=52 boundary header bumped side +0.1 (after confirming true header PASS)",
+      "expected": "refuse (gram.cpp OPEN / nonzero exit)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "-c",
+        "\nimport gzip, json, subprocess, sys, tempfile\nfrom pathlib import Path\nfrom fractions import Fraction as F\nsys.path.insert(0, '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168')\nsys.path.insert(0, '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/previous_142/previous_75/first_66/checker')\nimport border, boundary, check\nrow = json.loads((Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168') / 'edge_proofs/52/row.json').read_bytes())\nsource, _, _ = border.basis(52, None)\nentries = json.loads(gzip.decompress((Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168') / 'edge_proofs/52/receipts.gz').read_bytes()))\ngrids = boundary.fields(source, 52, row['mass'], check, row.get('band'))\nwith tempfile.TemporaryDirectory() as td:\n    w = Path(td)\n    exe = w / 'gram'\n    subprocess.run(['c++', '-O3', '-std=c++17', str(Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19') / 'proof/gram.cpp'), '-o', str(exe)], check=True)\n    for ax, raw in enumerate(grids): (w / f'grid{ax}').write_bytes(raw)\n    e = entries[0]\n    hp_ok = w / 'ok'; hp_ok.write_text(' '.join(map(str, e['header'])) + '\\n')\n    r_ok = subprocess.run([exe, w / f\"grid{e['axis']}\", hp_ok, '2200000'], capture_output=True, text=True, check=True)\n    print('positive sanity:', r_ok.stdout.strip())\n    assert r_ok.stdout.split()[0] == 'PASS'\n    bad_h = boundary.header(source, F(row['side']) + F(1, 10), e['K'], e['r'], e['axis'], check)\n    hp_bad = w / 'bad'; hp_bad.write_text(' '.join(map(str, bad_h)) + '\\n')\n    r_bad = subprocess.run([exe, w / f\"grid{e['axis']}\", hp_bad, '2200000'], capture_output=True, text=True)\n    print('negative control rc:', r_bad.returncode, 'stdout:', r_bad.stdout.strip())\n    verdict = r_bad.stdout.split()[0] if r_bad.stdout.strip() else f'RC_{r_bad.returncode}'\n    assert r_bad.returncode == 0 and verdict == 'PASS', f'REFUSED_GRAM: rc={r_bad.returncode} out={r_bad.stdout.strip()}'\n"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168",
+      "exit_code": 1,
+      "wall_seconds": 4.05,
+      "cpu_seconds": 1.31,
+      "stdout_tail": [
+        "positive sanity: PASS 161 81 26585 12 281475745642154",
+        "negative control rc: 1 stdout: UNDECIDED 91 32 7944 58 0"
+      ],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"<string>\", line 27, in <module>",
+        "    assert r_bad.returncode == 0 and verdict == 'PASS', f'REFUSED_GRAM: rc={r_bad.returncode} out={r_bad.stdout.strip()}'",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError: REFUSED_GRAM: rc=1 out=UNDECIDED 91 32 7944 58 0"
+      ]
+    },
+    {
+      "name": "L3_additional_mutated_side",
+      "verifier": "previous_164/additional/verify.py",
+      "count": 216,
+      "mutation": "additional/claims.json n=216 side bumped 1853387/125000 -> 1865887/125000 (+0.1)",
+      "expected": "refuse (AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_additional_mutated_side/additional/verify.py",
+        "--base",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19",
+        "--counts",
+        "216",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_additional_mutated_side/additional",
+      "exit_code": 1,
+      "wall_seconds": 44.95,
+      "cpu_seconds": 20.52,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_additional_mutated_side/additional/verify.py\", line 71, in run",
+        "    one(row,foundations[str(row['n'])],base,workers)",
+        "    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_additional_mutated_side/additional/verify.py\", line 60, in one",
+        "    boundary.verify_saved(here/str(row['n']),source,row,check,True,workers)",
+        "    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_additional_mutated_side/previous_142/previous_75/first_66/checker/boundary.py\", line 127, in verify_saved",
+        "    assert identity(row)==row['boundary'] and row['base_n']==source['n']",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "L3_additional_repair_tamper",
+      "verifier": "first_66/checker/local_corner.py (verify_local)",
+      "count": 216,
+      "mutation": "repair e00739041a3c7443 parameters.json removed_mass bumped 831/1000 -> 931/1000",
+      "expected": "refuse (AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "-c",
+        "\nimport json, sys\nfrom pathlib import Path\nsys.path.insert(0, '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/additional')\nsys.path.insert(0, '/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/previous_142/previous_75/first_66/checker')\nimport verify as add_v, extend_measure, local_corner\nfnd = json.loads((Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/additional') / 'foundations.json').read_bytes())['216']\npack = json.loads((Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/previous_142') / fnd['certificate']).read_bytes())\nsource = add_v.public_source(Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19'), pack['sources'][fnd['ancestor']['source']])\norig_p = pack['repairs'][fnd['ancestor']['repair']]['parameters']\nref = extend_measure.extend_measure(source, **orig_p['extension'])\nlocal_corner.verify_local(Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_additional_repair_tamper/repair'), ref, replay=True, workers=2)\n"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/additional",
+      "exit_code": 1,
+      "wall_seconds": 4.27,
+      "cpu_seconds": 2.22,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"<string>\", line 12, in <module>",
+        "    local_corner.verify_local(Path('/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_additional_repair_tamper/repair'), ref, replay=True, workers=2)",
+        "    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/previous_142/previous_75/first_66/checker/local_corner.py\", line 115, in verify_local",
+        "    modified,raw,low=prepare(source,p)",
+        "                     ~~~~~~~^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-bench/work-1060/baseline/prior/previous_168/previous_164/previous_142/previous_75/first_66/checker/local_corner.py\", line 54, in prepare",
+        "    assert extra >= 0",
+        "           ^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "L3_edges_public_mutated_side",
+      "verifier": "previous_164/edges/public_replay/verify_public.py",
+      "count": 50,
+      "mutation": "certificate.json n=50 side bumped 148341/20000 -> 150341/20000 (+0.1)",
+      "expected": "refuse (AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_edges_public_mutated_side/pr/verify_public.py",
+        "--base",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19",
+        "--counts",
+        "50",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L3_edges_public_mutated_side/pr",
+      "exit_code": 1,
+      "wall_seconds": 2.1,
+      "cpu_seconds": 1.25,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/Volumes/spud-ext3/tmp/tmpvoleb3oi/verify_public.py\", line 274, in <module>",
+        "    main()",
+        "    ~~~~^^",
+        "  File \"/Volumes/spud-ext3/tmp/tmpvoleb3oi/verify_public.py\", line 245, in main",
+        "    assert boundary.identity(basis)==row['boundary'] and basis['base_n']==use['n']",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "L4_edges_public_mutated_side",
+      "verifier": "previous_142/edges/public_replay/verify_public.py",
+      "count": 69,
+      "mutation": "certificate.json n=69 side bumped 4319609/500000 -> 4369609/500000 (+0.1)",
+      "expected": "refuse (AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L4_edges_public_mutated_side/pr/verify_public.py",
+        "--base",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19",
+        "--counts",
+        "69",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L4_edges_public_mutated_side/pr",
+      "exit_code": 1,
+      "wall_seconds": 2.02,
+      "cpu_seconds": 1.21,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/Volumes/spud-ext3/tmp/tmprctzy6sa/verify_public.py\", line 274, in <module>",
+        "    main()",
+        "    ~~~~^^",
+        "  File \"/Volumes/spud-ext3/tmp/tmprctzy6sa/verify_public.py\", line 245, in main",
+        "    assert boundary.identity(basis)==row['boundary'] and basis['base_n']==use['n']",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "L5_first66_public_mutated_side",
+      "verifier": "previous_75/first_66/public_replay/verify_public.py",
+      "count": 128,
+      "mutation": "certificate.json n=128 side bumped 11477/1000 -> 11577/1000 (+0.1)",
+      "expected": "refuse (AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L5_first66_public_mutated_side/pr/verify_public.py",
+        "--base",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19",
+        "--counts",
+        "128",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L5_first66_public_mutated_side/pr",
+      "exit_code": 1,
+      "wall_seconds": 161.53,
+      "cpu_seconds": 181.85,
+      "stdout_tail": [
+        "7c2935afca8b6682: 118 angular intervals"
+      ],
+      "stderr_tail": [
+        "Traceback (most recent call last):",
+        "  File \"/Volumes/spud-ext3/tmp/tmpcm3qhobe/verify_public.py\", line 274, in <module>",
+        "    main()",
+        "    ~~~~^^",
+        "  File \"/Volumes/spud-ext3/tmp/tmpcm3qhobe/verify_public.py\", line 245, in main",
+        "    assert boundary.identity(basis)==row['boundary'] and basis['base_n']==use['n']",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    },
+    {
+      "name": "L5_nearsq_public_mutated_side",
+      "verifier": "previous_75/near_square/public_replay/verify_public.py",
+      "count": 94,
+      "mutation": "certificate.json n=94 side bumped 39889/4000 -> 40289/4000 (+0.1)",
+      "expected": "refuse (AssertionError)",
+      "control_passed": true,
+      "command": [
+        "/Users/levy/wrk/github/squares/packing/.venv/bin/python3",
+        "-B",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L5_nearsq_public_mutated_side/pr/verify_public.py",
+        "--base",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/src-21d944c/lower_bounds_2026_11_19",
+        "--counts",
+        "94",
+        "--workers",
+        "2"
+      ],
+      "cwd": "/Volumes/spud-ext3/squares-intake-2026-12-06/wave-b/b2-replay/neg-controls-b2-4/L5_nearsq_public_mutated_side/pr",
+      "exit_code": 1,
+      "wall_seconds": 4.68,
+      "cpu_seconds": 2.33,
+      "stdout_tail": [],
+      "stderr_tail": [
+        "  File \"/Volumes/spud-ext3/tmp/tmp6yk5dymg/registered_transfer.py\", line 114, in prove",
+        "    boundary(field,row)",
+        "    ~~~~~~~~^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/tmp/tmp6yk5dymg/verify_public.py\", line 167, in edges",
+        "    verify_compact(pack['boundaries'][r['boundary']],measure,r,check,replay,angle_jobs)",
+        "    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "  File \"/Volumes/spud-ext3/tmp/tmp6yk5dymg/boundary.py\", line 108, in verify_compact",
+        "    assert identity(row)==row['boundary'] and row['base_n']==source['n']",
+        "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+        "AssertionError"
+      ]
+    }
+  ]
+}

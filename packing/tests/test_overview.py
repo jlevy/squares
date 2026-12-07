@@ -3797,10 +3797,10 @@ def test_every_result_shows_its_status_and_its_place_on_the_frontier(
     (mark,) = by_id["T-044"].supersessions
     shown = overview_sections.supersession_marks(by_id["T-044"])
     assert html.unescape(re.sub(r"<[^>]+>", "", shown)) == mark.words()
-    reported = mark._replace(reported=frozenset({"T-082"}))
+    reported = mark._replace(reported=frozenset({newest}))
     before = dataclasses.replace(by_id["T-044"], supersessions=(reported,))
     shown = overview_sections.supersession_marks(before)
-    assert f"{t082} (reported)" in shown
+    assert f'<a href="{overview_sections.result_url(newest)}">{newest}</a> (reported)' in shown
     assert html.unescape(re.sub(r"<[^>]+>", "", shown)) == reported.words()
     # A second proof says so by its kind, a simplification or, since the owner's decision
     # of 13 October 2026, a formalization (T-154), and draws no standing chip.
@@ -4310,7 +4310,7 @@ PROBLEM_STATEMENT = (
         "only to lie between an upper bound "
         "(the size of the enclosing square for the tightest packing ever discovered, such "
         "as $s(29) \\le 5.934$) and a lower bound (a size below which it is proved that no "
-        "packing can exist, such as the reported $s(29) \\ge 5.82$)."
+        "packing can exist, such as the reported $s(29) \\ge 5.82065$)."
     ),
 )
 
@@ -6435,7 +6435,7 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: The ceiling moves to 1,900,000, the 100,000-byte step think-k8vt sets for intake: room
 #: for 40 more rows, so the imports of the following days fit without another raise; the
 #: 2,000,000-byte hard limit is then about 62 rows away (think-v1qe).
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_900_000}
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6452,8 +6452,10 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_900_00
 #: the 99,487 bytes left, 3,160 to spare), timing not re-measured; at 1,800,000 bytes, 326
 #: on 18 November and 20 more (4,507 bytes each, in the 93,880 bytes left, 3,740 to
 #: spare), timing not re-measured; at 1,900,000 bytes, 327 on 20 November and 40 more
-#: (4,512 bytes each, in the 183,510 bytes left, 3,030 to spare), timing not re-measured.
-RESULTS_ROOM_THROUGH = 367
+#: (4,512 bytes each, in the 183,510 bytes left, 3,030 to spare), timing not re-measured;
+#: at 2,000,000 bytes, 375 on 7 December and 16 more (4,495 bytes each, in the 75,845 bytes
+#: left, 3,925 to spare), timing not re-measured.
+RESULTS_ROOM_THROUGH = 391
 
 
 def test_no_page_carries_a_result_overview(

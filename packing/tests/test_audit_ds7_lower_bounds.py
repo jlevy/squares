@@ -138,9 +138,10 @@ def test_a_stronger_non_ds7_report_at_n18_is_left_in_place() -> None:
     The DS7 selector must neither lower nor replace the reported one.
     """
     case = ds7.read_case(REPO, None, 18)
-    assert case["reported_lower_bound"]["exact_form"] == "941/200"
+    assert case["reported_lower_bound"]["exact_form"] == "117633327/25000000"
     assert (
-        case["reported_lower_bound"]["source_key"] == "[wand125 mixed bounds check2 2026-10-06]"
+        case["reported_lower_bound"]["source_key"]
+        == "[de Winter issue 1042 public replay 2026-11-20]"
     )
     assert ds7.select_update(case) is None
 
