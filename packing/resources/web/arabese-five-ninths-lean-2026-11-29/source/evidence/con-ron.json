@@ -1,0 +1,7 @@
+{
+  "name": "con-ron",
+  "status": "accepted",
+  "reason": "complete",
+  "exit_code": 0,
+  "detail": "con-ron: accepted 48131 declarations (--verified)\n\ncon-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)"
+}

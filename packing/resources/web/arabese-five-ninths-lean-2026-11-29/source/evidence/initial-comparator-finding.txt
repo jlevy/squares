@@ -1,0 +1,19 @@
+error: Const does not match between challenge and target 'SquarePacking.uncovered'
+
+--- original-port-Challenge
++++ original-port-Solution
+@@ -3,10 +3,10 @@
+   @MeasureTheory.Measure.real.{0} Complex
+     (@MeasureTheory.MeasureSpace.toMeasurableSpace.{0} Complex
+       (@measureSpaceOfInnerProductSpace.{0} Complex Complex.instNormedAddCommGroup instInnerProductSpaceRealComplex
+-        (@FiniteDimensional.rclike_to_real.{0} Complex Complex.instRCLike) Complex.measurableSpace Complex.borelSpace))
++        Complex.instFiniteDimensionalReal Complex.measurableSpace Complex.borelSpace))
+     (@MeasureTheory.MeasureSpace.volume.{0} Complex
+       (@measureSpaceOfInnerProductSpace.{0} Complex Complex.instNormedAddCommGroup instInnerProductSpaceRealComplex
+-        (@FiniteDimensional.rclike_to_real.{0} Complex Complex.instRCLike) Complex.measurableSpace Complex.borelSpace))
++        Complex.instFiniteDimensionalReal Complex.measurableSpace Complex.borelSpace))
+     (@SDiff.sdiff.{0} (Set.{0} Complex) (@Set.instSDiff.{0} Complex) (SquarePacking.box L)
+       (@Set.iUnion.{0, u_1 + 1} Complex ι fun (i : ι) => SquarePacking.tile (c i) (θ i)))
+ def SquarePacking.tile : (c : Complex) → (θ : Real) → Set.{0} Complex :=
+
+After the additional canonical Mathlib import, the fully elaborated definition comparison was byte-identical.

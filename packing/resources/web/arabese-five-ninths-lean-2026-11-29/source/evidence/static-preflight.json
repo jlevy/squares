@@ -1,0 +1,80 @@
+{
+  "validated_local_commit": "2266947477280135527dae54f0b5dbd0564d6e7d",
+  "palomar_pipeline": "351a8fde2398f75215fc3e4ada37061d0ef4f151",
+  "policy": "5bd35cddcfc940532bb5f55e399d68b49b0986a5",
+  "upstream_schema": {
+    "commit": "99c678e569c7c4c0772db297c5ddd5e4c9b6322e",
+    "file": "schema/v0.4.schema.json",
+    "result": "pass"
+  },
+  "palomar_metadata": {
+    "result": "pass",
+    "result_origin": "source-based",
+    "repository_role": "substantive-development",
+    "review_status": "agent-reviewed",
+    "authors": [
+      "Huilong Bian"
+    ],
+    "responsible_maintainers": [
+      "Huilong Bian"
+    ]
+  },
+  "maintainer_identity": {
+    "schema_version": 1,
+    "checked_at": "2026-11-29T04:39:21Z",
+    "registry": "https://orcid.org",
+    "records": [
+      {
+        "orcid": "0009-0004-9227-8954",
+        "record_url": "https://orcid.org/0009-0004-9227-8954"
+      }
+    ]
+  },
+  "root_license": {
+    "path": "LICENSE",
+    "declared_spdx": "Apache-2.0",
+    "detected_spdx": "Apache-2.0",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "detector": "Palomar detect_license.rb with frozen Gemfile.lock (Licensee 10.0.0)"
+  },
+  "lean_sources": {
+    "schema_version": 1,
+    "module_required": true,
+    "maximum_lines": 10000,
+    "files_checked": 71
+  },
+  "challenge_lines": 64,
+  "challenge_bytes": 2782,
+  "configuration": {
+    "challenge_module": "Challenge",
+    "solution_module": "Solution",
+    "theorem_names": [
+      "SquarePacking.unrestricted_five_ninths",
+      "SquarePacking.least_waste_lower_bound",
+      "SquarePacking.half_integer_divergence"
+    ],
+    "definition_names": [],
+    "permitted_axioms": [
+      "propext",
+      "Quot.sound",
+      "Classical.choice"
+    ],
+    "enable_nanoda": true
+  },
+  "unchanged_from_validated_commit": {
+    "lean_files": 71,
+    "build_and_comparison_inputs": 4,
+    "verification_scripts": 5
+  },
+  "source_accounting": {
+    "public_release": "480092bf18b1402d94a22acd4227b9b73b6828fb",
+    "inherited_lean_files": 69,
+    "normalized_source_differences": "All differences reproduced evidence/proof-migration.diff exactly."
+  },
+  "repeat_local_verification": {
+    "build": "pass",
+    "challenge_source_trust": "high",
+    "export_hashes_and_checker_results": "matched evidence/comparator.log",
+    "con_ron_declarations": 48131
+  }
+}

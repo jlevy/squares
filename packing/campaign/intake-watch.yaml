@@ -2612,19 +2612,22 @@ repositories:
     read_on: '2026-12-07'
     bead: think-8n5b
     note: >-
-      Newly discovered repository tracked by maintainer pointer issue #1143 (Huilong Bian
-      / ArabesE, Apache-2.0): Lean 4.35 Palomar port (registered commit b92c5a59,
-      PALOMAR-2026-11-29-000043) proving W(L) >= c_delta L^(5/9) for
-      bounded-away-from-integer sides. Held on think-8n5b until intake lands.
+      Repository for issue #1143 (Huilong Bian / ArabesE, Apache-2.0): Lean 4.35 Palomar
+      port (registered commit b92c5a59, PALOMAR-2026-11-29-000043) proving W(L) >=
+      c_delta L^(5/9) for bounded-away-from-integer sides. Retained whole (101 files,
+      511,926 bytes) in packing/resources/web/arabese-five-ninths-lean-2026-11-29/ and
+      recorded at V3/C1 (S3) in packing/frontier/asymptotic-waste-bounds.yaml; local Lean
+      4.35.0 replay pending for C3.
   - url: https://github.com/ArabesE/unit-square-packing-review
     read_through: 026b89d7a63d4fbf202de13a9eff4ee2aa292a98
     read_on: '2026-12-07'
     bead: think-8n5b
     note: >-
-      Newly discovered companion review repository tracked by maintainer pointer issue
-      #1143 (Huilong Bian / ArabesE; tag v1.0-review at 480092bf, original Lean 4.24
-      proof, manuscript, and audits). No licence declared (pin by commit/digest only).
-      Held on think-8n5b until intake lands.
+      Companion review repository for issue #1143 (Huilong Bian / ArabesE; tag
+      v1.0-review at 480092bf, original Lean 4.24 proof, manuscript, and audits). No root
+      licence declared; pinned by URL, commit, and Git tree digest only in
+      packing/resources/web/arabese-five-ninths-lean-2026-11-29/README.md (zero files
+      copied).
   - url: https://github.com/Hakkush-07/square-packing
     read_through: 56e7e0f37158f4ea6fb0d35c1437c653e3aaf4e7
     read_on: '2026-12-07'
