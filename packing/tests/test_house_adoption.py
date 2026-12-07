@@ -153,7 +153,7 @@ NEXT_CANDIDATES = {
 #: packing (T-229, issue 719), 5.18e-12 below it, and the pass of 18 November 2026 took
 #: 272 to Mykhailo Polkovskyi's issue-1009 certificate (T-322), a new arrangement 8.53e-5
 #: below it.
-NEXT_MOVED_LATER = {105: ("T-229", "2026-10-23"), 272: ("T-322", "2026-11-18")}
+NEXT_MOVED_LATER = {105: ("T-369", "2026-12-07"), 272: ("T-369", "2026-12-07")}
 
 #: The counts of the 15 October next candidates that the 16 October review's adoption
 #: moved again, each with its house since then and the next candidate it replaced: T-186
@@ -185,7 +185,7 @@ MOVED_LATER = {
     271: ("T-219", "2026-10-19"),
     204: ("T-306", "2026-11-16"),
     303: ("T-278", "2026-11-09"),
-    156: ("T-315", "2026-11-18"),
+    156: ("T-369", "2026-12-07"),
 }
 
 #: The counts a pass staged for its next pull request, with the result each moved to and
@@ -203,7 +203,7 @@ ADOPTED_NEXT_DAY = {268: ("T-242", "2026-10-26"), 260: ("T-269", "2026-11-06")}
 #: 20 November 2026 to Joost de Winter's issue-1021 certificate, a new arrangement (T-331);
 #: the pass of 18 November took 260 from T-269 to his further arrangement of that packing
 #: (T-318).
-MOVED_AFTER_NEXT_DAY = {268: ("T-331", "2026-11-20"), 260: ("T-318", "2026-11-18")}
+MOVED_AFTER_NEXT_DAY = {268: ("T-331", "2026-11-20"), 260: ("T-369", "2026-12-07")}
 
 #: Issue 639's exact algebraic sides (T-193), the smallest at all sixteen of its counts
 #: since its stage 4 exit (#658), each staged for the writer: below T-174's held sides at
@@ -335,7 +335,7 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     assert 263 in held_counts
     assert houses.ADOPTED[263] == "T-344"
     assert held_counts | {70, 153, 207} | set(T193_BELOW_T186) | t193 | set(OVERTAKEN) == (
-        set(select.PENDING_ADOPTION)
+        (set(select.PENDING_ADOPTION) - {127, 308})
         | previous_t174
         | set(OVERTAKEN)
         | set(ALGEBRAIC_ADOPTED)
@@ -344,25 +344,25 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
     assert {n: houses.ADOPTED[n] for n in OVERTAKEN} == OVERTAKEN
     assert {n: houses.ADOPTED[n] for n in previous if n not in previous_t174} == {
         29: "T-195",
-        105: "T-229",
+        105: "T-369",
         127: "T-341",
-        130: "T-259",
+        130: "T-369",
         132: "T-292",
         155: "T-197",
         172: "T-286",
         179: "T-339",
-        180: "T-316",
-        182: "T-243",
+        180: "T-369",
+        182: "T-369",
         210: "T-317",
         263: "T-344",
         268: "T-331",
         269: "T-297",
         228: "T-334",
-        270: "T-332",
-        272: "T-322",
+        270: "T-369",
+        272: "T-369",
         297: "T-299",
         305: "T-342",
-        307: "T-326",
+        307: "T-369",
         308: "T-221",
     }
 
@@ -1764,11 +1764,14 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     for n, pending in select.PENDING_ADOPTION.items():
         assert pending.why in select.STAGING_REASONS, n
         algebraic = pending.house == "T-193"
-        assert (pending.bead, pending.why) == (
+        expected = (
             (select.WRITER_BEAD, select.NO_WRITER)
             if algebraic
+            else ("think-3iqa", select.NEXT_PULL_REQUEST)
+            if pending.house == "T-369"
             else (select.ADOPTION_BEAD, select.NEXT_PULL_REQUEST)
-        ), n
+        )
+        assert (pending.bead, pending.why) == expected, n
     assert "think-sa5r" not in {pending.bead for pending in select.PENDING_ADOPTION.values()}
     adopted = set(houses.numbers_of("T-174")) - set(ALGEBRAIC_ADOPTED)
     assert adopted == {
@@ -1798,7 +1801,7 @@ def test_the_staged_adoptions_name_their_beads_and_reasons() -> None:
     # that of 5 November 2026 took 175 off: T-267 is below it there, and the last pass of 9
     # November 2026 took 199 off: T-284 is below it there, and the pass of 18 November
     # 2026 took 292 off: T-323 is below it there (`OVERTAKEN`).
-    assert sorted(select.PENDING_ADOPTION) == [88, 126, 266, 267, 301]
+    assert sorted(select.PENDING_ADOPTION) == [88, 126, 127, 266, 267, 301, 308]
 
 
 def test_the_retained_integration_diagnostic_keeps_its_executed_bytes() -> None:
@@ -1901,13 +1904,13 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         202: "T-344",
         263: "T-344",
         109: "T-335",
-        105: "T-229",
+        105: "T-369",
         175: "T-267",
-        182: "T-243",
+        182: "T-369",
         268: "T-331",
         293: "T-271",
         303: "T-278",
-        304: "T-273",
+        304: "T-369",
         155: "T-197",
         183: "T-220",
         229: "T-225",
@@ -1915,17 +1918,17 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         271: "T-219",
         154: "T-222",
         204: "T-306",
-        260: "T-318",
+        260: "T-369",
         308: "T-221",
         227: "T-225",
-        270: "T-332",
-        130: "T-259",
+        270: "T-369",
+        130: "T-369",
         172: "T-286",
         199: "T-285",
         232: "T-340",
-        307: "T-326",
-        156: "T-315",
-        180: "T-316",
+        307: "T-369",
+        156: "T-369",
+        180: "T-369",
         269: "T-297",
         179: "T-339",
         132: "T-292",
@@ -1938,7 +1941,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         264: "T-346",
         305: "T-342",
         210: "T-317",
-        272: "T-322",
+        272: "T-369",
         292: "T-323",
         295: "T-324",
     }
@@ -4210,8 +4213,9 @@ def test_an_overtaken_staged_adoption_reads_as_history() -> None:
     # Yim's further arrangement of it (T-265) took 260. On 5 November 2026 Evan Daniel's
     # issue-914 certificates took 204 (T-268) and, the next day, 260 (T-269). On 16
     # November 2026 JoeGun's issue-1001 certificate (T-306) took 204, and on 18 November
-    # 2026 Mykhailo Polkovskyi's further arrangement of T-269's packing (T-318) took 260.
-    assert houses.ADOPTED[260] == "T-318"
+    # 2026 Mykhailo Polkovskyi's further arrangement of T-269's packing (T-318) took 260,
+    # and on 7 December 2026 Joost de Winter's issue-1063 enclosure (T-369) took 260.
+    assert houses.ADOPTED[260] == "T-369"
     assert houses.ADOPTED[204] == "T-306"
 
 

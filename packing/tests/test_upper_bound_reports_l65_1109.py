@@ -66,8 +66,8 @@ HOUSES = {130: ("T-259", "1.955e-14"), 299: ("T-277", "1.182e-12"), 303: ("T-278
 #: 2026 (think-78aj) on to Joost de Winter's issue-1031 certificate (T-333), a new
 #: arrangement 7.37e-3 below; the holds stay as they were.
 HOUSE_KEYS = {
-    130: "[Mishapolk issue 846 2026-10-30]",
-    299: "[de Winter s299 upper bound 2026-11-18]",
+    130: "[de Winter rational enclosures 1063 2026-11-21]",
+    299: "[de Winter rational enclosures 1063 2026-11-21]",
     303: "[Özden s303 upper bound 2026-11-09]",
 }
 #: Each in-corpus certificate's gain over its house as a share of the house certificate's

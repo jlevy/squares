@@ -69160,3 +69160,137 @@ evidence:
       A sample; it derives no rung. The driver was stopped by the host's limit during
       its last controls, which were rerun alone.
     source_reviewed: '2026-12-02'
+
+  - id: E-de-winter-1063-enclosures-report
+    claim: upper-bound
+    scope:
+      n_values: [105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307, 308]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter rational enclosures 1063 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/
+    replay_status: not-attempted
+    verifiers: []
+    source_reviewed: '2026-12-07'
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Stage 4 clean-room review lane (think-3iqa)
+      note: >-
+        All 13 original gzip enclosures passed both clean-room exact Fraction verification
+        and maintained exact GMP replay; no source script was executed here.
+    limitations: >-
+      The author report remains reported. Finite feasibility only; preserves standing
+      construction credits and unchanged 12-place ceilings; no local or global optimality.
+
+  - id: E-de-winter-1063-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307, 308]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter rational enclosures 1063 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/
+    replay: >-
+      Maintained exact GMP replays via devtools.de_winter_1063_source (gmpy2 2.3.1),
+      retained per count in
+      packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/<n>/native-exact-gmp.json.xz
+      with native-exact-gmp-execution.json: both maintained routes (exact_verify and
+      independent) accepted all 13 original certificates (358,214 pairs per route across the
+      13 positives) and refused both standard gross controls (duplicate-square-overlap and
+      square-translated-outside-container) at every count. Complemented by the 11-control
+      maintained sharp-control receipt at n = 105 (supplements/105/sharp-controls.json).
+    replay_status: passed
+    verifiers:
+      - V-sqpack-verify
+      - V-check-rational-witness-independent
+    independence:
+      coverage:
+        extent: full
+        unit: All 13 enclosures (every square, wall inequality, and unordered pair on both maintained GMP routes).
+        checked: 13
+        of: 13
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+      clean_room: false
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: Maintained GMP replay runner via devtools.de_winter_1063_source (think-3iqa, 7 December 2026).
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Maintained exact GMP verifiers share no code with the submission; the two
+          maintained routes share the project's rational-supplement-json reader and SAT
+          method.
+    source_reviewed: '2026-12-07'
+    limitations: >-
+      Verifies exact finite feasibility of all 13 original certificates on both maintained
+      exact GMP routes; no local or global optimality is claimed.
+
+  - id: E-de-winter-1063-review-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307, 308]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter rational enclosures 1063 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/
+    replay: >-
+      From packing/resources/web/de-winter-1060-1063-2026-11-21/ with Python 3.14.7:
+      python3 -I -B supplements/review/tools/verify.py.txt . EXTERNAL_SCRATCH/replay.json.
+      The frozen pre-execution run (sha256
+      03b1a0ad461889b072b831b654ae4835e3024911ec93d4985fda17d65710a63b, 137.24 wall s) is
+      retained in supplements/review/results/independent-feasibility.json: all 13 counts
+      accepted (2,900 unit squares, 46,400 wall inequalities, 358,214 unordered pairs:
+      354,300 strict AABB + 3,914 four-edge-normal SAT, 1 touching pair per count, exact
+      wall clearance 0), all 78 per-count sharp and gross controls (eps = 10^-30) and all 4
+      synthetic boundary controls (eps = 10^-80) as expected.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1063-review-check
+    independence:
+      coverage:
+        extent: full
+        unit: 'All 13 enclosures: every square, all 46,400 wall inequalities, all 358,214 unordered pairs, and 82 controls.'
+        checked: 13
+        of: 13
+      read:
+        - mathematics
+        - specification
+        - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+        - kind: ai
+          system: Gemini (Google)
+          setting: Stage 4 clean-room review lane (think-3iqa, 7 December 2026), Python 3.14.7 -I -B.
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Clean-room stdlib-only verifier frozen before execution; zero sqpack, devtools, or
+          producer imports.
+    independence_record: packing/resources/web/de-winter-1060-1063-2026-11-21/supplements/review/README.md
+    source_reviewed: '2026-12-07'
+    limitations: >-
+      Single clean-room exact Fraction implementation (complemented by both maintained GMP
+      routes in E-de-winter-1063-exact-feasibility). No human oversight or optimality claim.

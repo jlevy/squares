@@ -163,5 +163,5 @@ def test_the_case_adopted_t265_at_260() -> None:
     Mykhailo Polkovskyi's further arrangement of it (T-318); T-265 stays as history."""
     assert 260 in houses.LATER_PASSES["2026-11-05"]
     assert 260 in houses.LATER_PASSES["2026-11-06"]
-    assert (houses.ADOPTED[260], houses.adopted_on(260)) == ("T-318", "2026-11-18")
+    assert (houses.ADOPTED[260], houses.adopted_on(260)) == ("T-369", "2026-12-07")
     assert "T-265" not in set(houses.ADOPTED.values())

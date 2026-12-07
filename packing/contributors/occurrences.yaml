@@ -35735,7 +35735,27 @@ occurrences:
   role: source-author
   disposition: unresolved
   evidence: []
-  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954) is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665 (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human author; owner confirmation of contributor profile pending (issue #1143, review finding F4).'
+  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954)
+    is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665
+    (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human
+    author; owner confirmation of contributor profile pending (issue #1143, review
+    finding F4).'
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter rational enclosures 1063 2026-11-21]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: resolved
+  evidence:
+  - source-intake
+  - bibliography
+  contributor_id: joost-de-winter
+  note: Reviewed author byline matches the retained source intake and bibliography
+    identity.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

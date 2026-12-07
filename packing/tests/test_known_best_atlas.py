@@ -383,16 +383,35 @@ def _assert_file_retains(row: dict[str, Any], path: Path) -> None:
         if record.get("format") == "issue-attachment-sources-v1":
             archive, marker, name = row["url"].partition("#")
             assert marker, row["url"]
-            assert archive == record["attachment"]["url"], row["url"]
-            (member,) = (entry for entry in record["members"] if entry["path"] == name)
-            assert path == packet / member["retained_at"], row["url"]
-            data = (
-                read_retained_bytes(path, limit=member["bytes"])
-                if member.get("storage") == "deterministic-gzip"
-                else path.read_bytes()
+            if archive == record["attachment"]["url"]:
+                (member,) = (entry for entry in record["members"] if entry["path"] == name)
+                assert path == packet / member["retained_at"], row["url"]
+                data = (
+                    read_retained_bytes(path, limit=member["bytes"])
+                    if member.get("storage") == "deterministic-gzip"
+                    else path.read_bytes()
+                )
+                assert len(data) == member["bytes"], row["url"]
+                assert hashlib.sha256(data).hexdigest() == member["sha256"], row["url"]
+                return
+    multi_acquisition = packet / "acquisition.json"
+    if multi_acquisition.is_file():
+        record = json.loads(multi_acquisition.read_text(encoding="utf-8"))
+        if "attachments" in record and "facts" in record:
+            archive, marker, name = row["url"].partition("#")
+            assert marker, row["url"]
+            (archive_name,) = (
+                key for key, info in record["attachments"].items() if info["url"] == archive
             )
-            assert len(data) == member["bytes"], row["url"]
-            assert hashlib.sha256(data).hexdigest() == member["sha256"], row["url"]
+            (entry,) = (
+                item
+                for item in record["facts"]
+                if item.get("archive") == archive_name and item.get("archive_member") == name
+            )
+            assert path == packet / entry["retained"], row["url"]
+            data = path.read_bytes()
+            assert len(data) == entry["source_stored_bytes"], row["url"]
+            assert hashlib.sha256(data).hexdigest() == entry["source_stored_sha256"], row["url"]
             return
     revision, digests = _packet_acquisition(packet)
     _, marker, upstream = row["url"].partition(f"/blob/{revision}/")
@@ -2560,7 +2579,10 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # T-344 adds the issue-1037 quadratic packet at 202 and 263. The earlier
     # sources retain other houses, so the poster adds one source and holds the
     # finder's name for the next poster edition.
-    assert len(expected_sources) == 49
+    # T-369 (7 December 2026) consolidates 11 houses (105, 130, 156, 180, 182, 260,
+    # 270, 272, 299, 304, 307) onto de Winter's issue-1063 supplementary enclosures,
+    # replacing five single-source packets (net -4 sources: 49 -> 45).
+    assert len(expected_sources) == 45
     assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_names
     assert set(json.loads(credit_block.attrib["data-source-keys"])) == expected_sources
     assert credit_block.find("svg:text[@data-feature='packing-credits-heading']", SVG) is None

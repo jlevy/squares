@@ -258,9 +258,10 @@ def test_the_review_decides_each_file_on_both_methods(name: str) -> None:
 #: 2026 took 268 on to Joost de Winter's issue-1021 certificate (T-331), a new arrangement.
 MOVED_LATER = {
     204: ("T-306", "2026-11-16"),
-    260: ("T-318", "2026-11-18"),
+    260: ("T-369", "2026-12-07"),
     268: ("T-331", "2026-11-20"),
     303: ("T-278", "2026-11-09"),
+    304: ("T-369", "2026-12-07"),
 }
 
 

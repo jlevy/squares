@@ -234,6 +234,11 @@ PENDING_ADOPTION: dict[int, Pending] = {
         n: Pending(house="T-193", bead=WRITER_BEAD, why=NO_WRITER)
         for n in (88, 126, 266, 267, 301)
     },
+    # T-369 (issue #1063): n=127 lies 1.180e-19 below T-341 (1.257e-34 below T-341 at
+    # first contact) and n=308 is superseded on the December wave by #1135 (T-354, 1.6e-3
+    # lower); both are staged here rather than adopted in this pass.
+    127: Pending(house="T-369", bead="think-3iqa", why=NEXT_PULL_REQUEST),
+    308: Pending(house="T-369", bead="think-3iqa", why=NEXT_PULL_REQUEST),
 }
 
 

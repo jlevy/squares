@@ -1,0 +1,23 @@
+{
+  "id": "grid-slack-adopt-2026-12-07-n105-307-grid-1",
+  "generator": "regularize_grid_slack/3",
+  "finished": "2026-12-07",
+  "parameters": {
+    "near_axis_degrees": 1.0,
+    "trust": 0.45,
+    "time_limit": 120.0,
+    "stage_margin": 0.0099
+  },
+  "counts": 11,
+  "decisions": {
+    "admit": 9,
+    "no-view": 1,
+    "review": 1
+  },
+  "cost": {
+    "cpu_seconds": 2060.14,
+    "wall_seconds": 2060.14,
+    "workers": 1,
+    "note": "per-count seconds the reports record, summed; no receipt of the run's own"
+  }
+}

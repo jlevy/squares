@@ -2037,6 +2037,18 @@ support [T-340](../frontier/RESULTS.md).
 The maintained writer adopted the original exact source as T-340 on 22 November 2026,
 with complete native exact jobs and the independent review retained.
 
+**[de Winter rational enclosures 1063 2026-11-21]** records Joost de Winter’s
+[submission](https://github.com/jlevy/squares/issues/1063) of 13 supplementary exact
+rational enclosures ($n = 105, 127, 130, 156, 180, 182, 260, 270, 272, 299, 304, 307,$
+and $308$) tightening the standing register houses by $10^{-16}$ to $10^{-13}$ while
+keeping every 12-place upward ceiling and standing construction credit unchanged.
+The
+[clean-room exact review](web/de-winter-1060-1063-2026-11-21/supplements/review/README.md)
+and per-count native exact GMP receipts support [T-369](../frontier/RESULTS.md).
+The maintained writer adopted the 11 improving houses ($105, 130, 156, 180, 182, 260,
+270, 272, 299, 304,$ and $307$) as T-369 on 7 December 2026, staging $n = 127$ and
+$n = 308$ under `think-3iqa`.
+
 ## Project Regularization Certificates
 
 - **[squares project regularized n127 2026-11-23]** records the
