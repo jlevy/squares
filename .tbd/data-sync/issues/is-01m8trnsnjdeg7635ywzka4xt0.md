@@ -3,9 +3,9 @@ type: is
 id: is-01m8trnsnjdeg7635ywzka4xt0
 title: "Import Kaelan Yim: s(264) exact certificate at vitamoon/vitamoon d8b6574, 5.02e-12 below T-343 and 1.14 times its contraction margin, a directional compaction of Özden's packing (no issue)"
 kind: task
-status: in_progress
+status: closed
 priority: 1
-version: 8
+version: 9
 delegate: i264-1207
 labels:
   - intake
@@ -16,9 +16,14 @@ child_order_hints:
   - is-01m8v5f2zw9s22prjrxsvd96v7
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-02T06:57:05.202Z
-updated_at: 2026-12-07T00:12:20.935Z
+updated_at: 2026-12-07T01:10:48.256Z
 started_at: 2026-12-02T09:22:03.239Z
+closed_at: 2026-12-07T01:10:48.256Z
+close_reason: "Merged PR #1138 (aa1d36e889): registered T-346 (Kaelan Yim n = 264 compaction at vitamoon/vitamoon@d8b6574, V3/C3, S1) and adopted as n = 264 house; check_bead_tree --before-close passed on main."
+resolution: null
+duplicate_of: null
 ---
 Watched repository vitamoon/vitamoon gained two commits past every pin (ac14112, the yim-certificates-2026-11-09 packet), read on 2 December 2026 by lane w1202 from a blobless clone; no source code was run.
 
