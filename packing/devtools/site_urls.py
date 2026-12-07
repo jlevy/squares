@@ -86,6 +86,18 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         350_000,
         "Complete n=18 certificate record; prepared HTML measures 326,548 bytes.",
     ),
+    "cases/237.html": (
+        340_000,
+        (
+            "Full house history plus the exact algebraic realization section from T-371 "
+            "(#1061, think-l9fk); prepared HTML measures 301,546 bytes on 7 December 2026, "
+            "past the 300,000 record ceiling. An adoption grows a case page by 27 to 33 KB "
+            "(cases/204.html's measurements), so the ceiling moves to 340,000 as a measured "
+            "choice, 38,454 above the page, for one more adoption at the larger growth. Its "
+            "timing was not re-measured; how a page that grows with every adoption scales "
+            "is think-rp0d's question."
+        ),
+    ),
     "cases/260.html": (
         355_000,
         (

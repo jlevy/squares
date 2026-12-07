@@ -35757,7 +35757,7 @@ occurrences:
     record_key: '[de Winter exact constructions 1061 2026-11-21]'
     field: /credit
   expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
-    Ozden, Fernandez Rubio
+    Ozden, Fernandez Rubio, Levy
   start: 0
   end: 9
   label: de Winter
@@ -35770,7 +35770,7 @@ occurrences:
     record_key: '[de Winter exact constructions 1061 2026-11-21]'
     field: /credit
   expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
-    Ozden, Fernandez Rubio
+    Ozden, Fernandez Rubio, Levy
   start: 16
   end: 27
   label: Samanyu-dev
@@ -35783,7 +35783,7 @@ occurrences:
     record_key: '[de Winter exact constructions 1061 2026-11-21]'
     field: /credit
   expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
-    Ozden, Fernandez Rubio
+    Ozden, Fernandez Rubio, Levy
   start: 29
   end: 37
   label: Ostashev
@@ -35796,7 +35796,7 @@ occurrences:
     record_key: '[de Winter exact constructions 1061 2026-11-21]'
     field: /credit
   expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
-    Ozden, Fernandez Rubio
+    Ozden, Fernandez Rubio, Levy
   start: 39
   end: 50
   label: PingYou Ltd
@@ -35809,7 +35809,7 @@ occurrences:
     record_key: '[de Winter exact constructions 1061 2026-11-21]'
     field: /credit
   expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
-    Ozden, Fernandez Rubio
+    Ozden, Fernandez Rubio, Levy
   start: 52
   end: 61
   label: Mishapolk
@@ -35822,7 +35822,7 @@ occurrences:
     record_key: '[de Winter exact constructions 1061 2026-11-21]'
     field: /credit
   expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
-    Ozden, Fernandez Rubio
+    Ozden, Fernandez Rubio, Levy
   start: 63
   end: 69
   label: Daniel
@@ -35835,7 +35835,7 @@ occurrences:
     record_key: '[de Winter exact constructions 1061 2026-11-21]'
     field: /credit
   expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
-    Ozden, Fernandez Rubio
+    Ozden, Fernandez Rubio, Levy
   start: 71
   end: 76
   label: Ozden
@@ -35848,10 +35848,23 @@ occurrences:
     record_key: '[de Winter exact constructions 1061 2026-11-21]'
     field: /credit
   expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
-    Ozden, Fernandez Rubio
+    Ozden, Fernandez Rubio, Levy
   start: 78
   end: 93
   label: Fernandez Rubio
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact constructions 1061 2026-11-21]'
+    field: /credit
+  expected_text: de Winter after Samanyu-dev, Ostashev, PingYou Ltd, Mishapolk, Daniel,
+    Ozden, Fernandez Rubio, Levy
+  start: 95
+  end: 99
+  label: Levy
   role: prerequisite
   disposition: unresolved
   evidence: []

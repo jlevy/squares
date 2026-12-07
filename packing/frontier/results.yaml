@@ -55211,9 +55211,8 @@ results:
     landed: '2026-12-07'
     headline: "Exact number-field realizations for eleven constructions (degrees 5–44) and three side identities"
     claim: >-
-      Joost de Winter's issue #1061 submission of 21 November 2026 (algebraic-12.zip,
-      SHA-256 3511b3144994bb32a52364c9728a807a7b0a8adec36345955173203c9845cc8b, using Evan
-      Daniel's contact solver and number-field reconstruction tooling) provides exact
+      Joost de Winter's issue #1061 submission of 21 November 2026 (algebraic-12.zip, using
+      Evan Daniel's contact solver and number-field reconstruction tooling) provides exact
       irreducible number-field realizations for eleven existing registered constructions at
       n in {109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295} — degrees 5 to 12 across
       the ten low-degree counts and degree 44 at n = 109, with n = 259 retained solely as a
@@ -55222,32 +55221,14 @@ results:
       (degree 5). No new packing layout or global optimality is claimed, and no standing
       rational house or upper bound is modified.
 
-      The blind stage 4 review of 7 December 2026 independently verified every load-bearing
-      claim in clean-room Python (zero imports from sqpack or devtools, reading all twelve
-      retained .minpoly.json.gz files directly including the 10.38 MB uncompressed
-      degree-44 n = 109 witness that exceeded the maintained reader's 8 MB ceiling):
-      primitive irreducibility over Q via modular prime certificates for all 24 minimal
-      polynomials (p = 743 at n = 109; p in {3, 7, 17, 19, 23, 47} for the other eleven),
-      unique real root isolation on both field.t_interval and S.interval (using first-order
-      centered-Taylor derivative enclosure to resolve naive-Horner interval cancellation on
-      n = 109's coarse S.interval), exact composition S.poly(S.in_K) == 0 mod field.f,
-      exact unit norms cos^2 + sin^2 == 1 mod f, full zero-tolerance no-distance-filter
-      Q[t]/(f) geometry over all 4n walls and all n*(n-1)/2 pairs proving every wall and
-      pair contact identically zero mod f (including 35 wall and 227 pair exact mod-f_44
-      contacts at n = 109), 60/60 whole-configuration negative controls refused across all
-      twelve full n-square configurations (replacing the earlier two-square slice controls),
-      and all three construction-side identities proved by exact shifted minimal polynomial
-      equality and unique-root isolating bracket containment with 6/6 shift controls
-      refused.
-
-      Scope and coordination notes (F1-F6): all eleven requested counts realize existing
-      designs with bijective D4 pose correspondence — at 109, 129, 172, 175, 199, 237, 262,
-      268, 269, and 292 against main's standing houses (gains from 1.5615e-319 at 172 up to
-      3.4361e-12 at 237; 2.0257e-12 below T-335 at 109), and at 295 against Sergio
-      Fernández Rubio (GeiserX)'s earlier #1037 rational certificate n295.cert.gz
-      (bijective within 4.28e-14, exact degree-12 side strictly below #1037 by
-      1.769804293e-67, settling think-l9fk's open comparison). Dependency-only n = 259 is
-      verified for L292 = L259 + 1 and kept out of T-371's scope (#1040/#1047 own 259).
+      Independent clean-room Q[t]/(f) replay verified primitive irreducibility over Q
+      for all 24 minimal polynomials, unique real root isolation, exact unit norms and
+      zero-tolerance wall and pair geometry across all eleven requested counts and
+      dependency-only 259 (including degree-44 n = 109), 60/60 whole-configuration negative
+      controls refused, and all three construction-side identities with 6/6 shift controls
+      refused. Every realized count matches its registered design by bijective D4 pose
+      correspondence, including n = 295 against Sergio Fernández Rubio (GeiserX)'s earlier
+      #1037 rational certificate.
     scope: {n_values: [109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295]}
     verification: V3
     confirmation: C3
