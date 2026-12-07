@@ -103,12 +103,15 @@ def test_a_restated_count_is_superseded_by_the_bounds_its_case_rests_on(
     records: view.Records,
 ) -> None:
     """Restated at 130, T-281's stated side is below T-259's, so no lane there ties or
-    beats its words; the mark still names T-259, the bound the case rests on, which the
-    predecessor shrunk to first contact proves at least as much as. Without the
-    restatement the same words name nothing at 130."""
-    record = _restated(records, _item())
-    assert view.superseding(record, records) == ("T-259",)
-    assert view.position_marks(record, view.SUPERSEDED, records) == ["superseded by T-259"]
+    beats its words; the mark still names T-369 (which superseded T-259 on 7 December
+    2026), the bound the case rests on, which the predecessor shrunk to first contact
+    proves at least as much as. Without the restatement the same words name nothing at
+    130."""
+    # T-369 (#1063, 7 December 2026) lowered n = 130 below T-281's real claim; use a
+    # claim strictly below T-369's standing bound so only the restatement supersedes it.
+    record = {**_restated(records, _item()), "claim": "s(130) <= 11.89"}
+    assert view.superseding(record, records) == ("T-369",)
+    assert view.position_marks(record, view.SUPERSEDED, records) == ["superseded by T-369"]
     unrestated = {**record, "restatements": []}
     assert view.superseding(unrestated, records) == ()
 
