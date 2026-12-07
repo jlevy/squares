@@ -287,9 +287,11 @@ def test_live_current_families_pending_comparison_and_known_scope_gap() -> None:
     # question held (T-260's at 105 and 229, T-253's at 227), so T-225 and T-229 kept
     # their verified lanes alone there, until the owner's option D of 17 November 2026
     # made both reports restatements there (think-b0w5, think-8yyy): a restatement is no
-    # current record, so T-225 and T-229 hold both lanes again.
+    # current record, so T-225 and T-229 hold both lanes again. On 7 December 2026
+    # (think-kfx0), T-348 superseded T-225 at 229, leaving T-225 holding both lanes at 227.
     assert {(facet.n, facet.direction, facet.lane) for facet in index.facets["T-225"]} == {
-        (n, "upper", lane) for n in (227, 229) for lane in ("reported", "verified")
+        (227, "upper", "reported"),
+        (227, "upper", "verified"),
     }
     assert {(facet.n, facet.direction, facet.lane) for facet in index.facets["T-229"]} == {
         (105, "upper", "reported"),

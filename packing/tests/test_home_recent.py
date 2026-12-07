@@ -84,10 +84,11 @@ ROWS = re.compile(
 #: re-argued from measurement here, as `OR-17` asks. Measured on 26 October 2026, the day
 #: it moved: 147,729 bytes over 35 day blocks, 2,332 line items and 69 changes, against
 #: the 23,651 bytes the seven-day section weighed on 22 October, when the ceiling was set
-#: to 200,000 (~35% headroom). On 7 December 2026, with T-363..T-366 adding 977 bytes,
-#: the complete log measures 200,723 bytes; the ceiling moves to 260,000 as a measured
-#: choice (~30% headroom). Past it the remedy is still a shorter line, not a higher
-#: number: a line is one item, and a story belongs to News.
+#: to 200,000 (~35% headroom). On 7 December 2026, after 19 more days of arrivals (54 day
+#: blocks total, with T-347..T-354 adding 4,197 bytes), the complete log measures 201,896
+#: bytes; the ceiling moves to 260,000 as a measured choice (~29% headroom). Past it the
+#: remedy is still a shorter line, not a higher number: a line is one item, and a story
+#: belongs to News.
 RECENT_BYTES = 260_000
 #: The most bytes the News box may weigh: the newest three News articles of each level,
 #: nine cards, three shown and six behind the filter. It measured 42,550 bytes on 22

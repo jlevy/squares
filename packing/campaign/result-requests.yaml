@@ -40712,27 +40712,111 @@ issues:
     opened: '2026-12-05'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Evan Daniel reports eight new upper-bound packing certificates at n = 209, 229,
-      234, 240, 261, 271, 273 and 308, each with an exact rational certificate and a
-      regularized companion, improving the register by 7.71e-6 to 1.83e-2. JoostdeWinter
-      commented on 5 December confirming an independent replay of all eight certificates.
+      234, 240, 261, 271, 273 and 308 at evand/square-packing@e4fa0bc3, each with an exact
+      rational certificate and a same-side regularized display view, improving the register
+      by 7.71e-6 to 1.83e-2 (and refuting n = 234's conjectured optimum (29+sqrt(7))/2).
+      JoostdeWinter commented on 5 December confirming an independent replay of all eight
+      certificates. Retained in evand-issue1135-2026-12-05 (MIT), replayed on both
+      maintained exact routes with gross and sharp controls, accepted at V3/C3, S3 by the
+      blind stage 4 review (docs/project/reviews/review-2026-12-06-evand-1135-eight.md),
+      registered as T-347 to T-354, and adopted as the houses with full regularization.
     read_through: '2026-12-05T21:11:29Z'
     results:
-    - key: eight-upper-bounds-2026-12-05
+    - key: n209-daniel
       claim: >-
-        Eight exact rational upper bounds (rounded up at 12 places):
-        s(209) <= 14.941322441260, s(229) <= 15.649818082210,
-        s(234) <= 15.804554977482, s(240) <= 15.964593587537,
-        s(261) <= 16.671025212809, s(271) <= 16.948940028372,
-        s(273) <= 16.978119363431 and s(308) <= 17.995554047369.
+        s(209) <= 3735330610314825174168345231607/(2.5*10^29) (12-place ceiling
+        14.941322441260) by s209_1204.cert at e4fa0bc3, a new arrangement 4.90e-3 below T-174.
       source: body
-      not_registered: >-
-        Triage is pending. The certificates are not yet retained, and none of the eight
-        packings has been replayed or compared with the register here.
-      queued: true
-      bead: think-kfx0
+      register:
+      - T-347
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n229-daniel
+      claim: >-
+        s(229) <= 15649818082209987009755870458561/10^30 (12-place ceiling
+        15.649818082210) by s229_1204.cert at e4fa0bc3, a new arrangement 3.43e-4 below T-225.
+      source: body
+      register:
+      - T-348
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n234-daniel
+      claim: >-
+        s(234) <= 1580455497748178104131245456063/10^29 (12-place ceiling
+        15.804554977482) by s234_1204.cert at e4fa0bc3, a new arrangement 1.83e-2 below
+        T-101/T-155 and refuting the catalogued conjectured optimum (29+sqrt(7))/2.
+      source: body
+      register:
+      - T-349
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n240-daniel
+      claim: >-
+        s(240) <= 3991148396884170024037178446587/(2.5*10^29) (12-place ceiling
+        15.964593587537) by s240_1204.cert at e4fa0bc3, a new arrangement 5.09e-3 below T-174.
+      source: body
+      register:
+      - T-350
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n261-daniel
+      claim: >-
+        s(261) <= 16671025212808222243424797933341/10^30 (12-place ceiling
+        16.671025212809) by s261_1204.cert at e4fa0bc3, a new arrangement 7.75e-3 below
+        T-174 (disclosed non-KKT, no local-optimality claim).
+      source: body
+      register:
+      - T-351
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n271-daniel
+      claim: >-
+        s(271) <= 16948940028371125146630101077623/10^30 (12-place ceiling
+        16.948940028372) by s271_1204.cert at e4fa0bc3, a further arrangement 7.71e-6 below
+        T-219 continuing Couzo's #561 and Chaoweeraprasit's #500 SQUISH packing.
+      source: body
+      register:
+      - T-352
+      evidence:
+      - E-evand-1135-n271-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n273-daniel
+      claim: >-
+        s(273) <= 679124774537204479195882034159/(4*10^28) (12-place ceiling
+        16.978119363431) by s273_1204.cert at e4fa0bc3, a new arrangement 5.81e-3 below T-174.
+      source: body
+      register:
+      - T-353
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
+    - key: n308-daniel
+      claim: >-
+        s(308) <= 17995554047368946461081105844977/10^30 (12-place ceiling
+        17.995554047369) by s308_1204.cert at e4fa0bc3, a new rigid arrangement 1.60e-3 below
+        T-221.
+      source: body
+      register:
+      - T-354
+      evidence:
+      - E-evand-1135-certificate-report
+      - E-evand-1135-exact-feasibility
+      - E-evand-1135-review-exact-feasibility
     beads: [think-kfx0]
     answer_bead: think-kfx0
     replies:
@@ -40748,12 +40832,15 @@ issues:
       e4fa0bc3cf12b7a3212a53608415cac8f541c0d8 (search/packer/candidates/s*_1204.cert and
       regularized companions, with SHA-256 digests in the issue body). Notes all eight
       are new packings (271 from Daniel's registered s(271) after Francisco Couzo's
-      #561/#570; 261 is exact and certified but not a KKT point) and discloses prior
-      Kaggle leaderboard side-only entries including lower unlisted sides at 271 and 308.
-      Comment https://github.com/jlevy/squares/issues/1135#issuecomment-7445435982
+      #561/#570 and Nate Chaoweeraprasit's #500 SQUISH packing; 261 is exact and certified
+      but not a KKT point) and discloses prior Kaggle leaderboard side-only entries including
+      lower unlisted sides at 271 and 308. Comment
+      https://github.com/jlevy/squares/issues/1135#issuecomment-7445435982
       (2026-12-05T21:11:28Z) by JoostdeWinter reports replaying all eight certificates
       with an independent checker and passing. Discloses Claude (Claude Code) assistance
-      under Evan Daniel's direction.
+      under Evan Daniel's direction. Blind stage 4 review accepted all eight at V3/C3, S3
+      (minor finding F3 on 308's printed prior side); registered as T-347..T-354 and adopted
+      as houses on 7 December 2026.
   - number: 1142
     title: "s(12) = 4, s(10) = 3 + √2/2, s(5) = 2 + √2/2: Juneyoung Lee's HOL Light formalizations (pointer, to import and review)"
     author: jlevy

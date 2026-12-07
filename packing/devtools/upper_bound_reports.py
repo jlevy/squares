@@ -2041,6 +2041,11 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     # The intake pass of 2 December 2026 (think-5wwa): Kaelan Yim's compaction of T-343's
     # packing at 264, a publication in a watched repository with no issue.
     "[Yim s264 upper bound 2026-12-01]": _import("yim-s264-upper-bound-2026-12-01"),
+    # The intake pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135, eight new
+    # exact rational certificates at 209, 229, 234, 240, 261, 271, 273 and 308; 271 has its
+    # own key carrying the Couzo/Chaoweeraprasit start chain (F7 of the 6 December review).
+    "[Daniel issue 1135 2026-12-05]": _import("evand-issue1135-2026-12-05"),
+    "[Daniel issue 1135 n271 2026-12-05]": _import("evand-issue1135-2026-12-05"),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }

@@ -160,10 +160,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "44221820600), and 811,974 once T-314 to T-326 (#1009) are listed at their "
             "thirteen counts (run 44221608402), about 1.3 KB a result, past the 800,000 "
             "ceiling, so the ceiling moves to 850,000 as a measured choice, room for about "
-            "29 more listed results. On 7 December 2026, once T-363 to T-366 (#1127 Part 1, "
-            "#1116, #1112) are listed at their counts, the fragment measures 852,344 bytes, "
+            "29 more listed results. On 7 December 2026, once T-347 to T-354 (#1135) are "
+            "listed at their eight counts, hosted run 47770935477 measures 851,590 bytes, "
             "past 850,000, so the ceiling moves to 900,000 as a measured choice, room for "
-            "about 36 more listed results at 1.3 KB. Those are byte measurements only; "
+            "about 37 more listed results at 1.3 KB. Those are byte measurements only; "
             "the timing is owed under think-v4me."
         ),
     ),
@@ -330,11 +330,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "listed at 127 (4,188 bytes, about 1.4 KB a result); both are past 375,000, and "
             "the open imports at 268 and 270 add to the same chain. So the ceiling moves to "
             "400,000 as a measured choice: about 19,650 bytes stay once both land, room for "
-            "about 14 more listed results at 1.4 KB, or 8 at the 2.3 KB of #1001's. On "
-            "7 December 2026 registering T-363 through T-366 (#1127 Part 1, #1116, #1112) "
-            "takes the page to 401,550 bytes locally (head 43,745, cases 24,817, chain "
-            "270,743, links 5,213), past 400,000, so the ceiling moves to 450,000 as a "
-            "measured choice (48,450 bytes of headroom for the December intake bundles). "
+            "about 14 more listed results at 1.4 KB, or 8 at the 2.3 KB of #1001's. On 7 "
+            "December 2026, once T-347, T-350, T-351 and T-353 (#1135) supersede T-174 at "
+            "209, 240, 261 and 273, hosted run 47770935477 measures 400,022 bytes, past "
+            "400,000, so the ceiling moves to 450,000 as a measured choice, leaving ~50 KB. "
             "Those are byte measurements only; the timing is owed under think-v4me."
         ),
     ),

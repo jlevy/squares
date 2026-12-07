@@ -17051,14 +17051,19 @@ occurrences:
     path: packing/frontier/n-031.md
     record_key: '31'
     field: /reported_lower_bound/proved_by/0
-  expected_text: wlo2
+  expected_text: Hosono
   start: 0
-  end: 4
-  label: wlo2
+  end: 6
+  label: Hosono
   role: lower-bound-prover
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
+  disposition: resolved
+  evidence:
+  - commit-author
+  - owner-confirmation
+  contributor_id: hiroaki-hosono
+  note: Reviewed packing/frontier/n-031.md [31] /reported_lower_bound/proved_by/0
+    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
+    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
 - origin:
     path: packing/frontier/n-032.md
     record_key: '32'
@@ -19332,14 +19337,19 @@ occurrences:
     path: packing/frontier/n-110.md
     record_key: '110'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Jiahao He
+  expected_text: Hosono
   start: 0
-  end: 9
-  label: Jiahao He
+  end: 6
+  label: Hosono
   role: lower-bound-prover
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
+  disposition: resolved
+  evidence:
+  - commit-author
+  - owner-confirmation
+  contributor_id: hiroaki-hosono
+  note: Reviewed packing/frontier/n-110.md [110] /reported_lower_bound/proved_by/0
+    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
+    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
 - origin:
     path: packing/frontier/n-110.md
     record_key: '110'
@@ -19519,14 +19529,17 @@ occurrences:
     path: packing/frontier/n-122.md
     record_key: '122'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Jiahao He
+  expected_text: Trevor Green
   start: 0
-  end: 9
-  label: Jiahao He
+  end: 12
+  label: Trevor Green
   role: lower-bound-prover
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
+  disposition: resolved
+  evidence:
+  - survey-credit
+  note: Reviewed 2026-10-21 against the named profile sources; the printed source
+    text and credit role are retained.
+  contributor_id: trevor-green
 - origin:
     path: packing/frontier/n-123.md
     record_key: '123'
@@ -19548,14 +19561,17 @@ occurrences:
     path: packing/frontier/n-123.md
     record_key: '123'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Jiahao He
+  expected_text: Trevor Green
   start: 0
-  end: 9
-  label: Jiahao He
+  end: 12
+  label: Trevor Green
   role: lower-bound-prover
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
+  disposition: resolved
+  evidence:
+  - survey-credit
+  note: Reviewed 2026-10-21 against the named profile sources; the printed source
+    text and credit role are retained.
+  contributor_id: trevor-green
 - origin:
     path: packing/frontier/n-123.md
     record_key: '123'
@@ -19592,26 +19608,32 @@ occurrences:
     path: packing/frontier/n-124.md
     record_key: '124'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Jiahao He
+  expected_text: Trevor Green
   start: 0
-  end: 9
-  label: Jiahao He
+  end: 12
+  label: Trevor Green
   role: lower-bound-prover
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
+  disposition: resolved
+  evidence:
+  - survey-credit
+  note: Reviewed 2026-10-21 against the named profile sources; the printed source
+    text and credit role are retained.
+  contributor_id: trevor-green
 - origin:
     path: packing/frontier/n-125.md
     record_key: '125'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Jiahao He
+  expected_text: Trevor Green
   start: 0
-  end: 9
-  label: Jiahao He
+  end: 12
+  label: Trevor Green
   role: lower-bound-prover
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
+  disposition: resolved
+  evidence:
+  - survey-credit
+  note: Reviewed 2026-10-21 against the named profile sources; the printed source
+    text and credit role are retained.
+  contributor_id: trevor-green
 - origin:
     path: packing/frontier/n-126.md
     record_key: '126'
@@ -21874,37 +21896,14 @@ occurrences:
     path: packing/frontier/n-209.md
     record_key: '209'
     field: /reported_upper_bound/found_by/0
-  expected_text: Nate Chaoweeraprasit (itsnaka)
+  expected_text: Evan Daniel
   start: 0
-  end: 30
-  label: Nate Chaoweeraprasit (itsnaka)
+  end: 11
+  label: Evan Daniel
   role: construction-finder
-  disposition: resolved
-  evidence:
-  - source-intake
-  - bibliography
-  contributor_id: nate-chaoweeraprasit
-  note: Reviewed SQUISH source-intake opening and credit plus bibliography authors
-    bind this source span to Nate Chaoweeraprasit (itsnaka); original source label
-    retained.
-- origin:
-    path: packing/frontier/n-209.md
-    record_key: '209'
-    field: /reported_upper_bound/improved_by/0
-  expected_text: Francisco Couzo
-  start: 0
-  end: 15
-  label: Francisco Couzo
-  role: construction-improver
-  disposition: resolved
-  evidence:
-  - primary-byline
-  - bibliography
-  contributor_id: francisco-couzo
-  note: Reviewed packing/frontier/n-209.md [209] /reported_upper_bound/improved_by/0
-    span 0:15. The specific franciscouzo certificate/refinement lineage matches retained
-    acquisition metadata naming Francisco Couzo. Keep packing finder and refinement
-    roles distinct.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-209.md
     record_key: '209'
@@ -21922,20 +21921,6 @@ occurrences:
   note: Reviewed packing/frontier/n-209.md [209] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
-- origin:
-    path: packing/frontier/n-209.md
-    record_key: '209'
-    field: /reported_upper_bound/improved_by/1
-  expected_text: PingYou Ltd
-  start: 0
-  end: 11
-  label: PingYou Ltd
-  role: construction-improver
-  disposition: non-person
-  evidence: []
-  note: 'Corporate credit: the retained packing/resources/web/pingyou-pr574-certificates-2026-10-13/README.md
-    Credit section records the request to credit PingYou Ltd and identifies its unreleased
-    agentic AI offering. No individual identity is inferred from the company label.'
 - origin:
     path: packing/frontier/n-210.md
     record_key: '210'
@@ -22468,30 +22453,14 @@ occurrences:
     path: packing/frontier/n-234.md
     record_key: '234'
     field: /reported_upper_bound/found_by/0
-  expected_text: David Ellsworth
+  expected_text: Evan Daniel
   start: 0
-  end: 15
-  label: David Ellsworth
+  end: 11
+  label: Evan Daniel
   role: construction-finder
-  disposition: resolved
-  evidence:
-  - catalogue-credits
-  - catalogue-byline
-  contributor_id: david-ellsworth
-- origin:
-    path: packing/frontier/n-234.md
-    record_key: '234'
-    field: /reported_upper_bound/improved_by/0
-  expected_text: David Ellsworth
-  start: 0
-  end: 15
-  label: David Ellsworth
-  role: construction-improver
-  disposition: resolved
-  evidence:
-  - catalogue-credits
-  - catalogue-byline
-  contributor_id: david-ellsworth
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-234.md
     record_key: '234'
@@ -22720,28 +22689,14 @@ occurrences:
     path: packing/frontier/n-240.md
     record_key: '240'
     field: /reported_upper_bound/found_by/0
-  expected_text: Francisco Couzo
-  start: 0
-  end: 15
-  label: Francisco Couzo
-  role: construction-finder
-  disposition: resolved
-  evidence:
-  - primary-byline
-  contributor_id: francisco-couzo
-- origin:
-    path: packing/frontier/n-240.md
-    record_key: '240'
-    field: /reported_upper_bound/improved_by/0
   expected_text: Evan Daniel
   start: 0
   end: 11
   label: Evan Daniel
-  role: construction-improver
-  disposition: resolved
-  evidence:
-  - repository-license
-  contributor_id: evan-daniel
+  role: construction-finder
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-240.md
     record_key: '240'
@@ -22759,20 +22714,6 @@ occurrences:
   note: Reviewed packing/frontier/n-240.md [240] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
-- origin:
-    path: packing/frontier/n-240.md
-    record_key: '240'
-    field: /reported_upper_bound/improved_by/1
-  expected_text: PingYou Ltd
-  start: 0
-  end: 11
-  label: PingYou Ltd
-  role: construction-improver
-  disposition: non-person
-  evidence: []
-  note: 'Corporate credit: the retained packing/resources/web/pingyou-pr574-certificates-2026-10-13/README.md
-    Credit section records the request to credit PingYou Ltd and identifies its unreleased
-    agentic AI offering. No individual identity is inferred from the company label.'
 - origin:
     path: packing/frontier/n-241.md
     record_key: '241'
@@ -23253,19 +23194,14 @@ occurrences:
     path: packing/frontier/n-261.md
     record_key: '261'
     field: /reported_upper_bound/found_by/0
-  expected_text: Ryan Xu
+  expected_text: Evan Daniel
   start: 0
-  end: 7
-  label: Ryan Xu
+  end: 11
+  label: Evan Daniel
   role: construction-finder
-  disposition: resolved
-  evidence:
-  - packet
-  - owner-confirmation
-  contributor_id: ryan-xu
-  note: 'Reviewed packing/frontier/n-261.md [261] /reported_upper_bound/found_by/0
-    span 0:7. The cited construction or method derives from ry-xu issue #432 or its
-    documented refinements; the packet and owner confirmation bind ry-xu to Ryan Xu.'
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-261.md
     record_key: '261'
@@ -23283,36 +23219,6 @@ occurrences:
   note: Reviewed packing/frontier/n-261.md [261] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
-- origin:
-    path: packing/frontier/n-261.md
-    record_key: '261'
-    field: /reported_upper_bound/improved_by/0
-  expected_text: Robert Barnett
-  start: 0
-  end: 14
-  label: Robert Barnett
-  role: construction-improver
-  disposition: resolved
-  evidence:
-  - source-intake
-  - bibliography
-  contributor_id: robert-barnett
-  note: Reviewed source credit matches the evidenced person and printed name; the
-    original credit role is retained.
-- origin:
-    path: packing/frontier/n-261.md
-    record_key: '261'
-    field: /reported_upper_bound/improved_by/1
-  expected_text: PingYou Ltd
-  start: 0
-  end: 11
-  label: PingYou Ltd
-  role: construction-improver
-  disposition: non-person
-  evidence: []
-  note: 'Corporate credit: the retained packing/resources/web/pingyou-pr574-certificates-2026-10-13/README.md
-    Credit section records the request to credit PingYou Ltd and identifies its unreleased
-    agentic AI offering. No individual identity is inferred from the company label.'
 - origin:
     path: packing/frontier/n-262.md
     record_key: '262'
@@ -23718,28 +23624,14 @@ occurrences:
     path: packing/frontier/n-273.md
     record_key: '273'
     field: /reported_upper_bound/found_by/0
-  expected_text: Francisco Couzo
-  start: 0
-  end: 15
-  label: Francisco Couzo
-  role: construction-finder
-  disposition: resolved
-  evidence:
-  - primary-byline
-  contributor_id: francisco-couzo
-- origin:
-    path: packing/frontier/n-273.md
-    record_key: '273'
-    field: /reported_upper_bound/improved_by/0
   expected_text: Evan Daniel
   start: 0
   end: 11
   label: Evan Daniel
-  role: construction-improver
-  disposition: resolved
-  evidence:
-  - repository-license
-  contributor_id: evan-daniel
+  role: construction-finder
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-273.md
     record_key: '273'
@@ -23757,20 +23649,6 @@ occurrences:
   note: Reviewed packing/frontier/n-273.md [273] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
-- origin:
-    path: packing/frontier/n-273.md
-    record_key: '273'
-    field: /reported_upper_bound/improved_by/1
-  expected_text: PingYou Ltd
-  start: 0
-  end: 11
-  label: PingYou Ltd
-  role: construction-improver
-  disposition: non-person
-  evidence: []
-  note: 'Corporate credit: the retained packing/resources/web/pingyou-pr574-certificates-2026-10-13/README.md
-    Credit section records the request to credit PingYou Ltd and identifies its unreleased
-    agentic AI offering. No individual identity is inferred from the company label.'
 - origin:
     path: packing/frontier/n-274.md
     record_key: '274'
@@ -35713,279 +35591,86 @@ occurrences:
   role: source-author
   disposition: unresolved
   evidence: []
-  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954)
-    is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665
-    (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human
-    author; owner confirmation of contributor profile pending (issue #1143, review
-    finding F4).'
+  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954) is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665 (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human author; owner confirmation of contributor profile pending (issue #1143, review finding F4).'
 - origin:
     path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
+    record_key: '[Daniel issue 1135 2026-12-05]'
     field: /authors/0
-  expected_text: de Winter
+  expected_text: Daniel
   start: 0
-  end: 9
-  label: de Winter
-  role: source-author
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 0
-  end: 9
-  label: de Winter
-  role: credited-contributor
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 16
-  end: 25
-  label: Ellsworth
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 27
-  end: 29
-  label: Xu
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 31
-  end: 36
-  label: Hajba
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 38
-  end: 46
-  label: Cantrell
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 48
-  end: 53
-  label: Chang
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 55
-  end: 62
-  label: Barnett
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 64
-  end: 75
-  label: PingYou Ltd
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[de Winter exact sides 11 2026-12-02]'
-    field: /credit
-  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
-  start: 77
-  end: 83
+  end: 6
   label: Daniel
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[He derived lower bounds 2026-11-28]'
-    field: /authors/0
-  expected_text: He
-  start: 0
-  end: 2
-  label: He
   role: source-author
   disposition: unresolved
   evidence: []
   note: Identity review pending.
 - origin:
     path: packing/resources/bibliography.yaml
-    record_key: '[He derived lower bounds 2026-11-28]'
+    record_key: '[Daniel issue 1135 2026-12-05]'
     field: /credit
-  expected_text: He after de Winter, Hosono, Tokoharu, Levy
+  expected_text: Daniel
   start: 0
-  end: 2
-  label: He
+  end: 6
+  label: Daniel
   role: credited-contributor
   disposition: unresolved
   evidence: []
   note: Identity review pending.
 - origin:
     path: packing/resources/bibliography.yaml
-    record_key: '[He derived lower bounds 2026-11-28]'
+    record_key: '[Daniel issue 1135 n271 2026-12-05]'
+    field: /authors/0
+  expected_text: Daniel
+  start: 0
+  end: 6
+  label: Daniel
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Daniel issue 1135 n271 2026-12-05]'
     field: /credit
-  expected_text: He after de Winter, Hosono, Tokoharu, Levy
-  start: 9
+  expected_text: Daniel after Couzo, Chaoweeraprasit, Levy
+  start: 0
+  end: 6
+  label: Daniel
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Daniel issue 1135 n271 2026-12-05]'
+    field: /credit
+  expected_text: Daniel after Couzo, Chaoweeraprasit, Levy
+  start: 13
   end: 18
-  label: de Winter
+  label: Couzo
   role: prerequisite
   disposition: unresolved
   evidence: []
   note: Identity review pending.
 - origin:
     path: packing/resources/bibliography.yaml
-    record_key: '[He derived lower bounds 2026-11-28]'
+    record_key: '[Daniel issue 1135 n271 2026-12-05]'
     field: /credit
-  expected_text: He after de Winter, Hosono, Tokoharu, Levy
+  expected_text: Daniel after Couzo, Chaoweeraprasit, Levy
   start: 20
-  end: 26
-  label: Hosono
+  end: 35
+  label: Chaoweeraprasit
   role: prerequisite
   disposition: unresolved
   evidence: []
   note: Identity review pending.
 - origin:
     path: packing/resources/bibliography.yaml
-    record_key: '[He derived lower bounds 2026-11-28]'
+    record_key: '[Daniel issue 1135 n271 2026-12-05]'
     field: /credit
-  expected_text: He after de Winter, Hosono, Tokoharu, Levy
-  start: 28
-  end: 36
-  label: Tokoharu
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[He derived lower bounds 2026-11-28]'
-    field: /credit
-  expected_text: He after de Winter, Hosono, Tokoharu, Levy
-  start: 38
-  end: 42
-  label: Levy
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[wlo2 n31 lower bound 2026-11-26]'
-    field: /authors/0
-  expected_text: wlo2
-  start: 0
-  end: 4
-  label: wlo2
-  role: source-author
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[wlo2 n31 lower bound 2026-11-26]'
-    field: /credit
-  expected_text: wlo2 after Hosono, Tokoharu, Ozden, Levy
-  start: 0
-  end: 4
-  label: wlo2
-  role: credited-contributor
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[wlo2 n31 lower bound 2026-11-26]'
-    field: /credit
-  expected_text: wlo2 after Hosono, Tokoharu, Ozden, Levy
-  start: 11
-  end: 17
-  label: Hosono
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[wlo2 n31 lower bound 2026-11-26]'
-    field: /credit
-  expected_text: wlo2 after Hosono, Tokoharu, Ozden, Levy
-  start: 19
-  end: 27
-  label: Tokoharu
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[wlo2 n31 lower bound 2026-11-26]'
-    field: /credit
-  expected_text: wlo2 after Hosono, Tokoharu, Ozden, Levy
-  start: 29
-  end: 34
-  label: Ozden
-  role: prerequisite
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/resources/bibliography.yaml
-    record_key: '[wlo2 n31 lower bound 2026-11-26]'
-    field: /credit
-  expected_text: wlo2 after Hosono, Tokoharu, Ozden, Levy
-  start: 36
-  end: 40
+  expected_text: Daniel after Couzo, Chaoweeraprasit, Levy
+  start: 37
+  end: 41
   label: Levy
   role: prerequisite
   disposition: unresolved

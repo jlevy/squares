@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:FrontierEvidenceSet/v1
   schema: frontier-evidence.schema.yaml
   status: enforced
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-11-23'
 evidence:
   - id: E-n017-kleddamag-rational-upper
     claim: upper-bound
@@ -69160,7 +69160,186 @@ evidence:
       A sample; it derives no rung. The driver was stopped by the host's limit during
       its last controls, which were rerun alone.
     source_reviewed: '2026-12-02'
-
+  - id: E-evand-1135-certificate-report
+    claim: upper-bound
+    scope:
+      n_values: [209, 229, 234, 240, 261, 271, 273, 308]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Daniel issue 1135 2026-12-05]'
+    certificate: packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/
+    replay_status: not-attempted
+    verifiers: []
+    source_reviewed: '2026-12-07'
+    limitations: >-
+      Evan Daniel's publication on issue 1135 of eight exact rational certificates and
+      eight same-side regularized display views at evand/square-packing@e4fa0bc3 (MIT).
+      The issue reports that the author's two checkers (verify_cert.py and verify_cert2.py)
+      accept all sixteen files, that seven counts (all except 261) are exact KKT points by
+      80-digit numerical evidence, that 261 is not a KKT point and makes no local-optimality
+      claim, and that 308 is rigid. Joost de Winter commented on 5 December confirming an
+      independent replay of all eight certificates. No source program ran here; the
+      maintained replay and blind stage 4 review have separate evidence.
+  - id: E-evand-1135-n271-certificate-report
+    claim: upper-bound
+    scope:
+      n_values: [271]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Daniel issue 1135 n271 2026-12-05]'
+    certificate: packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s271_1204.cert
+    replay_status: not-attempted
+    verifiers: []
+    source_reviewed: '2026-12-07'
+    limitations: >-
+      Separate report evidence for n = 271 under bibliography key
+      [Daniel issue 1135 n271 2026-12-05] so 271 keeps its Couzo and Chaoweeraprasit
+      start-credit chain without attaching those antecedents to the seven new arrangements
+      of issue 1135 (F7 of the 6 December review). No source program ran here.
+  - id: E-evand-1135-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [209, 229, 234, 240, 261, 271, 273, 308]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: shared-components
+    shared_components:
+      - >-
+        the certificate parser and half-angle map of devtools.evand_exact_certificates (the
+        evand-cert adapter), through which both maintained routes read the certificates,
+        written in Evan Daniel's format: its reader's line filter and corner construction are
+        transcribed from Evan Daniel's checkers
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Daniel issue 1135 2026-12-05]'
+    certificate: packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/
+    replay: >-
+      With CPython 3.14.7 on 7 December 2026, devtools.upper_bound_reports
+      evand-issue1135-2026-12-05 certify ran 24 isolated child-process jobs (positive,
+      duplicate-square and outside-container controls for each of the eight counts) on both
+      maintained exact routes (sqpack.witness.exact_verify and
+      devtools.check_rational_witness_independent), recording 1552224 pair decisions
+      in 252.41 route CPU seconds, and check --replay verified the retained
+      receipt(s). All eight positives passed both routes (least wall clearance 5e-21, least
+      pair gap near 1e-20) and all sixteen gross controls were refused.
+      devtools.upper_bound_reports evand-issue1135-2026-12-05 sharp-controls decided every
+      wall-contact, tightest-pair-contact and near-wall control at exact contact and 1e-30
+      past contact on both routes as expected.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    independence:
+      coverage:
+        extent: full
+        unit: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes.
+        checked: 8
+        of: 8
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      clean_room: false
+      shares:
+      - evand-cert parser line filter and corner expression transcribed from Evan Daniel's checkers
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: The project's earlier verification and import lanes.
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: false
+        note: >-
+          The two maintained routes predate issue 1135 and decide feasibility with GMP
+          exact rationals independently of Evan Daniel's checkers, but read the files
+          through the evand-cert adapter whose line filter and corner expression share
+          provenance with the producer's format. Independent re-implementation rests on
+          E-evand-1135-review-exact-feasibility.
+    limitations: >-
+      The two maintained routes share certificate parsing, half-angle conversion, exact
+      rational arithmetic and the separating-axis method with each other and share format
+      transcription with the producer. Finite feasibility only; no KKT, local-optimality,
+      rigidity or global-optimality claim is replayed here.
+    source_reviewed: '2026-12-07'
+  - id: E-evand-1135-review-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [209, 229, 234, 240, 261, 271, 273, 308]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Daniel issue 1135 2026-12-05]'
+    certificate: packing/resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/
+    replay: >-
+      Blind stage 4 review lane r1135-1206 (Gemini, strong tier at medium reasoning),
+      6 December 2026, CPython 3.14.7 in isolated mode (python3 -I -B):
+      packing/resources/web/evand-1135-review-2026-12-06/programs/cleanroom_verify.py
+      (standard library only, written and run before reading any producer or repository
+      verifier code) passed 18/18 analytical self-tests, verified the MIT licence and all
+      16 SHA-256 digests, and decided all 16 certificates (8 primary + 8 regularized views,
+      4,050 squares and 517,408 unordered pairs, no distance filter and no tolerance) by
+      both exact separating axes (Method A) and exact Sutherland-Hodgman convex clipping
+      (Method B) in fractions.Fraction with zero disagreements, plus 112/112 pre-declared
+      sharp and gross controls (out/cleanroom-receipt.json, 348.3 s wall). Maintained
+      cross-checks and 112 maintained sharp/gross controls also matched (out/maintained-receipt.json,
+      868.4 s wall), and house identity and Option D contraction margins were confirmed
+      across all eight counts (out/house-comparison.json, out/contraction-n271-T219-vs-1135.json).
+    replay_status: passed
+    verifiers:
+    - V-evand-1135-review-check
+    independence:
+      coverage:
+        extent: full
+        unit: All sixteen certificates of issue 1135 (eight primary and eight regularized views), every square, wall and pair by two exact methods with 112 controls.
+        checked: 8
+        of: 8
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: Separately prompted stage 4 review lane r1135-1206, strong tier at medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Producer disclosed Claude (Anthropic) assistance under Evan Daniel's direction;
+          the clean-room checker was written by a Gemini (Google) agent in a separate
+          session before opening any producer or repository verifier code and imports only
+          Python's standard library.
+    independence_record: docs/project/reviews/review-2026-12-06-evand-1135-eight.md
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: Gemini AI agent, separately prompted stage 4 review lane r1135-1206
+      note: >-
+        Accepted at all eight counts (minor finding F3 on issue 1135's binary64 prior side
+        print at 308; no blocking or major finding). Confirmed V3/C3 and S3 across all
+        eight bounds.
+    limitations: >-
+      AI-authored clean-room review without a human oversight record; confirms finite exact
+      feasibility, custody, licence, identity, Option D margins and 234 conjecture
+      refutation, and does not replay KKT, local-optimality or rigidity diagnostics.
+    source_reviewed: '2026-12-06'
   - id: E-de-winter-1127-exact11-report
     claim: derived-structure
     scope: {n_values: [55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261]}
