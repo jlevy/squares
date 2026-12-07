@@ -40216,7 +40216,8 @@ issues:
     title: 'Asymptotic bounds for wasted space and square packing deficiency'
     author: Hakkush-07
     opened: '2026-11-30'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40279,6 +40280,14 @@ issues:
       date: '2026-12-02'
       by: jlevy
       kind: acknowledgement
+      reported:
+      - result: wasted-space-half-integer-three-fifths
+      - result: deficiency-three-eighths
+      beads: [think-rdf4]
+    - url: https://github.com/jlevy/squares/issues/1117#issuecomment-7472276309
+      date: '2026-12-07'
+      by: jlevy
+      kind: import
       reported:
       - result: wasted-space-half-integer-three-fifths
       - result: deficiency-three-eighths
