@@ -14263,6 +14263,68 @@ sources:
     controls and an accepted clean-room review. The one certificate is retained as the
     source wrote it, bound to the 1 December pin. Its exact side is below T-343 shrunk to
     first contact, a new result under option D, and it is T-343’s arrangement translated.
+- id: evand-issue1135-2026-12-05
+  title: >-
+    Evan Daniel's certificates at 209, 229, 234, 240, 261, 271, 273 and 308 at e4fa0bc3, issue 1135
+  role: source-repository
+  url: https://github.com/evand/square-packing/tree/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8
+  local: resources/web/evand-issue1135-2026-12-05/
+  source_key: '[Daniel issue 1135 2026-12-05]'
+  scope:
+    n_values:
+    - 209
+    - 229
+    - 234
+    - 240
+    - 261
+    - 271
+    - 273
+    - 308
+  reviewed: '2026-12-07'
+  source_date: '2026-12-05'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+  evidence:
+  - E-evand-1135-certificate-report
+  - E-evand-1135-exact-feasibility
+  - E-evand-1135-review-exact-feasibility
+  notes: >-
+    All 8 primary certificates and 8 same-side regularized display views are retained as the
+    source wrote them at e4fa0bc3, MIT-licensed. T-347 to T-354 record the eight upper bounds at
+    V3/C3, S3, confirmed by the maintained dual-route replay, sharp controls, and the accepted
+    blind stage 4 review of 6 December (docs/project/reviews/review-2026-12-06-evand-1135-eight.md).
+    271 has its own source entry evand-issue1135-2026-12-05-n271 under key
+    [Daniel issue 1135 n271 2026-12-05] carrying its Couzo/Chaoweeraprasit antecedent chain
+    (F7 of the review); this entry's key credits the seven new arrangements.
+- id: evand-issue1135-2026-12-05-n271
+  title: >-
+    Evan Daniel's certificate at 271 at e4fa0bc3, issue 1135, continuing Couzo's #561 and
+    Chaoweeraprasit's #500 SQUISH packing
+  role: source-repository
+  url: https://github.com/evand/square-packing/tree/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8
+  local: resources/web/evand-issue1135-2026-12-05/
+  source_key: '[Daniel issue 1135 n271 2026-12-05]'
+  scope:
+    n_values:
+    - 271
+  reviewed: '2026-12-07'
+  source_date: '2026-12-05'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/evand-issue1135-2026-12-05/acquisition/claims.json
+  evidence:
+  - E-evand-1135-n271-certificate-report
+  - E-evand-1135-exact-feasibility
+  - E-evand-1135-review-exact-feasibility
+  notes: >-
+    The release's certificate at 271, retained in evand-issue1135-2026-12-05 and replayed and
+    reviewed there with the release. It has a key and coverage entry of its own so the seven
+    new arrangements do not inherit 271's Couzo/Chaoweeraprasit start credit (F7 of the review).
 - id: de-winter-s264-upper-bound-2026-12-02
   title: Joost de Winter’s rational refinement of the 264-square packing, issue 1127 Part 2
   role: source-repository
@@ -14675,11 +14737,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-10-17 (T-174).
 - n: 209
-  source_id: pingyou-pr574-certificates-2026-10-13
-  value: '14.94622322644645106'
-  evidence: E-pingyou-574-certificate-report
+  source_id: evand-issue1135-2026-12-05
+  value: '14.9413224412593007'
+  evidence: E-evand-1135-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-10-17 (T-174).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-347).
 - n: 210
   source_id: mishapolk-issue1009-2026-11-16
   value: '14.9712146015881915'
@@ -14705,17 +14767,23 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-21 (T-334).
 - n: 229
-  source_id: evand-regularized-2026-10-20
-  value: '15.6501615138764311'
-  evidence: E-evand-regularized-1020-certificate-report
+  source_id: evand-issue1135-2026-12-05
+  value: '15.6498180822099871'
+  evidence: E-evand-1135-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-10-22 (T-225).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-348).
 - n: 232
   source_id: de-winter-1062-n232-2026-11-21
   value: '15.7595316235401260'
   evidence: E-de-winter-1062-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-22 (T-340).
+- n: 234
+  source_id: evand-issue1135-2026-12-05
+  value: '15.8045549774817811'
+  evidence: E-evand-1135-certificate-report
+  reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
+    a replay here and an accepted review, adopted on 2026-12-07 (T-349).
 - n: 236
   source_id: evand-n236-2026-10-16
   value: '15.8619343906073587'
@@ -14741,11 +14809,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-10-17 (T-174).
 - n: 240
-  source_id: pingyou-pr574-certificates-2026-10-13
-  value: '15.969685337530780336'
-  evidence: E-pingyou-574-certificate-report
+  source_id: evand-issue1135-2026-12-05
+  value: '15.9645935875366801'
+  evidence: E-evand-1135-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-10-17 (T-174).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-350).
 - n: 241
   source_id: couzo-certificates-2026-10-13-in-corpus
   value: '15.9871170951502388'
@@ -14771,11 +14839,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-18 (T-318).
 - n: 261
-  source_id: pingyou-pr574-certificates-2026-10-13
-  value: '16.67877987534290982'
-  evidence: E-pingyou-574-certificate-report
+  source_id: evand-issue1135-2026-12-05
+  value: '16.6710252128082223'
+  evidence: E-evand-1135-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-10-17 (T-174).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-351).
 - n: 262
   source_id: mishapolk-issue1009-2026-11-16
   value: '16.6981150186993945'
@@ -14825,11 +14893,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-20 (T-332).
 - n: 271
-  source_id: evand-n271-2026-10-17
-  value: '16.9489477337136576'
-  evidence: E-evand-664-n271-report
+  source_id: evand-issue1135-2026-12-05-n271
+  value: '16.9489400283711252'
+  evidence: E-evand-1135-n271-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-10-19 (T-219).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-352).
 - n: 272
   source_id: mishapolk-issue1009-2026-11-16
   value: '16.9655011758302151'
@@ -14837,11 +14905,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-18 (T-322).
 - n: 273
-  source_id: pingyou-pr574-certificates-2026-10-13
-  value: '16.983925962650404316'
-  evidence: E-pingyou-574-certificate-report
+  source_id: evand-issue1135-2026-12-05
+  value: '16.9781193634301120'
+  evidence: E-evand-1135-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-10-17 (T-174).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-353).
 - n: 292
   source_id: mishapolk-issue1009-2026-11-16
   value: '17.5900164392300923'
@@ -14915,11 +14983,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-18 (T-326).
 - n: 308
-  source_id: evand-n308-2026-10-19
-  value: '17.9971491212709088'
-  evidence: E-evand-689-n308-report
+  source_id: evand-issue1135-2026-12-05
+  value: '17.9955540473689465'
+  evidence: E-evand-1135-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-10-20 (T-221).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-354).
 superseded_reports:
 - n: 123
   source_id: evand-square-packing-2026-10-05
@@ -15590,17 +15658,17 @@ superseded_reports:
 - n: 209
   source_id: casson-square-packing-2026
   value: '14.95856148981292932'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: The SQUISH reported new packing is smaller than this retained earlier claim.
 - n: 209
   source_id: franciscouzo-square-packing-2026
   value: '14.955041639430016'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: The SQUISH reported new packing is smaller than this retained earlier claim.
 - n: 209
   source_id: franciscouzo-square-packing-2026-10-03
   value: '14.953939011860642'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: The SQUISH reported new packing is smaller than this retained earlier claim.
 - n: 210
   source_id: casson-square-packing-2026
@@ -15657,7 +15725,7 @@ superseded_reports:
 - n: 229
   source_id: evand-square-packing-2026-10-05
   value: '15.656854249492380195363323439334'
-  superseded_by: evand-regularized-2026-10-20
+  superseded_by: evand-issue1135-2026-12-05
   reason: Certifies the catalogue's packing at a side 2.0e-16 above the one it prints, which stays
     the report; since 2026-10-06 it is the verified upper bound, rounded up at the printed precision
     (T-101).
@@ -15692,7 +15760,7 @@ superseded_reports:
 - n: 234
   source_id: evand-square-packing-2026-10-05
   value: '15.822875655532295295409036633375'
-  superseded_by: kingbird-current
+  superseded_by: evand-issue1135-2026-12-05
   reason: Certifies the catalogue's packing at a side 5.3e-15 above the one it prints, which stays
     the report; since 2026-10-06 it is the verified upper bound, rounded up at the printed precision
     (T-101).
@@ -15755,14 +15823,14 @@ superseded_reports:
 - n: 240
   source_id: casson-square-packing-2026
   value: '15.97536577224557242'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: Larger than Francisco Couzo's side at this count; the case record states both sources' dates
     and values; since 2026-10-05 the selected report is Evan Daniel's exact optimum of that packing
     (T-098).
 - n: 240
   source_id: franciscouzo-square-packing-2026
   value: '15.969685337536875'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: Superseded on 2026-10-05 by Evan Daniel's exact optimum of the same packing, certified here
     (T-098).
 - n: 241
@@ -15815,7 +15883,7 @@ superseded_reports:
 - n: 261
   source_id: evand-square-packing-2026-10-05
   value: '16.682926829268292683093658536586'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: Certifies the catalogue's packing at a side 2.7e-15 above the one it prints, which stays
     the report; since 2026-10-06 it is the verified upper bound, rounded up at the printed precision
     (T-101).
@@ -15908,14 +15976,14 @@ superseded_reports:
 - n: 271
   source_id: casson-square-packing-2026
   value: '16.95479445810086716'
-  superseded_by: evand-n271-2026-10-17
+  superseded_by: evand-issue1135-2026-12-05-n271
   reason: Larger than Francisco Couzo's side at this count; the case record states both sources' dates
     and values; since 2026-10-05 the selected report is Evan Daniel's exact optimum of that packing
     (T-098).
 - n: 271
   source_id: franciscouzo-square-packing-2026
   value: '16.950820792633813'
-  superseded_by: evand-n271-2026-10-17
+  superseded_by: evand-issue1135-2026-12-05-n271
   reason: Superseded on 2026-10-05 by Evan Daniel's exact optimum of the same packing, certified here
     (T-098).
 - n: 272
@@ -15941,14 +16009,14 @@ superseded_reports:
 - n: 273
   source_id: casson-square-packing-2026
   value: '16.98811467146214582'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: Larger than Francisco Couzo's side at this count; the case record states both sources' dates
     and values; since 2026-10-05 the selected report is Evan Daniel's exact optimum of that packing
     (T-098).
 - n: 273
   source_id: franciscouzo-square-packing-2026
   value: '16.983925962660670'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: Superseded on 2026-10-05 by Evan Daniel's exact optimum of the same packing, certified here
     (T-098).
 - n: 290
@@ -16153,7 +16221,7 @@ superseded_reports:
 - n: 209
   source_id: evand-square-packing-2026-10-05
   value: '14.953939011857122362887224108935'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: The SQUISH reported new packing is smaller than this retained earlier claim.
 - n: 238
   source_id: evand-square-packing-2026-10-05
@@ -16359,7 +16427,7 @@ superseded_reports:
 - n: 209
   source_id: squish-ten-packings-2026-10-07
   value: '14.9496179522017921'
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
   reason: Complete Gupta source certificate is strictly smaller.
 - n: 154
   source_id: squish-update-2026-10-07
@@ -16558,9 +16626,9 @@ superseded_reports:
 - n: 209
   source_id: gupta-square-packing-refinements-2026-10-08
   value: '14.9496179522003981'
-  reason: The house until 2026-10-11; its certificate stays retained and verified, and T-174's exact
+  reason: The house until 2026-10-11; its certificate stays retained and verified, and T-347's exact
     side is smaller.
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
 - n: 228
   source_id: evand-square-packing-2026-10-05
   value: '15.604602454546056967137037190451'
@@ -16666,9 +16734,9 @@ superseded_reports:
 - n: 261
   source_id: ry-xu-new-packings-2026-10-08
   value: '16.6787798754166788'
-  reason: The house until 2026-10-11; its certificate stays retained and verified, and T-174's exact
+  reason: The house until 2026-10-11; its certificate stays retained and verified, and T-351's exact
     side is smaller.
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
 - n: 181
   source_id: evand-square-packing-2026-10-05
   value: '13.953748821954402498045544433567'
@@ -16690,9 +16758,9 @@ superseded_reports:
 - n: 271
   source_id: evand-square-packing-2026-10-05
   value: '16.950820792624958786450490084388'
-  reason: The house until 2026-10-12; its certificate stays retained and verified, and T-219's exact
+  reason: The house until 2026-10-12; its certificate stays retained and verified, and T-352's exact
     side is smaller.
-  superseded_by: evand-n271-2026-10-17
+  superseded_by: evand-issue1135-2026-12-05-n271
 - n: 272
   source_id: evand-new-arrangements-2026-10-07
   value: '16.968110145769600505005359235592'
@@ -16817,14 +16885,14 @@ superseded_reports:
   source_id: barnett-refinements-2026-10-11
   value: '16.6787798753432078'
   reason: The house from 2026-10-11 until 2026-10-15; its certificate stays retained and verified,
-    and T-174's exact side is smaller.
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+    and T-351's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
 - n: 271
   source_id: squish-500-fourth-request-2026-10-11
   value: '16.9491166878150100'
   reason: The house from 2026-10-12 until 2026-10-15; its certificate stays retained and verified,
-    and T-219's exact side is smaller.
-  superseded_by: evand-n271-2026-10-17
+    and T-352's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05-n271
 - n: 272
   source_id: squish-500-fourth-request-2026-10-11
   value: '16.9655864748376712'
@@ -16907,8 +16975,8 @@ superseded_reports:
   source_id: couzo-certificates-2026-10-12-in-corpus
   value: '16.9489923564512057'
   reason: The house from 2026-10-15 until 2026-10-16; its certificate stays retained and verified,
-    and T-219's exact side is smaller.
-  superseded_by: evand-n271-2026-10-17
+    and T-352's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05-n271
 - n: 302
   source_id: couzo-certificates-2026-10-13-in-corpus
   value: '17.8700138504044644'
@@ -17045,8 +17113,8 @@ superseded_reports:
   source_id: couzo-certificates-2026-10-10
   value: '14.9462232264464511'
   reason: The house from 2026-10-11 until 2026-10-17; its certificate stays retained and verified,
-    and T-174's exact side is smaller.
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+    and T-347's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
 - n: 210
   source_id: evand-square-packing-2026-10-05
   value: '14.973001116587625741983018050468'
@@ -17074,15 +17142,15 @@ superseded_reports:
 - n: 240
   source_id: evand-square-packing-2026-10-05
   value: '15.969685337530780336056074320582'
-  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-174's exact
+  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-350's exact
     side is smaller.
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
 - n: 261
   source_id: pingyou-n261-refinement-2026-10-12
   value: '16.6787798753429099'
   reason: The house from 2026-10-15 until 2026-10-17; its certificate stays retained and verified,
-    and T-174's exact side is smaller.
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+    and T-351's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
 - n: 263
   source_id: evand-regularized-2026-10-10
   value: '16.7331660078993790'
@@ -17116,9 +17184,9 @@ superseded_reports:
 - n: 273
   source_id: evand-square-packing-2026-10-05
   value: '16.983925962650404316108837346991'
-  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-174's exact
+  reason: The house until 2026-10-17; its certificate stays retained and verified, and T-353's exact
     side is smaller.
-  superseded_by: pingyou-pr574-certificates-2026-10-13
+  superseded_by: evand-issue1135-2026-12-05
 - n: 297
   source_id: evand-square-packing-2026-10-05
   value: '17.74041728754380185115320576776'
@@ -17147,8 +17215,8 @@ superseded_reports:
   source_id: evand-record-hunt3-2026-10-10
   value: '17.998269879526255875387992744507'
   reason: The house from 2026-10-11 until 2026-10-17; its certificate stays retained and verified,
-    and T-221's exact side is smaller.
-  superseded_by: evand-n308-2026-10-19
+    and T-354's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
 - n: 155
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '12.95242540695845614'
@@ -17165,8 +17233,8 @@ superseded_reports:
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '16.94899235645120561'
   reason: The house from 2026-10-16 until 2026-10-19; its certificate stays retained and verified,
-    and T-219's exact side is smaller.
-  superseded_by: evand-n271-2026-10-17
+    and T-352's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05-n271
 - n: 204
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '14.80866323438695657'
@@ -17183,8 +17251,8 @@ superseded_reports:
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '17.9982698795262558753'
   reason: The house from 2026-10-17 until 2026-10-20; its certificate stays retained and verified,
-    and T-221's exact side is smaller.
-  superseded_by: evand-n308-2026-10-19
+    and T-354's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
 - n: 270
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '16.92819699332901659'
@@ -17207,8 +17275,8 @@ superseded_reports:
   source_id: evand-n229-dilation-update-2026-10-18
   value: '15.6501615138955532'
   reason: The house from 2026-10-19 until 2026-10-22; its certificate stays retained and verified,
-    and T-225's exact side is smaller.
-  superseded_by: evand-regularized-2026-10-20
+    and T-348's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
 - n: 260
   source_id: couzo-issue678-2026-10-18-in-corpus
   value: '16.6457532505449560'
@@ -17767,6 +17835,48 @@ superseded_reports:
   reason: The house from 2026-11-23 until 2026-12-07; its certificate stays retained and verified,
     and T-355's exact side is smaller.
   superseded_by: de-winter-s264-upper-bound-2026-12-02
+- n: 209
+  source_id: pingyou-pr574-certificates-2026-10-13
+  value: '14.94622322644645106'
+  reason: The house from 2026-10-17 until 2026-12-07; its certificate stays retained and verified,
+    and T-347's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
+- n: 229
+  source_id: evand-regularized-2026-10-20
+  value: '15.6501615138764311'
+  reason: The house from 2026-10-22 until 2026-12-07; its certificate stays retained and verified,
+    and T-348's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
+- n: 240
+  source_id: pingyou-pr574-certificates-2026-10-13
+  value: '15.969685337530780336'
+  reason: The house from 2026-10-17 until 2026-12-07; its certificate stays retained and verified,
+    and T-350's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
+- n: 261
+  source_id: pingyou-pr574-certificates-2026-10-13
+  value: '16.67877987534290982'
+  reason: The house from 2026-10-17 until 2026-12-07; its certificate stays retained and verified,
+    and T-351's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
+- n: 271
+  source_id: evand-n271-2026-10-17
+  value: '16.9489477337136576'
+  reason: The house from 2026-10-19 until 2026-12-07; its certificate stays retained and verified,
+    and T-352's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05-n271
+- n: 273
+  source_id: pingyou-pr574-certificates-2026-10-13
+  value: '16.983925962650404316'
+  reason: The house from 2026-10-17 until 2026-12-07; its certificate stays retained and verified,
+    and T-353's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
+- n: 308
+  source_id: evand-n308-2026-10-19
+  value: '17.9971491212709088'
+  reason: The house from 2026-10-20 until 2026-12-07; its certificate stays retained and verified,
+    and T-354's exact side is smaller.
+  superseded_by: evand-issue1135-2026-12-05
 - n: 264
   source_id: yim-s264-upper-bound-2026-12-01
   value: '16.7721683050355246'

@@ -328,11 +328,14 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
 #: T-344 changed 202 from 26 separating and 44 translating squares to 14 and 84,
 #: and 263 from 12 and 33 to 27 and 143.
 #: T-346 changed 264 from 72 separating and 91 translating squares to 37 and 57.
+#: T-347..T-354 (issue #1135, 7 December 2026) updated the houses at 209, 229, 234, 240,
+#: 261, 271, 273 and 308, moving n=1..324 to 127 separating counts (2647 squares) and 301
+#: translating counts (7750 squares).
 #: T-355 changed 264 from 37 separating and 57 translating squares to 16 and 88.
 SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
     "n=1..100": (29, 112, 86, 584),
     "n=1..200": (70, 536, 182, 2443),
-    "n=1..324": (128, 2572, 302, 7462),
+    "n=1..324": (127, 2626, 301, 7781),
 }
 UNDETERMINED_BY_MISS = (28,)
 #: The cases the two sampled sweeps re-derive on every pull request, computed here from

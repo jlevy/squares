@@ -974,9 +974,11 @@ def _sources() -> dict[str, Source]:
         packet_source("T-195", "pingyou-pr622-certificate-2026-10-15"),
         packet_source("T-197", "evand-n155-explorer-2026-10-17"),
         packet_source("T-218", "evand-n236-2026-10-16"),
-        packet_source("T-219", "evand-n271-2026-10-17"),
+        # The pass of 7 December 2026 (think-kfx0) moved 271, T-219's only house, to T-352,
+        # so T-219 is no source here now.
         packet_source("T-220", "evand-n183-subgrid-2026-10-19"),
-        packet_source("T-221", "evand-n308-2026-10-19"),
+        # The pass of 7 December 2026 (think-kfx0) moved 308, T-221's only house, to T-354,
+        # so T-221 is no source here now.
         packet_source("T-222", "evand-n154-sweep-2026-10-20"),
         # The adoption of 9 November 2026 (think-he66) moved 270, T-224's only count, to
         # T-283, so T-224 is no source here now.
@@ -1123,6 +1125,22 @@ def _sources() -> dict[str, Source]:
         # T-346 and 633.09x T-343's contraction margin) moved it on. 264 was T-343's and
         # T-346's only count, so neither is a source here now.
         packet_source("T-355", "de-winter-s264-upper-bound-2026-12-02"),
+        # The pass of 7 December 2026 (think-kfx0) moved 209, 229, 234, 240, 261, 271, 273
+        # and 308 to Evan Daniel's eight certificates of issue 1135, T-347 to T-354: seven
+        # new arrangements under [Daniel issue 1135 2026-12-05] (refuting 234's conjectured
+        # optimum) and at 271 a further arrangement under its own key carrying the
+        # Couzo/Chaoweeraprasit start chain (F7 of the 6 December review).
+        packet_source("T-347", "evand-issue1135-2026-12-05"),
+        packet_source("T-348", "evand-issue1135-2026-12-05"),
+        packet_source("T-349", "evand-issue1135-2026-12-05"),
+        packet_source("T-350", "evand-issue1135-2026-12-05"),
+        packet_source("T-351", "evand-issue1135-2026-12-05"),
+        _keyed(
+            packet_source("T-352", "evand-issue1135-2026-12-05"),
+            "[Daniel issue 1135 n271 2026-12-05]",
+        ),
+        packet_source("T-353", "evand-issue1135-2026-12-05"),
+        packet_source("T-354", "evand-issue1135-2026-12-05"),
         # The pass of 21 November 2026 (think-8yyy) moved 199 and 172 to Joost de Winter's
         # issues 939 and 946 (T-285, T-286), T-284's and T-282's packings re-solved to the
         # exact local optimum of T-282's arrangement, new results under the owner's option D
@@ -1331,23 +1349,24 @@ ADOPTED: dict[int, str] = {
     206: "T-174",
     207: "T-174",
     208: "T-174",
-    209: "T-174",
+    209: "T-347",
     210: "T-317",
     211: "T-188",
     227: "T-225",
     228: "T-334",
-    229: "T-225",
+    229: "T-348",
     232: "T-340",
+    234: "T-349",
     236: "T-218",
     237: "T-295",
     238: "T-174",
     239: "T-174",
-    240: "T-174",
+    240: "T-350",
     241: "T-182",
     258: "T-193",
     259: "T-337",
     260: "T-318",
-    261: "T-174",
+    261: "T-351",
     262: "T-319",
     263: "T-344",
     264: "T-355",
@@ -1355,9 +1374,9 @@ ADOPTED: dict[int, str] = {
     268: "T-331",
     269: "T-297",
     270: "T-332",
-    271: "T-219",
+    271: "T-352",
     272: "T-322",
-    273: "T-174",
+    273: "T-353",
     292: "T-323",
     293: "T-271",
     295: "T-324",
@@ -1369,7 +1388,7 @@ ADOPTED: dict[int, str] = {
     305: "T-342",
     306: "T-174",
     307: "T-326",
-    308: "T-221",
+    308: "T-354",
 }
 NUMBERS = tuple(sorted(ADOPTED))
 #: The counts a later pass adopted, by the day it did; every other count of `ADOPTED` was
@@ -1625,7 +1644,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-11-21": frozenset({90, 109, 172, 179, 199, 228, 259, 305}),
     "2026-11-22": frozenset({202, 232, 263}),
     "2026-11-23": frozenset({127, 264, 305}),
-    "2026-12-07": frozenset({264}),
+    "2026-12-07": frozenset({209, 229, 234, 240, 261, 264, 271, 273, 308}),
 }
 
 

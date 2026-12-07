@@ -563,6 +563,10 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-308",
         # T-346 superseded T-343 at its only count, 264, on 7 December 2026.
         "T-343",
+        # T-352 superseded T-219 at its only count, 271, and T-354 superseded T-221 at its
+        # only count, 308, on 7 December 2026 (issue 1135, think-kfx0).
+        "T-219",
+        "T-221",
         # T-355 superseded T-346 at its only count, 264, on 7 December 2026.
         "T-346",
     }

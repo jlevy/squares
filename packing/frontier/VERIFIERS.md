@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **318** programs: **59** external and **259** first-party; **225** decide claims and **93** check premises.
-- **845** of **1100** evidence entries name the programs that verified them: 434 independently re-implemented, 329 reproduced with the producer’s code, 58 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **319** programs: **59** external and **260** first-party; **226** decide claims and **93** check premises.
+- **847** of **1104** evidence entries name the programs that verified them: 435 independently re-implemented, 329 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 164 | 171 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 154 | 169 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 165 | 179 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 155 | 177 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -338,6 +338,7 @@ second implementation agrees.
 | [`V-karakus-asymptotic-lean`](#v-karakus-asymptotic-lean) | Hakkush-07/square-packing Lean 4 development (SquarePacking) | Hakan Karakuş | external | decides | 0 | 0 |
 | [`V-karakus-1117-review-bridge`](#v-karakus-1117-review-bridge) | Bridge.lean | Squares Project (Levy) | first-party | premises | 0 | 0 |
 | [`V-karakus-1117-review-manuscript-checks`](#v-karakus-1117-review-manuscript-checks) | r1117_manuscript_checks.py | Squares Project (Levy) | first-party | premises | 0 | 0 |
+| [`V-evand-1135-review-check`](#v-evand-1135-review-check) | cleanroom_verify.py | Squares Project (Levy) | first-party | decides | 1 | 8 |
 | [`V-r1127-n264-review-check`](#v-r1127-n264-review-check) | clean_verify_n264.py with compare_records.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-zeng-1133-review-witness-exact`](#v-zeng-1133-review-witness-exact) | r1133_witness_exact.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-zeng-1133-review-bounds-audit`](#v-zeng-1133-review-bounds-audit) | r1133_bounds_audit.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
@@ -1693,6 +1694,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-ozden-1099-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | T-343 |
 | `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
 | `E-geiserx-1037-quadratic-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both original quadratic configurations and their two full-certificate gross controls. | T-344 |
+| `E-evand-1135-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 8 of 8: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
 | `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
 
 ### `V-check-rational-witness-independent`
@@ -1861,6 +1863,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-squares-project-regularized-n305-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: all walls and unordered square pairs in the retained packing | T-342 |
 | `E-ozden-1099-exact-feasibility` | replayed here | reproduced with the producer’s code | full, 1 of 1: Every square, wall and pair in the retained 264-square witness. | T-343 |
 | `E-yim-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-346 |
+| `E-evand-1135-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 8 of 8: All eight primary certificates at 209, 229, 234, 240, 261, 271, 273 and 308, every square, wall and pair on both maintained routes. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
 | `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
@@ -6170,6 +6173,21 @@ Standard-library check of elementary manuscript steps for issue #1117: exact rat
 - Note: Written and run on 2 December 2026 by the blind stage 4 review of issue #1117 (think-xmjq); receipt at web/karakus-1117-review-2026-12-02/out/manuscript-checks.json.
 
 No evidence entry names it yet.
+
+### `V-evand-1135-review-check`
+
+**cleanroom_verify.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+The accepted stage 4 review's clean-room exact rational checker for Evan Daniel's sixteen certificates of issue 1135 (eight primary certificates and eight regularized views at 209, 229, 234, 240, 261, 271, 273 and 308), importing only Python's standard library. It checks strict ASCII format, SHA-256 digests, unit norms, exact shoelace areas, wall containment, and all 517,408 unordered pairs with no distance filter and no tolerance by both separating axes (Method A) and exact Sutherland-Hodgman convex clipping (Method B), requiring full agreement, plus 18 analytical self-tests and 112 pre-declared sharp and gross negative controls.
+
+- Source: [`packing/resources/web/evand-1135-review-2026-12-06/programs/cleanroom_verify.py`](../../packing/resources/web/evand-1135-review-2026-12-06/programs/cleanroom_verify.py), [`packing/resources/web/evand-1135-review-2026-12-06/programs/maintained_verify.py`](../../packing/resources/web/evand-1135-review-2026-12-06/programs/maintained_verify.py), [`packing/resources/web/evand-1135-review-2026-12-06/programs/compare_houses.py`](../../packing/resources/web/evand-1135-review-2026-12-06/programs/compare_houses.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-evand-1135-eight.md`](../../docs/project/reviews/review-2026-12-06-evand-1135-eight.md)
+- Independence: its authors read mathematics, specification, certificate-format, producer-output; it shares none of the producer’s code; written by Gemini (Google) (Separately prompted stage 4 review lane r1135-1206, strong tier at medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, The producer disclosed Claude (Anthropic) assistance under Evan Daniel's direction; the review checker was written by a Gemini (Google) agent in a separate session before opening any producer or repository verifier code, importing only Python's standard library.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-evand-1135-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 8 of 8: All sixteen certificates of issue 1135 (eight primary and eight regularized views), every square, wall and pair by two exact methods with 112 controls. | T-347, T-348, T-349, T-350, T-351, T-352, T-353, T-354 |
 
 ### `V-r1127-n264-review-check`
 
