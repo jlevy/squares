@@ -6660,6 +6660,20 @@ sources:
       MIT for derived certificate data (with source/HOSONO-LICENSE preserved) and code, and
       CC BY 4.0 for receipts and write-ups. Retained in web/wlo2-n31-lower-5978-2026-11-26/
       (with bulk receipt archives pinned by SHA-256 under OR-18).
+  - key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-20'
+    lineage: independent
+    credit: de Winter after jazivxt, Ozden
+    note: Joost de Winter's unedited 20 November issue 1038 follow-up credits jazivxt's public layout, Doğa
+      Özden's starting exact certificate, and refinement and algebraic reconstruction to Codex under de
+      Winter's direction. The original finder and the connection to Nevska's leaderboard entry remain unresolved.
+      The rational and algebraic siblings are one contribution. Preserve supplied Apache 2.0, CC BY 4.0
+      and Özden notices; a separate explicit licence for the new contribution is unresolved.
+
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

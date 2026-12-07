@@ -70629,3 +70629,116 @@ evidence:
       30-of-5,925 direction sample plus full r = 0 and decides nothing about the remaining
       5,895 rotated directions; it sets no rung on its own.
     source_reviewed: '2026-12-07'
+  - id: E-de-winter-1038-algebraic-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 228
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    certificate: packing/resources/web/de-winter-1038-followup-2026-11-20/source/n228_algebraic.json.gz
+    replay_status: not-attempted
+    verifiers: []
+    limitations: The author reports exact feasibility at S=15+t. This source atom records the report;
+      the separately listed native and independent atoms carry the project executions. Contributor verification
+      programs are not retained or registered here. Original-finder attribution and the Nevska leaderboard
+      connection remain unresolved.
+    source_reviewed: '2026-11-22'
+  - id: E-de-winter-1038-algebraic-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 228
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    certificate: packing/resources/web/de-winter-1038-followup-2026-11-20/source/n228_algebraic.json.gz
+    replay: receipts/native-algebraic.json retains the original maintained exact_verify positive and full-n228
+      duplicate-square-overlap and shifted-outside controls. Each complete job examined all 25,878 pairs;
+      the positive passed and both controls failed. The resumed completed jobs total 365.26 seconds of
+      summed job wall time and 172.12 CPU seconds; the interrupted first control is disclosed in the packet.
+      This is one deciding field route.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-n228-algebraic-reader
+    independence_record: docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+    independence:
+      coverage:
+        extent: full
+        unit: The original n228 degree-seven certificate and both full-n228 gross mutations through the
+          maintained exact field route.
+        checked: 1
+        of: 1
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: The maintained deciding verifier is attributed to earlier project lanes in the existing
+          verifier and intake records; exact historical model and tier attribution was not reconstructed.
+      - kind: ai
+        system: Codex (OpenAI)
+        setting: Current source-reader and integration lane; the reader uses maintained Witness/v2 conversion
+          and does not decide geometric inequalities.
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: The source credits Codex. The maintained deciding code predates this attachment and the
+          attachment reader reuses no contributor verification program. This is an independent implementation
+          relative to the contributor, with disclosed project-code exposure.
+    limitations: Finite feasibility of the original algebraic witness only. The attachment adapter binds
+      original mathematical bytes and creates a lossless fact; it does not provide another geometric method.
+      The rational sibling has separate rational executions and is not a second algebraic verifier. No
+      optimality or finder-priority claim.
+    source_reviewed: '2026-11-22'
+  - id: E-de-winter-1038-independent-algebraic-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 228
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n228 algebraic certificate 2026-11-20]'
+    certificate: packing/resources/web/de-winter-1038-followup-2026-11-20/source/n228_algebraic.json.gz
+    replay: 'The unchanged frozen checker.py.txt accepted the original certificate in full-1.receipt.json.gz:
+      228 units, 3,648 corner-wall inequalities, all four axes for all 25,878 unordered pairs and all
+      eleven predeclared controls. The admission audit binds the original decoded source digest and complete
+      pair roster. Runtime was 40.49 seconds in the checker and 41.05 seconds under supervision, with
+      pressure 1 and 0.14 GiB peak sampled process-tree footprint; both processes exited zero.'
+    replay_status: passed
+    verifiers:
+    - V-n228-independent-review
+    independence_record: docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+    independence:
+      coverage:
+        extent: full
+        unit: The original degree-seven 228-square certificate, with every unit, wall and unordered pair
+          plus all eleven predeclared controls.
+        checked: 1
+        of: 1
+    limitations: The freeze discloses earlier independent rational code/review, maintained verdict and
+      field metadata, some original encoding and a successful sample. The full successor preserves the
+      sample arithmetic and predicates. This is an independently implemented exact feasibility check with
+      disclosed prior exposure, not an entirely blind authoring claim, a distinct mathematical method
+      or an optimality proof.
+    source_reviewed: '2026-11-22'

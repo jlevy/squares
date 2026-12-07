@@ -1484,19 +1484,19 @@
       "url": "https://github.com/evand/square-packing/blob/0075967bace18a3deabcc0baa64c2fb294fc80a0/search/regularize/lists/certs/n-227.cert.gz"
     },
     {
-      "attribution": "Doğa Özden, https://github.com/kenaznia-doga/s228-upper-bound-1559604311/blob/46ab8bf425f5cad886a8bc4023bfff904f43af99/n-228-candidate.yaml at 46ab8bf425f5cad886a8bc4023bfff904f43af99",
+      "attribution": "jazivxt; Doğa Özden; refinement by Joost de Winter with Codex, https://github.com/user-attachments/files/35176109/squaremath_n228_exact_algebraic.zip#n228_algebraic.json at attachment-sha256:5e0c62d9ad52b1afd78929e55e2fabf8d21f37fbe5f6e6c5a105f013ab970bd2",
       "kind": "packet-derived-facts",
-      "license_status": "CC-BY-4.0",
+      "license_status": "no-licence-published",
       "listed_n": [
         228
       ],
       "n": 228,
-      "path": "resources/web/ozden-s228-upper-bound-2026-11-18/source/n-228-candidate.yaml",
-      "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-20",
+      "path": "resources/web/de-winter-1038-followup-2026-11-20/facts/alg-n-228.yaml.gz",
+      "raw_asset_retained": false,
+      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
+      "retrieved": "2026-11-22",
       "source_n": 228,
-      "url": "https://github.com/kenaznia-doga/s228-upper-bound-1559604311/blob/46ab8bf425f5cad886a8bc4023bfff904f43af99/n-228-candidate.yaml"
+      "url": "https://github.com/user-attachments/files/35176109/squaremath_n228_exact_algebraic.zip#n228_algebraic.json"
     },
     {
       "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s229_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",

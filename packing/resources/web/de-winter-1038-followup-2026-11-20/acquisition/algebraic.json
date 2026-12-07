@@ -1,0 +1,25 @@
+{
+  "format": "algebraic-witness-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1038#issuecomment-7046716722",
+  "author": "jazivxt; Do\u011fa \u00d6zden; refinement by Joost de Winter with Codex",
+  "source_key": "[de Winter n228 algebraic certificate 2026-11-20]",
+  "receipt_format": "n228-later-1038-algebraic-native-v1",
+  "witness_prefix": "W-228-algebraic-refinement",
+  "claim_limitations": "Finite feasibility of 228 unit squares at the exact degree-seven side 15+t. Public compilation credited to jazivxt, starting exact certificate to Do\u011fa \u00d6zden, and refinement and algebraic reconstruction to Joost de Winter with Codex. The original finder remains unresolved. No optimality, stationarity or historical-priority claim.",
+  "read_on": "2026-12-07",
+  "read_at_main": "2e24d0d3bd7eec82cffebe8d82e3b6a43ed038de",
+  "witnesses": [
+    {
+      "n": 228,
+      "path": "source/n228_algebraic.json.gz",
+      "form": "witness-v2-json-gzip",
+      "fact": "facts/alg-n-228.yaml",
+      "degree": 7,
+      "first_committed": "2026-11-20T17:53:48Z"
+    }
+  ],
+  "replayed": [
+    228
+  ],
+  "pending": []
+}

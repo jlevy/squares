@@ -74,7 +74,7 @@ from typing import Any, Literal, NamedTuple, cast
 from devtools import algebraic_witness_reports as fields
 from devtools import couzo_678_replay as couzo_678
 from devtools import evand_arrangement_reports as kernel
-from devtools import exact_sides, n179_algebraic_report, retained_data
+from devtools import exact_sides, n179_algebraic_report, n228_algebraic_report, retained_data
 from devtools import geiserx_1037_algebraic_report as geiserx_1037
 from devtools import squish_second_update_house_links as house
 from devtools import upper_bound_reports as reports
@@ -485,6 +485,20 @@ def _field_origin(packet: Path, n: int) -> Origin:
             raw_asset_retained=False,
             retention_policy=DERIVED_RETENTION,
         )
+    if n228_algebraic_report.accepts(packet):
+        witness = n228_algebraic_report.read_witness(packet, n)
+        metadata = witness["source"]
+        return Origin(
+            key=n228_algebraic_report.SOURCE_KEY,
+            path=_field_stored(packet, n),
+            url=metadata["url"],
+            revision=metadata["revision"],
+            retrieved=metadata["retrieved"],
+            author="jazivxt; Doğa Özden; refinement by Joost de Winter with Codex",
+            licence_status=NO_LICENCE,
+            raw_asset_retained=False,
+            retention_policy=DERIVED_RETENTION,
+        )
     record = _record(packet)
     source = record["sources"][0]
     declaration = _fields(packet)
@@ -514,6 +528,10 @@ def _field_inputs(packet: Path, numbers: Sequence[int]) -> tuple[Path, ...]:
         for n in numbers:
             n179_algebraic_report.require_count(n)
         return n179_algebraic_report.inputs(packet)
+    if n228_algebraic_report.accepts(packet):
+        for n in numbers:
+            n228_algebraic_report.require_count(n)
+        return n228_algebraic_report.inputs(packet)
     paths = [packet / fields.DECLARATION, packet / reports.acquire_source.RECORD]
     if any("form" in _field_row(packet, n) for n in numbers):
         paths.append(REPO / _record(packet)["sources"][0]["subtree_manifest"])
@@ -1094,8 +1112,10 @@ def _sources() -> dict[str, Source]:
         # i1038 (think-91fu) moved 228 on to Doğa Özden's issue 1038 (T-334) in the pass of 21
         # November 2026. His exact certificate of the public snapshot jazivxt published
         # lies below T-301 contracted to first contact (Option D, think-b0w5). 228 was
-        # T-301's only count, so T-301 is no source here now.
-        packet_source("T-334", "ozden-s228-upper-bound-2026-11-18"),
+        # T-301's only count, so T-301 is no source here now. The pass of 7 December 2026
+        # (think-d4b0) moved 228 on to Joost de Winter's degree-seven algebraic follow-up
+        # (T-368), 9.6587e-14 below T-334 contracted to first contact; 228 was T-334's only
+        # count, so T-334 is no source here now.
         # The same lane moved 147, first adopted here, from the case record's own house (the
         # Kingbird catalogue's 45-degree packing, verified by T-155's exact ceiling) to his
         # issue 985 (T-302), one band period cut from Evan Daniel's n = 229 packing.
@@ -1172,6 +1192,8 @@ def _sources() -> dict[str, Source]:
         sources.append(field_source(result, n179_algebraic_report.PACKET_NAME, (179,)))
     if result := geiserx_1037.registered_result():
         sources.append(field_source(result, geiserx_1037.PACKET_NAME, geiserx_1037.COUNTS))
+    if result := n228_algebraic_report.registered_result():
+        sources.append(field_source(result, n228_algebraic_report.PACKET_NAME, (228,)))
     found = {source.result: source for source in sources}
     # Two results may read one packet (T-181 and T-182 both read issue 586's), so the
     # sources are keyed by result, not by source key.
@@ -1353,7 +1375,7 @@ ADOPTED: dict[int, str] = {
     210: "T-317",
     211: "T-188",
     227: "T-225",
-    228: "T-334",
+    228: "T-368",
     229: "T-348",
     232: "T-340",
     234: "T-349",
@@ -1644,7 +1666,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     "2026-11-21": frozenset({90, 109, 172, 179, 199, 228, 259, 305}),
     "2026-11-22": frozenset({202, 232, 263}),
     "2026-11-23": frozenset({127, 264, 305}),
-    "2026-12-07": frozenset({209, 229, 234, 240, 261, 264, 271, 273, 308}),
+    "2026-12-07": frozenset({209, 228, 229, 234, 240, 261, 264, 271, 273, 308}),
 }
 
 

@@ -229,6 +229,13 @@ allowlist:
       against their acquired byte counts and SHA-256 digests after bounded
       decompression. The derived facts and native receipt rosters are compared
       structurally.
+  - path: packing/devtools/n228_algebraic_report.py
+    kind: download
+    boundary: >-
+      The original JSON member from de Winter's issue 1038 ZIP attachment is
+      checked against its acquisition digest after bounded gzip decompression.
+      The gzip wrapper is storage only. Derived geometry and its retained witness
+      are compared structurally, with no hash of a repository-generated fact.
   - path: packing/devtools/n179_algebraic_report.py
     kind: download
     boundary: >-

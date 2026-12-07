@@ -280,6 +280,59 @@ REVIEW_1031 = (
 
 #: Each adopted result, as its register entry and its review describe it.
 RESULTS: dict[str, Prose] = {
+    "T-368": Prose(
+        author="Joost de Winter",
+        reported=(
+            "in the [20 November follow-up to issue 1038]"
+            "(https://github.com/jlevy/squares/issues/1038#issuecomment-7046716722)"
+        ),
+        producer_route=False,
+        ai=(
+            "The source credits Codex under Joost de Winter’s direction with the "
+            "refinement and algebraic reconstruction."
+        ),
+        lineage=(
+            "The source identifies jazivxt’s public Kaggle submission as the layout and "
+            "Doğa Özden’s T-334 as the starting exact certificate. The original input in "
+            "the new attachment is byte-identical to the retained T-334 source. T-334 "
+            "and its earlier certificate credit remain history. The rational and "
+            "degree-seven certificates in the later follow-up are two forms of one "
+            "dated contribution; this house uses the stronger degree-seven side. The "
+            "[exact scalar comparison]"
+            "(../resources/web/de-winter-1038-followup-2026-11-20/"
+            "receipts/side-comparison.json) "
+            "places it about 1.72780877985e-61 below its rational sibling, which is "
+            "about 9.6587073354e-14 below T-334 contracted to first contact. The "
+            "[report-order disposition]"
+            "(../resources/web/de-winter-1038-followup-2026-11-20/review/report-order.json) "
+            "admits that later contribution under Option D.\n\n"
+            "An earlier held local solve printed a limiting side agreeing with this "
+            "algebraic side through 63 fractional places, but its exact-limit output "
+            "has no valid certificate. Its retained rational view is above both "
+            "submitted sides. The earlier scalar check proved root isolation, "
+            "irreducibility and ordering; the complete executions cited here establish "
+            "finite geometry. Scalar agreement does not establish pose identity with "
+            "the held solve. The original finder and the connection to Nevska’s "
+            "side-only leaderboard entry remain unresolved; no historical priority "
+            "or superiority over an unrounded leaderboard value is claimed."
+        ),
+        third_route=False,
+        confirmation="independently re-implemented, with prior exposure disclosed",
+        field_routes=(
+            "`sqpack`’s maintained exact field verifier accepted the original "
+            "degree-seven witness and rejected its whole-input duplicate-square and "
+            "outside-box controls, each after 25,878 pair decisions. The separately "
+            "authored degree-seven checker proved all 228 unit bases, 3,648 corner-wall "
+            "inequalities and all four axes for each of the 25,878 unordered pairs; "
+            "its eleven predeclared controls behaved as expected. It uses separate "
+            "parser, quotient-field arithmetic and separation code. Its frozen "
+            "authoring record discloses exposure to the earlier independent rational "
+            "implementation, the maintained verdict and field metadata, and a small "
+            "part of the source encoding. This is an independent implementation with "
+            "prior exposure, not an entirely blind authoring claim."
+        ),
+        field_squares="its centre and two orthonormal unit edge vectors",
+    ),
     "T-338": Prose(
         author="Joost de Winter",
         reported=(
@@ -4862,11 +4915,14 @@ CREDITS: dict[int, Credit] = {
     # 96 squares beyond a tenth. The issue asks that Couzo's packing be credited as the start,
     # so the phrase names it, as the 156 and 268 phrases name the packings their strip cuts
     # were taken from, and names the packing it is below, as the 179 and 269 phrases do.
-    # The pass of 21 November 2026 adopted T-334 from issue 1038 (think-91fu). The
-    # case names jazivxt's public snapshot and Özden's certificate. Finder and priority
-    # need evidence beyond the measured assignment to T-301.
+    # T-334 records Özden's starting exact certificate of jazivxt's public snapshot.
+    # T-368 records de Winter's later refinement and degree-seven reconstruction.
+    # The finder and leaderboard priority remain unresolved; no pose identity is assumed.
     228: Credit(
-        (), (), "the packing in jazivxt’s public Kaggle submission as Doğa Özden certified it"
+        (),
+        ("Joost de Winter",),
+        "the packing in jazivxt’s public Kaggle submission, certified by Doğa Özden "
+        "and refined and algebraically reconstructed by Joost de Winter with Codex",
     ),
     # Evan Daniel's display regularization (T-225, adopted on 22 October 2026) of his own
     # issue-674 packing (T-199), polished to its exact side 1.91e-11 below #674's

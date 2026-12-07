@@ -2742,7 +2742,9 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     regularization certificates, outside their construction credit fields.
     T-343 adds Özden's improvement credit at 264 and the print holds his name there too.
     T-346 briefly added Kaelan Yim's at 264, and T-355 replaces it with Joost de Winter's
-    refinement (a name already printed), leaving Kodaj, JoeGun and Özden held at 264."""
+    refinement (a name already printed), leaving Kodaj, JoeGun and Özden held at 264.
+    T-368 replaces T-334 at 228 and credits Joost de Winter as improver, a name already
+    printed, so 228 no longer falls back to Özden and leaves the hold."""
     held = known_best_builder.PRINT_CREDIT_HELD
     assert held == {
         **dict.fromkeys((202, 259, 263), ("Sergio Fernández Rubio",)),
@@ -2750,7 +2752,6 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
             (156, 172, 179, 180, 199, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)
         ),
         147: ("Roberto Ono",),
-        228: ("Doğa Özden",),
         90: ("jazivxt",),
         109: ("Samanyu-dev",),
         **dict.fromkeys((204, 232, 305), ("Tomáš Kodaj", "JoeGun")),
@@ -2770,7 +2771,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (259, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (263, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (147, ["Roberto Ono"], ["Mishapolk"]),
-        (228, [], []),
+        (228, [], ["Joost de Winter"]),
         (127, ["Joost de Winter"], []),
         (204, ["Tomáš Kodaj"], ["JoeGun"]),
         (232, ["Tomáš Kodaj"], ["JoeGun"]),

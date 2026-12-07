@@ -1,0 +1,45 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/algebraic_witness_reports.py
+  - packing/devtools/build_known_best_atlas.py
+  - packing/devtools/n228_algebraic_report.py
+  - packing/devtools/select_houses.py
+  - packing/devtools/upper_bound_houses.py
+  - packing/devtools/upper_bound_reports.py
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Registers Joost de Winter's 20 November issue #1038 degree-7 algebraic follow-up
+  packing at n=228 as T-368 (V3/C3, S2, 9.6587e-14 below T-334 contracted to first
+  contact), adopts it as the n=228 house in place of T-334 with its exact same-side
+  regularize_grid_slack/3 view (grid-slack-adopt-2026-12-07-n228-grid-deg0p5, light
+  98->1, uneven 125->20, near-axis 23->0, house/stage sides 201/555->632/654), and
+  removes n=228 from PRINT_CREDIT_HELD because Joost de Winter is already printed.
+  Against baseline 2e24d0d3bd7eec82cffebe8d82e3b6a43ed038de,
+  devtools.compare_paper_renders rendered each of the four papers twice with this
+  branch's candidate inputs and once with the baseline bytes swapped in for all 11
+  modified paths (leaving the newly added unimported n228_algebraic_report.py unused).
+  The Optimality Review, the Threshold-Bound Review and the Methods Survey are 43 files
+  each, byte-identical across the three renders. The Lower-Bounds Explainer is 55 files,
+  deterministic, and differs from the baseline only in the live register tally (346 to
+  347 results, with the apparently-new count unchanged at 34) in
+  papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md, as in
+  2026-12-07-i264-think-5wwa-yim-n264.yaml. All inputs were restored after each baseline
+  render. No PDF was printed and no paper's version changes.

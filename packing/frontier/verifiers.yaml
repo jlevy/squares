@@ -11610,3 +11610,60 @@ verifiers:
     note: >-
       Receipt retained at
       packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json.
+  - id: V-n228-algebraic-reader
+    program: devtools.n228_algebraic_report
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: premises
+    source:
+    - packing/devtools/n228_algebraic_report.py
+    summary: Admits only the n228 attachment, binds its decoded original JSON to the retained ZIP member
+      and comment, preserves its exact degree-seven field, side and all 228 centered bases, and compares
+      the rebuilt Witness/v2 fact and declaration. It supplies the existing exact-side and house interfaces
+      and decides no geometric inequality.
+  - id: V-n228-independent-review
+    program: checker.py.txt (frozen degree-seven full-corpus successor)
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    source:
+    - packing/resources/web/de-winter-1038-followup-2026-11-20/review/independent-degree-seven/checker.py.txt
+    summary: Independently written GMP-rational quotient arithmetic, Rabin irreducibility modulo 3, rational
+      Sturm root isolation and interval signs; exact unit bases, all 3,648 corner-wall inequalities, four
+      axes for every one of 25,878 pairs, and eleven predeclared controls. The full successor preserves
+      all 32 arithmetic, geometry and control definitions from the frozen sample.
+    independence_record: docs/project/reviews/review-2026-11-22-de-winter-1038-n228-degree-seven.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      - earlier-review
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Codex (OpenAI)
+        setting: Separately prompted independent-checker author resume_228_review; the frozen record does
+          not identify a precise model or reasoning tier.
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: The contributor credits Codex under de Winter's direction. The independent author disclosed
+          exposure to the earlier independent rational implementation, maintained verdict and field metadata,
+          some original encoding and the successful frozen sample. No contributor or maintained geometry
+          program was read or reused during this assignment. The full successor preserves all 32 arithmetic,
+          geometry and control definitions from the frozen sample. Shared general-purpose GMP rational
+          arithmetic is not contributor geometry code.
+    note: The existing retained freeze and admission records bind scientific execution bytes. No new first-party
+      Git-blob or source-hash acceptance gate is introduced by registration.
