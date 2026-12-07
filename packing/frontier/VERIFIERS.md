@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **336** programs: **60** external and **276** first-party; **239** decide claims and **97** check premises.
-- **861** of **1125** evidence entries name the programs that verified them: 445 independently re-implemented, 332 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **338** programs: **62** external and **276** first-party; **241** decide claims and **97** check premises.
+- **863** of **1127** evidence entries name the programs that verified them: 446 independently re-implemented, 334 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,7 +92,7 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 168 | 182 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 168 | 183 |
 | [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 157 | 179 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
@@ -182,7 +182,7 @@ second implementation agrees.
 | [`V-audit-wand125-point-and-mixed`](#v-audit-wand125-point-and-mixed) | devtools.audit_wand125_point_and_mixed | Squares Project (Levy) | first-party | premises | 17 | 7 |
 | [`V-audit-wand125-declared-net`](#v-audit-wand125-declared-net) | devtools.audit_wand125_declared_net | Squares Project (Levy) | first-party | premises | 2 | 2 |
 | [`V-audit-wand125-linear`](#v-audit-wand125-linear) | devtools.audit_wand125_linear | Squares Project (Levy) | first-party | premises | 4 | 4 |
-| [`V-sqverify-fast`](#v-sqverify-fast) | sqverify-fast | Squares Project (Levy) | first-party | decides | 175 | 38 |
+| [`V-sqverify-fast`](#v-sqverify-fast) | sqverify-fast | Squares Project (Levy) | first-party | decides | 174 | 38 |
 | [`V-replay-chelokot-lean`](#v-replay-chelokot-lean) | devtools.replay_chelokot_lean | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-replay-evand-zmx2`](#v-replay-evand-zmx2) | devtools.replay_evand_zmx2 | Squares Project (Levy) | first-party | premises | 8 | 8 |
 | [`V-replay-k2m5-family`](#v-replay-k2m5-family) | devtools.replay_k2m5_family | Squares Project (Levy) | first-party | premises | 1 | 1 |
@@ -363,6 +363,8 @@ second implementation agrees.
 | [`V-wlo2-1112-review-premises`](#v-wlo2-1112-review-premises) | r1112_premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-wlo2-1112-review-clean-coverage`](#v-wlo2-1112-review-clean-coverage) | r1112_clean_coverage.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-wlo2-1112-review-replay`](#v-wlo2-1112-review-replay) | r1112_replay_and_audit.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
+| [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 2 | 1 |
+| [`V-wlo2-s27-check`](#v-wlo2-s27-check) | s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) + s27_opposite.py + s27_cover_check.py + data/recount.py | wlo2 | external | decides | 2 | 1 |
 | [`V-n228-algebraic-reader`](#v-n228-algebraic-reader) | devtools.n228_algebraic_report | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-n228-independent-review`](#v-n228-independent-review) | checker.py.txt (frozen degree-seven full-corpus successor) | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-geiserx-1037-five-independent-review`](#v-geiserx-1037-five-independent-review) | verify_five_and_alg297.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
@@ -1552,7 +1554,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-n010-gobel-upper` | replayed here | independently re-implemented | not recorded | - |
 | `E-n040-gobel-upper` | replayed here | independently re-implemented | not recorded | - |
 | `E-gobel-family-upper` | replayed here | independently re-implemented | not recorded | - |
-| `E-gobel-strip-upper` | replayed here | independently re-implemented | not recorded | - |
+| `E-gobel-strip-upper` | replayed here | independently re-implemented | not recorded | T-367 |
 | `E-lifted-q2-upper` | replayed here | independently re-implemented | not recorded | - |
 | `E-lifted-q7-upper` | replayed here | independently re-implemented | not recorded | - |
 | `E-gobel-offcentre-upper` | replayed here | independently re-implemented | not recorded | - |
@@ -3560,7 +3562,6 @@ Decides a measure-capture lower-bound certificate of format T, M or L on the 201
 | `E-ozden-890-n94-9965-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 600 of 600: complete legal core-centre domains at every declared-net direction | T-262 |
 | `E-ozden-910-n94-9972-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 4,972 of 4,972: complete legal core-centre domains at every declared-net direction | T-266 |
 | `E-de-winter-1018-n108-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 401 of 401: complete legal core-centre domains at every declared-net direction | T-327 |
-| `E-n031-wlo2-1112-review-sample` | replayed here | re-implemented, sharing named components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
 
 ### `V-replay-chelokot-lean`
 
@@ -6562,7 +6563,7 @@ Clean-room exact-rational premise and custody auditor for issue #1112: verifies 
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n031-wlo2-1112-review-sample` | replayed here | re-implemented, sharing named components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
 
 ### `V-wlo2-1112-review-clean-coverage`
 
@@ -6578,7 +6579,7 @@ Clean-room coverage checker for issue #1112: decides direction r = 0 in full ove
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n031-wlo2-1112-review-sample` | replayed here | re-implemented, sharing named components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
 
 ### `V-wlo2-1112-review-replay`
 
@@ -6592,7 +6593,36 @@ Post-freeze comparison and audit harness for issue #1112: verifies bit-for-bit a
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n031-wlo2-1112-review-sample` | replayed here | re-implemented, sharing named components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+
+### `V-li-e1check`
+
+**e1check (e1check.cpp, GMP exact exclusion checker)** · Michael Lingzhi Li · external · decides · C++ · exact-algebraic
+
+Decides unavoidable-mark exclusion certificate trees (cut reasons 0, 1, 2, 4, branch splits, and empty-tile E leaves) in exact GMP integer arithmetic.
+
+- Source: [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/docs/REPLAY.md`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/docs/REPLAY.md), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/build_receipt.json`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/build_receipt.json)
+- Versions run: SHA-256 `9078389d7c1a…`, revision `62c2534d6787` (Stock e1check.cpp from MichaelLLi/packing-26-unit-squares (MIT), compiled here with Apple clang 21.0.0 and GMP (binary SHA-256 1310c7070f42871bfc8e9bc06fc0b640d773b88b53bdea7f0beb0a6abca1a3a3) for the T-367 complete replay of all 7,479 exclusion certificates (E-n027-wlo2-1130-replay).)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n027-wlo2-1130-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-367 |
+| `E-n027-wlo2-1130-replay` | replayed here | reproduced with the producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | T-367 |
+
+### `V-wlo2-s27-check`
+
+**s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) + s27_opposite.py + s27_cover_check.py + data/recount.py** · wlo2 · external · decides · C++, Python · exact-algebraic
+
+Verifies the 32-mark rack cover in exact rationals, recounts all 201,376 five-mark vacancy sets and 50,449 canonical orbits, orchestrates regeneration and exact GMP checking of all 7,479 exclusion certificates and 92 projection trees, and verifies every surviving projection leaf with the exact-rational nine-square Göbel corner test.
+
+- Source: [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_verify_all.py`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_verify_all.py), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.patch`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.patch), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.py`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_opposite.py), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_cover_check.py`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/s27_cover_check.py), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/data/recount.py`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/data/recount.py)
+- Versions run: revision `679c718d91e3` (wlo2/s27-exact-proof@claim-2026-12-03 (MIT); patched check.cpp (SHA-256 e9e55a8dc66947fd7a47c643152a687e0445b4474ce33701a757a48d954d10e0, compiled binary bcbd5762d3a635034934b164e7fce7c3eaf84abca8f55f8b828111e3ef619a63) plus exact rational Python cover, recount, corner-test, and control checkers.)
+- Note: Extends Michael Lingzhi Li's e1check.cpp via s27_opposite.patch to emit outward-rounded exact pose enclosures at projection leaves for s27_opposite.py's rational corner test.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n027-wlo2-1130-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-367 |
+| `E-n027-wlo2-1130-replay` | replayed here | reproduced with the producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | T-367 |
 
 ### `V-n228-algebraic-reader`
 

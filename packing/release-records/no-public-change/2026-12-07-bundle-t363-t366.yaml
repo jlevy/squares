@@ -7,7 +7,9 @@ paths:
   - packing/atlas/known-best/bound-citations.json
   - packing/atlas/known-best/composite-figure.json
   - packing/campaign/result-requests.yaml
+  - packing/devtools/generate_frontier_case.py
   - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
   - packing/frontier/n-084.md
   - packing/frontier/n-086.md
   - packing/frontier/n-123.md

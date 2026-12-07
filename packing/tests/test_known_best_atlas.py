@@ -882,8 +882,10 @@ RETAINED_EQUALITIES = frozenset(
 #: 2026-10-31 by Khalili and Gharabaghi's replayed closed mixed cover (T-252), and
 #: s(76) = 9 and s(95) = s(96) = 10, proved on 2026-11-02 when zm_mixed.py's controls
 #: brought Greff's replayed covers (T-184, T-191) to C3, the s(95) cover deciding 96 too,
+#: and s(27) = 5 + sqrt(2)/2, proved on 2026-12-07 by wlo2's replayed 32-mark proof-tree
+#: certificate and nine-square Göbel endpoint lemma (T-367),
 #: which the retained poster does not print until it is redrawn (think-10l0).
-REBUILT_EQUALITIES = RETAINED_EQUALITIES | {44, 76, 95, 96}
+REBUILT_EQUALITIES = RETAINED_EQUALITIES | {27, 44, 76, 95, 96}
 
 
 def _assert_current_composite_equalities(bounds: list[str], expected: frozenset[int]) -> None:
@@ -5285,9 +5287,9 @@ def test_shared_print_attributions_preserve_full_roles_sources_and_corpus_scope(
         assert sorted(
             n for group in metadata["lower_bounds"]["case_groups"] for n in group["cases"]
         ) == list(range(1, 325))
-        assert len(metadata["optimality"]["sources"]) == 34
-        assert len(metadata["optimality"]["cases"]) == 81
-        assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 49
+        assert len(metadata["optimality"]["sources"]) == 35
+        assert len(metadata["optimality"]["cases"]) == 82
+        assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 50
         assert [case["n"] for case in metadata["construction"]["cases"]] == list(range(1, 325))
         method = next(
             person

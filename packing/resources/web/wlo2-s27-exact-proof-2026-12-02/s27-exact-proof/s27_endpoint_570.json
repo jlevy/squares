@@ -1,0 +1,17 @@
+{
+  "side": "57/10",
+  "board": "71339/12500",
+  "bins": 192,
+  "vacancies": [
+    11,
+    12,
+    13,
+    19,
+    20
+  ],
+  "maxnodes": 120,
+  "nodes": 9,
+  "plain_bytes": 20077371,
+  "sha256": "495b37a8d4b1a82f480ccf231d2d89d3d74bf067b46ecbac4def5316ffe706f5",
+  "checker": "ACCEPT certificate U=11,12,13,19,20 used=0,1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=494899 r0=18774 r1=48189 r2=180866 r4=247070 noop=0 splits=4 leaves=5 filt=898616160 exact=0 K=192"
+}

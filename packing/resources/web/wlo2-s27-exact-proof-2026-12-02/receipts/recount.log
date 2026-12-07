@@ -1,0 +1,14 @@
+$ /Users/levy/wrk/github/squares/packing/.venv/bin/python3 -B data/recount.py
+# started_utc=2026-12-07T01:10:20.891869+00:00 finished_utc=2026-12-07T01:10:28.062320+00:00 exit_code=0
+# wall_s=7.165 real_s=7.15 user_s=2.58 sys_s=0.09
+--- STDOUT ---
+4 symmetries of the rack
+201376 sets, 50449 classes
+48 stored and 7431 regenerated exclusion supports
+50357 classes are disjoint from some support
+86 projection trees and 6 attained classes: 92 classes remain, all accounted for
+{'excluded': 50357, 'projection-infeasible': 8, 'projection-bound': 78, 'attained': 6}
+OK
+
+--- STDERR ---
+

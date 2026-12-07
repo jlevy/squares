@@ -14597,6 +14597,33 @@ sources:
     mathematical review (docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md);
     full 5,925-direction replay and whole-net 99/100 mutant control are priced at 10.55
     CPU-h central (12.0 CPU-h high) and not yet run here.
+- id: wlo2-s27-exact-proof-2026-12-02
+  title: 'wlo2’s exact optimality proof s(27) = 5 + √2/2, submitted in issue 1130'
+  role: source-repository
+  url: https://github.com/wlo2/s27-exact-proof/tree/679c718d91e3c7b2df69f1d180cf96c46df082ab
+  local: resources/web/wlo2-s27-exact-proof-2026-12-02/
+  source_key: '[wlo2 s27 exact proof 2026-12-02]'
+  scope:
+    n_values:
+    - 27
+  reviewed: '2026-12-07'
+  source_date: '2026-12-02'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-027.md
+  - resources/web/wlo2-s27-exact-proof-2026-12-02/README.md
+  evidence:
+  - E-n027-wlo2-1130-report
+  - E-n027-wlo2-1130-replay
+  notes: >-
+    T-367 registers s(27) = 5 + √2/2 at V3/C3, S5 and promotes n-027.md to proved. 160
+    compact source, Lean, script, recipe, and receipt files are retained verbatim; 13 bulk
+    data files (>= 1 MiB) are pinned by SHA-256 per OR-18. Complete exact C++ replay
+    (6.1542 CPU-h, 7,479 exclusions + 92 projections, 0 SHA-256 mismatches, positive and
+    25/25 negative controls) and blind stage 4 review (review-2026-12-06-wlo2-1130-n27.md)
+    passed.
 - id: de-winter-1038-followup-2026-11-20
   title: Joost de Winter, later exact 228-square rational and degree-seven certificates
   role: first-party-release

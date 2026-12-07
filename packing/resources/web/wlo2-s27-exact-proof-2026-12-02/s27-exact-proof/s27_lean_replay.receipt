@@ -1,0 +1,14 @@
+certificates in the progress file: 7479
+  accepted by the Lean checker: 7479
+  rejected: 0
+  archive: 48 accepted, 2026070 cuts replayed, 1400 s checker time
+  s27_pass2.recipes: 294 accepted, 21243950 cuts replayed, 17927 s checker time
+  s27_pass4_exclusions.recipes: 120 accepted, 17636422 cuts replayed, 22777 s checker time
+  s27_pass5_exclusions.recipes: 110 accepted, 7013907 cuts replayed, 6683 s checker time
+  s27_pass6_exclusions.recipes: 85 accepted, 5477283 cuts replayed, 5058 s checker time
+  s27_pass7_exclusions.recipes: 144 accepted, 9728230 cuts replayed, 9029 s checker time
+  s27_pass8_exclusions.recipes: 1124 accepted, 64117589 cuts replayed, 44154 s checker time
+  s27_pass9_exclusions.recipes: 5554 accepted, 380789792 cuts replayed, 307393 s checker time
+classes covered by the supports the Lean checker accepted: 50357
+classes the stock replay excluded: 50357
+  excluded by stock only: 0   by Lean only: 0

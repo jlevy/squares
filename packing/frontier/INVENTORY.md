@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1125** evidence records. **661** are formal; **646** of those were established here. **26** are samples, counted separately.
-- **432** rest on an argument made elsewhere, of which **8** have been read by nobody here.
+- **1127** evidence records. **662** are formal; **647** of those were established here. **26** are samples, counted separately.
+- **433** rest on an argument made elsewhere, of which **8** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -541,7 +541,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-gupta-438-exact-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | not recorded | `V-sqpack-verify`, `V-check-rational-witness-independent`, `V-gupta-complete-custody` |
 | `E-couzo-451-rational-report` | 0 | upper-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-couzo-451-exact-feasibility` | 0 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | not recorded | `V-sqpack-verify`, `V-check-rational-witness-independent`, `V-check-half-angle-area`, `V-evand-exact-certificates`, `V-evand-arrangement-receipts` |
-| `E-wand125-fine-net-n27-5655-followup-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
+| `E-wand125-fine-net-n27-5655-followup-report` | 0 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-daniel-375-dated-105-130-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-daniel-375-dated-292-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-couzo-extended-range-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | no code | not recorded | - |
@@ -834,7 +834,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-wand125-fine-net-446-n19-48275-sqverify-fast-replay` | 1 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | full, 2,073 of 2,073: complete legal core-centre domains at every declared-net direction | `V-sqverify-fast` |
 | `E-wand125-fine-net-446-n20-49125-sqverify-fast-replay` | 1 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | full, 2,073 of 2,073: complete legal core-centre domains at every declared-net direction | `V-sqverify-fast` |
 | `E-wand125-fine-net-446-n26-5555-sqverify-fast-replay` | 1 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | full, 2,073 of 2,073: complete legal core-centre domains at every declared-net direction | `V-sqverify-fast` |
-| `E-wand125-fine-net-n27-5655-followup-sqverify-fast-replay` | 1 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | full, 2,073 of 2,073: complete legal core-centre domains at every declared-net direction | `V-sqverify-fast` |
+| `E-wand125-fine-net-n27-5655-followup-sqverify-fast-replay` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | full, 2,073 of 2,073: complete legal core-centre domains at every declared-net direction | `V-sqverify-fast` |
 | `E-wand125-fine-net-n31-59775-sqverify-fast-replay` | 1 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | full, 2,073 of 2,073: complete legal core-centre domains at every declared-net direction | `V-sqverify-fast` |
 | `E-wand125-fine-net-n31-59775-review-sample` | 0 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | sample, 122 of 2,073: net directions, each decided over its whole quadrant of centres | `V-review-1023-n31-premises`, `V-review-1023-n31-capture`, `V-review-1023-n31-poses` |
 | `E-mishapolk-732-f1ceee4-beyond-horizon-report` | 0 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
@@ -1137,7 +1137,9 @@ results, it is a statement about what this repository has itself examined.
 | `E-grotex-1116-derived-lower-report` | 5 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | no code | not recorded | - |
 | `E-grotex-1116-derived-lower-exact-verify` | 8 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 8 of 8: derived lower-bound counts (n = 110..112 from T-327 monotonicity and n = 122..126 from T-179 one-layer L-extension contrapositive), plus full n = 1..324 corpus closure audit and 6/6 negative controls | `V-grotex-1116-review-verify` |
 | `E-n031-wlo2-1112-5978-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
-| `E-n031-wlo2-1112-review-sample` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | `V-wlo2-1112-review-premises`, `V-wlo2-1112-review-clean-coverage`, `V-wlo2-1112-review-replay`, `V-sqverify-fast` |
+| `E-n031-wlo2-1112-review-sample` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | independent | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | `V-wlo2-1112-review-premises`, `V-wlo2-1112-review-clean-coverage`, `V-wlo2-1112-review-replay` |
+| `E-n027-wlo2-1130-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-li-e1check`, `V-wlo2-s27-check` |
+| `E-n027-wlo2-1130-replay` | 1 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | `V-li-e1check`, `V-wlo2-s27-check` |
 | `E-de-winter-1038-algebraic-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1038-algebraic-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: The original n228 degree-seven certificate and both full-n228 gross mutations through the maintained exact field route. | `V-sqpack-verify`, `V-n228-algebraic-reader` |
 | `E-de-winter-1038-independent-algebraic-feasibility` | 1 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 1 of 1: The original degree-seven 228-square certificate, with every unit, wall and unordered pair plus all eleven predeclared controls. | `V-n228-independent-review` |
@@ -1151,10 +1153,10 @@ results, it is a statement about what this repository has itself examined.
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 11, reported 431, verified 683
-- **method**: exact-algebraic 408, interval-certified 251, numerical-f64 6, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 14, reported 431
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1059
-- **relationship to the producer's code**: generator 7, independent-implementation 445, not-applicable 46, same-implementation 561, shared-components 60, unknown-historical 6
+- **assurance**: numerically-checked 11, reported 432, verified 684
+- **method**: exact-algebraic 409, interval-certified 251, numerical-f64 6, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 14, reported 432
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1061
+- **relationship to the producer's code**: generator 7, independent-implementation 446, not-applicable 46, same-implementation 563, shared-components 59, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

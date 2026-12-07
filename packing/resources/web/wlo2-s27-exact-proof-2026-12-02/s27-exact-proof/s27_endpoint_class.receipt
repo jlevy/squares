@@ -1,0 +1,5 @@
+y7<=1937/1024 AND y25<=3915/1024 | infeasible
+y7<=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 1/4)
+y7>=1937/1024 AND y25<=3915/1024 | southwest endpoint (row heights 1/4, 8/25)
+y7>=1937/1024 AND y25>=3915/1024 | northeast endpoint (row heights 1/4, 8/25)
+ACCEPT PROJECTION tree U=11,12,13,19,20 used=0,1,2,3,4,5,6,7,8,9,10,14,15,16,17,18,21,22,23,24,25,26,27,28,29,30,31, cuts=834453 r0=24993 r1=94411 r2=252963 r4=462086 noop=0 splits=3 leaves=4 filt=2284255152 exact=0 K=256

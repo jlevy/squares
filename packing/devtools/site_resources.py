@@ -672,6 +672,15 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " 5.978 (T-366)."
         ),
     ),
+    (
+        "https://github.com/wlo2/s27-exact-proof",
+        "wlo2",
+        (
+            "Exact optimality proof s(27) = 5 + \u221a2/2 extending Michael Lingzhi Li's"
+            " 32-mark method with a nine-square G\u00f6bel endpoint lemma; complete C++"
+            " replay passed here (T-367)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.
@@ -824,9 +833,9 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
     ),
     (
         "https://github.com/jlevy/squares/issues/1116",
-        "Eight Derived Lower Bounds (110-112, 122-126)",
+        "Derived Rational Lower Bounds (n = 110\u2013112, 122\u2013126)",
         "Jiahao He",
-        "Derived rational lower bounds from T-327 and T-179 (T-365).",
+        "Eight derived lower bounds from T-327 and T-179 (T-365).",
     ),
     (
         "https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/",

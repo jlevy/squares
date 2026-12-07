@@ -1,0 +1,18 @@
+Lean replay of the 92 projection certificates with sqproj, 2 December 2026.
+Command: python3 -B s27_lean_projections.py ENGINE_DIR SQPROJ --progress s27_lean_projections.jsonl --jobs 8 --summary
+sqproj: version 2 (projRun27; lean_checker/SqProj.lean, build_sqcheck.sh), SHA-256 a9e75ff38c17985b493b50f5f4277c5bb6eb9cfdde67e54b1e666c1993e7b662.
+s27_lean_projections.jsonl (one line per certificate: SHA-256, support, counts, time): SHA-256 172c3d9a5a2624905792c27d1fd535e457c7e4934049ea35075920b5d849b045.
+Run: started 15:52, paused 15:56 to 16:31 (the second implementation ran first), finished 22:20; 5 h 53 min of running time on 8 workers
+(47.1 worker-hours including the regeneration of each certificate by the engine; 44.1 hours of checker time). One certificate: 0.38 to
+1.03 million cuts, 11.5 to 81 minutes of checker time, at most 409 MB.
+The 86 trees were regenerated from their recipes (SHA-256 compared); the six attained certificates were read from their stored files.
+For each certificate the driver also compared the number of G leaves printed by sqproj with the number of G lines in the tree.
+Of the 92 supports, 8 have only E leaves (the projection-infeasible classes); 84 have G leaves (197 in all). No P leaf occurs
+(sqproj refuses it; the mutation control receipt shows that it does).
+
+projection cases in the manifests and the attained archives: 92
+  replayed and accepted by the Lean checker: 92
+  rejected: 0   not yet run: 0
+  cuts replayed: 47249592   E leaves: 233   G leaves tested: 197   checker time: 158852 s   peak memory of one checker: 409 MB
+  supports accepted: 92; the list projA27 of lean27/Sq27/Data.lean has 92; the same set
+RESULT: ALL PROJECTION CASES REPLAYED

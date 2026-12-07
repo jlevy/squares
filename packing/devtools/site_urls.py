@@ -213,7 +213,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-085.html": (
-        850_000,
+        900_000,
         (
             "Complete broad scope history and prepared exact bounds measure 694,374 bytes. "
             "Hosted run 44700685021 measures 796,607 bytes on main 935e79c36 on 20 November "
@@ -221,12 +221,15 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "#1030's head (1,543 bytes) and run 44707408353 800,795 on #1024's, once T-328 to "
             "T-330 are listed at 127 (4,188 bytes, about 1.4 KB a result), past it. The "
             "ceiling moves to 850,000 as a measured choice: about 47,660 bytes stay once both "
-            "land, room for about 34 more listed results at 1.4 KB. Its timing was not "
-            "re-measured, and is owed under think-v4me."
+            "land, room for about 34 more listed results at 1.4 KB. On 7 December 2026, "
+            "hosted run 47814959378 measures 852,453 bytes once T-363 through T-366 join the "
+            "register, past 850,000, so the ceiling moves to 900,000 as a measured choice, "
+            "leaving 47,547 bytes of headroom. Its timing was not re-measured, and is owed "
+            "under think-v4me."
         ),
     ),
     "result/t-083.html": (
-        850_000,
+        900_000,
         (
             "Complete broad scope history and prepared exact bounds measure 688,505 bytes. "
             "Hosted run 44700685021 measures 794,733 bytes on main 935e79c36 on 20 November "
@@ -234,7 +237,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "#1030's head (1,543 bytes) and run 44707408353 798,921 on #1024's (4,188 bytes, "
             "T-328 to T-330 listed at 127), about 800,460 once both land, past it. The "
             "ceiling moves to 850,000 as a measured choice, room for about 35 more listed "
-            "results at 1.4 KB. Its timing was not re-measured, and is owed under think-v4me."
+            "results at 1.4 KB. On 7 December 2026, hosted run 47814959378 measures 850,579 "
+            "bytes once T-363 through T-366 join the register, past 850,000, so the ceiling "
+            "moves to 900,000 as a measured choice, leaving 49,421 bytes of headroom. Its "
+            "timing was not re-measured, and is owed under think-v4me."
         ),
     ),
     "result/t-058.html": (
@@ -445,14 +451,17 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-101.html": (
-        325_000,
+        375_000,
         (
             "The exact certificate at 109, its register list there and prepared math "
             "measure 300,939 bytes on 18 November 2026 at PR #1029's db76300d2 (hosted run "
             "44247789006), past the result budget of 300,000 once that list names T-327 "
             "(#1018), about 2.6 KB with its headline's prepared math. The ceiling moves to "
-            "325,000 as a measured choice, room for about nine more such rows. A byte "
-            "measurement only; the page's timing is owed under think-v4me."
+            "325,000 as a measured choice, room for about nine more such rows. On 7 December "
+            "2026, hosted run 47814959378 measures 330,416 bytes once T-363 through T-366 "
+            "join the register, past 325,000, so the ceiling moves to 375,000 as a measured "
+            "choice, leaving 44,584 bytes of headroom. A byte measurement only; the page's "
+            "timing is owed under think-v4me."
         ),
     ),
     "tutorial-advanced.html": (

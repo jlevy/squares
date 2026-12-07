@@ -1,0 +1,319 @@
+{
+  "issue": "jlevy/squares#1130",
+  "bead": "think-faql",
+  "claim": "s(27) = 5 + sqrt(2)/2 (lower bound s(27) >= 5 + sqrt(2)/2)",
+  "replay_scope": "Full exact C++ verification replay (stock e1check + patched check + s27_opposite.py + s27_cover_check.py + positive/negative controls); Lean replay skipped (held)",
+  "overall_verdict": "PASS",
+  "recommended_rungs": "V3 / C3",
+  "source": {
+    "repo_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/sources/wlo2-1130",
+    "git_head": "679c718d91e3c7b2df69f1d180cf96c46df082ab",
+    "upstream_repo": "https://github.com/MichaelLLi/packing-26-unit-squares",
+    "upstream_commit": "62c2534d67872d16757482f12a92a4a87c42ed75",
+    "upstream_source_sha256": {
+      "e1check.cpp": "9078389d7c1a883d1a14f184f36bbea6605392993d8b0b9d87628dfb18b629e8",
+      "engine.cpp": "7adc4d911f67c2e75b2ed9dd792625eaf214f9192cd15a5e465e6bd7d0ae0b85",
+      "sqlib.py": "8ab7dcee5d11f49ed5ae1846411f2e1a6f598caff9607c779182aa6b6007aca2",
+      "check.cpp": "e9e55a8dc66947fd7a47c643152a687e0445b4474ce33701a757a48d954d10e0"
+    },
+    "compiled_binary_sha256": {
+      "engine": "d8ea77a8382e7a44edb2bc6f0fc94807447329e697c1bff26d0d7ac7abdf5eb8",
+      "e1check": "1310c7070f42871bfc8e9bc06fc0b640d773b88b53bdea7f0beb0a6abca1a3a3",
+      "check": "bcbd5762d3a635034934b164e7fce7c3eaf84abca8f55f8b828111e3ef619a63"
+    }
+  },
+  "environment": {
+    "cpu": "Apple M1 Pro",
+    "logical_cpus": 10,
+    "memory_bytes": 34359738368,
+    "os": "macOS 26.5.2 (25F84)",
+    "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin",
+    "gmp_prefix": "/opt/homebrew/opt/gmp",
+    "python": "3.14.7 (main, Aug 25 2026, 13:50:14) [Clang 22.1.3 ]",
+    "max_workers_used": 3
+  },
+  "timestamps": {
+    "started_utc": "2026-12-07T01:08:39.506317+00:00",
+    "finished_utc": "2026-12-07T06:34:15.440861+00:00"
+  },
+  "compute_totals": {
+    "verify_all_wall_seconds": 18576.12,
+    "verify_all_user_seconds": 21020.91,
+    "verify_all_sys_seconds": 669.67,
+    "verify_all_cpu_seconds": 21690.58,
+    "verify_all_cpu_hours": 6.025161,
+    "all_stages_wall_seconds": 19427.114,
+    "all_stages_user_seconds": 21475.28,
+    "all_stages_sys_seconds": 679.67,
+    "all_stages_cpu_seconds": 22154.95,
+    "all_stages_cpu_hours": 6.154153
+  },
+  "stages": {
+    "build_engine_binaries": {
+      "started_utc": "2026-12-07T01:08:39.506317+00:00",
+      "finished_utc": "2026-12-07T01:09:07.521286+00:00",
+      "wall_seconds": 28.015,
+      "user_seconds": null,
+      "sys_seconds": null,
+      "cpu_seconds": null,
+      "cpu_hours": null,
+      "note": "Copy source tree + extract pinned upstream files + compile engine, e1check, check",
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/build_receipt.json"
+    },
+    "quick_checks_and_pilot": {
+      "started_utc": "2026-12-07T01:10:06.828786+00:00",
+      "finished_utc": "2026-12-07T01:18:25.990675+00:00",
+      "wall_seconds": 497.902,
+      "user_seconds": 162.63,
+      "sys_seconds": 5.27,
+      "cpu_seconds": 167.9,
+      "cpu_hours": 0.046639,
+      "sub_stages": {
+        "build_quadrant_check": {
+          "exit_code": 0,
+          "wall_seconds": 14.042,
+          "user_seconds": 3.23,
+          "sys_seconds": 0.37,
+          "cpu_seconds": 3.6,
+          "cpu_hours": 0.001,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/build_quadrant_check.log"
+        },
+        "recount": {
+          "exit_code": 0,
+          "wall_seconds": 7.165,
+          "user_seconds": 2.58,
+          "sys_seconds": 0.09,
+          "cpu_seconds": 2.67,
+          "cpu_hours": 0.000742,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/recount.log"
+        },
+        "cover_check": {
+          "exit_code": 0,
+          "wall_seconds": 126.528,
+          "user_seconds": 25.82,
+          "sys_seconds": 0.74,
+          "cpu_seconds": 26.56,
+          "cpu_hours": 0.007378,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/cover_check.log"
+        },
+        "opposite_receipt_check": {
+          "exit_code": 0,
+          "wall_seconds": 0.116,
+          "user_seconds": 0.04,
+          "sys_seconds": 0.01,
+          "cpu_seconds": 0.05,
+          "cpu_hours": 1.4e-05,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_receipt_check.log"
+        },
+        "endpoints_sympy": {
+          "exit_code": 0,
+          "wall_seconds": 2.168,
+          "user_seconds": 0.99,
+          "sys_seconds": 0.08,
+          "cpu_seconds": 1.07,
+          "cpu_hours": 0.000297,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/endpoints_sympy.log"
+        },
+        "endpoint_570_replay": {
+          "exit_code": 0,
+          "wall_seconds": 70.732,
+          "user_seconds": 20.66,
+          "sys_seconds": 0.48,
+          "cpu_seconds": 21.14,
+          "cpu_hours": 0.005872,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/endpoint_570_replay.log"
+        },
+        "opposite_cert_replay": {
+          "exit_code": 0,
+          "wall_seconds": 129.208,
+          "user_seconds": 39.79,
+          "sys_seconds": 0.99,
+          "cpu_seconds": 40.78,
+          "cpu_hours": 0.011328,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_cert_replay.log"
+        },
+        "opposite_cert_corner_check": {
+          "exit_code": 0,
+          "wall_seconds": 0.112,
+          "user_seconds": 0.05,
+          "sys_seconds": 0.01,
+          "cpu_seconds": 0.06,
+          "cpu_hours": 1.7e-05,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_cert_corner_check.log"
+        },
+        "quadrant_cert_replay": {
+          "exit_code": 0,
+          "wall_seconds": 7.564,
+          "user_seconds": 4.01,
+          "sys_seconds": 0.09,
+          "cpu_seconds": 4.1,
+          "cpu_hours": 0.001139,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/quadrant_cert_replay.log"
+        },
+        "pilot_30_exclusions": {
+          "exit_code": 0,
+          "wall_seconds": 140.267,
+          "user_seconds": 65.46,
+          "sys_seconds": 2.41,
+          "cpu_seconds": 67.87,
+          "cpu_hours": 0.018853,
+          "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/pilot_30_exclusions.log"
+        }
+      },
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/quick_and_pilot_receipt.json"
+    },
+    "s27_verify_all": {
+      "started_utc": "2026-12-07T01:18:53.436772+00:00",
+      "finished_utc": "2026-12-07T06:28:29.646094+00:00",
+      "workers": 3,
+      "exit_code": 0,
+      "wall_seconds": 18576.12,
+      "user_seconds": 21020.91,
+      "sys_seconds": 669.67,
+      "cpu_seconds": 21690.58,
+      "cpu_hours": 6.025161,
+      "stdout_log": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.stdout.log",
+      "stderr_log": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.stderr.log",
+      "receipt_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.receipt",
+      "receipt_sha256": "7885f57078586e0d2098987c965a3ba94bb8ec0dc1a609c4d5d829e67644b8d4",
+      "excluded_classes_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/excluded_classes.txt",
+      "timing_json": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/verify_all_timing.json"
+    },
+    "positive_control": {
+      "started_utc": "2026-12-07T06:28:50.354818+00:00",
+      "finished_utc": "2026-12-07T06:32:50.728790+00:00",
+      "exit_code": 0,
+      "wall_seconds": 240.375,
+      "user_seconds": 217.12,
+      "sys_seconds": 3.2,
+      "cpu_seconds": 220.32,
+      "cpu_hours": 0.0612,
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/positive_control.log"
+    },
+    "negative_control": {
+      "started_utc": "2026-12-07T06:32:50.739203+00:00",
+      "finished_utc": "2026-12-07T06:34:15.440861+00:00",
+      "wall_seconds": 84.702,
+      "user_seconds": 74.62,
+      "sys_seconds": 1.53,
+      "cpu_seconds": 76.15,
+      "cpu_hours": 0.021153,
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/negative_control.log"
+    }
+  },
+  "checks": {
+    "cover": {
+      "verdict": "PASS",
+      "details": "43 closed bins tile t in [0,1]; B=71339/12500, RHO=9999/20000, marks=32 (verified standalone and inside s27_verify_all.py)",
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/cover_check.log"
+    },
+    "recount": {
+      "verdict": "PASS",
+      "details": "201,376 labelled sets, 50,449 canonical classes: 50,357 excluded + 8 projection-infeasible + 78 projection-bound + 6 attained = 50,449 (0 uncovered)",
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/recount.log"
+    },
+    "endpoint": {
+      "verdict": "PASS",
+      "details": "s27_endpoints.py exact Q(sqrt(2)) slide families passed; exploratory s27_endpoint_570.cert.gz (L=5.70, K=192) ACCEPT (sha256 exact match); 6/6 attained endpoint certificates replayed in s27_verify_all.py",
+      "log_paths": [
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/endpoints_sympy.log",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/endpoint_570_replay.log",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.receipt"
+      ]
+    },
+    "opposite": {
+      "verdict": "PASS",
+      "details": "s27_opposite.py owner controls & receipt check passed; exploratory s27_opposite.cert.gz ACCEPT PROJECTION (644,934 cuts, 4 splits, 5 leaves) and corner check passed; s27_opposite.py corner test passed on all 78 projection-bound + 6 attained classes in s27_verify_all.py",
+      "log_paths": [
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_receipt_check.log",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_cert_replay.log",
+        "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_cert_corner_check.log"
+      ]
+    },
+    "quadrant": {
+      "verdict": "PASS",
+      "details": "Exploratory s27_quadrant.cert.gz ACCEPT QUADRANT (165,213 cuts, 4 splits, 5 leaves, K=72) via freshly compiled quadrant_check (s27_quadrant.patch)",
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/quadrant_cert_replay.log"
+    },
+    "exclusion_trees": {
+      "verdict": "PASS",
+      "total_verified": 7479,
+      "stored_zip_verified": 48,
+      "regenerated_verified": 7431,
+      "digest_mismatches": 0,
+      "canonical_classes_excluded": 50357,
+      "distinct_supports_after_symmetries": 29752,
+      "manifests": {
+        "s27_shared_exclusions.zip": 48,
+        "s27_pass2.recipes": 294,
+        "s27_pass4_exclusions.recipes": 120,
+        "s27_pass5_exclusions.recipes": 110,
+        "s27_pass6_exclusions.recipes": 85,
+        "s27_pass7_exclusions.recipes": 144,
+        "s27_pass8_exclusions.recipes": 1124,
+        "s27_pass9_exclusions.recipes": 5554
+      },
+      "note": "Actual count in wlo2-1130 is 7,479 exclusion certificates (48 stored + 7,431 regenerated across 7 manifests), all accepted by stock e1check with 0 SHA-256 mismatches.",
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.receipt"
+    },
+    "projection_trees": {
+      "verdict": "PASS",
+      "total_verified": 92,
+      "regenerated_verified": 86,
+      "stored_attained_verified": 6,
+      "digest_mismatches": 0,
+      "every_leaf_infeasible": 8,
+      "lower_bound_H_corner_test": 78,
+      "attained_lower_bound_H": 6,
+      "uncovered_classes": 0,
+      "labelled_sets_covered": "201376/201376",
+      "receipt_exact_match_vs_source_excl_elapsed": true,
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.receipt"
+    },
+    "positive_controls": {
+      "verdict": "PASS",
+      "traced_attained_packings": 6,
+      "fuzz_runs": 12,
+      "fuzz_all_zero_reasons_held": true,
+      "details": "s27_positive_control.py --excluded ... --fuzz 200: 7,680 placements sampled, 24 labelled sets / 6 canonical attained classes, 0 contradictions with 50,357 excluded classes, 6/6 traced with tree=complete violations=0, 12/12 fuzz runs (200 cuts, 36,000 reasons tried each) with reasons_that_held=0",
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/positive_control.log"
+    },
+    "negative_controls": {
+      "verdict": "PASS",
+      "e1check_mutants_refused": "12/12",
+      "patched_check_mutants_refused": "13/13",
+      "sqcheck_lean_status": "SKIPPED (Lean 4.36.0 not installed and Lean replay explicitly held)",
+      "details": "sqcheck (Lean 4.36.0 binary) skipped: Lean not installed and Lean replay is held; C++ e1check and patched check negative controls executed directly using s27_negative_control.e1check and seed-27 mutations.",
+      "log_path": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/negative_control.log"
+    },
+    "lean_replay": {
+      "verdict": "SKIPPED_HELD",
+      "reason": "Explicitly held over the 40 CPU-h cap (161.2 CPU-h across sqcheck/sqhead/sqproj) and Lean 4.36.0 is not installed on this host."
+    }
+  },
+  "logs_dir": "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs",
+  "all_log_paths": [
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/build_quadrant_check.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/build_receipt.json",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/controls_receipt.json",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/cover_check.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/endpoint_570_replay.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/endpoints_sympy.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/excluded_classes.txt",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/negative_control.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_cert_corner_check.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_cert_replay.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/opposite_receipt_check.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/pilot_30_exclusions.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/pilot_30_fpcheck.json",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/positive_control.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/quadrant_cert_replay.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/quick_and_pilot_receipt.json",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/recount.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.receipt",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.stderr.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/s27_verify_all.stdout.log",
+    "/Volumes/spud-ext3/squares-intake-2026-12-06/replays/1130/logs/verify_all_timing.json"
+  ]
+}
