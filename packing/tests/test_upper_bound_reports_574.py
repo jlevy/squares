@@ -524,6 +524,7 @@ def test_the_574_algebraic_sides_against_the_case_records() -> None:
     # and 262 from the Kingbird catalogue's 16 + sqrt(2)/2, which PR #574 states, to his
     # T-319, below it. On 21 November 2026, T-335 moved n109 below the algebraic side
     # from PR #574. T-344 does the same at n202 with the GeiserX quadratic certificate.
+    # On 7 December 2026 (think-kfx0), T-349 moved n234 below PR #574's (29 + sqrt(7))/2.
     # The remaining sides are at or below their cases.
     assert {n for n, row in rows.items() if row["case"]["verified_relation"] == "above"} == {
         109,
@@ -531,6 +532,7 @@ def test_the_574_algebraic_sides_against_the_case_records() -> None:
         202,
         227,
         229,
+        234,
         260,
         262,
         299,
@@ -538,8 +540,12 @@ def test_the_574_algebraic_sides_against_the_case_records() -> None:
     }
     assert rows[109]["case"]["reported_source_key"] == "[Samanyu-dev square packing 2026-11-07]"
     assert rows[202]["case"]["reported_source_key"] == "[GeiserX issue 1037 2026-11-18]"
-    for n in (227, 229):
-        assert rows[n]["case"]["reported_source_key"] == "[Daniel regularized lists 2026-10-20]"
+    assert rows[227]["case"]["reported_source_key"] == "[Daniel regularized lists 2026-10-20]"
+    assert rows[227]["case"]["reported_relation"] == "above"
+    # The pass of 7 December 2026 (think-kfx0) moved 229 and 234 to Evan Daniel's issue-1135
+    # certificates (T-348, T-349), lower again.
+    for n in (229, 234):
+        assert rows[n]["case"]["reported_source_key"] == "[Daniel issue 1135 2026-12-05]"
         assert rows[n]["case"]["reported_relation"] == "above"
     for n in (147, 260, 262):
         assert rows[n]["case"]["reported_source_key"] == "[Mishapolk issue 1009 2026-11-16]"
@@ -551,7 +557,7 @@ def test_the_574_algebraic_sides_against_the_case_records() -> None:
     assert all(
         row["case"]["verified_relation"] in {"equal", "below"}
         for n, row in rows.items()
-        if n not in {109, 147, 202, 227, 229, 260, 262, 299, 302}
+        if n not in {109, 147, 202, 227, 229, 234, 260, 262, 299, 302}
     )
     # 207 was below every other report until its side became the house there.
     assert sorted(n for n, row in rows.items() if row["below_every_other"]) == []

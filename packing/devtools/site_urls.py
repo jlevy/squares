@@ -153,15 +153,18 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-007.html": (
-        850_000,
+        900_000,
         (
             "Complete broad scope history and prepared exact bounds measure 711,115 bytes. "
             "Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run "
             "44221820600), and 811,974 once T-314 to T-326 (#1009) are listed at their "
             "thirteen counts (run 44221608402), about 1.3 KB a result, past the 800,000 "
             "ceiling, so the ceiling moves to 850,000 as a measured choice, room for about "
-            "29 more listed results. Those are byte measurements only; the timing is owed "
-            "under think-v4me."
+            "29 more listed results. On 7 December 2026, once T-347 to T-354 (#1135) are "
+            "listed at their eight counts, hosted run 47770935477 measures 851,590 bytes, "
+            "past 850,000, so the ceiling moves to 900,000 as a measured choice, room for "
+            "about 37 more listed results at 1.3 KB. Those are byte measurements only; "
+            "the timing is owed under think-v4me."
         ),
     ),
     "result/t-085.html": (
@@ -310,7 +313,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-174.html": (
-        400_000,
+        450_000,
         (
             "The complete 68-case result and its 89-step history with prepared math "
             "measure 305,917 bytes. Three-run desktop/mobile, light/dark and no-JS "
@@ -327,8 +330,11 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "listed at 127 (4,188 bytes, about 1.4 KB a result); both are past 375,000, and "
             "the open imports at 268 and 270 add to the same chain. So the ceiling moves to "
             "400,000 as a measured choice: about 19,650 bytes stay once both land, room for "
-            "about 14 more listed results at 1.4 KB, or 8 at the 2.3 KB of #1001's. Those are "
-            "byte measurements only; the timing is owed under think-v4me."
+            "about 14 more listed results at 1.4 KB, or 8 at the 2.3 KB of #1001's. On 7 "
+            "December 2026, once T-347, T-350, T-351 and T-353 (#1135) supersede T-174 at "
+            "209, 240, 261 and 273, hosted run 47770935477 measures 400,022 bytes, past "
+            "400,000, so the ceiling moves to 450,000 as a measured choice, leaving ~50 KB. "
+            "Those are byte measurements only; the timing is owed under think-v4me."
         ),
     ),
     "result/t-180.html": (
