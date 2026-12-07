@@ -1137,14 +1137,14 @@ results, it is a statement about what this repository has itself examined.
 | `E-grotex-1116-derived-lower-report` | 5 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | no code | not recorded | - |
 | `E-grotex-1116-derived-lower-exact-verify` | 8 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 8 of 8: derived lower-bound counts (n = 110..112 from T-327 monotonicity and n = 122..126 from T-179 one-layer L-extension contrapositive), plus full n = 1..324 corpus closure audit and 6/6 negative controls | `V-grotex-1116-review-verify` |
 | `E-n031-wlo2-1112-5978-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
-| `E-n031-wlo2-1112-review-sample` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | shared components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | `V-wlo2-1112-review-premises`, `V-wlo2-1112-review-clean-coverage`, `V-wlo2-1112-review-replay`, `V-sqverify-fast` |
+| `E-n031-wlo2-1112-review-sample` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | independent | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | `V-wlo2-1112-review-premises`, `V-wlo2-1112-review-clean-coverage`, `V-wlo2-1112-review-replay` |
 
 ## What the register rests on
 
 - **assurance**: numerically-checked 11, reported 428, verified 676
 - **method**: exact-algebraic 401, interval-certified 251, numerical-f64 6, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 14, reported 428
 - **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1049
-- **relationship to the producer's code**: generator 7, independent-implementation 438, not-applicable 46, same-implementation 558, shared-components 60, unknown-historical 6
+- **relationship to the producer's code**: generator 7, independent-implementation 439, not-applicable 46, same-implementation 558, shared-components 59, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

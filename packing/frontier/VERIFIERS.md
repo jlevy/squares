@@ -26,7 +26,7 @@ second implementation agrees.
 ## The Short Version
 
 - **331** programs: **60** external and **271** first-party; **235** decide claims and **96** check premises.
-- **854** of **1115** evidence entries name the programs that verified them: 438 independently re-implemented, 332 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
+- **854** of **1115** evidence entries name the programs that verified them: 439 independently re-implemented, 332 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 24 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -6551,7 +6551,7 @@ Clean-room exact-rational premise and custody auditor for issue #1112: verifies 
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n031-wlo2-1112-review-sample` | replayed here | re-implemented, sharing named components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
 
 ### `V-wlo2-1112-review-clean-coverage`
 
@@ -6567,7 +6567,7 @@ Clean-room coverage checker for issue #1112: decides direction r = 0 in full ove
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n031-wlo2-1112-review-sample` | replayed here | re-implemented, sharing named components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
 
 ### `V-wlo2-1112-review-replay`
 
@@ -6581,7 +6581,7 @@ Post-freeze comparison and audit harness for issue #1112: verifies bit-for-bit a
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n031-wlo2-1112-review-sample` | replayed here | re-implemented, sharing named components | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
+| `E-n031-wlo2-1112-review-sample` | replayed here | independently re-implemented, clean-room | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | - |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

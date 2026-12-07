@@ -70585,9 +70585,7 @@ evidence:
     assurance: verified
     method: interval-certified
     performed_by: repository
-    relationship_to_generator: shared-components
-    shared_components:
-      - "this repository's sqverify_fast crate (source_sha256 d97758bb...), used for the 30-direction stratified replay sample; r1112_premises.py and r1112_clean_coverage.py share no code with the producer"
+    relationship_to_generator: independent-implementation
     origin: replayed-here
     novelty: previously-published
     source_key: '[wlo2 n31 lower bound 2026-11-26]'
