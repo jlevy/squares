@@ -9,6 +9,7 @@ paths:
   - packing/campaign/result-requests.yaml
   - packing/devtools/adopt_houses.py
   - packing/devtools/default_drawings.py
+  - packing/devtools/site_urls.py
   - packing/devtools/upper_bound_houses.py
   - packing/devtools/upper_bound_reports.py
   - packing/frontier/n-209.md
@@ -44,4 +45,8 @@ reason: >-
   with the apparently-new count still 34. A unified diff of the two renders shows no
   other change. That tally follows the register, as in
   2026-12-07-i264-think-5wwa-yim-n264.yaml. All twelve inputs were restored after each
-  baseline render. No PDF was printed and no paper's version changes.
+  baseline render. Raising the measured HTML byte budgets of result/t-007.html (to
+  900,000) and result/t-174.html (to 450,000) in packing/devtools/site_urls.py was also
+  verified with devtools.compare_paper_renders --baseline origin/main --path
+  packing/devtools/site_urls.py (all four papers byte-identical across all three renders:
+  55, 43, 43 and 43 files). No PDF was printed and no paper's version changes.

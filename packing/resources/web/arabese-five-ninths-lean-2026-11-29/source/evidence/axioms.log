@@ -1,0 +1,3 @@
+'SquarePacking.unrestricted_five_ninths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.least_waste_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquarePacking.half_integer_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]

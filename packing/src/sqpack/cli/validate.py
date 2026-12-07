@@ -337,7 +337,7 @@ SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
     "n=1..200": (70, 536, 182, 2443),
     "n=1..324": (127, 2626, 301, 7781),
 }
-UNDETERMINED_BY_MISS = (28,)
+UNDETERMINED_BY_MISS = (28, 308)
 #: The cases the two sampled sweeps re-derive on every pull request, computed here from
 #: the same constant the tools compute it from rather than re-typed. `sqpack.cli.validate`
 #: may not import `devtools`, so this is the shared definition both sides reach: a stride

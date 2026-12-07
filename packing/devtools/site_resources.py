@@ -652,6 +652,17 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " exclusion, not a bound on s(18) (T-358)."
         ),
     ),
+    (
+        "https://github.com/ArabesE/unit-square-packing-palomar",
+        "Huilong Bian",
+        (
+            "A Palomar-registered Lean 4.35 formalization of W(L) \u2265 c_\u03b4 L^(5/9)"
+            " for bounded-away-from-integer sides (PALOMAR-2026-11-29-000043, Hexagon"
+            " 2611.01326v1; AI-generated with Codex GPT-6.2 Astra, no human author claimed"
+            " on Hexagon), recorded in the asymptotic waste register at V3/C1 pending local"
+            " Lean 4.35 replay (#1143)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.

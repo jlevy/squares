@@ -46,12 +46,17 @@ GOLDEN_BY_CORPUS: dict[str, tuple[int, int, list[int]]] = {
     # packing replaced the last, n = 69, on 2026-10-05 (T-088), and the same holds there.
     "n=1..100": (86, 12, [28, 40]),
     "n=1..200": (182, 16, [28, 40]),
-    "n=1..324": (302, 20, [28, 40]),
+    # The adoption of 7 December 2026 (think-kfx0) moved 308 to Evan Daniel's issue-1135
+    # packing (T-354), which has no single translating square at any tolerance screened;
+    # like 28 and 40, a screen miss leaves it undetermined rather than claiming rigidity.
+    "n=1..324": (301, 20, [28, 40, 308]),
 }
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTIER = ROOT / "frontier"
 CATALOGUE_RIGID = (5, 11, 28, 40)
+# Adopted packings outside the catalogue's annotated four where no single square translates.
+ADOPTED_IMMOBILE = (308,)
 
 
 def _case(n: int) -> dict:
@@ -131,15 +136,16 @@ def test_the_catalogues_rigid_annotation_is_not_promoted_to_our_finding() -> Non
 
 
 def test_the_immobile_records_are_exactly_the_tilings_and_the_annotated_four() -> None:
-    """An independent partition that agrees with the catalogue's own four.
+    """An independent partition that agrees with the catalogue's own four plus T-354 at 308.
 
     The screen knows nothing about the catalogue. That it finds no movable square in
-    exactly the ten tilings plus n = 5, 11, 28, 40 is a real cross-check on both.
+    exactly the tilings, the catalogue's four (n = 5, 11, 28, 40) and Evan Daniel's
+    issue-1135 packing at n = 308 (T-354) is a real cross-check on both.
     """
     cases, _excluded = screen_cases()
     immobile = sorted(n for n, case in cases.items() if case["movable_square_count"] == 0)
     perfect = [n for n in KNOWN_BEST_CORPUS.numbers if math.isqrt(n) ** 2 == n]
-    assert immobile == sorted([*perfect, *CATALOGUE_RIGID])
+    assert immobile == sorted([*perfect, *CATALOGUE_RIGID, *ADOPTED_IMMOBILE])
 
 
 @pytest.mark.parametrize("n", [10, 17, 31, 47, 73])

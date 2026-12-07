@@ -335,20 +335,6 @@ def _daniel(n: int) -> str:
     )
 
 
-#: Both generators ran on the fifteen witnesses the adoption of 16 October 2026 moved
-#: (think-z7wn): Evan Daniel's regularizer and grid-slack at 0.5, 1 and 5 degrees, the
-#: counts 129 to 211 selected that day; their receipts and reports are in
-#: packing/cases/regularized_drawings/think-z7wn-2026-10-16/.
-_RUNZ7WN = (
-    ("evand-regularize", "evand-regularize-z7wn-a-1016"),
-    ("regularize_grid_slack/1", "grid-slack-z7wn-a-deg05-1016"),
-    ("regularize_grid_slack/1", "grid-slack-z7wn-a-deg1-1016"),
-    ("regularize_grid_slack/1", "grid-slack-z7wn-a-deg5-1016"),
-)
-_README_Z7WN = (
-    "packing/cases/regularized_drawings/think-z7wn-2026-10-16/selection-z7wn-a.md, the "
-    "selection of 16 October 2026"
-)
 #: The same generators on the re-housed counts 232 to 304, whose selection did not finish
 #: by that pass's stop time; selected the same day (think-r3cl), they draw grid-slack's
 #: views at 232, 264, 271 and 302, and decide 237, 303 and 304 no better. The selection's
@@ -535,21 +521,6 @@ _README_LRJ4 = (
     "beside the runs' receipt, blocks and reports"
 )
 
-
-#: Both generators on the thirteen witnesses the pass of 18 November 2026 adopted from
-#: Mykhailo Polkovskyi's issue 1009 (think-i38n): Evan Daniel's regularizer and grid-slack
-#: at 0.5, 1 and 5 degrees. The selection draws a view at eleven and decides 270 and 307.
-_RUNI38N = (
-    ("evand-regularize", "evand-regularize-adopt-2026-11-18-n147-307-evand"),
-    ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-18-n147-307-grid-deg05"),
-    ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-18-n147-307-grid-deg1"),
-    ("regularize_grid_slack/2", "grid-slack-adopt-2026-11-18-n147-307-grid-deg5"),
-)
-_README_I38N = (
-    "packing/cases/regularized_drawings/think-i38n-2026-11-18/README.md and "
-    "selection-adopt-2026-11-18-n147-307.md, the selection of 18 November 2026 "
-    "(think-i38n), beside the runs' receipt, blocks and reports"
-)
 
 #: Both strong generators on the witnesses the pass of 20 November 2026 adopted at 268 and
 #: 270 (think-78aj): grid-slack at 0.5, 1 and 5 degrees and Evan Daniel's driver.
@@ -764,21 +735,6 @@ SETTLED: dict[int, Settled] = {
         "sides",
         _README_3MRY,
     ),
-    176: Settled(
-        DECIDED,
-        "[Mishapolk KKT refinements 2026-10-14]",
-        "resources/web/mishapolk-kkt-refinements-2026-10-14/facts/n-176.yaml.gz",
-        "70a033f0ecfa9e643cd5fb5dbac190cb7f4ffb94",
-        "13795872318436407263173895330727713371233106699551510374450211701529164297205177"
-        "6912348029686675350647263/100000000000000000000000000000000000000000000000000000"
-        "00000000000000000000000000000000000000000000000000",
-        _RUNZ7WN,
-        "grid-slack's views, admitted at row 10 at all three thresholds, draw more uneven "
-        "squares than the axis tool's view of this witness (worse on uneven, better on both "
-        "totals); Evan Daniel's same-side view is refused (its literal is too large) and his "
-        "solved view is held at row 4 (solved above U)",
-        _README_Z7WN,
-    ),
     208: Settled(
         DECIDED,
         "[PingYou PR 574 certificates 2026-10-13]",
@@ -859,19 +815,6 @@ SETTLED: dict[int, Settled] = {
         "centre moves 10.2, or relaxed rows overlap at this side), and Evan Daniel's solved "
         "view is held at row 4, 1.69e-19 above the side; the axis tool's view stays drawn",
         _README_78AJ,
-    ),
-    307: Settled(
-        DECIDED,
-        "[Mishapolk issue 1009 2026-11-16]",
-        "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n307.cert",
-        "b637e6cf59c23781c813e8442bfdccb5aa5f3954",
-        "898961548019194230217753151937/50000000000000000000000000000",
-        _RUNI38N,
-        "on T-326's witness grid-slack's views at all three thresholds go to review at "
-        "row 7, 11 per-square counts falling while no total does, and Evan Daniel's KKT "
-        "solve, verified exactly 1.34e-15 below the side, is held at row 3 as a "
-        "register candidate, never admitted here; the axis tool's view stays drawn",
-        _README_I38N,
     ),
     # The pass of 7 December 2026 (think-kfx0) re-housed 308 on T-354, Evan Daniel's rigid
     # issue 1135 packing (0 light, 0 uneven, 0 near-axis). Both strong generators return

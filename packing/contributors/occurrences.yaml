@@ -35577,9 +35577,25 @@ occurrences:
   evidence:
   - primary-byline
   - bibliography
-  note: Reviewed 2026-12-07 against Hakkush-07/square-packing@258736fc (CITATION.cff,
-    README.md, manuscripts) and issue
+  note: 'Reviewed 2026-12-07 against Hakkush-07/square-packing@258736fc (CITATION.cff,
+    README.md, manuscripts) and issue #1117; same author as [Karakuş 2026].'
   contributor_id: hakan-karakus
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Bian five-ninths Lean 2026]'
+    field: /authors/0
+  expected_text: Bian
+  start: 0
+  end: 4
+  label: Bian
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: 'Identity review pending: Huilong Bian (ArabesE, ORCID 0009-0004-9227-8954)
+    is the responsible human contributor and maintainer in ArabesE/unit-square-packing-palomar@67a53665
+    (CITATION.cff, formalization.yaml) while Hexagon 2611.01326v1 claims no human
+    author; owner confirmation of contributor profile pending (issue #1143, review
+    finding F4).'
 - origin:
     path: packing/resources/bibliography.yaml
     record_key: '[Daniel issue 1135 2026-12-05]'
