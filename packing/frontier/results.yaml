@@ -57044,7 +57044,7 @@ results:
       Eight derived rational lower bounds reported by Jiahao He (Grotex) in jlevy/squares#1116
       (28 November 2026), built directly on two registered V3/C3 lower bounds with no new
       geometric certificate: s(n) >= 1700799526134255846599/159999384348528500000 =
-      10.630037940829... for n = 110, 111, 112 by deletion monotonicity from T-327
+      10.6300379408297… for n = 110, 111, 112 by deletion monotonicity from T-327
       (s(108) >= 1700799526134255846599/159999384348528500000), and s(n) >= 281/25 = 11.24 for
       n = 122, 123, 124, 125, 126 by the unconditional one-layer L-extension contrapositive
       from T-179 (s(145) >= 306/25, using s(122) >= sqrt(122) > 11 so s(145) <= s(122) + 1)

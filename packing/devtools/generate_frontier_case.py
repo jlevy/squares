@@ -2664,6 +2664,24 @@ def redraft(
             retrieved_date=retrieved_date,
             lower_bound_promotion=promotion,
         )
+        # `render_body` synthesizes `## The lower bound` only for the three general theorems
+        # (Karakuş, Lean, Nagamochi). When `verified_lower_bound` was promoted to a
+        # case-specific proof (e.g. T-327 at n = 108 or T-365 at n = 126), keep the
+        # existing editorial lower-bound section instead of overwriting it with Nagamochi.
+        if promotion.verified_lower_bound is not None and not (
+            {KARAKUS_EVIDENCE, LEAN_EVIDENCE, "E-nagamochi-2005-lower"}
+            & set(promotion.verified_lower_bound.get("evidence") or ())
+        ):
+            lower_pattern = r"\n## The lower bound\n.*?(?=\n<!-- BEGIN verification code)"
+            existing_lower = re.search(lower_pattern, existing, re.DOTALL)
+            if existing_lower is not None:
+                generated = re.sub(
+                    lower_pattern,
+                    lambda _match: existing_lower.group(),
+                    generated,
+                    count=1,
+                    flags=re.DOTALL,
+                )
     from devtools.source_supersession import adopt_selected_report  # noqa: PLC0415
 
     closed_form = importlib.import_module("devtools.apply_closed_form")

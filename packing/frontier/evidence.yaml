@@ -70605,7 +70605,6 @@ evidence:
       - V-wlo2-1112-review-premises
       - V-wlo2-1112-review-clean-coverage
       - V-wlo2-1112-review-replay
-      - V-sqverify-fast
     independence_record: docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
     independence:
       coverage:

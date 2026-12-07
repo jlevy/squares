@@ -14534,7 +14534,7 @@ sources:
     attachments/exact-sides-11.zip is pinned by commit and SHA-256 only under OR-18.
 - id: grotex-1116-derived-lower-2026-11-28
   title: Jiahao He's eight derived rational lower bounds (n = 110–112, 122–126), issue 1116
-  role: source-repository
+  role: first-party-release
   url: https://github.com/jlevy/squares/issues/1116
   local: resources/web/grotex-1116-derived-lower-2026-11-28/
   source_key: '[He derived lower bounds 2026-11-28]'

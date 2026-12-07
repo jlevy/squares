@@ -804,6 +804,12 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         ),
     ),
     (
+        "https://github.com/jlevy/squares/issues/1116",
+        "Derived Rational Lower Bounds (n = 110\u2013112, 122\u2013126)",
+        "Jiahao He",
+        "Eight derived lower bounds from T-327 and T-179 (T-365).",
+    ),
+    (
         "https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/",
         "Proposing a Better Lower Bound for n = 17 Square Packing",
         "Sam Burns",
