@@ -1,0 +1,237 @@
+{
+  "wall_seconds": 39.703,
+  "self_tests": {
+    "passed": 6,
+    "ok": true
+  },
+  "n234": {
+    "meta": {
+      "json_sha256": "e2d028b0456b82af833cf9c1fb97775e0592d55c5e3b19e935ec44364cfbd565",
+      "yaml_sha256": "a1abfd01077787169e9ca3d5b330d5a10d7ace731206f3e076e8c56d7e62d36b",
+      "side_exact": [
+        "29/2",
+        "1/2"
+      ],
+      "side_decimal_30": "15.822875655532295295250807876820",
+      "upright_count": 198,
+      "tilted_count": 36,
+      "yaml_minimal_polynomial": [
+        "-7",
+        "0",
+        "1"
+      ],
+      "yaml_isolating_interval": [
+        "2",
+        "3"
+      ],
+      "yaml_coordinate_mismatches": 0,
+      "strictly_below_main_T101": true,
+      "gap_below_main_T101_sci": "1.58228756555e-19",
+      "strictly_above_1135": true,
+      "gap_above_1135_sci": "0.0183206780505"
+    },
+    "geometry": {
+      "ok": true,
+      "n": 234,
+      "total_pairs": 27261,
+      "wall_checks": 936,
+      "wall_violations": 0,
+      "wall_contacts": 59,
+      "min_wall_margin": [
+        "0",
+        "0"
+      ],
+      "min_wall_info": [
+        0,
+        "left"
+      ],
+      "pair_overlaps": 0,
+      "pair_contacts": 735,
+      "aabb_separated": 26510,
+      "edge_axis_needed": 751,
+      "corner_disagreements": 0,
+      "min_pair_margin": [
+        "0",
+        "0"
+      ],
+      "min_pair_ids": [
+        0,
+        1
+      ],
+      "first_overlap": null,
+      "first_contact_pair": [
+        0,
+        1
+      ]
+    },
+    "controls": {
+      "case": "n234",
+      "all_controls_rejected": true,
+      "controls": {
+        "side_shrunk_1e-30": {
+          "rejected": true,
+          "wall_violations": 30
+        },
+        "duplicate_square": {
+          "rejected": true,
+          "pair_overlaps": 1
+        },
+        "contact_pair_pushed_1e-30": {
+          "pair": [
+            0,
+            1
+          ],
+          "rejected": true,
+          "pair_overlaps": 1
+        },
+        "reversed_rotation_sense": {
+          "rejected": true,
+          "pair_overlaps": 48,
+          "wall_violations": 0
+        },
+        "square0_shifted_left_1e-30": {
+          "rejected": true,
+          "wall_violations": 1
+        }
+      }
+    }
+  },
+  "n261": {
+    "meta": {
+      "json_sha256": "1e936351c087caaed093cd3105fdd14862dfc8a2ee669b3886710c8f355e2a9e",
+      "yaml_sha256": "007d3b9bad5c02e2811e35a87a8991aa99d7d12219105a8a8981238f0d1917e9",
+      "side_exact": [
+        "15/2",
+        "1/2"
+      ],
+      "side_decimal_30": "16.678779875342909649245859759354",
+      "upright_count": 156,
+      "tilted_count": 105,
+      "distinct_u": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "13/14",
+          "-1/14"
+        ]
+      ],
+      "m_nonzero": 0,
+      "yaml_minimal_polynomial": [
+        "1",
+        "0",
+        "-337"
+      ],
+      "yaml_isolating_interval": [
+        "18",
+        "19"
+      ],
+      "yaml_coordinate_mismatches": 0,
+      "strictly_below_main_T174": true,
+      "gap_below_main_T174_sci": "1.65689369190e-16",
+      "strictly_above_1135": true,
+      "gap_above_1135_sci": "0.00775466253469"
+    },
+    "geometry": {
+      "ok": true,
+      "n": 261,
+      "total_pairs": 33930,
+      "wall_checks": 1044,
+      "wall_violations": 0,
+      "wall_contacts": 60,
+      "min_wall_margin": [
+        "0",
+        "0"
+      ],
+      "min_wall_info": [
+        0,
+        "left"
+      ],
+      "pair_overlaps": 0,
+      "pair_contacts": 685,
+      "aabb_separated": 33200,
+      "edge_axis_needed": 730,
+      "corner_disagreements": 0,
+      "min_pair_margin": [
+        "0",
+        "0"
+      ],
+      "min_pair_ids": [
+        0,
+        1
+      ],
+      "first_overlap": null,
+      "first_contact_pair": [
+        0,
+        1
+      ]
+    },
+    "controls": {
+      "case": "n261",
+      "all_controls_rejected": true,
+      "controls": {
+        "side_shrunk_1e-30": {
+          "rejected": true,
+          "wall_violations": 31
+        },
+        "duplicate_square": {
+          "rejected": true,
+          "pair_overlaps": 1
+        },
+        "contact_pair_pushed_1e-30": {
+          "pair": [
+            0,
+            1
+          ],
+          "rejected": true,
+          "pair_overlaps": 1
+        },
+        "reversed_rotation_sense": {
+          "rejected": true,
+          "pair_overlaps": 114,
+          "wall_violations": 0
+        },
+        "square0_shifted_left_1e-30": {
+          "rejected": true,
+          "wall_violations": 1
+        }
+      }
+    },
+    "rational_yaml": {
+      "ok": true,
+      "n": 261,
+      "total_pairs": 33930,
+      "wall_checks": 1044,
+      "wall_violations": 0,
+      "wall_contacts": 29,
+      "min_wall_margin": [
+        "0",
+        "0"
+      ],
+      "min_wall_info": [
+        0,
+        "left"
+      ],
+      "pair_overlaps": 0,
+      "pair_contacts": 0,
+      "aabb_separated": 33648,
+      "edge_axis_needed": 282,
+      "corner_disagreements": 0,
+      "min_pair_margin": [
+        "143753521481609307073307620424349539048396723553363544511461931562509245864184211449537263129703955898591407410753453169891681178627903761293356463822849291/16358410903901881231814873294991063795033733171182191666659643031224470510719160427015015320013915819540080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "0"
+      ],
+      "min_pair_ids": [
+        148,
+        149
+      ],
+      "first_overlap": null,
+      "first_contact_pair": null,
+      "yaml_sha256": "7de1fe5f62e2239a58a2cf90fe710da33d27d86c6ab0b4674a00316696f27428",
+      "side_fraction": "1667877987534290964924585975935358627561450413/100000000000000000000000000000000000000000000",
+      "strictly_above_quadratic_side": true,
+      "gap_above_quadratic_sci": "1.50840007993e-45"
+    }
+  }
+}

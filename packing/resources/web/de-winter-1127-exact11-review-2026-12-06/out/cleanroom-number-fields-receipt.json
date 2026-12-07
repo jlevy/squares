@@ -1,0 +1,135 @@
+{
+  "wall_seconds": 454.773,
+  "precision_bits": 400,
+  "n83": {
+    "chang_gz_sha256": "8f80d8ee75e1a26b75706a5686c4d8a9964fa73385fd06dfea283e25d3bb60ac",
+    "degree": 672,
+    "matches_main_kingbird_receipt": true,
+    "kingbird_endpoint_signs": [
+      1,
+      -1
+    ],
+    "sign_change_on_1e-102_interval": [
+      1,
+      -1
+    ],
+    "nested_in_main_99_place_interval": true,
+    "source_isolation_matches_main": true,
+    "wall_seconds": 0.858
+  },
+  "n206": {
+    "side_poly_sha256": "1c24554ad659c336db9c1775c5777404e8e2d1612cef4c306983863fcd026391",
+    "field_coords_gz_sha256": "c534be07f2f4b4322229ff09249b6b3db8812e6c9bb4894dba8c4055849632fc",
+    "degree": 56,
+    "irred_angle_poly": {
+      "irreducible_over_Q": true,
+      "witness_prime": 29,
+      "degree": 56,
+      "content": 1
+    },
+    "irred_side_poly": {
+      "irreducible_over_Q": true,
+      "witness_prime": 29,
+      "degree": 56,
+      "content": 1
+    },
+    "root_isolation": {
+      "sign_lo": -1,
+      "sign_hi": 1,
+      "derivative_nonzero_on_interval": true,
+      "unique_root_proved": true
+    },
+    "side_rational_fn_matches_in_K": true,
+    "side_satisfies_deg56_poly_mod_f": true,
+    "geometry": {
+      "ok": true,
+      "n": 206,
+      "distinct_orientations": 44,
+      "total_pairs": 21115,
+      "wall_strict_pos": 786,
+      "wall_exact_zero_mod_f": 38,
+      "wall_violations": 0,
+      "pair_strict_pos": 20771,
+      "pair_exact_zero_mod_f": 344,
+      "pair_overlaps": 0
+    },
+    "controls": {
+      "side_shrunk_1e-30_rejected": true,
+      "duplicate_square_rejected": true
+    },
+    "wall_seconds": 19.966
+  },
+  "n236": {
+    "side_poly_sha256": "54b1e3844f690f4fc500f35888b34df6e12e4868a0d9a06a33adb7cb64ab384b",
+    "angle_map_sha256": "a5baac5ecaec62586df4c9ff9f4f816f04522271e44a5faecc1605a06e38e8b1",
+    "degree": 110,
+    "irred_angle_poly": {
+      "irreducible_over_Q": true,
+      "witness_prime": 11,
+      "degree": 110,
+      "content": 1
+    },
+    "irred_side_poly": {
+      "irreducible_over_Q": true,
+      "witness_prime": 11,
+      "degree": 110,
+      "content": 1
+    },
+    "root_isolation": {
+      "sign_lo": -1,
+      "sign_hi": 1,
+      "derivative_nonzero_on_interval": true,
+      "unique_root_proved": true
+    },
+    "side_satisfies_deg110_poly_mod_f": true,
+    "all_3_system_relations_zero_mod_f": true,
+    "wall_seconds": 40.918
+  },
+  "n235": {
+    "gz_sha256": "1c4468eda782b5c63eadb2c7c22bb3f8b96c1fdc7af16cdac25b4fc72523e67e",
+    "degree": 83,
+    "irred_field_poly": {
+      "irreducible_over_Q": true,
+      "witness_prime": 113,
+      "degree": 83,
+      "content": 1
+    },
+    "irred_side_poly": {
+      "irreducible_over_Q": true,
+      "witness_prime": 113,
+      "degree": 83,
+      "content": 1
+    },
+    "root_isolation": {
+      "sign_lo": -1,
+      "sign_hi": 1,
+      "derivative_nonzero_on_interval": true,
+      "unique_root_proved": true
+    },
+    "side_satisfies_deg83_poly_mod_f": true,
+    "side_poly_matches_main_catalogued_poly": true,
+    "side_matches_geometry235_formula": true,
+    "m_nonzero": 0,
+    "side_lo_40": "15.8266056334285680695673962075609971683414",
+    "side_hi_40": "15.8266056334285680695673962075609971683414",
+    "strictly_below_main": true,
+    "gain_over_main_lo_sci": "3.165860408e-35",
+    "geometry": {
+      "ok": true,
+      "n": 235,
+      "distinct_orientations": 4,
+      "total_pairs": 27495,
+      "wall_strict_pos": 880,
+      "wall_exact_zero_mod_f": 60,
+      "wall_violations": 0,
+      "pair_strict_pos": 26751,
+      "pair_exact_zero_mod_f": 744,
+      "pair_overlaps": 0
+    },
+    "controls": {
+      "side_shrunk_1e-30_rejected": true,
+      "duplicate_square_rejected": true
+    },
+    "wall_seconds": 393.031
+  }
+}

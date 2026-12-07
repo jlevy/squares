@@ -1,0 +1,235 @@
+{
+  "wall_seconds": 2.216,
+  "cases": {
+    "55": {
+      "file": "extra_exact_sides_55_71_86_206_236/n55/n55.cert",
+      "sha256": "1a29f650245c7d120fba35cdc381c907ec9b017cf5d9c807f1fea02be1244ed6",
+      "bytes": 24535,
+      "side_decimal_30": "7.9457710075039129789580095385275",
+      "main_verified_decimal_30": "7.945771007503912979037467248603",
+      "strictly_below_main": true,
+      "gain_over_main_sci": "7.94577100755e-20",
+      "geometry": {
+        "ok": true,
+        "n": 55,
+        "total_pairs": 1485,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "min_wall_sci": "5.0e-83",
+        "min_wall_info": [
+          1,
+          "left"
+        ],
+        "pair_overlaps": 0,
+        "pair_contacts": 0,
+        "aabb_separated": 1437,
+        "edge_axis_needed": 48,
+        "corner_disagreements": 0,
+        "min_pair_sci": "1.0e-82",
+        "min_pair_ids": [
+          41,
+          47
+        ]
+      },
+      "controls": {
+        "side_at_contact_accepted": true,
+        "side_past_contact_rejected": true,
+        "duplicate_square_rejected": true,
+        "reversed_rotation_rejected": true,
+        "reversed_rotation_overlaps": 23
+      }
+    },
+    "71": {
+      "file": "extra_exact_sides_55_71_86_206_236/n71/n71.cert",
+      "sha256": "3f1c2663268ee672f5d3c651117d26778667c726788db3279884b5b30942be51",
+      "bytes": 31940,
+      "side_decimal_30": "8.9440715575703155065652038687172",
+      "main_verified_decimal_30": "8.9440715575703155065652038687172",
+      "strictly_below_main": true,
+      "gain_over_main_sci": "1.94299081954e-36",
+      "geometry": {
+        "ok": true,
+        "n": 71,
+        "total_pairs": 2485,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "min_wall_sci": "5.0e-83",
+        "min_wall_info": [
+          1,
+          "left"
+        ],
+        "pair_overlaps": 0,
+        "pair_contacts": 0,
+        "aabb_separated": 2424,
+        "edge_axis_needed": 61,
+        "corner_disagreements": 0,
+        "min_pair_sci": "1.0e-82",
+        "min_pair_ids": [
+          63,
+          64
+        ]
+      },
+      "controls": {
+        "side_at_contact_accepted": true,
+        "side_past_contact_rejected": true,
+        "duplicate_square_rejected": true,
+        "reversed_rotation_rejected": true,
+        "reversed_rotation_overlaps": 31
+      }
+    },
+    "83": {
+      "file": "n83/n083_exact_limit/local83.cert",
+      "sha256": "fd50d843de6fa296970a4dfe08ba27763caa2dd99557ecdea12f9dd9b270aa78",
+      "bytes": 37031,
+      "side_decimal_30": "9.6347576486310820292600837937953",
+      "main_verified_decimal_30": "9.634757648631082029356431370282",
+      "strictly_below_main": true,
+      "gain_over_main_sci": "9.63475764867e-20",
+      "geometry": {
+        "ok": true,
+        "n": 83,
+        "total_pairs": 3403,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "min_wall_sci": "5.0e-83",
+        "min_wall_info": [
+          0,
+          "left"
+        ],
+        "pair_overlaps": 0,
+        "pair_contacts": 0,
+        "aabb_separated": 3331,
+        "edge_axis_needed": 72,
+        "corner_disagreements": 0,
+        "min_pair_sci": "1.0e-82",
+        "min_pair_ids": [
+          74,
+          75
+        ]
+      },
+      "controls": {
+        "side_at_contact_accepted": true,
+        "side_past_contact_rejected": true,
+        "duplicate_square_rejected": true,
+        "reversed_rotation_rejected": true,
+        "reversed_rotation_overlaps": 26
+      },
+      "n083_yaml_sha256": "991a2ded08a38ff0d8ad9002022d64d8eb625f7a6ef6901c8b7ac12944d04d4f",
+      "n083_yaml_mismatches": 0
+    },
+    "86": {
+      "file": "extra_exact_sides_55_71_86_206_236/n86/n86.cert",
+      "sha256": "a6415d961574aa0fdc1acfa72d588ebe7305fad9a875151609d92d60013af4a6",
+      "bytes": 39573,
+      "side_decimal_30": "9.8205354074967422098730729259632",
+      "main_verified_decimal_30": "9.8205354074967422098730729259632",
+      "strictly_below_main": false,
+      "gain_over_main_sci": "-9.82053540751e-82",
+      "geometry": {
+        "ok": true,
+        "n": 86,
+        "total_pairs": 3655,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "min_wall_sci": "5.0e-83",
+        "min_wall_info": [
+          0,
+          "left"
+        ],
+        "pair_overlaps": 0,
+        "pair_contacts": 0,
+        "aabb_separated": 3599,
+        "edge_axis_needed": 56,
+        "corner_disagreements": 0,
+        "min_pair_sci": "1.0e-82",
+        "min_pair_ids": [
+          17,
+          70
+        ]
+      },
+      "controls": {
+        "side_at_contact_accepted": true,
+        "side_past_contact_rejected": true,
+        "duplicate_square_rejected": true,
+        "reversed_rotation_rejected": true,
+        "reversed_rotation_overlaps": 25
+      }
+    },
+    "206": {
+      "file": "extra_exact_sides_55_71_86_206_236/n206/n206.cert",
+      "sha256": "57358a4928db75b09d81301296df2d8032e9eed9b7b5ee7b41c04e8485479a45",
+      "bytes": 92466,
+      "side_decimal_30": "14.86015866339190323669164904319",
+      "main_verified_decimal_30": "14.86015866339190323669164904319",
+      "strictly_below_main": true,
+      "gain_over_main_sci": "1.15821024836e-64",
+      "geometry": {
+        "ok": true,
+        "n": 206,
+        "total_pairs": 21115,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "min_wall_sci": "5.0e-83",
+        "min_wall_info": [
+          0,
+          "left"
+        ],
+        "pair_overlaps": 0,
+        "pair_contacts": 0,
+        "aabb_separated": 20988,
+        "edge_axis_needed": 127,
+        "corner_disagreements": 0,
+        "min_pair_sci": "1.0e-82",
+        "min_pair_ids": [
+          193,
+          195
+        ]
+      },
+      "controls": {
+        "side_at_contact_accepted": true,
+        "side_past_contact_rejected": true,
+        "duplicate_square_rejected": true,
+        "reversed_rotation_rejected": true,
+        "reversed_rotation_overlaps": 51
+      }
+    },
+    "236": {
+      "file": "extra_exact_sides_55_71_86_206_236/n236/n236.cert",
+      "sha256": "9fe2ad73da7ef9c835d869cee2040e3c51b2e35c278ea60b87f383ba6b31ed65",
+      "bytes": 98712,
+      "side_decimal_30": "15.861934390607358617085179227488",
+      "main_verified_decimal_30": "15.861934390607358617243798571394",
+      "strictly_below_main": true,
+      "gain_over_main_sci": "1.58619343906e-19",
+      "geometry": {
+        "ok": true,
+        "n": 236,
+        "total_pairs": 27730,
+        "wall_violations": 0,
+        "wall_contacts": 0,
+        "min_wall_sci": "5.0e-83",
+        "min_wall_info": [
+          88,
+          "bottom"
+        ],
+        "pair_overlaps": 0,
+        "pair_contacts": 0,
+        "aabb_separated": 27627,
+        "edge_axis_needed": 103,
+        "corner_disagreements": 0,
+        "min_pair_sci": "1.0e-82",
+        "min_pair_ids": [
+          14,
+          16
+        ]
+      },
+      "controls": {
+        "side_at_contact_accepted": true,
+        "side_past_contact_rejected": true,
+        "duplicate_square_rejected": true,
+        "reversed_rotation_rejected": true,
+        "reversed_rotation_overlaps": 48
+      }
+    }
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "zip_exclusions_sampled": [
+    {
+      "file": "3-4-9-10-12-13-14-15-16-18-19-20-24-26-30-31.cert",
+      "sha256": "b668be75ba81d83e52a4a1cefe5b9982b86f0b34c5895a4cf638979208068416",
+      "verdict": "ACCEPT",
+      "k_bins": 24,
+      "tiles_count": 16,
+      "counts": {
+        "steps": 19063,
+        "cuts": 19062,
+        "r0": 1789,
+        "r1": 5084,
+        "r2": 6795,
+        "r4": 5394,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 1,
+        "g_leaves": 0
+      },
+      "g_leaf_details": [],
+      "elapsed_s": 4.007
+    },
+    {
+      "file": "3-4-8-10-13-14-15-17-18-19-20-23-25-26-29-30-31.cert",
+      "sha256": "b9e68b037bdcd6374ea8480a0e19abd3de4da95ddd73e8d41843372208e40c36",
+      "verdict": "ACCEPT",
+      "k_bins": 24,
+      "tiles_count": 17,
+      "counts": {
+        "steps": 21264,
+        "cuts": 21263,
+        "r0": 1920,
+        "r1": 5483,
+        "r2": 7420,
+        "r4": 6440,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 1,
+        "g_leaves": 0
+      },
+      "g_leaf_details": [],
+      "elapsed_s": 5.417
+    },
+    {
+      "file": "3-4-8-9-10-11-12-14-15-17-18-19-20-25-26-30-31.cert",
+      "sha256": "f44cd4af6404f71446927a898d4177ac713692af0e31f713bd6c4ee8cd6d5743",
+      "verdict": "ACCEPT",
+      "k_bins": 24,
+      "tiles_count": 17,
+      "counts": {
+        "steps": 21518,
+        "cuts": 21517,
+        "r0": 1885,
+        "r1": 5120,
+        "r2": 8217,
+        "r4": 6295,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 1,
+        "g_leaves": 0
+      },
+      "g_leaf_details": [],
+      "elapsed_s": 4.37
+    },
+    {
+      "file": "5-6-11-12-13-16-17-18-21-22-23-27-28-29.cert",
+      "sha256": "6b0d46d8db811bab4b011f6634ff1267279d6f34e54ff6835a34a0c20c8d79aa",
+      "verdict": "ACCEPT",
+      "k_bins": 48,
+      "tiles_count": 14,
+      "counts": {
+        "steps": 33324,
+        "cuts": 33323,
+        "r0": 2841,
+        "r1": 6125,
+        "r2": 15850,
+        "r4": 8507,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 1,
+        "g_leaves": 0
+      },
+      "g_leaf_details": [],
+      "elapsed_s": 10.54
+    },
+    {
+      "file": "1-5-6-7-11-12-13-16-17-18-21-22-23-27-28.cert",
+      "sha256": "acaa82dc1a407397941395a52b232e90476726deb74192772605b1b4f231d115",
+      "verdict": "ACCEPT",
+      "k_bins": 48,
+      "tiles_count": 15,
+      "counts": {
+        "steps": 40403,
+        "cuts": 40402,
+        "r0": 3069,
+        "r1": 7037,
+        "r2": 18486,
+        "r4": 11810,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 1,
+        "g_leaves": 0
+      },
+      "g_leaf_details": [],
+      "elapsed_s": 14.641
+    },
+    {
+      "file": "2-3-4-5-6-7-8-9-10-11-12-13-14-15-17-18-19.cert",
+      "sha256": "db6913bcbf093b574fcc4880f96a8b3d38a96e9e6d28accd20045b58789cf4f1",
+      "verdict": "ACCEPT",
+      "k_bins": 48,
+      "tiles_count": 17,
+      "counts": {
+        "steps": 45233,
+        "cuts": 45232,
+        "r0": 3526,
+        "r1": 8050,
+        "r2": 21732,
+        "r4": 11924,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 1,
+        "g_leaves": 0
+      },
+      "g_leaf_details": [],
+      "elapsed_s": 17.982
+    },
+    {
+      "file": "1-2-3-4-5-6-7-8-9-10-11-12-14-16-18-19-21-23-25-26-27-28-29-31.cert",
+      "sha256": "025ce72164ffa96a88fd124ea83a74e232400c04d787f06968083ad557c28033",
+      "verdict": "ACCEPT",
+      "k_bins": 48,
+      "tiles_count": 24,
+      "counts": {
+        "steps": 78617,
+        "cuts": 78616,
+        "r0": 4826,
+        "r1": 15287,
+        "r2": 21796,
+        "r4": 36707,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 1,
+        "g_leaves": 0
+      },
+      "g_leaf_details": [],
+      "elapsed_s": 47.641
+    },
+    {
+      "file": "0-1-3-4-5-6-7-8-9-10-12-14-15-16-17-18-19-20-21-22-23-25-27-28-29-30.cert",
+      "sha256": "8808c5a8af9fb9f1195b28d637afe26c5412a68774433dc33cda67d8632253f4",
+      "verdict": "ACCEPT",
+      "k_bins": 48,
+      "tiles_count": 26,
+      "counts": {
+        "steps": 79849,
+        "cuts": 79848,
+        "r0": 5250,
+        "r1": 13294,
+        "r2": 29463,
+        "r4": 31841,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 1,
+        "g_leaves": 0
+      },
+      "g_leaf_details": [],
+      "elapsed_s": 42.213
+    }
+  ],
+  "attained_projections_checked": [
+    {
+      "file": "s27_class_6_8_11_20_24.cert.gz",
+      "key": "attained:6,8,11,20,24",
+      "sha256": "90ad67875a41d913a8fce1b57e697ca3327482b559fa72e26f94a36ce07c1ec7",
+      "verdict": "ACCEPT",
+      "k_bins": 256,
+      "tiles_count": 27,
+      "counts": {
+        "steps": 419475,
+        "cuts": 419474,
+        "r0": 25380,
+        "r1": 84827,
+        "r2": 204075,
+        "r4": 105192,
+        "noop": 0,
+        "splits": 0,
+        "e_leaves": 0,
+        "g_leaves": 1
+      },
+      "g_leaf_details": [
+        {
+          "line": 419771,
+          "corner": "northeast",
+          "mid_tile_idx": 20,
+          "row_n_tile_idxs": [
+            25,
+            24,
+            23,
+            22
+          ],
+          "row_e_tile_idxs": [
+            21,
+            12,
+            8,
+            4
+          ],
+          "height_n": "1/4",
+          "height_e": "1/4"
+        }
+      ],
+      "elapsed_s": 726.18
+    },
+    {
+      "file": "s27_class_7_8_11_20_24.cert.gz",
+      "key": "attained:7,8,11,20,24",
+      "sha256": "368ec2077ec61b9002b00a064ef7a3deae5f1936e32b8daba5cb71ca77ad5d58",
+      "verdict": "ACCEPT",
+      "k_bins": 256,
+      "tiles_count": 27,
+      "counts": {
+        "steps": 425867,
+        "cuts": 425862,
+        "r0": 25358,
+        "r1": 85141,
+        "r2": 202002,
+        "r4": 113361,
+        "noop": 0,
+        "splits": 2,
+        "e_leaves": 2,
+        "g_leaves": 1
+      },
+      "g_leaf_details": [
+        {
+          "line": 426162,
+          "corner": "northeast",
+          "mid_tile_idx": 20,
+          "row_n_tile_idxs": [
+            25,
+            24,
+            23,
+            22
+          ],
+          "row_e_tile_idxs": [
+            21,
+            12,
+            8,
+            4
+          ],
+          "height_n": "1/4",
+          "height_e": "1/4"
+        }
+      ],
+      "elapsed_s": 709.039
+    }
+  ],
+  "negative_controls": [
+    {
+      "control": "excl_tighten_r0_line_65",
+      "verdict": "REJECT",
+      "reason": "line 65: r0 failed at bin start"
+    },
+    {
+      "control": "excl_tighten_r1_line_70",
+      "verdict": "REJECT",
+      "reason": "line 70: r1 failed at bin start (k=2)"
+    },
+    {
+      "control": "excl_tighten_r2_line_68",
+      "verdict": "REJECT",
+      "reason": "line 68: r2 failed"
+    },
+    {
+      "control": "excl_tighten_r4_line_11694",
+      "verdict": "REJECT",
+      "reason": "line 11694: r4 failed against tile 1 bin 0"
+    },
+    {
+      "control": "excl_wrong_E_leaf_tile",
+      "verdict": "REJECT",
+      "reason": "line 19127: E leaf tile 0 is non-empty"
+    },
+    {
+      "control": "excl_header_L_changed",
+      "verdict": "REJECT",
+      "reason": "board side 3567/625 != expected 71339/12500"
+    },
+    {
+      "control": "excl_header_RHO_changed",
+      "verdict": "REJECT",
+      "reason": "rho 4999/10000 != expected 9999/20000"
+    },
+    {
+      "control": "excl_header_mark0_changed",
+      "verdict": "REJECT",
+      "reason": "marks do not match rack"
+    },
+    {
+      "control": "excl_support_missing_tile",
+      "verdict": "REJECT",
+      "reason": "assigned mark 3 not in support"
+    },
+    {
+      "control": "proj_tighten_r0_line_297",
+      "verdict": "REJECT",
+      "reason": "line 297: r0 failed at bin end"
+    },
+    {
+      "control": "proj_tighten_r1_line_301",
+      "verdict": "REJECT",
+      "reason": "line 301: r1 failed at bin start (k=0)"
+    },
+    {
+      "control": "proj_tighten_r2_line_299",
+      "verdict": "REJECT",
+      "reason": "line 299: r2 failed"
+    },
+    {
+      "control": "proj_P_leaf_rejected",
+      "verdict": "REJECT",
+      "reason": "line 297: P leaf rejected"
+    },
+    {
+      "control": "proj_E0_on_nonempty_rejected",
+      "verdict": "REJECT",
+      "reason": "line 297: E leaf tile 0 is non-empty"
+    },
+    {
+      "control": "proj_G_on_unrefined_root_rejected",
+      "verdict": "REJECT",
+      "reason": "line 297: G leaf failed G\u00f6bel corner test"
+    },
+    {
+      "control": "proj_G_disallowed_in_excl_mode",
+      "verdict": "REJECT",
+      "reason": "line 297: G leaf disallowed or malformed"
+    }
+  ],
+  "corner_test_controls": {
+    "gobel_exact_positive": {
+      "corner": "northeast",
+      "mid_tile_idx": 8,
+      "row_n_tile_idxs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "row_e_tile_idxs": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "height_n": "1/4",
+      "height_e": "1/4"
+    },
+    "mid_tilt_0.58_rejected": true,
+    "anchor_tilt_0.08_rejected": true,
+    "mid_shifted_0.30_rejected": true,
+    "row_tile_shifted_0.30_rejected": true
+  }
+}

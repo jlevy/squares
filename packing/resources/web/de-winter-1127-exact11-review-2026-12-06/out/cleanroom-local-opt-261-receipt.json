@@ -1,0 +1,828 @@
+{
+  "wall_seconds": 9.862,
+  "exact_paths": [
+    {
+      "name": "path0_21_34",
+      "first": 21,
+      "last": 34,
+      "dimensions": [
+        4,
+        4,
+        4,
+        3
+      ],
+      "tile_count": 26,
+      "ids": [
+        3,
+        10,
+        16,
+        18,
+        19,
+        20,
+        21,
+        32,
+        34,
+        35,
+        37,
+        39,
+        45,
+        151,
+        159,
+        167,
+        175,
+        183,
+        191,
+        199,
+        207,
+        215,
+        223,
+        231,
+        239,
+        247
+      ],
+      "min_transverse_margin_exact": [
+        "57/26",
+        "-3/26"
+      ],
+      "min_transverse_margin_decimal": 0.07412772107471315,
+      "transverse_offsets_exact": [
+        [
+          "519/182",
+          "-172/1183"
+        ],
+        [
+          "-71/26",
+          "2/13"
+        ],
+        [
+          "29/13",
+          "-3/26"
+        ],
+        [
+          "28/13",
+          "-3/26"
+        ],
+        [
+          "27/13",
+          "-3/26"
+        ],
+        [
+          "27/13",
+          "-3/26"
+        ],
+        [
+          "2",
+          "-3/26"
+        ],
+        [
+          "25/13",
+          "-3/26"
+        ],
+        [
+          "24/13",
+          "-3/26"
+        ],
+        [
+          "24/13",
+          "-3/26"
+        ],
+        [
+          "23/13",
+          "-3/26"
+        ],
+        [
+          "22/13",
+          "-3/26"
+        ],
+        [
+          "22/13",
+          "-3/26"
+        ]
+      ]
+    },
+    {
+      "name": "path1_24_38",
+      "first": 24,
+      "last": 38,
+      "dimensions": [
+        3,
+        5,
+        5,
+        2
+      ],
+      "tile_count": 26,
+      "ids": [
+        2,
+        9,
+        15,
+        20,
+        22,
+        23,
+        24,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        152,
+        160,
+        168,
+        176,
+        184,
+        192,
+        201,
+        209,
+        217,
+        225,
+        233,
+        241,
+        249
+      ],
+      "min_transverse_margin_exact": [
+        "-7/2",
+        "5/26"
+      ],
+      "min_transverse_margin_decimal": 0.03029995205496525,
+      "transverse_offsets_exact": [
+        [
+          "701/182",
+          "-263/1183"
+        ],
+        [
+          "42/13",
+          "-5/26"
+        ],
+        [
+          "42/13",
+          "-5/26"
+        ],
+        [
+          "41/13",
+          "-5/26"
+        ],
+        [
+          "40/13",
+          "-5/26"
+        ],
+        [
+          "40/13",
+          "-5/26"
+        ],
+        [
+          "4",
+          "-5/26"
+        ],
+        [
+          "51/13",
+          "-5/26"
+        ],
+        [
+          "50/13",
+          "-5/26"
+        ],
+        [
+          "50/13",
+          "-5/26"
+        ],
+        [
+          "49/13",
+          "-5/26"
+        ],
+        [
+          "48/13",
+          "-5/26"
+        ],
+        [
+          "48/13",
+          "-5/26"
+        ]
+      ]
+    },
+    {
+      "name": "path2_26_43",
+      "first": 26,
+      "last": 43,
+      "dimensions": [
+        2,
+        6,
+        6,
+        1
+      ],
+      "tile_count": 26,
+      "ids": [
+        1,
+        8,
+        14,
+        19,
+        23,
+        25,
+        26,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        154,
+        162,
+        170,
+        178,
+        186,
+        194,
+        202,
+        210,
+        218,
+        226,
+        234,
+        242,
+        250
+      ],
+      "min_transverse_margin_exact": [
+        "-487/91",
+        "354/1183"
+      ],
+      "min_transverse_margin_decimal": 0.14165355176904482,
+      "transverse_offsets_exact": [
+        [
+          "1065/182",
+          "-354/1183"
+        ],
+        [
+          "68/13",
+          "-7/26"
+        ],
+        [
+          "68/13",
+          "-7/26"
+        ],
+        [
+          "67/13",
+          "-7/26"
+        ],
+        [
+          "66/13",
+          "-7/26"
+        ],
+        [
+          "66/13",
+          "-7/26"
+        ],
+        [
+          "5",
+          "-7/26"
+        ],
+        [
+          "64/13",
+          "-7/26"
+        ],
+        [
+          "63/13",
+          "-7/26"
+        ],
+        [
+          "63/13",
+          "-7/26"
+        ],
+        [
+          "62/13",
+          "-7/26"
+        ],
+        [
+          "61/13",
+          "-7/26"
+        ],
+        [
+          "61/13",
+          "-7/26"
+        ]
+      ]
+    },
+    {
+      "name": "path3_36_29",
+      "first": 36,
+      "last": 29,
+      "dimensions": [
+        6,
+        3,
+        2,
+        4
+      ],
+      "tile_count": 26,
+      "ids": [
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        29,
+        32,
+        33,
+        36,
+        41,
+        47,
+        149,
+        157,
+        165,
+        173,
+        181,
+        189,
+        197,
+        205,
+        213,
+        221,
+        229,
+        237,
+        245
+      ],
+      "min_transverse_margin_exact": [
+        "-7/13",
+        "7/169"
+      ],
+      "min_transverse_margin_decimal": 0.22191075890414635,
+      "transverse_offsets_exact": [
+        [
+          "-61/13",
+          "7/26"
+        ],
+        [
+          "-61/13",
+          "7/26"
+        ],
+        [
+          "5/26",
+          "0"
+        ],
+        [
+          "3/26",
+          "0"
+        ],
+        [
+          "3/26",
+          "0"
+        ],
+        [
+          "1/26",
+          "0"
+        ],
+        [
+          "-1/26",
+          "0"
+        ],
+        [
+          "-3/26",
+          "0"
+        ],
+        [
+          "-3/26",
+          "0"
+        ],
+        [
+          "-5/26",
+          "0"
+        ],
+        [
+          "-7/26",
+          "0"
+        ],
+        [
+          "-7/26",
+          "0"
+        ],
+        [
+          "-27/26",
+          "7/169"
+        ]
+      ]
+    }
+  ],
+  "interval_checks": [
+    {
+      "name": "path0_21_34",
+      "elementary": {
+        "eps": "1/70",
+        "eps_decimal": 0.014285714285714285,
+        "ok": true,
+        "bank1": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.32146113007500005,
+          "max_v_face_trans_hi": 0.32146113007500005,
+          "max_inner_long_hi": 0.018775357491493047,
+          "proj_margin_pos_lo": 0.5780997945827071,
+          "proj_margin_neg_lo": 0.47013980258251586
+        },
+        "bank2": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.40682565810948196,
+          "max_v_face_trans_hi": 0.32146113007500005,
+          "max_inner_long_hi": 0.019994684838450495,
+          "proj_margin_pos_lo": 0.5780997945827071,
+          "proj_margin_neg_lo": 0.47013980258251586
+        },
+        "diag_ok": true,
+        "min_e_dot_f_lo": 0.9955104244292226,
+        "max_diag_long_hi": 0.04959728310533492,
+        "max_diag_trans_hi": 0.49059695252397817,
+        "worst_diag_tile": 247,
+        "a_over_b_lo": 0.8883105789138677,
+        "a_over_b_hi": 0.9051274458821453
+      },
+      "sharpened": {
+        "eps": "1/60",
+        "eps_decimal": 0.016666666666666666,
+        "ok": true,
+        "bank1": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.2750378130148972,
+          "max_v_face_trans_hi": 0.2750378130148972,
+          "max_inner_long_hi": 0.021110905352652014,
+          "proj_margin_pos_lo": 0.475631559422596,
+          "proj_margin_neg_lo": 0.36795678627055967
+        },
+        "bank2": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.36040548687830637,
+          "max_v_face_trans_hi": 0.2750378130148972,
+          "max_inner_long_hi": 0.022533436451204696,
+          "proj_margin_pos_lo": 0.475631559422596,
+          "proj_margin_neg_lo": 0.36795678627055967
+        },
+        "diag_ok": true,
+        "min_e_dot_f_lo": 0.9947304903592395,
+        "max_diag_long_hi": 0.05780517294414718,
+        "max_diag_trans_hi": 0.49963556984461693,
+        "worst_diag_tile": 239,
+        "a_over_b_lo": 0.8869208946275896,
+        "a_over_b_hi": 0.90654448465385
+      },
+      "negative_control_0p2_rejected": true
+    },
+    {
+      "name": "path1_24_38",
+      "elementary": {
+        "eps": "1/200",
+        "eps_decimal": 0.005,
+        "ok": true,
+        "bank1": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.3075038333732556,
+          "max_v_face_trans_hi": 0.3075038333732556,
+          "max_inner_long_hi": 0.006524993645841275,
+          "proj_margin_pos_lo": 0.6058212738482167,
+          "proj_margin_neg_lo": 0.5007874647358144
+        },
+        "bank2": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.39286071784858423,
+          "max_v_face_trans_hi": 0.3075038333732556,
+          "max_inner_long_hi": 0.006951770955179778,
+          "proj_margin_pos_lo": 0.6058212738482167,
+          "proj_margin_neg_lo": 0.5007874647358144
+        },
+        "diag_ok": true,
+        "min_e_dot_f_lo": 0.9984657854485223,
+        "max_diag_long_hi": 0.017520374192302318,
+        "max_diag_trans_hi": 0.4914924410979235,
+        "worst_diag_tile": 201,
+        "a_over_b_lo": 0.8937451494067805,
+        "a_over_b_hi": 0.8996264865183381
+      },
+      "sharpened": {
+        "eps": "1/136",
+        "eps_decimal": 0.007352941176470588,
+        "ok": true,
+        "bank1": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.2610364351690147,
+          "max_v_face_trans_hi": 0.2610364351690147,
+          "max_inner_long_hi": 0.009245225163135067,
+          "proj_margin_pos_lo": 0.503765311577713,
+          "proj_margin_neg_lo": 0.3983906975474252
+        },
+        "bank2": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.3463945601503784,
+          "max_v_face_trans_hi": 0.2610364351690147,
+          "max_inner_long_hi": 0.009872835812994963,
+          "proj_margin_pos_lo": 0.503765311577713,
+          "proj_margin_neg_lo": 0.3983906975474252
+        },
+        "diag_ok": true,
+        "min_e_dot_f_lo": 0.9977299456943153,
+        "max_diag_long_hi": 0.025739933711784343,
+        "max_diag_trans_hi": 0.4999642314852631,
+        "worst_diag_tile": 201,
+        "a_over_b_lo": 0.892365837924844,
+        "a_over_b_hi": 0.9010165623488853
+      },
+      "negative_control_0p2_rejected": true
+    },
+    {
+      "name": "path2_26_43",
+      "elementary": {
+        "eps": "1/40",
+        "eps_decimal": 0.025,
+        "ok": true,
+        "bank1": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.3376041937731648,
+          "max_v_face_trans_hi": 0.3376041937731648,
+          "max_inner_long_hi": 0.033124153672281505,
+          "proj_margin_pos_lo": 0.5458590117861728,
+          "proj_margin_neg_lo": 0.4349424253888311
+        },
+        "bank2": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.4229866919306744,
+          "max_v_face_trans_hi": 0.3376041937731648,
+          "max_inner_long_hi": 0.03525782683636528,
+          "proj_margin_pos_lo": 0.5458590117861728,
+          "proj_margin_neg_lo": 0.4349424253888311
+        },
+        "diag_ok": true,
+        "min_e_dot_f_lo": 0.9919298020053986,
+        "max_diag_long_hi": 0.08540086030803791,
+        "max_diag_trans_hi": 0.46330295292589574,
+        "worst_diag_tile": 154,
+        "a_over_b_lo": 0.8820692340906335,
+        "a_over_b_hi": 0.9115252010063364
+      },
+      "sharpened": {
+        "eps": "1/32",
+        "eps_decimal": 0.03125,
+        "ok": true,
+        "bank1": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.2970174732537454,
+          "max_v_face_trans_hi": 0.2970174732537454,
+          "max_inner_long_hi": 0.040037632058372956,
+          "proj_margin_pos_lo": 0.4311613112513496,
+          "proj_margin_neg_lo": 0.3205705705291712
+        },
+        "bank2": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.3824149853809275,
+          "max_v_face_trans_hi": 0.2970174732537454,
+          "max_inner_long_hi": 0.04270456723482305,
+          "proj_margin_pos_lo": 0.4311613112513496,
+          "proj_margin_neg_lo": 0.3205705705291712
+        },
+        "diag_ok": true,
+        "min_e_dot_f_lo": 0.9897571331612408,
+        "max_diag_long_hi": 0.10696610769530128,
+        "max_diag_trans_hi": 0.4898942547551076,
+        "worst_diag_tile": 154,
+        "a_over_b_lo": 0.8784430077258342,
+        "a_over_b_hi": 0.9152823193876516
+      },
+      "negative_control_0p2_rejected": true
+    },
+    {
+      "name": "path3_36_29",
+      "elementary": {
+        "eps": "1/25",
+        "eps_decimal": 0.04,
+        "ok": true,
+        "bank1": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.31024282826512567,
+          "max_v_face_trans_hi": 0.4203308869699896,
+          "max_inner_long_hi": 0.05599573367465366,
+          "proj_margin_pos_lo": 0.23423251580304158,
+          "proj_margin_neg_lo": 0.29229590251238285
+        },
+        "bank2": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.3956669759883767,
+          "max_v_face_trans_hi": 0.31024282826512567,
+          "max_inner_long_hi": 0.0550102292255644,
+          "proj_margin_pos_lo": 0.4042325158030416,
+          "proj_margin_neg_lo": 0.29229590251238285
+        },
+        "diag_ok": true,
+        "min_e_dot_f_lo": 0.9866119921501715,
+        "max_diag_long_hi": 0.13406473458292625,
+        "max_diag_trans_hi": 0.45974372965498306,
+        "worst_diag_tile": 245,
+        "a_over_b_lo": 0.8733843755079919,
+        "a_over_b_hi": 0.9205734831180984
+      },
+      "sharpened": {
+        "eps": "1/20",
+        "eps_decimal": 0.05,
+        "ok": true,
+        "bank1": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.32539624521030774,
+          "max_v_face_trans_hi": 0.43553388858523845,
+          "max_inner_long_hi": 0.0704914594009781,
+          "proj_margin_pos_lo": 0.2032289807826,
+          "proj_margin_neg_lo": 0.2601268728788458
+        },
+        "bank2": {
+          "ok": true,
+          "max_h_face_trans_hi": 0.41085886875219363,
+          "max_v_face_trans_hi": 0.32539624521030774,
+          "max_inner_long_hi": 0.06925976363309755,
+          "proj_margin_pos_lo": 0.3732289807826,
+          "proj_margin_neg_lo": 0.2601268728788458
+        },
+        "diag_ok": true,
+        "min_e_dot_f_lo": 0.9828706053296709,
+        "max_diag_long_hi": 0.16758062284710068,
+        "max_diag_trans_hi": 0.4957374212819401,
+        "worst_diag_tile": 237,
+        "a_over_b_lo": 0.86762900148824,
+        "a_over_b_hi": 0.9266652810349675
+      },
+      "negative_control_0p2_rejected": true
+    }
+  ],
+  "anchor_census": {
+    "integer_corner_pairs": 25,
+    "axes_match": 13,
+    "all_13_crossings": 4,
+    "paths": [
+      {
+        "corner": 0,
+        "first": 21,
+        "last": 34,
+        "dimensions": [
+          4,
+          4,
+          4,
+          3
+        ],
+        "diagonal": [
+          151,
+          159,
+          167,
+          175,
+          183,
+          191,
+          199,
+          207,
+          215,
+          223,
+          231,
+          239,
+          247
+        ]
+      },
+      {
+        "corner": 0,
+        "first": 24,
+        "last": 38,
+        "dimensions": [
+          3,
+          5,
+          5,
+          2
+        ],
+        "diagonal": [
+          152,
+          160,
+          168,
+          176,
+          184,
+          192,
+          201,
+          209,
+          217,
+          225,
+          233,
+          241,
+          249
+        ]
+      },
+      {
+        "corner": 0,
+        "first": 26,
+        "last": 43,
+        "dimensions": [
+          2,
+          6,
+          6,
+          1
+        ],
+        "diagonal": [
+          154,
+          162,
+          170,
+          178,
+          186,
+          194,
+          202,
+          210,
+          218,
+          226,
+          234,
+          242,
+          250
+        ]
+      },
+      {
+        "corner": 0,
+        "first": 36,
+        "last": 29,
+        "dimensions": [
+          6,
+          3,
+          2,
+          4
+        ],
+        "diagonal": [
+          149,
+          157,
+          165,
+          173,
+          181,
+          189,
+          197,
+          205,
+          213,
+          221,
+          229,
+          237,
+          245
+        ]
+      }
+    ]
+  },
+  "combinatorics": {
+    "union_012_size": 72,
+    "union_023_size": 72,
+    "union_all4_size": 92,
+    "triple_intersection_012": [],
+    "triple_intersection_023": [],
+    "quad_intersection": [],
+    "pair_intersections_023": [
+      [
+        19,
+        45
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        14,
+        47
+      ]
+    ],
+    "two_tile_hitting_sets_012_count": 144,
+    "two_tile_hitting_sets_all4_count": 12,
+    "two_tile_hitting_sets_all4": [
+      [
+        14,
+        20
+      ],
+      [
+        14,
+        39
+      ],
+      [
+        15,
+        19
+      ],
+      [
+        15,
+        45
+      ],
+      [
+        16,
+        23
+      ],
+      [
+        16,
+        44
+      ],
+      [
+        19,
+        41
+      ],
+      [
+        20,
+        47
+      ],
+      [
+        23,
+        32
+      ],
+      [
+        32,
+        44
+      ],
+      [
+        39,
+        47
+      ],
+      [
+        41,
+        45
+      ]
+    ]
+  }
+}
