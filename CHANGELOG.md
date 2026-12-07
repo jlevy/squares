@@ -9,6 +9,55 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-07"></a>
+
+### 2026-12-07
+
+<a id="changelog-entry-karakus-asymptotic-waste-and-deficiency-lean"></a>
+
+#### Karakuş Formalizes Asymptotic Lower Bounds on Wasted Space and Packing Deficiency in Lean
+
+Significance S5: Determines the worst-case asymptotic growth exponent of wasted space at half-integer sides (matching Bui 2025 and McClenagan 2026, answering Chung and Graham&\#x27;s Challenge 3 and refuting Challenges 1 and 2) and raises the asymptotic lower exponent of the packing deficiency from 1/3 to 3/8 (matching Ryu&\#x27;s reported order k^(3/8) upper bound), with both Lean 4 theorems built and replayed here under standard axioms only.
+
+[Hakan Karakuş](packing/contributors/people/hakan-karakus.md) (Hakkush-07) has
+formalized two asymptotic lower bounds in Lean 4:
+$W(k + \tfrac{1}{2}) = \Omega(k^{3/5})$ for every natural $k$
+(`SquarePacking.WastedSpace.halfInteger_three_fifths`), and
+$c^*(k) = \Omega(k^{3/8})$ for all sufficiently large $k$
+(`SquarePacking.Deficiency.cStar_three_eighths`), where
+$c^*(k) = \max\{c \ge 0 : s(k^2 - c) = k\}$.
+Paired with the unformalized upper bounds $W(x) = O(x^{3/5})$ of Bui (2025) and
+McClenagan (2026), the first theorem determines
+$W(k + \tfrac{1}{2}) = \Theta(k^{3/5})$, raising Roth and Vaughan’s 1978
+half-integer exponent from $1/2$ to $3/5$, answering Chung and Graham’s
+Challenge 3 with $c = 1/10$, and refuting Challenges 1 and 2.
+Paired with Sungjoon Ryu’s reported unrefereed upper bound
+$c^*(k) = O(k^{3/8})$, the second gives $c^*(k) = \Theta(k^{3/8})$.
+Both theorems are recorded in `packing/frontier/asymptotic-waste-bounds.yaml`
+at V3/C3 (neither settles a finite count $n \le 324$, so neither enters the
+small-$n$ result register).
+
+- **Build, axioms, and independent bridge.** A blind stage 4 review of 2 December
+  2026 built all 94 project modules from the pinned commit (`258736fc`) under
+  Lean 4.36.0 and Mathlib `fc4f59e5` with no warnings, replayed every module via
+  `replayFromImports`, confirmed only the three standard axioms (`propext`,
+  `Classical.choice`, `Quot.sound`) and zero of twelve kernel-escape tokens across
+  the 93-module import closure, refused four mutated controls, and proved an
+  independent packing-definition bridge (`Bridge.lean` and `BridgeConverse.lean`)
+  deriving both claims for packings defined via Mathlib’s topological interior.
+- **Ineffective constants and scope.** Both constants (and the threshold for
+  $c^*(k)$) are ineffective because the local orientation estimate uses
+  compactness, so neither theorem gives a numerical bound at any particular $k$
+  and Ryu’s explicit lower bounds keep their stated ranges.
+- **Peer review and AI disclosure.** The source README states that ChatGPT
+  assisted with the mathematical argument and Codex assisted with the Lean
+  formalization. Neither manuscript is peer-reviewed, no human has reviewed the
+  proof here, and no second Lean kernel has been run.
+
+[Publication evidence](https://github.com/jlevy/squares/actions/runs/47751395646).
+
+Issues, PRs and supporting records: [Issue \#1117](https://github.com/jlevy/squares/issues/1117) · [PR \#1145](https://github.com/jlevy/squares/pull/1145) · [Retained source packet and Lean import closure](packing/resources/web/karakus-asymptotic-lean-2026-11-29/README.md) · [Blind stage 4 review (2 December 2026)](docs/project/reviews/review-2026-12-02-karakus-1117-asymptotic.md) · [Asymptotic waste and deficiency register](packing/frontier/asymptotic-waste-bounds.yaml).
+
 <a id="changelog-date-2026-11-23"></a>
 
 ### 2026-11-23
