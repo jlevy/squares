@@ -1,0 +1,42 @@
+{
+  "schema": "r1134-n93-calibrated-replay/v1",
+  "date": "2026-12-06",
+  "host": "Apple Silicon arm64 (10 cores, Apple clang 21.0.0, Python 3.14.7)",
+  "command": "TMPDIR=/Volumes/spud-ext3/tmp /usr/bin/time -p packing/.venv/bin/python3 -Bu /Volumes/spud-ext3/tmp/r1134-src/sm/verify.py --counts 93 --workers 4",
+  "exit_code": 0,
+  "verdict_line": "PASS s(93) > 49468504101/5000000000",
+  "stdout": [
+    "ef19705f8a58cef7 replayed 160 checks",
+    "PASS patch boundary 93 49451634101/5000000000 gain 7.18202e-05 changed 542 of 542",
+    "weighted gap 0,1 0 closed 664 open 0",
+    "weighted gap 1,1 0 closed 708 open 0",
+    "PASS s(93) > 49468504101/5000000000"
+  ],
+  "wall_sec": 100.43,
+  "user_cpu_sec": 197.61,
+  "sys_cpu_sec": 5.6,
+  "total_cpu_sec": 203.21,
+  "total_cpu_min": 3.39,
+  "total_cpu_hours": 0.0564,
+  "stratified_batch_estimate_cpu_sec": 172.5,
+  "calibration_ratio_actual_over_estimate": 1.178,
+  "calibrated_all_8_counts_cpu_hours": 1.48,
+  "calibrated_all_8_counts_cpu_hours_high": 2.0,
+  "n58_7953_fine_bin_diagnostic": {
+    "side": "7953/1000",
+    "axis": 0,
+    "gap_gid": 2,
+    "bin": [50000, 0],
+    "gram_status": "UNDECIDED",
+    "gram_nodes": 8044,
+    "gram_leaves": 4005,
+    "gram_depth": 62,
+    "gram_stderr": "unresolved 5855400827 4768749721 bound 130384338893515",
+    "unresolved_pose_px": "5855400827/1073741824",
+    "unresolved_pose_py": "4768749721/1073741824",
+    "unresolved_pose_px_float": 5.45326697,
+    "unresolved_pose_py_float": 4.44124427,
+    "exact_true_square_mass_at_t0": 1.0000575033,
+    "exact_octagon_mass_at_t0": 1.000000774
+  }
+}

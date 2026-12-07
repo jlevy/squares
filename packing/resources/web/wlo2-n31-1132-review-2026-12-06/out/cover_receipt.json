@@ -1,0 +1,141 @@
+{
+  "marks_count": 33,
+  "matches_bentz_formula": true,
+  "mirror_invariant": true,
+  "symmetry_reduction": {
+    "t_max": "5/12",
+    "proof_t_max_gt_sqrt2_minus_1": "(1 + 5/12)^2 = 289/144 > 2"
+  },
+  "near_axis_band": {
+    "t_cut": "1/16",
+    "c_at_t_cut": "255/257",
+    "s_at_t_cut": "32/257",
+    "c_minus_s_at_t_cut": "223/257",
+    "y_min": "7/8",
+    "six_minus_y_max": "7/8",
+    "max_row_gap": "17/20",
+    "status": "PROVED_FOR_CLOSED_0_6"
+  },
+  "tilted_band_closed_0_6": {
+    "t_range": [
+      "1/16",
+      "5/12"
+    ],
+    "status": "COVERED",
+    "bins_proved": 23,
+    "max_depth": 6,
+    "elapsed_seconds": 0.168
+  },
+  "controls": [
+    {
+      "name": "square_side_999_1000_strict_interior",
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "0",
+        "cx": "1999/4000",
+        "cy": "1999/4000"
+      }
+    },
+    {
+      "name": "board_601_100_strict_interior",
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "0",
+        "cx": "1101/200",
+        "cy": "101/200"
+      }
+    },
+    {
+      "name": "drop_mark_0",
+      "dropped_mark": [
+        "1/2",
+        "69/40"
+      ],
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "0",
+        "cx": "501/1000",
+        "cy": "69/40"
+      }
+    },
+    {
+      "name": "drop_mark_3",
+      "dropped_mark": [
+        "1",
+        "7/8"
+      ],
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "0",
+        "cx": "1",
+        "cy": "7/8"
+      }
+    },
+    {
+      "name": "drop_mark_15",
+      "dropped_mark": [
+        "3",
+        "7/8"
+      ],
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "0",
+        "cx": "3",
+        "cy": "7/8"
+      }
+    },
+    {
+      "name": "drop_mark_16",
+      "dropped_mark": [
+        "3",
+        "103/40"
+      ],
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "0",
+        "cx": "3",
+        "cy": "103/40"
+      }
+    },
+    {
+      "name": "drop_mark_17",
+      "dropped_mark": [
+        "3",
+        "171/40"
+      ],
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "0",
+        "cx": "3",
+        "cy": "171/40"
+      }
+    },
+    {
+      "name": "drop_mark_32",
+      "dropped_mark": [
+        "11/2",
+        "41/8"
+      ],
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "0",
+        "cx": "5499/1000",
+        "cy": "41/8"
+      }
+    },
+    {
+      "name": "move_mark_16_plus_1_4_y",
+      "status": "UNCOVERED_POSE_FOUND",
+      "uncovered_pose": {
+        "t": "24733/3145728",
+        "cx": "490060423840535559895230485/195870196934103487559281058",
+        "cy": "10087436209146968061429162007/3917403938682069751185621160",
+        "board_side": "6",
+        "square_side": "1",
+        "strict_interior": "True"
+      },
+      "elapsed_seconds": 0.025
+    }
+  ],
+  "all_controls_uncovered": true
+}

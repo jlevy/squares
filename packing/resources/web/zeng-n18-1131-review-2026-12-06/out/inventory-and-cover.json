@@ -1,0 +1,739 @@
+{
+  "hashes_and_custody": {
+    "file_count": 24,
+    "files": {
+      ".gitignore": {
+        "size": 25,
+        "sha256": "d5fdfa390f70b6722cdb8c2ed5e4cae20ef885e0640c03e9e7f5155b47461c40"
+      },
+      "README.md": {
+        "size": 5850,
+        "sha256": "77baab32f4ef4698e9c660ee304e134dc0aeb4cdc804444e1b51e466ad7c37ac"
+      },
+      "README.txt": {
+        "size": 7428,
+        "sha256": "55bdcb3ac5e04d5b017a6767a43335d2f23e5b12df24bc33776fa843b0e68ffc"
+      },
+      "SHA256SUMS": {
+        "size": 1407,
+        "sha256": "7d311737473e787169d7e1b2e0e420f2da3b7710ec2bfadcf15a9920f41fb574"
+      },
+      "census.csv": {
+        "size": 38920,
+        "sha256": "646301a5897f4868939391cbd6c897e98739add699e64e387c6cf0132b7c2854"
+      },
+      "locations.png": {
+        "size": 80546,
+        "sha256": "588b0bf05958a629c86b3876862f368111725cac0a989ae2eeccd7331d9d2696"
+      },
+      "n18-14flat-wide-contacts.png": {
+        "size": 84230,
+        "sha256": "d91b3412e844b4ff99cf2fad8c3be34fe19ec652efd00255e860e804ab137d4a"
+      },
+      "n18-14flat-wide-exact.json": {
+        "size": 4618,
+        "sha256": "985a2f54393d1e41a0017345cea8f3bcd2d11a416f3a8670f88dfaefc907f24a"
+      },
+      "n18-15flat-complete-replay.zip": {
+        "size": 97373,
+        "sha256": "f55043be9a859c1952c55d17950df9801b8baecb2211272522223bc2639cb2d3"
+      },
+      "n18_fifteen_audit.py": {
+        "size": 6228,
+        "sha256": "fbd9c7483f9235973a0e013254a4c44fa1cc6e3b765f736e0893cfc058757e4f"
+      },
+      "n18_fifteen_census.py": {
+        "size": 12977,
+        "sha256": "246fc8fbf6f6c2d0537cdd9f182ea6ba1ee2ecb5ab8551c1689fced1a27b770a"
+      },
+      "n18_fifteen_controls.py": {
+        "size": 3970,
+        "sha256": "514fd5d815d62edee43c408b05a5b9c32f95c0cbaa074f4569a09bb3ad567888"
+      },
+      "n18_fifteen_first.jsonl": {
+        "size": 21611,
+        "sha256": "b2cbde03aced9d225a5e865fc731befb8b82827286fab5bced709e047bc90f54"
+      },
+      "n18_fifteen_pinned.jsonl": {
+        "size": 29312,
+        "sha256": "d9bda69110559f510b48ad686514b13c9f6b4f8470523954e6a541d04a64783f"
+      },
+      "n18_fifteen_pinned.py": {
+        "size": 1908,
+        "sha256": "4ee49279014326550c5d567cd138f8a4a287bfd5ae019b62640c2bd8f00ca7fa"
+      },
+      "n18_fifteen_pinned_ordinary.jsonl": {
+        "size": 7234,
+        "sha256": "8052e65c1a71586537fab3944acfbd077e7aafaafb74275ad59f4843b27c9edd"
+      },
+      "n18_fifteen_refine.jsonl": {
+        "size": 18564,
+        "sha256": "ce49d752f2a0e7327487b706cfa91564a7bbc98a7f6a1a3a1218274e39dfd845"
+      },
+      "n18_fifteen_refine.py": {
+        "size": 1981,
+        "sha256": "25fa1a2e55047bbb2173cb90f789bbba39c4634b7b2b1be42e830c2e4b6f3e25"
+      },
+      "n18_fifteen_second.jsonl": {
+        "size": 1873,
+        "sha256": "4129e7629399bdcd8f66f86f8d8a6e4f21e2f4b64b690726af24a1aba93d41d3"
+      },
+      "n18_fifteen_verified.jsonl": {
+        "size": 79600,
+        "sha256": "91910668d79a72c89b31ccf3d8010c00e807dce7805d4eac219a5fa9526f68a2"
+      },
+      "n18_interior_grid_cover.py": {
+        "size": 8184,
+        "sha256": "0265bf675ef7bafa60225fd98cc6a0ed55f4cc7c9c435f839238f57d36a1a1ac"
+      },
+      "n18_wide_exact.py": {
+        "size": 6101,
+        "sha256": "becdc494820e75d542a4df2574d1472d862a91069d48444515b3c3661262fdf7"
+      },
+      "n18_wide_support_check.py": {
+        "size": 2877,
+        "sha256": "82c772ae6a4925c9f510255d98ba20954ae15dd3c06ef85813a044cbbb425def"
+      },
+      "requirements.txt": {
+        "size": 19,
+        "sha256": "672c02ea3f723bea4a8e39643caab8c57c513418c812767096ebed55224240cf"
+      }
+    },
+    "sha256sums_count": 16,
+    "sha256sums_mismatches": [],
+    "files_not_in_sha256sums": [
+      ".gitignore",
+      "README.md",
+      "SHA256SUMS",
+      "n18-14flat-wide-contacts.png",
+      "n18-14flat-wide-exact.json",
+      "n18-15flat-complete-replay.zip",
+      "n18_wide_exact.py",
+      "n18_wide_support_check.py"
+    ],
+    "zip_member_count": 17,
+    "zip_mismatches_vs_repo": [],
+    "licence_files": []
+  },
+  "census_and_cover": {
+    "raw_labelled_ordered": 4900,
+    "raw_unordered_241": 241,
+    "symmetry_reps_161": 161,
+    "reps_by_hole": {
+      "(0, 0)": 92,
+      "(0, 1)": 56,
+      "(1, 1)": 13
+    },
+    "first_counts": {
+      "INFEASIBLE": 147,
+      "OPTIMAL": 10,
+      "UNKNOWN": 4
+    },
+    "second_counts": {
+      "OPTIMAL": 6,
+      "INFEASIBLE": 7,
+      "UNKNOWN": 1
+    },
+    "refine_counts": {
+      "INFEASIBLE": 126,
+      "UNKNOWN": 21
+    },
+    "pinned_counts": {
+      "INFEASIBLE": 236
+    },
+    "pinned_ordinary_counts": {
+      "INFEASIBLE": 58
+    },
+    "verified_total": 574,
+    "verified_mode_counts": {
+      "strong": 7,
+      "base": 147,
+      "group": 126,
+      "pair": 294
+    },
+    "verified_status_counts": {
+      "INFEASIBLE": 574
+    },
+    "verified_fields": [
+      "cells",
+      "hole",
+      "key",
+      "mode",
+      "status"
+    ],
+    "verified_has_timings": false,
+    "strong_jobs": [
+      {
+        "hole": [
+          0,
+          0
+        ],
+        "types": "XXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ]
+        ]
+      },
+      {
+        "hole": [
+          0,
+          0
+        ],
+        "types": "OXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "hole": [
+          0,
+          1
+        ],
+        "types": "XXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "hole": [
+          0,
+          1
+        ],
+        "types": "CXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ]
+      },
+      {
+        "hole": [
+          0,
+          1
+        ],
+        "types": "RXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "hole": [
+          0,
+          1
+        ],
+        "types": "RXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      },
+      {
+        "hole": [
+          1,
+          1
+        ],
+        "types": "CRX",
+        "cells": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ]
+      }
+    ],
+    "refined_jobs": [
+      {
+        "hole": [
+          0,
+          0
+        ],
+        "types": "OXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "all_three_equal": false,
+        "group_leaves": 21,
+        "pair_leaves": 0
+      },
+      {
+        "hole": [
+          0,
+          0
+        ],
+        "types": "OXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "all_three_equal": false,
+        "group_leaves": 21,
+        "pair_leaves": 0
+      },
+      {
+        "hole": [
+          0,
+          1
+        ],
+        "types": "OXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "all_three_equal": false,
+        "group_leaves": 21,
+        "pair_leaves": 0
+      },
+      {
+        "hole": [
+          0,
+          1
+        ],
+        "types": "OXX",
+        "cells": [
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              -1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "all_three_equal": false,
+        "group_leaves": 21,
+        "pair_leaves": 0
+      },
+      {
+        "hole": [
+          1,
+          1
+        ],
+        "types": "XXX",
+        "cells": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        "all_three_equal": true,
+        "group_leaves": 13,
+        "pair_leaves": 110
+      },
+      {
+        "hole": [
+          1,
+          1
+        ],
+        "types": "CXX",
+        "cells": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "all_three_equal": false,
+        "group_leaves": 12,
+        "pair_leaves": 126
+      },
+      {
+        "hole": [
+          1,
+          1
+        ],
+        "types": "OXX",
+        "cells": [
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        ],
+        "all_three_equal": false,
+        "group_leaves": 17,
+        "pair_leaves": 58
+      }
+    ],
+    "census_csv_data_rows": 241,
+    "cover_exact_match": true
+  }
+}

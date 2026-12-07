@@ -1,0 +1,2892 @@
+{
+  "total_in_proof": 574,
+  "total_tested": 205,
+  "status_counts": {
+    "INFEASIBLE": 135,
+    "UNKNOWN_1": 70
+  },
+  "any_feasible": false,
+  "wall_seconds": 485.658,
+  "sum_leaf_seconds": 1927.956,
+  "by_mode": {
+    "base": {
+      "tested": 147,
+      "total_in_proof": 147,
+      "statuses": {
+        "UNKNOWN_1": 63,
+        "INFEASIBLE": 84
+      },
+      "sum_seconds": 688.881,
+      "median_seconds": 6.133,
+      "max_seconds": 8.822
+    },
+    "strong": {
+      "tested": 7,
+      "total_in_proof": 7,
+      "statuses": {
+        "UNKNOWN_1": 7
+      },
+      "sum_seconds": 146.313,
+      "median_seconds": 20.781,
+      "max_seconds": 21.636
+    },
+    "group": {
+      "tested": 21,
+      "total_in_proof": 126,
+      "statuses": {
+        "INFEASIBLE": 21
+      },
+      "sum_seconds": 707.143,
+      "median_seconds": 24.076,
+      "max_seconds": 148.725
+    },
+    "pair": {
+      "tested": 30,
+      "total_in_proof": 294,
+      "statuses": {
+        "INFEASIBLE": 30
+      },
+      "sum_seconds": 385.619,
+      "median_seconds": 8.319,
+      "max_seconds": 50.336
+    }
+  },
+  "controls": {
+    "N1_14flat_4tilted_at_4p82288": {
+      "status": "FEASIBLE",
+      "seconds": 12.4957
+    },
+    "N2_15flat_3tilted_at_4p87706_CXX": {
+      "status": "FEASIBLE",
+      "seconds": 0.7116
+    },
+    "N3_15flat_3tilted_at_4p92_XXX": {
+      "status": "FEASIBLE",
+      "seconds": 0.9363
+    },
+    "N4_15flat_2tilted_at_4p82288": {
+      "status": "FEASIBLE",
+      "seconds": 0.085
+    }
+  },
+  "leaves": [
+    {
+      "index": 0,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 4.5236,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 1,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 5.6366,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 2,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 13.1313,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 10,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4275,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 14,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4283,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 16,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 4.2035,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 20,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 23.8426,
+      "method": "pose_split_group",
+      "subproblems": 192
+    },
+    {
+      "index": 23,
+      "mode": "group",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 24.0755,
+      "method": "pose_split_group",
+      "subproblems": 192
+    },
+    {
+      "index": 31,
+      "mode": "strong",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 20.752,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 36,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.0077,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 39,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4262,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 43,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5067,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 45,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.39,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 46,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3896,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 47,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.7591,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 48,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4147,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 49,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3497,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 50,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4145,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 52,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.2833,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 54,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.428,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 55,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3322,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 56,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4107,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 57,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4081,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 58,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4936,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 59,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.6823,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 60,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.8784,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 61,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.0504,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 62,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.8315,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 63,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.594,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 64,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.3754,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 65,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.455,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 66,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.2591,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 67,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.0094,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 68,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.0059,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 69,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.8953,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 70,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.7702,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 71,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.7899,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 72,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 6.1327,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 73,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 4.3847,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 74,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3906,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 75,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.2875,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 76,
+      "mode": "strong",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 20.5701,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 77,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4203,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 78,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3811,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 79,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.407,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 80,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3701,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 81,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3625,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 82,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3053,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 83,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4118,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 84,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4019,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 85,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4712,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 86,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.601,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 88,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3639,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 89,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4219,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 90,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.0878,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 91,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 6.3651,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 92,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.9002,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 93,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 8.5504,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 94,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4439,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 95,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.9206,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 96,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3855,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 97,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.7498,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 98,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3036,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 99,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 7.1834,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 100,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.63,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 101,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.7939,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 102,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 7.1721,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 103,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.1277,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 104,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5495,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 105,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4448,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 106,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.0348,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 107,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.5829,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 108,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.5049,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 109,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 7.3355,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 110,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.6436,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 111,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.8138,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 112,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.8756,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 113,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4889,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 114,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.797,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 115,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4486,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 116,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4194,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 117,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4638,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 118,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4761,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 119,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4761,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 120,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.7013,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 121,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4549,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 122,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5267,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 123,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 5.0441,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 124,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 7.2667,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 125,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.506,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 126,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5059,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 127,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 5.4308,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 128,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.7639,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 129,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.646,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 130,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 7.0281,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 131,
+      "mode": "base",
+      "hole": [
+        0,
+        0
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.6112,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 132,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 21.6011,
+      "method": "pose_split_group",
+      "subproblems": 120
+    },
+    {
+      "index": 133,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 20.627,
+      "method": "pose_split_group",
+      "subproblems": 96
+    },
+    {
+      "index": 134,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 31.0732,
+      "method": "pose_split_group",
+      "subproblems": 192
+    },
+    {
+      "index": 146,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 7.2847,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 150,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 33.9244,
+      "method": "pose_split_group",
+      "subproblems": 192
+    },
+    {
+      "index": 153,
+      "mode": "group",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 37.8328,
+      "method": "pose_split_group",
+      "subproblems": 96
+    },
+    {
+      "index": 164,
+      "mode": "strong",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 20.9814,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 167,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 4.6834,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 170,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4717,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 172,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4654,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 173,
+      "mode": "strong",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 20.7332,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 176,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4593,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 177,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4651,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 178,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4497,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 179,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.544,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 181,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 7.1732,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 182,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 183,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4434,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 184,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4415,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 185,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4382,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 186,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.719,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 187,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4699,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 188,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 6.5411,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 189,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 6.3077,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 190,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.0516,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 191,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4343,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 192,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 2.4452,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 193,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3536,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 194,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5578,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 195,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3693,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 196,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3573,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 198,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 4.489,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 199,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3206,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 200,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5729,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 201,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3808,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 203,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3125,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 204,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3673,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 205,
+      "mode": "strong",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 20.7814,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 206,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3605,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 207,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4798,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 208,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.325,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 209,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3496,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 210,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3149,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 211,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3119,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 212,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3128,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 213,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 6.0808,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 214,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4106,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 215,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3293,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 216,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.3937,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 217,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.456,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 218,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 4.0996,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 219,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4779,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 220,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.7292,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 221,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.431,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 222,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5443,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 223,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5895,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 224,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4435,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 225,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.3753,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 226,
+      "mode": "base",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.7304,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 227,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 10.9521,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 229,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 80.819,
+      "method": "pose_split_group",
+      "subproblems": 96
+    },
+    {
+      "index": 239,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 148.7246,
+      "method": "pose_split_group",
+      "subproblems": 192
+    },
+    {
+      "index": 240,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 21.4358,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 244,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 25.0864,
+      "method": "pose_split_group",
+      "subproblems": 120
+    },
+    {
+      "index": 252,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 12.8116,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 257,
+      "mode": "strong",
+      "hole": [
+        0,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 21.6361,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 264,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 16.7748,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 275,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 16.8159,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 288,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 17.2958,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 301,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 29.3266,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 312,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 39.5733,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 325,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 50.336,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 336,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        13,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 36.942,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 345,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 20.7235,
+      "method": "pose_split_group",
+      "subproblems": 120
+    },
+    {
+      "index": 348,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 6.7928,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 361,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 5.3928,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 375,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 8.8277,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 379,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 40.9751,
+      "method": "pose_split_group",
+      "subproblems": 96
+    },
+    {
+      "index": 388,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 7.3575,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 400,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 4.8689,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 413,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 5.4605,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 417,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 45.2359,
+      "method": "pose_split_group",
+      "subproblems": 192
+    },
+    {
+      "index": 426,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 10.4347,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 438,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 9.4251,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 453,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 7.0741,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 465,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 10.1734,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 483,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 23.0488,
+      "method": "pose_split_group",
+      "subproblems": 120
+    },
+    {
+      "index": 485,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 48.9719,
+      "method": "pose_split_group",
+      "subproblems": 96
+    },
+    {
+      "index": 486,
+      "mode": "group",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        0,
+        2
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 45.8015,
+      "method": "pose_split_group",
+      "subproblems": 192
+    },
+    {
+      "index": 490,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        8,
+        12
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 5.9393,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 496,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        13
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 4.1508,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 502,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        14
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 6.2141,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 508,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        15
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 5.5979,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 513,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        9,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 4.5624,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 519,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        10,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 4.9592,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 524,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        11,
+        18
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 4.5999,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 530,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        12,
+        19
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 5.4059,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 537,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        14,
+        16
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 8.3194,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 542,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        15,
+        17
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 7.7985,
+      "method": "pose_split_tile2",
+      "subproblems": 12
+    },
+    {
+      "index": 557,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.2687,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 558,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 1.4796,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 559,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5591,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 560,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5452,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 561,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.8216,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 562,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.6467,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 563,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4311,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 564,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.5746,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 567,
+      "mode": "base",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 8.4889,
+      "method": "direct_milp",
+      "subproblems": 1
+    },
+    {
+      "index": 573,
+      "mode": "strong",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 20.8592,
+      "method": "direct_milp",
+      "subproblems": 1
+    }
+  ]
+}

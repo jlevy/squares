@@ -1,0 +1,151 @@
+{
+  "schema": "clean-room-geometry-and-contacts-v1",
+  "elapsed_seconds": 125.883,
+  "cases": {
+    "n83": {
+      "n": 83,
+      "mutate": null,
+      "krawczyk_certified": true,
+      "krawczyk_max_radius": "2.671922655e-217",
+      "krawczyk_contract_ratio": "2.671922655e-77",
+      "all_denominators_nonzero": true,
+      "exact_unit_square_identities": true,
+      "side_enclosure_mid": "9.63475764863108202926008379379531393196402832440579323220485",
+      "side_enclosure_width": "3.284225976e-215",
+      "side_inside_poly_interval": true,
+      "walls": {
+        "total": 332,
+        "strictly_positive": 297,
+        "contact_identically_zero_in_Q[t]": 35,
+        "contact_divisible_by_relation": 0,
+        "unresolved": 0,
+        "failures": 0,
+        "min_strict_margin": "0.60075613872"
+      },
+      "pairs": {
+        "total": 3403,
+        "strictly_positive": 3209,
+        "contact_identically_zero_in_Q[t]": 192,
+        "contact_divisible_by_relation": 2,
+        "unresolved": 0,
+        "failures": 0,
+        "min_strict_margin": "0.000370490030806"
+      },
+      "passed": true,
+      "elapsed_seconds": 1.837
+    },
+    "n84": {
+      "n": 84,
+      "mutate": null,
+      "krawczyk_certified": true,
+      "krawczyk_max_radius": "5.336486547e-218",
+      "krawczyk_contract_ratio": "5.336486547e-78",
+      "all_denominators_nonzero": true,
+      "exact_unit_square_identities": true,
+      "side_enclosure_mid": "9.69793479901492130706684078066028453793691676342031279722488",
+      "side_enclosure_width": "2.407211897e-216",
+      "side_inside_poly_interval": true,
+      "walls": {
+        "total": 336,
+        "strictly_positive": 304,
+        "contact_identically_zero_in_Q[t]": 32,
+        "contact_divisible_by_relation": 0,
+        "unresolved": 0,
+        "failures": 0,
+        "min_strict_margin": "5.00025000828e-5"
+      },
+      "pairs": {
+        "total": 3486,
+        "strictly_positive": 3303,
+        "contact_identically_zero_in_Q[t]": 178,
+        "contact_divisible_by_relation": 5,
+        "unresolved": 0,
+        "failures": 0,
+        "min_strict_margin": "9.99999999468e-7"
+      },
+      "passed": true,
+      "elapsed_seconds": 4.16
+    },
+    "n86": {
+      "n": 86,
+      "mutate": null,
+      "krawczyk_certified": true,
+      "krawczyk_max_radius": "7.275769632e-220",
+      "krawczyk_contract_ratio": "7.275769632e-80",
+      "all_denominators_nonzero": true,
+      "exact_unit_square_identities": true,
+      "side_enclosure_mid": "9.82053540749674220987307292596324716095865166597278225726417",
+      "side_enclosure_width": "2.044961563e-217",
+      "side_inside_poly_interval": true,
+      "walls": {
+        "total": 344,
+        "strictly_positive": 317,
+        "contact_identically_zero_in_Q[t]": 27,
+        "contact_divisible_by_relation": 0,
+        "unresolved": 0,
+        "failures": 0,
+        "min_strict_margin": "1.60128995342e-5"
+      },
+      "pairs": {
+        "total": 3655,
+        "strictly_positive": 3478,
+        "contact_identically_zero_in_Q[t]": 175,
+        "contact_divisible_by_relation": 2,
+        "unresolved": 0,
+        "failures": 0,
+        "min_strict_margin": "4.99999898096e-9"
+      },
+      "passed": true,
+      "elapsed_seconds": 41.999
+    },
+    "n157": {
+      "n": 157,
+      "mutate": null,
+      "krawczyk_certified": true,
+      "krawczyk_max_radius": "2.845131199e-160",
+      "krawczyk_wide_1e55_certified": true,
+      "eq0_W_coeff_nonzero": true,
+      "side_field_embedding_inside_krawczyk_basin": true,
+      "side_field_derivative_nonzero": true,
+      "side_field_map_widths": {
+        "W": "2.0e-1750",
+        "x": "3.830194995e-1201",
+        "y": "3.662500614e-1202",
+        "u": "3.975588327e-1202",
+        "v": "2.640515567e-1201"
+      },
+      "coordinate_circuit_pivots_checked": 54,
+      "all_pivots_nonzero": true,
+      "walls": {
+        "total": 628,
+        "strictly_positive": 580,
+        "contact_identically_zero": 48,
+        "contact_in_five_eq_ideal": 0,
+        "unresolved": 0,
+        "failures": 0,
+        "min_strict_margin": "0.592783605848"
+      },
+      "pairs": {
+        "total": 12246,
+        "strictly_positive": 11838,
+        "contact_identically_zero": 392,
+        "contact_in_five_eq_ideal": 16,
+        "unresolved": 0,
+        "failures": 0,
+        "min_strict_margin": "0.000489998399585"
+      },
+      "passed": true,
+      "elapsed_seconds": 24.515
+    }
+  },
+  "negative_controls": {
+    "n86_shrink_side_1e30_rejected": true,
+    "n86_shrink_side_wall_failures": 27,
+    "n86_duplicate_sq0_rejected": true,
+    "n86_duplicate_sq0_pair_failures": 1,
+    "n86_perturb_t0_krawczyk_rejected": true,
+    "n157_shrink_side_1e30_rejected": true,
+    "n157_shrink_side_wall_failures": 48,
+    "all_controls_passed": true
+  }
+}

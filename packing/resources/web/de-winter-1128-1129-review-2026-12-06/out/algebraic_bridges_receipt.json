@@ -1,0 +1,176 @@
+{
+  "schema": "clean-room-algebraic-bridges-v1",
+  "elapsed_seconds": 367.299,
+  "n157": {
+    "all_five_identities_proved_deterministically_in_Z_W": true,
+    "all_four_angles_nonrational_in_Q_W": true,
+    "nonrational_angles": {
+      "x": true,
+      "y": true,
+      "u": true,
+      "v": true
+    },
+    "equations": {
+      "eq_0": {
+        "terms": 23,
+        "max_angle_exps": [
+          2,
+          0,
+          4,
+          0
+        ],
+        "cleared_numerator_degree": 4399,
+        "cleared_numerator_max_bits": 16849,
+        "quotient_degree": 3665,
+        "exact_divisible_by_P_in_Z_W": true,
+        "build_seconds": 3.452,
+        "div_and_multiply_back_seconds": 2.477
+      },
+      "eq_1": {
+        "terms": 177,
+        "max_angle_exps": [
+          2,
+          4,
+          4,
+          2
+        ],
+        "cleared_numerator_degree": 8796,
+        "cleared_numerator_max_bits": 33321,
+        "quotient_degree": 8062,
+        "exact_divisible_by_P_in_Z_W": true,
+        "build_seconds": 106.636,
+        "div_and_multiply_back_seconds": 3.285
+      },
+      "eq_2": {
+        "terms": 623,
+        "max_angle_exps": [
+          4,
+          4,
+          6,
+          4
+        ],
+        "cleared_numerator_degree": 13194,
+        "cleared_numerator_max_bits": 50273,
+        "quotient_degree": 12460,
+        "exact_divisible_by_P_in_Z_W": true,
+        "build_seconds": 164.547,
+        "div_and_multiply_back_seconds": 9.909
+      },
+      "eq_3": {
+        "terms": 154,
+        "max_angle_exps": [
+          4,
+          4,
+          6,
+          0
+        ],
+        "cleared_numerator_degree": 10262,
+        "cleared_numerator_max_bits": 38842,
+        "quotient_degree": 9528,
+        "exact_divisible_by_P_in_Z_W": true,
+        "build_seconds": 39.677,
+        "div_and_multiply_back_seconds": 4.977
+      },
+      "eq_4": {
+        "terms": 89,
+        "max_angle_exps": [
+          2,
+          4,
+          6,
+          0
+        ],
+        "cleared_numerator_degree": 8796,
+        "cleared_numerator_max_bits": 33219,
+        "quotient_degree": 8062,
+        "exact_divisible_by_P_in_Z_W": true,
+        "build_seconds": 23.778,
+        "div_and_multiply_back_seconds": 3.122
+      }
+    },
+    "negative_control_mutated_Ax_rejected": true,
+    "elapsed_seconds": 364.469
+  },
+  "n84": {
+    "generator_degree": 640,
+    "generator_primitive": true,
+    "generator_sign_change_at_t0": true,
+    "side_link_contains_zero_on_box": true,
+    "cleared_side_poly_degree_in_t0": 2560,
+    "exact_divisible_by_P_gen_in_Z_t0": true,
+    "quotient_degree": 1920,
+    "elapsed_seconds": 0.323
+  },
+  "n86": {
+    "generator_degree": 258,
+    "generator_primitive": true,
+    "generator_sign_change_at_t0": true,
+    "side_link_contains_zero_on_box": true,
+    "fresh_prime_resultant_root_checks": [
+      {
+        "prime": 10007,
+        "roots_found_mod_p": 2,
+        "roots_checked": [
+          4128,
+          7111
+        ],
+        "all_checked_roots_vanish_in_resultant": true,
+        "non_root_resultant_nonzero": true
+      },
+      {
+        "prime": 10009,
+        "roots_found_mod_p": 1,
+        "roots_checked": [
+          9902
+        ],
+        "all_checked_roots_vanish_in_resultant": true,
+        "non_root_resultant_nonzero": true
+      },
+      {
+        "prime": 10037,
+        "roots_found_mod_p": 1,
+        "roots_checked": [
+          705
+        ],
+        "all_checked_roots_vanish_in_resultant": true,
+        "non_root_resultant_nonzero": true
+      }
+    ],
+    "elapsed_seconds": 1.119
+  },
+  "n83": {
+    "curve_bidegree": [
+      96,
+      32
+    ],
+    "curve_vanishes_on_box": true,
+    "curve_dA_vanishes_on_box": true,
+    "cofactor_degree": 2072,
+    "cofactor_strictly_positive_on_side_interval": true,
+    "cofactor_interval_lower": "1.03865083534886e+1767",
+    "cofactor_interval_upper": "1.03865083534886e+1767",
+    "independent_sylvester_bound_bits": 30637,
+    "fresh_prime_discriminant_checks": [
+      {
+        "prime": 1000003,
+        "points_checked": 5,
+        "all_points_matched": true,
+        "mutated_P_plus_1_rejected": false
+      },
+      {
+        "prime": 1000033,
+        "points_checked": 5,
+        "all_points_matched": true,
+        "mutated_P_plus_1_rejected": false
+      },
+      {
+        "prime": 1000037,
+        "points_checked": 5,
+        "all_points_matched": true,
+        "mutated_P_plus_1_rejected": false
+      }
+    ],
+    "measured_seconds_per_sylvester_point_pure_python": 0.068,
+    "estimated_full_503_prime_pure_python_cpu_hours": 57.78,
+    "elapsed_seconds": 1.386
+  }
+}

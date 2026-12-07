@@ -1,0 +1,39 @@
+{
+  "chord_floor_audit": {
+    "bins_checked_64_and_128": 192,
+    "lean_equals_python_all_bins": true,
+    "exact_chord_ge_1_all_endpoints_and_midpoints": true,
+    "tightness_negative_controls_passed": true
+  },
+  "lean_vs_csv_classes": {
+    "marks_bijection_verified": true,
+    "classes_count": 273,
+    "all_273_classes_match_in_order": true,
+    "mirror_cuts_matched": 18,
+    "index_228_mask": "1fffffcff"
+  },
+  "guard_controls_and_feasible_control": {
+    "band_controls_passed": true,
+    "pigeon_plain_and_split_controls_passed": true,
+    "feasible_25_box_control_valid": true,
+    "feasible_25_box_max_line_overlap": [
+      5,
+      5
+    ]
+  },
+  "class_1fffffcff_pigeon_audit": {
+    "class_mask": "1fffffcff",
+    "pigeon_leaves_total": 223,
+    "axes_counts": {
+      "0": 100,
+      "1": 123
+    },
+    "plain_pigeon_leaves": 223,
+    "split_pigeon_leaves": 0,
+    "max_split_pieces": 0,
+    "min_tiles_in_pigeon_leaf": 26,
+    "max_lines_in_pigeon_leaf": 6,
+    "all_pigeon_leaves_structurally_sound": true
+  },
+  "elapsed_seconds": 5.28
+}

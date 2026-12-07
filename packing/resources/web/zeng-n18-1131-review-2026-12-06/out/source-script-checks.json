@@ -1,0 +1,54 @@
+{
+  "n18_wide_exact.py": {
+    "normal": {
+      "returncode": 0,
+      "stdout": "PASS: exact side (7+sqrt(7))/2; 72 vertices, 153 pairs, 14 flat, 4 wide, blocking chain.\nContacts involving tilted squares: [('F2', 'B'), ('F3', 'B'), ('F5', 'A'), ('F6', 'D'), ('F8', 'C'), ('F9', 'C'), ('A', 'B'), ('B', 'C'), ('C', 'D')]",
+      "stderr": ""
+    },
+    "under_O": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Run without -O."
+    },
+    "mut_overlap": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "AssertionError: ('A', 'B')"
+    },
+    "mut_side": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "AssertionError"
+    }
+  },
+  "n18_wide_support_check.py": {
+    "normal": {
+      "returncode": 0,
+      "stdout": "PASS: exact independent projection-width check, 72 wall inequalities and 153 pairs.",
+      "stderr": ""
+    },
+    "under_O": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Run without -O."
+    },
+    "mut_overlap": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "AssertionError"
+    },
+    "mut_side": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "AssertionError"
+    }
+  },
+  "debug_guard_audit": {
+    "n18_wide_exact_has_debug_guard": true,
+    "n18_wide_support_check_has_debug_guard": true,
+    "n18_fifteen_audit_has_debug_guard": false,
+    "n18_fifteen_audit_assert_count": 8,
+    "n18_fifteen_controls_has_debug_guard": false,
+    "n18_fifteen_controls_assert_count": 4
+  }
+}

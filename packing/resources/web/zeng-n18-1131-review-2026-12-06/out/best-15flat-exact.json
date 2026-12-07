@@ -1,0 +1,39 @@
+{
+  "valid_exact_rational": true,
+  "L_float_search": 4.877007945866439,
+  "L_exact_str": "243853/50000",
+  "L_exact_float": 4.87706,
+  "walls_checked": 72,
+  "pairs_checked": 153,
+  "flat_count": 15,
+  "tilted_angles_deg_reduced": [
+    29.2923,
+    29.2922,
+    28.7197
+  ],
+  "tilted_u_exact": [
+    "13067/50000",
+    "13067/50000",
+    "25601/100000"
+  ],
+  "tilted_centers_float": [
+    [
+      1.47565,
+      2.57056
+    ],
+    [
+      1.93337,
+      1.68072
+    ],
+    [
+      3.56787,
+      1.40075
+    ]
+  ],
+  "unassigned_marks": [
+    [
+      1,
+      1
+    ]
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "mode_filter": "pair",
+  "total_tested": 20,
+  "status_counts": {
+    "INFEASIBLE": 20
+  },
+  "wall_seconds": 76.676,
+  "sum_leaf_seconds": 254.859,
+  "controls": {
+    "N1_14flat_4tilted_at_4p82288_band016_024": {
+      "status": "FEASIBLE",
+      "seconds": 15.5875
+    },
+    "N2_15flat_3tilted_at_4p92_XXX_fixed_band": {
+      "status": "FEASIBLE",
+      "seconds": 1.0418
+    },
+    "N3_15flat_2tilted_at_4p82288": {
+      "status": "FEASIBLE",
+      "seconds": 0.0971
+    },
+    "N4_wide_14flat_exact_u": {
+      "u_tan_half_theta": 0.21525,
+      "in_band_016_024": true,
+      "in_refine_band_020_024": true
+    }
+  },
+  "leaves": [
+    {
+      "index": 227,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        4
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 9.2796,
+      "subproblems": 12
+    },
+    {
+      "index": 228,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 9.2454,
+      "subproblems": 12
+    },
+    {
+      "index": 230,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 9.6265,
+      "subproblems": 12
+    },
+    {
+      "index": 231,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 18.0118,
+      "subproblems": 12
+    },
+    {
+      "index": 232,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 10.5991,
+      "subproblems": 12
+    },
+    {
+      "index": 233,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 9.869,
+      "subproblems": 12
+    },
+    {
+      "index": 234,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 15.9637,
+      "subproblems": 12
+    },
+    {
+      "index": 235,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 12.9676,
+      "subproblems": 12
+    },
+    {
+      "index": 236,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 15.2799,
+      "subproblems": 12
+    },
+    {
+      "index": 237,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        7,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 15.5585,
+      "subproblems": 12
+    },
+    {
+      "index": 238,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 9.9674,
+      "subproblems": 12
+    },
+    {
+      "index": 240,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 14.6628,
+      "subproblems": 12
+    },
+    {
+      "index": 241,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 10.0436,
+      "subproblems": 12
+    },
+    {
+      "index": 242,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 10.7096,
+      "subproblems": 12
+    },
+    {
+      "index": 243,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        4,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 13.8575,
+      "subproblems": 12
+    },
+    {
+      "index": 245,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 16.0104,
+      "subproblems": 12
+    },
+    {
+      "index": 246,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        10
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 12.5753,
+      "subproblems": 12
+    },
+    {
+      "index": 247,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        5,
+        11
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 13.1498,
+      "subproblems": 12
+    },
+    {
+      "index": 248,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        9
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 9.7322,
+      "subproblems": 12
+    },
+    {
+      "index": 249,
+      "mode": "pair",
+      "hole": [
+        1,
+        1
+      ],
+      "key": [
+        6,
+        8
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 17.7493,
+      "subproblems": 12
+    }
+  ]
+}

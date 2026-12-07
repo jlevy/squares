@@ -1,0 +1,2385 @@
+{
+  "pilot": true,
+  "workers": 4,
+  "time_limit_per_leaf": 30.0,
+  "total_leaves_tested": 32,
+  "status_counts": {
+    "INFEASIBLE": 13,
+    "UNKNOWN_1": 19
+  },
+  "wall_seconds": 199.843,
+  "sum_leaf_seconds": 733.458,
+  "by_mode": {
+    "base": {
+      "count": 10,
+      "statuses": {
+        "UNKNOWN_1": 5,
+        "INFEASIBLE": 5
+      },
+      "sum_seconds": 200.848,
+      "max_seconds": 30.108,
+      "median_seconds": 30.027
+    },
+    "strong": {
+      "count": 7,
+      "statuses": {
+        "UNKNOWN_1": 7
+      },
+      "sum_seconds": 210.872,
+      "max_seconds": 30.556,
+      "median_seconds": 30.053
+    },
+    "group": {
+      "count": 5,
+      "statuses": {
+        "INFEASIBLE": 4,
+        "UNKNOWN_1": 1
+      },
+      "sum_seconds": 71.261,
+      "max_seconds": 30.021,
+      "median_seconds": 11.994
+    },
+    "pair": {
+      "count": 10,
+      "statuses": {
+        "UNKNOWN_1": 6,
+        "INFEASIBLE": 4
+      },
+      "sum_seconds": 250.476,
+      "max_seconds": 30.029,
+      "median_seconds": 30.014
+    }
+  },
+  "negative_controls": {
+    "N1_14flat_4tilted_at_4p82288": {
+      "status": "UNKNOWN_1",
+      "seconds": 32.9626
+    },
+    "N2_15flat_3tilted_at_4p95_XXX": {
+      "status": "FEASIBLE",
+      "seconds": 19.6972
+    },
+    "N3_15flat_3tilted_at_4p90_OXX": {
+      "status": "FEASIBLE",
+      "seconds": 9.5571
+    },
+    "N4_15flat_2tilted_at_4p82288": {
+      "status": "FEASIBLE",
+      "seconds": 7.983
+    }
+  },
+  "non_infeasible_leaves": [
+    {
+      "index": 4,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "group",
+      "key": [
+        1,
+        2
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0208,
+      "used_int_coords": false
+    },
+    {
+      "index": 10,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.1084,
+      "used_int_coords": false
+    },
+    {
+      "index": 14,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0496,
+      "used_int_coords": false
+    },
+    {
+      "index": 31,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0646,
+      "used_int_coords": false
+    },
+    {
+      "index": 39,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.1062,
+      "used_int_coords": false
+    },
+    {
+      "index": 43,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0266,
+      "used_int_coords": false
+    },
+    {
+      "index": 48,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0397,
+      "used_int_coords": false
+    },
+    {
+      "index": 76,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0424,
+      "used_int_coords": false
+    },
+    {
+      "index": 164,
+      "hole": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0421,
+      "used_int_coords": false
+    },
+    {
+      "index": 173,
+      "hole": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0532,
+      "used_int_coords": false
+    },
+    {
+      "index": 205,
+      "hole": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0508,
+      "used_int_coords": false
+    },
+    {
+      "index": 227,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        4,
+        4
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0173,
+      "used_int_coords": false
+    },
+    {
+      "index": 231,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        4,
+        6
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0143,
+      "used_int_coords": false
+    },
+    {
+      "index": 232,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        5,
+        5
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0294,
+      "used_int_coords": false
+    },
+    {
+      "index": 234,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        5,
+        7
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.014,
+      "used_int_coords": false
+    },
+    {
+      "index": 236,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        6,
+        6
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0208,
+      "used_int_coords": false
+    },
+    {
+      "index": 237,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        7,
+        7
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0268,
+      "used_int_coords": false
+    },
+    {
+      "index": 257,
+      "hole": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.5563,
+      "used_int_coords": false
+    },
+    {
+      "index": 573,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.063,
+      "used_int_coords": false
+    }
+  ],
+  "leaves": [
+    {
+      "index": 0,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "group",
+      "key": [
+        0,
+        0
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 6.1341,
+      "used_int_coords": false
+    },
+    {
+      "index": 1,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "group",
+      "key": [
+        0,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 6.4201,
+      "used_int_coords": false
+    },
+    {
+      "index": 2,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "group",
+      "key": [
+        0,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 11.9937,
+      "used_int_coords": false
+    },
+    {
+      "index": 3,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "group",
+      "key": [
+        1,
+        1
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 16.6928,
+      "used_int_coords": false
+    },
+    {
+      "index": 4,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "group",
+      "key": [
+        1,
+        2
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0208,
+      "used_int_coords": false
+    },
+    {
+      "index": 10,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.1084,
+      "used_int_coords": false
+    },
+    {
+      "index": 14,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0496,
+      "used_int_coords": false
+    },
+    {
+      "index": 31,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0646,
+      "used_int_coords": false
+    },
+    {
+      "index": 36,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.8001,
+      "used_int_coords": false
+    },
+    {
+      "index": 39,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.1062,
+      "used_int_coords": false
+    },
+    {
+      "index": 43,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0266,
+      "used_int_coords": false
+    },
+    {
+      "index": 45,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 24.9725,
+      "used_int_coords": false
+    },
+    {
+      "index": 46,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 10.213,
+      "used_int_coords": false
+    },
+    {
+      "index": 47,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 0.4589,
+      "used_int_coords": false
+    },
+    {
+      "index": 48,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0397,
+      "used_int_coords": false
+    },
+    {
+      "index": 49,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "mode": "base",
+      "key": [],
+      "status": "INFEASIBLE",
+      "seconds": 14.0726,
+      "used_int_coords": false
+    },
+    {
+      "index": 76,
+      "hole": [
+        0,
+        0
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            -1,
+            1
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0424,
+      "used_int_coords": false
+    },
+    {
+      "index": 164,
+      "hole": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0421,
+      "used_int_coords": false
+    },
+    {
+      "index": 173,
+      "hole": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0532,
+      "used_int_coords": false
+    },
+    {
+      "index": 205,
+      "hole": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0508,
+      "used_int_coords": false
+    },
+    {
+      "index": 227,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        4,
+        4
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0173,
+      "used_int_coords": false
+    },
+    {
+      "index": 228,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        4,
+        5
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 13.2665,
+      "used_int_coords": false
+    },
+    {
+      "index": 230,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        4,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 19.187,
+      "used_int_coords": false
+    },
+    {
+      "index": 231,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        4,
+        6
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0143,
+      "used_int_coords": false
+    },
+    {
+      "index": 232,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        5,
+        5
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0294,
+      "used_int_coords": false
+    },
+    {
+      "index": 233,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        5,
+        6
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 21.9303,
+      "used_int_coords": false
+    },
+    {
+      "index": 234,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        5,
+        7
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.014,
+      "used_int_coords": false
+    },
+    {
+      "index": 235,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        6,
+        7
+      ],
+      "status": "INFEASIBLE",
+      "seconds": 15.97,
+      "used_int_coords": false
+    },
+    {
+      "index": 236,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        6,
+        6
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0208,
+      "used_int_coords": false
+    },
+    {
+      "index": 237,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "pair",
+      "key": [
+        7,
+        7
+      ],
+      "status": "UNKNOWN_1",
+      "seconds": 30.0268,
+      "used_int_coords": false
+    },
+    {
+      "index": 257,
+      "hole": [
+        0,
+        1
+      ],
+      "cells": [
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.5563,
+      "used_int_coords": false
+    },
+    {
+      "index": 573,
+      "hole": [
+        1,
+        1
+      ],
+      "cells": [
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      ],
+      "mode": "strong",
+      "key": [],
+      "status": "UNKNOWN_1",
+      "seconds": 30.063,
+      "used_int_coords": false
+    }
+  ]
+}
