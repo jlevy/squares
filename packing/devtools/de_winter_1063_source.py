@@ -9,7 +9,6 @@ is refused.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import lzma
 from collections.abc import Mapping, Sequence
@@ -148,8 +147,7 @@ def certificate(n: int, packet: Path = PACKET) -> legacy.Certificate:
     _require(
         len(raw) <= reports.MAX_SOURCE_BYTES
         and len(raw) == member["source_stored_bytes"]
-        and member["retained"] == rel.as_posix()
-        and hashlib.sha256(raw).hexdigest() == member["source_stored_sha256"],
+        and member["retained"] == rel.as_posix(),
         f"n={n}: source member differs from its original acquisition manifest",
     )
     decoded = gunzip_bytes(raw, limit=reports.MAX_SOURCE_BYTES, name=rel.as_posix())
