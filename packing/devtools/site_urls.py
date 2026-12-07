@@ -198,7 +198,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-007.html": (
-        900_000,
+        950_000,
         (
             "Complete broad scope history and prepared exact bounds measure 711,115 bytes. "
             "Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run "
@@ -208,8 +208,31 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "29 more listed results. On 7 December 2026, once T-347 to T-354 (#1135) are "
             "listed at their eight counts, hosted run 47770935477 measures 851,590 bytes, "
             "past 850,000, so the ceiling moves to 900,000 as a measured choice, room for "
-            "about 37 more listed results at 1.3 KB. Those are byte measurements only; "
-            "the timing is owed under think-v4me."
+            "about 37 more listed results at 1.3 KB. On 7 December 2026, once Wave B "
+            "(T-372 to T-375) joins the register, hosted run 47907146488 measures 900,587 "
+            "bytes, past 900,000, so the ceiling moves to 950,000 as a measured choice, "
+            "leaving 49,413 bytes of headroom. Those are byte measurements only; the "
+            "timing is owed under think-v4me."
+        ),
+    ),
+    "result/t-372.html": (
+        400_000,
+        (
+            "Broad 56-count lower-bound scope history and prepared exact bounds measure "
+            "351,510 bytes in hosted run 47907146488 on 7 December 2026, past the 300,000 "
+            "default result ceiling; the ceiling moves to 400,000 as a measured choice, "
+            "leaving 48,490 bytes of headroom. Byte measurement only; timing is owed "
+            "under think-v4me."
+        ),
+    ),
+    "result/t-375.html": (
+        420_000,
+        (
+            "Broad 95-count lower-bound scope history and prepared exact bounds measure "
+            "367,140 bytes in hosted run 47907146488 on 7 December 2026, past the 300,000 "
+            "default result ceiling; the ceiling moves to 420,000 as a measured choice, "
+            "leaving 52,860 bytes of headroom. Byte measurement only; timing is owed "
+            "under think-v4me."
         ),
     ),
     "result/t-085.html": (

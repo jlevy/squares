@@ -302,13 +302,12 @@ def test_live_current_families_pending_comparison_and_known_scope_gap() -> None:
     assert not index.facets.get("T-231")
     assert not {facet for facet in index.facets["T-174"] if facet.n == 105}
     # One report registered twice is credited as current in both entries (think-33u4):
-    # T-073 and T-080 hold the verified lower bound at 101 to 105 together, and T-083
-    # and T-084 the verified lower bound at the counts k^2 - 1 from 8 to 323.
+    # T-083 and T-084 hold the verified lower bound at the counts k^2 - 1 from 8 to 323.
+    # T-073 and T-080 previously held 101 to 105 together until Wave B (T-375) superseded
+    # them on 2026-12-07.
     assert {"T-073", "T-080", "T-083", "T-084"}.isdisjoint(index.unresolved)
-    for identifier in ("T-073", "T-080"):
-        assert {(n, "lower", "verified") for n in range(101, 106)} <= {
-            (facet.n, facet.direction, facet.lane) for facet in index.facets[identifier]
-        }
+    assert not index.facets.get("T-073")
+    assert not index.facets.get("T-080")
     squares = {(k * k - 1, "lower", "verified") for k in range(3, 19)}
     for identifier in ("T-083", "T-084"):
         assert squares <= {
