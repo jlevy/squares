@@ -141,7 +141,12 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     assert without["T-359"] == "exact-side"
     assert without["T-360"] == "exact-side"
     assert without["T-361"] == "exact-side"
-    assert len(without) == 21
+    # T-363 and T-364, from 2026-12-07: Joost de Winter's exact algebraic-side
+    # realizations across eleven existing packings and finite-neighborhood local
+    # optimality proof for Ryan Xu's n = 261 packing; neither claims a new bound.
+    assert without["T-363"] == "exact-side"
+    assert without["T-364"] == "restricted-optimality"
+    assert len(without) == 23
 
 
 def test_standing_agrees_with_the_recent_rows(

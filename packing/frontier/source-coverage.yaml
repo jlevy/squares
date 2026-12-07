@@ -14502,6 +14502,98 @@ sources:
     mathematical review (docs/project/reviews/review-2026-12-06-de-winter-1134-eight-lower.md,
     100% exact premises and 40/40 independent clean-room interval sample). Zero T-180
     dependency.
+- id: de-winter-exact-sides-11-2026-12-02
+  title: Joost de Winter’s exact algebraic-side realizations for eleven existing packings and n = 261 local-optimality proof
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/f077f8770257bf3c6e0a313f656aefa1449df6e9
+  local: resources/web/de-winter-exact-sides-11-2026-12-02/
+  source_key: '[de Winter exact sides 11 2026-12-02]'
+  scope: {n_values: [55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261]}
+  reviewed: '2026-12-06'
+  source_date: '2026-12-02'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-exact-sides-11-2026-12-02/acquisition/sources.json
+  - resources/web/de-winter-1127-exact11-review-2026-12-06/README.md
+  - docs/project/reviews/review-2026-12-06-de-winter-1127-exact-11.md
+  evidence:
+  - E-de-winter-1127-exact11-report
+  - E-de-winter-1127-exact11-review-replay
+  - E-n261-de-winter-1127-local-opt-report
+  - E-n261-de-winter-1127-local-opt-review-replay
+  notes: >-
+    T-363 registers the exact algebraic-side realizations across eleven existing designs
+    (55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261) and T-364 registers the
+    finite-neighborhood geometric local-optimality proof for Ryan Xu’s n = 261 layout,
+    both at V3/C3, S2 after the blind stage 4 review of 6 December 2026. No standing house
+    or upper bound is replaced (issue #1135 surpasses 234 and 261 with different layouts,
+    n86/n86.cert exceeds main’s standing house, and #1128 separately characterizes the
+    degree-672/640/258 polynomials at 83, 84, 86). Bulk 5.21 MiB archive
+    attachments/exact-sides-11.zip is pinned by commit and SHA-256 only under OR-18.
+- id: grotex-1116-derived-lower-2026-11-28
+  title: Jiahao He's eight derived rational lower bounds (n = 110–112, 122–126), issue 1116
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1116
+  local: resources/web/grotex-1116-derived-lower-2026-11-28/
+  source_key: '[He derived lower bounds 2026-11-28]'
+  scope:
+    n_values: [110, 111, 112, 122, 123, 124, 125, 126]
+  reviewed: '2026-12-07'
+  source_date: '2026-11-28'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/n-110.md
+  - frontier/n-111.md
+  - frontier/n-112.md
+  - frontier/n-122.md
+  - frontier/n-123.md
+  - frontier/n-124.md
+  - frontier/n-125.md
+  - frontier/n-126.md
+  - frontier/results.yaml
+  - resources/web/grotex-1116-derived-lower-2026-11-28/README.md
+  evidence:
+  - E-grotex-1116-derived-lower-report
+  - E-grotex-1116-derived-lower-exact-verify
+  notes: >-
+    Issue-only submission by Jiahao He (Grotex) with no stated licence; issue body and
+    sm_lower_improvements.csv are digest-pinned in acquisition/sources.json without
+    redistributing raw CSV bytes. T-365 registers all eight derived lower bounds at V3/C3
+    (reproduced with the producer's code via T-327 and T-179; S3), verified on the
+    derivation layer by clean-room exact rational and algebraic verification
+    (verify_1116.py, 6/6 negative controls refused, full n = 1..324 closure audit) and
+    accepted in docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md.
+- id: wlo2-n31-lower-5978-2026-11-26
+  title: wlo2's dilated Format M rectangle-measure lower bound s(31) >= 2989/500 = 5.978, issue 1112
+  role: source-repository
+  url: https://github.com/wlo2/s31-lower-bound-5978/tree/e637aa6afdc1a645b2c850655fce5752f63303c4
+  local: resources/web/wlo2-n31-lower-5978-2026-11-26/
+  source_key: '[wlo2 n31 lower bound 2026-11-26]'
+  scope:
+    n_values: [31]
+  reviewed: '2026-12-07'
+  source_date: '2026-11-26'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/n-031.md
+  - frontier/results.yaml
+  - resources/web/wlo2-n31-lower-5978-2026-11-26/README.md
+  evidence:
+  - E-n031-wlo2-1112-5978-report
+  - E-n031-wlo2-1112-review-sample
+  notes: >-
+    Retains candidate.json.gz (32,188 bytes, MIT with source/HOSONO-LICENSE preserved),
+    licences, scripts, and small metadata at commit e637aa6afdc1a645b2c850655fce5752f63303c4;
+    bulk receipt archives (verify/receipts.tar.gz, verify/directions.jsonl.gz), the
+    already-retained T-232 upstream candidate copy, and mutant control archives are pinned
+    by SHA-256 only under OR-18. Registered as T-366 (V0/C1, S3) with accepted blind stage 4
+    mathematical review (docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md);
+    full 5,925-direction replay and whole-net 99/100 mutant control are priced at 10.55
+    CPU-h central (12.0 CPU-h high) and not yet run here.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

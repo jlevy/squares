@@ -239,8 +239,9 @@ def test_a_correcting_bound_keeps_its_recency_and_names_what_it_corrects(
     # since 18 November, when de Winter's replayed and reviewed #1018 (T-327)
     # took n = 109 by monotonicity from 108; 210 since 7 December, when de Winter's
     # replayed and reviewed #1134 cut-and-insert bounds (T-362) took n = 132 and n = 133
-    # above Karakuş's floor.
-    assert len(corrected) == 210
+    # above Karakuş's floor; 202 since 7 December, when Jiahao He's derived lower
+    # bounds (#1116, T-365) took n = 110 to 112 and 122 to 126 above Karakuş's floor.
+    assert len(corrected) == 202
     seen = 0
     for attributes, cells in rows:
         n = int(attributes["data-n"] or 0)
@@ -316,10 +317,10 @@ UNREAD_PROOF_CASES = (6, 10, 22)
 #: illustrated argument leaves a unit square empty (`devtools.check_green_ds7`), above
 #: the verified floor. Thirty on 2026-10-06; on 2026-10-14 wand125's closed form (T-180)
 #: took the reported lane at 173, 261 and 294; on 2026-11-04 T-179's replayed linear
-#: certificate took it at 145 to 148.
+#: certificate took it at 145 to 148; on 2026-12-07 T-365's derived lower bounds took it
+#: at 122 to 125.
 GREEN_THEOREM_9 = frozenset(
     {
-        *range(122, 126),
         *range(170, 173),
         *range(197, 201),
         *range(226, 230),
@@ -408,7 +409,7 @@ def test_status_names_each_verified_lane_and_marks_a_reported_defect(cases) -> N
     # At 106 the reported lane is the closed form's since 2026-10-14 (T-180); at 123 it is
     # still Green's DS7 value, whose argument is found defective.
     assert "defect recorded" not in tables.case_disposition(cases[106], evidence)
-    assert "reported lower: defect recorded" in tables.case_disposition(cases[123], evidence)
+    assert "reported lower: defect recorded" in tables.case_disposition(cases[170], evidence)
     assert "defect recorded" not in tables.case_disposition(cases[23], evidence)
     status = tables.STATUS.read_text(encoding="utf-8")
     assert "| upper: replayed here; lower: external proof (not read here) |" in status

@@ -39935,13 +39935,18 @@ issues:
     opened: '2026-11-26'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      wlo2 reports s(31) >= 2989/500 = 5.978 by a Format M certificate: Hiroaki Hosono's
-      mixed_n31_L59775 measure dilated by 11956/11955 onto a declared net of 5,925
-      directions, step 1/14300, with core 99993/100000, larger than the dilated core.
-      The issue states the claim is 1/2000 above T-232 and is not a new arrangement or
-      a re-optimized measure. It was posted by an AI agent from the author's account.
+      wlo2's Format M rectangle-measure lower bound s(31) >= 2989/500 = 5.978 is retained
+      and registered as T-366 (V0/C1, S3): Hiroaki Hosono's mixed_n31_L59775 measure (T-232)
+      dilated by 11956/11955 onto a 5,925-direction declared net (step 1/14300, enlarged
+      core 99993/100000). The blind stage 4 review of 7 December 2026 accepted the argument
+      with no gap found (full clean-room exact premises and direction r = 0 coverage, exact
+      rotated spot checks, and 30/30 bit-for-bit pinned rustc 1.98.0 sqverify-fast sample
+      replay); the full 5,925-direction replay and whole-net 99/100 mutant control are
+      priced at 10.55 CPU-h central (12.0 CPU-h high) and remain optional/unexecuted here.
+      Raises the reported lower lane at n = 31 to 2989/500; the verified lower lane stays
+      2391/400 (T-232).
     read_through: '2026-11-26T14:10:02Z'
     results:
     - key: n31-lower-2989-over-500
@@ -39949,11 +39954,8 @@ issues:
         s(31) >= 2989/500 = 5.978, by Hosono's mixed_n31_L59775 dilated by 11956/11955,
         masses unchanged, total mass 3099999/100000, on 5,925 declared directions.
       source: body
-      not_registered: >-
-        Triage is pending. The source is not yet retained, and the certificate has not
-        been compared with T-232's retained candidate or replayed here.
-      queued: true
-      bead: think-cmzb
+      register:
+      - T-366
     beads: [think-cmzb, think-mw5l]
     answer_bead: think-cmzb
     replies:
@@ -39964,19 +39966,22 @@ issues:
       reported:
       - result: n31-lower-2989-over-500
       beads: [think-cmzb]
-    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    close_when: >-
+      A reply stating T-366 (V0/C1, S3) and sharing the stage 4 review and optional
+      10.55 CPU-h C3 replay pricing is posted on GitHub, and any optional C3 replay
+      decision is settled.
     notes: >-
-      Source pin by the issue: wlo2/s31-lower-bound-5978 at
-      e637aa6afdc1a645b2c850655fce5752f63303c4, the repository's head on 2 December
-      2026; the issue says its certificate and records are byte-identical to the first
-      commit, 45cfa7386c77a169dff5bfddd9c3e77a126f0167. Stated candidate.json.gz SHA-256
-      d5b8d54ac0eeab94926e7c6296fbaf8a86b113ebf7bb19e5b480b534576e52d7. Upstream measure:
-      wand125/square-packing at 23e31862345c532d17ad2c896677a3a8d8821aa4. LICENSE.md at
-      the pin gives MIT for the certificate data and tools and CC BY 4.0 for receipts and
-      write-ups. The source reports unmodified sqverify-fast VERIFIED at all 5,925
-      directions in 35,574 CPU-seconds, a 99/100 mass mutant refused at four directions,
-      and no whole-net mutant control. The issue names T-262, T-266 and T-327 as lineage
-      and three open de Winter reports at 31 (#1039, #1042, #1060) as weaker.
+      Source pin: wlo2/s31-lower-bound-5978 at e637aa6afdc1a645b2c850655fce5752f63303c4,
+      retained in packing/resources/web/wlo2-n31-lower-5978-2026-11-26/ (candidate.json.gz
+      32,188 bytes retained as original gzip; bulk receipt archives pinned by SHA-256 under
+      OR-18). Licences: MIT for derived certificate data (with source/HOSONO-LICENSE
+      preserved) and code, CC BY 4.0 for receipts and write-ups. Blind stage 4 review:
+      docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md (programs and receipts in
+      packing/resources/web/wlo2-n31-1112-review-2026-12-07/). Findings: F1 (4-direction
+      mutant control only), F2 (rustc 1.94.0 with --ignore-rust-version), F3 (5,927
+      AppleDouble entries in receipts.tar.gz), F4 (wallscan table confounds step refinement
+      and core enlargement), F5 (single-family Claude authorship with no human check).
+      Issue #1132 (later open s(31) = 6 report by wlo2) is tracked separately.
   - number: 1113
     title: 'A smaller packing for 6,257 unit squares: registration request'
     author: alurim
@@ -40165,12 +40170,19 @@ issues:
     opened: '2026-11-28'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Jiahao He (Grotex) reports lower bounds at eight counts derived from registered
       results: T-327's value at 110 to 112 by monotonicity, and 281/25 at 122 to 126,
       from T-179's s(145) >= 306/25 by the contrapositive of the L extension at 122 and
-      monotonicity above it. The issue supplies no new certificate.
+      monotonicity above it. The issue supplies no new certificate. Blind Stage 4
+      mathematical review (docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md)
+      accepted all eight derived bounds with zero blocking or major findings (minor F1–F2,
+      notes F3–F7), verified the exact rational and algebraic derivation (verify_1116.py,
+      6/6 negative controls refused, full n = 1..324 closure audit confirming exactly these
+      8 counts), and verified custody hashes including sm_lower_improvements.csv at HTTP 200.
+      Registered as T-365 (V3/C3, reproduced with the producer's code via T-327 and T-179;
+      S3); all eight case records updated.
     read_through: '2026-11-28T23:42:24Z'
     results:
     - key: n110-n112-monotone-from-t327
@@ -40178,28 +40190,19 @@ issues:
         s(n) >= 1700799526134255846599/159999384348528500000 for n = 110, 111 and 112, by
         monotonicity from T-327.
       source: body
-      not_registered: >-
-        Triage is pending. The deduction has not been compared with the bounds the
-        record holds at these counts.
-      queued: true
+      register: [T-365]
       bead: think-2tyt
     - key: n122-l-extension-contrapositive
       claim: >-
         s(122) >= 281/25, from s(145) <= s(122) + 1 when the integer part of s(122) is 11,
         and T-179's s(145) >= 306/25.
       source: body
-      not_registered: >-
-        Triage is pending. The deduction and its two premises have not been checked
-        against the record.
-      queued: true
+      register: [T-365]
       bead: think-2tyt
     - key: n123-n126-monotone-from-122
       claim: s(n) >= 281/25 for n = 123, 124, 125 and 126, by monotonicity from the bound at 122.
       source: body
-      not_registered: >-
-        Triage is pending. The deduction has not been compared with the bounds the
-        record holds at these counts.
-      queued: true
+      register: [T-365]
       bead: think-2tyt
     beads: [think-2tyt]
     answer_bead: think-2tyt
@@ -40215,14 +40218,20 @@ issues:
       beads: [think-2tyt]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
-      The source is the issue body, SHA-256
-      5e3b8b2883644b78098df9998c88f90c5296053fa8c98ef845f2ffe114595d10 as the REST API
-      returned it on 2 December 2026, and one attachment, sm_lower_improvements.csv
-      (https://github.com/user-attachments/files/35559717/sm_lower_improvements.csv).
-      The attachment was not read: its download returned 403 from the triage session.
-      No licence is stated. The issue attributes T-327's value to s(109); T-327 proves
-      it at 108 and gives 109 by monotonicity. For the upper bound below 12 at 122 the
-      issue cites the Kingbird catalogue.
+      The source is the issue body, LF UTF-8 SHA-256
+      7bbf6773d457a1c505478f4df49fec3df37c77fadd43c4264ec2af5fc8fe1ee8 (1,482 bytes;
+      5e3b8b2883644b78098df9998c88f90c5296053fa8c98ef845f2ffe114595d10 with trailing LF,
+      1,483 bytes, matching the 2 December REST capture), and one attachment,
+      sm_lower_improvements.csv
+      (https://github.com/user-attachments/files/35559717/sm_lower_improvements.csv), which
+      fetched cleanly at HTTP 200 on 2026-12-07 (915 bytes, SHA-256
+      178fd6166782be77c6ec2210d7debc60b50cdcdd38b92555f64207c2d2e78486, Base64 MD5
+      b5ehAFEjt6utPIHq/jE5wg==) and matched main on all 8 rows. No licence is stated, so
+      raw attachment bytes are not committed to Git and custody is digest-pinned in
+      packing/resources/web/grotex-1116-derived-lower-2026-11-28/acquisition/sources.json.
+      Minor findings F1 (attributes T-327 to n = 109 rather than n = 108) and F2 (cites
+      Kingbird U(122) < 12 where unconditional area bound s(122) >= sqrt(122) > 11 suffices)
+      are noted in the review and T-365.
   - number: 1117
     title: 'Asymptotic bounds for wasted space and square packing deficiency'
     author: Hakkush-07
@@ -40350,7 +40359,7 @@ issues:
       refinement of T-343 at n = 264 certifying s(264) <= 16.772168302261, about 2.78e-9
       below T-343 and 2.775e-9 below T-346. Part 2 (n = 264) is imported, confirmed at
       V3/C3, and adopted as T-355; Part 1 (eleven exact sides and n = 261 local optimality)
-      remains queued under think-rtz9.
+      is confirmed at V3/C3 and registered as T-363 and T-364.
     read_through: '2026-12-02T19:27:19Z'
     results:
     - key: n264-rational-refinement
@@ -40371,12 +40380,14 @@ issues:
         (15 + sqrt 337)/2 and a local optimality proof at 261, Chang's degree-672 root at
         83, and Ellsworth and Cantrell's degree-83 root at 235.
       source: body
-      not_registered: >-
-        Part 1 (attachments/exact-sides-11.zip) is queued under think-rtz9; its eleven
-        algebraic certificates and n = 261 local optimality proof are not yet retained or
-        registered here.
-      queued: true
-      bead: think-rtz9
+      register:
+      - T-363
+      - T-364
+      evidence:
+      - E-de-winter-1127-exact11-report
+      - E-de-winter-1127-exact11-review-replay
+      - E-n261-de-winter-1127-local-opt-report
+      - E-n261-de-winter-1127-local-opt-review-replay
     beads: [think-g2jf, think-rtz9]
     answer_bead: think-g2jf
     replies:

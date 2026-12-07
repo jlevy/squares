@@ -2548,44 +2548,122 @@ def _fine_net_lower_projection(
 #: October 2026 (#706). A registration that states no bound is entered the same way and
 #: stays until a later pass at its count: T-246, Evan Daniel's degree-7213 minimal
 #: polynomial of the s(29) record side, an exact side, at 29 after T-195's pass.
-LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[str, ...], str, str]] = {
+LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, str], ...]] = {
     (29, "T-195"): (
-        ("E-n029-evand-minpoly-7213-report",),
-        "[Daniel exact and local reports 2026-10-12]",
-        "**Exact side, 25 October 2026.**",
+        (
+            ("E-n029-evand-minpoly-7213-report",),
+            "[Daniel exact and local reports 2026-10-12]",
+            "**Exact side, 25 October 2026.**",
+        ),
     ),
     (84, "T-174"): (
         (
-            "E-n084-de-winter-1128-exact-side-report",
-            "E-n083-n084-n086-de-winter-1128-review-components",
+            (
+                "E-n084-de-winter-1128-exact-side-report",
+                "E-n083-n084-n086-de-winter-1128-review-components",
+            ),
+            "[de Winter n83 n84 n86 exact sides 2026-12-02]",
+            "Since 7 December 2026 the register also holds [`T-360`]",
         ),
-        "[de Winter n83 n84 n86 exact sides 2026-12-02]",
-        "Since 7 December 2026 the register also holds [`T-360`]",
+        (
+            (
+                "E-de-winter-1127-exact11-report",
+                "E-de-winter-1127-exact11-review-replay",
+            ),
+            "[de Winter exact sides 11 2026-12-02]",
+            "Since 7 December 2026 the register also holds [`T-363`]",
+        ),
     ),
     (86, "T-174"): (
         (
-            "E-n086-de-winter-1128-exact-side-report",
-            "E-n083-n084-n086-de-winter-1128-review-components",
+            (
+                "E-n086-de-winter-1128-exact-side-report",
+                "E-n083-n084-n086-de-winter-1128-review-components",
+            ),
+            "[de Winter n83 n84 n86 exact sides 2026-12-02]",
+            "Since 7 December 2026 the register also holds [`T-361`]",
         ),
-        "[de Winter n83 n84 n86 exact sides 2026-12-02]",
-        "Since 7 December 2026 the register also holds [`T-361`]",
+        (
+            (
+                "E-de-winter-1127-exact11-report",
+                "E-de-winter-1127-exact11-review-replay",
+            ),
+            "[de Winter exact sides 11 2026-12-02]",
+            "Since 7 December 2026 the register also holds [`T-363`]",
+        ),
     ),
     (157, "T-293"): (
         (
-            "E-n157-de-winter-1129-exact-side-report",
-            "E-n157-de-winter-1129-review-exact-side",
+            (
+                "E-n157-de-winter-1129-exact-side-report",
+                "E-n157-de-winter-1129-review-exact-side",
+            ),
+            "[de Winter n157 exact side 2026-12-02]",
+            "Since 7 December 2026 the register also holds [`T-357`]",
         ),
-        "[de Winter n157 exact side 2026-12-02]",
-        "Since 7 December 2026 the register also holds [`T-357`]",
+    ),
+    (206, "T-174"): (
+        (
+            (
+                "E-de-winter-1127-exact11-report",
+                "E-de-winter-1127-exact11-review-replay",
+            ),
+            "[de Winter exact sides 11 2026-12-02]",
+            "Since 7 December 2026 the register also holds [`T-363`]",
+        ),
+    ),
+    (227, "T-225"): (
+        (
+            (
+                "E-de-winter-1127-exact11-report",
+                "E-de-winter-1127-exact11-review-replay",
+            ),
+            "[de Winter exact sides 11 2026-12-02]",
+            "Since 7 December 2026 the register also holds [`T-363`]",
+        ),
+    ),
+    (234, "T-349"): (
+        (
+            (
+                "E-de-winter-1127-exact11-report",
+                "E-de-winter-1127-exact11-review-replay",
+            ),
+            "[de Winter exact sides 11 2026-12-02]",
+            "## Exact Algebraic Side (T-363)",
+        ),
+    ),
+    (236, "T-218"): (
+        (
+            (
+                "E-de-winter-1127-exact11-report",
+                "E-de-winter-1127-exact11-review-replay",
+            ),
+            "[de Winter exact sides 11 2026-12-02]",
+            "Since 7 December 2026 the register also holds [`T-363`]",
+        ),
+    ),
+    (261, "T-351"): (
+        (
+            (
+                "E-de-winter-1127-exact11-report",
+                "E-de-winter-1127-exact11-review-replay",
+                "E-n261-de-winter-1127-local-opt-report",
+                "E-n261-de-winter-1127-local-opt-review-replay",
+            ),
+            "[de Winter exact sides 11 2026-12-02]",
+            "## Exact Algebraic Side and Local Optimality (T-363, T-364)",
+        ),
     ),
     (305, "T-309"): (
         (
-            "E-de-winter-1052-certificate-report",
-            "E-de-winter-1052-exact-feasibility",
-            "E-de-winter-1052-review-exact-feasibility",
+            (
+                "E-de-winter-1052-certificate-report",
+                "E-de-winter-1052-exact-feasibility",
+                "E-de-winter-1052-review-exact-feasibility",
+            ),
+            "[de Winter n305 certificate 2026-11-20]",
+            "**Pending house adoption, 21 November 2026.**",
         ),
-        "[de Winter n305 certificate 2026-11-20]",
-        "**Pending house adoption, 21 November 2026.**",
     ),
 }
 
@@ -2659,24 +2737,30 @@ def _later_citation_projection(key: tuple[int, str], held: dict[str, Any]) -> No
 def _later_pending_projection(
     key: tuple[int, str], held: dict[str, Any], committed: str
 ) -> str:
-    """Check a later pending registration's three additions, then project them out.
+    """Check one or more later pending registrations' three additions, then project them out.
 
-    Its evidence ids and resource close their lists, and its paragraph is one paragraph
-    of the body; the record is returned without that paragraph and `held` without those
-    evidence and resource entries.
+    Each addition's evidence ids and resource close their lists in registration order,
+    and its prose is one paragraph (or a `## ` heading plus one paragraph) of the body;
+    the record is returned without those additions and `held` without those evidence and
+    resource entries.
     """
-    evidence, resource, heading = LATER_PENDING_REPORTS[key]
-    assert tuple(held["evidence"][-len(evidence) :]) == evidence, f"n={key[0]}: evidence tail"
-    for entry in evidence:
-        assert held["evidence"].count(entry) == 1, f"n={key[0]}: {entry} cited once"
-    held["evidence"] = held["evidence"][: -len(evidence)]
-    assert held["resources"][-1]["key"] == resource, f"n={key[0]}: {resource} closes them"
-    held["resources"] = held["resources"][:-1]
     _, front, body = committed.split("---\n", 2)
-    assert body.count(heading) == 1, f"n={key[0]}: one pending paragraph"
-    start = body.index(heading)
-    end = body.index("\n\n", start) + 2
-    return f"---\n{front}---\n{body[:start]}{body[end:]}"
+    for evidence, resource, heading in reversed(LATER_PENDING_REPORTS[key]):
+        assert tuple(held["evidence"][-len(evidence) :]) == evidence, (
+            f"n={key[0]}: evidence tail"
+        )
+        for entry in evidence:
+            assert held["evidence"].count(entry) == 1, f"n={key[0]}: {entry} cited once"
+        held["evidence"] = held["evidence"][: -len(evidence)]
+        assert held["resources"][-1]["key"] == resource, f"n={key[0]}: {resource} closes them"
+        held["resources"] = held["resources"][:-1]
+        assert body.count(heading) == 1, f"n={key[0]}: one pending paragraph"
+        start = body.index(heading)
+        end = body.index("\n\n", start) + 2
+        if heading.startswith("## "):
+            end = body.index("\n\n", end) + 2
+        body = f"{body[:start]}{body[end:]}"
+    return f"---\n{front}---\n{body}"
 
 
 #: The 14 October review as the case records link it.
@@ -3016,6 +3100,250 @@ def _t362_lower_projection(held: dict[str, Any], wrote: dict[str, Any], body: st
     return _flat(body)
 
 
+T365_RESOURCE = {
+    "key": "[He derived lower bounds 2026-11-28]",
+    "role": "lower-bound-proof",
+    "local": "web/grotex-1116-derived-lower-2026-11-28",
+    "url": "https://github.com/jlevy/squares/issues/1116",
+    "retrieved": True,
+}
+REVIEW_7_DECEMBER_1116_LINK = (
+    "[Stage 4 mathematical review](../../docs/project/reviews/"
+    "review-2026-12-07-grotex-1116-derived-lower.md)"
+)
+T365_LOWER_BY_N: dict[
+    int, tuple[dict[str, Any], str | None, tuple[str, ...], tuple[tuple[str, str], ...]]
+] = {
+    110: (
+        {
+            "value": "10.630037940829",
+            "exact_form": "1700799526134255846599/159999384348528500000",
+            "evidence": ["E-grotex-1116-derived-lower-exact-verify"],
+        },
+        "1700799526134255846599/159999384348528500000",
+        (
+            """**Derived lower bound, 7 December 2026 (T-365).** Jiahao He (`Grotex`,
+[issue #1116](https://github.com/jlevy/squares/issues/1116), 28 November 2026) derives
+$s(110) \\ge 1700799526134255846599/159999384348528500000 = 10.6300379408297\\ldots$ by
+deletion monotonicity from Joost de Winter’s `T-327` bound at $n = 108$
+(`E-de-winter-1018-n108-sqverify-fast-replay`, `V3/C3`). This raises both lower lanes
+here — above Karakuş’s verified strip bound ($10.512492$) by $+0.1175$ and above
+Hosono’s unverified closed form $a(110) = 10.60$ (`T-180`) by $+0.0300$. The blind
+"""
+            + REVIEW_7_DECEMBER_1116_LINK
+            + """
+verified the derivation and exact comparisons (`verify_1116.py`, $6/6$ negative controls
+refused); `T-365` stands at `V3/C3`, confirmed, reproduced with the producer’s code via
+`T-327`.""",
+            """The verified lower bound is
+$s(110) \\ge 1700799526134255846599/159999384348528500000 = 10.6300379408297\\ldots$
+([`E-grotex-1116-derived-lower-exact-verify`](evidence.yaml), `V3/C3`, `T-365`),
+derived by deletion monotonicity from Joost de Winter’s `T-327` bound at $n = 108$ and
+confirmed, reproduced with the producer’s code via `T-327`.""",
+        ),
+        (
+            (
+                (
+                    "which held the reported lower lane until `T-365` superseded it on"
+                    " 7 December 2026, rounded down, above Nagamochi’s closed form,"
+                    " $10.53939201416$. The source replayed its certificate with its own"
+                    " checker; no record of it has been replayed here, and it remains a"
+                    " historical reported bound."
+                ),
+                (
+                    "so the reported lower bound here is now"
+                    " $s(110) \\ge 10.600000000000$, rounded down, above Nagamochi’s"
+                    " closed form, $10.53939201416$. The source replayed its certificate"
+                    " with its own checker; no record of it has been replayed here, so"
+                    " the verified lower bound is unchanged."
+                ),
+            ),
+            (
+                (
+                    "Open. The current house packing (`T-174`) gives"
+                    " $s(110) \\le 10.9967833966315916396$, and the verified lower bound"
+                    " is $s(110) \\ge 1700799526134255846599/159999384348528500000"
+                    " = 10.6300379408297\\ldots$ (`T-365`, by monotonicity from"
+                    " `T-327`), leaving a gap of about $0.3667$. Previously, the"
+                    " strongest lower bound verified here was $10.512492$ from"
+                    " Karakuş’s general theorem,"
+                    " $s(N) \\ge 1/2 + \\sqrt{N - \\lfloor\\sqrt{N}\\rfloor + 1/4}$."
+                ),
+                (
+                    "Open. Previously, the best known published packing, Francisco"
+                    " Couzo’s at Evan Daniel’s exact optimum (T-098), gives"
+                    " $s(110) \\le 10.9967833966315916397\\ldots$, and the strongest"
+                    " lower bound independently verified here is $10.512492$ from"
+                    " Karakuş’s general theorem, leaving a gap of $0.4843$. General"
+                    " bound: s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4)."
+                ),
+            ),
+            (
+                (
+                    "Until 7 December 2026, the strongest lower bound independently"
+                    " verified in this record was Karakuş’s general bound, which applies"
+                    " to every nonsquare $N \\ge 8$:"
+                ),
+                (
+                    "The strongest lower bound independently verified in this record is"
+                    " Karakuş’s general bound, which applies to every nonsquare"
+                    " $N \\ge 8$:"
+                ),
+            ),
+        ),
+    ),
+    123: (
+        {
+            "value": "11.24",
+            "exact_form": "281/25",
+            "evidence": ["E-grotex-1116-derived-lower-exact-verify"],
+        },
+        "281/25",
+        (
+            """**Derived lower bound, 7 December 2026 (T-365).** Jiahao He (`Grotex`,
+[issue #1116](https://github.com/jlevy/squares/issues/1116), 28 November 2026) derives
+$s(123) \\ge 281/25 = 11.24$ by monotonicity from $s(122) \\ge 281/25$ (and equivalently
+directly by the unconditional one-layer L-extension contrapositive from Hosono’s `T-179`
+bound at $n + 23 = 146$, `E-wand125-linear-n145-1224-source-replay`,
+`V3/C3`). This raises both lower lanes here — above Karakuş’s verified strip bound
+($11.094810$) by $+0.1452$ and above Green’s unrecovered DS7 Theorem 9 report
+($11.22928087555$) by $+0.0107$. The blind
+"""
+            + REVIEW_7_DECEMBER_1116_LINK
+            + """
+verified the derivation and exact algebraic comparisons (`verify_1116.py`, $6/6$
+negative controls refused); `T-365` stands at `V3/C3`, confirmed, reproduced with the
+producer’s code via `T-179`.""",
+            """The verified lower bound is $s(123) \\ge 281/25 = 11.24$
+([`E-grotex-1116-derived-lower-exact-verify`](evidence.yaml), `V3/C3`, `T-365`),
+derived by monotonicity from $n = 122$ and equivalently by the unconditional one-layer
+L-extension contrapositive from `T-179` ($s(146) \\ge 306/25$), confirmed, reproduced
+with the producer’s code via `T-179`.""",
+        ),
+        (
+            (
+                (
+                    "Open. The current house packing (`T-193`) gives"
+                    " $s(123) \\le 11.59137814549769816$, and the verified lower bound"
+                    " is $s(123) \\ge 281/25 = 11.24$ (`T-365`, from `T-179` by the"
+                    " L-extension contrapositive and monotonicity), leaving a gap of"
+                    " about $0.3514$. Previously, the strongest lower bound verified here"
+                    " was $11.094810$ from Karakuş’s general theorem,"
+                    " $s(N) \\ge 1/2 + \\sqrt{N - \\lfloor\\sqrt{N}\\rfloor + 1/4}$."
+                ),
+                (
+                    "Open. Previously, the earlier verified packing, Francisco Couzo’s"
+                    " at Evan Daniel’s exact optimum (T-098), gives"
+                    " $s(123) \\le 11.6013846583759755644\\ldots$, and the strongest"
+                    " lower bound independently verified here is $11.094810$ from"
+                    " Karakuş’s general theorem, leaving a gap of $0.5066$. General"
+                    " bound: s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4)."
+                ),
+            ),
+            (
+                (
+                    "Until 7 December 2026, the strongest lower bound independently"
+                    " verified in this record was Karakuş’s general bound, which applies"
+                    " to every nonsquare $N \\ge 8$:"
+                ),
+                (
+                    "The strongest lower bound independently verified in this record is"
+                    " Karakuş’s general bound, which applies to every nonsquare"
+                    " $N \\ge 8$:"
+                ),
+            ),
+            (
+                "The earlier reported lower-bound expression for $s(123)$ was",
+                "The reported lower-bound expression for $s(123)$ is",
+            ),
+            (
+                (
+                    "Inherited at n=123 by monotonicity, it held the reported lower lane"
+                    " until 7 December 2026, when `T-365`’s verified $281/25 = 11.24$"
+                    " took both lower lanes."
+                ),
+                (
+                    "Inherited at n=123 by monotonicity. This is a source-reported lower"
+                    " bound; it does not replace the verified bound above."
+                ),
+            ),
+        ),
+    ),
+    126: (
+        {
+            "value": "11.24",
+            "exact_form": "281/25",
+            "evidence": ["E-grotex-1116-derived-lower-exact-verify"],
+        },
+        None,
+        (
+            """**Derived lower bound, 7 December 2026 (T-365).** Jiahao He (`Grotex`,
+[issue #1116](https://github.com/jlevy/squares/issues/1116), 28 November 2026) derives
+$s(126) \\ge 281/25 = 11.24$ by monotonicity from $s(122) \\ge 281/25$ (and equivalently
+directly by the unconditional one-layer L-extension contrapositive from Hosono’s `T-179`
+bound at $n + 23 = 149$, `E-wand125-linear-n145-1224-source-replay`,
+`V3/C3`), raising the verified lower bound above Karakuş’s strip bound
+($11.2354552767$) by $+0.0045$. Hosono’s unverified closed form ($11.313323850997$,
+`T-180`) remains higher on the reported lower lane. The blind
+"""
+            + REVIEW_7_DECEMBER_1116_LINK
+            + """
+verified the derivation and exact algebraic comparisons (`verify_1116.py`, $6/6$
+negative controls refused); `T-365` stands at `V3/C3`, confirmed, reproduced with the
+producer’s code via `T-179`.""",
+            """The verified lower bound is $s(126) \\ge 281/25 = 11.24$
+([`E-grotex-1116-derived-lower-exact-verify`](evidence.yaml), `V3/C3`, `T-365`),
+derived by monotonicity from $n = 122$ and equivalently by the unconditional one-layer
+L-extension contrapositive from `T-179` ($s(149) \\ge 306/25$), confirmed, reproduced
+with the producer’s code via `T-179`.""",
+        ),
+        (
+            (
+                (
+                    "Until 7 December 2026, the strongest lower bound independently"
+                    " verified in this record was Karakuş’s general bound, which applies"
+                    " to every nonsquare $N \\ge 8$:"
+                ),
+                (
+                    "The strongest lower bound independently verified in this record is"
+                    " Karakuş’s general bound, which applies to every nonsquare"
+                    " $N \\ge 8$:"
+                ),
+            ),
+        ),
+    ),
+}
+
+
+def _t365_lower_projection(
+    n: int, held: dict[str, Any], wrote: dict[str, Any], body: str
+) -> str:
+    """Check T-365's derived lower adoption at 110, 123, or 126, then compare the house
+    layer below it."""
+    verified_expected, reported_exact, added_paragraphs, history = T365_LOWER_BY_N[n]
+    assert held["source_reviewed"] == "2026-12-07"
+    assert held["verified_lower_bound"] == verified_expected
+    if reported_exact is not None:
+        assert held["reported_lower_bound"]["exact_form"] == reported_exact
+    added = [
+        "E-grotex-1116-derived-lower-report",
+        "E-grotex-1116-derived-lower-exact-verify",
+    ]
+    assert [e for e in held["evidence"] if e not in added] == wrote["evidence"]
+    assert all(held["evidence"].count(e) == 1 for e in added)
+    assert held["resources"] == [*wrote["resources"], T365_RESOURCE]
+    for key in ("source_reviewed", "evidence", "resources"):
+        held[key] = wrote[key]
+    for addition in added_paragraphs:
+        words = _flat(addition)
+        assert body.count(words) == 1, f"n={n}: {words[:60]}"
+        body = body.replace(words, "", 1)
+    for current, prior in history:
+        assert body.count(current) == 1, f"n={n}: {current[:60]}"
+        body = body.replace(current, prior, 1)
+    return _flat(body)
+
+
 def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
     replayed: list[adopt.Move],
 ) -> None:
@@ -3067,6 +3395,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
             historical_body = _t132_lower_projection(held, wrote, historical_body)
         elif move.n == 132:
             historical_body = _t362_lower_projection(held, wrote, historical_body)
+        elif move.n in T365_LOWER_BY_N:
+            historical_body = _t365_lower_projection(move.n, held, wrote, historical_body)
         for key in OWNED:
             assert held.get(key) == wrote.get(key), f"n={move.n}: packing.{key}"
         body = _flat(committed.split("---\n", 2)[2])

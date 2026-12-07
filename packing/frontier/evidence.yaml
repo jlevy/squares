@@ -70263,3 +70263,366 @@ evidence:
       rung on its own; full V3/C3 confirmation rests on E-de-winter-1134-cut-lower-replay
       (reproduced with the producer's code).
     source_reviewed: '2026-12-07'
+
+  - id: E-de-winter-1127-exact11-report
+    claim: derived-structure
+    scope: {n_values: [55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261]}
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter exact sides 11 2026-12-02]'
+    certificate: packing/resources/web/de-winter-exact-sides-11-2026-12-02/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at f077f8770257bf3c6e0a313f656aefa1449df6e9
+      (2026-12-02T19:17:56Z), archive attachments/exact-sides-11.zip (5,461,747 bytes,
+      SHA-256 2ecae2c34c431be85d6be76af4b7ee2352baab41282390d276ee9319fe0f42ad, pinned by
+      commit and digest under OR-18), reports exact algebraic-side realizations for eleven
+      existing registered designs (n in {55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261}):
+      quadratic closed forms (29 + sqrt(7))/2 at 234 and (15 + sqrt(337))/2 at 261, full
+      number-field witnesses at 206 (degree 56) and 235 (degree 83, Ellsworth-Cantrell),
+      degree-110 side polynomial and angle-field map at 236, Chang's degree-672 root at 83,
+      and multivariate Krawczyk root isolations plus rational enclosures across all eleven
+      designs (with strict positive 1D contact-family curvature d^2S/dt_6^2 > 0 at 55). No
+      new layout or global optimality is claimed, and no standing house is replaced. This
+      entry records the external report; independent clean-room verification is in
+      E-de-winter-1127-exact11-review-replay.
+    source_reviewed: '2026-12-06'
+
+  - id: E-de-winter-1127-exact11-review-replay
+    claim: derived-structure
+    scope: {n_values: [55, 71, 83, 84, 86, 206, 227, 234, 235, 236, 261]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter exact sides 11 2026-12-02]'
+    certificate: packing/resources/web/de-winter-1127-exact11-review-2026-12-06/out/cleanroom-number-fields-receipt.json
+    replay: >-
+      Unpack attachments/exact-sides-11.zip at commit
+      f077f8770257bf3c6e0a313f656aefa1449df6e9 and its five inner ZIPs, then run
+      cleanroom_quadratic.py, cleanroom_rational_enclosures.py,
+      cleanroom_krawczyk_systems.py, and cleanroom_number_fields.py from
+      packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/ under Python
+      3.14.7 with gmpy2, mpmath, sympy, and PyYAML.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1127-exact11-review-quadratic
+      - V-de-winter-1127-exact11-review-rational
+      - V-de-winter-1127-exact11-review-krawczyk
+      - V-de-winter-1127-exact11-review-number-fields
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          exact Q(sqrt(7)) and Q(sqrt(337)) verification of all walls and pairs at 234 and
+          261 (plus exact rational n261-rational.yaml), exact Q[t]/(f) geometry and mod-f
+          zero contacts at 206 (deg 56, irred mod 29) and 235 (deg 83, irred mod 113),
+          degree-110 irreducibility (mod 11) and angle-field-map contact identities at 236,
+          Chang degree-672 match and narrower 1e-102 sign change at 83, 700-bit
+          outward-rounded Krawczyk root isolation and non-contact separation across all
+          eight multivariate systems (plus n = 55 curvature d^2S/dt_6^2 > 0 and >140-digit
+          overlap of both n = 86 archives), exact gmpy2.mpq checks of all six .cert files
+          and n083.yaml, and sharp negative controls throughout
+    limitations: >-
+      Run on 6 December 2026 by the blind stage 4 review (lane r1127-exact11-1206, Gemini
+      family) with clean-room scripts written without reading or running any producer
+      verification script. Trusts CPython 3.14.7, fractions, decimal, gmpy2 2.3.1, mpmath
+      1.3.0, sympy 1.14.0, and PyYAML 6.0.3. Minor findings F3-F5: n234-witness.yaml has
+      three Witness/v2 metadata defects (passes once repaired; n234.json is valid),
+      n86/n86.cert sits 9.8205e-82 above main's standing PingYou house while the isolated
+      algebraic root lies 7.8963e-95 below main, and n083.yaml omits witness.schema.yaml.
+      Scope note F7: for purely multivariate systems (55, 71, 84, 86, 227, and 236
+      coordinates) straddling contacts are enclosed to <= 1e-85..1e-143 rather than proved
+      identically zero mod an ideal; exact zero contacts mod f are proved at 234, 261, 206,
+      and 235. At 83, 84, 86 explicit irreducible side polynomials (deg 672, 640, 258) are
+      handled in #1128; at 234 and 261 issue #1135 surpasses both layouts with strictly
+      smaller different designs.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n261-de-winter-1127-local-opt-report
+    claim: derived-structure
+    scope: {n_values: [261]}
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter exact sides 11 2026-12-02]'
+    certificate: packing/resources/web/de-winter-exact-sides-11-2026-12-02/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at f077f8770257bf3c6e0a313f656aefa1449df6e9
+      (2026-12-02T19:17:56Z), n261.zip (n261/local-optimality/) inside
+      attachments/exact-sides-11.zip (pinned by digest under OR-18), reports a
+      finite-neighborhood geometric local-optimality proof for Ryan Xu's 261-square layout
+      at S_0 = (15 + sqrt(337))/2 via four 26-square diagonal-chord and corner-bank
+      straight-probe obstructions at elementary (1/70, 1/200, 1/40, 1/25) and sharpened
+      (1/60, 1/136, 1/32, 1/20) pose radii, leaving the other 235 tiles unconstrained.
+      Claims local optimality of Xu's layout only, not global optimality. This entry
+      records the external report; independent clean-room certification is in
+      E-n261-de-winter-1127-local-opt-review-replay.
+    source_reviewed: '2026-12-06'
+
+  - id: E-n261-de-winter-1127-local-opt-review-replay
+    claim: derived-structure
+    scope: {n_values: [261]}
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter exact sides 11 2026-12-02]'
+    certificate: packing/resources/web/de-winter-1127-exact11-review-2026-12-06/out/cleanroom-local-opt-261-receipt.json
+    replay: >-
+      Unpack n261.zip from attachments/exact-sides-11.zip at commit
+      f077f8770257bf3c6e0a313f656aefa1449df6e9 and run cleanroom_quadratic.py and
+      cleanroom_local_opt_261.py from
+      packing/resources/web/de-winter-1127-exact11-review-2026-12-06/programs/ under Python
+      3.14.7 with mpmath and PyYAML.
+    replay_status: passed
+    verifiers:
+      - V-de-winter-1127-exact11-review-local-opt-261
+      - V-de-winter-1127-exact11-review-quadratic
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          exact Q(sqrt(337)) feasibility of all 261 squares and nominal geometry of all four
+          26-square obstructions (paths 0-3), independent 261-tile anchor-pair census (25
+          pairs, 13 axis-matching, 4 crossing), outward-rounded 200-bit mpmath.iv
+          certification (multilinear vertex theorem plus adaptive angle bisection) of all
+          four elementary radii (1/70, 1/200, 1/40, 1/25) and all four sharpened radii
+          (1/60, 1/136, 1/32, 1/20), four radius-0.2 negative controls, and all union and
+          two-tile hitting-set counts (72, 92, 144, 12)
+    limitations: >-
+      Run on 6 December 2026 by the blind stage 4 review (lane r1127-exact11-1206, Gemini
+      family) with clean-room scripts written without reading producer verification scripts
+      or local-optimality/independent-review.md. Trusts CPython 3.14.7, fractions, decimal,
+      mpmath 1.3.0 (mpmath.iv), and PyYAML 6.0.3. Proves local optimality of enclosing side
+      S_0 = (15 + sqrt(337))/2 for Xu's 261-square layout on explicit finite l_infinity
+      pose balls (unconstrained for the other 235 tiles, so rattlers cannot defeat it), not
+      rigidity of all 261 squares and not global optimality of s(261) (issue #1135 finds a
+      strictly smaller different 261-square layout at 16.671025).
+    source_reviewed: '2026-12-06'
+  - id: E-grotex-1116-derived-lower-report
+    claim: lower-bound
+    scope: {n_values: [110, 111, 112, 122, 123, 124, 125, 126]}
+    assurance: reported
+    reported_method: published-proof
+    performed_by: source-author
+    relationship_to_generator: not-applicable
+    origin: external
+    novelty: previously-published
+    source_key: '[He derived lower bounds 2026-11-28]'
+    certificate: packing/resources/web/grotex-1116-derived-lower-2026-11-28/acquisition/sources.json
+    replay_status: not-attempted
+    limitations: >-
+      Jiahao He (Grotex) reports in jlevy/squares#1116 (28 November 2026, bead think-2tyt)
+      eight derived rational lower bounds with no new geometric certificate:
+      s(n) >= 1700799526134255846599/159999384348528500000 for n = 110, 111, 112 by
+      monotonicity from T-327 (E-de-winter-1018-n108-sqverify-fast-replay), and
+      s(n) >= 281/25 = 11.24 for n = 122..126 by the one-layer L-extension contrapositive
+      from T-179 (E-wand125-linear-n145-1224-source-replay, s(145) >= 306/25) plus
+      monotonicity. Minor wording findings in the issue (F1: attributes T-327's certificate
+      to n = 109 rather than n = 108; F2: cites Kingbird U(122) < 12 where the unconditional
+      area bound s(122) >= sqrt(122) > 11 suffices) do not affect mathematical soundness.
+      No licence is stated on issue #1116 or sm_lower_improvements.csv, so raw attachment
+      bytes are not committed to Git and custody is pinned by SHA-256 in sources.json.
+      Exact verification of the derivation layer is separately registered as
+      E-grotex-1116-derived-lower-exact-verify.
+    source_reviewed: '2026-12-07'
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: >-
+        Gemini (Google, AI review), strong tier at medium reasoning, blind Stage 4
+        mathematical review lane r1116-1207 (think-2tyt), separately prompted
+      note: >-
+        Accepted in docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md with
+        zero blocking or major findings (minor F1-F2, notes F3-F7). Re-derived deletion
+        monotonicity and the unconditional one-layer L-extension contrapositive from first
+        principles, audited custody hashes and all 8 CSV rows, verified full n = 1..324
+        corpus closure, and refused 6/6 negative controls.
+  - id: E-grotex-1116-derived-lower-exact-verify
+    claim: lower-bound
+    scope: {n_values: [110, 111, 112, 122, 123, 124, 125, 126]}
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          derived lower-bound counts (n = 110..112 from T-327 monotonicity and
+          n = 122..126 from T-179 one-layer L-extension contrapositive), plus full
+          n = 1..324 corpus closure audit and 6/6 negative controls
+        checked: 8
+        of: 8
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[He derived lower bounds 2026-11-28]'
+    certificate: packing/resources/web/grotex-1116-review-2026-12-07/out/verify-1116-receipt.json
+    replay: >-
+      From the repository root with Python 3.14 (packing/.venv/bin/python3) and the
+      digest-pinned issue JSON and sm_lower_improvements.csv in SRC_DIR:
+      packing/.venv/bin/python3
+      packing/resources/web/grotex-1116-review-2026-12-07/programs/verify_1116.py
+      --repo . --src-dir SRC_DIR
+      --out packing/resources/web/grotex-1116-review-2026-12-07/out/verify-1116-receipt.json
+      must exit 0 with overall_pass: true and 6/6 negative controls refused.
+    replay_status: passed
+    verifiers: [V-grotex-1116-review-verify]
+    proof:
+      source: docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md
+      theorem: >-
+        Deletion monotonicity (s(n) >= s(108) >= 1700799526134255846599/159999384348528500000
+        for n = 110, 111, 112 from T-327) and the unconditional one-layer L-extension
+        contrapositive (s(n) >= s(n + 23) - 1 >= 306/25 - 1 = 281/25 for n = 122..126 from
+        T-179, using s(n) >= sqrt(n) > 11).
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md (Mathematical
+        Audit, Deductions 1-3) and
+        packing/resources/web/grotex-1116-review-2026-12-07/out/verify-1116-receipt.json.
+      assumptions:
+        - >-
+          For n = 110, 111, 112: rests on T-327's verified lower bound at n = 108,
+          E-de-winter-1018-n108-sqverify-fast-replay (V3/C3, confirmed, reproduced with the
+          producer's code).
+        - >-
+          For n = 122, 123, 124, 125, 126: rests on T-179's verified lower bound at
+          n = 145..149, E-wand125-linear-n145-1224-source-replay (V3/C3, confirmed,
+          reproduced with the producer's code), plus the unconditional area bound
+          s(n) >= sqrt(n) > 11 (zero upper-bound or Kingbird dependency).
+      audit_record: docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md
+    limitations: >-
+      Exact rational and algebraic verification of the derivation layer only (verify_1116.py,
+      clean-room Python 3.14 standard library, 6/6 negative controls refused, full
+      n = 1..324 corpus closure confirmed). Because a derived claim inherits the minimum
+      verification rung and the confirmation independence closest to the producer's code
+      across its premises, relationship_to_generator is recorded as same-implementation
+      (reproduced with the producer's code), inherited from T-327
+      (E-de-winter-1018-n108-sqverify-fast-replay) and T-179
+      (E-wand125-linear-n145-1224-source-replay). Unreplayed reports T-217 (10.73 at
+      n = 110) and T-144 (11.26 at n = 122..126) sit above these bounds and would supersede
+      them if confirmed and adopted later.
+    source_reviewed: '2026-12-07'
+
+  - id: E-n031-wlo2-1112-5978-report
+    claim: lower-bound
+    scope: {n_values: [31]}
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[wlo2 n31 lower bound 2026-11-26]'
+    certificate: packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/candidate.json.gz
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      The author reports s(31) >= 2989/500 = 5.978 via a Format M rectangle-measure
+      certificate dilated by 11956/11955 from Hiroaki Hosono's mixed_n31_L59775 (T-232)
+      onto a 5,925-direction declared net (step D = 1/14300, core side B = 99993/100000,
+      536 D4-orbit rectangles expanding to 4,244 distinct rectangles, total mass
+      3099999/100000 < 31) in wlo2/s31-lower-bound-5978 at commit
+      e637aa6afdc1a645b2c850655fce5752f63303c4 (jlevy/squares#1112). The producer ran this
+      repository's sqverify-fast crate (source_sha256 d97758bb..., reviewed with
+      declared_nets=True, compiled by the producer under rustc 1.94.0 with
+      --ignore-rust-version) across all 5,925 directions (2,235,226,568 nodes, 35,574 s
+      direction CPU time, 33,713 CPU-s on Apple M4), named here in prose only because an
+      entry listing V-sqverify-fast is a replay here. The submission ran only a
+      4-direction 99/100 mutant control rather than a whole-net control (F1), used unpinned
+      rustc 1.94.0 (F2), packed 5,927 macOS AppleDouble entries into verify/receipts.tar.gz
+      (F3), and was produced with Claude (Anthropic) agent assistance under wlo2's direction
+      with no human check (F5). The blind stage 4 mathematical review of 7 December 2026
+      (docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md) verified all exact
+      premises, custody, Lemma N0, full clean-room r = 0 coverage, exact rotated spot
+      checks, and a 30/5,925 bit-for-bit pinned rustc 1.98.0 sqverify-fast replay sample
+      (E-n031-wlo2-1112-review-sample). The remaining 5,895 rotated directions and the
+      whole-net 99/100 mutant control have not yet been replayed here (priced at 10.55
+      CPU-h central, 12.0 CPU-h high).
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: >-
+        Gemini (Google DeepMind), strongest tier with medium reasoning, the blind stage 4
+        mathematical review lane r1112-1207 (think-cmzb), prompted separately from the
+        import lane (docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md)
+      note: >-
+        Mathematically sound; partially verified; no gap found
+        (docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md). Clean-room Python
+        verified all 20 SHA256SUMS entries, byte-identity with retained T-232, exact total
+        mass 3099999/100000 < 31, exact D4 orbit expansion (536 orbits to 4,244 rectangles),
+        exact 11956/11955 dilation row by row, all five Lemma N0 declared-net premises and
+        Lemma D domains, full r = 0 coverage over all 11,874,916 grid vertices (interval LB
+        1.001368396528679, exact argmin 1.00136839653433), exact rational polygon-clipping
+        captures at the 10 tightest reported least_bound_box regions and 120 wall/random
+        poses across 12 directions, and refusal of controls K1, K2, and K4. A calibrated
+        30-direction stratified sample on pinned rustc 1.98.0 sqverify-fast matched
+        verify/directions.jsonl.gz bit for bit (0 differences across 10,991,565 nodes) and
+        refused mutants C1 and C2. Two minor findings (F1: 4-direction mutant control only;
+        F2: rustc 1.94.0 with --ignore-rust-version) and three notes (F3–F5) do not touch
+        the mathematics. Full 5,925-direction replay and whole-net mutant control remain
+        unexecuted here (priced at 10.55 CPU-h central, 12.0 CPU-h high).
+    source_reviewed: '2026-12-07'
+
+  - id: E-n031-wlo2-1112-review-sample
+    claim: lower-bound
+    scope: {n_values: [31]}
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[wlo2 n31 lower bound 2026-11-26]'
+    certificate: packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/candidate.json.gz
+    replay: >-
+      With SRC a checkout of wlo2/s31-lower-bound-5978@e637aa6afdc1a645b2c850655fce5752f63303c4,
+      T232 at packing/resources/web/wand125-fine-net-n31-2026-10-11/release/certificates/mixed_n31_L59775/candidate.json.gz,
+      and SQOUT holding the 30-direction stratified sample and controls from pinned rustc
+      1.98.0 sqverify-fast (source_sha256 d97758bb...), run packing/.venv/bin/python3 on
+      programs/r1112_premises.py, programs/r1112_clean_coverage.py, and
+      programs/r1112_replay_and_audit.py under
+      packing/resources/web/wlo2-n31-1112-review-2026-12-07/ and compare with out/*.json.
+    replay_status: passed
+    verifiers:
+      - V-wlo2-1112-review-premises
+      - V-wlo2-1112-review-clean-coverage
+      - V-wlo2-1112-review-replay
+    independence_record: docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
+    independence:
+      coverage:
+        extent: sample
+        unit: >-
+          declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full
+          clean-room decision of direction r = 0 and exact rational polygon clipping at 10
+          tightest and 12 sampled rotated directions)
+        checked: 30
+        of: 5925
+    limitations: >-
+      Run on 7 December 2026 by the blind stage 4 review lane r1112-1207 (Gemini, Google
+      DeepMind, strongest tier with medium reasoning) under CPython 3.14.7 and pinned rustc
+      1.98.0 sqverify-fast (d97758bb...) on macOS arm64: clean-room exact premises and
+      custody (PREMISES_OK, 1.2 s), full clean-room r = 0 coverage over all 11,874,916 grid
+      vertices (interval LB 1.001368396528679, exact argmin 1.00136839653433, 55.3 s), exact
+      rational clipping across the 10 tightest reported boxes and 120 poses across 12
+      directions (all > 1.0015), clean-room controls K1/K2/K4 refused, and 30/30 stratified
+      directions replayed on pinned sqverify-fast with 0 bit-for-bit differences across
+      10,991,565 nodes plus controls C1 (99/100) and C2 (9986/10000) refused. This is a
+      30-of-5,925 direction sample plus full r = 0 and decides nothing about the remaining
+      5,895 rotated directions; it sets no rung on its own.
+    source_reviewed: '2026-12-07'
