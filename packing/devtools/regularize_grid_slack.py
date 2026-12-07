@@ -1244,18 +1244,14 @@ def settle_variant(
     if held:
         held_set = set(held)
         closing = [
-            row
-            for row in closing
-            if not (row.kind == "pair" and _squares_of(row) <= held_set)
+            row for row in closing if not (row.kind == "pair" and _squares_of(row) <= held_set)
         ]
         left = [
             row for row in left if not (row.kind == "pair" and _squares_of(row) <= held_set)
         ]
     fixed = {2 * index + axis: frame.centers[index][axis] for index in held for axis in (0, 1)}
     try:
-        solution, promoted, rounds, reopened = settle_reopening(
-            closing, left, generator, fixed
-        )
+        solution, promoted, rounds, reopened = settle_reopening(closing, left, generator, fixed)
     except same.SameSideError as error:
         if error.reason != "literal-too-large":
             raise
