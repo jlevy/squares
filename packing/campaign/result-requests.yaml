@@ -39917,6 +39917,17 @@ issues:
         id: E-ozden-1099-review-exact-feasibility
         status: confirmed
       - result: n264-leaderboard-side-only
+    - url: https://github.com/jlevy/squares/issues/1099#issuecomment-7478833015
+      date: '2026-12-07'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n264-rational-certificate
+        id: T-343
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
     close_when: The result has an intake disposition and its reply is recorded.
   - number: 1112
     title: 's(31) ≥ 2989/500 = 5.978 (Hosono''s mixed_n31_L59775 dilated, with an enlarged core): registration request'
@@ -40427,6 +40438,26 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-zd7q]
+    - url: https://github.com/jlevy/squares/issues/1128#issuecomment-7478832402
+      date: '2026-12-07'
+      by: jlevy
+      kind: import
+      reported:
+      - result: exact-side-polynomials-83-84-86
+        id: T-359
+        verification: V3
+        confirmation: C1
+        status: reviewed
+      - result: exact-side-polynomials-83-84-86
+        id: T-360
+        verification: V3
+        confirmation: C1
+        status: reviewed
+      - result: exact-side-polynomials-83-84-86
+        id: T-361
+        verification: V3
+        confirmation: C1
+        status: reviewed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -40442,7 +40473,8 @@ issues:
     title: 'Exact degree-734 side for the 157-square packing T-293'
     author: JoostdeWinter
     opened: '2026-12-02'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40472,6 +40504,16 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-kmwe]
+    - url: https://github.com/jlevy/squares/issues/1129#issuecomment-7478829896
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n157-t293-degree-734-exact-side
+        id: T-357
+        verification: V3
+        confirmation: C3
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -40566,6 +40608,17 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-3huz]
+    - url: https://github.com/jlevy/squares/issues/1131#issuecomment-7478831971
+      date: '2026-12-07'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n18-at-least-four-tilted
+        id: T-358
+        verification: V3
+        confirmation: C1
+        status: reviewed
+      beads: [think-5of4]
     close_when: >-
       The reply that states T-358 and shares the review's findings and literature answer
       is posted; the licence and repo-owner handle follow-up is owned by think-5of4.
@@ -40661,6 +40714,17 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-ofho]
+    - url: https://github.com/jlevy/squares/issues/1133#issuecomment-7478831327
+      date: '2026-12-07'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n18-bc-transverse-exclusion
+        id: T-356
+        verification: V3
+        confirmation: C1
+        status: reviewed
+      beads: [think-mf48]
     close_when: >-
       The reply that states T-356 and shares the review's findings is posted; the licence
       and repo-owner handle follow-up is owned by think-mf48.
@@ -40678,7 +40742,8 @@ issues:
     title: 'Lower bounds for 53, 55, 56, 57, 58, 93, 132 and 133 unit squares'
     author: JoostdeWinter
     opened: '2026-12-05'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40712,6 +40777,17 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-qat9]
+    - url: https://github.com/jlevy/squares/issues/1134#issuecomment-7479946709
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: eight-cut-lower-bounds
+        id: T-362
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -40726,7 +40802,8 @@ issues:
     title: '209, 229, 234, 240, 261, 271, 273, 308: registration request'
     author: evand
     opened: '2026-12-05'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -40842,6 +40919,123 @@ issues:
       kind: acknowledgement
       reported: []
       beads: [think-kfx0]
+    - url: https://github.com/jlevy/squares/issues/1135#issuecomment-7477125438
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n209-daniel
+        id: T-347
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n209-daniel
+        id: E-evand-1135-certificate-report
+      - result: n209-daniel
+        id: E-evand-1135-exact-feasibility
+        status: confirmed
+      - result: n209-daniel
+        id: E-evand-1135-review-exact-feasibility
+        status: confirmed
+      - result: n229-daniel
+        id: T-348
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n229-daniel
+        id: E-evand-1135-certificate-report
+      - result: n229-daniel
+        id: E-evand-1135-exact-feasibility
+        status: confirmed
+      - result: n229-daniel
+        id: E-evand-1135-review-exact-feasibility
+        status: confirmed
+      - result: n234-daniel
+        id: T-349
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n234-daniel
+        id: E-evand-1135-certificate-report
+      - result: n234-daniel
+        id: E-evand-1135-exact-feasibility
+        status: confirmed
+      - result: n234-daniel
+        id: E-evand-1135-review-exact-feasibility
+        status: confirmed
+      - result: n240-daniel
+        id: T-350
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n240-daniel
+        id: E-evand-1135-certificate-report
+      - result: n240-daniel
+        id: E-evand-1135-exact-feasibility
+        status: confirmed
+      - result: n240-daniel
+        id: E-evand-1135-review-exact-feasibility
+        status: confirmed
+      - result: n261-daniel
+        id: T-351
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n261-daniel
+        id: E-evand-1135-certificate-report
+      - result: n261-daniel
+        id: E-evand-1135-exact-feasibility
+        status: confirmed
+      - result: n261-daniel
+        id: E-evand-1135-review-exact-feasibility
+        status: confirmed
+      - result: n271-daniel
+        id: T-352
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n271-daniel
+        id: E-evand-1135-n271-certificate-report
+      - result: n271-daniel
+        id: E-evand-1135-exact-feasibility
+        status: confirmed
+      - result: n271-daniel
+        id: E-evand-1135-review-exact-feasibility
+        status: confirmed
+      - result: n273-daniel
+        id: T-353
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n273-daniel
+        id: E-evand-1135-certificate-report
+      - result: n273-daniel
+        id: E-evand-1135-exact-feasibility
+        status: confirmed
+      - result: n273-daniel
+        id: E-evand-1135-review-exact-feasibility
+        status: confirmed
+      - result: n308-daniel
+        id: T-354
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n308-daniel
+        id: E-evand-1135-certificate-report
+      - result: n308-daniel
+        id: E-evand-1135-exact-feasibility
+        status: confirmed
+      - result: n308-daniel
+        id: E-evand-1135-review-exact-feasibility
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: evand/square-packing at
@@ -40993,7 +41187,13 @@ issues:
       queued: false
     beads: [think-8n5b]
     answer_bead: think-8n5b
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1143#issuecomment-7479675538
+      date: '2026-12-07'
+      by: jlevy
+      kind: import
+      reported:
+      - result: asymptotic-waste-five-ninths
     close_when: >-
       The local Lean 4.35.0 replay raises confirmation from C1 to C3 (or a final status
       comment records the retained V3/C1 disposition) on GitHub.
