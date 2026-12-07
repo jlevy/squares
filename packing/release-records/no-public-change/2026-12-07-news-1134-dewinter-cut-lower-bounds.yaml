@@ -1,0 +1,17 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Publishes the S4 News item for Joost de Winter's eight cut-and-insert strict lower
+  bounds (T-362, PR #1154, live deploy run 47803857801) in packing/site-changelog.yaml
+  and CHANGELOG.md, and records Stage 7 reply receipts and closures from PRs #1151,
+  #1152, #1153, and #1154 (#1135, #1143, #1129, #1133, #1131, #1128, #1134, and
+  supersession follow-up on #1099) in packing/campaign/result-requests.yaml. Against origin/main 5dbdad60df,
+  devtools.compare_paper_renders rendered paper:square-packing-methods-survey twice
+  with this branch's packing/campaign/result-requests.yaml and once with origin/main's
+  bytes swapped in: all 43 files are byte-identical across the three renders. No
+  paper's version changes.
