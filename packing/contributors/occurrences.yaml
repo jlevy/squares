@@ -35675,7 +35675,7 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 0
   end: 9
   label: de Winter
@@ -35688,7 +35688,7 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 16
   end: 25
   label: Ellsworth
@@ -35701,7 +35701,7 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 27
   end: 29
   label: Xu
@@ -35714,7 +35714,7 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 31
   end: 36
   label: Hajba
@@ -35727,7 +35727,7 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 38
   end: 46
   label: Cantrell
@@ -35740,7 +35740,7 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 48
   end: 53
   label: Chang
@@ -35753,7 +35753,7 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 55
   end: 62
   label: Barnett
@@ -35766,7 +35766,7 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 64
   end: 75
   label: PingYou Ltd
@@ -35779,10 +35779,23 @@ occurrences:
     record_key: '[de Winter exact sides 11 2026-12-02]'
     field: /credit
   expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
-    Ltd, Daniel
+    Ltd, Daniel, Levy
   start: 77
   end: 83
   label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter exact sides 11 2026-12-02]'
+    field: /credit
+  expected_text: de Winter after Ellsworth, Xu, Hajba, Cantrell, Chang, Barnett, PingYou
+    Ltd, Daniel, Levy
+  start: 85
+  end: 89
+  label: Levy
   role: prerequisite
   disposition: unresolved
   evidence: []
