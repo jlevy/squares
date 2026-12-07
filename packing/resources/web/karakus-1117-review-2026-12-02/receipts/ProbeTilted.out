@@ -1,0 +1,3 @@
+'R1117.tilted_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1117.tilted_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1117.tiltedPacking' depends on axioms: [propext, Classical.choice, Quot.sound]

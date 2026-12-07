@@ -6011,7 +6011,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-02'
   status: live
 - path: cases/180.html
   canonical: cases/180.html
@@ -26774,13 +26774,41 @@ urls:
     - packing/resources/web/geiserx-exact-1037-2026-11-22/review/verification.json
     - packing/resources/web/geiserx-exact-1037-2026-11-22/review/integration-replay.json
     - docs/project/reviews/review-2026-11-22-geiserx-1037-202-263.md
-- path: result/t-346.html
-  canonical: result/t-346.html
+- path: result/t-345.html
+  canonical: result/t-345.html
   kind: result
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-02'
   lastmod: '2026-12-02'
+  status: live
+  identity:
+    kind: case-exclusion
+    scope:
+      n_values:
+      - 18
+    established: null
+    attribution:
+      source_keys:
+      - '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+      published: '2026-11-27'
+    builds_on: null
+    evidence:
+    - E-n018-zeng-1115-case-exclusion-report
+    artifacts:
+    - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/README.md
+    - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/acquisition/sources.json
+    - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/source/proof.md
+    - packing/resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/source/verify.py
+    - packing/resources/web/zeng-n18-1115-review-2026-12-02/README.md
+    - docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md
+- path: result/t-346.html
+  canonical: result/t-346.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-07'
+  lastmod: '2026-12-07'
   status: live
   identity:
     kind: upper-bound

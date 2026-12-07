@@ -1,0 +1,92 @@
+{
+ "program": "r1117_manuscript_checks.py",
+ "python": "3.14.7",
+ "M1": {
+  "terms_forcing_one_third_alone": {
+   "1/T + T/R + R/E": "1/3",
+   "1/T + 1/M + MT/E": "1/3",
+   "1/T + 1/M + T/R + MR^2/E^2": "1/3"
+  },
+  "m_at_paper_choice": "1/3",
+  "certificate_identity": true,
+  "grid_step": "1/24 on [0, 2]^3",
+  "grid_best": [
+   "1/3",
+   "1/3",
+   "1/3",
+   "2/3"
+  ],
+  "seam_exponent": "5/3",
+  "pass": true
+ },
+ "M2": {
+  "least_exponent": "8/3",
+  "at": [
+   "1/3",
+   "1/3",
+   "2/3"
+  ],
+  "pass": true
+ },
+ "M3": {
+  "cases": 108,
+  "closed_form_minus_quadrature_max": 7.655811626315338e-08,
+  "error_over_M_theta_cubed_max": 0.38942364607195756,
+  "pass": true
+ },
+ "M4": {
+  "chord_minus_sec_in_band_max": 4.440892098500626e-16,
+  "end_area_minus_tan_max": 0.0004304227524039028,
+  "end_height_offset_minus_alpha_max": -0.002594425635302651,
+  "tan_le_2alpha": true,
+  "pass": true
+ },
+ "M5": {
+  "alpha_max": 0.0625,
+  "marked_cases": 17438,
+  "least_distance_to_Z": 0.18779409642885944,
+  "pass": true
+ },
+ "M6": {
+  "drift_identity_max_error": 3.3306690738754696e-16,
+  "four_copy_parity": true,
+  "pass": true
+ },
+ "controls": {
+  "M1_without_the_three_terms_over_E": {
+   "terms_forcing_one_third_alone": {},
+   "m_at_paper_choice": "1/3",
+   "certificate_identity": true,
+   "grid_step": "1/24 on [0, 2]^3",
+   "grid_best": [
+    "1",
+    "1",
+    "2",
+    "2"
+   ],
+   "seam_exponent": "1",
+   "pass": false
+  },
+  "M3_sign_flipped": {
+   "cases": 108,
+   "closed_form_minus_quadrature_max": 7.655811626315338e-08,
+   "error_over_M_theta_cubed_max": 999.999063400382,
+   "pass": false
+  },
+  "M4_wrong_band": {
+   "chord_minus_sec_in_band_max": 1.413297256959732,
+   "end_area_minus_tan_max": 0.9992039901050427,
+   "end_height_offset_minus_alpha_max": -1.0,
+   "tan_le_2alpha": true,
+   "pass": false
+  },
+  "M5_at_alpha_one_seventh": {
+   "alpha_max": 0.14285714285714285,
+   "marked_cases": 18830,
+   "least_distance_to_Z": 0.09872076532717572,
+   "pass": false
+  }
+ },
+ "all_tests_pass": true,
+ "all_controls_fail": true
+}

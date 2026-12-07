@@ -1,0 +1,7 @@
+# Plan freeze, lane r1114 (bead think-i6g0). Written before any source program was opened or run.
+# Frozen at 2026-12-02T05:11:09Z. Verify from this directory: sha256sum -c frozen/plan-frozen-digest.txt
+f07624941e971ba13288e01445ee4d85f80c7e0254232f3d947289cbd3c55448  programs/review-plan.md
+de541aaae556193d67b54f196020eb0ce77c3217ce3af796f50d7208cc504f5e  programs/issue-1114.json
+2732606d0d191e3570d8bd465a7a5371a9d84b3aef800acf2f6f4c6bf1ca8737  programs/issue-1114-comments.json
+0f101ebd4006d8d526847e7842d6e1fa8eefe4da308b1e7d02da2378d435f677  programs/source-files-pin-62c2534.sha256
+f3520de087e5cf96e43ef904ef41d34bf7bbc02c179c036529436d82c79ec395  programs/source-files-tag-00d2fe1.sha256

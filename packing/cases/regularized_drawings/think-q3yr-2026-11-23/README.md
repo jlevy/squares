@@ -5,10 +5,11 @@ The reference is the first-party axis-components drawing of
 for Sergio Fernández Rubio’s tilted-band construction.
 
 In that drawing’s native frame, move square 118 against 114, 99 against 101, and 104
-against 108. Each move closes one full shared side exactly. All rotations and the other
-256 centers stay fixed. The [admission receipt](receipt.json) identifies the original
-axis-components view, the exact displacements, and both verifiers’ checks of all
-33,411 pairs and the walls at the same bound.
+against 108. Each move closes one full shared side exactly.
+All rotations and the other 256 centers stay fixed.
+The [admission receipt](receipt.json) identifies the original axis-components view, the
+exact displacements, and both verifiers’ checks of all 33,411 pairs and the walls at the
+same bound.
 
 | Drawing measure | Before | After |
 | --- | ---: | ---: |

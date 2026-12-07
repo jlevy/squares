@@ -124,7 +124,10 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     assert without["T-246"] == "exact-side"
     # T-261, from 2026-10-31: Evan Daniel's grade-C local minima, as T-124 reports others.
     assert without["T-261"] == "restricted-optimality"
-    assert len(without) == 14
+    # T-345, from 2026-12-02: zengxiaohan66-ui's exclusion of one family at 18 squares,
+    # which cites only its derived-structure proof entry and claims no bound.
+    assert without["T-345"] == "case-exclusion"
+    assert len(without) == 15
 
 
 def test_standing_agrees_with_the_recent_rows(

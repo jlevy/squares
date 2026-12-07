@@ -2824,7 +2824,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         "JoeGun",
         "Samanyu-dev",
         "Fernández Rubio",
-        # T-346 credits Kaelan Yim as an improver at 264 from 2 December 2026.
+        # T-346 credits Kaelan Yim as an improver at 264 from 7 December 2026.
         "Yim",
     }
     assert all(name not in lines for name in released - names)

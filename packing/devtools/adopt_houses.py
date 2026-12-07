@@ -4672,7 +4672,7 @@ CREDITS: dict[int, Credit] = {
         "Joost de Winter’s quadratic certificate of Sergio Fernández Rubio’s packing",
     ),
     # T-343 refines the T-308 packing and retains its finder and improvement credit.
-    # The pass of 2 December 2026 (think-5wwa): Kaelan Yim's compaction of T-343's
+    # The pass of 7 December 2026 (think-5wwa): Kaelan Yim's compaction of T-343's
     # arrangement (T-346), every orientation kept, a new result under option D (think-b0w5).
     264: Credit(
         (KODAJ,),

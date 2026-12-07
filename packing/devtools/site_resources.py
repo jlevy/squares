@@ -623,6 +623,15 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " stretched one step, the author says (#819); the row at the count."
         ),
     ),
+    (
+        "https://github.com/zengxiaohan66-ui/square-packing-18-case-exclusion",
+        "zengxiaohan66-ui",
+        (
+            "A written proof that 18 squares with 16 parallel to the container and two"
+            " tilted by at least 36° need side at least 603/125: a case exclusion, not a"
+            " bound on s(18) (T-345)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.

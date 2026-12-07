@@ -1,0 +1,5 @@
+# added after the findings freeze, 2026-12-02T09:58:57Z: the converse of the bridge and its receipt
+95eb898a688f09ae706ce906731e5c8de95a008a37c8ec80cd92f60f7fa38e19  programs/lean/BridgeConverse.lean
+8ab6687a0e4323bd7ecd2e5e17146d82b484f1e9947983e2c9fad2b97254e922  receipts/BridgeConverse.out
+# after the first hosted run, 2026-12-02T10:23:26Z: the closure receipt's summary, replacing receipts/lean-closure.json, which the findings freeze lists and which is no longer committed
+e5df13868e02d1630b4f24e59495d428a864f8119d19db468895486125b52e2c  receipts/lean-closure-summary.txt

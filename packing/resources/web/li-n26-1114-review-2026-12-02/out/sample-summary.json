@@ -1,0 +1,146 @@
+{
+ "1113_200 stratum N": {
+  "both_accept": 9,
+  "bytes": 32384307,
+  "cases": 9,
+  "counts_compared": 9,
+  "counts_equal": 9,
+  "digest_equal": 9,
+  "disagreements": [],
+  "e1check_accept": 9,
+  "e1check_reject": 0,
+  "e1check_s": 34.2,
+  "engine_s": 8.1,
+  "not_regenerated": [],
+  "own_accept": 9,
+  "own_cpu_s": 688.8,
+  "own_reject": 0,
+  "own_undecided": 0,
+  "own_used_disjoint": 9,
+  "regenerated": 9,
+  "streams": {
+   "cfg_n26rows_1113_200.json": 9
+  },
+  "undecided": [],
+  "with_splits": 0
+ },
+ "279_50 stratum N": {
+  "both_accept": 9,
+  "bytes": 36491464,
+  "cases": 9,
+  "counts_compared": 9,
+  "counts_equal": 9,
+  "digest_equal": 9,
+  "disagreements": [],
+  "e1check_accept": 9,
+  "e1check_reject": 0,
+  "e1check_s": 33.9,
+  "engine_s": 10.1,
+  "not_regenerated": [],
+  "own_accept": 9,
+  "own_cpu_s": 722.0,
+  "own_reject": 0,
+  "own_undecided": 0,
+  "own_used_disjoint": 9,
+  "regenerated": 9,
+  "streams": {
+   "cfg_n26rows_279_50.json": 9
+  },
+  "undecided": [],
+  "with_splits": 0
+ },
+ "28107_5000 stratum N": {
+  "both_accept": 32,
+  "bytes": 181992960,
+  "cases": 34,
+  "counts_compared": 32,
+  "counts_equal": 32,
+  "digest_equal": 34,
+  "disagreements": [],
+  "e1check_accept": 34,
+  "e1check_reject": 0,
+  "e1check_s": 223.2,
+  "engine_s": 103.4,
+  "not_regenerated": [],
+  "own_accept": 32,
+  "own_cpu_s": 6132.5,
+  "own_reject": 0,
+  "own_undecided": 2,
+  "own_used_disjoint": 32,
+  "regenerated": 34,
+  "streams": {
+   "c1": 32,
+   "c5manifest": 2
+  },
+  "undecided": [
+   [
+    "0,8,16,22",
+    "UNDECIDED_TIME_LIMIT",
+    17814630
+   ],
+   [
+    "7,9,12,21",
+    "UNDECIDED_TIME_LIMIT",
+    17426958
+   ]
+  ],
+  "with_splits": 0
+ },
+ "28107_5000 stratum S": {
+  "both_accept": 1,
+  "bytes": 36198963,
+  "cases": 2,
+  "counts_compared": 1,
+  "counts_equal": 1,
+  "digest_equal": 2,
+  "disagreements": [],
+  "e1check_accept": 2,
+  "e1check_reject": 0,
+  "e1check_s": 114.5,
+  "engine_s": 215.2,
+  "not_regenerated": [],
+  "own_accept": 1,
+  "own_cpu_s": 4471.3,
+  "own_reject": 0,
+  "own_undecided": 1,
+  "own_used_disjoint": 1,
+  "regenerated": 2,
+  "streams": {
+   "c4": 1,
+   "c5manifest": 1
+  },
+  "undecided": [
+   [
+    "6,9,17,20",
+    "UNDECIDED_TIME_LIMIT",
+    24230730
+   ]
+  ],
+  "with_splits": 1
+ },
+ "28_5 stratum N": {
+  "both_accept": 22,
+  "bytes": 96531096,
+  "cases": 22,
+  "counts_compared": 22,
+  "counts_equal": 22,
+  "digest_equal": 22,
+  "disagreements": [],
+  "e1check_accept": 22,
+  "e1check_reject": 0,
+  "e1check_s": 68.6,
+  "engine_s": 22.8,
+  "not_regenerated": [],
+  "own_accept": 22,
+  "own_cpu_s": 1628.9,
+  "own_reject": 0,
+  "own_undecided": 0,
+  "own_used_disjoint": 22,
+  "regenerated": 22,
+  "streams": {
+   "cfg_n26rows_28_5.json": 22
+  },
+  "undecided": [],
+  "with_splits": 0
+ }
+}

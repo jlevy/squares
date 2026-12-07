@@ -1,0 +1,3 @@
+C_1_4_13_24	lean_exit=0	lean_output_bytes=0	seconds=66	cert_bytes=4080649	cert_sha256=3261b871d54cc30258821ed5a230daa7f224af5fd2c19af038bce9f4e03937d4	cert_equals_fact_record=yes	olean_sha256=edadbc77805da9424d42854bcfeee26d7a08de2ad2e201da4f02f378e0c26d74	olean_equals_record=yes
+C_6_9_17_20	stopped_after_minutes=27	note=first row of stratum S; the source records 5552.78 s for this fact; over the 30 CPU-minute limit of the plan
+C_0_14_19_22	lean_exit=0	lean_output_bytes=0	seconds=983	cert_bytes=9364631	cert_sha256=91e3327c621316da45a5c95e4434c258991c2cbc510618780bf39b20c23377b6	cert_equals_fact_record=yes	olean_sha256=7890a9704cb95785bc91ad4d1366cda46cd6a81cb616d58bec6dfeb2f5c39d01	olean_equals_record=yes

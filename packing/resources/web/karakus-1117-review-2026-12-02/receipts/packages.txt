@@ -1,0 +1,12 @@
+# name, pinned revision, checkout HEAD equals the pin, origin URL equals the manifest's,
+# and the entry equals Mathlib's own lake-manifest.json at fc4f59e5 (the tag v4.36.0)
+mathlib fc4f59e577fe True True True
+plausible 054b228ce0ac True True True
+LeanSearchClient 4fb58e749ef3 True True True
+importGraph 8370c640afcd True True True
+proofwidgets 2f0f3520daea True True True
+aesop 66ff77cf0c4c True True True
+Qq ff055a2fcc83 True True True
+batteries b4b25a3886a1 True True True
+Cli 50810f72af76 True True True
+all True; packages of Mathlib's manifest absent from the project's: none

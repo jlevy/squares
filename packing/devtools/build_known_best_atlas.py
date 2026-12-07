@@ -2831,7 +2831,7 @@ def _credit_date_key(value: date | int | None) -> tuple[int, int, int, int]:
 #: The cases credit him now and the poster adds his name at its next cut.
 #: T-343 adds Özden as a further improver at 264. The case, site and citations credit
 #: him now and the print hold keeps the existing edition until the next cut.
-#: T-346 (2 December 2026, think-5wwa) adds Kaelan Yim as a further improver at 264, a
+#: T-346 (7 December 2026, think-5wwa) adds Kaelan Yim as a further improver at 264, a
 #: name the block does not print. The case, site and citations credit him now and the
 #: hold keeps the existing edition until the next cut.
 #: T-341 and T-342 credit Levy for the certificates in case prose, outside the poster

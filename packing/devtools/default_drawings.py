@@ -993,7 +993,7 @@ SETTLED: dict[int, Settled] = {
         "side)",
         _README_3MRY,
     ),
-    # The pass of 2 December 2026 (think-5wwa) re-housed 264 on T-346, Kaelan Yim's
+    # The pass of 7 December 2026 (think-5wwa) re-housed 264 on T-346, Kaelan Yim's
     # compaction of T-343's packing. Its squares touch at margin exactly 0, so neither
     # strong generator draws it; the drawing follow-up is think-5hn7.
     264: Settled(

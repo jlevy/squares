@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1077** evidence records. **634** are formal; **625** of those were established here. **20** are samples, counted separately.
-- **414** rest on an argument made elsewhere, of which **8** have been read by nobody here.
+- **1082** evidence records. **636** are formal; **626** of those were established here. **22** are samples, counted separately.
+- **415** rest on an argument made elsewhere, of which **8** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1100,13 +1100,18 @@ results, it is a statement about what this repository has itself examined.
 | `E-geiserx-1037-quadratic-report` | 2 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-geiserx-1037-quadratic-feasibility` | 2 | upper-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full, 2 of 2: Both original quadratic configurations and their two full-certificate gross controls. | `V-sqpack-verify`, `V-algebraic-witness-reports`, `V-geiserx-1037-algebraic-reader` |
 | `E-geiserx-1037-quadratic-independent-feasibility` | 2 | upper-bound | verified | equalities and inequalities, no tolerance | here | informally-verified | previously-published | independent | full, 2 of 2: Both standalone quadratic certificates, every square, contained vertex and unordered pair. | `V-geiserx-1037-independent-review` |
+| `E-n018-zeng-1115-case-exclusion-report` | 0 | derived-structure | verified | whatever its theorem states | elsewhere | informally-verified | previously-published | no code | not recorded | - |
+| `E-n018-zeng-1115-verify-replay` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full: the eight affine rational inequalities and the enumeration of the 45 unordered pairs of gaps that verify.py asserts, which are the arithmetic of the proof's steps 4 to 8 and no part of its geometry | `V-zeng-1115-verify-py`, `V-zeng-1115-review-mutations` |
+| `E-n018-zeng-1115-review-lemma-tests` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | sample, 2 of 8: the eight tests T1 to T8 of the proof's quantitative statements, of which T1 (twelve inequalities on the whole interval 4.82 <= L < 4.824) and T7 (the 45 pairs of gaps) are decided in full and the other six are tested on finite exact grids or, for T3, by a Markov chain | `V-zeng-1115-review-lemmas` |
+| `E-n018-zeng-1115-review-reduced-problem` | 0 | derived-structure | numerically-checked | nothing formally; a measurement at a tolerance | here | - | previously-published | independent | full: the proof's reduced problem, 16 parallel unit squares obeying the labelling and two diamonds of radius 0.618, over all 325 unordered pairs of the 25 unit cells a diamond's centre can lie in, in floating point | `V-zeng-1115-review-milp` |
+| `E-n018-zeng-1115-review-search` | 0 | derived-structure | numerically-checked | nothing formally; a measurement at a tolerance | here | - | previously-published | independent | sample, 8,690 of 8,880: starts of a local search over packings of the family (16 parallel squares and two of reduced tilt at least 36 degrees), of which 8,690 ended valid | `V-zeng-1115-review-search`, `V-zeng-1115-review-exact` |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 5, reported 419, verified 653
-- **method**: exact-algebraic 388, interval-certified 247, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 8, reported 419
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1011
-- **relationship to the producer's code**: generator 7, independent-implementation 420, not-applicable 39, same-implementation 547, shared-components 58, unknown-historical 6
+- **assurance**: numerically-checked 7, reported 419, verified 656
+- **method**: exact-algebraic 390, interval-certified 247, numerical-f64 2, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 9, reported 419
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1016
+- **relationship to the producer's code**: generator 7, independent-implementation 423, not-applicable 40, same-implementation 548, shared-components 58, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

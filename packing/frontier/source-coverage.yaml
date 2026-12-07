@@ -14209,6 +14209,35 @@ sources:
     a source-only independent review. The rational corners certificate, source
     README and two licence notices are bound to the 23 November pin. The exact side improves
     on T-308 contracted to first contact and on the earlier #1037 certificate.
+- id: zengxiaohan66-ui-n18-case-exclusion-2026-11-27
+  title: zengxiaohan66-ui’s case exclusion for 18 squares with 16 parallel and two tilts of at least 36°
+  role: first-party-release
+  url: https://github.com/zengxiaohan66-ui/square-packing-18-case-exclusion/tree/096d5e4aa92c365dabb3c4efbfbc0aa8972573b6
+  local: resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/
+  source_key: '[zengxiaohan66-ui n18 case exclusion 2026-11-27]'
+  scope: {n_values: [18]}
+  reviewed: '2026-12-02'
+  source_date: '2026-11-27'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/zengxiaohan66-ui-n18-case-exclusion-2026-11-27/acquisition/sources.json
+  - resources/web/zeng-n18-1115-review-2026-12-02/README.md
+  - docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md
+  evidence:
+  - E-n018-zeng-1115-case-exclusion-report
+  - E-n018-zeng-1115-verify-replay
+  - E-n018-zeng-1115-review-lemma-tests
+  - E-n018-zeng-1115-review-reduced-problem
+  - E-n018-zeng-1115-review-search
+  notes: >-
+    T-345 registers the conditional statement of issue 1115 as a case exclusion at
+    V3/C1: a written proof, read in full by the stage 4 review of 2 December 2026. It
+    states no bound on s(18) and changes neither lane of the 18-square case. The
+    source’s checker and the review’s programs decide or sample parts of the argument;
+    their entries are cited by the case record and derive no rung. The source states no
+    licence (think-4m4e).
 - id: yim-s264-upper-bound-2026-12-01
   title: Kaelan Yim’s compaction of the 264-square packing, a watched publication with no issue
   role: source-repository
@@ -14623,7 +14652,7 @@ selected_overrides:
   value: '16.7721683050355246'
   evidence: E-yim-n264-certificate-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-12-02 (T-346).
+    a replay here and an accepted review, adopted on 2026-12-07 (T-346).
 - n: 266
   source_id: evand-new-arrangements-2026-10-07
   value: '16.823028750756475970708783711254'
@@ -17594,7 +17623,7 @@ superseded_reports:
 - n: 264
   source_id: ozden-s264-upper-bound-2026-11-23
   value: '16.7721683050405464'
-  reason: The house from 2026-11-23 until 2026-12-02; its certificate stays retained and verified,
+  reason: The house from 2026-11-23 until 2026-12-07; its certificate stays retained and verified,
     and T-346's exact side is smaller.
   superseded_by: yim-s264-upper-bound-2026-12-01
 beyond_horizon_claims:
