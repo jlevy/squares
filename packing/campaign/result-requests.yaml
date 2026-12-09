@@ -40268,15 +40268,16 @@ issues:
     triage: done
     summary: >-
       wlo2's Format M rectangle-measure lower bound s(31) >= 2989/500 = 5.978 is retained
-      and registered as T-366 (V0/C1, S3): Hiroaki Hosono's mixed_n31_L59775 measure (T-232)
-      dilated by 11956/11955 onto a 5,925-direction declared net (step 1/14300, enlarged
-      core 99993/100000). The blind stage 4 review of 7 December 2026 accepted the argument
-      with no gap found (full clean-room exact premises and direction r = 0 coverage, exact
-      rotated spot checks, and 30/30 bit-for-bit pinned rustc 1.98.0 sqverify-fast sample
-      replay); the full 5,925-direction replay and whole-net 99/100 mutant control are
-      priced at 10.55 CPU-h central (12.0 CPU-h high) and remain optional/unexecuted here.
-      Raises the reported lower lane at n = 31 to 2989/500; the verified lower lane stays
-      2391/400 (T-232).
+      and confirmed as T-366 (V3/C3, S3, reproduced with the producer's code): Hiroaki
+      Hosono's mixed_n31_L59775 measure (T-232) dilated by 11956/11955 onto a 5,925-direction
+      declared net (step 1/14300, enlarged core 99993/100000). The blind stage 4 review of
+      7 December 2026 accepted the argument with no gap found; on 9 December 2026, the
+      complete 5,925-direction replay (9.38 CPU-h, 2,235,226,568 boxes matching
+      source/verify/summary.json identically) and whole-net Format M v2 negative controls
+      (0.55 CPU-h, 5,925/5,925 99/100 mutant directions refused plus near-threshold mutant
+      at r = 1674 refused) passed on pinned rustc 1.98.0 sqverify-fast, closing F1 and F2
+      and raising the verified lower lane at n = 31 from 149447/25000 = 5.97788 (T-375)
+      to 2989/500 = 5.978 (gap 0.0220).
     read_through: '2026-11-26T14:10:02Z'
     results:
     - key: n31-lower-2989-over-500
@@ -40308,21 +40309,23 @@ issues:
         status: reviewed
         position: current
     close_when: >-
-      A reply stating T-366 (V0/C1, S3) and sharing the stage 4 review and optional
-      10.55 CPU-h C3 replay pricing is posted on GitHub, and any optional C3 replay
-      decision is settled.
+      A Stage 7 follow-up reply reporting T-366's promotion to V3/C3 (confirmed, reproduced
+      with the producer's code) and the live n = 31 lower bound 2989/500 = 5.978 is posted
+      on GitHub and recorded here.
     notes: >-
       Source pin: wlo2/s31-lower-bound-5978 at e637aa6afdc1a645b2c850655fce5752f63303c4,
       retained in packing/resources/web/wlo2-n31-lower-5978-2026-11-26/ (candidate.json.gz
       32,188 bytes retained as original gzip; bulk receipt archives pinned by SHA-256 under
       OR-18). Licences: MIT for derived certificate data (with source/HOSONO-LICENSE
       preserved) and code, CC BY 4.0 for receipts and write-ups. Blind stage 4 review:
-      docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md (programs and receipts in
-      packing/resources/web/wlo2-n31-1112-review-2026-12-07/). Findings: F1 (4-direction
-      mutant control only), F2 (rustc 1.94.0 with --ignore-rust-version), F3 (5,927
-      AppleDouble entries in receipts.tar.gz), F4 (wallscan table confounds step refinement
-      and core enlargement), F5 (single-family Claude authorship with no human check).
-      Issue #1132 (later open s(31) = 6 report by wlo2) is tracked separately.
+      docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md (with 2026-12-09
+      addendum; review programs and receipts in
+      packing/resources/web/wlo2-n31-1112-review-2026-12-07/). Complete 5,925-direction
+      census replay and whole-net controls on 2026-12-09 (9.93 CPU-h combined;
+      E-n031-wlo2-1112-5978-sqverify-fast-replay; receipts in
+      packing/benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/)
+      closed Findings F1 and F2. Notes F3–F5 remain recorded for provenance. Issue #1132
+      (later open s(31) = 6 report by wlo2) is tracked separately.
   - number: 1113
     title: 'A smaller packing for 6,257 unit squares: registration request'
     author: alurim

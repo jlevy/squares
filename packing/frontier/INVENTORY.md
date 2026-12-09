@@ -8,7 +8,7 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1145** evidence records. **671** are formal; **656** of those were established here. **27** are samples, counted separately.
+- **1146** evidence records. **672** are formal; **657** of those were established here. **27** are samples, counted separately.
 - **440** rest on an argument made elsewhere, of which **8** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
@@ -1139,6 +1139,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-grotex-1116-derived-lower-exact-verify` | 1 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 8 of 8: derived lower-bound counts (n = 110..112 from T-327 monotonicity and n = 122..126 from T-179 one-layer L-extension contrapositive), plus full n = 1..324 corpus closure audit and 6/6 negative controls | `V-grotex-1116-review-verify` |
 | `E-n031-wlo2-1112-5978-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-n031-wlo2-1112-review-sample` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | independent | sample, 30 of 5,925: declared-net directions replayed on pinned rustc 1.98.0 sqverify-fast (plus full clean-room decision of direction r = 0 and exact rational polygon clipping at 10 tightest and 12 sampled rotated directions) | `V-wlo2-1112-review-premises`, `V-wlo2-1112-review-clean-coverage`, `V-wlo2-1112-review-replay` |
+| `E-n031-wlo2-1112-5978-sqverify-fast-replay` | 1 | lower-bound | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 5,925 of 5,925: complete legal core-centre domains at every declared-net direction | `V-sqverify-fast` |
 | `E-n027-wlo2-1130-report` | 1 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-li-e1check`, `V-wlo2-s27-check` |
 | `E-n027-wlo2-1130-replay` | 1 | lower-bound | verified | equalities and inequalities, no tolerance | here | - | previously-published | producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | `V-li-e1check`, `V-wlo2-s27-check` |
 | `E-de-winter-1038-algebraic-report` | 1 | upper-bound | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
@@ -1160,7 +1161,7 @@ results, it is a statement about what this repository has itself examined.
 | `E-de-winter-1042-lower-replay` | 2 | lower-bound | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 50 of 50: all 50 verified non-T-180 #1042 lower-bound counts (43 standalone + 5 derived + 161 + exclusive 18, 20) | `V-de-winter-21d944c-octagon-square-checker`, `V-de-winter-r2-independent-derived-checker`, `V-de-winter-1060-lower-suite` |
 | `E-de-winter-1042-r2-derived-verify` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | independent | full, 6 of 6: all 6 #1042 derived strip, four-region envelope, and corner-reweighting counts (137, 161, 188, 189, 217, 218) | `V-de-winter-r2-independent-derived-checker` |
 | `E-de-winter-1060-lower-report` | 94 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-de-winter-1060-lower-suite` |
-| `E-de-winter-1060-lower-replay` | 95 | lower-bound | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 95 of 95: all 95 active non-T-180 #1060 Attachment D lower-bound counts across all 6 proof families and 15 sub-families | `V-de-winter-1060-lower-suite`, `V-de-winter-1060-review-clean-premises` |
+| `E-de-winter-1060-lower-replay` | 94 | lower-bound | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 95 of 95: all 95 active non-T-180 #1060 Attachment D lower-bound counts across all 6 proof families and 15 sub-families | `V-de-winter-1060-lower-suite`, `V-de-winter-1060-review-clean-premises` |
 | `E-de-winter-1060-review-premises` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | not applicable | full, 95 of 95: all 95 active #1060 counts' exact premises, 86,256 parallel-chord boxes, n = 279 Abel sum, mixed gaps/overrides, T-266 binding, and 12 negative controls | `V-de-winter-1060-review-clean-premises` |
 | `E-n146-de-winter-1163-exact-side-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
 | `E-n146-de-winter-1163-review-exact-side` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | `V-de-winter-1163-review-polys`, `V-de-winter-1163-review-geometry`, `V-de-winter-1163-review-resultant`, `V-de-winter-1163-review-angular`, `V-de-winter-1163-review-standing` |
@@ -1171,10 +1172,10 @@ results, it is a statement about what this repository has itself examined.
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 439, verified 694
-- **method**: exact-algebraic 412, interval-certified 258, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 14, reported 439
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1079
-- **relationship to the producer's code**: generator 7, independent-implementation 452, not-applicable 47, same-implementation 574, shared-components 59, unknown-historical 6
+- **assurance**: numerically-checked 12, reported 439, verified 695
+- **method**: exact-algebraic 412, interval-certified 259, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 14, reported 439
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1080
+- **relationship to the producer's code**: generator 7, independent-implementation 452, not-applicable 47, same-implementation 575, shared-components 59, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 
@@ -1235,7 +1236,7 @@ The `n` column is what each covers and `cases` is how many frontier records cite
 | `E-basic-grid-upper` | 172 | here | - |
 | `E-karakus-strip-lower` | 146 | elsewhere | informally-verified |
 | `E-karakus-strip-measure-interval` | 146 | here | - |
-| `E-de-winter-1060-lower-replay` | 95 | here | - |
+| `E-de-winter-1060-lower-replay` | 94 | here | - |
 | `E-regularized-bounds-2026-10-12-exact-decision` | 46 | here | - |
 
 The most-cited argument this repository did not produce is `E-karakus-strip-lower`, carrying 146 frontier cases. It is an external proof, and it has been read here: its record carries the review, what was re-derived, and the four things that were not. The arithmetic is what picked it out for reading -- being cited this heavily is the reason to open an argument, not a reason to trust it.

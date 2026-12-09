@@ -57163,10 +57163,10 @@ results:
     kind: lower-bound
     registered: '2026-12-07'
     landed: '2026-12-07'
-    headline: "`s(31) ≥ 2989/500 = 5.978` reported, T-232 dilated onto 5,925 directions with enlarged core"
+    headline: "`s(31) ≥ 2989/500 = 5.978` verified, T-232 dilated onto 5,925 directions with enlarged core"
     claim: >-
       A Format M rectangle-measure certificate of wlo2/s31-lower-bound-5978, published on
-      26 November 2026 and reported in jlevy/squares#1112, reports s(31) >= 2989/500 = 5.978
+      26 November 2026 and reported in jlevy/squares#1112, proves s(31) >= 2989/500 = 5.978
       for unrestricted unit-square packing with independent rotations and pairwise disjoint
       interiors.
 
@@ -57181,28 +57181,34 @@ results:
       t_5924^2 + 2 t_5924 - 1 = 1886/12780625 > 0); only r = 0 coincides with T-232's net,
       so none of T-232's coverage transfers.
 
-      The producer ran this repository's sqverify-fast crate (compiled under rustc 1.94.0
-      with --ignore-rust-version) across all 5,925 directions (2,235,226,568 nodes,
-      35,574 s direction CPU time).
+      This repository's maintained sqverify-fast, built from reviewed source on pinned
+      rustc 1.98.0, decided all 5,925 directions of the retained certificate on 9 December
+      2026: the axis sweep over 11,874,916 vertices (least certified capture 1.001368...)
+      and 5,924 oblique directions over 2,235,226,568 boxes (least certified bound
+      1.0000000000026954 at index 1674, exact leaf-centre capture 1.0334941555), matching
+      the producer's retained summary identically. Its whole-net controls of the same day
+      verified the original again at index 1674, refused the 99/100 mutant at all 5,925
+      directions with exact coverage witnesses below 1, and refused the near-threshold
+      mutant at index 1674.
 
       The blind stage 4 mathematical review of 7 December 2026 accepts the argument as
-      mathematically sound with no gap found: clean-room exact rational arithmetic checked
-      all 20 SHA256SUMS digests, byte-identity with retained T-232, exact total mass, D4
-      expansion, row-by-row dilation, all five Lemma N0 inequalities, Lemma D domains,
-      full direction r = 0 coverage over 11,874,916 grid vertices (exact argmin
-      1.00136839653433), exact rational clipping at the 10 tightest reported boxes and 120
-      poses across 12 rotated directions, and negative controls (99/100 mass, 9986/10000
-      near-threshold mass, and broken core 99994/100000); a calibrated 30-direction
-      stratified sample on pinned rustc 1.98.0 sqverify-fast matched
-      verify/directions.jsonl.gz bit for bit (0 differences across 10,991,565 nodes) and
-      refused the 99/100 and 9986/10000 mutants.
+      mathematically sound with no gap found. Clean-room exact rational arithmetic checked
+      custody, byte-identity with retained T-232, exact total mass, D4 expansion,
+      row-by-row dilation, all five Lemma N0 inequalities, Lemma D domains, full direction
+      r = 0 coverage over 11,874,916 grid vertices (exact argmin 1.00136839653433), exact
+      rational clipping at the 10 tightest reported boxes and 120 poses across 12 rotated
+      directions, and negative controls (99/100 mass, 9986/10000 near-threshold mass, and
+      broken core 99994/100000), beside a 30-direction stratified pinned replay matching
+      the source bit for bit.
 
-      This raises the reported lower lane at n = 31 from 2391/400 (T-232) to 2989/500 by
-      1/2000, while the verified lower lane remains 2391/400 (T-232) because the remaining
-      5,895 rotated directions and the whole-net 99/100 mutant control have not yet been
-      replayed here. Issue #1132 (a later open report of s(31) = 6 by the same author) is
-      tracked separately. No complete local replay, independent full implementation, second
-      method, proof-assistant check, or human oversight is claimed.
+      This raises the verified lower lane at n = 31 from Joost de Winter's 149447/25000 =
+      5.97788 (T-375, which had raised it above T-232's 2391/400) to 2989/500 = 5.978,
+      narrowing the verified gap to 11/500 = 0.0220. The bound is confirmed, reproduced
+      with the producer's code: wlo2 ran this repository's sqverify-fast crate, so the
+      census replay here reproduces that run rather than supplying a second implementation.
+      Issue #1132 (a later open report of s(31) = 6 by the same author) is tracked
+      separately. No independent full implementation, second method, proof-assistant check,
+      or human oversight is claimed.
 
       wlo2 after Hiroaki Hosono, Tokoharu, Doğa Özden and Levy (noting Joost de Winter's
       T-327 for the prior first use of a core larger than B_old * lambda),
@@ -57212,8 +57218,8 @@ results:
     scope:
       n_values:
       - 31
-    verification: V0
-    confirmation: C1
+    verification: V3
+    confirmation: C3
     significance:
       score: 3
       rationale: >-
@@ -57234,17 +57240,18 @@ results:
       - '[wlo2 n31 lower bound 2026-11-26]'
       published: '2026-11-26'
     composition: >-
-      One reported Format M certificate on its reported entry (V0/C1, with an accepted blind
-      stage 4 mathematical review, informally-verified). Under this register's derivation
-      rule (matching T-177 and T-192), an external producer's interval-certified run without
-      a complete replay here stays reported at V0 on the verification axis while the review's
-      read earns C1. Beside it stands a review sample, not a complete local replay: full
-      clean-room premises and direction r = 0 coverage plus 30 of 5,925 directions replayed
-      bit for bit on pinned rustc 1.98.0 sqverify-fast (E-n031-wlo2-1112-review-sample,
-      cited by the case record), which sets no rung on its own. The remaining 5,895 rotated
-      directions and whole-net 99/100 mutant control rest on the producer's records.
+      One confirmed Format M certificate on its complete local census replay
+      (E-n031-wlo2-1112-5978-sqverify-fast-replay, V3/C3, reproduced with the producer's
+      code, same-implementation) paired with the accepted blind stage 4 mathematical review
+      of 7 December 2026 (docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md,
+      with addendum of 9 December 2026). All 5,925 declared-net directions verified and all
+      5,925 whole-net 99/100 mutant directions plus the near-threshold mutant at index 1674
+      refused here on pinned rustc 1.98.0 sqverify-fast, closing Findings F1 and F2. The
+      stage 4 review's clean-room exact premises, full r = 0 sweep, and 30-direction sample
+      (E-n031-wlo2-1112-review-sample, cited by the case record) stand beside the replay.
     evidence:
     - E-n031-wlo2-1112-5978-report
+    - E-n031-wlo2-1112-5978-sqverify-fast-replay
     artifacts:
     - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/README.md
     - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/declaration.json
@@ -57260,51 +57267,36 @@ results:
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/premises_receipt.json
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/clean_coverage_receipt.json
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json
+    - packing/benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/mixed_n31_L5978.jsonl.gz
+    - packing/benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/mixed_n31_L5978.control.json
     controls:
+    - packing/benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/mixed_n31_L5978.control.json
+    - packing/tests/test_sqverify_fast_census.py
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/clean_coverage_receipt.json
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json
     notes: >-
-      Recorded as V0/C1 because E-n031-wlo2-1112-5978-report is assurance: reported
-      (reported_method: interval-certified) without a complete local replay yet, matching
-      T-177 and T-192 (the blind stage 4 review's prose suggested V3 on the producer's
-      archived run, which the checker reserves for formal source builds or complete local
-      replays). All 20 SHA256SUMS entries verified against the pinned source revision of
-      26 November 2026; candidate.json.gz (MIT, with source/HOSONO-LICENSE preserved) is
-      retained as an original gzip, while bulk receipt archives (verify/receipts.tar.gz
-      and verify/directions.jsonl.gz) are pinned by digest only under OR-18.
+      Promoted from V0/C1 to V3/C3 on 9 December 2026 after the complete 5,925-direction
+      replay (9.38 CPU-h, 2,235,226,568 boxes) and whole-net 99/100 plus near-threshold
+      controls (0.55 CPU-h, 5,925/5,925 mutant directions refused; 9.93 CPU-h combined)
+      passed on pinned rustc 1.98.0 sqverify-fast, closing the stage 4 review's minor
+      findings F1 (4-direction mutant control only) and F2 (rustc 1.94.0 with
+      --ignore-rust-version). All 20 manifest entries verified against the pinned source
+      revision of 26 November 2026; candidate.json.gz (MIT, with source/HOSONO-LICENSE
+      preserved) is retained as an original gzip, while bulk source receipt archives
+      (verify/receipts.tar.gz and verify/directions.jsonl.gz) remain external under OR-18.
 
-      The blind stage 4 review found no blocking or major defect, two minor findings (F1:
-      the submission ran a 4-direction 99/100 mutant control rather than a whole-net
-      control; F2: the producer compiled sqverify-fast with rustc 1.94.0 and
-      --ignore-rust-version rather than the crate's pinned 1.98.0, though our 30-direction
-      pinned replay matched bit for bit), and three notes (F3: 5,927 macOS AppleDouble ._*
-      entries in verify/receipts.tar.gz; F4: the README's wallscan table confounds step
-      refinement and core enlargement; F5: single-family Claude authorship with no human
-      check). Issue #1132 (a separate open report of s(31) = 6 by wlo2, currently held by
-      an unlicensed upstream kernel and a 230 CPU-h replay) is tracked separately.
+      The stage 4 review's three notes (F3: 5,927 macOS AppleDouble ._* entries in
+      verify/receipts.tar.gz; F4: the README's wallscan table confounds step refinement and
+      core enlargement; F5: single-family Claude authorship with no human check) remain
+      recorded for provenance. Issue #1132 (a separate open report of s(31) = 6 by wlo2,
+      currently held by an unlicensed upstream kernel and a 230 CPU-h replay) is tracked
+      separately.
     next_rung: >-
-      Reaching V3/C3 (confirmed, reproduced with the producer's code, same-implementation
-      since wlo2 ran this repository's sqverify-fast crate) requires replaying all 5,925
-      directions on pinned rustc 1.98.0 sqverify-fast plus the whole-net 99/100 mutant
-      control (FC-1), priced at 10.55 CPU-h central (12.0 CPU-h high). V4 and C4
-      additionally require a second distinct adversarial AI review and a retained human
-      oversight record.
-    unfinished_confirmations:
-    - what: >-
-        Complete 5,925-direction replay of candidate.json.gz on pinned rustc 1.98.0
-        sqverify-fast plus the whole-net 99/100 mutant control (FC-1) to reach C3
-        (reproduced with the producer's code, same-implementation).
-      rung: C3
-      link: think-cmzb
-      estimated_cost:
-        cpu_hours: 10.55
-        cpu_hours_high: 12.0
-        basis: >-
-          Single-thread /usr/bin/time -p calibration on r = 1674 and r = 3253 (757,504 nodes
-          in 12.73 CPU-s = 59,505 nodes/CPU-s) scaled to 2,235,226,568 total nodes (10.43
-          CPU-h) plus ~0.11 CPU-h for the whole-net 99/100 mutant control (mean 4,155
-          nodes/dir across 5,924 rotated directions).
-        priced: '2026-12-07'
+      An independent full re-implementation of Format M declared-net coverage verification
+      (or a second method) deciding all 5,925 directions would lift confirmation
+      independence beyond reproduction with the producer's code (same-implementation). V4
+      and C4 additionally require a second distinct adversarial AI review and a retained
+      human oversight record.
     reviews:
     - path: docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
       kind: adversarial
