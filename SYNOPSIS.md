@@ -2020,6 +2020,7 @@ case or experiment separately.
 | [Wave B1 Mathematical Review: De Winter’s Lower Bounds in Issues #1039, #1041, and #1042](docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md) | dated review record | record | retained | — |
 | [Stage 4 Review R2: De Winter’s Derived Lower Bounds in Issue #1042 (`n = 137, 161, 188, 189, 217, 218`)](docs/project/reviews/review-2026-12-07-de-winter-1042-r2-derived-lower.md) | dated review record | record | retained | — |
 | [De Winter’s Pure-Python Restricted Sub-Claims for Twenty Unit Squares (#1055): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md) | dated review record | record | retained | — |
+| [Stage 4 Review: Joost de Winter’s Exact Sides, Minimal Polynomials and Restricted Bounds for Evan Daniel’s Layouts at $n = 146$ and $n = 293$ (Issue 1163)](docs/project/reviews/review-2026-12-09-de-winter-1163-n146-n293.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |
