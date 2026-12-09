@@ -118,8 +118,16 @@ canonical cases to 554,159 path applications: 339,191 are excluded and 214,968 r
 not certified. A separate
 [sixteen-case graph pilot](review-one-axis-graph-pilot/README.md) completely enumerates
 1,280 Boolean models for its predeclared selection and passes 17 controls.
-Complete all-case separation-graph enumeration, geometric rule extraction and
-graph-to-certificate coverage remain open.
+The [2026-12-07 Stage 4 clean-room restricted review](review-2026-12-07/README.md)
+(full report in
+[`docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md`](../../../../docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md))
+completes all-case separation-graph enumeration, geometric rule extraction, and
+graph-to-certificate coverage for `n20-one-axis-equal-magnitude` (273,584/273,584
+graphs, 11/11 controls), independently verifies `common-orientation` across all angles
+(14/14 controls), and closes the `small-equal-tilt` ($0 < \tan(\theta/2) \le 1/24$)
+sub-lemma (26,611/26,611 mixed graphs, 11/11 controls) in pure Python 3.14 with zero
+`Mira-Cult/math` files touched; all unrestricted lower bounds and `[1/24, 23/25]`
+large-angle claims remain strictly blocked on `Mira-Cult/math@78bec6aa` licensing.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

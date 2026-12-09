@@ -1,0 +1,11 @@
+{
+  "all_common_orientations": true,
+  "nonzero_common_tilt_excludes_closed_side_five": true,
+  "center_positions": "all independent translations",
+  "polynomial_duals_near_zero": 41,
+  "middle_angle_intervals": 31,
+  "middle_excluded_subsets": 7360,
+  "twenty_site_choices_per_interval": 53130,
+  "fractional_covers": 27,
+  "largest_fractional_mass": "198571571/10000000"
+}
