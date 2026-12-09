@@ -5,7 +5,7 @@ title: "Import wlo2: s(31) >= 2989/500, Hosono's mixed_n31_L59775 dilated with a
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: antigravity-coordinator
 labels:
   - result-import
@@ -15,7 +15,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-02T05:05:55.349Z
-updated_at: 2026-12-09T10:56:29.718Z
+updated_at: 2026-12-09T14:03:50.654Z
 started_at: 2026-12-09T10:56:29.716Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1112 (wlo2, opened 2026-11-26, no comments). Facts only; no verdict.
@@ -53,4 +53,4 @@ Request entry: packing/campaign/result-requests.yaml, issue 1112, triage pending
 
 ## Notes
 
-2 December 2026, lane tri1202. Stage 1 triage recorded: the request entry for issue 1112 is in draft pull request 1118 (branch claude/intake-2026-12-02-triage, eb3400bb2f) with triage pending. Nothing is retained, replayed or registered yet. An acknowledgement is drafted, not posted, for the coordinator. Next: stage 2 retention at the pin named above.
+2026-12-09 (antigravity-coordinator): All work complete. PR #1175 promoted T-366 (s(31) >= 2989/500 = 5.978) to V3/C3 via full 5,925-direction sqverify-fast replay + whole-net negative controls and deployed live on squaremath.org; Stage 7 closing reply posted (#issuecomment-7552837684), GitHub issue #1112 closed, and closing receipt merged in PR #1176 (ea16b91ba3). Held from tbd close solely by the 1-line bead: think-cmzb pointer on wlo2/s31-lower-bound-5978 in packing/campaign/intake-watch.yaml; drop that line in the next watch-cleanup PR and close.
