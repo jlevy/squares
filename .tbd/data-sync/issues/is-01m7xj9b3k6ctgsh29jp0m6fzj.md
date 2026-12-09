@@ -3,18 +3,23 @@ type: is
 id: is-01m7xj9b3k6ctgsh29jp0m6fzj
 title: "Triage Joost de Winter’s exact algebraic follow-up at 228 on #1038"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: codex-intake-1119-01a1fb
 labels: []
 dependencies: []
 parent_id: is-01m7khxdfnc5tynb8cjr4z7862
 hold: null
 hold_until: null
+review: null
 created_at: 2026-11-20T22:47:27.090Z
-updated_at: 2026-11-22T22:41:49.194Z
+updated_at: 2026-12-09T00:47:32.040Z
 started_at: 2026-11-22T20:51:38.299Z
+closed_at: 2026-12-09T00:47:32.040Z
+close_reason: "Settled on main via PRs #1159/#1160/#1165 with live squaremath.org deploy and Stage 7 replies verified."
+resolution: null
+duplicate_of: null
 ---
 Joost de Winter supplied squaremath_n228_exact_algebraic.zip in issuecomment-7046716722 on #1038. The attachment is readable from this host. SHA-256 5e0c62d9ad52b1afd78929e55e2fabf8d21f37fbe5f6e6c5a105f013ab970bd2, 232,825 bytes. It claims a rational and a degree-7 algebraic refinement of Özden’s certificate, with a safe ceiling of 15.59604311663166991963. The difference from T-334’s candidate side is about 9.66e-14. The source gives lineage from the jazivxt coordinates through Özden and says the finder of the jazivxt packing is unresolved. It supplies no coordinates for Nevska’s same-print entry.
 

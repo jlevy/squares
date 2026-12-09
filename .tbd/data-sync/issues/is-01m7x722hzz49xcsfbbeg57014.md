@@ -3,9 +3,9 @@ type: is
 id: is-01m7x722hzz49xcsfbbeg57014
 title: "Blind stage-4 review R2: #1042 derived lower-bound arguments (strips, translated regions, corner reweighting)"
 kind: task
-status: in_progress
+status: closed
 priority: 1
-version: 7
+version: 8
 delegate: codex-rr2-01a1fb
 labels: []
 dependencies: []
@@ -14,9 +14,14 @@ child_order_hints:
   - is-01m7zadebh3xgwzr35prv0kvyx
 hold: null
 hold_until: null
+review: null
 created_at: 2026-11-20T19:31:14.623Z
-updated_at: 2026-11-21T15:08:21.744Z
+updated_at: 2026-12-09T00:47:36.813Z
 started_at: 2026-11-20T19:31:48.413Z
+closed_at: 2026-12-09T00:47:36.813Z
+close_reason: "Settled on main via PRs #1159/#1160/#1165 with live squaremath.org deploy and Stage 7 replies verified."
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

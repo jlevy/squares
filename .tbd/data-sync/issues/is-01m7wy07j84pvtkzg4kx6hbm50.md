@@ -3,18 +3,23 @@ type: is
 id: is-01m7wy07j84pvtkzg4kx6hbm50
 title: "Import #1039, #1041, #1042: Joost de Winter's raised lower bounds (56 + 34 + 48 counts, 19-218), Hosono-style rectangle measures with coverage proofs; triage, retain, replay within the compute cap"
 kind: task
-status: in_progress
+status: closed
 priority: 1
-version: 10
+version: 11
 delegate: codex-intake-1119-01a1fb
 labels: []
 dependencies: []
 parent_id: is-01m7khxdfnc5tynb8cjr4z7862
 hold: null
 hold_until: null
+review: null
 created_at: 2026-11-20T16:52:57.032Z
-updated_at: 2026-11-21T14:01:43.821Z
+updated_at: 2026-12-09T00:47:35.392Z
 started_at: 2026-11-20T16:53:54.029Z
+closed_at: 2026-12-09T00:47:35.392Z
+close_reason: "Settled on main via PRs #1159/#1160/#1165 with live squaremath.org deploy and Stage 7 replies verified."
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

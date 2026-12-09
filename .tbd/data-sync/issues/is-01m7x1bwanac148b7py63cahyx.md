@@ -3,9 +3,9 @@ type: is
 id: is-01m7x1bwanac148b7py63cahyx
 title: "Stage 4 blind review R1 of #1041/#1042's integer octagon kernels (gram.cpp, octagon.cpp, check.py, bm.py) covering 77 standalone lower-bound certificates"
 kind: task
-status: in_progress
+status: closed
 priority: 1
-version: 8
+version: 9
 delegate: codex-rr1-01a1fb
 labels: []
 dependencies: []
@@ -14,9 +14,14 @@ child_order_hints:
   - is-01m7xkabvzsbkx3b33hj63ny9h
 hold: null
 hold_until: null
+review: null
 created_at: 2026-11-20T17:51:44.456Z
-updated_at: 2026-11-21T08:38:25.311Z
+updated_at: 2026-12-09T00:47:38.704Z
 started_at: 2026-11-20T17:52:35.760Z
+closed_at: 2026-12-09T00:47:38.704Z
+close_reason: "Settled on main via PRs #1159/#1160/#1165 with live squaremath.org deploy and Stage 7 replies verified."
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
