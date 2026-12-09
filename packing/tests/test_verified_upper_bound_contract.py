@@ -184,6 +184,11 @@ DECLARED_CONSUMERS = {
         "a synthetic run report for the gallery's tests carries U as the driver writes it; "
         "the test checks it is printed, and reads no value from it"
     ),
+    "packing/tests/test_regularize_grid_slack.py": (
+        "a stand-in case record for the grid-slack escalation test carries U as the driver "
+        "reads it so run_one decides the synthetic view against a ceiling its view meets; "
+        "it is a ceiling there, never s(n)"
+    ),
     "vendor/evand-regularize/search/exact/batch/register.py": (
         "Evan Daniel's vendored batch builder (third-party bytes at a pin, changed only by "
         "a recorded patch): copies the frontier's verified value beside the reported one into "
