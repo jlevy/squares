@@ -103,7 +103,8 @@ DEFAULT_TIME_LIMIT = 20.0
 DEFAULT_WALL_TIMEOUT = 90.0
 DEFAULT_NEAR_AXIS_DEGREES = grid.NEAR_AXIS_DEGREES
 DEFAULT_TRUST = grid.TRUST
-AXIS_FALLBACK_TIMEOUT_CAP = 30.0
+AXIS_FALLBACK_TIMEOUT_CAP = 120.0
+LARGE_N_ANCHORED_THRESHOLD = 400
 
 RESTING_STATES = frozenset(defaults.RESTING)
 WITNESS_FILE_PATTERN = re.compile(r"^n-(\d+)\.yaml(?:\.gz)?$")
@@ -483,7 +484,7 @@ def _exact_view_gmp(
         and isinstance(frame.side, Fraction)
         and max(frame.side.numerator.bit_length(), frame.side.denominator.bit_length()) > 256
     )
-    if high_prec:
+    if high_prec or int(witness["n"]) >= LARGE_N_ANCHORED_THRESHOLD:
         order: tuple[str, ...] = (*grid.ANCHORED, "witness-contacts", "all-tight")
     elif frame.kind in ("rational", scalars.NUMBER_FIELD):
         order = ("witness-contacts", "all-tight", *grid.ANCHORED)
