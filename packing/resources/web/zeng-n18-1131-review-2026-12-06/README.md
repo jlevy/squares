@@ -29,6 +29,7 @@ repository and run under the project interpreter (`packing/.venv/bin/python3`, C
 | `programs/r1131_highs_milp.py` | `n18_fifteen_verified.jsonl` | Clean-room SciPy HiGHS sparse MILP builder and 32-leaf pilot + initial controls | `out/highs-pilot.json` |
 | `programs/r1131_highs_split.py` | `n18_fifteen_verified.jsonl` | Fixed-pose HiGHS MILP solver for pose-split leaves and 20-leaf `pair` benchmark + sharp controls | `out/highs-pair-test.json` |
 | `programs/r1131_highs_audit.py` | `n18_fifteen_verified.jsonl` | Stratified 205-leaf clean-room HiGHS audit across all 4 leaf modes + 4 sharp negative controls | `out/highs-stratified-audit.json` |
+| `programs/r1131_full_highs_replay.py` | source repo (`SHA256SUMS`, `n18_fifteen_verified.jsonl`, `n18-14flat-wide-exact.json`) | Complete 574/574-leaf clean-room SciPy HiGHS MILP replay (33,766 subproblems, 3.025 CPU-h, 0 `FEASIBLE`, 0 `UNKNOWN`) + 7 controls (`N1`–`N4`, `M1`–`M2`, `P1`) closing finding F1 | `out/full-574-highs-receipt.json` |
 
 ## Reproduction
 
@@ -42,7 +43,14 @@ $PY programs/r1131_mutations.py
 $PY programs/r1131_search.py
 $PY programs/r1131_verify_best_15flat.py
 PYTHONPATH=programs $PY programs/r1131_highs_audit.py
+$PY programs/r1131_full_highs_replay.py --source-dir /path/to/n18-at-least-four-tilted --work-dir out --workers 6
 ```
+
+### 2026-12-07 Full-Replay Digests
+
+- `out/full-574-highs-receipt.json` (retained verbatim from the completed run): SHA-256 `6d281282d7ccf48a57b021c6cddf094fcaf2907045a39850fd526a6573568c07`.
+- `programs/r1131_full_highs_replay.py`: retained copy SHA-256 `10d97059a55e84405f1a8ee3455a1769f5a06a07f0ee6f07e391966dd67d9c8a` (formatting/lint cleanup only from the run script SHA-256 `54247a0342db5b96476f28747415a0fb8210d0326db521698566110bf1703a09`, with zero solver or mathematical logic changes).
+- Deterministic 574-leaf roster SHA-256: `60a148fdf92bb5babf8041ad465345d9c401594e9fb3823f6c25db2b7e359bfb`.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
