@@ -2009,6 +2009,7 @@ case or experiment separately.
 | [Review of the Thirteen Supplementary Rational Enclosures in Issue 1063](docs/project/reviews/review-2026-12-07-de-winter-1063-enclosures.md) | dated review record | record | retained | — |
 | [Jiahao He’s Eight Derived Lower Bounds (#1116): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md) | dated review record | record | retained | — |
 | [wlo2’s Dilated Rectangle-Measure Lower Bound $s(31) \ge 2989/500 = 5.978$ (#1112): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md) | dated review record | record | retained | — |
+| [Joost de Winter’s Wall Extension of T-366, $s(31) > 11956481/2000000 = 5.9782405$ (#1177): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Exact Regularization at 305 Squares](packing/cases/register_candidates/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Drawing Runs for the Exact 127 and 305 Houses](packing/cases/regularized_drawings/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |

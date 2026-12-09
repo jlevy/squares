@@ -1,0 +1,12 @@
+# Lane r1177: the clean-room programs, frozen at 2026-12-09T22:10:38Z, after the self-test on synthetic measures and on the
+# retained T-232 candidate (out/selftest.json) and before any file under the package's core/ or its verify.py was
+# opened, and before any of these programs ran on the subject.
+# Verify from packing/resources/web/de-winter-n31-1177-review-2026-12-09 with: sha256sum -c frozen/checker-frozen-digests.txt
+64109e8a16feebc3aa46b7b0118fa8445fe904a1d848faf3c48ec6a6925b3a07  programs/r1177_common.py
+70a3a4e5899a41d91cccaadb4a6bebd8a47812290bac63b2fb6b341baa70af6f  programs/r1177_cover.py
+a73b3d93047540c5ec7afca5372919dff812096e182326dcaaf00b19aa34458c  programs/r1177_axis.py
+7cf627720f79fcb7e9199c196906494b802f3004b619cc28dbd795d8333777d5  programs/r1177_bnb.c
+f7ba04d7b04afeed8e69fb5a7cf567296119b1f8028c5baf6e880406b6007006  programs/r1177_decide.py
+f2968fae02d42cc3bc7e9c8b490c865b210772bdbf9d79e1f9b909e6cc64d035  programs/r1177_controls.py
+05fdad41e344c7143717f65fe399993964a49554dca62b6fc24b1f8589352578  programs/r1177_selftest.py
+459fc11b27b09bb19b820173343cfb937dc538e17631b147a224c1caa16b7913  out/selftest.json
