@@ -27254,13 +27254,40 @@ urls:
     builds_on: null
     evidence:
     - E-n018-zeng-1131-four-tilted-report
+    - E-n018-zeng-1131-full-highs-replay
     artifacts:
     - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/README.md
     - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/acquisition/sources.json
     - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/README.md
     - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/n18_fifteen_verified.jsonl
     - packing/resources/web/zeng-n18-1131-review-2026-12-06/README.md
+    - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py
+    - packing/resources/web/zeng-n18-1131-review-2026-12-06/out/full-574-highs-receipt.json
     - docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
+  amendments:
+  - date: '2026-12-07'
+    reason: Complete 574-leaf clean-room HiGHS MILP replay (E-n018-zeng-1131-full-highs-replay) closes
+      Finding F1 and promotes T-358 from V3/C1 to V3/C2.
+    previous:
+      kind: case-exclusion
+      scope:
+        n_values:
+        - 18
+      established: null
+      attribution:
+        source_keys:
+        - '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+        published: '2026-12-03'
+      builds_on: null
+      evidence:
+      - E-n018-zeng-1131-four-tilted-report
+      artifacts:
+      - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/README.md
+      - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/acquisition/sources.json
+      - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/README.md
+      - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/n18_fifteen_verified.jsonl
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/README.md
+      - docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
 - path: result/t-359.html
   canonical: result/t-359.html
   kind: result

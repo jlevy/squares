@@ -39705,8 +39705,11 @@ issues:
         3a5130340b0882e72e9d04ad2419b0437cae99aa.
       source: body
       not_registered: >-
-        The original source’s eight manifest entries match the pinned files. Complete mathematical
-        review, controlled replay and registration remain queued.
+        The original source’s eight manifest entries match the pinned files. Strictly blocked
+        on Mira-Cult/math@78bec6aa licensing (20 embedded C++ and geometry files with no
+        upstream licence grant), as recorded in
+        docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md; complete review,
+        replay, and registration remain open on think-6ul3.
       queued: true
       bead: think-6ul3
     - key: n20-lower-99951-over-20000
@@ -39715,8 +39718,10 @@ issues:
         compactness, leaving a gap of 49/20000 = 0.00245 to the grid upper bound 5.
       source: https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337
       not_registered: >-
-        The stronger attachment reuses earlier exclusions; source retention, the complete
-        dependency chain, mathematical review and controlled replay remain queued.
+        Strictly blocked on Mira-Cult/math@78bec6aa licensing for side-five-screen and native
+        geometric terminals (20 embedded files with no upstream licence grant), as recorded in
+        docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md; remains open on
+        think-guls.
       queued: true
       bead: think-guls
     - key: n20-equal-absolute-tilt
@@ -39726,9 +39731,16 @@ issues:
         geometry/equal_magnitude.md of the attachment.
       source: https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337
       not_registered: >-
-        The source is retained as a restricted claim. A first-party checker corroborates
-        117 polynomial identities and 992 chain sign cases. Exhaustive graph and sign
-        coverage and the large-angle lane still need review.
+        Both pure-Python components are 100% independently verified clean-room at V3/C3 in
+        docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md with zero
+        Mira-Cult dependency: common-orientation across all common tilts (closed board S = 5
+        excluded for nonzero tilt; 41 near-zero duals / 5,685 graphs, 31 middle intervals /
+        1,647,030 twenty-cell choices, 27 closed-boundary covers / 55,724 pixels with max mass
+        19.8571571 < 20, 14/14 controls) and small-equal-tilt on 0 < tan(theta/2) <= 1/24
+        (6 exact prerequisites, 117 polynomial certificates, 992 one-diagonal chains, 3,636
+        surviving sign assignments / 430 mixed D4 orbits / 26,611 mixed graphs with 0
+        uncovered, 11/11 controls). The full theorem remains strictly blocked on the
+        [1/24, 23/25] large-angle band’s Mira-Cult/math@78bec6aa licence on think-guls.
       queued: true
       bead: think-guls
     - key: n20-angle-diversity
@@ -39738,8 +39750,10 @@ issues:
       source: https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337
       not_registered: >-
         The sharp angle-spread and signed near-axis inequalities have been read from the
-        retained attachment. The small-angle banks and full large-angle coverage still
-        require independent verification.
+        retained attachment. While the pure-Python small-angle equal-tilt sub-lemma is verified
+        in docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md, full
+        angle-diversity remains strictly blocked on the [1/24, 23/25] large-angle band’s
+        Mira-Cult/math@78bec6aa licence on think-guls.
       queued: true
       bead: think-guls
     - key: n20-one-axis-equal-magnitude
@@ -39748,22 +39762,21 @@ issues:
         in geometry/one_axis_equal.md of the attachment.
       source: https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337
       not_registered: >-
-        The source covers 0 <= tan(theta/2) <= 1/24 with 19 independently signed non-axis
-        tilts. A separate checker accepted all 576 conditional polynomial certificates
-        and 16 controls. A separate local replay excludes all 3,488 positive-cost bridge
-        profiles through 15,696 normal choices, with 12 controls. A further independent
-        census checks all 2,400 vacancy/aligned-position cases and 29,368 sign assignments,
-        verifies 234,944 D4 images and 3,671 orbits, and passes 12 controls. The independent
-        general-path checker classifies 29,008 local profiles through 67,626 normal choices:
-        23,286 are excluded and 5,722 are not certified; all 20 controls pass. A separate
-        covariance audit checks 18,128 occupied paths, 960 D4 geometry maps and 58,016 local
-        profile comparisons with 13 controls. A complete case-to-clause audit binds all
-        3,671 canonical cases to 554,159 path applications: 339,191 are excluded and 214,968
-        remain not certified; its 13 controls pass. A separately frozen sixteen-case graph
-        pilot completely enumerates 1,280 Boolean models for that selection and passes
-        17 controls. Complete all-case separation-graph enumeration, geometric rule extraction
-        and graph-to-certificate coverage remain open; these restricted checks do not accept
-        the full theorem.
+        100% independently verified clean-room at V3/C3 (S2) as a restricted theorem on
+        0 <= tan(theta/2) <= 1/24 in
+        docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md (packet in
+        packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/),
+        with zero Mira-Cult dependency. Building on the seven prior independent slices
+        (576 polynomial certs, 3,488 bridge profiles, 3,671 D4 sign orbits, 29,008 path
+        profiles, 18,128 path covariance checks, 554,159 case-clause bindings, and 16-case
+        graph pilot), clean-room verification confirms all 8 exact rational Bernstein
+        prerequisites, re-verifies all 576 polynomial certificates, completes all-case DPLL
+        enumeration across all 3,671 canonical cases (273,584 separation graphs, 16/16 pilot
+        match), extracts exact geometric rules directly, and confirms explicit rule-set
+        inclusion for 273,584/273,584 graphs (0 uncovered; 532/576 distinct certs used) with
+        11/11 predeclared controls. Restricted-orientation theorem only; does not alter the
+        unrestricted s(20) frontier and stays queued on think-guls without assigning a new
+        T-NNN entry in this review PR.
       queued: true
       bead: think-guls
     beads:
@@ -39821,6 +39834,12 @@ issues:
       think-guls. Unrestricted equality at 5 remains open. The owner acknowledged the
       improved 4.99755 bound and restricted claims in comment 7064402590. The scoped
       exact checks are in packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review.md.
+      Stage 4 clean-room verification (docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+      and packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/)
+      independently confirms common-orientation, n20-one-axis-equal-magnitude, and the
+      small-equal-tilt (0 < tan(theta/2) <= 1/24) sub-lemma at V3/C3 in pure Python 3.14
+      with zero Mira-Cult/math files touched; #1055, think-6ul3, and think-guls remain open
+      for the Mira-Cult-blocked unrestricted bounds and [1/24, 23/25] large-angle band.
 
   - number: 1060
     title: 'Raised lower bounds for 166 counts, including s(129) > 11.49685 and s(318) > 17.97459518711171'
@@ -40985,13 +41004,14 @@ issues:
     triage: done
     summary: >-
       zengxiaohan66-ui's conditional case exclusion at n = 18 is registered as T-358
-      (V3/C1, S2): any packing of 18 unit squares in side L <= 60286/12500 = 4.82288
-      requires at least four tilted squares, excluding all configurations with 15 or more
-      axis-parallel squares over 161 symmetry classes and 574 CP-SAT subproblems. The
-      blind stage 4 review of 6 December 2026 verified the geometry, census, and 100%
-      574-leaf cover with zero soundness gaps and independently confirmed 135/205
-      stratified leaves INFEASIBLE via clean-room HiGHS MILP (439 leaves un-replayed).
-      Moves neither bound on unrestricted s(18).
+      (V3/C2, S2, confirmed, independently re-implemented): any packing of 18 unit squares
+      in side L <= 60286/12500 = 4.82288 requires at least four tilted squares, excluding
+      all configurations with 15 or more axis-parallel squares over 161 symmetry classes
+      and 574 CP-SAT subproblems. The blind stage 4 review of 6 December 2026 verified the
+      geometry, census, and 100% 574-leaf cover with zero soundness gaps, and its
+      7 December 2026 addendum closed F1 completely by deciding all 574/574 leaves
+      INFEASIBLE via clean-room SciPy HiGHS MILP (33,766 subproblems, 3.025 CPU-h, 7/7
+      controls passed). Moves neither bound on unrestricted s(18).
     read_through: '2026-12-03T07:25:46Z'
     results:
     - key: n18-at-least-four-tilted
@@ -41023,17 +41043,21 @@ issues:
         status: reviewed
       beads: [think-5of4]
     close_when: >-
-      The reply that states T-358 and shares the review's findings and literature answer
-      is posted; the licence and repo-owner handle follow-up is owned by think-5of4.
+      The follow-up reply reporting T-358's promotion to V3/C2 (confirmed, independently
+      re-implemented; F1 closed across all 574 leaves) is posted; the licence and
+      repo-owner handle clarification (F6) is tracked on think-5of4.
     notes: >-
       Source pin by the issue: zengxiaohan33/n18-at-least-four-tilted at
       a0b24b275c08f97933ad5fca8af9ec82302e640a, retained in
       packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03 (with
       n18-15flat-complete-replay.zip pinned by digest only). No licence is stated and the
       repo owner is zengxiaohan33 vs submitter zengxiaohan66-ui; followed up on think-5of4.
-      The blind stage 4 review is
+      The blind stage 4 review and its 7 December 2026 full-replay addendum live at
       docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md, with clean-room
-      programs and receipts in packing/resources/web/zeng-n18-1131-review-2026-12-06.
+      programs and receipts (including r1131_full_highs_replay.py and
+      full-574-highs-receipt.json) in
+      packing/resources/web/zeng-n18-1131-review-2026-12-06. T-358 promoted from V3/C1 to
+      V3/C2 on 7 December 2026 (33,766 HiGHS MILP subproblems, 3.025 CPU-h, 7/7 controls).
       Discloses OpenAI Codex assistance. The case record's bounds at n = 18 are unchanged.
   - number: 1132
     title: 's(31) = 6: exact value, closing the open case n = 31: registration request'
