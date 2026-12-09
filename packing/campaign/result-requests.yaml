@@ -40806,6 +40806,16 @@ issues:
         id: E-de-winter-1127-exact11-report
       - result: exact-sides-eleven-and-n261-local-opt
         id: E-n261-de-winter-1127-local-opt-report
+    - url: https://github.com/jlevy/squares/issues/1127#issuecomment-7547884826
+      date: '2026-12-09'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n227-t225-degree-480-exact-poly
+        id: T-378
+        verification: V3
+        confirmation: C3
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -41737,7 +41747,8 @@ issues:
     title: "n = 146 and n = 293 — exact sides, minimal polynomials and Galois groups for Evan Daniel's layouts"
     author: JoostdeWinter
     opened: '2026-12-08'
-    state: open
+    state: closed
+    closed: '2026-12-09'
     kind: result-report
     triage: done
     summary: >-
@@ -41776,7 +41787,22 @@ issues:
     beads:
     - think-t610
     answer_bead: think-t610
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1163#issuecomment-7547428318
+      date: '2026-12-09'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n146-t187-degree-2128-exact-side
+        id: T-376
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: n293-t271-degree-2717-exact-side
+        id: T-377
+        verification: V3
+        confirmation: C3
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
