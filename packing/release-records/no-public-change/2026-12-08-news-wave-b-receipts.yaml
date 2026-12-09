@@ -1,0 +1,20 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Publishes the S4 News item for Joost de Winter's 95 verified lower bounds across six
+  proof families (T-375, PR #1160, deploy run 47942183911) in packing/site-changelog.yaml
+  and CHANGELOG.md, records the four Wave A Stage 7 closing receipts (#1037, #1038, #1061,
+  #1063; deploy run 47882838145) and four Wave B Stage 7 receipts (#1039, #1041 closed;
+  #1042, #1060 open; deploy run 47942183911), repairs #1128's open state and eleven
+  unstated bead tags in packing/campaign/result-requests.yaml, and clears the settled
+  think-fv42 watch deferral and records doc-only upstream read-throughs in
+  packing/campaign/intake-watch.yaml. Against origin/main fee3631cbd,
+  devtools.compare_paper_renders rendered paper:square-packing-methods-survey twice
+  with this branch's packing/campaign/result-requests.yaml and once with fee3631cbd's
+  bytes swapped in: all 43 files are byte-identical across the three renders. No
+  paper's version changes.

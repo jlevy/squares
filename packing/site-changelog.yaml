@@ -6,6 +6,60 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: de-winter-1060-ninety-five-lower-bounds
+    date: '2026-12-07'
+    title: Ninety-Five Verified Lower Bounds Across Six Proof Families
+    significance:
+      score: 4
+      rationale: >-
+        Largest single verified lower-bound advance in the register: raises verified lower
+        bounds at 95 open counts from n = 26 to n = 318 (plus 3 exclusive counts in Wave B
+        companions T-372 and T-374 for 98 total verified moves) across six non-T-180 proof
+        families — wall-bounds, overnight-combined, fine-verify/reserve, wallplus/baseline,
+        wall/small-search, and L2-L5 mixed/edges/repairs — with zero T-180 or V0-base
+        contamination, complete replay here (34/34 native controls refused), and an accepted
+        blind stage 4 review (95/95 clean-room premises, 12/12 controls refused; T-375, V3/C3).
+    topics: [lower-bound, verification]
+    categories: [records]
+    pull_requests: [1160]
+    issues: [1039, 1042, 1060]
+    result_ids: [T-375]
+    summary: >-
+      [Joost de Winter](packing/contributors/people/joost-de-winter.md) raised verified
+      lower bounds at 95 open counts from 26 through 318 in issue #1060 (`T-375`, `V3/C3`,
+      `S4`), alongside companions at 19 (`T-372`, #1039) and 18 and 20 (`T-374`, #1042) —
+      98 verified moves with zero `T-180` dependency. The update lifts 44 counts past `T-180`,
+      lifts 40 off Karakuş’s strip floor, frees 279 from `T-180`, and enters 8 of the 10
+      smallest open gaps (including s(318) > 17.97459518711171 and s(162) > 12.896484854176723).
+    details: >-
+      Issue #1060 Attachment D combines six non-`T-180` proof families — `wall-bounds` (14),
+      `overnight/combined` (2), `fine_verify` and `reserve` (9), `wallplus` and periodic
+      `baseline` (11), batched `wall` and `small_search` (10), and L2–L5 `mixed`, edges,
+      boundaries, and `local_corner` repairs (49) — while holding 60 `T-180` rows and 2
+      `V0`-base rows (28, 42) open. Full replay here passed 95/95 counts across all five
+      C++17 integer kernels in 10.49 CPU-h (34/34 native controls refused), linked with
+      Wave B1’s 9,671 base `mixedproj` directions and committed `T-266` at 94; the blind
+      stage 4 review independently verified all 95 counts’ premises (86,256 parallel-chord
+      boxes and 12/12 clean-room controls refused), confirming `T-375` at `V3/C3`.
+    artifacts:
+      - kind: page
+        label: Result T-375 in the register
+        target: https://squaremath.org/results.html#t-375
+      - kind: page
+        label: Companion result T-374 (n = 18, 20)
+        target: https://squaremath.org/results.html#t-374
+      - kind: page
+        label: Companion result T-372 (n = 19)
+        target: https://squaremath.org/results.html#t-372
+    references:
+      - label: Retained source packet and replay receipts (OR-18)
+        target: packing/resources/web/de-winter-1060-1063-2026-11-21/README.md
+      - label: Blind stage 4 mathematical review (7 December 2026)
+        target: docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md
+      - label: Clean-room review packet
+        target: packing/resources/web/de-winter-1060-review-2026-12-07/README.md
+    publication:
+      evidence: https://github.com/jlevy/squares/actions/runs/47942183911
   - id: wlo2-s27-exact-optimality
     date: '2026-12-07'
     title: Global Optimality Proved for 27 Unit Squares
@@ -3323,6 +3377,11 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1160
+  title: 'intake(think-dhjz): register Wave B lower bounds T-372..T-375 (#1039, #1041, #1042, #1060, V3/C3, S4)'
+  merged_at: '2026-12-07T23:13:17Z'
+  base_ref: main
+  merge_commit: fee3631cbd4b3e088df2d63729b281846f72171c
 - number: 1157
   title: 'intake(think-faql): register T-367 (wlo2 #1130 s(27) = 5 + sqrt(2)/2 exact optimality, V3/C3, S5)'
   merged_at: '2026-12-07T15:30:25Z'
@@ -4153,6 +4212,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1160
   - 1157
   - 1154
   - 1145

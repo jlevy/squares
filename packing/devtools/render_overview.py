@@ -951,11 +951,16 @@ def page_assets(*, styles: Sequence[Path] = ()) -> tuple[str, str]:
     from devtools.render_n11_lower_bounds_explainer import (  # noqa: PLC0415
         code_symbol_face_css,
         kpress_static,
+        site_glyph_face_css,
     )
 
     bundle = site_assets.shared()
+    static = kpress_static()
     code_symbols = bundle.assets.stylesheet(
-        "code-symbols.css", code_symbol_face_css(kpress_static(), bundle.assets.face)
+        "code-symbols.css", code_symbol_face_css(static, bundle.assets.face)
+    )
+    site_glyphs = bundle.assets.stylesheet(
+        "site-glyphs.css", site_glyph_face_css(static, bundle.assets.face)
     )
     own = (
         PAPER_TYPE_CSS,
@@ -969,6 +974,7 @@ def page_assets(*, styles: Sequence[Path] = ()) -> tuple[str, str]:
         [
             bundle.head(_FROM_ROOT),
             site_assets.stylesheet_tag(code_symbols, _FROM_ROOT),
+            site_assets.stylesheet_tag(site_glyphs, _FROM_ROOT),
             *(
                 site_assets.stylesheet_tag(bundle.assets.stylesheet_file(path), _FROM_ROOT)
                 for path in own

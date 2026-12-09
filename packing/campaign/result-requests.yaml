@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-12-09'
 issues:
   - number: 420
     title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -38663,7 +38663,8 @@ issues:
     title: 'Exact certificates for GeiserX''s published packings of 202, 204, 210, 263, 264, 295 and 297 (pointer)'
     author: JoostdeWinter
     opened: '2026-11-18'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -38815,12 +38816,105 @@ issues:
         id: E-geiserx-1037-quadratic-independent-feasibility
         status: confirmed
       beads: [think-36ui]
+    - url: https://github.com/jlevy/squares/issues/1037#issuecomment-7491399830
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: geiserx-rational-204
+        id: T-370
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: geiserx-rational-204
+        id: E-geiserx-1037-original-report
+        status: recorded
+      - result: geiserx-rational-204
+        id: E-geiserx-1037-five-rational-feasibility
+        status: confirmed
+      - result: geiserx-rational-204
+        id: E-geiserx-1037-five-independent-feasibility
+        status: confirmed
+      - result: geiserx-rational-210
+        id: T-370
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: geiserx-rational-210
+        id: E-geiserx-1037-original-report
+        status: recorded
+      - result: geiserx-rational-210
+        id: E-geiserx-1037-five-rational-feasibility
+        status: confirmed
+      - result: geiserx-rational-210
+        id: E-geiserx-1037-five-independent-feasibility
+        status: confirmed
+      - result: geiserx-rational-264
+        id: T-370
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: geiserx-rational-264
+        id: E-geiserx-1037-original-report
+        status: recorded
+      - result: geiserx-rational-264
+        id: E-geiserx-1037-five-rational-feasibility
+        status: confirmed
+      - result: geiserx-rational-264
+        id: E-geiserx-1037-five-independent-feasibility
+        status: confirmed
+      - result: geiserx-rational-295
+        id: T-370
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: geiserx-rational-295
+        id: E-geiserx-1037-original-report
+        status: recorded
+      - result: geiserx-rational-295
+        id: E-geiserx-1037-five-rational-feasibility
+        status: confirmed
+      - result: geiserx-rational-295
+        id: E-geiserx-1037-five-independent-feasibility
+        status: confirmed
+      - result: geiserx-rational-297
+        id: T-370
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: geiserx-rational-297
+        id: E-geiserx-1037-original-report
+        status: recorded
+      - result: geiserx-rational-297
+        id: E-geiserx-1037-five-rational-feasibility
+        status: confirmed
+      - result: geiserx-rational-297
+        id: E-geiserx-1037-five-independent-feasibility
+        status: confirmed
+      - result: geiserx-algebraic-297
+        id: T-370
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: geiserx-algebraic-297
+        id: E-geiserx-1037-original-report
+        status: recorded
+      - result: geiserx-algebraic-297
+        id: E-geiserx-1037-five-independent-feasibility
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
   - number: 1038
     title: 's(228) ≤ 15.596043116632: improved packing (registration request)'
     author: kenaznia-doga
     opened: '2026-11-18'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -38940,6 +39034,33 @@ issues:
         id: E-ozden-1038-certificate-report
         status: reviewed
       - result: n228-later-algebraic-attachment
+    - url: https://github.com/jlevy/squares/issues/1038#issuecomment-7491396606
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n228-later-algebraic-attachment
+        id: T-368
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n228-later-algebraic-attachment
+        id: E-de-winter-1038-algebraic-report
+        status: recorded
+      - result: n228-later-algebraic-attachment
+        id: E-de-winter-1038-algebraic-feasibility
+        status: confirmed
+      - result: n228-later-algebraic-attachment
+        id: E-de-winter-1038-independent-algebraic-feasibility
+        status: confirmed
+      - result: n228-kaggle-certificate
+        id: T-334
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: n228-leaderboard-side-only
     close_when: >-
       The bound is triaged, retained and registered on main, its stage 4 review mapped and the
       case adopted where it is the smallest validated side, and the reply on main says what was
@@ -38960,7 +39081,8 @@ issues:
     title: Raised lower bounds for 56 square counts, including s(112) ≥ 10.782475680330
     author: JoostdeWinter
     opened: '2026-11-19'
-    state: open
+    state: closed
+    closed: '2026-12-09'
     kind: result-report
     triage: done
     summary: >-
@@ -38997,6 +39119,23 @@ issues:
       kind: follow-up
       reported:
       - result: n19-n148-lower-bounds
+    - url: https://github.com/jlevy/squares/issues/1039#issuecomment-7535339268
+      date: '2026-12-09'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n19-n148-lower-bounds
+        id: T-372
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n19-n148-lower-bounds
+        id: E-de-winter-1039-lower-report
+        status: reviewed
+      - result: n19-n148-lower-bounds
+        id: E-de-winter-1039-lower-replay
+        status: confirmed
     close_when: >-
       The bounds are triaged, retained, registered, replayed within the cap or held on
       validation beads, and the reply on main says what was registered and what remains.
@@ -39089,7 +39228,8 @@ issues:
     title: 'Raised lower bounds for 34 square counts, including s(114) ≥ 87/8 = 10.875 (follow-up to #1039)'
     author: JoostdeWinter
     opened: '2026-11-19'
-    state: open
+    state: closed
+    closed: '2026-12-09'
     kind: result-report
     triage: done
     summary: >-
@@ -39131,6 +39271,26 @@ issues:
       kind: follow-up
       reported:
       - result: n50-n137-lower-bounds
+    - url: https://github.com/jlevy/squares/issues/1041#issuecomment-7535340336
+      date: '2026-12-09'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n50-n137-lower-bounds
+        id: T-373
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: n50-n137-lower-bounds
+        id: E-de-winter-1041-octagon-report
+        status: reviewed
+      - result: n50-n137-lower-bounds
+        id: E-de-winter-1041-octagon-replay
+        status: confirmed
+      - result: n50-n137-lower-bounds
+        id: E-de-winter-1041-1042-r1-independent-sample
+        status: recorded
     close_when: >-
       The bounds are triaged, retained, registered, replayed within the cap or held on
       validation beads, and the reply on main says what was registered and what remains.
@@ -39204,7 +39364,7 @@ issues:
     beads:
     - think-fv42
     - think-4iec
-    answer_bead: think-fv42
+    answer_bead: think-4iec
     replies:
     - url: https://github.com/jlevy/squares/issues/1042#issuecomment-7059934954
       date: '2026-11-21'
@@ -39232,6 +39392,46 @@ issues:
       reported:
       - result: n18-n313-public-replay
       beads: [think-4iec, think-fv42]
+    - url: https://github.com/jlevy/squares/issues/1042#issuecomment-7535341466
+      date: '2026-12-09'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n50-n218-lower-bounds
+        id: T-374
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n50-n218-lower-bounds
+        id: E-de-winter-1042-lower-report
+        status: reviewed
+      - result: n50-n218-lower-bounds
+        id: E-de-winter-1042-lower-replay
+        status: confirmed
+      - result: n50-n218-lower-bounds
+        id: E-de-winter-1042-r2-derived-verify
+        status: confirmed
+      - result: n50-n218-lower-bounds
+        id: E-de-winter-1041-1042-r1-independent-sample
+        status: recorded
+      - result: n161-four-region-follow-up
+        id: T-374
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n161-four-region-follow-up
+        id: E-de-winter-1042-lower-report
+        status: reviewed
+      - result: n161-four-region-follow-up
+        id: E-de-winter-1042-lower-replay
+        status: confirmed
+      - result: n161-four-region-follow-up
+        id: E-de-winter-1042-r2-derived-verify
+        status: confirmed
+      - result: n18-n313-public-replay
+      beads: [think-4iec]
     close_when: >-
       The bounds and both follow-ups are triaged, retained, registered, replayed within the
       cap or held on validation beads, and the reply on main says what was registered and
@@ -39684,6 +39884,28 @@ issues:
       kind: follow-up
       reported:
       - result: n26-n318-final-lower-166
+    - url: https://github.com/jlevy/squares/issues/1060#issuecomment-7535341995
+      date: '2026-12-09'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n26-n318-final-lower-166
+        id: T-375
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n26-n318-final-lower-166
+        id: E-de-winter-1060-lower-report
+        status: reviewed
+      - result: n26-n318-final-lower-166
+        id: E-de-winter-1060-lower-replay
+        status: confirmed
+      - result: n26-n318-final-lower-166
+        id: E-de-winter-1060-review-premises
+        status: confirmed
+      - result: n28-n313-held-t180-and-v0-bases
+      beads: [think-uz7g]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       All four source ZIPs were downloaded and pinned. Attachment D inventories 166 distinct
@@ -39700,7 +39922,8 @@ issues:
     title: 'Exact coordinates for 11 known construction sides and three relations between packing sides'
     author: JoostdeWinter
     opened: '2026-11-21'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: result-report
     triage: done
     summary: >-
@@ -39754,6 +39977,33 @@ issues:
       - result: exact-construction-sides-eleven
       - result: three-construction-side-identities
       beads: [think-l9fk]
+    - url: https://github.com/jlevy/squares/issues/1061#issuecomment-7491401745
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: exact-construction-sides-eleven
+        id: T-371
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: exact-construction-sides-eleven
+        id: E-de-winter-1061-exact-report
+        status: recorded
+      - result: exact-construction-sides-eleven
+        id: E-de-winter-1061-review-replay
+        status: confirmed
+      - result: three-construction-side-identities
+        id: T-371
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: three-construction-side-identities
+        id: E-de-winter-1061-exact-report
+        status: recorded
+      - result: three-construction-side-identities
+        id: E-de-winter-1061-review-replay
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Route to the exact-side work tracked by #811. The claimed construction identities
@@ -39841,7 +40091,8 @@ issues:
     title: 'Supplementary rational enclosures for 13 existing packing witnesses'
     author: JoostdeWinter
     opened: '2026-11-21'
-    state: open
+    state: closed
+    closed: '2026-12-07'
     kind: other
     intake: true
     triage: done
@@ -39885,6 +40136,26 @@ issues:
       kind: follow-up
       reported:
       - result: thirteen-rational-enclosures
+    - url: https://github.com/jlevy/squares/issues/1063#issuecomment-7491398100
+      date: '2026-12-07'
+      by: jlevy
+      kind: final
+      reported:
+      - result: thirteen-rational-enclosures
+        id: T-369
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: thirteen-rational-enclosures
+        id: E-de-winter-1063-enclosures-report
+        status: reviewed
+      - result: thirteen-rational-enclosures
+        id: E-de-winter-1063-exact-feasibility
+        status: confirmed
+      - result: thirteen-rational-enclosures
+        id: E-de-winter-1063-review-exact-feasibility
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       The exact feasibility and pose comparison receipts are indexed in
@@ -40187,7 +40458,6 @@ issues:
         id: T-345
         verification: V3
         confirmation: C1
-      beads: [think-omud]
     close_when: >-
       The reply that states T-345 and shares the review's findings and questions is
       posted; the licence follow-up is owned by think-4m4e.
@@ -40375,7 +40645,6 @@ issues:
       reported:
       - result: wasted-space-half-integer-three-fifths
       - result: deficiency-three-eighths
-      beads: [think-rdf4]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: Hakkush-07/square-packing at
@@ -40461,7 +40730,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-g2jf, think-rtz9]
     - url: https://github.com/jlevy/squares/issues/1127#issuecomment-7484744064
       date: '2026-12-07'
       by: jlevy
@@ -40519,8 +40787,7 @@ issues:
     title: 'Exact side polynomials for 83, 84 and 86'
     author: JoostdeWinter
     opened: '2026-12-02'
-    state: closed
-    closed: '2026-12-07'
+    state: open
     kind: result-report
     triage: done
     summary: >-
@@ -40553,7 +40820,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-zd7q]
     - url: https://github.com/jlevy/squares/issues/1128#issuecomment-7478832402
       date: '2026-12-07'
       by: jlevy
@@ -40619,7 +40885,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-kmwe]
     - url: https://github.com/jlevy/squares/issues/1129#issuecomment-7478829896
       date: '2026-12-07'
       by: jlevy
@@ -40683,7 +40948,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-faql]
     - url: https://github.com/jlevy/squares/issues/1130#issuecomment-7487533445
       date: '2026-12-07'
       by: jlevy
@@ -40748,7 +41012,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-3huz]
     - url: https://github.com/jlevy/squares/issues/1131#issuecomment-7478831971
       date: '2026-12-07'
       by: jlevy
@@ -40810,7 +41073,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-t2ex]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: wlo2/s31-exact-proof at
@@ -40858,7 +41120,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-ofho]
     - url: https://github.com/jlevy/squares/issues/1133#issuecomment-7478831327
       date: '2026-12-07'
       by: jlevy
@@ -40921,7 +41182,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-qat9]
     - url: https://github.com/jlevy/squares/issues/1134#issuecomment-7479946709
       date: '2026-12-07'
       by: jlevy
@@ -41063,7 +41323,6 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
-      beads: [think-kfx0]
     - url: https://github.com/jlevy/squares/issues/1135#issuecomment-7477125438
       date: '2026-12-07'
       by: jlevy
