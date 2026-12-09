@@ -35,6 +35,33 @@ interface SiteTableApi {
   init(): void;
 }
 
+interface FrontierExtraCase {
+  n: number;
+  status: string;
+  reportedStatus: string;
+  upper: string;
+  upperApprox: string;
+  upperCredit: string;
+  verifiedUpper: string;
+  verifiedUpperSame: boolean;
+  lower: string;
+  lowerCredit: string;
+  verifiedLower: string;
+  verifiedLowerSame: boolean;
+  gap: string;
+  gapVal: string;
+  claimOnly: boolean;
+  isGrid: boolean;
+  caseHref: string;
+  recordLabel: string;
+}
+
+interface FrontierExtraPayload {
+  defaultMaxN: number;
+  availableMaxN: number;
+  cases: FrontierExtraCase[];
+}
+
 declare var SiteTable: SiteTableApi;
 
 /** The render-time sentinel `kpress-client.js` stands in for kpress's flattened client

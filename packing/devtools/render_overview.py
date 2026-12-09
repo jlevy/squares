@@ -1909,12 +1909,69 @@ def tutorial_page() -> Page:
     return build()
 
 
-def frontier_page() -> Page:
+def frontier_extra_files(
+    *,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    pose_bundle_files: Mapping[str, bytes] | None = None,
+    pose_bundle_dir: Path | None = None,
+    witness_manifest: Path | None = None,
+) -> dict[str, bytes]:
+    """Build optional `atlas-data/frontier-cases-325-max_n.json` bytes for extended builds."""
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    last_corpus_n = KNOWN_BEST_CORPUS.last_n
+    if (
+        available_max_n is None
+        or available_max_n <= last_corpus_n
+        or (pose_bundle_files is None and pose_bundle_dir is None and witness_manifest is None)
+    ):
+        return {}
+    from devtools.render_frontier_page import (  # noqa: PLC0415
+        frontier_extra_filename,
+        frontier_extra_json_bytes,
+    )
+
+    n_min = last_corpus_n + 1
+    data = frontier_extra_json_bytes(
+        available_max_n=available_max_n,
+        default_max_n=default_max_n,
+        n_min=n_min,
+        pose_bundle_files=pose_bundle_files,
+        pose_bundle_dir=pose_bundle_dir,
+        witness_manifest_path=witness_manifest,
+    )
+    return {frontier_extra_filename(n_min, available_max_n): data}
+
+
+def frontier_page(
+    *,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    extra_data_url: str | None = None,
+) -> Page:
     """The reported and verified bounds, with one row per tracked case."""
-    from devtools.render_frontier_page import frontier_markdown  # noqa: PLC0415
+    from devtools.render_frontier_page import (  # noqa: PLC0415
+        frontier_extra_filename,
+        frontier_markdown,
+    )
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    last_corpus_n = KNOWN_BEST_CORPUS.last_n
+    if available_max_n is not None and available_max_n > last_corpus_n:
+        extra_name = frontier_extra_filename(last_corpus_n + 1, available_max_n)
+        url = extra_data_url if extra_data_url is not None else f"{ATLAS_DATA_DIR}/{extra_name}"
+        markdown = frontier_markdown(
+            fill,
+            available_max_n=available_max_n,
+            default_max_n=default_max_n,
+            extra_data_url=url,
+        )
+    else:
+        markdown = frontier_markdown(fill)
 
     return kpress_page(
-        frontier_markdown(fill),
+        markdown,
         name=FRONTIER_META.path,
         current="frontier",
         title=FRONTIER_META.name,
@@ -1955,8 +2012,9 @@ def static_content_page(
             + speculation_rules_tag()
             + "\n"
             + favicon_html()
-            + head,
-            "BOOTSTRAP": theme_bootstrap(kpress_static()) + "\n" + _script_text(EMBED_SCRIPT),
+            + head
+            + f"\n<script>{_script_text(EMBED_SCRIPT)}</script>",
+            "BOOTSTRAP": theme_bootstrap(kpress_static()),
             "NAV": nav_html(meta.path or current),
             "RECORD": body,
             "FOOTER": colophon_html(),
@@ -2003,14 +2061,72 @@ def _case_links(page: str) -> str:
     return mark_case_links(page)
 
 
-def case_records() -> list[Page]:
+def resolve_case_manifests(
+    *,
+    witness_manifest: Path | None = None,
+    regularized_manifest: Path | None = None,
+    witness_dir: Path | None = None,
+    regularized_dir: Path | None = None,
+) -> tuple[Path | None, Path | None]:
+    """Resolve optional witness and regularization manifest paths for extended case pages."""
+    effective_witness = witness_manifest
+    if effective_witness is None and witness_dir is not None:
+        candidate = witness_dir / "manifest.json"
+        if candidate.is_file():
+            effective_witness = candidate
+    effective_reg = regularized_manifest
+    if effective_reg is None and regularized_dir is not None and regularized_dir.exists():
+        effective_reg = regularized_dir
+    return effective_witness, effective_reg
+
+
+def case_records(
+    *,
+    available_max_n: int | None = None,
+    pose_bundle_files: Mapping[str, bytes] | None = None,
+    pose_bundle_dir: Path | None = None,
+    witness_manifest: Path | None = None,
+    regularized_manifest: Path | None = None,
+    workers: int = 8,
+) -> list[Page]:
     """Each case's record file, `cases/11.html`, beside the record page: the record
     alone, which the record page and every case popover fetch
     (`render_case_pages.case_records`). Like a result's overview, a record file is not
-    among `PAGES`."""
-    from devtools.render_case_pages import case_records as build  # noqa: PLC0415
+    among `PAGES`.
 
-    return build()
+    When `available_max_n > KNOWN_BEST_CORPUS.last_n` and a pose bundle is provided,
+    links `cases/324.html` forward to `325.html` and emits `cases/325..{available_max_n}.html`
+    in parallel.
+    """
+    from devtools.render_case_pages import case_records as build  # noqa: PLC0415
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    base = build()
+    if (
+        available_max_n is None
+        or available_max_n <= KNOWN_BEST_CORPUS.last_n
+        or (pose_bundle_files is None and pose_bundle_dir is None)
+    ):
+        return base
+    from devtools import render_n1024_cases  # noqa: PLC0415
+
+    last_corpus_n = KNOWN_BEST_CORPUS.last_n
+    linked = [
+        render_n1024_cases.link_case_324_to_extended(page, next_n=last_corpus_n + 1)
+        if page.name == f"cases/{last_corpus_n}.html"
+        else page
+        for page in base
+    ]
+    extended = render_n1024_cases.render_extended_case_pages(
+        pose_bundle_files=pose_bundle_files,
+        pose_bundle_dir=pose_bundle_dir,
+        witness_manifest_path=witness_manifest,
+        regularization_manifest_path=regularized_manifest,
+        n_min=last_corpus_n + 1,
+        n_max=available_max_n,
+        workers=workers,
+    )
+    return [*linked, *extended]
 
 
 def film_markdown(*, inline: bool = False) -> str:
@@ -2105,6 +2221,13 @@ def render_all(
                     available_max_n=available_max_n,
                     default_max_n=default_max_n,
                     pose_bundle=pose_bundle,
+                )
+            )
+        elif name == "frontier.html":
+            rendered.append(
+                frontier_page(
+                    available_max_n=available_max_n,
+                    default_max_n=default_max_n,
                 )
             )
         else:
@@ -2311,18 +2434,46 @@ def render_site(
     available_max_n: int | None = None,
     default_max_n: int | None = None,
     pose_bundle: str | None = None,
+    pose_bundle_files: Mapping[str, bytes] | None = None,
+    pose_bundle_dir: Path | None = None,
+    witness_manifest: Path | None = None,
+    regularized_manifest: Path | None = None,
+    case_workers: int = 8,
 ) -> list[Page]:
     """Every page, result, case, profile and historical address this build serves."""
     from devtools.render_contributors import contributor_pages  # noqa: PLC0415
 
-    return [
-        *render_all(
+    all_pages = (
+        render_all()
+        if (available_max_n is None and default_max_n is None and pose_bundle is None)
+        else render_all(
             available_max_n=available_max_n,
             default_max_n=default_max_n,
             pose_bundle=pose_bundle,
-        ),
+        )
+    )
+    all_records = (
+        case_records()
+        if (
+            available_max_n is None
+            and pose_bundle_files is None
+            and pose_bundle_dir is None
+            and witness_manifest is None
+            and regularized_manifest is None
+        )
+        else case_records(
+            available_max_n=available_max_n,
+            pose_bundle_files=pose_bundle_files,
+            pose_bundle_dir=pose_bundle_dir,
+            witness_manifest=witness_manifest,
+            regularized_manifest=regularized_manifest,
+            workers=case_workers,
+        )
+    )
+    return [
+        *all_pages,
         *result_fragments(),
-        *case_records(),
+        *all_records,
         *contributor_pages(),
         *forwarder_pages(),
     ]
@@ -2524,6 +2675,7 @@ def write_site(
     *,
     pose_bundle_dir: Path | None = None,
     pose_bundle_files: Mapping[str, bytes] | None = None,
+    atlas_extra_files: Mapping[str, bytes] | None = None,
 ) -> None:
     """Write `files` under `output`, with the shared assets they name under `assets/`,
     and drop any result fragment, case record file, profile, profile forwarder or asset
@@ -2553,10 +2705,26 @@ def write_site(
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
     if pose_bundle_files is not None:
-        write_pose_bundle_files(output, pose_bundle_files)
+        merged = (
+            {**pose_bundle_files, **atlas_extra_files}
+            if atlas_extra_files
+            else pose_bundle_files
+        )
+        write_pose_bundle_files(output, merged)
     elif pose_bundle_dir is not None:
         _, loaded_bundle = load_pose_bundle_files(pose_bundle_dir)
-        write_pose_bundle_files(output, loaded_bundle)
+        merged = {**loaded_bundle, **atlas_extra_files} if atlas_extra_files else loaded_bundle
+        write_pose_bundle_files(output, merged)
+    elif atlas_extra_files:
+        from kpress.output import write_bytes_atomic  # noqa: PLC0415
+
+        target_dir = output / ATLAS_DATA_DIR
+        target_dir.mkdir(parents=True, exist_ok=True)
+        for name in sorted(atlas_extra_files):
+            target = target_dir / name
+            data = atlas_extra_files[name]
+            if not target.is_file() or target.read_bytes() != data:
+                write_bytes_atomic(target, data)
     from devtools.site_urls import write_crawl_files  # noqa: PLC0415
 
     write_crawl_files(output)
@@ -2630,6 +2798,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         metavar="N",
         help="initial default case horizon for atlas pages (default: site_horizons policy)",
     )
+    parser.add_argument(
+        "--witness-manifest",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help="optional manifest.json from assemble_n1024_packings.py for extended case pages",
+    )
+    parser.add_argument(
+        "--regularized-manifest",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help=(
+            "optional regularization-manifest.json (or staged regularized dir) "
+            "for extended case pages"
+        ),
+    )
+    parser.add_argument(
+        "--case-workers",
+        type=int,
+        default=8,
+        help="worker processes for rendering extended cases/325..max_n.html pages (default 8)",
+    )
     args = parser.parse_args(argv)
     if args.check_paper_titles:
         problems = paper_title_problems()
@@ -2653,14 +2844,49 @@ def main(argv: Sequence[str] | None = None) -> int:
         default_max_n=args.default_max_n,
         workers=args.pose_bundle_workers,
     )
+    effective_witness_manifest, effective_reg_manifest = resolve_case_manifests(
+        witness_manifest=args.witness_manifest,
+        regularized_manifest=args.regularized_manifest,
+        witness_dir=args.witness_dir,
+        regularized_dir=args.regularized_dir,
+    )
     output = args.output.resolve()
-    pages = render_all(
-        available_max_n=bundle.available_max_n,
-        default_max_n=bundle.default_max_n,
-        pose_bundle=bundle.pose_bundle_url,
+    pages = (
+        render_all()
+        if (
+            bundle.available_max_n is None
+            and bundle.default_max_n is None
+            and bundle.pose_bundle_url is None
+        )
+        else render_all(
+            available_max_n=bundle.available_max_n,
+            default_max_n=bundle.default_max_n,
+            pose_bundle=bundle.pose_bundle_url,
+        )
     )
     fragments = result_fragments()
-    records = case_records()
+    records = (
+        case_records()
+        if (
+            bundle.available_max_n is None
+            and bundle.files is None
+            and effective_witness_manifest is None
+            and effective_reg_manifest is None
+        )
+        else case_records(
+            available_max_n=bundle.available_max_n,
+            pose_bundle_files=bundle.files,
+            witness_manifest=effective_witness_manifest,
+            regularized_manifest=effective_reg_manifest,
+            workers=args.case_workers,
+        )
+    )
+    extra_frontier = frontier_extra_files(
+        available_max_n=bundle.available_max_n,
+        default_max_n=bundle.default_max_n,
+        pose_bundle_files=bundle.files,
+        witness_manifest=effective_witness_manifest,
+    )
     contributors = contributor_pages()
     forwarders = forwarder_pages()
     if args.check:
@@ -2709,7 +2935,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             if not (output / name).is_file() or (output / name).read_bytes() != data
         ]
         if bundle.files is not None:
-            stale += stale_pose_bundle_files(output, bundle.files)
+            merged_atlas = (
+                {**bundle.files, **extra_frontier} if extra_frontier else bundle.files
+            )
+            stale += stale_pose_bundle_files(output, merged_atlas)
+        elif extra_frontier:
+            stale += [
+                f"{ATLAS_DATA_DIR}/{name}"
+                for name, data in sorted(extra_frontier.items())
+                if not (output / ATLAS_DATA_DIR / name).is_file()
+                or (output / ATLAS_DATA_DIR / name).read_bytes() != data
+            ]
         if stale:
             print(f"stale or missing: {', '.join(stale)}", file=sys.stderr)
             return 1
@@ -2723,6 +2959,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         output,
         [*pages, *fragments, *records, *contributors, *forwarders],
         pose_bundle_files=bundle.files,
+        atlas_extra_files=extra_frontier or None,
     )
     for page in pages:
         print(f"wrote {output / page.name} ({len(page.html) // 1024} KB)")

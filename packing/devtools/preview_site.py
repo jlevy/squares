@@ -189,17 +189,34 @@ def build(
     skip: set[str],
     *,
     pose_bundle_dir: Path | None = None,
+    witness_dir: Path | None = None,
+    regularized_dir: Path | None = None,
+    witness_manifest: Path | None = None,
+    regularized_manifest: Path | None = None,
     available_max_n: int | None = None,
     default_max_n: int | None = None,
-) -> None:
+    case_workers: int = 8,
+) -> int | None:
     output.mkdir(parents=True, exist_ok=True)
+    effective_available_max_n: int | None = available_max_n
     if render_overview.N11_LOWER_BOUNDS_EXPLAINER not in skip:
         build_lower_bounds_explainer(output)
     if "pages" not in skip:
         bundle = render_overview.resolve_pose_bundle(
             pose_bundle_dir=pose_bundle_dir,
+            witness_dir=witness_dir,
+            regularized_dir=regularized_dir,
             available_max_n=available_max_n,
             default_max_n=default_max_n,
+        )
+        effective_available_max_n = bundle.available_max_n
+        effective_witness_manifest, effective_reg_manifest = (
+            render_overview.resolve_case_manifests(
+                witness_manifest=witness_manifest,
+                regularized_manifest=regularized_manifest,
+                witness_dir=witness_dir,
+                regularized_dir=regularized_dir,
+            )
         )
         pages = render_overview.render_all(
             available_max_n=bundle.available_max_n,
@@ -207,7 +224,19 @@ def build(
             pose_bundle=bundle.pose_bundle_url,
         )
         fragments = render_overview.result_fragments()
-        records = render_overview.case_records()
+        records = render_overview.case_records(
+            available_max_n=bundle.available_max_n,
+            pose_bundle_files=bundle.files,
+            witness_manifest=effective_witness_manifest,
+            regularized_manifest=effective_reg_manifest,
+            workers=case_workers,
+        )
+        extra_frontier = render_overview.frontier_extra_files(
+            available_max_n=bundle.available_max_n,
+            default_max_n=bundle.default_max_n,
+            pose_bundle_files=bundle.files,
+            witness_manifest=effective_witness_manifest,
+        )
         from devtools.render_contributors import contributor_pages  # noqa: PLC0415
 
         contributors = contributor_pages()
@@ -216,6 +245,7 @@ def build(
             output,
             [*pages, *fragments, *records, *contributors, *forwarders],
             pose_bundle_files=bundle.files,
+            atlas_extra_files=extra_frontier or None,
         )
         for page in pages:
             print(f"wrote {output / page.name}")
@@ -240,6 +270,7 @@ def build(
         site_urls.write_crawl_files(output)
     for old in copy_moved_files(output):
         print(f"copied {output / old}, the address a file had before it moved")
+    return effective_available_max_n
 
 
 def missing_links(output: Path) -> list[str]:
@@ -792,6 +823,27 @@ def _site_page(name: str) -> str:
     return name
 
 
+_EXTENDED_CASE_UNREGISTERED = re.compile(r"^site cases/(\d+)\.html: unregistered file$")
+
+
+def is_allowed_preview_unregistered(
+    line: str,
+    *,
+    allow_bundle: bool,
+    extended_max_n: int | None,
+    corpus_last_n: int,
+) -> bool:
+    """Allow expected preview pose-bundle and extended `cases/325..max_n.html` outputs."""
+    bundle_prefix = f"site {render_overview.ATLAS_DATA_DIR}/"
+    if allow_bundle and line.startswith(bundle_prefix) and line.endswith(": unregistered file"):
+        return True
+    if extended_max_n is not None and extended_max_n > corpus_last_n:
+        match = _EXTENDED_CASE_UNREGISTERED.fullmatch(line)
+        if match is not None and corpus_last_n < int(match.group(1)) <= extended_max_n:
+            return True
+    return False
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
@@ -849,17 +901,59 @@ def main(argv: list[str] | None = None) -> int:
         metavar="N",
         help="initial default case horizon for atlas pages (forwarded to render_overview)",
     )
+    parser.add_argument(
+        "--witness-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help="optional staged Witness/v2 directory (forwarded to render_overview)",
+    )
+    parser.add_argument(
+        "--regularized-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help="optional staged regularized views/flip directory (forwarded to render_overview)",
+    )
+    parser.add_argument(
+        "--witness-manifest",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help="optional manifest.json from assemble_n1024_packings.py for extended case pages",
+    )
+    parser.add_argument(
+        "--regularized-manifest",
+        type=Path,
+        default=None,
+        metavar="PATH",
+        help=(
+            "optional regularization-manifest.json (or staged regularized dir) "
+            "for extended case pages"
+        ),
+    )
+    parser.add_argument(
+        "--case-workers",
+        type=int,
+        default=8,
+        help="worker processes for rendering extended cases/325..max_n.html pages (default 8)",
+    )
     args = parser.parse_args(argv)
     output = args.output.resolve()
     if output == (PACKING / "site").resolve():
         parser.error("the preview never writes into packing/site/")
 
-    build(
+    built_max_n = build(
         output,
         set(args.skip),
         pose_bundle_dir=args.pose_bundle_dir,
+        witness_dir=args.witness_dir,
+        regularized_dir=args.regularized_dir,
+        witness_manifest=args.witness_manifest,
+        regularized_manifest=args.regularized_manifest,
         available_max_n=args.available_max_n,
         default_max_n=args.default_max_n,
+        case_workers=args.case_workers,
     )
     status = 0
     for problem in missing_links(output):
@@ -878,18 +972,32 @@ def main(argv: list[str] | None = None) -> int:
     )
     from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
 
-    has_preview_pose_bundle = args.pose_bundle_dir is not None or (
-        args.available_max_n is not None and args.available_max_n > KNOWN_BEST_CORPUS.last_n
+    extended_max_n = (
+        built_max_n
+        if (built_max_n is not None and built_max_n > KNOWN_BEST_CORPUS.last_n)
+        else (
+            args.available_max_n
+            if (
+                args.available_max_n is not None
+                and args.available_max_n > KNOWN_BEST_CORPUS.last_n
+            )
+            else None
+        )
     )
-    bundle_prefix = f"site {render_overview.ATLAS_DATA_DIR}/"
+    has_preview_pose_bundle = (
+        args.pose_bundle_dir is not None
+        or args.witness_dir is not None
+        or extended_max_n is not None
+    )
     for passed, line in check_published_site.local_site_checks(
         output, partial=bool(args.skip), producers=producers if args.skip else ()
     ):
         if not passed:
-            if (
-                has_preview_pose_bundle
-                and line.startswith(bundle_prefix)
-                and line.endswith(": unregistered file")
+            if is_allowed_preview_unregistered(
+                line,
+                allow_bundle=has_preview_pose_bundle,
+                extended_max_n=extended_max_n,
+                corpus_last_n=KNOWN_BEST_CORPUS.last_n,
             ):
                 continue
             print(f"problem: {line}", file=sys.stderr)
