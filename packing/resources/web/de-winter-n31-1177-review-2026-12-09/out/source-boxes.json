@@ -1,0 +1,16 @@
+{
+ "program": "r1177_source_boxes.py",
+ "rows": 4988,
+ "rows_with_every_premise_true": 4988,
+ "failures": [],
+ "nodes_replaced_by_a_nearby_rational": 798,
+ "least_octagon_slack": {
+  "tau_minus_need": 8.495042811798742e-10,
+  "row": [
+   0,
+   10368,
+   650
+  ]
+ },
+ "eta": "481/4000000"
+}

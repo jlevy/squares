@@ -1,0 +1,24 @@
+{
+ "program": "r1177_ladder.py",
+ "eta": "481/4000000",
+ "total": "none",
+ "rungs": [
+  {
+   "factor": "1",
+   "eta": "481/4000000",
+   "side": "11956481/2000000",
+   "side_float": 5.9782405,
+   "default_verdicts": {
+    "REFUSED_CORE": 457,
+    "DECIDED": 5467,
+    "VACUOUS": 1
+   },
+   "cpu_seconds": 207.7,
+   "refined_leaf_verdicts": {
+    "DECIDED": 7318
+   },
+   "status": "DECIDED",
+   "undecided": 0
+  }
+ ]
+}

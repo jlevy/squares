@@ -1,0 +1,23 @@
+{
+    "program": "r1177_corner.py",
+    "claimed_side": "11956481/2000000",
+    "corner_square_capture_raised_field": 1.0000383374035604,
+    "corner_square_margin_raised_field": 3.8337403560336355e-05,
+    "corner_square_capture_exact": {
+        "float": 1.0000383374035604
+    },
+    "corner_square_capture_unraised_field": 1.0000380148428076,
+    "same_square_at_zero_padding": 1.0016002559272126,
+    "grid": "1/1000000000",
+    "last_side_on_the_grid_where_it_captures_at_least_1": [
+        "2989120337/500000000",
+        5.978240674
+    ],
+    "first_side_on_the_grid_where_it_captures_less_than_1": [
+        "239129627/40000000",
+        5.978240675
+    ],
+    "capture_there": 0.9999999580667309,
+    "first_failing_side_minus_claimed_side": 1.75e-07,
+    "share_of_the_claimed_gain": 0.0007276507276507277
+}

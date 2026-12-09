@@ -1,0 +1,172 @@
+{
+    "program": "r1177_ladder.py",
+    "eta": "481/4000000",
+    "total": "30999999999/1000000000",
+    "rungs": [
+        {
+            "factor": "101/100",
+            "eta": "48581/400000000",
+            "side": "1195648581/200000000",
+            "side_float": 5.978242905,
+            "default_verdicts": {
+                "REFUTED_SQUARE": 1,
+                "REFUSED_CORE": 472,
+                "DECIDED": 5451,
+                "VACUOUS": 1
+            },
+            "cpu_seconds": 164.4,
+            "status": "REFUTED",
+            "refuted_bins": 1,
+            "least_square_witness": {
+                "bin": [
+                    "0",
+                    "1/28600",
+                    "0",
+                    "99993/100000"
+                ],
+                "tangent": "0",
+                "centre": [
+                    "2191248581/400000000",
+                    "2191248581/400000000"
+                ],
+                "exact": {
+                    "float": 0.9995108956602765
+                },
+                "capture": 0.9995108956602765,
+                "crosses_old_wall": true
+            }
+        },
+        {
+            "factor": "102/100",
+            "eta": "24531/200000000",
+            "side": "597824531/100000000",
+            "side_float": 5.97824531,
+            "default_verdicts": {
+                "REFUTED_SQUARE": 1,
+                "REFUSED_CORE": 485,
+                "DECIDED": 5438,
+                "VACUOUS": 1
+            },
+            "cpu_seconds": 159.3,
+            "status": "REFUTED",
+            "refuted_bins": 1,
+            "least_square_witness": {
+                "bin": [
+                    "0",
+                    "1/28600",
+                    "0",
+                    "99993/100000"
+                ],
+                "tangent": "0",
+                "centre": [
+                    "1095624531/200000000",
+                    "1095624531/200000000"
+                ],
+                "exact": {
+                    "float": 0.9988857496584164
+                },
+                "capture": 0.9988857496584164,
+                "crosses_old_wall": true
+            }
+        },
+        {
+            "factor": "105/100",
+            "eta": "10101/80000000",
+            "side": "239130101/40000000",
+            "side_float": 5.978252525,
+            "default_verdicts": {
+                "REFUTED_SQUARE": 1,
+                "REFUSED_CORE": 523,
+                "DECIDED": 5400,
+                "VACUOUS": 1
+            },
+            "cpu_seconds": 164.7,
+            "status": "REFUTED",
+            "refuted_bins": 1,
+            "least_square_witness": {
+                "bin": [
+                    "0",
+                    "1/28600",
+                    "0",
+                    "99993/100000"
+                ],
+                "tangent": "0",
+                "centre": [
+                    "438250101/80000000",
+                    "438250101/80000000"
+                ],
+                "exact": {
+                    "float": 0.9968245709105804
+                },
+                "capture": 0.9968245709105804,
+                "crosses_old_wall": true
+            }
+        },
+        {
+            "factor": "11/10",
+            "eta": "5291/40000000",
+            "side": "119565291/20000000",
+            "side_float": 5.97826455,
+            "default_verdicts": {
+                "REFUTED_SQUARE": 27,
+                "REFUSED_CORE": 556,
+                "DECIDED": 5341,
+                "VACUOUS": 1
+            },
+            "cpu_seconds": 160.2,
+            "status": "REFUTED",
+            "refuted_bins": 27,
+            "least_square_witness": {
+                "bin": [
+                    "0",
+                    "1/28600",
+                    "0",
+                    "99993/100000"
+                ],
+                "tangent": "0",
+                "centre": [
+                    "219125291/40000000",
+                    "219125291/40000000"
+                ],
+                "exact": {
+                    "float": 0.991088098516597
+                },
+                "capture": 0.991088098516597,
+                "crosses_old_wall": true
+            }
+        },
+        {
+            "factor": "3/2",
+            "eta": "1443/8000000",
+            "side": "23913443/4000000",
+            "side_float": 5.97836075,
+            "default_verdicts": {
+                "REFUTED_SQUARE": 115,
+                "REFUSED_CORE": 950,
+                "DECIDED": 4859,
+                "VACUOUS": 1
+            },
+            "cpu_seconds": 187.7,
+            "status": "REFUTED",
+            "refuted_bins": 115,
+            "least_square_witness": {
+                "bin": [
+                    "0",
+                    "1/28600",
+                    "0",
+                    "99993/100000"
+                ],
+                "tangent": "0",
+                "centre": [
+                    "43825443/8000000",
+                    "3998557/8000000"
+                ],
+                "exact": {
+                    "float": 0.9423640414182658
+                },
+                "capture": 0.9423640414182658,
+                "crosses_old_wall": true
+            }
+        }
+    ]
+}
