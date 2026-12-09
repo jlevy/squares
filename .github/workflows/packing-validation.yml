@@ -449,7 +449,7 @@ jobs:
           --skip "slow behavioral tests"
           --skip "single-square translation escape screen"
           --skip "threshold dilation-limit record, 1440 steps"
-          --skip "known-best n=1..324 atlas rebuild"
+          --skip "known-best atlas rebuild"
           --skip "finer-net dilation-limit record, 720 steps"
           --skip "exact rational grid replay"
           --skip "regularized atlas views re-derive exactly"
@@ -701,7 +701,7 @@ jobs:
         run: >-
           uv run --frozen --all-extras --group dev
           packing-validate
-          --only "known-best n=1..324 atlas rebuild"
+          --only "known-best atlas rebuild"
           --only "finer-net dilation-limit record, 720 steps"
           --only "exact rational grid replay"
           --jobs 1 --inner-jobs 2

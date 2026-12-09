@@ -967,7 +967,7 @@ def test_known_best_composite_contains_every_case_and_square() -> None:
     # The pin the quick lane's four composite tests stand on: they read the retained
     # vector, and this is where "retained" and "built" are made one thing inside pytest.
     # Free here -- the build above is already paid -- and checked again from the other
-    # side by the full gate's `known-best n=1..324 atlas rebuild` step. A composite that
+    # side by the full gate's `known-best atlas rebuild` step. A composite that
     # trails the pin may differ from the rebuild (`sqpack.release`, rule 5), and then the
     # quick lane's tests describe the drawing as it was released.
     if identity.current or not COMPOSITES_MAY_TRAIL:

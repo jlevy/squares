@@ -5240,7 +5240,7 @@ def check_sample(stride: int = ATLAS_SAMPLE_STRIDE, workers: int = 1) -> None:
     the cases the stride skips, and the composite SVGs' own bytes beyond their canvas,
     visible claim labels, dateline, version stamp and record of the data they were drawn
     from, and export receipts (`composite_findings`). Both are
-    covered by `known-best n=1..324 atlas rebuild` on the deferred surface, which is the
+    covered by `known-best atlas rebuild` on the deferred surface, which is the
     exact complement
     `test_the_deep_gate_runs_exactly_what_the_pull_request_surface_defers` holds.
     """

@@ -49,6 +49,7 @@ from sqpack.known_best import (
     KNOWN_BEST_COMPOSITES,
     KNOWN_BEST_CORPUS,
     SCREEN_SAMPLE_STRIDE,
+    sample_strides_for_corpus,
     sampled_numbers,
     sorted_case_paths,
 )
@@ -137,6 +138,12 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     "n=1..100": (50, 48, 0),
     "n=1..200": (134, 124, 0),
     "n=1..324": (242, 224, 0),
+    # Readiness tripwire for n = 1..1024: n = 1..324 (242, 224, 0) plus the 700
+    # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
+    # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
+    # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
+    # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
+    "n=1..1024": (886, 840, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the
@@ -146,6 +153,7 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
     "n=1..100": (),
     "n=1..200": (),
     "n=1..324": (),
+    "n=1..1024": (),
 }
 #: (records with a separating square, those squares, records with any translating
 #: square, those squares). Re-measured on 2026-09-29 for the 50 records T-056 and T-057
@@ -353,8 +361,9 @@ UNDETERMINED_BY_MISS = (28, 308)
 #: written down in one tool and asserted in the gate would be two numbers that agree by
 #: habit. The two strides and `sampled_numbers` live in `sqpack.known_best` for that
 #: reason, and the counts below reach the output lines the two steps match on.
-SAMPLED_ATLAS_CASES = sampled_numbers(KNOWN_BEST_CORPUS, ATLAS_SAMPLE_STRIDE)
-SAMPLED_SCREEN_RECORDS = sampled_numbers(KNOWN_BEST_CORPUS, SCREEN_SAMPLE_STRIDE)
+CORPUS_SAMPLE_STRIDES = sample_strides_for_corpus(KNOWN_BEST_CORPUS)
+SAMPLED_ATLAS_CASES = sampled_numbers(KNOWN_BEST_CORPUS, CORPUS_SAMPLE_STRIDES.atlas)
+SAMPLED_SCREEN_RECORDS = sampled_numbers(KNOWN_BEST_CORPUS, CORPUS_SAMPLE_STRIDES.screen)
 
 PROJECT_ROOT = configured_project_root()
 REPOSITORY_ROOT = PROJECT_ROOT.parent
@@ -2651,7 +2660,7 @@ def _known_best_atlas(context: Context) -> str:
     the cases rebuilt byte for byte. Exact run 35123561888 later measured the sample at
     113.69s and the seven independent record checks at 16.30s after it. They now run as
     two command groups under this same step, so the record tail fits beneath the sample
-    without changing the tier or moving a check. `known-best n=1..324 atlas rebuild` on
+    without changing the tier or moving a check. `known-best atlas rebuild` on
     the deferred surface is the rest, and `benchmarks/gate-cost-at-324/` retains the
     earlier readings.
 
@@ -4126,16 +4135,29 @@ def _regularized_atlas_drawings(context: Context) -> str:
 
 
 def _default_drawings(context: Context) -> str:
-    # About 35 cpu-seconds: 24 s of wall at two workers and 42 s in the records tier on a
-    # loaded four-core host (2026-10-15 and 16, 92 views and all 324 counts), the tier's
-    # slowest step and well inside its 300 s ceiling: every view the regularized layer
-    # draws, and its house drawing, measured again on the improvement rule's goals and
-    # decided under the policy's sections 11 and 12, and every other count's house
-    # drawing measured for its regularization state, then compared with the retained
-    # record the site and the posters draw from. A regularized default that the rule
-    # refuses, a stale record (a state decided on an older witness among them), or a
+    # About 35 cpu-seconds at n=1..324: 24 s of wall at two workers and 42 s in the
+    # records tier on a loaded four-core host (2026-10-15 and 16, 92 views and all 324
+    # counts), the tier's slowest step and well inside its 300 s ceiling: every view the
+    # regularized layer draws, and its house drawing, measured again on the improvement
+    # rule's goals and decided under the policy's sections 11 and 12, and every other
+    # count's house drawing measured for its regularization state, then compared with the
+    # retained record the site and the posters draw from. A regularized default that the
+    # rule refuses, a stale record (a state decided on an older witness among them), or a
     # policy goal list that differs from the goals the code judges fails it; the counts
-    # that keep the house picture are listed and fail nothing.
+    # that keep the house picture are listed and fail nothing. When KNOWN_BEST_CORPUS
+    # widens beyond 324, `sample_strides_for_corpus` switches this PR check to `--sample`
+    # so serial wall time stays inside the OR-14 / OR-17 ceiling.
+    strides = sample_strides_for_corpus(KNOWN_BEST_CORPUS)
+    if strides.default_drawings > 1:
+        output = _module(
+            context,
+            "devtools.default_drawings",
+            "--check",
+            "--sample",
+            str(strides.default_drawings),
+        )
+        _require_text(output, "default drawings sample check passed")
+        return output
     output = _module(context, "devtools.default_drawings", "--check")
     _require_text(output, "default drawings check passed")
     return output
@@ -5007,7 +5029,7 @@ STEPS: tuple[Step, ...] = (
     # move on a split is to give both halves the parent's set and narrow later with a
     # measurement.
     Step(
-        "known-best n=1..324 atlas rebuild",
+        "known-best atlas rebuild",
         _known_best_atlas_rebuild,
         touches=(
             *_CORE,

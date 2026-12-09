@@ -12,7 +12,7 @@ from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcon
 from enum import StrEnum
 from fractions import Fraction
 from itertools import pairwise
-from math import isqrt
+from math import ceil, isqrt
 from pathlib import Path
 from typing import Any, Literal
 from xml.etree import ElementTree as ET
@@ -432,7 +432,91 @@ def sorted_case_paths(paths: Iterable[Path]) -> list[Path]:
     return sorted(paths, key=lambda path: (case_number_from_path(path), path.name, str(path)))
 
 
-ATLAS_SAMPLE_STRIDE = 9
+@dataclass(frozen=True)
+class SampleStrides:
+    """Pull-request sample strides for the four corpus-scaling checks.
+
+    Each stride keeps its pull-request check's sampled square work comparable to the
+    measured ``n = 1..324`` baseline so the PR surface stays inside the OR-14 / OR-17
+    wall ceiling (~2-2.5 min) as ``KNOWN_BEST_CORPUS`` widens.
+    """
+
+    atlas: int
+    screen: int
+    grid: int
+    default_drawings: int
+
+    def __post_init__(self) -> None:
+        for field_name in ("atlas", "screen", "grid", "default_drawings"):
+            value = getattr(self, field_name)
+            if type(value) is not int or value < 1:
+                raise ValueError(f"{field_name} sample stride must be a positive integer")
+
+
+#: Measured n = 1..324 PR sample strides:
+#:   - atlas=9: 36 of 324 cases (1, 10, ..., 316), sum(n) = 5,706 squares.
+#:   - screen=27: 12 of 324 records (1, 28, ..., 298), sum(n) = 1,794, sum(n^2) = 372,450.
+#:   - grid=9: every 9th grid witness (34 of 305 at widening, 20 of 172 today).
+#:   - default_drawings=1: all 324 counts (sum(n) = 52,650, ~35 cpu-s).
+N324_SAMPLE_STRIDES = SampleStrides(
+    atlas=9,
+    screen=27,
+    grid=9,
+    default_drawings=1,
+)
+
+#: Tuned n = 1..1024 PR sample strides keeping PR wall inside the OR-14 / OR-17 ceiling
+#: (~2-2.5 min) when KNOWN_BEST_CORPUS widens from 324 (52,650 squares) to 1,024 (524,800
+#: squares, ~9.97x linear-in-n work and ~31.47x quadratic-in-n work):
+#:   - atlas=100: 11 of 1,024 cases (1, 101, ..., 1001), sum(n) = 5,511 squares (0.97x of
+#:     324's 5,706; reaches the 4-digit n >= 1000 regime while staying under the census floor).
+#:   - screen=256: 4 of 1,024 records (1, 257, 513, 769), sum(n) = 1,540 (0.86x of 324's
+#:     1,794), sum(n^2) = 920,580; max single record n = 769 (~100s local / ~125s CI at 2
+#:     workers, avoiding n > 800 whose O(n^2) replay would breach the 150s OR-14 ceiling).
+#:   - grid=90: every 90th grid case (at most 12 of 1,024, sum(n) <= 5,952; ~6 of ~466
+#:     expected grid cases in 1..1024, sum(n) ~ 3,100, ~4s serial inside exact verification).
+#:   - default_drawings=16: 64 strided counts (1, 17, ..., 1009) plus endpoint n = 1024 =
+#:     65 counts, sum(n) = 33,344 (0.63x of 324's 52,650; ~0.69x of view+house measurements
+#:     accounting for ~508 regularized views in 1..1024).
+N1024_SAMPLE_STRIDES = SampleStrides(
+    atlas=100,
+    screen=256,
+    grid=90,
+    default_drawings=16,
+)
+
+_N324_BASELINE_SQUARES = CorpusRange(first_n=1, last_n=324).square_count
+_N1024_BASELINE_SQUARES = CorpusRange(first_n=1, last_n=1024).square_count
+
+
+def sample_strides_for_corpus(corpus: CorpusRange) -> SampleStrides:
+    """Return PR-surface sample strides calibrated to ``corpus``.
+
+    Preserves the exact measured legacy strides for ``corpus.last_n <= 324``, returns the
+    tuned ``N1024_SAMPLE_STRIDES`` for ``324 < corpus.last_n <= 1024``, and scales
+    monotonically for larger ranges so PR sample work stays bounded as the corpus grows.
+    """
+    if corpus.last_n <= 324:
+        return N324_SAMPLE_STRIDES
+    if corpus.last_n <= 1024:
+        return N1024_SAMPLE_STRIDES
+    linear_scale = ceil(corpus.square_count / _N324_BASELINE_SQUARES)
+    dd_scale = ceil(corpus.square_count / _N1024_BASELINE_SQUARES)
+    quadratic_scale = ceil((corpus.last_n / 1024) ** 2)
+    return SampleStrides(
+        atlas=max(N1024_SAMPLE_STRIDES.atlas, N324_SAMPLE_STRIDES.atlas * linear_scale),
+        screen=max(N1024_SAMPLE_STRIDES.screen, N1024_SAMPLE_STRIDES.screen * quadratic_scale),
+        grid=max(N1024_SAMPLE_STRIDES.grid, N324_SAMPLE_STRIDES.grid * linear_scale),
+        default_drawings=max(
+            N1024_SAMPLE_STRIDES.default_drawings,
+            N1024_SAMPLE_STRIDES.default_drawings * dd_scale,
+        ),
+    )
+
+
+_LIVE_SAMPLE_STRIDES = sample_strides_for_corpus(KNOWN_BEST_CORPUS)
+
+ATLAS_SAMPLE_STRIDE: int = _LIVE_SAMPLE_STRIDES.atlas
 """How the sampled atlas check chooses the cases it rebuilds: every ninth, from the first.
 
 A fixed stride rather than a count or a random draw, and both halves of that are about
@@ -449,10 +533,11 @@ beside it in the same run, so it does set the tier's wall, by about a third of t
 rather than by a multiple of it, and the tier came in at 28 per cent of its ceiling. A
 denser sample would start spending that headroom on cases the deferred rebuild already
 covers; a sparser one would buy back a tier wall that is not the surface's floor
-anyway.
+anyway. Derived from `sample_strides_for_corpus(KNOWN_BEST_CORPUS)` so widening to 1024
+switches automatically to `N1024_SAMPLE_STRIDES.atlas` (100).
 """
 
-SCREEN_SAMPLE_STRIDE = 27
+SCREEN_SAMPLE_STRIDE: int = _LIVE_SAMPLE_STRIDES.screen
 """The same idea for the translation-escape screen, at a third of the density.
 
 Different because the cost is different, not because the two disagree about sampling. A
@@ -467,11 +552,12 @@ pull request pays here, and the rest of `check_sample` compares the retained doc
 against itself. Twelve records spread over the whole range is a tripwire for anything
 global -- a changed tolerance, a changed witness, a changed algorithm -- and it is not a
 substitute for `single-square translation escape screen`, which re-screens all 324 on the
-deferred surface.
+deferred surface. Derived from `sample_strides_for_corpus(KNOWN_BEST_CORPUS)` so
+widening to 1024 switches automatically to `N1024_SAMPLE_STRIDES.screen` (256).
 """
 
 
-GRID_SAMPLE_STRIDE = 9
+GRID_SAMPLE_STRIDE: int = _LIVE_SAMPLE_STRIDES.grid
 """The same idea again, for the exact rational grid replay in `check_basic_bounds`.
 
 Nine, like the atlas and unlike the screen, and it is set against the `checks` job rather
@@ -493,7 +579,20 @@ The stride is over the grid cases themselves rather than over `KNOWN_BEST_CORPUS
 because which cases claim `E-basic-grid-upper` is a frontier fact that falls as
 constructions are found: 305 of 324 today, and a case that stops claiming it stops being
 this check's business. Striding the corpus range would thin the sample by however many
-non-grid cases it happened to land on.
+non-grid cases it happened to land on. Derived from
+`sample_strides_for_corpus(KNOWN_BEST_CORPUS)` so widening to 1024 switches automatically
+to `N1024_SAMPLE_STRIDES.grid` (90).
+"""
+
+
+DEFAULT_DRAWINGS_SAMPLE_STRIDE: int = _LIVE_SAMPLE_STRIDES.default_drawings
+"""Sample stride for `devtools.default_drawings --check --sample`.
+
+At `n = 1..324` (`stride = 1`), measuring all 324 counts costs ~35 cpu-seconds (~52,650
+squares across 324 houses and ~102 drawn views), which fits inside both `--records` and
+`--checks` without thinning. At `n = 1..1024` (524,800 squares), `sample_strides_for_corpus`
+returns `16` (65 counts including both endpoints, 33,344 squares) so the PR check stays
+below the `n = 1..324` serial cost while the full check moves to the deferred surface.
 """
 
 

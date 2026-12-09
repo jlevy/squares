@@ -49,6 +49,7 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
     "n=1..100": (50, 50),
     "n=1..200": (66, 134),
     "n=1..324": (82, 242),
+    "n=1..1024": (138, 886),
 }
 
 # Source-reported closures from T-062 to T-064, and T-066 and T-067 at n = 59 and 77,
@@ -67,6 +68,7 @@ REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
     "n=1..100": (52, 48),
     "n=1..200": (76, 124),
     "n=1..324": (100, 224),
+    "n=1..1024": (184, 840),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"
@@ -3914,7 +3916,7 @@ def test_the_pull_request_surface_defers_only_what_was_measured() -> None:
       also within 134s of the gate's own 900s per-step subprocess timeout on a box faster
       than CI's, which is a step that has stopped fitting rather than one that is merely
       dear.
-    - `known-best n=1..324 atlas rebuild` at **691.19s** of that step's 703.28s, against
+    - `known-best atlas rebuild` (at `n=1..324`) at **691.19s** of that step's 703.28s, against
       75.88s for the whole step at `n=1..100`. The seam is measured, not guessed: the
       seven other subcommands in the step cost 12.09s between them, and five of them are
       pinned at `CALIBRATION_CORPUS` by `D4` and cannot grow with the corpus at all.
@@ -4076,7 +4078,7 @@ def test_the_pull_request_surface_defers_only_what_was_measured() -> None:
         "negative controls",
         "n=40 rigidity bracket still reproduces",
         "slow behavioral tests",
-        "known-best n=1..324 atlas rebuild",
+        "known-best atlas rebuild",
         "single-square translation escape screen",
         "exact rational grid replay",
         "finer-net dilation-limit record, 720 steps",

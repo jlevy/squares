@@ -850,7 +850,7 @@ PRUNE = frozenset(
         # 42,441,211 bytes against a 41,943,040 cap. They are the direct analogue of the
         # prospective renderings already listed here: generated SVG output, checked by the
         # `deterministic SVG rendering`, `known-best atlas records and sample` and
-        # `known-best n=1..324 atlas rebuild` steps, and named by
+        # `known-best atlas rebuild` steps, and named by
         # no control in `controls.yaml`. The two controls that do target
         # `atlas/known-best/` reach small JSON files at its top level, which stay.
         #
