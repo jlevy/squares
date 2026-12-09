@@ -58670,35 +58670,14 @@ results:
     registered: '2026-12-08'
     landed: '2026-12-08'
     headline: Exact degree-2,128 side polynomial, S_2128 Galois group, and contact obstruction at n = 146
-    claim: 'Joost de Winter''s exact algebraic characterization of 8 December 2026 (JoostdeWinter/square-packing@ea30ecbc,
-      attachments/exact-146.zip, jlevy/squares#1163) shows that the exact algebraic side of Evan Daniel''s
-      registered 146-square packing T-187 (W-known-best-n146) is root #35 of 56 real roots of a primitive
-      irreducible degree-2,128 integer polynomial P_146(W) (height 2,489 digits) with full symmetric Galois
-      group S_2128, about 12.583782190151860342166670775175... (1.25837821901707e-19 below T-187''s rational
-      house side), so the side cannot be written with radicals. All 146 square centers and basis vectors lie
-      in the side field Q(W) (23 active slide pivots strictly nonzero; free tiles and fixed slides explicit
-      rationals), with all 584 wall inequalities and all 10,585 unordered pair inequalities satisfied at zero
-      tolerance (all 29 active system.json polynomials proved identically zero modulo reduced.json). Under the
-      stated orientation, center-projection, and 24 signed-contact conditions on 35 tiles (20 participating
-      slides, 111 squares free), the container side is globally at least the attained value. No new layout
-      or unrestricted global optimality is claimed, and T-187 remains the rational house at n = 146.
+    claim: |
+      Joost de Winter's exact algebraic characterization of 8 December 2026 (issue 1163) shows that the exact algebraic side of Evan Daniel's registered 146-square packing T-187 (W-known-best-n146) is root #35 of 56 real roots of a primitive irreducible degree-2,128 integer polynomial P_146(W) (height 2,489 digits) with full symmetric Galois group S_2128, about 12.583782190151860342166670775175... (1.25837821901707e-19 below T-187's rational house side), so the side cannot be written with radicals.
 
+      All 146 square centers and basis vectors lie in the side field Q(W) (23 active slide pivots strictly nonzero; free tiles and fixed slides explicit rationals), with all 584 wall inequalities and all 10,585 unordered pair inequalities satisfied at zero tolerance (all 29 active system polynomials proved identically zero modulo the reduced system). Under the stated orientation, center-projection, and 24 signed-contact conditions on 35 tiles (20 participating slides, 111 squares free), the container side is globally at least the attained value. No new layout or unrestricted global optimality is claimed, and T-187 remains the rational house at n = 146.
 
-      The blind Stage 4 review of 8 December 2026 independently and deterministically verified every
-      load-bearing link in clean-room Python 3.14.7 and C++17 with zero python-flint, zero producer code,
-      and zero Monte Carlo steps: archive provenance, primitivity, exact 2x2 angle-to-side norm over Z[y],
-      irreducibility and G = S_2128 on disjoint fresh primes (1009, 1013, 1019, 1051, with 1,091-cycle at
-      p = 1051 matching P_146), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real
-      roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic
-      408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 exact evaluations, 0 mismatches,
-      stratum factors nonzero on a*), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs,
-      zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global
-      35-tile/24-contact obstruction (unique exceptional parameter a_exc ~ 0.2233570107 with disc < -23.56,
-      zero real b-roots at a = 1/5 and 1/4, plus pointwise competing-axis blocking >= 4.686e-7 and 24
-      strictly positive dual stresses at the stationary endpoint), D_4 = id standing-house comparison against
-      W-known-best-n146 (max center move 1.498e-19, max tilted turn 8.146e-36 rad), and sharp negative
-      controls. Scope exclusion (review F-3): open-contact neighborhood box replay (10^-8/10^-9 radii) was
-      checked pointwise rather than uniformly across the declared boxes.'
+      The blind Stage 4 review of 8 December 2026 independently and deterministically verified every load-bearing algebraic and Galois link in clean-room Python 3.14.7 and C++17 (zero python-flint, zero producer code, zero Monte Carlo steps): primitivity, exact 2x2 angle-to-side norm over Z[y], irreducibility and G = S_2128 on disjoint fresh primes (1009, 1013, 1019, 1051, with 1,091-cycle at p = 1051), 1,050-bit Mobius-Descartes root isolation (56 real roots, angle #23, side #35), exact angular elimination, and a deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (0 mismatches; all stratum factors nonzero on a*).
+
+      The same clean-room review certified 240-dps Krawczyk uniqueness, 29/29 exact ring proofs, zero-tolerance geometry across all 584 walls and 10,585 pairs, coordinate field Q(W), the global 35-tile/24-contact obstruction (unique exceptional parameter a_exc ~ 0.2233570107 with disc < -23.56, zero real b-roots at a = 1/5 and 1/4, plus pointwise competing-axis blocking >= 4.686e-7 and 24 strictly positive dual stresses), standing-house comparison against W-known-best-n146 (D_4 = id, max move 1.498e-19), and sharp negative controls. Scope exclusion (review F-3): open-contact neighborhood boxes (10^-8/10^-9 radii) were checked pointwise rather than uniformly across the boxes.
     scope:
       n_values:
       - 146
@@ -58758,11 +58737,11 @@ results:
     - packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
     notes: >-
       Reported on issue 1163 and imported on 8 December 2026 (think-t610). Layout and
-      numerical endpoint credits stay with Evan Daniel (T-187). Bulk 5.77 MiB archive
-      attachments/exact-146.zip is kept out of Git under OR-18, pinned by commit ea30ecbc
-      and SHA-256 in the source packet. Licensed MIT (Joost de Winter root LICENSE and
-      bundled Evan-Daniel-licence.txt). Issue #1163 credits OpenAI GPT 6.2 (inner READMEs
-      name OpenAI Codex; commit ea30ecbc carries Claude Opus 5.5 trailer; review F-5).
+      numerical endpoint credits stay with Evan Daniel (T-187). The bulk 5.77 MiB upstream
+      archive is kept out of Git under OR-18 and pinned in the source packet manifest.
+      Licensed MIT (Joost de Winter root LICENSE and bundled Evan-Daniel-licence.txt). Issue
+      1163 credits OpenAI GPT 6.2 (inner READMEs name OpenAI Codex; the 8 December 2026
+      upstream commit carries a Claude Opus 5.5 trailer; review F-5).
     next_rung: None for V3/C3. V4 and C4 would require a second accepted adversarial review by a distinct
       reviewer and a retained human oversight record.
   - id: T-377
@@ -58770,41 +58749,16 @@ results:
     registered: '2026-12-08'
     landed: '2026-12-08'
     headline: Exact degree-2,717 side polynomial, S_2717 Galois group, and fold obstruction at n = 293
-    claim: 'Joost de Winter''s exact algebraic characterization of 8 December 2026 (JoostdeWinter/square-packing@ea30ecbc,
-      attachments/exact-293.zip, jlevy/squares#1163) shows that the exact algebraic side of Evan Daniel''s
-      registered 293-square packing T-271 (W-known-best-n293, built after Chris Deotte''s multi-gadget method)
-      is a real root of a primitive irreducible degree-2,717 integer polynomial P_293(S) (height 3,901 digits)
-      with full symmetric Galois group S_2717, about 17.623065212060701770457333594948... (1.76230652121027e-19
-      below T-271''s rational house side), so the side cannot be written with radicals. All 293 square centers
-      and basis vectors lie in the side field Q(S) (53 active slide pivots strictly nonzero; free tiles and
-      fixed slides explicit rationals), with all 1,172 wall inequalities and all 42,778 unordered pair
-      inequalities satisfied at zero tolerance (all 76 active system.json polynomials proved identically zero
-      modulo reduced.json). All three non-physical real conjugates of F_293 in (3/16, 3/8) are infeasible
-      (two cross the top wall at tile 189 by >= 0.3718 and >= 0.4939; the third overlaps tiles 128 and 135 on
-      all four separating axes by >= 3.968e-4). Two disjoint 20-tile, 18-contact sets (sets A and B, 0 shared
-      tiles, 14 participating slides each, 273 squares free) each independently enforce the attained side
-      globally under their stated contact conditions via a fold obstruction. No new layout or unrestricted
-      global optimality is claimed, and T-271 remains the rational house at n = 293.
+    claim: |
+      Joost de Winter's exact algebraic characterization of 8 December 2026 (issue 1163) shows that the exact algebraic side of Evan Daniel's registered 293-square packing T-271 (W-known-best-n293, built after Chris Deotte's multi-gadget method) is a real root of a primitive irreducible degree-2,717 integer polynomial P_293(S) (height 3,901 digits) with full symmetric Galois group S_2717, about 17.623065212060701770457333594948... (1.76230652121027e-19 below T-271's rational house side), so the side cannot be written with radicals.
 
+      All 293 square centers and basis vectors lie in the side field Q(S) (53 active slide pivots strictly nonzero; free tiles and fixed slides explicit rationals), with all 1,172 wall inequalities and all 42,778 unordered pair inequalities satisfied at zero tolerance (all 76 active system polynomials proved identically zero modulo the reduced system). All three non-physical real conjugates of F_293 in (3/16, 3/8) are infeasible (two cross the top wall at tile 189 by >= 0.3718 and >= 0.4939; the third overlaps tiles 128 and 135 on all four axes by >= 3.968e-4).
 
-      The blind Stage 4 review of 8 December 2026 independently and deterministically verified every
-      load-bearing link in clean-room Python 3.14.7 and C++17 with zero python-flint, zero producer code,
-      and zero Monte Carlo steps: archive provenance, primitivity, exact 4x4 angle-to-side norm over Z[y],
-      irreducibility and G = S_2717 on disjoint fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063,
-      with 2,503-cycle at p = 1031 matching P_293), 1,050-bit Mobius-Descartes root isolation and exact count
-      of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime
-      degree-12,432 NTT discriminant divisibility with exact CRT degree-9,715 integer cofactor C_293(b)
-      certified strictly nonzero on b*, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs,
-      zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of
-      all 3 non-physical real conjugates, exact disjointness and global fold obstruction on sets A and B
-      (exact 2D centered Taylor fold curvature on [0.351398 +- 0.0005] x [0.320208 +- 0.0005], boundary
-      monotonicity on [0, 3/16] and [21488763/67108864, 1], sound outward-rounded 2D bisection visiting
-      1,311 boxes with 0 unresolved, plus pointwise competing-axis blocking >= 5.659e-4 and 18 strictly
-      positive dual stresses at the stationary endpoint for both sets), D_4 = id standing-house comparison
-      against W-known-best-n293 (max center move 2.422e-19, max tilted turn 8.804e-36 rad), and sharp negative
-      controls. Scope exclusions (review F-3): the unrequested n293-local/ unrestricted local-minimality
-      bundle inside exact-293.zip is not verified or registered under #1163, and open-contact neighborhood
-      boxes (5e-5/2.5e-5 radii) were checked pointwise rather than uniformly across the declared boxes.'
+      Two disjoint 20-tile, 18-contact sets (sets A and B, 0 shared tiles, 14 participating slides each, 273 squares free) each independently enforce the attained side globally under their stated contact conditions via a fold obstruction. No new layout or unrestricted global optimality is claimed, and T-271 remains the rational house at n = 293.
+
+      The blind Stage 4 review of 8 December 2026 independently and deterministically verified every load-bearing algebraic and Galois link in clean-room Python 3.14.7 and C++17 (zero python-flint, zero producer code, zero Monte Carlo steps): primitivity, exact 4x4 angle-to-side norm over Z[y], irreducibility and G = S_2717 on disjoint fresh primes (1009–1063, 2,503-cycle at p = 1031), 1,050-bit Mobius-Descartes isolation (4 real roots on (3/16, 3/8)), exact angular elimination, and deterministic 292-prime degree-12,432 NTT discriminant divisibility with exact CRT degree-9,715 cofactor C_293(b) nonzero on b*.
+
+      The same review certified 240-dps Krawczyk uniqueness, 76/76 exact ring proofs, zero-tolerance geometry (1,172 walls, 42,778 pairs), coordinate field Q(S), infeasibility of all 3 non-physical real conjugates, the disjoint fold obstructions (exact 2D Taylor fold curvature, boundary monotonicity, outward-rounded 2D bisection over 1,311 boxes with 0 unresolved, pointwise competing-axis blocking >= 5.659e-4 and 18 strictly positive dual stresses per set), standing-house comparison against W-known-best-n293 (D_4 = id, max move 2.422e-19), and sharp negative controls. Scope exclusions (review F-3): unrequested n293-local/ is not verified or registered under issue 1163, and open-contact neighborhood boxes (5e-5/2.5e-5 radii) were checked pointwise rather than uniformly.
     scope:
       n_values:
       - 293
@@ -58870,13 +58824,13 @@ results:
     notes: >-
       Reported on issue 1163 and imported on 8 December 2026 (think-t610). Layout and
       numerical endpoint credits stay with Evan Daniel (T-271, after Chris Deotte's
-      multi-gadget method). Bulk 5.04 MiB archive attachments/exact-293.zip is kept out of
-      Git under OR-18, pinned by commit ea30ecbc and SHA-256 in the source packet.
-      Unrequested n293-local/ inside exact-293.zip is outside #1163 and not registered
-      (review F-3); n293/degree-293/SHA256SUMS mismatches quick.py and side.py while all
-      data files pass (review F-2). Licensed MIT (Joost de Winter root LICENSE and bundled
-      Evan-Daniel-licence.txt). Issue #1163 credits OpenAI GPT 6.2 (inner READMEs name
-      OpenAI Codex; commit ea30ecbc carries Claude Opus 5.5 trailer; review F-5).
+      multi-gadget method). The bulk 5.04 MiB upstream archive is kept out of Git under
+      OR-18 and pinned in the source packet manifest. Unrequested n293-local/ inside the
+      archive is outside issue 1163 and not registered (review F-3); the degree-293
+      checksum manifest mismatches quick.py and side.py while all data files pass (review
+      F-2). Licensed MIT (Joost de Winter root LICENSE and bundled Evan-Daniel-licence.txt).
+      Issue 1163 credits OpenAI GPT 6.2 (inner READMEs name OpenAI Codex; the 8 December
+      2026 upstream commit carries a Claude Opus 5.5 trailer; review F-5).
     next_rung: None for V3/C3. V4 and C4 would require a second accepted adversarial review by a distinct
       reviewer and a retained human oversight record.
 
