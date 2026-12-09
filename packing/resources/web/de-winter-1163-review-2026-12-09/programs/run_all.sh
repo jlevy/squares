@@ -20,7 +20,12 @@ REG146=12583782190151860342292508597077/1000000000000000000000000000000
 REG293=17623065212060701770633564247069/1000000000000000000000000000000
 REG227=7781812826162574542396221861851/500000000000000000000000000000
 A146="$(val "$R146/reduced.json" 1)"; B293="$(val "$R293/reduced.json" 2)"
-run() { echo "== $1"; shift; "$PY" -I "$@" > /dev/null; }
+# ONLY: an optional regular expression; only the steps whose tag matches it are run,
+# so that the sections can run side by side (the receipts are the same).
+run() {
+  if [[ -n "${ONLY:-}" && ! "$1" =~ $ONLY ]]; then return 0; fi
+  echo "== $1 $(date -u +%H:%M:%S)"; shift; "$PY" -I "$@" > /dev/null
+}
 
 # M1, M2: roots, irreducibility, Galois groups (own primes from 10007)
 run poly-146-side  "$P/r1163_poly.py" --coeffs "$A/degree-146/side-polynomial.json.gz"  --stated $S146 --issue 12.583782190151860342166670775175 --register $REG146 --label n146_side  --out "$OUT/n146-side.json"  --jobs "$JOBS"
