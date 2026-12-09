@@ -2346,11 +2346,10 @@ repositories:
       the author's audit; 67fb815 adds its registration text and checksums. think-i5en
       retains it in the de-winter-s108-lower-bound-2026-11-17 packet in its own change, which
       removes this read.
-  # Lane c15-lower of 20 November 2026 (think-fv42).
+  # Lane c15-lower of 20 November 2026 (settled in PR #1160).
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 21d944c43098e2261ab7d713cd10f02a5eb13f3d
     read_on: '2026-11-20'
-    bead: think-fv42
     note: >-
       Read through 21d944c (18:44:48Z on 19 November), the head at 16:57Z and 17:12Z on 20
       November, one commit past 7232328, whose ten commits since d02237a the imports of
@@ -2360,9 +2359,10 @@ repositories:
       of #1041's attachment at the folder's top level, and #1039's attachment,
       lower-bounds-56.zip, byte for byte at followup/mass_reserve/. The
       de-winter-lower-bounds-2026-11-19 packet pins it and retains the folder's text, its
-      measures and receipts pinned by digest. The folder's 67 corner bounds, 16 edge-strip
-      refinements and upper-bound refinements are claimed by no issue; the 155-count archive
-      of #1042's comment 7022143149 replays against this folder and is think-4iec's.
+      measures and receipts pinned by digest. #1039 (T-372), #1041 (T-373), and #1042's
+      non-T-180 lower bounds (T-374) are now registered at V3/C3 in PR #1160. The folder's
+      67 corner bounds, 16 edge-strip refinements and upper-bound refinements are claimed by
+      no issue; the 61 T-180-dependent rows in comment 7022143149 remain on think-4iec.
   # Lane L187 of 16 November 2026 (think-0y9m).
   - url: https://github.com/JonathanGun/square-packing-upper-bounds
     read_through: 0aac839e551fd8cb7d7717c20494b095429131a1
@@ -2391,10 +2391,10 @@ repositories:
     bead: think-6ul3
     note: >-
       Five commits after the 7232328 read cover three intake paths. 21d944c reports 48
-      lower bounds and 20b6f0e supplies the original #1039 and #1041 attachments
-      (think-fv42). db8efcb supplies the #1052 packing at 305 and 5282edd adds its
-      registration and checksums (think-kzwl). 3a51303 adds the #1055 lower bound at
-      20 and its replay packet (think-6ul3).
+      lower bounds and 20b6f0e supplies the original #1039 and #1041 attachments (now
+      settled as T-372 to T-374 in PR #1160). db8efcb supplies the #1052 packing at 305 and
+      5282edd adds its registration and checksums (think-kzwl). 3a51303 adds the #1055 lower
+      bound at 20 and its replay packet (think-6ul3).
   - url: https://github.com/Samanyu-dev/squares_in_squares
     read_through: 5e56c3cb8bd4de7fd22293f1c67d3403de657244
     read_on: '2026-11-21'
@@ -2418,9 +2418,10 @@ repositories:
       n90-rational.zip belongs to #997 (think-zsei); n305-review-evidence.zip to #1052's
       additional claims (think-rbyl); and n20-proof-499755.zip to #1055's stronger bound and
       restricted claims (think-guls), with its original 4.95 proof still on think-6ul3. The
-      other seven ZIPs mirror A/B/C/D of #1060 (think-uz7g), algebraic-12.zip of #1061
-      (think-l9fk), n232-rational.zip of #1062 (think-eumc), and rational-enclosures.zip of
-      #1063 (think-3iqa); their declared SHA-256 values match the already recorded attachment
+      other seven ZIPs mirror A/B/C/D of #1060 (T-375 registered, held rows on think-uz7g),
+      algebraic-12.zip of #1061 (settled as T-371 in PR #1159), n232-rational.zip of #1062
+      (settled as T-340), and rational-enclosures.zip of #1063 (settled as T-369 in PR #1159);
+      their declared SHA-256 values match the already recorded attachment
       hashes. No ZIP was downloaded or executed for this watch read. The earlier #1039/#1041
       ZIPs are unchanged. This adds source mirrors, not another independent result report; the
       intake epic owns the mirror-retention follow-up across those issue beads.
@@ -2684,3 +2685,19 @@ repositories:
       Open-issue repository for #1133 (n = 18 restricted case at side 4.82287 with
       transverse B/C separation). Head matches #1133's pin; zero newer commits. Held on
       think-ofho until a packet pins it.
+  # Doc-only upstream watch read-throughs verified on 7 December 2026.
+  - url: https://github.com/GeiserX/squares-in-squares
+    read_through: 18e7f06bf12e5a919c81939848589f4cb00616fe
+    read_on: '2026-12-07'
+    note: >-
+      Three commits past the retained c00281c2 pin (f822b344 logo, 4c4d350e
+      hosting/support links, 18e7f06b affiliate disclosure scoping), touching only
+      README.md and docs/images/logo.svg. Zero packing or data changes; nothing to import.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 9a2125df99b25676b1d82b4c2c47174a8c7c995c
+    read_on: '2026-12-07'
+    note: >-
+      Five commits past the 9859bcb9 read: 6da39d4b11 (finite simple Bol loops 0141–0142)
+      and 67e4d741–9a2125df (four-block Turing-degree notes), touching only README.md,
+      notes/finite-simple-bol-loops/, and notes/logic/turing-degree-four-block-definitions/.
+      Zero square-packing files changed; nothing to import.
