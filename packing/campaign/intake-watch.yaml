@@ -2704,7 +2704,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: ea30ecbcba55d850a79e73ada272201b958922dc
     read_on: '2026-12-08'
-    bead: think-t610
     note: >-
       One commit of 8 December (20:20:11Z) past the 8f472738 read: "Add exact side
       certificates for 146, 227 and 293", adding attachments/exact-146.zip,
