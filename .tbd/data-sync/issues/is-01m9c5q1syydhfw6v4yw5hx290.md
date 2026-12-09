@@ -5,7 +5,7 @@ title: "Spec: Expand Squares coverage, records, and visuals to n = 1024"
 kind: epic
 status: in_progress
 priority: 1
-version: 26
+version: 27
 spec_path: docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md
 delegate: gemini-coord-n1024-agid01m9
 labels: []
@@ -38,7 +38,11 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-09T01:12:03.132Z
-updated_at: 2026-12-09T01:23:41.282Z
+updated_at: 2026-12-09T03:27:17.396Z
 started_at: 2026-12-09T01:23:41.262Z
 ---
 Top-level epic for expanding the Squares Project case corpus, records, interactive homepage/atlas/workbench visuals, and print PDF poster from n = 1..324 to n = 1..1024 across five phases (spec: docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md). Covers Phase 1 scale prerequisites & source audit tool, Phase 2 systematic external source review & Evan Daniel / Kaggle / GeiserX / classical record assembly, Phase 3 corpus widening with OR-18 hosted shards & CI gates, Phase 4 Canvas 2D tiled/LOD homepage visuals with per-page max-n toggle & workbench scaling, and Phase 5 n=1..1024 vector PDF poster.
+
+## Notes
+
+Session checkpoint on branch squares_coverage_n1024 (6 commits: d8882d4af3, afc9d1ce08, c97cd47d72, b4a26398b5, 96579ed4c4, 75d9c17e9b). Completed & closed 8 beads (think-scjj, think-5yyf, think-lueh, think-d9m4, think-vbe0, think-g2yj, think-977u, think-pmc0) plus think-mgng toggle/horizon foundation. Remaining work awaits owner policy decisions (think-0hky, think-68js, think-xf87, think-vm2u) before Phase 2D/Phase 3 corpus widening, followed by Phase 4 site wiring/workbench scaling and Phase 5 n=1..1024 vector PDF poster.
