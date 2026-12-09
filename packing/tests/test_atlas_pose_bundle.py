@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import re
 import struct
 from pathlib import Path
+from typing import Any
 
 import pytest
+import yaml
 
 from devtools import build_atlas_pose_bundle as bundle_mod
 from devtools import flip_regularization as flip
@@ -41,14 +44,16 @@ from devtools.build_atlas_pose_bundle import (
     grid_side_for_n,
     is_canonical_grid,
     load_evand_preview_cases,
+    load_staged_witness_cases,
     main,
     project_witness_side,
     quantize_pose,
     squares_from_witness,
     write_pose_bundle,
 )
+from devtools.flip_regularization import IDENTITY, Pose
 from devtools.render_regularized_atlas import regularized_entries, view_witness
-from sqpack.known_best import KNOWN_BEST_CORPUS
+from sqpack.known_best import KNOWN_BEST_CORPUS, exact_grid_witness
 from sqpack.yamlio import load_yaml
 
 
@@ -540,3 +545,329 @@ def test_project_witness_side_matches_full_frame_projection(n: int) -> None:
     witness = load_yaml(witness_path.read_text(encoding="utf-8"))["witness"]
     full_side, _squares = squares_from_witness(witness)
     assert fast_side == full_side
+
+
+def _synthetic_center_angle_witness(
+    n: int,
+    *,
+    side: str,
+    last_shift_x: float = 0.0,
+    last_angle_deg: float = 0.0,
+    witness_id: str | None = None,
+) -> dict[str, Any]:
+    """Construct a valid `Witness/v2` decimal center-angle document for `n` squares."""
+    k = grid_side_for_n(n)
+    squares: list[dict[str, Any]] = []
+    for index in range(n):
+        col = index % k
+        row = index // k
+        cx = col + 0.5
+        cy = row + 0.5
+        angle = 0.0
+        if index == n - 1:
+            cx += last_shift_x
+            angle = last_angle_deg
+        squares.append(
+            {
+                "id": index + 1,
+                "center": [f"{cx:.6f}", f"{cy:.6f}"],
+                "angle": f"{angle:.6f}",
+            }
+        )
+    return {
+        "softschema": {
+            "contract": "packing.squares:Witness/v2",
+            "schema": "witness.schema.yaml",
+            "envelope": "witness",
+            "status": "enforced",
+        },
+        "witness": {
+            "id": witness_id or f"W-staged-n{n:04d}",
+            "n": n,
+            "side": side,
+            "square_size": "1",
+            "representation": "center-angle",
+            "scalar": {"kind": "decimal"},
+            "coordinates": {
+                "origin": "lower-left",
+                "axes": "x-right-y-up",
+                "angle_unit": "degrees",
+            },
+            "squares": squares,
+            "claim": {
+                "coordinate_provenance": "verified",
+                "method": "synthetic-test",
+                "limitations": "test fixture",
+            },
+        },
+    }
+
+
+def _stage_synthetic_325_to_328(tmp_path: Path) -> tuple[Path, Path, dict[str, Any]]:
+    """Create staged `--witness-dir` and `--regularized-dir` fixtures for `n = 325..328`."""
+    witness_dir = tmp_path / "witnesses-325-328"
+    regularized_dir = tmp_path / "regularized-325-328"
+    views_dir = regularized_dir / "views"
+    witness_dir.mkdir(parents=True)
+    views_dir.mkdir(parents=True)
+
+    # n=325: non-grid house witness with a distinct regularized view and flip pose (90, True).
+    w325_house = _synthetic_center_angle_witness(
+        325, side="19.5", last_shift_x=0.35, last_angle_deg=22.5
+    )
+    w325_reg = _synthetic_center_angle_witness(
+        325,
+        side="19.5",
+        last_shift_x=0.80,
+        last_angle_deg=15.0,
+        witness_id="W-staged-n0325-regularized",
+    )
+    (witness_dir / "n-0325.yaml").write_text(
+        yaml.safe_dump(w325_house, sort_keys=False), encoding="utf-8"
+    )
+    with gzip.open(views_dir / "n-0325-regularized.yaml.gz", "wt", encoding="utf-8") as handle:
+        handle.write(yaml.safe_dump(w325_reg, sort_keys=False))
+
+    # n=326: non-grid house witness, NOT regularized (decided-no-better), flip (180, False).
+    w326_house = _synthetic_center_angle_witness(
+        326, side="19.4", last_shift_x=0.25, last_angle_deg=12.0
+    )
+    (witness_dir / "n-0326.yaml").write_text(
+        yaml.safe_dump(w326_house, sort_keys=False), encoding="utf-8"
+    )
+
+    # n=327: non-grid house witness, regular-as-published, IDENTITY flip pose.
+    w327_house = _synthetic_center_angle_witness(
+        327, side="19.3", last_shift_x=0.20, last_angle_deg=30.0
+    )
+    (witness_dir / "n-0327.yaml").write_text(
+        yaml.safe_dump(w327_house, sort_keys=False), encoding="utf-8"
+    )
+
+    # n=328: exact canonical row-major y-up grid witness (k=19, side=19) -> must omit 0 bytes!
+    w328_grid = exact_grid_witness(
+        328,
+        19,
+        frontier_path="packing/frontier/n-328.md",
+        witness_id="W-staged-n0328",
+    )
+    (witness_dir / "n-0328.yaml").write_text(
+        yaml.safe_dump(w328_grid, sort_keys=False), encoding="utf-8"
+    )
+
+    manifest = {
+        "entries": [
+            {
+                "n": 325,
+                "found_by": "Alice Tester",
+                "found_year": 2026,
+                "source_key": "staged-n325",
+            },
+            {
+                "n": 326,
+                "witness_file": "n-0326.yaml",
+                "author": "Bob Tester",
+                "source_date": "2026-12-08",
+                "source_name": "staged-n326",
+            },
+            {
+                "n": 327,
+                "credit": "Carol Tester 2026, staged-n327",
+            },
+            {
+                "n": 328,
+                "credit": "Canonical grid packing",
+            },
+        ]
+    }
+    (witness_dir / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+    reg_manifest = {
+        "entries": [
+            {
+                "n": 325,
+                "state": "regularized",
+                "view": "views/n-0325-regularized.yaml.gz",
+                "same_side": True,
+            },
+            {"n": 326, "state": "decided-no-better"},
+            {"n": 327, "state": "regular-as-published"},
+            {"n": 328, "state": "regular-as-published"},
+        ]
+    }
+    (regularized_dir / "regularization-manifest.json").write_text(
+        json.dumps(reg_manifest), encoding="utf-8"
+    )
+
+    flip_poses = {
+        "entries": [
+            {"n": 325, "rotate": 90, "flip": True},
+            {"n": 326, "rotate": 180, "flip": False},
+            {"n": 327, "rotate": 0, "flip": False},
+            {"n": 328, "rotate": 0, "flip": False},
+        ]
+    }
+    (regularized_dir / "flip-poses-325-1024.json").write_text(
+        json.dumps(flip_poses), encoding="utf-8"
+    )
+
+    return (
+        witness_dir,
+        regularized_dir,
+        {
+            "w325_house": w325_house["witness"],
+            "w325_reg": w325_reg["witness"],
+            "w326_house": w326_house["witness"],
+            "w327_house": w327_house["witness"],
+        },
+    )
+
+
+def test_staged_witness_and_regularized_bundle_fidelity_and_determinism(tmp_path: Path) -> None:
+    witness_dir, regularized_dir, fixtures = _stage_synthetic_325_to_328(tmp_path)
+
+    # Parallel and serial loaders must match identically on staged 325..328.
+    serial_cases = load_staged_witness_cases(
+        witness_dir, first_n=325, max_n=328, regularized_dir=regularized_dir, workers=1
+    )
+    parallel_cases = load_staged_witness_cases(
+        witness_dir, first_n=325, max_n=328, regularized_dir=regularized_dir, workers=2
+    )
+    assert serial_cases == parallel_cases
+    assert [c.n for c in serial_cases] == [325, 326, 327, 328]
+    assert all(c.provisional is False for c in serial_cases)
+
+    # Compile full 1..328 bundle (live corpus 1..324 + verified staged 325..328).
+    bundle_1 = build_pose_bundle(
+        max_n=328,
+        witness_dir=witness_dir,
+        regularized_dir=regularized_dir,
+        workers=1,
+    )
+    bundle_2 = build_pose_bundle(
+        max_n=328,
+        witness_dir=witness_dir,
+        regularized_dir=regularized_dir,
+        workers=2,
+    )
+    assert bundle_1.files == bundle_2.files
+    assert bundle_1.provisional_cases == 0
+
+    meta = bundle_1.meta
+    assert meta["max_n"] == 328
+    assert [s["file"] for s in meta["shards"]] == ["poses-1-324.bin", "poses-325-328.bin"]
+
+    by_n = {entry["n"]: entry for entry in meta["cases"]}
+    for n in range(325, 329):
+        assert "provisional" not in by_n[n]
+
+    # n=325: regularized + flip (90, True) default, unflipped house original.
+    c325 = by_n[325]
+    assert c325["grid"] is False
+    assert c325["has_original"] is True
+    assert c325["shard"] == 1
+    assert c325["orig_shard"] == 1
+    assert "Regularized drawing at the published side" in c325["credit"]
+    assert "turned to its canonical pose" in c325["credit"]
+    assert "Alice Tester 2026" in c325["credit"]
+    assert "Packing as published" in c325["orig_credit"]
+    assert "turned to its canonical pose" not in c325["orig_credit"]
+
+    # n=326: house + flip (180, False) default, unflipped house original.
+    c326 = by_n[326]
+    assert c326["grid"] is False
+    assert c326["has_original"] is True
+    assert "Regularized drawing" not in c326["credit"]
+    assert "turned to its canonical pose" in c326["credit"]
+    assert "Bob Tester 2026-12-08" in c326["credit"]
+    assert "turned to its canonical pose" not in c326["orig_credit"]
+
+    # n=327: house IDENTITY only (no original variant).
+    c327 = by_n[327]
+    assert c327["grid"] is False
+    assert c327["has_original"] is False
+    assert "Carol Tester 2026, staged-n327" in c327["credit"]
+
+    # n=328: verified canonical grid -> 0 bytes emitted to poses-325-328.bin!
+    c328 = by_n[328]
+    assert c328["grid"] is True
+    assert "shard" not in c328
+    assert "offset" not in c328
+    assert c328["has_original"] is False
+
+    # Check exact shard square count: (325 def + 325 orig) + (326 def + 326 orig) + 327 + 0.
+    header1, shard1_poses = decode_shard(bundle_1.files["poses-325-328.bin"])
+    expected_shard1_squares = 325 * 2 + 326 * 2 + 327
+    assert header1.square_count == expected_shard1_squares
+    assert meta["shards"][1]["squares"] == expected_shard1_squares
+
+    # Verify exact pose quantization & D4 flip geometry for n=325 (reg+flip vs house+IDENTITY)
+    # and n=326 (house+flip vs house+IDENTITY).
+    palette = meta["palette"]
+    reg325_side, reg325_sq = squares_from_witness(
+        fixtures["w325_reg"], pose=Pose(rotate=90, flip=True)
+    )
+    house325_side, house325_sq = squares_from_witness(fixtures["w325_house"], pose=IDENTITY)
+    for offset, side, expected_sq in (
+        (c325["offset"], reg325_side, reg325_sq),
+        (c325["orig_offset"], house325_side, house325_sq),
+    ):
+        for actual_q, expected in zip(
+            shard1_poses[offset : offset + 325], expected_sq, strict=True
+        ):
+            cx, cy, theta = dequantize_pose(actual_q, side)
+            assert abs(cx - expected.cx) <= side / COORD_MAX
+            assert abs(cy - expected.cy) <= side / COORD_MAX
+            assert (
+                angular_distance_quarter_turn(theta, expected.theta_rad)
+                <= QUARTER_TURN / COORD_MAX
+            )
+            assert palette[actual_q.color_idx] == expected.fill
+
+    # Verify default (regularized+flipped) and original (unflipped house) differ for n=325.
+    assert (
+        shard1_poses[c325["offset"] : c325["offset"] + 325]
+        != shard1_poses[c325["orig_offset"] : c325["orig_offset"] + 325]
+    )
+
+    house326_flip_side, house326_flip_sq = squares_from_witness(
+        fixtures["w326_house"], pose=Pose(rotate=180, flip=False)
+    )
+    for actual_q, expected in zip(
+        shard1_poses[c326["offset"] : c326["offset"] + 326], house326_flip_sq, strict=True
+    ):
+        cx, cy, _theta = dequantize_pose(actual_q, house326_flip_side)
+        assert abs(cx - expected.cx) <= house326_flip_side / COORD_MAX
+        assert abs(cy - expected.cy) <= house326_flip_side / COORD_MAX
+
+    # Verify CLI write + `--check` byte determinism and drift detection.
+    out_dir = tmp_path / "staged-bundle-out"
+    cli_args = [
+        "--output",
+        str(out_dir),
+        "--max-n",
+        "328",
+        "--witness-dir",
+        str(witness_dir),
+        "--regularized-dir",
+        str(regularized_dir),
+        "--workers",
+        "2",
+    ]
+    assert main(cli_args) == 0
+    assert main([*cli_args, "--check"]) == 0
+    assert check_pose_bundle(bundle_1, out_dir) == []
+
+    # Mutating 1 byte of shard 1 must fail `--check`.
+    shard1_path = out_dir / "poses-325-328.bin"
+    mutated = bytearray(shard1_path.read_bytes())
+    mutated[-1] ^= 0xFF
+    shard1_path.write_bytes(bytes(mutated))
+    assert main([*cli_args, "--check"]) == 1
+
+
+def test_staged_witness_argument_validation(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="cannot combine"):
+        build_pose_bundle(max_n=325, witness_dir=tmp_path, preview_evand=tmp_path)
+    with pytest.raises(ValueError, match="--regularized-dir requires --witness-dir"):
+        build_pose_bundle(max_n=324, regularized_dir=tmp_path)

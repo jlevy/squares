@@ -7,6 +7,9 @@ Usage, from `packing/`:
         python -m devtools.build_atlas_pose_bundle --output DIR [--max-n N] [--workers K]
     uv run --frozen --all-extras --group dev \
         python -m devtools.build_atlas_pose_bundle --output DIR \
+        --witness-dir DIR [--regularized-dir DIR] [--max-n 1024] [--workers K]
+    uv run --frozen --all-extras --group dev \
+        python -m devtools.build_atlas_pose_bundle --output DIR \
         --preview-evand ../attic/evand-square-packing/site/www/data [--max-n 1024]
     uv run --frozen --all-extras --group dev \
         python -m devtools.build_atlas_pose_bundle --output DIR --check
@@ -61,11 +64,12 @@ from devtools.build_known_best_atlas import frame_from_witness
 from devtools.default_drawings import credit_line, regularized_defaults
 from devtools.flip_regularization import IDENTITY, Pose, orient_polygon
 from devtools.pictured_source import pictured_source_key
+from devtools.regularize_axis_components import ADMITTED_CREDITS
 from devtools.render_regularized_atlas import regularized_entries, view_witness
 from sqpack.field import NumberField
 from sqpack.known_best import KNOWN_BEST_CORPUS
-from sqpack.render.color import assign_square_colors, square_fill_palette
-from sqpack.render.model import RenderSpec
+from sqpack.render.color import SquareColor, assign_square_colors, square_fill_palette
+from sqpack.render.model import PackingFrame, RenderSpec
 from sqpack.render.numbers import scalar_from_decimal, scalar_from_fraction
 from sqpack.yamlio import load_yaml
 
@@ -87,7 +91,8 @@ ANGLE_STEPS = 65536
 QUARTER_TURN = math.pi / 2.0
 
 PRIMARY_SHARD_MAX_N = 324
-EVAND_PREVIEW_MAX_N = 1024
+EXTENDED_MAX_N = 1024
+EVAND_PREVIEW_MAX_N = EXTENDED_MAX_N
 GRID_RULE = "row-major-y-up"
 MAX_PALETTE_SIZE = 255
 DEFAULT_RENDER_SPEC = RenderSpec()
@@ -716,15 +721,13 @@ def parse_retained_svg_squares(
     return tuple(squares)
 
 
-def squares_from_witness(
-    witness: Mapping[str, Any],
+def _extract_squares_from_frame(
+    frame: PackingFrame,
+    colors: Mapping[str, SquareColor],
     *,
     pose: Pose = IDENTITY,
-    spec: RenderSpec = DEFAULT_RENDER_SPEC,
-) -> tuple[float, tuple[SquarePoseFill, ...]]:
-    """Compute exact projected side, y-up poses, and fills directly from a witness."""
-    frame = frame_from_witness(dict(witness), pose=IDENTITY)
-    colors = assign_square_colors(frame, spec)
+) -> tuple[SquarePoseFill, ...]:
+    """Extract mathematical y-up poses and lowercase hex fills from a colored `PackingFrame`."""
     side = float(frame.container_side.projected)
     squares: list[SquarePoseFill] = []
     for square in frame.squares:
@@ -744,7 +747,20 @@ def squares_from_witness(
                 fill=colors[square.square_id].fill.lower(),
             )
         )
-    return side, tuple(squares)
+    return tuple(squares)
+
+
+def squares_from_witness(
+    witness: Mapping[str, Any],
+    *,
+    pose: Pose = IDENTITY,
+    spec: RenderSpec = DEFAULT_RENDER_SPEC,
+) -> tuple[float, tuple[SquarePoseFill, ...]]:
+    """Compute exact projected side, y-up poses, and fills directly from a witness."""
+    frame = frame_from_witness(dict(witness), pose=IDENTITY)
+    colors = assign_square_colors(frame, spec)
+    side = float(frame.container_side.projected)
+    return side, _extract_squares_from_frame(frame, colors, pose=pose)
 
 
 def _case_credits(
@@ -1021,39 +1037,477 @@ def load_evand_preview_cases(
     return cases
 
 
+def _load_witness_file(path: Path) -> dict[str, Any]:
+    """Read a `Witness/v2` YAML or gzipped YAML file and return its `witness` mapping."""
+    if path.suffix == ".gz":
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            document = load_yaml(handle.read())
+    else:
+        document = load_yaml(path.read_text(encoding="utf-8"))
+    if isinstance(document, Mapping) and isinstance(document.get("witness"), Mapping):
+        return dict(document["witness"])
+    if isinstance(document, Mapping) and "squares" in document and "side" in document:
+        return dict(document)
+    raise ValueError(f"{path}: expected a Witness/v2 document with a witness mapping")
+
+
+def _extract_entries_by_n(
+    container: Any,
+    *,
+    keys: Sequence[str],
+) -> dict[int, Mapping[str, Any]]:
+    """Index per-case metadata mappings by positive integer `n` across common JSON shapes."""
+    if not isinstance(container, Mapping):
+        return {}
+    candidate: Any = None
+    for key in keys:
+        if key in container:
+            candidate = container[key]
+            break
+    if candidate is None and isinstance(container.get("atlas"), Mapping):
+        candidate = container["atlas"].get("entries")
+    if candidate is None:
+        candidate = container
+
+    by_n: dict[int, Mapping[str, Any]] = {}
+    if isinstance(candidate, list):
+        for item in candidate:
+            if isinstance(item, Mapping) and "n" in item:
+                by_n[int(item["n"])] = item
+    elif isinstance(candidate, Mapping):
+        for raw_key, value in candidate.items():
+            if isinstance(raw_key, str) and raw_key.isdigit() and isinstance(value, Mapping):
+                by_n[int(raw_key)] = value
+    return by_n
+
+
+def _load_staged_manifest(witness_dir: Path) -> dict[int, Mapping[str, Any]]:
+    """Read optional `manifest.json` (or `index.json`) inside a staged witness directory."""
+    for name in ("manifest.json", "index.json"):
+        manifest_path = witness_dir / name
+        if manifest_path.is_file():
+            document = json.loads(manifest_path.read_text(encoding="utf-8"))
+            return _extract_entries_by_n(
+                document,
+                keys=("entries", "cases", "witnesses"),
+            )
+    return {}
+
+
+def _resolve_relative_path(base_dir: Path, raw_path: str) -> Path | None:
+    candidate = Path(raw_path)
+    if candidate.is_absolute():
+        return candidate if candidate.is_file() else None
+    for root in (base_dir, REPO):
+        resolved = root / candidate
+        if resolved.is_file():
+            return resolved
+    return None
+
+
+def _resolve_staged_witness_path(
+    witness_dir: Path,
+    n: int,
+    entry: Mapping[str, Any] | None,
+) -> Path:
+    """Locate the exact-verified `Witness/v2` file for case `n` inside `witness_dir`."""
+    if entry is not None:
+        raw_paths: list[str] = []
+        for field in ("witness_file", "witness_path", "path", "file"):
+            value = entry.get(field)
+            if isinstance(value, str) and value:
+                raw_paths.append(value)
+        witness_field = entry.get("witness")
+        if isinstance(witness_field, str) and witness_field:
+            raw_paths.append(witness_field)
+        elif isinstance(witness_field, Mapping):
+            sub_path = witness_field.get("path")
+            if isinstance(sub_path, str) and sub_path:
+                raw_paths.append(sub_path)
+        for raw in raw_paths:
+            found = _resolve_relative_path(witness_dir, raw)
+            if found is not None:
+                return found
+
+    for parent in (witness_dir, witness_dir / "witnesses"):
+        for stem in (f"n-{n:04d}", f"n-{n:03d}"):
+            for suffix in (".yaml", ".yaml.gz"):
+                candidate = parent / f"{stem}{suffix}"
+                if candidate.is_file():
+                    return candidate
+    raise FileNotFoundError(f"{witness_dir}: missing Witness/v2 file for n={n}")
+
+
+def _resolve_staged_view_path(
+    regularized_dir: Path,
+    n: int,
+    entry: Mapping[str, Any],
+) -> Path:
+    """Locate the admitted regularized view file for case `n` inside `regularized_dir`."""
+    raw_paths: list[str] = []
+    for field in ("view_path", "path", "file"):
+        value = entry.get(field)
+        if isinstance(value, str) and value:
+            raw_paths.append(value)
+    view_field = entry.get("view")
+    if isinstance(view_field, str) and view_field:
+        raw_paths.append(view_field)
+    elif isinstance(view_field, Mapping):
+        sub_path = view_field.get("path")
+        if isinstance(sub_path, str) and sub_path:
+            raw_paths.append(sub_path)
+    for raw in raw_paths:
+        found = _resolve_relative_path(regularized_dir, raw)
+        if found is not None:
+            return found
+
+    for parent in (regularized_dir / "views", regularized_dir):
+        for stem in (f"n-{n:04d}-regularized", f"n-{n:03d}-regularized"):
+            for suffix in (".yaml.gz", ".yaml"):
+                candidate = parent / f"{stem}{suffix}"
+                if candidate.is_file():
+                    return candidate
+    raise FileNotFoundError(f"{regularized_dir}: missing regularized view file for n={n}")
+
+
+def _load_staged_regularization_manifest(
+    regularized_dir: Path,
+) -> dict[int, Mapping[str, Any]]:
+    """Read `regularization-manifest.json` and return entries whose `state == 'regularized'`."""
+    manifest_path = regularized_dir / "regularization-manifest.json"
+    if not manifest_path.is_file():
+        return {}
+    document = json.loads(manifest_path.read_text(encoding="utf-8"))
+    by_n = _extract_entries_by_n(document, keys=("entries", "cases", "states"))
+    admitted: dict[int, Mapping[str, Any]] = {}
+    for n, entry in by_n.items():
+        state = str(entry.get("state") or entry.get("status") or "").strip()
+        if state == "regularized":
+            admitted[n] = entry
+    return admitted
+
+
+def _parse_pose_value(raw: Any) -> Pose:
+    """Parse a D4 `Pose` from a `{rotate, flip}` mapping or `[rotate, flip]` pair."""
+    if isinstance(raw, Mapping):
+        if "rotate" in raw and "flip" in raw:
+            return Pose.from_record(raw)
+        nested = raw.get("pose")
+        if nested is not None:
+            return _parse_pose_value(nested)
+    if isinstance(raw, (list, tuple)) and len(raw) == 2:
+        return Pose(rotate=int(raw[0]), flip=bool(raw[1]))
+    raise ValueError(f"invalid D4 flip pose entry: {raw!r}")
+
+
+def _load_staged_flip_poses(regularized_dir: Path) -> dict[int, Pose]:
+    """Read canonical D4 flip poses from `flip-poses-325-1024.json` (when present)."""
+    poses_path = regularized_dir / "flip-poses-325-1024.json"
+    if not poses_path.is_file():
+        fallback = regularized_dir / "flip-regularization.json"
+        if not fallback.is_file():
+            return {}
+        poses_path = fallback
+    document = json.loads(poses_path.read_text(encoding="utf-8"))
+    poses: dict[int, Pose] = {}
+    candidate: Any = None
+    if isinstance(document, Mapping):
+        for key in ("entries", "poses", "cases"):
+            if key in document:
+                candidate = document[key]
+                break
+        if candidate is None:
+            candidate = document
+    if isinstance(candidate, list):
+        for item in candidate:
+            if isinstance(item, Mapping) and "n" in item:
+                poses[int(item["n"])] = _parse_pose_value(item)
+    elif isinstance(candidate, Mapping):
+        for raw_key, value in candidate.items():
+            if isinstance(raw_key, str) and raw_key.isdigit():
+                poses[int(raw_key)] = _parse_pose_value(value)
+    return poses
+
+
+def _staged_attribution(
+    entry: Mapping[str, Any] | None,
+    witness: Mapping[str, Any],
+) -> list[str]:
+    """Extract attribution pieces from a staged manifest entry or witness metadata."""
+    if entry is not None:
+        direct = str(entry.get("credit") or "").strip()
+        if direct:
+            return [direct]
+        cr = entry.get("cr")
+        if isinstance(cr, Mapping):
+            who = str(cr.get("who") or "").strip()
+            date_text = str(cr.get("date") or "").strip()
+            src = str(cr.get("src") or "").strip()
+            lead = " ".join(part for part in (who, date_text) if part)
+            parts = [part for part in (lead, src) if part]
+            if parts:
+                return parts
+        who = str(
+            entry.get("found_by")
+            or entry.get("who")
+            or entry.get("author")
+            or entry.get("credit_who")
+            or ""
+        ).strip()
+        year = str(
+            entry.get("found_year")
+            or entry.get("year")
+            or entry.get("source_date")
+            or entry.get("date")
+            or ""
+        ).strip()
+        source = str(
+            entry.get("source_key")
+            or entry.get("source_name")
+            or entry.get("source")
+            or entry.get("src")
+            or entry.get("category")
+            or entry.get("family")
+            or ""
+        ).strip()
+        lead = " ".join(part for part in (who, year) if part)
+        parts = [part for part in (lead, source) if part]
+        if parts:
+            return parts
+        evand_credit = str(entry.get("evand_credit") or "").strip()
+        if evand_credit:
+            return [evand_credit]
+
+    source_meta = witness.get("source")
+    if isinstance(source_meta, Mapping):
+        who = str(source_meta.get("author") or source_meta.get("credit") or "").strip()
+        year = str(source_meta.get("year") or source_meta.get("date") or "").strip()
+        key = str(source_meta.get("key") or source_meta.get("label") or "").strip()
+        lead = " ".join(part for part in (who, year) if part)
+        parts = [part for part in (lead, key) if part]
+        if parts:
+            return parts
+    witness_id = str(witness.get("id") or "").strip()
+    return [witness_id] if witness_id else []
+
+
+def _format_staged_credits(
+    *,
+    attribution: Sequence[str],
+    is_regularized: bool,
+    same_side: bool,
+    pose: Pose,
+    reg_credit_line: str = "",
+) -> tuple[str, str]:
+    """Build `(default_credit, orig_credit)` for a verified staged `325..1024` case."""
+    orig_credit = ", ".join(["Packing as published", *attribution])
+    turned = [] if pose.identity else ["turned to its canonical pose"]
+    label = "Packing as published"
+    if is_regularized:
+        label = "Regularized drawing"
+        if same_side:
+            label += " at the published side"
+    shown = ", ".join([label, *turned, *attribution])
+    default_credit = (
+        f"{shown}. {reg_credit_line}" if (is_regularized and reg_credit_line) else shown
+    )
+    return default_credit, orig_credit
+
+
+@dataclass(frozen=True, slots=True)
+class _StagedTask:
+    n: int
+    house_witness_path: Path
+    reg_view_path: Path | None
+    pose_rotate: int
+    pose_flip: bool
+    manifest_entry: Mapping[str, Any] | None
+    same_side_hint: bool | None
+    reg_credit_line: str
+
+
+def _load_one_staged_case(task: _StagedTask) -> CaseGeometry:
+    pose = Pose(rotate=task.pose_rotate, flip=task.pose_flip)
+    house_witness = _load_witness_file(task.house_witness_path)
+    is_reg = task.reg_view_path is not None
+    has_original = is_reg or not pose.identity
+
+    house_frame = frame_from_witness(dict(house_witness), pose=IDENTITY)
+    house_colors = assign_square_colors(house_frame, DEFAULT_RENDER_SPEC)
+    house_side = float(house_frame.container_side.projected)
+
+    orig_side: float | None = None
+    orig_squares: tuple[SquarePoseFill, ...] | None = None
+    same_side = False
+
+    if is_reg:
+        assert task.reg_view_path is not None
+        view_wit = _load_witness_file(task.reg_view_path)
+        default_side, default_squares = squares_from_witness(view_wit, pose=pose)
+        orig_side = house_side
+        orig_squares = _extract_squares_from_frame(house_frame, house_colors, pose=IDENTITY)
+        if task.same_side_hint is not None:
+            same_side = task.same_side_hint
+        else:
+            same_side = abs(default_side - house_side) <= 1e-12
+    else:
+        default_side = house_side
+        default_squares = _extract_squares_from_frame(house_frame, house_colors, pose=pose)
+        if has_original:
+            orig_side = house_side
+            orig_squares = _extract_squares_from_frame(house_frame, house_colors, pose=IDENTITY)
+
+    attribution = _staged_attribution(task.manifest_entry, house_witness)
+    default_credit, orig_credit = _format_staged_credits(
+        attribution=attribution,
+        is_regularized=is_reg,
+        same_side=same_side,
+        pose=pose,
+        reg_credit_line=task.reg_credit_line,
+    )
+    return CaseGeometry(
+        n=task.n,
+        side=default_side,
+        squares=default_squares,
+        credit=default_credit,
+        has_original=has_original,
+        orig_side=orig_side,
+        orig_squares=orig_squares,
+        orig_credit=orig_credit if has_original else None,
+        provisional=False,
+    )
+
+
+def _same_side_hint(reg_entry: Mapping[str, Any]) -> bool | None:
+    if isinstance(reg_entry.get("same_side"), bool):
+        return bool(reg_entry["same_side"])
+    side_info = reg_entry.get("side")
+    if isinstance(side_info, Mapping) and "against_house" in side_info:
+        return side_info["against_house"] == "same"
+    return None
+
+
+def _reg_credit_line(reg_entry: Mapping[str, Any]) -> str:
+    explicit = str(reg_entry.get("credit_line") or "").strip()
+    if explicit:
+        return explicit
+    generator = str(reg_entry.get("generator") or "").strip()
+    return ADMITTED_CREDITS.get(generator, "")
+
+
+def load_staged_witness_cases(
+    witness_dir: Path,
+    *,
+    first_n: int,
+    max_n: int,
+    regularized_dir: Path | None = None,
+    workers: int = 1,
+) -> list[CaseGeometry]:
+    """Load verified `first_n..max_n` cases from `--witness-dir` (+ `--regularized-dir`)."""
+    if first_n > max_n:
+        return []
+    if not witness_dir.is_dir():
+        raise FileNotFoundError(f"witness directory not found: {witness_dir}")
+    if workers < 1:
+        raise ValueError(f"workers must be at least 1, got {workers}")
+
+    manifest_by_n = _load_staged_manifest(witness_dir)
+    reg_by_n: dict[int, Mapping[str, Any]] = {}
+    flip_poses: dict[int, Pose] = {}
+    if regularized_dir is not None:
+        if not regularized_dir.is_dir():
+            raise FileNotFoundError(f"regularized directory not found: {regularized_dir}")
+        reg_by_n = _load_staged_regularization_manifest(regularized_dir)
+        flip_poses = _load_staged_flip_poses(regularized_dir)
+
+    tasks: list[_StagedTask] = []
+    for n in range(first_n, max_n + 1):
+        entry = manifest_by_n.get(n)
+        house_path = _resolve_staged_witness_path(witness_dir, n, entry)
+        reg_entry = reg_by_n.get(n)
+        reg_view_path = (
+            _resolve_staged_view_path(regularized_dir, n, reg_entry)
+            if (regularized_dir is not None and reg_entry is not None)
+            else None
+        )
+        pose = flip_poses.get(n, IDENTITY)
+        tasks.append(
+            _StagedTask(
+                n=n,
+                house_witness_path=house_path,
+                reg_view_path=reg_view_path,
+                pose_rotate=pose.rotate,
+                pose_flip=pose.flip,
+                manifest_entry=entry,
+                same_side_hint=_same_side_hint(reg_entry) if reg_entry is not None else None,
+                reg_credit_line=_reg_credit_line(reg_entry) if reg_entry is not None else "",
+            )
+        )
+
+    if workers > 1 and len(tasks) > 1:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            loaded = list(pool.map(_load_one_staged_case, tasks))
+    else:
+        loaded = [_load_one_staged_case(task) for task in tasks]
+    loaded.sort(key=lambda case: case.n)
+    return loaded
+
+
 def build_pose_bundle(
     *,
     max_n: int | None = None,
     preview_evand: Path | None = None,
+    witness_dir: Path | None = None,
+    regularized_dir: Path | None = None,
     workers: int = 1,
     from_witnesses: bool = False,
     primary_shard_max_n: int = PRIMARY_SHARD_MAX_N,
 ) -> BuiltBundle:
     """Build the full deterministic pose bundle for `1..max_n`."""
+    if witness_dir is not None and preview_evand is not None:
+        raise ValueError("cannot combine --witness-dir and --preview-evand")
+    if regularized_dir is not None and witness_dir is None:
+        raise ValueError("--regularized-dir requires --witness-dir")
+
     corpus_limit = KNOWN_BEST_CORPUS.last_n
     if max_n is None:
-        effective_max_n = EVAND_PREVIEW_MAX_N if preview_evand is not None else corpus_limit
+        effective_max_n = (
+            EXTENDED_MAX_N
+            if (witness_dir is not None or preview_evand is not None)
+            else corpus_limit
+        )
     else:
         effective_max_n = max_n
     if effective_max_n < 1:
         raise ValueError(f"max_n must be positive, got {effective_max_n}")
-    if effective_max_n > corpus_limit and preview_evand is None:
+    if effective_max_n > corpus_limit and witness_dir is None and preview_evand is None:
         raise ValueError(
             f"max_n={effective_max_n} exceeds live corpus limit {corpus_limit}; "
-            "pass --preview-evand DIR to append provisional cases above the live corpus"
+            "pass --witness-dir DIR or --preview-evand DIR to append cases above the corpus"
         )
 
     corpus_end = min(effective_max_n, corpus_limit)
     cases = load_corpus_cases(max_n=corpus_end, workers=workers, from_witnesses=from_witnesses)
     if effective_max_n > corpus_limit:
-        assert preview_evand is not None
-        cases.extend(
-            load_evand_preview_cases(
-                preview_evand,
-                first_n=corpus_limit + 1,
-                max_n=effective_max_n,
+        if witness_dir is not None:
+            cases.extend(
+                load_staged_witness_cases(
+                    witness_dir,
+                    first_n=corpus_limit + 1,
+                    max_n=effective_max_n,
+                    regularized_dir=regularized_dir,
+                    workers=workers,
+                )
             )
-        )
+        else:
+            assert preview_evand is not None
+            cases.extend(
+                load_evand_preview_cases(
+                    preview_evand,
+                    first_n=corpus_limit + 1,
+                    max_n=effective_max_n,
+                )
+            )
     return compile_cases_to_bundle(cases, primary_shard_max_n=primary_shard_max_n)
 
 
@@ -1134,7 +1588,28 @@ def parser() -> argparse.ArgumentParser:
         default=None,
         help=(
             f"highest case n to include (default {KNOWN_BEST_CORPUS.last_n}, "
-            f"or {EVAND_PREVIEW_MAX_N} when --preview-evand is supplied)"
+            f"or {EXTENDED_MAX_N} when --witness-dir or --preview-evand is supplied)"
+        ),
+    )
+    command.add_argument(
+        "--witness-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help=(
+            "optional directory of exact-verified Witness/v2 files (n-0325.yaml..n-1024.yaml) "
+            "and optional manifest.json for verified 325..1024 compilation (provisional=False)"
+        ),
+    )
+    command.add_argument(
+        "--regularized-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help=(
+            "optional directory matching regularize_n1024_batch.py output "
+            "(views/n-NNNN-regularized.yaml.gz, regularization-manifest.json, "
+            "flip-poses-325-1024.json); requires --witness-dir"
         ),
     )
     command.add_argument(
@@ -1172,6 +1647,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     bundle = build_pose_bundle(
         max_n=args.max_n,
         preview_evand=args.preview_evand,
+        witness_dir=args.witness_dir,
+        regularized_dir=args.regularized_dir,
         workers=args.workers,
         from_witnesses=args.from_witnesses,
     )

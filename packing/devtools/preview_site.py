@@ -184,12 +184,28 @@ def copy_moved_files(output: Path) -> list[str]:
     return copied
 
 
-def build(output: Path, skip: set[str]) -> None:
+def build(
+    output: Path,
+    skip: set[str],
+    *,
+    pose_bundle_dir: Path | None = None,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+) -> None:
     output.mkdir(parents=True, exist_ok=True)
     if render_overview.N11_LOWER_BOUNDS_EXPLAINER not in skip:
         build_lower_bounds_explainer(output)
     if "pages" not in skip:
-        pages = render_overview.render_all()
+        bundle = render_overview.resolve_pose_bundle(
+            pose_bundle_dir=pose_bundle_dir,
+            available_max_n=available_max_n,
+            default_max_n=default_max_n,
+        )
+        pages = render_overview.render_all(
+            available_max_n=bundle.available_max_n,
+            default_max_n=bundle.default_max_n,
+            pose_bundle=bundle.pose_bundle_url,
+        )
         fragments = render_overview.result_fragments()
         records = render_overview.case_records()
         from devtools.render_contributors import contributor_pages  # noqa: PLC0415
@@ -197,10 +213,17 @@ def build(output: Path, skip: set[str]) -> None:
         contributors = contributor_pages()
         forwarders = render_overview.forwarder_pages()
         render_overview.write_site(
-            output, [*pages, *fragments, *records, *contributors, *forwarders]
+            output,
+            [*pages, *fragments, *records, *contributors, *forwarders],
+            pose_bundle_files=bundle.files,
         )
         for page in pages:
             print(f"wrote {output / page.name}")
+        if bundle.files is not None:
+            print(
+                f"wrote {len(bundle.files)} pose bundle files under "
+                f"{output / render_overview.ATLAS_DATA_DIR}/"
+            )
         print(f"wrote {len(fragments)} result overviews beside them")
         print(f"wrote {len(records)} case record files under {output / 'cases'}")
         profiles = output / render_overview.PROFILES_DIR
@@ -287,6 +310,15 @@ def moved_links(output: Path) -> list[str]:
 class _Handler(SimpleHTTPRequestHandler):
     """A quiet static server. `/favicon.ico` gets an empty answer: no page declares an
     icon, so a browser's automatic request would otherwise log a 404 as a page error."""
+
+    @override
+    def guess_type(self, path: str | os.PathLike[str]) -> str:
+        suffix = Path(path).suffix.lower()
+        if suffix == ".bin":
+            return "application/octet-stream"
+        if suffix == ".json":
+            return "application/json"
+        return super().guess_type(path)
 
     def do_GET(self) -> None:
         if self.path == "/favicon.ico":
@@ -796,12 +828,39 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--serve", action="store_true", help="serve the site until stopped")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument(
+        "--pose-bundle-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help="prebuilt pose bundle directory (meta.json + poses-*.bin) copied to atlas-data/",
+    )
+    parser.add_argument(
+        "--available-max-n",
+        type=int,
+        default=None,
+        metavar="N",
+        help="highest case n offered by the atlas Range control (forwarded to render_overview)",
+    )
+    parser.add_argument(
+        "--default-max-n",
+        type=int,
+        default=None,
+        metavar="N",
+        help="initial default case horizon for atlas pages (forwarded to render_overview)",
+    )
     args = parser.parse_args(argv)
     output = args.output.resolve()
     if output == (PACKING / "site").resolve():
         parser.error("the preview never writes into packing/site/")
 
-    build(output, set(args.skip))
+    build(
+        output,
+        set(args.skip),
+        pose_bundle_dir=args.pose_bundle_dir,
+        available_max_n=args.available_max_n,
+        default_max_n=args.default_max_n,
+    )
     status = 0
     for problem in missing_links(output):
         print(f"missing: {problem}", file=sys.stderr)
@@ -817,10 +876,22 @@ def main(argv: list[str] | None = None) -> int:
         for name in BUILDS
         if name not in args.skip
     )
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    has_preview_pose_bundle = args.pose_bundle_dir is not None or (
+        args.available_max_n is not None and args.available_max_n > KNOWN_BEST_CORPUS.last_n
+    )
+    bundle_prefix = f"site {render_overview.ATLAS_DATA_DIR}/"
     for passed, line in check_published_site.local_site_checks(
         output, partial=bool(args.skip), producers=producers if args.skip else ()
     ):
         if not passed:
+            if (
+                has_preview_pose_bundle
+                and line.startswith(bundle_prefix)
+                and line.endswith(": unregistered file")
+            ):
+                continue
             print(f"problem: {line}", file=sys.stderr)
             status = 1
     if args.shots:

@@ -113,7 +113,12 @@ POPOVER_SCRIPT = BROWSER / "popover.js"
 ROW_POPOVER_SCRIPT = BROWSER / "row-popover.js"
 #: Atlas layout, size, scale and page-local Regularized/Original drawing controls.
 ATLAS_VIEW_SCRIPT = BROWSER / "atlas-view.js"
+#: Progressive Canvas 2D tiled/LOD atlas renderer for quantized pose bundles.
+ATLAS_CANVAS_SCRIPT = BROWSER / "atlas-canvas.js"
 ATLAS_GRID_SCRIPT = BROWSER / "atlas-grid.js"
+#: Site directory and URL base holding quantized pose bundles (`meta.json`, `poses-*.bin`).
+ATLAS_DATA_DIR = "atlas-data"
+ATLAS_POSE_BUNDLE_URL = f"{ATLAS_DATA_DIR}/"
 EMBED_SCRIPT = BROWSER / "embed.js"
 CASE_POPOVER_SCRIPT = BROWSER / "case-popover.js"
 ARTICLE_LOADER_SCRIPT = BROWSER / "article-loader.js"
@@ -1468,7 +1473,25 @@ def report_results() -> str:
     )
 
 
-def overview_page() -> Page:
+def _use_atlas_canvas(
+    *,
+    available_max_n: int | None,
+    pose_bundle: str | None,
+) -> bool:
+    """Whether the rendered atlas pages link `atlas-canvas.js` and mount `SiteAtlasCanvas`."""
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    return pose_bundle is not None or (
+        available_max_n is not None and available_max_n > KNOWN_BEST_CORPUS.last_n
+    )
+
+
+def overview_page(
+    *,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    pose_bundle: str | None = None,
+) -> Page:
     """A short introduction, bounded previews, papers, and links to the full pages."""
     from devtools import (  # noqa: PLC0415
         news_highlights,
@@ -1476,6 +1499,31 @@ def overview_page() -> Page:
         overview_sections,
         render_changelog,
         render_contributors,
+    )
+
+    use_canvas = _use_atlas_canvas(
+        available_max_n=available_max_n,
+        pose_bundle=pose_bundle,
+    )
+    effective_pose_bundle = (
+        pose_bundle
+        if pose_bundle is not None
+        else (ATLAS_POSE_BUNDLE_URL if use_canvas else None)
+    )
+    atlas_markup = (
+        overview_sections.atlas_preview()
+        if (available_max_n is None and default_max_n is None and effective_pose_bundle is None)
+        else overview_sections.atlas_grid(
+            homepage=True,
+            default_max_n=default_max_n,
+            available_max_n=available_max_n,
+            pose_bundle=effective_pose_bundle,
+        )
+    )
+    atlas_scripts = (
+        (ATLAS_VIEW_SCRIPT, ATLAS_CANVAS_SCRIPT, ATLAS_GRID_SCRIPT)
+        if use_canvas
+        else (ATLAS_VIEW_SCRIPT, ATLAS_GRID_SCRIPT)
     )
 
     overview = overview_data.load()
@@ -1486,7 +1534,7 @@ def overview_page() -> Page:
         # The log's newest days under the News box, each section with its own button
         # (the owner, 3 November 2026).
         "CHANGELOG_PREVIEW": overview_sections.changelog_preview(overview, document),
-        "ATLAS_GRID": overview_sections.atlas_preview(),
+        "ATLAS_GRID": atlas_markup,
         "PAPER_CARDS": overview_sections.homepage_paper_cards(),
         "PDF_CARDS": overview_sections.homepage_pdf_card(),
         "RECENT": overview_sections.recent_table(overview),
@@ -1516,20 +1564,47 @@ def overview_page() -> Page:
             POPOVER_SCRIPT,
             ROW_POPOVER_SCRIPT,
             CASE_POPOVER_SCRIPT,
-            ATLAS_VIEW_SCRIPT,
-            ATLAS_GRID_SCRIPT,
+            *atlas_scripts,
         ),
     )
 
 
-def atlas_page() -> Page:
+def atlas_page(
+    *,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    pose_bundle: str | None = None,
+) -> Page:
     """Every tracked packing, with controls and links to its case record."""
     from devtools import overview_sections  # noqa: PLC0415
 
+    use_canvas = _use_atlas_canvas(
+        available_max_n=available_max_n,
+        pose_bundle=pose_bundle,
+    )
+    effective_pose_bundle = (
+        pose_bundle
+        if pose_bundle is not None
+        else (ATLAS_POSE_BUNDLE_URL if use_canvas else None)
+    )
+    atlas_markup = (
+        overview_sections.atlas_grid()
+        if (available_max_n is None and default_max_n is None and effective_pose_bundle is None)
+        else overview_sections.atlas_grid(
+            default_max_n=default_max_n,
+            available_max_n=available_max_n,
+            pose_bundle=effective_pose_bundle,
+        )
+    )
+    atlas_scripts = (
+        (ATLAS_VIEW_SCRIPT, ATLAS_CANVAS_SCRIPT, ATLAS_GRID_SCRIPT)
+        if use_canvas
+        else (ATLAS_VIEW_SCRIPT, ATLAS_GRID_SCRIPT)
+    )
     markdown = _template_markdown(
         ATLAS_ARTICLE,
         {
-            "ATLAS_GRID": overview_sections.atlas_grid(),
+            "ATLAS_GRID": atlas_markup,
         },
     )
     return kpress_page(
@@ -1544,8 +1619,7 @@ def atlas_page() -> Page:
         page_scripts=(
             FORWARD_SCRIPT,
             POPOVER_SCRIPT,
-            ATLAS_VIEW_SCRIPT,
-            ATLAS_GRID_SCRIPT,
+            *atlas_scripts,
             CASE_POPOVER_SCRIPT,
         ),
     )
@@ -2004,11 +2078,38 @@ PAGES: dict[str, Callable[[], Page]] = {
 }
 
 
-def render_all() -> list[Page]:
+def render_all(
+    *,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    pose_bundle: str | None = None,
+) -> list[Page]:
     """Every page, in a fixed order."""
     from devtools.site_documents import chapter_pages  # noqa: PLC0415
 
-    return [*[build() for build in PAGES.values()], *chapter_pages()]
+    if available_max_n is None and default_max_n is None and pose_bundle is None:
+        return [*[build() for build in PAGES.values()], *chapter_pages()]
+    rendered: list[Page] = []
+    for name, build in PAGES.items():
+        if name == "index.html":
+            rendered.append(
+                overview_page(
+                    available_max_n=available_max_n,
+                    default_max_n=default_max_n,
+                    pose_bundle=pose_bundle,
+                )
+            )
+        elif name == "atlas.html":
+            rendered.append(
+                atlas_page(
+                    available_max_n=available_max_n,
+                    default_max_n=default_max_n,
+                    pose_bundle=pose_bundle,
+                )
+            )
+        else:
+            rendered.append(build())
+    return [*rendered, *chapter_pages()]
 
 
 def iter_result_fragments(*, result_ids: frozenset[str] | None = None) -> Iterator[Page]:
@@ -2205,12 +2306,21 @@ def forwarder_pages() -> list[Page]:
     return pages
 
 
-def render_site() -> list[Page]:
+def render_site(
+    *,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    pose_bundle: str | None = None,
+) -> list[Page]:
     """Every page, result, case, profile and historical address this build serves."""
     from devtools.render_contributors import contributor_pages  # noqa: PLC0415
 
     return [
-        *render_all(),
+        *render_all(
+            available_max_n=available_max_n,
+            default_max_n=default_max_n,
+            pose_bundle=pose_bundle,
+        ),
         *result_fragments(),
         *case_records(),
         *contributor_pages(),
@@ -2260,7 +2370,161 @@ def support_files() -> dict[str, bytes]:
     return files
 
 
-def write_site(output: Path, files: Sequence[Page]) -> None:
+class ResolvedPoseBundle(NamedTuple):
+    """Resolved atlas horizon settings and optional pose bundle bytes for a site build."""
+
+    available_max_n: int | None
+    default_max_n: int | None
+    pose_bundle_url: str | None
+    files: dict[str, bytes] | None
+
+
+def load_pose_bundle_files(bundle_dir: Path) -> tuple[dict[str, Any], dict[str, bytes]]:
+    """Read and validate `meta.json` and referenced `poses-*.bin` shards from `bundle_dir`."""
+    meta_path = bundle_dir / "meta.json"
+    if not meta_path.is_file():
+        raise FileNotFoundError(f"pose bundle metadata not found: {meta_path}")
+    meta_bytes = meta_path.read_bytes()
+    meta = json.loads(meta_bytes.decode("utf-8"))
+    if not isinstance(meta, dict) or not isinstance(meta.get("shards"), list):
+        raise TypeError(f"invalid pose bundle metadata in {meta_path}")
+    files: dict[str, bytes] = {"meta.json": meta_bytes}
+    for shard in meta["shards"]:
+        name = str(shard["file"])
+        if (
+            "/" in name
+            or "\\" in name
+            or not name.startswith("poses-")
+            or not name.endswith(".bin")
+        ):
+            raise ValueError(f"invalid pose shard filename in {meta_path}: {name!r}")
+        shard_path = bundle_dir / name
+        if not shard_path.is_file():
+            raise FileNotFoundError(f"pose bundle shard missing: {shard_path}")
+        files[name] = shard_path.read_bytes()
+    return meta, files
+
+
+def write_pose_bundle_files(output: Path, bundle_files: Mapping[str, bytes]) -> list[Path]:
+    """Write `meta.json` and `poses-*.bin` into `<output>/atlas-data/`, pruning stale shards."""
+    from kpress.output import write_bytes_atomic  # noqa: PLC0415
+
+    target_dir = output / ATLAS_DATA_DIR
+    target_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    for name in sorted(bundle_files):
+        target = target_dir / name
+        data = bundle_files[name]
+        if not target.is_file() or target.read_bytes() != data:
+            write_bytes_atomic(target, data)
+        written.append(target)
+    for stale in sorted(target_dir.glob("poses-*.bin")):
+        if stale.name not in bundle_files:
+            stale.unlink()
+    return written
+
+
+def stale_pose_bundle_files(output: Path, bundle_files: Mapping[str, bytes]) -> list[str]:
+    """Return site-relative paths of missing, drifted, or extra files under `atlas-data/`."""
+    target_dir = output / ATLAS_DATA_DIR
+    stale = [
+        f"{ATLAS_DATA_DIR}/{name}"
+        for name, data in sorted(bundle_files.items())
+        if not (target_dir / name).is_file() or (target_dir / name).read_bytes() != data
+    ]
+    if target_dir.is_dir():
+        stale += [
+            f"{ATLAS_DATA_DIR}/{extra.name}"
+            for extra in sorted(target_dir.glob("poses-*.bin"))
+            if extra.name not in bundle_files
+        ]
+    return stale
+
+
+def resolve_pose_bundle(
+    *,
+    pose_bundle_dir: Path | None = None,
+    build_pose_bundle: bool = False,
+    witness_dir: Path | None = None,
+    regularized_dir: Path | None = None,
+    preview_evand: Path | None = None,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    workers: int = 1,
+) -> ResolvedPoseBundle:
+    """Resolve optional pose-bundle files and horizon bounds for a site render."""
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
+    if default_max_n is not None and default_max_n < 1:
+        raise ValueError(f"--default-max-n must be >= 1, got {default_max_n}")
+    if available_max_n is not None and available_max_n < 1:
+        raise ValueError(f"--available-max-n must be >= 1, got {available_max_n}")
+
+    wants_build = (
+        build_pose_bundle
+        or witness_dir is not None
+        or regularized_dir is not None
+        or preview_evand is not None
+    )
+    if pose_bundle_dir is not None and wants_build:
+        raise ValueError(
+            "cannot combine --pose-bundle-dir with --build-pose-bundle, --witness-dir, "
+            "--regularized-dir, or --preview-evand"
+        )
+
+    if pose_bundle_dir is not None:
+        meta, files = load_pose_bundle_files(pose_bundle_dir)
+        bundle_max_n = int(meta["max_n"])
+        effective_available = available_max_n if available_max_n is not None else bundle_max_n
+        if effective_available > bundle_max_n:
+            raise ValueError(
+                f"--available-max-n {effective_available} exceeds pose bundle max_n "
+                f"{bundle_max_n} in {pose_bundle_dir}"
+            )
+        return ResolvedPoseBundle(
+            available_max_n=effective_available,
+            default_max_n=default_max_n,
+            pose_bundle_url=ATLAS_POSE_BUNDLE_URL,
+            files=files,
+        )
+
+    if wants_build:
+        from devtools import build_atlas_pose_bundle  # noqa: PLC0415
+
+        built = build_atlas_pose_bundle.build_pose_bundle(
+            max_n=available_max_n,
+            preview_evand=preview_evand,
+            witness_dir=witness_dir,
+            regularized_dir=regularized_dir,
+            workers=workers,
+        )
+        return ResolvedPoseBundle(
+            available_max_n=int(built.meta["max_n"]),
+            default_max_n=default_max_n,
+            pose_bundle_url=ATLAS_POSE_BUNDLE_URL,
+            files=built.files,
+        )
+
+    pose_bundle_url = (
+        ATLAS_POSE_BUNDLE_URL
+        if (available_max_n is not None and available_max_n > KNOWN_BEST_CORPUS.last_n)
+        else None
+    )
+    return ResolvedPoseBundle(
+        available_max_n=available_max_n,
+        default_max_n=default_max_n,
+        pose_bundle_url=pose_bundle_url,
+        files=None,
+    )
+
+
+def write_site(
+    output: Path,
+    files: Sequence[Page],
+    *,
+    pose_bundle_dir: Path | None = None,
+    pose_bundle_files: Mapping[str, bytes] | None = None,
+) -> None:
     """Write `files` under `output`, with the shared assets they name under `assets/`,
     and drop any result fragment, case record file, profile, profile forwarder or asset
     already there that is not among them, so a directory built before a result was
@@ -2269,6 +2533,9 @@ def write_site(output: Path, files: Sequence[Page]) -> None:
     from devtools.overview_sections import RESULT_FRAGMENTS  # noqa: PLC0415
     from devtools.render_case_pages import CASES_DIR  # noqa: PLC0415
     from devtools.site_github_links import decorate_github_links  # noqa: PLC0415
+
+    if pose_bundle_dir is not None and pose_bundle_files is not None:
+        raise ValueError("pass either pose_bundle_dir or pose_bundle_files, not both")
 
     output.mkdir(parents=True, exist_ok=True)
     kept = {output / file.name for file in files}
@@ -2285,6 +2552,11 @@ def write_site(output: Path, files: Sequence[Page]) -> None:
         target = output / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
+    if pose_bundle_files is not None:
+        write_pose_bundle_files(output, pose_bundle_files)
+    elif pose_bundle_dir is not None:
+        _, loaded_bundle = load_pose_bundle_files(pose_bundle_dir)
+        write_pose_bundle_files(output, loaded_bundle)
     from devtools.site_urls import write_crawl_files  # noqa: PLC0415
 
     write_crawl_files(output)
@@ -2303,6 +2575,61 @@ def main(argv: Sequence[str] | None = None) -> int:
         action="store_true",
         help="check paper-title references without rendering or writing pages",
     )
+    parser.add_argument(
+        "--pose-bundle-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help="prebuilt directory containing meta.json and poses-*.bin to copy into atlas-data/",
+    )
+    parser.add_argument(
+        "--build-pose-bundle",
+        action="store_true",
+        help="compile a quantized pose bundle on demand and write it into atlas-data/",
+    )
+    parser.add_argument(
+        "--witness-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help=("with --build-pose-bundle: staged verified Witness/v2 directory for 325..max_n"),
+    )
+    parser.add_argument(
+        "--regularized-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help=(
+            "with --build-pose-bundle --witness-dir: staged regularized views and flip poses"
+        ),
+    )
+    parser.add_argument(
+        "--preview-evand",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help="with --build-pose-bundle: provisional evand/square-packing data directory",
+    )
+    parser.add_argument(
+        "--pose-bundle-workers",
+        type=int,
+        default=1,
+        help="worker processes when --build-pose-bundle compiles a pose bundle (default 1)",
+    )
+    parser.add_argument(
+        "--available-max-n",
+        type=int,
+        default=None,
+        metavar="N",
+        help="highest case n offered by the atlas Range control (default: live corpus limit)",
+    )
+    parser.add_argument(
+        "--default-max-n",
+        type=int,
+        default=None,
+        metavar="N",
+        help="initial default case horizon for atlas pages (default: site_horizons policy)",
+    )
     args = parser.parse_args(argv)
     if args.check_paper_titles:
         problems = paper_title_problems()
@@ -2316,8 +2643,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
     from devtools.render_contributors import contributor_pages  # noqa: PLC0415
 
+    bundle = resolve_pose_bundle(
+        pose_bundle_dir=args.pose_bundle_dir,
+        build_pose_bundle=args.build_pose_bundle,
+        witness_dir=args.witness_dir,
+        regularized_dir=args.regularized_dir,
+        preview_evand=args.preview_evand,
+        available_max_n=args.available_max_n,
+        default_max_n=args.default_max_n,
+        workers=args.pose_bundle_workers,
+    )
     output = args.output.resolve()
-    pages = render_all()
+    pages = render_all(
+        available_max_n=bundle.available_max_n,
+        default_max_n=bundle.default_max_n,
+        pose_bundle=bundle.pose_bundle_url,
+    )
     fragments = result_fragments()
     records = case_records()
     contributors = contributor_pages()
@@ -2367,6 +2708,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             for name, data in support_files().items()
             if not (output / name).is_file() or (output / name).read_bytes() != data
         ]
+        if bundle.files is not None:
+            stale += stale_pose_bundle_files(output, bundle.files)
         if stale:
             print(f"stale or missing: {', '.join(stale)}", file=sys.stderr)
             return 1
@@ -2376,7 +2719,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             "match a fresh render"
         )
         return 0
-    write_site(output, [*pages, *fragments, *records, *contributors, *forwarders])
+    write_site(
+        output,
+        [*pages, *fragments, *records, *contributors, *forwarders],
+        pose_bundle_files=bundle.files,
+    )
     for page in pages:
         print(f"wrote {output / page.name} ({len(page.html) // 1024} KB)")
     for forwarder in forwarders:
@@ -2386,6 +2733,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"wrote {len(shared)} shared assets under {output / 'assets'}/ "
         f"({sum(len(data) for data in shared.values()) // 1024} KB in all)"
     )
+    if bundle.files is not None:
+        bundle_bytes = sum(len(data) for data in bundle.files.values())
+        print(
+            f"wrote {len(bundle.files)} pose bundle files under {output / ATLAS_DATA_DIR}/ "
+            f"({bundle_bytes // 1024} KB in all)"
+        )
     total = sum(len(fragment.html.encode("utf-8")) for fragment in fragments)
     places = sorted({(output / fragment.name).parent for fragment in fragments})
     print(
