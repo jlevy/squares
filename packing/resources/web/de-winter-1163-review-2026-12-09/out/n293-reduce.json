@@ -1,0 +1,430 @@
+{
+ "avoid": null,
+ "system_to_reduced": {
+  "input_rows": 76,
+  "slides_eliminated": 53,
+  "rows_left": 23,
+  "rows_still_holding_slides": 0,
+  "pivot_factors": [
+   "1+t1^2",
+   "1+t2^2",
+   "1+t3^2",
+   "1+t4^2",
+   "t1",
+   "t1**2 + 1",
+   "t2",
+   "t2 + 1",
+   "t2 - 1",
+   "t2**2 + 1",
+   "t2**2 - 2*t2 - 1",
+   "t3",
+   "t3**2 + 1",
+   "t4",
+   "t4**2 + 1"
+  ],
+  "factors_divided_out": {
+   "1+t1^2": 12,
+   "1+t4^2": 16,
+   "1+t3^2": 16,
+   "1+t2^2": 44,
+   "t2": 8
+  },
+  "comparison": [
+   {
+    "row": 0,
+    "status": "multiple",
+    "of": "H.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 703
+   },
+   {
+    "row": 1,
+    "status": "multiple",
+    "of": "reduced[0]",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 9
+   },
+   {
+    "row": 2,
+    "status": "zero"
+   },
+   {
+    "row": 3,
+    "status": "multiple",
+    "of": "F.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 101
+   },
+   {
+    "row": 4,
+    "status": "zero"
+   },
+   {
+    "row": 5,
+    "status": "zero"
+   },
+   {
+    "row": 6,
+    "status": "multiple",
+    "of": "G.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 66
+   },
+   {
+    "row": 7,
+    "status": "multiple",
+    "of": "G.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 66
+   },
+   {
+    "row": 8,
+    "status": "multiple",
+    "of": "H.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 703
+   },
+   {
+    "row": 9,
+    "status": "multiple",
+    "of": "F.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 101
+   },
+   {
+    "row": 10,
+    "status": "zero"
+   },
+   {
+    "row": 11,
+    "status": "multiple",
+    "of": "H.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 703
+   },
+   {
+    "row": 12,
+    "status": "zero"
+   },
+   {
+    "row": 13,
+    "status": "zero"
+   },
+   {
+    "row": 14,
+    "status": "multiple",
+    "of": "F.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 101
+   },
+   {
+    "row": 15,
+    "status": "zero"
+   },
+   {
+    "row": 16,
+    "status": "zero"
+   },
+   {
+    "row": 17,
+    "status": "multiple",
+    "of": "G.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 66
+   },
+   {
+    "row": 18,
+    "status": "multiple",
+    "of": "G.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 66
+   },
+   {
+    "row": 19,
+    "status": "multiple",
+    "of": "H.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 703
+   },
+   {
+    "row": 20,
+    "status": "multiple",
+    "of": "F.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 101
+   },
+   {
+    "row": 21,
+    "status": "zero"
+   },
+   {
+    "row": 22,
+    "status": "zero"
+   }
+  ],
+  "targets_hit": [
+   "F.json",
+   "G.json",
+   "H.json",
+   "reduced[0]"
+  ],
+  "targets": [
+   "F.json",
+   "G.json",
+   "H.json",
+   "reduced[0]",
+   "reduced[1]",
+   "reduced[2]",
+   "reduced[3]"
+  ],
+  "every_left_row_explained": true,
+  "every_target_derived": false,
+  "targets_not_derived": [
+   "reduced[1]",
+   "reduced[2]",
+   "reduced[3]"
+  ]
+ },
+ "contacts:contact-set-A.json": {
+  "input_rows": 18,
+  "slides_eliminated": 14,
+  "rows_left": 4,
+  "rows_still_holding_slides": 0,
+  "pivot_factors": [
+   "1+t1^2",
+   "1+t2^2",
+   "1+t3^2",
+   "1+t4^2",
+   "t1",
+   "t1 - t2",
+   "t1**2 + 1",
+   "t1*t2 + 1",
+   "t1*t3 + t1 - t3 + 1",
+   "t1*t3 - t1 + t3 + 1",
+   "t1*t4 + t1 - t4 + 1",
+   "t1*t4 - t1 + t4 + 1",
+   "t2",
+   "t2 + 1",
+   "t2 - 1",
+   "t2**2 + 1",
+   "t2**2 - 2*t2 - 1",
+   "t3",
+   "t3**2 + 1",
+   "t4",
+   "t4**2 + 1"
+  ],
+  "factors_divided_out": {
+   "1+t1^2": 3,
+   "1+t3^2": 4,
+   "1+t4^2": 4,
+   "1+t2^2": 11,
+   "t1 - t2": 2,
+   "t1*t2 + 1": 2,
+   "t2": 3,
+   "t1*t3 - t1 + t3 + 1": 2,
+   "t1*t3 + t1 - t3 + 1": 2
+  },
+  "comparison": [
+   {
+    "row": 0,
+    "status": "multiple",
+    "of": "H.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 703
+   },
+   {
+    "row": 1,
+    "status": "multiple",
+    "of": "F.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 101
+   },
+   {
+    "row": 2,
+    "status": "unmatched",
+    "terms": 604,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 3,
+    "status": "multiple",
+    "of": "side relation (reduced[0])",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 9
+   }
+  ],
+  "targets_hit": [
+   "F.json",
+   "H.json",
+   "side relation (reduced[0])"
+  ],
+  "targets": [
+   "F.json",
+   "G.json",
+   "H.json",
+   "side relation (reduced[0])"
+  ],
+  "every_left_row_explained": false,
+  "every_target_derived": false,
+  "targets_not_derived": [
+   "G.json"
+  ]
+ },
+ "contacts:contact-set-B.json": {
+  "input_rows": 18,
+  "slides_eliminated": 14,
+  "rows_left": 4,
+  "rows_still_holding_slides": 0,
+  "pivot_factors": [
+   "1+t1^2",
+   "1+t2^2",
+   "1+t3^2",
+   "1+t4^2",
+   "t1",
+   "t1 - t2",
+   "t1**2 + 1",
+   "t1*t2 + 1",
+   "t1*t3 + t1 - t3 + 1",
+   "t1*t3 - t1 + t3 + 1",
+   "t1*t4 + t1 - t4 + 1",
+   "t1*t4 - t1 + t4 + 1",
+   "t2",
+   "t2 + 1",
+   "t2 - 1",
+   "t2**2 + 1",
+   "t2**2 - 2*t2 - 1",
+   "t3",
+   "t3**2 + 1",
+   "t4",
+   "t4**2 + 1"
+  ],
+  "factors_divided_out": {
+   "1+t1^2": 3,
+   "1+t3^2": 4,
+   "1+t4^2": 4,
+   "1+t2^2": 11,
+   "t1 - t2": 2,
+   "t1*t2 + 1": 2,
+   "t2": 3,
+   "t1*t3 - t1 + t3 + 1": 2,
+   "t1*t3 + t1 - t3 + 1": 2
+  },
+  "comparison": [
+   {
+    "row": 0,
+    "status": "multiple",
+    "of": "H.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 703
+   },
+   {
+    "row": 1,
+    "status": "multiple",
+    "of": "F.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 101
+   },
+   {
+    "row": 2,
+    "status": "unmatched",
+    "terms": 604,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 3,
+    "status": "multiple",
+    "of": "side relation (reduced[0])",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 9
+   }
+  ],
+  "targets_hit": [
+   "F.json",
+   "H.json",
+   "side relation (reduced[0])"
+  ],
+  "targets": [
+   "F.json",
+   "G.json",
+   "H.json",
+   "side relation (reduced[0])"
+  ],
+  "every_left_row_explained": false,
+  "every_target_derived": false,
+  "targets_not_derived": [
+   "G.json"
+  ]
+ },
+ "krawczyk_reduced_stationary_system": {
+  "unknowns": [
+   "S",
+   "t1",
+   "t2",
+   "t3",
+   "t4",
+   "mu0",
+   "mu1",
+   "mu2",
+   "mu3"
+  ],
+  "box_radius": "1e-120 (side, half-angle tangents), 1e-110 (multipliers)",
+  "krawczyk_image_inside_box": true,
+  "image_width_over_box_width_max": "1.9294e-107",
+  "stored_values_inside_box": true,
+  "multipliers": [
+   "-0.58977368989000324917",
+   "0.073599630833274840367",
+   "0.001526341705579153406",
+   "0.029983096770094462827"
+  ],
+  "source_lambda": [
+   "-0.5561027080824720578",
+   "0.02541915423158882483",
+   "-0.1261188908439750573",
+   "0.00366533197378112555"
+  ],
+  "equations": [
+   "reduced[0]",
+   "F.json",
+   "G.json",
+   "H.json"
+  ]
+ },
+ "back_substitution": {
+  "slides": 53,
+  "all_pivots_exclude_zero_on_box": true,
+  "max_distance_enclosure_to_stored_value": "5.7119e-118",
+  "all_slide_enclosures_within_1e-110_of_stored": true,
+  "unknown_slides_in_model": 53
+ },
+ "seconds": 34.5
+}

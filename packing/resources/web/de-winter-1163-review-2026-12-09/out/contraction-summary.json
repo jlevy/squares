@@ -1,0 +1,54 @@
+{
+ "146": {
+  "registered": "T-187",
+  "registered_side": "12583782190151860342292508597077/1000000000000000000000000000000",
+  "one_minus_lambda_star": "1.000000e-20",
+  "binding_pair": [
+   17,
+   125
+  ],
+  "routes_accept_contracted": true,
+  "registered_minus_root": "1.258378219e-19",
+  "contracted_minus_root": "1.168386104e-34",
+  "root_source": "this review, M1 enclosure truncated to 118 decimals (error below 1e-118)"
+ },
+ "227": {
+  "registered": "T-225",
+  "registered_side": "7781812826162574542396221861851/500000000000000000000000000000",
+  "one_minus_lambda_star": "1.000000e-20",
+  "binding_pair": [
+   170,
+   181
+  ],
+  "routes_accept_contracted": true,
+  "registered_minus_root": "1.556362565e-19",
+  "contracted_minus_root": "1.433498372e-34",
+  "root_source": "this review, M1 enclosure truncated to 118 decimals (error below 1e-118)"
+ },
+ "293": {
+  "registered": "T-271",
+  "registered_side": "17623065212060701770633564247069/1000000000000000000000000000000",
+  "one_minus_lambda_star": "1.000000e-20",
+  "binding_pair": [
+   171,
+   191
+  ],
+  "routes_accept_contracted": true,
+  "registered_minus_root": "1.762306521e-19",
+  "contracted_minus_root": "1.841374550e-34",
+  "root_source": "this review, M1 enclosure truncated to 118 decimals (error below 1e-118)",
+  "finite_witness_side": "1762306521206070177045733359494797252021206921727704233448866629292411476802259299962830341069646890024405680711/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "finite_witness_sha256": "13ed2a0f97f1c8a0c05aa054b14f5e9002d86331aed5a3fcf985d38725c077c4",
+  "contracted_minus_finite_witness": "1.841374550e-34",
+  "finite_witness_minus_root": "1.762307e-99",
+  "within_margin": false,
+  "against_keys": [
+   "certificate",
+   "side",
+   "gain",
+   "gain_float",
+   "gain_over_margin",
+   "within_margin"
+  ]
+ }
+}

@@ -55,7 +55,10 @@ def main() -> None:
         r, mm = rp.root_check(mut, a.stated, None, None)
         moved = abs(mm - m)
         ok = r["unique_simple_root_in_wide_window"] and r["stated_chars_matching"] == r["stated_chars"]
-        return {"refused": not ok, "accepted_a_root_matching_the_stated_digits": ok, "root_moved_by": f"{float(moved):.3e}"}
+        # Amendment 1 (after the freeze): float(moved) overflowed when Newton left the window on
+        # a gross mutation; the size is now reported as a power of ten. No decision uses it.
+        size = "0" if moved == 0 else f"1e{len(str(moved.numerator)) - len(str(moved.denominator))}"
+        return {"refused": not ok, "accepted_a_root_matching_the_stated_digits": ok, "root_moved_by_about": size}
 
     k1 = list(c)
     k1[0] += 1

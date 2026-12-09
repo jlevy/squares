@@ -1,0 +1,576 @@
+{
+ "outer": "t1",
+ "inner": "t2",
+ "projection_terms": 12369,
+ "degree_inner": 56,
+ "degree_outer": 216,
+ "lift_polynomials": "n146-rows-contact-set.json",
+ "lift": {
+  "trials": [
+   {
+    "p": 53,
+    "outer": 5,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 13,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 48,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 29,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 6,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 21,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 5,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 2,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 14,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 28,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 48,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 26,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 25,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 44,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 3,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 47,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 48,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 49,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 4,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 6,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 42,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 35,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 25,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 23,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 57,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 57,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 54,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 40,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 4,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 49,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 24,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 3,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 38,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 46,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 17,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 49,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 20,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 4,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 18,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 43,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 56,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 54,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 29,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 49,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 44,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 14,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 15,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 43,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 26,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 25,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 5,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 13,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 33,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 19,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 34,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 15,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 38,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 3,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 44,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 22,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 36,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 49,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 52,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 22,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 23,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 25,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 2,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 2,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 40,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 58,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 9,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 4,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 43,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 54,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 47,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 4,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 13,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 3,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 34,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 53,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 24,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 22,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 48,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 59,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 7,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 34,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 22,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   }
+  ],
+  "violations": 0,
+  "total_lifts": 83
+ },
+ "seconds_lift": 31.1,
+ "seconds": 88.7
+}

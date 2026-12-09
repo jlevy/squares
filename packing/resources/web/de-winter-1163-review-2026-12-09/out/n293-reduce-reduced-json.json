@@ -1,0 +1,266 @@
+{
+ "avoid": null,
+ "system_to_reduced": {
+  "input_rows": 76,
+  "slides_eliminated": 53,
+  "rows_left": 23,
+  "rows_still_holding_slides": 0,
+  "pivot_factors": [
+   "1+t1^2",
+   "1+t2^2",
+   "1+t3^2",
+   "1+t4^2",
+   "t1",
+   "t1**2 + 1",
+   "t2",
+   "t2 + 1",
+   "t2 - 1",
+   "t2**2 + 1",
+   "t2**2 - 2*t2 - 1",
+   "t3",
+   "t3**2 + 1",
+   "t4",
+   "t4**2 + 1"
+  ],
+  "factors_divided_out": {
+   "1+t1^2": 12,
+   "1+t4^2": 16,
+   "1+t3^2": 16,
+   "1+t2^2": 44,
+   "t2": 8
+  },
+  "comparison": [
+   {
+    "row": 0,
+    "status": "unmatched",
+    "terms": 703,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 1,
+    "status": "multiple",
+    "of": "reduced[0]",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 9
+   },
+   {
+    "row": 2,
+    "status": "zero"
+   },
+   {
+    "row": 3,
+    "status": "unmatched",
+    "terms": 101,
+    "variables": [
+     "t1",
+     "t2",
+     "t3"
+    ]
+   },
+   {
+    "row": 4,
+    "status": "zero"
+   },
+   {
+    "row": 5,
+    "status": "zero"
+   },
+   {
+    "row": 6,
+    "status": "unmatched",
+    "terms": 66,
+    "variables": [
+     "t1",
+     "t2",
+     "t4"
+    ]
+   },
+   {
+    "row": 7,
+    "status": "unmatched",
+    "terms": 66,
+    "variables": [
+     "t1",
+     "t2",
+     "t4"
+    ]
+   },
+   {
+    "row": 8,
+    "status": "unmatched",
+    "terms": 703,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 9,
+    "status": "unmatched",
+    "terms": 101,
+    "variables": [
+     "t1",
+     "t2",
+     "t3"
+    ]
+   },
+   {
+    "row": 10,
+    "status": "zero"
+   },
+   {
+    "row": 11,
+    "status": "unmatched",
+    "terms": 703,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 12,
+    "status": "zero"
+   },
+   {
+    "row": 13,
+    "status": "zero"
+   },
+   {
+    "row": 14,
+    "status": "unmatched",
+    "terms": 101,
+    "variables": [
+     "t1",
+     "t2",
+     "t3"
+    ]
+   },
+   {
+    "row": 15,
+    "status": "zero"
+   },
+   {
+    "row": 16,
+    "status": "zero"
+   },
+   {
+    "row": 17,
+    "status": "unmatched",
+    "terms": 66,
+    "variables": [
+     "t1",
+     "t2",
+     "t4"
+    ]
+   },
+   {
+    "row": 18,
+    "status": "unmatched",
+    "terms": 66,
+    "variables": [
+     "t1",
+     "t2",
+     "t4"
+    ]
+   },
+   {
+    "row": 19,
+    "status": "unmatched",
+    "terms": 703,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 20,
+    "status": "unmatched",
+    "terms": 101,
+    "variables": [
+     "t1",
+     "t2",
+     "t3"
+    ]
+   },
+   {
+    "row": 21,
+    "status": "zero"
+   },
+   {
+    "row": 22,
+    "status": "zero"
+   }
+  ],
+  "targets_hit": [
+   "reduced[0]"
+  ],
+  "targets": [
+   "reduced[0]",
+   "reduced[1]",
+   "reduced[2]",
+   "reduced[3]"
+  ],
+  "every_left_row_explained": false,
+  "every_target_derived": false,
+  "targets_not_derived": [
+   "reduced[1]",
+   "reduced[2]",
+   "reduced[3]"
+  ]
+ },
+ "krawczyk_reduced_stationary_system": {
+  "unknowns": [
+   "S",
+   "t1",
+   "t2",
+   "t3",
+   "t4",
+   "mu0",
+   "mu1",
+   "mu2",
+   "mu3"
+  ],
+  "box_radius": "1e-120 (side, half-angle tangents), 1e-110 (multipliers)",
+  "krawczyk_image_inside_box": true,
+  "image_width_over_box_width_max": "3.6303e-106",
+  "stored_values_inside_box": true,
+  "multipliers": [
+   "-0.55610270808247205789",
+   "0.025419154231588824838",
+   "-0.12611889084397505731",
+   "0.00366533197378112555"
+  ],
+  "source_lambda": [
+   "-0.5561027080824720578",
+   "0.02541915423158882483",
+   "-0.1261188908439750573",
+   "0.00366533197378112555"
+  ],
+  "equations": [
+   "reduced[0]",
+   "reduced[1]",
+   "reduced[2]",
+   "reduced[3]"
+  ]
+ },
+ "back_substitution": {
+  "slides": 53,
+  "all_pivots_exclude_zero_on_box": true,
+  "max_distance_enclosure_to_stored_value": "5.7119e-118",
+  "all_slide_enclosures_within_1e-110_of_stored": true,
+  "unknown_slides_in_model": 53
+ },
+ "seconds": 15.8
+}

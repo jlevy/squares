@@ -1,0 +1,3 @@
+09f3a88a01f232d7f6b8a2dc1b9c703e0fcf5e6eda5de6a2c61f292e4c68c572  findings.txt
+0494582d433a946f768f0b33fc062323b81f299ac9fed0e2e827f7e987961a3b  checker-amendment-1.txt
+47fdc32f429264a8e9b7e933c54ca3a9e099f6b1f94b19625d7d76bfeeed3379  receipts-digests.txt

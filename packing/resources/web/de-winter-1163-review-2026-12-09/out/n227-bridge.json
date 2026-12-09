@@ -1,0 +1,62 @@
+{
+ "label": "n227_bridge",
+ "mutation": "none",
+ "side_degree": 480,
+ "angle_degree": 480,
+ "map_degree": 2,
+ "num": [
+  -16,
+  28,
+  10
+ ],
+ "den": [
+  -1,
+  2,
+  1
+ ],
+ "slot_bits": 9032,
+ "H_coefficient_bit_bound": 4935,
+ "H_degree_bound": 960,
+ "integer_remainder_is_zero": true,
+ "quotient_length": 481,
+ "quotient_degree_expected": 480,
+ "quotient_max_coefficient_bits": 1249,
+ "product_coefficient_bit_bound": 1911,
+ "injective": true,
+ "compose_seconds": 0.4,
+ "divide_seconds": 0.1,
+ "F_divides_H_in_Zx": true,
+ "angle_root": {
+  "root_first_120_decimals": "-0.304549424416550367477297374503367031590853977768299630194408370933932692606357397583516135440083241283831266736745906751",
+  "tight_bracket_radius": "1e-1000",
+  "tight_signs": [
+   1,
+   -1
+  ],
+  "tight_sign_change": true,
+  "wide_window_radius": "1e-30",
+  "wide_signs": [
+   1,
+   -1
+  ],
+  "wide_sign_change": true,
+  "derivative": {
+   "taylor_order": 200,
+   "abs_derivative_at_centre_log10": 40.8930145829022,
+   "variation_bound_log10": 14.217886541249754,
+   "derivative_nonzero_on_window": true,
+   "value_at_centre_encloses_zero": false
+  },
+  "unique_simple_root_in_wide_window": true,
+  "stated_string": "-0.3045494244165503674772973745033670315908539777682996301944083709339327",
+  "stated_chars_matching": 72,
+  "stated_chars": 73,
+  "seconds": 2.4
+ },
+ "side_root_unique_in_window": true,
+ "denominator_excludes_zero": true,
+ "mapped_root_inside_side_window": true,
+ "mapped_root_minus_side_root_abs_lt_1e-900": true,
+ "mapped_root_first_60_decimals": "15.56362565232514908463680746717798621456393059856106246116631",
+ "seconds": 5.8
+}

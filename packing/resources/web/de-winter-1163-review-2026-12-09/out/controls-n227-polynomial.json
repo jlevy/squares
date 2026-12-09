@@ -1,0 +1,50 @@
+{
+ "degree": 480,
+ "controls": {
+  "K1 constant coefficient + 1": {
+   "refused": false,
+   "accepted_a_root_matching_the_stated_digits": true,
+   "root_moved_by_about": "1e-176"
+  },
+  "K1b constant coefficient * (1 + 1e-60) (added after the freeze)": {
+   "refused": true,
+   "accepted_a_root_matching_the_stated_digits": false,
+   "root_moved_by_about": "1e370"
+  },
+  "K3 bracket moved up by 1e-40": {
+   "signs": [
+    -1,
+    -1
+   ],
+   "refused": true
+  },
+  "K4 register side as a zero-width bracket": {
+   "sign_of_P": -1,
+   "refused": true
+  },
+  "K5 (x + 1) * P": {
+   "primes": [
+    10007,
+    10009,
+    10037
+   ],
+   "every_pattern_has_a_degree_1_factor": true,
+   "surviving_proper_subset_sums": [
+    1,
+    6,
+    7,
+    474,
+    475
+   ],
+   "refused": true
+  },
+  "K8 2 * P": {
+   "content": 2,
+   "refused": true
+  }
+ },
+ "all_refused": false,
+ "not_refused": [
+  "K1 constant coefficient + 1"
+ ]
+}

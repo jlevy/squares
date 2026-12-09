@@ -1,0 +1,99 @@
+{
+ "label": "n146_side_source_primes",
+ "degree": 2128,
+ "content": 1,
+ "leading_sign": 1,
+ "max_coefficient_decimal_digits": 2489,
+ "max_coefficient_bits": 8266,
+ "constant_term_nonzero": true,
+ "primitive": true,
+ "root": {
+  "root_first_120_decimals": "12.583782190151860342166670775175292851925750957866430885822800363777306920774512144230610085612594790647340746850054216948",
+  "tight_bracket_radius": "1e-1000",
+  "tight_signs": [
+   1,
+   -1
+  ],
+  "tight_sign_change": true,
+  "wide_window_radius": "1e-30",
+  "wide_signs": [
+   1,
+   -1
+  ],
+  "wide_sign_change": true,
+  "derivative": {
+   "taylor_order": 200,
+   "abs_derivative_at_centre_log10": 1112.2594742622362,
+   "variation_bound_log10": 1085.7110002873544,
+   "derivative_nonzero_on_window": true,
+   "value_at_centre_encloses_zero": false
+  },
+  "unique_simple_root_in_wide_window": true,
+  "stated_string": "12.5837821901518603421666707751752928519257509578664308858228003637773069207745",
+  "stated_chars_matching": 79,
+  "stated_chars": 79,
+  "seconds": 99.5
+ },
+ "also_primes": [
+  {
+   "p": 19,
+   "status": "ok",
+   "degrees": [
+    1,
+    1,
+    1,
+    2,
+    2,
+    4,
+    22,
+    56,
+    108,
+    804,
+    1127
+   ],
+   "seconds": 201.2
+  },
+  {
+   "p": 41,
+   "status": "ok",
+   "degrees": [
+    1,
+    10,
+    18,
+    33,
+    38,
+    253,
+    535,
+    1240
+   ],
+   "seconds": 176.3
+  },
+  {
+   "p": 103,
+   "status": "ok",
+   "degrees": [
+    31,
+    2097
+   ],
+   "seconds": 211.6
+  },
+  {
+   "p": 107,
+   "status": "ok",
+   "degrees": [
+    1,
+    2,
+    2,
+    4,
+    5,
+    7,
+    29,
+    54,
+    250,
+    683,
+    1091
+   ],
+   "seconds": 181.8
+  }
+ ]
+}

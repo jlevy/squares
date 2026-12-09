@@ -1,0 +1,179 @@
+{
+ "label": "n293_angle",
+ "degree": 2717,
+ "content": 1,
+ "leading_sign": 1,
+ "max_coefficient_decimal_digits": 770,
+ "max_coefficient_bits": 2556,
+ "constant_term_nonzero": true,
+ "primitive": true,
+ "root": {
+  "root_first_120_decimals": "0.320207518727189155055063449988176542965598928670112810826022111887377045571284558606013302034245440732853388137627109221",
+  "tight_bracket_radius": "1e-1000",
+  "tight_signs": [
+   1,
+   -1
+  ],
+  "tight_sign_change": true,
+  "wide_window_radius": "1e-30",
+  "wide_signs": [
+   1,
+   -1
+  ],
+  "wide_sign_change": true,
+  "derivative": {
+   "taylor_order": 200,
+   "abs_derivative_at_centre_log10": 235.88579978582456,
+   "variation_bound_log10": 209.55386152582741,
+   "derivative_nonzero_on_window": true,
+   "value_at_centre_encloses_zero": false
+  },
+  "unique_simple_root_in_wide_window": true,
+  "stated_string": "0.32020751872718915505506344998817654296559892867011281082602211188737704557128455860601330203424544",
+  "stated_chars_matching": 100,
+  "stated_chars": 100,
+  "seconds": 101.7
+ },
+ "group": {
+  "degree": 2717,
+  "primes_used_until_stop": 7,
+  "irreducible_decided_at_prime": 10039,
+  "surviving_proper_subset_sums": [],
+  "odd_permutation_at_prime": 10007,
+  "prime_cycle_at_prime": 10069,
+  "prime_cycle_length": 2017,
+  "irreducible": true,
+  "symmetric_group": true,
+  "results": [
+   {
+    "p": 10007,
+    "status": "ok",
+    "degrees": [
+     1,
+     2,
+     5,
+     6,
+     32,
+     72,
+     95,
+     101,
+     251,
+     642,
+     708,
+     802
+    ],
+    "seconds": 22.1
+   },
+   {
+    "p": 10009,
+    "status": "ok",
+    "degrees": [
+     1,
+     1,
+     2,
+     6,
+     16,
+     21,
+     28,
+     128,
+     2514
+    ],
+    "seconds": 28.1
+   },
+   {
+    "p": 10037,
+    "status": "ok",
+    "degrees": [
+     1,
+     4,
+     19,
+     39,
+     70,
+     239,
+     240,
+     381,
+     1724
+    ],
+    "seconds": 22.6
+   },
+   {
+    "p": 10039,
+    "status": "ok",
+    "degrees": [
+     2,
+     5,
+     6,
+     9,
+     12,
+     353,
+     2330
+    ],
+    "seconds": 27.2
+   },
+   {
+    "p": 10061,
+    "status": "ok",
+    "degrees": [
+     9,
+     20,
+     31,
+     175,
+     238,
+     630,
+     1614
+    ],
+    "seconds": 23.0
+   },
+   {
+    "p": 10067,
+    "status": "ok",
+    "degrees": [
+     4,
+     11,
+     15,
+     19,
+     22,
+     73,
+     132,
+     222,
+     365,
+     920,
+     934
+    ],
+    "seconds": 24.2
+   },
+   {
+    "p": 10069,
+    "status": "ok",
+    "degrees": [
+     1,
+     5,
+     26,
+     130,
+     150,
+     388,
+     2017
+    ],
+    "seconds": 25.2
+   },
+   {
+    "p": 10079,
+    "status": "ok",
+    "degrees": [
+     1,
+     2,
+     9,
+     11,
+     51,
+     58,
+     163,
+     285,
+     510,
+     1627
+    ],
+    "seconds": 22.7
+   }
+  ],
+  "cpu_seconds": 195.1
+ }
+}

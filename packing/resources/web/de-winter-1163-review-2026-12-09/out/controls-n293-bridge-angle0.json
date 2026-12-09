@@ -1,0 +1,34 @@
+{
+ "label": "n293_bridge_angle0",
+ "mutation": "angle0",
+ "side_degree": 2717,
+ "angle_degree": 2717,
+ "map_degree": 4,
+ "num": [
+  -18,
+  -32,
+  -8,
+  -28,
+  10
+ ],
+ "den": [
+  -1,
+  -2,
+  0,
+  -2,
+  1
+ ],
+ "slot_bits": 36088,
+ "H_coefficient_bit_bound": 31989,
+ "H_degree_bound": 10868,
+ "integer_remainder_is_zero": false,
+ "quotient_length": 8152,
+ "quotient_degree_expected": 8151,
+ "quotient_max_coefficient_bits": 36087,
+ "product_coefficient_bit_bound": 38655,
+ "injective": false,
+ "compose_seconds": 53.0,
+ "divide_seconds": 5.3,
+ "F_divides_H_in_Zx": false,
+ "seconds": 58.3
+}

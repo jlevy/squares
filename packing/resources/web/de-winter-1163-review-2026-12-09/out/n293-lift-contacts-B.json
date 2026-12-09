@@ -1,0 +1,1028 @@
+{
+ "outer": "t2",
+ "inner": "t1",
+ "projection_terms": 6431,
+ "degree_inner": 56,
+ "degree_outer": 112,
+ "scan_below_root": {
+  "real_lift_outcomes": {
+   "real t3 and t4, smallest relative residual of the remaining equations": 282
+  },
+  "smallest_residual": 4.3689e-63,
+  "real common zeros": 282,
+  "of which all four tangents in [0, 1]": 0,
+  "examples": [
+   {
+    "outer": 0.18816023143608618,
+    "inner_root": "-0.698754228914",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "3.1938e-58",
+    "t3_t4": [
+     "-4.977800534",
+     "3.986126784"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.18816023143608618,
+    "inner_root": "-0.683419836794",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "6.388e-60",
+    "t3_t4": [
+     "-5.01886914",
+     "0.3426499028"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.18816023143608618,
+    "inner_root": "-0.471769071503",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "2.7781e-59",
+    "t3_t4": [
+     "-9.299829249",
+     "2.733552838"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.18816023143608618,
+    "inner_root": "-0.404164361822",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "8.2798e-62",
+    "t3_t4": [
+     "-34.55673967",
+     "0.5163418187"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.18882046287308185,
+    "inner_root": "-0.696903540001",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "5.1831e-58",
+    "t3_t4": [
+     "-4.981050555",
+     "3.973605021"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.18882046287308185,
+    "inner_root": "-0.682508128571",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "8.2709e-60",
+    "t3_t4": [
+     "-5.020629681",
+     "0.3432702329"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   }
+  ],
+  "interval": [
+   "0.187500000000000000",
+   "0.320206518727189138"
+  ],
+  "points": 200,
+  "real_inner_root_counts": {
+   "4": 40,
+   "2": 61,
+   "0": 99
+  },
+  "abscissae_with_real_roots": [
+   [
+    0.18816023143608618,
+    4
+   ],
+   [
+    0.18882046287308185,
+    4
+   ],
+   [
+    0.18948069430916803,
+    4
+   ],
+   [
+    0.1901409257461637,
+    4
+   ],
+   [
+    0.19080115718224988,
+    4
+   ],
+   [
+    0.19146138861833606,
+    4
+   ],
+   [
+    0.19212162005533173,
+    4
+   ],
+   [
+    0.1927818514914179,
+    4
+   ],
+   [
+    0.19344208292841358,
+    4
+   ],
+   [
+    0.19410231436449976,
+    4
+   ],
+   [
+    0.19476254580058594,
+    4
+   ],
+   [
+    0.1954227772375816,
+    4
+   ],
+   [
+    0.1960830086736678,
+    4
+   ],
+   [
+    0.19674324011066346,
+    4
+   ],
+   [
+    0.19740347154674964,
+    4
+   ],
+   [
+    0.19806370298283582,
+    4
+   ],
+   [
+    0.1987239344198315,
+    4
+   ],
+   [
+    0.19938416585591767,
+    4
+   ],
+   [
+    0.20004439729291335,
+    4
+   ],
+   [
+    0.20070462872899952,
+    4
+   ],
+   [
+    0.2013648601650857,
+    4
+   ],
+   [
+    0.20202509160208137,
+    4
+   ],
+   [
+    0.20268532303816755,
+    4
+   ],
+   [
+    0.20334555447516323,
+    4
+   ],
+   [
+    0.2040057859112494,
+    4
+   ],
+   [
+    0.20466601734824508,
+    4
+   ],
+   [
+    0.20532624878433126,
+    4
+   ],
+   [
+    0.20598648022041743,
+    4
+   ],
+   [
+    0.2066467116574131,
+    4
+   ],
+   [
+    0.20730694309349929,
+    4
+   ],
+   [
+    0.20796717453049496,
+    4
+   ],
+   [
+    0.20862740596658114,
+    4
+   ],
+   [
+    0.20928763740266731,
+    4
+   ],
+   [
+    0.209947868839663,
+    4
+   ],
+   [
+    0.21060810027574917,
+    4
+   ],
+   [
+    0.21126833171274484,
+    4
+   ],
+   [
+    0.21192856314883102,
+    4
+   ],
+   [
+    0.2125887945849172,
+    4
+   ],
+   [
+    0.21324902602191287,
+    4
+   ],
+   [
+    0.21390925745799905,
+    4
+   ]
+  ]
+ },
+ "scan_control_across_root": {
+  "real_lift_outcomes": {
+   "real t3 and t4, smallest relative residual of the remaining equations": 24
+  },
+  "smallest_residual": 1.442e-60,
+  "real common zeros": 24,
+  "of which all four tangents in [0, 1]": 8,
+  "examples": [
+   {
+    "outer": 0.31942974094909005,
+    "inner_root": "0.376783518858",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "6.7404e-57",
+    "t3_t4": [
+     "0.2736566717",
+     "-0.05273679317"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.31942974094909005,
+    "inner_root": "0.474411910714",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "2.6542e-59",
+    "t3_t4": [
+     "0.08414611352",
+     "-0.1914268736"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.31965196317196387,
+    "inner_root": "0.372781000653",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "8.3195e-57",
+    "t3_t4": [
+     "0.2824245025",
+     "-0.04616388408"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.31965196317196387,
+    "inner_root": "0.477798447343",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "1.0244e-59",
+    "t3_t4": [
+     "0.07802889139",
+     "-0.1955651592"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.3198741853939282,
+    "inner_root": "0.369139871852",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "1.6329e-56",
+    "t3_t4": [
+     "0.2905483553",
+     "-0.04011746858"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.3198741853939282,
+    "inner_root": "0.480919768438",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "2.6024e-59",
+    "t3_t4": [
+     "0.07241630874",
+     "-0.1993418326"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": false
+   },
+   {
+    "outer": 0.32031862983785686,
+    "inner_root": "0.349769639546",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "6.3773e-55",
+    "t3_t4": [
+     "0.3730514804",
+     "0.3527119311"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": true
+   },
+   {
+    "outer": 0.32031862983785686,
+    "inner_root": "0.353236952702",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "3.6817e-55",
+    "t3_t4": [
+     "0.3423621281",
+     "0.3558043996"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": true
+   },
+   {
+    "outer": 0.3205408520607307,
+    "inner_root": "0.348716657812",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "6.4441e-55",
+    "t3_t4": [
+     "0.3843582049",
+     "0.352150724"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": true
+   },
+   {
+    "outer": 0.3205408520607307,
+    "inner_root": "0.354712291702",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "9.8053e-55",
+    "t3_t4": [
+     "0.3312149453",
+     "0.3574679442"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": true
+   },
+   {
+    "outer": 0.320763074282695,
+    "inner_root": "0.348062838988",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "7.5558e-56",
+    "t3_t4": [
+     "0.3921615283",
+     "0.3519528892"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": true
+   },
+   {
+    "outer": 0.320763074282695,
+    "inner_root": "0.355790406613",
+    "outcome": "real t3 and t4, smallest relative residual of the remaining equations",
+    "residual": "3.0709e-54",
+    "t3_t4": [
+     "0.3235697516",
+     "0.3587673767"
+    ],
+    "common_zero": true,
+    "all_tangents_in_0_1": true
+   }
+  ],
+  "interval": [
+   "0.319207518727189166",
+   "0.321207518727189167"
+  ],
+  "points": 8,
+  "real_inner_root_counts": {
+   "2": 4,
+   "4": 4
+  },
+  "abscissae_with_real_roots": [
+   [
+    0.31942974094909005,
+    2
+   ],
+   [
+    0.31965196317196387,
+    2
+   ],
+   [
+    0.3198741853939282,
+    2
+   ],
+   [
+    0.32009640761589253,
+    2
+   ],
+   [
+    0.32031862983785686,
+    4
+   ],
+   [
+    0.3205408520607307,
+    4
+   ],
+   [
+    0.320763074282695,
+    4
+   ],
+   [
+    0.32098529650465935,
+    4
+   ]
+  ]
+ },
+ "seconds_scan": 525.8,
+ "lift_polynomials": "n293-rows-contact-set-B.json",
+ "lift": {
+  "trials": [
+   {
+    "p": 53,
+    "outer": 5,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 13,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 48,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 29,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 6,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 21,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 5,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 2,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 14,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 28,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 48,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 26,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 25,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 44,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 47,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 48,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 49,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 4,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 6,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 53,
+    "outer": 42,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 3,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 35,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 25,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 23,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 57,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 57,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 54,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 40,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 49,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 24,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 38,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 46,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 17,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 49,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 20,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 18,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 43,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 56,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 54,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 29,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 59,
+    "outer": 49,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 44,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 14,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 15,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 43,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 26,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 25,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 5,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 13,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 33,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 19,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 34,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 15,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 38,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 44,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 22,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 36,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 49,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 52,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 22,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 61,
+    "outer": 23,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 25,
+    "roots_of_P": 4,
+    "inner_values_with_a_lift": 3,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 2,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 2,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 40,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 58,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 9,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 43,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 54,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 47,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 13,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 3,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 34,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 53,
+    "roots_of_P": 2,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 24,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 22,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 48,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 59,
+    "roots_of_P": 3,
+    "inner_values_with_a_lift": 2,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 7,
+    "roots_of_P": 0,
+    "inner_values_with_a_lift": 0,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 34,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   },
+   {
+    "p": 67,
+    "outer": 22,
+    "roots_of_P": 1,
+    "inner_values_with_a_lift": 1,
+    "lifts_that_are_not_roots": []
+   }
+  ],
+  "violations": 0,
+  "total_lifts": 67
+ },
+ "seconds_lift": 18.7,
+ "seconds": 671.0
+}

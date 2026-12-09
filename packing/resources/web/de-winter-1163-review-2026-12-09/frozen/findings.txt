@@ -1,0 +1,132 @@
+Findings, lane r1163, bead think-d3vt, frozen 9 Dec 2026 before the review document was written
+Subject: jlevy/squares issue 1163 (de Winter, 8 Dec 2026); source commit
+ea30ecbcba55d850a79e73ada272201b958922dc of github.com/JoostdeWinter/square-packing.
+Evidence words as in plan.txt: decided, sampled, replayed, read, not examined.
+Receipts: out/ of this packet.  n = 227 is the added small case of addendum A1.
+
+Per claim
+
+C-a  root and isolation
+  decided  146: P primitive, degree 2,128, largest coefficient 2,489 digits.  Exact sign
+           change on a bracket of radius 1e-1000; P' != 0 on the 1e-30 window (|P'| about
+           1e1112.3 against a variation bound 1e1085.7): one simple root there.  All 79
+           README characters and all 33 issue characters agree.  T-187's side minus the
+           root = +1.258378e-19; P(T-187 side) < 0; the root rounded up at 16 decimals is
+           the register's 12.5837821901518604.
+  decided  293: primitive, degree 2,717, 3,901 digits; same tests; 55 README and 33 issue
+           characters agree; T-271 minus root = +1.762307e-19; rounds up to
+           17.6230652120607018.
+  decided  227: primitive, degree 480, 616 digits; same tests; 61 characters agree;
+           T-225 minus root = +1.556363e-19; rounds up to 15.5636256523251491.
+  decided  real roots (exact Descartes, under the cap): 146 angle polynomial 56, the
+           stated root is the 23rd (182 s); 293 angle polynomial 57, the 38th (291 s);
+           227 side polynomial 50, the 33rd (40 s).
+  limit    M1 tests "this polynomial has an isolated root at the stated digits".  That
+           the root is exactly the layout's side is decided here to 1e-110 (C-d) and is
+           exact only through the source's resultant reconstruction, which is replayed.
+
+C-b  irreducible over Q: decided at all three degrees, own primes from 10007.
+           146: subset-sum intersection {0, 2128} reached at 10091 (15 primes used).
+           293: at 10039 (7 primes).  227: at 10061 (5 primes).
+C-c  Galois group S_d: decided.
+           146: odd at 10007 [1,1,44,576,1506]; 1553-cycle at 10139 [2,2,9,11,49,502,1553].
+           293: odd at 10007 [1,2,5,6,32,72,95,101,251,642,708,802]; 2017-cycle at 10069
+                [1,5,26,130,150,388,2017].
+           227: odd at 10009 [1,1,2,3,473]; 409-cycle at 10061 [15,25,31,409].
+           The angle polynomials give the same degree lists at every prime.  The source's
+           own primes, factored with my program, give the source's lists exactly
+           (146: 19, 41, 103, 107; 293: 23, 43, 53, 59, 67, 71; 227: 1009, 1013, 1019,
+           1031, 1303).
+
+C-d  coordinates in the side field; exact packing
+  decided  Q(side) = Q(first half-angle tangent): F_angle divides Den^d P_side(Num/Den)
+           exactly in Z[x] at all three degrees, and the mapped angle root is the M1 root.
+  decided  geometry at the stored 150-digit point, radius 1e-110, every wall and every
+           pair (nothing sampled):
+           146: 584 walls = 547 clear + 37 touching; 10,585 pairs = 10,311 clear + 274
+                touching; 0 overlaps.  Smallest clear pair margin 4.3e-8.  Touching items
+                matched symbolically with 0 unmatched: 37 + 242 identities, 29 system
+                rows (every row met), 3 in the Q-span of rows.
+           293: 1,172 walls = 1,107 + 65; 42,778 pairs = 41,892 + 886; 0 overlaps;
+                smallest clear pair margin 3.4e-7; 65 + 810 identities, 76 rows (all met).
+  decided  293 exact packing: the 76 rows reduce, by my elimination of the 53 slides, to
+           the side relation, F, G, H and zeros; Krawczyk gives one exact zero of that
+           system with stationarity in the 1e-120 box; all 53 pivots exclude zero.  So an
+           exact packing exists with side within 1e-120 of the polynomial's root.
+  limit    146 exact packing: my elimination leaves 6 rows, of which 3 are not shown to
+           follow from reduced.json.  Krawczyk on reduced.json succeeds and all 23
+           pivots exclude zero, so the layout is a packing to 1e-100; exact closure of
+           those 3 rows is replayed (the source's reduced.py removes the redundant row
+           by an exact pseudo-remainder argument, read and found sound), not decided.
+  decided  second tangent in Q(first), given that the projection P and its derivative
+           vanish at the point: interval Euclid, 54 steps, all pivots nonzero, linear
+           remainder; its root is the stored value to 4.4e-154 (146), 1.3e-149 (293).
+  replayed third and fourth tangents in Q(side) (coordinate_field.py, field.py).
+  sampled  the upstream projection: modulo 53, 59, 61, 67, 80 trials each, every common
+           zero of the angular equations lies over a root of P (0 violations), with
+           reduced.json and with my own rows derived from the contact sets.
+  read     227 geometry and field (reviewed under issue 1127); its replay.py passes.
+
+C-e  restricted lower bound
+  decided  the attained layout meets each listed contact as a supporting contact with
+           the stated signs: 146, 24 records on 35 tiles (23 are their listed row; record
+           4 is listed as row 29 and is in the span of rows); 293, 18 records on 20 tiles
+           in each of A and B, disjoint.
+  decided  from the listed contacts alone, exact elimination of the slides gives the side
+           relation and f0 (146), and the side relation, F and H (293, each set).
+           f1, f2 (146) and G (293) did not come out of my pivot order; the source's
+           derivation with its stored pivots is replayed and read.
+  sampled  146: P(a, .) has no real root at 200 abscissae of (3/16, a* - 1e-6); just
+           above a* real zeros with all tangents in [0, 1] appear (the scan is not vacuous).
+  sampled  293: P(., b) HAS real roots at 101 of 200 abscissae of (3/16, b* - 1e-6);
+           each of the 282 real roots lifts to a real common zero of the contact
+           equations, and in none are all four tangents in [0, 1].  So at 293 the
+           equalities alone do not give the bound: it rests on the supporting-sign
+           hypothesis (tangents in [0, 1]).  The source's own conjugate table shows the
+           same thing: side 17.62227083386..., fourth tangent -0.1312.
+  replayed the source's exhaustive exclusions: 146 family.py (one exceptional abscissa,
+           no real lift); 293 global_bound.py (313 rectangles, 35/1/116 exclusions by
+           F/G/H, 5 fold boxes); the full resultant reconstructions (146: 420 s; 293:
+           129 s); the local "contacts may open" certificates.
+  not a statement about s(146) or s(293).  It is the minimum of the side over a
+           one-parameter real algebraic family (24 equations in 25 unknowns at 146; 18
+           in 19 at 293) in which the listed tiles keep their centre-projection formulas
+           and the listed contacts stay closed.
+
+Not in the issue text, in the archives
+  n293-local (independent-motion local minimum, 1,108 forces, 289 tiles, dimension 29):
+           replayed (31 s, passes); nothing re-derived.
+  real-conjugate table for 293: replayed (classify.py, count.py); not re-derived.
+  finite rational witness for 293 (finite.cert): see contraction.
+
+Contraction (think-b0w5 option D), devtools.contraction_margin, exact sides
+  T-271 contracted to first contact: lambda* = 1 - 1e-20, pair [171, 191]; both routes
+  accept the contracted packing.  finite.cert's side is 1.841374550e-34 below it;
+  within_margin = false.  The source's first_contact_side is the same rational.
+  finite.cert's side is 1.76e-99 above the algebraic root.
+  T-187 contracted (pair [17, 125]) minus the 146 root: 1.168386104e-34; no finite
+  rational witness for 146 in the archive.
+  T-225 contracted (pair [170, 181]) minus the 227 root: 1.433498372e-34 (the source
+  states 1.43350e-34); no finite rational witness for 227.
+
+Controls
+  refused as planned: K2, K3, K4, K5, K6, K7, K8, K9 (K2, K6, K7, K9 at 146 only),
+  K10, K11, K13, K14, K15, K16, K17, K18.
+  K12 refused, not as predicted: shrinking the side by 1e-30 gives pair overlaps (20 at
+  146, 48 at 293) and no wall overlap, because wall tiles are placed from the side.
+  K1 NOT refused at 146, 293 and 227: the mutation moves the root by less than the
+  tightest bracket.  The control was mis-specified by this review.  K1b (added before
+  the checker freeze) and K2 are refused, but both move the root grossly; K1c (after
+  the freeze): the same mutated polynomial is refused by the exact bridge.
+  By the letter of controls-plan.json, K1 "blocks an accepted verdict for the method it
+  targets" (M1).  The review does not set that rule aside; it is a question for the owner.
+
+Custody and licence
+  The three archives are not listed in attachments/SHA256SUMS of the source repository.
+  The repository's LICENSE is MIT (c) 2026 Joost de Winter; the archives carry Evan
+  Daniel's MIT text for his geometry code and no licence file for de Winter's own files.
+  Nothing from the archives is retained here except derived receipts.
+
+Budget
+  About 5.5 CPU-hours (2.3 writing and testing the checkers, 3.2 official run,
+  controls, replay); no single computation reached the 30-minute cap.

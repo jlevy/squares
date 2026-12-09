@@ -1,0 +1,259 @@
+{
+ "avoid": null,
+ "system_to_reduced": {
+  "input_rows": 29,
+  "slides_eliminated": 23,
+  "rows_left": 6,
+  "rows_still_holding_slides": 0,
+  "pivot_factors": [
+   "1+t1^2",
+   "1+t2^2",
+   "1+t3^2",
+   "1+t4^2",
+   "t1",
+   "t1 + 1",
+   "t1 - 1",
+   "t1**2 + 1",
+   "t1**2 - 2*t1 - 1",
+   "t1*t3 + t1 - t3 + 1",
+   "t1*t3 - t1 + t3 + 1",
+   "t2",
+   "t2**2 + 1",
+   "t3",
+   "t3**2 + 1",
+   "t4",
+   "t4**2 + 1"
+  ],
+  "factors_divided_out": {
+   "1+t1^2": 21,
+   "1+t2^2": 16,
+   "1+t3^2": 6,
+   "1+t4^2": 3,
+   "t1 - 1": 2,
+   "t1 + 1": 2,
+   "t1*t3 - t1 + t3 + 1": 2,
+   "t1*t3 + t1 - t3 + 1": 2,
+   "t1": 2
+  },
+  "comparison": [
+   {
+    "row": 0,
+    "status": "multiple",
+    "of": "reduced[1]",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 132
+   },
+   {
+    "row": 1,
+    "status": "multiple",
+    "of": "reduced[0]",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 6
+   },
+   {
+    "row": 2,
+    "status": "unmatched",
+    "terms": 491,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 3,
+    "status": "unmatched",
+    "terms": 1181,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 4,
+    "status": "unmatched",
+    "terms": 1165,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 5,
+    "status": "multiple",
+    "of": "reduced[1]",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 132
+   }
+  ],
+  "targets_hit": [
+   "reduced[0]",
+   "reduced[1]"
+  ],
+  "targets": [
+   "f0.json",
+   "f1.json",
+   "f2.json",
+   "reduced[0]",
+   "reduced[1]",
+   "reduced[2]",
+   "reduced[3]"
+  ],
+  "every_left_row_explained": false,
+  "every_target_derived": false,
+  "targets_not_derived": [
+   "f0.json",
+   "f1.json",
+   "f2.json",
+   "reduced[2]",
+   "reduced[3]"
+  ]
+ },
+ "contacts:contact-set.json": {
+  "input_rows": 24,
+  "slides_eliminated": 20,
+  "rows_left": 4,
+  "rows_still_holding_slides": 0,
+  "pivot_factors": [
+   "1+t1^2",
+   "1+t2^2",
+   "1+t3^2",
+   "1+t4^2",
+   "t1",
+   "t1 + 1",
+   "t1 - 1",
+   "t1**2 + 1",
+   "t1**2 - 2*t1 - 1",
+   "t1*t3 + t1 - t3 + 1",
+   "t1*t3 - t1 + t3 + 1",
+   "t2",
+   "t2**2 + 1",
+   "t3",
+   "t3**2 + 1",
+   "t3*t4 + t3 - t4 + 1",
+   "t3*t4 - t3 + t4 + 1",
+   "t4",
+   "t4**2 + 1"
+  ],
+  "factors_divided_out": {
+   "1+t1^2": 15,
+   "1+t2^2": 9,
+   "1+t3^2": 5,
+   "1+t4^2": 2,
+   "t1 - 1": 2,
+   "t1 + 1": 2,
+   "t1*t3 - t1 + t3 + 1": 2,
+   "t1*t3 + t1 - t3 + 1": 2,
+   "t3*t4 - t3 + t4 + 1": 1,
+   "t3*t4 + t3 - t4 + 1": 1,
+   "t1": 2
+  },
+  "comparison": [
+   {
+    "row": 0,
+    "status": "unmatched",
+    "terms": 632,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 1,
+    "status": "multiple",
+    "of": "side relation (reduced[0])",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 6
+   },
+   {
+    "row": 2,
+    "status": "unmatched",
+    "terms": 1181,
+    "variables": [
+     "t1",
+     "t2",
+     "t3",
+     "t4"
+    ]
+   },
+   {
+    "row": 3,
+    "status": "multiple",
+    "of": "f0.json",
+    "cofactor_is_constant": true,
+    "cofactor_factors": {},
+    "terms": 132
+   }
+  ],
+  "targets_hit": [
+   "f0.json",
+   "side relation (reduced[0])"
+  ],
+  "targets": [
+   "f0.json",
+   "f1.json",
+   "f2.json",
+   "side relation (reduced[0])"
+  ],
+  "every_left_row_explained": false,
+  "every_target_derived": false,
+  "targets_not_derived": [
+   "f1.json",
+   "f2.json"
+  ]
+ },
+ "krawczyk_reduced_stationary_system": {
+  "unknowns": [
+   "S",
+   "t1",
+   "t2",
+   "t3",
+   "t4",
+   "mu0",
+   "mu1",
+   "mu2",
+   "mu3"
+  ],
+  "box_radius": "1e-120 (side, half-angle tangents), 1e-110 (multipliers)",
+  "krawczyk_image_inside_box": true,
+  "image_width_over_box_width_max": "4.3103e-107",
+  "stored_values_inside_box": true,
+  "multipliers": [
+   "-0.62850837996605354822",
+   "-0.016138556773453964797",
+   "-0.0003511315544858225635",
+   "-0.0079414747671457988719"
+  ],
+  "source_lambda": [
+   "-0.6285083799660535482",
+   "-0.0161385567734539647",
+   "-0.0003511315544858225",
+   "-0.0079414747671457988"
+  ],
+  "equations": [
+   "reduced[0]",
+   "reduced[1]",
+   "reduced[2]",
+   "reduced[3]"
+  ]
+ },
+ "back_substitution": {
+  "slides": 23,
+  "all_pivots_exclude_zero_on_box": true,
+  "max_distance_enclosure_to_stored_value": "8.4277e-118",
+  "all_slide_enclosures_within_1e-110_of_stored": true,
+  "unknown_slides_in_model": 23
+ },
+ "seconds": 53.7
+}

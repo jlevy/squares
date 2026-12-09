@@ -1,0 +1,107 @@
+{
+ "n": 146,
+ "variables": 85,
+ "unknowns": 28,
+ "system_polynomials": 29,
+ "free_tiles": 13,
+ "free_tiles_read_as_centred": false,
+ "walls": {
+  "clear": 547,
+  "touching": 37,
+  "overlap": 0,
+  "matched_identity": 37,
+  "matched_row": 0,
+  "matched_span": 0,
+  "unmatched": 0
+ },
+ "walls_total": 584,
+ "pairs": {
+  "clear": 10322,
+  "touching": 254,
+  "overlap": 9,
+  "matched_identity": 242,
+  "matched_row": 12,
+  "matched_span": 0,
+  "unmatched": 0
+ },
+ "pairs_total": 10585,
+ "min_clear_wall_margin": "0.000122912",
+ "min_clear_pair_margin": "4.70201e-51",
+ "system_rows_met_by_walls": [],
+ "system_rows_met_by_pairs": [
+  7,
+  8,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  24
+ ],
+ "system_rows_never_met": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  9,
+  19,
+  20,
+  21,
+  22,
+  23,
+  25,
+  26,
+  27,
+  28
+ ],
+ "span_matched_pairs": [],
+ "unmatched_pairs": [],
+ "overlapping_pairs": [
+  [
+   29,
+   41
+  ],
+  [
+   42,
+   54
+  ],
+  [
+   55,
+   56
+  ],
+  [
+   56,
+   57
+  ],
+  [
+   87,
+   88
+  ],
+  [
+   88,
+   89
+  ],
+  [
+   102,
+   103
+  ],
+  [
+   116,
+   128
+  ],
+  [
+   127,
+   142
+  ]
+ ],
+ "max_abs_system_polynomial_at_stored_values": "2.185e-49",
+ "seconds": 1.8,
+ "control": "perturb"
+}

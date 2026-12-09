@@ -1,0 +1,157 @@
+# Replay of the source's own programs (python-flint 0.9.0 venv), in a copy of the extracted archives.
+# step, exit code, wall seconds (steps under one second are not timed reliably)
+227-replay	0	9.2
+146-check_geometry	0	6.8
+146-quick	0	2.6
+146-group	0	1.9
+146-contact_geometry	0	0.1
+146-contact_equations	0	5.5
+146-family	0	11.3
+146-coordinate_field	0	8.2
+146-local	0	0.1
+146-side	0	1.3
+293-check	0	1.8
+293-quick	0	4.1
+293-group	0	5.4
+293-field	0	14.7
+293-count	0	8.6
+293-classify	0	8.3
+293-obstructions	0	2.1
+293-side	0	12.7
+293-local	0	31.1
+146-verify-full	0	419.9
+293-verify-full	0	129.0
+
+## 227-replay (last lines of its output)
+source witness sha256 d4d26167cdb854fab9fd21fb265a368655ed1f30c2ff80a39d06873bbfae2d07
+All 25,651 pairs considered; screened far pairs 24661 first contact (170, 181)
+1 − contraction scale [9.99999999999999047204346271438981634543285e-21 +/- 4.99e-63]
+Raw registry side − algebraic side [1.55636256524013785436069401438937538833690e-19 +/- 1.27e-61]
+First-contact rebox − algebraic side [1.43349837204853738430823093096088674514637e-34 +/- 4.00e-77]
+PASS. Recovered both univariate polynomials exactly and replayed all geometry, arithmetic, and comparisons.
+
+## 146-check_geometry (last lines of its output)
+Krawczyk 9 unknowns/ 4 contact polynomials. Relative strict inclusion bound 1.2046869129253408e-08
+Using t2 as the local parameter, certified d²S/dt2² = [1.13299702177497815363815918332988101122272447427899365402256605947879566368200579138167908916140319927708484730846029843694810382404046976 +/- 6.30e-138]; at the stationary point, dS
+Krawczyk 2 unknowns/ 2 contact polynomials. Relative strict inclusion bound 4.371312216178946e-69
+PASS degree in a=216, in b=56, terms=12369.
+The nonzero double resultant eliminating b then a gives a side polynomial of degree at most 23976.
+The original packing, Krawczyk isolation and exact bivariate projection all passed.
+
+## 146-quick (last lines of its output)
+Both primitive polynomials have a unique simple root in their physical intervals.
+The expanded side passes eight independent exact resultant evaluations.
+
+## 146-group (last lines of its output)
+At 41, modular factor degrees are [1, 10, 18, 33, 38, 253, 535, 1240].
+At 103, modular factor degrees are [31, 2097].
+At 107, modular factor degrees are [1, 2, 2, 4, 5, 7, 29, 54, 250, 683, 1091].
+Irreducible over Q; transitivity, primitivity, Jordan’s theorem and the odd permutation imply S_2128.
+
+## 146-contact_geometry (last lines of its output)
+All 24 signed separating-axis equalities match their exact polynomial rows on the 35 specified tiles.
+
+## 146-contact_equations (last lines of its output)
+The 24 selected signed contacts on 35 tiles imply all four angle/side equations for a nonzero. The side relation also holds at a=0, forcing S=13.
+Exact resultant identities: both projections retain every real solution of the reduced angular system.
+
+## 146-family (last lines of its output)
+At the sole exceptional parameter, each possible real b lies in 30005/198718 23382/154855
+The discriminant for the next real parameter is [-23.56749347 +/- 8.98e-9]
+The projected contact equations admit no real solution with 12 <= W < the attained stationary side.
+
+## 146-coordinate_field (last lines of its output)
+Krawczyk 9 unknowns/ 4 contact polynomials. Relative strict inclusion bound 1.2046869129253408e-08
+intersection radius [4.7331e-6017 +/- 1.22e-6022]
+b all field pivots, last remainder degree 1 enclosure [0.3857021793954788689840543 +/- 4.31e-26] time 7.718518055000459
+c field degree one [0.3857528824238454989530382 +/- 1.30e-26] sequence [1]
+d field degree one [0.3861332067794706259604109 +/- 2.35e-26] sequence [1]
+All four tangent-half-angle parameters, all active slide positions, all centers and basis coordinates belong to Q(side).
+
+## 146-local (last lines of its output)
+All 24 signed separating-axis equalities match their exact polynomial rows on the 35 specified tiles.
+Additional variation allowed in the nine competing-axis centre slides 1e-5
+All alternative separating axes are strictly blocked in the box.
+Maximum allowed change from stored values in side/used slides/other half-angle parameters 1e-8 and second half-angle parameter 1e-9
+Relative uniform interval-Newton inclusion [+/- 0.214] minimum signed contact multiplier [1.761e-7 +/- 6.24e-11]
+
+## 146-side (last lines of its output)
+All 2129 side coefficients agree with the exact quadratic norm. The norm is squarefree modulo 19.
+
+## 293-check (last lines of its output)
+Krawczyk 9 unknowns/ 4 contact polynomials. Relative strict inclusion bound 1.032360480274469e-08
+Krawczyk 9 unknowns/ 4 contact polynomials. Relative strict inclusion bound 1.032360480274469e-08
+Using t1 as the local parameter, certified d²S/dt1² = [28.27112762769578619544250749467467609757986695548904148442897430697448332965221853293244089038897036715150416887929707475968727369 +/- 8.50e-129]; at the stationary point, dS/dt1=0 b
+Krawczyk 2 unknowns/ 2 contact polynomials. Relative strict inclusion bound 1.2651483367149255e-53
+The nonzero double resultant Res_b(Res_a(P,P_a),alpha(b)*S+beta(b)) annihilates the side, and its S-degree is at most 12,432.
+P(a,b) has degree 56 in a and 112 in b, with 6431 integer coefficients. At the physical packing P=P_a=0, P_b and P_aa are nonzero; d²b/da² = [73.814448255243440563573458593135660691274688866589832788443510758430510024415049442516829020202
+
+## 293-quick (last lines of its output)
+Agreement of exact angle-to-side resultant evaluations at eight integer arguments.
+The side polynomial changes sign across the certified interval. Its derivative excludes zero throughout.
+degree 2717 largest coefficient bits 12957
+
+## 293-group (last lines of its output)
+43 [1, 14, 20, 77, 234, 416, 452, 619, 884]
+53 [1, 1, 15, 43, 99, 2558]
+59 [1, 1, 4, 15, 24, 168, 442, 2062]
+67 [1, 1, 4, 17, 101, 352, 407, 562, 1272]
+71 [2, 3, 7, 12, 158, 1088, 1447]
+Galois group S_2717; prime cycle 1447
+
+## 293-field (last lines of its output)
+Krawczyk 9 unknowns/ 4 contact polynomials. Relative strict inclusion bound 1.032360480274469e-08
+a over Q(b) linear last nonzero Euclidean remainder; coefficient intervals exclude zero at all pivots. [0.351398073605745200179312835 +/- 2.43e-28] degrees [56, 55, 54, 53, 52, 51, 50, 49, 48, 47, 46, 45, 44, 43, 42, 41, 40, 39, 38, 37, 36,
+d over Q(a,b) linear last nonzero Euclidean remainder; coefficient intervals exclude zero at all pivots. [0.353982449930069230409376327 +/- 4.29e-28] degrees [8, 2, 1]
+c over Q(a,b,d) linear last nonzero Euclidean remainder; coefficient intervals exclude zero at all pivots. [0.357666653200170887606933143 +/- 3.65e-28] degrees [4, 2, 1]
+All four angles, hence the 53 rationally recovered slide variables and the pose of every tile, belong to Q(S).
+
+## 293-count (last lines of its output)
+Potential improvements have 3/16 < b < 3/8.
+Exactly one simple real b in 3/16 15/64 certified narrow interval 3864421794296715/18014398509481984 1932210897148359/9007199254740992
+Exactly one simple real b in 15/64 9/32 certified narrow interval 2272988274177483/9007199254740992 4545976548354969/18014398509481984
+Exactly one simple real b in 9/32 319/1000 certified narrow interval 45843143960179353/144115188075855872 91686287920358709/288230376151711744
+Exactly one simple real b in 319/1000 3/8 certified narrow interval 92293533569344011/288230376151711744 46146766784672007/144115188075855872
+
+## 293-classify (last lines of its output)
+wall failure (-0.3718178204593089, 189, 'top')
+root 1 angles [-0.5342390843723 +/- 4.76e-14] [0.2523523916695 +/- 1.61e-14] [-6.950653487637 +/- 4.97e-14] [0.4419468920857 +/- 2.06e-14] side [17.6111177892338309938059052 +/- 4.02e-26]
+wall failure (-0.49393687883241827, 189, 'top')
+root 2 angles [0.4285946265831 +/- 3.90e-14] [0.3181007121612 +/- 3.00e-14] [0.1694033095149 +/- 3.18e-14] [-0.1311917922570 +/- 2.80e-14] side [17.6222708338642639508944313 +/- 4.79e-26]
+overlapping tiles 128 135 -0.00039684649000484336
+root 3 angles [0.3513980736057 +/- 4.53e-14] [0.3202075187272 +/- 1.09e-14] [0.3576666532002 +/- 2.92e-14] [0.3539824499301 +/- 3.08e-14] side [17.6230652120607017704573336 +/- 5.06e-27]
+
+## 293-obstructions (last lines of its output)
+All alternative separating axes are strictly blocked in the box.
+Maximum allowed change from stored values in side/used slides/other half-angle parameters 5e-5 and first half-angle parameter 2.5e-5
+Relative uniform interval-Newton inclusion [+/- 1.12e-3] lower bound for every signed contact multiplier [0.0001284403000 +/- 3.42e-14]
+P_b and P_aa have opposite nonzero signs throughout the radius-0.0005 fold box.
+Closed rectangles 313 exclusions by F/G/H [35, 1, 116] terminal fold boxes 5
+Both disjoint 20-tile subsets give the same attained side obstruction.
+
+## 293-side (last lines of its output)
+norm columns 2714 10610
+norm degree 2717 16419 11.833723259999715
+side polynomial 2717 12957 12.533160386000418
+PASS: all 2718 reconstructed coefficients equal the archived polynomial.
+
+## 293-local (last lines of its output)
+Exact chart derivative supported on 40 tiles
+Finite positive transverse stress. inverse norm [4333.6042044601591089947142143326503182557987362008977362715018964716259946450788016836191674641683 +/- 3.17e-95] min load 9.999992729810908402123440236200515814947442638782604262814857065677
+Uniform second derivative on the two modes [-0.039604941932569 +/- 1.96e-16] [+/- 2.94e-16] [-0.075335980649294 +/- 2.27e-16] negative margin [0.039604941932569 +/- 4.90e-16]
+Verified positive L-infinity radius [4.7487365361138045980354000247674217941621577231010321392419827253616234491451209009937883820384741e-17 +/- 1.71e-115]
+At equal side the bottom 17 squares occupy an ordered simplex of extent S−17. Four other squares have strict gap exceeding 0.001 against every wall and tile. The local equal-side dimension is exactly 29.
+Independent tilts and Cartesian translations of each participating tile by 1.0e-19 preserve or increase the side. Equal side fixes all tracked coordinates, with 17 known horizontal slide coordinates and 4 unsupported tiles outside the suppo
+
+## 146-verify-full (last lines of its output)
+At 41, modular factor degrees are [1, 10, 18, 33, 38, 253, 535, 1240].
+At 103, modular factor degrees are [31, 2097].
+At 107, modular factor degrees are [1, 2, 2, 4, 5, 7, 29, 54, 250, 683, 1091].
+Irreducible over Q; transitivity, primitivity, Jordan’s theorem and the odd permutation imply S_2128.
+All competing factors miss the physical interval. All factor powers multiply to the integer resultant.
+Certified physical factor degree 2128. The quadratic-norm verifier proves the same degree for the side.
+
+## 293-verify-full (last lines of its output)
+Primitive degree-2717 polynomial is irreducible over Q.
+The degree-2717 factor contains the physical simple root. All other resultant factors are excluded.
+The packing side has exact algebraic degree 2717.

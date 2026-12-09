@@ -1,0 +1,308 @@
+{
+ "label": "n146_angle",
+ "degree": 2128,
+ "content": 1,
+ "leading_sign": 1,
+ "max_coefficient_decimal_digits": 631,
+ "max_coefficient_bits": 2096,
+ "constant_term_nonzero": true,
+ "primitive": true,
+ "root": {
+  "root_first_120_decimals": "0.360522621522852003011770170491223694340032282278730844511686770782224809938983187354947646522467664954911454686772294390",
+  "tight_bracket_radius": "1e-1000",
+  "tight_signs": [
+   1,
+   -1
+  ],
+  "tight_sign_change": true,
+  "wide_window_radius": "1e-30",
+  "wide_signs": [
+   1,
+   -1
+  ],
+  "wide_sign_change": true,
+  "derivative": {
+   "taylor_order": 200,
+   "abs_derivative_at_centre_log10": 281.5051679424521,
+   "variation_bound_log10": 254.17629623725054,
+   "derivative_nonzero_on_window": true,
+   "value_at_centre_encloses_zero": false
+  },
+  "unique_simple_root_in_wide_window": true,
+  "stated_string": "0.36052262152285200301177017049122369434003228227873084451168677078222480993898318735494764652246766",
+  "stated_chars_matching": 100,
+  "stated_chars": 100,
+  "seconds": 71.5
+ },
+ "group": {
+  "degree": 2128,
+  "primes_used_until_stop": 15,
+  "irreducible_decided_at_prime": 10091,
+  "surviving_proper_subset_sums": [],
+  "odd_permutation_at_prime": 10007,
+  "prime_cycle_at_prime": 10139,
+  "prime_cycle_length": 1553,
+  "irreducible": true,
+  "symmetric_group": true,
+  "results": [
+   {
+    "p": 10007,
+    "status": "ok",
+    "degrees": [
+     1,
+     1,
+     44,
+     576,
+     1506
+    ],
+    "seconds": 14.2
+   },
+   {
+    "p": 10009,
+    "status": "ok",
+    "degrees": [
+     1,
+     7,
+     18,
+     22,
+     23,
+     33,
+     115,
+     130,
+     183,
+     614,
+     982
+    ],
+    "seconds": 13.6
+   },
+   {
+    "p": 10037,
+    "status": "ok",
+    "degrees": [
+     1,
+     2,
+     5,
+     7,
+     12,
+     22,
+     32,
+     136,
+     455,
+     1456
+    ],
+    "seconds": 13.9
+   },
+   {
+    "p": 10039,
+    "status": "ok",
+    "degrees": [
+     1,
+     2,
+     2,
+     4,
+     13,
+     25,
+     30,
+     36,
+     270,
+     637,
+     1108
+    ],
+    "seconds": 13.8
+   },
+   {
+    "p": 10061,
+    "status": "ok",
+    "degrees": [
+     1,
+     2,
+     2,
+     3,
+     4,
+     11,
+     248,
+     301,
+     335,
+     1221
+    ],
+    "seconds": 19.1
+   },
+   {
+    "p": 10067,
+    "status": "ok",
+    "degrees": [
+     1,
+     1,
+     1,
+     1,
+     5,
+     6,
+     9,
+     13,
+     24,
+     62,
+     100,
+     128,
+     381,
+     1396
+    ],
+    "seconds": 20.2
+   },
+   {
+    "p": 10069,
+    "status": "ok",
+    "degrees": [
+     1,
+     7,
+     28,
+     37,
+     53,
+     121,
+     474,
+     1407
+    ],
+    "seconds": 20.7
+   },
+   {
+    "p": 10079,
+    "status": "ok",
+    "degrees": [
+     1,
+     3,
+     3,
+     28,
+     55,
+     57,
+     59,
+     173,
+     386,
+     1363
+    ],
+    "seconds": 22.4
+   },
+   {
+    "p": 10091,
+    "status": "ok",
+    "degrees": [
+     2,
+     3,
+     41,
+     165,
+     309,
+     1608
+    ],
+    "seconds": 25.1
+   },
+   {
+    "p": 10093,
+    "status": "ok",
+    "degrees": [
+     2,
+     3,
+     8,
+     18,
+     23,
+     32,
+     40,
+     41,
+     108,
+     128,
+     471,
+     611,
+     643
+    ],
+    "seconds": 22.8
+   },
+   {
+    "p": 10099,
+    "status": "ok",
+    "degrees": [
+     1,
+     1,
+     2,
+     2,
+     7,
+     8,
+     31,
+     58,
+     123,
+     177,
+     657,
+     1061
+    ],
+    "seconds": 23.6
+   },
+   {
+    "p": 10103,
+    "status": "ok",
+    "degrees": [
+     2,
+     3,
+     4,
+     15,
+     66,
+     108,
+     344,
+     1586
+    ],
+    "seconds": 25.4
+   },
+   {
+    "p": 10111,
+    "status": "ok",
+    "degrees": [
+     1,
+     8,
+     40,
+     367,
+     441,
+     1271
+    ],
+    "seconds": 21.0
+   },
+   {
+    "p": 10133,
+    "status": "ok",
+    "degrees": [
+     9,
+     86,
+     339,
+     443,
+     562,
+     689
+    ],
+    "seconds": 19.8
+   },
+   {
+    "p": 10139,
+    "status": "ok",
+    "degrees": [
+     2,
+     2,
+     9,
+     11,
+     49,
+     502,
+     1553
+    ],
+    "seconds": 14.6
+   },
+   {
+    "p": 10141,
+    "status": "ok",
+    "degrees": [
+     2,
+     3,
+     3,
+     11,
+     33,
+     86,
+     391,
+     1599
+    ],
+    "seconds": 15.0
+   }
+  ],
+  "cpu_seconds": 305.2
+ }
+}

@@ -1,0 +1,26 @@
+Checker amendment 1, lane r1163, 9 Dec 2026 (after the checkers were frozen and after the
+source's programs had been opened)
+
+1. programs/r1163_controls.py, one reporting line.  The frozen program crashed in the
+   official run with OverflowError: it formatted the distance a mutated root had moved
+   with float(), and on K1b the Newton iterate leaves the window by about 1e1235.  The
+   line now reports the size as a power of ten ("root_moved_by_about").  No decision
+   reads that value: "refused" is computed from the isolation result and the stated
+   digits, as before.
+     frozen   sha256 856fb12f88420103bacdbc3376851feab4ab78f6c0b2768d6a541db633e5bc15
+     amended  sha256 4d6c0f93c76973db005d8132222105430c23c78353e5e3d8a3d4a2da203a7401
+   The controls section of run_all.sh was rerun from the start with the amended file.
+   Every other program is byte-identical to its frozen digest.
+
+2. Control K1c, added after the freeze.  K1 (side polynomial, constant coefficient + 1)
+   is not refused by M1 at any of the three degrees: the root moves by less than 1e-176
+   (227) and less than 1e-1000 (146, 293), below every bracket M1 uses.  K1c feeds the
+   same mutated side polynomial to the frozen programs/r1163_bridge.py (--skip-root):
+   the exact division of the composition by the angle polynomial must leave a remainder.
+   Receipts: out/controls-n*-bridge-side-constant.json.
+
+3. Receipts not produced by run_all.sh: out/n*-side-source-primes.json and
+   out/n146-angle-source-primes.json (the frozen r1163_poly.py with --no-group
+   --also-primes at the source's primes, as plan.txt M2 provides); out/contraction-*.json
+   (devtools.contraction_margin, addendum A3, and a summary computed from those receipts
+   and the M1 enclosures); out/source-replay.txt (the source's programs, run in a copy).
