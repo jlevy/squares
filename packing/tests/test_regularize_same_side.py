@@ -204,6 +204,43 @@ def test_a_relaxed_row_that_would_be_penetrated_is_promoted() -> None:
         settle([pair, first, second], 2, generator, mode="refuse")
 
 
+def test_settle_repromotes_row_displaced_by_later_round_without_false_cycle() -> None:
+    """When two rows on the same coordinate are both promoted in round 1 and the tighter
+    one falls behind the looser one in round 2, moving it to the front in round 3
+    (deduplicated) settles cleanly instead of aborting as a false cycle (n = 304)."""
+    e = Fraction(1, 10**20)
+    r_w0 = Row("wall", {0: Fraction(1)}, HALF, 1, {"square": 1}, (0, 0))
+    r_p12 = Row(
+        "pair", {0: Fraction(-1), 2: Fraction(1)}, Fraction(1), 1, {"squares": [1, 2]}, (0, 1)
+    )
+    r_p23 = Row(
+        "pair", {2: Fraction(-1), 4: Fraction(1)}, Fraction(1), 1, {"squares": [2, 3]}, (0, 2)
+    )
+    r_w3 = Row("wall", {4: Fraction(1)}, Fraction(5, 2) + e, 1, {"square": 3}, (1, 0))
+    r_w1_hi = Row("wall", {0: Fraction(1)}, HALF + 2 * e, -1, {"square": 1}, (1, 1))
+    r_w2 = Row("wall", {2: Fraction(1)}, Fraction(3, 2) + 3 * e, 1, {"square": 2}, (1, 2))
+    r_w2_hi = Row("wall", {2: Fraction(1)}, Fraction(3, 2) + 3 * e, -1, {"square": 2}, (1, 3))
+    r_w3_big = Row("wall", {4: Fraction(1)}, Fraction(5, 2) + 4 * e, 1, {"square": 3}, (1, 4))
+    rows = [r_w0, r_p12, r_p23, r_w3, r_w1_hi, r_w2, r_w2_hi, r_w3_big]
+    generator = [(HALF, HALF), (Fraction(3, 2), HALF), (Fraction(5, 2), HALF)]
+    solution, promoted, rounds = settle(rows, 3, generator, mode="relax")
+    assert rounds == 4
+    assert len(promoted) == len({row.priority for row in promoted})
+    assert all(row.gap(solution.values) >= 0 for row in rows)
+    assert solution.values[4] == Fraction(5, 2) + 4 * e
+
+
+def test_settle_stops_when_promoted_order_truly_cycles() -> None:
+    """An infeasible pair of opposing walls cycles back to a previously tried promoted
+    order and stops well before `max_rounds`."""
+    e = Fraction(1, 10**20)
+    lo = Row("wall", {0: Fraction(1)}, HALF + e, 1, {"square": 1}, (1, 0))
+    hi = Row("wall", {0: Fraction(1)}, HALF, -1, {"square": 1}, (2, 0))
+    solution, _promoted, rounds = settle([lo, hi], 1, [(HALF, HALF)], mode="relax")
+    assert rounds < same_side.MAX_PROMOTION_ROUNDS
+    assert any(row.gap(solution.values) < 0 for row in solution.relaxed)
+
+
 def test_a_chain_that_cannot_close_opens_at_the_upper_right_wall_or_refuses() -> None:
     wide = basis_witness(
         [("1/2", "1/2", ("1", "0")), ("3/2", "1/2", ("1", "0")), ("5/2", "1/2", ("1", "0"))],
