@@ -396,6 +396,42 @@ a frontier record whose facts are sourced to the same standard as the first hund
 before a card about it can be honest.
 """
 
+LEGACY_WALK_HORIZON = 324
+"""Historical horizon for the frozen October/November 2026 beyond-horizon walks and releases.
+
+Distinct from live `KNOWN_BEST_CORPUS.last_n`: the frozen beyond-horizon walks, intake
+ledgers, Göbel construction bounds, and upper-bound report receipts were recorded against
+the `n = 1..324` horizon and remain pinned here even when `KNOWN_BEST_CORPUS` widens.
+"""
+
+_CASE_PATH_NUMBER = re.compile(r"^n-([0-9]+)(?:$|[.-])")
+
+
+def case_number_from_path(path: Path) -> int:
+    """Extract the positive integer case count `n` from an `n-NNN...` filename or stem.
+
+    Supports three- and four+-digit case records, renderings, witnesses, run directories,
+    and regularized view filenames such as `n-001.md`, `n-1024.svg`, `n-1024`,
+    `n-001-regularized.yaml.gz`, and `n-1024-regularized.yaml.gz`.
+    """
+    match = _CASE_PATH_NUMBER.match(path.name)
+    if match is None:
+        raise ValueError(f"not a case path (expected n-<digits>...): {path}")
+    n = int(match.group(1))
+    if n < 1:
+        raise ValueError(f"case path must carry a positive n: {path}")
+    return n
+
+
+def sorted_case_paths(paths: Iterable[Path]) -> list[Path]:
+    """Return case paths sorted numerically by `n`, breaking ties by filename and path.
+
+    Lexicographic sorting places `n-1000.md` between `n-100.md` and `n-101.md`; this
+    keeps `n-001`..`n-999` followed by `n-1000`..`n-1024+` in ascending numeric order.
+    """
+    return sorted(paths, key=lambda path: (case_number_from_path(path), path.name, str(path)))
+
+
 ATLAS_SAMPLE_STRIDE = 9
 """How the sampled atlas check chooses the cases it rebuilds: every ninth, from the first.
 

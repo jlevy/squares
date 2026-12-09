@@ -159,7 +159,7 @@ $defs:
             first_certified_in: {type: string, pattern: '^T-[0-9]{3}$'}
             view:
               type: string
-              pattern: '^packing/atlas/known-best/regularized/n-[0-9]{3}-regularized\.yaml\.gz$'
+              pattern: '^packing/atlas/known-best/regularized/n-[0-9]{3,}-regularized\.yaml\.gz$'
           allOf:
             - if: {required: [first_certified_in]}
               then: {required: [registered_in]}

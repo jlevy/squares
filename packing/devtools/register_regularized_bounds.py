@@ -138,6 +138,7 @@ from devtools import check_rational_witness_independent as independent
 from devtools import exact_sides
 from devtools.migrate_math import markdown_math
 from sqpack.assurance import bounds_agree_at_declared_precision
+from sqpack.known_best import case_number_from_path, sorted_case_paths
 from sqpack.yamlio import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -420,10 +421,18 @@ def latest_reports(run_dirs: Sequence[Path]) -> dict[int, tuple[str, Path, dict[
     """Each count's report, a later run directory's replacing an earlier one's."""
     reports: dict[int, tuple[str, Path, dict[str, Any]]] = {}
     for run_dir in run_dirs:
-        for directory in sorted(run_dir.glob("n-[0-9][0-9][0-9]")):
+        for directory in sorted_case_paths(
+            path
+            for path in run_dir.glob("n-*")
+            if path.is_dir() and path.name.removeprefix("n-").isdigit()
+        ):
             path = directory / "report.json"
             if path.is_file():
-                reports[int(directory.name[2:])] = (run_dir.name, directory, read_json(path))
+                reports[case_number_from_path(directory)] = (
+                    run_dir.name,
+                    directory,
+                    read_json(path),
+                )
     return reports
 
 

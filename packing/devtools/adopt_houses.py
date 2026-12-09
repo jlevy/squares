@@ -133,6 +133,7 @@ from strif import atomic_output_file
 from devtools import apply_closed_form as closed_form
 from devtools import default_drawings, exact_sides, select_houses
 from devtools import upper_bound_houses as houses
+from sqpack.known_best import case_number_from_path, sorted_case_paths
 from sqpack.yamlio import safe_load
 
 ROOT = select_houses.ROOT
@@ -7198,8 +7199,8 @@ def _cited(rewritten: Mapping[int, str] | None = None) -> set[str]:
     """The evidence every case record cites, reading `rewritten`'s texts where it has them."""
     rewritten = rewritten or {}
     found: set[str] = set()
-    for path in sorted(FRONTIER.glob("n-[0-9][0-9][0-9].md")):
-        n = int(path.stem.removeprefix("n-"))
+    for path in sorted_case_paths(FRONTIER.glob("n-*.md")):
+        n = case_number_from_path(path)
         text = rewritten.get(n) or path.read_text(encoding="utf-8")
         found |= _evidence(_packing(_split(text)[1]))
     return found
@@ -7426,8 +7427,8 @@ def held_counts() -> list[int]:
     entries = [e for e in select_houses.load_results() if str(e["id"]) in select_houses.LIFTED]
     reached = {n for entry in entries for n in select_houses.scope_values(dict(entry["scope"]))}
     noted = {
-        int(path.stem.removeprefix("n-"))
-        for path in FRONTIER.glob("n-[0-9][0-9][0-9].md")
+        case_number_from_path(path)
+        for path in sorted_case_paths(FRONTIER.glob("n-*.md"))
         if HELD_OPENING in path.read_text(encoding="utf-8")
     }
     return sorted(

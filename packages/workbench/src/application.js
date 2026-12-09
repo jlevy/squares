@@ -142,7 +142,13 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
   /** @typedef {import("./api/workbench-api.js").AtlasTargetFrom} AtlasTargetFrom */
   /** @typedef {import("./api/workbench-api.js").AtlasTargetSource} AtlasTargetSource */
   /** @typedef {import("./api/workbench-api.js").AtlasTransitions} WorkbenchApi */
-  const DATA = decodeCorpus(JSON.parse(htmlNode("atlas-data").textContent ?? "null"));
+  /** @type {import("./data/corpus.js").Corpus | undefined} */
+  const preloadedCorpus =
+    /** @type {typeof globalThis & { __SQUARES_CORPUS__?: import("./data/corpus.js").Corpus }} */ (
+      globalThis
+    ).__SQUARES_CORPUS__;
+  const DATA =
+    preloadedCorpus ?? decodeCorpus(JSON.parse(htmlNode("atlas-data").textContent ?? "null"));
   const COLOUR = createColourSystem(DATA.colour);
   const FRAMES = DATA.frames;
   const PAIRS = DATA.pairs;
@@ -804,24 +810,34 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
   // identities are created in increasing order, the drawing order is birth order, so the newest
   // square always sits on top.
   const pool = new Map();
+  const stageSquares = new Map();
+  const tweenStageTargets = {
+    svg,
+    containerRect,
+    squares: stageSquares,
+    mark,
+    markShape: markRect,
+    links: linksGroup,
+    ghost,
+  };
   function nodeFor(identity) {
     let g = pool.get(identity);
     if (!g) {
       g = el("g", { class: "sq", "data-identity": String(identity) });
-      g.appendChild(
-        el("rect", {
-          x: "-0.5",
-          y: "-0.5",
-          width: "1",
-          height: "1",
-          stroke: "#000000",
-          "stroke-width": "1.5",
-          "stroke-linejoin": "round",
-          "vector-effect": "non-scaling-stroke",
-        }),
-      );
+      const rect = el("rect", {
+        x: "-0.5",
+        y: "-0.5",
+        width: "1",
+        height: "1",
+        stroke: "#000000",
+        "stroke-width": "1.5",
+        "stroke-linejoin": "round",
+        "vector-effect": "non-scaling-stroke",
+      });
+      g.appendChild(rect);
       squaresGroup.appendChild(g);
       pool.set(identity, g);
+      stageSquares.set(identity, { node: g, shape: rect });
     }
     return g;
   }
@@ -935,6 +951,7 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
   let boxSide = 0; // the side the stage's box was last drawn at, which the gap bar points to
   let boxLocked = false; // whether that box is at the best known side of the n it is showing
   let keyboardSquare = 0;
+  let pairEpoch = 0;
   let tgtX = null,
     tgtY = null,
     tgtA = null;
@@ -1205,6 +1222,7 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     const p = PAIRS[state.pair];
     const A = FRAMES[String(p.n)];
     const B = FRAMES[String(p.n + 1)];
+    pairEpoch += 1;
     linksGroup.textContent = "";
     lineNodes = [];
     motion = [];
@@ -3708,7 +3726,7 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     side: 0,
     size: 1,
   };
-  function paintSquares(p, side, drain, tint, size, resting, homeward) {
+  function paintSquares(p, side, drain, tint, size, resting, homeward, applyFills = true) {
     const N = poseA.length;
     const geometry = measureFrameGeometry(poseX, poseY, poseA, side, size ?? 1, {
       gap: CONTACT.gap,
@@ -3771,10 +3789,12 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     paintOut.side = side;
     paintOut.size = size ?? 1;
     drawMaskLinks(N);
-    for (let i = 0; i < motion.length; i++) {
-      motion[i].rect.setAttribute("fill", painted.fills[i]);
+    if (applyFills) {
+      for (let i = 0; i < motion.length; i++) {
+        motion[i].rect.setAttribute("fill", painted.fills[i]);
+      }
+      newRect.setAttribute("fill", painted.fills[p.n]);
     }
-    newRect.setAttribute("fill", painted.fills[p.n]);
     paintOut.overlap = painted.overlap;
     paintOut.deepestOverlap = painted.deepestOverlap;
     paintOut.overlapPairs = painted.overlapPairs;
@@ -4374,24 +4394,9 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       1,
       scene.presentation.resting,
       scene.presentation.homeward,
+      false,
     );
-    renderStage(
-      {
-        svg,
-        containerRect,
-        squares: new Map(
-          Array.from(pool, ([identity, node]) => [
-            identity,
-            { node, shape: node.firstElementChild },
-          ]),
-        ),
-        mark,
-        markShape: markRect,
-        links: linksGroup,
-        ghost,
-      },
-      { scene, fills: painted.fills },
-    );
+    renderStage(tweenStageTargets, { scene, fills: painted.fills });
   }
 
   // ---------------------------------------------------------------- chrome
@@ -4405,27 +4410,39 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
   function squareNodeAt(index) {
     return index < motion.length ? motion[index]?.node : index === motion.length ? newNode : null;
   }
+  let lastAccessibilityBase = "";
+  let lastKeyboardSquare = -1;
+  let lastStageAriaLabel = "";
   function syncStageAccessibility() {
     const count = poseX === null ? 0 : poseX.length;
     const interactive = state.mode === "pack" && !state.capture && count > 0;
     keyboardSquare = Math.max(0, Math.min(count - 1, keyboardSquare));
-    for (let index = 0; index < count; index++) {
-      const node = squareNodeAt(index);
-      if (node === null || node === undefined) {
-        continue;
+    const base = `${pairEpoch}:${count}:${interactive ? 1 : 0}`;
+    if (base !== lastAccessibilityBase) {
+      lastAccessibilityBase = base;
+      lastKeyboardSquare = interactive ? keyboardSquare : -1;
+      for (let index = 0; index < count; index++) {
+        const node = squareNodeAt(index);
+        if (node === null || node === undefined) {
+          continue;
+        }
+        if (interactive) {
+          node.setAttribute("role", "button");
+          node.setAttribute("tabindex", index === keyboardSquare ? "0" : "-1");
+          node.setAttribute(
+            "aria-label",
+            `Square ${index + 1} of ${count}; use arrow keys to move and Q or E to rotate`,
+          );
+        } else {
+          node.removeAttribute("role");
+          node.removeAttribute("tabindex");
+          node.removeAttribute("aria-label");
+        }
       }
-      if (interactive) {
-        node.setAttribute("role", "button");
-        node.setAttribute("tabindex", index === keyboardSquare ? "0" : "-1");
-        node.setAttribute(
-          "aria-label",
-          `Square ${index + 1} of ${count}; use arrow keys to move and Q or E to rotate`,
-        );
-      } else {
-        node.removeAttribute("role");
-        node.removeAttribute("tabindex");
-        node.removeAttribute("aria-label");
-      }
+    } else if (interactive && keyboardSquare !== lastKeyboardSquare) {
+      squareNodeAt(lastKeyboardSquare)?.setAttribute("tabindex", "-1");
+      squareNodeAt(keyboardSquare)?.setAttribute("tabindex", "0");
+      lastKeyboardSquare = keyboardSquare;
     }
     if (!interactive && document.activeElement?.classList.contains("sq")) {
       stage.focus();
@@ -4442,7 +4459,11 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     if (stageDescriptionNode.textContent !== description) {
       stageDescriptionNode.textContent = description;
     }
-    svg.setAttribute("aria-label", `${shownN} packing squares`);
+    const stageLabel = `${shownN} packing squares`;
+    if (stageLabel !== lastStageAriaLabel) {
+      lastStageAriaLabel = stageLabel;
+      svg.setAttribute("aria-label", stageLabel);
+    }
   }
 
   // Revision 10: the timeline scrubber is gone. It drew an open-ended optimisation as if it had a

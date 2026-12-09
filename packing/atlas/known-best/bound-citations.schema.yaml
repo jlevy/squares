@@ -35,7 +35,7 @@ $defs:
       n: {type: integer, minimum: 1}
       # The frontier case record both lines come from, packing/frontier/<record>.md. Every
       # case has one, including a case whose two lines are both left out.
-      record: {type: string, pattern: '^n-[0-9]{3}$'}
+      record: {type: string, pattern: '^n-[0-9]{3,}$'}
       upper:
         oneOf:
           - {type: 'null'}

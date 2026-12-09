@@ -137,6 +137,7 @@ from devtools.build_bound_citations import (
     own_evidence,
     results_carrying,
 )
+from sqpack.known_best import case_number_from_path, sorted_case_paths
 from sqpack.yamlio import load_yaml, safe_load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1392,8 +1393,8 @@ def case_problems(
     """The case records whose `regularization` field differs from what the index gives."""
     wanted = case_fields(index) if fields is None else fields
     problems = []
-    for path in sorted(FRONTIER.glob("n-[0-9][0-9][0-9].md")):
-        n = int(path.stem.split("-")[1])
+    for path in sorted_case_paths(FRONTIER.glob("n-*.md")):
+        n = case_number_from_path(path)
         text = path.read_text(encoding="utf-8")
         if with_case_field(text, wanted.get(n)) != text:
             problems.append(
@@ -1406,8 +1407,8 @@ def case_problems(
 def update_cases(fields: Mapping[int, Mapping[str, Any]]) -> int:
     """Write each case record's `regularization` field; return how many records changed."""
     changed = 0
-    for path in sorted(FRONTIER.glob("n-[0-9][0-9][0-9].md")):
-        n = int(path.stem.split("-")[1])
+    for path in sorted_case_paths(FRONTIER.glob("n-*.md")):
+        n = case_number_from_path(path)
         text = path.read_text(encoding="utf-8")
         updated = with_case_field(text, fields.get(n))
         if updated != text:

@@ -35,6 +35,7 @@ from devtools.render_recent_results import RecentCounts
 from devtools.repo_links import repo_url
 from devtools.validate_schemas import check as check_record
 from sqpack.assurance import bounds_agree_at_declared_precision
+from sqpack.known_best import case_number_from_path, sorted_case_paths
 
 PACKING = Path(__file__).resolve().parents[1]
 TEMPLATES = PACKING / "devtools" / "templates"
@@ -534,7 +535,9 @@ def drawing_img(n: int, *, regularized: bool = False, size: int = 100) -> str:
 
 def _drawn_counts() -> list[int]:
     """Every case the house renderer has drawn, in order."""
-    return [int(path.stem.split("-")[1]) for path in sorted(RENDERINGS.glob("n-*.svg"))]
+    return [
+        case_number_from_path(path) for path in sorted_case_paths(RENDERINGS.glob("n-*.svg"))
+    ]
 
 
 def drawing_paths() -> tuple[str, ...]:
@@ -584,7 +587,7 @@ def _square_path(corners: list[tuple[int, int]]) -> str:
 
 def frontier_cases() -> list[dict[str, Any]]:
     """Every case, each validated against its declared contract before it is read."""
-    paths = sorted(tables.FRONTIER.glob("n-*.md"))
+    paths = sorted_case_paths(tables.FRONTIER.glob("n-*.md"))
     for path in paths:
         errors = check_record(path)
         if errors:

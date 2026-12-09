@@ -1,8 +1,12 @@
 // Input-independent application startup: load and validate the published corpus before
 // starting the application. The offline candidate continues to carry its own corpus.
-import { decodeCorpus } from "./data/corpus.ts";
+import { type Corpus, decodeCorpus } from "./data/corpus.ts";
 
-export async function loadCorpus(url: URL, origin = location.origin): Promise<unknown> {
+export interface CorpusGlobal {
+  __SQUARES_CORPUS__?: Corpus | undefined;
+}
+
+export async function loadCorpus(url: URL, origin = location.origin): Promise<Corpus> {
   if (url.origin !== origin) {
     throw new Error("The packing data must be served by this site.");
   }
@@ -13,6 +17,25 @@ export async function loadCorpus(url: URL, origin = location.origin): Promise<un
   return decodeCorpus(await response.json());
 }
 
+export function attachCorpusHandoff(
+  island: Pick<Node, "textContent">,
+  data: Corpus,
+  host: CorpusGlobal = globalThis as CorpusGlobal,
+): void {
+  host.__SQUARES_CORPUS__ = data;
+  // Keep `#atlas-data.textContent` readable on demand for diagnostic probes without
+  // serializing the decoded corpus back into DOM text during startup.
+  let serialized: string | null = null;
+  Object.defineProperty(island, "textContent", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      serialized ??= JSON.stringify(data);
+      return serialized;
+    },
+  });
+}
+
 export async function startPublished(): Promise<void> {
   const island = document.getElementById("atlas-data");
   const source = island?.getAttribute("data-src");
@@ -21,7 +44,7 @@ export async function startPublished(): Promise<void> {
     throw new Error("The workbench is missing its startup manifest.");
   }
   const data = await loadCorpus(new URL(source, document.baseURI));
-  island.textContent = JSON.stringify(data);
+  attachCorpusHandoff(island, data);
   const script = document.createElement("script");
   const scriptUrl = new URL(application, document.baseURI);
   if (scriptUrl.origin !== location.origin) {

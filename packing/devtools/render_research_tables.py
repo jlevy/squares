@@ -29,6 +29,7 @@ from strif import atomic_output_file
 
 from devtools.check_source_coverage import pending_intake_blocker
 from sqpack.assurance import bounds_agree_at_declared_precision
+from sqpack.known_best import sorted_case_paths
 from sqpack.yamlio import safe_load
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -44,7 +45,7 @@ END = "<!-- END GENERATED: %s -->"
 
 def load_cases() -> list[dict]:
     out = []
-    for f in sorted(FRONTIER.glob("n-*.md")):
+    for f in sorted_case_paths(FRONTIER.glob("n-*.md")):
         fm = safe_load(f.read_text(encoding="utf-8").split("---\n")[1])
         out.append(fm["packing"])
     return out

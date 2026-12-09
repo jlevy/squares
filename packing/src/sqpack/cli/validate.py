@@ -50,6 +50,7 @@ from sqpack.known_best import (
     KNOWN_BEST_CORPUS,
     SCREEN_SAMPLE_STRIDE,
     sampled_numbers,
+    sorted_case_paths,
 )
 from sqpack.project import (
     ProjectLayoutError,
@@ -3693,7 +3694,7 @@ def _verifier_limits(context: Context) -> str:
 
 
 def _frontier_corpus(context: Context) -> str:
-    files = sorted((PROJECT_ROOT / "frontier").glob("n-*.md"))
+    files = sorted_case_paths((PROJECT_ROOT / "frontier").glob("n-*.md"))
     if len(files) != KNOWN_BEST_CORPUS.count:
         raise StepFailureError(
             f"expected {KNOWN_BEST_CORPUS.count} frontier artifacts, found {len(files)}"

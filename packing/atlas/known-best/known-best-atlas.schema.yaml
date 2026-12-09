@@ -107,7 +107,7 @@ properties:
         [n, frontier_path, reported_side, source, witness, rendering, chunk_annotation]
       properties:
         n: {type: integer, minimum: 1}
-        frontier_path: {type: string, pattern: '^frontier/n-[0-9]{3}\.md$'}
+        frontier_path: {type: string, pattern: '^frontier/n-[0-9]{3,}\.md$'}
         reported_side: {type: string, minLength: 1}
         source:
           type: object
@@ -128,8 +128,8 @@ properties:
           additionalProperties: false
           required: [id, path, coordinate_provenance, method]
           properties:
-            id: {type: string, pattern: '^W-known-best-n[0-9]{3}$'}
-            path: {type: string, pattern: '^witnesses/known-best/n-[0-9]{3}\.yaml$'}
+            id: {type: string, pattern: '^W-known-best-n[0-9]{3,}$'}
+            path: {type: string, pattern: '^witnesses/known-best/n-[0-9]{3,}\.yaml$'}
             coordinate_provenance:
               enum: [numerically-checked, verified]
               description: >-
@@ -143,7 +143,7 @@ properties:
           additionalProperties: false
           required: [path, renderer]
           properties:
-            path: {type: string, pattern: '^atlas/known-best/rendering/n-[0-9]{3}\.svg$'}
+            path: {type: string, pattern: '^atlas/known-best/rendering/n-[0-9]{3,}\.svg$'}
             renderer: {const: sqpack deterministic house renderer}
         chunk_annotation:
           type: object

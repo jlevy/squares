@@ -2261,6 +2261,9 @@ body:has([data-atlas-preview]) {
      scale makes Small two thirds as wide and Large half as wide again. */
   --site-atlas-cell-min: 6.4rem;
   --site-atlas-reference-gap: 0.5rem;
+  /* Fallback widest row count for Triangle layout; `.site-atlas-cells` sets the exact
+     count (`2 * max_row - 1`) in its inline style (`overview_sections._atlas_rows`). */
+  --site-atlas-widest: 35;
   /* The Row reference square's ink: the muted gray 69% of the way from the page, one shade
      in every tile and lighter than both the black container and the muted text. 69% is
      the lightest mix that keeps a graphic's 3:1 against the page in both themes (WCAG
@@ -2562,7 +2565,9 @@ html[data-site-atlas-scale="global"] .site-atlas-grid:where([data-atlas-grid]) .
   width: calc(var(--site-atlas-tile) - 2 * var(--site-atlas-cell-padding));
 }
 .site-atlas-reference rect {
-  stroke-width: calc(var(--site-atlas-reference-stroke) * var(--site-atlas-drawing-ratio));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--site-atlas-reference-stroke, 4.8px) * var(--site-atlas-drawing-ratio));
 }
 html:not([data-site-atlas-scale])
   .site-atlas-grid:where([data-atlas-grid]):where([data-atlas-scale="row"])
@@ -2632,15 +2637,16 @@ html[data-site-atlas-scale="row"]
   display: contents;
 }
 /* Triangle keeps complete rows at Grid's readable drawing scale. Every row shares the
-   canvas of the widest, the last: row 18, of 35 tiles. The canvas is centered when it
-   fits. Wide rows retain the right-origin scroll frame and left-to-right reading order
-   within it. Whether that row keeps the extra gap before its grid suffix is the box's
-   own style (`--site-atlas-extra`, `overview_sections._atlas_rows`). */
+   canvas of the widest, the last (`--site-atlas-widest`, set on `.site-atlas-cells` by
+   `overview_sections._atlas_rows`, falling back to `.site-atlas-grid`). The canvas is
+   centered when it fits. Wide rows retain the right-origin scroll frame and
+   left-to-right reading order within it. Whether that row keeps the extra gap before
+   its grid suffix is the box's own style (`--site-atlas-extra`,
+   `overview_sections._atlas_rows`). */
 html:not([data-site-atlas-view="grid"])
   .site-atlas-grid:where([data-atlas-grid]):where([data-atlas-view="triangle"])
   .site-atlas-cells,
 html[data-site-atlas-view="triangle"] .site-atlas-grid:where([data-atlas-grid]) .site-atlas-cells {
-  --site-atlas-widest: 35;
   --site-atlas-number-ink-size: var(--site-atlas-number-size);
   --site-atlas-number-leading: 1.15;
   direction: rtl;

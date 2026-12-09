@@ -3363,8 +3363,25 @@ def atlas_frame_stroke_fraction() -> float:
 
 
 @cache
+def atlas_reference_stroke() -> str:
+    """The compact renderer's enclosing outline stroke width, in SVG user units."""
+    from devtools.render_frontier_page import packing_svg  # noqa: PLC0415
+
+    svg = ET.fromstring(packing_svg(1, units=ATLAS_UNITS))
+    frame = svg.find("rect")
+    if frame is None:
+        raise ValueError("the compact atlas drawing has no enclosing frame")
+    return frame.attrib["stroke-width"]
+
+
+@cache
 def atlas_reference_svg() -> str:
-    """A Row reference with the same centered stroke as the packing renderer."""
+    """A Row reference with the same centered stroke as the packing renderer.
+
+    Shared stroke width, stroke color, and fill live in `site.css` and on
+    `.site-atlas-cells` (`--site-atlas-reference-stroke`), avoiding per-tile duplication
+    while preserving the `<svg class="site-atlas-reference"><rect/></svg>` geometry
+    contract (`test_overview.py`, `probes/site_atlas_views/reference.js`)."""
     from devtools.render_frontier_page import packing_svg  # noqa: PLC0415
 
     svg = ET.fromstring(packing_svg(1, units=ATLAS_UNITS))
@@ -3375,9 +3392,11 @@ def atlas_reference_svg() -> str:
         if child is not frame:
             svg.remove(child)
     svg.set("class", "site-atlas-reference")
-    svg.set("style", f"--site-atlas-reference-stroke:{frame.attrib['stroke-width']}px")
-    frame.set("fill", "none")
-    frame.set("stroke", "currentColor")
+    for attr in ("fill", "stroke", "stroke-width"):
+        frame.attrib.pop(attr, None)
+    for attr in ("x", "y"):
+        if frame.attrib.get(attr) == "0":
+            frame.attrib.pop(attr, None)
     return ET.tostring(svg, encoding="unicode")
 
 
@@ -3656,12 +3675,14 @@ def atlas_legend() -> str:
     )
 
 
-def _atlas_rows() -> tuple[list[str], str]:
-    """Canonical split rows and their drawing geometry for either Atlas surface. The
-    geometry is the box of tiles' own style: whether the triangle's widest row, the
+def _atlas_rows() -> tuple[list[str], str, int]:
+    """Canonical split rows, their drawing geometry, and max n for either Atlas surface.
+    The geometry is the box of tiles' own style: whether the triangle's widest row, the
     last, keeps the extra gap before its grid suffix (`--site-atlas-extra`), the largest
     enclosing side of all, which Global scale draws against until the script counts the
-    tiles shown (`--site-atlas-global-side`), and the drawing frame's fractions."""
+    tiles shown (`--site-atlas-global-side`), the widest row's tile count
+    (`--site-atlas-widest`), the shared reference stroke, and the drawing frame's
+    fractions."""
     from devtools import render_frontier_page as frontier  # noqa: PLC0415
 
     cases = frontier.frontier_cases()
@@ -3704,13 +3725,18 @@ def _atlas_rows() -> tuple[list[str], str]:
             f"{''.join(groups)}</div>"
         )
     frame_inset, frame_span = atlas_frame_fractions()
+    max_row = transitions[-1].row
+    widest = 2 * max_row - 1
+    max_n = max(tracked)
     positions = (
         f"--site-atlas-extra:{int(transitions[-1].has_irregular_prefix)};"
         f"--site-atlas-global-side:{max(sides[n] for n in tracked)};"
+        f"--site-atlas-widest:{widest};"
+        f"--site-atlas-reference-stroke:{atlas_reference_stroke()}px;"
         f"--site-atlas-frame-inset:{frame_inset};--site-atlas-frame-span:{frame_span};"
         f"--site-atlas-ink-inset:{atlas_frame_ink_inset()}"
     )
-    return rows, positions
+    return rows, positions, max_n
 
 
 def atlas_grid(*, homepage: bool = False) -> str:
@@ -3758,7 +3784,7 @@ def atlas_grid(*, homepage: bool = False) -> str:
     panel = "homepage-atlas-cells" if homepage else ATLAS_PANEL
     preview = " data-atlas-preview" if homepage else ""
     home_class = " site-homepage-atlas" if homepage else ""
-    rows, positions = _atlas_rows()
+    rows, positions, max_n = _atlas_rows()
     # The triangle's one-line key ("Each row ends at a perfect square…") stood after the
     # tiles, and the line under the expander ("Every case from n = 1 to 324 is also in
     # the frontier survey, and each has a case record.") after that, until 2026-10-02
@@ -3778,7 +3804,8 @@ def atlas_grid(*, homepage: bool = False) -> str:
         f"{atlas_view_tabs(panel)}{atlas_size_tabs(panel)}{atlas_scale_tabs(panel)}"
         f"{atlas_drawing_tabs(panel)}"
         f"{atlas_legend()}</div>"
-        f'<div class="site-atlas-cells" id="{panel}" style="{positions}">'
+        f'<div class="site-atlas-cells" id="{panel}" data-atlas-max-n="{max_n}" '
+        f'style="{positions}">'
         f"{''.join(rows)}</div>{fallback}</div>{case_popover()}"
     )
 

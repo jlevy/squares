@@ -148,6 +148,8 @@ from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+from sqpack.known_best import KNOWN_BEST_CORPUS
+
 ROOT = Path(__file__).resolve().parent.parent
 RECEIPT = (
     ROOT
@@ -780,7 +782,7 @@ def corollary_checks() -> dict[str, Any]:
     algebra and cannot fail for a correct `k` (see the module statement).
     """
     general: list[int] = []
-    for n in range(8, 325):
+    for n in range(8, KNOWN_BEST_CORPUS.last_n + 1):
         k = math.isqrt(n)
         if k * k == n:
             continue
@@ -789,7 +791,7 @@ def corollary_checks() -> dict[str, Any]:
         _require(q >= Fraction(25, 4), f"N={n}: t < 3, below the measure's b >= 3")
         general.append(n)
     families: list[int] = []
-    for k in range(3, 19):
+    for k in range(3, math.isqrt(KNOWN_BEST_CORPUS.last_n) + 1):
         n = k * k - 1
         q = Fraction(n - (k - 1)) + Fraction(1, 4)
         _require(q == (k - HALF) ** 2, f"k={k}: Corollary 6.2 is not exactly k at k^2 - 1")
