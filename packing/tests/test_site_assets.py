@@ -381,3 +381,30 @@ def test_site_code_symbol_stylesheet_publishes_its_joined_face() -> None:
     assert "unicode-range: U+211D;" in css
     assert "unicode-range: U+2194, U+2264;" in css
     assert code_symbol_face_css(kpress_static()) in bundle.assets.inlined(head)
+
+
+def test_site_glyph_stylesheet_publishes_its_joined_faces() -> None:
+    from devtools.render_n11_lower_bounds_explainer import (  # noqa: PLC0415
+        kpress_static,
+        site_glyph_face_css,
+    )
+
+    head, _script = render_overview.page_assets()
+    bundle = site_assets.shared()
+    files = bundle.assets.referenced([head])
+    sheets = [name for name in files if name.startswith("css/site-glyphs.")]
+    assert len(sheets) == 1
+    css = files[sheets[0]].decode()
+    for prefix in (
+        "fonts/KaTeX_Main-Bold-site-math.",
+        "fonts/pt-serif-latin-400-normal-cedilla.",
+        "fonts/pt-serif-latin-700-normal-cedilla.",
+        "fonts/source-sans-3-latin-wght-normal-cedilla.",
+    ):
+        faces = [name for name in files if name.startswith(prefix)]
+        assert len(faces) == 1
+        assert files[faces[0]].startswith(b"wOF2")
+        assert f'url("../{faces[0]}")' in css
+    assert "unicode-range: U+221A, U+2264;" in css
+    assert "unicode-range: U+015E, U+015F;" in css
+    assert site_glyph_face_css(kpress_static()) in bundle.assets.inlined(head)

@@ -466,6 +466,93 @@ every review script, receipt JSON, and command to reproduce all checks from a cl
 `zengxiaohan33/n18-at-least-four-tilted` at commit
 `a0b24b275c08f97933ad5fca8af9ec82302e640a`.
 
+## Addendum (2026-12-07): Complete 574-Leaf Clean-Room HiGHS MILP Replay (F1 Closed)
+
+**Date:** 2026-12-07 UTC (bead `think-5of4`). **Environment:** CPython `3.14.7`, NumPy
+`2.5.2`, SciPy `1.17.1` (HiGHS MILP), 6 worker processes (`OMP_NUM_THREADS=1`,
+`OPENBLAS_NUM_THREADS=1`). **Custody:** upstream
+`zengxiaohan33/n18-at-least-four-tilted` verified at commit
+`a0b24b275c08f97933ad5fca8af9ec82302e640a` with all 16 `SHA256SUMS` digests passing (`0`
+mismatches; `n18_fifteen_verified.jsonl` SHA-256
+`91910668d79a72c89b31ccf3d8010c00e807dce7805d4eac219a5fa9526f68a2`), read as data only
+with zero upstream code imported.
+
+### Closure of Finding F1
+
+All **574 of 574** leaves of `n18_fifteen_verified.jsonl` were independently proved
+`INFEASIBLE` by the clean-room SciPy HiGHS MILP verifier
+[`r1131_full_highs_replay.py`](../../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py)
+with **0 `FEASIBLE`** and **0 `UNKNOWN`** across **33,766** MILP subproblems, closing
+finding **F1** completely.
+Every leaf uses conservative continuous-coordinate outer relaxation
+(`integer_coords=False`) of the audited conservative integer-grid MILP (`grid=128` for
+`base` and `strong`, `grid=512` for `group` and `pair`, with automatic
+`integer_coords=True` escalation if any subproblem returns `FEASIBLE`). Exact band-union
+partitions (`COARSE3` $\to$ `THIRD_EDGES` $\to$ `REFINE_POSES`, and exact
+`GROUPS[g] = THIRD_BANDS[g]` $\times$ `{-1, +1}` checked by assertion) ensure that every
+parent subproblem is a strict geometric outer relaxation of its child poses.
+
+| Mode | In proof | `INFEASIBLE` | `FEASIBLE` | `UNKNOWN` | Method breakdown | Subproblems | Sum leaf CPU (s) | Sum leaf wall (s) | Median wall (s) | Max wall (s) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| `base` | 147 | 147 | 0 | 0 | 67 `direct_milp`, 80 `hierarchical_pose_split` | 16,784 | 652.058 | 2,620.105 | 7.182 | 604.522 |
+| `strong` | 7 | 7 | 0 | 0 | 7 `hierarchical_pose_split` | 5,708 | 1,991.515 | 7,196.765 | 1,353.986 | 2,077.737 |
+| `group` | 126 | 126 | 0 | 0 | 126 `merged_group_then_refine` | 7,738 | 4,123.785 | 8,976.925 | 21.834 | 1,084.671 |
+| `pair` | 294 | 294 | 0 | 0 | 294 `pose_split_tile2` | 3,536 | 4,121.404 | 7,141.932 | 14.071 | 214.296 |
+| **Total** | **574** | **574** | **0** | **0** | — | **33,766** | **10,888.762** | **25,935.727** | — | **2,077.737** |
+
+- **Resource usage:** 10,888.762 s (**3.025 CPU-hours**) summed leaf CPU across all 574
+  leaves; resumed final segment (`--workers 6 --resume`, 511 remaining leaves plus all 7
+  controls) took 4,086.243 s wall (22.723 s controls, 4,063.466 s solve; 14.105 s parent
+  CPU, 10,380.951 s `rusage` children CPU), with 63 leaves resumed from the initial
+  13-minute checkpoint segment (~508 s leaf CPU, ~785 s wall).
+  Peak RSS was 236.39 MiB (worker max) and 130.28 MiB (parent).
+- **Deterministic 574-leaf roster SHA-256:**
+  `60a148fdf92bb5babf8041ad465345d9c401594e9fb3823f6c25db2b7e359bfb`.
+
+### Controls (7 of 7 Passed)
+
+All four sharp `FEASIBLE` controls (`integer_coords=True`), both mutant perturbation
+controls on a genuine `INFEASIBLE` `pair` leaf, and the exact Gustafsson angle check
+passed on the final run:
+
+| Control | Setup | Expected | Observed | Wall (s) |
+| --- | --- | --- | --- | ---: |
+| `N1_14flat_4tilted_at_4p82288` | 14 flat (holes `(1,1),(1,2)`) + 4 tilted in `[0.16, 0.24]` at $L = 4.82288$ | `FEASIBLE` | `FEASIBLE` | 17.4279 |
+| `N2_15flat_3tilted_at_4p87706_CXX` | 15 flat (hole `(1,1)`) + 3 tilted (`CXX`) in `[0.24, 0.32]` at $L = 243853/50000 = 4.87706$ | `FEASIBLE` | `FEASIBLE` | 1.0549 |
+| `N3_15flat_3tilted_at_4p92_XXX` | 15 flat (hole `(1,1)`) + 3 tilted (`XXX`) in `[0.16, 0.24]` at $L = 4.92$ | `FEASIBLE` | `FEASIBLE` | 1.3554 |
+| `N4_15flat_2tilted_at_4p82288` | 15 flat (hole `(1,1)`) + 2 tilted (`XX`) in `[0.16, 0.24]` at $L = 4.82288$ | `FEASIBLE` | `FEASIBLE` | 0.1459 |
+| `M1_mutant_rhs_weakened_on_pair_leaf` | First `pair` leaf, tile 2 pose 6: unmutated vs separation RHS shifted down by $512 \times 100$ | `INFEASIBLE` $\to$ `FEASIBLE` | `INFEASIBLE` $\to$ `FEASIBLE` | 1.2484 |
+| `M2_mutant_enlarged_side_4p95_on_pair_leaf` | Same `pair` leaf subproblem with $L$ enlarged to $4.95$ (`integer_coords=True`) | `FEASIBLE` | `FEASIBLE` | 1.4582 |
+| `P1_gustafsson_exact_u_in_band` | Exact $\tan(\theta/2)$ of `n18-14flat-wide-exact.json` lies in `[0.16, 0.24]` | `True` | `u = 0.21525` (`True`) | — |
+
+### Updated Epistemic Standing and Retained Artifacts
+
+With finding F1 closed across all 574 leaves, `T-358` is now **confirmed, independently
+re-implemented** (status `confirmed`, moving up from `C1` to **`V3/C2`**). Although the
+original 2026-12-06 review suggested that a complete pose-split HiGHS pass would reach
+`V3/C3` (and the verbatim run receipt preserves the provisional field
+`"recommended_epistemic_rung": "V3/C3"`), under [epistemics.md](../../../epistemics.md)
+and `devtools/check_results.py`, `C3` requires an `exact-algebraic`,
+`interval-certified`, or `proof-assistant-checked` confirming run.
+Because SciPy HiGHS (`numerical-f64`) solves the linear relaxations in IEEE 754 binary64
+without an exact rational LP/branch-and-bound proof log, the complete 574-leaf replay
+(`E-n018-zeng-1131-full-highs-replay`) derives **`V3/C2`** — matching the floating-point
+MILP solver-trust ceiling applied to `T-356` (#1133). Reaching `C3` would require an
+exact machine-checkable infeasibility certificate (such as a rational
+Farkas/branch-and-bound proof log or proof-assistant formalization).
+Findings F2, F3, and F6 (author licence and handle clarification) remain unchanged.
+
+Retained clean-room artifacts in
+[`packing/resources/web/zeng-n18-1131-review-2026-12-06/`](../../../packing/resources/web/zeng-n18-1131-review-2026-12-06/README.md):
+
+- `programs/r1131_full_highs_replay.py` (retained copy SHA-256
+  `10d97059a55e84405f1a8ee3455a1769f5a06a07f0ee6f07e391966dd67d9c8a`; lint/formatting
+  cleanup only from the run script SHA-256
+  `54247a0342db5b96476f28747415a0fb8210d0326db521698566110bf1703a09`, with zero solver
+  logic changes).
+- `out/full-574-highs-receipt.json` (verbatim receipt SHA-256
+  `6d281282d7ccf48a57b021c6cddf094fcaf2907045a39850fd526a6573568c07`).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

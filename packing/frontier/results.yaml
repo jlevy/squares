@@ -56343,29 +56343,31 @@ results:
 
       The blind stage 4 review of 6 December 2026 independently verified the geometric
       reduction, the 4,900 -> 241 -> 161 symmetry census, the conservative integer
-      relaxation, and 100% coverage of all 574 leaves with zero soundness gaps. Its
-      clean-room SciPy HiGHS MILP independently decided 135 of 205 stratified leaves as
-      INFEASIBLE (including 51 of 51 tested group and pair leaves, 0 FEASIBLE, 4 of 4
-      sharp controls FEASIBLE), its 600-start SLP search found zero counterexamples and
-      established the exact rational bracket 4.82288 < s_15flat(18) <= 243853/50000 =
-      4.87706, and its archive literature check found no prior published proof.
+      relaxation, and 100% coverage of all 574 leaves with zero soundness gaps; its
+      600-start SLP search found zero counterexamples and established the exact rational
+      bracket 4.82288 < s_15flat(18) <= 243853/50000 = 4.87706, and its archive literature
+      check found no prior published proof.
 
-      Because 439 of the 574 CP-SAT leaves have not yet been independently re-solved here
-      (F1), the entry stands conservatively at V3/C1 and cites only its report entry while
-      the review's clean-room audit, stratified HiGHS sample, and counterexample search
-      sit on the 18-square case record.
+      On 7 December 2026 (addendum closing F1), a complete clean-room independent
+      implementation in SciPy 1.17.1 HiGHS MILP (conservative continuous-coordinate outer
+      relaxation with exact band-union pose splits; zero upstream code imported) confirmed
+      all 574 of 574 leaves INFEASIBLE (147 base, 7 strong, 126 group, 294 pair; 33,766
+      MILP subproblems; 0 FEASIBLE, 0 UNKNOWN; 3.025 CPU-hours) with 7 of 7 sharp
+      feasible, mutant, and Gustafsson-angle controls passed. Because HiGHS solves the
+      linear relaxations in IEEE 754 binary64 without an exact rational proof log, the
+      result stands at V3/C2 (confirmed, independently re-implemented).
     scope: {n_values: [18]}
     verification: V3
-    confirmation: C1
+    confirmation: C2
     significance:
       score: 2
       rationale: >-
         A citable detail that changes no theorem: a case exclusion on a measure-zero
         codimension-15 family at n = 18 that moves neither bound on unrestricted s(18).
         Broader than T-345 (removing all angle restrictions on the tilted squares and
-        settling four as the exact minimum tilt count at (7 + √7)/2), placing it at S2
-        (borderline S3 pending full 574-leaf independent replay), matching the conservative
-        recommendation of the blind stage 4 review of 6 December 2026.
+        settling four as the exact minimum tilt count at (7 + √7)/2), placing it at S2,
+        matching the conservative recommendation of the blind stage 4 review of
+        6 December 2026.
       scored: '2026-12-07'
       by: >-
         think-3huz import, confirming the conservative S2 rating of the blind stage 4
@@ -56377,12 +56379,17 @@ results:
       published: '2026-12-03'
     composition: >-
       Not compound. V3 is the published geometric reduction, symmetry census, and 574-leaf
-      CP-SAT exclusion of 3 December 2026; C1 is the blind stage 4 review of
-      6 December 2026 by one AI reviewer (Gemini, Google), mapped as the external review.
-      The review's exact-rational geometry/cover audit, stratified 205-leaf HiGHS sample
-      (135 INFEASIBLE, 439 un-replayed), and 600-start search sit as component evidence
-      cited by n-018.md so they derive no rung above C1 until all 574 leaves are
-      independently replayed.
+      CP-SAT exclusion of 3 December 2026; C2 (confirmed, independently re-implemented) is
+      derived from E-n018-zeng-1131-full-highs-replay, the complete 574/574-leaf clean-room
+      SciPy HiGHS MILP replay of 7 December 2026 (33,766 subproblems, 0 FEASIBLE, 0
+      UNKNOWN, 7/7 controls passed, closing F1) paired with the blind stage 4 review of
+      6 December 2026 by one AI reviewer (Gemini, Google).
+
+      Because HiGHS is a floating-point (numerical-f64) MILP solver without an exact
+      rational proof log, the replay earns C2 and not C3. The review's exact-rational
+      geometry/cover audit (E-n018-zeng-1131-review-audit), initial 205-leaf stratified
+      sample, and 600-start search remain component evidence on n-018.md so they derive no
+      rung above C2.
     reviews:
       - path: docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
         kind: adversarial
@@ -56395,35 +56402,44 @@ results:
         date: '2026-12-06'
         scope: >-
           Exact-rational audit of the geometric reduction, 4,900 -> 241 -> 161 symmetry
-          census, and 100% 574-leaf cover; clean-room SciPy HiGHS MILP audit of 205
-          stratified leaves (135 INFEASIBLE, 4/4 sharp controls FEASIBLE); 600-start SLP
-          search and exact rational 15-flat witness at 243853/50000; literature search.
+          census, and 100% 574-leaf cover; clean-room SciPy HiGHS MILP audit (initially
+          205 stratified leaves, completed to all 574/574 leaves in the 7 December 2026
+          addendum with 33,766 subproblems and 7/7 controls); 600-start SLP search and
+          exact rational 15-flat witness at 243853/50000; literature search.
         verdict: accepted
         covers: [T-358]
     evidence:
       - E-n018-zeng-1131-four-tilted-report
+      - E-n018-zeng-1131-full-highs-replay
     artifacts:
       - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/README.md
       - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/acquisition/sources.json
       - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/README.md
       - packing/resources/web/zengxiaohan66-ui-n18-four-tilted-2026-12-03/source/n18_fifteen_verified.jsonl
       - packing/resources/web/zeng-n18-1131-review-2026-12-06/README.md
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/out/full-574-highs-receipt.json
       - docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md
     controls:
+      - packing/resources/web/zeng-n18-1131-review-2026-12-06/out/full-574-highs-receipt.json
       - packing/resources/web/zeng-n18-1131-review-2026-12-06/out/highs-stratified-audit.json
       - packing/resources/web/zeng-n18-1131-review-2026-12-06/out/best-15flat-exact.json
     notes: >-
       Reported on issue 1131 and imported on 7 December 2026 (think-3huz; allocated T-358
       after parallel lanes T-347..T-354 for #1135, T-355 for #1127 Part 2, T-356 for
-      #1133, and T-357 for #1129). No licence is stated and the repo owner handle
+      #1133, and T-357 for #1129). Promoted from V3/C1 to V3/C2 on 7 December 2026
+      (think-5of4) after completing the full 574/574-leaf clean-room HiGHS MILP replay
+      (33,766 subproblems, 3.025 CPU-h, 7/7 controls; digests in the review packet and
+      E-n018-zeng-1131-full-highs-replay). No licence is stated and the repo owner handle
       (zengxiaohan33) differs from the issue submitter (zengxiaohan66-ui); retained under
       submitter presumption with follow-up under think-5of4. Discloses OpenAI Codex
       assistance.
     next_rung: >-
-      Completing an independent replay of all 574 leaves (via OR-Tools or a ~40 CPU-minute
-      pose-split HiGHS pass) would close finding F1 and support C2/C3 (with proof-log
-      certification needed for solver-free exactness). V4 and C4 would also need a second
-      adversarial AI review by a distinct reviewer and a retained human oversight record.
+      C3 would require an exact machine-checkable infeasibility certificate across all 574
+      leaves (such as a rational Farkas/branch-and-bound proof log, an exact rational or
+      interval MILP verifier, or a proof-assistant formalization) rather than
+      floating-point MILP solver trust. V4 and C4 would also require a second adversarial
+      AI review by a distinct reviewer and a retained human oversight record.
 
   - id: T-359
     kind: exact-side

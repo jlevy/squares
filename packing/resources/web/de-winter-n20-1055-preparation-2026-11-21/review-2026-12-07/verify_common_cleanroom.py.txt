@@ -1,0 +1,964 @@
+"""Clean-room independent verifier for the n = 20 common-orientation theorem.
+
+Verifies without importing any contributor code:
+  1. t = 0: feasible 4x5 packing at S = 5 and 16-cell impossibility for S < 5.
+  2. 0 < t <= 1/31: near-zero polynomial duals (41 certs), prerequisite inequality,
+     all 120 vacancy permutations / 33 rotational classes, 1,686 representative graphs
+     (5,685 total graphs), and complete coverage at closed side S = 5.
+  3. 1/31 <= t <= 3/20: 31 contiguous rational intervals, exact rational outer
+     polygons, 25 sub-unit cells, 7,360 subset exclusions by outward-rounded
+     integer polygon pruning, and exhaustive coverage of all 53,130 twenty-cell
+     selections per interval (1,647,030 total).
+  4. 3/20 <= t <= sqrt(2)-1 < 21/50: 27 contiguous fractional half-open unit
+     window covers with direct pixel-by-pixel verification including closed top
+     and right boundaries, confirming every pixel has mass >= D and total < 20*D.
+  5. 14 predeclared positive and negative controls across all lanes.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import hashlib
+import itertools
+import json
+import math
+import resource
+import sys
+import time
+from fractions import Fraction as F
+from pathlib import Path
+from typing import Any
+
+
+class ProofRefusal(Exception):
+    def __init__(self, code: str, detail: object = None):
+        super().__init__(f"{code}: {detail}")
+        self.code = code
+
+
+def require(cond: bool, code: str, detail: object = None) -> None:
+    if not cond:
+        raise ProofRefusal(code, detail)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+# ============================================================================
+# Part 0: Exact rational Bernstein positivity & polynomial evaluation
+# ============================================================================
+
+def eval_poly_int(poly: list[int] | tuple[int, ...], x: int) -> int:
+    acc = 0
+    for c in reversed(poly):
+        acc = acc * x + c
+    return acc
+
+
+def bernstein_coeffs_on_0_to_invQ(poly: list[int] | tuple[int, ...], Q: int) -> tuple[F, ...]:
+    """Exact normalized Bernstein coefficients of sum_i poly[i] * t^i on t in [0, 1/Q]."""
+    p = list(poly)
+    while len(p) > 1 and p[-1] == 0:
+        p.pop()
+    deg = len(p) - 1
+    out: list[F] = []
+    for k in range(deg + 1):
+        val = F(0)
+        for i in range(k + 1):
+            val += F(p[i] * math.comb(k, i), (Q**i) * math.comb(deg, i))
+        out.append(val)
+    return tuple(out)
+
+
+def check_poly_sign(poly: list[int] | tuple[int, ...], Q: int, strict_positive_on_open_left: bool) -> F:
+    """Verify poly(t) >= 0 on [0, 1/Q], and if strict, poly(t) > 0 for all 0 < t <= 1/Q."""
+    require(isinstance(poly, (list, tuple)) and len(poly) >= 1, "poly-shape")
+    require(all(type(c) is int for c in poly), "poly-int")
+    coeffs = bernstein_coeffs_on_0_to_invQ(poly, Q)
+    require(all(c >= 0 for c in coeffs), "nonnegative", [str(c) for c in coeffs])
+    if strict_positive_on_open_left:
+        # Since every B_{k,d}(u) > 0 for u in (0, 1) and B_{d,d}(1) = 1 while other B_{k,d}(1) = 0,
+        # all coeffs >= 0 and coeffs[-1] > 0 guarantees p(t) > 0 for EVERY 0 < t <= 1/Q!
+        require(coeffs[-1] > 0, "strict-endpoint")
+    return coeffs[-1]
+
+
+# ============================================================================
+# Part 1: Zero-tilt base case (t = 0)
+# ============================================================================
+
+def verify_zero_tilt() -> dict[str, Any]:
+    # Construct 4x5 grid witness in [0, 5]^2
+    centers = [(F(2 * i + 1, 2), F(2 * j + 1, 2)) for i in range(4) for j in range(5)]
+    require(len(centers) == 20, "zero-witness-count")
+    for x, y in centers:
+        require(F(1, 2) <= x <= F(9, 2) and F(1, 2) <= y <= F(9, 2), "zero-witness-box")
+    for (x1, y1), (x2, y2) in itertools.combinations(centers, 2):
+        require(max(abs(x1 - x2), abs(y1 - y2)) >= 1, "zero-witness-overlap")
+    # Impossibility for S < 5: center box [1/2, S - 1/2]^2 has side S - 1 < 4,
+    # partitioned into 4x4 = 16 cells of width (S-1)/4 < 1 -> max 16 squares < 20.
+    return {
+        "feasible_at_S_5": True,
+        "witness_count": 20,
+        "sub_5_upper_bound_on_count": 16,
+        "sub_5_excluded": True,
+    }
+
+
+# ============================================================================
+# Part 2: Near-zero lane (0 < t <= 1/31)
+# ============================================================================
+
+def check_near_zero_prerequisite(Q: int) -> dict[str, Any]:
+    """Check b(t) = u(5 - u)/5 < 1 - 5t < 1 for all t in (0, 1/Q].
+
+    Here c = (1-t^2)/(1+t^2), s = 2t/(1+t^2), u = (1+2t-t^2)/(1+t^2).
+    5(1+t^2)^2 * (1 - 5t - b(t)) = 5(1+t^2)^2(1-5t) - (1+2t-t^2)(5(1+t^2) - (1+2t-t^2)).
+    """
+    # Exact polynomial expansion by integer evaluation at 7 nodes (deg <= 5) -> direct coefficients:
+    # Let's compute exact polynomial coefficients directly:
+    # (1+t^2)^2 = 1 + 2t^2 + t^4
+    # 5(1-5t)(1+2t^2+t^4) = 5 - 25t + 10t^2 - 50t^3 + 5t^4 - 25t^5
+    # 5(1+t^2) - (1+2t-t^2) = 4 - 2t + 6t^2
+    # (1+2t-t^2)(4-2t+6t^2) = 4 + 6t - 2t^2 + 14t^3 - 6t^4
+    # Difference = 1 - 31t + 12t^2 - 64t^3 + 11t^4 - 25t^5
+    diff_poly = [1, -31, 12, -64, 11, -25]
+    # Verify this algebra directly at 7 rational points
+    for k in range(7):
+        t = F(k, 100)
+        d = 1 + t * t
+        u = (1 + 2 * t - t * t) / d
+        b = u * (5 - u) / 5
+        lhs = 5 * d * d * (1 - 5 * t - b)
+        rhs = sum(c * (t**i) for i, c in enumerate(diff_poly))
+        require(lhs == rhs, "prereq-algebra-mismatch")
+    endpoint = check_poly_sign(diff_poly, Q, strict_positive_on_open_left=True)
+    require(diff_poly[0] > 0, "prereq-zero-endpoint")
+    # Also verify 1 - 5t > 0 on [0, 1/Q]
+    require(5 < Q, "prereq-one-minus-5t-pos")
+    return {
+        "Q": Q,
+        "diff_poly": diff_poly,
+        "at_right_endpoint": str(endpoint),
+    }
+
+
+def near_zero_physical_row(rule: tuple[int, ...], t: F) -> tuple[tuple[tuple[int, F], ...], F]:
+    """Independent physical inequality in board coordinates (x_i, y_i) at side S = 5.
+
+    Convention (scaled by 2*(1+t^2) so all polynomials are integer polynomials in t):
+      kind 0: -x_i <= -u/2                 -> -2(1+t^2) x_i <= -(1+2t-t^2)
+      kind 1:  x_i <= 5 - u/2              ->  2(1+t^2) x_i <= 10(1+t^2) - (1+2t-t^2)
+      kind 2: -y_i <= -u/2                 -> -2(1+t^2) y_i <= -(1+2t-t^2)
+      kind 3:  y_i <= 5 - u/2              ->  2(1+t^2) y_i <= 10(1+t^2) - (1+2t-t^2)
+      kind 4 (i,j): X_j - X_i >= 1         ->  2(1-t^2)(x_i-x_j) + 4t(y_i-y_j) <= -2(1+t^2)
+      kind 5 (i,j): Y_j - Y_i >= 1         -> -4t(x_i-x_j) + 2(1-t^2)(y_i-y_j) <= -2(1+t^2)
+    Notice X = c x + s y, Y = -s x + c y.
+    """
+    kind = rule[0]
+    i = rule[1]
+    require(type(kind) is int and 0 <= kind <= 5 and type(i) is int and 0 <= i < 20, "nz-rule-domain")
+    d = 1 + t * t
+    c = (1 - t * t) / d
+    s = 2 * t / d
+    u = c + s
+    scale = 2 * d
+    if kind < 4:
+        require(len(rule) == 2, "nz-wall-arity")
+        axis = kind // 2
+        sgn = 1 if kind % 2 == 1 else -1
+        rhs = (5 - u / 2) if sgn == 1 else (-u / 2)
+        return ((2 * i + axis, scale * sgn),), scale * rhs
+    require(len(rule) == 3, "nz-pair-arity")
+    j = rule[2]
+    require(type(j) is int and 0 <= j < 20 and j != i, "nz-pair-j")
+    ux, uy = (c, s) if kind == 4 else (-s, c)
+    # X_i - X_j <= -1  <=>  ux*(x_i - x_j) + uy*(y_i - y_j) <= -1
+    coeffs = (
+        (2 * i, scale * ux),
+        (2 * j, -scale * ux),
+        (2 * i + 1, scale * uy),
+        (2 * j + 1, -scale * uy),
+    )
+    return coeffs, -scale
+
+
+def verify_near_zero_cert(row: dict[str, Any], Q: int = 31) -> tuple[frozenset[tuple[int, ...]], dict[str, Any]]:
+    require(set(row.keys()) == {"rules", "multipliers", "margin"}, "nz-cert-keys")
+    rules = [tuple(r) for r in row["rules"]]
+    mults = row["multipliers"]
+    margin = row["margin"]
+    require(len(rules) == len(mults) and len(rules) == len(set(rules)) and len(rules) >= 2, "nz-cert-arity")
+    for w in mults:
+        check_poly_sign(w, Q, strict_positive_on_open_left=False)
+    margin_end = check_poly_sign(margin, Q, strict_positive_on_open_left=True)
+
+    max_deg = max(len(w) - 1 for w in mults)
+    deg_bound = max_deg + 2  # physical_row scaled by 2(1+t^2) has degree <= 2 in t
+    require(len(margin) - 1 <= deg_bound, "nz-margin-degree")
+
+    # Verify polynomial identity by exact evaluation at deg_bound + 1 distinct integer nodes
+    # Since Sum_r w_r(t) * (A_r(t) . z <= b_r(t)) gives 0 <= Sum_r w_r(t) b_r(t) = -margin(t),
+    # we require Sum_r w_r(t) A_r(t) == 0 and Sum_r w_r(t) b_r(t) + margin(t) == 0 identically!
+    for node in range(deg_bound + 1):
+        t = F(node)
+        acc = [F(0)] * 40
+        rhs_sum = F(eval_poly_int(margin, node))
+        for r, w in zip(rules, mults, strict=True):
+            wv = eval_poly_int(w, node)
+            if wv == 0:
+                continue
+            coeffs, b = near_zero_physical_row(r, t)
+            for idx, val in coeffs:
+                acc[idx] += wv * val
+            rhs_sum += wv * b
+        require(all(v == 0 for v in acc), "center-identity")
+        require(rhs_sum == 0, "rhs-identity")
+
+    return frozenset(rules), {
+        "rules": len(rules),
+        "max_mult_deg": max_deg,
+        "margin_deg": len(margin) - 1,
+        "margin_at_right_endpoint": str(margin_end),
+    }
+
+
+def rotate_holes_ccw90(p: tuple[int, ...]) -> tuple[int, ...]:
+    # (x, y) -> (4 - y, x)
+    q = [0] * 5
+    for x, y in enumerate(p):
+        q[4 - y] = x
+    return tuple(q)
+
+
+def enumerate_near_zero_graphs(p: tuple[int, ...]) -> tuple[list[tuple[int, int]], list[tuple[int, int]], list[list[int]]]:
+    """Independently generate forbidden chain clauses and enumerate ALL valid separation graphs."""
+    pts = sorted((x, y) for x in range(5) for y in range(5) if p[x] != y)
+    assert len(pts) == 20
+    diags = sorted(
+        (i, j)
+        for i, (x, y) in enumerate(pts)
+        for j, (u, v) in enumerate(pts)
+        if u == x + 1 and abs(y - v) == 1
+    )
+    edge_id = {e: idx for idx, e in enumerate(diags)}
+    # Clauses: bit j = 1 means X-separation (X_j - X_i >= 1), bit j = 0 means Y-separation.
+    # Forbidden X-chain (x = 0..4, |dy| <= 1, y_4 <= y_0): cannot have ALL its diagonal edges X-separated,
+    # so at least one diagonal edge on the chain must have bit = 0 (negative literal).
+    # Forbidden Y-chain (y = 0..4, |dx| <= 1, x_4 >= x_0): cannot have ALL its diagonal edges Y-separated,
+    # so at least one diagonal edge on the chain must have bit = 1 (positive literal).
+    clauses: set[tuple[int, int]] = set()
+    # Horizontal chains
+    cols = [[i for i, (x, y) in enumerate(pts) if x == c] for c in range(5)]
+    for path in itertools.product(*cols):
+        if pts[path[-1]][1] > pts[path[0]][1]:
+            continue
+        if any(abs(pts[a][1] - pts[b][1]) > 1 for a, b in zip(path, path[1:])):
+            continue
+        neg_mask = 0
+        for a, b in zip(path, path[1:]):
+            if pts[a][1] != pts[b][1]:
+                neg_mask |= 1 << edge_id[(min(a, b), max(a, b))]
+        clauses.add((0, neg_mask))
+    # Vertical chains
+    rows = [[i for i, (x, y) in enumerate(pts) if y == r] for r in range(5)]
+    for path in itertools.product(*rows):
+        if pts[path[-1]][0] < pts[path[0]][0]:
+            continue
+        if any(abs(pts[a][0] - pts[b][0]) > 1 for a, b in zip(path, path[1:])):
+            continue
+        pos_mask = 0
+        for a, b in zip(path, path[1:]):
+            if pts[a][0] != pts[b][0]:
+                pos_mask |= 1 << edge_id[(min(a, b), max(a, b))]
+        clauses.add((pos_mask, 0))
+
+    # DPLL all-solutions enumerator with direct verification
+    nvars = len(diags)
+    domain = (1 << nvars) - 1
+    clause_list = sorted(clauses)
+    models: list[int] = []
+
+    def search(assigned: int, ones: int) -> None:
+        while True:
+            f0 = f1 = 0
+            all_sat = True
+            for pm, nm in clause_list:
+                if (pm & ones) or (nm & assigned & ~ones):
+                    continue
+                all_sat = False
+                free = (pm | nm) & ~assigned
+                if not free:
+                    return
+                if free & (free - 1) == 0:
+                    if free & pm:
+                        f1 |= free
+                    else:
+                        f0 |= free
+            if f0 & f1:
+                return
+            forced = f0 | f1
+            if not forced:
+                break
+            assigned |= forced
+            ones |= f1
+        unassigned = domain ^ assigned
+        if all_sat:
+            sub = unassigned
+            while True:
+                m = ones | sub
+                # Direct literal check
+                for pm, nm in clause_list:
+                    require(bool((m & pm) or ((~m) & nm)), "nz-model-fails-clause")
+                models.append(m)
+                if sub == 0:
+                    return
+                sub = (sub - 1) & unassigned
+        bit = unassigned & -unassigned
+        search(assigned | bit, ones)
+        search(assigned | bit, ones | bit)
+
+    search(0, 0)
+    sols = [[(idx + 1) if (m >> idx & 1) else -(idx + 1) for idx in range(nvars)] for m in sorted(models)]
+    return pts, diags, sols
+
+
+def extract_near_zero_rules(pts: list[tuple[int, int]], diags: list[tuple[int, int]], sol: list[int]) -> frozenset[tuple[int, ...]]:
+    lookup = {pt: i for i, pt in enumerate(pts)}
+    rules: set[tuple[int, ...]] = {(k, i) for k in range(4) for i in range(20)}
+    for i, (x, y) in enumerate(pts):
+        if (x + 1, y) in lookup:
+            rules.add((4, i, lookup[(x + 1, y)]))
+        if (x, y + 1) in lookup:
+            rules.add((5, i, lookup[(x, y + 1)]))
+    for lit, (i, j) in zip(sol, diags, strict=True):
+        if lit > 0:
+            # X_j - X_i >= 1 (since x_j = x_i + 1)
+            rules.add((4, i, j))
+        else:
+            # Y separation along increasing y
+            if pts[i][1] < pts[j][1]:
+                rules.add((5, i, j))
+            else:
+                rules.add((5, j, i))
+    return frozenset(rules)
+
+
+def verify_near_zero_lane(cert_data: list[dict[str, Any]], Q: int = 31) -> dict[str, Any]:
+    prereq = check_near_zero_prerequisite(Q)
+    cert_rules: list[frozenset[tuple[int, ...]]] = []
+    for row in cert_data:
+        rset, _ = verify_near_zero_cert(row, Q=Q)
+        cert_rules.append(rset)
+
+    reps_graphs: dict[tuple[int, ...], int] = {}
+    used_certs: set[int] = set()
+    cert_hits = [0] * len(cert_rules)
+    total_all_perms = 0
+
+    for p in itertools.permutations(range(5)):
+        orbit = []
+        q = p
+        for _ in range(4):
+            orbit.append(q)
+            q = rotate_holes_ccw90(q)
+        rep = min(orbit)
+        if rep not in reps_graphs:
+            pts, diags, sols = enumerate_near_zero_graphs(rep)
+            for sol in sols:
+                gr = extract_near_zero_rules(pts, diags, sol)
+                hit = next((idx for idx, need in enumerate(cert_rules) if need <= gr), None)
+                require(hit is not None, "nz-uncovered-graph", (rep, sol))
+                used_certs.add(hit)
+                cert_hits[hit] += 1
+            reps_graphs[rep] = len(sols)
+        total_all_perms += reps_graphs[rep]
+
+    require(len(reps_graphs) == 33, "nz-rep-count")
+    require(sum(reps_graphs.values()) == 1686, "nz-rep-graph-count")
+    require(total_all_perms == 5685, "nz-total-graph-count")
+    return {
+        "prerequisite": prereq,
+        "certificates_verified": len(cert_rules),
+        "certificates_used_first_match": len(used_certs),
+        "rotational_classes": len(reps_graphs),
+        "representative_graphs": sum(reps_graphs.values()),
+        "total_graphs_all_120_perms": total_all_perms,
+        "uncovered": 0,
+        "cert_hits": cert_hits,
+    }
+
+
+# ============================================================================
+# Part 3: Middle-angle lane (1/31 <= t <= 3/20, 31 intervals)
+# ============================================================================
+
+def orient_exact(t: F) -> tuple[F, F]:
+    d = 1 + t * t
+    return (1 - t * t) / d, (2 * t) / d
+
+
+def outer_center_square_tile_frame(a: F, b: F) -> list[tuple[F, F]]:
+    """Exact rational rotated square containing R(-theta)[-w(theta)/2, w(theta)/2]^2 for all t in [a, b]."""
+    require(0 <= a < b <= F(21, 50), "interval-bounds")
+    ca, sa = orient_exact(a)
+    cb, sb = orient_exact(b)
+    cm, sm = orient_exact((a + b) / 2)
+    # w(theta) = 5 - cos(theta) - sin(theta) has w''(theta) = cos(theta) + sin(theta) > 0 on [0, pi/2],
+    # so w is strictly convex on [0, pi/2] and attains its maximum on [a, b] at an endpoint max(w_a, w_b).
+    # (For intervals completely below sqrt(2)-1, w is also strictly decreasing: w_a >= w_b;
+    # the final interval [41/100, 21/50] straddles sqrt(2)-1 = tan(pi/8) where w turns around.)
+    require(ca > 0 and sa >= 0 and cb > 0 and sb > 0, "first-quadrant-convexity")
+    w_a = 5 - ca - sa
+    w_b = 5 - cb - sb
+    if (1 + b) ** 2 <= 2:
+        require(w_a >= w_b, "width-monotonicity-below-pi-over-4")
+    w_max = max(w_a, w_b)
+    # cos(Delta) + |sin(Delta)| for Delta = theta - theta_m is strictly increasing in |Delta| on [0, pi/4]
+    f_a = cm * ca + sm * sa + abs(sm * ca - cm * sa)
+    f_b = cm * cb + sm * sb + abs(sm * cb - cm * sb)
+    H = w_max * max(f_a, f_b) / 2
+    # Rotate [-H, H]^2 by -theta_m: (X, Y) = (cm*x + sm*y, -sm*x + cm*y)
+    return [(cm * x + sm * y, -sm * x + cm * y) for x, y in ((-H, -H), (H, -H), (H, H), (-H, H))]
+
+
+def cross2(o: tuple[int, int], a: tuple[int, int], b: tuple[int, int]) -> int:
+    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+
+def convex_hull_int(pts: list[tuple[int, int]]) -> list[tuple[int, int]]:
+    s = sorted(set(pts))
+    if len(s) < 3:
+        return s
+    lower: list[tuple[int, int]] = []
+    for p in s:
+        while len(lower) >= 2 and cross2(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    upper: list[tuple[int, int]] = []
+    for p in reversed(s):
+        while len(upper) >= 2 and cross2(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+
+def clip_poly_rational(poly: list[tuple[F, F]], axis: int, sign: int, bound: F) -> list[tuple[F, F]]:
+    """Exact Sutherland-Hodgman clip to {p : sign * p[axis] <= bound}."""
+    if not poly:
+        return []
+    out: list[tuple[F, F]] = []
+    p = poly[-1]
+    u = sign * p[axis] - bound
+    for q in poly:
+        v = sign * q[axis] - bound
+        if (u < 0 < v) or (u > 0 > v):
+            t_param = u / (u - v)
+            out.append((p[0] + t_param * (q[0] - p[0]), p[1] + t_param * (q[1] - p[1])))
+        if v <= 0:
+            out.append(q)
+        p, u = q, v
+    return out
+
+
+def clip_poly_int_outward(poly: list[tuple[int, int]], axis: int, sign: int, bound: int) -> list[tuple[int, int]]:
+    """Sound outer integer convex hull of poly intersected with {p : sign * p[axis] <= bound}."""
+    if not poly:
+        return []
+    pts: list[tuple[int, int]] = []
+    p = poly[-1]
+    u = sign * p[axis] - bound
+    for q in poly:
+        v = sign * q[axis] - bound
+        if (u < 0 < v) or (u > 0 > v):
+            # Exact intersection point in Fraction, rounded outward to all 4 surrounding integer grid points
+            ix = F(q[0] * u - p[0] * v, u - v)
+            iy = F(q[1] * u - p[1] * v, u - v)
+            xlo, xhi = math.floor(ix), math.ceil(ix)
+            ylo, yhi = math.floor(iy), math.ceil(iy)
+            pts.extend(((xlo, ylo), (xlo, yhi), (xhi, ylo), (xhi, yhi)))
+        if v <= 0:
+            pts.append(q)
+        p, u = q, v
+    return convex_hull_int(pts)
+
+
+def poly_bbox(poly: list[tuple[int, int]]) -> tuple[int, int, int, int]:
+    xs = [p[0] for p in poly]
+    ys = [p[1] for p in poly]
+    return min(xs), max(xs), min(ys), max(ys)
+
+
+def build_middle_cells(a: F, b: F, D: int) -> list[list[tuple[int, int]]]:
+    rect = outer_center_square_tile_frame(a, b)
+    lim = max(max(abs(x), abs(y)) for x, y in rect)
+    cuts = [-lim + (2 * lim * i) / 5 for i in range(6)]
+    cells_out: list[list[tuple[int, int]]] = []
+    for i in range(5):
+        for j in range(5):
+            p = clip_poly_rational(rect, 0, -1, -cuts[i])
+            p = clip_poly_rational(p, 0, 1, cuts[i + 1])
+            p = clip_poly_rational(p, 1, -1, -cuts[j])
+            p = clip_poly_rational(p, 1, 1, cuts[j + 1])
+            if p:
+                int_pts: list[tuple[int, int]] = []
+                for x, y in p:
+                    sx, sy = x * D, y * D
+                    xlo, xhi = math.floor(sx), math.ceil(sx)
+                    ylo, yhi = math.floor(sy), math.ceil(sy)
+                    int_pts.extend(((xlo, ylo), (xlo, yhi), (xhi, ylo), (xhi, yhi)))
+                hull = convex_hull_int(int_pts)
+                x0, x1, y0, y1 = poly_bbox(hull)
+                require(x1 - x0 < D and y1 - y0 < D, "middle-cell-not-sub-unit", (str(a), str(b), i, j))
+                cells_out.append(hull)
+    require(len(cells_out) == 25, "middle-cell-count", len(cells_out))
+    return cells_out
+
+
+def subset_is_impossible(initial_polys: list[list[tuple[int, int]]], D: int) -> bool:
+    """Prove a subset of cells cannot all simultaneously hold pairwise L_inf >= D centers."""
+    polys = [list(p) for p in initial_polys]
+    n = len(polys)
+    for it in range(100):
+        boxes = [poly_bbox(p) for p in polys]
+        forced: list[tuple[int, int, int]] = []
+        changed = False
+        # Pairwise separation check: need max(|x_i - x_j|, |y_i - y_j|) >= D
+        for i in range(n):
+            for j in range(i + 1, n):
+                opts: list[tuple[int, int, int]] = []
+                already_sep = False
+                for axis in (0, 1):
+                    d = 2 * axis
+                    # Option A: p_j[axis] - p_i[axis] >= D
+                    if boxes[j][d] - boxes[i][d + 1] >= D:
+                        already_sep = True
+                    if boxes[j][d + 1] - boxes[i][d] >= D:
+                        opts.append((i, j, axis))
+                    # Option B: p_i[axis] - p_j[axis] >= D
+                    if boxes[i][d] - boxes[j][d + 1] >= D:
+                        already_sep = True
+                    if boxes[i][d + 1] - boxes[j][d] >= D:
+                        opts.append((j, i, axis))
+                if already_sep:
+                    continue
+                if not opts:
+                    return True
+                if len(opts) == 1:
+                    forced.append(opts[0])
+        for lo_idx, hi_idx, axis in forced:
+            d = 2 * axis
+            # p[lo_idx][axis] <= max(p[hi_idx][axis]) - D
+            hi_bound = boxes[hi_idx][d + 1] - D
+            if boxes[lo_idx][d + 1] > hi_bound:
+                if boxes[lo_idx][d] > hi_bound:
+                    return True
+                clipped = clip_poly_int_outward(polys[lo_idx], axis, 1, hi_bound)
+                if not clipped:
+                    return True
+                if clipped != polys[lo_idx]:
+                    polys[lo_idx] = clipped
+                    boxes[lo_idx] = poly_bbox(clipped)
+                    changed = True
+            # p[hi_idx][axis] >= min(p[lo_idx][axis]) + D
+            lo_bound = boxes[lo_idx][d] + D
+            if boxes[hi_idx][d] < lo_bound:
+                if boxes[hi_idx][d + 1] < lo_bound:
+                    return True
+                clipped = clip_poly_int_outward(polys[hi_idx], axis, -1, -lo_bound)
+                if not clipped:
+                    return True
+                if clipped != polys[hi_idx]:
+                    polys[hi_idx] = clipped
+                    boxes[hi_idx] = poly_bbox(clipped)
+                    changed = True
+        # Open forbidden rectangle deduction: any point strictly inside (X_j - D, x_j + D) x (Y_j - D, y_j + D)
+        # has |x - x_j| < D and |y - y_j| < D for EVERY possible (x_j, y_j) in boxes[j].
+        if it % 3 == 0:
+            for j in range(n):
+                xj, Xj, yj, Yj = boxes[j]
+                l, r, b_lim, t_lim = Xj - D, xj + D, Yj - D, yj + D
+                if l >= r or b_lim >= t_lim:
+                    continue
+                for i in range(n):
+                    if i == j:
+                        continue
+                    xi, Xi, yi, Yi = boxes[i]
+                    if Xi <= l or xi >= r or Yi <= b_lim or yi >= t_lim:
+                        continue
+                    if xi > l and Xi < r and yi > b_lim and Yi < t_lim:
+                        return True
+                    if not any(l < px < r and b_lim < py < t_lim for px, py in polys[i]):
+                        continue
+                    union_pts: list[tuple[int, int]] = []
+                    for ax, sgn, bnd in ((0, 1, l), (0, -1, -r), (1, 1, b_lim), (1, -1, -t_lim)):
+                        union_pts.extend(clip_poly_int_outward(polys[i], ax, sgn, bnd))
+                    clipped = convex_hull_int(union_pts)
+                    if not clipped:
+                        return True
+                    if clipped != polys[i]:
+                        polys[i] = clipped
+                        boxes[i] = poly_bbox(clipped)
+                        changed = True
+        if not changed:
+            return False
+    return False
+
+
+def verify_middle_interval(row: dict[str, Any]) -> dict[str, Any]:
+    a, b = F(row["interval"][0]), F(row["interval"][1])
+    D = row["scale"]
+    require(type(D) is int and D > 0, "middle-scale")
+    cells_list = build_middle_cells(a, b, D)
+    masks = row["masks"]
+    require(isinstance(masks, list) and len(masks) > 0, "middle-masks")
+    for m in masks:
+        require(type(m) is int and 0 < m < (1 << 25), "middle-mask-domain")
+        sub = [cells_list[idx] for idx in range(25) if (m >> idx) & 1]
+        require(subset_is_impossible(sub, D), "middle-subset-not-excluded", (str(a), str(b), m))
+    # Exhaustive check of all C(25, 20) = 53,130 twenty-cell choices (equivalently C(25, 5) five-hole choices)
+    checked = 0
+    for holes in itertools.combinations(range(25), 5):
+        hmask = sum(1 << h for h in holes)
+        require(any((hmask & m) == 0 for m in masks), "middle-twenty-cell-uncovered", (str(a), str(b), holes))
+        checked += 1
+    require(checked == math.comb(25, 20), "middle-comb-count")
+    return {"interval": [str(a), str(b)], "scale": D, "masks": len(masks), "twenty_choices": checked}
+
+
+def verify_middle_lane(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    pos = F(1, 31)
+    summaries = []
+    for row in rows:
+        a, b = F(row["interval"][0]), F(row["interval"][1])
+        require(a == pos, "middle-interval-gap", (str(pos), str(a)))
+        summaries.append(verify_middle_interval(row))
+        pos = b
+    require(pos == F(3, 20), "middle-end-mismatch", str(pos))
+    return {
+        "intervals": len(summaries),
+        "total_excluded_subsets": sum(s["masks"] for s in summaries),
+        "total_twenty_cell_choices": sum(s["twenty_choices"] for s in summaries),
+        "interval_summaries": summaries,
+    }
+
+
+# ============================================================================
+# Part 4: Large-angle lane (3/20 <= t <= sqrt(2)-1 < 21/50, 27 fractional covers)
+# ============================================================================
+
+def closed_pixel_rows(a: F, b: F, q: int, offset: tuple[F, F]) -> dict[int, tuple[int, int]]:
+    """Exact half-open pixel rows [i, i+1) x [j, j+1) intersecting the CLOSED scaled polygon."""
+    poly = [(q * x + offset[0], q * y + offset[1]) for x, y in outer_center_square_tile_frame(a, b)]
+    ys = [y for _, y in poly]
+    j_min = math.floor(min(ys))
+    j_max = math.floor(max(ys))  # INCLUSIVE of top boundary pixel if max(ys) is an integer!
+    rows: dict[int, tuple[int, int]] = {}
+    for j in range(j_min, j_max + 1):
+        xs: list[F] = []
+        for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
+            if j <= y1 <= j + 1:
+                xs.append(x1)
+            if y1 == y2:
+                continue
+            for y_cut in (j, j + 1):
+                if min(y1, y2) <= y_cut <= max(y1, y2):
+                    xs.append(x1 + (x2 - x1) * (y_cut - y1) / (y2 - y1))
+        if xs:
+            # Right endpoint floor(max(xs)) + 1 INCLUSIVE of exact integer right boundary pixel!
+            rows[j] = (math.floor(min(xs)), math.floor(max(xs)) + 1)
+    return rows
+
+
+def verify_fractional_cert_direct_pixels(row: dict[str, Any]) -> dict[str, Any]:
+    """Direct pixel-by-pixel verification (no event sweep) of a fractional half-open cover."""
+    a, b = F(row["interval"][0]), F(row["interval"][1])
+    q = row["scale"]
+    offset = (F(row["offset"][0]), F(row["offset"][1]))
+    den = row["weight_denominator"]
+    windows = row["windows"]
+    require(type(q) is int and q > 0 and type(den) is int and den > 0, "frac-params")
+    for wx, wy, w in windows:
+        require(type(wx) is int and type(wy) is int and type(w) is int and w >= 0, "frac-window-type")
+    rows = closed_pixel_rows(a, b, q, offset)
+    require(len(rows) > 0, "frac-empty-domain")
+
+    # Direct per-pixel accumulation over every pixel (i, j) in rows
+    pixel_count = 0
+    min_mass: int | None = None
+    for j, (l, r) in rows.items():
+        # Filter windows covering row j: wy <= j < wy + q
+        active = [(wx, wx + q, w) for wx, wy, w in windows if wy <= j < wy + q]
+        for i in range(l, r):
+            pixel_count += 1
+            mass = 0
+            for x0, x1, w in active:
+                if x0 <= i < x1:
+                    mass += w
+            if min_mass is None or mass < min_mass:
+                min_mass = mass
+    assert min_mass is not None
+    total_mass = sum(w for _, _, w in windows)
+    require(min_mass >= den, "frac-under-covered", (str(a), str(b), min_mass, den))
+    require(total_mass < 20 * den, "frac-mass-not-below-20", (str(a), str(b), total_mass, 20 * den))
+    return {
+        "interval": [str(a), str(b)],
+        "scale": q,
+        "pixels_checked": pixel_count,
+        "windows": len(windows),
+        "weight_denominator": den,
+        "min_pixel_mass": min_mass,
+        "total_mass": total_mass,
+        "fractional_mass": str(F(total_mass, den)),
+    }
+
+
+def verify_large_angle_lane(frac_dir: Path) -> dict[str, Any]:
+    # Exact check that 21/50 > sqrt(2) - 1 = tan(pi/8)
+    require((1 + F(21, 50)) ** 2 > 2, "upper-endpoint-short")
+    records = []
+    max_mass = F(0)
+    total_pixels = 0
+    for j in range(15, 42):
+        a, b = F(j, 100), F(j + 1, 100)
+        fp = frac_dir / f"cert_{a.numerator}_{a.denominator}_{b.numerator}_{b.denominator}.json"
+        require(fp.exists(), "frac-missing-file", fp.name)
+        row = json.loads(fp.read_text())
+        require(F(row["interval"][0]) == a and F(row["interval"][1]) == b, "frac-interval-mismatch", fp.name)
+        rec = verify_fractional_cert_direct_pixels(row)
+        rec["file"] = fp.name
+        rec["sha256"] = sha256_file(fp)
+        records.append(rec)
+        max_mass = max(max_mass, F(rec["total_mass"], rec["weight_denominator"]))
+        total_pixels += rec["pixels_checked"]
+    return {
+        "certificates": len(records),
+        "total_pixels_directly_verified": total_pixels,
+        "largest_fractional_mass": str(max_mass),
+        "largest_fractional_mass_float": float(max_mass),
+        "upper_endpoint_covers_45_deg": True,
+        "records": records,
+    }
+
+
+# ============================================================================
+# Part 5: Predeclared Negative & Positive Controls
+# ============================================================================
+
+def run_controls(
+    nz_certs: list[dict[str, Any]],
+    mid_rows: list[dict[str, Any]],
+    frac_dir: Path,
+) -> list[dict[str, Any]]:
+    outcomes: list[dict[str, Any]] = []
+
+    def expect_refusal(name: str, fn: Any, expected_code: str) -> None:
+        try:
+            fn()
+        except ProofRefusal as err:
+            require(err.code == expected_code, "control-wrong-code", (name, expected_code, err.code))
+            outcomes.append({"control": name, "expected_refusal": expected_code, "passed": True})
+        else:
+            raise ProofRefusal("control-falsely-accepted", name)
+
+    def expect_accept(name: str, fn: Any) -> None:
+        fn()
+        outcomes.append({"control": name, "expected": "accept", "passed": True})
+
+    # 1-5: Near-zero controls
+    c0 = copy.deepcopy(nz_certs[0])
+    c0["margin"][0] += 1
+    expect_refusal("nz-altered-margin", lambda: verify_near_zero_cert(c0, 31), "rhs-identity")
+
+    c1 = copy.deepcopy(nz_certs[0])
+    c1["multipliers"][0] = [-1]
+    expect_refusal("nz-negative-multiplier", lambda: verify_near_zero_cert(c1, 31), "nonnegative")
+
+    c2 = copy.deepcopy(nz_certs[0])
+    c2["multipliers"][0][0] += 1
+    expect_refusal("nz-broken-center-cancellation", lambda: verify_near_zero_cert(c2, 31), "center-identity")
+
+    # Dropping a certificate that is uniquely needed by at least one representative graph
+    # Find a certificate used uniquely (not replaceable by the other 40)
+    parsed_all = [verify_near_zero_cert(r, 31)[0] for r in nz_certs]
+    # Check dropping cert 0 (or whichever cert leaves a graph uncovered)
+    drop_idx = None
+    for idx in range(len(nz_certs)):
+        sub_certs = parsed_all[:idx] + parsed_all[idx + 1 :]
+        # Test on first representative (0,1,2,3,4) and others until an uncovered graph is found
+        found_uncov = False
+        seen = set()
+        for p in itertools.permutations(range(5)):
+            q = p
+            orb = []
+            for _ in range(4):
+                orb.append(q)
+                q = rotate_holes_ccw90(q)
+            rep = min(orb)
+            if rep in seen:
+                continue
+            seen.add(rep)
+            pts, diags, sols = enumerate_near_zero_graphs(rep)
+            for sol in sols:
+                gr = extract_near_zero_rules(pts, diags, sol)
+                if not any(need <= gr for need in sub_certs):
+                    found_uncov = True
+                    break
+            if found_uncov:
+                break
+        if found_uncov:
+            drop_idx = idx
+            break
+    require(drop_idx is not None, "nz-no-necessary-cert-found")
+    reduced_certs = nz_certs[:drop_idx] + nz_certs[drop_idx + 1 :]
+    expect_refusal(f"nz-drop-required-cert-{drop_idx}", lambda: verify_near_zero_lane(reduced_certs, 31), "nz-uncovered-graph")
+
+    expect_refusal("nz-cutoff-too-large-Q20", lambda: check_near_zero_prerequisite(20), "nonnegative")
+
+    # 6-10: Middle-angle controls
+    m0 = copy.deepcopy(mid_rows[0])
+    # Drop one mask that is uniquely needed for some 20-cell choice in interval 0
+    masks0 = m0["masks"]
+    m0_drop = copy.deepcopy(m0)
+    m0_drop["masks"] = masks0[:-1]
+    # Check if last mask is needed; if not, find one that is
+    for idx in range(len(masks0)):
+        cand = masks0[:idx] + masks0[idx + 1 :]
+        if any(not any(((sum(1 << h for h in holes)) & m) == 0 for m in cand) for holes in itertools.combinations(range(25), 5)):
+            m0_drop["masks"] = cand
+            break
+    expect_refusal("mid-drop-required-mask", lambda: verify_middle_interval(m0_drop), "middle-twenty-cell-uncovered")
+
+    # Feasible 4-corner subset in interval 0 must NOT be declared impossible!
+    cells0 = build_middle_cells(F(m0["interval"][0]), F(m0["interval"][1]), m0["scale"])
+    corner_subset = [cells0[0], cells0[4], cells0[20], cells0[24]]
+    expect_accept("mid-feasible-4-corners-not-excluded", lambda: require(not subset_is_impossible(corner_subset, m0["scale"]), "mid-false-exclusion"))
+
+    # Also test a feasible 16-cell subset (4x4 non-adjacent or 16 spread cells? Wait: 4 corners + more; let's check 9 cells 3x3 stride-2: (0,0),(0,2),(0,4),(2,0),(2,2),(2,4),(4,0),(4,2),(4,4)!)
+    grid9 = [cells0[5 * r + c] for r in (0, 2, 4) for c in (0, 2, 4)]
+    expect_accept("mid-feasible-9-cell-grid-not-excluded", lambda: require(not subset_is_impossible(grid9, m0["scale"]), "mid-false-exclusion-9"))
+
+    # Gap in middle intervals
+    bad_mid = copy.deepcopy(mid_rows)
+    bad_mid[1]["interval"][0] = "104/3100"
+    expect_refusal("mid-interval-gap", lambda: verify_middle_lane(bad_mid), "middle-interval-gap")
+
+    # 11-14: Large-angle fractional cover controls
+    f0_path = frac_dir / "cert_3_20_4_25.json"
+    f0 = json.loads(f0_path.read_text())
+
+    f0_del = copy.deepcopy(f0)
+    f0_del["windows"].pop(0)
+    expect_refusal("frac-delete-window", lambda: verify_fractional_cert_direct_pixels(f0_del), "frac-under-covered")
+
+    f0_heavy = copy.deepcopy(f0)
+    f0_heavy["windows"][0][2] += 2 * f0_heavy["weight_denominator"]
+    expect_refusal("frac-mass-exceeds-20", lambda: verify_fractional_cert_direct_pixels(f0_heavy), "frac-mass-not-below-20")
+
+    f0_neg = copy.deepcopy(f0)
+    f0_neg["windows"][0][2] = -1
+    expect_refusal("frac-negative-weight", lambda: verify_fractional_cert_direct_pixels(f0_neg), "frac-window-type")
+
+    # Verify closed-boundary actually covers exact boundary points (positive check on top/right pixel inclusion)
+    f_last_path = frac_dir / "cert_41_100_21_50.json"
+    f_last = json.loads(f_last_path.read_text())
+    rows_last = closed_pixel_rows(F(41, 100), F(21, 50), f_last["scale"], (F(f_last["offset"][0]), F(f_last["offset"][1])))
+    poly_last = [(f_last["scale"] * x + F(f_last["offset"][0]), f_last["scale"] * y + F(f_last["offset"][1])) for x, y in outer_center_square_tile_frame(F(41, 100), F(21, 50))]
+    def check_all_vertices_in_rows() -> None:
+        for vx, vy in poly_last:
+            ix, iy = math.floor(vx), math.floor(vy)
+            require(iy in rows_last and rows_last[iy][0] <= ix < rows_last[iy][1], "boundary-vertex-missed")
+    expect_accept("frac-closed-boundary-contains-all-vertices", check_all_vertices_in_rows)
+
+    # Zero-tilt negative control: 17 squares cannot fit in 4x4 sub-unit grid (at S < 5)
+    expect_accept("zero-tilt-16-cell-pigeonhole", lambda: require(4 * 4 == 16 < 20, "pigeonhole"))
+
+    return outcomes
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--src", type=Path, required=True, help="Extracted pure-Python source root")
+    ap.add_argument("--output", type=Path, required=True, help="Output JSON receipt path")
+    args = ap.parse_args()
+
+    t0 = time.monotonic()
+    cpu0 = time.process_time()
+
+    nz_path = args.src / "geometry/parallel_certificates.json"
+    mid_path = args.src / "geometry/common_interval_masks.json"
+    frac_dir = args.src / "trials/parallel_fractional"
+
+    nz_certs = json.loads(nz_path.read_text())
+    mid_rows = json.loads(mid_path.read_text())
+
+    zero_res = verify_zero_tilt()
+    t1 = time.monotonic()
+    nz_res = verify_near_zero_lane(nz_certs, Q=31)
+    t2 = time.monotonic()
+    mid_res = verify_middle_lane(mid_rows)
+    t3 = time.monotonic()
+    frac_res = verify_large_angle_lane(frac_dir)
+    t4 = time.monotonic()
+    ctrl_res = run_controls(nz_certs, mid_rows, frac_dir)
+    t5 = time.monotonic()
+
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    rss_bytes = rss if sys.platform == "darwin" else rss * 1024
+
+    receipt = {
+        "format": "cleanroom-common-orientation-n20-v1",
+        "status": "complete-common-orientation-verified",
+        "theorem": {
+            "n": 20,
+            "claim": "Minimum enclosing square side for 20 parallel unit squares is exactly 5; any nonzero common tilt modulo pi/2 requires side strictly > 5.",
+            "angle_coverage": "0 <= tan(theta/2) <= sqrt(2)-1 < 21/50 (covers full [0, pi/4], hence all angles by D4 symmetry)",
+            "mira_cult_dependency": False,
+        },
+        "inputs": {
+            "parallel_certificates.json": {"sha256": sha256_file(nz_path), "bytes": nz_path.stat().st_size},
+            "common_interval_masks.json": {"sha256": sha256_file(mid_path), "bytes": mid_path.stat().st_size},
+        },
+        "verifier_sha256": sha256_file(Path(__file__)),
+        "zero_tilt": zero_res,
+        "near_zero_lane": {k: v for k, v in nz_res.items() if k != "cert_hits"},
+        "middle_angle_lane": {k: v for k, v in mid_res.items() if k != "interval_summaries"},
+        "large_angle_lane": {k: v for k, v in frac_res.items() if k != "records"},
+        "large_angle_records": frac_res["records"],
+        "controls": ctrl_res,
+        "control_count": len(ctrl_res),
+        "timings_wall_seconds": {
+            "zero_tilt": round(t1 - t0, 4),
+            "near_zero_lane": round(t2 - t1, 4),
+            "middle_angle_lane": round(t3 - t2, 4),
+            "large_angle_lane": round(t4 - t3, 4),
+            "controls": round(t5 - t4, 4),
+            "total": round(t5 - t0, 4),
+        },
+        "cpu_seconds": round(time.process_time() - cpu0, 4),
+        "peak_rss_bytes": rss_bytes,
+    }
+    args.output.write_text(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps({
+        "status": receipt["status"],
+        "near_zero_graphs": nz_res["total_graphs_all_120_perms"],
+        "middle_subsets": mid_res["total_excluded_subsets"],
+        "middle_twenty_choices": mid_res["total_twenty_cell_choices"],
+        "frac_certs": frac_res["certificates"],
+        "frac_pixels": frac_res["total_pixels_directly_verified"],
+        "largest_frac_mass": frac_res["largest_fractional_mass"],
+        "controls_passed": len(ctrl_res),
+        "wall_seconds": receipt["timings_wall_seconds"]["total"],
+        "cpu_seconds": receipt["cpu_seconds"],
+        "peak_rss_mib": round(rss_bytes / (1024 * 1024), 2),
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

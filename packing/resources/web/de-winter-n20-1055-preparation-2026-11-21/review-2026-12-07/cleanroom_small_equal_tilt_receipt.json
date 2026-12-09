@@ -1,0 +1,151 @@
+{
+  "schema": "n20-small-equal-tilt-cleanroom-v1",
+  "claim": "small-equal-tilt sub-lemma of #1055 (0 < tan(theta/2) <= 1/24, 20 independently signed +-theta tiles, S < 5 excluded; uniform signs delegated to independently verified common-orientation theorem; full equal-absolute-tilt remains blocked on [1/24, 23/25] Mira-Cult licence)",
+  "interval": "0 < t <= 1/24",
+  "mira_cult_code_touched": false,
+  "contributor_modules_imported": false,
+  "python_version": "3.14.7",
+  "inputs": {
+    "certificate_file": "/Users/levy/wrk/github/squares/packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/source/equal_tilt_through_24.json.gz",
+    "gzip_bytes": 5878,
+    "gzip_sha256": "009441b65a3364e5f2abc5736a07dc46632dfba32b03d880780fb7c6849e238f",
+    "raw_bytes": 87586,
+    "raw_sha256": "f438ff5f00ab22feda5fe635e1cfd6c016251d5ad6f3794cec622239ffcad967",
+    "zip_parity": {
+      "checked": true,
+      "zip_sha256": "475d7ef50e21ce4a83cfb4c8415c9e9852d619beeade5c4c8745c2c963d6c867",
+      "member": "proofs/equal_tilt_through_24.json.gz",
+      "byte_identical": true
+    }
+  },
+  "prerequisites": {
+    "d_pos_open_left": {
+      "degree": 4,
+      "at_0": "0",
+      "at_invQ": "14329/165888",
+      "strict_all": false
+    },
+    "one_minus_5d_pos": {
+      "degree": 4,
+      "at_0": "1",
+      "at_invQ": "21071/36864",
+      "strict_all": true
+    },
+    "one_minus_32d2_pos": {
+      "degree": 8,
+      "at_0": "1",
+      "at_invQ": "84560728193/110075314176",
+      "strict_all": true
+    },
+    "cu_ge_one": {
+      "degree": 3,
+      "at_0": "0",
+      "at_invQ": "527/6912",
+      "strict_all": false
+    },
+    "straight_transverse_excluded": {
+      "degree": 6,
+      "at_0": "1",
+      "at_invQ": "35359763/63700992",
+      "strict_all": true
+    },
+    "backward_normal_excluded": {
+      "degree": 6,
+      "at_0": "1",
+      "at_invQ": "29645027/63700992",
+      "strict_all": true
+    }
+  },
+  "certificates_verified": 117,
+  "one_diagonal_chains": {
+    "total": 992,
+    "excluded": 992,
+    "unproven": 0
+  },
+  "coverage": {
+    "bridge_histogram": {
+      "4": 92,
+      "5": 24,
+      "6": 4
+    },
+    "total_sign_assignments_after_bridges": 3636,
+    "uniform_sign_assignments_delegated_to_common_orientation": 240,
+    "mixed_sign_assignments": 3396,
+    "mixed_d4_orbits_total": 430,
+    "mixed_d4_orbits_unsat_by_paths": 174,
+    "mixed_d4_representatives_with_graphs": 256,
+    "noncanonical_mixed_signs_with_graphs": 2022,
+    "total_dpll_nodes": 53140,
+    "total_mixed_contact_graphs": 26611,
+    "covered_graphs": 26611,
+    "uncovered_graphs": 0,
+    "certificates_used_anchor_indexed": 92,
+    "certificates_used_first_match": 117,
+    "model_roster_sha256": "d9bf0e9889d65cd0822657072d564223bbc1b6be184f801d176c603a69853e0c",
+    "coverage_roster_sha256": "11653eded88a1286f3d2dd22b0c30a52e1f61bf28333f37d4bbac8ddb63cd3b8"
+  },
+  "controls": {
+    "passed": 11,
+    "total": 11,
+    "details": {
+      "C01_prereq_relaxed_Q10": {
+        "passed": true,
+        "refused_with": "nonnegative"
+      },
+      "C02_cert_mutated_margin": {
+        "passed": true,
+        "refused_with": "margin-mismatch"
+      },
+      "C03_cert_negative_multiplier": {
+        "passed": true,
+        "refused_with": "nonnegative"
+      },
+      "C04_cert_broken_center_cancellation": {
+        "passed": true,
+        "refused_with": "center-cancellation"
+      },
+      "C05_bridge_chain_relaxed_Q12": {
+        "passed": true,
+        "refused_with": "bridge-chain-not-excluded"
+      },
+      "C06_flipped_vertical_same_cross_sign": {
+        "passed": true,
+        "refused_with": "center-cancellation"
+      },
+      "C07_dropped_uniquely_required_cert": {
+        "passed": true,
+        "refused_with": "uncovered-graph",
+        "dropped_cert_index": 20
+      },
+      "C08_inverted_diagonal_bit_polarity": {
+        "passed": true,
+        "refused_with": "uncovered-graph"
+      },
+      "C09_omitted_rank_rules": {
+        "passed": true,
+        "refused_with": "uncovered-graph"
+      },
+      "C10_dropped_clauses_on_unsat_case": {
+        "passed": true,
+        "refused_with": "uncovered-graph"
+      },
+      "C11_positive_lookup_and_d4_equivariance": {
+        "passed": true,
+        "sample_graphs_checked": 896,
+        "d4_images_verified": 8,
+        "first_match_certs_used": 117
+      }
+    }
+  },
+  "timings_seconds": {
+    "prerequisites": 0.0003,
+    "certificates_117": 0.3683,
+    "one_diagonal_chains_992": 0.014,
+    "enumeration_and_coverage_26611": 7.0364,
+    "controls_11": 0.4387,
+    "total_wall": 7.8807,
+    "total_cpu": 2.6116
+  },
+  "peak_rss_mib": 35.95,
+  "verdict": "PASS"
+}

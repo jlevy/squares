@@ -853,6 +853,32 @@ def test_literal_code_symbol_subset_keeps_blackboard_r_without_replacing_ascii()
     assert all(point not in paper_css for point in ("U+211D", "U+2194", "U+2264"))
 
 
+def test_site_glyph_subset_covers_sans_math_and_turkish_cedilla_deterministically() -> None:
+    from fontTools.ttLib import TTFont  # noqa: PLC0415
+
+    static = kpress_static()
+    first = render_n11_lower_bounds_explainer.site_glyph_face_css(static)
+    second = render_n11_lower_bounds_explainer.site_glyph_face_css(static)
+    assert first == second
+    assert 'font-family: "Source Sans 3 Variable";' in first
+    assert 'font-family: "PT Serif";' in first
+    assert "unicode-range: U+221A, U+2264;" in first
+    assert "unicode-range: U+015E, U+015F;" in first
+    encoded_faces = re.findall(r'base64,([A-Za-z0-9+/=]+)"', first)
+    assert len(encoded_faces) == 7
+    fonts = [TTFont(io.BytesIO(base64.b64decode(item))) for item in encoded_faces]
+    assert set(fonts[0].getBestCmap() or {}) == set(
+        render_n11_lower_bounds_explainer.SITE_SANS_MATH_POINTS
+    )
+    assert "KaTeX_Main-Bold" in (fonts[0]["name"].getDebugName(6) or "")
+    for cedilla_font in fonts[1:]:
+        assert set(cedilla_font.getBestCmap() or {}) == set(
+            render_n11_lower_bounds_explainer.SITE_CEDILLA_POINTS
+        )
+    paper_css = relation_face_css(static)
+    assert all(point not in paper_css for point in ("U+221A", "U+015E", "U+015F"))
+
+
 def test_the_shared_math_runtime_is_embedded_without_rewriting_its_source(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
