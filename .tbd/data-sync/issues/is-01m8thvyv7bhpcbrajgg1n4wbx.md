@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 17
+version: 18
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -27,6 +27,10 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-02T10:41:07.130Z
+updated_at: 2026-12-09T05:02:54.461Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
+
+## Notes
+
+2026-12-09 (coordinator bold-ritchie-coord1202): this session was stalled 2-9 Dec (usage limit, then restarts). In that time another session merged PR 1124 (T-345), PR 1138 (T-346) and the 6-8 Dec waves through PR 1167, and posted the #1115, #1112 and #1099 replies. Closed think-omud and think-mw5l. New today: think-2liy (triage: #1163 entry, reply records, watch reads; lane t1209), think-d3vt (#1163 import; blind review lane r1163), think-2qo6 (main red after PR 1167: regularized-views 900 s and slow-lane 1800 s timeouts; lane m1167).
