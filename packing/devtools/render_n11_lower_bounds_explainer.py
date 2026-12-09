@@ -1375,6 +1375,225 @@ def code_symbol_face_css(static: Path, faces: FaceSink = inline_face) -> str:
     return "\n".join(rules)
 
 
+#: Additional mathematical glyphs that appear in plain-text sans site chrome (such as the
+#: homepage changelog rollup's `s(27) = 5 + √2/2`), subsetted out of KaTeX_Main-Bold onto
+#: `Source Sans 3 Variable` for site pages only so standalone papers keep their exact bytes.
+SITE_SANS_MATH_POINTS: tuple[int, ...] = (0x221A, 0x2264)
+
+#: Turkish S-cedilla code points missing from kpress's Latin-only PT Serif and Source Sans 3
+#: subsets, composed at build time from each face's own `S`/`s` and cedilla outlines so names
+#: such as `Karakuş` render in the shipped prose and sans faces without host fallback.
+SITE_CEDILLA_POINTS: tuple[int, ...] = (0x015E, 0x015F)
+_SITE_CEDILLA_SPECS: tuple[tuple[int, int, int, str, int], ...] = (
+    (ord("S"), ord("C"), ord("Ç"), "Scedilla", 0x015E),
+    (ord("s"), ord("c"), ord("ç"), "scedilla", 0x015F),
+)
+_SITE_CEDILLA_FACES: tuple[tuple[str, str, str, str], ...] = (
+    ("PT Serif", "400", "normal", "pt-serif-latin-400-normal.woff2"),
+    ("PT Serif", "400", "italic", "pt-serif-latin-400-italic.woff2"),
+    ("PT Serif", "700", "normal", "pt-serif-latin-700-normal.woff2"),
+    ("PT Serif", "700", "italic", "pt-serif-latin-700-italic.woff2"),
+    ("Source Sans 3 Variable", "200 900", "normal", "source-sans-3-latin-wght-normal.woff2"),
+    ("Source Sans 3 Variable", "200 900", "italic", "source-sans-3-latin-wght-italic.woff2"),
+)
+
+
+@cache
+def _site_sans_math_font(static: Path) -> bytes:
+    """Site-only sans math glyphs (`√`, `≤`) subsetted from kpress's KaTeX_Main-Bold."""
+    from fontTools import subset  # noqa: PLC0415
+    from fontTools.ttLib import TTFont  # noqa: PLC0415
+
+    _relation_families_reachable(kpress_css(static))
+    source = static / "katex" / "fonts" / "KaTeX_Main-Bold.woff2"
+    if not source.is_file():
+        raise SystemExit(f"{source} is missing; kpress ships no KaTeX_Main-Bold to subset")
+    font = TTFont(source, recalcTimestamp=False)
+    if not set(SITE_SANS_MATH_POINTS) <= (font.getBestCmap() or {}).keys():
+        raise SystemExit("KaTeX_Main-Bold lacks the declared site sans math glyphs")
+    options = subset.Options(flavor="woff2")
+    options.layout_features = []
+    options.notdef_outline = False
+    options.hinting = False
+    options.glyph_names = False
+    options.bidi_closure = False
+    subsetter = subset.Subsetter(options=options)
+    subsetter.populate(unicodes=SITE_SANS_MATH_POINTS)
+    subsetter.subset(font)
+    buffer = io.BytesIO()
+    font.flavor = "woff2"
+    font.save(buffer)
+    return buffer.getvalue()
+
+
+@cache
+def _site_cedilla_font(static: Path, face_file: str) -> bytes:
+    """Compose `Ş` and `ş` from a shipped kpress face's own `S`/`s` and cedilla outlines."""
+    from fontTools import subset  # noqa: PLC0415
+    from fontTools.ttLib import TTFont  # noqa: PLC0415
+    from fontTools.ttLib.tables import _g_l_y_f as glyf_mod  # noqa: PLC0415
+    from fontTools.ttLib.tables._g_v_a_r import TupleVariation  # noqa: PLC0415
+
+    source = static / "fonts" / face_file
+    if not source.is_file():
+        raise SystemExit(f"{source} is missing; kpress ships no {face_file} to subset")
+    font = TTFont(source, recalcTimestamp=False)
+    # Decompile tables indexed by the original glyph count before appending composite glyphs.
+    glyf: Any = font["glyf"]
+    hmtx: Any = font["hmtx"]
+    gvar: Any = font.get("gvar")
+    hvar: Any = font.get("HVAR")
+    for tag in ("GDEF", "GPOS", "GSUB"):
+        if tag in font:
+            _ = font[tag]
+    cmap: dict[int, str] = font.getBestCmap() or {}
+    order = list(font.getGlyphOrder())
+    created: list[tuple[str, int, Any]] = []
+    for base_cp, ref_base_cp, ref_cedilla_cp, new_name, new_cp in _SITE_CEDILLA_SPECS:
+        base_name = cmap.get(base_cp)
+        ref_base_name = cmap.get(ref_base_cp)
+        ref_cedilla_name = cmap.get(ref_cedilla_cp)
+        if base_name is None or ref_base_name is None or ref_cedilla_name is None:
+            raise SystemExit(f"{face_file} lacks base glyphs needed to compose {new_name}")
+        ref_cedilla_glyph = glyf[ref_cedilla_name]
+        ref_base_glyph = glyf[ref_base_name]
+        base_glyph = glyf[base_name]
+        if ref_cedilla_glyph.isComposite():
+            mark_component = next(
+                (
+                    comp
+                    for comp in ref_cedilla_glyph.components
+                    if comp.glyphName != ref_base_name
+                ),
+                None,
+            )
+            if mark_component is None:
+                raise SystemExit(
+                    f"{face_file} composite {ref_cedilla_name} lacks a cedilla mark"
+                )
+            mark_name = str(mark_component.glyphName)
+            ref_mid = (ref_base_glyph.xMin + ref_base_glyph.xMax) / 2
+            base_mid = (base_glyph.xMin + base_glyph.xMax) / 2
+            dx = round(mark_component.x + (base_mid - ref_mid))
+            dy = int(mark_component.y)
+        else:
+            mark_name = cmap.get(0x00B8)
+            if mark_name is None:
+                raise SystemExit(f"{face_file} lacks cedilla (U+00B8) to compose {new_name}")
+            ref_coords = ref_cedilla_glyph.getCoordinates(glyf)[0]
+            low_ref = [x for x, y in ref_coords if y < -15]
+            mark_coords = glyf[mark_name].getCoordinates(glyf)[0]
+            low_mark = [x for x, y in mark_coords if y < -15]
+            if not low_ref or not low_mark:
+                raise SystemExit(f"{face_file} cedilla geometry missing below baseline")
+            ref_cedilla_mid = (min(low_ref) + max(low_ref)) / 2
+            mark_mid = (min(low_mark) + max(low_mark)) / 2
+            ref_mid = (ref_base_glyph.xMin + ref_base_glyph.xMax) / 2
+            base_mid = (base_glyph.xMin + base_glyph.xMax) / 2
+            dx = round((base_mid + (ref_cedilla_mid - ref_mid)) - mark_mid)
+            dy = 0
+
+        glyph = glyf_mod.Glyph()
+        glyph.numberOfContours = -1
+        comp_base = glyf_mod.GlyphComponent()
+        comp_base.glyphName = base_name
+        comp_base.x = 0
+        comp_base.y = 0
+        comp_base.flags = 0x204  # USE_MY_METRICS | ROUND_XY_TO_GRID
+        comp_mark = glyf_mod.GlyphComponent()
+        comp_mark.glyphName = mark_name
+        comp_mark.x = dx
+        comp_mark.y = dy
+        comp_mark.flags = 0x4  # ROUND_XY_TO_GRID
+        glyph.components = [comp_base, comp_mark]
+        if new_name not in order:
+            order.append(new_name)
+        created.append((new_name, new_cp, (glyph, base_name, ref_cedilla_name)))
+
+    font.setGlyphOrder(order)
+    for new_name, new_cp, (glyph, base_name, ref_cedilla_name) in created:
+        glyf[new_name] = glyph
+        hmtx[new_name] = hmtx[base_name]
+        if gvar is not None:
+            base_vars = gvar.variations.get(base_name, [])
+            ref_vars = gvar.variations.get(ref_cedilla_name, [])
+            composed_vars = []
+            for base_var in base_vars:
+                mark_delta = (0, 0)
+                for ref_var in ref_vars:
+                    if (
+                        ref_var.axes == base_var.axes
+                        and len(ref_var.coordinates) >= 2
+                        and ref_var.coordinates[1] is not None
+                    ):
+                        mark_delta = ref_var.coordinates[1]
+                        break
+                phantoms = (
+                    base_var.coordinates[-4:]
+                    if len(base_var.coordinates) >= 4
+                    else [(0, 0)] * 4
+                )
+                composed_vars.append(
+                    TupleVariation(base_var.axes, [(0, 0), mark_delta, *phantoms])
+                )
+            gvar.variations[new_name] = composed_vars
+        if hvar is not None and hvar.table.AdvWidthMap is not None:
+            adv_map = hvar.table.AdvWidthMap.mapping
+            if base_name in adv_map:
+                adv_map[new_name] = adv_map[base_name]
+        for table in font["cmap"].tables:
+            if table.isUnicode():
+                table.cmap[new_cp] = new_name
+        glyph.recalcBounds(glyf)
+
+    options = subset.Options(flavor="woff2")
+    options.layout_features = []
+    options.notdef_outline = False
+    options.hinting = False
+    options.glyph_names = False
+    options.bidi_closure = False
+    subsetter = subset.Subsetter(options=options)
+    subsetter.populate(unicodes=SITE_CEDILLA_POINTS)
+    subsetter.subset(font)
+    buffer = io.BytesIO()
+    font.flavor = "woff2"
+    font.save(buffer)
+    return buffer.getvalue()
+
+
+def site_glyph_face_css(static: Path, faces: FaceSink = inline_face) -> str:
+    """Opt-in site glyphs missing from kpress's Latin subsets (`√`, `≤`, `Ş`, `ş`).
+
+    Standalone papers keep their existing font declarations untouched; site pages link
+    this sheet alongside `code-symbols.css` so names like `Karakuş` and plain-text rollup
+    formulas like `s(27) = 5 + √2/2` draw from shipped faces without host fallback.
+    """
+    math_ranges = ", ".join(f"U+{point:04X}" for point in SITE_SANS_MATH_POINTS)
+    math_url = faces("KaTeX_Main-Bold-site-math.woff2", _site_sans_math_font(static))
+    rules = [
+        f"/* {math_ranges}, from KaTeX_Main-Bold, on Source Sans 3 Variable for site pages */",
+        (
+            '@font-face { font-family: "Source Sans 3 Variable";\n'
+            f'  src: url("{math_url}") format("woff2");\n'
+            "  font-weight: 200 900; font-style: normal; font-display: block;\n"
+            f"  size-adjust: {RELATION_SIZE_ADJUST}%;\n"
+            f"  unicode-range: {math_ranges}; }}"
+        ),
+    ]
+    cedilla_ranges = ", ".join(f"U+{point:04X}" for point in SITE_CEDILLA_POINTS)
+    rules.append(f"/* {cedilla_ranges}, composed from kpress's own prose and sans faces */")
+    for family, weight, style, face_file in _SITE_CEDILLA_FACES:
+        stem = face_file.removesuffix(".woff2")
+        url = faces(f"{stem}-cedilla.woff2", _site_cedilla_font(static, face_file))
+        rules.append(
+            f'@font-face {{ font-family: "{family}";\n'
+            f'  src: url("{url}") format("woff2");\n'
+            f"  font-weight: {weight}; font-style: {style}; font-display: block;\n"
+            f"  unicode-range: {cedilla_ranges}; }}"
+        )
+    return "\n".join(rules)
+
+
 #: The host supplies custom context and TeX spacing; KPress owns profile selection,
 #: metric installation, font readiness, and rendering for every caller.
 KATEX_RUNTIME = "katex/katex-math-runtime.js"
