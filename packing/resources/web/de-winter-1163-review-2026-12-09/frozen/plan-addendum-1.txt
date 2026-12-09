@@ -1,0 +1,42 @@
+Addendum 1 to the frozen plan, lane r1163, 9 Dec 2026
+Written after the coordinator's scope note arrived, while the clean-room checkers for 146
+and 293 were being written and before any source program in any of the three archives was
+opened.  The plan and controls frozen in plan.txt and controls-plan.json are unchanged.
+
+A1. A third, small case in the same review.  The same source commit adds
+    attachments/exact-227-polynomial.zip (193,286 bytes, sha256
+    cb1b45685b2be1baaa7646089b7857b5d639ee928acacb8cc532577135145100), reported in a
+    comment of 8 Dec on issue 1127 (bead think-gcrm): the side of the registered
+    227-square packing (T-225) is the 33rd of 50 real roots of a primitive integer
+    polynomial of degree 480 with Galois group S_480; the side is
+    (10y^2 + 28y - 16)/(y^2 + 2y - 1) of a half-angle tangent y that is a root of a
+    degree-480 polynomial; all coordinates lie in the side field.
+    Read so far: its README.md, the file listing, and the key names and first entries of
+    n227-side.json, n227-angle.json, galois-side.json, real-side.json, comparison.json
+    (the last three show the source's stated factor degrees and root intervals; my primes
+    stay my own).  Not read: any .py, replay.log.
+    Checks, same programs and same evidence words as plan.txt:
+      M1 on the side and angle polynomials (stated centres from the JSON files; register
+         side of T-225 from main);
+      M2 on both, own primes ascending from 10007, same stop rule;
+      M3 with the stated map;
+      real-root count and index: attempted with an exact Descartes subdivision under the
+         30-minute cap; undecided if it does not finish;
+      controls K1, K3, K5, K8, K10 repeated at this degree.
+    Not in scope for 227: the geometry and the coordinate-field statement (the exact
+    geometry of this packing was the subject of the review of issue 1127); they are
+    reported as read.
+
+A2. exact-293.zip, n293-local (unrestricted local minimality with 1,108 inequalities,
+    289 participating squares, equal-side family of dimension 29): the issue text does
+    not claim it.  The review records what it claims, and replays its verifier only if
+    the replay fits what is left of the 8 CPU-hours; nothing in it is re-derived.
+
+A3. exact-293.zip carries a finite rational witness (stationary-146-293/n293/finite.cert,
+    finite-witness.yaml) and the source's own first-contact figure for T-271
+    (registered-contraction.json).  Measured here with devtools.contraction_margin on
+    exact sides, T-271's admitted certificate against finite.cert (think-b0w5 option D):
+    the review reports the exact contracted side of T-271, the finite witness's side,
+    their difference and within_margin.  The same is measured for 146 and 227 if the
+    archive holds a finite witness; otherwise the algebraic root is compared with the
+    contracted registered side.  Whether any of it is a new bound is not decided here.
