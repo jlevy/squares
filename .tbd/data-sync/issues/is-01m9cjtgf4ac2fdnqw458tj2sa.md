@@ -3,17 +3,21 @@ type: is
 id: is-01m9cjtgf4ac2fdnqw458tj2sa
 title: "Main red after PR 1167: regularized-views times out at 900 s and slow-lane at 1800 s on 0e29dfc6d7"
 kind: bug
-status: in_progress
+status: closed
 priority: 2
-version: 6
+version: 7
 delegate: m1167
 labels: []
 dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-12-09T05:01:07.940Z
-updated_at: 2026-12-09T10:20:46.993Z
+updated_at: 2026-12-09T10:44:04.285Z
 started_at: 2026-12-09T05:01:14.645Z
+closed_at: 2026-12-09T10:44:04.278Z
+close_reason: "PR 1169 merged (3d56c71ecb): atlas independent check on GMP. slow-lane kill stays with think-m2th; hosted regularized-views reading to follow from the first main run."
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
