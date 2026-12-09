@@ -6435,7 +6435,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-08'
   status: live
 - path: cases/228.html
   canonical: cases/228.html
@@ -28157,6 +28157,35 @@ urls:
     - packing/resources/web/de-winter-1163-review-2026-12-08/README.md
     - packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
     - docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+- path: result/t-378.html
+  canonical: result/t-378.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-08'
+  lastmod: '2026-12-08'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 227
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n227 exact poly 2026-12-08]'
+      published: '2026-12-08'
+    builds_on: null
+    evidence:
+    - E-n227-de-winter-1127-exact-poly-report
+    - E-n227-de-winter-1127-review-exact-poly
+    artifacts:
+    - packing/resources/web/de-winter-n227-exact-poly-2026-12-08/README.md
+    - packing/resources/web/de-winter-n227-exact-poly-2026-12-08/acquisition/sources.json
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/README.md
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/comparison-1127-n227-t225-receipt.json
+    - docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md
 - path: results.html
   canonical: results.html
   kind: page

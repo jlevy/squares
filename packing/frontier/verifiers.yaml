@@ -12298,3 +12298,90 @@ verifiers:
           witness YAML files; no producer code imported.
     note: SHA-256 3fb2303ede7474bcd6b8a8e5b36f2b0a0b4199d75b1183389f838eda049f7fb3. Unified
       receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+  - id: V-de-winter-1127-n227-review-cleanroom
+    program: verify_1127_n227_cleanroom.py.txt
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    - interval-certified
+    role: decides
+    summary: >-
+      Clean-room Python 3.14.7 verifier (zero python-flint, zero Monte Carlo steps)
+      deciding archive provenance, primitivity of degree-480 P_W and P_y, global
+      Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16, 997/64)),
+      irreducibility and G = S_480 over author and disjoint fresh primes (2027, 2069,
+      2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius 4.02e-186),
+      zero-tolerance geometry over all 908 walls and 25,651 pairs (57 wall contacts,
+      671 zero + 2 ideal-divisible pair contacts, 0 failures), exact z-elimination to
+      plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit NTT/CRT
+      reconstruction of the degree-1,596 integer x-resultant and nonvanishing cofactor
+      Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester rank-40 /
+      nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013, 762) and fresh
+      (2003, 1808), 6/6 self-tests, and 12/12 sharp negative controls.
+    source:
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/verify_1127_n227_cleanroom.py.txt
+    independence_record: docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md
+    independence:
+      read:
+      - mathematics
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: >-
+          blind Stage 4 intake review lane for #1127 follow-up (think-9kgh), strong
+          sub-agent tier and medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Written clean-room by Gemini (Google) from mathematical definitions and
+          archive JSON schemas before reading any producer script, replay.log, or case
+          file; producer credits OpenAI Codex (and Claude Opus 5.5 commit trailer).
+    note: SHA-256 8ffa9a9f6b8a95837dff2391387b938178e1b7fc1a18abf1f9422b483f258781. Receipt
+      at packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json.
+  - id: V-de-winter-1127-n227-review-comparison
+    program: compare_1127_n227_t225.py.txt
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    - numerical-multiprecision
+    role: premises
+    summary: >-
+      Post-freeze comparison verifying byte-for-byte SHA-256 equality between bundled
+      source-rational-pose.yaml.gz and W-known-best-n227 (T-225), 1:1 identity D_4 pose
+      correspondence across all 227 squares (non-free max move 3.08e-18, max turn
+      3.87e-34 deg; two rational rattlers at 0-based indices 57 and 71), raw gap
+      1.5564e-19, and exact rational uniform contraction to unique first-contact pair
+      (170, 181) with residual gap 1.4335e-34.
+    source:
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/compare_1127_n227_t225.py.txt
+    independence_record: docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md
+    independence:
+      read:
+      - mathematics
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: >-
+          post-freeze comparison in Stage 4 intake review lane for #1127 follow-up
+          (think-9kgh), strong sub-agent tier and medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Written by Gemini (Google) using gmpy2, mpmath, and PyYAML against main's
+          standing witness W-known-best-n227; no producer code imported.
+    note: SHA-256 b7e56742756f2a7d996ed5fb1757edc9b4e7499c7e1c97c873e2f9d95635e868. Receipt
+      at packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/comparison-1127-n227-t225-receipt.json.

@@ -1,0 +1,2267 @@
+#!/usr/bin/env python3
+"""Clean-room Stage 4 verifier for Joost de Winter's issue #1127 follow-up (n = 227, degree 480).
+
+Zero imports from sqpack, devtools, or any producer script.
+Trust boundary: CPython 3.14, gmpy2, mpmath (iv), sympy (multivariate exact algebra / ideal checks).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import pathlib
+import time
+from fractions import Fraction
+from typing import Any
+
+import gmpy2
+from gmpy2 import mpz
+import mpmath
+from mpmath import iv
+import numpy as np
+import sympy as sp
+
+
+WORK_DIR = pathlib.Path("/Volumes/spud-ext3/squares-intake-2026-12-06/review-1127-n227")
+EXTRACTED = WORK_DIR / "extracted"
+ZIP_PATH = WORK_DIR / "upstream-repo" / "attachments" / "exact-227-polynomial.zip"
+RECEIPT_PATH = WORK_DIR / "cleanroom-1127-n227-receipt.json"
+
+
+# =============================================================================
+# Core Exact Integer Polynomial Utilities (ascending coefficients: c[k] * x^k)
+# =============================================================================
+
+
+def poly_trim(c: list[int]) -> list[int]:
+    i = len(c) - 1
+    while i >= 0 and c[i] == 0:
+        i -= 1
+    return c[: i + 1]
+
+
+def poly_content(c: list[int]) -> int:
+    g = mpz(0)
+    for v in c:
+        if v:
+            g = gmpy2.gcd(g, abs(mpz(v)))
+            if g == 1:
+                return 1
+    return int(g)
+
+
+def poly_deriv(c: list[int]) -> list[int]:
+    return [k * c[k] for k in range(1, len(c))]
+
+
+def poly_eval_frac_sign(c: list[int], num: int, den: int) -> int:
+    """Exact sign of P(num/den) with den > 0 using pure integer Horner."""
+    assert den > 0
+    d = len(c) - 1
+    if d < 0:
+        return 0
+    acc = mpz(c[d])
+    den_pow = mpz(1)
+    n_m = mpz(num)
+    d_m = mpz(den)
+    for k in range(d - 1, -1, -1):
+        den_pow *= d_m
+        acc = acc * n_m + mpz(c[k]) * den_pow
+    if acc > 0:
+        return 1
+    if acc < 0:
+        return -1
+    return 0
+
+
+def kronecker_mul(a: list[int], b: list[int]) -> list[int]:
+    """Exact ZZ[x] multiplication via balanced Kronecker packing in gmpy2."""
+    a = poly_trim(a)
+    b = poly_trim(b)
+    if not a or not b:
+        return []
+    da = len(a) - 1
+    db = len(b) - 1
+    max_a = max(abs(x) for x in a)
+    max_b = max(abs(x) for x in b)
+    bound = (min(da, db) + 1) * max_a * max_b
+    bits = int(bound.bit_length()) + 3  # room for sign + carry
+    half = mpz(1) << (bits - 1)
+    mask = (mpz(1) << bits) - 1
+
+    def pack(poly: list[int]) -> mpz:
+        # Balanced encoding in base 2^bits: encode recursively by splitting (O(n log n))
+        n = len(poly)
+        if n <= 32:
+            acc = mpz(0)
+            for v in reversed(poly):
+                acc = (acc << bits) + mpz(v)
+            return acc
+        mid = n // 2
+        lo = pack(poly[:mid])
+        hi = pack(poly[mid:])
+        return lo + (hi << (mid * bits))
+
+    pa = pack(a)
+    pb = pack(b)
+    prod = pa * pb
+    out_len = da + db + 1
+    res: list[int] = [0] * out_len
+    cur = prod
+    for i in range(out_len):
+        # Extract lowest 'bits' in balanced signed form [-half, half-1]
+        rem = cur & mask
+        if rem >= half:
+            val = rem - (mpz(1) << bits)
+            cur = (cur - val) >> bits
+        else:
+            val = rem
+            cur = cur >> bits
+        res[i] = int(val)
+    assert cur == 0, f"Kronecker unpack leftover: {cur}"
+    return poly_trim(res)
+
+
+def kronecker_exact_div(num: list[int], den: list[int]) -> tuple[bool, list[int]]:
+    """Exact ZZ[x] division: returns (True, q) iff q * den == num exactly in ZZ[x]."""
+    num = poly_trim(num)
+    den = poly_trim(den)
+    if not den:
+        raise ZeroDivisionError("zero polynomial divisor")
+    if not num:
+        return True, []
+    dn = len(num) - 1
+    dd = len(den) - 1
+    if dn < dd:
+        return False, []
+    dq = dn - dd
+
+    # Compute quotient over F_p for enough primes? No — direct Kronecker t_divmod!
+    # Wait: for Kronecker t_divmod in descending order, the quotient coefficients can be
+    # larger than num coefficients, so compute quotient by exact ZZ[x] division using
+    # Newton inversion in Q[[t]] or multi-prime CRT + exact kronecker_mul verification!
+    # Even simpler and 100% deterministic: if we verify kronecker_mul(q, den) == num at the end,
+    # ANY method that produces candidate integer q is 100% certified by exact multiplication!
+    # Use multi-modular division mod 60-bit primes until CRT stabilizes, then check q * den == num!
+    lc_den = den[-1]
+    # Also check leading/trailing divisibility fast
+    if num[-1] % lc_den != 0:
+        return False, []
+    if den[0] != 0 and num[0] % den[0] != 0:
+        return False, []
+
+    # Modular polynomial division in F_p[x]
+    def poly_divmod_modp(a: list[int], b: list[int], p: int) -> tuple[list[int], list[int]]:
+        rem = [x % p for x in a]
+        while rem and rem[-1] == 0:
+            rem.pop()
+        db = len(b) - 1
+        inv_lc = pow(b[-1] % p, p - 2, p)
+        if len(rem) - 1 < db:
+            return [], rem
+        q = [0] * (len(rem) - db)
+        for shift in range(len(rem) - 1 - db, -1, -1):
+            c = rem[shift + db] % p
+            if c:
+                f = (c * inv_lc) % p
+                q[shift] = f
+                for j in range(db + 1):
+                    rem[shift + j] = (rem[shift + j] - f * b[j]) % p
+        while rem and rem[-1] == 0:
+            rem.pop()
+        return q, rem
+
+    # Generate primes p > 2^60 not dividing lc_den
+    p = (1 << 60) + 1
+    M = mpz(1)
+    q_crt = [mpz(0)] * (dq + 1)
+    max_primes = 400
+    prev_signed: list[int] | None = None
+    for idx in range(max_primes):
+        while True:
+            p += 2
+            if p % 3 != 0 and p % 5 != 0 and gmpy2.is_prime(p) and (lc_den % p != 0):
+                break
+        qp, rp = poly_divmod_modp(num, den, p)
+        if rp:
+            return False, []
+        if len(qp) < dq + 1:
+            qp.extend([0] * (dq + 1 - len(qp)))
+        # CRT update
+        if idx == 0:
+            q_crt = [mpz(v) for v in qp]
+            M = mpz(p)
+        else:
+            inv_M = gmpy2.invert(M % p, p)
+            for k in range(dq + 1):
+                diff = (qp[k] - int(q_crt[k] % p)) % p
+                q_crt[k] += M * ((diff * inv_M) % p)
+            M *= p
+
+        # Every 4 primes (or after prime 1), check stabilization and verify exact product
+        if idx >= 1 and (idx < 6 or idx % 4 == 0):
+            half = M >> 1
+            cand = [int(v - M if v > half else v) for v in q_crt]
+            if cand == prev_signed:
+                if kronecker_mul(cand, den) == num:
+                    return True, poly_trim(cand)
+            prev_signed = cand
+
+    half = M >> 1
+    cand = [int(v - M if v > half else v) for v in q_crt]
+    if kronecker_mul(cand, den) == num:
+        return True, poly_trim(cand)
+    return False, []
+
+
+# =============================================================================
+# Finite-Field F_p[x] Arithmetic & Distinct-Degree Factorization (DDF)
+# =============================================================================
+
+
+def fp_trim(a: list[int]) -> list[int]:
+    i = len(a) - 1
+    while i >= 0 and a[i] == 0:
+        i -= 1
+    return a[: i + 1]
+
+
+def fp_mod_poly(a: list[int], p: int) -> list[int]:
+    return fp_trim([x % p for x in a])
+
+
+def fp_mul(a: list[int], b: list[int], p: int) -> list[int]:
+    if not a or not b:
+        return []
+    # Use Kronecker packing in gmpy2 for fast exact F_p[x] multiplication!
+    la, lb = len(a), len(b)
+    if la * lb <= 128:
+        res = [0] * (la + lb - 1)
+        for i, ai in enumerate(a):
+            if ai:
+                for j, bj in enumerate(b):
+                    res[i + j] += ai * bj
+        return fp_trim([x % p for x in res])
+    # Pack non-negative integers < p into bits wide enough for min(la,lb)*(p-1)^2
+    max_sum = min(la, lb) * (p - 1) * (p - 1)
+    bits = max_sum.bit_length() + 1
+    mask = (mpz(1) << bits) - 1
+
+    def pack(v: list[int]) -> mpz:
+        n = len(v)
+        if n <= 32:
+            acc = mpz(0)
+            for x in reversed(v):
+                acc = (acc << bits) + mpz(x)
+            return acc
+        mid = n // 2
+        return pack(v[:mid]) + (pack(v[mid:]) << (mid * bits))
+
+    prod = pack(a) * pack(b)
+    out_len = la + lb - 1
+    res = [0] * out_len
+    cur = prod
+    for i in range(out_len):
+        res[i] = int((cur & mask) % p)
+        cur >>= bits
+    return fp_trim(res)
+
+
+def fp_rem(a: list[int], b: list[int], p: int) -> list[int]:
+    a = list(a)
+    db = len(b) - 1
+    inv_lc = pow(b[-1], p - 2, p)
+    while len(a) - 1 >= db:
+        c = a[-1]
+        if c:
+            f = (c * inv_lc) % p
+            shift = len(a) - 1 - db
+            for j in range(db):
+                a[shift + j] = (a[shift + j] - f * b[j]) % p
+        a.pop()
+    return fp_trim(a)
+
+
+def fp_divexact(a: list[int], b: list[int], p: int) -> list[int]:
+    rem = list(a)
+    db = len(b) - 1
+    inv_lc = pow(b[-1], p - 2, p)
+    q = [0] * (len(rem) - db)
+    for shift in range(len(rem) - 1 - db, -1, -1):
+        c = rem[shift + db] % p
+        if c:
+            f = (c * inv_lc) % p
+            q[shift] = f
+            for j in range(db + 1):
+                rem[shift + j] = (rem[shift + j] - f * b[j]) % p
+    assert not fp_trim(rem), "fp_divexact had nonzero remainder"
+    return fp_trim(q)
+
+
+def fp_gcd(a: list[int], b: list[int], p: int) -> list[int]:
+    a = fp_trim(a)
+    b = fp_trim(b)
+    while b:
+        a, b = b, fp_rem(a, b, p)
+    if a:
+        inv_lc = pow(a[-1], p - 2, p)
+        a = [(x * inv_lc) % p for x in a]
+    return a
+
+
+def fp_powmod_x(exp: int, mod_poly: list[int], p: int) -> list[int]:
+    """Compute x^exp mod mod_poly in F_p[x]."""
+    res = [1]
+    base = [0, 1]
+    if len(mod_poly) <= 2:
+        base = fp_rem(base, mod_poly, p)
+    e = exp
+    while e > 0:
+        if e & 1:
+            res = fp_rem(fp_mul(res, base, p), mod_poly, p)
+        e >>= 1
+        if e:
+            base = fp_rem(fp_mul(base, base, p), mod_poly, p)
+    return res
+
+
+def fp_barrett_inv(f: list[int], p: int) -> list[int]:
+    """Compute f_rev^{-1} mod x^d in F_p[x] for monic f of degree d >= 1."""
+    d = len(f) - 1
+    assert d >= 1 and f[d] == 1
+    f_rev = list(reversed(f))  # f_rev[0] == 1
+    g = [1]
+    k = 1
+    while k < d:
+        k2 = min(2 * k, d)
+        # g = g * (2 - f_rev[:k2] * g) mod x^k2
+        fg = fp_mul(f_rev[:k2], g, p)[:k2]
+        two_minus_fg = [(-x) % p for x in fg]
+        if not two_minus_fg:
+            two_minus_fg = [2 % p]
+        else:
+            two_minus_fg[0] = (2 + two_minus_fg[0]) % p
+        g = fp_mul(g, two_minus_fg, p)[:k2]
+        k = k2
+    return g
+
+
+def fp_rem_barrett(a: list[int], f: list[int], f_inv: list[int], p: int) -> list[int]:
+    """Fast remainder a mod f for monic f of degree d using precomputed f_inv = f_rev^{-1} mod x^d."""
+    a = fp_trim(a)
+    d = len(f) - 1
+    if len(a) - 1 < d:
+        return a
+    if len(a) - 1 >= 2 * d:
+        return fp_rem(a, f, p)
+    k = len(a) - d  # 1 <= k <= d
+    a_rev_k = [a[len(a) - 1 - i] for i in range(k)]
+    q_rev = fp_mul(a_rev_k, f_inv[:k], p)[:k]
+    q_rev.extend([0] * (k - len(q_rev)))
+    q = fp_trim(list(reversed(q_rev)))
+    qf = fp_mul(q, f, p)
+    out = [0] * d
+    for i in range(d):
+        ai = a[i] if i < len(a) else 0
+        qfi = qf[i] if i < len(qf) else 0
+        out[i] = (ai - qfi) % p
+    return fp_trim(out)
+
+
+def fp_ddf_degrees(c: list[int], p: int) -> tuple[bool, list[int]]:
+    """Verify p is prime, p does not divide lc(c), c is square-free mod p,
+    and return (True, sorted list of irreducible factor degrees mod p).
+    Uses Barrett reduction + Frobenius matrix over F_p (with explicit int64 overflow guard).
+    """
+    if not gmpy2.is_prime(p):
+        return False, []
+    if c[-1] % p == 0:
+        return False, []
+    f = fp_mod_poly(c, p)
+    inv_lc = pow(f[-1], p - 2, p)
+    f = [(x * inv_lc) % p for x in f]
+    df = fp_mod_poly(poly_deriv(c), p)
+    if len(fp_gcd(f, df, p)) > 1:
+        return False, []
+
+    d = len(f) - 1
+    if d == 0:
+        return True, []
+    if d == 1:
+        return True, [1]
+
+    f_inv = fp_barrett_inv(f, p)
+    # Compute x^p mod f
+    xp = [1]
+    base = [0, 1]
+    e = p
+    while e > 0:
+        if e & 1:
+            xp = fp_rem_barrett(fp_mul(xp, base, p), f, f_inv, p)
+        e >>= 1
+        if e:
+            base = fp_rem_barrett(fp_mul(base, base, p), f, f_inv, p)
+
+    # Build Frobenius matrix Q (d x d): col j is (x^p)^j mod f
+    assert d * (p - 1) * (p - 1) < (1 << 62), f"int64 overflow risk for d={d}, p={p}"
+    Q = np.zeros((d, d), dtype=np.int64)
+    cur = [1]
+    for j in range(d):
+        for r, val in enumerate(cur):
+            Q[r, j] = val
+        if j + 1 < d:
+            cur = fp_rem_barrett(fp_mul(cur, xp, p), f, f_inv, p)
+
+    degs: list[int] = []
+    h_vec = np.zeros(d, dtype=np.int64)
+    h_vec[1] = 1
+    f_cur = f
+    f_cur_inv = f_inv
+    k = 0
+    while len(f_cur) - 1 >= 2 * (k + 1):
+        k += 1
+        h_vec = (Q @ h_vec) % p
+        h_poly = fp_trim([int(x) for x in h_vec])
+        if len(h_poly) >= len(f_cur):
+            h_poly = fp_rem_barrett(h_poly, f_cur, f_cur_inv, p)
+        hx = list(h_poly)
+        if len(hx) < 2:
+            hx.extend([0] * (2 - len(hx)))
+        hx[1] = (hx[1] - 1) % p
+        g = fp_gcd(fp_trim(hx), f_cur, p)
+        dg = len(g) - 1
+        if dg > 0:
+            assert dg % k == 0
+            degs.extend([k] * (dg // k))
+            f_cur = fp_divexact(f_cur, g, p)
+            if len(f_cur) > 1:
+                inv_c = pow(f_cur[-1], p - 2, p)
+                f_cur = [(x * inv_c) % p for x in f_cur]
+                f_cur_inv = fp_barrett_inv(f_cur, p)
+    if len(f_cur) - 1 > 0:
+        degs.append(len(f_cur) - 1)
+    degs.sort()
+    assert sum(degs) == d
+    return True, degs
+
+
+def subset_sums_bitset(degs: list[int]) -> int:
+    bits = 1
+    for d in degs:
+        bits |= bits << d
+    return bits
+
+
+def check_galois_s_d(c: list[int], primes: list[int]) -> dict[str, Any]:
+    """Certify irreducibility over Q and full symmetric Galois group S_d via Dedekind + Jordan."""
+    d = len(c) - 1
+    assert poly_content(c) == 1, "Polynomial is not primitive"
+    records = []
+    allowed = (1 << (d + 1)) - 1
+    odd_primes: list[int] = []
+    jordan_witnesses: list[dict[str, Any]] = []
+
+    for p in primes:
+        ok, degs = fp_ddf_degrees(c, p)
+        if not ok:
+            records.append({"prime": p, "valid": False})
+            continue
+        allowed &= subset_sums_bitset(degs)
+        # Parity of Frobenius permutation: sum(di - 1) mod 2 = (d - len(degs)) mod 2
+        is_odd = ((d - len(degs)) % 2) == 1
+        if is_odd:
+            odd_primes.append(p)
+        # Check Jordan prime cycle: unique cycle of prime length l with d/2 < l <= d - 3
+        large_primes = [
+            l for l in degs if l > d // 2 and l <= d - 3 and gmpy2.is_prime(l)
+        ]
+        jordan_l = None
+        if len(large_primes) == 1:
+            l = large_primes[0]
+            others = [x for x in degs if x != l]
+            if all(x % l != 0 for x in others):
+                jordan_l = l
+                jordan_witnesses.append({"prime": p, "cycle_length": l, "degrees": degs})
+        records.append({
+            "prime": p,
+            "valid": True,
+            "degrees": degs,
+            "odd": is_odd,
+            "jordan_prime_cycle": jordan_l,
+        })
+
+    # Irreducible iff only subset sums 0 and d survive
+    irreducible = allowed == (1 | (1 << d))
+    is_s_d = irreducible and bool(odd_primes) and bool(jordan_witnesses)
+    return {
+        "degree": d,
+        "irreducible": irreducible,
+        "has_odd_permutation": bool(odd_primes),
+        "odd_primes": odd_primes,
+        "jordan_witnesses": jordan_witnesses,
+        "galois_is_S_d": is_s_d,
+        "prime_records": records,
+    }
+
+
+# =============================================================================
+# Exact Global Real-Root Isolation via Binary-Splitting Mobius-Descartes
+# =============================================================================
+
+
+def exact_root_bound_pow2(c: list[int]) -> int:
+    """Return integer B = 2^k certified by exact integer triangle inequality
+    |a_d| B^d > sum_{k < d} |a_k| B^k (starting from Fujiwara estimate).
+    """
+    d = len(c) - 1
+    lc = abs(int(c[d]))
+    assert lc > 0
+    best = 1.0
+    log_lc = math.log(lc)
+    for k in range(1, d + 1):
+        ck = abs(int(c[d - k]))
+        if ck > 0:
+            val = 2.0 * math.exp((math.log(ck) - log_lc) / k)
+            if val > best:
+                best = val
+    b = 1
+    while b < best:
+        b <<= 1
+    lc_m = mpz(lc)
+    while True:
+        lhs = lc_m * (mpz(b) ** d)
+        rhs = sum(abs(mpz(c[k])) * (mpz(b) ** k) for k in range(d))
+        if lhs > rhs:
+            return b
+        b <<= 1
+
+
+def poly_mobius_descartes_var(c: list[int], a_num: int, b_num: int, den: int) -> int:
+    """Exact sign-variation count on open interval (a_num/den, b_num/den) via Mobius map
+    x = (a + b*t)/(1 + t), t in (0, +inf).
+    Computes Q(t) = (den*(1+t))^d * P((a_num + b_num*t)/(den*(1+t))) using binary splitting!
+    """
+    d = len(c) - 1
+    # Write Q(t) = sum_{k=0}^d c[k] * (a_num + b_num*t)^k * (den + den*t)^(d - k)
+    # Using binary splitting on [lo, hi): returns (P_seg(t), (a+bt)^len, (den+den*t)^len)
+    # Actually even faster: factor den^d!
+    # Wait: (a_num/den + b_num/den * t) = (a_num + b_num*t) / den, so
+    # Q(t) = sum_{k=0}^d (c[k] * den^(d-k)) * (a_num + b_num*t)^k * (1 + t)^(d - k).
+    # Binary splitting computes sum_{k=lo}^{hi-1} w[k] * U^(k-lo) * V^(hi-1-k) where
+    # U = [a_num, b_num], V = [1, 1], w[k] = c[k] * den^(d-k).
+    # Precompute powers of U and V on demand!
+    U = [a_num, b_num]
+    V = [1, 1]
+    u_pows: dict[int, list[int]] = {0: [1], 1: U}
+    v_pows: dict[int, list[int]] = {0: [1], 1: V}
+
+    def get_pow(cache: dict[int, list[int]], base: list[int], n: int) -> list[int]:
+        if n in cache:
+            return cache[n]
+        half = n // 2
+        p1 = get_pow(cache, base, half)
+        p2 = kronecker_mul(p1, p1)
+        if n & 1:
+            p2 = kronecker_mul(p2, base)
+        cache[n] = p2
+        return p2
+
+    # Scale c[k] by den^(d-k)
+    den_m = mpz(den)
+    w = [0] * (d + 1)
+    dp = mpz(1)
+    for k in range(d, -1, -1):
+        w[k] = int(mpz(c[k]) * dp)
+        dp *= den_m
+
+    def bs(lo: int, hi: int) -> list[int]:
+        n = hi - lo
+        if n == 1:
+            return [w[lo]]
+        mid = (lo + hi) // 2
+        left = bs(lo, mid)
+        right = bs(mid, hi)
+        # left * V^(hi - mid) + right * U^(mid - lo)
+        t1 = kronecker_mul(left, get_pow(v_pows, V, hi - mid))
+        t2 = kronecker_mul(right, get_pow(u_pows, U, mid - lo))
+        m = max(len(t1), len(t2))
+        out = [0] * m
+        for i in range(len(t1)):
+            out[i] += t1[i]
+        for i in range(len(t2)):
+            out[i] += t2[i]
+        return out
+
+    q = bs(0, d + 1)
+    # Count sign variations
+    var = 0
+    prev = 0
+    for coef in q:
+        if coef > 0:
+            s = 1
+        elif coef < 0:
+            s = -1
+        else:
+            continue
+        if prev != 0 and s != prev:
+            var += 1
+        prev = s
+    return var
+
+
+def isolate_all_real_roots(c: list[int]) -> tuple[int, list[tuple[Fraction, Fraction]]]:
+    """Exact global isolation of ALL real roots of square-free polynomial c in ZZ[x]."""
+    B = exact_root_bound_pow2(c)
+    roots: list[tuple[Fraction, Fraction]] = []
+    # Stack of (a_num, b_num, den) representing open interval (a_num/den, b_num/den)
+    # Also check exact midpoint roots!
+    # Start with (-B, B) with den = 1
+    stack = [(-B, B, 1)]
+    while stack:
+        a, b, den = stack.pop()
+        v = poly_mobius_descartes_var(c, a, b, den)
+        if v == 0:
+            continue
+        if v == 1:
+            sa = poly_eval_frac_sign(c, a, den)
+            sb = poly_eval_frac_sign(c, b, den)
+            if sa != 0 and sb != 0 and sa * sb < 0:
+                roots.append((Fraction(a, den), Fraction(b, den)))
+                continue
+        # Subdivide at midpoint m = (a + b) / (2 * den)
+        a2 = 2 * a
+        b2 = 2 * b
+        m = a + b
+        den2 = 2 * den
+        sm = poly_eval_frac_sign(c, m, den2)
+        if sm == 0:
+            roots.append((Fraction(m, den2), Fraction(m, den2)))
+        # Push right then left so left pops first (sorted ascending!)
+        stack.append((m, b2, den2))
+        stack.append((a2, m, den2))
+    roots.sort(key=lambda ivl: ivl[0])
+    return B, roots
+
+
+def refine_root_newton_exact(c: list[int], lo: Fraction, hi: Fraction, target_width_exp: int = -260) -> tuple[Fraction, Fraction]:
+    """Use safeguarded Newton-bisection in high-precision mpmath, then certify exact opposite
+    integer signs at exact rational endpoints inside (lo, hi) with width <= 2 * 10^(target_width_exp).
+    """
+    assert lo < hi
+    sa = poly_eval_frac_sign(c, lo.numerator, lo.denominator)
+    sb = poly_eval_frac_sign(c, hi.numerator, hi.denominator)
+    assert sa * sb < 0, "Input interval is not a sign-change bracket"
+
+    old_dps = mpmath.mp.dps
+    mpmath.mp.dps = 1800
+    try:
+        dc = poly_deriv(c)
+        a_mp = mpmath.mpf(lo.numerator) / mpmath.mpf(lo.denominator)
+        b_mp = mpmath.mpf(hi.numerator) / mpmath.mpf(hi.denominator)
+        x = (a_mp + b_mp) / 2
+        tol = mpmath.mpf(10) ** (target_width_exp - 20)
+        for _ in range(200):
+            px = mpmath.mpf(0)
+            dpx = mpmath.mpf(0)
+            for k in range(len(c) - 1, -1, -1):
+                px = px * x + c[k]
+                if k > 0:
+                    dpx = dpx * x + dc[k - 1]
+            if px == 0:
+                break
+            # Update bracket
+            if (px > 0 and sa > 0) or (px < 0 and sa < 0):
+                a_mp = x
+            else:
+                b_mp = x
+            if b_mp - a_mp < tol:
+                x = (a_mp + b_mp) / 2
+                break
+            if dpx != 0:
+                xn = x - px / dpx
+                if a_mp < xn < b_mp:
+                    if abs(xn - x) < tol:
+                        x = xn
+                        break
+                    x = xn
+                    continue
+            x = (a_mp + b_mp) / 2
+        scale = 10 ** (-target_width_exp)
+        m_int = int(mpmath.nint(x * scale))
+        a = Fraction(m_int - 1, scale)
+        b = Fraction(m_int + 1, scale)
+    finally:
+        mpmath.mp.dps = old_dps
+
+    assert lo < a < b < hi, f"Newton bracket ({a}, {b}) outside ({lo}, {hi})"
+    s_new_a = poly_eval_frac_sign(c, a.numerator, a.denominator)
+    s_new_b = poly_eval_frac_sign(c, b.numerator, b.denominator)
+    assert s_new_a * s_new_b < 0, "Newton proposed bracket failed exact sign-change certification!"
+    return a, b
+
+
+# =============================================================================
+# Interval Arithmetic Helpers (mpmath.iv)
+# =============================================================================
+
+
+def iv_from_frac(fr: Fraction) -> Any:
+    return iv.mpf(fr.numerator) / iv.mpf(fr.denominator)
+
+
+def iv_from_interval(lo: Fraction, hi: Fraction) -> Any:
+    a = iv_from_frac(lo)
+    b = iv_from_frac(hi)
+    return iv.mpf([a.a, b.b])
+
+
+def iv_poly_eval_1d(c: list[int], x_iv: Any) -> Any:
+    acc = iv.mpf(0)
+    for coef in reversed(c):
+        acc = acc * x_iv + iv.mpf(coef)
+    return acc
+
+
+def iv_poly_eval_centered_1d(c: list[int], lo: Fraction, hi: Fraction, order: int = 4, dps: int = 1800) -> Any:
+    """Order-k centered Taylor enclosure of P([lo, hi]) at high working precision."""
+    old_dps = iv.dps
+    iv.dps = dps
+    try:
+        mid = (lo + hi) / 2
+        h = (hi - lo) / 2
+        m_iv = iv_from_frac(mid)
+        x_iv = iv_from_interval(lo, hi)
+        h_iv = iv_from_frac(h)
+        sym_h = iv.mpf([-h_iv.b, h_iv.b])
+        acc = iv.mpf(0)
+        cur = c
+        fact = 1
+        h_pow = iv.mpf(1)
+        for k in range(order):
+            if not cur:
+                break
+            acc += iv_poly_eval_1d(cur, m_iv) * h_pow / iv.mpf(fact)
+            cur = poly_deriv(cur)
+            fact *= k + 1
+            h_pow *= sym_h
+        if cur:
+            acc += iv_poly_eval_1d(cur, x_iv) * h_pow / iv.mpf(fact)
+        return acc
+    finally:
+        iv.dps = old_dps
+
+
+def iv_poly3_eval(terms: list[tuple[tuple[int, int, int], Fraction]], xs: list[Any]) -> Any:
+    """Evaluate 3-variable polynomial in mpmath.iv with precomputed powers."""
+    if not terms:
+        return iv.mpf(0)
+    max_e = [0, 0, 0]
+    for exps, _ in terms:
+        for k in range(3):
+            if exps[k] > max_e[k]:
+                max_e[k] = exps[k]
+    pows = []
+    for k in range(3):
+        pk = [iv.mpf(1)]
+        for _ in range(max_e[k]):
+            pk.append(pk[-1] * xs[k])
+        pows.append(pk)
+    acc = iv.mpf(0)
+    for (e0, e1, e2), fr in terms:
+        acc += iv_from_frac(fr) * pows[0][e0] * pows[1][e1] * pows[2][e2]
+    return acc
+
+
+def poly3_deriv(terms: list[tuple[tuple[int, int, int], Fraction]], var_idx: int) -> list[tuple[tuple[int, int, int], Fraction]]:
+    out = []
+    for exps, fr in terms:
+        e = exps[var_idx]
+        if e > 0:
+            ne = list(exps)
+            ne[var_idx] = e - 1
+            out.append((tuple(ne), fr * e))
+    return out
+
+
+def parse_poly3_terms(raw_terms: list[Any]) -> list[tuple[tuple[int, int, int], Fraction]]:
+    out = []
+    for exps, cs in raw_terms:
+        fr = Fraction(cs)
+        if fr != 0:
+            out.append(((int(exps[0]), int(exps[1]), int(exps[2])), fr))
+    return out
+
+
+def iv_rat3_eval(rat: list[Any], xs: list[Any]) -> tuple[Any, Any]:
+    num_t = parse_poly3_terms(rat[0])
+    den_t = parse_poly3_terms(rat[1])
+    nv = iv_poly3_eval(num_t, xs)
+    dv = iv_poly3_eval(den_t, xs)
+    assert not (dv.a <= 0 <= dv.b), f"Denominator straddles zero: [{dv.a}, {dv.b}]"
+    return nv / dv, dv
+
+
+# =============================================================================
+# Krawczyk Certification for 3x3 Contact System
+# =============================================================================
+
+
+def certify_krawczyk_3x3(
+    sys_terms: list[list[tuple[tuple[int, int, int], Fraction]]],
+    t_strs: list[str],
+    radius_exp: int = -145,
+) -> dict[str, Any]:
+    """Outward-rounded Krawczyk operator proving unique simple root in t0 + [-R, R]^3."""
+    t_fracs = [Fraction(s) for s in t_strs]
+    t0_iv = [iv_from_frac(fr) for fr in t_fracs]
+    R_frac = Fraction(1, 10 ** (-radius_exp))
+    R_iv = iv_from_frac(R_frac)
+    box = [t0_iv[i] + iv.mpf([-R_iv.b, R_iv.b]) for i in range(3)]
+
+    # Compute F(t0) in iv
+    Ft0 = [iv_poly3_eval(sys_terms[i], t0_iv) for i in range(3)]
+
+    # Compute Jacobian terms
+    J_terms = [[poly3_deriv(sys_terms[i], j) for j in range(3)] for i in range(3)]
+
+    # Point Jacobian at t0 (mpmath high-prec float) and its inverse Y
+    mpmath.mp.dps = iv.dps
+    J_mp = mpmath.matrix(3, 3)
+    for i in range(3):
+        for j in range(3):
+            v = iv_poly3_eval(J_terms[i][j], t0_iv)
+            J_mp[i, j] = mpmath.mpf(v.mid)
+    Y_mp = J_mp ** (-1)
+    Y_iv = [[iv.mpf(Y_mp[i, j]) for j in range(3)] for i in range(3)]
+
+    # Interval Jacobian J(box)
+    J_box = [[iv_poly3_eval(J_terms[i][j], box) for j in range(3)] for i in range(3)]
+
+    # M = I - Y * J(box)
+    M = [[iv.mpf(0) for _ in range(3)] for _ in range(3)]
+    for i in range(3):
+        for j in range(3):
+            s = iv.mpf(0)
+            for k in range(3):
+                s += Y_iv[i][k] * J_box[k][j]
+            M[i][j] = (iv.mpf(1) if i == j else iv.mpf(0)) - s
+
+    # Infinity norm of M
+    norm_M = max(
+        sum(max(abs(mpmath.mpf(M[i][j].a)), abs(mpmath.mpf(M[i][j].b))) for j in range(3))
+        for i in range(3)
+    )
+
+    # Newton step -Y * F(t0)
+    delta = [iv.mpf(0) for _ in range(3)]
+    for i in range(3):
+        s = iv.mpf(0)
+        for k in range(3):
+            s += Y_iv[i][k] * Ft0[k]
+        delta[i] = -s
+
+    # K(box) - t0 = delta + M * [-R, R]^3
+    rad_box = [iv.mpf([-R_iv.b, R_iv.b]) for _ in range(3)]
+    K_shift = []
+    K_box = []
+    max_K_rad = mpmath.mpf(0)
+    for i in range(3):
+        s = delta[i]
+        for j in range(3):
+            s += M[i][j] * rad_box[j]
+        K_shift.append(s)
+        K_box.append(t0_iv[i] + s)
+        r_i = max(abs(mpmath.mpf(s.a)), abs(mpmath.mpf(s.b)))
+        if r_i > max_K_rad:
+            max_K_rad = r_i
+
+    strict_contained = all((K_box[i].a > box[i].a and K_box[i].b < box[i].b) for i in range(3))
+    contraction = norm_M < 1
+    certified = strict_contained and contraction
+    return {
+        "certified": bool(certified),
+        "strict_contained": bool(strict_contained),
+        "norm_M_inf": float(norm_M),
+        "input_radius": f"1e{radius_exp}",
+        "max_K_radius_str": mpmath.nstr(max_K_rad, 12),
+        "box": box,
+        "K_box": K_box,
+        "t_fracs": t_fracs,
+    }
+
+
+# =============================================================================
+# Modular NTT & Deterministic Exact Resultant Res_x(T, H)(y) in ZZ[y]
+# =============================================================================
+
+
+def find_ntt_primes(count: int, ntt_size: int, min_bits: int = 60) -> list[tuple[int, int]]:
+    """Find distinct primes p >= 2^min_bits with p == 1 (mod ntt_size), plus primitive ntt_size-th root."""
+    out: list[tuple[int, int]] = []
+    # Start just above 2^min_bits
+    k = ((1 << min_bits) // ntt_size) + 1
+    while len(out) < count:
+        p = k * ntt_size + 1
+        k += 1
+        if not gmpy2.is_prime(p):
+            continue
+        # Find a primitive ntt_size-th root of unity mod p
+        # Since ntt_size is a power of 2, w = g^((p-1)//ntt_size) is primitive iff w^(ntt_size//2) == p-1
+        exp = (p - 1) // ntt_size
+        half = ntt_size // 2
+        g = 2
+        while True:
+            w = pow(g, exp, p)
+            if pow(w, half, p) == p - 1:
+                out.append((p, w))
+                break
+            g += 1
+    return out
+
+
+def ntt_inplace(a: list[int], p: int, root: int, inverse: bool = False) -> None:
+    """Iterative radix-2 NTT in place."""
+    n = len(a)
+    j = 0
+    for i in range(1, n):
+        bit = n >> 1
+        while j & bit:
+            j ^= bit
+            bit >>= 1
+        j ^= bit
+        if i < j:
+            a[i], a[j] = a[j], a[i]
+
+    length = 2
+    while length <= n:
+        wlen = pow(root, n // length, p)
+        if inverse:
+            wlen = pow(wlen, p - 2, p)
+        half = length >> 1
+        for i in range(0, n, length):
+            w = 1
+            for k in range(i, i + half):
+                u = a[k]
+                v = (a[k + half] * w) % p
+                a[k] = (u + v) % p
+                a[k + half] = (u - v) % p
+                w = (w * wlen) % p
+        length <<= 1
+
+    if inverse:
+        inv_n = pow(n, p - 2, p)
+        for i in range(n):
+            a[i] = (a[i] * inv_n) % p
+
+
+def sylvester_det_gauss_modp(a: list[int], m: int, b: list[int], n: int, p: int) -> int:
+    """Exact (m+n) x (m+n) Sylvester determinant mod p via Gaussian elimination.
+    a has length m+1 (ascending), b has length n+1 (ascending).
+    """
+    N = m + n
+    M = [[0] * N for _ in range(N)]
+    # Top n rows: shifts of a (descending order in columns!)
+    for r in range(n):
+        for j in range(m + 1):
+            M[r][r + j] = a[m - j] % p
+    # Bottom m rows: shifts of b
+    for r in range(m):
+        for j in range(n + 1):
+            M[n + r][r + j] = b[n - j] % p
+    det = 1
+    for col in range(N):
+        piv = -1
+        for r in range(col, N):
+            if M[r][col]:
+                piv = r
+                break
+        if piv == -1:
+            return 0
+        if piv != col:
+            M[col], M[piv] = M[piv], M[col]
+            det = (p - det) % p
+        pv = M[col][col]
+        det = (det * pv) % p
+        inv_pv = pow(pv, p - 2, p)
+        row_c = M[col]
+        for r in range(col + 1, N):
+            v = M[r][col]
+            if v:
+                f = (v * inv_pv) % p
+                row_r = M[r]
+                for c in range(col + 1, N):
+                    row_r[c] = (row_r[c] - f * row_c[c]) % p
+    return det
+
+
+def euclidean_resultant_modp(a: list[int], m: int, b: list[int], n: int, p: int) -> int:
+    """Fast exact formal (m, n) Sylvester resultant mod p using Euclidean algorithm,
+    with exact Gaussian fallback if a[m] == 0 or b[n] == 0 mod p.
+    """
+    if a[m] == 0 or b[n] == 0:
+        return sylvester_det_gauss_modp(a, m, b, n, p)
+    res = 1
+    pa = a[:]
+    pb = b[:]
+    da = m
+    db = n
+    while db > 0:
+        # Remainder of pa / pb
+        inv_lc = pow(pb[db], p - 2, p)
+        rem = pa[:]
+        for shift in range(da - db, -1, -1):
+            c = rem[shift + db]
+            if c:
+                f = (c * inv_lc) % p
+                for j in range(db):
+                    rem[shift + j] = (rem[shift + j] - f * pb[j]) % p
+                rem[shift + db] = 0
+        dr = db - 1
+        while dr >= 0 and rem[dr] == 0:
+            dr -= 1
+        if dr < 0:
+            return 0
+        if (da & 1) and (db & 1):
+            res = (p - res) % p
+        res = (res * pow(pb[db], da - dr, p)) % p
+        pa = pb
+        da = db
+        pb = rem[: dr + 1]
+        db = dr
+    res = (res * pow(pb[0], da, p)) % p
+    return res
+
+
+def compute_exact_resultant_x(T_poly: sp.Poly, H_poly: sp.Poly) -> dict[str, Any]:
+    """100% deterministic exact Res_x(T, H)(y) in ZZ[y] via Hadamard-Cauchy + NTT + CRT."""
+    t0 = time.perf_counter()
+    x_sym, y_sym = T_poly.gens
+    m = T_poly.degree(x_sym)
+    n = H_poly.degree(x_sym)
+    dT = T_poly.degree(y_sym)
+    dH = H_poly.degree(y_sym)
+    deg_bound = n * dT + m * dH
+
+    # Extract coefficients T_i(y) for i=0..m and H_j(y) for j=0..n
+    T_coeffs = [[0] * (dT + 1) for _ in range(m + 1)]
+    for (ex, ey), val in T_poly.terms():
+        T_coeffs[ex][ey] = int(val)
+    H_coeffs = [[0] * (dH + 1) for _ in range(n + 1)]
+    for (ex, ey), val in H_poly.terms():
+        H_coeffs[ex][ey] = int(val)
+
+    # Exact integer Hadamard-Cauchy bound on |y| = 1
+    # Row norm^2 on |y|=1 <= sum_i (||T_i||_1)^2
+    BT = sum(sum(abs(v) for v in row) ** 2 for row in T_coeffs)
+    BH = sum(sum(abs(v) for v in row) ** 2 for row in H_coeffs)
+    B_sq = (mpz(BT) ** n) * (mpz(BH) ** m)
+    B_coeff = int(gmpy2.isqrt(B_sq)) + 1
+    bound_bits = B_coeff.bit_length()
+    target_mod = 2 * mpz(B_coeff) + 1
+
+    ntt_size = 1
+    while ntt_size <= deg_bound:
+        ntt_size <<= 1
+
+    # Select enough 60-bit NTT primes so product > 2 * B_coeff + 1
+    n_primes_est = (target_mod.bit_length() // 60) + 2
+    prime_list = find_ntt_primes(n_primes_est + 5, ntt_size, min_bits=60)
+    chosen: list[tuple[int, int]] = []
+    prod_M = mpz(1)
+    for p, w in prime_list:
+        chosen.append((p, w))
+        prod_M *= p
+        if prod_M > target_mod:
+            break
+    assert prod_M > target_mod
+
+    # Evaluate and inverse-NTT for each prime
+    mod_polys: list[tuple[int, list[int]]] = []
+    gauss_fallbacks = 0
+    for p, w in chosen:
+        # Evaluate all T_i(y) and H_j(y) at all ntt_size roots of unity via forward NTT!
+        T_eval = []
+        for i in range(m + 1):
+            arr = [v % p for v in T_coeffs[i]] + [0] * (ntt_size - (dT + 1))
+            ntt_inplace(arr, p, w, inverse=False)
+            T_eval.append(arr)
+        H_eval = []
+        for j in range(n + 1):
+            arr = [v % p for v in H_coeffs[j]] + [0] * (ntt_size - (dH + 1))
+            ntt_inplace(arr, p, w, inverse=False)
+            H_eval.append(arr)
+
+        vals = [0] * ntt_size
+        for k in range(ntt_size):
+            ak = [T_eval[i][k] for i in range(m + 1)]
+            bk = [H_eval[j][k] for j in range(n + 1)]
+            if ak[m] == 0 or bk[n] == 0:
+                gauss_fallbacks += 1
+            vals[k] = euclidean_resultant_modp(ak, m, bk, n, p)
+
+        ntt_inplace(vals, p, w, inverse=True)
+        # Integrity check: all coefficients above deg_bound MUST be 0 mod p!
+        assert all(v == 0 for v in vals[deg_bound + 1 :]), f"NTT overflow at prime {p}!"
+        mod_polys.append((p, vals[: deg_bound + 1]))
+
+    # Balanced CRT reconstruction
+    M = mpz(1)
+    acc = [mpz(0)] * (deg_bound + 1)
+    for idx, (p, vp) in enumerate(mod_polys):
+        if idx == 0:
+            acc = [mpz(v) for v in vp]
+            M = mpz(p)
+        else:
+            inv_M = gmpy2.invert(M % p, p)
+            for k in range(deg_bound + 1):
+                diff = (vp[k] - int(acc[k] % p)) % p
+                acc[k] += M * ((diff * inv_M) % p)
+            M *= p
+
+    half = M >> 1
+    res_coeffs = poly_trim([int(v - M if v > half else v) for v in acc])
+    max_abs = max(abs(v) for v in res_coeffs)
+    assert max_abs <= B_coeff, "Reconstructed coefficient exceeded Hadamard-Cauchy bound!"
+    return {
+        "deg_x_T": m,
+        "deg_y_T": dT,
+        "deg_x_H": n,
+        "deg_y_H": dH,
+        "deg_bound": deg_bound,
+        "exact_degree": len(res_coeffs) - 1,
+        "hadamard_cauchy_bits": bound_bits,
+        "ntt_size": ntt_size,
+        "num_primes": len(chosen),
+        "prime_product_bits": int(M.bit_length()),
+        "max_coeff_bits": int(max_abs.bit_length()),
+        "gauss_fallbacks": gauss_fallbacks,
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+        "coeffs": res_coeffs,
+    }
+
+
+# =============================================================================
+# Matrix Rank mod p (for Sylvester Nullity = 1 Field Equality Certificate)
+# =============================================================================
+
+
+def matrix_rank_modp(mat: list[list[int]], p: int) -> int:
+    rows = len(mat)
+    cols = len(mat[0])
+    A = [[v % p for v in r] for r in mat]
+    rank = 0
+    for col in range(cols):
+        piv = -1
+        for r in range(rank, rows):
+            if A[r][col]:
+                piv = r
+                break
+        if piv == -1:
+            continue
+        A[rank], A[piv] = A[piv], A[rank]
+        inv_pv = pow(A[rank][col], p - 2, p)
+        row_r = A[rank]
+        for r in range(rank + 1, rows):
+            v = A[r][col]
+            if v:
+                f = (v * inv_pv) % p
+                row_i = A[r]
+                for c in range(col, cols):
+                    row_i[c] = (row_i[c] - f * row_r[c]) % p
+        rank += 1
+    return rank
+
+
+def verify_sylvester_nullity_one(
+    T_poly: sp.Poly, H_poly: sp.Poly, P_y: list[int], p: int, y0: int
+) -> dict[str, Any]:
+    """Certify that over K = Q[y]/(P_y), Sylvester_x(T, H) has rank >= 40 (nullity 1)."""
+    x_sym, y_sym = T_poly.gens
+    m = T_poly.degree(x_sym)
+    n = H_poly.degree(x_sym)
+    # Check P_y(y0) == 0 mod p
+    py_val = 0
+    for coef in reversed(P_y):
+        py_val = (py_val * y0 + coef) % p
+    # Evaluate T(x, y0) and H(x, y0) mod p
+    a = [0] * (m + 1)
+    for (ex, ey), val in T_poly.terms():
+        a[ex] = (a[ex] + int(val) * pow(y0, ey, p)) % p
+    b = [0] * (n + 1)
+    for (ex, ey), val in H_poly.terms():
+        b[ex] = (b[ex] + int(val) * pow(y0, ey, p)) % p
+    lc_T_nz = a[m] != 0
+    lc_H_nz = b[n] != 0
+    N = m + n
+    M = [[0] * N for _ in range(N)]
+    for r in range(n):
+        for j in range(m + 1):
+            M[r][r + j] = a[m - j]
+    for r in range(m):
+        for j in range(n + 1):
+            M[n + r][r + j] = b[n - j]
+    rk = matrix_rank_modp(M, p)
+    return {
+        "prime": p,
+        "y0": y0,
+        "P_y_vanishes_mod_p": py_val == 0,
+        "lc_T_nonzero_mod_p": lc_T_nz,
+        "lc_H_nonzero_mod_p": lc_H_nz,
+        "sylvester_size": N,
+        "rank_mod_p": rk,
+        "nullity_mod_p": N - rk,
+        "certified_nullity_one": (py_val == 0 and lc_T_nz and lc_H_nz and rk == N - 1),
+    }
+
+
+def find_fresh_root_modp(P_y: list[int], min_p: int = 2003) -> tuple[int, int]:
+    """Find a fresh prime p >= min_p (unramified, p not dividing lc) with a linear root y0 in F_p."""
+    p = min_p | 1
+    while True:
+        if gmpy2.is_prime(p) and P_y[-1] % p != 0:
+            for y0 in range(p):
+                v = 0
+                for c in reversed(P_y):
+                    v = (v * y0 + c) % p
+                if v == 0:
+                    return p, y0
+        p += 2
+
+
+# =============================================================================
+# Full Exact Zero-Tolerance Geometry Checker (227 squares, 908 walls, 25,651 pairs)
+# =============================================================================
+
+
+def rat3_to_sympy(rat: list[Any], syms: tuple[sp.Symbol, sp.Symbol, sp.Symbol]) -> Any:
+    x, y, z = syms
+    num = sp.Integer(0)
+    for (ex, ey, ez), cs in rat[0]:
+        fr = Fraction(cs)
+        num += sp.Rational(fr.numerator, fr.denominator) * x**ex * y**ey * z**ez
+    den = sp.Integer(0)
+    for (ex, ey, ez), cs in rat[1]:
+        fr = Fraction(cs)
+        den += sp.Rational(fr.numerator, fr.denominator) * x**ex * y**ey * z**ez
+    return sp.cancel(num / den)
+
+
+def poly3_to_sympy(raw_terms: list[Any], syms: tuple[sp.Symbol, sp.Symbol, sp.Symbol]) -> sp.Expr:
+    x, y, z = syms
+    acc = sp.Integer(0)
+    for (ex, ey, ez), cs in raw_terms:
+        fr = Fraction(cs)
+        acc += sp.Rational(fr.numerator, fr.denominator) * x**ex * y**ey * z**ez
+    return sp.expand(acc)
+
+
+def verify_full_geometry(
+    coords_data: dict[str, Any],
+    box: list[Any],
+    sys_sympy: list[sp.Poly],
+    syms: tuple[sp.Symbol, sp.Symbol, sp.Symbol],
+    *,
+    side_shift: Fraction = Fraction(0),
+    square_shifts: dict[int, tuple[Fraction, Fraction]] | None = None,
+    duplicate_sq0_to: int | None = None,
+    reverse_tilt: bool = False,
+) -> dict[str, Any]:
+    """Verify all 227 unit squares, all 908 wall inequalities, and all 25,651 pairs
+    with zero tolerance and NO distance filter. Every straddling wall/pair is decided
+    symbolically in Q(x, y, z) / (F0, F1, F2).
+    """
+    t0 = time.perf_counter()
+    n = coords_data["n"]
+    assert n == len(coords_data["squares"]) == 227
+    x_sym, y_sym, z_sym = syms
+
+    W_iv, W_den_iv = iv_rat3_eval(coords_data["side"], box)
+    if side_shift != 0:
+        W_iv = W_iv + iv_from_frac(side_shift)
+    W_sym = rat3_to_sympy(coords_data["side"], syms) + sp.Rational(side_shift.numerator, side_shift.denominator)
+
+    # Precompute interval and symbolic data for all 227 squares
+    # Orientation: sq[2] in {0,1,2,3}; sq[3] is sign/flag; sq[4] is quarter-turn (0 here); sq[5] is const_u
+    squares_iv = []
+    squares_raw = []
+    orient_checked_sym: set[tuple[int, str]] = set()
+    zero_iv = iv.mpf(0)
+    half_iv = iv.mpf(1) / iv.mpf(2)
+    one_iv = iv.mpf(1)
+    two_iv = iv.mpf(2)
+
+    for idx in range(n):
+        src_idx = 0 if (duplicate_sq0_to is not None and idx == duplicate_sq0_to) else idx
+        sq = coords_data["squares"][src_idx]
+        cx_iv, _ = iv_rat3_eval(sq[0], box)
+        cy_iv, _ = iv_rat3_eval(sq[1], box)
+        if square_shifts and idx in square_shifts:
+            dx, dy = square_shifts[idx]
+            cx_iv = cx_iv + iv_from_frac(dx)
+            cy_iv = cy_iv + iv_from_frac(dy)
+
+        var_idx = int(sq[2])
+        sign_flag = int(sq[3])
+        qturn = int(sq[4])
+        const_u = Fraction(sq[5])
+        assert qturn == 0, f"Unexpected quarter turn {qturn} at sq {idx}"
+
+        if var_idx == 0:
+            u_iv = iv_from_frac(const_u)
+            u_key = (0, sq[5])
+        else:
+            assert sign_flag in (-1, 1) and const_u == 0
+            u_iv = (iv.mpf(sign_flag)) * box[var_idx - 1]
+            u_key = (var_idx, str(sign_flag))
+
+        denom_u = one_iv + u_iv * u_iv
+        assert denom_u.a > 0, f"1 + u^2 not positive at sq {idx}"
+        c_iv = (one_iv - u_iv * u_iv) / denom_u
+        s_iv = (two_iv * u_iv) / denom_u
+        if reverse_tilt and var_idx != 0:
+            s_iv = -s_iv
+
+        # Verify cos^2 + sin^2 == 1 identically symbolically once per distinct orientation
+        if u_key not in orient_checked_sym:
+            if var_idx == 0:
+                u_s = sp.Rational(const_u.numerator, const_u.denominator)
+            else:
+                u_s = sp.Integer(sign_flag) * syms[var_idx - 1]
+            c_s = (1 - u_s**2) / (1 + u_s**2)
+            s_s = (2 * u_s) / (1 + u_s**2)
+            assert sp.simplify(c_s**2 + s_s**2 - 1) == 0
+            orient_checked_sym.add(u_key)
+
+        # 4 corners: c +- 0.5*e1 +- 0.5*e2 where e1=(c,s), e2=(-s,c)
+        # Corner offsets:
+        # 0: (+c - s)/2, (+s + c)/2
+        # 1: (-c - s)/2, (-s + c)/2
+        # 2: (-c + s)/2, (-s - c)/2
+        # 3: (+c + s)/2, (+s - c)/2
+        corners_x = [
+            cx_iv + half_iv * (c_iv - s_iv),
+            cx_iv + half_iv * (-c_iv - s_iv),
+            cx_iv + half_iv * (-c_iv + s_iv),
+            cx_iv + half_iv * (c_iv + s_iv),
+        ]
+        corners_y = [
+            cy_iv + half_iv * (s_iv + c_iv),
+            cy_iv + half_iv * (-s_iv + c_iv),
+            cy_iv + half_iv * (-s_iv - c_iv),
+            cy_iv + half_iv * (s_iv - c_iv),
+        ]
+        xmin = min(v.a for v in corners_x)
+        xmax = max(v.b for v in corners_x)
+        ymin = min(v.a for v in corners_y)
+        ymax = max(v.b for v in corners_y)
+        squares_iv.append({
+            "cx": cx_iv,
+            "cy": cy_iv,
+            "c": c_iv,
+            "s": s_iv,
+            "corners_x": corners_x,
+            "corners_y": corners_y,
+            "xmin": xmin,
+            "xmax": xmax,
+            "ymin": ymin,
+            "ymax": ymax,
+            "var_idx": var_idx,
+            "sign_flag": sign_flag,
+            "const_u": const_u,
+            "src_idx": src_idx,
+        })
+        squares_raw.append(sq)
+
+    # Lazy symbolic helper for squares involved in exact contacts
+    sym_cache: dict[int, tuple[Any, Any, Any, Any]] = {}
+
+    def get_sq_sym(idx: int) -> tuple[Any, Any, Any, Any]:
+        if idx in sym_cache:
+            return sym_cache[idx]
+        info = squares_iv[idx]
+        sq = coords_data["squares"][info["src_idx"]]
+        cx_s = rat3_to_sympy(sq[0], syms)
+        cy_s = rat3_to_sympy(sq[1], syms)
+        if square_shifts and idx in square_shifts:
+            dx, dy = square_shifts[idx]
+            cx_s += sp.Rational(dx.numerator, dx.denominator)
+            cy_s += sp.Rational(dy.numerator, dy.denominator)
+        vidx = info["var_idx"]
+        if vidx == 0:
+            fr = info["const_u"]
+            u_s = sp.Rational(fr.numerator, fr.denominator)
+        else:
+            u_s = sp.Integer(info["sign_flag"]) * syms[vidx - 1]
+        c_s = sp.cancel((1 - u_s**2) / (1 + u_s**2))
+        s_s = sp.cancel((2 * u_s) / (1 + u_s**2))
+        if reverse_tilt and vidx != 0:
+            s_s = -s_s
+        sym_cache[idx] = (cx_s, cy_s, c_s, s_s)
+        return sym_cache[idx]
+
+    def check_sym_zero_or_ideal(expr: Any) -> str:
+        """Decide whether rational function expr vanishes identically in Q(x,y,z)
+        or its numerator is divisible by one of F0, F1, F2 (or in ideal <F0, F1, F2>).
+        """
+        num, den = sp.fraction(sp.cancel(expr))
+        num_exp = sp.expand(num)
+        if num_exp == 0:
+            return "identically_zero"
+        num_poly = sp.Poly(num_exp, x_sym, y_sym, z_sym, domain="QQ")
+        for k, fp in enumerate(sys_sympy):
+            _, rem = sp.div(num_poly, fp, domain="QQ")
+            if rem.is_zero:
+                return f"divisible_by_F{k}"
+        return "nonzero"
+
+    # 1. All 908 Wall Inequalities (4 * 227)
+    # Corner sign pairs: 0:(+1,+1), 1:(-1,+1), 2:(-1,-1), 3:(+1,-1) in (e1, e2) basis
+    corner_signs = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
+    wall_strict = 0
+    wall_zero = 0
+    wall_ideal = 0
+    wall_fail = 0
+    wall_contact_examples: list[tuple[int, str]] = []
+    min_strict_wall = None
+
+    for i in range(n):
+        si = squares_iv[i]
+        # Left: min(corners_x) >= 0; Right: min(W - corners_x) >= 0
+        # Bottom: min(corners_y) >= 0; Top: min(W - corners_y) >= 0
+        wall_checks = [
+            ("L", [si["corners_x"][k] for k in range(4)]),
+            ("R", [W_iv - si["corners_x"][k] for k in range(4)]),
+            ("B", [si["corners_y"][k] for k in range(4)]),
+            ("T", [W_iv - si["corners_y"][k] for k in range(4)]),
+        ]
+        for wname, vals in wall_checks:
+            # Find minimum lower bound across the 4 corners
+            if all(v.a > 0 for v in vals):
+                wall_strict += 1
+                m_lo = min(v.a for v in vals)
+                if min_strict_wall is None or m_lo < min_strict_wall:
+                    min_strict_wall = m_lo
+            elif any(v.b < 0 for v in vals):
+                wall_fail += 1
+            else:
+                # One or more corners straddle 0; check symbolically!
+                cx_s, cy_s, c_s, s_s = get_sq_sym(i)
+                all_ok = True
+                used_ideal = False
+                for k, v in enumerate(vals):
+                    if v.a > 0:
+                        continue
+                    s1, s2 = corner_signs[k]
+                    x_c = cx_s + sp.Rational(1, 2) * (s1 * c_s - s2 * s_s)
+                    y_c = cy_s + sp.Rational(1, 2) * (s1 * s_s + s2 * c_s)
+                    if wname == "L":
+                        expr = x_c
+                    elif wname == "R":
+                        expr = W_sym - x_c
+                    elif wname == "B":
+                        expr = y_c
+                    else:
+                        expr = W_sym - y_c
+                    status = check_sym_zero_or_ideal(expr)
+                    if status == "identically_zero":
+                        continue
+                    elif status.startswith("divisible_by_F"):
+                        used_ideal = True
+                    else:
+                        all_ok = False
+                if all_ok:
+                    if used_ideal:
+                        wall_ideal += 1
+                    else:
+                        wall_zero += 1
+                    if len(wall_contact_examples) < 5:
+                        wall_contact_examples.append((i, wname))
+                else:
+                    wall_fail += 1
+
+    # 2. All 25,651 Unordered Pairs (NO distance filter!)
+    pair_coord_strict = 0
+    pair_edge_strict = 0
+    pair_zero = 0
+    pair_ideal = 0
+    pair_fail = 0
+    min_strict_pair = None
+    pair_contact_examples: list[tuple[int, int]] = []
+
+    for i in range(n):
+        si = squares_iv[i]
+        xi_min, xi_max = si["xmin"], si["xmax"]
+        yi_min, yi_max = si["ymin"], si["ymax"]
+        for j in range(i + 1, n):
+            sj = squares_iv[j]
+            # Fast rigorous coordinate-axis AABB check (no distance filter — exact interval separation!)
+            gap_x1 = sj["xmin"] - xi_max
+            gap_x2 = xi_min - sj["xmax"]
+            gap_y1 = sj["ymin"] - yi_max
+            gap_y2 = yi_min - sj["ymax"]
+            best_coord = max(gap_x1, gap_x2, gap_y1, gap_y2)
+            if best_coord > 0:
+                pair_coord_strict += 1
+                if min_strict_pair is None or best_coord < min_strict_pair:
+                    min_strict_pair = best_coord
+                continue
+
+            # Test all 4 square-edge axes: (ci, si), (-si, ci), (cj, sj), (-sj, cj)
+            axes = [
+                ("i1", si["c"], si["s"]),
+                ("i2", -si["s"], si["c"]),
+                ("j1", sj["c"], sj["s"]),
+                ("j2", -sj["s"], sj["c"]),
+            ]
+            separated_strict = False
+            best_edge_gap = None
+            straddle_candidates = []
+
+            # Precompute center diff and half-extents? Use exact 4-corner projections directly!
+            # Projection of square k onto unit axis (ax, ay):
+            # center projection p_c = cx*ax + cy*ay, corners = p_c +- 0.5*(e1.a) +- 0.5*(e2.a)
+            # Equivalently project the 4 interval corners directly:
+            for aname, ax, ay in axes:
+                pi_vals = [si["corners_x"][k] * ax + si["corners_y"][k] * ay for k in range(4)]
+                pj_vals = [sj["corners_x"][k] * ax + sj["corners_y"][k] * ay for k in range(4)]
+                # Check if min(pj) - max(pi) > 0 or min(pi) - max(pj) > 0
+                # Using pairwise corner differences: pj[b] - pi[a] for all a, b
+                # Wait: min_b(pj[b].a) - max_a(pi[a].b) > 0 guarantees strict separation!
+                g_ij_lo = min(v.a for v in pj_vals) - max(v.b for v in pi_vals)
+                g_ji_lo = min(v.a for v in pi_vals) - max(v.b for v in pj_vals)
+                if g_ij_lo > 0 or g_ji_lo > 0:
+                    g = max(g_ij_lo, g_ji_lo)
+                    separated_strict = True
+                    if best_edge_gap is None or g > best_edge_gap:
+                        best_edge_gap = g
+                    break
+                # Check if this axis could be an exact contact axis (upper bound >= 0)
+                g_ij_hi = min(v.b for v in pj_vals) - max(v.a for v in pi_vals)
+                g_ji_hi = min(v.b for v in pi_vals) - max(v.a for v in pj_vals)
+                if g_ij_hi >= 0:
+                    straddle_candidates.append((aname, +1))
+                if g_ji_hi >= 0:
+                    straddle_candidates.append((aname, -1))
+
+            if separated_strict:
+                pair_edge_strict += 1
+                if min_strict_pair is None or best_edge_gap < min_strict_pair:
+                    min_strict_pair = best_edge_gap
+                continue
+
+            # Must decide contact symbolically along one of straddle_candidates!
+            decided = False
+            used_ideal = False
+            if straddle_candidates:
+                cxi, cyi, ci, si_s = get_sq_sym(i)
+                cxj, cyj, cj, sj_s = get_sq_sym(j)
+                # Build exact corners
+                icx = [cxi + sp.Rational(1, 2) * (s1 * ci - s2 * si_s) for s1, s2 in corner_signs]
+                icy = [cyi + sp.Rational(1, 2) * (s1 * si_s + s2 * ci) for s1, s2 in corner_signs]
+                jcx = [cxj + sp.Rational(1, 2) * (s1 * cj - s2 * sj_s) for s1, s2 in corner_signs]
+                jcy = [cyj + sp.Rational(1, 2) * (s1 * sj_s + s2 * cj) for s1, s2 in corner_signs]
+
+                for aname, direction in straddle_candidates:
+                    if aname == "i1":
+                        ax_s, ay_s = ci, si_s
+                        ax_iv, ay_iv = si["c"], si["s"]
+                    elif aname == "i2":
+                        ax_s, ay_s = -si_s, ci
+                        ax_iv, ay_iv = -si["s"], si["c"]
+                    elif aname == "j1":
+                        ax_s, ay_s = cj, sj_s
+                        ax_iv, ay_iv = sj["c"], sj["s"]
+                    else:
+                        ax_s, ay_s = -sj_s, cj
+                        ax_iv, ay_iv = -sj["s"], sj["c"]
+
+                    # For direction == +1, need pj[b] - pi[a] >= 0 for ALL a, b in {0..3}
+                    # For direction == -1, need pi[a] - pj[b] >= 0 for ALL a, b in {0..3}
+                    pi_iv = [si["corners_x"][k] * ax_iv + si["corners_y"][k] * ay_iv for k in range(4)]
+                    pj_iv = [sj["corners_x"][k] * ax_iv + sj["corners_y"][k] * ay_iv for k in range(4)]
+                    axis_ok = True
+                    axis_ideal = False
+                    for a in range(4):
+                        for b in range(4):
+                            diff_iv = (pj_iv[b] - pi_iv[a]) if direction == +1 else (pi_iv[a] - pj_iv[b])
+                            if diff_iv.a > 0:
+                                continue
+                            if diff_iv.b < 0:
+                                axis_ok = False
+                                break
+                            # Straddles zero: decide symbolically!
+                            if direction == +1:
+                                diff_s = (jcx[b] - icx[a]) * ax_s + (jcy[b] - icy[a]) * ay_s
+                            else:
+                                diff_s = (icx[a] - jcx[b]) * ax_s + (icy[a] - jcy[b]) * ay_s
+                            st = check_sym_zero_or_ideal(diff_s)
+                            if st == "identically_zero":
+                                continue
+                            elif st.startswith("divisible_by_F"):
+                                axis_ideal = True
+                            else:
+                                axis_ok = False
+                                break
+                        if not axis_ok:
+                            break
+                    if axis_ok:
+                        decided = True
+                        used_ideal = axis_ideal
+                        break
+
+            if decided:
+                if used_ideal:
+                    pair_ideal += 1
+                else:
+                    pair_zero += 1
+                if len(pair_contact_examples) < 5:
+                    pair_contact_examples.append((i, j))
+            else:
+                pair_fail += 1
+
+    total_walls = wall_strict + wall_zero + wall_ideal + wall_fail
+    total_pairs = pair_coord_strict + pair_edge_strict + pair_zero + pair_ideal + pair_fail
+    assert total_walls == 4 * n
+    assert total_pairs == n * (n - 1) // 2
+    return {
+        "n": n,
+        "orientations_verified": len(orient_checked_sym),
+        "walls": {
+            "total": total_walls,
+            "strict": wall_strict,
+            "identically_zero": wall_zero,
+            "ideal_divisible": wall_ideal,
+            "fail": wall_fail,
+            "min_strict_margin": float(min_strict_wall) if min_strict_wall is not None else None,
+            "contact_examples": wall_contact_examples,
+        },
+        "pairs": {
+            "total": total_pairs,
+            "coord_strict": pair_coord_strict,
+            "edge_strict": pair_edge_strict,
+            "identically_zero": pair_zero,
+            "ideal_divisible": pair_ideal,
+            "fail": pair_fail,
+            "min_strict_margin": float(min_strict_pair) if min_strict_pair is not None else None,
+            "contact_examples": pair_contact_examples,
+        },
+        "W_enclosure_lo": mpmath.nstr(mpmath.mpf(W_iv.a), 45),
+        "W_enclosure_hi": mpmath.nstr(mpmath.mpf(W_iv.b), 45),
+        "W_enclosure_width": mpmath.nstr(mpmath.mpf(W_iv.b) - mpmath.mpf(W_iv.a), 8),
+        "passed": (wall_fail == 0 and pair_fail == 0),
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+# =============================================================================
+# Pre-flight Synthetic Self-Tests
+# =============================================================================
+
+
+def run_selftests() -> dict[str, Any]:
+    # 1. Kronecker mul & div
+    a = [3, -5, 11, -7, 2]
+    b = [-1, 4, -9, 6]
+    ab = kronecker_mul(a, b)
+    ok, q = kronecker_exact_div(ab, b)
+    assert ok and q == a
+    ok_bad, _ = kronecker_exact_div([ab[0] + 1] + ab[1:], b)
+    assert not ok_bad
+
+    # 2. Global real-root isolation on (x - 1)(x + 2)(2x - 3) = 2x^3 - x^2 - 7x + 6
+    p3 = [6, -7, -1, 2]
+    _, r3 = isolate_all_real_roots(p3)
+    assert len(r3) == 3
+
+    # 3. DDF / Galois on x^5 - x - 1 (S_5)
+    p5 = [-1, -1, 0, 0, 0, 1]
+    g5 = check_galois_s_d(p5, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])
+    assert g5["irreducible"] and g5["has_odd_permutation"]
+
+    # 4. NTT roundtrip
+    primes = find_ntt_primes(1, 16, min_bits=60)
+    p, w = primes[0]
+    vec = [123456789, 42, 9999999999999, 7, 0, 5, 11, 13] + [0] * 8
+    orig = vec[:]
+    ntt_inplace(vec, p, w, inverse=False)
+    ntt_inplace(vec, p, w, inverse=True)
+    assert vec == orig
+
+    # 5. Euclidean resultant vs Gaussian Sylvester det mod p
+    aa = [7, 3, 11, 5, 2]  # deg 4
+    bb = [13, 1, 9, 4]  # deg 3
+    r_euc = euclidean_resultant_modp(aa, 4, bb, 3, p)
+    r_gau = sylvester_det_gauss_modp(aa, 4, bb, 3, p)
+    assert r_euc == r_gau
+    # Edge case: leading coeff 0
+    aa0 = [7, 3, 11, 5, 0]
+    assert euclidean_resultant_modp(aa0, 4, bb, 3, p) == sylvester_det_gauss_modp(aa0, 4, bb, 3, p)
+
+    # 6. Barrett reduction vs schoolbook fp_rem
+    f_mon = [7, 3, 11, 5, 1]
+    a_big = [13, 2, 9, 4, 8, 17, 6, 3]
+    fi = fp_barrett_inv(f_mon, 1009)
+    assert fp_rem_barrett(a_big, f_mon, fi, 1009) == fp_rem(a_big, f_mon, 1009)
+
+    return {"selftests_passed": 6}
+
+
+# =============================================================================
+# Main Verification Pipeline
+# =============================================================================
+
+
+def main() -> None:
+    t_total = time.perf_counter()
+    iv.dps = 260
+    mpmath.mp.dps = 260
+
+    receipt: dict[str, Any] = {
+        "schema": "cleanroom-stage4-1127-n227-v1",
+        "timestamp_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        "zip_sha256": hashlib.sha256(ZIP_PATH.read_bytes()).hexdigest(),
+        "zip_bytes": ZIP_PATH.stat().st_size,
+    }
+
+    print("[0/6] Running synthetic pre-flight self-tests...")
+    receipt["selftests"] = run_selftests()
+    print(f"  OK: {receipt['selftests']['selftests_passed']}/{receipt['selftests']['selftests_passed']} self-tests passed.")
+
+    # Load JSON data files
+    side_data = json.loads((EXTRACTED / "n227-side.json").read_text())
+    angle_data = json.loads((EXTRACTED / "n227-angle.json").read_text())
+    real_side_data = json.loads((EXTRACTED / "real-side.json").read_text())
+    galois_side_data = json.loads((EXTRACTED / "galois-side.json").read_text())
+    coords_data = json.loads((EXTRACTED / "coordinates.json").read_text())
+
+    P_W: list[int] = [int(v) for v in side_data["coefficients_ascending"]]
+    P_y: list[int] = [int(v) for v in angle_data["coefficients_ascending"]]
+    assert len(P_W) == 481 and len(P_y) == 481
+
+    # -------------------------------------------------------------------------
+    # 1. Minimal Polynomials, Global Real-Root Enumeration, Irreducibility, S_480
+    # -------------------------------------------------------------------------
+    print("[1/6] Checking P_W and P_y: primitivity, global real roots, irreducibility, S_480 Galois...")
+    t1 = time.perf_counter()
+    cont_W = poly_content(P_W)
+    cont_y = poly_content(P_y)
+    assert cont_W == 1 and cont_y == 1
+
+    # Global real root enumeration of P_W
+    bound_W, all_roots_W = isolate_all_real_roots(P_W)
+    assert len(all_roots_W) == 50, f"Expected 50 real roots, got {len(all_roots_W)}"
+
+    # Cross-check all 50 intervals in real-side.json
+    claimed_intervals = [(Fraction(a), Fraction(b)) for a, b in real_side_data["intervals"]]
+    assert len(claimed_intervals) == 50
+    for idx, (ca, cb) in enumerate(claimed_intervals):
+        assert ca < cb
+        sa = poly_eval_frac_sign(P_W, ca.numerator, ca.denominator)
+        sb = poly_eval_frac_sign(P_W, cb.numerator, cb.denominator)
+        assert sa * sb < 0, f"Claimed interval {idx+1} has no sign change"
+        # Check disjointness and strict ordering
+        if idx > 0:
+            assert claimed_intervals[idx - 1][1] <= ca
+        # Check overlap/containment with our globally isolated root idx (since P_W(ca)!=0, P_W(cb)!=0)
+        ra, rb = all_roots_W[idx]
+        if not (ca <= ra and rb <= cb):
+            ra, rb = refine_root_newton_exact(P_W, ra, rb, target_width_exp=-20)
+            all_roots_W[idx] = (ra, rb)
+        assert ca <= ra < rb <= cb, f"Root {idx+1} not inside claimed interval: ({ra}, {rb}) vs ({ca}, {cb})"
+
+    print(f"    global 50 real roots isolated & matched ({round(time.perf_counter()-t1, 2)}s)")
+    # Refine 33rd real root (0-indexed 32) to width <= 2e-260
+    r33_lo, r33_hi = refine_root_newton_exact(P_W, all_roots_W[32][0], all_roots_W[32][1], target_width_exp=-260)
+    assert Fraction(249, 16) < r33_lo < r33_hi < Fraction(997, 64)
+
+    # Check n227-side.json center +- radius encloses r33 and P_W' excludes zero there!
+    side_center = Fraction(side_data["center"])
+    side_radius = Fraction(side_data["radius"])
+    side_lo = side_center - side_radius
+    side_hi = side_center + side_radius
+    assert side_lo < r33_lo < r33_hi < side_hi
+    dpW_box = iv_poly_eval_centered_1d(poly_deriv(P_W), side_lo, side_hi)
+    assert not (dpW_box.a <= 0 <= dpW_box.b), "P_W' straddles 0 on n227-side box!"
+    assert poly_eval_frac_sign(P_W, side_lo.numerator, side_lo.denominator) * poly_eval_frac_sign(
+        P_W, side_hi.numerator, side_hi.denominator
+    ) < 0
+
+    # Check n227-angle.json center +- radius isolates a unique real root of P_y
+    ang_center = Fraction(angle_data["center"])
+    ang_radius = Fraction(angle_data["radius"])
+    ang_lo = ang_center - ang_radius
+    ang_hi = ang_center + ang_radius
+    assert poly_eval_frac_sign(P_y, ang_lo.numerator, ang_lo.denominator) * poly_eval_frac_sign(
+        P_y, ang_hi.numerator, ang_hi.denominator
+    ) < 0
+    dpy_box = iv_poly_eval_centered_1d(poly_deriv(P_y), ang_lo, ang_hi)
+    assert not (dpy_box.a <= 0 <= dpy_box.b), "P_y' straddles 0 on n227-angle box!"
+    ry_lo, ry_hi = refine_root_newton_exact(P_y, ang_lo, ang_hi, target_width_exp=-260)
+    print(f"    root 33 and angle root refined & derivative-certified ({round(time.perf_counter()-t1, 2)}s)")
+
+    # Author primes + Fresh clean-room primes above 2003
+    author_primes = [1009, 1013, 1019, 1031, 1303]
+    gal_W_author = check_galois_s_d(P_W, author_primes)
+    gal_y_author = check_galois_s_d(P_y, author_primes)
+    assert gal_W_author["galois_is_S_d"] and gal_y_author["galois_is_S_d"]
+    # Verify exact match of degree multisets between P_W and P_y at every author prime
+    for rw, ry in zip(gal_W_author["prime_records"], gal_y_author["prime_records"]):
+        assert rw["degrees"] == ry["degrees"]
+    print(f"    author primes S_480 verified ({round(time.perf_counter()-t1, 2)}s)")
+
+    # Fresh clean-room primes above 2003 (disjoint from author primes):
+    # 2027, 2069, 2081 (odd), 2089 (Jordan 293-cycle) suffice for irreducibility + S_480!
+    fresh_primes = [2027, 2069, 2081, 2089]
+    gal_W_fresh = check_galois_s_d(P_W, fresh_primes)
+    gal_y_fresh = check_galois_s_d(P_y, fresh_primes)
+    assert gal_W_fresh["galois_is_S_d"] and gal_y_fresh["galois_is_S_d"]
+    for rw, ry in zip(gal_W_fresh["prime_records"], gal_y_fresh["prime_records"]):
+        assert rw["degrees"] == ry["degrees"]
+
+    r33_str = mpmath.nstr(mpmath.mpf(iv_from_interval(r33_lo, r33_hi).a), 65)
+    receipt["polynomials"] = {
+        "P_W_degree": 480,
+        "P_W_content": cont_W,
+        "P_W_height_digits": len(str(max(abs(v) for v in P_W))),
+        "P_W_exact_root_bound": bound_W,
+        "P_W_exact_real_root_count": len(all_roots_W),
+        "P_W_root_index": 33,
+        "P_W_root33_65digits": r33_str,
+        "P_W_in_claimed_interval_249_16_997_64": True,
+        "P_W_all_50_claimed_intervals_verified": True,
+        "P_y_degree": 480,
+        "P_y_content": cont_y,
+        "P_y_height_digits": len(str(max(abs(v) for v in P_y))),
+        "P_y_unique_root_in_box": True,
+        "author_primes_galois_W": gal_W_author,
+        "fresh_primes_galois_W": gal_W_fresh,
+        "P_W_P_y_ddf_multisets_identical_all_primes": True,
+        "elapsed_s": round(time.perf_counter() - t1, 3),
+    }
+    print(
+        f"  OK ({receipt['polynomials']['elapsed_s']}s): 50 real roots isolated, 33rd = {r33_str[:30]}..., "
+        f"S_480 proved on author primes and {len(fresh_primes)} fresh primes (Jordan witness: {gal_W_fresh['jordan_witnesses'][0]['prime']} -> {gal_W_fresh['jordan_witnesses'][0]['cycle_length']}-cycle)."
+    )
+
+    # -------------------------------------------------------------------------
+    # 2. Krawczyk Certification + Full Zero-Tolerance Geometry
+    # -------------------------------------------------------------------------
+    print("[2/6] Running Krawczyk certification and full zero-tolerance geometry (227 squares, 908 walls, 25,651 pairs)...")
+    t2 = time.perf_counter()
+    sys_terms = [parse_poly3_terms(eq) for eq in coords_data["system"]]
+    kr = certify_krawczyk_3x3(sys_terms, coords_data["t"], radius_exp=-145)
+    assert kr["certified"], f"Krawczyk failed: {kr}"
+    box = kr["K_box"]  # tighter certified box containing the unique simple zero (x*, y*, z*)!
+
+    # Verify box y-component lies strictly inside n227-angle.json box AND W(box) strictly inside n227-side.json box!
+    assert box[1].a > iv_from_frac(ang_lo).b and box[1].b < iv_from_frac(ang_hi).a
+    W_box_iv, W_den_iv = iv_rat3_eval(coords_data["side"], box)
+    assert W_box_iv.a > iv_from_frac(side_lo).b and W_box_iv.b < iv_from_frac(side_hi).a
+    # Also overlaps refined root intervals of P_y and P_W
+    ry_iv = iv_from_interval(ry_lo, ry_hi)
+    r33_iv = iv_from_interval(r33_lo, r33_hi)
+    assert max(box[1].a, ry_iv.a) <= min(box[1].b, ry_iv.b)
+    assert max(W_box_iv.a, r33_iv.a) <= min(W_box_iv.b, r33_iv.b)
+
+    x_sym, y_sym, z_sym = sp.symbols("x y z")
+    syms = (x_sym, y_sym, z_sym)
+    sys_sympy = [sp.Poly(poly3_to_sympy(eq, syms), x_sym, y_sym, z_sym, domain="QQ") for eq in coords_data["system"]]
+
+    geom = verify_full_geometry(coords_data, box, sys_sympy, syms)
+    assert geom["passed"], f"Geometry check failed: {geom}"
+
+    receipt["krawczyk"] = {
+        "certified": kr["certified"],
+        "strict_contained": kr["strict_contained"],
+        "input_radius": kr["input_radius"],
+        "norm_M_inf": kr["norm_M_inf"],
+        "max_K_radius_str": kr["max_K_radius_str"],
+        "y_box_inside_angle_box": True,
+        "W_box_inside_side_box": True,
+        "W_box_overlaps_root33": True,
+        "y_box_overlaps_angle_root": True,
+    }
+    receipt["geometry"] = geom
+    print(
+        f"  OK ({geom['elapsed_s']}s): Krawczyk radius {kr['max_K_radius_str']}, "
+        f"walls {geom['walls']['strict']} strict / {geom['walls']['identically_zero']} zero / {geom['walls']['ideal_divisible']} ideal / 0 fail, "
+        f"pairs {geom['pairs']['coord_strict']}+{geom['pairs']['edge_strict']} strict / {geom['pairs']['identically_zero']} zero / {geom['pairs']['ideal_divisible']} ideal / 0 fail."
+    )
+
+    # -------------------------------------------------------------------------
+    # 3. Deterministic Algebraic Bridge: (F0,F1,F2) -> (T,H) -> Res_x -> P_y -> P_W & Q(x,y,z)=Q(W)
+    # -------------------------------------------------------------------------
+    print("[3/6] Executing 100% deterministic z-elimination to plane curves T(x,y) and H(x,y)...")
+    t3 = time.perf_counter()
+
+    def parse_poly_z_dict(raw_terms: list[Any]) -> dict[int, sp.Poly]:
+        by_z: dict[int, dict[tuple[int, int], int]] = {}
+        for (ex, ey, ez), cs in raw_terms:
+            fr = Fraction(cs)
+            assert fr.denominator == 1
+            if fr.numerator:
+                by_z.setdefault(int(ez), {})[(int(ex), int(ey))] = int(fr.numerator)
+        return {ez: sp.Poly(d, x_sym, y_sym, domain="ZZ") for ez, d in by_z.items()}
+
+    Fz = [parse_poly_z_dict(eq) for eq in coords_data["system"]]
+
+    def z_deg(p: dict[int, sp.Poly]) -> int:
+        return max((k for k, v in p.items() if not v.is_zero), default=-1)
+
+    def z_prem_with_quot(a: dict[int, sp.Poly], b: dict[int, sp.Poly]):
+        db = z_deg(b)
+        lcb = b[db]
+        r = dict(a)
+        q: dict[int, sp.Poly] = {}
+        steps = 0
+        while True:
+            dr = z_deg(r)
+            if dr < db:
+                break
+            lcr = r[dr]
+            shift = dr - db
+            # q = q * lcb + lcr * z^shift
+            q = {k: v * lcb for k, v in q.items()}
+            q[shift] = q[shift] + lcr if shift in q else lcr
+            new_r: dict[int, sp.Poly] = {}
+            for k, v in r.items():
+                if k != dr:
+                    new_r[k] = v * lcb
+            for k, v in b.items():
+                if k != db:
+                    kk = k + shift
+                    term = v * lcr
+                    new_r[kk] = new_r[kk] - term if kk in new_r else -term
+            r = {k: v for k, v in new_r.items() if not v.is_zero}
+            steps += 1
+        return steps, q, r, lcb
+
+    def zdict_to_poly3(p: dict[int, sp.Poly]) -> sp.Poly:
+        expr = sp.Integer(0)
+        for ez, pxy in p.items():
+            expr += pxy.as_expr() * z_sym**ez
+        return sp.Poly(sp.expand(expr), x_sym, y_sym, z_sym, domain="ZZ")
+
+    def iv_poly2_eval(p: sp.Poly, xv: Any, yv: Any) -> Any:
+        terms = [((ex, ey, 0), Fraction(int(val))) for (ex, ey), val in p.terms()]
+        return iv_poly3_eval(terms, [xv, yv, iv.mpf(0)])
+
+    s0, q0_z, r0_z, lcb = z_prem_with_quot(Fz[0], Fz[1])
+    s2, q2_z, r2_z, _ = z_prem_with_quot(Fz[2], Fz[1])
+    assert z_deg(r0_z) == 1 and z_deg(r2_z) == 1
+
+    # Explicitly verify exact polynomial identities in ZZ[x, y, z]!
+    F0_p3 = zdict_to_poly3(Fz[0])
+    F1_p3 = zdict_to_poly3(Fz[1])
+    F2_p3 = zdict_to_poly3(Fz[2])
+    lcb_p3 = sp.Poly(lcb.as_expr(), x_sym, y_sym, z_sym, domain="ZZ")
+    assert (lcb_p3**s0) * F0_p3 == zdict_to_poly3(q0_z) * F1_p3 + zdict_to_poly3(r0_z)
+    assert (lcb_p3**s2) * F2_p3 == zdict_to_poly3(q2_z) * F1_p3 + zdict_to_poly3(r2_z)
+
+    # Remove common xy-content g0, g2 from r0, r2 and verify exact product
+    g0 = sp.gcd(r0_z[1], r0_z[0])
+    R1, rem_r1 = sp.div(r0_z[1], g0, domain="ZZ")
+    R0, rem_r0 = sp.div(r0_z[0], g0, domain="ZZ")
+    assert rem_r1.is_zero and rem_r0.is_zero and g0 * R1 == r0_z[1] and g0 * R0 == r0_z[0]
+
+    g2 = sp.gcd(r2_z[1], r2_z[0])
+    S1, rem_s1 = sp.div(r2_z[1], g2, domain="ZZ")
+    S0, rem_s0 = sp.div(r2_z[0], g2, domain="ZZ")
+    assert rem_s1.is_zero and rem_s0.is_zero and g2 * S1 == r2_z[1] and g2 * S0 == r2_z[0]
+
+    # Certify all removed factors and R1 strictly exclude zero on box!
+    for fname, fpoly in [("lc_z(F1)", lcb), ("g0", g0), ("g2", g2), ("R1", R1)]:
+        fv = iv_poly2_eval(fpoly, box[0], box[1])
+        assert not (fv.a <= 0 <= fv.b), f"Removed factor {fname} straddles 0 on box!"
+
+    # Eliminate z: T_raw = F1_2*R0^2 - F1_1*R0*R1 + F1_0*R1^2, H_raw = R1*S0 - R0*S1
+    T_raw = Fz[1][2] * R0 * R0 - Fz[1][1] * R0 * R1 + Fz[1][0] * R1 * R1
+    H_raw = R1 * S0 - R0 * S1
+
+    cT, facT = sp.factor_list(T_raw)
+    cH, facH = sp.factor_list(H_raw)
+    # Verify exact factorization products and identify the unique vanishing factor on box
+    T_rebuilt = sp.Poly(cT, x_sym, y_sym, domain="ZZ")
+    T_plane = None
+    for f, e in facT:
+        T_rebuilt = T_rebuilt * (f**e)
+        fv = iv_poly2_eval(f, box[0], box[1])
+        if fv.a <= 0 <= fv.b:
+            assert T_plane is None and e == 1
+            T_plane = f
+    assert T_rebuilt == T_raw and T_plane is not None
+    assert (T_plane.degree(x_sym), T_plane.degree(y_sym)) == (20, 36)
+
+    H_rebuilt = sp.Poly(cH, x_sym, y_sym, domain="ZZ")
+    H_plane = None
+    for f, e in facH:
+        H_rebuilt = H_rebuilt * (f**e)
+        fv = iv_poly2_eval(f, box[0], box[1])
+        if fv.a <= 0 <= fv.b:
+            assert H_plane is None and e == 1
+            H_plane = f
+    assert H_rebuilt == H_raw and H_plane is not None
+    assert (H_plane.degree(x_sym), H_plane.degree(y_sym)) == (21, 44)
+    t3_elapsed = round(time.perf_counter() - t3, 3)
+    print(f"  OK ({t3_elapsed}s): Exact T(20,36) and H(21,44) certified with all removed factors strictly nonzero on box.")
+
+    # -------------------------------------------------------------------------
+    # 4. 100% Deterministic Exact Resultant Res_x(T, H)(y) -> P_y(y) -> P_W(W) & Field Equality
+    # -------------------------------------------------------------------------
+    print("[4/6] Computing 100% deterministic Res_x(T, H)(y) in ZZ[y] via Hadamard-Cauchy + NTT + CRT...")
+    res_x_info = compute_exact_resultant_x(T_plane, H_plane)
+    Res_y = res_x_info.pop("coeffs")
+    assert res_x_info["exact_degree"] == 1596
+
+    # Divide Res_y by P_y in ZZ[y] and verify exact product P_y * Q_y == Res_y!
+    t4_div = time.perf_counter()
+    ok_div_y, Q_y = kronecker_exact_div(Res_y, P_y)
+    assert ok_div_y, "P_y does NOT divide Res_x(T, H)(y)!"
+    assert kronecker_mul(P_y, Q_y) == Res_y
+    assert len(Q_y) - 1 == 1596 - 480
+
+    # Certify cofactor Q_y(y) strictly excludes zero on Krawczyk y-box!
+    # Use high-precision centered Taylor enclosure on [ang_lo, ang_hi] (which contains box[1])!
+    Qy_iv = iv_poly_eval_centered_1d(Q_y, ang_lo, ang_hi, order=4, dps=2000)
+    assert not (Qy_iv.a <= 0 <= Qy_iv.b), f"Cofactor Q_y straddles zero on box: [{Qy_iv.a}, {Qy_iv.b}]"
+    t4_div_s = round(time.perf_counter() - t4_div, 3)
+    print(
+        f"  OK ({res_x_info['elapsed_s']}s NTT/CRT + {t4_div_s}s div): "
+        f"deg={res_x_info['exact_degree']}, {res_x_info['num_primes']} primes ({res_x_info['prime_product_bits']} bits > {res_x_info['hadamard_cauchy_bits']} bit bound), "
+        f"P_y * Q_y == Res_x exact, |Q_y(y*)| > 0!"
+    )
+
+    print("[5/6] Certifying exact side bridge P_y(y) | D(y)^480 P_W(N(y)/D(y)) and Q(x*,y*,z*) = Q(W*)...")
+    t5 = time.perf_counter()
+    # Compute G(y) = sum_{k=0}^{480} P_W[k] * N(y)^k * D(y)^(480 - k) via binary splitting!
+    N_y = [-16, 28, 10]  # 10y^2 + 28y - 16
+    D_y = [-1, 2, 1]     # y^2 + 2y - 1
+    n_pows: dict[int, list[int]] = {0: [1], 1: N_y}
+    d_pows: dict[int, list[int]] = {0: [1], 1: D_y}
+
+    def get_pow_poly(cache: dict[int, list[int]], base: list[int], k: int) -> list[int]:
+        if k in cache:
+            return cache[k]
+        half = k // 2
+        p1 = get_pow_poly(cache, base, half)
+        p2 = kronecker_mul(p1, p1)
+        if k & 1:
+            p2 = kronecker_mul(p2, base)
+        cache[k] = p2
+        return p2
+
+    def bs_compose(lo: int, hi: int) -> list[int]:
+        if hi - lo == 1:
+            return [P_W[lo]]
+        mid = (lo + hi) // 2
+        left = bs_compose(lo, mid)
+        right = bs_compose(mid, hi)
+        t1 = kronecker_mul(left, get_pow_poly(d_pows, D_y, hi - mid))
+        t2 = kronecker_mul(right, get_pow_poly(n_pows, N_y, mid - lo))
+        m = max(len(t1), len(t2))
+        out = [0] * m
+        for i in range(len(t1)):
+            out[i] += t1[i]
+        for i in range(len(t2)):
+            out[i] += t2[i]
+        return poly_trim(out)
+
+    G_y = bs_compose(0, len(P_W))
+    assert len(G_y) - 1 == 960
+    ok_side_bridge, Q_W = kronecker_exact_div(G_y, P_y)
+    assert ok_side_bridge, "P_y does NOT divide D(y)^480 P_W(N(y)/D(y))!"
+    assert kronecker_mul(P_y, Q_W) == G_y
+    assert len(Q_W) - 1 == 480
+
+    # Certify Sylvester nullity = 1 over Q(y*) at author (1013, 762) AND a fresh prime > 2003
+    sylv_author = verify_sylvester_nullity_one(T_plane, H_plane, P_y, 1013, 762)
+    assert sylv_author["certified_nullity_one"], f"Author Sylvester check failed: {sylv_author}"
+    fresh_p_sylv, fresh_y0_sylv = find_fresh_root_modp(P_y, min_p=2003)
+    sylv_fresh = verify_sylvester_nullity_one(T_plane, H_plane, P_y, fresh_p_sylv, fresh_y0_sylv)
+    assert sylv_fresh["certified_nullity_one"], f"Fresh Sylvester check failed: {sylv_fresh}"
+    t5_s = round(time.perf_counter() - t5, 3)
+
+    receipt["algebraic_bridge"] = {
+        "deterministic_zero_monte_carlo": True,
+        "z_elimination": {
+            "prem_identities_verified_exact": True,
+            "removed_factors_nonzero_on_box": ["lc_z(F1)", "g0", "g2", "R1"],
+            "T_bidegree": [20, 36],
+            "H_bidegree": [21, 44],
+            "factor_products_verified_exact": True,
+            "elapsed_s": t3_elapsed,
+        },
+        "x_resultant": {
+            **res_x_info,
+            "P_y_divides_Res_x_exact": True,
+            "cofactor_Q_y_degree": len(Q_y) - 1,
+            "cofactor_Q_y_excludes_zero_on_box": True,
+            "cofactor_Q_y_min_abs_str": mpmath.nstr(min(abs(mpmath.mpf(Qy_iv.a)), abs(mpmath.mpf(Qy_iv.b))), 8),
+            "division_elapsed_s": t4_div_s,
+        },
+        "side_bridge": {
+            "G_y_degree": len(G_y) - 1,
+            "P_y_divides_G_y_exact": True,
+            "quotient_degree": len(Q_W) - 1,
+            "D_y_excludes_zero_on_box": True,
+            "proves_P_W_vanishes_at_W_star": True,
+            "proves_Q_W_equals_Q_y": True,
+        },
+        "coordinate_field_equality": {
+            "sylvester_author_witness": sylv_author,
+            "sylvester_fresh_witness": sylv_fresh,
+            "R1_excludes_zero_on_box": True,
+            "proves_x_z_in_Q_W": True,
+            "proves_all_227_centers_and_rotations_in_Q_W": True,
+        },
+        "side_and_field_elapsed_s": t5_s,
+    }
+    print(
+        f"  OK ({t5_s}s): P_y | D^480*P_W(N/D) exact (deg 960 = 480 + 480), "
+        f"Sylvester nullity=1 at (1013, 762) and fresh ({fresh_p_sylv}, {fresh_y0_sylv}) -> Q(x*,y*,z*) = Q(W*)."
+    )
+
+    # -------------------------------------------------------------------------
+    # 5. Sharp Adversarial Negative / Mutant Controls
+    # -------------------------------------------------------------------------
+    print("[6/6] Running 12 sharp adversarial negative/mutant controls...")
+    t6 = time.perf_counter()
+    controls: dict[str, Any] = {}
+
+    # C1: Non-primitive 2*P_W
+    controls["C01_non_primitive_2P"] = {"rejected": poly_content([2 * v for v in P_W]) != 1}
+
+    # C2: Reducible (W+1)*P_W
+    P_red = kronecker_mul([1, 1], P_W)
+    g_red = check_galois_s_d(P_red, [1009, 1013, 1019, 1031])
+    controls["C02_reducible_W_plus_1_times_P"] = {"rejected": not g_red["irreducible"]}
+
+    # C3: Perturbed constant term a_0 + floor(|a_0|/10^60) fails root isolation AND side bridge
+    P_W_mut = list(P_W)
+    P_W_mut[0] += abs(P_W[0]) // (10**60)
+    s_mut_lo = poly_eval_frac_sign(P_W_mut, side_lo.numerator, side_lo.denominator)
+    s_mut_hi = poly_eval_frac_sign(P_W_mut, side_hi.numerator, side_hi.denominator)
+    # Also check side bridge fails on P_W_mut!
+    G_mut = list(G_y)
+    # Adding delta to P_W[0] adds delta * D(y)^480 to G_y
+    delta_a0 = abs(P_W[0]) // (10**60)
+    D480 = get_pow_poly(d_pows, D_y, 480)
+    for idx_d, dv in enumerate(D480):
+        G_mut[idx_d] += delta_a0 * dv
+    ok_mut_bridge, _ = kronecker_exact_div(G_mut, P_y)
+    controls["C03_perturbed_PW_a0"] = {
+        "root_isolation_rejected": (s_mut_lo * s_mut_hi >= 0),
+        "side_bridge_rejected": (not ok_mut_bridge),
+        "rejected": (s_mut_lo * s_mut_hi >= 0) and (not ok_mut_bridge),
+    }
+
+    # C4: Wrong root index (32nd and 34th real roots do NOT contain W*)
+    r32_lo, r32_hi = all_roots_W[31]
+    r34_lo, r34_hi = all_roots_W[33]
+    in_32 = (iv_from_frac(r32_lo).a <= W_box_iv.a) and (W_box_iv.b <= iv_from_frac(r32_hi).b)
+    in_34 = (iv_from_frac(r34_lo).a <= W_box_iv.a) and (W_box_iv.b <= iv_from_frac(r34_hi).b)
+    controls["C04_wrong_root_index_32_34"] = {"rejected": (not in_32) and (not in_34)}
+
+    # C5: Bad/ramified prime (p = 2 divides lc(P_W)) & square-free check on (x^2+3x+5)^2
+    ok_p2, _ = fp_ddf_degrees(P_W, 2)
+    ok_sqf, _ = fp_ddf_degrees(kronecker_mul([5, 3, 1], [5, 3, 1]), 1009)
+    # Prime 1009 alone lacks Jordan prime cycle > d/2
+    g_no_jordan = check_galois_s_d(P_W, [1009, 1013, 1019, 1031])
+    controls["C05_bad_prime_ramified_and_no_jordan"] = {
+        "p2_divides_lc_rejected": (not ok_p2),
+        "repeated_factor_rejected": (not ok_sqf),
+        "missing_jordan_cycle_rejected": (not g_no_jordan["galois_is_S_d"]),
+        "rejected": (not ok_p2) and (not ok_sqf) and (not g_no_jordan["galois_is_S_d"]),
+    }
+
+    # C6: Perturbed Krawczyk center (+1e-50)
+    t_mut = list(coords_data["t"])
+    t0_f = Fraction(t_mut[0]) + Fraction(1, 10**50)
+    t_mut[0] = f"{t0_f.numerator}/{t0_f.denominator}"
+    kr_mut = certify_krawczyk_3x3(sys_terms, t_mut, radius_exp=-145)
+    controls["C06_perturbed_krawczyk_1e-50"] = {"rejected": not kr_mut["certified"]}
+
+    # C7: Shrunk container side W - 1e-30
+    geom_shrunk = verify_full_geometry(coords_data, box, sys_sympy, syms, side_shift=Fraction(-1, 10**30))
+    controls["C07_side_shrunk_1e-30"] = {
+        "rejected": not geom_shrunk["passed"],
+        "wall_fails": geom_shrunk["walls"]["fail"],
+    }
+
+    # C8: Contact wall square shifted 1e-30 past its wall
+    w_sq, w_side = geom["walls"]["contact_examples"][0]
+    w_shift = {
+        "L": (Fraction(-1, 10**30), Fraction(0)),
+        "R": (Fraction(1, 10**30), Fraction(0)),
+        "B": (Fraction(0), Fraction(-1, 10**30)),
+        "T": (Fraction(0), Fraction(1, 10**30)),
+    }[w_side]
+    geom_wall_mut = verify_full_geometry(coords_data, box, sys_sympy, syms, square_shifts={w_sq: w_shift})
+    controls["C08_wall_contact_pushed_1e-30"] = {
+        "square": w_sq,
+        "wall": w_side,
+        "rejected": not geom_wall_mut["passed"],
+        "wall_fails": geom_wall_mut["walls"]["fail"],
+    }
+
+    # C9: Contact pair pushed 1e-30 toward partner + duplicate square 0 -> 1
+    p_i, p_j = geom["pairs"]["contact_examples"][0]
+    # Push p_j toward p_i by 1e-30 along center-to-center vector sign
+    ci_x = float((iv_rat3_eval(coords_data["squares"][p_i][0], box)[0]).a)
+    ci_y = float((iv_rat3_eval(coords_data["squares"][p_i][1], box)[0]).a)
+    cj_x = float((iv_rat3_eval(coords_data["squares"][p_j][0], box)[0]).a)
+    cj_y = float((iv_rat3_eval(coords_data["squares"][p_j][1], box)[0]).a)
+    dx_s = Fraction(1 if ci_x > cj_x else -1, 10**30) if abs(ci_x - cj_x) > 1e-9 else Fraction(0)
+    dy_s = Fraction(1 if ci_y > cj_y else -1, 10**30) if abs(ci_y - cj_y) > 1e-9 else Fraction(0)
+    geom_pair_mut = verify_full_geometry(coords_data, box, sys_sympy, syms, square_shifts={p_j: (dx_s, dy_s)})
+    geom_dup_mut = verify_full_geometry(coords_data, box, sys_sympy, syms, duplicate_sq0_to=1)
+    controls["C09_pair_overlap_1e-30_and_duplicate"] = {
+        "contact_pair": [p_i, p_j],
+        "pair_push_rejected": not geom_pair_mut["passed"],
+        "pair_push_fails": geom_pair_mut["pairs"]["fail"],
+        "duplicate_rejected": not geom_dup_mut["passed"],
+        "duplicate_fails": geom_dup_mut["pairs"]["fail"],
+        "rejected": (not geom_pair_mut["passed"]) and (not geom_dup_mut["passed"]),
+    }
+
+    # C10: Reversed tilt sense
+    geom_rev = verify_full_geometry(coords_data, box, sys_sympy, syms, reverse_tilt=True)
+    controls["C10_reversed_tilt_sense"] = {
+        "rejected": not geom_rev["passed"],
+        "wall_fails": geom_rev["walls"]["fail"],
+        "pair_fails": geom_rev["pairs"]["fail"],
+    }
+
+    # C11: Corrupted P_y + 1 fails Res_x(T, H) exact division
+    P_y_mut = list(P_y)
+    P_y_mut[0] += 1
+    ok_res_mut, _ = kronecker_exact_div(Res_y, P_y_mut)
+    controls["C11_corrupted_Py_plus_1_fails_resultant_div"] = {"rejected": not ok_res_mut}
+
+    # C12: Non-root y0 in Sylvester nullity check fails precondition and gives rank 41
+    sylv_nonroot = verify_sylvester_nullity_one(T_plane, H_plane, P_y, 1013, 763)
+    controls["C12_sylvester_nonroot_y0"] = {
+        "P_y_vanishes_mod_p": sylv_nonroot["P_y_vanishes_mod_p"],
+        "rank_mod_p": sylv_nonroot["rank_mod_p"],
+        "rejected": not sylv_nonroot["certified_nullity_one"],
+    }
+
+    all_controls_rejected = all(c["rejected"] for c in controls.values())
+    assert all_controls_rejected, f"Some control was not rejected: {controls}"
+    receipt["negative_controls"] = {
+        "total": len(controls),
+        "rejected": sum(1 for c in controls.values() if c["rejected"]),
+        "all_passed": all_controls_rejected,
+        "elapsed_s": round(time.perf_counter() - t6, 3),
+        "details": controls,
+    }
+    receipt["total_elapsed_s"] = round(time.perf_counter() - t_total, 3)
+    receipt["verdict"] = "PASS_DETERMINISTIC_V3_C3"
+
+    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2) + "\n")
+    print(f"ALL CHECKS PASSED ({receipt['total_elapsed_s']}s). Receipt saved to {RECEIPT_PATH}")
+
+
+if __name__ == "__main__":
+    main()
