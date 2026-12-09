@@ -2739,3 +2739,38 @@ repositories:
       claim 0143 of the finite simple Bol loops notes, touching five files under
       notes/finite-simple-bol-loops/ alone. Zero square-packing files changed; nothing
       to import.
+  # The evening sweep of 9 December 2026, lane t1209b (think-4lqe).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: db4638ed694dfc9376e94732127ec80571ec5166
+    read_on: '2026-12-09'
+    bead: think-t6c0
+    note: >-
+      One commit of 9 December (21:43:57Z) past the ea30ecbc read, touching four files
+      under attachments/. It adds n31-wall-extension.zip (133,502 bytes), the certificate
+      jlevy/squares#1177 (21:47:46Z) reports for s(31) > 11956481/2000000, which
+      think-t6c0 owns until a packet pins it. It replaces exact-293.zip with a copy
+      (5,282,215 bytes) that differs from the pinned ea30ecbc copy in one member alone,
+      n293/degree-293/SHA256SUMS, whose quick.py and side.py lines are corrected, as the
+      author's comment on jlevy/squares#1163 (issuecomment-7566927575) says. It adds
+      SHA256SUMS lines for exact-146.zip, exact-227-polynomial.zip, exact-293.zip and the
+      new archive, and four README rows. All 23 manifest entries pass; exact-146.zip and
+      exact-227-polynomial.zip are unchanged, and the packets of T-376 to T-378 pin
+      ea30ecbc, which still serves the submitted bytes.
+  - url: https://github.com/jlevy/squares
+    read_through: ea16b91ba32d4d29660eb5f2e463304c00788f78
+    read_on: '2026-12-09'
+    note: >-
+      Main through #1176: the commits of 9 December past the 05f7e6e read, the six merged
+      pull requests #1168, #1169, #1171 and #1174 to #1176. They carry the 9 December
+      triage, two site fixes, T-366's promotion to V3/C3 and the stage 7 receipts for
+      #1112, #1127 and #1163, and main retains all of it. Nothing to import.
+  - url: https://github.com/Mira-Cult/math
+    read_through: e4b885d57577f38bb6429751fed4e85bcf03abc0
+    read_on: '2026-12-09'
+    note: >-
+      Three commits of 9 December (10:57:01Z to 11:25:49Z) past the 0706e40 read: e62952d
+      reconciles the Bol-loop claim catalogue with claim 0143 (two files under
+      notes/finite-simple-bol-loops/); daeba40 and e4b885d publish a Lean development on
+      a unary Turing machine and the consistency of PA under
+      turing-machines/stair-unary-halter/ (156 files), with README lines. Zero
+      square-packing files changed; nothing to import.
