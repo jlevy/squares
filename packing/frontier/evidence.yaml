@@ -72250,3 +72250,162 @@ evidence:
       replay in E-de-winter-1060-lower-replay; therefore classified as sampled/premise confirmation and
       sets no independent C3 rung on its own.
     source_reviewed: '2026-12-07'
+  - id: E-n146-de-winter-1163-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 146
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    certificate: packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), archive attachments/exact-146.zip (6,049,573 bytes, SHA-256
+      99ceb1fd81f842cd3e59fe9c3c8f4bc2c3ec13350c40a354c98da32b10051878, pinned by digest
+      under OR-18), reports that the exact algebraic side of Evan Daniel's registered
+      146-square packing T-187 is root #35 of 56 real roots of a primitive irreducible
+      degree-2,128 integer polynomial P_146(W) (height 2,489 digits) with full symmetric
+      Galois group S_2128, exact coordinate field Q(W) for all 146 squares, and a global
+      35-tile/24-contact obstruction. No new layout or unrestricted optimality is claimed.
+      This entry records the external report; deterministic clean-room verification is in
+      E-n146-de-winter-1163-review-exact-side.
+    source_reviewed: '2026-12-08'
+  - id: E-n146-de-winter-1163-review-exact-side
+    claim: derived-structure
+    scope:
+      n_values:
+      - 146
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    certificate: packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    replay: Extract attachments/exact-146.zip at commit ea30ecbcba55d850a79e73ada272201b958922dc,
+      compile ddf_fp_cleanroom.cpp and verify_1163_resultant_bridge.cpp with clang++ -O3
+      -std=c++17, and run the frozen clean-room Python 3.14.7 scripts in
+      packing/resources/web/de-winter-1163-review-2026-12-08/programs/ with gmpy2, mpmath,
+      numpy, sympy, and scipy.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1163-review-polys
+    - V-de-winter-1163-review-geometry
+    - V-de-winter-1163-review-resultant
+    - V-de-winter-1163-review-angular
+    - V-de-winter-1163-review-standing
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm,
+          irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019,
+          1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real
+          roots, angle root #23, side root #35), exact angular elimination to bivariate.json,
+          deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344
+          evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json
+          ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs,
+          coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise
+          competing-axis blocking and positive dual stresses), standing-house comparison
+          against W-known-best-n146, and sharp negative controls
+    limitations: Run on 8 December 2026 by the blind Stage 4 review (Gemini family,
+      think-t610) with clean-room Python 3.14.7 and C++17 programs written before reading
+      any producer script, log, or registered case file, with zero python-flint and zero
+      Monte Carlo steps. Trusts CPython 3.14.7, Apple clang++ 21.0.0, gmpy2 2.3.1, mpmath
+      1.3.0, numpy 2.5.2, sympy 1.14.0, and scipy 1.17.1 (post-freeze assignment only).
+      Compares competing-axis blocking and dual-stress positivity pointwise at the
+      stationary endpoint without replaying uniform box-wide interval-Newton integration
+      over the declared 10^-8/10^-9 open-contact neighborhood boxes (review F-3).
+      Establishes no unrestricted lower bound or global optimality for s(146).
+    source_reviewed: '2026-12-08'
+  - id: E-n293-de-winter-1163-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 293
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    certificate: packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), archive attachments/exact-293.zip (5,282,187 bytes, SHA-256
+      dab6c8098e630c8d0d0387a6ac6d34b0ef419028a62ec92d19f80e5d35122d07, pinned by digest
+      under OR-18), reports that the exact algebraic side of Evan Daniel's registered
+      293-square packing T-271 is a real root of a primitive irreducible degree-2,717
+      integer polynomial P_293(S) (height 3,901 digits) with full symmetric Galois group
+      S_2717, exact coordinate field Q(S) for all 293 squares, infeasibility of all 3
+      non-physical real conjugates in (3/16, 3/8), and a global fold obstruction on two
+      disjoint 20-tile/18-contact sets. No new layout or unrestricted optimality is
+      claimed; the unrequested n293-local/ bundle inside exact-293.zip is excluded from
+      #1163 (review F-3). This entry records the external report; deterministic clean-room
+      verification is in E-n293-de-winter-1163-review-exact-side.
+    source_reviewed: '2026-12-08'
+  - id: E-n293-de-winter-1163-review-exact-side
+    claim: derived-structure
+    scope:
+      n_values:
+      - 293
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    certificate: packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    replay: Extract attachments/exact-293.zip at commit ea30ecbcba55d850a79e73ada272201b958922dc,
+      compile ddf_fp_cleanroom.cpp and verify_1163_resultant_bridge.cpp with clang++ -O3
+      -std=c++17, and run the frozen clean-room Python 3.14.7 scripts in
+      packing/resources/web/de-winter-1163-review-2026-12-08/programs/ with gmpy2, mpmath,
+      numpy, sympy, and scipy.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1163-review-polys
+    - V-de-winter-1163-review-geometry
+    - V-de-winter-1163-review-resultant
+    - V-de-winter-1163-review-angular
+    - V-de-winter-1163-review-bisection
+    - V-de-winter-1163-review-standing
+    independence:
+      coverage:
+        extent: full
+        unit: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm,
+          irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019,
+          1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and
+          exact count of 4 real roots on (3/16, 3/8), exact angular elimination to
+          bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant
+          divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing,
+          240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance
+          geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S),
+          infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact
+          disjointness and global fold obstruction on both 20-tile/18-contact sets
+          (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved,
+          plus pointwise competing-axis blocking and positive dual stresses), standing-house
+          comparison against W-known-best-n293, and sharp negative controls
+    limitations: Run on 8 December 2026 by the blind Stage 4 review (Gemini family,
+      think-t610) with clean-room Python 3.14.7 and C++17 programs written before reading
+      any producer script, log, or registered case file, with zero python-flint and zero
+      Monte Carlo steps. Trusts CPython 3.14.7, Apple clang++ 21.0.0, gmpy2 2.3.1, mpmath
+      1.3.0, numpy 2.5.2, sympy 1.14.0, and scipy 1.17.1 (post-freeze assignment only).
+      Does not verify the unrequested n293-local/ unrestricted local-minimality bundle
+      packaged inside exact-293.zip, and checks competing-axis blocking and positive dual
+      stresses pointwise at the stationary endpoint without replaying uniform box-wide
+      interval-Newton integration over the declared 5e-5/2.5e-5 open-contact neighborhood
+      boxes (review F-3). Establishes no unrestricted lower bound or global optimality for
+      s(293).
+    source_reviewed: '2026-12-08'

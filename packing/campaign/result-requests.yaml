@@ -41698,3 +41698,66 @@ issues:
       audited line by line, purely algebraic Proposition 5.1, 0 escape tokens across all
       103 .lean files; V0/C1 pending ~2-10 min local Lean 4.36.0 replay -> V3/C3, S3
       formalization covering T-083 and T-084).
+  - number: 1163
+    title: "n = 146 and n = 293 — exact sides, minimal polynomials and Galois groups for Evan Daniel's layouts"
+    author: JoostdeWinter
+    opened: '2026-12-08'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter's exact algebraic characterizations of Evan Daniel's standing
+      packings at n = 146 (T-187, degree 2,128, S_2128, exact coordinate field Q(W),
+      global 35-tile/24-contact obstruction) and n = 293 (T-271, degree 2,717, S_2717,
+      exact coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in
+      (3/16, 3/8), and global fold obstruction on two disjoint 20-tile/18-contact sets)
+      are registered as T-376 and T-377 (exact-side, V3/C3, S3). Every load-bearing step
+      was independently and deterministically verified clean-room by the blind Stage 4
+      review of 8 December 2026 (22/22 sharp negative controls rejected, zero python-flint,
+      zero Monte Carlo steps). No new layout or bound improvement is claimed; the
+      unrequested n293-local/ bundle inside exact-293.zip is outside #1163's scope.
+    read_through: '2026-12-08T20:22:44Z'
+    results:
+    - key: n146-t187-degree-2128-exact-side
+      claim: >-
+        The exact algebraic side of T-187 (12.583782190151860342166670775175...,
+        1.25837821901707e-19 below T-187's rational house side) is root #35 of 56 real
+        roots of a primitive irreducible degree-2,128 integer polynomial P_146(W) with
+        Galois group S_2128, all 146 squares in Q(W), and a global 35-tile/24-contact
+        obstruction.
+      source: body
+      register:
+      - T-376
+    - key: n293-t271-degree-2717-exact-side
+      claim: >-
+        The exact algebraic side of T-271 (17.623065212060701770457333594948...,
+        1.76230652121027e-19 below T-271's rational house side) is a real root of a
+        primitive irreducible degree-2,717 integer polynomial P_293(S) with Galois group
+        S_2717, all 293 squares in Q(S), all 3 non-physical real conjugates in (3/16, 3/8)
+        infeasible, and a global fold obstruction on two disjoint 20-tile/18-contact sets.
+      source: body
+      register:
+      - T-377
+    beads:
+    - think-t610
+    answer_bead: think-t610
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin by the issue: JoostdeWinter/square-packing at
+      ea30ecbcba55d850a79e73ada272201b958922dc (2026-12-08T20:20:11Z), archives
+      attachments/exact-146.zip (6,049,573 bytes, SHA-256
+      99ceb1fd81f842cd3e59fe9c3c8f4bc2c3ec13350c40a354c98da32b10051878) and
+      attachments/exact-293.zip (5,282,187 bytes, SHA-256
+      dab6c8098e630c8d0d0387a6ac6d34b0ef419028a62ec92d19f80e5d35122d07), both pinned by
+      commit and SHA-256 only under OR-18 in
+      packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/. Clean-room
+      review and unified receipt are in
+      docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md and
+      packing/resources/web/de-winter-1163-review-2026-12-08/. Scope exclusions (F-3):
+      unrequested n293-local/ inside exact-293.zip is not registered under #1163, and
+      open-contact checks are scoped to pointwise stationary-endpoint verification. Layout
+      credits stay with Evan Daniel (T-187; T-271 after Chris Deotte's multi-gadget
+      method). Issue #1163 credits OpenAI GPT 6.2 (inner READMEs name OpenAI Codex; commit
+      ea30ecbc carries Claude Opus 5.5 trailer; F-5). Stage 7 closing reply will be posted
+      after merge and live deployment.
