@@ -914,10 +914,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # the finder and two improvers. Since the intake of 19 October 2026 the lower line is
     # Hosono's fine-net certificate of 16 October, 853/100, replayed as T-205, whose
     # source record credits "Hosono after Tokoharu and Levy".
+    # Since 7 December 2026 the lower line is Joost de Winter's issue-1060 bound
+    # (T-375), replayed here.
     68: (
         ("Couzo et al., GitHub (confirmed T-174)", "external", "verified"),
         (
-            "Hosono after Tokoharu and Levy 2026, GitHub (confirmed T-205)",
+            "de Winter after Hosono et al. 2026, GitHub (confirmed T-375)",
             "external",
             "verified",
         ),
@@ -930,10 +932,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # until 3 October 2026, when the replayed linear certificate of 2 October was recorded
     # (T-080); on PR 305's line it was Karakuş's from 2 October (T-083) until the two lines
     # merged.
+    # Since 7 December 2026 the lower line is Joost de Winter's issue-1060 bound
+    # (T-375), replayed here.
     101: (
         ("Friedman & Ellsworth, Squares in Squares (reported)", "external", "reported"),
         (
-            "Hosono after Tokoharu, Levy et al. 2026 (confirmed T-073, T-080)",
+            "de Winter after Hosono et al. 2026, GitHub (confirmed T-375)",
             "external",
             "verified",
         ),
@@ -999,8 +1003,9 @@ def test_the_recorded_register_gives_these_lines(n: int) -> None:
         # sqverify-fast, raised both again (T-105, T-108), and both rose once more when
         # their fine-net certificates' census replays of 4 November were mapped (T-233 at
         # n = 26 on 4 November, T-132 at n = 29 in the pass of 17 November).
-        (26, "Hosono after Tokoharu and Levy", "GitHub", "T-233"),
-        (29, "Hosono after Tokoharu and Levy", "GitHub", "T-132"),
+        # Both rose again on 7 December 2026 under Joost de Winter's issue-1060 suite (T-375).
+        (26, "de Winter after Hosono et al.", "GitHub", "T-375"),
+        (29, "de Winter after Hosono et al.", "GitHub", "T-375"),
     ],
 )
 def test_promoted_external_bounds_keep_the_sources_credit(
@@ -1025,7 +1030,7 @@ def test_promoted_external_bounds_keep_the_sources_credit(
     assert lower["result"] is None
     assert lower["confirmed_by"] == [entry]
     source = _register().sources[lower["source_key"]]
-    if n in (11, 26, 29):
+    if n == 11:
         assert author == source.credited
     else:
         assert author == source.short_credit
@@ -1077,15 +1082,16 @@ RECORDED_LINKS: dict[tuple[int, str], tuple[list[str], list[str]]] = {
     # Karakuş's general bound since 2026-10-02, read here; its Proposition 5.1 machine-checked
     # here since 2026-10-06. n = 101 stood here until its linear certificate's replay was
     # recorded (T-080) on 3 October.
-    (106, "lower"): (["T-083"], ["T-083"]),
-    (101, "lower"): (["T-073", "T-080"], ["T-073", "T-080"]),
+    (106, "lower"): (["T-375"], ["T-375"]),
+    (101, "lower"): (["T-375"], ["T-375"]),
     # This project's own bound, established rather than confirmed, was T-030's until
     # 2026-10-02 (`test_a_novel_first_party_bound_cites_this_project_and_its_result` keeps
     # that shape); then Hosono's rectangle bound, which T-045 replays, until 2026-10-05;
     # then its mixed bound on a declared net, which T-096 replays, until 2026-10-06; then
-    # its bound on a finer declared net, which sqverify-fast decides (T-099), and later
-    # that day its check2 bound on the finest net yet, decided the same way (T-102).
-    (18, "lower"): (["T-102"], ["T-102"]),
+    # its bound on a finer declared net, which sqverify-fast decides (T-099), then later
+    # that day its check2 bound on the finest net yet (T-102), and since 7 December 2026
+    # Joost de Winter's issue-1042 lower bound (T-374).
+    (18, "lower"): (["T-374"], ["T-374"]),
 }
 
 
@@ -1273,7 +1279,7 @@ def test_the_star_marks_recent_results_whoever_proved_them() -> None:
     # (T-079); the credit names the lineage the source names.
     assert lines[12]["text"] == "unnir after Daniel, Ryu, Levy 2026, GitHub"
     assert lines[18]["recent"]
-    assert lines[18]["text"] == "Hosono after Tokoharu, Levy et al. 2026, GitHub"
+    assert lines[18]["text"] == "de Winter after Hosono, Levy 2026, GitHub"
     assert all(line["recent"] for line in lines.values() if line and line["basis"] == "project")
     assert not lines[6]["recent"]  # Kearney and Shiu 2002
 
@@ -1325,8 +1331,23 @@ def test_the_corrections_on_record_are_recent_and_name_nagamochi_2005() -> None:
     # replayed and reviewed #1134 cut-and-insert lower bounds (T-362) took n = 132
     # and n = 133 off Karakuş's strip bound; 202 since 7 December, when Jiahao He's
     # derived lower bounds (#1116, T-365) took n = 110 to 112 and 122 to 126 off
-    # Karakuş's strip bound.
-    assert len(corrected) == 202
+    # Karakuş's strip bound; 162 since 7 December, when de Winter's replayed #1060
+    # non-T-180 bounds (T-375) lifted 40 more counts off Karakuş's strip bound.
+    assert len(corrected) == 162
+    t375_karakus_lifted = {
+        106,
+        107,
+        *range(113, 116),
+        *range(128, 132),
+        *range(134, 139),
+        *range(160, 164),
+        *range(187, 191),
+        *range(216, 220),
+        *range(247, 251),
+        *range(279, 284),
+        *range(314, 319),
+    }
+    assert not t375_karakus_lifted & set(corrected)
     assert 37 not in corrected
     assert 61 not in corrected
     assert 108 not in corrected

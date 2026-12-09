@@ -2146,6 +2146,41 @@ in [wlo2-n27-1130-review-2026-12-06](web/wlo2-n27-1130-review-2026-12-06/README.
 non-upstream code, proofs, and computations under `wlo2`’s direction with no human
 review.
 
+## De Winter’s November 2026 Non-`T-180` Lower-Bound Corpus (#1039, #1041, #1042, #1060)
+
+- **[de Winter lower bounds 1039 2026-11-19]** records Joost de Winter’s 56 reweighted
+  rectangle, heterogeneous-core, and mixed-projection lower bounds ($n = 19\text{–}148$,
+  [jlevy/squares#1039](https://github.com/jlevy/squares/issues/1039),
+  `lower-bounds-56.zip` SHA-256 `9641ca15…` at `JoostdeWinter/square-packing@21d944c4`,
+  MIT), supporting [T-372](../frontier/RESULTS.md) (`V3/C3`, `S3`; $n = 19$ current on
+  `main`), with compact Wave B1 replay and control receipts in
+  [web/de-winter-lower-bounds-2026-11-19/](web/de-winter-lower-bounds-2026-11-19/README.md).
+- **[de Winter octagon lower bounds 1041 2026-11-19]** records Joost de Winter’s 34
+  standalone exact-rational octagon-gram lower bounds ($n = 50\text{–}137$,
+  [jlevy/squares#1041](https://github.com/jlevy/squares/issues/1041),
+  `JoostdeWinter/square-packing@21d944c4`, MIT), supporting
+  [T-373](../frontier/RESULTS.md) (`V3/C3`, `S3`; superseded in report order), with
+  independent frozen R1 sample receipts in
+  [web/de-winter-lower-r1-review-2026-11-20/](web/de-winter-lower-r1-review-2026-11-20/README.md).
+- **[de Winter issue 1042 lower bounds 2026-11-19]** records the 43 standalone
+  octagon-gram certificates and 6 derived repeated-strip, four-region envelope, and
+  corner-trim transfers of
+  [jlevy/squares#1042](https://github.com/jlevy/squares/issues/1042)
+  (`JoostdeWinter/square-packing@21d944c4` and comment `7020627554` at $n = 161$, MIT),
+  registered together with exclusive $n = 18, 20$ of
+  **[de Winter issue 1042 public replay 2026-11-20]** as [T-374](../frontier/RESULTS.md)
+  (`V3/C3`, `S3`), with R2 receipts in
+  [web/de-winter-1042-r2-review-2026-11-20/](web/de-winter-1042-r2-review-2026-11-20/README.md).
+- **[de Winter issue 1060 lower bounds 2026-11-21]** records Joost de Winter’s 95 active
+  non-`T-180` rational lower bounds across six proof families ($n = 26\text{–}318$,
+  [jlevy/squares#1060](https://github.com/jlevy/squares/issues/1060), Attachment D
+  `claims-final.csv`, four external ZIPs 57.83 MB kept by SHA-256 under `OR-18`, MIT),
+  supporting [T-375](../frontier/RESULTS.md) (`V3/C3`, `S4`), with Wave B2 replay
+  receipts in
+  [web/de-winter-1060-1063-2026-11-21/](web/de-winter-1060-1063-2026-11-21/README.md)
+  and the frozen Stage 4 clean-room premise verifier and receipt in
+  [web/de-winter-1060-review-2026-12-07/](web/de-winter-1060-review-2026-12-07/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

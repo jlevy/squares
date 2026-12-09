@@ -52,8 +52,9 @@ WIDTHS = (1280, 1024, 768, 390)
 #: since T-245 of 25 October. The verified bound beside the reported one was n = 51's,
 #: 37/5 and from the morning of 6 October 2977/400 (T-070), until sqverify-fast decided
 #: its own certificate (T-090) later that day, and then n = 96's, until T-191's cover
-#: proved s(96) = 10 on 2 November 2026; it is n = 104's since.
-CASES = (1, 5, 11, 12, 51, 70, 88, 104, 108, 230)
+#: proved s(96) = 10 on 2 November 2026; it was n = 104's until Wave B (T-375) raised
+#: n = 104 on 7 December 2026, and is n = 149's since.
+CASES = (1, 5, 11, 12, 51, 70, 88, 108, 149, 230)
 ROWS = [f"n-{n}" for n in CASES]
 #: The drawing's side before it had a column: 2.6rem.
 OLD_THUMB = 41.6
@@ -250,8 +251,8 @@ def test_a_fraction_shows_its_decimal_and_a_name_stays_whole(
     # November 2026. Since then it is n = 104, 257/25 by monotonicity from n = 101's
     # replayed linear certificate (T-073, T-080), beside its own reported bound of about
     # 10.2885.
-    assert rows["n-104"]["cells"][column("Verified lower")]["approx"] == ["= 10.28"]
-    assert rows["n-88"]["cells"][column("Reported lower")]["approx"] == ["= 9.62"]
+    assert rows["n-149"]["cells"][column("Verified lower")]["approx"] == ["= 12.24"]
+    assert rows["n-88"]["cells"][column("Reported lower")]["approx"] == ["= 9.649803"]
     assert all(cell["approx"] == [] for cell in rows["n-1"]["cells"])
     assert rows["n-11"]["cells"][column("Reported lower")]["broken"] == []
     for width in WIDTHS:
