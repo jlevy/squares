@@ -158,6 +158,16 @@ def test_processes_that_share_renders_make_each_once(
     assert calls == ["rendered", "rendered", "rendered"]
     text = rendered[0][1]
     assert second.referenced([text]) == first.referenced([text]) != {}
+    # A render that names a file this process added earlier, and adds nothing itself,
+    # still takes that file to a process that holds none of it.
+    current[0] = first
+    named = site_assets.script_tag(first.script("shared-render.js", PROGRAM), "later.html")
+    assert site_renders.shared("a later page", lambda: [("later.html", named)])
+    current[0] = third = site_assets.SiteAssets()
+    ((_, later),) = site_renders.shared("a later page", build)
+    assert later == named
+    assert third.referenced([later]) == first.referenced([later]) != {}
+    current[0] = second
     # Another render is another entry, and the journal says which were made.
     site_renders.shared("another page", build)
     journal = [
@@ -167,6 +177,8 @@ def test_processes_that_share_renders_make_each_once(
     assert [(line["key"], line["event"]) for line in journal] == [
         ("a page", "rendered"),
         ("a page", "reused"),
+        ("a later page", "rendered"),
+        ("a later page", "reused"),
         ("another page", "rendered"),
     ]
     assert all(line["seconds"] >= 0 and line["waited"] >= 0 for line in journal)

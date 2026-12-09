@@ -21,7 +21,7 @@ A worker of a parallel run is a process of its own and renders its own, unless t
 names a directory in `SHARED_RENDERS`. Then the processes that name it share one render
 of each page, of every result page, of the forwarders and of the case records' raw
 render: the first to ask renders under a lock and writes the text with the files the
-render added to the asset bundle, and the rest read both back. The gate's browser step
+render added to the asset bundle or its text names, and the rest read both back. The gate's browser step
 sets it for its xdist workers and its two serial commands, which had each been
 rendering the homepage (46 s of CPU: the record's load and every case's enclosing side)
 and the raw case records (32 s) for themselves, five processes in all (think-w5cx, think-4ogr;
@@ -123,13 +123,19 @@ def shared(key: str, build: Callable[[], Texts]) -> Texts:
         else:
             with assets.recorded() as added:
                 texts = build()
-            files = assets.files()
+            # What the render added, and what its text names: a renderer that keeps a
+            # file's name from an earlier render in this process (the math stylesheet)
+            # adds nothing the second time, and the reader may hold none of it.
+            files = {
+                **{output: assets.files()[output] for output in added},
+                **assets.referenced(text for _, text in texts),
+            }
             kept = {
                 "key": key,
                 "texts": texts,
                 "assets": {
                     output: base64.b64encode(files[output]).decode("ascii")
-                    for output in sorted(added)
+                    for output in sorted(files)
                 },
             }
             partial = entry.with_suffix(f".{os.getpid()}.partial")
