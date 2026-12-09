@@ -2360,11 +2360,23 @@ html[data-site-atlas-follow]
 .site-atlas-grid .site-atlas-scales {
   margin: 0;
 }
+.site-atlas-grid .site-atlas-ranges {
+  align-items: center;
+  margin: 0;
+}
+.site-atlas-grid .site-atlas-control-label {
+  color: var(--kpress-doc-muted);
+  font-weight: var(--site-font-weight-sans-medium, 500);
+  margin-inline-end: 0.4rem;
+}
 .site-atlas-grid .site-atlas-views[hidden],
 .site-atlas-grid .site-atlas-sizes[hidden],
 .site-atlas-grid .site-atlas-drawings[hidden],
 .site-atlas-grid .site-atlas-scales[hidden],
 .site-atlas-grid .site-atlas-legend[hidden] {
+  display: none;
+}
+.site-atlas-grid .site-atlas-ranges[hidden] {
   display: none;
 }
 /* The web atlas key shows angle colors and contact shades, centered as a group
@@ -2803,6 +2815,36 @@ html[data-site-atlas-view="triangle"] .site-atlas-grid:where([data-atlas-grid]) 
   font-size: var(--site-atlas-number-size);
   line-height: 1.15;
   margin-block-start: calc(var(--site-atlas-tile) * 0.04);
+}
+/* Viewport-sized Canvas 2D atlas stage when progressively enhanced with a pose bundle. */
+html .site-page .site-atlas-grid[data-atlas-canvas-active] .site-atlas-cells {
+  direction: ltr;
+  display: block;
+  overflow: visible;
+}
+html .site-page .site-atlas-grid[data-atlas-canvas-active] .site-atlas-row {
+  display: none;
+}
+.site-atlas-canvas-host {
+  position: relative;
+  width: 100%;
+}
+.site-atlas-canvas-stage {
+  overflow: hidden;
+  overscroll-behavior-x: none;
+  position: sticky;
+  top: 0;
+  touch-action: pan-y;
+  width: 100%;
+}
+.site-atlas-canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+.site-atlas-canvas:focus-visible {
+  outline: 2px solid var(--kpress-doc-accent);
+  outline-offset: -2px;
 }
 /* The film's panel for a case, which opens every case record as its visual summary
    (`.site-case-summary`, below) and a result's overview as its case (site-result.css):

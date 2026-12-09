@@ -7,6 +7,15 @@
   // With scripts disabled this marker is absent and every navigation link stays visible.
   root.dataset.siteNavEnhanced = "true";
   const query = new URLSearchParams(location.search);
+  const maxN = query.get("max-n") ?? "";
+  if (
+    /^\d+$/.test(maxN) &&
+    Number(maxN) >= 1 &&
+    Number(maxN) <= 10000 &&
+    /\/(atlas\.html|index\.html|frontier\.html)?$/.test(location.pathname)
+  ) {
+    root.setAttribute("data-site-atlas-max-n", String(Number(maxN)));
+  }
   if (location.pathname.endsWith("/atlas.html")) {
     root.setAttribute("data-site-atlas-view", query.get("atlas") === "grid" ? "grid" : "triangle");
     const scale = query.get("scale");

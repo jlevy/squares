@@ -3621,6 +3621,46 @@ def atlas_scale_tabs(panel: str = ATLAS_PANEL) -> str:
     )
 
 
+def atlas_range_tabs(
+    panel: str = ATLAS_PANEL,
+    *,
+    default_max_n: int,
+    available_max_n: int,
+    stops: tuple[int, ...] = (324, 1024),
+) -> str:
+    """Interactive case-horizon chooser (1..324, 1..1024, etc.) when multiple stops exist.
+
+    Returns an empty string when fewer than two stops fall within `available_max_n`,
+    keeping the `n = 1..324` controls markup unchanged until extended data is wired.
+    """
+    if available_max_n < 1:
+        raise ValueError(f"available_max_n must be >= 1, got {available_max_n}")
+    effective_default = max(1, min(default_max_n, available_max_n))
+    effective_stops = tuple(
+        sorted(
+            {stop for stop in stops if 1 <= stop <= available_max_n}
+            | {effective_default, available_max_n}
+        )
+    )
+    if len(effective_stops) <= 1:
+        return ""
+    tabs = "".join(
+        f'<button type="button" role="tab" id="atlas-range-{stop}" '
+        f'data-atlas-range-tab="{stop}" '
+        f'aria-selected="{"true" if stop == effective_default else "false"}" '
+        f'aria-controls="{panel}"'
+        f"{'' if stop == effective_default else ' tabindex="-1"'}>"
+        f"1\u2013{stop}</button>"
+        for stop in effective_stops
+    )
+    return (
+        f'<div class="site-tabs site-chooser-small site-atlas-ranges" role="tablist" '
+        f'aria-label="Atlas range" data-atlas-ranges data-atlas-panel="{panel}">'
+        f'<span class="site-atlas-control-label" aria-hidden="true">Range</span>'
+        f"{tabs}</div>"
+    )
+
+
 def atlas_legend() -> str:
     """The web key explains angle colors and contact shades, one item per column."""
     from devtools.atlas_legend import LegendItem, atlas_color_items  # noqa: PLC0415
@@ -3739,7 +3779,13 @@ def _atlas_rows() -> tuple[list[str], str, int]:
     return rows, positions, max_n
 
 
-def atlas_grid(*, homepage: bool = False) -> str:
+def atlas_grid(
+    *,
+    homepage: bool = False,
+    default_max_n: int | None = None,
+    available_max_n: int | None = None,
+    pose_bundle: str | None = None,
+) -> str:
     """Every tracked case's known-best packing, n = 1 to 324, as a grid of drawings,
     each a link to its case record. With scripts, a cell opens the page's one case
     popover instead (`overview/case-popover.js`), which shows the case's record as its
@@ -3780,11 +3826,41 @@ def atlas_grid(*, homepage: bool = False) -> str:
     tiles.
     """
     from devtools.render_case_pages import case_popover  # noqa: PLC0415
+    from devtools.site_horizons import resolve_page_horizon  # noqa: PLC0415
 
     panel = "homepage-atlas-cells" if homepage else ATLAS_PANEL
     preview = " data-atlas-preview" if homepage else ""
     home_class = " site-homepage-atlas" if homepage else ""
     rows, positions, max_n = _atlas_rows()
+    horizon = resolve_page_horizon(
+        "homepage" if homepage else "atlas",
+        corpus_max_n=max_n,
+        available_override=available_max_n,
+    )
+    effective_available = horizon.available_max_n
+    effective_default = (
+        max(1, min(default_max_n, effective_available))
+        if default_max_n is not None
+        else horizon.default_max_n
+    )
+    range_tabs = (
+        atlas_range_tabs(
+            panel,
+            default_max_n=effective_default,
+            available_max_n=effective_available,
+            stops=horizon.range_stops,
+        )
+        if horizon.allow_toggle
+        else ""
+    )
+    extra_cells_attrs = ""
+    if effective_available > 324 or range_tabs:
+        extra_cells_attrs += (
+            f' data-atlas-default-max-n="{effective_default}"'
+            f' data-atlas-available-max-n="{effective_available}"'
+        )
+    if pose_bundle is not None:
+        extra_cells_attrs += f' data-atlas-pose-bundle="{_esc(pose_bundle)}"'
     # The triangle's one-line key ("Each row ends at a perfect square…") stood after the
     # tiles, and the line under the expander ("Every case from n = 1 to 324 is also in
     # the frontier survey, and each has a case record.") after that, until 2026-10-02
@@ -3802,10 +3878,10 @@ def atlas_grid(*, homepage: bool = False) -> str:
         f'data-atlas-drawing="regularized" data-atlas-grid{preview}>'
         '<div class="site-atlas-controls" data-atlas-controls>'
         f"{atlas_view_tabs(panel)}{atlas_size_tabs(panel)}{atlas_scale_tabs(panel)}"
-        f"{atlas_drawing_tabs(panel)}"
+        f"{atlas_drawing_tabs(panel)}{range_tabs}"
         f"{atlas_legend()}</div>"
-        f'<div class="site-atlas-cells" id="{panel}" data-atlas-max-n="{max_n}" '
-        f'style="{positions}">'
+        f'<div class="site-atlas-cells" id="{panel}" data-atlas-max-n="{effective_default}"'
+        f'{extra_cells_attrs} style="{positions}">'
         f"{''.join(rows)}</div>{fallback}</div>{case_popover()}"
     )
 

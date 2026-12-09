@@ -8,6 +8,7 @@
   const sizes = grid?.querySelector("[data-atlas-sizes]");
   const scales = grid?.querySelector("[data-atlas-scales]");
   const drawings = grid?.querySelector("[data-atlas-drawings]");
+  const ranges = grid?.querySelector("[data-atlas-ranges]");
   // Without the views' script the static tiles stay as the stylesheet sets them, every
   // case a link to its record.
   if (
@@ -33,6 +34,12 @@
   const rawMaxN = cells.dataset.atlasMaxN ?? grid.dataset.atlasMaxN ?? "";
   const parsedMaxN = /^\d+$/.test(rawMaxN) ? Number(rawMaxN) : 0;
   const maxN = parsedMaxN >= 1 ? parsedMaxN : images.length;
+  const poseBundle = cells.dataset.atlasPoseBundle ?? grid.dataset.atlasPoseBundle ?? "";
+  /** @type {SiteAtlasCanvasApi | undefined} */
+  const canvasApi = globalThis.SiteAtlasCanvas;
+  const useCanvas = poseBundle !== "" && typeof canvasApi === "object" && canvasApi !== null;
+  /** @type {AtlasCanvasController | null} */
+  let canvasController = null;
   // Decode visible and near-viewport rows first with bounded concurrency. Keep draining
   // off-screen rows at or below 324 cases for full readiness compatibility, while leaving
   // far off-screen rows lazy on larger corpora until scrolling or navigation approaches them.
@@ -122,7 +129,7 @@
 
   const enqueueVisible = () => {
     schedulePending = false;
-    if (!readyToPrepare) {
+    if (!readyToPrepare || canvasController !== null) {
       return;
     }
     const viewportHeight = window.innerHeight || 900;
@@ -183,7 +190,22 @@
     sizes: sizes instanceof HTMLElement ? sizes : null,
     scales: scales instanceof HTMLElement ? scales : null,
     drawings: drawings instanceof HTMLElement ? drawings : null,
-    onDrawingChange: () => {
+    ranges: ranges instanceof HTMLElement ? ranges : null,
+    externalLayout: useCanvas,
+    onViewChange: (next) => {
+      canvasController?.setView(next);
+    },
+    onSizeChange: (next) => {
+      canvasController?.setSize(next);
+    },
+    onScaleChange: (next) => {
+      canvasController?.setScale(next);
+    },
+    onDrawingChange: (next) => {
+      if (canvasController !== null) {
+        canvasController.setDrawing(next === "original" ? "original" : "regularized");
+        return;
+      }
       generation += 1;
       inFlight = 0;
       readyToPrepare = true;
@@ -198,8 +220,60 @@
       queued.clear();
       schedule();
     },
+    onRangeChange: (next) => {
+      if (canvasController !== null) {
+        void canvasController.setMaxN(next).catch(() => {});
+        return;
+      }
+      schedule();
+    },
     scoped,
   });
+
+  if (useCanvas && typeof canvasApi === "object" && canvasApi !== null) {
+    const rawInitialMaxN = cells.dataset.atlasMaxN ?? "";
+    const initialMaxN = /^\d+$/.test(rawInitialMaxN) ? Number.parseInt(rawInitialMaxN, 10) : maxN;
+    /** @type {AtlasView} */
+    const initialView = grid.dataset.atlasView === "grid" ? "grid" : "triangle";
+    const rawSize = grid.dataset.atlasSize;
+    /** @type {AtlasSize} */
+    const initialSize =
+      rawSize === "medium" || rawSize === "large" || rawSize === "xlarge" ? rawSize : "small";
+    const rawScale = grid.dataset.atlasScale;
+    /** @type {AtlasScale} */
+    const initialScale = rawScale === "fixed" || rawScale === "global" ? rawScale : "row";
+    /** @type {AtlasDrawingMode} */
+    const initialDrawing = grid.dataset.atlasDrawing === "original" ? "original" : "regularized";
+    const followEnabled =
+      document.documentElement.hasAttribute("data-site-atlas-follow") &&
+      !grid.hasAttribute("data-atlas-size-explicit") &&
+      initialView === "triangle";
+    grid.dataset.atlasCanvasActive = "true";
+    canvasController = canvasApi.mount({
+      block: grid,
+      cells,
+      tabs: null,
+      sizes: null,
+      scales: null,
+      drawings: null,
+      ranges: null,
+      bundleUrl: poseBundle,
+      initialView,
+      initialSize,
+      initialScale,
+      initialDrawing,
+      initialMaxN,
+      follow: followEnabled,
+      scoped,
+    });
+    void canvasController.ready.catch(() => {
+      canvasController?.destroy();
+      canvasController = null;
+      delete grid.dataset.atlasCanvasActive;
+      readyToPrepare = true;
+      schedule();
+    });
+  }
 
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule, { passive: true });
@@ -212,10 +286,14 @@
         "data-atlas-size",
         "data-atlas-scale",
         "data-atlas-follow",
+        "data-atlas-range",
       ],
     });
   }
   void views.fontsReady.then(() => {
+    if (canvasController !== null) {
+      return;
+    }
     readyToPrepare = true;
     schedule();
   });
@@ -227,6 +305,15 @@
   const reveal = (hash) => {
     if (!/^#atlas-n-\d+$/.test(hash)) {
       return false;
+    }
+    if (canvasController !== null) {
+      const targetN = Number.parseInt(hash.slice("#atlas-n-".length), 10);
+      if (!(targetN >= 1)) {
+        return false;
+      }
+      canvasController.hold();
+      canvasController.scrollToCase(targetN);
+      return true;
     }
     const tile = document.getElementById(hash.slice(1));
     if (!(tile instanceof HTMLAnchorElement) || !cells.contains(tile)) {

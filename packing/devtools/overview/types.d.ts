@@ -117,6 +117,8 @@ interface SiteAtlasViewApi {
   searchForSize(search: string, size: AtlasSize): string;
   scaleOf(search: string): AtlasScale;
   searchForScale(search: string, scale: AtlasScale): string;
+  maxNOf(search: string, defaultMaxN: number, stops: readonly number[]): number;
+  searchForMaxN(search: string, maxN: number, defaultMaxN: number): string;
   rowRatio(n: number, side: number): number;
   largestSide(sides: readonly number[]): number;
   stepTo(key: string, from: number, count: number): number;

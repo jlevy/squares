@@ -9,11 +9,24 @@ interface SiteAtlasParts {
   tabs: HTMLElement | null;
   sizes: HTMLElement | null;
   /** Keep view/size state local; geometry and FLIP remain shared with the dedicated Atlas. */
-  scoped?: boolean;
-  scales?: HTMLElement | null;
-  drawings?: HTMLElement | null;
+  scoped?: boolean | undefined;
+  scales?: HTMLElement | null | undefined;
+  drawings?: HTMLElement | null | undefined;
+  ranges?: HTMLElement | null | undefined;
+  defaultMaxN?: number | undefined;
+  rangeStops?: readonly number[] | undefined;
+  /** Let an external renderer (such as `SiteAtlasCanvas`) own tile layout, FLIP, and follow. */
+  externalLayout?: boolean | undefined;
   /** Restart preparation for the sources selected by the drawing chooser. */
-  onDrawingChange?: () => void;
+  onDrawingChange?: ((drawing?: "regularized" | "original") => void) | undefined;
+  /** Notify caller when layout view changes. */
+  onViewChange?: ((view: AtlasView) => void) | undefined;
+  /** Notify caller when tile size changes. */
+  onSizeChange?: ((size: AtlasSize) => void) | undefined;
+  /** Notify caller when drawing scale changes. */
+  onScaleChange?: ((scale: AtlasScale) => void) | undefined;
+  /** Notify caller when the active case horizon (`max-n`) changes. */
+  onRangeChange?: ((maxN: number) => void) | undefined;
 }
 
 /** A mounted block's two acts: arrange the triangle for the width, and change the

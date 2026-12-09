@@ -640,3 +640,102 @@ void test("The pan sets off from rest and meets its path with no lag and no corn
   const speeds = Array.from({ length: 101 }, (_, at) => speed(at / 100));
   assert.ok(speeds.every((value) => value >= 0 && value < 1.4));
 });
+
+void test("maxNOf selects valid range stops and falls back to defaultMaxN on invalid queries", () => {
+  const stops = [324, 1024];
+  assert.equal(atlas.maxNOf("", 324, stops), 324);
+  assert.equal(atlas.maxNOf("?max-n=324", 324, stops), 324);
+  assert.equal(atlas.maxNOf("?max-n=1024", 324, stops), 1024);
+  assert.equal(atlas.maxNOf("?max-n=324", 1024, stops), 324);
+  assert.equal(atlas.maxNOf("?atlas=grid&max-n=1024&size=large", 324, stops), 1024);
+  for (const invalid of [
+    "?max-n=",
+    "?max-n=0",
+    "?max-n=-324",
+    "?max-n=500",
+    "?max-n=abc",
+    "?max-n=1024.5",
+    "?max-n=1024px",
+  ]) {
+    assert.equal(atlas.maxNOf(invalid, 324, stops), 324, invalid);
+  }
+  assert.equal(atlas.maxNOf("?max-n=1024", 324, []), 324);
+});
+
+void test("searchForMaxN omits the default horizon, preserves other params, and round-trips", () => {
+  assert.equal(atlas.searchForMaxN("", 324, 324), "");
+  assert.equal(atlas.searchForMaxN("", 1024, 324), "?max-n=1024");
+  assert.equal(atlas.searchForMaxN("?max-n=1024", 324, 324), "");
+  assert.equal(
+    atlas.searchForMaxN("?atlas=grid&size=large", 1024, 324),
+    "?atlas=grid&size=large&max-n=1024",
+  );
+  assert.equal(
+    atlas.searchForMaxN("?atlas=grid&max-n=1024&size=large&scale=fixed", 324, 324),
+    "?atlas=grid&size=large&scale=fixed",
+  );
+  assert.equal(atlas.searchForMaxN("?scale=fixed&max-n=324", 1024, 1024), "?scale=fixed");
+  assert.equal(atlas.searchForMaxN("?scale=fixed", 324, 1024), "?scale=fixed&max-n=324");
+  const stops = [324, 1024];
+  for (const base of ["", "?atlas=grid&size=medium", "?scale=global&max-n=1024"]) {
+    for (const defaultMaxN of stops) {
+      for (const target of stops) {
+        const next = atlas.searchForMaxN(base, target, defaultMaxN);
+        assert.equal(atlas.maxNOf(next, defaultMaxN, stops), target);
+      }
+    }
+  }
+});
+
+const EMBED_SOURCE = readFileSync(
+  new URL("../../../devtools/overview/embed.js", import.meta.url),
+  "utf8",
+);
+
+/**
+ * Run `embed.js` against a synthetic location and return the attributes written on `<html>`.
+ * @param {string} search
+ * @param {string} [pathname]
+ * @returns {Record<string, string>}
+ */
+function runEmbed(search, pathname = "/atlas.html") {
+  /** @type {Record<string, string>} */
+  const attributes = {};
+  vm.runInContext(
+    EMBED_SOURCE,
+    vm.createContext({
+      URLSearchParams,
+      location: { search, pathname, hash: "" },
+      matchMedia: () => ({ matches: false }),
+      document: {
+        documentElement: {
+          dataset: {},
+          /** @param {string} name @param {string} value */
+          setAttribute(name, value) {
+            attributes[name] = value;
+          },
+        },
+        addEventListener() {},
+      },
+    }),
+  );
+  return attributes;
+}
+
+void test("embed.js pre-paint bootstrap honors valid ?max-n= on atlas/home/frontier pages only", () => {
+  for (const pathname of [
+    "/atlas.html",
+    "/index.html",
+    "/",
+    "/frontier.html",
+    "/squares/atlas.html",
+    "/squares/frontier.html",
+  ]) {
+    assert.equal(runEmbed("?max-n=1024", pathname)["data-site-atlas-max-n"], "1024", pathname);
+    assert.equal(runEmbed("?max-n=324", pathname)["data-site-atlas-max-n"], "324", pathname);
+  }
+  for (const invalid of ["", "?max-n=0", "?max-n=abc", "?max-n=-5", "?max-n=10001", "?max-n=1.5"]) {
+    assert.equal(runEmbed(invalid, "/atlas.html")["data-site-atlas-max-n"], undefined, invalid);
+  }
+  assert.equal(runEmbed("?max-n=1024", "/results.html")["data-site-atlas-max-n"], undefined);
+});
