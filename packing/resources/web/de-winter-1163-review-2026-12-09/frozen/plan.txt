@@ -1,0 +1,110 @@
+Blind stage-4 review plan, lane r1163, bead think-d3vt
+Subject: jlevy/squares issue 1163 (Joost de Winter, 8 Dec 2026): exact sides, minimal
+polynomials and Galois groups for Evan Daniel's layouts at n = 146 (T-187) and n = 293 (T-271).
+Frozen 9 Dec 2026, before any source program (*.py, *.cpp), log or verification transcript
+in the two archives was opened.
+
+Read so far (data and prose only): the issue text; the archive file listings; README.md,
+REGISTRATION.md of n146; README.md of n293, n293/degree-293, n293/contact-obstructions and
+n293-local; the key names and first entries of the JSON data files (system.json,
+reduced.json, the two side and two angle coefficient arrays, P.json, bivariate.json,
+contact-set*.json, f0.json, F.json, pivots*.json, back293.json, angle-roots.json,
+angle-real-roots.json). Not read: every .py, .cpp, .txt transcript, .log, SUBMISSION.md.
+
+Custody
+  source repo  github.com/JoostdeWinter/square-packing, commit
+               ea30ecbcba55d850a79e73ada272201b958922dc
+  exact-146.zip  6,049,573 bytes  sha256 99ceb1fd81f842cd3e59fe9c3c8f4bc2c3ec13350c40a354c98da32b10051878
+  exact-293.zip  5,282,187 bytes  sha256 dab6c8098e630c8d0d0387a6ac6d34b0ef419028a62ec92d19f80e5d35122d07
+  Register sides (exact rationals on main): T-187 12583782190151860342292508597077/10^30,
+  T-271 17623065212060701770633564247069/10^30.
+
+Claims under test (data, not trusted), each to get an evidential status
+  C-a  the side polynomial (146: degree 2,128; 293: degree 2,717) has a root at the stated
+       side, the root is isolated, and it agrees with the register's side.
+  C-b  the side polynomial is primitive and irreducible over Q.
+  C-c  its Galois group is the full symmetric group.
+  C-d  every centre and basis vector lies in Q(side); the exact layout is a packing.
+  C-e  under the stated orientation, centre-projection and signed-contact hypotheses
+       (146: 24 contacts on 35 tiles; 293: 18 contacts on each of two disjoint 20-tile
+       sets) the container side is at least the attained value.
+
+Method, clean room (own programs; CPython 3.14, gmpy2, mpmath.iv, numpy, sympy; no
+python-flint in a clean-room step; nothing imported from sqpack, devtools or the source)
+  M1 (C-a) exact integer evaluation of P at rational bracket ends lo < hi of width
+     <= 1e-60 around the stated digits: sign change; interval Taylor bound P' != 0 on
+     [lo, hi]; so exactly one simple root there. Compare with the register's rational:
+     report register - root with sign, and the number of agreeing decimals.
+     A global real-root count is attempted only if one Taylor shift measures under 60 s;
+     otherwise it is recorded not examined.
+  M2 (C-b, C-c) own distinct-degree factorisation over F_p (Frobenius matrix on numpy
+     int64, own gcd), validated on products of known irreducibles and against
+     sympy on random polynomials of degree <= 60. Primes are mine: ascending from
+     10007, skipping any p dividing the leading coefficient or with gcd(P, P') != 1.
+     Stop rule per polynomial: stop when all three hold, else at 60 primes, then the
+     missing part is recorded undecided:
+       (i) the intersection over primes of the subset-sum sets of factor degrees is {0, d};
+       (ii) some prime gives an odd permutation (d - number of factors odd);
+       (iii) some prime gives a factor of prime degree l with d/2 < l <= d - 3
+            (hence an l-cycle after powering; transitive + such a cycle is primitive;
+            Jordan gives A_d; with (ii) S_d).
+     After unblinding, the source's own primes (146: 19, 41, 103, 107; 293: 23, 43, 53,
+     59, 67, 71) are factored with the same program and compared with its stated degrees.
+     The angle polynomials get the same treatment at the same primes; equal degree
+     multisets with the side polynomial are expected if Q(angle) = Q(side).
+  M3 (bridge, part of C-d) exact identity in Z[x]: F_angle(x) divides
+     Den(x)^d * P_side(Num(x)/Den(x)) for the stated rational maps
+     (146: W = (7a^2-22a-13)/(a^2-2a-1); 293: S = (10b^4-28b^3-8b^2-32b-18)/(b^4-2b^3-2b-1)),
+     by exact division; and the map of the isolated angle root lands in the M1 bracket.
+     With C-b this gives Q(side) = Q(angle) and that the mapped angle root is the M1 root.
+  M4 (C-d geometry) parse system.json (pose rows [r,h,m,j], classes, signs, free tiles);
+     put every stored value in an interval of radius 1e-120; for every wall (4n) and every
+     unordered pair decide by interval arithmetic: strictly clear, touching (|margin| <
+     1e-100, margin interval straddles 0), or overlapping. Touching items are then matched
+     symbolically: the cleared gap polynomial must be identically zero, or a unit multiple
+     ((1+t^2) powers, constants) of one system.json polynomial, or follow from the
+     entailed linear relations; count matched and unmatched. The stored point is checked
+     against system.json and reduced.json polynomials (all enclose zero at 1e-100) and a
+     Krawczyk test is run on the reduced system with its multipliers if it is square.
+     Outcome wording fixed now: "decided" only where both the interval step and the
+     symbolic matching close with zero unmatched; otherwise "decided to within 1e-98,
+     exact contacts not all matched" with the counts.
+  M5 (C-d field) interval Euclid: at the isolated angle root (enclosed to >= 2,000 digits),
+     run the remainder sequence of the bivariate projection and its derivative in the
+     eliminated variable; every pivot must exclude zero down to a linear remainder; that
+     places the second half-angle in Q(first). The same for the third and fourth
+     half-angles from the reduced angular equations if the remainders are linear.
+     Slides: each is a rational function of side and half-angles if the pivot lists
+     (pivots.json / back293.json) have pivots excluding zero at the point. The claim that
+     the projection and its derivative vanish at the physical point is the upstream
+     elimination; it is sampled modulo fresh primes (roots of the projection lift to
+     common roots of the angular equations; non-roots do not), not re-derived.
+  M6 (C-e) decided here: the attained layout satisfies each listed signed contact with
+     the stated signs as a true supporting contact (interval + M4 matching); the listed
+     tiles and contact rows are as counted; the elimination "contacts imply the side
+     relation" is re-derived exactly (linear elimination of the slides over Q(t), sympy,
+     30-minute cap; fallback: exact rational sampling at >= 20 random parameter points);
+     the elementary step "side < attained forces the first angle into the stated
+     interval" is re-derived by hand in exact arithmetic. Sampled here: absence of real
+     points of the projection curve in that interval, by exact Sturm counts at >= 200
+     rational abscissae spread over the interval (146: 3/16 < a < a*; 293: the stated b
+     range), plus whatever the source's exceptional abscissa is. The source's full
+     branch-exclusion (resultant reconstruction over hundreds of primes, bisection
+     rectangles) and its local "contacts may open" interval proofs are replayed with the
+     source's own programs after unblinding, in a separate venv with python-flint 0.9.0,
+     and are reported as replayed, not as independently re-derived.
+  Out of scope, to be said plainly: n293-local (unrestricted local minimality with 1,108
+     inequalities) and the real-conjugate table are in the archive but not in the issue
+     text; they are listed for the owner and not reviewed beyond a replay if time allows.
+
+Budget: 8 CPU-hours total; any single computation is stopped at 30 minutes and recorded
+undecided. The degree-2,717 factorisation is first measured on one prime.
+
+Decision rules
+  accepted         C-a, C-b, C-c decided clean room for both counts, the bridge M3 exact,
+                   and no control fails;
+  accepted with    as above, with C-d or C-e parts sampled or replayed only: each part
+  recorded limits  named with its status;
+  not accepted     any of C-a, C-b, C-c refuted, or a control passes that should fail.
+Evidence words: decided (deterministic, clean room), sampled (clean room, not exhaustive),
+replayed (source's program, run here), read (prose only), not examined.

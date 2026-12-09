@@ -1,0 +1,25 @@
+{
+  "frozen": "2026-12-09",
+  "lane": "r1163",
+  "controls": [
+    {"id": "K1", "target": "M1", "mutation": "add 1 to the constant coefficient of the side polynomial", "expected": "refused: no sign change on the stated bracket or the bracket ends are both nonzero with equal sign"},
+    {"id": "K2", "target": "M1", "mutation": "add 1 to the coefficient of x^(d/2) (the middle coefficient)", "expected": "refused: no sign change on the stated bracket"},
+    {"id": "K3", "target": "M1", "mutation": "wrong root: the bracket moved up by 1e-40 (its width stays <= 1e-60)", "expected": "refused: no sign change"},
+    {"id": "K4", "target": "M1", "mutation": "wrong root: the register's own rational side as a zero-width bracket", "expected": "refused: P(register side) != 0, with its sign reported"},
+    {"id": "K5", "target": "M2", "mutation": "reducible decoy: (x + 1) * P", "expected": "irreducibility refused at every prime: every subset-sum set contains 1"},
+    {"id": "K6", "target": "M2", "mutation": "reducible decoy: P1(x) * P2(x), two random irreducible-looking integer polynomials of degrees 1000 and 1128 (146) with 64-bit coefficients", "expected": "irreducibility refused: 1000 survives every subset-sum intersection"},
+    {"id": "K7", "target": "M2", "mutation": "non-symmetric decoy: Q(x^2) for a random integer Q of degree 300 (degree 600, imprimitive)", "expected": "S_d refused: no prime-degree factor above d/2 at any of 60 primes"},
+    {"id": "K8", "target": "M2", "mutation": "non-primitive: 2 * P", "expected": "refused as non-primitive"},
+    {"id": "K9", "target": "M2", "mutation": "a prime dividing the discriminant: P replaced by its reduction with a forced double root (multiply by (x - 3)^2)", "expected": "prime skipped as non-squarefree at every prime; no degree pattern accepted"},
+    {"id": "K10", "target": "M3", "mutation": "add 1 to the constant coefficient of the angle polynomial", "expected": "exact division leaves a nonzero remainder"},
+    {"id": "K11", "target": "M3", "mutation": "change one numerator coefficient of the rational map (146: 7 -> 8; 293: 10 -> 11)", "expected": "nonzero remainder"},
+    {"id": "K12", "target": "M4", "mutation": "shrink the side by 1e-30 with all else fixed", "expected": "wall overlaps reported"},
+    {"id": "K13", "target": "M4", "mutation": "copy tile 0's pose onto tile 1", "expected": "pair overlap reported"},
+    {"id": "K14", "target": "M4", "mutation": "perturb the first half-angle value by 1e-50", "expected": "system polynomials no longer enclose zero; touching items become overlaps or gaps"},
+    {"id": "K15", "target": "M5", "mutation": "interval Euclid run at a different real root of the angle polynomial, or at root + 1e-30", "expected": "the final remainder does not vanish at the stored second half-angle"},
+    {"id": "K16", "target": "M6", "mutation": "flip one sign (sg) in one listed signed contact", "expected": "equality residual is not zero at the attained point"},
+    {"id": "K17", "target": "M6", "mutation": "replace one listed contact pair by a non-touching pair of the same classes", "expected": "equality residual is not zero at the attained point"},
+    {"id": "K18", "target": "M6", "mutation": "Sturm scan run on an interval that contains the attained angle", "expected": "real points of the projection curve are found (the scan is not vacuous)"}
+  ],
+  "rule": "A control passes when the checker refuses as stated. Any control that is not refused is reported as a finding and blocks an accepted verdict for the method it targets."
+}
