@@ -1,0 +1,1184 @@
+#!/usr/bin/env python3
+"""Clean-room verifier (Part 1) for Issue #1163:
+Minimal polynomials, irreducibility, S_d Galois groups, exact angle-to-side
+norm identities, root isolation, real-root counts, and negative controls for
+n = 146 (degree 2,128) and n = 293 (degree 2,717).
+
+Zero imports from sqpack, devtools, python-flint, or any producer script.
+"""
+from __future__ import annotations
+
+import concurrent.futures
+import gzip
+import hashlib
+import json
+import math
+import os
+import resource
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+from fractions import Fraction
+
+
+@contextmanager
+def both_dps(dps: int):
+    old_mp, old_iv = mpmath.mp.dps, mpmath.iv.dps
+    mpmath.mp.dps = dps
+    mpmath.iv.dps = dps
+    try:
+        yield
+    finally:
+        mpmath.mp.dps = old_mp
+        mpmath.iv.dps = old_iv
+from pathlib import Path
+
+import gmpy2
+from gmpy2 import mpz
+import mpmath
+
+sys.set_int_max_str_digits(0)
+
+REVIEW_DIR = Path("/Volumes/spud-ext3/squares-intake-2026-12-06/review-1163")
+UPSTREAM_REPO = REVIEW_DIR / "upstream/square-packing"
+UNPACKED = REVIEW_DIR / "unpacked"
+RECEIPT_PATH = REVIEW_DIR / "cleanroom-1163-part1-receipt.json"
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while chunk := f.read(1 << 20):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_poly_gz(path: Path) -> list[mpz]:
+    with gzip.open(path, "rt") as f:
+        raw = json.load(f)
+    coeffs = [mpz(str(c)) for c in raw]
+    while len(coeffs) > 1 and coeffs[-1] == 0:
+        coeffs.pop()
+    return coeffs
+
+
+def poly_content(coeffs: list[mpz]) -> mpz:
+    g = mpz(0)
+    for c in coeffs:
+        g = gmpy2.gcd(g, c)
+        if g == 1:
+            return mpz(1)
+    return abs(g)
+
+
+def poly_height_info(coeffs: list[mpz]) -> dict:
+    m = max(abs(c) for c in coeffs)
+    return {
+        "degree": len(coeffs) - 1,
+        "leading_sign": 1 if coeffs[-1] > 0 else (-1 if coeffs[-1] < 0 else 0),
+        "content": str(poly_content(coeffs)),
+        "max_abs_bits": int(m.bit_length()),
+        "max_abs_digits": len(str(m)),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Fast exact Z[x] arithmetic using Kronecker packing into gmpy2.mpz
+# ---------------------------------------------------------------------------
+
+def zpoly_trim(a: list[mpz]) -> list[mpz]:
+    i = len(a)
+    while i > 1 and a[i - 1] == 0:
+        i -= 1
+    return a[:i] if i > 0 else [mpz(0)]
+
+
+def zpoly_add(a: list[mpz], b: list[mpz]) -> list[mpz]:
+    la, lb = len(a), len(b)
+    n = max(la, lb)
+    out = [mpz(0)] * n
+    for i in range(n):
+        va = a[i] if i < la else mpz(0)
+        vb = b[i] if i < lb else mpz(0)
+        out[i] = va + vb
+    return zpoly_trim(out)
+
+
+def zpoly_sub(a: list[mpz], b: list[mpz]) -> list[mpz]:
+    la, lb = len(a), len(b)
+    n = max(la, lb)
+    out = [mpz(0)] * n
+    for i in range(n):
+        va = a[i] if i < la else mpz(0)
+        vb = b[i] if i < lb else mpz(0)
+        out[i] = va - vb
+    return zpoly_trim(out)
+
+
+def zpoly_mul(a: list[mpz], b: list[mpz]) -> list[mpz]:
+    a = zpoly_trim(a)
+    b = zpoly_trim(b)
+    if (len(a) == 1 and a[0] == 0) or (len(b) == 1 and b[0] == 0):
+        return [mpz(0)]
+    if len(a) == 1:
+        c = a[0]
+        return [c * x for x in b]
+    if len(b) == 1:
+        c = b[0]
+        return [x * c for x in a]
+    if min(len(a), len(b)) <= 16:
+        out = [mpz(0)] * (len(a) + len(b) - 1)
+        for i, ai in enumerate(a):
+            if ai:
+                for j, bj in enumerate(b):
+                    if bj:
+                        out[i + j] += ai * bj
+        return zpoly_trim(out)
+    # Kronecker substitution with signed offset (two's complement / balanced base B = 2^W)
+    ma = max(abs(x) for x in a)
+    mb = max(abs(x) for x in b)
+    bound = min(len(a), len(b)) * ma * mb
+    W = int(bound.bit_length()) + 2  # ensure 2^(W-1) > bound
+    # Pack signed integers using base 2^W: negative coeffs borrow 1 from next digit
+    # Simpler & exact: pack positive and negative parts separately (4 muls? No, 2-term split:
+    # A = A_pos - A_neg, B = B_pos - B_neg => 4? No! Even better: balanced borrow encoding in O(n)!)
+    # Let's use balanced base 2^W encoding directly:
+    # Represent sum c_i * 2^(W*i). When unpacking: take mod 2^W; if >= 2^(W-1), subtract 2^W and add 1 to carry!
+    half = mpz(1) << (W - 1)
+    mask = (mpz(1) << W) - 1
+
+    def pack(p: list[mpz]) -> mpz:
+        # Build via byte/bit chunks? Even simpler: divide-and-conquer packing in O(n log n)
+        # or binary tree pack (avoids O(n^2) integer shifts!).
+        def rec(lo: int, hi: int) -> mpz:
+            if hi - lo == 1:
+                return p[lo]
+            mid = (lo + hi) // 2
+            left = rec(lo, mid)
+            right = rec(mid, hi)
+            return left + (right << (W * (mid - lo)))
+        return rec(0, len(p))
+
+    pa = pack(a)
+    pb = pack(b)
+    prod = pa * pb
+    n_out = len(a) + len(b) - 1
+    # Unpack recursively in O(n log n) with balanced sign adjustment!
+    # Wait: with signed inputs, prod can be negative if leading coeffs have opposite signs.
+    # For clean balanced unpacking, work with non-negative shifted values or split sign:
+    # Actually balanced unpacking handles arbitrary signed prod!
+    # Let's unpack recursively by splitting at mid with borrow propagation:
+    # Wait: if we split prod = low + high * 2^(W*mid), low in [0, 2^(W*mid)-1],
+    # notice if coefficient mid-1 was negative, it borrowed 1 from high!
+    # So recursive split ONLY needs to check top bit of low (bit W*mid - 1): if set,
+    # low -= 2^(W*mid) and high += 1! That works identically at every tree node!!
+    def unpack(val: mpz, length: int) -> list[mpz]:
+        if length == 1:
+            return [val]
+        mid = length // 2
+        shift = W * mid
+        low = val & ((mpz(1) << shift) - 1)
+        high = val >> shift
+        if (low >> (shift - 1)) & 1:
+            low -= mpz(1) << shift
+            high += 1
+        return unpack(low, mid) + unpack(high, length - mid)
+
+    res = unpack(prod, n_out)
+    return zpoly_trim(res)
+
+
+def zpoly_shift(coeffs: list[mpz], s: int) -> list[mpz]:
+    """Compute P(x + s) for integer s using divide-and-conquer binary splitting."""
+    n = len(coeffs)
+    # Precompute powers of (x + s): pow_cache[k] = (x + s)^k on demand
+    pow_cache: dict[int, list[mpz]] = {0: [mpz(1)], 1: [mpz(s), mpz(1)]}
+
+    def get_pow(k: int) -> list[mpz]:
+        if k not in pow_cache:
+            half = k // 2
+            ph = get_pow(half)
+            sq = zpoly_mul(ph, ph)
+            if k & 1:
+                sq = zpoly_mul(sq, [mpz(s), mpz(1)])
+            pow_cache[k] = sq
+        return pow_cache[k]
+
+    def rec(lo: int, hi: int) -> list[mpz]:
+        if hi - lo == 1:
+            return [coeffs[lo]]
+        mid = (lo + hi) // 2
+        left = rec(lo, mid)
+        right = rec(mid, hi)
+        return zpoly_add(left, zpoly_mul(right, get_pow(mid - lo)))
+
+    return rec(0, n)
+
+
+# ---------------------------------------------------------------------------
+# Fast F_p[x] arithmetic using Kronecker packing + Barrett reduction
+# ---------------------------------------------------------------------------
+
+def fp_trim(a: list[int]) -> list[int]:
+    i = len(a)
+    while i > 0 and a[i - 1] == 0:
+        i -= 1
+    return a[:i]
+
+
+def fp_pack(a: list[int], W: int) -> mpz:
+    if not a:
+        return mpz(0)
+    # Pack non-negative ints < 2^W using big-endian bytes! (C-speed in Python!)
+    nbytes = W // 8
+    buf = bytearray(len(a) * nbytes)
+    # Little-endian byte order matches LSB = a[0]
+    for i, c in enumerate(a):
+        if c:
+            buf[i * nbytes:(i + 1) * nbytes] = int(c).to_bytes(nbytes, "little")
+    return mpz(int.from_bytes(buf, "little"))
+
+
+def fp_unpack(val: mpz, length: int, W: int, p: int) -> list[int]:
+    if val == 0 or length == 0:
+        return []
+    nbytes = W // 8
+    raw = int(val).to_bytes(max((int(val).bit_length() + 7) // 8, length * nbytes), "little")
+    out = [0] * length
+    mv = memoryview(raw)
+    for i in range(length):
+        v = int.from_bytes(mv[i * nbytes:(i + 1) * nbytes], "little")
+        out[i] = v % p
+    return fp_trim(out)
+
+
+def fp_mul(a: list[int], b: list[int], p: int) -> list[int]:
+    if not a or not b:
+        return []
+    la, lb = len(a), len(b)
+    if min(la, lb) <= 24:
+        out = [0] * (la + lb - 1)
+        for i, ai in enumerate(a):
+            if ai:
+                for j, bj in enumerate(b):
+                    out[i + j] += ai * bj
+        return fp_trim([x % p for x in out])
+    max_coeff = min(la, lb) * (p - 1) * (p - 1)
+    # Round W up to multiple of 8 bits
+    W = ((max_coeff.bit_length() + 7) // 8) * 8
+    if W < 32:
+        W = 32
+    prod = fp_pack(a, W) * fp_pack(b, W)
+    return fp_unpack(prod, la + lb - 1, W, p)
+
+
+def fp_add(a: list[int], b: list[int], p: int) -> list[int]:
+    la, lb = len(a), len(b)
+    n = max(la, lb)
+    out = [((a[i] if i < la else 0) + (b[i] if i < lb else 0)) % p for i in range(n)]
+    return fp_trim(out)
+
+
+def fp_sub(a: list[int], b: list[int], p: int) -> list[int]:
+    la, lb = len(a), len(b)
+    n = max(la, lb)
+    out = [((a[i] if i < la else 0) - (b[i] if i < lb else 0)) % p for i in range(n)]
+    return fp_trim(out)
+
+
+def fp_monic(a: list[int], p: int) -> list[int]:
+    a = fp_trim(a)
+    if not a:
+        return []
+    inv = pow(a[-1], p - 2, p)
+    return [(x * inv) % p for x in a]
+
+
+def fp_divmod_schoolbook(a: list[int], b: list[int], p: int) -> tuple[list[int], list[int]]:
+    a = list(fp_trim(a))
+    b = fp_trim(b)
+    db = len(b) - 1
+    if len(a) <= db:
+        return [], a
+    inv_lb = pow(b[-1], p - 2, p)
+    q = [0] * (len(a) - db)
+    for i in range(len(a) - 1, db - 1, -1):
+        c = a[i] % p
+        if c:
+            fac = (c * inv_lb) % p
+            q[i - db] = fac
+            base = i - db
+            for j in range(db + 1):
+                a[base + j] = (a[base + j] - fac * b[j]) % p
+    return fp_trim(q), fp_trim(a[:db])
+
+
+def fp_inv_mod_xk(a: list[int], k: int, p: int) -> list[int]:
+    """Compute a(x)^{-1} mod x^k using Newton iteration; requires a[0] % p != 0."""
+    g = [pow(a[0], p - 2, p)]
+    m = 1
+    while m < k:
+        m2 = min(2 * m, k)
+        # g <- g * (2 - a * g) mod x^m2
+        ag = fp_mul(a[:m2], g, p)[:m2]
+        two_minus_ag = [(-x) % p for x in ag]
+        if two_minus_ag:
+            two_minus_ag[0] = (2 + two_minus_ag[0]) % p
+        else:
+            two_minus_ag = [2 % p]
+        g = fp_mul(g, two_minus_ag, p)[:m2]
+        m = m2
+    return g
+
+
+class FpModContext:
+    """Fast Barrett reduction modulo a fixed monic polynomial f over F_p."""
+    def __init__(self, f_monic: list[int], p: int):
+        self.f = fp_trim(f_monic)
+        self.p = p
+        self.d = len(self.f) - 1
+        assert self.d >= 1 and self.f[-1] == 1
+        rev_f = list(reversed(self.f))
+        self.inv_rev_f = fp_inv_mod_xk(rev_f, self.d, p)
+
+    def rem(self, a: list[int]) -> list[int]:
+        a = fp_trim(a)
+        la = len(a)
+        d = self.d
+        if la <= d:
+            return a
+        if la - d <= 32:
+            return fp_divmod_schoolbook(a, self.f, self.p)[1]
+        k = la - d  # deg(q) + 1
+        if k > d:
+            # Handle arbitrarily large degree by chunking
+            inv_rf = fp_inv_mod_xk(list(reversed(self.f)), k, self.p)
+        else:
+            inv_rf = self.inv_rev_f[:k]
+        rev_a_top = [a[la - 1 - i] for i in range(k)]
+        rev_q = fp_mul(rev_a_top, inv_rf, self.p)[:k]
+        # Pad rev_q to length k before reversing!
+        if len(rev_q) < k:
+            rev_q = rev_q + [0] * (k - len(rev_q))
+        q = list(reversed(rev_q))
+        qf = fp_mul(q, self.f, self.p)
+        r = [(a[i] - (qf[i] if i < len(qf) else 0)) % self.p for i in range(d)]
+        return fp_trim(r)
+
+    def mul_mod(self, a: list[int], b: list[int]) -> list[int]:
+        return self.rem(fp_mul(a, b, self.p))
+
+    def pow_mod(self, base: list[int], exp: int) -> list[int]:
+        res = [1]
+        cur = self.rem(base)
+        e = exp
+        while e > 0:
+            if e & 1:
+                res = self.mul_mod(res, cur)
+            e >>= 1
+            if e > 0:
+                cur = self.mul_mod(cur, cur)
+        return res
+
+
+def fp_gcd(a: list[int], b: list[int], p: int) -> list[int]:
+    a = fp_trim(a)
+    b = fp_trim(b)
+    while b:
+        if len(a) - len(b) > 40 and len(b) > 40:
+            ctx = FpModContext(fp_monic(b, p), p)
+            r = ctx.rem(a)
+        else:
+            _, r = fp_divmod_schoolbook(a, b, p)
+        a, b = b, r
+    return fp_monic(a, p)
+
+
+def fp_deriv(a: list[int], p: int) -> list[int]:
+    return fp_trim([(i * a[i]) % p for i in range(1, len(a))])
+
+
+DDF_CPP = REVIEW_DIR / "ddf_fp_cleanroom.cpp"
+DDF_BIN = REVIEW_DIR / "ddf_fp_cleanroom"
+
+
+def fp_ddf_degrees(coeffs: list[mpz], p: int) -> dict:
+    """Verify p is prime, p does not divide leading coeff, f mod p is squarefree,
+    and compute exact distinct-degree factorization degree multiset via compiled clean-room C++17."""
+    t0 = time.perf_counter()
+    d = len(coeffs) - 1
+    if not gmpy2.is_prime(p):
+        return {"prime": p, "ok": False, "reason": "not_prime"}
+    if int(coeffs[-1] % p) == 0:
+        return {"prime": p, "ok": False, "reason": "divides_leading_coeff"}
+    payload = f"{p} {d} " + " ".join(str(int(c % p)) for c in coeffs) + "\n"
+    proc = subprocess.run([str(DDF_BIN)], input=payload, capture_output=True, text=True, check=True)
+    res = json.loads(proc.stdout.strip())
+    if not res.get("ok"):
+        res["wall_s"] = round(time.perf_counter() - t0, 3)
+        return res
+    degrees = res["degrees"]
+    assert sum(degrees) == d
+    num_cycles = len(degrees)
+    is_odd = ((d - num_cycles) % 2) == 1
+    large_primes = [deg for deg in degrees if deg > d // 2 and deg <= d - 3 and gmpy2.is_prime(deg)]
+    return {
+        "prime": p,
+        "ok": True,
+        "degrees": degrees,
+        "num_cycles": num_cycles,
+        "is_odd_perm": is_odd,
+        "jordan_prime_cycles": large_primes,
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+def subset_sums_bitset(degrees: list[int]) -> int:
+    bits = 1  # sum 0 reachable
+    for deg in degrees:
+        bits |= (bits << deg)
+    return bits
+
+
+def check_galois_sd(name: str, coeffs: list[mpz], witness_primes: list[int], pool: concurrent.futures.ProcessPoolExecutor) -> dict:
+    d = len(coeffs) - 1
+    results = list(pool.map(fp_ddf_degrees, [coeffs] * len(witness_primes), witness_primes))
+    common_sums = None
+    odd_primes = []
+    jordan_witnesses = []
+    for r in results:
+        if not r["ok"]:
+            continue
+        ss = subset_sums_bitset(r["degrees"])
+        common_sums = ss if common_sums is None else (common_sums & ss)
+        if r["is_odd_perm"]:
+            odd_primes.append(r["prime"])
+        for lp in r["jordan_prime_cycles"]:
+            jordan_witnesses.append({"prime": r["prime"], "cycle_len": lp})
+    # Check if common_sums == (1 << 0) | (1 << d)
+    irreducible = (common_sums == (1 | (1 << d)))
+    # Check primitivity + Jordan + odd => S_d
+    # Note: Jordan's theorem: transitive group of degree d containing a prime p-cycle with d/2 < p <= d - 3
+    # is primitive (no block size or count > d/2), hence contains A_d; with odd perm => S_d.
+    galois_sd = irreducible and bool(jordan_witnesses) and bool(odd_primes)
+    return {
+        "name": name,
+        "degree": d,
+        "witness_results": results,
+        "irreducible_over_Q": irreducible,
+        "odd_perm_primes": odd_primes,
+        "jordan_prime_cycle_witnesses": jordan_witnesses,
+        "galois_group_Sd_proved": galois_sd,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Exact Norm Identities (Angle Polynomial -> Side Polynomial) in Z[y]
+# ---------------------------------------------------------------------------
+
+def verify_norm_146(F_angle: list[mpz], P_side: list[mpz]) -> dict:
+    """Exact 2x2 norm in Z[y] for W = (7a^2 - 22a - 13)/(a^2 - 2a - 1).
+    Let y = 1/(W - 7). Then a^2 + (8y - 2)a + (6y - 1) = 0.
+    Reduce F(a) = u(y) + v(y) a, compute N(y) = u^2 - (8y-2)uv + (6y-1)v^2,
+    substitute y = 1/(W-7) -> (W-7)^d N(1/(W-7)), remove content, compare to P_side."""
+    t0 = time.perf_counter()
+    d = len(F_angle) - 1
+    c1_y = [mpz(-2), mpz(8)]   # 8y - 2
+    c0_y = [mpz(-1), mpz(6)]   # 6y - 1
+
+    # Element of Z[y][a]/(a^2 + c1_y a + c0_y) is (u, v) = u + v*a
+    def mul_R(x: tuple[list[mpz], list[mpz]], y_el: tuple[list[mpz], list[mpz]]) -> tuple[list[mpz], list[mpz]]:
+        u1, v1 = x
+        u2, v2 = y_el
+        u1u2 = zpoly_mul(u1, u2)
+        v1v2 = zpoly_mul(v1, v2)
+        u1v2 = zpoly_mul(u1, v2)
+        v1u2 = zpoly_mul(v1, u2)
+        # a^2 = -c1_y a - c0_y
+        new_u = zpoly_sub(u1u2, zpoly_mul(c0_y, v1v2))
+        new_v = zpoly_sub(zpoly_add(u1v2, v1u2), zpoly_mul(c1_y, v1v2))
+        return new_u, new_v
+
+    def add_R(x: tuple[list[mpz], list[mpz]], y_el: tuple[list[mpz], list[mpz]]) -> tuple[list[mpz], list[mpz]]:
+        return zpoly_add(x[0], y_el[0]), zpoly_add(x[1], y_el[1])
+
+    pow_cache: dict[int, tuple[list[mpz], list[mpz]]] = {
+        0: ([mpz(1)], [mpz(0)]),
+        1: ([mpz(0)], [mpz(1)]),
+    }
+
+    def get_pow(k: int) -> tuple[list[mpz], list[mpz]]:
+        if k not in pow_cache:
+            half = k // 2
+            ph = get_pow(half)
+            sq = mul_R(ph, ph)
+            if k & 1:
+                sq = mul_R(sq, ([mpz(0)], [mpz(1)]))
+            pow_cache[k] = sq
+        return pow_cache[k]
+
+    def eval_F(lo: int, hi: int) -> tuple[list[mpz], list[mpz]]:
+        if hi - lo == 1:
+            return ([F_angle[lo]], [mpz(0)])
+        mid = (lo + hi) // 2
+        left = eval_F(lo, mid)
+        right = eval_F(mid, hi)
+        return add_R(left, mul_R(right, get_pow(mid - lo)))
+
+    u, v = eval_F(0, len(F_angle))
+    # Norm = u^2 - c1_y * u * v + c0_y * v^2
+    N_y = zpoly_add(
+        zpoly_sub(zpoly_mul(u, u), zpoly_mul(c1_y, zpoly_mul(u, v))),
+        zpoly_mul(c0_y, zpoly_mul(v, v)),
+    )
+    N_y = zpoly_trim(N_y)
+    # Pad/reverse to degree d: M(u_var) = u_var^d * N_y(1/u_var), where u_var = W - 7
+    assert len(N_y) - 1 == d, f"Expected deg {d}, got {len(N_y)-1}"
+    M_u = list(reversed(N_y))
+    # Substitute u_var = W - 7
+    P_reconstructed = zpoly_shift(M_u, -7)
+    cont = poly_content(P_reconstructed)
+    P_prim = [c // cont for c in P_reconstructed]
+    if P_prim[-1] < 0:
+        P_prim = [-c for c in P_prim]
+    exact_match = (P_prim == P_side)
+    return {
+        "n": 146,
+        "degree": d,
+        "norm_deg_in_y": len(N_y) - 1,
+        "content_removed_bits": int(cont.bit_length()),
+        "exact_coeff_by_coeff_match": exact_match,
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+def verify_norm_293(F_angle: list[mpz], P_side: list[mpz]) -> dict:
+    """Exact 4x4 norm in Z[y] for S = (10b^4 - 28b^3 - 8b^2 - 32b - 18)/(b^4 - 2b^3 - 2b - 1).
+    Let y = 1/(S - 10). Then b^4 + (-2+8y)b^3 + 8y b^2 + (-2+12y)b + (-1+8y) = 0."""
+    t0 = time.perf_counter()
+    d = len(F_angle) - 1
+    # Monic quartic coefficients: b^4 = -c3 b^3 - c2 b^2 - c1 b - c0
+    neg_c = [
+        [mpz(1), mpz(-8)],    # -c0 = 1 - 8y
+        [mpz(2), mpz(-12)],   # -c1 = 2 - 12y
+        [mpz(0), mpz(-8)],    # -c2 = -8y
+        [mpz(2), mpz(-8)],    # -c3 = 2 - 8y
+    ]
+
+    def mul_b(r: tuple[list[mpz], list[mpz], list[mpz], list[mpz]]) -> tuple[list[mpz], list[mpz], list[mpz], list[mpz]]:
+        r0, r1, r2, r3 = r
+        # b*(r0 + r1 b + r2 b^2 + r3 b^3) = r0 b + r1 b^2 + r2 b^3 + r3*(neg_c0 + neg_c1 b + neg_c2 b^2 + neg_c3 b^3)
+        return (
+            zpoly_mul(r3, neg_c[0]),
+            zpoly_add(r0, zpoly_mul(r3, neg_c[1])),
+            zpoly_add(r1, zpoly_mul(r3, neg_c[2])),
+            zpoly_add(r2, zpoly_mul(r3, neg_c[3])),
+        )
+
+    def add_R(x, y_el):
+        return tuple(zpoly_add(x[i], y_el[i]) for i in range(4))
+
+    def mul_R(x, y_el):
+        # Multiply two degree-<=3 polynomials in b, then reduce b^6, b^5, b^4 down to b^3
+        prod = [[mpz(0)] for _ in range(7)]
+        for i in range(4):
+            if len(x[i]) == 1 and x[i][0] == 0:
+                continue
+            for j in range(4):
+                if len(y_el[j]) == 1 and y_el[j][0] == 0:
+                    continue
+                prod[i + j] = zpoly_add(prod[i + j], zpoly_mul(x[i], y_el[j]))
+        for deg in (6, 5, 4):
+            c = prod[deg]
+            if len(c) == 1 and c[0] == 0:
+                continue
+            base = deg - 4
+            for k in range(4):
+                prod[base + k] = zpoly_add(prod[base + k], zpoly_mul(c, neg_c[k]))
+        return (prod[0], prod[1], prod[2], prod[3])
+
+    ZERO = [mpz(0)]
+    ONE = [mpz(1)]
+    pow_cache = {
+        0: (ONE, ZERO, ZERO, ZERO),
+        1: (ZERO, ONE, ZERO, ZERO),
+    }
+
+    def get_pow(k: int):
+        if k not in pow_cache:
+            half = k // 2
+            ph = get_pow(half)
+            sq = mul_R(ph, ph)
+            if k & 1:
+                sq = mul_b(sq)
+            pow_cache[k] = sq
+        return pow_cache[k]
+
+    def eval_F(lo: int, hi: int):
+        if hi - lo == 1:
+            return ([F_angle[lo]], ZERO, ZERO, ZERO)
+        mid = (lo + hi) // 2
+        left = eval_F(lo, mid)
+        right = eval_F(mid, hi)
+        return add_R(left, mul_R(right, get_pow(mid - lo)))
+
+    r0 = eval_F(0, len(F_angle))
+    r1 = mul_b(r0)
+    r2 = mul_b(r1)
+    r3 = mul_b(r2)
+    # 4x4 matrix M where column j is r_j; M[i][j] = r_j[i]
+    M = [[r0[i], r1[i], r2[i], r3[i]] for i in range(4)]
+
+    # Exact 4x4 determinant via 2x2 Laplace expansion on rows (0,1) and (2,3)
+    def det2(a, b, c, d_):
+        return zpoly_sub(zpoly_mul(a, d_), zpoly_mul(b, c))
+
+    pairs = [
+        ((0, 1), (2, 3), +1),
+        ((0, 2), (1, 3), -1),
+        ((0, 3), (1, 2), +1),
+        ((1, 2), (0, 3), +1),
+        ((1, 3), (0, 2), -1),
+        ((2, 3), (0, 1), +1),
+    ]
+    N_y = [mpz(0)]
+    for (c1, c2), (c3, c4), sgn in pairs:
+        m_top = det2(M[0][c1], M[0][c2], M[1][c1], M[1][c2])
+        m_bot = det2(M[2][c3], M[2][c4], M[3][c3], M[3][c4])
+        term = zpoly_mul(m_top, m_bot)
+        N_y = zpoly_add(N_y, term) if sgn > 0 else zpoly_sub(N_y, term)
+    N_y = zpoly_trim(N_y)
+    assert len(N_y) - 1 == d, f"Expected deg {d}, got {len(N_y)-1}"
+    M_u = list(reversed(N_y))
+    P_reconstructed = zpoly_shift(M_u, -10)
+    cont = poly_content(P_reconstructed)
+    P_prim = [c // cont for c in P_reconstructed]
+    if P_prim[-1] < 0:
+        P_prim = [-c for c in P_prim]
+    exact_match = (P_prim == P_side)
+    return {
+        "n": 293,
+        "degree": d,
+        "norm_deg_in_y": len(N_y) - 1,
+        "content_removed_bits": int(cont.bit_length()),
+        "exact_coeff_by_coeff_match": exact_match,
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+# ---------------------------------------------------------------------------
+# Exact Root Isolation, Refinement, and Möbius–Descartes Real-Root Counting
+# ---------------------------------------------------------------------------
+
+def eval_poly_exact_sign(coeffs: list[mpz], num: mpz, den: mpz) -> int:
+    """Exact sign of P(num/den) with den > 0 using homogeneous Horner."""
+    # P(num/den) * den^d = sum c_k num^k den^(d-k)
+    d = len(coeffs) - 1
+    acc = coeffs[d]
+    den_pow = mpz(1)
+    for k in range(d - 1, -1, -1):
+        den_pow *= den
+        acc = acc * num + coeffs[k] * den_pow
+    return 1 if acc > 0 else (-1 if acc < 0 else 0)
+
+
+def eval_iv_horner(coeffs: list[mpz], x_iv) -> object:
+    acc = mpmath.iv.mpf(0)
+    for c in reversed(coeffs):
+        acc = acc * x_iv + mpmath.iv.mpf(int(c))
+    return acc
+
+
+def isolate_and_refine_root(coeffs: list[mpz], center_str: str, radius_digits: int, target_bits: int = 1050) -> dict:
+    """Prove exact sign change on [center - 10^(-r), center + 10^(-r)],
+    certify root uniqueness on an enclosing small-denominator bracket via exact
+    Mobius-Descartes sign variations (V == 1 in Z[x], zero interval cancellation!),
+    and refine to width < 2^(-target_bits) with exact integer endpoint signs."""
+    t0 = time.perf_counter()
+    c_frac = Fraction(center_str)
+    rad_frac = Fraction(1, 10 ** radius_digits)
+    lo = c_frac - rad_frac
+    hi = c_frac + rad_frac
+    s_lo = eval_poly_exact_sign(coeffs, mpz(lo.numerator), mpz(lo.denominator))
+    s_hi = eval_poly_exact_sign(coeffs, mpz(hi.numerator), mpz(hi.denominator))
+    assert s_lo * s_hi < 0, f"No sign change on interval: s_lo={s_lo}, s_hi={s_hi}"
+
+    # Certify unique real root on a small-denominator enclosing open bracket (lo_out, hi_out) > [lo, hi]
+    # using exact Mobius-Descartes sign variations in Z[x] (V == 1 => at most 1 root in (lo_out, hi_out)!)
+    den_out = 10 ** 9
+    k_out = int(c_frac * den_out)
+    lo_out = Fraction(k_out - 1, den_out)
+    hi_out = Fraction(k_out + 2, den_out)
+    assert lo_out < lo and hi < hi_out
+    lcm_d = math.lcm(lo_out.denominator, hi_out.denominator)
+    Q_mob = mobius_transform_poly(
+        coeffs,
+        mpz(lo_out.numerator * (lcm_d // lo_out.denominator)),
+        mpz(hi_out.numerator * (lcm_d // hi_out.denominator)),
+        mpz(lcm_d),
+    )
+    v_out = sign_variations(Q_mob)
+    assert v_out == 1, f"Expected Mobius-Descartes V == 1 on ({lo_out}, {hi_out}), got {v_out}"
+    deriv_sign = 1 if s_hi > s_lo else -1
+
+    # Exact rational refinement to width <= 2^(-target_bits)
+    max_x = max(abs(float(lo)), abs(float(hi)), 1.0)
+    max_coeff_digits = max(len(str(abs(c))) for c in coeffs)
+    est_term_digits = int(max_coeff_digits + len(coeffs) * math.log10(max_x + 1.0)) + 250
+    with both_dps(max(int(target_bits * 0.35) + 120, est_term_digits)):
+        x = mpmath.mpf(center_str)
+        for _ in range(12):
+            val = mpmath.mpf(0)
+            der = mpmath.mpf(0)
+            for c in reversed(coeffs):
+                der = der * x + val
+                val = val * x + int(c)
+            step = val / der
+            x -= step
+            if abs(step) < mpmath.mpf(2) ** (-target_bits - 40):
+                break
+        scale = mpz(1) << target_bits
+        k_approx = mpz(int(mpmath.floor(x * mpmath.mpf(int(scale)))))
+        lo_k = k_approx
+        hi_k = k_approx + 1
+        sl = eval_poly_exact_sign(coeffs, lo_k, scale)
+        sh = eval_poly_exact_sign(coeffs, hi_k, scale)
+        if sl * sh >= 0:
+            lo_k -= 2
+            hi_k += 2
+            sl = eval_poly_exact_sign(coeffs, lo_k, scale)
+            sh = eval_poly_exact_sign(coeffs, hi_k, scale)
+        assert sl * sh < 0, f"Tight dyadic bracket failed: {sl}, {sh}"
+        assert Fraction(int(lo_k), int(scale)) >= lo and Fraction(int(hi_k), int(scale)) <= hi
+        val_str = mpmath.nstr(mpmath.mpf(int(lo_k)) / mpmath.mpf(int(scale)), 80)
+
+    return {
+        "certified_unique_root_in_interval": True,
+        "uniqueness_method": f"exact_mobius_descartes_V=1_on_({lo_out},{hi_out})",
+        "sign_lo": s_lo,
+        "sign_hi": s_hi,
+        "deriv_sign": deriv_sign,
+        "tight_lo_num": str(lo_k),
+        "tight_hi_num": str(hi_k),
+        "tight_den_pow2": target_bits,
+        "value_80_digits": val_str,
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+def sign_variations(coeffs: list[mpz]) -> int:
+    v = 0
+    prev = 0
+    for c in coeffs:
+        if c != 0:
+            s = 1 if c > 0 else -1
+            if prev != 0 and s != prev:
+                v += 1
+            prev = s
+    return v
+
+
+def mobius_transform_poly(coeffs: list[mpz], a_num: mpz, b_num: mpz, den: mpz) -> list[mpz]:
+    """Return coefficients of Q(t) = (t + 1)^d * P((a_num + b_num*t) / (den * (t + 1))) * den^d
+    up to positive scale, so positive roots of Q(t) correspond 1-to-1 with roots of P in (a_num/den, b_num/den).
+    Using exact binary splitting in Z[t]."""
+    d = len(coeffs) - 1
+    # We want sum_{k=0}^d c_k * (a_num + b_num t)^k * (den + den t)^(d - k).
+    # Binary splitting on [lo, hi): returns (poly, (a+bt)^(hi-lo), (den(1+t))^(hi-lo))
+    A = [a_num, b_num]
+    B = [den, den]
+
+    def rec(lo: int, hi: int) -> tuple[list[mpz], list[mpz], list[mpz]]:
+        if hi - lo == 1:
+            return [coeffs[lo]], A, B
+        mid = (lo + hi) // 2
+        pL, aL, bL = rec(lo, mid)
+        pR, aR, bR = rec(mid, hi)
+        # p = pL * bR + pR * aL
+        p = zpoly_add(zpoly_mul(pL, bR), zpoly_mul(pR, aL))
+        return p, zpoly_mul(aL, aR), zpoly_mul(bL, bR)
+
+    Q, _, _ = rec(0, d + 1)
+    return Q
+
+
+def count_roots_mobius_descartes(coeffs: list[mpz], lo: Fraction, hi: Fraction) -> list[tuple[Fraction, Fraction]]:
+    """Exact Descartes/Vincent-Collins-Akritas root isolation on open interval (lo, hi)."""
+    # Common denominator
+    lcm_den = math.lcm(lo.denominator, hi.denominator)
+    a0 = mpz(lo.numerator * (lcm_den // lo.denominator))
+    b0 = mpz(hi.numerator * (lcm_den // hi.denominator))
+    d0 = mpz(lcm_den)
+
+    isolated: list[tuple[Fraction, Fraction]] = []
+
+    def search(a: mpz, b: mpz, den: mpz):
+        Q = mobius_transform_poly(coeffs, a, b, den)
+        v = sign_variations(Q)
+        if v == 0:
+            return
+        if v == 1:
+            isolated.append((Fraction(int(a), int(den)), Fraction(int(b), int(den))))
+            return
+        # Bisect at midpoint (a + b) / (2 * den)
+        mid = a + b
+        den2 = den * 2
+        s_mid = eval_poly_exact_sign(coeffs, mid, den2)
+        if s_mid == 0:
+            f = Fraction(int(mid), int(den2))
+            isolated.append((f, f))
+        search(a * 2, mid, den2)
+        search(mid, b * 2, den2)
+
+    search(a0, b0, d0)
+    isolated.sort()
+    return isolated
+
+
+def run_self_tests() -> dict:
+    # 1. Z[x] Kronecker multiply with negative coeffs
+    a = [mpz(-7), mpz(3), mpz(-11), mpz(5)] * 8
+    b = [mpz(2), mpz(-9), mpz(4), mpz(-1)] * 7
+    ref = [mpz(0)] * (len(a) + len(b) - 1)
+    for i, ai in enumerate(a):
+        for j, bj in enumerate(b):
+            ref[i + j] += ai * bj
+    assert zpoly_mul(a, b) == zpoly_trim(ref)
+    # 2. F_p DDF on (x^2+1)(x^3+x+1) mod 7 -> x^2+1 irred mod 7, x^3+x+1 irred mod 7
+    # (x^2+1)(x^3+x+1) = x^5 + 2x^3 + x^2 + x + 1
+    r = fp_ddf_degrees([mpz(1), mpz(1), mpz(1), mpz(2), mpz(0), mpz(1)], 7)
+    assert r["ok"] and r["degrees"] == [2, 3], r
+    # 3. Repeated factor rejected
+    r_rep = fp_ddf_degrees([mpz(1), mpz(0), mpz(2), mpz(0), mpz(1)], 7)  # (x^2+1)^2
+    assert not r_rep["ok"] and r_rep["reason"] == "not_squarefree"
+    # 4. Mobius-Descartes on (x-1)(x-2)(x-3) = x^3 - 6x^2 + 11x - 6 on (0, 4)
+    roots = count_roots_mobius_descartes([mpz(-6), mpz(11), mpz(-6), mpz(1)], Fraction(0), Fraction(4))
+    assert len(roots) == 3, roots
+    return {"self_tests_passed": 4}
+
+
+def run_negative_controls(F146: list[mpz], P146: list[mpz], F293: list[mpz], P293: list[mpz], pool) -> dict:
+    controls = {}
+    # 1. Non-primitive 2*P146
+    controls["non_primitive_2P146"] = {"content": str(poly_content([c * 2 for c in P146])), "rejected": poly_content([c * 2 for c in P146]) != 1}
+    # 2. Reducible (x+1)*F146
+    reducible = zpoly_mul([mpz(1), mpz(1)], F146)
+    g_red = check_galois_sd("reducible_control", reducible, [41, 103, 107], pool)
+    controls["reducible_xplus1_F146"] = {"irreducible": g_red["irreducible_over_Q"], "rejected": not g_red["irreducible_over_Q"]}
+    # 3. Prime dividing leading coefficient of F146 (take smallest prime factor of leading coeff)
+    lead_146 = int(F146[-1])
+    bad_p = 2
+    while lead_146 % bad_p != 0:
+        bad_p = int(gmpy2.next_prime(bad_p))
+        if bad_p > 10000:
+            break
+    if lead_146 % bad_p == 0:
+        r_bad = fp_ddf_degrees(F146, bad_p)
+        controls["prime_dividing_leading_F146"] = {"prime": bad_p, "ok": r_bad["ok"], "reason": r_bad.get("reason"), "rejected": not r_bad["ok"]}
+    else:
+        controls["prime_dividing_leading_F146"] = {"note": "no small prime < 10000 divides leading coeff; tested synthetic 7*x^3+1 mod 7", "rejected": not fp_ddf_degrees([mpz(1), mpz(0), mpz(0), mpz(7)], 7)["ok"]}
+    # 4. Mutated constant term on F293 (by height / 10^60) breaks root isolation on declared 10^-136 bracket
+    F293_mut = list(F293)
+    h293 = max(abs(c) for c in F293)
+    F293_mut[0] = F293_mut[0] + h293 // (mpz(10) ** 60)
+    red293 = json.loads((UNPACKED / "exact-293/n293/stationary-146-293/n293/reduced.json").read_text())
+    c_b = Fraction(red293["values"][2])
+    r_b = Fraction(1, 10 ** red293["radius_digits"])
+    sl = eval_poly_exact_sign(F293_mut, mpz((c_b - r_b).numerator), mpz((c_b - r_b).denominator))
+    sh = eval_poly_exact_sign(F293_mut, mpz((c_b + r_b).numerator), mpz((c_b + r_b).denominator))
+    controls["mutated_const_F293_root_isolation"] = {"sign_lo": sl, "sign_hi": sh, "rejected": sl * sh >= 0}
+    # 5. Mutated F146 breaks exact norm identity
+    F146_mut = list(F146)
+    F146_mut[0] = F146_mut[0] + 1
+    norm_mut = verify_norm_146(F146_mut, P146)
+    controls["mutated_F146_norm_identity"] = {"exact_match": norm_mut["exact_coeff_by_coeff_match"], "rejected": not norm_mut["exact_coeff_by_coeff_match"]}
+    # 6. Shifted root-free interval on P146
+    red146 = json.loads((UNPACKED / "exact-146/n146/stationary-146-293/n146/reduced.json").read_text())
+    c_w = Fraction(red146["values"][0]) + Fraction(1, 10 ** 30)
+    r_w = Fraction(1, 10 ** red146["radius_digits"])
+    sl2 = eval_poly_exact_sign(P146, mpz((c_w - r_w).numerator), mpz((c_w - r_w).denominator))
+    sh2 = eval_poly_exact_sign(P146, mpz((c_w + r_w).numerator), mpz((c_w + r_w).denominator))
+    controls["shifted_interval_P146"] = {"sign_lo": sl2, "sign_hi": sh2, "rejected": sl2 * sh2 >= 0}
+    assert all(v["rejected"] for v in controls.values()), controls
+    return controls
+
+
+def main() -> None:
+    t_start = time.perf_counter()
+    c_start = time.process_time()
+
+    subprocess.run(["clang++", "-O3", "-std=c++17", str(DDF_CPP), "-o", str(DDF_BIN)], check=True)
+    st = run_self_tests()
+    print("Self-tests:", st, flush=True)
+
+    zip146 = UPSTREAM_REPO / "attachments/exact-146.zip"
+    zip293 = UPSTREAM_REPO / "attachments/exact-293.zip"
+    p_F146 = UNPACKED / "exact-146/n146/degree-146/angle-polynomial.json.gz"
+    p_P146 = UNPACKED / "exact-146/n146/degree-146/side-polynomial.json.gz"
+    p_F293 = UNPACKED / "exact-293/n293/degree-293/angle-polynomial.json.gz"
+    p_P293 = UNPACKED / "exact-293/n293/degree-293/side-polynomial.json.gz"
+
+    digests = {
+        "exact-146.zip": {"bytes": zip146.stat().st_size, "sha256": sha256_file(zip146)},
+        "exact-293.zip": {"bytes": zip293.stat().st_size, "sha256": sha256_file(zip293)},
+        "n146_angle_poly": {"bytes": p_F146.stat().st_size, "sha256": sha256_file(p_F146)},
+        "n146_side_poly": {"bytes": p_P146.stat().st_size, "sha256": sha256_file(p_P146)},
+        "n293_angle_poly": {"bytes": p_F293.stat().st_size, "sha256": sha256_file(p_F293)},
+        "n293_side_poly": {"bytes": p_P293.stat().st_size, "sha256": sha256_file(p_P293)},
+    }
+
+    F146 = load_poly_gz(p_F146)
+    P146 = load_poly_gz(p_P146)
+    F293 = load_poly_gz(p_F293)
+    P293 = load_poly_gz(p_P293)
+
+    poly_meta = {
+        "F146": poly_height_info(F146),
+        "P146": poly_height_info(P146),
+        "F293": poly_height_info(F293),
+        "P293": poly_height_info(P293),
+    }
+    print("Polynomial metadata:", json.dumps(poly_meta, indent=2), flush=True)
+    for k, m in poly_meta.items():
+        assert m["content"] == "1" and m["leading_sign"] == 1, (k, m)
+
+    # Exact deterministic angle -> side norm identities
+    print("Verifying exact 2x2 norm F146 -> P146...", flush=True)
+    norm146 = verify_norm_146(F146, P146)
+    print("  n=146 norm:", norm146, flush=True)
+    assert norm146["exact_coeff_by_coeff_match"]
+
+    print("Verifying exact 4x4 norm F293 -> P293...", flush=True)
+    norm293 = verify_norm_293(F293, P293)
+    print("  n=293 norm:", norm293, flush=True)
+    assert norm293["exact_coeff_by_coeff_match"]
+
+    # Irreducibility & Galois group S_d: author primes + disjoint fresh primes > 1000
+    print("Verifying irreducibility and Galois groups S_d (author + fresh primes)...", flush=True)
+    fresh_pool_primes = [1009, 1013, 1019, 1021, 1031, 1033, 1039, 1049, 1051, 1061, 1063, 1069, 1087, 1091, 1093, 1097]
+    with concurrent.futures.ProcessPoolExecutor(max_workers=8) as pool:
+        g146_author = check_galois_sd("F146_author", F146, [41, 103, 107], pool)
+        g293_author = check_galois_sd("F293_author", F293, [23, 43, 53, 59, 67, 71], pool)
+        print("  Author primes done: F146 Sd=", g146_author["galois_group_Sd_proved"], "F293 Sd=", g293_author["galois_group_Sd_proved"], flush=True)
+        assert g146_author["galois_group_Sd_proved"] and g293_author["galois_group_Sd_proved"]
+
+        # Fresh primes > 1000 disjoint from author primes ({41,103,107} and {23,43,53,59,67,71})
+        g146_fresh = check_galois_sd("F146_fresh", F146, [1009, 1013, 1019, 1051], pool)
+        assert g146_fresh["galois_group_Sd_proved"]
+        print("  Fresh F146 Sd=", g146_fresh["galois_group_Sd_proved"], "Jordan=", g146_fresh["jordan_prime_cycle_witnesses"], "odd=", g146_fresh["odd_perm_primes"], flush=True)
+
+        g293_fresh = check_galois_sd("F293_fresh", F293, [1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063], pool)
+        assert g293_fresh["galois_group_Sd_proved"]
+        print("  Fresh F293 Sd=", g293_fresh["galois_group_Sd_proved"], "Jordan=", g293_fresh["jordan_prime_cycle_witnesses"], "odd=", g293_fresh["odd_perm_primes"], flush=True)
+
+        # Cross-check side polynomials P146 and P293 match factor degrees of F146 and F293 at fresh primes
+        p_cross_146 = [1051]
+        p_cross_293 = [1031]
+        side146_check = list(pool.map(fp_ddf_degrees, [P146] * len(p_cross_146), p_cross_146))
+        side293_check = list(pool.map(fp_ddf_degrees, [P293] * len(p_cross_293), p_cross_293))
+        f146_by_p = {r["prime"]: r["degrees"] for r in g146_fresh["witness_results"] if r["ok"]}
+        f293_by_p = {r["prime"]: r["degrees"] for r in g293_fresh["witness_results"] if r["ok"]}
+        for r in side146_check:
+            assert r["ok"] and r["degrees"] == f146_by_p[r["prime"]], ("P146 mismatch", r)
+        for r in side293_check:
+            assert r["ok"] and r["degrees"] == f293_by_p[r["prime"]], ("P293 mismatch", r)
+        print("  Side-vs-angle factor degree cross-checks PASSED!", flush=True)
+
+        # Root isolation and refinement
+        red146 = json.loads((UNPACKED / "exact-146/n146/stationary-146-293/n146/reduced.json").read_text())
+        red293 = json.loads((UNPACKED / "exact-293/n293/stationary-146-293/n293/reduced.json").read_text())
+
+        print("Isolating and refining physical roots...", flush=True)
+        iso_F146 = isolate_and_refine_root(F146, red146["values"][1], red146["radius_digits"])
+        iso_P146 = isolate_and_refine_root(P146, red146["values"][0], red146["radius_digits"])
+        iso_F293 = isolate_and_refine_root(F293, red293["values"][2], red293["radius_digits"])
+        iso_P293 = isolate_and_refine_root(P293, red293["values"][0], red293["radius_digits"])
+
+        # Verify W(a*) inside P146 tight bracket and S(b*) inside P293 tight bracket
+        with both_dps(400):
+            a_iv = mpmath.iv.mpf([int(iso_F146["tight_lo_num"]), int(iso_F146["tight_hi_num"])]) / (mpmath.iv.mpf(2) ** iso_F146["tight_den_pow2"])
+            W_from_a = (7 * a_iv * a_iv - 22 * a_iv - 13) / (a_iv * a_iv - 2 * a_iv - 1)
+            W_iv = mpmath.iv.mpf([int(iso_P146["tight_lo_num"]), int(iso_P146["tight_hi_num"])]) / (mpmath.iv.mpf(2) ** iso_P146["tight_den_pow2"])
+            w146_overlaps = not (W_from_a.b < W_iv.a or W_iv.b < W_from_a.a)
+            assert w146_overlaps, (W_from_a, W_iv)
+
+            b_iv = mpmath.iv.mpf([int(iso_F293["tight_lo_num"]), int(iso_F293["tight_hi_num"])]) / (mpmath.iv.mpf(2) ** iso_F293["tight_den_pow2"])
+            N_b = (((10 * b_iv - 28) * b_iv - 8) * b_iv - 32) * b_iv - 18
+            A_b = (((b_iv - 2) * b_iv) * b_iv - 2) * b_iv - 1
+            S_from_b = N_b / A_b
+            S_iv = mpmath.iv.mpf([int(iso_P293["tight_lo_num"]), int(iso_P293["tight_hi_num"])]) / (mpmath.iv.mpf(2) ** iso_P293["tight_den_pow2"])
+            s293_overlaps = not (S_from_b.b < S_iv.a or S_iv.b < S_from_b.a)
+            assert s293_overlaps, (S_from_b, S_iv)
+        print("  Root isolation + rational side-map consistency PASSED!", flush=True)
+
+        # Exact Möbius-Descartes real roots of F293 on (3/16, 3/8)
+        t_md = time.perf_counter()
+        roots_293_window = count_roots_mobius_descartes(F293, Fraction(3, 16), Fraction(3, 8))
+        md_293_s = round(time.perf_counter() - t_md, 3)
+        print(f"  F293 exact real roots in (3/16, 3/8): {len(roots_293_window)} in {md_293_s}s", flush=True)
+        assert len(roots_293_window) == 4
+
+        # Count ALL real roots of F146 globally using 1-bit reciprocal split:
+        # (-inf, -1) <-> (0, 1) of rev(F(-x)), (-1, 0) <-> (0, 1) of F(-x),
+        # (0, 1) of F(x), and (1, +inf) <-> (0, 1) of rev(F(x))!
+        # Also check exact signs at -1, 0, +1 (none are roots since F146 is irreducible of deg 2128).
+        t_md146 = time.perf_counter()
+        assert eval_poly_exact_sign(F146, mpz(0), mpz(1)) != 0
+        assert eval_poly_exact_sign(F146, mpz(1), mpz(1)) != 0
+        assert eval_poly_exact_sign(F146, mpz(-1), mpz(1)) != 0
+        F146_rev = list(reversed(F146))
+        F146_neg = [c if (i % 2 == 0) else -c for i, c in enumerate(F146)]
+        F146_neg_rev = list(reversed(F146_neg))
+
+        def invert_brackets(raw_list, poly_rev, negate: bool):
+            out = []
+            for lo, hi in raw_list:
+                # If lo == 0, bisect until lo > 0 (since poly_rev(0) = lc != 0)
+                if lo == 0:
+                    s_zero = eval_poly_exact_sign(poly_rev, mpz(0), mpz(1))
+                    while lo == 0:
+                        mid = hi / 2
+                        if eval_poly_exact_sign(poly_rev, mpz(mid.numerator), mpz(mid.denominator)) * s_zero < 0:
+                            hi = mid
+                        else:
+                            lo = mid
+                a_inv, b_inv = Fraction(1, 1) / hi, Fraction(1, 1) / lo
+                if negate:
+                    out.append((-b_inv, -a_inv))
+                else:
+                    out.append((a_inv, b_inv))
+            return sorted(out)
+
+        r_0_1 = count_roots_mobius_descartes(F146, Fraction(0, 1), Fraction(1, 1))
+        r_1_inf_raw = count_roots_mobius_descartes(F146_rev, Fraction(0, 1), Fraction(1, 1))
+        r_1_inf = invert_brackets(r_1_inf_raw, F146_rev, negate=False)
+        r_m1_0_raw = count_roots_mobius_descartes(F146_neg, Fraction(0, 1), Fraction(1, 1))
+        r_m1_0 = sorted([(-hi, -lo) for lo, hi in r_m1_0_raw])
+        r_minf_m1_raw = count_roots_mobius_descartes(F146_neg_rev, Fraction(0, 1), Fraction(1, 1))
+        r_minf_m1 = invert_brackets(r_minf_m1_raw, F146_neg_rev, negate=True)
+
+        roots_146_neg = sorted(r_minf_m1 + r_m1_0)
+        roots_146_pos = sorted(r_0_1 + r_1_inf)
+        roots_146_all = roots_146_neg + roots_146_pos
+        md_146_s = round(time.perf_counter() - t_md146, 3)
+        print(f"  F146 exact global real roots: {len(roots_146_all)} (neg={len(roots_146_neg)}, pos={len(roots_146_pos)}) in {md_146_s}s", flush=True)
+        assert len(roots_146_all) == 56
+
+        # Determine exact real-root index of a* among the 56 real roots of F146
+        a_star_frac = Fraction(int(iso_F146["tight_lo_num"]), 1 << iso_F146["tight_den_pow2"])
+        a_star_idx = None
+        for idx, (rlo, rhi) in enumerate(roots_146_all, 1):
+            if rlo <= a_star_frac <= rhi:
+                a_star_idx = idx
+                break
+        assert a_star_idx is not None
+        print(f"  F146 physical root a* is root #{a_star_idx} of {len(roots_146_all)} real roots!", flush=True)
+
+        # Also count ALL real roots of P146 globally using the exact same 1-bit reciprocal split?
+        # Even better: since Q(W) = Q(a) (same number field of degree 2128!), P146 has the EXACT same
+        # number of real embeddings = 56! Let's also compute W(r) for all 56 real roots of F146
+        # to determine the EXACT real-root index of W* among the 56 real roots of P146!
+        # Since W = (7a^2 - 22a - 13)/(a^2 - 2a - 1) is a bijection between real roots of F146 and P146:
+        # refine all 56 roots of F146 to 60 digits (via Newton from their isolating brackets) and sort W(a_k)!
+        with both_dps(200):
+            w_vals = []
+            scale_r = mpz(1) << 120
+            for idx_r, (rlo, rhi) in enumerate(roots_146_all, 1):
+                # Refine inside (rlo, rhi) by Newton in mpf, then certify exact 2^-120 dyadic sign change!
+                x = (mpmath.mpf(rlo.numerator) / mpmath.mpf(rlo.denominator) + mpmath.mpf(rhi.numerator) / mpmath.mpf(rhi.denominator)) / 2
+                for _ in range(18):
+                    val = der = mpmath.mpf(0)
+                    for c in reversed(F146):
+                        der = der * x + val
+                        val = val * x + int(c)
+                    if der != 0:
+                        step = val / der
+                        nx = x - step
+                        if float(rlo) < float(nx) < float(rhi):
+                            x = nx
+                        if abs(step) < mpmath.mpf("1e-50"):
+                            break
+                k0 = mpz(int(mpmath.floor(x * mpmath.mpf(int(scale_r)))))
+                k1 = k0 + 1
+                if eval_poly_exact_sign(F146, k0, scale_r) * eval_poly_exact_sign(F146, k1, scale_r) >= 0:
+                    # Fallback: use (rlo, rhi) directly if Newton didn't converge inside (rlo, rhi)
+                    blo_f, bhi_f = rlo, rhi
+                    slo_f = eval_poly_exact_sign(F146, mpz(blo_f.numerator), mpz(blo_f.denominator))
+                    for _ in range(30):
+                        mid_f = (blo_f + bhi_f) / 2
+                        if eval_poly_exact_sign(F146, mpz(mid_f.numerator), mpz(mid_f.denominator)) * slo_f < 0:
+                            bhi_f = mid_f
+                        else:
+                            blo_f = mid_f
+                    a_r_iv = mpmath.iv.mpf([
+                        (mpmath.iv.mpf(blo_f.numerator) / mpmath.iv.mpf(blo_f.denominator)).a,
+                        (mpmath.iv.mpf(bhi_f.numerator) / mpmath.iv.mpf(bhi_f.denominator)).b,
+                    ])
+                else:
+                    assert rlo <= Fraction(int(k0), int(scale_r)) and Fraction(int(k1), int(scale_r)) <= rhi
+                    a_r_iv = mpmath.iv.mpf([int(k0), int(k1)]) / (mpmath.iv.mpf(2) ** 120)
+                w_r_iv = (7 * a_r_iv * a_r_iv - 22 * a_r_iv - 13) / (a_r_iv * a_r_iv - 2 * a_r_iv - 1)
+                w_vals.append((w_r_iv.a, w_r_iv.b, idx_r))
+            w_vals.sort(key=lambda t: t[0])
+            for k in range(len(w_vals) - 1):
+                assert w_vals[k][1] < w_vals[k + 1][0], f"W roots overlap at {k}"
+            w_star_idx = [k + 1 for k, t in enumerate(w_vals) if t[2] == a_star_idx][0]
+        print(f"  P146 physical side W* is root #{w_star_idx} of 56 real roots!", flush=True)
+
+        # Negative controls
+        print("Running negative controls...", flush=True)
+        controls = run_negative_controls(F146, P146, F293, P293, pool)
+        print("  All negative controls rejected:", list(controls.keys()), flush=True)
+
+    wall_s = round(time.perf_counter() - t_start, 3)
+    cpu_s = round(time.process_time() - c_start, 3)
+    peak_rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024), 2)
+
+    receipt = {
+        "verifier": "verify_1163_polys_galois_norm.py",
+        "python": sys.version,
+        "digests": digests,
+        "self_tests": st,
+        "poly_metadata": poly_meta,
+        "exact_norms": {"n146": norm146, "n293": norm293},
+        "galois_author_primes": {"F146": g146_author, "F293": g293_author},
+        "galois_fresh_primes": {"F146": g146_fresh, "F293": g293_fresh},
+        "side_vs_angle_ddf_match": {"P146": side146_check, "P293": side293_check},
+        "root_isolation": {
+            "F146": iso_F146,
+            "P146": iso_P146,
+            "W146_map_overlaps": w146_overlaps,
+            "F293": iso_F293,
+            "P293": iso_P293,
+            "S293_map_overlaps": s293_overlaps,
+        },
+        "real_roots": {
+            "F293_in_3_16_to_3_8": {
+                "count": len(roots_293_window),
+                "brackets": [[str(a), str(b)] for a, b in roots_293_window],
+                "wall_s": md_293_s,
+            },
+            "F146_global": {
+                "count": len(roots_146_all),
+                "neg_count": len(roots_146_neg),
+                "pos_count": len(roots_146_pos),
+                "physical_angle_root_index_1based": a_star_idx,
+                "physical_side_root_index_1based": w_star_idx,
+                "method": "exact_1bit_reciprocal_mobius_descartes",
+                "wall_s": md_146_s,
+            },
+        },
+        "negative_controls": controls,
+        "resources": {
+            "wall_s": wall_s,
+            "main_proc_cpu_s": cpu_s,
+            "main_proc_peak_rss_mb": peak_rss_mb,
+        },
+    }
+    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2))
+    print(f"DONE Part 1 in {wall_s}s (peak RSS {peak_rss_mb} MB). Receipt: {RECEIPT_PATH}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

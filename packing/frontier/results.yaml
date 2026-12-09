@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-12-08'
 results:
   - id: T-001
     kind: lower-bound
@@ -58665,6 +58665,259 @@ results:
       octagon.cpp, mixedproj.cpp, regional.cpp, weighted.cpp, plus intervals.cpp and footprints.cpp) deciding
       all 95 counts would lift confirmation independence beyond reproduction with the producer's code; V4/C4
       additionally requires a second distinct adversarial review and a retained human oversight record.
+  - id: T-376
+    kind: exact-side
+    registered: '2026-12-08'
+    landed: '2026-12-08'
+    headline: Exact degree-2,128 side polynomial, S_2128 Galois group, and contact obstruction at n = 146
+    claim: |
+      Joost de Winter's exact algebraic characterization of 8 December 2026 (issue 1163) shows that the exact algebraic side of Evan Daniel's registered 146-square packing T-187 (W-known-best-n146) is root #35 of 56 real roots of a primitive irreducible degree-2,128 integer polynomial P_146(W) (height 2,489 digits) with full symmetric Galois group S_2128, about 12.583782190151860342166670775175... (1.25837821901707e-19 below T-187's rational house side), so the side cannot be written with radicals.
+
+      All 146 square centers and basis vectors lie in the side field Q(W) (23 active slide pivots strictly nonzero; free tiles and fixed slides explicit rationals), with all 584 wall inequalities and all 10,585 unordered pair inequalities satisfied at zero tolerance (all 29 active system polynomials proved identically zero modulo the reduced system). Under the stated orientation, center-projection, and 24 signed-contact conditions on 35 tiles (20 participating slides, 111 squares free), the container side is globally at least the attained value. No new layout or unrestricted global optimality is claimed, and T-187 remains the rational house at n = 146.
+
+      The blind Stage 4 review of 8 December 2026 independently and deterministically verified every load-bearing algebraic and Galois link in clean-room Python 3.14.7 and C++17 (zero python-flint, zero producer code, zero Monte Carlo steps): primitivity, exact 2x2 angle-to-side norm over Z[y], irreducibility and G = S_2128 on disjoint fresh primes (1009, 1013, 1019, 1051, with 1,091-cycle at p = 1051), 1,050-bit Mobius-Descartes root isolation (56 real roots, angle #23, side #35), exact angular elimination, and a deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (0 mismatches; all stratum factors nonzero on a*).
+
+      The same clean-room review certified 240-dps Krawczyk uniqueness, 29/29 exact ring proofs, zero-tolerance geometry across all 584 walls and 10,585 pairs, coordinate field Q(W), the global 35-tile/24-contact obstruction (unique exceptional parameter a_exc ~ 0.2233570107 with disc < -23.56, zero real b-roots at a = 1/5 and 1/4, plus pointwise competing-axis blocking >= 4.686e-7 and 24 strictly positive dual stresses), standing-house comparison against W-known-best-n146 (D_4 = id, max move 1.498e-19), and sharp negative controls. Scope exclusion (review F-3): open-contact neighborhood boxes (10^-8/10^-9 radii) were checked pointwise rather than uniformly across the boxes.
+    scope:
+      n_values:
+      - 146
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: 'A substantive case result and machine audit: determines the exact degree-2,128 minimal side
+        polynomial, global real-root index (35 of 56), full symmetric Galois group S_2128, exact coordinate
+        field Q(W), and global 35-tile/24-contact obstruction for the open-case record packing T-187 at n = 146,
+        independently verified clean-room with zero Monte Carlo steps. Advances the highest-degree V3/C3
+        exact-side certificate in the register beyond T-357 (deg 734) while matching T-246/T-357''s S3 tier;
+        establishes no new bound family or optimality value, so S4 does not apply.'
+      scored: '2026-12-08'
+      by: think-t610 import, confirming the S3 rating of the blind Stage 4 review of 8 December 2026
+        (docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n146 n293 exact sides 2026-12-08]'
+      published: '2026-12-08'
+    composition: Not compound. V3/C3 is earned by E-n146-de-winter-1163-review-exact-side, the clean-room
+      deterministic Python 3.14.7 and C++17 verifiers written and run independently by the blind Stage 4
+      review of 8 December 2026 (Gemini family, zero python-flint, zero producer code, zero Monte Carlo
+      steps), covering every load-bearing algebraic, Galois, geometric, coordinate-field, and global
+      contact-equality obstruction claim at n = 146 (scoped per review F-3 to pointwise open-contact checks).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google), strong sub-agent tier and medium reasoning, blind Stage 4 intake
+        review lane for #1163 (think-t610), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-08'
+      scope: Deterministic clean-room verification of P_146(W) primitivity, exact 2x2 angle-to-side norm,
+        irreducibility and S_2128 Galois group on fresh primes, 1,050-bit root isolation and 56-root global
+        count, exact angular elimination, 408-prime degree-23,976 NTT resultant identity, 240-dps Krawczyk
+        uniqueness, 29/29 exact system.json proofs, zero-tolerance geometry (584 walls, 10,585 pairs),
+        coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking
+        and dual-stress positivity), standing-house comparison against W-known-best-n146, and sharp negative
+        controls.
+      verdict: accepted
+      covers:
+      - T-376
+      - T-377
+    evidence:
+    - E-n146-de-winter-1163-exact-side-report
+    - E-n146-de-winter-1163-review-exact-side
+    artifacts:
+    - packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/README.md
+    - packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+    - packing/resources/web/de-winter-1163-review-2026-12-08/README.md
+    - packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    - docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+    controls:
+    - packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    notes: >-
+      Reported on issue 1163 and imported on 8 December 2026 (think-t610). Layout and
+      numerical endpoint credits stay with Evan Daniel (T-187). The bulk 5.77 MiB upstream
+      archive is kept out of Git under OR-18 and pinned in the source packet manifest.
+      Licensed MIT (Joost de Winter root LICENSE and bundled Evan-Daniel-licence.txt). Issue
+      1163 credits OpenAI GPT 6.2 (inner READMEs name OpenAI Codex; the 8 December 2026
+      upstream commit carries a Claude Opus 5.5 trailer; review F-5).
+    next_rung: None for V3/C3. V4 and C4 would require a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record.
+  - id: T-377
+    kind: exact-side
+    registered: '2026-12-08'
+    landed: '2026-12-08'
+    headline: Exact degree-2,717 side polynomial, S_2717 Galois group, and fold obstruction at n = 293
+    claim: |
+      Joost de Winter's exact algebraic characterization of 8 December 2026 (issue 1163) shows that the exact algebraic side of Evan Daniel's registered 293-square packing T-271 (W-known-best-n293, built after Chris Deotte's multi-gadget method) is a real root of a primitive irreducible degree-2,717 integer polynomial P_293(S) (height 3,901 digits) with full symmetric Galois group S_2717, about 17.623065212060701770457333594948... (1.76230652121027e-19 below T-271's rational house side), so the side cannot be written with radicals.
+
+      All 293 square centers and basis vectors lie in the side field Q(S) (53 active slide pivots strictly nonzero; free tiles and fixed slides explicit rationals), with all 1,172 wall inequalities and all 42,778 unordered pair inequalities satisfied at zero tolerance (all 76 active system polynomials proved identically zero modulo the reduced system). All three non-physical real conjugates of F_293 in (3/16, 3/8) are infeasible (two cross the top wall at tile 189 by >= 0.3718 and >= 0.4939; the third overlaps tiles 128 and 135 on all four axes by >= 3.968e-4).
+
+      Two disjoint 20-tile, 18-contact sets (sets A and B, 0 shared tiles, 14 participating slides each, 273 squares free) each independently enforce the attained side globally under their stated contact conditions via a fold obstruction. No new layout or unrestricted global optimality is claimed, and T-271 remains the rational house at n = 293.
+
+      The blind Stage 4 review of 8 December 2026 independently and deterministically verified every load-bearing algebraic and Galois link in clean-room Python 3.14.7 and C++17 (zero python-flint, zero producer code, zero Monte Carlo steps): primitivity, exact 4x4 angle-to-side norm over Z[y], irreducibility and G = S_2717 on disjoint fresh primes (1009–1063, 2,503-cycle at p = 1031), 1,050-bit Mobius-Descartes isolation (4 real roots on (3/16, 3/8)), exact angular elimination, and deterministic 292-prime degree-12,432 NTT discriminant divisibility with exact CRT degree-9,715 cofactor C_293(b) nonzero on b*.
+
+      The same review certified 240-dps Krawczyk uniqueness, 76/76 exact ring proofs, zero-tolerance geometry (1,172 walls, 42,778 pairs), coordinate field Q(S), infeasibility of all 3 non-physical real conjugates, the disjoint fold obstructions (exact 2D Taylor fold curvature, boundary monotonicity, outward-rounded 2D bisection over 1,311 boxes with 0 unresolved, pointwise competing-axis blocking >= 5.659e-4 and 18 strictly positive dual stresses per set), standing-house comparison against W-known-best-n293 (D_4 = id, max move 2.422e-19), and sharp negative controls. Scope exclusions (review F-3): unrequested n293-local/ is not verified or registered under issue 1163, and open-contact neighborhood boxes (5e-5/2.5e-5 radii) were checked pointwise rather than uniformly.
+    scope:
+      n_values:
+      - 293
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: 'A substantive case result and machine audit: determines the highest-degree V3/C3 exact
+        minimal side polynomial (degree 2,717) and full symmetric Galois group (S_2717) in the register,
+        together with exact coordinate-field reconstruction in Q(S), exclusion of all 3 non-physical real
+        conjugates in (3/16, 3/8), and the first disjoint-gadget exact global contact-family obstructions
+        (two disjoint 20-tile sets) on an open-case multi-gadget layout (T-271 at n = 293), independently
+        verified clean-room with zero Monte Carlo steps. Matches T-246/T-357''s S3 tier; establishes no new
+        bound family or optimality value, so S4 does not apply.'
+      scored: '2026-12-08'
+      by: think-t610 import, confirming the S3 rating of the blind Stage 4 review of 8 December 2026
+        (docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n146 n293 exact sides 2026-12-08]'
+      published: '2026-12-08'
+    composition: >-
+      Not compound. V3/C3 is earned by E-n293-de-winter-1163-review-exact-side, the
+      clean-room deterministic Python 3.14.7 and C++17 verifiers written and run
+      independently by the blind Stage 4 review of 8 December 2026 (Gemini family, zero
+      python-flint, zero producer code, zero Monte Carlo steps), covering every
+      load-bearing algebraic, Galois, geometric, coordinate-field, real-conjugate, and
+      global contact-equality fold obstruction claim at n = 293 (scoped per review F-3 to
+      exclude unrequested n293-local/ and to pointwise open-contact checks).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google), strong sub-agent tier and medium reasoning, blind Stage 4 intake
+        review lane for #1163 (think-t610), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-08'
+      scope: Deterministic clean-room verification of P_293(S) primitivity, exact 4x4 angle-to-side norm,
+        irreducibility and S_2717 Galois group on fresh primes, 1,050-bit root isolation and 4-root count on
+        (3/16, 3/8), exact angular elimination, 292-prime degree-12,432 NTT discriminant divisibility and
+        exact CRT cofactor C_293 nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json proofs,
+        zero-tolerance geometry (1,172 walls, 42,778 pairs), coordinate field Q(S), infeasibility of all 3
+        non-physical real conjugates, disjoint 20-tile/18-contact global fold obstruction (boundary
+        monotonicity + 1,311-box outward-rounded 2D bisection + pointwise competing-axis blocking and dual
+        stresses), standing-house comparison against W-known-best-n293, and sharp negative controls.
+      verdict: accepted
+      covers:
+      - T-376
+      - T-377
+    evidence:
+    - E-n293-de-winter-1163-exact-side-report
+    - E-n293-de-winter-1163-review-exact-side
+    artifacts:
+    - packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/README.md
+    - packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+    - packing/resources/web/de-winter-1163-review-2026-12-08/README.md
+    - packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    - docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+    controls:
+    - packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    notes: >-
+      Reported on issue 1163 and imported on 8 December 2026 (think-t610). Layout and
+      numerical endpoint credits stay with Evan Daniel (T-271, after Chris Deotte's
+      multi-gadget method). The bulk 5.04 MiB upstream archive is kept out of Git under
+      OR-18 and pinned in the source packet manifest. Unrequested n293-local/ inside the
+      archive is outside issue 1163 and not registered (review F-3); the degree-293
+      checksum manifest mismatches quick.py and side.py while all data files pass (review
+      F-2). Licensed MIT (Joost de Winter root LICENSE and bundled Evan-Daniel-licence.txt).
+      Issue 1163 credits OpenAI GPT 6.2 (inner READMEs name OpenAI Codex; the 8 December
+      2026 upstream commit carries a Claude Opus 5.5 trailer; review F-5).
+    next_rung: None for V3/C3. V4 and C4 would require a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record.
+  - id: T-378
+    kind: exact-side
+    registered: '2026-12-08'
+    landed: '2026-12-08'
+    headline: Exact degree-480 minimal side polynomial and S_480 Galois group at n = 227
+    claim: |
+      Joost de Winter's follow-up of 8 December 2026 on issue 1127 resolves the univariate minimal polynomial left open by T-363 for the registered 227-square packing T-225 (W-known-best-n227, found by de Winter, refined by Francisco Couzo in issue 672, and regularized by Evan Daniel), showing that its exact algebraic side is the 33rd of 50 real roots of a primitive irreducible degree-480 integer polynomial P_227(W) (height 616 digits) in (249/16, 997/64) with full symmetric Galois group S_480, about 15.563625652325149084636807467178..., so the side cannot be written with radicals.
+
+      All 227 square centers and rotation vectors lie in the side field Q(W) (including the two rational free rattler squares), satisfying all 908 wall inequalities (57 exact contacts) and all 25,651 unordered pair inequalities (673 exact contacts) at zero tolerance. The attained algebraic side lies 1.5563625652401378544e-19 below T-225's rational house side (1.4334983720485373843e-34 below its uniformly contracted first-contact rebox at witness IDs (170, 181)). Neither a new layout nor global optimality is claimed, and T-225 remains the rational house at n = 227.
+
+      The blind Stage 4 review of 8 December 2026 independently and deterministically verified every load-bearing step in clean-room Python 3.14.7 (zero python-flint, zero producer code, zero Monte Carlo steps): primitivity, global Mobius-Descartes isolation of all 50 real roots of P_227 (33rd in (249/16, 997/64)), irreducibility and G = S_480 on both author and disjoint fresh primes (2027, 2069, 2081 odd, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius 4.02e-186), and zero-tolerance geometry across all 908 walls and 25,651 pairs (671 identically zero in Q(x,y,z) and 2 divisible by the defining contact equations).
+
+      The same clean-room review deterministically replayed exact z-elimination to plane curves T(x,y) and H(x,y), reconstructed the full integer x-resultant of degree 1,596 (1,686-bit height) via 43-prime 60-bit NTT and balanced CRT against a certified 2,558-bit Hadamard-Cauchy bound, verified exact cofactor Q_y nonvanishing (>= 2.21e+102) and exact side bridge P_y | D^480 P_227(N/D), proved coordinate-field equality Q(x*,y*,z*) = Q(W*) via Sylvester rank-40 / nullity-1 witnesses at (1013, 762) and fresh (2003, 1808), verified exact pose and contraction agreement with W-known-best-n227, and rejected 12/12 sharp negative controls.
+    scope:
+      n_values:
+      - 227
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: 'A substantive case result and machine audit: determines the exact degree-480 minimal side
+        polynomial, global real-root index (33 of 50), full symmetric Galois group S_480, and exact
+        coordinate-field equality Q(x*,y*,z*) = Q(W*) for the open-case record packing T-225 at n = 227,
+        resolving the open univariate degree left by T-363 and independently verified clean-room with zero
+        Monte Carlo steps. Matches the S3 tier of T-361 (n = 157) and T-376/T-377; establishes no new
+        bound family or optimality value, so S4 does not apply.'
+      scored: '2026-12-08'
+      by: think-9kgh import, confirming the S3 rating of the blind Stage 4 review of 8 December 2026
+        (docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n227 exact poly 2026-12-08]'
+      published: '2026-12-08'
+    composition: >-
+      Not compound. V3/C3 is earned by E-n227-de-winter-1127-review-exact-poly, the
+      clean-room deterministic Python 3.14.7 verifier written and run independently by the
+      blind Stage 4 review of 8 December 2026 (Gemini family, zero python-flint, zero
+      producer code, zero Monte Carlo steps), covering every load-bearing algebraic,
+      Galois, geometric, coordinate-field, and standing-house comparison claim at n = 227.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google), strong sub-agent tier and medium reasoning, blind Stage 4 intake
+        review lane for #1127 follow-up (think-9kgh), prompted separately from the import
+        lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-08'
+      scope: Deterministic clean-room verification of P_227(W) and P_y(y) primitivity,
+        exact global isolation of all 50 real roots of P_227 (33rd in (249/16, 997/64)),
+        irreducibility and S_480 Galois group on author and fresh primes, 260-dps Krawczyk
+        uniqueness, zero-tolerance geometry (908 walls, 25,651 pairs), exact z-elimination,
+        43-prime NTT/CRT x-resultant (degree 1,596) and cofactor Q_y nonvanishing, exact
+        side bridge P_y | D^480 P_227(N/D), Sylvester rank-40 / nullity-1 coordinate-field
+        equality Q(x*,y*,z*) = Q(W*), standing-house pose and contraction comparison
+        against W-known-best-n227 (T-225), 6/6 self-tests, and 12/12 sharp negative
+        controls.
+      verdict: accepted
+      covers:
+      - T-378
+    evidence:
+    - E-n227-de-winter-1127-exact-poly-report
+    - E-n227-de-winter-1127-review-exact-poly
+    artifacts:
+    - packing/resources/web/de-winter-n227-exact-poly-2026-12-08/README.md
+    - packing/resources/web/de-winter-n227-exact-poly-2026-12-08/acquisition/sources.json
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/README.md
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/comparison-1127-n227-t225-receipt.json
+    - docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md
+    controls:
+    - packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json
+    notes: >-
+      Reported in Joost de Winter's 8 December 2026 follow-up comment on issue 1127 and
+      imported under think-9kgh. Resolves the univariate degree left open by T-363 for
+      T-225 without replacing T-225 as the rational house; layout credits stay as
+      registered (Joost de Winter, Francisco Couzo, Evan Daniel). The upstream archive is
+      kept out of Git under OR-18 and pinned in the source packet manifest. Licensed MIT
+      (Joost de Winter root LICENSE and bundled Evan-Daniel-MIT.txt). Comment 7530091215
+      and the archive README credit OpenAI Codex under Joost de Winter's direction; the 8
+      December 2026 upstream revision carries a Claude Opus 5.5 trailer (review F-2).
+    next_rung: None for V3/C3. V4 and C4 would require a second accepted adversarial review by a distinct
+      reviewer and a retained human oversight record.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

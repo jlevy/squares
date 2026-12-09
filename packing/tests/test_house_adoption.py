@@ -2624,6 +2624,16 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "## Exact Algebraic Side",
         ),
     ),
+    (146, "T-187"): (
+        (
+            (
+                "E-n146-de-winter-1163-exact-side-report",
+                "E-n146-de-winter-1163-review-exact-side",
+            ),
+            "[de Winter n146 n293 exact sides 2026-12-08]",
+            "Since 8 December 2026 the register also holds [`T-376`]",
+        ),
+    ),
     (157, "T-293"): (
         (
             (
@@ -2682,6 +2692,14 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             ),
             "[de Winter exact sides 11 2026-12-02]",
             "Since 7 December 2026 the register also holds [`T-363`]",
+        ),
+        (
+            (
+                "E-n227-de-winter-1127-exact-poly-report",
+                "E-n227-de-winter-1127-review-exact-poly",
+            ),
+            "[de Winter n227 exact poly 2026-12-08]",
+            "Since 8 December 2026 the register also holds [`T-378`]",
         ),
     ),
     (234, "T-349"): (
@@ -2764,6 +2782,16 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             ),
             "[de Winter exact constructions 1061 2026-11-21]",
             "## Exact Algebraic Side",
+        ),
+    ),
+    (293, "T-271"): (
+        (
+            (
+                "E-n293-de-winter-1163-exact-side-report",
+                "E-n293-de-winter-1163-review-exact-side",
+            ),
+            "[de Winter n146 n293 exact sides 2026-12-08]",
+            "Since 8 December 2026 the register also holds [`T-377`]",
         ),
     ),
     (295, "T-370"): (
@@ -3847,7 +3875,7 @@ def _t375_lower_front_projection(n: int, held: dict[str, Any]) -> None:
         "evidence": ["E-de-winter-1060-lower-replay"],
     }
     assert all(held["evidence"].count(e) == 1 for e in T375_EVIDENCE)
-    assert held["resources"][-1] == T375_RESOURCE
+    assert held["resources"].count(T375_RESOURCE) == 1
     held["source_reviewed"] = prior_sr
     held["verified_lower_bound"] = prior_vlb
     held["reported_lower_bound"] = {
@@ -3855,7 +3883,7 @@ def _t375_lower_front_projection(n: int, held: dict[str, Any]) -> None:
         "exact_form": prior_rlb_exact,
     }
     held["evidence"] = [e for e in held["evidence"] if e not in T375_EVIDENCE]
-    held["resources"] = held["resources"][:-1]
+    held["resources"] = [r for r in held["resources"] if r != T375_RESOURCE]
 
 
 def _t375_lower_body_projection(n: int, body: str) -> str:

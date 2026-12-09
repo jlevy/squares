@@ -6800,6 +6800,48 @@ sources:
       across n = 26–318 in six proof families (35 strict ''>'', 60 weak ''>=''), MIT licence, disclosing
       GPT-6.2 Astra / Codex under his direction. Registered as T-375 (V3/C3, S4); 60 T-180 rows, 2 V0-base
       rows (28, 42), and 9 T-362/T-367-superseded rows remain strictly excluded.'
+  - key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-08'
+    lineage: independent
+    credit: de Winter after Daniel, Deotte
+    note: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), which jlevy/squares#1163 names: exact irreducible minimal
+      side polynomials over Q, full symmetric Galois groups S_d, exact coordinate-field
+      reconstructions, and global contact-family obstructions for Evan Daniel's standing
+      packings at n = 146 (T-187, degree 2,128, height 2,489 digits, root #35 of 56,
+      S_2128, 35-tile/24-contact obstruction) and n = 293 (T-271, after Chris Deotte's
+      multi-gadget method, degree 2,717, height 3,901 digits, S_2717, infeasibility of
+      all 3 non-physical real conjugates in (3/16, 3/8), and global fold obstruction on
+      two disjoint 20-tile/18-contact sets). Design credits stay as registered; licensed
+      MIT (root LICENSE); bulk archives attachments/exact-146.zip (6,049,573 bytes) and
+      attachments/exact-293.zip (5,282,187 bytes) pinned by commit and SHA-256 only under
+      OR-18 in web/de-winter-n146-n293-exact-sides-2026-12-08/. The unrequested
+      n293-local/ directory inside exact-293.zip is outside #1163's scope.
+  - key: '[de Winter n227 exact poly 2026-12-08]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-08'
+    lineage: independent
+    credit: de Winter after Couzo, Daniel
+    note: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), which Joost de Winter's follow-up comment
+      jlevy/squares#1127#issuecomment-7530091215 names: exact primitive irreducible
+      degree-480 minimal side polynomial P_227(W) (height 616 digits, 33rd of 50 real
+      roots in (249/16, 997/64)), full symmetric Galois group S_480, coordinate-field
+      equality Q(x*, y*, z*) = Q(W*) for all 227 squares, and zero-tolerance geometry
+      for the standing T-225 packing at n = 227 (resolving the univariate degree left
+      open by T-363). Layout credits stay as registered (Joost de Winter, Francisco
+      Couzo, Evan Daniel); licensed MIT (root LICENSE plus bundled Evan-Daniel-MIT.txt);
+      archive attachments/exact-227-polynomial.zip (193,286 bytes) pinned by commit and
+      SHA-256 only under OR-18 in web/de-winter-n227-exact-poly-2026-12-08/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

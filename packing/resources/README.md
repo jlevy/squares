@@ -2180,6 +2180,31 @@ review.
   [web/de-winter-1060-1063-2026-11-21/](web/de-winter-1060-1063-2026-11-21/README.md)
   and the frozen Stage 4 clean-room premise verifier and receipt in
   [web/de-winter-1060-review-2026-12-07/](web/de-winter-1060-review-2026-12-07/README.md).
+- **[de Winter n146 n293 exact sides 2026-12-08]** records Joost de Winter’s exact
+  irreducible minimal side polynomials, full symmetric Galois groups, coordinate fields,
+  real-conjugate exclusions ($n = 293$), and global contact-family obstructions for Evan
+  Daniel’s standing packings at $n = 146$ (`T-187`, degree 2,128, $S_{2128}$) and
+  $n = 293$ (`T-271`, degree 2,717, $S_{2717}$),
+  [jlevy/squares#1163](https://github.com/jlevy/squares/issues/1163)
+  (`JoostdeWinter/square-packing@ea30ecbc`, MIT, both bulk ZIPs 10.81 MiB pinned by
+  SHA-256 only under `OR-18`), supporting [T-376 and T-377](../frontier/RESULTS.md)
+  (`exact-side`, `V3/C3`, `S3`), with source metadata in
+  [web/de-winter-n146-n293-exact-sides-2026-12-08/](web/de-winter-n146-n293-exact-sides-2026-12-08/README.md)
+  and frozen clean-room review programs and unified receipt in
+  [web/de-winter-1163-review-2026-12-08/](web/de-winter-1163-review-2026-12-08/README.md).
+- **[de Winter n227 exact poly 2026-12-08]** records Joost de Winter’s exact primitive
+  irreducible degree-480 minimal side polynomial $P_{227}(W)$ (height 616 digits, 33rd
+  of 50 real roots), full symmetric Galois group $S_{480}$, coordinate-field equality
+  $\mathbb{Q}(x^*, y^*, z^*) = \mathbb{Q}(W^*)$, and zero-tolerance geometry for the
+  standing $n = 227$ packing (`T-225`), follow-up comment
+  [#7530091215](https://github.com/jlevy/squares/issues/1127#issuecomment-7530091215) on
+  [jlevy/squares#1127](https://github.com/jlevy/squares/issues/1127)
+  (`JoostdeWinter/square-packing@ea30ecbc`, MIT, `exact-227-polynomial.zip` 193,286
+  bytes pinned by SHA-256 only under `OR-18`), supporting
+  [T-378](../frontier/RESULTS.md) (`exact-side`, `V3/C3`, `S3`), with source metadata in
+  [web/de-winter-n227-exact-poly-2026-12-08/](web/de-winter-n227-exact-poly-2026-12-08/README.md)
+  and frozen clean-room review programs and receipts in
+  [web/de-winter-1127-n227-review-2026-12-08/](web/de-winter-1127-n227-review-2026-12-08/README.md).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
