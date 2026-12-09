@@ -837,25 +837,6 @@ SETTLED: dict[int, Settled] = {
         "house drawing stays drawn",
         "packing/cases/regularized_drawings/think-kfx0-2026-12-07/README.md",
     ),
-    210: Settled(
-        DECIDED,
-        "[GeiserX issue 1037 2026-11-18]",
-        "resources/web/geiserx-exact-1037-2026-11-22/source/rational/n210.cert.gz",
-        "attachment-sha256:19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9",
-        "14971210662215690697676428404983383369893977942817536021190216261561265748360293/"
-        "1000000000000000000000000000000000000000000000000000000000000000000000000000000",
-        (
-            (EVAND_GENERATOR, "evand-regularize-adopt-2026-12-07-n204-297-evand"),
-            ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-07-n204-297-grid-deg0p5"),
-            ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-07-n204-297-grid-deg1"),
-            ("regularize_grid_slack/3", "grid-slack-adopt-2026-12-07-n204-297-grid-deg5"),
-        ),
-        "on T-370's witness Evan Daniel's driver returns row 1 (no view: upstream's checker "
-        "refused the certificate), and regularize_grid_slack/3 at 0.5, 1 and 5 degrees each "
-        "produces the same exact same-side view held at row 7 for owner review (4 per-square "
-        "contact counts fell while neither total did); the axis tool's view stays drawn",
-        "packing/cases/regularized_drawings/think-36ui-2026-12-07/README.md",
-    ),
 }
 
 #: The exemptions made before an exemption needed the owner's word, which stand without

@@ -5031,9 +5031,9 @@ def test_an_adoption_names_what_each_re_housed_count_owes_the_regularized_layer(
         "build_known_best_atlas --update",
         f"regularize_axis_components --update-atlas --n {spaced}",
         "default_drawings --update",
-        f"{grid}-0.5",
-        f"{grid}-1 --near-axis-degrees 1",
-        f"{grid}-5 --near-axis-degrees 5",
+        f"{grid}-0.5 --escalate",
+        f"{grid}-1 --near-axis-degrees 1 --escalate",
+        f"{grid}-5 --near-axis-degrees 5 --escalate",
         f"regularize_evand run --run-dir $RUNS/{label}-evand --n {spaced} --workers $WORKERS",
     ]
     assert commands[7].startswith(
