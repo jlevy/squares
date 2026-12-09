@@ -277,10 +277,11 @@ The Motion Lab is an exploratory instrument, not a citable research result.
 
 ## Reports
 
-These 44 research reports are the durable topical syntheses:
+These 45 research reports are the durable topical syntheses:
 
 | Report | Scope |
 | --- | --- |
+| [Universal Lower Bounds for n = 325…1024 and Exact-Form Parity Audit Against evand/square-packing](docs/project/research/research-2026-12-08-evand-exact-form-parity.md) | Verified and reported lower-bound and exact-family assembly across $n = 325\ldots1024$ plus 100-digit SymPy/mpmath audit of all eight `evand` exact-form candidates below $n = 324$; reproducible via `devtools.assemble_n1024_lower_bounds` |
 | [Source Inventory and Frontier Audit for Unit-Square Packings Across n = 1…1024](docs/project/research/research-2026-12-08-n1024-source-inventory.md) | Count-by-count audit across $n = 1\ldots1024$ covering in-repo records, classical families, universal lower bounds, and Evan Daniel’s public `n <= 1024` frontier dataset; reproducible via `devtools.audit_n1024_sources` |
 | [The Filled-End Lemma: Deciding Karimi’s Two-Band L Packings From Their Parameters](docs/project/research/research-2026-11-01-filled-end-lemma.md) | The lemma `devtools.filled_end_checker` holds each row of #847’s filled-end deposits to, its proof, the checker’s hypotheses and controls, and what its stage 4 review, which accepted it, found; no row is recorded from it |
 | [Regularizing Every Known-Best Packing for Display](docs/project/research/research-2026-10-11-regularization-state-and-approach.md) | What makes a drawing look irregular in the house conventions, everything tried so far, the spikes on 25 pilot counts, the full run over all 324 and the standard approach recommended for them; the runs stay outside the record |
