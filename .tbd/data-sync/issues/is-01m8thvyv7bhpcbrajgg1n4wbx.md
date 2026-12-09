@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 18
+version: 19
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -27,10 +27,12 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-09T05:02:54.461Z
+updated_at: 2026-12-09T10:50:00.736Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
 ## Notes
 
 2026-12-09 (coordinator bold-ritchie-coord1202): this session was stalled 2-9 Dec (usage limit, then restarts). In that time another session merged PR 1124 (T-345), PR 1138 (T-346) and the 6-8 Dec waves through PR 1167, and posted the #1115, #1112 and #1099 replies. Closed think-omud and think-mw5l. New today: think-2liy (triage: #1163 entry, reply records, watch reads; lane t1209), think-d3vt (#1163 import; blind review lane r1163), think-2qo6 (main red after PR 1167: regularized-views 900 s and slow-lane 1800 s timeouts; lane m1167).
+
+2026-12-09 later: merged PR 1169 (atlas independent check on GMP; regularized-views wall), PR 1171 (shared site renders for the browser step; think-4ogr stays open, ceiling not met) and PR 1168 (triage records). Another session (delegate antigravity-coordinator) imported issue 1163 (PR 1170, T-376/T-377) and the 227 polynomial (PR 1173, T-378) in parallel; think-d3vt and think-gcrm closed as superseded. Open with the owner: who runs the intake; T-377 wording (supporting-sign hypothesis) and the 293 finite witness under option D; slow-lane kill (think-m2th); browser-step ceiling. Sweep rows left: follow-ups owed on closed #1127 and #1130, unrecorded 9 Dec replies on #1127 and #1163 (the other session's receipts).

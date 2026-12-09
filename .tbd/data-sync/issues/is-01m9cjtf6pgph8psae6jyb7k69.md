@@ -3,9 +3,9 @@ type: is
 id: is-01m9cjtf6pgph8psae6jyb7k69
 title: "Import Joost de Winter: exact side polynomials and Galois groups for Evan Daniel's layouts at n = 146 (deg 2128) and n = 293 (deg 2717) (#1163)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: r1163
 labels:
   - result-import
@@ -13,7 +13,7 @@ dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-12-09T05:01:06.646Z
-updated_at: 2026-12-09T08:11:23.579Z
+updated_at: 2026-12-09T10:49:59.014Z
 started_at: 2026-12-09T05:01:15.529Z
 ---
 
