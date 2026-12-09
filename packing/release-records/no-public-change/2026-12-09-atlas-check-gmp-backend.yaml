@@ -1,0 +1,30 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/check_rational_witness_independent.py
+  - packing/devtools/regularize_axis_components.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The independent rational checker's `check` takes the `rational_backend` its
+  `check_squares` already had, and the regularized atlas layer's derivation and
+  re-derivation ask it for GMP rationals instead of `fractions.Fraction`. The arithmetic
+  stays exact. Rendered and compared with `devtools.compare_paper_renders --baseline
+  origin/main` (main at 0e29dfc6d7, and again at 0185768733) over the two paths: each of
+  the four papers was rendered twice from this tree and once with the two files'
+  baseline bytes swapped in, and the three renders are byte-identical, 55 files for the
+  lower-bounds explainer and 43 for each of the other three. Separately,
+  `devtools.regularize_axis_components --verify-atlas` re-derived all 324 records and
+  decided all 91 drawn views with the change in place and found each identical to the
+  committed layer. No record, view, bound or figure changes, no PDF is reprinted and no
+  paper version changes.

@@ -728,6 +728,27 @@ the views by digest, reads each other generator’s view against its entry, and 
 every drawn view’s exact side to the witness’s $s_W$ and to the case record’s $U$, in
 about two seconds. The tool’s pool follows `PACK_JOBS`.
 
+By 9 December 2026 the layer had grown to 324 records and 91 drawn views, 415 units, and
+the step was being killed at the 900 s subprocess timeout on main.
+Over the 31 push-event runs on main from 2 to 9 December that were not cancelled it read
+511 to 904 s and eight were killed; counting the seven scheduled runs too, ten of 38.
+The independent checker was the cost, as above: it tests every pair with no prefilter.
+Under a profiler at $n = 260$, on `fractions.Fraction`, it was 75.2 of the 82.4 s of the
+drawn view’s decision (92%) and 49.6 of the 64.1 s of the record’s re-derivation (77%);
+no other count was profiled.
+The atlas paths now ask it for GMP rationals (`ATLAS_CHECK_BACKEND`, `think-2qo6`), the
+backend it already offered: the geometry is the same code and every value is still an
+exact integer ratio.
+`packing/tests/test_rational_witness_independent_contract.py` holds the whole verdict
+equal to the `Fraction` one, field by field, on its adversarial catalogue and on the
+retained views at $n = 18$ and $26$. Layer-wide, `--verify-atlas` holds only what a
+record keeps of the verdict, the boolean and the pair count.
+Without the profiler, at $n = 260$ the drawn view’s check went from 68.1 to 22.8
+cpu-seconds and the record’s own check from 41.9 to 14.7. On one four-cpu host shared
+with other sessions (load average about 5 in both runs), the whole step at four workers
+went from 1,514 s of wall and 6,019 s of summed unit time to 597 s and 2,359 s, and both
+runs found every record and view identical to the committed layer.
+
 It was measured on 2026-10-02 on a four-cpu host that other sessions were also using, so
 read these as upper bounds:
 
