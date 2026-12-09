@@ -1064,3 +1064,92 @@ def test_move_bound_scales_with_trust_and_settings_validate() -> None:
     assert rep_wide["settings"]["trust"] == 0.9
     with pytest.raises(slack.GridSlackError, match="unknown contact mode"):
         slack.Settings(contact_mode="invalid")
+
+
+def test_high_precision_rational_checks_centres_and_rotations() -> None:
+    """`high_precision_rational` triggers on large rotation or centre literals even when
+    `side` itself fits under 256 bits, and `large_center_literals` anchors unchanged
+    centres first to prevent elimination fill-in."""
+    one, zero = Fraction(1), Fraction(0)
+    small = slack.same.exact_frame(_basis_witness([(HALF, HALF, one, zero)], side="2"))
+    assert not slack.high_precision_rational(small)
+    assert not slack.large_center_literals(small)
+
+    big_den = 2**260
+    big_x = Fraction(big_den // 2 + 1, big_den)
+    big_center = slack.same.exact_frame(_basis_witness([(big_x, HALF, one, zero)], side="2"))
+    assert slack.high_precision_rational(big_center)
+    assert slack.large_center_literals(big_center)
+
+    # Small side and small centres, but a >200-bit Pythagorean rotation (like n=261).
+    t = Fraction(1, 2**110 + 1)
+    c = (1 - t * t) / (1 + t * t)
+    s = 2 * t / (1 + t * t)
+    big_rot = slack.same.exact_frame(
+        _basis_witness([(HALF + Fraction(1, 10), HALF + Fraction(1, 10), c, s)], side="2")
+    )
+    assert slack.high_precision_rational(big_rot)
+    assert not slack.large_center_literals(big_rot)
+
+
+def test_per_square_contacts_respects_reference_floor() -> None:
+    """When `reference` has higher per-square house counts than `source`, `place` with
+    `per-square` enforces the maximum over both so neither witness nor current view drops."""
+    one, zero = Fraction(1), Fraction(0)
+    # `source` has square 1 floating at (0.6, 0.6) (0 wall contacts); `reference` has square 1
+    # flush in the lower-left corner (0.5, 0.5) (2 wall contacts).
+    source = _basis_witness([(Fraction(6, 10), Fraction(6, 10), one, zero)], side="2")
+    reference = _basis_witness([(HALF, HALF, one, zero)], side="2")
+    frame = slack.same.exact_frame(source)
+    g = slack.geometry(frame, [])
+    placement = slack.place(
+        g,
+        slack.Rows(),
+        slack.Settings(contact_mode=slack.CONTACT_MODE_PER_SQUARE),
+        source=source,
+        reference=reference,
+    )
+    assert placement.status == "placed"
+    assert placement.x is not None
+    assert placement.y is not None
+    assert float(placement.x[0]) == pytest.approx(0.5, abs=1e-9)
+    assert float(placement.y[0]) == pytest.approx(0.5, abs=1e-9)
+
+
+def test_contact_mode_none_and_escalate_wide_trust(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`--contact-mode none` solves unconstrained flush placements for review diagnostics, and
+    `--escalate` automatically climbs to `WIDE_TRUST` when `TRUST = 0.45` leaves a free square
+    short of its wall."""
+    one, zero = Fraction(1), Fraction(0)
+    # Single square at (0.98, 0.50) in side-2 box: needs 0.48 in x (> 0.45, < 0.65).
+    witness = _basis_witness([(Fraction(98, 100), HALF, one, zero)], side="2")
+    unconstrained, rep_none = slack.regularize(
+        witness, slack.Settings(trust=0.65, contact_mode=slack.CONTACT_MODE_NONE)
+    )
+    assert unconstrained is not None
+    assert rep_none["settings"]["contact_mode"] == slack.CONTACT_MODE_NONE
+    assert _centres(unconstrained) == [(HALF, HALF)]
+
+    # Test `run_one(..., escalate=True)` via monkeypatched witness file.
+    witness_dir = tmp_path / "witnesses"
+    witness_dir.mkdir()
+    doc = slack.witness_document(witness)
+    (witness_dir / "n-001.yaml").write_text(doc, encoding="utf-8")
+    monkeypatch.setattr(slack, "KNOWN_BEST", witness_dir)
+    monkeypatch.setattr(driver, "current_view", lambda _n: None)
+    monkeypatch.setattr(
+        driver,
+        "case_facts",
+        lambda _n: {"verified_upper_bound": "2", "exact_form": "2"},
+    )
+    run_dir = tmp_path / "run"
+    report = slack.run_one(1, run_dir, slack.Settings(escalate=True))
+    assert report["settings"]["escalate"] is True
+    assert report["escalation"]["winner"] == "per-square-wide-trust"
+    view = load_yaml(gzip.decompress((run_dir / "n-001/view.yaml.gz").read_bytes()).decode())[
+        "witness"
+    ]
+    assert _centres(view) == [(HALF, HALF)]
+    assert "residual_soft" not in slack.summary(report)

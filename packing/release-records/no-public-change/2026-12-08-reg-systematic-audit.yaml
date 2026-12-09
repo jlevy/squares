@@ -1,0 +1,28 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/default_drawings.py
+  - packing/devtools/regularize_grid_slack.py
+  - packing/frontier/n-261.md
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Adds --escalate, reference-floor per-square contact locking, and high-precision
+  coordinate anchoring to devtools.regularize_grid_slack and devtools.adopt_houses, and
+  re-regularizes n = 210 (eliminating its near-axis square and removing 210 from
+  default_drawings.SETTLED), n = 232, and n = 261 (eliminating all 4 light and 6 uneven
+  axis squares plus 10,175-bit coordinate bloat) under Policy Row 10. No new result ID,
+  bound, or paper figure changes; all four paper HTML and Markdown renders are unchanged
+  against origin/main (ae40b12825). No PDF is reprinted and no paper version changes.
