@@ -1,0 +1,32 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/devtools/render_n11_lower_bounds_explainer.py
+  - packing/devtools/render_overview.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Fixes two post-merge main CI failures: regenerates packing/atlas/rendering/n5-motion-lab.html
+  so its retained CSS matches style.py (--square-08: #964090), and adds an opt-in site-only
+  glyph stylesheet (site_glyph_face_css in render_n11_lower_bounds_explainer.py, linked by
+  render_overview.page_assets as site-glyphs.css) supplying √ and ≤ on Source Sans 3 Variable
+  and composed Ş/ş on PT Serif and Source Sans 3 Variable so index.html draws T-367 and
+  Karakuş from shipped faces without host fallback. Standalone papers do not link
+  site-glyphs.css and keep their existing font declarations untouched. Against origin/main
+  (fee3631cbd), devtools.compare_paper_renders rendered all four papers twice with this
+  branch's modified render_n11_lower_bounds_explainer.py and render_overview.py and once with
+  origin/main's bytes swapped in: paper:n11-lower-bounds-explainer (55 files),
+  paper:n11-optimality-review (43 files), paper:n11-threshold-bound-review (43 files), and
+  paper:square-packing-methods-survey (43 files) are all byte-identical across all three
+  renders. No PDF was printed and no paper's version changes (retain v0.4.35, v0.1.11, v0.1.4,
+  and v0.2.7).
