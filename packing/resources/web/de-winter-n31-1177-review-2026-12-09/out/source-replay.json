@@ -1,0 +1,29 @@
+{
+ "record": "lane r1177's replay of the source's own checker, 9 December 2026 UTC; written by hand from the commands' outputs",
+ "source": {"repository": "JoostdeWinter/square-packing", "commit": "db4638ed694dfc9376e94732127ec80571ec5166", "archive": "attachments/n31-wall-extension.zip", "archive_sha256": "c5288abb90b299be802a13c3c109aef72aa23f0681dcb4f912a6caf2020b8769", "archive_bytes": 133502},
+ "host": "Linux x86-64, 4 cores, c++ (Ubuntu 13.3.0), CPython 3.14.7 with NumPy 2.5.2 and SciPy 1.17.1, run with -I -B",
+ "sha256sums": {"listed": 17, "ok": 16, "missing": ["ISSUE.md"], "in_archive_but_not_listed": ["SHA256SUMS", "core/run/runtime-cache/profile-d119…/batch", "core/run/runtime-cache/profile-d119…/batch.cpp", "core/run/runtime-cache/profile-d119…/compile.lock", "core/run/runtime-cache/profile-d119…/profile", "core/run/runtime-cache/profile-d119…/profile.cpp"]},
+ "as_shipped": {"command": "python3 verify.py", "outcome": "FileNotFoundError: ISSUE.md (named in SHA256SUMS, absent from the archive); nothing was verified"},
+ "from_sources": {
+  "preparation": "a scratch copy with the two shipped executables and the two generated C++ files removed, so that tools_for() regenerates and compiles them from gram.cpp and small.py",
+  "command": "python3 -I -B core/methods/n31_shell.py 11956481/2000000 --depth 8 --verify certificate/n31-shell-11956481-2000000.json",
+  "outcome": "PASS n31 wall extension 11956481/2000000",
+  "wall_seconds": 36.6,
+  "regenerated_batch_cpp_sha256": "7cde1a1fae4953eda5c08cacc7c8426f4afb47801341413e148054f1a6bafef1",
+  "regenerated_profile_cpp_sha256": "9e5124b8c0d1bbbc4598caa13edea0817e9c4c74ee191507efc1c549cebb6a98",
+  "equal_to_the_shipped_generated_sources": true
+ },
+ "instrumented": {
+  "change": "one line added to a scratch copy of weighted_wall.evaluate, writing its `results` list to a file before the digest is taken",
+  "outcome": "PASS n31 wall extension 11956481/2000000",
+  "wall_seconds": 36.3,
+  "rows": 4988,
+  "digest_of_the_dumped_list": "b7f925aa60e6dbdfe7f6dbd2029b077cb5d8584c97366781c5636ea006fe8880",
+  "retained_as": "out/source-results.json.gz"
+ },
+ "larger_sides_on_the_source_checker": [
+  {"command": "n31_shell.py 11956482/2000000 --depth 8", "side": 5.978241, "outcome": "Unresolved new wall coverage at 5978241/1000000", "wall_seconds": 29.4},
+  {"command": "n31_shell.py 11956490/2000000 --depth 8", "side": 5.978245, "outcome": "Unresolved new wall coverage at 1195649/200000", "wall_seconds": 57.9}
+ ],
+ "cpu_seconds_estimate": 200
+}
