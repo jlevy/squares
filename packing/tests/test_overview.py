@@ -7602,6 +7602,37 @@ def test_an_id_anchor_read_in_one_pass_lands_where_the_search_of_each_line_did(
             index.line_of(missing)
 
 
+def test_an_id_anchor_that_starts_inside_another_name_is_found_as_the_search_found_it(
+    tmp_path: Path,
+) -> None:
+    """A name can end in `id`, so `id: grid: E-a` holds the anchor `id: E-a` inside the
+    name `grid`, and the search of the whole text finds it there. The one-pass reading
+    reads an anchor wherever one starts, consuming nothing, and lands on the same line;
+    one that consumed `id: grid` first would pass over it and find a later line or
+    none (review of #1171). Each case is held to the search it replaced."""
+
+    def searched(text: str, needle: str) -> int | None:
+        found = re.compile(re.escape(needle) + r"(?![\w-])").search(text)
+        return None if found is None else text.count("\n", 0, found.start()) + 1
+
+    path = tmp_path / "register.yaml"
+    for text, lines in (
+        (
+            "note: id: grid: E-a\n- id: E-b\n- id: E-a\n",
+            {"id: E-a": 1, "id: grid": 1, "id: E-b": 2},
+        ),
+        ("note: id: void: E-z\n", {"id: E-z": 1, "id: void": 1}),
+        ("- id: id: id: E-q\n", {"id: id": 1, "id: E-q": 1}),
+    ):
+        path.write_text(text, encoding="utf-8")
+        index = overview_data.LineIndex.read(path)
+        for needle, line in lines.items():
+            assert searched(text, needle) == line, (text, needle)
+            assert index.line_of(needle) == line, (text, needle)
+    with pytest.raises(SystemExit, match="has no line containing"):
+        index.line_of("id: E")
+
+
 def test_a_line_link_finds_an_id_whole_and_not_as_the_start_of_a_longer_one() -> None:
     """`overview_data.line_link` anchors the first line naming an id whole: T-020's first
     evidence entry, `E-n020-fractional-certificate`, comes after the entry whose id it

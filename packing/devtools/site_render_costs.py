@@ -17,8 +17,8 @@ a wall far above it is a machine busy with something else, not a slower render.
 Usage, from `packing/`:
     uv run --frozen --group dev python -m devtools.site_render_costs [--only NAME ...]
 
-It renders the whole site, about a minute of CPU, so it is a tool to run on purpose and
-not a gate step (think-w5cx).
+It renders the whole site, 259 s of CPU when measured on 2026-12-09, so it is a tool to
+run on purpose and not a gate step (think-w5cx).
 """
 
 from __future__ import annotations

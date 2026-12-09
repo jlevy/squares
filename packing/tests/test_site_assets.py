@@ -13,7 +13,8 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from typing import NamedTuple
+from threading import Event, Thread
+from typing import Any, NamedTuple
 
 import pytest
 from nodejs_wheel import node
@@ -142,16 +143,13 @@ def test_processes_that_share_renders_make_each_once(
         script = current[0].script("shared-render.js", PROGRAM)
         return [("page.html", site_assets.script_tag(script, "page.html"))]
 
-    class Bundle(NamedTuple):
-        assets: site_assets.SiteAssets
-
-    monkeypatch.setattr(site_assets, "shared", lambda: Bundle(current[0]))
+    monkeypatch.setattr(site_assets, "shared", lambda: _Bundle(current[0]))
     monkeypatch.delenv(site_renders.SHARED_RENDERS, raising=False)
     assert site_renders.shared("a page", build) == site_renders.shared("a page", build)
     assert calls == ["rendered", "rendered"]
     assert not list(tmp_path.iterdir())
 
-    monkeypatch.setenv(site_renders.SHARED_RENDERS, str(tmp_path))
+    _share_in(tmp_path, monkeypatch)
     rendered = site_renders.shared("a page", build)
     current[0] = second = site_assets.SiteAssets()
     assert site_renders.shared("a page", build) == rendered
@@ -185,12 +183,241 @@ def test_processes_that_share_renders_make_each_once(
     assert not list(tmp_path.glob("*.partial"))
 
 
+class _Bundle(NamedTuple):
+    assets: site_assets.SiteAssets
+
+
+def _share_in(directory: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Name `directory` as one gate step names its own: with this run's marker in it."""
+    (directory / site_renders.RUN_MARKER).write_text("this-run", encoding="utf-8")
+    monkeypatch.setenv(site_renders.SHARED_RENDERS, str(directory))
+    monkeypatch.setenv(site_renders.SHARED_RENDERS_RUN, "this-run")
+
+
+def test_blocks_recording_the_same_files_end_independently() -> None:
+    """A block inside another records the same paths, so the two sets are equal; each
+    block's end removes its own, and the outer goes on recording after the inner ends."""
+    assets = site_assets.SiteAssets()
+    with assets.recorded() as outer:
+        first = assets.script("table.js", PROGRAM).output_path
+        with assets.recorded() as inner:
+            assert inner == set()
+        with assets.recorded() as inner:
+            assets.script("table.js", PROGRAM)
+            assert inner == outer == {first}
+        later = assets.script("later.js", PROGRAM).output_path
+        assert inner == {first}
+        assert outer == {first, later}
+    assets.script("after.js", PROGRAM)
+    assert outer == {first, later}
+
+
+def test_a_directory_without_this_runs_marker_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A directory kept from another run holds no marker, or another run's: nothing is
+    rendered into it and nothing read from it, with or without a run named."""
+    monkeypatch.setattr(site_assets, "shared", lambda: _Bundle(site_assets.SiteAssets()))
+    _share_in(tmp_path, monkeypatch)
+    assert site_renders.shared("a page", lambda: [("page.html", "kept")])
+    kept = sorted(path.name for path in tmp_path.iterdir())
+
+    def build() -> list[tuple[str, str]]:
+        raise AssertionError("rendered into a refused directory")
+
+    for marker, run in ((None, "this-run"), ("another-run", "this-run"), ("this-run", None)):
+        if marker is None:
+            (tmp_path / site_renders.RUN_MARKER).unlink()
+        else:
+            (tmp_path / site_renders.RUN_MARKER).write_text(marker, encoding="utf-8")
+        if run is None:
+            monkeypatch.delenv(site_renders.SHARED_RENDERS_RUN)
+        else:
+            monkeypatch.setenv(site_renders.SHARED_RENDERS_RUN, run)
+        with pytest.raises(RuntimeError, match="does not hold the run marker"):
+            site_renders.shared("a page", build)
+        (tmp_path / site_renders.RUN_MARKER).write_text("this-run", encoding="utf-8")
+        assert sorted(path.name for path in tmp_path.iterdir()) == kept
+
+
+def test_each_caller_shares_under_a_key_of_its_own_and_reads_back_in_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The keys the callers in `site_renders` share under, over stand-in pages: two
+    pages are two entries, the result pages and the forwarders are two entries, and an
+    entry of several texts is read back in the order it was rendered, not by name."""
+    page = render_overview.Page
+    made = {
+        "a.html": page("a.html", "<p>A</p>"),
+        "b.html": page("b.html", "<p>B</p>"),
+    }
+    results = [page("results/z.html", "<p>Z</p>"), page("results/a.html", "<p>first</p>")]
+    forwarded = [page("old.html", "<p>forwarder</p>")]
+    monkeypatch.setattr(site_assets, "shared", lambda: _Bundle(site_assets.SiteAssets()))
+    monkeypatch.setattr(render_overview, "PAGES", {n: lambda n=n: made[n] for n in made})
+    monkeypatch.setattr(render_overview, "result_fragments", lambda: iter(results))
+    monkeypatch.setattr(render_overview, "forwarder_pages", lambda: list(forwarded))
+    _share_in(tmp_path, monkeypatch)
+
+    def ask() -> tuple[object, ...]:
+        # Past each caller's own memo, as a second process starts.
+        return (
+            site_renders.page.__wrapped__("a.html"),
+            site_renders.page.__wrapped__("b.html"),
+            site_renders.result_pages.__wrapped__(),
+            site_renders.forwarders.__wrapped__(),
+        )
+
+    rendered = ask()
+    assert rendered == (made["a.html"], made["b.html"], tuple(results), tuple(forwarded))
+
+    def refuse() -> render_overview.Page:
+        raise AssertionError("rendered again")
+
+    monkeypatch.setattr(render_overview, "PAGES", dict.fromkeys(made, refuse))
+    monkeypatch.setattr(render_overview, "result_fragments", refuse)
+    monkeypatch.setattr(render_overview, "forwarder_pages", refuse)
+    assert ask() == rendered
+    journal = [
+        json.loads(line)
+        for line in (tmp_path / site_renders.RENDER_JOURNAL).read_text().splitlines()
+    ]
+    keys = [line["key"] for line in journal if line["event"] == "rendered"]
+    assert keys == ["page a.html", "page b.html", "result pages", "forwarders"]
+    assert [line["key"] for line in journal if line["event"] == "reused"] == keys
+
+
+def test_a_second_asker_waits_for_the_render_and_reads_it_back(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two askers of one render, each with a descriptor of its own on the lock file as
+    two processes have: the second waits while the first renders, renders nothing, and
+    reads the finished entry back."""
+    monkeypatch.setattr(site_assets, "shared", lambda: _Bundle(site_assets.SiteAssets()))
+    _share_in(tmp_path, monkeypatch)
+    rendering, finish = Event(), Event()
+    calls: list[str] = []
+
+    def build() -> list[tuple[str, str]]:
+        calls.append("rendered")
+        rendering.set()
+        assert finish.wait(30)
+        return [("page.html", "<p>once</p>")]
+
+    answers: dict[str, list[tuple[str, str]]] = {}
+    first = Thread(target=lambda: answers.update(first=site_renders.shared("a page", build)))
+    second = Thread(target=lambda: answers.update(second=site_renders.shared("a page", build)))
+    first.start()
+    assert rendering.wait(30)
+    second.start()
+    second.join(0.5)
+    assert second.is_alive()
+    assert "second" not in answers
+    assert not list(tmp_path.glob("*.json"))
+    finish.set()
+    first.join(30)
+    second.join(30)
+    assert calls == ["rendered"]
+    assert answers["first"] == answers["second"] == [("page.html", "<p>once</p>")]
+    journal = [
+        json.loads(line)
+        for line in (tmp_path / site_renders.RENDER_JOURNAL).read_text().splitlines()
+    ]
+    assert [line["event"] for line in journal] == ["rendered", "reused"]
+    assert journal[1]["waited"] >= 0.4
+
+
+def test_an_entry_appears_whole_or_not_at_all(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The entry is written beside its name and moved into place, so a reader finds a
+    whole entry or none: nothing is written to the entry's own path, the file moved
+    there is complete, and what a writer that died left half-written is not read."""
+    monkeypatch.setattr(site_assets, "shared", lambda: _Bundle(site_assets.SiteAssets()))
+    _share_in(tmp_path, monkeypatch)
+    written: list[str] = []
+    moved: list[tuple[str, str, bool, object]] = []
+    write_text, replace = Path.write_text, Path.replace
+
+    def spy_write(self: Path, *args: Any, **options: Any) -> int:
+        written.append(self.name)
+        return write_text(self, *args, **options)
+
+    def spy_replace(self: Path, target: Path) -> Path:
+        whole = json.loads(self.read_text(encoding="utf-8"))
+        moved.append((self.name, target.name, target.exists(), whole["texts"]))
+        return replace(self, target)
+
+    monkeypatch.setattr(Path, "write_text", spy_write)
+    monkeypatch.setattr(Path, "replace", spy_replace)
+    assert site_renders.shared("a page", lambda: [("page.html", "<p>whole</p>")])
+    monkeypatch.undo()
+    (entry,) = tmp_path.glob("*.json")
+    ((source, target, existed, texts),) = moved
+    assert target == entry.name
+    assert source.endswith(".partial")
+    assert not existed
+    assert texts == [["page.html", "<p>whole</p>"]]
+    assert written == [source]
+    # A writer that died mid-write leaves only its partial file, which no reader opens.
+    monkeypatch.setattr(site_assets, "shared", lambda: _Bundle(site_assets.SiteAssets()))
+    _share_in(tmp_path, monkeypatch)
+    entry.rename(entry.with_suffix(".999.partial"))
+    entry.with_suffix(".999.partial").write_text('{"key": "a page", "texts": [["pa')
+    assert site_renders.shared("a page", lambda: [("page.html", "<p>again</p>")]) == [
+        ("page.html", "<p>again</p>")
+    ]
+    assert json.loads(entry.read_text(encoding="utf-8"))["texts"] == [
+        ["page.html", "<p>again</p>"]
+    ]
+
+
+def test_a_stand_in_for_the_raw_case_records_is_never_shared(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`test_case_page_subsets` puts a stand-in where the renderer keeps its raw render
+    of every record. With renders shared, a stand-in is used by the process that has it
+    and written nowhere; only the renderer's own function is rendered once for all."""
+    from devtools import render_case_pages  # noqa: PLC0415
+
+    monkeypatch.setattr(site_assets, "shared", lambda: _Bundle(site_assets.SiteAssets()))
+    monkeypatch.setattr(site_renders, "RAW_CASE_RECORDS_SHARED", [])
+    _share_in(tmp_path, monkeypatch)
+    before = sorted(path.name for path in tmp_path.iterdir())
+
+    def stand_in() -> str:
+        return ""
+
+    monkeypatch.setattr(render_case_pages, "_rendered", stand_in)
+    site_renders.share_the_raw_case_records()
+    assert vars(render_case_pages)["_rendered"] is stand_in
+    assert sorted(path.name for path in tmp_path.iterdir()) == before
+    assert site_renders.RAW_CASE_RECORDS_SHARED == []
+
+    calls: list[str] = []
+
+    def own() -> str:
+        calls.append("rendered")
+        return "<p>every record</p>"
+
+    own.__module__, own.__qualname__ = render_case_pages.__name__, "_rendered"
+    monkeypatch.setattr(render_case_pages, "_rendered", own)
+    site_renders.share_the_raw_case_records()
+    site_renders.share_the_raw_case_records()
+    assert vars(render_case_pages)["_rendered"]() == "<p>every record</p>"
+    assert calls == ["rendered"]
+    assert site_renders.RAW_CASE_RECORDS_SHARED == [True]
+    assert len(list(tmp_path.glob("*.json"))) == 1
+
+
 def test_the_gate_step_and_the_tests_name_the_shared_renders_alike() -> None:
     """The step sets the directory and reads the journal by names the tests own."""
     from sqpack.cli import validate  # noqa: PLC0415
 
     assert validate.SITE_RENDERS == site_renders.SHARED_RENDERS
     assert validate.SITE_RENDER_JOURNAL == site_renders.RENDER_JOURNAL
+    assert validate.SITE_RENDERS_RUN == site_renders.SHARED_RENDERS_RUN
+    assert validate.SITE_RENDER_MARKER == site_renders.RUN_MARKER
 
 
 def test_the_render_cost_tool_renders_each_named_page_once_in_order(

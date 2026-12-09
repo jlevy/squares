@@ -492,6 +492,11 @@ REQUIRE_CHROMIUM = "SQPACK_REQUIRE_CHROMIUM"
 SITE_RENDERS = "SQPACK_SITE_RENDERS"
 #: The file in that directory with one line per render asked for, as the tests write it.
 SITE_RENDER_JOURNAL = "journal.jsonl"
+#: Names this run of the step, and the file in the directory the step writes the same
+#: text into. `tests.site_renders` refuses a directory whose marker is not the one it was
+#: given, so renders kept from another run are never read against this tree.
+SITE_RENDERS_RUN = "SQPACK_SITE_RENDERS_RUN"
+SITE_RENDER_MARKER = "run"
 #: What a site table is laid out from: the renderers, templates and probes, the record
 #: the overview reads, the tests, and KPress, whose faces the tables are set in.
 _SITE_INPUTS = (
@@ -2372,6 +2377,8 @@ def _site_layout_tests(context: Context) -> str:
     outputs: list[str] = []
     deadline = time.monotonic() + context.timeout_seconds
     with TemporaryDirectory(prefix="sqpack-site-renders-") as renders:
+        run = uuid.uuid4().hex
+        (Path(renders) / SITE_RENDER_MARKER).write_text(run, encoding="utf-8")
         for command, progress in zip(
             commands,
             (
@@ -2381,7 +2388,7 @@ def _site_layout_tests(context: Context) -> str:
             ),
             strict=True,
         ):
-            environment = {REQUIRE_CHROMIUM: "1", SITE_RENDERS: renders}
+            environment = {REQUIRE_CHROMIUM: "1", SITE_RENDERS: renders, SITE_RENDERS_RUN: run}
             tail = None
             if progress[0] == "browser-forwarders":
                 # Retain unanswered lifecycle RPCs even if the shared deadline kills pytest.

@@ -4693,7 +4693,13 @@ def test_the_site_layout_step_requires_a_chromium_and_runs_all_its_files(
     (shared,) = {environment[validate.SITE_RENDERS] for environment in named}
     assert Path(shared).name.startswith("sqpack-site-renders-")
     assert not Path(shared).exists()
-    common_environment = {validate.REQUIRE_CHROMIUM: "1", validate.SITE_RENDERS: shared}
+    (run,) = {environment[validate.SITE_RENDERS_RUN] for environment in named}
+    assert re.fullmatch(r"[0-9a-f]{32}", run)
+    common_environment = {
+        validate.REQUIRE_CHROMIUM: "1",
+        validate.SITE_RENDERS: shared,
+        validate.SITE_RENDERS_RUN: run,
+    }
     assert environments == [
         common_environment,
         {**common_environment, "DEBUGP": "1", "DEBUG": "pw:api"},
@@ -4732,8 +4738,10 @@ def test_site_forwarder_diagnostics_do_not_leak_to_other_commands_or_the_parent(
         **parent_environment,
         validate.REQUIRE_CHROMIUM: "1",
         validate.SITE_RENDERS: seen[0][validate.SITE_RENDERS],
+        validate.SITE_RENDERS_RUN: seen[0][validate.SITE_RENDERS_RUN],
     }
     assert validate.SITE_RENDERS not in parent_environment
+    assert validate.SITE_RENDERS_RUN not in parent_environment
     assert seen == [
         chromium_environment,
         {**chromium_environment, "DEBUGP": "1", "DEBUG": "pw:api"},
@@ -4767,6 +4775,9 @@ def test_the_site_layout_step_reports_what_sharing_renders_did(
     def write(_context: validate.Context, _command: Sequence[str], **options: Any) -> str:
         ran.append(len(ran) + 1)
         directory = Path(options["extra_environment"][validate.SITE_RENDERS])
+        # Every command is given the marker the step wrote into the directory.
+        marker = (directory / validate.SITE_RENDER_MARKER).read_text(encoding="utf-8")
+        assert marker == options["extra_environment"][validate.SITE_RENDERS_RUN]
         if len(ran) == 1:
             (directory / validate.SITE_RENDER_JOURNAL).write_text(
                 "".join(json.dumps(line) + "\n" for line in journal), encoding="utf-8"

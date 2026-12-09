@@ -237,6 +237,9 @@ def prose_html(text: object, *, between: str = "<br><br>") -> str:
 
 #: An `id: NAME` anchor, whole: the longest run of name characters after `id: `.
 _ID_ANCHOR = re.compile(r"id: ([\w-]+)")
+#: The same anchor wherever one starts, read without consuming it: a name can end in
+#: `id`, so one anchor can start inside the name of another (`id: grid: E-a`).
+_ID_ANCHOR_AT = re.compile(r"(?=id: ([\w-]+))")
 
 
 @dataclass(frozen=True)
@@ -292,13 +295,15 @@ class LineIndex:
         Every anchor `load` asks for is an `id: NAME` whose name is letters, digits,
         `_` and `-`, and by 2026-12-09 it asked for 1,504 of them at 3 ms a search of
         the whole text: 4.5 s of a 10 s `load` that a page render repeats (think-4ogr).
-        `_ID_ANCHOR` takes the longest such name after each `id: `, so a name read here
-        is followed by none of those characters, which is the needle's own condition;
-        and matches cannot overlap, since `: ` is not part of a name. The first place a
-        name is read is therefore the first place the search matched.
+        `_ID_ANCHOR_AT` reads, at every place an `id: ` starts, the longest such name
+        after it, so a name read there is followed by none of those characters, which
+        is the needle's own condition. It consumes nothing, so an anchor that starts
+        inside another's name is read too: in `note: id: grid: E-a` the search finds
+        `id: E-a` in `grid: E-a`, and so does this. The first place a name is read is
+        therefore the first place the search matched.
         """
         first: dict[str, int] = {}
-        for match in _ID_ANCHOR.finditer(self.text):
+        for match in _ID_ANCHOR_AT.finditer(self.text):
             first.setdefault(match[1], match.start())
         return first
 

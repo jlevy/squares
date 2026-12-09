@@ -115,7 +115,8 @@ class SiteAssets:
         try:
             yield recording
         finally:
-            self._recordings.remove(recording)
+            # By identity: two blocks that recorded the same paths hold equal sets.
+            self._recordings[:] = [kept for kept in self._recordings if kept is not recording]
 
     def restore(self, files: Mapping[str, bytes]) -> None:
         """Add `files`, by path under `assets/` as another bundle wrote them, as the

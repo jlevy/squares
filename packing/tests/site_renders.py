@@ -23,12 +23,14 @@ of each page, of every result page, of the forwarders and of the case records' r
 render: the first to ask renders under a lock and writes the text with the files the
 render added to the asset bundle or its text names, and the rest read both back. The
 gate's browser step sets it for its xdist workers and its two serial commands, which
-had each been
-rendering the homepage (46 s of CPU: the record's load and every case's enclosing side)
-and the raw case records (32 s) for themselves, five processes in all (think-w5cx, think-4ogr;
-`python -m devtools.site_render_costs` prints what a render costs). The directory lasts
-one step, so a kept render is never read against a tree that changed under it, and a
-plain `pytest` run sets nothing and renders as before.
+had each been rendering the homepage (46 s of CPU: the record's load and every case's
+enclosing side) and the raw case records (32 s) for themselves, five processes in all
+(think-w5cx, think-4ogr; `python -m devtools.site_render_costs` prints what a render
+costs). The directory lasts one step, so a kept render is never read against a tree
+that changed under it: the step writes a run marker into it and names the marker in
+`SHARED_RENDERS_RUN`, and `shared` refuses a directory whose marker is not the one this
+process was given, which a directory kept from another run cannot be. A plain `pytest`
+run sets nothing and renders as before.
 """
 
 from __future__ import annotations
@@ -87,17 +89,23 @@ def leave_out_the_archive_and_the_campaign(monkeypatch: pytest.MonkeyPatch) -> N
 SHARED_RENDERS = "SQPACK_SITE_RENDERS"
 #: One line per render asked of a shared directory, for the step's own report.
 RENDER_JOURNAL = "journal.jsonl"
+#: Names the run the directory belongs to, and the file in the directory that holds the
+#: same text: `sqpack.cli.validate.SITE_RENDERS_RUN` and `SITE_RENDER_MARKER`.
+SHARED_RENDERS_RUN = "SQPACK_SITE_RENDERS_RUN"
+RUN_MARKER = "run"
 
 type Texts = list[tuple[str, str]]
 
 
 def shared(key: str, build: Callable[[], Texts]) -> Texts:
     """What `build` returns, named texts, rendered by one process of those that share a
-    directory and read back by the others with the asset files the render added.
+    directory and read back by the others with the asset files the render added or
+    its text names.
 
     The lock is held through the render, so a second process asking for the same thing
     waits for it rather than rendering beside it. With no directory named this is
-    `build()`.
+    `build()`. A directory that does not hold this run's marker is refused, not read
+    and not written: a render kept from another run is not checked against this tree.
     """
     root = os.environ.get(SHARED_RENDERS)
     if not root:
@@ -107,6 +115,14 @@ def shared(key: str, build: Callable[[], Texts]) -> Texts:
     from devtools import site_assets  # noqa: PLC0415
 
     directory = Path(root)
+    run = os.environ.get(SHARED_RENDERS_RUN)
+    marker = directory / RUN_MARKER
+    if not run or not marker.is_file() or marker.read_text(encoding="utf-8") != run:
+        raise RuntimeError(
+            f"{SHARED_RENDERS} names {directory}, which does not hold the run marker "
+            f"{SHARED_RENDERS_RUN} names: shared renders last one gate step, so unset "
+            f"{SHARED_RENDERS} rather than point it at a kept directory"
+        )
     stem = hashlib.sha256(key.encode()).hexdigest()[:24]
     entry = directory / f"{stem}.json"
     assets = site_assets.shared().assets
@@ -347,22 +363,32 @@ def _texts(build: Callable[[], Iterable[render_overview.Page]]) -> Callable[[], 
     return lambda: [(built.name, built.html) for built in build()]
 
 
-@cache
-def _share_the_raw_case_records() -> None:
+#: Holds one entry once this process reads the shared raw render of the case records.
+RAW_CASE_RECORDS_SHARED: list[bool] = []
+
+
+def share_the_raw_case_records() -> None:
     """Where renders are shared, give `render_case_pages` the one raw render of every
     record that all of its record files are cut from, which is nearly all a subset
     costs: 32 s of CPU against a second or two for cutting and preparing a few cases.
     The module keeps that render in an attribute it reads on every call, so the shared
-    text takes its place for the life of this process, as its own `@cache` would."""
-    if not os.environ.get(SHARED_RENDERS):
+    text takes its place for the life of this process, as its own `@cache` would.
+
+    Only the renderer's own function is shared. A test that has put a stand-in there
+    (`test_case_page_subsets` does) gets its stand-in, and nothing of it is written for
+    another process to read."""
+    if RAW_CASE_RECORDS_SHARED or not os.environ.get(SHARED_RENDERS):
         return
     from devtools import render_case_pages  # noqa: PLC0415
 
-    # The renderer's one private memo is the seam: `test_case_page_subsets` replaces it
-    # the same way.
+    # The renderer's one private memo is the seam.
     build = render_case_pages._rendered  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    own = (render_case_pages.__name__, "_rendered")
+    if (getattr(build, "__module__", None), getattr(build, "__qualname__", None)) != own:
+        return
     ((_, raw),) = shared("raw case records", lambda: [("", build())])
     render_case_pages._rendered = cache(lambda: raw)  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    RAW_CASE_RECORDS_SHARED.append(True)
 
 
 @cache
@@ -371,7 +397,7 @@ def _case_records(only: tuple[int, ...] | None) -> dict[str, str]:
 
     if only is None:
         return dict(shared("case records", _texts(render_overview.case_records)))
-    _share_the_raw_case_records()
+    share_the_raw_case_records()
     return {record.name: record.html for record in render_case_pages.case_records(only=only)}
 
 

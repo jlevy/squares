@@ -19,11 +19,13 @@ outputs:
 reason: >-
   Cuts the cost of the frontend gate step "site table layout in Chromium" (think-4ogr)
   without changing what any renderer writes. overview_data.LineIndex finds each `id: NAME`
-  line anchor from one pass over the file instead of one search per anchor, and returns the
-  same line for every anchor (tests/test_overview.py compares both readings on the register,
-  the evidence file and a constructed text). site_assets.SiteAssets gains `recorded` and
-  `restore`, which only the site tests call, to hand a kept render's asset files to another
-  test process. validate.py names a directory of shared page renders for that step's test
+  line anchor from one pass over the file instead of one search per anchor. The pass reads
+  an anchor wherever one starts, including inside another anchor's name, so it lands where
+  the search landed (tests/test_overview.py holds both readings equal on the register, the
+  evidence file and constructed texts; all 1,548 names in the two files agree).
+  site_assets.SiteAssets gains `recorded` and `restore`, which only the site tests call, to
+  hand a kept render's asset files to another test process. validate.py names a directory of
+  shared page renders, with a run marker, for that step's test
   processes and reports what was shared; it selects no step differently. Against origin/main
   (0e29dfc6d7), devtools.compare_paper_renders rendered all four papers twice with this
   branch's three files and once with origin/main's bytes swapped in:

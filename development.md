@@ -333,11 +333,15 @@ assertions and budgets.
 Those five processes, the xdist workers and the two serial commands, share one render of
 each site page for the length of the step: `SQPACK_SITE_RENDERS` names a directory the
 step creates and removes, the first process to ask for a page renders it under a lock,
-and the rest read it back with the asset files the render added
+and the rest read it back with the asset files the render added or its text names
 (`tests/site_renders.py`, think-w5cx). A plain `pytest` run sets nothing and renders for
-itself. The step’s output ends with what was rendered once, how often a render was read
-back and how long processes waited on another’s render;
-`python -m devtools.site_render_costs` prints what one render of each page costs.
+itself. The step also writes a run marker into that directory and names it in
+`SQPACK_SITE_RENDERS_RUN`, and a test process refuses a directory whose marker is not
+the one it was given: never point `SQPACK_SITE_RENDERS` at a kept directory, since a
+kept render is not checked against the tree it is read in.
+The step’s output ends with what was rendered once, how often a render was read back and
+how long processes waited on another’s render; `python -m devtools.site_render_costs`
+prints what one render of each page costs.
 All three phases share the step’s original total timeout.
 They launch Chromium with `--font-render-hinting=none`: the headless shell hints text at
 `HINTING_FULL` by default, which on Linux rounds every glyph’s advance to a whole pixel,
