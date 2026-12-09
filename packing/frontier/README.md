@@ -681,7 +681,7 @@ Ranked by gap—the best-known packing minus the verified lower bound, which is 
 | $n$ | gap | record | note |
 | --- | --- | --- | --- |
 | 17 | 0.0151 | Bidwell | carried to $\frac{18641771}{4000000}$ by Guzhou0806 after Overbeck |
-| 31 | 0.0221 | grid | $6^2 - 5$, carried to $\frac{149447}{25000}$ by de Winter after Hosono, Tokoharu and Levy (T-375) |
+| 31 | 0.0220 | grid | $6^2 - 5$, carried to $\frac{2989}{500}$ by wlo2 after Hosono, Tokoharu, Özden and Levy (T-366) |
 | 94 | 0.0278 | grid | $10^2 - 6$, carried to $\frac{39889}{4000}$ by de Winter after Özden, Hosono, Tokoharu and Levy (T-375) |
 | 12 | 0.0284 | grid | $4^2 - 4$, carried to $\frac{9929}{2500}$ by unnir after Daniel, Ryu and Levy (T-274) |
 | 75 | 0.0469 | grid | $9^2 - 6$, carried to $\frac{1790613}{200000}$ by de Winter after Hosono, Tokoharu and Levy (T-375) |

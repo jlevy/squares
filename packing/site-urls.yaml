@@ -7171,7 +7171,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-09'
   status: live
 - path: cases/310.html
   canonical: cases/310.html
@@ -27516,7 +27516,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-07'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-09'
   status: live
   identity:
     kind: lower-bound
@@ -27531,6 +27531,7 @@ urls:
     builds_on: null
     evidence:
     - E-n031-wlo2-1112-5978-report
+    - E-n031-wlo2-1112-5978-sqverify-fast-replay
     artifacts:
     - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/README.md
     - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/declaration.json
@@ -27546,6 +27547,41 @@ urls:
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/premises_receipt.json
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/clean_coverage_receipt.json
     - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json
+    - packing/benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/mixed_n31_L5978.jsonl.gz
+    - packing/benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/mixed_n31_L5978.control.json
+  amendments:
+  - date: '2026-12-09'
+    reason: Complete 5,925-direction sqverify-fast replay and whole-net Format M v2 negative controls
+      (E-n031-wlo2-1112-5978-sqverify-fast-replay) close Findings F1 and F2 and promote T-366 from
+      V0/C1 to V3/C3.
+    previous:
+      kind: lower-bound
+      scope:
+        n_values:
+        - 31
+      established: null
+      attribution:
+        source_keys:
+        - '[wlo2 n31 lower bound 2026-11-26]'
+        published: '2026-11-26'
+      builds_on: null
+      evidence:
+      - E-n031-wlo2-1112-5978-report
+      artifacts:
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/README.md
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/declaration.json
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/sources.json
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/acquisition/upstream-subtree.sha256
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/candidate.json.gz
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/LICENSE.md
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/source/HOSONO-LICENSE
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/tools/dilate2.py
+      - packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/verify/summary.json
+      - docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
+      - packing/resources/web/wlo2-n31-1112-review-2026-12-07/README.md
+      - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/premises_receipt.json
+      - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/clean_coverage_receipt.json
+      - packing/resources/web/wlo2-n31-1112-review-2026-12-07/out/replay_and_audit_receipt.json
 - path: result/t-367.html
   canonical: result/t-367.html
   kind: result

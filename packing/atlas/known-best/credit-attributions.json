@@ -1096,12 +1096,29 @@
         "publication_date_if_known": null,
         "source_snapshot_date": "2026-11-21",
         "bibliography_year": 2026,
-        "cases_1_324": [26,29,30,31,37,38,39,40,41,43,50,51,52,54,65,66,67,68,69,70,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91,92,94,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,122,123,124,125,128,129,130,131,134,135,136,137,138,145,146,147,148,160,161,162,163,187,188,189,190,216,217,218,219,247,248,249,250,279,280,281,282,283,314,315,316,317,318],
+        "cases_1_324": [26,29,30,37,38,39,40,41,43,50,51,52,54,65,66,67,68,69,70,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91,92,94,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,122,123,124,125,128,129,130,131,134,135,136,137,138,145,146,147,148,160,161,162,163,187,188,189,190,216,217,218,219,247,248,249,250,279,280,281,282,283,314,315,316,317,318],
         "selected_result_ids": ["T-375"],
         "verified_evidence_ids": ["E-de-winter-1060-lower-replay"],
         "local_paths": ["packing/resources/web/de-winter-1060-1063-2026-11-21/README.md","packing/resources/web/de-winter-1060-1063-2026-11-21/receipts/b2-all-summary.json","packing/resources/web/de-winter-1060-review-2026-12-07/out/b2-clean-room-receipt.json","docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md"],
         "primary_urls": ["https://github.com/jlevy/squares/issues/1060"],
         "bibliography_record": {"key":"[de Winter issue 1060 lower bounds 2026-11-21]","authors":["de Winter"],"year":2026,"venue":"GitHub","credit":"de Winter after Hosono, Khalili, Gharabaghi, Ozden, Tokoharu, Levy","dated":"2026-11-21","lineage":"builds-on-project"}
+      },
+      {
+        "source_key": "[wlo2 n31 lower bound 2026-11-26]",
+        "authors_raw": ["wlo2"],
+        "canonical_authors": ["wlo2"],
+        "named_method_or_prerequisite_credits": ["Hosono","Tokoharu","Özden","Levy"],
+        "first_selected_result_date": "2026-11-26",
+        "date_kind": "issue-submission-date",
+        "publication_date_if_known": null,
+        "source_snapshot_date": "2026-11-26",
+        "bibliography_year": 2026,
+        "cases_1_324": [31],
+        "selected_result_ids": ["T-366"],
+        "verified_evidence_ids": ["E-n031-wlo2-1112-5978-sqverify-fast-replay"],
+        "local_paths": ["packing/resources/web/wlo2-n31-lower-5978-2026-11-26/README.md","packing/benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/mixed_n31_L5978.jsonl.gz","docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md"],
+        "primary_urls": ["https://github.com/jlevy/squares/issues/1112"],
+        "bibliography_record": {"key":"[wlo2 n31 lower bound 2026-11-26]","authors":["wlo2"],"year":2026,"venue":"GitHub","credit":"wlo2 after Hosono, Tokoharu, Ozden, Levy","dated":"2026-11-26","lineage":"builds-on-project"}
       }
     ],
     "results": [
@@ -1305,7 +1322,7 @@
       {"cases":[126],"classification":"cited-result","transferred_from_n":null,"primary_authors":["He"],"all_verified_evidence_source_keys":["[He derived lower bounds 2026-11-28]"],"result_ids":["T-365"],"verified_evidence_ids":["E-grotex-1116-derived-lower-exact-verify"],"citation_attribution":{"basis":"external","assurance":"verified","source_key":"[He derived lower bounds 2026-11-28]","result":null,"results":["T-365"],"confirmed_by":["T-365"],"corrects":null,"recent":true},"reported_attribution":{"proved_by":["Hosono"],"proved_year":2026,"source_key":"[wand125 closed form 2026-10-14]","evidence":["E-wand125-closed-form-report"]}},
       {"cases":[19],"classification":"cited-result","transferred_from_n":null,"primary_authors":["de Winter"],"all_verified_evidence_source_keys":["[de Winter lower bounds 1039 2026-11-19]"],"result_ids":["T-372"],"verified_evidence_ids":["E-de-winter-1039-lower-replay"],"citation_attribution":{"basis":"external","assurance":"verified","source_key":"[de Winter lower bounds 1039 2026-11-19]","result":null,"results":["T-372"],"confirmed_by":["T-372"],"corrects":null,"recent":true},"reported_attribution":{"proved_by":["de Winter"],"proved_year":2026,"source_key":"[de Winter lower bounds 1039 2026-11-19]","evidence":["E-de-winter-1039-lower-report"]}},
       {"cases":[18,20],"classification":"cited-result","transferred_from_n":null,"primary_authors":["de Winter"],"all_verified_evidence_source_keys":["[de Winter issue 1042 public replay 2026-11-20]"],"result_ids":["T-374"],"verified_evidence_ids":["E-de-winter-1042-lower-replay"],"citation_attribution":{"basis":"external","assurance":"verified","source_key":"[de Winter issue 1042 public replay 2026-11-20]","result":null,"results":["T-374"],"confirmed_by":["T-374"],"corrects":null,"recent":true},"reported_attribution":{"proved_by":["de Winter"],"proved_year":2026,"source_key":"[de Winter issue 1042 public replay 2026-11-20]","evidence":["E-de-winter-1042-lower-report"]}},
-      {"cases":[31],"classification":"cited-result","transferred_from_n":null,"primary_authors":["de Winter"],"all_verified_evidence_source_keys":["[de Winter issue 1060 lower bounds 2026-11-21]"],"result_ids":["T-375"],"verified_evidence_ids":["E-de-winter-1060-lower-replay"],"citation_attribution":{"basis":"external","assurance":"verified","source_key":"[de Winter issue 1060 lower bounds 2026-11-21]","result":null,"results":["T-375"],"confirmed_by":["T-375"],"corrects":null,"recent":true},"reported_attribution":{"proved_by":["wlo2"],"proved_year":2026,"source_key":"[wlo2 n31 lower bound 2026-11-26]","evidence":["E-n031-wlo2-1112-5978-report"]}},
+      {"cases":[31],"classification":"cited-result","transferred_from_n":null,"primary_authors":["wlo2"],"all_verified_evidence_source_keys":["[wlo2 n31 lower bound 2026-11-26]"],"result_ids":["T-366"],"verified_evidence_ids":["E-n031-wlo2-1112-5978-sqverify-fast-replay"],"citation_attribution":{"basis":"external","assurance":"verified","source_key":"[wlo2 n31 lower bound 2026-11-26]","result":null,"results":["T-366"],"confirmed_by":["T-366"],"corrects":null,"recent":true},"reported_attribution":{"proved_by":["wlo2"],"proved_year":2026,"source_key":"[wlo2 n31 lower bound 2026-11-26]","evidence":["E-n031-wlo2-1112-5978-report"]}},
       {
         "cases": [26,29,30,37,38,39,40,41,43,50,51,52,54,65,66,67,68,69,70,71,72,73,74,75,82,83,84,85,86,87,88,89,90,91,92,94,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,122,123,124,125,128,129,130,131,134,135,136,137,138,145,146,147,148,160,161,162,163,187,188,189,190,216,217,218,219,247,248,249,250,279,280,281,282,283,314,315,316,317,318],
         "classification": "cited-result",
