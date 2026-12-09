@@ -21,8 +21,9 @@ A worker of a parallel run is a process of its own and renders its own, unless t
 names a directory in `SHARED_RENDERS`. Then the processes that name it share one render
 of each page, of every result page, of the forwarders and of the case records' raw
 render: the first to ask renders under a lock and writes the text with the files the
-render added to the asset bundle or its text names, and the rest read both back. The gate's browser step
-sets it for its xdist workers and its two serial commands, which had each been
+render added to the asset bundle or its text names, and the rest read both back. The
+gate's browser step sets it for its xdist workers and its two serial commands, which
+had each been
 rendering the homepage (46 s of CPU: the record's load and every case's enclosing side)
 and the raw case records (32 s) for themselves, five processes in all (think-w5cx, think-4ogr;
 `python -m devtools.site_render_costs` prints what a render costs). The directory lasts
