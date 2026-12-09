@@ -2701,3 +2701,40 @@ repositories:
       and 67e4d741–9a2125df (four-block Turing-degree notes), touching only README.md,
       notes/finite-simple-bol-loops/, and notes/logic/turing-degree-four-block-definitions/.
       Zero square-packing files changed; nothing to import.
+  # The intake pass of 9 December 2026, lane t1209 (think-2liy), from the 05:00 sweep.
+  - url: https://github.com/GeiserX/squares-in-squares
+    read_through: 71e8a1c9323d369bdf30489bb4615ab087426bfc
+    read_on: '2026-12-09'
+    note: >-
+      Two commits of 7 December past the 18e7f06 read: f9fe4b4 and 71e8a1c reword the
+      README's support section and delete one line of .github/FUNDING.yml. No packing,
+      data or certificate file changes. Nothing to import.
+  - url: https://github.com/jlevy/squares
+    read_through: 0e29dfc6d7760c4d25e23c0514f65238605860dc
+    read_on: '2026-12-09'
+    note: >-
+      Main through #1167: the 213 commits of 2 to 9 December past the da68599 read, the
+      29 merged pull requests, #1124 and #1136 to #1167, of the intake passes of 2 to 8
+      December. They register T-345 to T-375 with their packets, reviews and
+      adoptions, and main retains all of it. Nothing to import.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: ea30ecbcba55d850a79e73ada272201b958922dc
+    read_on: '2026-12-09'
+    bead: think-d3vt
+    note: >-
+      One commit of 8 December (20:20:11Z) past the 8f47273 read: ea30ecb, "Add exact
+      side certificates for 146, 227 and 293", adds three archives under attachments/
+      and changes nothing else. exact-146.zip and exact-293.zip are #1163's (degree
+      2,128 at 146 for T-187, degree 2,717 at 293 for T-271, with restricted contact
+      bounds and a local optimality certificate at 293), owned by think-d3vt.
+      exact-227-polynomial.zip is the follow-up comment of 8 December on closed #1127
+      (the degree-480 minimal polynomial and S_480 for T-225 at 227), which #1163 does
+      not mention, owned by think-gcrm. Held on think-d3vt until packets pin it.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 0706e402fb44acbe2a22707862b6462e696f92ac
+    read_on: '2026-12-09'
+    note: >-
+      One commit of 8 December (10:39:54Z) past the 9a2125d read: 0706e40 publishes
+      claim 0143 of the finite simple Bol loops notes, touching five files under
+      notes/finite-simple-bol-loops/ alone. Zero square-packing files changed; nothing
+      to import.
