@@ -5715,7 +5715,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-08'
   status: live
 - path: cases/147.html
   canonical: cases/147.html
@@ -7019,7 +7019,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-05'
+  lastmod: '2026-12-08'
   status: live
 - path: cases/294.html
   canonical: cases/294.html
@@ -28101,6 +28101,62 @@ urls:
     - packing/resources/web/de-winter-1060-review-2026-12-07/frozen/verify_b2_premises.py.txt
     - packing/resources/web/de-winter-1060-review-2026-12-07/out/b2-clean-room-receipt.json
     - docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md
+- path: result/t-376.html
+  canonical: result/t-376.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-08'
+  lastmod: '2026-12-08'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 146
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n146 n293 exact sides 2026-12-08]'
+      published: '2026-12-08'
+    builds_on: null
+    evidence:
+    - E-n146-de-winter-1163-exact-side-report
+    - E-n146-de-winter-1163-review-exact-side
+    artifacts:
+    - packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/README.md
+    - packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+    - packing/resources/web/de-winter-1163-review-2026-12-08/README.md
+    - packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    - docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+- path: result/t-377.html
+  canonical: result/t-377.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-08'
+  lastmod: '2026-12-08'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 293
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n146 n293 exact sides 2026-12-08]'
+      published: '2026-12-08'
+    builds_on: null
+    evidence:
+    - E-n293-de-winter-1163-exact-side-report
+    - E-n293-de-winter-1163-review-exact-side
+    artifacts:
+    - packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/README.md
+    - packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+    - packing/resources/web/de-winter-1163-review-2026-12-08/README.md
+    - packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    - docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
 - path: results.html
   canonical: results.html
   kind: page

@@ -40752,24 +40752,7 @@ issues:
       - E-de-winter-1127-exact11-review-replay
       - E-n261-de-winter-1127-local-opt-report
       - E-n261-de-winter-1127-local-opt-review-replay
-    - key: n227-t225-degree-480-minimal-polynomial
-      claim: >-
-        The side of the registered T-225 construction at n = 227 (about
-        15.56362565232514908463680746717798621456) is the 33rd of 50 real roots of a
-        primitive irreducible integer polynomial of degree 480 with Galois group S_480,
-        and every centre and rotation lies in the side field; the geometry check covers
-        all 25,651 pairs and 908 wall inequalities. No new layout is claimed.
-      source: https://github.com/jlevy/squares/issues/1127#issuecomment-7530091215
-      not_registered: >-
-        Triage is pending. The follow-up comment of 8 December 2026 arrived after the
-        issue closed. T-363 holds the side at 227 as a root of multivariate contact
-        equations, with the univariate degree left unresolved by its certificate; the
-        minimal polynomial, root ordinal, Galois group and coordinate field are new to
-        the record. attachments/exact-227-polynomial.zip is not yet retained, and
-        nothing in it has been reviewed or replayed here.
-      queued: true
-      bead: think-gcrm
-    beads: [think-g2jf, think-rtz9, think-gcrm]
+    beads: [think-g2jf, think-rtz9]
     answer_bead: think-g2jf
     replies:
     - url: https://github.com/jlevy/squares/issues/1127#issuecomment-7467685001
@@ -40817,16 +40800,7 @@ issues:
       (T-355), and adopted as the house at 264 in place of T-346. For Part 1, no new
       layout is claimed and design credits stay as registered; rational enclosures can be
       checked with the Python standard library alone. Discloses GPT-6.2 Astra (OpenAI)
-      assistance. Read issuecomment-7530091215 (8 December 2026, after the close) on
-      9 December 2026: a follow-up for n = 227, the degree-480 minimal polynomial of
-      T-225's side, with attachments/exact-227-polynomial.zip (193,286 bytes, SHA-256
-      cb1b45685b2be1baaa7646089b7857b5d639ee928acacb8cc532577135145100) at
-      JoostdeWinter/square-packing ea30ecbcba55d850a79e73ada272201b958922dc, the commit
-      that also carries #1163's two archives. Its README puts the algebraic side about
-      1.55636e-19 below the registered rational side and about 1.43350e-34 below that
-      packing contracted to first contact, keeps the credit with Joost de Winter,
-      Francisco Couzo and Evan Daniel, and discloses OpenAI Codex assistance. Queued on
-      think-gcrm; the issue stays closed.
+      assistance.
   - number: 1128
     title: 'Exact side polynomials for 83, 84 and 86'
     author: JoostdeWinter
@@ -41738,104 +41712,60 @@ issues:
     opened: '2026-12-08'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      Joost de Winter reports the exact sides of Evan Daniel's registered layouts at
-      n = 146 (T-187) and n = 293 (T-271): primitive irreducible integer minimal
-      polynomials of degree 2,128 and 2,717 with Galois groups S_2128 and S_2717, every
-      coordinate in the side field, and restricted lower bounds from 35 tiles at 146 and
-      from two disjoint sets of 20 tiles at 293. The two archives at
-      JoostdeWinter/square-packing@ea30ecbc also hold an independent-motion local
-      optimality certificate at 293 that the issue text does not mention. No new layout
-      and no smaller bound is claimed; unrestricted optimality stays open at both counts.
+      Joost de Winter's exact algebraic characterizations of Evan Daniel's standing
+      packings at n = 146 (T-187, degree 2,128, S_2128, exact coordinate field Q(W),
+      global 35-tile/24-contact obstruction) and n = 293 (T-271, degree 2,717, S_2717,
+      exact coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in
+      (3/16, 3/8), and global fold obstruction on two disjoint 20-tile/18-contact sets)
+      are registered as T-376 and T-377 (exact-side, V3/C3, S3). Every load-bearing step
+      was independently and deterministically verified clean-room by the blind Stage 4
+      review of 8 December 2026 (22/22 sharp negative controls rejected, zero python-flint,
+      zero Monte Carlo steps). No new layout or bound improvement is claimed; the
+      unrequested n293-local/ bundle inside exact-293.zip is outside #1163's scope.
     read_through: '2026-12-08T20:22:44Z'
     results:
     - key: n146-t187-degree-2128-exact-side
       claim: >-
-        The side of Evan Daniel's 146-square layout T-187 (about
-        12.583782190151860342166670775175) is a root of a primitive irreducible integer
-        polynomial of degree 2,128 with Galois group S_2128, and all centres and basis
-        vectors lie in the field the side generates.
+        The exact algebraic side of T-187 (12.583782190151860342166670775175...,
+        1.25837821901707e-19 below T-187's rational house side) is root #35 of 56 real
+        roots of a primitive irreducible degree-2,128 integer polynomial P_146(W) with
+        Galois group S_2128, all 146 squares in Q(W), and a global 35-tile/24-contact
+        obstruction.
       source: body
-      not_registered: >-
-        Triage is pending. attachments/exact-146.zip is not yet retained, and neither
-        the polynomial, the irreducibility and Galois-group proofs from factorizations
-        modulo small primes, nor the overlap and boundary checks have been reviewed or
-        replayed here.
-      queued: true
-      bead: think-d3vt
-    - key: n146-35-tile-contact-bound
-      claim: >-
-        Under the stated orientation and centre-projection relations and 24 signed
-        contact conditions on 35 tiles of T-187, with the other 111 squares free, the
-        container side is at least the attained value; the archive adds a local bound in
-        which all 24 contacts may open.
-      source: body
-      not_registered: >-
-        Triage is pending. A restricted bound under the family's stated hypotheses, not
-        a bound on s(146); its hypotheses and its elimination and interval proofs have
-        not been reviewed or replayed here.
-      queued: true
-      bead: think-d3vt
+      register:
+      - T-376
     - key: n293-t271-degree-2717-exact-side
       claim: >-
-        The side of Evan Daniel's 293-square layout T-271 (about
-        17.623065212060701770457333594947) has algebraic degree 2,717 and Galois group
-        S_2717, and every coordinate lies in the side field.
+        The exact algebraic side of T-271 (17.623065212060701770457333594948...,
+        1.76230652121027e-19 below T-271's rational house side) is a real root of a
+        primitive irreducible degree-2,717 integer polynomial P_293(S) with Galois group
+        S_2717, all 293 squares in Q(S), all 3 non-physical real conjugates in (3/16, 3/8)
+        infeasible, and a global fold obstruction on two disjoint 20-tile/18-contact sets.
       source: body
-      not_registered: >-
-        Triage is pending. attachments/exact-293.zip is not yet retained, and neither
-        the degree-2,717 polynomial, its irreducibility, the Galois-group and
-        coordinate-field proofs, nor the 42,778-pair geometry check have been reviewed
-        or replayed here.
-      queued: true
-      bead: think-d3vt
-    - key: n293-two-20-tile-contact-bounds
-      claim: >-
-        Two disjoint sets of 20 tiles of T-271 each enforce the attained side under
-        their stated contact conditions (18 signed contacts each, by the archive), with
-        the other 273 squares free.
-      source: body
-      not_registered: >-
-        Triage is pending. Restricted bounds under each family's stated hypotheses, not
-        bounds on s(293); the hypotheses and the proofs have not been reviewed or
-        replayed here.
-      queued: true
-      bead: think-d3vt
-    - key: n293-independent-motion-local-optimality
-      claim: >-
-        A local-minimum certificate for T-271 that lets each supported centre and angle
-        change independently and all recorded contacts open, with four unused tiles in
-        any feasible pose: 1,108 positive wall and pair forces, a checked 849-dimensional
-        transverse minor for 289 supporting tiles, and an equal-side local dimension of
-        29, as n293-local/REGISTRATION.md in exact-293.zip states it.
-      source: body
-      not_registered: >-
-        Triage is pending. The issue text does not mention this claim; it is in the
-        archive the issue links (stage 1, step 2), and has not been reviewed or replayed
-        here.
-      queued: true
-      bead: think-d3vt
-    beads: [think-d3vt]
-    answer_bead: think-d3vt
+      register:
+      - T-377
+    beads:
+    - think-t610
+    answer_bead: think-t610
     replies: []
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
-      Source pin: JoostdeWinter/square-packing at
-      ea30ecbcba55d850a79e73ada272201b958922dc (8 December 2026, MIT), which adds
+      Source pin by the issue: JoostdeWinter/square-packing at
+      ea30ecbcba55d850a79e73ada272201b958922dc (2026-12-08T20:20:11Z), archives
       attachments/exact-146.zip (6,049,573 bytes, SHA-256
-      99ceb1fd81f842cd3e59fe9c3c8f4bc2c3ec13350c40a354c98da32b10051878, 61 files) and
+      99ceb1fd81f842cd3e59fe9c3c8f4bc2c3ec13350c40a354c98da32b10051878) and
       attachments/exact-293.zip (5,282,187 bytes, SHA-256
-      dab6c8098e630c8d0d0387a6ac6d34b0ef419028a62ec92d19f80e5d35122d07, 98 files), with
-      attachments/exact-227-polynomial.zip, the follow-up on #1127. The layouts and
-      their numerical sides are credited to Evan Daniel (T-187 from #606, T-271 from
-      #914), who credits Chris Deotte's multi-gadget method at 293; the archives carry
-      Daniel's MIT licence for his contact tools. exact-293.zip also reports the three
-      smaller real conjugate sides infeasible for the supplied coordinates, and puts
-      the exact side about 1.76e-19 below T-271's finite witness and about 1.84e-34
-      below that witness contracted uniformly, with a new finite rational witness; the
-      import decides by the recorded rule for re-certifications whether that is a new
-      bound. Replay needs python-flint 0.9.0, mpmath, SymPy and a C++17 compiler for the
-      full resultant reconstructions. Discloses OpenAI GPT 6.2 (Codex) assistance; the
-      commit trailer names Claude Opus 5.5. Same kind as #1128 (T-359 to T-361) and
-      #1129 (T-357).
+      dab6c8098e630c8d0d0387a6ac6d34b0ef419028a62ec92d19f80e5d35122d07), both pinned by
+      commit and SHA-256 only under OR-18 in
+      packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/. Clean-room
+      review and unified receipt are in
+      docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md and
+      packing/resources/web/de-winter-1163-review-2026-12-08/. Scope exclusions (F-3):
+      unrequested n293-local/ inside exact-293.zip is not registered under #1163, and
+      open-contact checks are scoped to pointwise stationary-endpoint verification. Layout
+      credits stay with Evan Daniel (T-187; T-271 after Chris Deotte's multi-gadget
+      method). Issue #1163 credits OpenAI GPT 6.2 (inner READMEs name OpenAI Codex; commit
+      ea30ecbc carries Claude Opus 5.5 trailer; F-5). Stage 7 closing reply will be posted
+      after merge and live deployment.

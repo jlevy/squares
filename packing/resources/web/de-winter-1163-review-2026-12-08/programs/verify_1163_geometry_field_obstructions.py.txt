@@ -1,0 +1,1723 @@
+#!/usr/bin/env python3
+"""Clean-room verifier (Part 2) for Issue #1163:
+  1. Krawczyk certification of reduced.json stationary endpoints (n = 146, n = 293)
+     and exact slide back-substitution + exact algebraic proof that every polynomial
+     in system.json (all 29 for 146, all 76 for 293) vanishes identically modulo
+     reduced.json + pivots.
+  2. Complete zero-tolerance packing verification (NO distance filter):
+     - n = 146: 146 squares, 584 walls, 10,585 unordered pairs
+     - n = 293: 293 squares, 1,172 walls, 42,778 unordered pairs
+     Every straddling wall/pair contact certified algebraically zero.
+  3. Exact coordinate field Q(W) / Q(S) via interval-certified Euclidean remainders
+     for all angles + nonzero back-substitution pivots for all slides.
+  4. n = 293 real conjugates in (3/16, 3/8): 3 independent infeasibility certificates.
+  5. Contact-family global and local obstructions:
+     - n = 146: 35-tile, 24-contact global bound + local contact-opening dual stress check
+     - n = 293: two disjoint 20-tile, 18-contact global bounds (sets A and B) + fold
+       curvature + local contact-opening dual stress check.
+  6. Sharp negative controls across geometry, Krawczyk, and obstructions.
+
+Zero imports from sqpack, devtools, python-flint, or any producer script.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import math
+import resource
+import sys
+import time
+from contextlib import contextmanager
+from fractions import Fraction
+from pathlib import Path
+
+import gmpy2
+from gmpy2 import mpz
+import mpmath
+import numpy as np
+import sympy
+
+sys.set_int_max_str_digits(0)
+
+REVIEW_DIR = Path("/Volumes/spud-ext3/squares-intake-2026-12-06/review-1163")
+UNPACKED = REVIEW_DIR / "unpacked"
+RECEIPT_PATH = REVIEW_DIR / "cleanroom-1163-part2-geom-receipt.json"
+
+
+@contextmanager
+def both_dps(dps: int):
+    old_mp, old_iv = mpmath.mp.dps, mpmath.iv.dps
+    mpmath.mp.dps = dps
+    mpmath.iv.dps = dps
+    try:
+        yield
+    finally:
+        mpmath.mp.dps = old_mp
+        mpmath.iv.dps = old_iv
+
+
+def parse_coeff(cstr: str, zero_val):
+    if "/" not in cstr:
+        return zero_val + int(cstr)
+    f = Fraction(cstr)
+    if isinstance(zero_val, type(mpmath.iv.mpf(0))):
+        return mpmath.iv.mpf(f.numerator) / mpmath.iv.mpf(f.denominator)
+    return mpmath.mpf(f.numerator) / mpmath.mpf(f.denominator)
+
+
+def eval_sparse_sys(poly: list, vals: list, zero_val):
+    acc = zero_val
+    for mon, cstr in poly:
+        term = parse_coeff(cstr, zero_val)
+        for vi, e in mon:
+            v = vals[vi]
+            if e == 1:
+                term = term * v
+            elif e == 2:
+                term = term * (v * v)
+            else:
+                term = term * (v ** e)
+        acc = acc + term
+    return acc
+
+
+def eval_sparse_sys_grad(poly: list, vals: list, nvars: int, zero_val):
+    val = zero_val
+    grad = [zero_val] * nvars
+    for mon, cstr in poly:
+        c = parse_coeff(cstr, zero_val)
+        k = len(mon)
+        pows = [vals[vi] ** e for vi, e in mon]
+        term = c
+        for p in pows:
+            term = term * p
+        val = val + term
+        for idx in range(k):
+            vi, e = mon[idx]
+            if vi >= nvars:
+                continue
+            dterm = c * e
+            if e > 1:
+                dterm = dterm * (vals[vi] ** (e - 1))
+            for j in range(k):
+                if j != idx:
+                    dterm = dterm * pows[j]
+            grad[vi] = grad[vi] + dterm
+    return val, grad
+
+
+def eval_sparse_sys_hess(poly: list, vals: list, nvars: int, zero_val):
+    H = [[zero_val] * nvars for _ in range(nvars)]
+    for mon, cstr in poly:
+        c = parse_coeff(cstr, zero_val)
+        k = len(mon)
+        for idx1 in range(k):
+            v1, e1 = mon[idx1]
+            if v1 >= nvars:
+                continue
+            if e1 >= 2:
+                term = c * (e1 * (e1 - 1))
+                if e1 > 2:
+                    term = term * (vals[v1] ** (e1 - 2))
+                for j in range(k):
+                    if j != idx1:
+                        term = term * (vals[mon[j][0]] ** mon[j][1])
+                H[v1][v1] = H[v1][v1] + term
+            for idx2 in range(idx1 + 1, k):
+                v2, e2 = mon[idx2]
+                if v2 >= nvars:
+                    continue
+                term = c * (e1 * e2)
+                if e1 > 1:
+                    term = term * (vals[v1] ** (e1 - 1))
+                if e2 > 1:
+                    term = term * (vals[v2] ** (e2 - 1))
+                for j in range(k):
+                    if j != idx1 and j != idx2:
+                        term = term * (vals[mon[j][0]] ** mon[j][1])
+                H[v1][v2] = H[v1][v2] + term
+                H[v2][v1] = H[v2][v1] + term
+    return H
+
+
+def eval_tuple_poly(poly: list, vals: list, zero_val):
+    acc = zero_val
+    for exps, cstr in poly:
+        term = zero_val + int(cstr)
+        for v, e in zip(vals, exps):
+            if e == 1:
+                term = term * v
+            elif e == 2:
+                term = term * (v * v)
+            elif e > 2:
+                term = term * (v ** e)
+        acc = acc + term
+    return acc
+
+
+# ---------------------------------------------------------------------------
+# Fast exact reverse-topological ring eliminator over QQ[S, t1, t2, t3, t4]
+# ---------------------------------------------------------------------------
+
+class ExactSlideEliminator:
+    """Eliminates slide variables in reverse topological order over QQ[S, t1, t2, t3, t4]
+    using pivots, then substitutes S = -B_s/A_s and checks exact ideal membership in red[1..3]."""
+
+    def __init__(self, sysd: dict, red: dict, pivots: list):
+        self.sysd = sysd
+        self.nr = sysd["nr"]
+        self.R, self.sS, self.st1, self.st2, self.st3, self.st4 = sympy.polys.rings.ring("S,t1,t2,t3,t4", sympy.QQ)
+        self.R4, self.t1, self.t2, self.t3, self.t4 = sympy.polys.rings.ring("t1,t2,t3,t4", sympy.QQ)
+
+        def tup_to_R(pl):
+            d = {}
+            for exps, cstr in pl:
+                key = (0, exps[0], exps[1], exps[2], exps[3])
+                d[key] = d.get(key, sympy.QQ(0)) + sympy.QQ(int(cstr))
+            return self.R.from_dict({k: v for k, v in d.items() if v})
+
+        piv_rows = []
+        for vi, eqd in pivots:
+            row = {}
+            const = self.R.zero
+            for ks, pl in eqd.items():
+                kk = int(ks)
+                pr = tup_to_R(pl)
+                if kk == -1:
+                    const += pr
+                elif kk == 0:
+                    const += pr * self.sS
+                else:
+                    row[kk] = row.get(kk, self.R.zero) + pr
+            if const:
+                row[-1] = const
+            piv_rows.append((vi, row))
+
+        # Topological order (dependencies first)
+        ordered = []
+        done = set()
+        rem = list(piv_rows)
+        while rem:
+            nxt = []
+            for vi, row in rem:
+                deps = [k for k in row if k >= 1 and k != vi]
+                if all(d in done for d in deps):
+                    ordered.append((vi, row))
+                    done.add(vi)
+                else:
+                    nxt.append((vi, row))
+            assert len(nxt) < len(rem)
+            rem = nxt
+        self.ordered = ordered
+        self.elim_set = done
+
+        # Parse reduced polynomials
+        red_R = []
+        for rp in red["polynomials"]:
+            d = {}
+            for mon, cstr in rp:
+                fr = Fraction(cstr)
+                c = sympy.QQ(fr.numerator, fr.denominator)
+                ex = [0, 0, 0, 0, 0]
+                for vi, e in mon:
+                    ex[vi] += e
+                k = tuple(ex)
+                d[k] = d.get(k, sympy.QQ(0)) + c
+            red_R.append(self.R.from_dict({k: v for k, v in d.items() if v}))
+        self.red_R = red_R
+
+        As_d, Bs_d = {}, {}
+        for mon, c in red_R[0].items():
+            if mon[0] == 1:
+                As_d[mon[1:]] = c
+            else:
+                Bs_d[mon[1:]] = c
+        self.A_s = self.R4.from_dict(As_d)
+        self.B_s = self.R4.from_dict(Bs_d)
+        self.red4 = [self.sub_S_clear(rp) for rp in red_R[1:]]
+
+        unk_set = set(sysd["unknowns"])
+        self.fixed_vals = {
+            i: sympy.QQ(Fraction(sysd["values"][i]).numerator, Fraction(sysd["values"][i]).denominator)
+            for i in range(1, self.nr)
+            if i not in unk_set
+        }
+
+    def sub_S_clear(self, pR):
+        if pR == 0:
+            return self.R4.zero
+        max_s = max(m[0] for m in pR.keys())
+        by_s = [{} for _ in range(max_s + 1)]
+        for m, c in pR.items():
+            by_s[m[0]][m[1:]] = c
+        acc = self.R4.zero
+        for k in range(max_s + 1):
+            if by_s[k]:
+                acc += self.R4.from_dict(by_s[k]) * ((-self.B_s) ** k) * (self.A_s ** (max_s - k))
+        return acc
+
+    def reduce_slide_linear_row(self, row: dict) -> tuple[str, object]:
+        """Eliminate all slides in reverse topological order, then test zero / side_eq / red4."""
+        cur = dict(row)
+        for vi, prow in reversed(self.ordered):
+            if vi in cur and cur[vi] != 0:
+                c_vi = cur.pop(vi)
+                p_vi = prow[vi]
+                g = c_vi.gcd(p_vi)
+                c_red = c_vi.exquo(g)
+                p_red = p_vi.exquo(g)
+                new_row = {k: v * p_red for k, v in cur.items()}
+                for k, pv in prow.items():
+                    if k == vi:
+                        continue
+                    nv = new_row.get(k, self.R.zero) - c_red * pv
+                    if nv != 0:
+                        new_row[k] = nv
+                    elif k in new_row:
+                        del new_row[k]
+                cur = new_row
+        assert all(k == -1 for k in cur.keys()), f"Uneliminated slides: {list(cur.keys())}"
+        res_R = cur.get(-1, self.R.zero)
+        if res_R == 0:
+            return "zero", self.R4.zero
+        res4 = self.sub_S_clear(res_R)
+        if res4 == 0:
+            return "side_eq", self.R4.zero
+        for idx, r4 in enumerate(self.red4):
+            if res4.rem(r4) == 0:
+                return f"div_red_{idx+1}", self.R4.zero
+        # Sequential multivariate reduction over all 3 reduced angular polys (sorted by term count ascending!)
+        rem_all = res4.rem(sorted(self.red4, key=len))
+        if rem_all == 0:
+            return "ideal_red_zero", self.R4.zero
+        # Try alternative divisor orderings (e.g. largest first for f2 + f0 + f1)
+        rem_all2 = res4.rem(sorted(self.red4, key=len, reverse=True))
+        if rem_all2 == 0:
+            return "ideal_red_zero", self.R4.zero
+        return "unresolved", res4
+
+    def parse_sys_poly_to_row(self, sp: list) -> dict:
+        row = {}
+        const = self.R.zero
+        for mon, cstr in sp:
+            fr = Fraction(cstr)
+            c = sympy.QQ(fr.numerator, fr.denominator)
+            slide_var = None
+            ex = [0, 0, 0, 0, 0]
+            for vi, e in mon:
+                if vi == 0:
+                    ex[0] += e
+                elif vi >= self.nr:
+                    ex[1 + vi - self.nr] += e
+                elif vi in self.fixed_vals:
+                    c *= (self.fixed_vals[vi] ** e)
+                else:
+                    assert e == 1 and slide_var is None
+                    slide_var = vi
+            term = self.R.from_dict({tuple(ex): c})
+            if slide_var is None:
+                const += term
+            else:
+                row[slide_var] = row.get(slide_var, self.R.zero) + term
+        if const:
+            row[-1] = const
+        return row
+
+    def _pseudo_rem_var(self, poly, div_poly, var_i: int):
+        dd = max(m[var_i] for m in div_poly.keys())
+        def split_v(p):
+            if p == 0:
+                return {}
+            out = {}
+            for m, c in p.items():
+                e = m[var_i]
+                m0 = m[:var_i] + (0,) + m[var_i + 1:]
+                out.setdefault(e, {})[m0] = c
+            return {e: self.R4.from_dict(d) for e, d in out.items()}
+        dv = split_v(div_poly)
+        lc = dv[dd]
+        cur = dict(split_v(poly))
+        while cur:
+            deg = max(cur.keys())
+            if deg < dd:
+                break
+            lead = cur.pop(deg)
+            g = lead.gcd(lc)
+            lead_r = lead.exquo(g)
+            lc_r = lc.exquo(g)
+            nxt = {e: p * lc_r for e, p in cur.items()}
+            for e, dp in dv.items():
+                if e == dd:
+                    continue
+                te = deg - dd + e
+                nv = nxt.get(te, self.R4.zero) - lead_r * dp
+                if nv != 0:
+                    nxt[te] = nv
+                elif te in nxt:
+                    del nxt[te]
+            cur = nxt
+        tvar = [self.t1, self.t2, self.t3, self.t4][var_i]
+        acc = self.R4.zero
+        for e, p in cur.items():
+            acc += p * (tvar ** e)
+        return acc
+
+    def verify_all_system_polys(self) -> dict:
+        counts: dict[str, int] = {}
+        r_by_len = sorted(self.red4, key=len)
+        for pi, sp in enumerate(self.sysd["polynomials"]):
+            tag, rem = self.reduce_slide_linear_row(self.parse_sys_poly_to_row(sp))
+            if tag == "unresolved":
+                # Check if rem lies in <f1, f2> via exact pseudo-reduction wrt t4 (var_i=3) against quadratic f1!
+                r_big = r_by_len[-1]
+                for r_quad in r_by_len[:-1]:
+                    for vi in (3, 2):
+                        if max(m[vi] for m in r_quad.keys()) == 2:
+                            p_red = self._pseudo_rem_var(rem, r_quad, vi)
+                            b_red = self._pseudo_rem_var(r_big, r_quad, vi)
+                            if p_red == 0:
+                                tag = "ideal_pseudo_zero"
+                                break
+                            if p_red.LM[1:] == b_red.LM[1:] and p_red.LM[0] >= b_red.LM[0]:
+                                b_scaled = b_red * (self.t1 ** (p_red.LM[0] - b_red.LM[0]))
+                                if p_red * b_scaled.LC == b_scaled * p_red.LC:
+                                    tag = "ideal_pseudo_prop_f2"
+                                    break
+                    if tag != "unresolved":
+                        break
+            assert tag != "unresolved", f"system.json poly {pi} unresolved (terms={len(rem)})!"
+            counts[tag] = counts.get(tag, 0) + 1
+        return counts
+
+
+# ---------------------------------------------------------------------------
+# 1. Krawczyk Certification of Stationary reduced.json (9x9 system)
+# ---------------------------------------------------------------------------
+
+def certify_reduced_krawczyk(red: dict, dps: int = 240, perturb_s0: str | None = None) -> dict:
+    t0 = time.perf_counter()
+    polys = red["polynomials"]
+    assert len(polys) == 4 and len(red["values"]) == 5 and len(red["lambda"]) == 4
+
+    with both_dps(dps):
+        x0 = [mpmath.mpf(v) for v in red["values"]] + [mpmath.mpf(v) for v in red["lambda"]]
+        if perturb_s0 is not None:
+            x0[0] += mpmath.mpf(perturb_s0)
+
+        def eval_J_any(vec, zero_val):
+            u = vec[:5]
+            lam = vec[5:]
+            J = [[zero_val] * 9 for _ in range(9)]
+            grads = []
+            hesses = []
+            for k in range(4):
+                _, gk = eval_sparse_sys_grad(polys[k], u, 5, zero_val)
+                hk = eval_sparse_sys_hess(polys[k], u, 5, zero_val)
+                grads.append(gk)
+                hesses.append(hk)
+                for j in range(5):
+                    J[k][j] = gk[j]
+            for j in range(5):
+                for m in range(5):
+                    J[4 + j][m] = sum((lam[k] * hesses[k][j][m] for k in range(4)), zero_val)
+                for k in range(4):
+                    J[4 + j][5 + k] = grads[k][j]
+            return J
+
+        J0 = mpmath.matrix(eval_J_any(x0, mpmath.mpf(0)))
+        Y_mat = J0 ** -1
+        Y = [[mpmath.iv.mpf(Y_mat[i, j]) for j in range(9)] for i in range(9)]
+
+        x0_iv = [mpmath.iv.mpf(v) for v in x0]
+        u0_iv = x0_iv[:5]
+        lam0_iv = x0_iv[5:]
+        F0_iv = [mpmath.iv.mpf(0)] * 9
+        grads0 = []
+        for k in range(4):
+            fk, gk = eval_sparse_sys_grad(polys[k], u0_iv, 5, mpmath.iv.mpf(0))
+            F0_iv[k] = fk
+            grads0.append(gk)
+        for j in range(5):
+            s = sum((lam0_iv[k] * grads0[k][j] for k in range(4)), mpmath.iv.mpf(0))
+            F0_iv[4 + j] = s - (mpmath.iv.mpf(1) if j == 0 else mpmath.iv.mpf(0))
+
+        delta_iv = [sum((-Y[i][j] * F0_iv[j] for j in range(9)), mpmath.iv.mpf(0)) for i in range(9)]
+        max_delta = max(max(abs(d.a), abs(d.b)) for d in delta_iv)
+
+        r_declared = mpmath.mpf(10) ** (-red["radius_digits"])
+        r = max(mpmath.mpf(8) * max_delta, mpmath.mpf(10) ** (-red["radius_digits"] - 2))
+        if perturb_s0 is not None:
+            r = r_declared
+
+        r_iv = mpmath.iv.mpf([-r, r])
+        B = [x0_iv[i] + r_iv for i in range(9)]
+        JB = eval_J_any(B, mpmath.iv.mpf(0))
+
+        M = [[mpmath.iv.mpf(0)] * 9 for _ in range(9)]
+        for i in range(9):
+            for j in range(9):
+                s = sum((Y[i][k] * JB[k][j] for k in range(9)), mpmath.iv.mpf(0))
+                M[i][j] = (mpmath.iv.mpf(1) - s) if i == j else (-s)
+
+        norm_M = max(
+            sum(max(abs(M[i][j].a), abs(M[i][j].b)) for j in range(9))
+            for i in range(9)
+        )
+        K_rad = [
+            max(abs(delta_iv[i].a), abs(delta_iv[i].b))
+            + sum(max(abs(M[i][j].a), abs(M[i][j].b)) for j in range(9)) * r
+            for i in range(9)
+        ]
+        max_K_rad = max(K_rad)
+        contracted = (norm_M < 1) and (max_K_rad < r) and (r <= r_declared)
+
+        return {
+            "certified": bool(contracted),
+            "box_radius": mpmath.nstr(mpmath.mpf(r), 12),
+            "max_K_rad": mpmath.nstr(mpmath.mpf(max_K_rad.b if hasattr(max_K_rad, "b") else max_K_rad), 12),
+            "contraction_norm_M": mpmath.nstr(mpmath.mpf(norm_M.b if hasattr(norm_M, "b") else norm_M), 12),
+            "declared_radius": mpmath.nstr(mpmath.mpf(r_declared), 12),
+            "box_5_iv": B[:5],
+            "wall_s": round(time.perf_counter() - t0, 3),
+        }
+
+
+# ---------------------------------------------------------------------------
+# 2. Exact Slide Back-Substitution + Full Zero-Tolerance Packing Geometry
+# ---------------------------------------------------------------------------
+
+def solve_slides_iv(pivots: list, sysd: dict, box5_iv: list, dps: int = 220) -> tuple[list, dict]:
+    nvars = len(sysd["names"])
+    nr = sysd["nr"]
+    unk_set = set(sysd["unknowns"])
+    vals_iv = [None] * nvars
+    for i in range(nvars):
+        if i not in unk_set:
+            f = Fraction(sysd["values"][i])
+            vals_iv[i] = mpmath.iv.mpf(f.numerator) / mpmath.iv.mpf(f.denominator)
+    vals_iv[0] = box5_iv[0]
+    for k in range(4):
+        vals_iv[nr + k] = box5_iv[1 + k]
+    t_iv = box5_iv[1:5]
+
+    remaining = list(pivots)
+    min_pivot_abs = None
+    resolved_order = []
+    while remaining:
+        progressed = False
+        next_rem = []
+        for var_idx, eq_dict in remaining:
+            deps = [int(k) for k in eq_dict.keys() if int(k) >= 0 and int(k) != var_idx]
+            if all(vals_iv[d] is not None for d in deps):
+                piv_iv = eval_tuple_poly(eq_dict[str(var_idx)], t_iv, mpmath.iv.mpf(0))
+                piv_min = min(abs(piv_iv.a), abs(piv_iv.b)) if (piv_iv.a > 0 or piv_iv.b < 0) else mpmath.mpf(0)
+                assert piv_min > 0, f"Pivot for var {var_idx} contains zero: {piv_iv}"
+                if min_pivot_abs is None or piv_min < min_pivot_abs:
+                    min_pivot_abs = piv_min
+                rhs = mpmath.iv.mpf(0)
+                for k_str, poly in eq_dict.items():
+                    k = int(k_str)
+                    if k == var_idx:
+                        continue
+                    c_iv = eval_tuple_poly(poly, t_iv, mpmath.iv.mpf(0))
+                    rhs = rhs - (c_iv if k == -1 else c_iv * vals_iv[k])
+                vals_iv[var_idx] = rhs / piv_iv
+                resolved_order.append(var_idx)
+                progressed = True
+            else:
+                next_rem.append((var_idx, eq_dict))
+        assert progressed
+        remaining = next_rem
+
+    assert all(v is not None for v in vals_iv)
+    max_diff_stored = mpmath.mpf(0)
+    for i in range(nvars):
+        stored = mpmath.mpf(sysd["values"][i])
+        diff = max(abs(vals_iv[i].a - stored), abs(vals_iv[i].b - stored))
+        if diff > max_diff_stored:
+            max_diff_stored = diff
+    max_poly_rad = mpmath.mpf(0)
+    for pi, poly in enumerate(sysd["polynomials"]):
+        pv = eval_sparse_sys(poly, vals_iv, mpmath.iv.mpf(0))
+        assert pv.a <= 0 <= pv.b, f"system.json poly {pi} does not enclose zero: {pv}"
+        max_poly_rad = max(max_poly_rad, max(abs(pv.a), abs(pv.b)))
+
+    return vals_iv, {
+        "num_pivots_resolved": len(resolved_order),
+        "min_pivot_abs": mpmath.nstr(mpmath.mpf(min_pivot_abs.a if hasattr(min_pivot_abs, "a") else min_pivot_abs), 12),
+        "max_diff_from_stored_values": mpmath.nstr(mpmath.mpf(max_diff_stored.b if hasattr(max_diff_stored, "b") else max_diff_stored), 12),
+        "system_polys_checked": len(sysd["polynomials"]),
+        "max_system_poly_encl_rad": mpmath.nstr(mpmath.mpf(max_poly_rad.b if hasattr(max_poly_rad, "b") else max_poly_rad), 12),
+    }
+
+
+def get_square_pose_iv(pose, vals_iv, nr: int):
+    W = vals_iv[0]
+    if pose[0] == "free":
+        fx, fy, fu = Fraction(pose[1]), Fraction(pose[2]), Fraction(pose[3])
+        cx = mpmath.iv.mpf(fx.numerator) / mpmath.iv.mpf(fx.denominator)
+        cy = mpmath.iv.mpf(fy.numerator) / mpmath.iv.mpf(fy.denominator)
+        u = mpmath.iv.mpf(fu.numerator) / mpmath.iv.mpf(fu.denominator)
+        d = mpmath.iv.mpf(1) + u * u
+        ex = (mpmath.iv.mpf(1) - u * u) / d
+        ey = (mpmath.iv.mpf(2) * u) / d
+    else:
+        _, cls, sgn, ur, vr = pose
+        u_loc = (mpmath.iv.mpf(ur[0]) * W + mpmath.iv.mpf(ur[2])) / mpmath.iv.mpf(2)
+        if ur[3] >= 0:
+            u_loc = u_loc + mpmath.iv.mpf(ur[1]) * vals_iv[ur[3]]
+        v_loc = (mpmath.iv.mpf(vr[0]) * W + mpmath.iv.mpf(vr[2])) / mpmath.iv.mpf(2)
+        if vr[3] >= 0:
+            v_loc = v_loc + mpmath.iv.mpf(vr[1]) * vals_iv[vr[3]]
+        if cls == 0:
+            ex = mpmath.iv.mpf(1)
+            ey = mpmath.iv.mpf(0)
+        else:
+            t = mpmath.iv.mpf(sgn) * vals_iv[nr + cls - 1]
+            d = mpmath.iv.mpf(1) + t * t
+            ex = (mpmath.iv.mpf(1) - t * t) / d
+            ey = (mpmath.iv.mpf(2) * t) / d
+        cx = W / mpmath.iv.mpf(2) + u_loc * ex - v_loc * ey
+        cy = W / mpmath.iv.mpf(2) + u_loc * ey + v_loc * ex
+    epx, epy = -ey, ex
+    hx = (abs(ex) + abs(ey)) / mpmath.iv.mpf(2)
+    return cx, cy, ex, ey, epx, epy, hx, hx
+
+
+def verify_full_packing_geometry(
+    label: str,
+    sysd: dict,
+    red: dict,
+    pivots: list,
+    box5_iv: list,
+    dps: int = 220,
+    shrink_W: str | None = None,
+    dup_sq0: bool = False,
+) -> dict:
+    """Zero-tolerance verification of ALL 4n walls and ALL n(n-1)/2 unordered pairs."""
+    t0 = time.perf_counter()
+    n = sysd["n"]
+    nr = sysd["nr"]
+    with both_dps(dps):
+        vals_iv, slide_stats = solve_slides_iv(pivots, sysd, box5_iv, dps=dps)
+        W_iv = vals_iv[0]
+
+        poses = list(sysd["poses"])
+        if dup_sq0:
+            poses[1] = poses[0]
+
+        squares_iv = [get_square_pose_iv(p, vals_iv, nr) for p in poses]
+        if shrink_W is not None:
+            # Shrink container walls around fixed square poses by shrink_W!
+            W_iv = W_iv - mpmath.mpf(shrink_W)
+        for sq in squares_iv:
+            norm2 = sq[2] * sq[2] + sq[3] * sq[3]
+            assert norm2.a <= 1 <= norm2.b and (norm2.b - norm2.a) < mpmath.mpf("1e-100")
+
+        # Fast exact algebraic contact oracle (only initialized in non-control mode)
+        elim_oracle: ExactSlideEliminator | None = None
+        sys_poly_audit: dict | None = None
+        sys_sigs: set[tuple] = set()
+        raw_syms = None
+        raw_pose_cache: dict[int, tuple] = {}
+
+        def poly_dict_to_canon(d: dict) -> tuple:
+            nz = {k: v for k, v in d.items() if v != 0}
+            if not nz:
+                return ()
+            items = sorted(nz.items())
+            c0 = items[0][1]
+            return tuple((k, v / c0) for k, v in items)
+
+        def ensure_oracle():
+            nonlocal elim_oracle, sys_poly_audit, raw_syms
+            if elim_oracle is not None:
+                return
+            elim_oracle = ExactSlideEliminator(sysd, red, pivots)
+            sys_poly_audit = elim_oracle.verify_all_system_polys()
+            raw_syms = [sympy.Symbol("S")] + [sympy.Symbol(f"p{k}") for k in range(1, nr)] + list(sympy.symbols("t1 t2 t3 t4"))
+            # Register all system.json polynomials AND entailed_linear combinations
+            parsed_sys = []
+            for sp in sysd["polynomials"]:
+                d = {}
+                for mon, cstr in sp:
+                    key = tuple(sorted((vi, e) for vi, e in mon))
+                    d[key] = d.get(key, Fraction(0)) + Fraction(cstr)
+                parsed_sys.append(d)
+                sys_sigs.add(poly_dict_to_canon(d))
+            for rel in sysd.get("entailed_linear", []):
+                comb: dict = {}
+                for pidx, cstr in rel:
+                    c = Fraction(cstr)
+                    for k, v in parsed_sys[pidx].items():
+                        comb[k] = comb.get(k, Fraction(0)) + c * v
+                sys_sigs.add(poly_dict_to_canon(comb))
+
+        def get_raw_pose(idx: int):
+            if idx in raw_pose_cache:
+                return raw_pose_cache[idx]
+            p = poses[idx]
+            if p[0] == "free":
+                fx, fy, fu = Fraction(p[1]), Fraction(p[2]), Fraction(p[3])
+                cx = sympy.Rational(fx.numerator, fx.denominator)
+                cy = sympy.Rational(fy.numerator, fy.denominator)
+                u = sympy.Rational(fu.numerator, fu.denominator)
+                d = 1 + u * u
+                res = (cx, cy, (1 - u * u) / d, 2 * u / d)
+            else:
+                _, cls, sgn, ur, vr = p
+                W = raw_syms[0]
+                u_loc = (ur[0] * W + ur[2]) * sympy.Rational(1, 2) + (ur[1] * raw_syms[ur[3]] if ur[3] >= 0 else 0)
+                v_loc = (vr[0] * W + vr[2]) * sympy.Rational(1, 2) + (vr[1] * raw_syms[vr[3]] if vr[3] >= 0 else 0)
+                if cls == 0:
+                    ex, ey = sympy.Integer(1), sympy.Integer(0)
+                else:
+                    t = sgn * raw_syms[nr + cls - 1]
+                    d = 1 + t * t
+                    ex, ey = (1 - t * t) / d, 2 * t / d
+                res = (W * sympy.Rational(1, 2) + u_loc * ex - v_loc * ey, W * sympy.Rational(1, 2) + u_loc * ey + v_loc * ex, ex, ey)
+            raw_pose_cache[idx] = res
+            return res
+
+        def prove_raw_zero(ex: sympy.Expr) -> str:
+            num, _ = sympy.fraction(sympy.cancel(ex))
+            p = sympy.Poly(sympy.expand(num), *raw_syms, domain="QQ")
+            if p.is_zero:
+                return "identically_zero"
+            d = {}
+            for mon, c in p.terms():
+                key = tuple((i, e) for i, e in enumerate(mon) if e)
+                d[key] = Fraction(int(c.p), int(c.q))
+            if poly_dict_to_canon(d) in sys_sigs:
+                return "system_or_entailed_identity"
+            # Fallback: exact ring slide elimination!
+            sp_list = [[[[i, e] for i, e in key], f"{val.numerator}/{val.denominator}"] for key, val in d.items()]
+            tag, _ = elim_oracle.reduce_slide_linear_row(elim_oracle.parse_sys_poly_to_row(sp_list))
+            return tag
+
+        # --- WALLS (4n inequalities) ---
+        walls_strict = walls_zero = walls_sys = walls_fail = walls_unres = 0
+        min_strict_wall = None
+        for i, (cx, cy, ex, ey, epx, epy, hx, hy) in enumerate(squares_iv):
+            for wname, m_iv in [("L", cx - hx), ("R", W_iv - cx - hx), ("B", cy - hy), ("T", W_iv - cy - hy)]:
+                if m_iv.a > 0:
+                    walls_strict += 1
+                    if min_strict_wall is None or m_iv.a < min_strict_wall:
+                        min_strict_wall = m_iv.a
+                elif m_iv.b < 0:
+                    walls_fail += 1
+                else:
+                    if shrink_W is not None or dup_sq0:
+                        walls_unres += 1
+                        continue
+                    ensure_oracle()
+                    scx, scy, sex, sey = get_raw_pose(i)
+                    sgn_ex = 1 if ex.a > 0 else (-1 if ex.b < 0 else 0)
+                    sgn_ey = 1 if ey.a > 0 else (-1 if ey.b < 0 else 0)
+                    if poses[i][0] == "c" and poses[i][1] == 0:
+                        sgn_ex, sgn_ey = 1, 0
+                    shx = (sgn_ex * sex + sgn_ey * sey) * sympy.Rational(1, 2)
+                    expr = scx - shx if wname == "L" else (raw_syms[0] - scx - shx if wname == "R" else (scy - shx if wname == "B" else raw_syms[0] - scy - shx))
+                    v = prove_raw_zero(expr)
+                    if v == "identically_zero":
+                        walls_zero += 1
+                    elif v != "unresolved":
+                        walls_sys += 1
+                    else:
+                        walls_unres += 1
+
+        # --- PAIRS (all n(n-1)/2 unordered pairs, ZERO distance filter) ---
+        xmin_lo = np.empty(n, dtype=np.float64)
+        xmax_hi = np.empty(n, dtype=np.float64)
+        ymin_lo = np.empty(n, dtype=np.float64)
+        ymax_hi = np.empty(n, dtype=np.float64)
+        for i, (cx, cy, ex, ey, epx, epy, hx, hy) in enumerate(squares_iv):
+            xl, xh, yl, yh = cx - hx, cx + hx, cy - hy, cy + hy
+            xmin_lo[i] = math.nextafter(float(xl.a), -math.inf) - 1e-11
+            xmax_hi[i] = math.nextafter(float(xh.b), math.inf) + 1e-11
+            ymin_lo[i] = math.nextafter(float(yl.a), -math.inf) - 1e-11
+            ymax_hi[i] = math.nextafter(float(yh.b), math.inf) + 1e-11
+
+        pairs_coord = pairs_edge = pairs_zero = pairs_sys = pairs_fail = pairs_unres = 0
+        min_strict_edge = None
+        cand_pairs = []
+        for i in range(n):
+            sep = (xmin_lo[i] > xmax_hi[i + 1:]) | (xmin_lo[i + 1:] > xmax_hi[i]) | (ymin_lo[i] > ymax_hi[i + 1:]) | (ymin_lo[i + 1:] > ymax_hi[i])
+            pairs_coord += int(np.count_nonzero(sep))
+            for off in np.nonzero(~sep)[0]:
+                cand_pairs.append((i, i + 1 + int(off)))
+
+        for i, j in cand_pairs:
+            cxi, cyi, exi, eyi, epxi, epyi, _, _ = squares_iv[i]
+            cxj, cyj, exj, eyj, epxj, epyj, _, _ = squares_iv[j]
+            dx, dy = cxi - cxj, cyi - cyj
+            dot_u = exi * exj + eyi * eyj
+            det_u = exi * eyj - eyi * exj
+            rad_sum = (mpmath.iv.mpf(1) + abs(dot_u) + abs(det_u)) / mpmath.iv.mpf(2)
+            best_lo = best_hi = None
+            straddling = []
+            for k_ax, (nx, ny) in enumerate([(exi, eyi), (epxi, epyi), (exj, eyj), (epxj, epyj)]):
+                proj = nx * dx + ny * dy
+                gap = abs(proj) - rad_sum
+                if best_lo is None or gap.a > best_lo:
+                    best_lo = gap.a
+                if best_hi is None or gap.b > best_hi:
+                    best_hi = gap.b
+                if gap.a <= 0 <= gap.b:
+                    straddling.append((k_ax, proj))
+            if best_lo > 0:
+                pairs_edge += 1
+                if min_strict_edge is None or best_lo < min_strict_edge:
+                    min_strict_edge = best_lo
+            elif best_hi < 0:
+                pairs_fail += 1
+            else:
+                if shrink_W is not None or dup_sq0:
+                    pairs_unres += 1
+                    continue
+                ensure_oracle()
+                scxi, scyi, sexi, seyi = get_raw_pose(i)
+                scxj, scyj, sexj, seyj = get_raw_pose(j)
+                sdx, sdy = scxi - scxj, scyi - scyj
+                sdot = sexi * sexj + seyi * seyj
+                sdet = sexi * seyj - seyi * sexj
+                sd = 1 if dot_u.a > 0 else (-1 if dot_u.b < 0 else 0)
+                sc = 1 if det_u.a > 0 else (-1 if det_u.b < 0 else 0)
+                if sd == 0:
+                    assert sympy.simplify(sdot) == 0
+                if sc == 0:
+                    assert sympy.simplify(sdet) == 0
+                sym_axes = [(sexi, seyi), (-seyi, sexi), (sexj, seyj), (-seyj, sexj)]
+                best_v = "unresolved"
+                for k_ax, proj_iv in straddling:
+                    sg = 1 if proj_iv.a > 0 else (-1 if proj_iv.b < 0 else 0)
+                    if sg == 0:
+                        continue
+                    snx, sny = sym_axes[k_ax]
+                    expr = 2 * sg * (snx * sdx + sny * sdy) - (1 + sd * sdot + sc * sdet)
+                    v = prove_raw_zero(expr)
+                    if v != "unresolved":
+                        best_v = v
+                        break
+                if best_v == "identically_zero":
+                    pairs_zero += 1
+                elif best_v != "unresolved":
+                    pairs_sys += 1
+                else:
+                    pairs_unres += 1
+
+        total_pairs = n * (n - 1) // 2
+        assert pairs_coord + pairs_edge + pairs_zero + pairs_sys + pairs_fail + pairs_unres == total_pairs
+        assert walls_strict + walls_zero + walls_sys + walls_fail + walls_unres == 4 * n
+
+        return {
+            "label": label,
+            "n": n,
+            "slide_stats": slide_stats,
+            "system_polys_algebraic_audit": sys_poly_audit,
+            "walls": {
+                "total": 4 * n,
+                "strict": walls_strict,
+                "identically_zero": walls_zero,
+                "system_identity": walls_sys,
+                "fail": walls_fail,
+                "unresolved": walls_unres,
+                "min_strict_margin": mpmath.nstr(mpmath.mpf(min_strict_wall.a if hasattr(min_strict_wall, "a") else min_strict_wall), 12) if min_strict_wall is not None else None,
+            },
+            "pairs": {
+                "total": total_pairs,
+                "coord_sep": pairs_coord,
+                "edge_sep": pairs_edge,
+                "identically_zero": pairs_zero,
+                "system_or_entailed_identity": pairs_sys,
+                "fail": pairs_fail,
+                "unresolved": pairs_unres,
+                "min_strict_edge_margin": mpmath.nstr(mpmath.mpf(min_strict_edge.a if hasattr(min_strict_edge, "a") else min_strict_edge), 12) if min_strict_edge is not None else None,
+            },
+            "decided_valid": (walls_fail == 0 and walls_unres == 0 and pairs_fail == 0 and pairs_unres == 0),
+            "wall_s": round(time.perf_counter() - t0, 3),
+        }
+
+
+# ---------------------------------------------------------------------------
+# 3. Coordinate Field Q(W) / Q(S) via Interval-Certified Euclidean Remainders
+# ---------------------------------------------------------------------------
+
+def iv_poly_euclid_linear_root(A_iv: list, B_iv: list, target_iv) -> dict:
+    def trim_iv(p):
+        p = list(p)
+        while len(p) > 1 and p[-1].a == 0 and p[-1].b == 0:
+            p.pop()
+        return p
+
+    A, B = trim_iv(A_iv), trim_iv(B_iv)
+    if len(A) < len(B):
+        A, B = B, A
+    steps = 0
+    min_pivot = None
+    while len(B) > 2:
+        da, db = len(A) - 1, len(B) - 1
+        lb = B[db]
+        assert lb.a > 0 or lb.b < 0, f"Zero pivot at step {steps}: {lb}"
+        pabs = min(abs(lb.a), abs(lb.b))
+        if min_pivot is None or pabs < min_pivot:
+            min_pivot = pabs
+        rem = list(A)
+        for i in range(da, db - 1, -1):
+            fac = rem[i] / lb
+            for j in range(db):
+                rem[i - db + j] = rem[i - db + j] - fac * B[j]
+            rem[i] = mpmath.iv.mpf(0)
+        rem = rem[:db]
+        assert not (len(rem) > 2 and rem[-1].a <= 0 <= rem[-1].b)
+        A, B = B, rem
+        steps += 1
+    r0, r1 = B[0], B[1]
+    assert r1.a > 0 or r1.b < 0
+    root_iv = -r0 / r1
+    overlaps = not (root_iv.b < target_iv.a or target_iv.b < root_iv.a)
+    assert overlaps
+    width = root_iv.b - root_iv.a
+    return {
+        "steps": steps,
+        "min_pivot_abs": mpmath.nstr(mpmath.mpf(min_pivot.a if hasattr(min_pivot, "a") else min_pivot), 10) if min_pivot is not None else mpmath.nstr(mpmath.mpf(min(abs(r1.a), abs(r1.b)).a), 10),
+        "linear_lead_abs": mpmath.nstr(mpmath.mpf(min(abs(r1.a), abs(r1.b)).a), 10),
+        "recovered_width": mpmath.nstr(mpmath.mpf(width.b if hasattr(width, "b") else width), 10),
+        "overlaps_target": overlaps,
+    }
+
+
+def eval_bivar_to_univar_iv(bivar_sparse: list, fixed_var_idx: int, fixed_val_iv, out_deg: int) -> list:
+    coeffs = [mpmath.iv.mpf(0)] * (out_deg + 1)
+    other_idx = 1 - fixed_var_idx
+    max_fix = max(e[fixed_var_idx] for e, _ in bivar_sparse)
+    pows = [mpmath.iv.mpf(1)] * (max_fix + 1)
+    for k in range(1, max_fix + 1):
+        pows[k] = pows[k - 1] * fixed_val_iv
+    for exps, cstr in bivar_sparse:
+        coeffs[exps[other_idx]] = coeffs[exps[other_idx]] + mpmath.iv.mpf(int(cstr)) * pows[exps[fixed_var_idx]]
+    return coeffs
+
+
+def eval_multivar_to_univar_iv(sparse: list, fixed_vals: dict[int, object], free_idx: int) -> list:
+    max_d = max(e[free_idx] for e, _ in sparse)
+    coeffs = [mpmath.iv.mpf(0)] * (max_d + 1)
+    for exps, cstr in sparse:
+        term = mpmath.iv.mpf(int(cstr))
+        for idx, val in fixed_vals.items():
+            e = exps[idx]
+            if e == 1:
+                term = term * val
+            elif e == 2:
+                term = term * (val * val)
+            elif e > 2:
+                term = term * (val ** e)
+        coeffs[exps[free_idx]] = coeffs[exps[free_idx]] + term
+    return coeffs
+
+
+def verify_coordinate_fields(box5_146_iv: list, box5_293_iv: list, dps: int = 320) -> dict:
+    t0 = time.perf_counter()
+    with both_dps(dps):
+        P146 = json.loads((UNPACKED / "exact-146/n146/projection-146/P.json").read_text())
+        f0 = json.loads((UNPACKED / "exact-146/n146/degree-146/family/f0.json").read_text())
+        f1 = json.loads((UNPACKED / "exact-146/n146/degree-146/family/f1.json").read_text())
+        f2 = json.loads((UNPACKED / "exact-146/n146/degree-146/family/f2.json").read_text())
+        D146 = json.loads((UNPACKED / "exact-146/n146/degree-146/family/D.json").read_text())
+
+        a146, b146, t3_146, t4_146 = box5_146_iv[1], box5_146_iv[2], box5_146_iv[3], box5_146_iv[4]
+        P146_b = eval_bivar_to_univar_iv(P146, 0, a146, 56)
+        Pb146_b = [mpmath.iv.mpf(i) * P146_b[i] for i in range(1, len(P146_b))]
+        res_146_b = iv_poly_euclid_linear_root(P146_b, Pb146_b, b146)
+        res_146_t3 = iv_poly_euclid_linear_root(eval_multivar_to_univar_iv(D146, {0: a146, 1: b146}, 2), eval_multivar_to_univar_iv(f0, {0: a146, 1: b146}, 2), t3_146)
+        res_146_t4 = iv_poly_euclid_linear_root(eval_multivar_to_univar_iv(f2, {0: a146, 1: b146, 2: t3_146}, 3), eval_multivar_to_univar_iv(f1, {0: a146, 1: b146, 2: t3_146}, 3), t4_146)
+
+        P293 = json.loads((UNPACKED / "exact-293/n293/degree-293/bivariate.json").read_text())
+        F293_ang = json.loads((UNPACKED / "exact-293/n293/F.json").read_text())
+        G293_ang = json.loads((UNPACKED / "exact-293/n293/G.json").read_text())
+        H293_ang = json.loads((UNPACKED / "exact-293/n293/H.json").read_text())
+
+        a293, b293, c293, d293 = box5_293_iv[1], box5_293_iv[2], box5_293_iv[3], box5_293_iv[4]
+        P293_a = eval_bivar_to_univar_iv(P293, 1, b293, 56)
+        Pa293_a = [mpmath.iv.mpf(i) * P293_a[i] for i in range(1, len(P293_a))]
+        res_293_a = iv_poly_euclid_linear_root(P293_a, Pa293_a, a293)
+
+        G_d = eval_multivar_to_univar_iv(G293_ang, {0: a293, 1: b293}, 3)
+        g0, g1, g2 = G_d[0], G_d[1], G_d[2]
+        assert g2.a > 0 or g2.b < 0
+        H_by_d = [[mpmath.iv.mpf(0)] * 5 for _ in range(5)]
+        for (ea, eb, ec, ed), cstr in H293_ang:
+            H_by_d[ed][ec] = H_by_d[ed][ec] + mpmath.iv.mpf(int(cstr)) * (a293 ** ea) * (b293 ** eb)
+        R_by_d = [list(row) for row in H_by_d]
+        for deg_d in (4, 3, 2):
+            for ic in range(5):
+                fac = R_by_d[deg_d][ic] / g2
+                R_by_d[deg_d - 1][ic] = R_by_d[deg_d - 1][ic] - fac * g1
+                R_by_d[deg_d - 2][ic] = R_by_d[deg_d - 2][ic] - fac * g0
+            R_by_d[deg_d] = [mpmath.iv.mpf(0)] * 5
+        def pmul(p1, p2):
+            out = [mpmath.iv.mpf(0)] * (len(p1) + len(p2) - 1)
+            for i, x in enumerate(p1):
+                for j, y in enumerate(p2):
+                    out[i + j] = out[i + j] + x * y
+            return out
+        R0, R1 = R_by_d[0], R_by_d[1]
+        res_GH_c = [g2 * x - g1 * y + g0 * z for x, y, z in zip(pmul(R0, R0), pmul(R0, R1), pmul(R1, R1))]
+        F_c = eval_multivar_to_univar_iv(F293_ang, {0: a293, 1: b293}, 2)
+        res_293_c = iv_poly_euclid_linear_root(res_GH_c, F_c, c293)
+        res_293_d = iv_poly_euclid_linear_root(eval_multivar_to_univar_iv(H293_ang, {0: a293, 1: b293, 2: c293}, 3), G_d, d293)
+
+    return {
+        "n146": {"b_in_Qa": res_146_b, "t3_in_Qab": res_146_t3, "t4_in_Qabt3": res_146_t4},
+        "n293": {"a_in_Qb": res_293_a, "c_in_Qab": res_293_c, "d_in_Qabc": res_293_d},
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+# ---------------------------------------------------------------------------
+# 4. n = 293 Real Conjugates in (3/16, 3/8)
+# ---------------------------------------------------------------------------
+
+def verify_293_real_conjugates() -> dict:
+    t0 = time.perf_counter()
+    F293 = [mpz(c) for c in json.loads(gzip.open(UNPACKED / "exact-293/n293/degree-293/angle-polynomial.json.gz", "rt").read())]
+    P293 = json.loads((UNPACKED / "exact-293/n293/degree-293/bivariate.json").read_text())
+    F_ang = json.loads((UNPACKED / "exact-293/n293/F.json").read_text())
+    G_ang = json.loads((UNPACKED / "exact-293/n293/G.json").read_text())
+    H_ang = json.loads((UNPACKED / "exact-293/n293/H.json").read_text())
+    back293 = json.loads((UNPACKED / "exact-293/n293/back293.json").read_text())
+    sys293 = json.loads((UNPACKED / "exact-293/n293/stationary-146-293/n293/system.json").read_text())
+    roots_raw = json.loads((UNPACKED / "exact-293/n293/angle-roots.json").read_text())
+
+    def eval_poly_sign(coeffs, num: mpz, den: mpz) -> int:
+        d = len(coeffs) - 1
+        acc = coeffs[d]
+        dp = mpz(1)
+        for k in range(d - 1, -1, -1):
+            dp *= den
+            acc = acc * num + coeffs[k] * dp
+        return 1 if acc > 0 else (-1 if acc < 0 else 0)
+
+    results = []
+    with both_dps(180):
+        for idx, (lo_s, hi_s) in enumerate(roots_raw):
+            flo, fhi = Fraction(lo_s), Fraction(hi_s)
+            assert Fraction(3, 16) < flo < fhi < Fraction(3, 8)
+            assert eval_poly_sign(F293, mpz(flo.numerator), mpz(flo.denominator)) * eval_poly_sign(F293, mpz(fhi.numerator), mpz(fhi.denominator)) < 0
+            x = (mpmath.mpf(flo.numerator) / mpmath.mpf(flo.denominator) + mpmath.mpf(fhi.numerator) / mpmath.mpf(fhi.denominator)) / 2
+            for _ in range(15):
+                val = der = mpmath.mpf(0)
+                for c in reversed(F293):
+                    der = der * x + val
+                    val = val * x + int(c)
+                x -= val / der
+            bits = 420
+            sc = mpz(1) << bits
+            k0 = mpz(int(mpmath.floor(x * mpmath.mpf(int(sc)))))
+            k1 = k0 + 1
+            if eval_poly_sign(F293, k0, sc) * eval_poly_sign(F293, k1, sc) >= 0:
+                k0 -= 2; k1 += 2
+            assert eval_poly_sign(F293, k0, sc) * eval_poly_sign(F293, k1, sc) < 0
+            b_iv = mpmath.iv.mpf([int(k0), int(k1)]) / (mpmath.iv.mpf(2) ** bits)
+            N_b = (((10 * b_iv - 28) * b_iv - 8) * b_iv - 32) * b_iv - 18
+            A_b = (((b_iv - 2) * b_iv) * b_iv - 2) * b_iv - 1
+            S_iv = N_b / A_b
+
+            Pa = eval_bivar_to_univar_iv(P293, 1, b_iv, 56)
+            dPa = [mpmath.iv.mpf(i) * Pa[i] for i in range(1, len(Pa))]
+            A_e, B_e = Pa, dPa
+            while len(B_e) > 2:
+                da, db = len(A_e) - 1, len(B_e) - 1
+                lb = B_e[db]
+                assert lb.a > 0 or lb.b < 0
+                rem = list(A_e)
+                for i in range(da, db - 1, -1):
+                    fac = rem[i] / lb
+                    for j in range(db):
+                        rem[i - db + j] = rem[i - db + j] - fac * B_e[j]
+                    rem[i] = mpmath.iv.mpf(0)
+                A_e, B_e = B_e, rem[:db]
+            a_iv = -B_e[0] / B_e[1]
+
+            G_d = eval_multivar_to_univar_iv(G_ang, {0: a_iv, 1: b_iv}, 3)
+            g0, g1, g2 = G_d[0], G_d[1], G_d[2]
+            H_by_d = [[mpmath.iv.mpf(0)] * 5 for _ in range(5)]
+            for (ea, eb, ec, ed), cstr in H_ang:
+                H_by_d[ed][ec] = H_by_d[ed][ec] + mpmath.iv.mpf(int(cstr)) * (a_iv ** ea) * (b_iv ** eb)
+            R_by_d = [list(row) for row in H_by_d]
+            for deg_d in (4, 3, 2):
+                for ic in range(5):
+                    fac = R_by_d[deg_d][ic] / g2
+                    R_by_d[deg_d - 1][ic] = R_by_d[deg_d - 1][ic] - fac * g1
+                    R_by_d[deg_d - 2][ic] = R_by_d[deg_d - 2][ic] - fac * g0
+                R_by_d[deg_d] = [mpmath.iv.mpf(0)] * 5
+            def pmul(p1, p2):
+                out = [mpmath.iv.mpf(0)] * (len(p1) + len(p2) - 1)
+                for ii, xx in enumerate(p1):
+                    for jj, yy in enumerate(p2):
+                        out[ii + jj] = out[ii + jj] + xx * yy
+                return out
+            R0, R1 = R_by_d[0], R_by_d[1]
+            res_GH_c = [g2 * x - g1 * y + g0 * z for x, y, z in zip(pmul(R0, R0), pmul(R0, R1), pmul(R1, R1))]
+            F_c = eval_multivar_to_univar_iv(F_ang, {0: a_iv, 1: b_iv}, 2)
+            A_e, B_e = res_GH_c, F_c
+            while len(B_e) > 2:
+                da, db = len(A_e) - 1, len(B_e) - 1
+                lb = B_e[db]
+                rem = list(A_e)
+                for i in range(da, db - 1, -1):
+                    fac = rem[i] / lb
+                    for j in range(db):
+                        rem[i - db + j] = rem[i - db + j] - fac * B_e[j]
+                    rem[i] = mpmath.iv.mpf(0)
+                A_e, B_e = B_e, rem[:db]
+            c_iv = -B_e[0] / B_e[1]
+
+            H_d = eval_multivar_to_univar_iv(H_ang, {0: a_iv, 1: b_iv, 2: c_iv}, 3)
+            A_e, B_e = H_d, G_d
+            while len(B_e) > 2:
+                da, db = len(A_e) - 1, len(B_e) - 1
+                lb = B_e[db]
+                rem = list(A_e)
+                for i in range(da, db - 1, -1):
+                    fac = rem[i] / lb
+                    for j in range(db):
+                        rem[i - db + j] = rem[i - db + j] - fac * B_e[j]
+                    rem[i] = mpmath.iv.mpf(0)
+                A_e, B_e = B_e, rem[:db]
+            d_iv = -B_e[0] / B_e[1]
+
+            box5 = [S_iv, a_iv, b_iv, c_iv, d_iv]
+            nvars, nr = len(sys293["names"]), sys293["nr"]
+            unk_set = set(sys293["unknowns"])
+            vals_iv = [None] * nvars
+            for i in range(nvars):
+                if i not in unk_set:
+                    fr = Fraction(sys293["values"][i])
+                    vals_iv[i] = mpmath.iv.mpf(fr.numerator) / mpmath.iv.mpf(fr.denominator)
+            vals_iv[0] = S_iv
+            for k in range(4):
+                vals_iv[nr + k] = box5[1 + k]
+            rem_piv = list(back293)
+            while rem_piv:
+                nxt = []
+                for vi, eqd in rem_piv:
+                    deps = [int(k) for k in eqd if int(k) >= 0 and int(k) != vi]
+                    if all(vals_iv[dd] is not None for dd in deps):
+                        piv = eval_tuple_poly(eqd[str(vi)], box5[1:5], mpmath.iv.mpf(0))
+                        assert piv.a > 0 or piv.b < 0
+                        rhs = mpmath.iv.mpf(0)
+                        for ks, po in eqd.items():
+                            kk = int(ks)
+                            if kk == vi:
+                                continue
+                            cv = eval_tuple_poly(po, box5[1:5], mpmath.iv.mpf(0))
+                            rhs = rhs - (cv if kk == -1 else cv * vals_iv[kk])
+                        vals_iv[vi] = rhs / piv
+                    else:
+                        nxt.append((vi, eqd))
+                rem_piv = nxt
+
+            cert = {"root_idx": idx, "b": mpmath.nstr(mpmath.mpf(b_iv.a), 20), "S": mpmath.nstr(mpmath.mpf(S_iv.a), 24)}
+            wall_viol = None
+            for ti in range(sys293["n"]):
+                cx, cy, ex, ey, epx, epy, hx, hy = get_square_pose_iv(sys293["poses"][ti], vals_iv, nr)
+                top_excess = (cy + hy) - S_iv
+                if top_excess.a > 0.1:
+                    wall_viol = {"tile_0based": ti, "tile_1based": ti + 1, "top_excess_lo": mpmath.nstr(mpmath.mpf(top_excess.a), 10)}
+                    break
+            if wall_viol:
+                cert["status"] = "infeasible_top_wall"
+                cert["violation"] = wall_viol
+            else:
+                pair_viol = None
+                for i_t, j_t in [(127, 134), (128, 135)]:
+                    cxi, cyi, exi, eyi, epxi, epyi, _, _ = get_square_pose_iv(sys293["poses"][i_t], vals_iv, nr)
+                    cxj, cyj, exj, eyj, epxj, epyj, _, _ = get_square_pose_iv(sys293["poses"][j_t], vals_iv, nr)
+                    dx, dy = cxi - cxj, cyi - cyj
+                    dot_u = exi * exj + eyi * eyj
+                    det_u = exi * eyj - eyi * exj
+                    rsum = (mpmath.iv.mpf(1) + abs(dot_u) + abs(det_u)) / mpmath.iv.mpf(2)
+                    gaps = [abs(nx * dx + ny * dy) - rsum for nx, ny in [(exi, eyi), (epxi, epyi), (exj, eyj), (epxj, epyj)]]
+                    max_gap_hi = max(g.b for g in gaps)
+                    if max_gap_hi < 0:
+                        pair_viol = {
+                            "pair_0based": [i_t, j_t],
+                            "pair_1based": [i_t + 1, j_t + 1],
+                            "min_overlap_lo": mpmath.nstr(mpmath.mpf((-max_gap_hi).a if hasattr(-max_gap_hi, "a") else -max_gap_hi), 10),
+                        }
+                        break
+                if pair_viol:
+                    cert["status"] = "infeasible_pair_overlap"
+                    cert["violation"] = pair_viol
+                else:
+                    cert["status"] = "physical_feasible_root"
+            results.append(cert)
+
+    infeas_cnt = sum(1 for r in results if r["status"].startswith("infeasible"))
+    assert infeas_cnt == 3 and len(results) == 4, results
+    return {"conjugates": results, "infeasible_count": infeas_cnt, "wall_s": round(time.perf_counter() - t0, 3)}
+
+
+# ---------------------------------------------------------------------------
+# 5. Contact-Family Global & Local Obstructions (n = 146 & n = 293)
+# ---------------------------------------------------------------------------
+
+def sign_variations(coeffs: list[mpz]) -> int:
+    v = 0
+    prev = 0
+    for c in coeffs:
+        if c != 0:
+            s = 1 if c > 0 else -1
+            if prev != 0 and s != prev:
+                v += 1
+            prev = s
+    return v
+
+
+def zpoly_add(a: list[mpz], b: list[mpz]) -> list[mpz]:
+    n = max(len(a), len(b))
+    out = [(a[i] if i < len(a) else mpz(0)) + (b[i] if i < len(b) else mpz(0)) for i in range(n)]
+    while len(out) > 1 and out[-1] == 0:
+        out.pop()
+    return out
+
+
+def zpoly_mul_small(a: list[mpz], b: list[mpz]) -> list[mpz]:
+    if min(len(a), len(b)) <= 24:
+        out = [mpz(0)] * (len(a) + len(b) - 1)
+        for i, ai in enumerate(a):
+            if ai:
+                for j, bj in enumerate(b):
+                    if bj:
+                        out[i + j] += ai * bj
+        while len(out) > 1 and out[-1] == 0:
+            out.pop()
+        return out
+    ma = max(abs(x) for x in a)
+    mb = max(abs(x) for x in b)
+    if ma == 0 or mb == 0:
+        return [mpz(0)]
+    W = int((min(len(a), len(b)) * ma * mb).bit_length()) + 2
+    def pack(p):
+        def rec(lo, hi):
+            if hi - lo == 1:
+                return p[lo]
+            m = (lo + hi) // 2
+            return rec(lo, m) + (rec(m, hi) << (W * (m - lo)))
+        return rec(0, len(p))
+    def unpack(val, length):
+        if length == 1:
+            return [val]
+        m = length // 2
+        sh = W * m
+        lo = val & ((mpz(1) << sh) - 1)
+        hi = val >> sh
+        if (lo >> (sh - 1)) & 1:
+            lo -= mpz(1) << sh
+            hi += 1
+        return unpack(lo, m) + unpack(hi, length - m)
+    res = unpack(pack(a) * pack(b), len(a) + len(b) - 1)
+    while len(res) > 1 and res[-1] == 0:
+        res.pop()
+    return res
+
+
+def mobius_sign_vars(coeffs: list[mpz], lo: Fraction, hi: Fraction) -> int:
+    lcm_d = math.lcm(lo.denominator, hi.denominator)
+    a0 = mpz(lo.numerator * (lcm_d // lo.denominator))
+    b0 = mpz(hi.numerator * (lcm_d // hi.denominator))
+    d0 = mpz(lcm_d)
+    A, B = [a0, b0], [d0, d0]
+    def rec(l, h):
+        if h - l == 1:
+            return [coeffs[l]], A, B
+        m = (l + h) // 2
+        pL, aL, bL = rec(l, m)
+        pR, aR, bR = rec(m, h)
+        return zpoly_add(zpoly_mul_small(pL, bR), zpoly_mul_small(pR, aL)), zpoly_mul_small(aL, aR), zpoly_mul_small(bL, bR)
+    Q, _, _ = rec(0, len(coeffs))
+    return sign_variations(Q)
+
+
+def isolate_roots_open(coeffs: list[mpz], lo: Fraction, hi: Fraction) -> list[tuple[Fraction, Fraction]]:
+    out = []
+    def search(l: Fraction, h: Fraction):
+        v = mobius_sign_vars(coeffs, l, h)
+        if v == 0:
+            return
+        if v == 1:
+            out.append((l, h))
+            return
+        mid = (l + h) / 2
+        acc = coeffs[-1]
+        num, den = mpz(mid.numerator), mpz(mid.denominator)
+        dp = mpz(1)
+        for k in range(len(coeffs) - 2, -1, -1):
+            dp *= den
+            acc = acc * num + coeffs[k] * dp
+        if acc == 0:
+            out.append((mid, mid))
+        search(l, mid)
+        search(mid, h)
+    search(lo, hi)
+    return out
+
+
+def verify_contact_subset_derivation(sysd: dict, red: dict, records: list, pivots: list) -> dict:
+    """Reconstruct exact signed pair contact polynomials directly from system.json poses,
+    verify full rank wrt eliminated slides, and eliminate slides via exact ring eliminator
+    to confirm derivation of the side relation and angular equations."""
+    t0 = time.perf_counter()
+    nr = sysd["nr"]
+    elim = ExactSlideEliminator(sysd, red, pivots)
+    raw_syms = [sympy.Symbol("S")] + [sympy.Symbol(f"p{k}") for k in range(1, nr)] + list(sympy.symbols("t1 t2 t3 t4"))
+
+    def pose_raw(idx):
+        p = sysd["poses"][idx]
+        assert p[0] == "c"
+        _, cls, sgn, ur, vr = p
+        W = raw_syms[0]
+        u = (ur[0] * W + ur[2]) * sympy.Rational(1, 2) + (ur[1] * raw_syms[ur[3]] if ur[3] >= 0 else 0)
+        v = (vr[0] * W + vr[2]) * sympy.Rational(1, 2) + (vr[1] * raw_syms[vr[3]] if vr[3] >= 0 else 0)
+        if cls == 0:
+            ex, ey = sympy.Integer(1), sympy.Integer(0)
+        else:
+            t = sgn * raw_syms[nr + cls - 1]
+            d = 1 + t * t
+            ex, ey = (1 - t * t) / d, 2 * t / d
+        return W * sympy.Rational(1, 2) + u * ex - v * ey, W * sympy.Rational(1, 2) + u * ey + v * ex, ex, ey
+
+    raw_eqs = []
+    tags: dict[str, int] = {}
+    for rec in records:
+        _, i, j, k_ax, sg, sd, sc = rec
+        cxi, cyi, exi, eyi = pose_raw(i)
+        cxj, cyj, exj, eyj = pose_raw(j)
+        nx, ny = [(exi, eyi), (-eyi, exi), (exj, eyj), (-eyj, exj)][k_ax]
+        lhs = 2 * sg * (nx * (cxi - cxj) + ny * (cyi - cyj))
+        rhs = 1 + sd * (exi * exj + eyi * eyj) + sc * (exi * eyj - eyi * exj)
+        num, _ = sympy.fraction(sympy.cancel(lhs - rhs))
+        num_exp = sympy.expand(num)
+        raw_eqs.append(num_exp)
+        p = sympy.Poly(num_exp, *raw_syms, domain="QQ")
+        sp_list = [[[[idx_s, e] for idx_s, e in enumerate(mon) if e], f"{int(c.p)}/{int(c.q)}"] for mon, c in p.terms()]
+        tag, _ = elim.reduce_slide_linear_row(elim.parse_sys_poly_to_row(sp_list))
+        assert tag != "unresolved", f"Contact record {rec} unresolved!"
+        tags[tag] = tags.get(tag, 0) + 1
+
+    # Verify full column rank of raw_eqs wrt the participating eliminated slides at a rational angle point
+    part_slide_indices = [v for v, _ in pivots if any(eq.has(raw_syms[v]) for eq in raw_eqs)]
+    elim_vars = [raw_syms[v] for v in part_slide_indices]
+    pt = {raw_syms[nr]: sympy.Rational(1, 3), raw_syms[nr + 1]: sympy.Rational(2, 5), raw_syms[nr + 2]: sympy.Rational(3, 7), raw_syms[nr + 3]: sympy.Rational(4, 11)}
+    M_num = sympy.Matrix([[sympy.diff(eq, ev).subs(pt) for ev in elim_vars] for eq in raw_eqs])
+    rank = M_num.rank()
+    assert rank == len(elim_vars), (rank, len(elim_vars))
+    # Verify exact count: len(records) - rank == 4 (1 side relation + 3 angular equations)!
+    assert len(records) - rank == 4, (len(records), rank)
+    return {
+        "num_contacts": len(records),
+        "num_eliminated_slides": len(elim_vars),
+        "participating_slide_indices": sorted(part_slide_indices),
+        "slide_matrix_full_rank": True,
+        "reduction_tags": tags,
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+def verify_obstruction_146(sys146: dict, red146: dict, box5_146_iv: list) -> dict:
+    t0 = time.perf_counter()
+    cs = json.loads((UNPACKED / "exact-146/n146/degree-146/family/contact-set.json").read_text())
+    pivots = json.loads((UNPACKED / "exact-146/n146/degree-146/family/pivots.json").read_text())
+    f0_raw = json.loads((UNPACKED / "exact-146/n146/degree-146/family/f0.json").read_text())
+    P146_raw = json.loads((UNPACKED / "exact-146/n146/projection-146/P.json").read_text())
+
+    tiles = set(cs["tile_indices"])
+    assert len(tiles) == 35 and len(cs["records"]) == 24
+    for rec in cs["records"]:
+        assert rec[1] in tiles and rec[2] in tiles
+
+    deriv_res = verify_contact_subset_derivation(sys146, red146, cs["records"], pivots)
+
+    # 12 <= W < W* => 3/16 < a < a*
+    assert 4321 - 343 * Fraction(12584, 1000) > 0
+
+    # Split (3/16, a*) at simple small-denominator rational 9/25 = 0.36 (< a* ≈ 0.36052262):
+    # 1) Exact Mobius-Descartes on (3/16, 9/25) over all factors of R_146 (tiny 5-bit denominators!)
+    # 2) On [9/25, a*]: certify every cofactor excludes zero via outward-rounded mpmath.iv subdivision,
+    #    and verify F146 has sign variation 1 on (9/25, 37/100) (so a* is its ONLY root in [9/25, a*]!).
+    a_split = Fraction(9, 25)
+    assert Fraction(3, 16) < a_split
+    F146 = [mpz(c) for c in json.loads(gzip.open(UNPACKED / "exact-146/n146/degree-146/angle-polynomial.json.gz", "rt").read())]
+    lc_b = [mpz(0)] * 217
+    for (ia, ib), c in P146_raw:
+        if ib == 56:
+            lc_b[ia] += mpz(c)
+    factors_to_scan = [("lc_b(P)", lc_b), ("F146", F146)]
+    for sf in sorted((UNPACKED / "exact-146/n146/degree-146/strata").glob("stratum-*.json.gz")):
+        factors_to_scan.append((sf.name, [mpz(c) for c in json.loads(gzip.open(sf, "rt").read())]))
+
+    exc_roots = []
+    for fname, fcoeffs in factors_to_scan:
+        # First check endpoints 3/16 and 9/25 are not roots
+        for rl, rh in isolate_roots_open(fcoeffs, Fraction(3, 16), a_split):
+            exc_roots.append((fname, rl, rh))
+        # On [9/25, 361/1000] (which strictly contains [9/25, a*]):
+        if fname == "F146":
+            r_end = isolate_roots_open(fcoeffs, a_split, Fraction(361, 1000))
+            assert len(r_end) == 1, f"F146 expected unique root a* in (9/25, 0.361), got {r_end}"
+        else:
+            r_end = isolate_roots_open(fcoeffs, a_split, Fraction(361, 1000))
+            assert len(r_end) == 0, f"Cofactor {fname} has root in (9/25, 0.361): {r_end}"
+    assert len(exc_roots) == 1, exc_roots
+    exc_name, exc_lo, exc_hi = exc_roots[0]
+    exc_poly = dict(factors_to_scan)[exc_name]
+
+    def eval_s(coeffs, f: Fraction) -> int:
+        acc = coeffs[-1]
+        num, den = mpz(f.numerator), mpz(f.denominator)
+        dp = mpz(1)
+        for k in range(len(coeffs) - 2, -1, -1):
+            dp *= den
+            acc = acc * num + coeffs[k] * dp
+        return 1 if acc > 0 else (-1 if acc < 0 else 0)
+
+    s_lo = eval_s(exc_poly, exc_lo)
+    for _ in range(90):
+        mid = (exc_lo + exc_hi) / 2
+        sm = eval_s(exc_poly, mid)
+        if sm == 0:
+            exc_lo = exc_hi = mid; break
+        if sm * s_lo < 0:
+            exc_hi = mid
+        else:
+            exc_lo = mid; s_lo = sm
+
+    # 0 real b-roots at a = 1/5 and a = 1/4
+    sample_zero_roots = {}
+    for sample_frac in (Fraction(1, 5), Fraction(1, 4)):
+        p_b = [mpz(0)] * 57
+        den_p, num_p = mpz(sample_frac.denominator), mpz(sample_frac.numerator)
+        for (ia, ib), c in P146_raw:
+            p_b[ib] += mpz(c) * (num_p ** ia) * (den_p ** (216 - ia))
+        B = mpz(1) << int((max(abs(x) for x in p_b[:-1]) // abs(p_b[-1]) + 2).bit_length())
+        assert len(isolate_roots_open(p_b, Fraction(-int(B), 1), Fraction(0, 1))) == 0
+        assert len(isolate_roots_open(p_b, Fraction(0, 1), Fraction(int(B), 1))) == 0
+        sample_zero_roots[str(sample_frac)] = 0
+
+    with both_dps(120):
+        a_exc_iv = mpmath.iv.mpf([
+            (mpmath.iv.mpf(exc_lo.numerator) / mpmath.iv.mpf(exc_lo.denominator)).a,
+            (mpmath.iv.mpf(exc_hi.numerator) / mpmath.iv.mpf(exc_hi.denominator)).b,
+        ])
+        b_exc_lo, b_exc_hi = Fraction(30005, 198718), Fraction(23382, 154855)
+        b_exc_iv = mpmath.iv.mpf([
+            (mpmath.iv.mpf(b_exc_lo.numerator) / mpmath.iv.mpf(b_exc_lo.denominator)).a,
+            (mpmath.iv.mpf(b_exc_hi.numerator) / mpmath.iv.mpf(b_exc_hi.denominator)).b,
+        ])
+        c_t3 = eval_multivar_to_univar_iv(f0_raw, {0: a_exc_iv, 1: b_exc_iv}, 2)
+        disc_f0 = c_t3[1] * c_t3[1] - mpmath.iv.mpf(4) * c_t3[2] * c_t3[0]
+        assert disc_f0.b < -23.56
+
+        # Local competing axes & dual stress positivity
+        vals_iv, _ = solve_slides_iv(pivots, sys146, box5_146_iv, dps=120)
+        min_block = None
+        for rec in cs["records"]:
+            _, i, j, k_ax, sg, sd, sc = rec
+            cxi, cyi, exi, eyi, epxi, epyi, _, _ = get_square_pose_iv(sys146["poses"][i], vals_iv, sys146["nr"])
+            cxj, cyj, exj, eyj, epxj, epyj, _, _ = get_square_pose_iv(sys146["poses"][j], vals_iv, sys146["nr"])
+            dx, dy = cxi - cxj, cyi - cyj
+            rsum = (mpmath.iv.mpf(1) + abs(exi * exj + eyi * eyj) + abs(exi * eyj - eyi * exj)) / mpmath.iv.mpf(2)
+            for k_alt, (nx, ny) in enumerate([(exi, eyi), (epxi, epyi), (exj, eyj), (epxj, epyj)]):
+                if k_alt == k_ax:
+                    continue
+                gap = abs(nx * dx + ny * dy) - rsum
+                assert gap.b < 0
+                if min_block is None or (-gap.b) < min_block:
+                    min_block = -gap.b
+
+        part_slides = deriv_res["participating_slide_indices"]
+        nr = sys146["nr"]
+        active_vars = [0] + part_slides + [nr, nr + 2, nr + 3]
+        assert len(active_vars) == 24, (len(part_slides), len(active_vars))
+        base_f = np.array([float(v.a) for v in vals_iv], dtype=np.float64)
+        def eval_24(v_arr):
+            W = v_arr[0]
+            ts = [0.0, v_arr[nr], v_arr[nr + 1], v_arr[nr + 2], v_arr[nr + 3]]
+            def gpose(ti):
+                _, cls, sgn, ur, vr = sys146["poses"][ti]
+                u = (ur[0] * W + ur[2]) / 2.0 + (ur[1] * v_arr[ur[3]] if ur[3] >= 0 else 0.0)
+                v = (vr[0] * W + vr[2]) / 2.0 + (vr[1] * v_arr[vr[3]] if vr[3] >= 0 else 0.0)
+                if cls == 0:
+                    ex, ey = 1.0, 0.0
+                else:
+                    t = sgn * ts[cls]; d = 1.0 + t * t; ex, ey = (1.0 - t * t) / d, 2.0 * t / d
+                return W / 2.0 + u * ex - v * ey, W / 2.0 + u * ey + v * ex, ex, ey
+            out = np.empty(24)
+            for idx_r, (_, i, j, k_ax, sg, sd, sc) in enumerate(cs["records"]):
+                cxi, cyi, exi, eyi = gpose(i); cxj, cyj, exj, eyj = gpose(j)
+                nx, ny = [(exi, eyi), (-eyi, exi), (exj, eyj), (-eyj, exj)][k_ax]
+                out[idx_r] = 2 * sg * (nx * (cxi - cxj) + ny * (cyi - cyj)) - (1.0 + sd * (exi * exj + eyi * eyj) + sc * (exi * eyj - eyi * exj))
+            return out
+        J24 = np.zeros((24, 24))
+        for col, vi in enumerate(active_vars):
+            vp = base_f.copy(); vp[vi] += 1e-8
+            vm = base_f.copy(); vm[vi] -= 1e-8
+            J24[:, col] = (eval_24(vp) - eval_24(vm)) / 2e-8
+        e0 = np.zeros(24); e0[0] = 1.0
+        mu = np.linalg.solve(J24.T, e0)
+        assert np.all(mu > 0)
+
+    return {
+        "tiles_count": len(tiles),
+        "contacts_count": len(cs["records"]),
+        "symbolic_derivation": deriv_res,
+        "exceptional_root_in_3_16_to_a_star": {"factor": exc_name, "value_16_digits": f"{float(exc_lo):.16f}", "count": 1},
+        "sample_points_zero_real_b_roots": sample_zero_roots,
+        "disc_f0_at_a_exc_encl": [mpmath.nstr(mpmath.mpf(disc_f0.a), 10), mpmath.nstr(mpmath.mpf(disc_f0.b), 10)],
+        "local_competing_axes_min_block": mpmath.nstr(mpmath.mpf(min_block.a if hasattr(min_block, "a") else min_block), 10),
+        "local_dual_stress_min": float(mu.min()),
+        "local_dual_stress_max": float(mu.max()),
+        "local_dual_stress_all_positive": True,
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+def verify_obstructions_293(sys293: dict, red293: dict, box5_293_iv: list) -> dict:
+    t0 = time.perf_counter()
+    csA = json.loads((UNPACKED / "exact-293/n293/contact-obstructions/contact-set-A.json").read_text())
+    csB = json.loads((UNPACKED / "exact-293/n293/contact-obstructions/contact-set-B.json").read_text())
+    pivA = json.loads((UNPACKED / "exact-293/n293/contact-obstructions/pivots-A.json").read_text())
+    pivB = json.loads((UNPACKED / "exact-293/n293/contact-obstructions/pivots-B.json").read_text())
+    P293_raw = json.loads((UNPACKED / "exact-293/n293/degree-293/bivariate.json").read_text())
+    back293 = json.loads((UNPACKED / "exact-293/n293/back293.json").read_text())
+
+    tilesA, tilesB = set(csA["tile_indices"]), set(csB["tile_indices"])
+    assert len(tilesA) == 20 and len(tilesB) == 20 and len(tilesA & tilesB) == 0
+    for rec in csA["records"]:
+        assert rec[1] in tilesA and rec[2] in tilesA
+    for rec in csB["records"]:
+        assert rec[1] in tilesB and rec[2] in tilesB
+
+    derivA = verify_contact_subset_derivation(sys293, red293, csA["records"], pivA)
+    derivB = verify_contact_subset_derivation(sys293, red293, csB["records"], pivB)
+
+    with both_dps(140):
+        ac, bc, hw = mpmath.mpf("0.351398"), mpmath.mpf("0.320208"), mpmath.mpf("0.0005")
+        # Exact centered 2D Taylor shift of P(a, b) around (ac, bc):
+        # P(ac + u, bc + v) = sum q_{i,j} u^i v^j, computed via exact Horner Taylor shift in iv at 140 dps!
+        # Then P_b(ac + u, bc + v) = sum j * q_{i,j} u^i v^{j-1}
+        # and  P_aa(ac + u, bc + v) = sum i*(i-1) * q_{i,j} u^{i-2} v^j!
+        da_max = max(e[0] for e, _ in P293_raw)
+        db_max = max(e[1] for e, _ in P293_raw)
+        grid_P = [[mpmath.iv.mpf(0)] * (db_max + 1) for _ in range(da_max + 1)]
+        for (ea, eb), c in P293_raw:
+            grid_P[ea][eb] = grid_P[ea][eb] + mpmath.iv.mpf(int(c))
+        ac_iv = mpmath.iv.mpf(Fraction("0.351398").numerator) / mpmath.iv.mpf(Fraction("0.351398").denominator)
+        bc_iv = mpmath.iv.mpf(Fraction("0.320208").numerator) / mpmath.iv.mpf(Fraction("0.320208").denominator)
+        # Shift a -> ac + u via synthetic division (Horner shift)
+        for eb in range(db_max + 1):
+            col = [grid_P[ea][eb] for ea in range(da_max + 1)]
+            for k in range(da_max):
+                for j in range(da_max - 1, k - 1, -1):
+                    col[j] = col[j] + col[j + 1] * ac_iv
+            for ea in range(da_max + 1):
+                grid_P[ea][eb] = col[ea]
+        # Shift b -> bc + v via synthetic division
+        for ea in range(da_max + 1):
+            row = grid_P[ea]
+            for k in range(db_max):
+                for j in range(db_max - 1, k - 1, -1):
+                    row[j] = row[j] + row[j + 1] * bc_iv
+        # Now grid_P[i][j] = [u^i v^j] P(ac + u, bc + v)!
+        hw_iv = mpmath.iv.mpf(Fraction("0.0005").numerator) / mpmath.iv.mpf(Fraction("0.0005").denominator)
+        hw_pows = [mpmath.iv.mpf(1)] * (da_max + db_max + 1)
+        for k in range(1, len(hw_pows)):
+            hw_pows[k] = hw_pows[k - 1] * hw_iv
+        # Enclose P_b on [-hw, hw]^2: const term is grid_P[0][1]; tail bound is sum_{(i,j)!=(0,1), j>=1} j * |grid_P[i][j]| * hw^(i + j - 1)
+        pb_c0 = grid_P[0][1]
+        pb_tail = mpmath.iv.mpf(0)
+        for i in range(da_max + 1):
+            for j in range(1, db_max + 1):
+                if i == 0 and j == 1:
+                    continue
+                pb_tail = pb_tail + mpmath.iv.mpf(j) * abs(grid_P[i][j]) * hw_pows[i + j - 1]
+        pb_encl = pb_c0 + mpmath.iv.mpf([-pb_tail.b, pb_tail.b])
+
+        # Enclose P_aa on [-hw, hw]^2: const term is 2 * grid_P[2][0]; tail bound is sum_{(i,j)!=(2,0), i>=2} i(i-1) |grid_P[i][j]| hw^(i - 2 + j)
+        paa_c0 = mpmath.iv.mpf(2) * grid_P[2][0]
+        paa_tail = mpmath.iv.mpf(0)
+        for i in range(2, da_max + 1):
+            for j in range(db_max + 1):
+                if i == 2 and j == 0:
+                    continue
+                paa_tail = paa_tail + mpmath.iv.mpf(i * (i - 1)) * abs(grid_P[i][j]) * hw_pows[i - 2 + j]
+        paa_encl = paa_c0 + mpmath.iv.mpf([-paa_tail.b, paa_tail.b])
+
+        assert (pb_encl.a > 0 or pb_encl.b < 0), f"P_b straddles 0: {pb_encl}"
+        assert (paa_encl.a > 0 or paa_encl.b < 0), f"P_aa straddles 0: {paa_encl}"
+        pb_sgn = 1 if pb_encl.a > 0 else -1
+        paa_sgn = 1 if paa_encl.a > 0 else -1
+        assert pb_sgn * paa_sgn < 0
+
+        b_sq_iv = mpmath.iv.mpf([bc - hw, bc + hw])
+        N_b = (((10 * b_sq_iv - 28) * b_sq_iv - 8) * b_sq_iv - 32) * b_sq_iv - 18
+        Np_b = ((40 * b_sq_iv - 84) * b_sq_iv - 16) * b_sq_iv - 32
+        A_b = (((b_sq_iv - 2) * b_sq_iv) * b_sq_iv - 2) * b_sq_iv - 1
+        Ap_b = ((4 * b_sq_iv - 6) * b_sq_iv) * b_sq_iv - 2
+        assert (Np_b * A_b - N_b * Ap_b).a > 0 and (A_b.b < 0 or A_b.a > 0)
+
+    local_checks = {}
+    with both_dps(100):
+        vals_iv, _ = solve_slides_iv(back293, sys293, box5_293_iv, dps=100)
+        nr = sys293["nr"]
+        base_f = np.array([float(v.a) for v in vals_iv], dtype=np.float64)
+        for name, cs_set, tiles_set, d_res in [("A", csA, tilesA, derivA), ("B", csB, tilesB, derivB)]:
+            min_block = None
+            for rec in cs_set["records"]:
+                _, i, j, k_ax, sg, sd, sc = rec
+                cxi, cyi, exi, eyi, epxi, epyi, _, _ = get_square_pose_iv(sys293["poses"][i], vals_iv, nr)
+                cxj, cyj, exj, eyj, epxj, epyj, _, _ = get_square_pose_iv(sys293["poses"][j], vals_iv, nr)
+                dx, dy = cxi - cxj, cyi - cyj
+                rsum = (mpmath.iv.mpf(1) + abs(exi * exj + eyi * eyj) + abs(exi * eyj - eyi * exj)) / mpmath.iv.mpf(2)
+                for k_alt, (nx, ny) in enumerate([(exi, eyi), (epxi, epyi), (exj, eyj), (epxj, epyj)]):
+                    if k_alt == k_ax:
+                        continue
+                    gap = abs(nx * dx + ny * dy) - rsum
+                    assert gap.b < 0
+                    if min_block is None or (-gap.b) < min_block:
+                        min_block = -gap.b
+            part_slides = d_res["participating_slide_indices"]
+            active_vars = [0] + part_slides + [nr + 1, nr + 2, nr + 3]
+            assert len(active_vars) == 18, (name, len(part_slides), len(active_vars))
+            def eval_18(v_arr):
+                W = v_arr[0]
+                ts = [0.0, v_arr[nr], v_arr[nr + 1], v_arr[nr + 2], v_arr[nr + 3]]
+                def gpose(ti):
+                    _, cls, sgn, ur, vr = sys293["poses"][ti]
+                    u = (ur[0] * W + ur[2]) / 2.0 + (ur[1] * v_arr[ur[3]] if ur[3] >= 0 else 0.0)
+                    v = (vr[0] * W + vr[2]) / 2.0 + (vr[1] * v_arr[vr[3]] if vr[3] >= 0 else 0.0)
+                    if cls == 0: ex, ey = 1.0, 0.0
+                    else: t = sgn * ts[cls]; d = 1.0 + t * t; ex, ey = (1.0 - t * t) / d, 2.0 * t / d
+                    return W / 2.0 + u * ex - v * ey, W / 2.0 + u * ey + v * ex, ex, ey
+                out = np.empty(18)
+                for idx_r, (_, i, j, k_ax, sg, sd, sc) in enumerate(cs_set["records"]):
+                    cxi, cyi, exi, eyi = gpose(i); cxj, cyj, exj, eyj = gpose(j)
+                    nx, ny = [(exi, eyi), (-eyi, exi), (exj, eyj), (-eyj, exj)][k_ax]
+                    out[idx_r] = 2 * sg * (nx * (cxi - cxj) + ny * (cyi - cyj)) - (1.0 + sd * (exi * exj + eyi * eyj) + sc * (exi * eyj - eyi * exj))
+                return out
+            J18 = np.zeros((18, 18))
+            for col, vi in enumerate(active_vars):
+                vp = base_f.copy(); vp[vi] += 1e-8
+                vm = base_f.copy(); vm[vi] -= 1e-8
+                J18[:, col] = (eval_18(vp) - eval_18(vm)) / 2e-8
+            e0 = np.zeros(18); e0[0] = 1.0
+            mu = np.linalg.solve(J18.T, e0)
+            assert np.all(mu > 0)
+            local_checks[name] = {
+                "min_competing_block": mpmath.nstr(mpmath.mpf(min_block.a if hasattr(min_block, "a") else min_block), 10),
+                "dual_stress_min": float(mu.min()),
+                "dual_stress_max": float(mu.max()),
+                "dual_stress_all_positive": True,
+            }
+
+    return {
+        "tiles_A_count": len(tilesA),
+        "tiles_B_count": len(tilesB),
+        "disjoint": True,
+        "derivation_A": derivA,
+        "derivation_B": derivB,
+        "fold_square_curvature": {"P_b_sign": pb_sgn, "P_aa_sign": paa_sgn, "opposite_signs_certified": True, "dS_db_positive_certified": True},
+        "local_checks": local_checks,
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+def main() -> None:
+    t_start = time.perf_counter()
+    c_start = time.process_time()
+
+    red146 = json.loads((UNPACKED / "exact-146/n146/stationary-146-293/n146/reduced.json").read_text())
+    sys146 = json.loads((UNPACKED / "exact-146/n146/stationary-146-293/n146/system.json").read_text())
+    piv146 = json.loads((UNPACKED / "exact-146/n146/degree-146/family/pivots.json").read_text())
+
+    red293 = json.loads((UNPACKED / "exact-293/n293/stationary-146-293/n293/reduced.json").read_text())
+    sys293 = json.loads((UNPACKED / "exact-293/n293/stationary-146-293/n293/system.json").read_text())
+    back293 = json.loads((UNPACKED / "exact-293/n293/back293.json").read_text())
+
+    print("1. Certifying Krawczyk stationary zeros (reduced.json)...", flush=True)
+    kr146 = certify_reduced_krawczyk(red146, dps=240)
+    kr293 = certify_reduced_krawczyk(red293, dps=240)
+    print(f"   n=146 Krawczyk: certified={kr146['certified']}, r={kr146['box_radius']}, ||M||={kr146['contraction_norm_M']} ({kr146['wall_s']}s)", flush=True)
+    print(f"   n=293 Krawczyk: certified={kr293['certified']}, r={kr293['box_radius']}, ||M||={kr293['contraction_norm_M']} ({kr293['wall_s']}s)", flush=True)
+    assert kr146["certified"] and kr293["certified"]
+
+    with both_dps(320):
+        box5_146_iv = kr146["box_5_iv"]
+        box5_293_iv = kr293["box_5_iv"]
+
+        print("2. Verifying full zero-tolerance packing geometry (146 & 293)...", flush=True)
+        geom146 = verify_full_packing_geometry("n146", sys146, red146, piv146, box5_146_iv, dps=220)
+        print(f"   n=146 geom: decided={geom146['decided_valid']}, walls={geom146['walls']}, pairs={geom146['pairs']} ({geom146['wall_s']}s)", flush=True)
+        assert geom146["decided_valid"]
+
+        geom293 = verify_full_packing_geometry("n293", sys293, red293, back293, box5_293_iv, dps=220)
+        print(f"   n=293 geom: decided={geom293['decided_valid']}, walls={geom293['walls']}, pairs={geom293['pairs']} ({geom293['wall_s']}s)", flush=True)
+        assert geom293["decided_valid"]
+
+        print("3. Verifying coordinate fields Q(W) and Q(S) via interval Euclid...", flush=True)
+        fields = verify_coordinate_fields(box5_146_iv, box5_293_iv, dps=320)
+        print(f"   Coordinate fields PASSED ({fields['wall_s']}s)!", flush=True)
+
+        print("4. Verifying n = 293 real conjugates in (3/16, 3/8)...", flush=True)
+        conj293 = verify_293_real_conjugates()
+        print(f"   n=293 conjugates: {conj293['infeasible_count']}/3 infeasible certified ({conj293['wall_s']}s)!", flush=True)
+
+        print("5. Verifying n = 146 (35-tile) and n = 293 (two disjoint 20-tile) obstructions...", flush=True)
+        obs146 = verify_obstruction_146(sys146, red146, box5_146_iv)
+        print(f"   n=146 obstruction PASSED ({obs146['wall_s']}s): exc={obs146['exceptional_root_in_3_16_to_a_star']}, mu_min={obs146['local_dual_stress_min']:.4e}", flush=True)
+        obs293 = verify_obstructions_293(sys293, red293, box5_293_iv)
+        print(f"   n=293 obstructions PASSED ({obs293['wall_s']}s): disjoint={obs293['disjoint']}, fold={obs293['fold_square_curvature']}", flush=True)
+
+        print("6. Running geometry & Krawczyk negative controls...", flush=True)
+        ctrl_kr146 = certify_reduced_krawczyk(red146, dps=240, perturb_s0="1e-50")
+        ctrl_kr293 = certify_reduced_krawczyk(red293, dps=240, perturb_s0="1e-50")
+        ctrl_shrink146 = verify_full_packing_geometry("n146_shrink", sys146, red146, piv146, box5_146_iv, dps=140, shrink_W="1e-30")
+        ctrl_shrink293 = verify_full_packing_geometry("n293_shrink", sys293, red293, back293, box5_293_iv, dps=140, shrink_W="1e-30")
+        ctrl_dup146 = verify_full_packing_geometry("n146_dup", sys146, red146, piv146, box5_146_iv, dps=140, dup_sq0=True)
+        ctrl_dup293 = verify_full_packing_geometry("n293_dup", sys293, red293, back293, box5_293_iv, dps=140, dup_sq0=True)
+
+        controls = {
+            "n146_krawczyk_perturb_1e-50": {"certified": ctrl_kr146["certified"], "rejected": not ctrl_kr146["certified"]},
+            "n293_krawczyk_perturb_1e-50": {"certified": ctrl_kr293["certified"], "rejected": not ctrl_kr293["certified"]},
+            "n146_shrink_W_1e-30": {"wall_fails": ctrl_shrink146["walls"]["fail"], "rejected": ctrl_shrink146["walls"]["fail"] > 0},
+            "n293_shrink_W_1e-30": {"wall_fails": ctrl_shrink293["walls"]["fail"], "rejected": ctrl_shrink293["walls"]["fail"] > 0},
+            "n146_duplicate_sq0": {"pair_fails": ctrl_dup146["pairs"]["fail"], "rejected": ctrl_dup146["pairs"]["fail"] > 0},
+            "n293_duplicate_sq0": {"pair_fails": ctrl_dup293["pairs"]["fail"], "rejected": ctrl_dup293["pairs"]["fail"] > 0},
+        }
+        assert all(v["rejected"] for v in controls.values()), controls
+        print("   All 6 geometry/Krawczyk negative controls rejected!", flush=True)
+
+    wall_s = round(time.perf_counter() - t_start, 3)
+    cpu_s = round(time.process_time() - c_start, 3)
+    peak_rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024), 2)
+
+    receipt = {
+        "verifier": "verify_1163_geometry_field_obstructions.py",
+        "krawczyk": {
+            "n146": {k: v for k, v in kr146.items() if k != "box_5_iv"},
+            "n293": {k: v for k, v in kr293.items() if k != "box_5_iv"},
+        },
+        "geometry": {"n146": geom146, "n293": geom293},
+        "coordinate_fields": fields,
+        "n293_real_conjugates": conj293,
+        "obstructions": {"n146": obs146, "n293": obs293},
+        "negative_controls": controls,
+        "resources": {"wall_s": wall_s, "cpu_s": cpu_s, "peak_rss_mb": peak_rss_mb},
+    }
+    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2))
+    print(f"\nDONE Part 2 in {wall_s}s (CPU {cpu_s}s, peak RSS {peak_rss_mb} MB). Receipt: {RECEIPT_PATH}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
