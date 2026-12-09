@@ -4,7 +4,10 @@ components:
   - paper:n11-threshold-bound-review
   - paper:square-packing-methods-survey
 paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
   - packing/campaign/result-requests.yaml
+  - packing/frontier/README.md
   - packing/frontier/results.yaml
 outputs:
   - papers/n11-lower-bounds-explainer.html
