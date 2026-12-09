@@ -17,12 +17,27 @@ call time. And a module-scoped fixture is built before a test's own `monkeypatch
 applies, so a test that patches a renderer cannot leave a patched page in the cache; a
 test that needs a page rendered under a patch calls the renderer itself.
 
-A worker of a parallel run is a process of its own and renders its own.
+A worker of a parallel run is a process of its own and renders its own, unless the run
+names a directory in `SHARED_RENDERS`. Then the processes that name it share one render
+of each page, of every result page, of the forwarders and of the case records' raw
+render: the first to ask renders under a lock and writes the text with the files the
+render added to the asset bundle, and the rest read both back. The gate's browser step
+sets it for its xdist workers and its two serial commands, which had each been
+rendering the homepage (46 s of CPU: the record's load and every case's enclosing side)
+and the raw case records (32 s) for themselves, five processes in all (think-w5cx, think-4ogr;
+`python -m devtools.site_render_costs` prints what a render costs). The directory lasts
+one step, so a kept render is never read against a tree that changed under it, and a
+plain `pytest` run sets nothing and renders as before.
 """
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+import base64
+import hashlib
+import json
+import os
+import time
+from collections.abc import Callable, Iterable, Iterator
 from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
@@ -66,10 +81,83 @@ def leave_out_the_archive_and_the_campaign(monkeypatch: pytest.MonkeyPatch) -> N
         monkeypatch.setattr(Path, name, patched(name))
 
 
+#: Names the directory the processes of one gate step share their renders in.
+#: `sqpack.cli.validate.SITE_RENDERS` is the same name, where the step sets it.
+SHARED_RENDERS = "SQPACK_SITE_RENDERS"
+#: One line per render asked of a shared directory, for the step's own report.
+RENDER_JOURNAL = "journal.jsonl"
+
+type Texts = list[tuple[str, str]]
+
+
+def shared(key: str, build: Callable[[], Texts]) -> Texts:
+    """What `build` returns, named texts, rendered by one process of those that share a
+    directory and read back by the others with the asset files the render added.
+
+    The lock is held through the render, so a second process asking for the same thing
+    waits for it rather than rendering beside it. With no directory named this is
+    `build()`.
+    """
+    root = os.environ.get(SHARED_RENDERS)
+    if not root:
+        return build()
+    import fcntl  # noqa: PLC0415
+
+    from devtools import site_assets  # noqa: PLC0415
+
+    directory = Path(root)
+    stem = hashlib.sha256(key.encode()).hexdigest()[:24]
+    entry = directory / f"{stem}.json"
+    assets = site_assets.shared().assets
+    with (directory / f"{stem}.lock").open("w") as lock:
+        asked = time.perf_counter()
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        started = time.perf_counter()
+        if entry.exists():
+            kept = json.loads(entry.read_text(encoding="utf-8"))
+            assets.restore(
+                {output: base64.b64decode(data) for output, data in kept["assets"].items()}
+            )
+            texts = [(name, text) for name, text in kept["texts"]]
+            event = "reused"
+        else:
+            with assets.recorded() as added:
+                texts = build()
+            files = assets.files()
+            kept = {
+                "key": key,
+                "texts": texts,
+                "assets": {
+                    output: base64.b64encode(files[output]).decode("ascii")
+                    for output in sorted(added)
+                },
+            }
+            partial = entry.with_suffix(f".{os.getpid()}.partial")
+            partial.write_text(json.dumps(kept), encoding="utf-8")
+            partial.replace(entry)
+            event = "rendered"
+        line = {
+            "key": key,
+            "event": event,
+            "waited": round(started - asked, 3),
+            "seconds": round(time.perf_counter() - started, 3),
+            "pid": os.getpid(),
+        }
+        with (directory / RENDER_JOURNAL).open("a", encoding="utf-8") as journal:
+            journal.write(json.dumps(line) + "\n")
+    return texts
+
+
 @cache
 def page(name: str) -> render_overview.Page:
     """The page `render_overview.PAGES` builds as `name`, rendered once."""
-    return render_overview.PAGES[name]()
+
+    def build() -> Texts:
+        built = render_overview.PAGES[name]()
+        return [(built.name, built.html)]
+
+    ((served_name, text),) = shared(f"page {name}", build)
+    return render_overview.Page(served_name, text)
 
 
 def html(name: str) -> str:
@@ -248,28 +336,50 @@ def case_records(only: tuple[int, ...] | None = None) -> dict[str, str]:
     return _case_records(selected)
 
 
+def _texts(build: Callable[[], Iterable[render_overview.Page]]) -> Callable[[], Texts]:
+    return lambda: [(built.name, built.html) for built in build()]
+
+
+@cache
+def _share_the_raw_case_records() -> None:
+    """Where renders are shared, give `render_case_pages` the one raw render of every
+    record that all of its record files are cut from, which is nearly all a subset
+    costs: 32 s of CPU against a second or two for cutting and preparing a few cases.
+    The module keeps that render in an attribute it reads on every call, so the shared
+    text takes its place for the life of this process, as its own `@cache` would."""
+    if not os.environ.get(SHARED_RENDERS):
+        return
+    from devtools import render_case_pages  # noqa: PLC0415
+
+    # The renderer's one private memo is the seam: `test_case_page_subsets` replaces it
+    # the same way.
+    build = render_case_pages._rendered  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    ((_, raw),) = shared("raw case records", lambda: [("", build())])
+    render_case_pages._rendered = cache(lambda: raw)  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+
+
 @cache
 def _case_records(only: tuple[int, ...] | None) -> dict[str, str]:
     from devtools import render_case_pages  # noqa: PLC0415
 
-    records = (
-        render_overview.case_records()
-        if only is None
-        else render_case_pages.case_records(only=only)
-    )
-    return {record.name: record.html for record in records}
+    if only is None:
+        return dict(shared("case records", _texts(render_overview.case_records)))
+    _share_the_raw_case_records()
+    return {record.name: record.html for record in render_case_pages.case_records(only=only)}
 
 
 @cache
 def result_pages() -> tuple[render_overview.Page, ...]:
     """Every complete result document, immutable and rendered once per process."""
-    return tuple(render_overview.result_fragments())
+    texts = shared("result pages", _texts(render_overview.result_fragments))
+    return tuple(render_overview.Page(name, text) for name, text in texts)
 
 
 @cache
 def forwarders() -> tuple[render_overview.Page, ...]:
     """The actual forwarders, including the validated case-routing inventory."""
-    return tuple(render_overview.forwarder_pages())
+    texts = shared("forwarders", _texts(render_overview.forwarder_pages))
+    return tuple(render_overview.Page(name, text) for name, text in texts)
 
 
 @pytest.fixture(scope="module")

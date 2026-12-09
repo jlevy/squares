@@ -31,6 +31,7 @@ import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
@@ -234,6 +235,10 @@ def prose_html(text: object, *, between: str = "<br><br>") -> str:
     return between.join(tex_bounds(paragraph) for paragraph in paragraphs(text))
 
 
+#: An `id: NAME` anchor, whole: the longest run of name characters after `id: `.
+_ID_ANCHOR = re.compile(r"id: ([\w-]+)")
+
+
 @dataclass(frozen=True)
 class LineIndex:
     """One file's text and where each of its lines starts, read once for many anchors.
@@ -270,10 +275,32 @@ class LineIndex:
         line holding one; and no line break is a letter, digit, `_` or `-`, so the end of
         a line ends a needle there as the end of the line alone did.
         """
-        match = re.compile(re.escape(needle) + r"(?![\w-])").search(self.text)
-        if match is None or len(needle.splitlines()) > 1:
+        named = _ID_ANCHOR.fullmatch(needle)
+        if named is not None:
+            start = self._ids.get(named[1])
+        else:
+            match = re.compile(re.escape(needle) + r"(?![\w-])").search(self.text)
+            start = None if match is None or len(needle.splitlines()) > 1 else match.start()
+        if start is None:
             raise SystemExit(f"{self.path.name} has no line containing {needle!r}")
-        return bisect.bisect_right(self.starts, match.start())
+        return bisect.bisect_right(self.starts, start)
+
+    @cached_property
+    def _ids(self) -> dict[str, int]:
+        """Where each `id: NAME` first stands whole in the text, found in one pass.
+
+        Every anchor `load` asks for is an `id: NAME` whose name is letters, digits,
+        `_` and `-`, and by 2026-12-09 it asked for 1,504 of them at 3 ms a search of
+        the whole text: 4.5 s of a 10 s `load` that a page render repeats (think-4ogr).
+        `_ID_ANCHOR` takes the longest such name after each `id: `, so a name read here
+        is followed by none of those characters, which is the needle's own condition;
+        and matches cannot overlap, since `: ` is not part of a name. The first place a
+        name is read is therefore the first place the search matched.
+        """
+        first: dict[str, int] = {}
+        for match in _ID_ANCHOR.finditer(self.text):
+            first.setdefault(match[1], match.start())
+        return first
 
     def link(self, needle: str) -> str:
         """A link on `main` to the line where `needle` first appears."""

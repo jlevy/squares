@@ -330,6 +330,14 @@ After those workers exit, all 51 forwarder cases run serially in a fresh pytest 
 The four native-frontier HTTP load-budget cases then run in another serial process,
 without xdist workers; each checks JavaScript and no-JavaScript contexts under the same
 assertions and budgets.
+Those five processes, the xdist workers and the two serial commands, share one render of
+each site page for the length of the step: `SQPACK_SITE_RENDERS` names a directory the
+step creates and removes, the first process to ask for a page renders it under a lock,
+and the rest read it back with the asset files the render added
+(`tests/site_renders.py`, think-w5cx). A plain `pytest` run sets nothing and renders for
+itself. The step’s output ends with what was rendered once, how often a render was read
+back and how long processes waited on another’s render;
+`python -m devtools.site_render_costs` prints what one render of each page costs.
 All three phases share the step’s original total timeout.
 They launch Chromium with `--font-render-hinting=none`: the headless shell hints text at
 `HINTING_FULL` by default, which on Linux rounds every glyph’s advance to a whole pixel,

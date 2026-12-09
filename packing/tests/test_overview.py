@@ -7546,6 +7546,62 @@ def test_an_indexed_line_anchor_is_the_line_a_line_by_line_search_finds() -> Non
         index.line_of("id: E-no-such-entry")
 
 
+def test_an_id_anchor_read_in_one_pass_lands_where_the_search_of_each_line_did(
+    tmp_path: Path,
+) -> None:
+    """`LineIndex` reads every `id: NAME` in one pass (think-4ogr). On a text built to
+    separate the two readings, each anchor is the line a search of every line finds: a
+    longer id before the one it begins, an id first named inside another key or in
+    prose, one that ends its line or the file, and a needle that is not an id anchor,
+    which is still searched for. A needle no line holds whole is refused either way."""
+    path = tmp_path / "register.yaml"
+    path.write_text(
+        "- id: E-a-b-97\n"
+        "  prior_id: E-a\n"
+        "  note: see id: E-c, and id: E-a-b; then id: T_1.\n"
+        "- id: E-a-b\r\n"
+        "- id: E-a\n"
+        "  - id:  E-spaced\n"
+        "- id: E-c\n"
+        "- id: last",
+        encoding="utf-8",
+    )
+    lines = path.read_text(encoding="utf-8").splitlines()
+    index = overview_data.LineIndex.read(path)
+    found = {}
+    for needle in (
+        "id: E-a-b-97",
+        "id: E-a-b",
+        "id: E-a",
+        "id: E-c",
+        "id: T_1",
+        "id: last",
+        "prior_id: E-a",
+        "note: see",
+        "id:  E-spaced",
+        "id: ",
+    ):
+        whole = re.compile(re.escape(needle) + r"(?![\w-])")
+        expected = next(n for n, line in enumerate(lines, start=1) if whole.search(line))
+        found[needle] = index.line_of(needle)
+        assert found[needle] == expected, needle
+    assert found == {
+        "id: E-a-b-97": 1,
+        "id: E-a-b": 3,
+        "id: E-a": 2,
+        "id: E-c": 3,
+        "id: T_1": 3,
+        "id: last": 8,
+        "prior_id: E-a": 2,
+        "note: see": 3,
+        "id:  E-spaced": 6,
+        "id: ": 6,
+    }
+    for missing in ("id: E-a-", "id: E", "id: E-spaced", "note: se"):
+        with pytest.raises(SystemExit, match="has no line containing"):
+            index.line_of(missing)
+
+
 def test_a_line_link_finds_an_id_whole_and_not_as_the_start_of_a_longer_one() -> None:
     """`overview_data.line_link` anchors the first line naming an id whole: T-020's first
     evidence entry, `E-n020-fractional-certificate`, comes after the entry whose id it

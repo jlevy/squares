@@ -485,6 +485,13 @@ SITE_LOAD_BUDGET_TEST = (
 #: Set for the step that owns them, and read by `tests.site_browser`: a Chromium that does
 #: not launch fails the test rather than skipping it.
 REQUIRE_CHROMIUM = "SQPACK_REQUIRE_CHROMIUM"
+#: Names a directory the step's five test processes share their page renders in, read
+#: by `tests.site_renders` (`SHARED_RENDERS` there is the same name). Each process had
+#: rendered the homepage and the raw case records for itself, about 80s of CPU a
+#: process before a browser opened (think-w5cx).
+SITE_RENDERS = "SQPACK_SITE_RENDERS"
+#: The file in that directory with one line per render asked for, as the tests write it.
+SITE_RENDER_JOURNAL = "journal.jsonl"
 #: What a site table is laid out from: the renderers, templates and probes, the record
 #: the overview reads, the tests, and KPress, whose faces the tables are set in.
 _SITE_INPUTS = (
@@ -2364,43 +2371,67 @@ def _site_layout_tests(context: Context) -> str:
     )
     outputs: list[str] = []
     deadline = time.monotonic() + context.timeout_seconds
-    for command, progress in zip(
-        commands,
-        (
-            ("browser-functional", f"{SITE_FORWARDER_TEST}, {SITE_LOAD_BUDGET_TEST}"),
-            ("browser-forwarders", "all other browser cases"),
-            ("browser-load", "all other browser cases"),
-        ),
-        strict=True,
-    ):
-        environment = {REQUIRE_CHROMIUM: "1"}
-        tail = None
-        if progress[0] == "browser-forwarders":
-            # Retain unanswered lifecycle RPCs even if the shared deadline kills pytest.
-            environment.update({"DEBUGP": "1", "DEBUG": "pw:api"})
-            tail = SITE_FORWARDER_OUTPUT_TAIL
-        try:
-            remaining = deadline - time.monotonic()
-            if remaining <= 0:
-                raise StepTimeoutError(
-                    "site table layout in Chromium exhausted its "
-                    f"{context.timeout_seconds:g}s subprocess budget"
+    with TemporaryDirectory(prefix="sqpack-site-renders-") as renders:
+        for command, progress in zip(
+            commands,
+            (
+                ("browser-functional", f"{SITE_FORWARDER_TEST}, {SITE_LOAD_BUDGET_TEST}"),
+                ("browser-forwarders", "all other browser cases"),
+                ("browser-load", "all other browser cases"),
+            ),
+            strict=True,
+        ):
+            environment = {REQUIRE_CHROMIUM: "1", SITE_RENDERS: renders}
+            tail = None
+            if progress[0] == "browser-forwarders":
+                # Retain unanswered lifecycle RPCs even if the shared deadline kills pytest.
+                environment.update({"DEBUGP": "1", "DEBUG": "pw:api"})
+                tail = SITE_FORWARDER_OUTPUT_TAIL
+            try:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise StepTimeoutError(
+                        "site table layout in Chromium exhausted its "
+                        f"{context.timeout_seconds:g}s subprocess budget"
+                    )
+                outputs.append(
+                    _run(
+                        context,
+                        command,
+                        timeout_seconds=remaining,
+                        extra_environment=environment,
+                        pytest_progress=progress,
+                        output_tail=tail,
+                    )
                 )
-            outputs.append(
-                _run(
-                    context,
-                    command,
-                    timeout_seconds=remaining,
-                    extra_environment=environment,
-                    pytest_progress=progress,
-                    output_tail=tail,
-                )
-            )
-        except StepFailureError as error:
-            if outputs:
-                raise type(error)("\n".join((*outputs, str(error)))) from error
-            raise
+            except StepFailureError as error:
+                shared = _site_render_report(Path(renders))
+                if outputs or shared:
+                    raise type(error)("\n".join((*outputs, str(error), *shared))) from error
+                raise
+        outputs.extend(_site_render_report(Path(renders)))
     return "\n".join(output for output in outputs if output)
+
+
+def _site_render_report(renders: Path) -> tuple[str, ...]:
+    """What sharing renders did in one run of the browser step, from the tests' journal:
+    how many renders were made and what they cost, how many times a process read one
+    back instead, and how long processes waited on another's render. Nothing where no
+    test asked for a render, and never a failure: this is a reading, not a check."""
+    try:
+        lines = (renders / SITE_RENDER_JOURNAL).read_text(encoding="utf-8").splitlines()
+        events = [json.loads(line) for line in lines]
+        made = [event for event in events if event["event"] == "rendered"]
+        costliest = sorted(made, key=lambda event: -event["seconds"])[:3]
+        return (
+            f"site renders shared by the step's processes: {len(made)} rendered once in "
+            f"{sum(event['seconds'] for event in made):.1f}s, read back "
+            f"{len(events) - len(made)} times, {sum(event['waited'] for event in events):.1f}s "
+            "waited on another process's render; costliest: "
+            + ", ".join(f"{event['key']} {event['seconds']:.1f}s" for event in costliest),
+        )
+    except OSError, ValueError, KeyError, TypeError:
+        return ()
 
 
 def _browser_code_in_files(context: Context) -> str:

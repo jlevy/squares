@@ -10,8 +10,10 @@ with the negative control beside the rule.
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 from pathlib import Path
+from typing import NamedTuple
 
 import pytest
 from nodejs_wheel import node
@@ -27,7 +29,14 @@ SCRIPT = site_assets.SiteAssets().script("x.js", PROGRAM)
 
 
 def _bundle() -> tuple[site_assets.SiteAssets, str, str]:
-    assets = site_assets.SiteAssets()
+    return _bundle_into(site_assets.SiteAssets())
+
+
+def _digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()[:16]
+
+
+def _bundle_into(assets: site_assets.SiteAssets) -> tuple[site_assets.SiteAssets, str, str]:
     url = assets.face("pt-serif-latin-400-normal.woff2", FACE)
     sheet = assets.stylesheet("kpress.css", f'@font-face {{ src: url("{url}"); }}')
     script = assets.script("table.js", PROGRAM)
@@ -68,6 +77,133 @@ def test_what_a_page_names_includes_its_stylesheets_faces() -> None:
     assert len(files) == 3  # the stylesheet, its face and the script
     with pytest.raises(SystemExit, match="no build wrote"):
         assets.referenced(['<script src="assets/js/gone.0000000000000000.js"></script>'])
+
+
+def test_a_render_kept_for_another_process_takes_its_files_with_it() -> None:
+    """A bundle that never ran a render is given the files the render added, and then
+    names, writes and puts back the page as the bundle that rendered it does. A file the
+    bundle already held is recorded when a render adds it again, since the process that
+    reads the render back may hold none of it."""
+    assets, _, page = _bundle()
+    with assets.recorded() as added:
+        assets.face("pt-serif-latin-400-normal.woff2", FACE)
+        again = assets.script("table.js", PROGRAM)
+    assert added == {
+        again.output_path,
+        f"fonts/pt-serif-latin-400-normal.{_digest(FACE)}.woff2",
+    }
+    with assets.recorded() as everything:
+        _, _, same = _bundle_into(assets)
+    assert same == page
+    assert everything == set(assets.files())
+    reader = site_assets.SiteAssets()
+    with pytest.raises(SystemExit, match="which no build wrote"):
+        reader.referenced([page])
+    reader.restore({output: assets.files()[output] for output in everything})
+    assert reader.referenced([page]) == assets.referenced([page])
+    assert reader.inlined(page) == assets.inlined(page)
+    assert site_assets.preload_tags(reader, "index.html") == site_assets.preload_tags(
+        assets, "index.html"
+    )
+
+
+@pytest.mark.parametrize(
+    ("output", "message"),
+    [
+        ("js/table.0000000000000000.js", "does not hold the bytes it is named for"),
+        ("fonts/pt-serif-latin-400-normal.0000000000000000.woff2", "does not hold the bytes"),
+        ("pages/index.html", "not a site asset path"),
+        ("js/../table.0123.js", "not a site asset path"),
+        ("js/table.js", "not a site asset path"),
+    ],
+)
+def test_a_kept_file_that_is_not_what_its_name_says_is_refused(
+    output: str, message: str
+) -> None:
+    """The negative control: kept bytes are served only at the path their content gives,
+    and only in a folder the bundle writes."""
+    with pytest.raises(SystemExit, match=message):
+        site_assets.SiteAssets().restore({output: b"something else"})
+
+
+def test_processes_that_share_renders_make_each_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two processes of one gate step, played here by two bundles: the first asked
+    renders and keeps the text with the files the render added; the second reads both
+    back without rendering, and its bundle can then write the page. With no directory
+    named, every call renders, as a plain `pytest` run does."""
+    calls: list[str] = []
+    first = site_assets.SiteAssets()
+    current = [first]
+
+    def build() -> list[tuple[str, str]]:
+        calls.append("rendered")
+        script = current[0].script("shared-render.js", PROGRAM)
+        return [("page.html", site_assets.script_tag(script, "page.html"))]
+
+    class Bundle(NamedTuple):
+        assets: site_assets.SiteAssets
+
+    monkeypatch.setattr(site_assets, "shared", lambda: Bundle(current[0]))
+    monkeypatch.delenv(site_renders.SHARED_RENDERS, raising=False)
+    assert site_renders.shared("a page", build) == site_renders.shared("a page", build)
+    assert calls == ["rendered", "rendered"]
+    assert not list(tmp_path.iterdir())
+
+    monkeypatch.setenv(site_renders.SHARED_RENDERS, str(tmp_path))
+    rendered = site_renders.shared("a page", build)
+    current[0] = second = site_assets.SiteAssets()
+    assert site_renders.shared("a page", build) == rendered
+    assert calls == ["rendered", "rendered", "rendered"]
+    text = rendered[0][1]
+    assert second.referenced([text]) == first.referenced([text]) != {}
+    # Another render is another entry, and the journal says which were made.
+    site_renders.shared("another page", build)
+    journal = [
+        json.loads(line)
+        for line in (tmp_path / site_renders.RENDER_JOURNAL).read_text().splitlines()
+    ]
+    assert [(line["key"], line["event"]) for line in journal] == [
+        ("a page", "rendered"),
+        ("a page", "reused"),
+        ("another page", "rendered"),
+    ]
+    assert all(line["seconds"] >= 0 and line["waited"] >= 0 for line in journal)
+    assert not list(tmp_path.glob("*.partial"))
+
+
+def test_the_gate_step_and_the_tests_name_the_shared_renders_alike() -> None:
+    """The step sets the directory and reads the journal by names the tests own."""
+    from sqpack.cli import validate  # noqa: PLC0415
+
+    assert validate.SITE_RENDERS == site_renders.SHARED_RENDERS
+    assert validate.SITE_RENDER_JOURNAL == site_renders.RENDER_JOURNAL
+
+
+def test_the_render_cost_tool_renders_each_named_page_once_in_order(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """`site_render_costs.measure` on stand-in renders: one call each, in the order
+    asked, and a name it does not know refused before anything is rendered."""
+    from devtools import site_render_costs  # noqa: PLC0415
+
+    made: list[str] = []
+    monkeypatch.setattr(
+        render_overview,
+        "PAGES",
+        {name: lambda name=name: made.append(name) for name in ("a.html", "b.html")},
+    )
+    monkeypatch.setattr(
+        site_render_costs, "COLLECTIONS", {"case records": lambda: made.append("records")}
+    )
+    rows = site_render_costs.measure(["b.html", "case records", "a.html"])
+    assert [name for name, _, _ in rows] == ["b.html", "case records", "a.html"]
+    assert made == ["b.html", "records", "a.html"]
+    assert all(wall >= 0 and cpu >= 0 for _, wall, cpu in rows)
+    with pytest.raises(SystemExit, match=r"not a render this tool knows: c\.html"):
+        site_render_costs.measure(["a.html", "c.html"])
+    assert made == ["b.html", "records", "a.html"]
 
 
 def test_independent_builds_keep_each_others_assets(tmp_path: Path) -> None:
