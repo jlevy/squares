@@ -1,0 +1,7 @@
+# Lane r1177 (blind stage 4 review of jlevy/squares issue 1177): plan and controls, frozen at 2026-12-09T22:01:06Z,
+# before the source's programs were read and before any program of this lane ran on the subject.
+# programs/plan.md says what was read before it.
+# Verify from packing/resources/web/de-winter-n31-1177-review-2026-12-09 with: sha256sum -c frozen/plan-frozen-digests.txt
+103e9f1c1c01509a1748467647fe6ded2788c2c906a4dc3d80fb730f66141d69  programs/plan.md
+efccdcddbe7c68adf009141ddeac0e82a70d245a6dca0f84692e73f6cb4a31dc  programs/controls-plan.json
+a7d4eeb4f1f41302188766b8023717927a0474a145cd8ecbb0babeef29592c83  programs/issue-1177.json
