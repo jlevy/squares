@@ -415,3 +415,41 @@ def test_widest_retained_rationals_decide_as_the_direct_definition() -> None:
     nearest = sorted(squares, key=distance)[:5]
     gaps = _assert_decided_as_the_direct_definition(nearest, side)
     assert min(gaps) >= 0
+
+
+@pytest.mark.parametrize("name", sorted(_adversarial_cases()))
+def test_the_gmp_backend_returns_the_fraction_verdict_on_adversarial_pairs(name: str) -> None:
+    """The atlas layer is derived on GMP rationals (`ATLAS_CHECK_BACKEND`, think-2qo6), so
+    every field of the verdict, the failures' text and the exact gaps as written
+    included, is held to the `Fraction` one on the whole catalogue: contact, the slivers,
+    overlap, the squares' own failures and the wall."""
+    squares, side = _adversarial_cases()[name]
+    assert check_squares(squares, side, rational_backend="gmp") == check_squares(squares, side)
+
+
+@pytest.mark.parametrize("n", [18, 26])
+def test_the_gmp_backend_returns_the_fraction_verdict_on_retained_views(n: int) -> None:
+    side, squares = _atlas_view(n)
+    accelerated = check_squares(squares, side, rational_backend="gmp")
+    assert accelerated == check_squares(squares, side)
+    assert accelerated["verification_passed"]
+    assert accelerated["pairs_tested"] == math.comb(n, 2)
+
+
+def test_check_passes_its_backend_to_the_decision(tmp_path: Path) -> None:
+    """`check` reads a file and decides it on the backend asked for, `Fraction` unless
+    told otherwise, and an unknown backend is refused rather than defaulted."""
+    path = _write(tmp_path / "grid.yaml", _grid_document())
+    asked: list[str] = []
+    decide = independent.check_squares
+
+    def recorded(squares: Any, side: Any, *, rational_backend: Any = "fraction") -> Any:
+        asked.append(rational_backend)
+        return decide(squares, side, rational_backend=rational_backend)
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(independent, "check_squares", recorded)
+        assert check(path, rational_backend="gmp") == check(path)
+    assert asked == ["gmp", "fraction"]
+    with pytest.raises(ValueError, match="unknown exact rational backend"):
+        check(path, rational_backend="float")  # pyright: ignore[reportArgumentType]
