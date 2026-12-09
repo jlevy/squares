@@ -2693,6 +2693,14 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "[de Winter exact sides 11 2026-12-02]",
             "Since 7 December 2026 the register also holds [`T-363`]",
         ),
+        (
+            (
+                "E-n227-de-winter-1127-exact-poly-report",
+                "E-n227-de-winter-1127-review-exact-poly",
+            ),
+            "[de Winter n227 exact poly 2026-12-08]",
+            "Since 8 December 2026 the register also holds [`T-378`]",
+        ),
     ),
     (234, "T-349"): (
         (

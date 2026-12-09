@@ -155,7 +155,12 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # exact-side entries claiming no new bound.
     assert without["T-376"] == "exact-side"
     assert without["T-377"] == "exact-side"
-    assert len(without) == 26
+    # T-378, from 2026-12-08: Joost de Winter's exact degree-480 minimal side
+    # polynomial, S_480 Galois group, and Q(W) coordinate-field equality for T-225
+    # (n = 227) (jlevy/squares#1127 follow-up comment 7530091215); exact-side entry
+    # claiming no new bound.
+    assert without["T-378"] == "exact-side"
+    assert len(without) == 27
 
 
 def test_standing_agrees_with_the_recent_rows(

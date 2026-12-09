@@ -72409,3 +72409,77 @@ evidence:
       boxes (review F-3). Establishes no unrestricted lower bound or global optimality for
       s(293).
     source_reviewed: '2026-12-08'
+  - id: E-n227-de-winter-1127-exact-poly-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 227
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n227 exact poly 2026-12-08]'
+    certificate: packing/resources/web/de-winter-n227-exact-poly-2026-12-08/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), archive attachments/exact-227-polynomial.zip (193,286
+      bytes, SHA-256 cb1b45685b2be1baaa7646089b7857b5d639ee928acacb8cc532577135145100,
+      pinned by digest under OR-18), reported in jlevy/squares#1127#issuecomment-7530091215,
+      states that the exact algebraic side of the registered 227-square packing T-225 is
+      the 33rd of 50 real roots of a primitive irreducible degree-480 integer polynomial
+      P_227(W) (height 616 digits) with full symmetric Galois group S_480, exact
+      coordinate field Q(W) for all 227 squares, and zero-tolerance feasibility over all
+      908 walls and 25,651 pairs. Resolves the univariate degree left open by T-363; no
+      new layout or unrestricted optimality is claimed. This entry records the external
+      report; deterministic clean-room verification is in
+      E-n227-de-winter-1127-review-exact-poly.
+    source_reviewed: '2026-12-08'
+  - id: E-n227-de-winter-1127-review-exact-poly
+    claim: derived-structure
+    scope:
+      n_values:
+      - 227
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n227 exact poly 2026-12-08]'
+    certificate: packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json
+    replay: Extract attachments/exact-227-polynomial.zip at commit
+      ea30ecbcba55d850a79e73ada272201b958922dc and run the frozen clean-room Python 3.14.7
+      scripts in packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/
+      with gmpy2, mpmath, numpy, sympy, and pyyaml.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1127-n227-review-cleanroom
+    - V-de-winter-1127-n227-review-comparison
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          archive SHA-256 provenance, primitivity of degree-480 P_W and P_y, global
+          Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16,
+          997/64)), irreducibility and G = S_480 over author and disjoint fresh primes
+          (2027, 2069, 2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius
+          4.02e-186), zero-tolerance geometry over all 908 walls and 25,651 pairs (57
+          wall contacts, 671 zero + 2 ideal-divisible pair contacts, 0 failures), exact
+          z-elimination to plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit
+          NTT/CRT reconstruction of the degree-1,596 integer x-resultant and nonvanishing
+          cofactor Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester
+          rank-40 / nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013,
+          762) and fresh (2003, 1808), exact standing-house pose and contraction
+          comparison against W-known-best-n227 (T-225), 6/6 self-tests, and 12/12 sharp
+          negative controls
+    limitations: Run on 8 December 2026 by the blind Stage 4 review (Gemini family,
+      think-9kgh) with clean-room Python 3.14.7 scripts written before reading any
+      producer script, replay.log, or registered case file, with zero python-flint and
+      zero Monte Carlo steps. Trusts CPython 3.14.7, gmpy2 2.3.1, mpmath 1.3.0, numpy
+      2.5.2, sympy 1.14.0, and PyYAML (post-freeze comparison only). Establishes no
+      unrestricted lower bound or global optimality for s(227).
+    source_reviewed: '2026-12-08'

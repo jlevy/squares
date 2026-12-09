@@ -2711,6 +2711,8 @@ repositories:
       attachments/exact-293.zip, and attachments/exact-227-polynomial.zip. Both
       attachments/exact-146.zip and attachments/exact-293.zip are pinned in
       packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/ and registered as
-      T-376 and T-377 (#1163, V3/C3, S3). Unrequested attachments/exact-227-polynomial.zip
-      and the bundled n293-local/ directory inside exact-293.zip were not requested in
-      #1163 and remain unimported pending any dedicated issue or follow-up.
+      T-376 and T-377 (#1163, V3/C3, S3, think-t610). attachments/exact-227-polynomial.zip
+      is pinned in packing/resources/web/de-winter-n227-exact-poly-2026-12-08/ and
+      registered as T-378 (#1127 follow-up comment #7530091215, V3/C3, S3, think-9kgh).
+      Only the bundled n293-local/ directory inside exact-293.zip was not requested and
+      remains unimported pending any dedicated issue or follow-up.
