@@ -1664,12 +1664,15 @@ ATLAS = AtlasLayout(ROOT, REPO, MANIFEST, ATLAS_DIR, WITNESSES, FRONTIER)
 #: The rationals the independent checker computes with when the atlas layer is derived or
 #: re-derived (`atlas_record`, `decide_drawn_view`). Its geometry is the same code on
 #: either backend and every value stays an exact integer ratio; GMP's rationals replace
-#: `fractions.Fraction` only because the checker tests every pair with no prefilter, and
-#: on the layer's rationals of hundreds to thousands of digits that was the re-derivation:
-#: 92% of a drawn view's decision and 77% of a record at n=260, where the checker alone
-#: read 68.1 cpu-seconds on `Fraction` and 22.8 on GMP (2026-12-09, think-2qo6). The
-#: fields a record keeps of the verdict, the boolean and the pair count, are the same on
-#: both, which `--verify-atlas` holds against the committed index.
+#: `fractions.Fraction` only because the checker tests every pair with no prefilter, on
+#: rationals of hundreds to thousands of digits. Profiled at n=260 on `Fraction`, it was
+#: 75.2 of the 82.4 s of the drawn view's decision and 49.6 of the 64.1 s of the record's
+#: re-derivation; unprofiled, the drawn view's check read 68.1 cpu-seconds on `Fraction`
+#: and 22.8 on GMP, the record's own check 41.9 and 14.7 (2026-12-09, think-2qo6). A
+#: record keeps the verdict's boolean and its pair count. `--verify-atlas` compares those
+#: with the committed index, which sets GMP against `Fraction` only for the records
+#: committed while the layer was derived on `Fraction`; the checker's contract tests are
+#: what hold the two backends' whole verdicts equal, on their own cases.
 ATLAS_CHECK_BACKEND: Literal["fraction", "gmp"] = "gmp"
 
 

@@ -1088,7 +1088,8 @@ def test_the_atlas_asks_the_independent_checker_for_gmp_rationals(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """think-2qo6: the independent checker tests every pair, and on `Fraction` it was
-    most of `--verify-atlas` (92% of a drawn view's decision at n=260). Both atlas paths,
+    most of `--verify-atlas` (75.2 of 82.4 s of the drawn view's decision at n=260,
+    profiled). Both atlas paths,
     a record's re-derivation and a drawn view's re-decision, ask it for GMP rationals,
     and the record that comes out is the one `Fraction` gives."""
     monkeypatch.setenv("PACK_JOBS", "1")

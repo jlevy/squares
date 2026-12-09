@@ -19,8 +19,11 @@ reason: >-
   The independent rational checker's `check` takes the `rational_backend` its
   `check_squares` already had, and the regularized atlas layer's derivation and
   re-derivation ask it for GMP rationals instead of `fractions.Fraction`. The arithmetic
-  stays exact and the verdict is held equal field by field in the checker's contract
-  tests. No record, view, bound or figure changes: `devtools.regularize_axis_components
+  stays exact. Rendered and compared with `devtools.compare_paper_renders --baseline
+  origin/main` (main at 0e29dfc6d7) over the two paths: each of the four papers was
+  rendered twice from this tree and once with the two files' baseline bytes swapped in,
+  and the three renders are byte-identical, 55 files for the lower-bounds explainer and
+  43 for each of the other three. Separately, `devtools.regularize_axis_components
   --verify-atlas` re-derived all 324 records and decided all 91 drawn views with the
-  change in place and found every one identical to the committed layer. No PDF is
-  reprinted and no paper version changes.
+  change in place and found each identical to the committed layer. No record, view,
+  bound or figure changes, no PDF is reprinted and no paper version changes.

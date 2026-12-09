@@ -208,10 +208,11 @@ def _quarter(turn: Point) -> Point:
 
 def _adversarial_cases() -> dict[str, tuple[list[Square], Fraction]]:
     """Squares built so the pair decision sits on its edges: contacts of each kind,
-    shared corners, overlaps and clearances one part in 10^40, reversed corner order,
+    shared corners, overlaps and clearances one part in 10^40, an overlap and the wall
+    crossed and cleared by one part in 10^400, reversed corner order,
     and corners that are not squares at all, which the checker must refuse identically."""
     half, one, two, four = Fraction(1, 2), Fraction(1), Fraction(2), Fraction(4)
-    sliver = Fraction(1, 10**40)
+    sliver, fine = Fraction(1, 10**40), Fraction(1, 10**400)
     tilt, wide = (Fraction(3, 5), Fraction(4, 5)), _pythagorean(10**30 + 7, 3)
     unit, wide_unit = _square((one, one)), _square((one, one), wide)
 
@@ -248,6 +249,19 @@ def _adversarial_cases() -> dict[str, tuple[list[Square], Fraction]]:
         "wide rationals overlapping by a sliver": ([wide_unit, along_wide(1 - sliver)], four),
         "wide rationals apart by a sliver": ([wide_unit, along_wide(1 + sliver)], four),
         "wide rationals in contact": ([wide_unit, along_wide(one)], four),
+        "wide rationals overlapping by a finer sliver": (
+            [wide_unit, along_wide(1 - fine)],
+            four,
+        ),
+        # A wide-tilted square's leftmost corner is its first corner's x less the sine.
+        "wide rationals through the wall by a sliver": (
+            [_square((wide[1] - fine, one), wide)],
+            four,
+        ),
+        "wide rationals inside the wall by a sliver": (
+            [_square((wide[1] + fine, one), wide)],
+            four,
+        ),
         "a point inside a square": ([unit, [(one + half, one + half)] * 4], four),
         "a point on a square's corner": ([unit, [(two, two)] * 4], four),
         "collinear corners": (
@@ -309,6 +323,7 @@ def test_adversarial_cases_reach_every_edge_of_the_decision() -> None:
     assert gaps["clockwise against counter-clockwise"][0] == 0
     assert gaps["wide rationals overlapping by a sliver"] == [-Fraction(1, 10**40)]
     assert gaps["wide rationals apart by a sliver"] == [Fraction(1, 10**40)]
+    assert gaps["wide rationals overlapping by a finer sliver"] == [-Fraction(1, 10**400)]
     assert gaps["one square"] == []
     verdicts = {name: check_squares(*case) for name, case in cases.items()}
     refused = sorted(
@@ -324,13 +339,30 @@ def test_adversarial_cases_reach_every_edge_of_the_decision() -> None:
         "differently tilted squares sharing a corner and overlapping",
         "one square twice",
         "one square, its corners relabelled",
+        "wide rationals overlapping by a finer sliver",
         "wide rationals overlapping by a sliver",
+        "wide rationals through the wall by a sliver",
     ]
     assert any(
         "container penetration" in failure
         for failure in verdicts["a square through the wall"]["failures"]
     )
     assert verdicts["one square"]["minimum_best_pair_gap"] == "2"
+    # The wall is decided exactly on both backends: a corner 10^-400 outside is refused
+    # with that clearance, and one 10^-400 inside passes with it.
+    fine = Fraction(1, 10**400)
+    for backend in ("fraction", "gmp"):
+        outside, inside = (
+            check_squares(*cases[name], rational_backend=backend)
+            for name in (
+                "wide rationals through the wall by a sliver",
+                "wide rationals inside the wall by a sliver",
+            )
+        )
+        assert outside["failures"] == [f"container penetration {-fine}"]
+        assert Fraction(outside["minimum_containment_clearance"]) == -fine
+        assert inside["verification_passed"]
+        assert Fraction(inside["minimum_containment_clearance"]) == fine
 
 
 def test_random_tilted_squares_decide_as_the_direct_definition() -> None:
