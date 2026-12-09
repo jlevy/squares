@@ -2716,3 +2716,27 @@ repositories:
       registered as T-378 (#1127 follow-up comment #7530091215, V3/C3, S3, think-9kgh).
       Only the bundled n293-local/ directory inside exact-293.zip was not requested and
       remains unimported pending any dedicated issue or follow-up.
+  # The intake pass of 9 December 2026, lane t1209 (think-2liy), from the 05:00 sweep.
+  - url: https://github.com/GeiserX/squares-in-squares
+    read_through: 71e8a1c9323d369bdf30489bb4615ab087426bfc
+    read_on: '2026-12-09'
+    note: >-
+      Two commits of 7 December past the 18e7f06 read: f9fe4b4 and 71e8a1c reword the
+      README's support section and delete one line of .github/FUNDING.yml. No packing,
+      data or certificate file changes. Nothing to import.
+  - url: https://github.com/jlevy/squares
+    read_through: 05f7e6e79d03863ec09fd5968c2c56c501cd9cad
+    read_on: '2026-12-09'
+    note: >-
+      Main through #1173: the commits of 2 to 9 December past the da68599 read, the 31
+      merged pull requests #1124, #1136 to #1167, #1170 and #1173 of the intake passes
+      of 2 to 9 December. They register T-345 to T-378 with their packets, reviews and
+      adoptions, and main retains all of it. Nothing to import.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 0706e402fb44acbe2a22707862b6462e696f92ac
+    read_on: '2026-12-09'
+    note: >-
+      One commit of 8 December (10:39:54Z) past the 9a2125d read: 0706e40 publishes
+      claim 0143 of the finite simple Bol loops notes, touching five files under
+      notes/finite-simple-bol-loops/ alone. Zero square-packing files changed; nothing
+      to import.

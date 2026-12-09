@@ -1,0 +1,17 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The triage of the 9 December 2026 sweep changes
+  packing/campaign/result-requests.yaml alone among this paper's inputs: the replies of
+  9 December on #1055 and #1131, and the recorded final replies on #1127 and #1130 cut
+  back to the ids their text names. packing/campaign/intake-watch.yaml gains three
+  reads. Registers no result and changes no rung. Against origin/main 05f7e6e79d,
+  devtools.compare_paper_renders
+  rendered paper:square-packing-methods-survey twice with this branch's ledger and once
+  with origin/main's bytes swapped in: 43 files, byte-identical across the three
+  renders. The paper keeps v0.2.7.

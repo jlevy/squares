@@ -39819,6 +39819,17 @@ issues:
       reported:
       - result: n20-one-axis-equal-magnitude
       beads: [think-guls, think-6ul3]
+    - url: https://github.com/jlevy/squares/issues/1055#issuecomment-7536371688
+      date: '2026-12-09'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n20-one-axis-equal-magnitude
+      - result: n20-equal-absolute-tilt
+      - result: n20-angle-diversity
+      - result: n20-lower-99-over-20
+      - result: n20-lower-99951-over-20000
+      beads: [think-6ul3, think-guls]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Read issuecomment-7058955337 on 21 November 2026. The new n20-proof-499755.zip (file
@@ -40781,12 +40792,6 @@ issues:
         position: current
       - result: n264-rational-refinement
         id: E-de-winter-1127-n264-certificate-report
-      - result: n264-rational-refinement
-        id: E-de-winter-1127-n264-exact-feasibility
-        status: confirmed
-      - result: n264-rational-refinement
-        id: E-de-winter-1127-n264-review-exact-feasibility
-        status: confirmed
       - result: exact-sides-eleven-and-n261-local-opt
         id: T-363
         verification: V3
@@ -40800,13 +40805,7 @@ issues:
       - result: exact-sides-eleven-and-n261-local-opt
         id: E-de-winter-1127-exact11-report
       - result: exact-sides-eleven-and-n261-local-opt
-        id: E-de-winter-1127-exact11-review-replay
-        status: confirmed
-      - result: exact-sides-eleven-and-n261-local-opt
         id: E-n261-de-winter-1127-local-opt-report
-      - result: exact-sides-eleven-and-n261-local-opt
-        id: E-n261-de-winter-1127-local-opt-review-replay
-        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: JoostdeWinter/square-packing at
@@ -41008,9 +41007,6 @@ issues:
       - result: n27-exact-value
         id: E-n027-wlo2-1130-report
         status: reviewed
-      - result: n27-exact-value
-        id: E-n027-wlo2-1130-replay
-        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: wlo2/s27-exact-proof at
@@ -41069,10 +41065,22 @@ issues:
         confirmation: C1
         status: reviewed
       beads: [think-5of4]
+    - url: https://github.com/jlevy/squares/issues/1131#issuecomment-7537378283
+      date: '2026-12-09'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n18-at-least-four-tilted
+        id: T-358
+        verification: V3
+        confirmation: C2
+        status: confirmed
+      beads: [think-5of4]
     close_when: >-
-      The follow-up reply reporting T-358's promotion to V3/C2 (confirmed, independently
-      re-implemented; F1 closed across all 574 leaves) is posted; the licence and
-      repo-owner handle clarification (F6) is tracked on think-5of4.
+      The follow-up reply of 9 December 2026 reported T-358's promotion to V3/C2
+      (confirmed, independently re-implemented; F1 closed across all 574 leaves). The
+      issue stays open for the licence and repo-owner handle clarification (F6), tracked
+      on think-5of4.
     notes: >-
       Source pin by the issue: zengxiaohan33/n18-at-least-four-tilted at
       a0b24b275c08f97933ad5fca8af9ec82302e640a, retained in
