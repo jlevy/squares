@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **345** programs: **65** external and **280** first-party; **247** decide claims and **98** check premises.
-- **875** of **1139** evidence entries name the programs that verified them: 449 independently re-implemented, 342 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **351** programs: **65** external and **286** first-party; **252** decide claims and **99** check premises.
+- **877** of **1143** evidence entries name the programs that verified them: 451 independently re-implemented, 342 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -377,6 +377,12 @@ second implementation agrees.
 | [`V-de-winter-r2-independent-derived-checker`](#v-de-winter-r2-independent-derived-checker) | rr2_strips.py + rr2_envelope.py + rr2_envelope.cpp + rr2_selftest.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
 | [`V-de-winter-1060-lower-suite`](#v-de-winter-1060-lower-suite) | wall-bounds/replay.py | Joost de Winter (with OpenAI GPT-6.2 Astra / Codex) | external | decides | 4 | 2 |
 | [`V-de-winter-1060-review-clean-premises`](#v-de-winter-1060-review-clean-premises) | verify_b2_premises.py.txt | Squares Project (Levy) | first-party | premises | 2 | 1 |
+| [`V-de-winter-1163-review-polys`](#v-de-winter-1163-review-polys) | verify_1163_polys_galois_norm.py.txt with ddf_fp_cleanroom.cpp | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1163-review-geometry`](#v-de-winter-1163-review-geometry) | verify_1163_geometry_field_obstructions.py.txt | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1163-review-resultant`](#v-de-winter-1163-review-resultant) | run_1163_resultant_bridge.py.txt with verify_1163_resultant_bridge.cpp | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1163-review-angular`](#v-de-winter-1163-review-angular) | verify_1163_angular_to_bivariate.py.txt | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1163-review-bisection`](#v-de-winter-1163-review-bisection) | verify_1163_293_global_bisection.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1163-review-standing`](#v-de-winter-1163-review-standing) | compare_1163_standing_houses.py.txt | Squares Project (Levy) | first-party | premises | 2 | 2 |
 
 ## By Program
 
@@ -6820,6 +6826,107 @@ Frozen stdlib-only Python 3.14 clean-room verifier of the Stage 4 review of issu
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1060-lower-replay` | replayed here | reproduced with the producer’s code | full, 95 of 95: all 95 active non-T-180 #1060 Attachment D lower-bound counts across all 6 proof families and 15 sub-families | T-375 |
 | `E-de-winter-1060-review-premises` | audited here | not applicable | full, 95 of 95: all 95 active #1060 counts' exact premises, 86,256 parallel-chord boxes, n = 279 Abel sum, mixed gaps/overrides, T-266 binding, and 12 negative controls | T-375 |
+
+### `V-de-winter-1163-review-polys`
+
+**verify_1163_polys_galois_norm.py.txt with ddf_fp_cleanroom.cpp** · Squares Project (Levy) · first-party · decides · Python, C++ · exact-algebraic
+
+Clean-room verifier deciding primitivity, exact deterministic angle-to-side norms (2x2 for n = 146 and 4x4 for n = 293 via Kronecker integer packing), irreducibility over Q and full symmetric Galois groups S_2128 and S_2717 via compiled C++17 DDF over author and disjoint fresh primes (> 1,009), 1,050-bit Mobius-Descartes root isolation, global real-root counts (56 for n = 146 with angle root #23 and side root #35; 4 on (3/16, 3/8) for n = 293), 4/4 self-tests, and 6/6 sharp negative controls.
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_polys_galois_norm.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_polys_galois_norm.py.txt), [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/ddf_fp_cleanroom.cpp`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/ddf_fp_cleanroom.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) from mathematical definitions and archive JSON schemas before reading any producer script or log; producer names OpenAI GPT 6.2 / Codex (and Claude Opus 5.5 commit trailer).
+- Note: SHA-256 2113f9c3ac7cdf686156bfc22b0d5ee1ed4472496a9f5da850f564ac70c54738 (Python) and af68d9322c699b00f5e47f56b186ee8de2e8c1badf50ed6416900e067b17ad21 (C++). Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-geometry`
+
+**verify_1163_geometry_field_obstructions.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic, interval-certified
+
+Clean-room verifier certifying 240-dps Krawczyk uniqueness, exact reverse-topological ring proofs for all system.json polynomials (29/29 at n = 146, 76/76 at n = 293), zero-tolerance wall and pair geometry with no distance filter (584 walls and 10,585 pairs at n = 146; 1,172 walls and 42,778 pairs at n = 293), coordinate fields Q(W) and Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8) at n = 293, global n = 146 35-tile/24-contact obstruction and n = 293 disjoint 20-tile fold curvature plus pointwise competing-axis blocking and positive dual stresses, and 6/6 sharp negative controls.
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_geometry_field_obstructions.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_geometry_field_obstructions.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) before reading any producer script or registered frontier case file.
+- Note: SHA-256 c15170cc22153d3232c2842cdf5e361f3f22a4d273a2eeb491b2a6d0c5790bd2. Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-resultant`
+
+**run_1163_resultant_bridge.py.txt with verify_1163_resultant_bridge.cpp** · Squares Project (Levy) · first-party · decides · Python, C++ · exact-algebraic
+
+Clean-room deterministic multi-modular NTT resultant verifier over fresh 61-bit primes proving the full degree-23,976 Sylvester resultant identity for n = 146 (408 primes, 13,369,344 exact evaluations, 0 mismatches, nonvanishing stratum factors) and the degree-12,432 discriminant divisibility and exact degree-9,715 CRT integer cofactor C_293(b) nonvanishing for n = 293 (292 primes, 0 mismatches), with 10/10 sharp negative controls rejected and zero Monte Carlo steps.
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/run_1163_resultant_bridge.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/run_1163_resultant_bridge.py.txt), [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_resultant_bridge.cpp`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_resultant_bridge.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) with zero python-flint and zero producer code.
+- Note: SHA-256 123a6f9308869be61d6038fb4197267394950512203af45a76f8ea9b34b36159 (Python) and 6ca9f185ad0d9c79f3d51fdabde05c0993a41ea3250d4c04ca629a7dc3983ec0 (C++). Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-angular`
+
+**verify_1163_angular_to_bivariate.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact multivariate elimination verifier over Z[a,b,t_3] and Z[a,b] linking the reduced angular systems (f_0, f_1, f_2) for n = 146 and (F, G, H) for n = 293 to bivariate.json's P_146(a, b) and P_293(a, b) with exact extraneous factors.
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_angular_to_bivariate.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_angular_to_bivariate.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) before reading any producer script.
+- Note: SHA-256 803101dfe718d5b144ad5a1fe3eb5ee68bb2c75254b6f0f520c0dd7332bad48b. Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-bisection`
+
+**verify_1163_293_global_bisection.py.txt** · Squares Project (Levy) · first-party · decides · Python · interval-certified, exact-algebraic
+
+Clean-room global fold obstruction verifier for n = 293 certifying exact boundary monotonicity S(b) > S* on [0, 3/16] and [21488763/67108864, 1] and exhaustive sound outward-rounded IEEE-754 centered mean-value bisection over [0, 1] x [3/16, 21488763/67108864] (1,311 boxes visited, 5 inside the certified fold square, 0 unresolved).
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_293_global_bisection.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_293_global_bisection.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) before reading any producer script.
+- Note: SHA-256 05863e5792b195e9fe9fc58475841476a7bfce58729715f3b2f051b4d1734f6b. Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-standing`
+
+**compare_1163_standing_houses.py.txt** · Squares Project (Levy) · first-party · checks premises · Python · numerical-multiprecision
+
+Post-freeze comparison checking exact r_house - alpha gaps (1.2584e-19 at n = 146, 1.7623e-19 at n = 293) and D_4 = id one-to-one square-ID pose bijections between the certified algebraic endpoints and main's standing witnesses W-known-best-n146 (T-187) and W-known-best-n293 (T-271).
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/compare_1163_standing_houses.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/compare_1163_standing_houses.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (post-freeze comparison in Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written by Gemini (Google) using mpmath and scipy against main's standing witness YAML files; no producer code imported.
+- Note: SHA-256 3fb2303ede7474bcd6b8a8e5b36f2b0a0b4199d75b1183389f838eda049f7fb3. Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

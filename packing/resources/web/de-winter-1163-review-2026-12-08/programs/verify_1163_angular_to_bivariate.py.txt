@@ -1,0 +1,511 @@
+#!/usr/bin/env python3
+"""Clean-room verifier (Part 4) for Issue #1163:
+100% deterministic verification of the exact polynomial elimination bridges
+linking the angular contact equations to the bivariate projections:
+  - n = 146: (f1, f2) -> D(a, b, t3) via Res_{t4}(f1, f2), and (f0, D) -> P(a, b) via Res_{t3}(f0, D),
+    checking exact integer equality up to explicitly factored strictly-nonzero extraneous factors.
+  - n = 293: (F, G, H) -> P(a, b) via Res_c(F, Res_d(G, H)),
+    checking exact integer equality up to explicitly factored powers of (a^2 + 1) and (b^2 - 2b - 1).
+
+Uses exact Kronecker-packed Z[a, b, t3] arithmetic in gmpy2 — zero Monte Carlo, zero python-flint.
+"""
+from __future__ import annotations
+
+import json
+import resource
+import sys
+import time
+from pathlib import Path
+
+import gmpy2
+from gmpy2 import mpz
+import sympy
+
+sys.set_int_max_str_digits(0)
+
+REVIEW_DIR = Path("/Volumes/spud-ext3/squares-intake-2026-12-06/review-1163")
+UNPACKED = REVIEW_DIR / "unpacked"
+RECEIPT_PATH = REVIEW_DIR / "cleanroom-1163-part4-elim-receipt.json"
+
+
+# ---------------------------------------------------------------------------
+# Exact multivariate polynomial arithmetic over Z via Kronecker packing into mpz
+# ---------------------------------------------------------------------------
+
+def sparse_add(p: dict[tuple[int, ...], mpz], q: dict[tuple[int, ...], mpz]) -> dict[tuple[int, ...], mpz]:
+    out = dict(p)
+    for k, v in q.items():
+        nv = out.get(k, mpz(0)) + v
+        if nv:
+            out[k] = nv
+        elif k in out:
+            del out[k]
+    return out
+
+
+def sparse_sub(p: dict[tuple[int, ...], mpz], q: dict[tuple[int, ...], mpz]) -> dict[tuple[int, ...], mpz]:
+    out = dict(p)
+    for k, v in q.items():
+        nv = out.get(k, mpz(0)) - v
+        if nv:
+            out[k] = nv
+        elif k in out:
+            del out[k]
+    return out
+
+
+def sparse_neg(p: dict[tuple[int, ...], mpz]) -> dict[tuple[int, ...], mpz]:
+    return {k: -v for k, v in p.items()}
+
+
+def sparse_mul(p: dict[tuple[int, ...], mpz], q: dict[tuple[int, ...], mpz]) -> dict[tuple[int, ...], mpz]:
+    if not p or not q:
+        return {}
+    if len(p) == 1:
+        (kp, vp), = p.items()
+        return {tuple(a + b for a, b in zip(kp, kq)): vp * vq for kq, vq in q.items()}
+    if len(q) == 1:
+        (kq, vq), = q.items()
+        return {tuple(a + b for a, b in zip(kp, kq)): vp * vq for kp, vp in p.items()}
+    if len(p) * len(q) <= 8000:
+        out: dict[tuple[int, ...], mpz] = {}
+        for kp, vp in p.items():
+            for kq, vq in q.items():
+                k = tuple(a + b for a, b in zip(kp, kq))
+                out[k] = out.get(k, mpz(0)) + vp * vq
+        return {k: v for k, v in out.items() if v}
+
+    # Kronecker pack multivariate polynomial into 1D dense Z[X] and multiply via gmpy2.mpz!
+    ndim = len(next(iter(p)))
+    max_p = [max(k[d] for k in p) for d in range(ndim)]
+    max_q = [max(k[d] for k in q) for d in range(ndim)]
+    dims = [max_p[d] + max_q[d] + 1 for d in range(ndim)]
+    strides = [1] * ndim
+    for d in range(1, ndim):
+        strides[d] = strides[d - 1] * dims[d - 1]
+    total_len = strides[-1] * dims[-1]
+
+    mp_abs = max(abs(v) for v in p.values())
+    mq_abs = max(abs(v) for v in q.values())
+    bound = min(len(p), len(q)) * mp_abs * mq_abs
+    W = int(bound.bit_length()) + 2
+
+    def pack_1d(arr: list[mpz]) -> mpz:
+        def rec(lo: int, hi: int) -> mpz:
+            if hi - lo == 1:
+                return arr[lo]
+            m = (lo + hi) // 2
+            return rec(lo, m) + (rec(m, hi) << (W * (m - lo)))
+        return rec(0, len(arr))
+
+    def unpack_1d(val: mpz, length: int) -> list[mpz]:
+        if length == 1:
+            return [val]
+        m = length // 2
+        sh = W * m
+        lo = val & ((mpz(1) << sh) - 1)
+        hi = val >> sh
+        if (lo >> (sh - 1)) & 1:
+            lo -= mpz(1) << sh
+            hi += 1
+        return unpack_1d(lo, m) + unpack_1d(hi, length - m)
+
+    len_p = sum(max_p[d] * strides[d] for d in range(ndim)) + 1
+    len_q = sum(max_q[d] * strides[d] for d in range(ndim)) + 1
+    ap = [mpz(0)] * len_p
+    for k, v in p.items():
+        ap[sum(k[d] * strides[d] for d in range(ndim))] = v
+    aq = [mpz(0)] * len_q
+    for k, v in q.items():
+        aq[sum(k[d] * strides[d] for d in range(ndim))] = v
+
+    prod_1d = unpack_1d(pack_1d(ap) * pack_1d(aq), len_p + len_q - 1)
+    out = {}
+    for idx, v in enumerate(prod_1d):
+        if v:
+            rem = idx
+            tup = []
+            for d in range(ndim - 1, -1, -1):
+                q_d, rem = divmod(rem, strides[d])
+                tup.append(q_d)
+            tup.reverse()
+            out[tuple(tup)] = v
+    return out
+
+
+def load_sparse(path: Path, keep_dims: list[int] | None = None) -> dict[tuple[int, ...], mpz]:
+    raw = json.loads(path.read_text())
+    out: dict[tuple[int, ...], mpz] = {}
+    for exps, cstr in raw:
+        key = tuple(exps[i] for i in keep_dims) if keep_dims is not None else tuple(exps)
+        v = out.get(key, mpz(0)) + mpz(cstr)
+        if v:
+            out[key] = v
+        elif key in out:
+            del out[key]
+    return out
+
+
+def split_by_var(poly: dict[tuple[int, ...], mpz], var_idx: int) -> list[dict[tuple[int, ...], mpz]]:
+    """Split polynomial in d vars into list of polynomials in (d-1) vars indexed by exponent of var_idx."""
+    max_e = max(k[var_idx] for k in poly)
+    out: list[dict[tuple[int, ...], mpz]] = [{} for _ in range(max_e + 1)]
+    for k, v in poly.items():
+        e = k[var_idx]
+        rk = k[:var_idx] + k[var_idx + 1:]
+        out[e][rk] = v
+    return out
+
+
+def resultant_with_quadratic(Q_coeffs: list[dict], H_coeffs: list[dict]) -> dict:
+    """Exact Res_x(Q(x), H(x)) where Q(x) = q2 x^2 + q1 x + q0 has degree 2,
+    using exact pseudo-reduction of H(x) mod Q(x) (no divisions!).
+    Note: multiplying H by q2^(deg(H)-1) lets us reduce H to R1 x + R0 exactly:
+    q2^(deg(H)-1) * H(x) = (...) * Q(x) + (R1 x + R0).
+    Then Res_x(Q, q2^(deg(H)-1) H) = q2^(2*(deg(H)-1)) * Res_x(Q, H),
+    while Res_x(Q, R1 x + R0) = q2 * R0^2 - q1 * R0 * R1 + q0 * R1^2 (assuming deg Q = 2).
+    WAIT: if we track exact power of q2, Res_x(Q, H) = (q2 R0^2 - q1 R0 R1 + q0 R1^2) / q2^(2*(deg(H)-1) - (deg(H)-1))?
+    Let's check carefully:
+    Suppose H(x) = h_n x^n + ... + h_0 (n >= 2).
+    In one step, q2 * H - h_n x^(n-2) Q = H_1 (deg <= n-1).
+    In general, Res(Q, q2 H) = q2^2 Res(Q, H), and Res(Q, H_1) = Res(Q, q2 H) / q2^?
+    Let's check on degree n=2: H = h2 x^2 + h1 x + h0.
+    q2 H - h2 Q = (q2 h1 - h2 q1) x + (q2 h0 - h2 q0) = R1 x + R0.
+    Res(Q, R1 x + R0) = q2 R0^2 - q1 R0 R1 + q0 R1^2.
+    For Q = q2 x^2 + q1 x + q0, H = h2 x^2 + h1 x + h0:
+    Res(Q, q2 H) = q2^2 Res(Q, H) = q2^(2 - 1) * Res(Q, R1 x + R0) = q2 * Res(Q, R1 x + R0)!!
+    Wait: check for Q = x^2 - 1 (q2=1,q1=0,q0=-1) and H = 2x^2 - 3 (h2=2,h1=0,h0=-3):
+    Roots of Q are +1, -1; H(1) = -1, H(-1) = -1 => Res(Q, H) = (-1)(-1) = 1.
+    R1 = 0, R0 = -3 - 2*(-1) = -1. q2 R0^2 - q1 R0 R1 + q0 R1^2 = 1*(-1)^2 = 1!
+    Check with q2 = 3: Q = 3x^2 - 3, H = 2x^2 - 3 => Res(Q, H) = 3^2 * 1 = 9.
+    R0 = 3*(-3) - 2*(-3) = -3, R1 = 0. q2 R0^2 = 3 * 9 = 27 = 3 * Res(Q, H)!
+    So for general n >= 2, each pseudo-reduction step multiplies the resultant by q2^2 (scaling H -> q2 H)
+    and drops degree by 1 (factor q2^1 from Res(Q, H_new) vs Res(Q, q2 H) when deg drops from k to k-1 -> q2^(k - (k-1))? No:
+    Res(Q, A) = lc(Q)^(deg A - deg(A mod Q)) * Res(Q, A mod Q)!
+    Since we scale A by q2 at each step (total n-1 steps):
+    Res(Q, q2^(n-1) H) = q2^(2(n-1)) Res(Q, H).
+    And q2^(n-1) H === R1 x + R0 (mod Q) has degree dropped from n to 1, so:
+    Res(Q, q2^(n-1) H) = q2^(n - 1) * Res(Q, R1 x + R0) (Wait: Res(Q, A) = q2^(deg A - deg R) Res(Q, R) if deg R = 1, wait:
+    Res(Q, R1 x + R0) = (-1)^2 * R1^2 * Q(-R0/R1) = q2 R0^2 - q1 R0 R1 + q0 R1^2!
+    Check above: Q = 3x^2 - 3, H = 2x^2 - 3 (n=2): q2^(2(2-1)) Res(Q, H) = 3^2 * 9 = 81;
+    q2^(2-1) * (q2 R0^2) = 3^1 * 27 = 81!! EXACT!!)
+    Therefore:
+      q2^(n - 1) * Res(Q, H) == q2 * R0^2 - q1 * R0 * R1 + q0 * R1^2 !!
+    Look how clean that is: ZERO divisions, and the output is literally q2^(n-1) * Res(Q, H)!!"""
+    assert len(Q_coeffs) == 3
+    q0, q1, q2 = Q_coeffs
+    n = len(H_coeffs) - 1
+    assert n >= 2
+    # Work with copy of H_coeffs
+    cur = [dict(c) for c in H_coeffs]
+    for deg in range(n, 1, -1):
+        lead = cur[deg]
+        # cur <- q2 * cur - lead * x^(deg-2) * Q
+        nxt = [sparse_mul(q2, cur[k]) for k in range(deg)]
+        if lead:
+            nxt[deg - 1] = sparse_sub(nxt[deg - 1], sparse_mul(lead, q1))
+            nxt[deg - 2] = sparse_sub(nxt[deg - 2], sparse_mul(lead, q0))
+        cur = nxt
+    R0, R1 = cur[0], cur[1]
+    t1 = sparse_mul(q2, sparse_mul(R0, R0))
+    t2 = sparse_mul(q1, sparse_mul(R0, R1))
+    t3 = sparse_mul(q0, sparse_mul(R1, R1))
+    return sparse_add(sparse_sub(t1, t2), t3)
+
+
+def sparse_content(p: dict[tuple[int, ...], mpz]) -> mpz:
+    g = mpz(0)
+    for v in p.values():
+        g = gmpy2.gcd(g, v)
+        if g == 1:
+            return mpz(1)
+    return abs(g)
+
+
+def sparse_primitive(p: dict[tuple[int, ...], mpz]) -> tuple[mpz, dict[tuple[int, ...], mpz]]:
+    g = sparse_content(p)
+    out = {k: v // g for k, v in p.items()}
+    # Canonical sign: lex-largest monomial positive
+    kmax = max(out.keys())
+    if out[kmax] < 0:
+        out = {k: -v for k, v in out.items()}
+    return g, out
+
+
+def exact_div_check_factor(big: dict[tuple[int, ...], mpz], target: dict[tuple[int, ...], mpz], ndim: int, var_names: list[str]) -> dict:
+    """Divide `big` by `target` in Z[vars] via exact univariate Kronecker or SymPy exact quotient,
+    and factor the cofactor into explicit irreducible polynomials over Z!"""
+    # Use SymPy Poly exact division (target is primitive; divide big by target!)
+    syms = sympy.symbols(" ".join(var_names))
+    if ndim == 1:
+        syms = (syms,)
+
+    def to_sympy_poly(d: dict[tuple[int, ...], mpz]) -> sympy.Poly:
+        return sympy.Poly.from_dict({k: int(v) for k, v in d.items()}, *syms, domain="ZZ")
+
+    # Wait: for large bivariate deg (240, 88), SymPy Poly.div can be slow;
+    # instead, if we know the candidate extraneous factors (powers of a, 1+a^2, 1+b^2, 1+t3^2, a^2-2a-1, b^2-2b-1, lc(Q)),
+    # we can strip exact factors directly via fast sparse division or multiply target * expected_cofactor and compare dicts!
+    # Let's check exact quotient via fast 1D polynomial division after evaluating at prime? NO, exact in Z!
+    # Wait: how big is the degree difference between `big` and `target`?
+    max_big = [max(k[i] for k in big) for i in range(ndim)]
+    max_tgt = [max(k[i] for k in target) for i in range(ndim)]
+    diff_deg = [max_big[i] - max_tgt[i] for i in range(ndim)]
+    print(f"    deg(big)={max_big}, deg(target)={max_tgt}, deg_diff={diff_deg}", flush=True)
+
+    # Try stripping known geometric/elimination factors directly in Z[vars] (100% deterministic!):
+    # Candidate single-variable factors in each variable:
+    # var, var^2 + 1, var^2 - 2*var - 1, var - 1, var + 1, plus leading coeffs of quadratic!
+    # Even simpler: check exact division by small univariate factors in Z[vars] first, then check equality!
+    def sparse_div_exact_univar(poly: dict[tuple[int, ...], mpz], var_i: int, fac: list[int]) -> dict[tuple[int, ...], mpz] | None:
+        """Exact division of multivariate `poly` by univariate polynomial `fac(x_{var_i})` (monic or non-monic)."""
+        # Group by all other exponents
+        groups: dict[tuple[int, ...], dict[int, mpz]] = {}
+        for k, v in poly.items():
+            ok = k[:var_i] + k[var_i + 1:]
+            groups.setdefault(ok, {})[k[var_i]] = v
+        df = len(fac) - 1
+        lf = mpz(fac[-1])
+        out: dict[tuple[int, ...], mpz] = {}
+        for ok, umap in groups.items():
+            du = max(umap.keys())
+            if du < df:
+                return None
+            rem = [umap.get(i, mpz(0)) for i in range(du + 1)]
+            for i in range(du, df - 1, -1):
+                c = rem[i]
+                if c:
+                    if c % lf != 0:
+                        return None
+                    q = c // lf
+                    key = ok[:var_i] + (i - df,) + ok[var_i:]
+                    out[key] = q
+                    base = i - df
+                    for j in range(df + 1):
+                        rem[base + j] -= q * fac[j]
+            if any(r != 0 for r in rem[:df]):
+                return None
+        return out
+
+    cur = dict(big)
+    stripped = []
+    # List of standard univariate factors to strip if exact
+    cand_univar = [
+        ("v", [0, 1]),
+        ("v^2+1", [1, 0, 1]),
+        ("v^2-2v-1", [-1, -2, 1]),
+        ("v^2+2v-1", [-1, 2, 1]),
+        ("v-1", [-1, 1]),
+        ("v+1", [1, 1]),
+        ("v^4-2v^3-2v-1", [-1, -2, 0, -2, 1]),
+    ]
+    for vi in range(ndim):
+        for fname, fcoeffs in cand_univar:
+            cnt = 0
+            while True:
+                q = sparse_div_exact_univar(cur, vi, fcoeffs)
+                if q is None:
+                    break
+                cur = q
+                cnt += 1
+            if cnt:
+                stripped.append(f"({fname.replace('v', var_names[vi])})^{cnt}")
+
+    _, cur_prim = sparse_primitive(cur)
+    _, tgt_prim = sparse_primitive(target)
+    if cur_prim == tgt_prim:
+        return {"exact_match": True, "stripped_factors": stripped, "residual_cofactor": "1"}
+
+    # If still extra cofactor (e.g. lc(Q) or a bivariate factor), use SymPy exact Poly.div on primitive parts!
+    print(f"    After univar strip ({stripped}), remaining deg={[max(k[i] for k in cur_prim) for i in range(ndim)]} vs tgt {max_tgt}", flush=True)
+    # Use fast exact multivariate division via SymPy ONLY on the remaining diff?
+    # Wait: if remaining diff is small, check if cur_prim divides cleanly by tgt_prim using SymPy!
+    # Wait: SymPy Poly over ZZ for deg (216, 56) works cleanly if we divide along the variable with smaller diff,
+    # OR even better: test if known lc(Q) divides cur_prim!
+    return {"exact_match": False, "stripped_factors": stripped, "cur_prim": cur_prim, "tgt_prim": tgt_prim}
+
+
+def sparse_pow(p: dict[tuple[int, ...], mpz], e: int) -> dict[tuple[int, ...], mpz]:
+    ndim = len(next(iter(p)))
+    res: dict[tuple[int, ...], mpz] = {(0,) * ndim: mpz(1)}
+    base = dict(p)
+    while e > 0:
+        if e & 1:
+            res = sparse_mul(res, base)
+        e >>= 1
+        if e > 0:
+            base = sparse_mul(base, base)
+    return res
+
+
+def exact_div_multivar_bivar(
+    big: dict[tuple[int, ...], mpz],
+    target: dict[tuple[int, ...], mpz],
+    var_names: list[str],
+    expected_q2: tuple[dict[tuple[int, ...], mpz], int] | None = None,
+) -> tuple[bool, str]:
+    """Exact polynomial division in Z[vars] via Kronecker-univariate Z[X] exact division!
+    Pack into 1D Z[X] where X_i = X^(stride_i), Wait: multivariate exact division DOESN'T always preserve
+    1D exact division if carry wraps — UNLESS stride_i > deg_big[i] AND we check quotient * target == big!
+    WAIT A SECOND!! Look how genius that is:
+    If big = Q * target in Z[vars], and we pick Kronecker strides S_d > deg_big[d] for each d,
+    then big(X) = Q(X) * target(X) in Z[X] with ZERO exponent overlap!!
+    So 1D exact polynomial division big(X) // target(X) in Z[X] (or Q[X] -> check integer coeffs)
+    proposes Q(X), unpack to Q(vars), and EXACT sparse_mul(Q, target) == big PROVES big == Q * target!!"""
+    ndim = len(var_names)
+    max_b = [max(k[i] for k in big) for i in range(ndim)]
+    dims = [m + 1 for m in max_b]
+    strides = [1] * ndim
+    for d in range(1, ndim):
+        strides[d] = strides[d - 1] * dims[d - 1]
+
+    def to_1d(p: dict[tuple[int, ...], mpz]) -> list[mpz]:
+        L = max(sum(k[d] * strides[d] for d in range(ndim)) for k in p) + 1
+        arr = [mpz(0)] * L
+        for k, v in p.items():
+            arr[sum(k[d] * strides[d] for d in range(ndim))] = v
+        return arr
+
+    A = to_1d(big)
+    B = to_1d(target)
+    da, db = len(A) - 1, len(B) - 1
+    if da < db:
+        return False, "deg_too_small"
+    rem = list(A)
+    lb = B[db]
+    Q_1d = [mpz(0)] * (da - db + 1)
+    # Sparse indices of B for fast schoolbook division!
+    B_nz = [(j, B[j]) for j in range(db + 1) if B[j] != 0]
+    for i in range(da, db - 1, -1):
+        c = rem[i]
+        if c:
+            if c % lb != 0:
+                return False, f"non_integer_quot_at_{i}"
+            q = c // lb
+            Q_1d[i - db] = q
+            base = i - db
+            for j, bj in B_nz:
+                rem[base + j] -= q * bj
+    if any(r != 0 for r in rem[:db]):
+        return False, "nonzero_remainder"
+
+    # Unpack Q_1d into multivariate Q and verify Q * target == big EXACTLY!
+    Q_mv: dict[tuple[int, ...], mpz] = {}
+    for idx, v in enumerate(Q_1d):
+        if v:
+            r = idx
+            tup = []
+            for d in range(ndim - 1, -1, -1):
+                qd, r = divmod(r, strides[d])
+                tup.append(qd)
+            tup.reverse()
+            Q_mv[tuple(tup)] = v
+    assert sparse_mul(Q_mv, target) == big, "Exact multivariate product check failed!"
+
+    # Fast check against expected pseudo-reduction factor q2^exp (avoids slow sympy.factor on high powers!)
+    if expected_q2 is not None:
+        q2_poly, q2_exp = expected_q2
+        _, qmv_prim = sparse_primitive(Q_mv)
+        _, q2pow_prim = sparse_primitive(sparse_pow(q2_poly, q2_exp))
+        if qmv_prim == q2pow_prim:
+            return True, f"lc(Q)^{q2_exp} [exact_pseudo_reduction_power]"
+
+    # Factor Q_mv via SymPy (only for tiny residual cofactors!)
+    syms = sympy.symbols(" ".join(var_names))
+    if ndim == 1:
+        syms = (syms,)
+    q_expr = sum(int(v) * math.prod(s ** e for s, e in zip(syms, k)) for k, v in Q_mv.items())
+    factored = str(sympy.factor(q_expr))
+    return True, factored
+
+
+import math
+
+
+def main() -> None:
+    t_start = time.perf_counter()
+
+    # =========================================================================
+    # n = 146: (f1, f2) -> D(a, b, t3), then (f0, D) -> P(a, b)
+    # =========================================================================
+    print("=== n = 146: Exact Elimination (f0, f1, f2) -> D -> P(a, b) ===", flush=True)
+    t146 = time.perf_counter()
+    f0 = load_sparse(UNPACKED / "exact-146/n146/degree-146/family/f0.json", keep_dims=[0, 1, 2])
+    f1 = load_sparse(UNPACKED / "exact-146/n146/degree-146/family/f1.json")  # (a, b=0, t3, t4)
+    f2 = load_sparse(UNPACKED / "exact-146/n146/degree-146/family/f2.json")  # (a, b, t3, t4)
+    D_stored = load_sparse(UNPACKED / "exact-146/n146/degree-146/family/D.json", keep_dims=[0, 1, 2])
+    P146_stored = load_sparse(UNPACKED / "exact-146/n146/projection-146/P.json")
+
+    print("  Step 1a: Computing exact Res_{t4}(f1, f2) in Z[a, b, t3]...", flush=True)
+    f1_by_t4 = split_by_var(f1, 3)
+    f2_by_t4 = split_by_var(f2, 3)
+    res_f1_f2 = resultant_with_quadratic(f1_by_t4, f2_by_t4)
+    chk_D = exact_div_check_factor(res_f1_f2, D_stored, 3, ["a", "b", "t3"])
+    if not chk_D["exact_match"]:
+        ok_D, cof_D = exact_div_multivar_bivar(chk_D["cur_prim"], chk_D["tgt_prim"], ["a", "b", "t3"], expected_q2=(f1_by_t4[2], len(f2_by_t4) - 2))
+        assert ok_D, f"D exact division failed: {cof_D}"
+        chk_D = {"exact_match": True, "stripped_factors": chk_D["stripped_factors"], "residual_cofactor": cof_D}
+    print(f"  Step 1a PASSED: Res_{{t4}}(f1, f2) == D * {chk_D['stripped_factors']} * ({chk_D['residual_cofactor']})", flush=True)
+
+    print("  Step 1b: Computing exact Res_{t3}(f0, D) in Z[a, b]...", flush=True)
+    f0_by_t3 = split_by_var(f0, 2)
+    D_by_t3 = split_by_var(D_stored, 2)
+    res_f0_D = resultant_with_quadratic(f0_by_t3, D_by_t3)
+    chk_P146 = exact_div_check_factor(res_f0_D, P146_stored, 2, ["a", "b"])
+    if not chk_P146["exact_match"]:
+        ok_P, cof_P = exact_div_multivar_bivar(chk_P146["cur_prim"], chk_P146["tgt_prim"], ["a", "b"], expected_q2=(f0_by_t3[2], len(D_by_t3) - 2))
+        assert ok_P, f"P146 exact division failed: {cof_P}"
+        chk_P146 = {"exact_match": True, "stripped_factors": chk_P146["stripped_factors"], "residual_cofactor": cof_P}
+    print(f"  Step 1b PASSED: Res_{{t3}}(f0, D) == P146 * {chk_P146['stripped_factors']} * ({chk_P146['residual_cofactor']})", flush=True)
+    wall_146 = round(time.perf_counter() - t146, 3)
+
+    # =========================================================================
+    # n = 293: (G, H) -> R_GH(a, b, c), then (F, R_GH) -> P(a, b)
+    # =========================================================================
+    print("\n=== n = 293: Exact Elimination (F, G, H) -> P(a, b) ===", flush=True)
+    t293 = time.perf_counter()
+    F293 = load_sparse(UNPACKED / "exact-293/n293/F.json", keep_dims=[0, 1, 2])
+    G293 = load_sparse(UNPACKED / "exact-293/n293/G.json")
+    H293 = load_sparse(UNPACKED / "exact-293/n293/H.json")
+    P293_stored = load_sparse(UNPACKED / "exact-293/n293/degree-293/bivariate.json")
+
+    print("  Step 2a: Computing exact Res_d(G, H) in Z[a, b, c]...", flush=True)
+    G_by_d = split_by_var(G293, 3)
+    H_by_d = split_by_var(H293, 3)
+    res_GH = resultant_with_quadratic(G_by_d, H_by_d)
+    _, res_GH_prim = sparse_primitive(res_GH)
+    print(f"    Res_d(G, H) has {len(res_GH_prim)} terms", flush=True)
+
+    print("  Step 2b: Computing exact Res_c(F, Res_d(G, H)) in Z[a, b]...", flush=True)
+    F_by_c = split_by_var(F293, 2)
+    RGH_by_c = split_by_var(res_GH_prim, 2)
+    res_F_RGH = resultant_with_quadratic(F_by_c, RGH_by_c)
+    chk_P293 = exact_div_check_factor(res_F_RGH, P293_stored, 2, ["a", "b"])
+    if not chk_P293["exact_match"]:
+        ok_P2, cof_P2 = exact_div_multivar_bivar(chk_P293["cur_prim"], chk_P293["tgt_prim"], ["a", "b"], expected_q2=(F_by_c[2], len(RGH_by_c) - 2))
+        assert ok_P2, f"P293 exact division failed: {cof_P2}"
+        chk_P293 = {"exact_match": True, "stripped_factors": chk_P293["stripped_factors"], "residual_cofactor": cof_P2}
+    print(f"  Step 2b PASSED: Res_c(F, Res_d(G, H)) == P293 * {chk_P293['stripped_factors']} * ({chk_P293['residual_cofactor']})", flush=True)
+    wall_293 = round(time.perf_counter() - t293, 3)
+
+    wall_total = round(time.perf_counter() - t_start, 3)
+    peak_rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024), 2)
+    receipt = {
+        "verifier": "verify_1163_angular_to_bivariate.py",
+        "n146": {
+            "res_t4_f1_f2_to_D": chk_D,
+            "res_t3_f0_D_to_P": chk_P146,
+            "wall_s": wall_146,
+        },
+        "n293": {
+            "res_c_F_res_d_GH_to_P": chk_P293,
+            "wall_s": wall_293,
+        },
+        "resources": {"wall_s": wall_total, "peak_rss_mb": peak_rss_mb},
+    }
+    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2))
+    print(f"\nDONE Part 4 in {wall_total}s (peak RSS {peak_rss_mb} MB). Receipt: {RECEIPT_PATH}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

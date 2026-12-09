@@ -15137,6 +15137,43 @@ sources:
   notes: MIT licence; four upstream ZIP archives (57,826,763 bytes total) remain external and digest-pinned
     under OR-18. T-375 registers all 95 active non-T-180 counts at V3/C3 (S4), with 60 T-180 rows, 2 wand125
     V0-base rows (28, 42), and 9 T-362/T-367-superseded rows strictly excluded.
+- id: de-winter-n146-n293-exact-sides-2026-12-08
+  title: Joost de Winter’s exact irreducible minimal side polynomials, S_d Galois groups, and contact obstructions for T-187 (n = 146) and T-271 (n = 293)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/ea30ecbcba55d850a79e73ada272201b958922dc
+  local: resources/web/de-winter-n146-n293-exact-sides-2026-12-08/
+  source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+  scope:
+    n_values:
+    - 146
+    - 293
+  reviewed: '2026-12-08'
+  source_date: '2026-12-08'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-146.md
+  - frontier/n-293.md
+  - resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+  - resources/web/de-winter-1163-review-2026-12-08/README.md
+  - docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+  evidence:
+  - E-n146-de-winter-1163-exact-side-report
+  - E-n146-de-winter-1163-review-exact-side
+  - E-n293-de-winter-1163-exact-side-report
+  - E-n293-de-winter-1163-review-exact-side
+  notes: >-
+    T-376 (n = 146, degree 2,128, S_2128, 35-tile/24-contact obstruction) and T-377
+    (n = 293, degree 2,717, S_2717, 3 non-physical real conjugates excluded, disjoint
+    20-tile/18-contact global fold obstruction) register Joost de Winter's exact
+    algebraic characterizations of Evan Daniel's standing houses T-187 and T-271 at
+    V3/C3, S3. Every load-bearing step was independently and deterministically verified
+    clean-room by the blind Stage 4 review of 8 December 2026 with zero python-flint
+    and zero Monte Carlo steps (22/22 sharp negative controls rejected). Bulk archives
+    attachments/exact-146.zip (6,049,573 bytes) and attachments/exact-293.zip
+    (5,282,187 bytes) are pinned by commit and SHA-256 only under OR-18. Unrequested
+    n293-local/ inside exact-293.zip is excluded from #1163 registration (review F-3).
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1139** evidence records. **668** are formal; **653** of those were established here. **27** are samples, counted separately.
-- **437** rest on an argument made elsewhere, of which **8** have been read by nobody here.
+- **1143** evidence records. **670** are formal; **655** of those were established here. **27** are samples, counted separately.
+- **439** rest on an argument made elsewhere, of which **8** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1162,13 +1162,17 @@ results, it is a statement about what this repository has itself examined.
 | `E-de-winter-1060-lower-report` | 94 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | `V-de-winter-1060-lower-suite` |
 | `E-de-winter-1060-lower-replay` | 95 | lower-bound | verified | strict inequalities only | here | - | previously-published | producer’s code | full, 95 of 95: all 95 active non-T-180 #1060 Attachment D lower-bound counts across all 6 proof families and 15 sub-families | `V-de-winter-1060-lower-suite`, `V-de-winter-1060-review-clean-premises` |
 | `E-de-winter-1060-review-premises` | 0 | lower-bound | verified | strict inequalities only | here | - | previously-published | not applicable | full, 95 of 95: all 95 active #1060 counts' exact premises, 86,256 parallel-chord boxes, n = 279 Abel sum, mixed gaps/overrides, T-266 binding, and 12 negative controls | `V-de-winter-1060-review-clean-premises` |
+| `E-n146-de-winter-1163-exact-side-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-n146-de-winter-1163-review-exact-side` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | `V-de-winter-1163-review-polys`, `V-de-winter-1163-review-geometry`, `V-de-winter-1163-review-resultant`, `V-de-winter-1163-review-angular`, `V-de-winter-1163-review-standing` |
+| `E-n293-de-winter-1163-exact-side-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-n293-de-winter-1163-review-exact-side` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | `V-de-winter-1163-review-polys`, `V-de-winter-1163-review-geometry`, `V-de-winter-1163-review-resultant`, `V-de-winter-1163-review-angular`, `V-de-winter-1163-review-bisection`, `V-de-winter-1163-review-standing` |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 436, verified 691
-- **method**: exact-algebraic 409, interval-certified 258, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 14, reported 436
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1073
-- **relationship to the producer's code**: generator 7, independent-implementation 449, not-applicable 47, same-implementation 571, shared-components 59, unknown-historical 6
+- **assurance**: numerically-checked 12, reported 438, verified 693
+- **method**: exact-algebraic 411, interval-certified 258, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 4, published-proof 14, reported 438
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1077
+- **relationship to the producer's code**: generator 7, independent-implementation 451, not-applicable 47, same-implementation 573, shared-components 59, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 
