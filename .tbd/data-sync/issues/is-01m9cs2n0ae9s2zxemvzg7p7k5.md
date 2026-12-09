@@ -3,17 +3,22 @@ type: is
 id: is-01m9cs2n0ae9s2zxemvzg7p7k5
 title: "Intake #1163: register exact sides, minimal polynomials, and S_d Galois groups for n = 146 (deg 2,128) and n = 293 (deg 2,717)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: antigravity-coordinator
 labels: []
 dependencies: []
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-09T06:50:26.185Z
-updated_at: 2026-12-09T08:13:11.083Z
+updated_at: 2026-12-09T14:03:20.354Z
 started_at: 2026-12-09T06:50:27.168Z
+closed_at: 2026-12-09T14:03:20.354Z
+close_reason: "T-376 (n=146, deg-2128, S_2128) and T-377 (n=293, deg-2717, S_2717) verified blind clean-room to V3/C3 and merged in PR #1170 (live on squaremath.org); Stage 7 reply posted, #1163 closed, receipt merged in PR #1174, and watch link cleared in PR #1176."
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
