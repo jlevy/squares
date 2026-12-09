@@ -1,0 +1,207 @@
+{
+  "format": "cleanroom-one-axis-full-n20-v1",
+  "status": "complete-one-axis-equal-magnitude-verified",
+  "theorem": {
+    "n": 20,
+    "claim": "No packing of 20 unit squares with 1 board-aligned square and 19 independently signed equal-magnitude tilts at 0 <= tan(theta/2) <= 1/24 fits in a square of side S < 5; at theta = 0, the 4x5 grid achieves S = 5.",
+    "angle_domain": "0 <= tan(theta/2) <= 1/24 (approx 4.771888 deg)",
+    "mira_cult_dependency": false
+  },
+  "inputs": {
+    "one_axis_24.json.gz": {
+      "file": "one_axis_24.json.gz",
+      "stored_bytes": 26877,
+      "stored_sha256": "451b1116cf5b6eaa78ecc8233ee4e4c931537e6dfd3bd4fba2a6d91b1922d257",
+      "raw_bytes": 427596,
+      "raw_sha256": "774cf1ffc704886c9ff3802600dc7d112ef87b25024d7147176bc2af4f14ee9f"
+    },
+    "case-clauses.json.gz": {
+      "file": "case-clauses.json.gz",
+      "stored_bytes": 785142,
+      "stored_sha256": "916f3c5692170312257d014126b6f64a4154648f0b474040ca7c771a97785808",
+      "raw_bytes": 24888016,
+      "raw_sha256": "d7dd3ba492405d5b9a61dbd6a18a21164dc9c18b9b1b64d6d4633de6c9f40237"
+    },
+    "path-covariance.json.gz": {
+      "file": "path-covariance.json.gz",
+      "stored_bytes": 208695,
+      "stored_sha256": "3485f7e20e375fa686eb7426d75cccb26d95c41520d15984c7af63acb61a7509",
+      "raw_bytes": 1489518,
+      "raw_sha256": "2a9a4d4df1c2e42b345225ebb1dfc5417c3a121e1562056e3a2d30456a533a90"
+    },
+    "graph-pilot.json.gz": {
+      "file": "graph-pilot.json.gz",
+      "stored_bytes": 6818,
+      "stored_sha256": "e277730a5ba1db60d486cbc86843b763d1007130a78263994cb8a213c2c0944d",
+      "raw_bytes": 22344,
+      "raw_sha256": "d72757517d73ea27d483b5c10efe65de9b5072753a8b2c879f43ec7ecfe08352"
+    }
+  },
+  "verifier_sha256": "5fe61dabf596ffa09d56afbe93b1aa468420bf6f94cf3a60cba15826568a28e5",
+  "geometric_prerequisites": {
+    "Q": 24,
+    "all_passed": true,
+    "checks": {
+      "d_nonneg_pos_open_left": {
+        "degree": 4,
+        "at_0": "0",
+        "at_invQ": "14329/165888",
+        "strict_all": false
+      },
+      "one_minus_5d_pos": {
+        "degree": 4,
+        "at_0": "1",
+        "at_invQ": "21071/36864",
+        "strict_all": true
+      },
+      "one_minus_32d2_pos": {
+        "degree": 8,
+        "at_0": "1",
+        "at_invQ": "84560728193/110075314176",
+        "strict_all": true
+      },
+      "cu_ge_1": {
+        "degree": 3,
+        "at_0": "0",
+        "at_invQ": "527/6912",
+        "strict_all": false
+      },
+      "H_ge_1": {
+        "degree": 2,
+        "at_0": "0",
+        "at_invQ": "23/288",
+        "strict_all": false
+      },
+      "no_transverse_straight_normal": {
+        "degree": 6,
+        "at_0": "1",
+        "at_invQ": "35359763/63700992",
+        "strict_all": true
+      },
+      "no_backward_normal": {
+        "degree": 6,
+        "at_0": "1",
+        "at_invQ": "29645027/63700992",
+        "strict_all": true
+      },
+      "zero_favored_implication": {
+        "degree": 4,
+        "at_0": "2",
+        "at_invQ": "87607/82944",
+        "strict_all": true
+      }
+    }
+  },
+  "certificate_bank": {
+    "verified_certificates": 576,
+    "distinct_certificates_used": 532,
+    "top_5_certificates_by_hits": [
+      [
+        182,
+        12992
+      ],
+      [
+        328,
+        7936
+      ],
+      [
+        566,
+        6912
+      ],
+      [
+        420,
+        6240
+      ],
+      [
+        522,
+        5891
+      ]
+    ]
+  },
+  "full_enumeration_and_coverage": {
+    "canonical_cases_checked": 3671,
+    "full_census_assignments_via_accepted_D4_orbits": 29368,
+    "zero_model_cases": 1361,
+    "positive_model_cases": 2310,
+    "max_models_in_single_case": 2048,
+    "total_search_nodes": 3671,
+    "total_separation_graphs": 273584,
+    "graphs_covered_by_verified_certs": 273584,
+    "uncovered_graphs": 0,
+    "pilot_16_cases_exact_match": true,
+    "full_model_roster_sha256": "0a52c0d34526f4098a36efe90c640071b3b11f04464ced59c4eae4c13ae1a617",
+    "full_coverage_roster_sha256": "bcad11833be8b2a67f630a063d3c1fbbcce278495d0737e8381c47291f30dddd",
+    "unique_cert_control_witness": {
+      "case_index": 0,
+      "graph_mask": 2113665,
+      "cert_index": 3
+    }
+  },
+  "controls": [
+    {
+      "control": "prereq-cutoff-too-large-Q10",
+      "expected_refusal": "nonnegative",
+      "passed": true
+    },
+    {
+      "control": "cert-altered-margin",
+      "expected_refusal": "rhs-identity",
+      "passed": true
+    },
+    {
+      "control": "cert-negative-multiplier",
+      "expected_refusal": "nonnegative",
+      "passed": true
+    },
+    {
+      "control": "drop-required-cert-3-case-0",
+      "expected_refusal": "uncovered-separation-graph",
+      "passed": true
+    },
+    {
+      "control": "invert-bit-polarity-case-0",
+      "expected_refusal": "uncovered-separation-graph",
+      "passed": true
+    },
+    {
+      "control": "wrong-vertical-zero-favored-sign",
+      "expected_refusal": "uncovered-separation-graph",
+      "passed": true
+    },
+    {
+      "control": "wrong-same-sign-case-0",
+      "expected_refusal": "uncovered-separation-graph",
+      "passed": true
+    },
+    {
+      "control": "omit-rank-rules",
+      "expected_refusal": "uncovered-separation-graph",
+      "passed": true
+    },
+    {
+      "control": "drop-unit-clauses-case-244-spurious-uncovered",
+      "expected_refusal": "uncovered-separation-graph",
+      "passed": true
+    },
+    {
+      "control": "pilot-model-mutation-detected",
+      "expected_refusal": "pilot-model-set-mismatch",
+      "passed": true
+    },
+    {
+      "control": "anchor-index-matches-bruteforce-on-1280-pilot-models",
+      "expected": "accept",
+      "passed": true
+    }
+  ],
+  "control_count": 11,
+  "timings_wall_seconds": {
+    "prerequisites": 0.0004,
+    "bank_reverification": 1.8971,
+    "full_3671_enum_and_coverage": 17.3365,
+    "controls": 0.1091,
+    "total": 19.3431
+  },
+  "cpu_seconds": 6.4823,
+  "peak_rss_bytes": 268976128
+}
