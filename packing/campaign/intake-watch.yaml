@@ -2684,3 +2684,66 @@ repositories:
       Open-issue repository for #1133 (n = 18 restricted case at side 4.82287 with
       transverse B/C separation). Head matches #1133's pin; zero newer commits. Held on
       think-ofho until a packet pins it.
+  # The n = 325..1024 coverage-expansion watch refresh of 9 December 2026 (think-o68y,
+  # epic think-0w2v). Note: https://github.com/RobertBarnettProjects/square-packing
+  # returned Repository not found on 2026-12-09; the watched repository remains
+  # https://github.com/RobertBarnettProjects/square-packing-research (read through
+  # 52cf1cc on 2026-10-12).
+  - url: https://github.com/franciscouzo/square-packing
+    read_through: 712c6a6e9ef58a9521784e6b7e236af813422de7
+    read_on: '2026-12-09'
+    bead: think-7j3r
+    note: >-
+      Refreshed watch read for the n = 325..1024 coverage expansion (think-0w2v). Head
+      remains 712c6a6 (28 October 2026), unchanged since the 31 October n <= 324 read;
+      the tree holds certificates/ (347 top-level .cert files, 5,561 .cert files
+      recursively across best/, extended/, and parents/), certified_bounds.json (10,000
+      entries for n = 1..10000), and KAGGLE.md. Screening, exact verification, and
+      attribution across n = 325..1000 are owned by think-7j3r.
+  - url: https://github.com/Mishapolk/square-packing-records
+    read_through: b637e6cf59c23781c813e8442bfdccb5aa5f3954
+    read_on: '2026-12-09'
+    bead: think-7j3r
+    note: >-
+      Refreshed from the stale 31 October read (52aa267) through head b637e6c (16
+      November 2026, MIT license), whose 13 n <= 324 certificates are already pinned by
+      mishapolk-issue1009-2026-11-16 (T-314 to T-326). The tree holds certificates/
+      (5,622 .cert files across 0000-0999/ to 9000-9999/, including 532 in 0000-0999/
+      and 139 top-level entries), certified_bounds.json (10,000 entries, n = 1..10000),
+      and upper_bounds.json (10,000 entries, n = 1..10000). Screening, exact
+      verification, and attribution across n = 325..1000 are owned by think-7j3r.
+  - url: https://github.com/GeiserX/squares-in-squares
+    read_through: 71e8a1c9323d369bdf30489bb4615ab087426bfc
+    read_on: '2026-12-09'
+    bead: think-7j3r
+    note: >-
+      Added watch read past the geiserx-squares-in-squares-2026-11-18 pin (f822b34)
+      through head 71e8a1c (7 December 2026). Retains CC BY 4.0 data/submission-best.csv.gz
+      (7,437,306 bytes, SHA-256 c4908412...04989, unchanged from f822b34; 500,500 rows
+      covering n = 1..1000, Kaggle round 38a, public score 22.1124018632, requiring
+      attribution to Sergio Fernández Rubio (GeiserX) and NOTICE). Screening, polishing,
+      exact certification on both maintained routes, and attribution across n = 325..1000
+      are owned by think-7j3r.
+  - url: https://github.com/mohsensbu-jpg/square_packing_records_karimi
+    read_through: ad8b094be0785ed47fd90f5b965bc84c077d5bb1
+    read_on: '2026-12-09'
+    note: >-
+      Added watch read for the repository's sole commit ad8b094 (31 October 2026,
+      already pinned and retained whole by karimi-records-2026-10-31). Holds
+      filled_records.csv (5,134 rows, n = 1182..9946), karimi_filled_end_v2.zip (4,571
+      rows, n = 1184..9946), and karimi_two_strip_records_v3_lite.zip (5,308 rows,
+      n = 1182..9944). Every row lies strictly above n = 1024; nothing to import for
+      the n = 325..1024 coverage expansion (think-0w2v).
+  - url: https://github.com/evand/square-packing
+    read_through: 06d9a4590005b3d9a75f71d902584cd2862e57b0
+    read_on: '2026-12-09'
+    bead: think-4nc8
+    note: >-
+      Re-read on 2026-12-09 for the n = 325..1024 coverage expansion (think-0w2v). Head
+      remains 06d9a45 (5 December 2026, MIT license), which adds
+      site/www/data/frontier.json (229,919 bytes, 1,023 cells covering n = 2..1024: 460
+      grid, 201 match, 357 behind, 5 claim-only) and site/www/data/frontier.bin
+      (4,468,665 bytes, 297,911 float32 square poses). Systematic review, primary-source
+      acquisition, exact rational certification on both maintained routes, and
+      attribution for the 406 non-grid n = 325..1024 packings and 5 claim-only entries
+      are owned by think-4nc8.
