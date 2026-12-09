@@ -1,0 +1,13 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records the Stage 7 closing reply receipt and closed state for issue #1112 (T-366
+  V3/C3 promotion live at squaremath.org/result/t-366.html) in
+  packing/campaign/result-requests.yaml and clears the settled think-t610 bead reference
+  from packing/campaign/intake-watch.yaml. No paper prose, figures, or numbers change;
+  no PDF is reprinted and no paper version changes.

@@ -40263,7 +40263,8 @@ issues:
     title: 's(31) ≥ 2989/500 = 5.978 (Hosono''s mixed_n31_L59775 dilated, with an enlarged core): registration request'
     author: wlo2
     opened: '2026-11-26'
-    state: open
+    state: closed
+    closed: '2026-12-09'
     kind: result-report
     triage: done
     summary: >-
@@ -40307,6 +40308,17 @@ issues:
         verification: V0
         confirmation: C1
         status: reviewed
+        position: current
+    - url: https://github.com/jlevy/squares/issues/1112#issuecomment-7552837684
+      date: '2026-12-09'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n31-lower-2989-over-500
+        id: T-366
+        verification: V3
+        confirmation: C3
+        status: confirmed
         position: current
     close_when: >-
       A Stage 7 follow-up reply reporting T-366's promotion to V3/C3 (confirmed, reproduced
