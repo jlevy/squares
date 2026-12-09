@@ -1,0 +1,18 @@
+---
+type: is
+id: is-01m9c61gq7day5dnedgt65myvc
+title: "Phase 4: Build devtools.build_atlas_pose_bundle emitting split quantized binary pose shards (1..324 and 325..1024) and meta.json"
+kind: task
+status: open
+priority: 1
+version: 2
+spec_path: docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md
+labels: []
+dependencies:
+  - type: blocks
+    target: is-01m9c63bpk7p793wyrghvyprsg
+parent_id: is-01m9c5q1syydhfw6v4yw5hx290
+created_at: 2026-12-09T01:17:46.085Z
+updated_at: 2026-12-09T01:18:46.481Z
+---
+Build a deterministic generator (packing/devtools/build_atlas_pose_bundle.py + tests) emitting compact quantized binary pose shards (atlas/poses-1-324.bin and atlas/poses-325-1024.bin) plus atlas/meta.json. Omit trivial grid squares (synthesized in JS from (n, k)), pre-index colors from sqpack/render/color.py (light/dark palette), carry offsets for both Regularized and Original views, and verify byte determinism via --check.

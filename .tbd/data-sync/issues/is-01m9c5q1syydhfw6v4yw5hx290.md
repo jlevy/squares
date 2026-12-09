@@ -1,0 +1,44 @@
+---
+type: is
+id: is-01m9c5q1syydhfw6v4yw5hx290
+title: "Spec: Expand Squares coverage, records, and visuals to n = 1024"
+kind: epic
+status: in_progress
+priority: 1
+version: 26
+spec_path: docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md
+delegate: gemini-coord-n1024-agid01m9
+labels: []
+dependencies: []
+child_order_hints:
+  - is-01m9c5rq4v8mdte76p8v18tq3t
+  - is-01m9c5sr0dcsjyd5xmaf544jkx
+  - is-01m9c5t4reg9krkhdp2c93j8p9
+  - is-01m9c5tf73z8xek9yz42z446ad
+  - is-01m9c5xq7ck5hmhk9th1hy8m53
+  - is-01m9c5y639k2zabzgv3xrsahf7
+  - is-01m9c5ye3t4510048mjyxg67s3
+  - is-01m9c5ytrwzxhhtv3ewhvfehkx
+  - is-01m9c5zrg8sx5728mtzwxrqgn9
+  - is-01m9c602pz6h348d7b4sqvnz4s
+  - is-01m9c60sg9jyg0wtqqey32w0er
+  - is-01m9c61gq7day5dnedgt65myvc
+  - is-01m9c62jfpmh18408sz33ypxre
+  - is-01m9c62xp13c46axpx7nfhtjge
+  - is-01m9c63bpk7p793wyrghvyprsg
+  - is-01m9c64gc5z5cratjdtf6kew29
+  - is-01m9c64ygrp3dyj16h4gtd74fm
+  - is-01m9c65naqp7py56jn4skmemzz
+  - is-01m9c66kbdzywfjnx3v0132yg1
+  - is-01m9c66z9hspzwe5y16xt2yvmf
+  - is-01m9c67brexxg83q7a4j6bys2b
+  - is-01m9c68501jg2jb85nk16b8p2x
+  - is-01m9c68g380yrk6t98zdbdmpkx
+  - is-01m9c696amrppsrnkc2fc27mpe
+hold: null
+hold_until: null
+created_at: 2026-12-09T01:12:03.132Z
+updated_at: 2026-12-09T01:23:41.282Z
+started_at: 2026-12-09T01:23:41.262Z
+---
+Top-level epic for expanding the Squares Project case corpus, records, interactive homepage/atlas/workbench visuals, and print PDF poster from n = 1..324 to n = 1..1024 across five phases (spec: docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md). Covers Phase 1 scale prerequisites & source audit tool, Phase 2 systematic external source review & Evan Daniel / Kaggle / GeiserX / classical record assembly, Phase 3 corpus widening with OR-18 hosted shards & CI gates, Phase 4 Canvas 2D tiled/LOD homepage visuals with per-page max-n toggle & workbench scaling, and Phase 5 n=1..1024 vector PDF poster.
