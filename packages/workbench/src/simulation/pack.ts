@@ -21,6 +21,7 @@ import {
   simulationSnapshot,
   translateSimulation,
 } from "./kernel.ts";
+import { cloneRelationMask, type RelationMask, validateRelationMask } from "./relation.ts";
 
 const QUARTER_TURN = Math.PI / 2;
 // Best admission uses a fixed simulation cadence, independent of browser frame batches.
@@ -83,7 +84,7 @@ export interface PackConfiguration {
   reference: { pairIndex: number; recordSide: number } | null;
   pairLaw: AtlasLaw;
   wallLaw: AtlasLaw;
-  relatedMask: Uint8Array | null;
+  relatedMask: RelationMask | null;
   physics: PackPhysicsConfiguration;
   anneal: PackAnnealConfiguration;
   growth: PackGrowthConfiguration;
@@ -200,7 +201,7 @@ export interface PackAdvanceOptions {
 export interface PackRunUpdate {
   pairLaw: AtlasLaw;
   wallLaw: AtlasLaw;
-  relatedMask: Uint8Array | null;
+  relatedMask: RelationMask | null;
   physics: Pick<PackPhysicsConfiguration, "jiggle" | "jiggleTorque">;
   anneal: Pick<PackAnnealConfiguration, "amplitude" | "decayPower">;
   growth: PackGrowthConfiguration;
@@ -260,7 +261,7 @@ function cloneConfiguration(configuration: PackConfiguration): PackConfiguration
     reference: configuration.reference === null ? null : { ...configuration.reference },
     pairLaw: { ...configuration.pairLaw },
     wallLaw: { ...configuration.wallLaw },
-    relatedMask: configuration.relatedMask?.slice() ?? null,
+    relatedMask: cloneRelationMask(configuration.relatedMask),
     physics: { ...configuration.physics, jiggleHz: [...configuration.physics.jiggleHz] },
     anneal: { ...configuration.anneal },
     growth: { ...configuration.growth },
@@ -302,12 +303,7 @@ function validateConfiguration(configuration: PackConfiguration): void {
   configuration.targets?.forEach((pose, index) => {
     validatePose(pose, `target pose ${index}`);
   });
-  if (
-    configuration.relatedMask !== null &&
-    configuration.relatedMask.length !== configuration.n ** 2
-  ) {
-    throw new RangeError("Pack relationship mask must be n by n");
-  }
+  validateRelationMask(configuration.relatedMask, configuration.n, "Pack relationship mask");
   validateLaw(configuration.pairLaw, "pair law");
   validateLaw(configuration.wallLaw, "wall law");
   const { physics, anneal, growth, container, stationarity } = configuration;
@@ -501,7 +497,7 @@ export function updatePackRun(run: PackRun, update: PackRunUpdate): void {
   const candidate = cloneConfiguration(run.configuration);
   candidate.pairLaw = { ...update.pairLaw };
   candidate.wallLaw = { ...update.wallLaw };
-  candidate.relatedMask = update.relatedMask?.slice() ?? null;
+  candidate.relatedMask = cloneRelationMask(update.relatedMask);
   candidate.physics.jiggle = update.physics.jiggle;
   candidate.physics.jiggleTorque = update.physics.jiggleTorque;
   candidate.anneal.amplitude = update.anneal.amplitude;

@@ -1,9 +1,51 @@
 // Input-independent application startup: load and validate the published corpus before
 // starting the application. The offline candidate continues to carry its own corpus.
-import { type Corpus, decodeCorpus } from "./data/corpus.ts";
+import {
+  assembleShardedCorpus,
+  type Corpus,
+  type CorpusShardDescriptor,
+  decodeCorpus,
+  decodeCorpusIndex,
+  isCorpusIndex,
+} from "./data/corpus.ts";
 
 export interface CorpusGlobal {
   __SQUARES_CORPUS__?: Corpus | undefined;
+}
+
+async function sha256Hex(bytes: ArrayBuffer): Promise<string> {
+  const subtle = globalThis.crypto?.subtle;
+  if (subtle === undefined) {
+    throw new Error("SHA-256 verification requires WebCrypto support.");
+  }
+  const digest = await subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+async function fetchShard(
+  descriptor: CorpusShardDescriptor,
+  indexUrl: URL,
+  origin: string,
+): Promise<unknown> {
+  const shardUrl = new URL(descriptor.path, indexUrl);
+  if (shardUrl.origin !== origin) {
+    throw new Error("The packing data must be served by this site.");
+  }
+  const response = await fetch(shardUrl);
+  if (!response.ok) {
+    throw new Error(
+      `Packing data shard ${descriptor.path} request failed (HTTP ${response.status}).`,
+    );
+  }
+  if (descriptor.sha256 !== undefined) {
+    const bytes = await response.arrayBuffer();
+    const actual = await sha256Hex(bytes);
+    if (actual !== descriptor.sha256) {
+      throw new Error(`Packing data shard ${descriptor.path} failed its SHA-256 check.`);
+    }
+    return JSON.parse(new TextDecoder().decode(bytes)) as unknown;
+  }
+  return (await response.json()) as unknown;
 }
 
 export async function loadCorpus(url: URL, origin = location.origin): Promise<Corpus> {
@@ -14,7 +56,15 @@ export async function loadCorpus(url: URL, origin = location.origin): Promise<Co
   if (!response.ok) {
     throw new Error(`Packing data request failed (HTTP ${response.status}).`);
   }
-  return decodeCorpus(await response.json());
+  const payload: unknown = await response.json();
+  if (isCorpusIndex(payload)) {
+    const index = decodeCorpusIndex(payload);
+    const shards = await Promise.all(
+      index.shards.map((descriptor) => fetchShard(descriptor, url, origin)),
+    );
+    return assembleShardedCorpus(index, shards);
+  }
+  return decodeCorpus(payload);
 }
 
 export function attachCorpusHandoff(

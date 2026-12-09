@@ -30,9 +30,11 @@ from __future__ import annotations
 
 import argparse
 import base64
+import copy
 import hashlib
 import json
 import math
+import os
 import re
 import subprocess
 import sys
@@ -74,6 +76,12 @@ KATEX_FONTS = (
 )
 
 N_MAX = 324
+MAX_SUPPORTED_N = 1024
+CORPUS_SCHEMA = "squares.workbench.corpus/v1"
+CORPUS_SHARD_INDEX_SCHEMA = "squares.workbench.corpus-index/v1"
+CORPUS_SHARD_SCHEMA = "squares.workbench.corpus-shard/v1"
+MATCH_CACHE_SCHEMA = "squares.workbench.match-cache/v1"
+DEFAULT_SHARD_BOUNDS = (324, 600, 1024)
 
 # Square-level cost: squared centre distance in container-normalised coordinates plus an
 # angle term. ANGLE_WEIGHT is stated in unit-square units squared: a full 45 degree turn
@@ -903,6 +911,227 @@ def match_pair(
     }
 
 
+def _match_params_digest() -> str:
+    params = {
+        "angle_weight": ANGLE_WEIGHT,
+        "rotation_tolerance_deg": ROTATION_TOLERANCE_DEG,
+        "move_tolerance": MOVE_TOLERANCE,
+        "cluster_angle_tol": CLUSTER_ANGLE_TOL,
+        "cluster_gap_tol": CLUSTER_GAP_TOL,
+        "block_residual_tol": BLOCK_RESIDUAL_TOL,
+        "block_min": BLOCK_MIN,
+        "block_slide_max": BLOCK_SLIDE_MAX,
+        "block_drift_tol": BLOCK_DRIFT_TOL,
+        "block_discount": BLOCK_DISCOUNT,
+        "individual_penalty": INDIVIDUAL_PENALTY,
+        "block_hough_top": BLOCK_HOUGH_TOP,
+        "block_refit_rounds": BLOCK_REFIT_ROUNDS,
+        "block_max_transforms": BLOCK_MAX_TRANSFORMS,
+        "new_tie_tol": NEW_TIE_TOL,
+        "new_bonus": NEW_BONUS,
+        "contact_badness": CONTACT_BADNESS,
+        "crossing_tol": CROSSING_TOL,
+        "new_rule": NEW_RULE,
+    }
+    raw = json.dumps(params, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+MATCH_PARAMS_DIGEST = _match_params_digest()
+
+
+def frame_digest(witness: dict[str, Any], rendering: list[dict[str, Any]]) -> str:
+    """Deterministic SHA-256 digest of everything in frame `n` that affects pair matching."""
+    canonical = {
+        "n": witness["n"],
+        "side": witness["side"],
+        "representation": witness.get("representation"),
+        "squares": [[float(x), float(y), float(angle)] for x, y, angle in witness["squares"]],
+        "keys": [list(key) if isinstance(key, tuple) else key for key in witness["keys"]],
+        "rendering": [
+            {
+                "contacts": int(row["contacts"]),
+                "angle_class": int(row["angle_class"]),
+                "contact_ids": [int(cid) for cid in row["contact_ids"]],
+            }
+            for row in rendering
+        ],
+    }
+    raw = json.dumps(canonical, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def match_cache_key_digest(
+    n: int,
+    prev_sha256: str,
+    next_sha256: str,
+    *,
+    recorded_shared: bool = False,
+) -> str:
+    """Deterministic SHA-256 filename key for `(n, sha256(frame_n), sha256(frame_{n+1}))`."""
+    payload = {
+        "schema": MATCH_CACHE_SCHEMA,
+        "params_digest": MATCH_PARAMS_DIGEST,
+        "n": n,
+        "prev_sha256": prev_sha256,
+        "next_sha256": next_sha256,
+        "recorded_shared": recorded_shared,
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _normalize_match(match: dict[str, Any]) -> dict[str, Any]:
+    copied = copy.deepcopy(match)
+    clusters = copied.get("clusters")
+    if isinstance(clusters, list) and len(clusters) == 2:
+        copied["clusters"] = (int(clusters[0]), int(clusters[1]))
+    return copied
+
+
+class MatchCache:
+    """Deterministic memory + optional disk cache for per-pair Hungarian match results.
+
+    Entries are keyed by `(n, sha256(frame_n), sha256(frame_{n+1}))` together with the
+    recorded-shared flag and matching parameter digest, so rebuilding an `n = 1..1024`
+    corpus skips recomputing unchanged transition pairs while invalidating automatically
+    whenever either endpoint frame or the matcher parameters change.
+    """
+
+    def __init__(self, cache_dir: Path | None = None) -> None:
+        self.cache_dir = cache_dir
+        self._memory: dict[tuple[int, str, str, bool], dict[str, Any]] = {}
+        self.hits = 0
+        self.misses = 0
+        self.memory_hits = 0
+        self.disk_hits = 0
+
+    def entry_path(
+        self,
+        n: int,
+        prev_sha256: str,
+        next_sha256: str,
+        *,
+        recorded_shared: bool = False,
+    ) -> Path | None:
+        if self.cache_dir is None:
+            return None
+        digest = match_cache_key_digest(
+            n, prev_sha256, next_sha256, recorded_shared=recorded_shared
+        )
+        return self.cache_dir / f"pair-{n:04d}-{digest[:24]}.json"
+
+    def get(
+        self,
+        n: int,
+        prev_sha256: str,
+        next_sha256: str,
+        *,
+        recorded_shared: bool = False,
+    ) -> dict[str, Any] | None:
+        key = (n, prev_sha256, next_sha256, recorded_shared)
+        cached = self._memory.get(key)
+        if cached is not None:
+            self.hits += 1
+            self.memory_hits += 1
+            return _normalize_match(cached)
+        path = self.entry_path(n, prev_sha256, next_sha256, recorded_shared=recorded_shared)
+        if path is None or not path.is_file():
+            return None
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except OSError, json.JSONDecodeError:
+            return None
+        if (
+            not isinstance(doc, dict)
+            or doc.get("schema") != MATCH_CACHE_SCHEMA
+            or doc.get("params_digest") != MATCH_PARAMS_DIGEST
+            or doc.get("n") != n
+            or doc.get("prev_sha256") != prev_sha256
+            or doc.get("next_sha256") != next_sha256
+            or doc.get("recorded_shared") != recorded_shared
+            or not isinstance(doc.get("match"), dict)
+        ):
+            return None
+        normalized = _normalize_match(doc["match"])
+        self._memory[key] = normalized
+        self.hits += 1
+        self.disk_hits += 1
+        return _normalize_match(normalized)
+
+    def put(
+        self,
+        n: int,
+        prev_sha256: str,
+        next_sha256: str,
+        match: dict[str, Any],
+        *,
+        recorded_shared: bool = False,
+    ) -> None:
+        key = (n, prev_sha256, next_sha256, recorded_shared)
+        normalized = _normalize_match(match)
+        self._memory[key] = normalized
+        path = self.entry_path(n, prev_sha256, next_sha256, recorded_shared=recorded_shared)
+        if path is None:
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        serializable = copy.deepcopy(normalized)
+        if isinstance(serializable.get("clusters"), tuple):
+            serializable["clusters"] = list(serializable["clusters"])
+        envelope = {
+            "schema": MATCH_CACHE_SCHEMA,
+            "params_digest": MATCH_PARAMS_DIGEST,
+            "n": n,
+            "prev_sha256": prev_sha256,
+            "next_sha256": next_sha256,
+            "recorded_shared": recorded_shared,
+            "match": serializable,
+        }
+        body = json.dumps(envelope, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+        fd, tmp_name = tempfile.mkstemp(prefix=f".{path.name}.", dir=path.parent)
+        tmp_path = Path(tmp_name)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as handle:
+                handle.write(body)
+            tmp_path.replace(path)
+        except Exception:
+            tmp_path.unlink(missing_ok=True)
+            raise
+
+    def match_pair(
+        self,
+        prev: dict[str, Any],
+        nxt: dict[str, Any],
+        prev_render: list[dict[str, Any]],
+        nxt_render: list[dict[str, Any]],
+        manifest_entry_next: dict[str, Any],
+        *,
+        manifest_entry_previous: dict[str, Any],
+        prev_sha256: str | None = None,
+        next_sha256: str | None = None,
+    ) -> dict[str, Any]:
+        n = int(prev["n"])
+        left_digest = (
+            prev_sha256 if prev_sha256 is not None else frame_digest(prev, prev_render)
+        )
+        right_digest = next_sha256 if next_sha256 is not None else frame_digest(nxt, nxt_render)
+        recorded = recorded_shared_picture(manifest_entry_previous, manifest_entry_next)
+        hit = self.get(n, left_digest, right_digest, recorded_shared=recorded)
+        if hit is not None:
+            return hit
+        self.misses += 1
+        computed = match_pair(
+            prev,
+            nxt,
+            prev_render,
+            nxt_render,
+            manifest_entry_next,
+            manifest_entry_previous=manifest_entry_previous,
+        )
+        self.put(n, left_digest, right_digest, computed, recorded_shared=recorded)
+        return computed
+
+
 # ------------------------------------------------------------------------ motion and statistics
 
 
@@ -1086,11 +1315,11 @@ def pair_stats(prev: dict, nxt: dict, match: dict) -> dict:
     }
 
 
-def identity_chain(matches: dict[int, dict]) -> dict[int, list[int]]:
+def identity_chain(matches: dict[int, dict], *, n_max: int = N_MAX) -> dict[int, list[int]]:
     """For each n, the global identity of every positional square: identity k is born as the new
     square of step k and follows the per-pair maps ever after."""
     identities = {1: [1]}
-    for n in range(1, N_MAX):
+    for n in range(1, n_max):
         match = matches[n]
         nxt = [0] * (n + 1)
         for i, j in enumerate(match["map"]):
@@ -1376,14 +1605,17 @@ def _corrects_tag(value: Any, where: str, bound: str) -> str | None:
 
 
 def load_citations(
-    path: Path = CITATIONS, facts: dict[str, dict] | None = None
+    path: Path = CITATIONS,
+    facts: dict[str, dict] | None = None,
+    *,
+    n_max: int = N_MAX,
 ) -> dict[str, Any]:
     """The stage's citations: the file's digest, and per n its lower and upper bound's source
     and the frontier case record that holds them.
 
     Absent, the page has nothing to cite and says so with a null digest; present, the file is
     admitted whole or the build stops, because a line the stage draws is a claim about who
-    established a bound. Every n from 1 to `N_MAX` has one entry, in order, naming its own
+    established a bound. Every n from 1 to `n_max` has one entry, in order, naming its own
     record, `n-017` for `packing/frontier/n-017.md`. An n that cites neither
     bound is left out of what the page carries. Where `facts` is given, each cited value must be
     the number the stage's bound line draws for that bound, so the section never cites a bound
@@ -1406,8 +1638,8 @@ def load_citations(
     entries = body.get("entries")
     if not isinstance(entries, list) or [
         entry.get("n") if isinstance(entry, dict) else None for entry in entries
-    ] != list(range(1, N_MAX + 1)):
-        raise ValueError(f"{path}: the entries are not one per n = 1..{N_MAX}, in order")
+    ] != list(range(1, n_max + 1)):
+        raise ValueError(f"{path}: the entries are not one per n = 1..{n_max}, in order")
     cited: dict[str, dict[str, Any]] = {}
     for entry in entries:
         n = entry["n"]
@@ -1708,6 +1940,156 @@ def compact_frame(witness: dict, rendering: list[dict], identities: list[int]) -
     return {"side": round(witness["side"], 9), "squares": squares, "ident": identities}
 
 
+def default_shard_ranges(n_max: int) -> list[tuple[int, int]]:
+    """Split `1..n_max` into contiguous shard ranges (`1-324`, `325-600`, `601-1024`, ...)."""
+    if n_max < 1:
+        raise ValueError(f"n_max must be >= 1 (got {n_max})")
+    ranges: list[tuple[int, int]] = []
+    start = 1
+    for bound in DEFAULT_SHARD_BOUNDS:
+        if start > n_max:
+            break
+        end = min(bound, n_max)
+        ranges.append((start, end))
+        start = end + 1
+    while start <= n_max:
+        end = min(start + 399, n_max)
+        ranges.append((start, end))
+        start = end + 1
+    return ranges
+
+
+def exact_grid_descriptor(
+    n: int,
+    frame: dict[str, Any],
+    right_angle_shades: list[str],
+) -> dict[str, Any] | None:
+    """Return a compact `{ kind: "grid", k, n }` descriptor when `frame` is an exact row-major
+    axis-aligned grid whose expanded poses, fills, and contact counts match bit-for-bit."""
+    if frame.get("kind") == "grid":
+        return copy.deepcopy(frame)
+    side = frame.get("side")
+    squares = frame.get("squares")
+    ident = frame.get("ident")
+    if (
+        not isinstance(side, (int, float))
+        or not isinstance(squares, list)
+        or not isinstance(ident, list)
+        or len(squares) != n
+        or len(ident) != n
+        or len(right_angle_shades) != 5
+    ):
+        return None
+    k = round(side)
+    if k < 1 or abs(side - k) > 1e-9 or n > k * k:
+        return None
+    for idx, entry in enumerate(squares):
+        if not isinstance(entry, (list, tuple)) or len(entry) != 5:
+            return None
+        x, y, angle, fill, contacts = entry
+        col = idx % k
+        row = idx // k
+        expected_contacts = (
+            2
+            + (1 if (col == k - 1 or idx + 1 < n) else 0)
+            + (1 if (row == k - 1 or idx + k < n) else 0)
+        )
+        shade_index = 0 if expected_contacts >= 4 else 4 - expected_contacts
+        expected_fill = right_angle_shades[shade_index]
+        if (
+            abs(float(x) - (col + 0.5)) > 1e-9
+            or abs(float(y) - (row + 0.5)) > 1e-9
+            or abs(float(angle)) > 1e-9
+            or fill != expected_fill
+            or int(contacts) != expected_contacts
+        ):
+            return None
+    descriptor: dict[str, Any] = {"kind": "grid", "k": k, "n": n}
+    if ident != list(range(1, n + 1)):
+        descriptor["ident"] = [int(item) for item in ident]
+    return descriptor
+
+
+def write_sharded_corpus(
+    payload: dict[str, Any],
+    out_dir: Path,
+    *,
+    shard_ranges: list[tuple[int, int]] | None = None,
+    compact_grids: bool = True,
+) -> dict[str, Any]:
+    """Write a corpus payload as `corpus-index.json` plus content-hashed range shards.
+
+    Exact axis-aligned grid frames can be compacted to `{ kind: "grid", k, n }` descriptors so
+    high-`n` exact grids carry zero JSON pose bloat and expand deterministically in O(n).
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    n_max = int(payload["n_max"])
+    ranges = shard_ranges if shard_ranges is not None else default_shard_ranges(n_max)
+    right_angle_shades = list(payload["colour"]["shades"][0])
+    frames_by_n = {int(k): v for k, v in payload["frames"].items()}
+    facts_by_n = {int(k): v for k, v in payload["facts"].items()}
+    pairs_by_n = sorted(payload["pairs"], key=lambda item: int(item["n"]))
+
+    shard_descriptors: list[dict[str, Any]] = []
+    for lo, hi in ranges:
+        shard_frames: dict[str, Any] = {}
+        shard_facts: dict[str, Any] = {}
+        for n in range(lo, hi + 1):
+            if n in frames_by_n:
+                frame = frames_by_n[n]
+                if compact_grids:
+                    compacted = exact_grid_descriptor(n, frame, right_angle_shades)
+                    shard_frames[str(n)] = compacted if compacted is not None else frame
+                else:
+                    shard_frames[str(n)] = frame
+            if n in facts_by_n:
+                shard_facts[str(n)] = facts_by_n[n]
+        shard_pairs = [pair for pair in pairs_by_n if lo <= int(pair["n"]) <= hi]
+        if not shard_frames and not shard_facts and not shard_pairs:
+            continue
+        shard_doc = {
+            "schema": CORPUS_SHARD_SCHEMA,
+            "from": lo,
+            "to": hi,
+            "frames": shard_frames,
+            "facts": shard_facts,
+            "pairs": shard_pairs,
+        }
+        shard_name = f"corpus-shard-{lo}-{hi}.json"
+        shard_bytes = json.dumps(
+            shard_doc, separators=(",", ":"), sort_keys=True, ensure_ascii=False
+        ).encode("utf-8")
+        (out_dir / shard_name).write_bytes(shard_bytes)
+        shard_descriptors.append(
+            {
+                "path": shard_name,
+                "from": lo,
+                "to": hi,
+                "sha256": hashlib.sha256(shard_bytes).hexdigest(),
+            }
+        )
+
+    index_doc = {
+        "schema": CORPUS_SHARD_INDEX_SCHEMA,
+        "version": payload["version"],
+        "citations": payload["citations"],
+        "timing": payload["timing"],
+        "arrival_fraction": payload["arrival_fraction"],
+        "motion_phases": payload["motion_phases"],
+        "n_max": n_max,
+        "metrics": payload["metrics"],
+        "star_points": payload["star_points"],
+        "sequence_kinds": payload["sequence_kinds"],
+        "colour": payload["colour"],
+        "shards": shard_descriptors,
+    }
+    index_bytes = json.dumps(
+        index_doc, separators=(",", ":"), sort_keys=True, ensure_ascii=False
+    ).encode("utf-8")
+    (out_dir / "corpus-index.json").write_bytes(index_bytes)
+    return index_doc
+
+
 def _fold_quarter_turn(angle: float) -> float:
     """An angle folded into [0, 90), with the arithmetic `foldAngle` in `colour.ts` uses."""
     return math.fmod(math.fmod(angle, 90.0) + 90.0, 90.0)
@@ -1916,7 +2298,7 @@ def summary_text(stats: list[dict]) -> str:
     )
     lines.append("")
     lines.append(
-        "Histogram of maximum matched displacement (unit-square units), all 323 pairs:"
+        f"Histogram of maximum matched displacement (unit-square units), all {total} pairs:"
     )
     lines.append("")
     lines.append("```")
@@ -2058,7 +2440,7 @@ def block_summary_lines(matched: list[dict], stats: list[dict]) -> list[str]:
     fallback = sum(1 for s in matched if s["moving_individually"] > 0)
     lines.append(
         f"- Moving squares carried by a block: {in_blocks} of {moving} "
-        f"({100 * in_blocks / moving:.1f}%)"
+        f"({100 * in_blocks / max(1, moving):.1f}%)"
     )
     lines.append(
         f"- Pairs whose moving squares are at least half in blocks: {mostly} of {m}; "
@@ -2068,11 +2450,11 @@ def block_summary_lines(matched: list[dict], stats: list[dict]) -> list[str]:
         f"- Pairs where some moving square fell back to a square-level move: {fallback} of {m}"
     )
     lines.append(
-        f"- Blocks per pair: mean {sum(s['block_count'] for s in matched) / m:.1f}, "
-        f"max {max(s['block_count'] for s in matched)}; "
+        f"- Blocks per pair: mean {sum(s['block_count'] for s in matched) / max(1, m):.1f}, "
+        f"max {max((s['block_count'] for s in matched), default=0)}; "
         f"clusters per frame (from, to): "
-        f"mean {sum(s['clusters_from'] for s in matched) / m:.1f}, "
-        f"{sum(s['clusters_to'] for s in matched) / m:.1f}"
+        f"mean {sum(s['clusters_from'] for s in matched) / max(1, m):.1f}, "
+        f"{sum(s['clusters_to'] for s in matched) / max(1, m):.1f}"
     )
     with_blocks = [s for s in matched if s["block_count"]]
     mean_res = sum(s["block_residual_mean"] * s["in_block"] for s in with_blocks) / max(
@@ -2097,7 +2479,7 @@ def block_summary_lines(matched: list[dict], stats: list[dict]) -> list[str]:
     lines.append(f"- choice differs from revision 4's leftover: {len(differs)} of {m} pairs")
     lines.append(
         f"- tie sets larger than one: {sum(1 for s in matched if s['new_tied'] > 1)} pairs, "
-        f"the largest {max(s['new_tied'] for s in matched)} candidates"
+        f"the largest {max((s['new_tied'] for s in matched), default=0)} candidates"
     )
     lines.append("")
     overlapping = [s for s in stats if s["arrival_overlaps"]]
@@ -2158,7 +2540,28 @@ def main(argv: list[str] | None = None) -> int:
         default=CITATIONS,
         help="the bound citations the stage draws (default: the frontier register's)",
     )
+    parser.add_argument(
+        "--n-max",
+        type=int,
+        default=N_MAX,
+        help=f"maximum n to include (default: {N_MAX}, up to {MAX_SUPPORTED_N})",
+    )
+    parser.add_argument(
+        "--match-cache",
+        type=Path,
+        default=None,
+        help="directory for deterministic per-pair Hungarian match cache files",
+    )
+    parser.add_argument(
+        "--sharded-out",
+        type=Path,
+        default=None,
+        help="optional output directory for sharded corpus-index.json + range shards",
+    )
     args = parser.parse_args(argv)
+    n_max: int = args.n_max
+    if not 2 <= n_max <= MAX_SUPPORTED_N:
+        raise SystemExit(f"--n-max must be between 2 and {MAX_SUPPORTED_N} (got {n_max})")
     out: Path = args.out
     out.mkdir(parents=True, exist_ok=True)
 
@@ -2166,45 +2569,58 @@ def main(argv: list[str] | None = None) -> int:
     manifest = json.loads(MANIFEST.read_text())["atlas"]["entries"]
     manifest_by_n = {entry["n"]: entry for entry in manifest}
     with clock.stage("read the witnesses and renderings"):
-        witnesses = {n: load_witness(n) for n in range(1, N_MAX + 1)}
-        renderings = {n: load_rendering(n) for n in range(1, N_MAX + 1)}
+        witnesses = {n: load_witness(n) for n in range(1, n_max + 1)}
+        renderings = {n: load_rendering(n) for n in range(1, n_max + 1)}
     with clock.stage("read the facts"):
         facts = load_facts(manifest_by_n)
-        citations = load_citations(args.citations, facts)
+        citations = load_citations(args.citations, facts, n_max=n_max)
     version = page_version()
+
+    match_cache = MatchCache(args.match_cache)
+    frame_digests = {n: frame_digest(witnesses[n], renderings[n]) for n in range(1, n_max + 1)}
 
     stats = []
     matches = {}
-    for n in range(1, N_MAX):
+    for n in range(1, n_max):
         with clock.stage("match the pairs"):
-            match = match_pair(
+            match = match_cache.match_pair(
                 witnesses[n],
                 witnesses[n + 1],
                 renderings[n],
                 renderings[n + 1],
                 manifest_by_n[n + 1],
                 manifest_entry_previous=manifest_by_n[n],
+                prev_sha256=frame_digests[n],
+                next_sha256=frame_digests[n + 1],
             )
         matches[n] = match
         with clock.stage("measure the pairs"):
             stats.append(pair_stats(witnesses[n], witnesses[n + 1], match))
     with clock.stage("chain the identities"):
-        identities = identity_chain(matches)
+        identities = identity_chain(matches, n_max=n_max)
 
     summary = summary_text(stats)
     print(summary)
+    if args.match_cache is not None:
+        print(
+            f"\nmatch cache ({args.match_cache}): "
+            f"{match_cache.hits} hits ({match_cache.disk_hits} disk, "
+            f"{match_cache.memory_hits} memory), {match_cache.misses} misses"
+        )
 
     by_rot = max(stats, key=lambda s: (s["rotated"], s["n"]))["n"]
     by_disp = max(stats, key=lambda s: (s["max_displacement"], s["n"]))["n"]
     demo = sorted(
-        set(
+        n
+        for n in set(
             REQUIRED_PAIRS
             + EXTRA_PAIRS
             + OPENING_RUN
             + SEQUENCE_RUN
-            + FINALE
+            + [n_max - 1]
             + [by_rot, by_disp]
         )
+        if 1 <= n < n_max
     )
 
     stats_doc = {
@@ -2231,7 +2647,7 @@ def main(argv: list[str] | None = None) -> int:
         "embedded_pairs": demo,
         "largest_max_displacement_pair": by_disp,
         "largest_rotation_count_pair": by_rot,
-        "identities": {str(n): identities[n] for n in range(1, N_MAX + 1)},
+        "identities": {str(n): identities[n] for n in range(1, n_max + 1)},
         "pairs": stats,
     }
     (out / "transition-stats.json").write_text(compact_json(stats_doc))
@@ -2249,7 +2665,7 @@ def main(argv: list[str] | None = None) -> int:
     def payload_for(pair_ns: list[int]) -> dict:
         frame_ns = sorted({n for p in pair_ns for n in (p, p + 1)})
         return {
-            "schema": "squares.workbench.corpus/v1",
+            "schema": CORPUS_SCHEMA,
             "version": version,
             "colour": colour,
             "frames": {
@@ -2309,7 +2725,7 @@ def main(argv: list[str] | None = None) -> int:
             "timing": TIMING,
             "arrival_fraction": ARRIVAL_FRACTION,
             "motion_phases": MOTION_PHASES,
-            "n_max": N_MAX,
+            "n_max": n_max,
             "metrics": metrics,
             "star_points": STAR_POINTS,
             "sequence_kinds": {str(s["n"]): s["kind"] for s in stats},
@@ -2331,18 +2747,28 @@ def main(argv: list[str] | None = None) -> int:
     )
     print()
     print(clock.report())
-    if args.all:
-        html_all = build_html(template, payload_for(list(range(1, N_MAX))))
-        (out / "index-all.html").write_text(html_all)
-        print(f"index-all.html: {len(html_all.encode('utf-8'))} bytes, 323 pairs embedded")
-        # Revision 8: the workbench is the all-pairs build under the name the owner opens. The
-        # sequence tab defaults to 1..100 and the single-step tab to 16 -> 17, and neither
-        # exists in the 25-pair demo, so the file with everything in it is the one that should
-        # be obvious.
-        (out / "workbench.html").write_text(html_all)
-        print(
-            f"workbench.html: the same {len(html_all.encode('utf-8'))} bytes, the file to open"
-        )
+    if args.all or args.sharded_out is not None:
+        full_payload = payload_for(list(range(1, n_max)))
+        if args.sharded_out is not None:
+            index_doc = write_sharded_corpus(full_payload, args.sharded_out)
+            print(
+                f"sharded corpus ({args.sharded_out}): "
+                f"{len(index_doc['shards'])} shards written for n = 1..{n_max}"
+            )
+        if args.all:
+            html_all = build_html(template, full_payload)
+            (out / "index-all.html").write_text(html_all)
+            print(
+                f"index-all.html: {len(html_all.encode('utf-8'))} bytes, "
+                f"{n_max - 1} pairs embedded"
+            )
+            # Revision 8: the workbench is the all-pairs build under the name the owner opens.
+            # The sequence tab defaults to 1..100 and the single-step tab to 16 -> 17, and
+            # neither exists in the 25-pair demo, so the file with everything in it is the one
+            # that should be obvious.
+            (out / "workbench.html").write_text(html_all)
+            wb_size = len(html_all.encode("utf-8"))
+            print(f"workbench.html: the same {wb_size} bytes, the file to open")
     return 0
 
 

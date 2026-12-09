@@ -106,9 +106,11 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     setPackSquareSide,
     updatePackRun,
   } = workbenchBundle.pack;
+  const { createSparseRelationFromEdges, createSparseRelationFromGroups, forEachRelationEdge } =
+    workbenchBundle.relation;
   const { createAppendPackStart } = workbenchBundle.startProposals;
   const { illustrationFrame, tintProgress } = workbenchBundle.illustration;
-  const { renderStage } = workbenchBundle.stageView;
+  const { CanvasStageRenderer, renderStage, resolveStageRenderMode } = workbenchBundle.stageView;
   /** @type {import("./app/animation-panel.js").AnimationPanel | null} */
   let animationPanel = null;
   /** @type {import("./app/pack-panel.js").PackPanel | null} */
@@ -502,10 +504,11 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     }
     return `${pairs.length}.${h.toString(36)}`;
   }
-  const REL_EDGE_CAP = 60000; // a completely connected block of 324 would be 52,326 pairs
   // The mask is per pair as well as per kind, because a trajectory may be precomputed for a pair
   // the stage is not on (continuous play prefetches the next one, and `physics(i, ...)` asks for any
   // of them). Keyed by both, and dropped wholesale when the kind or the target changes.
+  // Sparse CSR (for contact graphs) and O(N) block-partition relations (for groups) replace dense
+  // n × n masks and remove the old 60,000-edge cap cleanly up to n = 1024.
   const relCache = new Map();
   const REL_CACHE_MAX = 8;
   // The contact graph of one retained frame, in that frame's own square order.
@@ -558,47 +561,27 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
   function buildRelationship(pairIndex) {
     const p = PAIRS[pairIndex];
     const N = p.n + 1;
-    let edges = [];
     if (relKind === "general") {
-      return { mask: null, edges, N };
+      return { mask: null, edges: [], edgeCount: 0, N };
     }
     if (relKind === "contact") {
-      edges = targetGraphFor(pairIndex);
-    } else {
-      // One completely connected subgraph per block. `block_of` is stated on the squares of n; the
-      // arriving square is in none of them.
-      const of = p.block_of;
-      const byBlock = new Map();
-      for (let i = 0; i < p.n; i++) {
-        const k = of[i];
-        if (k < 0) {
-          continue;
-        }
-        if (!byBlock.has(k)) {
-          byBlock.set(k, []);
-        }
-        byBlock.get(k).push(i);
-      }
-      for (const members of byBlock.values()) {
-        for (let a = 0; a < members.length && edges.length < 2 * REL_EDGE_CAP; a++) {
-          for (let b = a + 1; b < members.length && edges.length < 2 * REL_EDGE_CAP; b++) {
-            edges.push(members[a]);
-            edges.push(members[b]);
-          }
-        }
+      const edges = targetGraphFor(pairIndex);
+      const mask = createSparseRelationFromEdges(N, edges);
+      return { mask, edges, edgeCount: mask.edgeCount, N };
+    }
+    // One completely connected subgraph per block, held in O(N) memory as a group partition
+    // without capping edge counts at large n. `block_of` is stated on the squares of n; the
+    // arriving square is in none of them (-1).
+    const groupOf = new Int32Array(N).fill(-1);
+    const of = p.block_of;
+    for (let i = 0; i < p.n; i++) {
+      const k = of[i];
+      if (k >= 0) {
+        groupOf[i] = k;
       }
     }
-    const mask = new Uint8Array(N * N);
-    for (let e = 0; e < edges.length; e += 2) {
-      const a = edges[e],
-        b = edges[e + 1];
-      if (a < 0 || b < 0 || a >= N || b >= N) {
-        continue;
-      }
-      mask[a * N + b] = 1;
-      mask[b * N + a] = 1;
-    }
-    return { mask, edges, N };
+    const mask = createSparseRelationFromGroups(N, groupOf);
+    return { mask, edges: null, edgeCount: mask.edgeCount, N };
   }
   function relationshipFor(pairIndex) {
     const key = `${relKind}/${pairIndex}`;
@@ -625,7 +608,76 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
 
   // ---------------------------------------------------------------- DOM
   const svg = svgNode("packing-svg");
+  const maybeCanvas = document.getElementById("packing-canvas");
+  const stageCanvas = maybeCanvas instanceof HTMLCanvasElement ? maybeCanvas : null;
+  const canvasStageRenderer =
+    stageCanvas === null
+      ? null
+      : new CanvasStageRenderer(stageCanvas, { cssWidth: 1056, cssHeight: 1056 });
+  /** @type {import("./view/scene-types.js").StageRenderMode} */
+  const stageRenderMode = "auto";
+  let usingCanvasStage = false;
+  /** @type {import("./view/scene-types.js").PaintedSceneFrame | null} */
+  let pendingCanvasFrame = null;
+  /** @type {string[]} */
+  let lastPaintedFills = [];
   const stage = htmlNode("stage");
+  /** @param {number} count */
+  function wantsCanvasStage(count) {
+    return (
+      canvasStageRenderer !== null && resolveStageRenderMode(stageRenderMode, count) === "canvas"
+    );
+  }
+  /** @param {boolean} active */
+  function syncCanvasStage(active) {
+    usingCanvasStage = active;
+    if (stageCanvas !== null) {
+      stageCanvas.hidden = !active;
+    }
+    stage.classList.toggle("is-canvas-stage", active);
+  }
+  /** @param {import("./view/scene-types.js").PaintedSceneFrame} frame */
+  function stageCanvasFrame(frame) {
+    const view = frame.scene.viewBox;
+    svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.size} ${view.size}`);
+    containerRect.setAttribute("width", String(frame.scene.containerSide));
+    containerRect.setAttribute("height", String(frame.scene.containerSide));
+    const presentation = frame.scene.presentation;
+    if (presentation.mark === null) {
+      mark.setAttribute("opacity", "0");
+    } else {
+      mark.setAttribute("opacity", String(presentation.mark.opacity));
+      const growth = presentation.mark.scale === 1 ? "" : ` scale(${presentation.mark.scale})`;
+      mark.setAttribute(
+        "transform",
+        `translate(${presentation.mark.x} ${presentation.mark.y}) rotate(${presentation.mark.angleDegrees})${growth}`,
+      );
+      markRect.setAttribute("stroke-width", String(presentation.mark.strokeWidth));
+    }
+    linksGroup.setAttribute("opacity", String(presentation.linksOpacity));
+    ghost.setAttribute("opacity", String(presentation.ghostOpacity));
+    pendingCanvasFrame = frame;
+  }
+  function flushCanvasStage() {
+    if (!usingCanvasStage || pendingCanvasFrame === null || canvasStageRenderer === null) {
+      pendingCanvasFrame = null;
+      return;
+    }
+    const viewParts = (svg.getAttribute("viewBox") ?? "").split(/\s+/).map(Number);
+    const frame = pendingCanvasFrame;
+    pendingCanvasFrame = null;
+    const vx = viewParts[0];
+    const vy = viewParts[1];
+    const vsize = viewParts[2];
+    const alignedFrame =
+      Number.isFinite(vx) && Number.isFinite(vy) && Number.isFinite(vsize) && vsize > 0
+        ? {
+            scene: { ...frame.scene, viewBox: { x: vx, y: vy, size: vsize } },
+            fills: frame.fills,
+          }
+        : frame;
+    canvasStageRenderer.render(alignedFrame, { containerStroke: null });
+  }
   const stageDescriptionNode = htmlNode("stage-accessible-description");
   const containerRect = svgNode("container");
   const traceRect = svgNode("bound-trace");
@@ -1226,19 +1278,23 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     linksGroup.textContent = "";
     lineNodes = [];
     motion = [];
-    for (let id = 1; id <= p.n + 1; id++) {
-      nodeFor(id);
+    const useCanvas = wantsCanvasStage(p.n + 1);
+    syncCanvasStage(useCanvas);
+    if (!useCanvas) {
+      for (let id = 1; id <= p.n + 1; id++) {
+        nodeFor(id);
+      }
+      // The opacity is the arriving square's, and only the pair that arrived it ever set it: an
+      // element that was the new square of an earlier pair would otherwise still be carrying the 0 it
+      // was left at, and would be a hole in this pair's packing. (Seen at 323 -> 324 after a visit to
+      // 1 -> 2: identity 2 stayed invisible, a white cell in a full 18 x 18 grid.)
+      pool.forEach((g, id) => {
+        g.style.display = id <= p.n + 1 ? "" : "none";
+        g.removeAttribute("opacity");
+        g.removeAttribute("display");
+        g.removeAttribute("data-square-index");
+      });
     }
-    // The opacity is the arriving square's, and only the pair that arrived it ever set it: an
-    // element that was the new square of an earlier pair would otherwise still be carrying the 0 it
-    // was left at, and would be a hole in this pair's packing. (Seen at 323 -> 324 after a visit to
-    // 1 -> 2: identity 2 stayed invisible, a white cell in a full 18 x 18 grid.)
-    pool.forEach((g, id) => {
-      g.style.display = id <= p.n + 1 ? "" : "none";
-      g.removeAttribute("opacity");
-      g.removeAttribute("display");
-      g.removeAttribute("data-square-index");
-    });
     for (let i = 0; i < p.n; i++) {
       const a = A.squares[i],
         j = p.map[i],
@@ -1247,13 +1303,15 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       if (B.ident[j] !== id) {
         throw new Error(`identity chain broken at ${p.n} -> ${p.n + 1}, square ${i}`);
       }
-      const node = nodeFor(id);
-      node.setAttribute("data-square-index", String(i));
+      const node = useCanvas ? null : nodeFor(id);
+      if (node !== null) {
+        node.setAttribute("data-square-index", String(i));
+      }
       // Revision 12: the identity is carried on the motion entry as well as on the element, because
       // the painter asks for it every frame and the colour is keyed by it.
       const m = {
         node,
-        rect: node.firstElementChild,
+        rect: node === null ? null : node.firstElementChild,
         ident: id,
         a,
         b,
@@ -1354,9 +1412,14 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     if (B.ident[p.new] !== p.n + 1) {
       throw new Error(`the new square of ${p.n} -> ${p.n + 1} is not identity ${p.n + 1}`);
     }
-    newNode = nodeFor(p.n + 1);
-    newNode.setAttribute("data-square-index", String(p.n));
-    newRect = newNode.firstElementChild;
+    if (useCanvas) {
+      newNode = null;
+      newRect = null;
+    } else {
+      newNode = nodeFor(p.n + 1);
+      newNode.setAttribute("data-square-index", String(p.n));
+      newRect = newNode.firstElementChild;
+    }
     // The square that arrived in the pair before is identity n; it keeps its outline through the dwell.
     prevIndex = p.n > 1 ? A.ident.indexOf(p.n) : -1;
     ghost.setAttribute("transform", `translate(${newPose[0]} ${newPose[1]}) rotate(${newPose[2]})`);
@@ -2519,7 +2582,7 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       fraction: edges > 0 ? met / edges : 0,
       // The mask actually in force, which is the whole target under 'contact', the blocks' own
       // cliques under 'groups' and every pair under 'general'.
-      maskEdges: relKind === "general" ? null : entry.edges.length / 2,
+      maskEdges: relKind === "general" ? null : entry.edgeCount,
       // The picture's own contact graph, which is what `met` was counted against.
       frameEdges: paintTouching.size,
       side: sceneSide,
@@ -3574,14 +3637,19 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
   const maskLines = [];
   function stageGraph() {
     if (relKind === "contact") {
-      return { edges: targetGraphFor(state.pair), classed: true, reach: false };
+      return { edges: targetGraphFor(state.pair), relation: null, classed: true, reach: false };
     }
     if (state.drawing) {
       const flat = drawnFor(state.pair);
-      return flat.length ? { edges: flat, classed: true, reach: false } : null;
+      return flat.length ? { edges: flat, relation: null, classed: true, reach: false } : null;
     }
     if (state.links && relKind === "groups") {
-      return { edges: relationshipFor(state.pair).edges, classed: false, reach: true };
+      return {
+        edges: null,
+        relation: relationshipFor(state.pair).mask,
+        classed: false,
+        reach: true,
+      };
     }
     return null;
   }
@@ -3596,19 +3664,17 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       }
       return;
     }
-    const edges = want.edges;
     const reach = 1.41422 * (opt === null ? 1 : opt.size) + (lawAttracts() ? LAW.range : 0);
+    const reachSquared = reach * reach;
     let drawn = 0;
-    for (let e = 0; e + 1 < edges.length; e += 2) {
-      const a = edges[e],
-        b = edges[e + 1];
+    const drawEdge = (/** @type {number} */ a, /** @type {number} */ b) => {
       if (a >= N || b >= N) {
-        continue;
+        return;
       }
       const dx = poseX[b] - poseX[a],
         dy = poseY[b] - poseY[a];
-      if (want.reach && dx * dx + dy * dy >= reach * reach) {
-        continue;
+      if (want.reach && dx * dx + dy * dy >= reachSquared) {
+        return;
       }
       let line = maskLines[drawn];
       if (line === undefined) {
@@ -3626,6 +3692,14 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       );
       line.style.display = "";
       drawn++;
+    };
+    if (want.edges !== null) {
+      const edges = want.edges;
+      for (let e = 0; e + 1 < edges.length; e += 2) {
+        drawEdge(edges[e], edges[e + 1]);
+      }
+    } else if (want.relation !== null) {
+      forEachRelationEdge(want.relation, drawEdge);
     }
     for (let k = drawn; k < maskLines.length; k++) {
       maskLines[k].style.display = "none";
@@ -3789,11 +3863,14 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     paintOut.side = side;
     paintOut.size = size ?? 1;
     drawMaskLinks(N);
+    lastPaintedFills = painted.fills;
     if (applyFills) {
-      for (let i = 0; i < motion.length; i++) {
-        motion[i].rect.setAttribute("fill", painted.fills[i]);
+      if (!usingCanvasStage) {
+        for (let i = 0; i < motion.length; i++) {
+          motion[i].rect.setAttribute("fill", painted.fills[i]);
+        }
+        newRect.setAttribute("fill", painted.fills[p.n]);
       }
-      newRect.setAttribute("fill", painted.fills[p.n]);
     }
     paintOut.overlap = painted.overlap;
     paintOut.deepestOverlap = painted.deepestOverlap;
@@ -3832,11 +3909,13 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       contactGap: CONTACT.gap,
       palette: PALETTE.slice(),
       shades: SHADES.map((f) => f.slice()),
-      fills: /** @type {SVGGElement[]} */ (
-        Array.from(document.querySelectorAll("#squares g[data-identity]"))
-      )
-        .filter((g) => g.style.display !== "none")
-        .map((g) => g.firstElementChild.getAttribute("fill")),
+      fills: usingCanvasStage
+        ? lastPaintedFills.slice()
+        : /** @type {SVGGElement[]} */ (
+            Array.from(document.querySelectorAll("#squares g[data-identity]"))
+          )
+            .filter((g) => g.style.display !== "none")
+            .map((g) => g.firstElementChild.getAttribute("fill")),
     };
   }
 
@@ -3887,20 +3966,63 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       poseX[i] = o.X[i];
       poseY[i] = o.Y[i];
       poseA[i] = ang;
-      m.node.setAttribute("transform", `translate(${o.X[i]} ${o.Y[i]}) rotate(${ang})${grow}`);
+      if (!usingCanvasStage && m.node !== null) {
+        m.node.setAttribute("transform", `translate(${o.X[i]} ${o.Y[i]}) rotate(${ang})${grow}`);
+      }
     }
     const ang = o.TH[p.n] / DEG;
     poseX[p.n] = o.X[p.n];
     poseY[p.n] = o.Y[p.n];
     poseA[p.n] = ang;
-    newNode.setAttribute("opacity", 1);
-    newNode.setAttribute("transform", `translate(${o.X[p.n]} ${o.Y[p.n]}) rotate(${ang})${grow}`);
+    if (!usingCanvasStage && newNode !== null) {
+      newNode.setAttribute("opacity", 1);
+      newNode.setAttribute("transform", `translate(${o.X[p.n]} ${o.Y[p.n]}) rotate(${ang})${grow}`);
+    }
     // An open-ended run is at rest exactly when it is not playing; Animate's standardising does not
     // reach it anyway, an optimisation being Pack's own playback.
-    paintSquares(p, side, drain, 0, o.size, state.playing ? 0 : 1, 1);
-    mark.setAttribute("opacity", "0");
-    linksGroup.setAttribute("opacity", "0");
-    ghost.setAttribute("opacity", "0");
+    const painted = paintSquares(
+      p,
+      side,
+      drain,
+      0,
+      o.size,
+      state.playing ? 0 : 1,
+      1,
+      !usingCanvasStage,
+    );
+    if (usingCanvasStage) {
+      /** @type {import("./view/scene-types.js").SceneFrame} */
+      const scene = {
+        pairIndex: state.pair,
+        n: p.n + 1,
+        containerSide: side,
+        viewBox: view,
+        squares: Array.from({ length: p.n + 1 }, (_, index) => ({
+          index,
+          identity: index < motion.length ? motion[index].ident : p.n + 1,
+          x: poseX[index],
+          y: poseY[index],
+          angleDegrees: poseA[index],
+          opacity: 1,
+          scale: o.size,
+        })),
+        presentation: {
+          drain,
+          newTint: 0,
+          resting: state.playing ? 0 : 1,
+          homeward: 1,
+          mark: null,
+          linksOpacity: 0,
+          ghostOpacity: 0,
+        },
+        motion: "packing-snapshot",
+      };
+      stageCanvasFrame({ scene, fills: painted.fills });
+    } else {
+      mark.setAttribute("opacity", "0");
+      linksGroup.setAttribute("opacity", "0");
+      ghost.setAttribute("opacity", "0");
+    }
   }
 
   // Styles B and C. The world-to-stage scale is held at n's through the move, so the container
@@ -4062,31 +4184,67 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
     currentTrajectory = tr;
     lastMoveU = su;
     const drain = desatLevel(sc, t);
-    for (let i = 0; i < motion.length; i++) {
-      motion[i].node.setAttribute(
-        "transform",
-        `translate(${poseX[i]} ${poseY[i]}) rotate(${poseA[i]})`,
-      );
+    if (!usingCanvasStage) {
+      for (let i = 0; i < motion.length; i++) {
+        motion[i].node.setAttribute(
+          "transform",
+          `translate(${poseX[i]} ${poseY[i]}) rotate(${poseA[i]})`,
+        );
+      }
+      // The new square's fill leans toward scarlet until the settle ends.
+      const [x, y, ang] = [poseX[p.n], poseY[p.n], poseA[p.n]];
+      newNode.setAttribute("opacity", appear);
+      newNode.setAttribute("transform", `translate(${x} ${y}) rotate(${ang})`);
     }
-    // The new square's fill leans toward scarlet until the settle ends.
-    const [x, y, ang] = [poseX[p.n], poseY[p.n], poseA[p.n]];
-    newNode.setAttribute("opacity", appear);
-    newNode.setAttribute("transform", `translate(${x} ${y}) rotate(${ang})`);
+    const resting = hueLevel(sc, t);
+    const homeward = homeLevel(sc, t);
+    const newTint = appear > 0 ? TINT * (1 - settled) : 0;
     // At rest through the dwell and from the instant the settle ends, which are the two frames a
     // Animate leaves a viewer looking at.
-    paintSquares(
+    const painted = paintSquares(
       p,
       side,
       drain,
-      appear > 0 ? TINT * (1 - settled) : 0,
+      newTint,
       undefined,
-      hueLevel(sc, t),
-      homeLevel(sc, t),
+      resting,
+      homeward,
+      !usingCanvasStage,
     );
-    mark.setAttribute("opacity", "0");
-    if (state.links) {
-      linksGroup.setAttribute("opacity", String(u <= 0 ? 0.35 : 1 - e));
-      ghost.setAttribute("opacity", String(moving ? 1 - e : 0));
+    if (usingCanvasStage) {
+      /** @type {import("./view/scene-types.js").SceneFrame} */
+      const scene = {
+        pairIndex: state.pair,
+        n: state.liveN ?? p.n + 1,
+        containerSide: side,
+        viewBox: { x: k / 2 - view / 2, y: -k / 2 - view / 2, size: view },
+        squares: Array.from({ length: p.n + 1 }, (_, index) => ({
+          index,
+          identity: index < motion.length ? motion[index].ident : p.n + 1,
+          x: poseX[index],
+          y: poseY[index],
+          angleDegrees: poseA[index],
+          opacity: index < motion.length ? 1 : appear,
+          scale: 1,
+        })),
+        presentation: {
+          drain,
+          newTint,
+          resting,
+          homeward,
+          mark: null,
+          linksOpacity: state.links ? (u <= 0 ? 0.35 : 1 - e) : 0,
+          ghostOpacity: state.links ? (moving ? 1 - e : 0) : 0,
+        },
+        motion: "physical-illustration",
+      };
+      stageCanvasFrame({ scene, fills: painted.fills });
+    } else {
+      mark.setAttribute("opacity", "0");
+      if (state.links) {
+        linksGroup.setAttribute("opacity", String(u <= 0 ? 0.35 : 1 - e));
+        ghost.setAttribute("opacity", String(moving ? 1 - e : 0));
+      }
     }
   }
 
@@ -4134,6 +4292,7 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       renderTweenScene(p, A, B, tm, sc, t);
     }
     drawBounds(p, sc, t, optimizing);
+    flushCanvasStage();
     pointAtBox(p);
     // The live gap, from the poses the scene just drew. Style A never runs blind or free, so it is
     // always measured against the record's own labelling. A run from a random or grid start, or a
@@ -4396,7 +4555,11 @@ const SQUARES_WORKBENCH_CORE = workbenchBundle.core;
       scene.presentation.homeward,
       false,
     );
-    renderStage(tweenStageTargets, { scene, fills: painted.fills });
+    if (usingCanvasStage) {
+      stageCanvasFrame({ scene, fills: painted.fills });
+    } else {
+      renderStage(tweenStageTargets, { scene, fills: painted.fills });
+    }
   }
 
   // ---------------------------------------------------------------- chrome

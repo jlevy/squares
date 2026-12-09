@@ -1,12 +1,55 @@
 import type { AtlasPairKind, AtlasPhase, AtlasTiming } from "../api/workbench-api.js";
+import { PACKING_VALIDITY } from "../core/runtime-contracts.ts";
 
 export const CORPUS_SCHEMA = "squares.workbench.corpus/v1";
+export const CORPUS_SHARD_INDEX_SCHEMA = "squares.workbench.corpus-index/v1";
+export const CORPUS_SHARD_SCHEMA = "squares.workbench.corpus-shard/v1";
 export type CorpusSquare = [number, number, number, string, number];
 export interface CorpusFrame {
   side: number;
   /** Catalogue poses are lower-left centred, with angles in degrees. */
   squares: CorpusSquare[];
   ident: number[];
+}
+/**
+ * Compact descriptor for an axis-aligned grid frame of `n` unit squares in a `k x k` grid,
+ * expanded deterministically in O(n) time at load time with zero JSON pose bloat.
+ */
+export interface ProceduralGridFrame {
+  kind: "grid";
+  k: number;
+  n: number;
+  side?: number | undefined;
+  ident?: number[] | undefined;
+  fill?: string | undefined;
+}
+export interface CorpusShardDescriptor {
+  path: string;
+  from: number;
+  to: number;
+  sha256?: string | undefined;
+}
+export interface CorpusShard {
+  schema: typeof CORPUS_SHARD_SCHEMA;
+  from: number;
+  to: number;
+  frames: Record<string, CorpusFrame>;
+  facts: Record<string, CorpusFacts>;
+  pairs: CorpusPair[];
+}
+export interface CorpusIndex {
+  schema: typeof CORPUS_SHARD_INDEX_SCHEMA;
+  version: string;
+  citations: CorpusCitations;
+  timing: AtlasTiming;
+  arrival_fraction: number;
+  motion_phases: AtlasPhase[];
+  n_max: number;
+  metrics: CorpusMetrics;
+  star_points: [number, number][];
+  sequence_kinds: Record<string, AtlasPairKind>;
+  colour: CorpusColour;
+  shards: CorpusShardDescriptor[];
 }
 export interface CorpusBlock {
   members: number[];
@@ -224,17 +267,98 @@ function square(value: unknown): CorpusSquare {
     integer(value[4]),
   ];
 }
-function frame(value: unknown, key: string): CorpusFrame {
+const HEX_FILL = /^#[0-9a-f]{6}$/i;
+const SHA256_HEX = /^[0-9a-f]{64}$/;
+const DEFAULT_RIGHT_ANGLE_SHADES: readonly string[] = [
+  "#257260",
+  "#36816e",
+  "#49907d",
+  "#5ea08c",
+  "#74af9c",
+];
+
+function validatedIdent(value: unknown, count: number, label: string): number[] {
+  const ident = array(value, (item) => integer(item, 1));
+  if (ident.length !== count || new Set(ident).size !== count || ident.some((id) => id > count)) {
+    throw new RangeError(`${label} must retain exactly its declared squares and identities`);
+  }
+  return ident;
+}
+
+/**
+ * Expand a compact procedural exact-grid descriptor `{ kind: "grid", k, n }` into a full
+ * `CorpusFrame` in O(n) time without storing `n` pose tuples in JSON.
+ */
+export function expandProceduralGridFrame(
+  value: unknown,
+  rightAngleShades: readonly string[] = DEFAULT_RIGHT_ANGLE_SHADES,
+): CorpusFrame {
+  const row = object(value, "procedural grid frame");
+  if (row.kind !== "grid") {
+    throw new RangeError('procedural grid frame must declare kind "grid"');
+  }
+  const k = integer(row.k, 1);
+  const n = integer(row.n, 1);
+  if (n > k * k) {
+    throw new RangeError(`procedural grid frame n=${n} exceeds ${k}x${k} capacity`);
+  }
+  const side = row.side === undefined ? k : positive(row.side);
+  const columnsUsed = Math.min(k, n);
+  const rowsUsed = Math.ceil(n / k);
+  const wallEpsilon = PACKING_VALIDITY.penetrationTolerance;
+  if (side + wallEpsilon < columnsUsed || side + wallEpsilon < rowsUsed) {
+    throw new RangeError(`procedural grid frame side ${side} cannot hold ${n} squares in k=${k}`);
+  }
+  let overrideFill: string | null = null;
+  if (row.fill !== undefined) {
+    const candidate = string(row.fill);
+    if (!HEX_FILL.test(candidate)) {
+      throw new RangeError("procedural grid frame fill must be a hexadecimal RGB fill");
+    }
+    overrideFill = candidate;
+  }
+  const shades = rightAngleShades.length === 5 ? rightAngleShades : DEFAULT_RIGHT_ANGLE_SHADES;
+  const ident =
+    row.ident === undefined
+      ? Array.from({ length: n }, (_, index) => index + 1)
+      : validatedIdent(row.ident, n, `procedural grid frame ${n}`);
+  const rightWallTouches = Math.abs(side - k) <= wallEpsilon;
+  const topWallTouches = Math.abs(side - k) <= wallEpsilon;
+  const squares: CorpusSquare[] = new Array<CorpusSquare>(n);
+  for (let index = 0; index < n; index += 1) {
+    const col = index % k;
+    const gridRow = Math.floor(index / k);
+    let contacts = 2; // left wall or index - 1, plus bottom wall or index - k
+    if ((col === k - 1 && rightWallTouches) || (col < k - 1 && index + 1 < n)) {
+      contacts += 1;
+    }
+    if ((gridRow === k - 1 && topWallTouches) || (gridRow < k - 1 && index + k < n)) {
+      contacts += 1;
+    }
+    const shadeIndex = contacts >= 4 ? 0 : 4 - contacts;
+    const fill = overrideFill ?? shades[shadeIndex] ?? DEFAULT_RIGHT_ANGLE_SHADES[0] ?? "#257260";
+    squares[index] = [col + 0.5, gridRow + 0.5, 0, fill, contacts];
+  }
+  return { side, squares, ident };
+}
+
+function frame(
+  value: unknown,
+  key: string,
+  rightAngleShades: readonly string[] = DEFAULT_RIGHT_ANGLE_SHADES,
+): CorpusFrame {
   const row = object(value, "frame");
   const count = integer(Number(key), 1);
+  if (row.kind === "grid") {
+    const expanded = expandProceduralGridFrame(row, rightAngleShades);
+    if (expanded.squares.length !== count) {
+      throw new RangeError(`frame ${key} must retain exactly its declared squares and identities`);
+    }
+    return expanded;
+  }
   const squares = array(row.squares, square);
-  const ident = array(row.ident, (value) => integer(value, 1));
-  if (
-    squares.length !== count ||
-    ident.length !== count ||
-    new Set(ident).size !== count ||
-    ident.some((id) => id > count)
-  ) {
+  const ident = validatedIdent(row.ident, count, `frame ${key}`);
+  if (squares.length !== count) {
     throw new RangeError(`frame ${key} must retain exactly its declared squares and identities`);
   }
   return { side: positive(row.side), squares, ident };
@@ -440,34 +564,21 @@ function citations(value: unknown): CorpusCitations {
   return { sha256, entries };
 }
 
-/** Decode the build payload once. Geometry/evidence validation remains a separate contract. */
-export function decodeCorpus(value: unknown): Corpus {
-  const row = object(value, "corpus");
-  if (row.schema !== CORPUS_SCHEMA) {
-    throw new RangeError(`unsupported corpus schema; expected ${CORPUS_SCHEMA}`);
-  }
-  const timing = object(row.timing, "timing");
-  const corpus: Corpus = {
-    schema: CORPUS_SCHEMA,
-    version: version(row.version),
-    frames: record(row.frames, frame),
-    pairs: array(row.pairs, pair),
-    facts: record(row.facts, facts),
-    citations: citations(row.citations),
-    timing: {
-      dwell: numeric(timing.dwell),
-      move: numeric(timing.move),
-      correct: numeric(timing.correct),
-      settle: numeric(timing.settle),
-    },
-    arrival_fraction: numeric(row.arrival_fraction),
-    motion_phases: array(row.motion_phases, phase),
-    n_max: integer(row.n_max, 1),
-    metrics: metrics(row.metrics),
-    star_points: array(row.star_points, point),
-    sequence_kinds: record(row.sequence_kinds, pairKind),
-    colour: colour(row.colour),
+function decodeTiming(value: unknown): AtlasTiming {
+  const timing = object(value, "timing");
+  const decoded: AtlasTiming = {
+    dwell: numeric(timing.dwell),
+    move: numeric(timing.move),
+    correct: numeric(timing.correct),
+    settle: numeric(timing.settle),
   };
+  if (Object.values(decoded).some((span) => span < 0)) {
+    throw new RangeError("corpus timing and arrival intervals must be bounded");
+  }
+  return decoded;
+}
+
+function validateAssembledCorpus(corpus: Corpus): Corpus {
   if (
     Object.values(corpus.timing).some((span) => span < 0) ||
     corpus.arrival_fraction < 0 ||
@@ -517,14 +628,14 @@ export function decodeCorpus(value: unknown): Corpus {
     if (transition.block_of.some((index) => index >= transition.blocks.length)) {
       throw new RangeError("corpus block index is outside the declared blocks");
     }
-    for (const [square, blockIndex] of transition.block_of.entries()) {
+    for (const [squareIndex, blockIndex] of transition.block_of.entries()) {
       if (blockIndex < 0) {
         continue;
       }
       const group = transition.blocks[blockIndex];
       if (
         group === undefined ||
-        !(group.members.includes(square) || group.riders.includes(square))
+        !(group.members.includes(squareIndex) || group.riders.includes(squareIndex))
       ) {
         throw new RangeError("corpus block index must have a matching member or rider");
       }
@@ -542,6 +653,188 @@ export function decodeCorpus(value: unknown): Corpus {
     }
   }
   return corpus;
+}
+
+/** Decode the build payload once. Geometry/evidence validation remains a separate contract. */
+export function decodeCorpus(value: unknown): Corpus {
+  const row = object(value, "corpus");
+  if (row.schema !== CORPUS_SCHEMA) {
+    throw new RangeError(`unsupported corpus schema; expected ${CORPUS_SCHEMA}`);
+  }
+  const decodedColour = colour(row.colour);
+  const rightAngleShades = decodedColour.shades[0] ?? DEFAULT_RIGHT_ANGLE_SHADES;
+  const corpus: Corpus = {
+    schema: CORPUS_SCHEMA,
+    version: version(row.version),
+    frames: record(row.frames, (item, key) => frame(item, key, rightAngleShades)),
+    pairs: array(row.pairs, pair),
+    facts: record(row.facts, facts),
+    citations: citations(row.citations),
+    timing: decodeTiming(row.timing),
+    arrival_fraction: numeric(row.arrival_fraction),
+    motion_phases: array(row.motion_phases, phase),
+    n_max: integer(row.n_max, 1),
+    metrics: metrics(row.metrics),
+    star_points: array(row.star_points, point),
+    sequence_kinds: record(row.sequence_kinds, pairKind),
+    colour: decodedColour,
+  };
+  return validateAssembledCorpus(corpus);
+}
+
+/** Whether a parsed JSON document is a sharded corpus manifest (`corpus-index.json`). */
+export function isCorpusIndex(value: unknown): boolean {
+  return isObject(value) && value.schema === CORPUS_SHARD_INDEX_SCHEMA;
+}
+
+function shardDescriptor(value: unknown, nMax: number): CorpusShardDescriptor {
+  const row = object(value, "corpus shard descriptor");
+  const path = string(row.path);
+  if (
+    path === "" ||
+    path.trim() !== path ||
+    path.startsWith("/") ||
+    /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(path) ||
+    path.split(/[\\/]/).includes("..")
+  ) {
+    throw new RangeError(`corpus shard path must be a safe relative path (got ${path})`);
+  }
+  const from = integer(row.from, 1);
+  const to = integer(row.to, from);
+  if (to > nMax) {
+    throw new RangeError(`corpus shard range ${from}..${to} exceeds n_max=${nMax}`);
+  }
+  let sha256: string | undefined;
+  if (row.sha256 !== undefined && row.sha256 !== null) {
+    const digest = string(row.sha256);
+    if (!SHA256_HEX.test(digest)) {
+      throw new RangeError("corpus shard sha256 must be a 64-character lowercase hex digest");
+    }
+    sha256 = digest;
+  }
+  return sha256 === undefined ? { path, from, to } : { path, from, to, sha256 };
+}
+
+/** Decode a sharded corpus index (`corpus-index.json`) without fetching its shards yet. */
+export function decodeCorpusIndex(value: unknown): CorpusIndex {
+  const row = object(value, "corpus index");
+  if (row.schema !== CORPUS_SHARD_INDEX_SCHEMA) {
+    throw new RangeError(`unsupported corpus index schema; expected ${CORPUS_SHARD_INDEX_SCHEMA}`);
+  }
+  const nMax = integer(row.n_max, 1);
+  const decodedColour = colour(row.colour);
+  const timing = decodeTiming(row.timing);
+  const arrivalFraction = numeric(row.arrival_fraction);
+  const motionPhases = array(row.motion_phases, phase);
+  if (arrivalFraction < 0 || arrivalFraction > 1 || motionPhases.length === 0) {
+    throw new RangeError("corpus timing and arrival intervals must be bounded");
+  }
+  const shards = array(row.shards, (item) => shardDescriptor(item, nMax));
+  if (shards.length === 0) {
+    throw new RangeError("corpus index must declare at least one shard");
+  }
+  let previousTo = 0;
+  for (const shard of shards) {
+    if (shard.from <= previousTo) {
+      throw new RangeError("corpus index shards must be strictly ordered and non-overlapping");
+    }
+    previousTo = shard.to;
+  }
+  return {
+    schema: CORPUS_SHARD_INDEX_SCHEMA,
+    version: version(row.version),
+    citations: citations(row.citations),
+    timing,
+    arrival_fraction: arrivalFraction,
+    motion_phases: motionPhases,
+    n_max: nMax,
+    metrics: metrics(row.metrics),
+    star_points: array(row.star_points, point),
+    sequence_kinds: record(row.sequence_kinds, pairKind),
+    colour: decodedColour,
+    shards,
+  };
+}
+
+/** Decode one range shard, expanding any procedural exact-grid frames in O(n). */
+export function decodeCorpusShard(
+  value: unknown,
+  rightAngleShades: readonly string[] = DEFAULT_RIGHT_ANGLE_SHADES,
+): CorpusShard {
+  const row = object(value, "corpus shard");
+  if (row.schema !== CORPUS_SHARD_SCHEMA) {
+    throw new RangeError(`unsupported corpus shard schema; expected ${CORPUS_SHARD_SCHEMA}`);
+  }
+  const from = integer(row.from, 1);
+  const to = integer(row.to, from);
+  return {
+    schema: CORPUS_SHARD_SCHEMA,
+    from,
+    to,
+    frames: record(row.frames, (item, key) => frame(item, key, rightAngleShades)),
+    facts: record(row.facts, facts),
+    pairs: array(row.pairs, pair),
+  };
+}
+
+/** Merge a decoded corpus index and its fetched shard payloads into one validated `Corpus`. */
+export function assembleShardedCorpus(
+  index: CorpusIndex,
+  shardPayloads: readonly unknown[],
+): Corpus {
+  if (shardPayloads.length !== index.shards.length) {
+    throw new RangeError(
+      `expected ${index.shards.length} corpus shards, received ${shardPayloads.length}`,
+    );
+  }
+  const rightAngleShades = index.colour.shades[0] ?? DEFAULT_RIGHT_ANGLE_SHADES;
+  const frames: Record<string, CorpusFrame> = {};
+  const factsMap: Record<string, CorpusFacts> = {};
+  const pairs: CorpusPair[] = [];
+  for (let i = 0; i < index.shards.length; i += 1) {
+    const descriptor = index.shards[i];
+    if (descriptor === undefined) {
+      continue;
+    }
+    const shard = decodeCorpusShard(shardPayloads[i], rightAngleShades);
+    if (shard.from !== descriptor.from || shard.to !== descriptor.to) {
+      throw new RangeError(
+        `corpus shard ${descriptor.path} declares ${shard.from}..${shard.to}, expected ${descriptor.from}..${descriptor.to}`,
+      );
+    }
+    for (const [key, item] of Object.entries(shard.frames)) {
+      if (frames[key] !== undefined) {
+        throw new RangeError(`duplicate frame n=${key} across corpus shards`);
+      }
+      frames[key] = item;
+    }
+    for (const [key, item] of Object.entries(shard.facts)) {
+      if (factsMap[key] !== undefined) {
+        throw new RangeError(`duplicate facts n=${key} across corpus shards`);
+      }
+      factsMap[key] = item;
+    }
+    for (const transition of shard.pairs) {
+      pairs.push(transition);
+    }
+  }
+  pairs.sort((left, right) => left.n - right.n);
+  return validateAssembledCorpus({
+    schema: CORPUS_SCHEMA,
+    version: index.version,
+    frames,
+    pairs,
+    facts: factsMap,
+    citations: index.citations,
+    timing: index.timing,
+    arrival_fraction: index.arrival_fraction,
+    motion_phases: index.motion_phases,
+    n_max: index.n_max,
+    metrics: index.metrics,
+    star_points: index.star_points,
+    sequence_kinds: index.sequence_kinds,
+    colour: index.colour,
+  });
 }
 
 export function frameAt(corpus: Corpus, n: number): CorpusFrame {
@@ -582,4 +875,14 @@ export function isSimpleTransition(source: CorpusFrame, target: CorpusFrame): bo
   return source.side === target.side && axisAligned(source) && axisAligned(target);
 }
 
-export const corpusData = Object.freeze({ decodeCorpus, frameAt, pairAt, isSimpleTransition });
+export const corpusData = Object.freeze({
+  decodeCorpus,
+  decodeCorpusIndex,
+  decodeCorpusShard,
+  assembleShardedCorpus,
+  expandProceduralGridFrame,
+  isCorpusIndex,
+  frameAt,
+  pairAt,
+  isSimpleTransition,
+});
