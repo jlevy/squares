@@ -40723,7 +40723,11 @@ issues:
       refinement of T-343 at n = 264 certifying s(264) <= 16.772168302261, about 2.78e-9
       below T-343 and 2.775e-9 below T-346. Part 2 (n = 264) is imported, confirmed at
       V3/C3, and adopted as T-355; Part 1 (eleven exact sides and n = 261 local optimality)
-      is confirmed at V3/C3 and registered as T-363 and T-364.
+      is confirmed at V3/C3 and registered as T-363 and T-364. On 8 December 2026,
+      follow-up comment #7530091215 at JoostdeWinter/square-packing@ea30ecbc resolved the
+      open univariate degree at n = 227 (T-225) with a primitive irreducible degree-480
+      minimal side polynomial, S_480 Galois group, and Q(W) coordinate-field equality;
+      this follow-up is confirmed clean-room at V3/C3 (S3) and registered as T-378.
     read_through: '2026-12-08T20:23:12Z'
     results:
     - key: n264-rational-refinement
@@ -40752,7 +40756,22 @@ issues:
       - E-de-winter-1127-exact11-review-replay
       - E-n261-de-winter-1127-local-opt-report
       - E-n261-de-winter-1127-local-opt-review-replay
-    beads: [think-g2jf, think-rtz9]
+    - key: n227-t225-degree-480-exact-poly
+      claim: >-
+        The exact algebraic side of T-225 at n = 227 (15.563625652325149084636807467178...,
+        1.5563625652401378544e-19 below T-225's rational house side and
+        1.4334983720485373843e-34 below its uniformly contracted first-contact rebox) is
+        the 33rd of 50 real roots of a primitive irreducible degree-480 integer polynomial
+        P_227(W) (height 616 digits) with Galois group S_480, all 227 squares in Q(W),
+        and zero-tolerance feasibility over all 908 walls and 25,651 pairs, resolving the
+        open univariate degree left by T-363.
+      source: https://github.com/jlevy/squares/issues/1127#issuecomment-7530091215
+      register:
+      - T-378
+      evidence:
+      - E-n227-de-winter-1127-exact-poly-report
+      - E-n227-de-winter-1127-review-exact-poly
+    beads: [think-g2jf, think-rtz9, think-9kgh]
     answer_bead: think-g2jf
     replies:
     - url: https://github.com/jlevy/squares/issues/1127#issuecomment-7467685001
@@ -40800,7 +40819,15 @@ issues:
       (T-355), and adopted as the house at 264 in place of T-346. For Part 1, no new
       layout is claimed and design credits stay as registered; rational enclosures can be
       checked with the Python standard library alone. Discloses GPT-6.2 Astra (OpenAI)
-      assistance.
+      assistance. On 8 December 2026, follow-up comment #7530091215 pinned
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (attachments/exact-227-polynomial.zip, 193,286 bytes, SHA-256
+      cb1b45685b2be1baaa7646089b7857b5d639ee928acacb8cc532577135145100, pinned under OR-18
+      in packing/resources/web/de-winter-n227-exact-poly-2026-12-08/); blind Stage 4
+      clean-room review (docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md)
+      verified every step deterministically (12/12 negative controls rejected), registered
+      as T-378 (exact-side, V3/C3, S3, think-9kgh). Follow-up Stage 7 reply will be posted
+      after merge and live deployment.
   - number: 1128
     title: 'Exact side polynomials for 83, 84 and 86'
     author: JoostdeWinter

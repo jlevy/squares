@@ -1,0 +1,41 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-09T01:35Z",
+  "git_scope": "Detached checkout of JoostdeWinter/square-packing at commit ea30ecbcba55d850a79e73ada272201b958922dc (committed 2026-12-08T20:20:11Z, 'Add exact side certificates for 146, 227 and 293'), which Joost de Winter's follow-up comment jlevy/squares#1127#issuecomment-7530091215 names. Scope covers LICENSE, attachments/README.md, attachments/SHA256SUMS, and attachments/exact-227-polynomial.zip (pinned by digest only under OR-18). No source program was executed in this repository; the blind Stage 4 review (docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md) verified every load-bearing algebraic, Galois, geometric, coordinate-field, and standing-house comparison step deterministically clean-room in packing/resources/web/de-winter-1127-n227-review-2026-12-08/.",
+  "sources": [
+    {
+      "id": "de-winter-n227-exact-poly",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "ea30ecbcba55d850a79e73ada272201b958922dc",
+      "source_commit": "ea30ecbcba55d850a79e73ada272201b958922dc",
+      "committed_utc": "2026-12-08T20:20:11Z",
+      "git_tree": "b4f49cdda73303c5d155a72af05a43aecc44b1c2",
+      "archived_path": "packing/resources/web/de-winter-n227-exact-poly-2026-12-08/source",
+      "subtree_manifest": "packing/resources/web/de-winter-n227-exact-poly-2026-12-08/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "attachments/README.md",
+        "attachments/SHA256SUMS",
+        "attachments/exact-227-polynomial.zip"
+      ],
+      "subtree_file_count": 4,
+      "subtree_total_bytes": 197052,
+      "retained_file_count": 3,
+      "retained_total_bytes": 3766,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "attachments/exact-227-polynomial.zip",
+          "bytes": 193286,
+          "sha256": "cb1b45685b2be1baaa7646089b7857b5d639ee928acacb8cc532577135145100",
+          "reason": "193,286-byte ZIP archive (541,183 bytes unpacked across 21 files) kept out of Git under OR-18 and pinned by upstream commit and SHA-256 digest"
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter (root LICENSE retained). The archive preserves Evan-Daniel-MIT.txt (MIT, copyright (c) 2026 Evan Daniel) beside the source geometry files; the ZIP does not bundle an inner copy of de Winter's own root LICENSE (review F-4).",
+      "claims": [
+        "Exact primitive irreducible degree-480 minimal side polynomial P_227(W) (height 616 digits, 33rd of 50 real roots in (249/16, 997/64), about 15.563625652325149084636807467177986214563930598561062461166309874..., 1.5563625652401378544e-19 below T-225's rational house side and 1.4334983720485373843e-34 below its uniformly contracted first-contact rebox at witness IDs (170, 181)), full symmetric Galois group S_480, coordinate-field equality Q(x*, y*, z*) = Q(W*) for all 227 squares, and zero-tolerance verification of all 908 walls and 25,651 pairs for the standing T-225 packing at n = 227.",
+        "Resolves the univariate minimal polynomial degree left open by T-363 (issue #1127 Part 1) without claiming a new packing layout or global optimality and without replacing T-225 as the standing rational house."
+      ]
+    }
+  ]
+}

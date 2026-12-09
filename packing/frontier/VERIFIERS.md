@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **351** programs: **65** external and **286** first-party; **252** decide claims and **99** check premises.
-- **877** of **1143** evidence entries name the programs that verified them: 451 independently re-implemented, 342 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **353** programs: **65** external and **288** first-party; **253** decide claims and **100** check premises.
+- **878** of **1145** evidence entries name the programs that verified them: 452 independently re-implemented, 342 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -383,6 +383,8 @@ second implementation agrees.
 | [`V-de-winter-1163-review-angular`](#v-de-winter-1163-review-angular) | verify_1163_angular_to_bivariate.py.txt | Squares Project (Levy) | first-party | decides | 2 | 2 |
 | [`V-de-winter-1163-review-bisection`](#v-de-winter-1163-review-bisection) | verify_1163_293_global_bisection.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-1163-review-standing`](#v-de-winter-1163-review-standing) | compare_1163_standing_houses.py.txt | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-de-winter-1127-n227-review-cleanroom`](#v-de-winter-1127-n227-review-cleanroom) | verify_1127_n227_cleanroom.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1127-n227-review-comparison`](#v-de-winter-1127-n227-review-comparison) | compare_1127_n227_t225.py.txt | Squares Project (Levy) | first-party | premises | 1 | 1 |
 
 ## By Program
 
@@ -6927,6 +6929,38 @@ Post-freeze comparison checking exact r_house - alpha gaps (1.2584e-19 at n = 14
 | --- | --- | --- | --- | --- |
 | `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
 | `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1127-n227-review-cleanroom`
+
+**verify_1127_n227_cleanroom.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic, interval-certified
+
+Clean-room Python 3.14.7 verifier (zero python-flint, zero Monte Carlo steps) deciding archive provenance, primitivity of degree-480 P_W and P_y, global Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16, 997/64)), irreducibility and G = S_480 over author and disjoint fresh primes (2027, 2069, 2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius 4.02e-186), zero-tolerance geometry over all 908 walls and 25,651 pairs (57 wall contacts, 671 zero + 2 ideal-divisible pair contacts, 0 failures), exact z-elimination to plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit NTT/CRT reconstruction of the degree-1,596 integer x-resultant and nonvanishing cofactor Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester rank-40 / nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013, 762) and fresh (2003, 1808), 6/6 self-tests, and 12/12 sharp negative controls.
+
+- Source: [`packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/verify_1127_n227_cleanroom.py.txt`](../../packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/verify_1127_n227_cleanroom.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1127 follow-up (think-9kgh), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) from mathematical definitions and archive JSON schemas before reading any producer script, replay.log, or case file; producer credits OpenAI Codex (and Claude Opus 5.5 commit trailer).
+- Note: SHA-256 8ffa9a9f6b8a95837dff2391387b938178e1b7fc1a18abf1f9422b483f258781. Receipt at packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n227-de-winter-1127-review-exact-poly` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity of degree-480 P_W and P_y, global Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16, 997/64)), irreducibility and G = S_480 over author and disjoint fresh primes (2027, 2069, 2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius 4.02e-186), zero-tolerance geometry over all 908 walls and 25,651 pairs (57 wall contacts, 671 zero + 2 ideal-divisible pair contacts, 0 failures), exact z-elimination to plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit NTT/CRT reconstruction of the degree-1,596 integer x-resultant and nonvanishing cofactor Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester rank-40 / nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013, 762) and fresh (2003, 1808), exact standing-house pose and contraction comparison against W-known-best-n227 (T-225), 6/6 self-tests, and 12/12 sharp negative controls | T-378 |
+
+### `V-de-winter-1127-n227-review-comparison`
+
+**compare_1127_n227_t225.py.txt** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic, numerical-multiprecision
+
+Post-freeze comparison verifying byte-for-byte SHA-256 equality between bundled source-rational-pose.yaml.gz and W-known-best-n227 (T-225), 1:1 identity D_4 pose correspondence across all 227 squares (non-free max move 3.08e-18, max turn 3.87e-34 deg; two rational rattlers at 0-based indices 57 and 71), raw gap 1.5564e-19, and exact rational uniform contraction to unique first-contact pair (170, 181) with residual gap 1.4335e-34.
+
+- Source: [`packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/compare_1127_n227_t225.py.txt`](../../packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/compare_1127_n227_t225.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (post-freeze comparison in Stage 4 intake review lane for #1127 follow-up (think-9kgh), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written by Gemini (Google) using gmpy2, mpmath, and PyYAML against main's standing witness W-known-best-n227; no producer code imported.
+- Note: SHA-256 b7e56742756f2a7d996ed5fb1757edc9b4e7499c7e1c97c873e2f9d95635e868. Receipt at packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/comparison-1127-n227-t225-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n227-de-winter-1127-review-exact-poly` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity of degree-480 P_W and P_y, global Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16, 997/64)), irreducibility and G = S_480 over author and disjoint fresh primes (2027, 2069, 2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius 4.02e-186), zero-tolerance geometry over all 908 walls and 25,651 pairs (57 wall contacts, 671 zero + 2 ideal-divisible pair contacts, 0 failures), exact z-elimination to plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit NTT/CRT reconstruction of the degree-1,596 integer x-resultant and nonvanishing cofactor Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester rank-40 / nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013, 762) and fresh (2003, 1808), exact standing-house pose and contraction comparison against W-known-best-n227 (T-225), 6/6 self-tests, and 12/12 sharp negative controls | T-378 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

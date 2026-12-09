@@ -6822,6 +6822,26 @@ sources:
       attachments/exact-293.zip (5,282,187 bytes) pinned by commit and SHA-256 only under
       OR-18 in web/de-winter-n146-n293-exact-sides-2026-12-08/. The unrequested
       n293-local/ directory inside exact-293.zip is outside #1163's scope.
+  - key: '[de Winter n227 exact poly 2026-12-08]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-08'
+    lineage: independent
+    credit: de Winter after Couzo, Daniel
+    note: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), which Joost de Winter's follow-up comment
+      jlevy/squares#1127#issuecomment-7530091215 names: exact primitive irreducible
+      degree-480 minimal side polynomial P_227(W) (height 616 digits, 33rd of 50 real
+      roots in (249/16, 997/64)), full symmetric Galois group S_480, coordinate-field
+      equality Q(x*, y*, z*) = Q(W*) for all 227 squares, and zero-tolerance geometry
+      for the standing T-225 packing at n = 227 (resolving the univariate degree left
+      open by T-363). Layout credits stay as registered (Joost de Winter, Francisco
+      Couzo, Evan Daniel); licensed MIT (root LICENSE plus bundled Evan-Daniel-MIT.txt);
+      archive attachments/exact-227-polynomial.zip (193,286 bytes) pinned by commit and
+      SHA-256 only under OR-18 in web/de-winter-n227-exact-poly-2026-12-08/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
