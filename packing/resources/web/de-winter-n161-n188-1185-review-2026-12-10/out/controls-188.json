@@ -1,0 +1,1448 @@
+{
+ "program": "r1185_controls_bounded.py",
+ "field_sha256": "5277a2783e54aa9be088e4a930c2068dcb9050a82081dbcaf39de88eb80a4389",
+ "n": 188,
+ "controls": {
+  "K1": {
+   "kind": "probe",
+   "strips": [
+    {
+     "strip_width_factor": "101/100",
+     "side": "43326579/3125000",
+     "status": "DECIDED",
+     "cells": [
+      {
+       "cell": [
+        7,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000001343001823,
+       "cpu": 2.6669999999999936
+      },
+      {
+       "cell": [
+        8,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000006382576874,
+       "cpu": 3.7489999999999877
+      },
+      {
+       "cell": [
+        9,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000008674606788,
+       "cpu": 4.620999999999992
+      },
+      {
+       "cell": [
+        10,
+        10
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000002822676872,
+       "cpu": 6.570999999999981
+      },
+      {
+       "cell": [
+        10,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000014604892467,
+       "cpu": 5.998999999999995
+      },
+      {
+       "cell": [
+        11,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000011843961514,
+       "cpu": 3.460999999999991
+      },
+      {
+       "cell": [
+        12,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000012090526558,
+       "cpu": 3.3269999999999884
+      },
+      {
+       "cell": [
+        13,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000001219981824,
+       "cpu": 4.721999999999987
+      },
+      {
+       "cell": [
+        25,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000001173934697,
+       "cpu": 0.2700000000000002
+      }
+     ]
+    },
+    {
+     "strip_width_factor": "11/10",
+     "side": "346613307/25000000",
+     "status": "DECIDED",
+     "cells": [
+      {
+       "cell": [
+        7,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000007558692685,
+       "cpu": 2.673999999999993
+      },
+      {
+       "cell": [
+        8,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000015885637328,
+       "cpu": 3.6979999999999857
+      },
+      {
+       "cell": [
+        9,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000003153874204,
+       "cpu": 4.971999999999992
+      },
+      {
+       "cell": [
+        10,
+        10
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000001212237496,
+       "cpu": 7.081999999999988
+      },
+      {
+       "cell": [
+        10,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000000597153398,
+       "cpu": 5.936999999999985
+      },
+      {
+       "cell": [
+        11,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000003339798182,
+       "cpu": 3.4489999999999963
+      },
+      {
+       "cell": [
+        12,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000036483148342,
+       "cpu": 3.316999999999994
+      },
+      {
+       "cell": [
+        13,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000000336742791,
+       "cpu": 4.5469999999999935
+      },
+      {
+       "cell": [
+        25,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000010567675122,
+       "cpu": 0.2900000000000002
+      }
+     ]
+    },
+    {
+     "strip_width_factor": "3/2",
+     "side": "346616307/25000000",
+     "status": "DECIDED",
+     "cells": [
+      {
+       "cell": [
+        7,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000005218979047,
+       "cpu": 3.024999999999994
+      },
+      {
+       "cell": [
+        8,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000006413506997,
+       "cpu": 4.033999999999993
+      },
+      {
+       "cell": [
+        9,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000000394211046,
+       "cpu": 5.3089999999999895
+      },
+      {
+       "cell": [
+        10,
+        10
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000015764026562,
+       "cpu": 6.9949999999999894
+      },
+      {
+       "cell": [
+        10,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000000660646442,
+       "cpu": 6.379999999999988
+      },
+      {
+       "cell": [
+        11,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000000299508718,
+       "cpu": 3.806999999999994
+      },
+      {
+       "cell": [
+        12,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000021961483134,
+       "cpu": 3.145999999999992
+      },
+      {
+       "cell": [
+        13,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000011307237973,
+       "cpu": 4.198999999999998
+      },
+      {
+       "cell": [
+        25,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000005360156834,
+       "cpu": 0.23400000000000018
+      }
+     ]
+    },
+    {
+     "strip_width_factor": "2",
+     "side": "346620057/25000000",
+     "status": "DECIDED",
+     "cells": [
+      {
+       "cell": [
+        7,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000000339762847,
+       "cpu": 2.677999999999995
+      },
+      {
+       "cell": [
+        8,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000002525706627,
+       "cpu": 3.537999999999989
+      },
+      {
+       "cell": [
+        9,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000009127836729,
+       "cpu": 4.609999999999991
+      },
+      {
+       "cell": [
+        10,
+        10
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000001161456211,
+       "cpu": 6.477999999999978
+      },
+      {
+       "cell": [
+        10,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.00000042020267,
+       "cpu": 5.610999999999989
+      },
+      {
+       "cell": [
+        11,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000004631653276,
+       "cpu": 3.380999999999992
+      },
+      {
+       "cell": [
+        12,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000036786691413,
+       "cpu": 2.9819999999999895
+      },
+      {
+       "cell": [
+        13,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000013493043336,
+       "cpu": 4.048999999999986
+      },
+      {
+       "cell": [
+        25,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000002818511442,
+       "cpu": 0.2420000000000002
+      }
+     ]
+    },
+    {
+     "strip_width_factor": "4",
+     "side": "346635057/25000000",
+     "status": "DECIDED",
+     "cells": [
+      {
+       "cell": [
+        7,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000003039989305,
+       "cpu": 2.5939999999999945
+      },
+      {
+       "cell": [
+        8,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000001519526877,
+       "cpu": 3.4999999999999893
+      },
+      {
+       "cell": [
+        9,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000002778442413,
+       "cpu": 4.5229999999999935
+      },
+      {
+       "cell": [
+        10,
+        10
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000005937827463,
+       "cpu": 6.4649999999999945
+      },
+      {
+       "cell": [
+        10,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000000236756258,
+       "cpu": 5.572999999999994
+      },
+      {
+       "cell": [
+        11,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000046260937252,
+       "cpu": 3.2689999999999952
+      },
+      {
+       "cell": [
+        12,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000021668105397,
+       "cpu": 2.888999999999992
+      },
+      {
+       "cell": [
+        13,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        296,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000009928744962,
+       "cpu": 4.138999999999993
+      },
+      {
+       "cell": [
+        25,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000020344107965,
+       "cpu": 0.23900000000000018
+      }
+     ]
+    }
+   ],
+   "padding": [
+    {
+     "padding_over_width": "1/100",
+     "side": "43326579/3125000",
+     "status": "DECIDED",
+     "cells": [
+      {
+       "cell": [
+        25,
+        0
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000076523985035,
+       "cpu": 0.09600000000000007
+      },
+      {
+       "cell": [
+        25,
+        10
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        298,
+        9,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000003602566323,
+       "cpu": 0.41900000000000026
+      },
+      {
+       "cell": [
+        25,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000021800323893,
+       "cpu": 0.2570000000000002
+      },
+      {
+       "cell": [
+        25,
+        25
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        303,
+        33,
+        3,
+        4,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000003487729827,
+       "cpu": 0.004
+      }
+     ]
+    },
+    {
+     "padding_over_width": "1/10",
+     "side": "346613307/25000000",
+     "status": "DECIDED",
+     "cells": [
+      {
+       "cell": [
+        25,
+        0
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        8,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000144501103772,
+       "cpu": 0.1290000000000001
+      },
+      {
+       "cell": [
+        25,
+        10
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        298,
+        9,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.000004632151817,
+       "cpu": 0.44900000000000034
+      },
+      {
+       "cell": [
+        25,
+        14
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        5,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000015970704632,
+       "cpu": 0.25100000000000017
+      },
+      {
+       "cell": [
+        25,
+        25
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        303,
+        33,
+        3,
+        4,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000034678137881,
+       "cpu": 0.004
+      }
+     ]
+    },
+    {
+     "padding_over_width": "1",
+     "side": "346620057/25000000",
+     "status": "REFUTED",
+     "cells": [
+      {
+       "cell": [
+        25,
+        0
+       ],
+       "verdict": "DECIDED",
+       "leaves_by_level": [
+        297,
+        7,
+        4,
+        0,
+        0,
+        0,
+        0
+       ],
+       "least_accepted_bound": 1.0000073841273165,
+       "cpu": 0.11600000000000009
+      },
+      {
+       "cell": [
+        25,
+        10
+       ],
+       "verdict": "REFUTED",
+       "leaves_by_level": [
+        298,
+        9,
+        4,
+        7,
+        6,
+        16,
+        27
+       ],
+       "least_accepted_bound": 1.0000000365745703,
+       "cpu": 0.5140000000000003,
+       "witness": {
+        "tangent": "7/40960000",
+        "centre": [
+         "560560429454148796882793/41943040000001225000000",
+         "2678132818419707/281474976710656"
+        ],
+        "capture": 0.9997420250698233
+       }
+      },
+      {
+       "cell": [
+        25,
+        14
+       ],
+       "verdict": "REFUTED",
+       "leaves_by_level": [
+        296,
+        5,
+        4,
+        4,
+        8,
+        7,
+        12
+       ],
+       "least_accepted_bound": 1.000000010615023,
+       "cpu": 0.4910000000000004,
+       "witness": {
+        "tangent": "7/40960000",
+        "centre": [
+         "560560429454148796882793/41943040000001225000000",
+         "2959672716213085/281474976710656"
+        ],
+        "capture": 0.9994262200154655
+       }
+      },
+      {
+       "cell": [
+        25,
+        25
+       ],
+       "verdict": "REFUTED",
+       "leaves_by_level": [
+        304,
+        42,
+        8,
+        2,
+        3,
+        4,
+        1
+       ],
+       "least_accepted_bound": 1.0000027435934922,
+       "cpu": 0.001,
+       "witness": {
+        "tangent": "7/40960000",
+        "centre": [
+         "560560429454148796882793/41943040000001225000000",
+         "560560429454148796882793/41943040000001225000000"
+        ],
+        "capture": 0.9958706577352772
+       }
+      }
+     ]
+    }
+   ],
+   "first_refuted_strip_factor": null,
+   "first_refuted_padding": "1"
+  },
+  "K2a": {
+   "kind": "must-refuse",
+   "cell": [
+    25,
+    14
+   ],
+   "leaves": 306,
+   "gaps": {
+    "none_removed": 0,
+    "first_tangent_leaf": 4096,
+    "last_level0_leaf": 3551,
+    "deepest_leaf": 256,
+    "middle_leaf": 4096,
+    "all_leaves": 1211871
+   },
+   "pass": true
+  },
+  "K3a": {
+   "kind": "must-refuse",
+   "status": "REFUTED",
+   "cells": [
+    {
+     "cell": [
+      0,
+      0
+     ],
+     "verdict": "DECIDED",
+     "leaves_by_level": [
+      296,
+      0
+     ],
+     "least_accepted_bound": 1.0000002595305766,
+     "cpu": 2.630999999999982
+    },
+    {
+     "cell": [
+      10,
+      10
+     ],
+     "verdict": "NOT_DECIDED",
+     "leaves_by_level": [
+      480,
+      897
+     ],
+     "least_accepted_bound": 1.0000000010705046,
+     "cpu": 19.629999999999963,
+     "left_count": 401,
+     "squares_tried": [
+      [
+       {
+        "tangent": "10969/40000",
+        "centre": [
+         "672408548811481/70368744177664",
+         "5423606490190175/562949953421312"
+        ],
+        "capture": 1.0007199093773864
+       },
+       {
+        "tangent": "5481/20000",
+        "centre": [
+         "672408548811481/70368744177664",
+         "5423606490190175/562949953421312"
+        ],
+        "capture": 1.0007404669553714
+       },
+       {
+        "tangent": "343/1250",
+        "centre": [
+         "672408548811481/70368744177664",
+         "5423606490190175/562949953421312"
+        ],
+        "capture": 1.0006995915601833
+       }
+      ],
+      [
+       {
+        "tangent": "10983/40000",
+        "centre": [
+         "2690042214568301/281474976710656",
+         "5423606490190175/562949953421312"
+        ],
+        "capture": 1.0007059931250701
+       },
+       {
+        "tangent": "343/1250",
+        "centre": [
+         "2690042214568301/281474976710656",
+         "5423606490190175/562949953421312"
+        ],
+        "capture": 1.0007267478548163
+       },
+       {
+        "tangent": "1099/4000",
+        "centre": [
+         "2690042214568301/281474976710656",
+         "5423606490190175/562949953421312"
+        ],
+        "capture": 1.0006854167392707
+       }
+      ]
+     ]
+    },
+    {
+     "cell": [
+      25,
+      14
+     ],
+     "verdict": "REFUTED",
+     "leaves_by_level": [
+      321,
+      61
+     ],
+     "least_accepted_bound": 1.0000017347835737,
+     "cpu": 0.36900000000000027,
+     "witness": {
+      "tangent": "7/40000",
+      "centre": [
+       "534573108796515293/40000001225000000",
+       "1480483522313393/140737488355328"
+      ],
+      "capture": 0.9948432856577186
+     }
+    },
+    {
+     "cell": [
+      25,
+      25
+     ],
+     "verdict": "REFUTED",
+     "leaves_by_level": [
+      309,
+      64
+     ],
+     "least_accepted_bound": 1.0000059131679666,
+     "cpu": 0.001,
+     "witness": {
+      "tangent": "7/40000",
+      "centre": [
+       "534573108796515293/40000001225000000",
+       "534573108796515293/40000001225000000"
+      ],
+      "capture": 0.9980770799418637
+     }
+    }
+   ],
+   "pass": false
+  },
+  "K3b": {
+   "kind": "must-refuse, sharp",
+   "factor": 0.9975320205169699,
+   "one_minus_factor": 0.0024679794830301705,
+   "square_after": 0.9999999,
+   "square_after_is_1_minus_1e-7": true,
+   "status": "REFUTED",
+   "cells": [
+    {
+     "cell": [
+      25,
+      14
+     ],
+     "verdict": "REFUTED",
+     "leaves_by_level": [
+      297,
+      5,
+      3,
+      4,
+      13,
+      16,
+      22
+     ],
+     "least_accepted_bound": 1.0000000267425682,
+     "cpu": 0.36600000000000027,
+     "witness": {
+      "tangent": "7/40960000",
+      "centre": [
+       "560547846542148796515293/41943040000001225000000",
+       "5926286295358929/562949953421312"
+      ],
+      "capture": 0.999119538566651
+     }
+    }
+   ],
+   "pass": true
+  },
+  "K3c": {
+   "kind": "must-refuse",
+   "row": 164,
+   "row_gave": 0.1806803491767591,
+   "premise_total_is_wanted": false,
+   "square_after": 0.9121338106394342,
+   "status": "REFUTED",
+   "cells": [
+    {
+     "cell": [
+      25,
+      14
+     ],
+     "verdict": "REFUTED",
+     "leaves_by_level": [
+      325,
+      613
+     ],
+     "least_accepted_bound": 1.000000000125174,
+     "cpu": 5.000999999999882,
+     "witness": {
+      "tangent": "7/40000",
+      "centre": [
+       "534573108796515293/40000001225000000",
+       "1480483522313393/140737488355328"
+      ],
+      "capture": 0.9145520331466898
+     }
+    }
+   ],
+   "pass": true
+  },
+  "K3d": {
+   "kind": "probe; premise must-refuse",
+   "marker_rows": 48,
+   "fitted_patch_rows": 0,
+   "additions_in_fit": 11,
+   "marker": [
+    {
+     "row": 9722,
+     "rectangle": [
+      "19387/25000",
+      "48769/25000",
+      "19457/25000",
+      "48839/25000"
+     ],
+     "mass": 0.0005999999999986017,
+     "premise_total_is_wanted": false,
+     "status": "DECIDED",
+     "cells_run": 39,
+     "cells": []
+    },
+    {
+     "row": 9746,
+     "rectangle": [
+      "346535057/50000000",
+      "327148057/25000000",
+      "346675057/50000000",
+      "327218057/25000000"
+     ],
+     "mass": 0.0005999999999986017,
+     "premise_total_is_wanted": false,
+     "status": "DECIDED",
+     "cells_run": 24,
+     "cells": []
+    },
+    {
+     "row": 9769,
+     "rectangle": [
+      "327148057/25000000",
+      "297766057/25000000",
+      "327218057/25000000",
+      "297836057/25000000"
+     ],
+     "mass": 0.0005999999999986017,
+     "premise_total_is_wanted": false,
+     "status": "DECIDED",
+     "cells_run": 39,
+     "cells": []
+    }
+   ],
+   "fitted_patch": [],
+   "pass": true
+  },
+  "K4": {
+   "kind": "must-refuse",
+   "side": 14,
+   "strip_width": "3394943/50000000",
+   "grid_cells": 196,
+   "sum_is_total": true,
+   "cells_below_1": 52,
+   "least_cell": 0.6996422537024507,
+   "needed_below": 9,
+   "decider_cell_of": [
+    "9/2",
+    "9/2"
+   ],
+   "status": "REFUTED",
+   "cells": [
+    {
+     "cell": [
+      10,
+      10
+     ],
+     "verdict": "REFUTED",
+     "leaves_by_level": [
+      0,
+      0
+     ],
+     "least_accepted_bound": null,
+     "cpu": 31.061999999999824,
+     "witness": {
+      "tangent": "7/40000",
+      "centre": [
+       "19/2",
+       "19/2"
+      ],
+      "capture": 0.699641050446447
+     }
+    }
+   ],
+   "pass": true
+  },
+  "K6": {
+   "kind": "must-refuse",
+   "premise_ok_core_1_minus_2z": true,
+   "premise_ok_core_1_minus_z": false,
+   "pass": true
+  }
+ },
+ "least_exact_unit_square": {
+  "tangent": "0",
+  "centre": [
+   "334112557/25000000",
+   "5939342913675001/562949953421312"
+  ],
+  "capture": 1.0024739852278137,
+  "cell": [
+   25,
+   14
+  ]
+ },
+ "cpu_seconds_branch_and_bound": 288.1
+}
