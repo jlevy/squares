@@ -1,0 +1,114 @@
+{
+ "program": "r1185_post.py",
+ "written": "after the checker freeze and after the source's programs were read",
+ "n": 188,
+ "field_sha256": "5277a2783e54aa9be088e4a930c2068dcb9050a82081dbcaf39de88eb80a4389",
+ "certificate_sha256": "2ce6099c54f47ad15c8ed37500420ebf63fbaa85e3e9108c246db98ab8f4f476",
+ "field_identity": {
+  "certificate_n_is_field_n": true,
+  "certificate_side_is_spec_side": true,
+  "side_is_T1_plus_2w": true,
+  "scale_is_kappa": true,
+  "scale_at_least_1": true,
+  "scaled_total_below_n": true,
+  "scaled_total_is_n_minus_1e-9": true,
+  "rectangles_this_lane": 72768,
+  "rectangles_source_order": 72768,
+  "same_rectangles_same_densities": true,
+  "ok": true
+ },
+ "K2b": {
+  "kind": "must-refuse",
+  "lists": {
+   "0,1": {
+    "intervals": 212,
+    "by_k": {
+     "128": 91,
+     "384": 109,
+     "1152": 10,
+     "3456": 2
+    },
+    "unmodified_refusal": null,
+    "one_removed": {
+     "first": {
+      "interval": [
+       3456,
+       0
+      ],
+      "refusal": "gap between 0.000000000 and 0.000060041"
+     },
+     "interior": {
+      "interval": [
+       384,
+       206
+      ],
+      "refusal": "gap between 0.222089844 and 0.223170573"
+     },
+     "last": {
+      "interval": [
+       128,
+       128
+      ],
+      "refusal": "stops at 0.413378906, below sqrt 2 - 1"
+     }
+    },
+    "pass": true
+   },
+   "1,1": {
+    "intervals": 212,
+    "by_k": {
+     "128": 93,
+     "384": 102,
+     "1152": 12,
+     "3456": 5
+    },
+    "unmodified_refusal": null,
+    "one_removed": {
+     "first": {
+      "interval": [
+       3456,
+       0
+      ],
+      "refusal": "gap between 0.000000000 and 0.000060041"
+     },
+     "interior": {
+      "interval": [
+       128,
+       57
+      ],
+      "refusal": "gap between 0.183183594 and 0.186425781"
+     },
+     "last": {
+      "interval": [
+       128,
+       128
+      ],
+      "refusal": "stops at 0.413378906, below sqrt 2 - 1"
+     }
+    },
+    "pass": true
+   }
+  },
+  "pass": true
+ },
+ "exact_sample": {
+  "seed": 1185,
+  "squares": 3000,
+  "below_1": 0,
+  "least": {
+   "kind": "wall",
+   "tangent": "9585181372553/25000000000000",
+   "centre": [
+    "115121955852558397138097793908666426306111/17921892548618425324543445225000000000000",
+    "235823328018698756424414058893567613/17921892548618425324543445225000000"
+   ],
+   "capture": 1.0033299458547016
+  },
+  "least_by_kind": {
+   "strip": 1.00736228661291,
+   "wall": 1.0033299458547016,
+   "anywhere": 1.0068552616076916
+  },
+  "pass": true
+ }
+}
