@@ -2871,3 +2871,23 @@ repositories:
       pull request #1183 and its one commit, which records three watch reads in
       intake-watch.yaml alone. It registers no result, and main retains it. Nothing to
       import.
+  # The evening sweep of 10 December 2026, lane t1210d (think-wcnv).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 90dbab52f0b01a1b2755e321c5c380f7a94368ec
+    read_on: '2026-12-10'
+    bead: think-kv87
+    note: >-
+      One commit of 10 December (17:47:33Z) past the db4638e read, touching three files
+      under attachments/. It adds lower-161-188.zip (1,119,235 bytes), the certificates
+      jlevy/squares#1185 (17:48:16Z) reports for s(161) > 128646284261/10000000000 and
+      s(188) > 346612557/25000000, which think-kv87 owns until a packet pins them, with
+      its SHA256SUMS line and one README row. No other file changes, and the pins on main
+      of earlier archives are unaffected.
+  - url: https://github.com/jlevy/squares
+    read_through: 2ac7b1de0cf0571756d4e65247aef60d849df0e1
+    read_on: '2026-12-10'
+    note: >-
+      Main through #1184: the two commits of 10 December past the c7f5edf read, the merged
+      pull request #1184 and its one commit, which records two watch reads in
+      intake-watch.yaml alone. It registers no result, and main retains it. Nothing to
+      import.
