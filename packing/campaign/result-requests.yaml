@@ -42189,3 +42189,59 @@ issues:
       packaging points (the ISSUE.md line of SHA256SUMS, the two unlisted prebuilt
       executables, and the 4,988 intervals published as a count and one digest), and
       answers the author's notes on #1163 and #1127.
+  - number: 1185
+    title: 's(161) > 12.8646284261 and s(188) > 13.86450228'
+    author: JoostdeWinter
+    opened: '2026-12-10'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports two strict lower bounds, s(161) > 128646284261/10000000000
+      and s(188) > 346612557/25000000, each above T-375's verified bound at its count, by
+      an extension of #1060's density argument on Hiroaki Hosono's covering density: a
+      nonnegative density of total mass n - 1/1000000000 of which every unit square in
+      the board captures at least 1. The report gives a full replay of about 85 minutes
+      by the author. OpenAI GPT 6.2 Sol is credited with AI assistance.
+    read_through: '2026-12-10T17:56:25Z'
+    results:
+    - key: n161-lower-128646284261-over-10000000000
+      claim: >-
+        One hundred sixty-one unit squares with disjoint interiors do not fit in a square
+        of side 128646284261/10000000000, so s(161) > 12.8646284261, which is
+        8284261/10000000000 = 0.0008284261 above T-375's verified 64319/5000 = 12.8638.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is not yet retained, and neither the density
+        construction nor its replay has been reviewed or run here.
+      queued: true
+      bead: think-kv87
+    - key: n188-lower-346612557-over-25000000
+      claim: >-
+        One hundred eighty-eight unit squares with disjoint interiors do not fit in a
+        square of side 346612557/25000000, so s(188) > 13.86450228, which is
+        20057/25000000 = 0.00080228 above T-375's verified 138637/10000 = 13.8637.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is not yet retained, and neither the density
+        construction nor its replay has been reviewed or run here.
+      queued: true
+      bead: think-kv87
+    beads: [think-kv87, think-wcnv]
+    answer_bead: think-kv87
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: JoostdeWinter/square-packing at
+      90dbab52f0b01a1b2755e321c5c380f7a94368ec (2026-12-10T17:47:33Z), the head when the
+      issue was opened, file attachments/lower-161-188.zip (Git blob
+      235927a22c1231136cc4cd4233b6d516a57a625d, 1,119,235 bytes, 89 members, SHA-256
+      3e1b9791b54ad713376b4528c0a48df89796b302b0d9f2f5ff63fb0e7cd0308e, matching its line
+      in attachments/SHA256SUMS). The repository's LICENSE is MIT (Joost de Winter).
+      Suggested credit, as the issue asks: Joost de Winter, after Hiroaki Hosono. The
+      issue credits OpenAI GPT 6.2 Sol, and the commit carries a Claude Opus 5.5 trailer.
+      Compared with the register by exact value: both counts hold T-375 (#1060) as
+      reported and verified lower bound, 64319/5000 at 161 and 138637/10000 at 188, and
+      the gains the issue states, 0.0008284261 and 0.00080228, are exact. Both upper
+      bounds are the grid's, 13 and 14. The archive was pinned from Git objects and its
+      member list read; nothing in it was executed or reviewed at triage.
