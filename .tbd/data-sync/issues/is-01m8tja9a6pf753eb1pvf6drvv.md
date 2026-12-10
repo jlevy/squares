@@ -3,16 +3,20 @@ type: is
 id: is-01m8tja9a6pf753eb1pvf6drvv
 title: "Import Michael Lingzhi Li: s(26) = (7 + 3 sqrt 2)/2 exact value, with s(26) >= 28/5, 279/50 and 1113/200 (issue 1114)"
 kind: task
-status: open
+status: in_progress
 priority: 1
-version: 2
+version: 3
+delegate: antigravity-coordinator
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
+hold: null
+hold_until: null
 created_at: 2026-12-02T05:05:56.549Z
-updated_at: 2026-12-02T05:22:09.769Z
+updated_at: 2026-12-10T21:36:45.179Z
+started_at: 2026-12-10T21:36:45.178Z
 ---
 Stage 1-2 triage of jlevy/squares issue 1114 (MichaelLLi, opened 2026-11-27, one author comment of 2026-11-27T19:39:50Z). Facts only; no verdict.
 
