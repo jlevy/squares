@@ -2165,9 +2165,21 @@
     host.append(stage);
     hostParent.append(host);
 
+    /** @type {{ display: string, overflow: string, position: string, direction: string } | null} */
+    const prevCellsStyle =
+      cells === null
+        ? null
+        : {
+            display: cells.style.display,
+            overflow: cells.style.overflow,
+            position: cells.style.position,
+            direction: cells.style.direction,
+          };
     if (cells !== null) {
       cells.style.display = "block";
       cells.style.overflow = "visible";
+      cells.style.position = "static";
+      cells.style.direction = "ltr";
     }
 
     const ctx = canvas.getContext("2d");
@@ -2355,13 +2367,60 @@
           SIZE_SCALES.xlarge,
       };
 
-      const bg = docStyle.getPropertyValue("--kpress-doc-bg").trim() || "#ffffff";
-      const text = docStyle.getPropertyValue("--kpress-doc-text").trim() || "#17202a";
-      const muted = docStyle.getPropertyValue("--kpress-doc-muted").trim() || "#5b6570";
-      const accent = docStyle.getPropertyValue("--kpress-doc-accent").trim() || "#0b5fff";
-      const referenceInk =
-        blockStyle.getPropertyValue("--site-atlas-reference-ink").trim() || "#9ca3af";
-      const wash = docStyle.getPropertyValue("--site-wash").trim() || "rgba(15, 23, 42, 0.08)";
+      const darkQuery =
+        typeof window.matchMedia === "function"
+          ? window.matchMedia("(prefers-color-scheme: dark)")
+          : null;
+      const resolvedAttr = document.documentElement.dataset.kpressResolvedTheme;
+      const isDark =
+        resolvedAttr === "dark" || (resolvedAttr !== "light" && darkQuery?.matches === true);
+
+      /**
+       * Validate a CSS color against Canvas 2D so unsupported color functions (e.g. `oklch()`
+       * or `color-mix()` in older WebKit) never silently fall back to `#000000` black.
+       * @param {string} raw
+       * @param {string} fallback
+       * @returns {string}
+       */
+      const safeColor = (raw, fallback) => {
+        const trimmed = raw.trim();
+        if (!trimmed) {
+          return fallback;
+        }
+        const probe = scratchCanvas.getContext("2d");
+        if (probe === null) {
+          return trimmed;
+        }
+        probe.fillStyle = "#010203";
+        probe.fillStyle = trimmed;
+        if (probe.fillStyle !== "#010203" || trimmed.toLowerCase() === "#010203") {
+          return String(probe.fillStyle);
+        }
+        return fallback;
+      };
+
+      const bg = isDark
+        ? safeColor(docStyle.getPropertyValue("--kpress-doc-bg"), "#14171c")
+        : "#ffffff";
+      const text = isDark
+        ? safeColor(docStyle.getPropertyValue("--kpress-doc-text"), "#e6edf3")
+        : "#17202a";
+      const muted = safeColor(
+        docStyle.getPropertyValue("--kpress-doc-muted"),
+        isDark ? "#9aa5b1" : "#5b6570",
+      );
+      const accent = safeColor(
+        docStyle.getPropertyValue("--kpress-doc-accent"),
+        isDark ? "#58a6ff" : "#0b5fff",
+      );
+      const referenceInk = safeColor(
+        blockStyle.getPropertyValue("--site-atlas-reference-ink"),
+        isDark ? "#52606d" : "#9ca3af",
+      );
+      const wash = safeColor(
+        docStyle.getPropertyValue("--site-wash"),
+        isDark ? "rgba(255, 255, 255, 0.08)" : "rgba(15, 23, 42, 0.08)",
+      );
       const fontSans =
         docStyle.getPropertyValue("--kpress-font-sans").trim() ||
         'system-ui, -apple-system, "Segoe UI", sans-serif';
@@ -2567,10 +2626,13 @@
             followNumberPx: tokens.followNumberPx,
             legibleNumberPx: tokens.legibleNumberPx,
           });
-          host.style.height = `${stageHeight}px`;
-          runway.style.blockSize = `${followPlan.end + followPlan.runway}px`;
-          if (!runway.isConnected) {
-            host.after(runway);
+          // Keep `runway` inside `host` right after the sticky `stage` so `host` spans
+          // `stageHeight + end + runway` and `stage` stays pinned to the viewport for the
+          // entire scroll journey (all the way to row 32 / n = 1024).
+          host.style.height = "";
+          runway.style.blockSize = `${Math.ceil(followPlan.end + followPlan.runway)}px`;
+          if (runway.parentElement !== host) {
+            stage.after(runway);
           }
         }
       } else {
@@ -3518,12 +3580,52 @@
 
     /** @type {ResizeObserver | null} */
     let resizeObserver = null;
+    let lastObservedWidth = Math.round(host.getBoundingClientRect().width);
     if (typeof ResizeObserver === "function") {
       resizeObserver = new ResizeObserver(() => {
-        recomputeGeometry(true);
-        scheduleRender();
+        const nextWidth = Math.round(host.getBoundingClientRect().width);
+        if (nextWidth > 0 && nextWidth !== lastObservedWidth) {
+          lastObservedWidth = nextWidth;
+          recomputeGeometry(true);
+          scheduleRender();
+        }
       });
       resizeObserver.observe(host);
+    }
+
+    // Re-read theme colors and invalidate cached tile bitmaps whenever Light/Dark theme changes.
+    let lastThemeKey = `${document.documentElement.dataset.kpressResolvedTheme ?? ""}:${
+      tokens.colors.bg
+    }:${tokens.colors.text}`;
+    const onThemeChange = () => {
+      if (destroyed) {
+        return;
+      }
+      const nextTokens = readTokens();
+      const nextKey = `${document.documentElement.dataset.kpressResolvedTheme ?? ""}:${
+        nextTokens.colors.bg
+      }:${nextTokens.colors.text}`;
+      tokens = nextTokens;
+      if (nextKey !== lastThemeKey) {
+        lastThemeKey = nextKey;
+        cache.clear();
+      }
+      scheduleRender();
+    };
+    document.addEventListener("squares:themechange", onThemeChange, { signal });
+    const darkMediaQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-color-scheme: dark)")
+        : null;
+    darkMediaQuery?.addEventListener("change", onThemeChange, { signal });
+    /** @type {MutationObserver | null} */
+    let themeObserver = null;
+    if (typeof MutationObserver === "function") {
+      themeObserver = new MutationObserver(onThemeChange);
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-kpress-resolved-theme", "data-kpress-theme"],
+      });
     }
 
     if (reducedQuery !== null) {
@@ -3673,6 +3775,7 @@
         ac.abort();
         followAc.abort();
         resizeObserver?.disconnect();
+        themeObserver?.disconnect();
         cache.clear();
         for (const pooled of canvasPool) {
           pooled.width = 0;
@@ -3685,6 +3788,12 @@
         canvas.height = 0;
         runway.remove();
         host.remove();
+        if (cells !== null && prevCellsStyle !== null) {
+          cells.style.display = prevCellsStyle.display;
+          cells.style.overflow = prevCellsStyle.overflow;
+          cells.style.position = prevCellsStyle.position;
+          cells.style.direction = prevCellsStyle.direction;
+        }
         for (const item of hiddenStatic) {
           item.el.style.display = item.prevDisplay;
         }

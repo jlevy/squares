@@ -372,3 +372,60 @@ def test_live_chromium_rendered_pages_mount_canvas_and_toggle_range(
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_atlas_canvas_sticky_scroll_and_dark_to_light_repaint(
+    rendered_n1024_site: dict[str, Any],
+    wiring_browser: Any,
+) -> None:
+    """Scrolling through `atlas.html?max-n=1024` keeps the sticky canvas pinned to the viewport
+    past row 40 all the way to the bottom, and switching Dark -> Light immediately repaints
+    cached tiles with pure white backgrounds instead of stale dark fills."""
+    theme_scroll = probe(PROBES, "atlas_canvas_renderer/theme_scroll_check")
+    site_dir: Path = rendered_n1024_site["site_dir"]
+    server = preview_site.serve(site_dir, 0)
+    try:
+        url = f"http://127.0.0.1:{server.server_port}/atlas.html?max-n=1024"
+        ctx = wiring_browser.new_context(viewport=DESKTOP, color_scheme="dark")
+        try:
+            page = ctx.new_page()
+            errors: list[str] = []
+            page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+            page.on(
+                "console",
+                lambda msg: (
+                    errors.append(f"console.error: {msg.text}") if msg.type == "error" else None
+                ),
+            )
+            page.goto(url, wait_until="load")
+            page.locator('[data-atlas-grid][data-atlas-canvas-ready="true"]').wait_for(
+                state="attached", timeout=15_000
+            )
+            page.wait_for_timeout(300)
+
+            # Switch from dark OS theme to explicit light theme via the site theme menu.
+            page.locator(".site-theme-button").click()
+            page.locator('[data-theme-choice="light"]').click()
+            page.wait_for_timeout(300)
+            at_top = page.evaluate(theme_scroll, 0)
+            assert at_top is not None
+            assert at_top["resolvedTheme"] == "light"
+            assert at_top["whitePx"] > 1000
+            assert at_top["darkPx"] < at_top["whitePx"] * 0.1
+
+            # Scroll deep into the 1..1024 triangle runway; sticky stage must stay pinned.
+            for scroll_y in (1500, 3000):
+                mid = page.evaluate(theme_scroll, scroll_y)
+                assert mid is not None
+                assert mid["stageTop"] == 0, f"sticky stage unpinned at scrollY={scroll_y}"
+                assert mid["canvasBottom"] >= 850
+                assert mid["visibleCount"] > 10
+                assert mid["whitePx"] > 500
+                assert mid["darkPx"] < mid["whitePx"] * 0.2
+
+            assert errors == [], f"browser errors during scroll/theme check: {errors}"
+        finally:
+            ctx.close()
+    finally:
+        server.shutdown()
+        server.server_close()
