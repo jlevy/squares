@@ -601,6 +601,12 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         # T-379 (s(31) > 11956481/2000000 = 5.9782405) supersedes T-366 (2989/500 = 5.978)
         # at its only count, n = 31, on 10 December 2026 (issue #1177, think-t6c0).
         "T-366",
+        # T-388 (#1060 V0-conditional reported lower bounds, 10 December 2026) supersedes
+        # T-192 (n = 28, 1149/200) on n = 28's reported lane and supersedes T-387 (#1042
+        # T-180-conditional reported lower bounds) on 60 counts (with V3/C3 T-375 already
+        # superseding T-387 at n = 279).
+        "T-192",
+        "T-387",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets

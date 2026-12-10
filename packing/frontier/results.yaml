@@ -59638,6 +59638,283 @@ results:
 
       Licensed Apache-2.0 for Lean source, scripts, and build config, and CC BY 4.0 for manuscripts, README, and figures. The source README discloses that ChatGPT assisted in developing the mathematical argument and Codex assisted with the Lean formalization.
 
+  - id: T-387
+    kind: lower-bound
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "61 T-180-conditional lower bounds (n = 152 to 313), reported (#1042)"
+    claim: |
+      Joost de Winter's issue #1042 public-replay comment (20 November 2026 revision,
+      after Hiroaki Hosono, disclosing GPT6.2 Astra) reports 61 rational lower bounds
+      s(n) >= L_n by the family_cut corner-modification method across n = 152 to 159,
+      179 to 186, 207 to 215, 235 to 240, 242 to 246, 267 to 272, 274 to 279, and 301
+      to 313.
+
+      Every reported rational side strictly exceeds Hosono's closed-form lower bound
+      T-180 at the same count (by +0.000075 at n = 301 up to +0.001393 at n = 155; for
+      example s(152) >= 1241580253361392063/100000000000000000, s(207) >=
+      1445419870432644217/100000000000000000, and s(301) >=
+      87060473242758003/5000000000000000).
+
+      Each proof modifies corners of a T-180 measure while inheriting T-180 coverage on
+      the unchanged region. Because T-180 requires roughly 5,000 CPU-hours to replay and
+      is not replayed under compute policy, these 61 claims remain at V0/C1 on the
+      reported lane only.
+
+      All 60 counts other than n = 279 are strictly superseded on the reported lane by
+      de Winter's later #1060 Attachment D table (T-388), and n = 279 is already
+      strictly superseded on both lanes by V3/C3 T-375 (3400000/202389, standalone
+      periodic regional proof). No verified lower bound changes.
+    scope:
+      n_values:
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 2
+      rationale: |
+        Records the 61 T-180-conditional family_cut lower bounds of issue #1042 in
+        report order at V0/C1. Every row improves on T-180's reported floor, though 60
+        are strictly superseded one day later by T-388 (#1060 Attachment D) and n = 279
+        is strictly superseded on both lanes by V3/C3 T-375, so S2 fits a superseded
+        conditional report layer.
+      scored: '2026-12-10'
+      by: status reconciliation pass of 10 December 2026, recording held #1042 T-180-conditional claims at V0/C1
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1042 public replay 2026-11-20]'
+      published: '2026-11-20'
+    composition: |
+      Conditional on V0/C1 T-180 on the unchanged region of every count, combined with
+      un-replayed reflected corner modifications. Exact scalar triage and archive
+      custody are audited in E-de-winter-1042-t180-conditional-report without replaying
+      the corner certificates or T-180, so the entry stands at V0/C1.
+    evidence:
+    - E-de-winter-1042-t180-conditional-report
+    artifacts:
+    - packing/resources/web/de-winter-1042-public-replay-2026-11-20/README.md
+    - packing/resources/web/de-winter-1042-public-replay-2026-11-20/receipts/claim-dispositions.tsv
+    - packing/resources/web/de-winter-1042-public-replay-2026-11-20/receipts/scalar-triage.json.gz
+    - docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
+    notes: |
+      V0 because the cited entry is the source's public claim (assurance reported,
+      replay not attempted). C1 because the intake triage (think-4iec) and Wave B1
+      review (think-fv42) audited archive custody, exact Fraction endpoints, and T-180
+      dependency boundaries, recorded as external_review.
+
+      The 50 non-T-180 verified counts of issue #1042 are registered separately as V3/C3
+      T-374. Here n = 279 stays in scope for report-order completeness while n-279.md
+      remains on V3/C3 T-375 (3400000/202389), which strictly beats #1042's held row
+      (335897908932520351/20000000000000000).
+    next_rung: |
+      C3 would require either a complete replay of T-180 (about 5,000 CPU-hours, held
+      over compute policy) plus full corner-modification replay and mathematical review,
+      or standalone non-T-180 proofs replacing each count as T-375 did at n = 279.
+  - id: T-388
+    kind: lower-bound
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "62 V0-conditional lower bounds (n = 28, 42, and 60 T-180 counts), reported (#1060)"
+    claim: |
+      Joost de Winter's issue #1060 Attachment D final table (21 November 2026,
+      claims-final.csv, MIT licence, after Hiroaki Hosono, disclosing GPT-6.2 Astra and
+      Codex) reports 62 rational lower bounds that were held back from V3/C3 T-375
+      because they depend on un-replayed V0 base certificates.
+
+      60 rows are weak inequalities s(n) >= L_n across n = 152 to 159, 179 to 186,
+      207 to 215, 235 to 240, 242 to 246, 267 to 272, 274 to 278, and 301 to 313, using
+      corner modifications over Hosono's closed-form V0/C1 T-180 (for example s(152) >=
+      1241580259551654449/100000000000000000, s(207) >=
+      144541994556343419/10000000000000000, and s(301) >=
+      870604734796949257/50000000000000000). Every one strictly beats both #1042
+      (T-387) and T-180 on the reported lane.
+
+      Two additional rows are strict inequalities extending un-replayed wand125 V0 base
+      certificates: s(28) > 11490681/2000000 = 5.7453405 (wall-bounds parallel study,
+      extending V0/C1 T-192 at 1149/200, +0.0028405 above verified T-142) and s(42) >
+      274907/40000 = 6.872675 (overnight results, extending un-replayed mixed_n42_L68725
+      at 2749/400, +0.025175 above verified T-090).
+
+      Because T-180 (~5,000 CPU-hours) is not replayed under compute policy and the
+      n = 28 and n = 42 base certificates have not been replayed here, all 62 bounds are
+      adopted on the reported lane only at V0/C1, leaving every verified lower bound
+      unchanged.
+    scope:
+      n_values:
+      - 28
+      - 42
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: |
+        Raises the reported lower bound across 62 open counts (n = 28, 42, and 60
+        T-180-conditional counts from 152 to 313), strictly beating T-387 (#1042) and
+        T-180 on all 60 shared counts and lifting the reported floors at n = 28 (+0.00284)
+        and n = 42 (+0.02518), while cleanly separating reported V0/C1 claims from the
+        verified lower lane. Matches S3 for a broad multi-count reported advance held
+        below S4 because its base certificates are un-replayed.
+      scored: '2026-12-10'
+      by: status reconciliation pass of 10 December 2026, recording held #1060 V0-conditional claims at V0/C1
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1060 lower bounds 2026-11-21]'
+      published: '2026-11-21'
+    composition: |
+      Sixty baseline family_cut corner-modification bounds conditional on V0/C1 T-180
+      away from changed corners, plus two strict wall/boundary extensions conditional on
+      un-replayed wand125 base certificates (V0/C1 T-192 at n = 28; mixed_n42_L68725 at
+      n = 42). Archive custody, exact claims-final.csv endpoints, and dependency
+      boundaries are audited in E-de-winter-1060-v0-conditional-report without replaying
+      the base certificates, so the entry stands at V0/C1.
+    evidence:
+    - E-de-winter-1060-v0-conditional-report
+    artifacts:
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/README.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/lower/D/claims-final.csv.gz
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/lower/review-dependencies/README.md
+    - docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md
+    notes: |
+      V0 because the cited entry is the source's public claim (assurance reported,
+      replay not attempted). C1 because the dependency audit and Stage 4 blind review
+      (think-uz7g) audited archive custody, exact endpoints, and the T-180 / V0-base
+      dependency boundary, recorded as external_review.
+
+      Complements V3/C3 T-375 (the 95 verified non-T-180 counts of issue #1060
+      Attachment D). Together with the 9 counts already strictly beaten on main by V3/C3
+      T-367 (n = 27) and T-362 (n = 53, 55 to 58, 93, 132, 133), this accounts for all
+      166 rows of claims-final.csv while keeping every verified lower bound untouched.
+    next_rung: |
+      C3 for the 60 family_cut counts would require either replaying T-180 (about 5,000
+      CPU-hours, held over compute policy) plus full corner-modification replay and
+      review, or replacing each with a standalone non-T-180 proof as T-375 did at
+      n = 279. C3 at n = 28 and n = 42 would require independent replay of their
+      underlying wand125 base certificates (T-192 and mixed_n42_L68725) and of the #1060
+      wall extensions, with controls and review.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:

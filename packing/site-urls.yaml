@@ -5771,7 +5771,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/153.html
   canonical: cases/153.html
@@ -5779,7 +5779,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/154.html
   canonical: cases/154.html
@@ -5787,7 +5787,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/155.html
   canonical: cases/155.html
@@ -5795,7 +5795,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/156.html
   canonical: cases/156.html
@@ -5803,7 +5803,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/157.html
   canonical: cases/157.html
@@ -5811,7 +5811,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/158.html
   canonical: cases/158.html
@@ -5819,7 +5819,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/159.html
   canonical: cases/159.html
@@ -5827,7 +5827,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/16.html
   canonical: cases/16.html
@@ -6003,7 +6003,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-21'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/18.html
   canonical: cases/18.html
@@ -6019,7 +6019,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/181.html
   canonical: cases/181.html
@@ -6027,7 +6027,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-17'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/182.html
   canonical: cases/182.html
@@ -6035,7 +6035,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/183.html
   canonical: cases/183.html
@@ -6043,7 +6043,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/184.html
   canonical: cases/184.html
@@ -6051,7 +6051,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/185.html
   canonical: cases/185.html
@@ -6059,7 +6059,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/186.html
   canonical: cases/186.html
@@ -6067,7 +6067,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/187.html
   canonical: cases/187.html
@@ -6259,7 +6259,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-23'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/208.html
   canonical: cases/208.html
@@ -6267,7 +6267,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-17'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/209.html
   canonical: cases/209.html
@@ -6275,7 +6275,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/21.html
   canonical: cases/21.html
@@ -6291,7 +6291,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/211.html
   canonical: cases/211.html
@@ -6299,7 +6299,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/212.html
   canonical: cases/212.html
@@ -6307,7 +6307,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/213.html
   canonical: cases/213.html
@@ -6315,7 +6315,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/214.html
   canonical: cases/214.html
@@ -6323,7 +6323,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/215.html
   canonical: cases/215.html
@@ -6331,7 +6331,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/216.html
   canonical: cases/216.html
@@ -6507,7 +6507,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/236.html
   canonical: cases/236.html
@@ -6515,7 +6515,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/237.html
   canonical: cases/237.html
@@ -6523,7 +6523,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/238.html
   canonical: cases/238.html
@@ -6531,7 +6531,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-17'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/239.html
   canonical: cases/239.html
@@ -6539,7 +6539,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-17'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/24.html
   canonical: cases/24.html
@@ -6555,7 +6555,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/241.html
   canonical: cases/241.html
@@ -6571,7 +6571,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/243.html
   canonical: cases/243.html
@@ -6579,7 +6579,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/244.html
   canonical: cases/244.html
@@ -6587,7 +6587,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/245.html
   canonical: cases/245.html
@@ -6595,7 +6595,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/246.html
   canonical: cases/246.html
@@ -6603,7 +6603,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/247.html
   canonical: cases/247.html
@@ -6787,7 +6787,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/268.html
   canonical: cases/268.html
@@ -6795,7 +6795,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/269.html
   canonical: cases/269.html
@@ -6803,7 +6803,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/27.html
   canonical: cases/27.html
@@ -6819,7 +6819,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/271.html
   canonical: cases/271.html
@@ -6827,7 +6827,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/272.html
   canonical: cases/272.html
@@ -6835,7 +6835,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/273.html
   canonical: cases/273.html
@@ -6851,7 +6851,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/275.html
   canonical: cases/275.html
@@ -6859,7 +6859,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/276.html
   canonical: cases/276.html
@@ -6867,7 +6867,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/277.html
   canonical: cases/277.html
@@ -6875,7 +6875,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/278.html
   canonical: cases/278.html
@@ -6883,7 +6883,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/279.html
   canonical: cases/279.html
@@ -6891,7 +6891,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/28.html
   canonical: cases/28.html
@@ -6899,7 +6899,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-04'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/280.html
   canonical: cases/280.html
@@ -7099,7 +7099,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-16'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/302.html
   canonical: cases/302.html
@@ -7107,7 +7107,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-23'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/303.html
   canonical: cases/303.html
@@ -7115,7 +7115,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-09'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/304.html
   canonical: cases/304.html
@@ -7123,7 +7123,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/305.html
   canonical: cases/305.html
@@ -7131,7 +7131,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-23'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/306.html
   canonical: cases/306.html
@@ -7139,7 +7139,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-17'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/307.html
   canonical: cases/307.html
@@ -7147,7 +7147,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/308.html
   canonical: cases/308.html
@@ -7155,7 +7155,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/309.html
   canonical: cases/309.html
@@ -7163,7 +7163,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/31.html
   canonical: cases/31.html
@@ -7179,7 +7179,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/311.html
   canonical: cases/311.html
@@ -7187,7 +7187,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/312.html
   canonical: cases/312.html
@@ -7195,7 +7195,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-14'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/313.html
   canonical: cases/313.html
@@ -7203,7 +7203,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/314.html
   canonical: cases/314.html
@@ -7387,7 +7387,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/43.html
   canonical: cases/43.html
@@ -28464,6 +28464,180 @@ urls:
     - E-karakus-1144-lean-source-audit
     artifacts:
     - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+- path: result/t-387.html
+  canonical: result/t-387.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1042 public replay 2026-11-20]'
+      published: '2026-11-20'
+    builds_on: null
+    evidence:
+    - E-de-winter-1042-t180-conditional-report
+    artifacts:
+    - packing/resources/web/de-winter-1042-public-replay-2026-11-20/README.md
+    - packing/resources/web/de-winter-1042-public-replay-2026-11-20/receipts/claim-dispositions.tsv
+    - packing/resources/web/de-winter-1042-public-replay-2026-11-20/receipts/scalar-triage.json.gz
+    - docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
+- path: result/t-388.html
+  canonical: result/t-388.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 28
+      - 42
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1060 lower bounds 2026-11-21]'
+      published: '2026-11-21'
+    builds_on: null
+    evidence:
+    - E-de-winter-1060-v0-conditional-report
+    artifacts:
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/README.md
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/acquisition.json
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/lower/D/claims-final.csv.gz
+    - packing/resources/web/de-winter-1060-1063-2026-11-21/lower/review-dependencies/README.md
+    - docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md
 - path: results.html
   canonical: results.html
   kind: page
