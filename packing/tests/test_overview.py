@@ -7734,6 +7734,42 @@ def test_atlas_scale_projects_algebraic_coefficients_as_one_exact_side() -> None
     assert side != 16 / 3
 
 
+@pytest.mark.parametrize("n", [1, 5, 29, 51])
+def test_the_side_read_alone_is_the_side_of_the_whole_frame(n: int) -> None:
+    """The atlas reads each enclosing side without making a corner
+    (`side_from_witness`), and that is the frame's own side, source identity and
+    projection both, for each scalar kind and representation the atlas holds: rational
+    corners, decimal center-angle, rational and algebraic center-basis. A regularized
+    view, a derived rational witness, is read the same way, and a case drawn from its
+    house witness has one side in both of the atlas's modes."""
+    from devtools.build_known_best_atlas import (  # noqa: PLC0415
+        frame_from_witness,
+        side_from_witness,
+    )
+    from devtools.render_regularized_atlas import (  # noqa: PLC0415
+        regularized_entries,
+        view_witness,
+    )
+    from sqpack.yamlio import load_yaml  # noqa: PLC0415
+
+    witness = load_yaml(
+        (overview_data.REPO / f"packing/witnesses/known-best/n-{n:03d}.yaml").read_text()
+    )["witness"]
+    assert witness["squares"]
+    whole = frame_from_witness(witness).container_side
+    assert side_from_witness(witness) == whole
+    original = overview_sections.atlas_enclosing_sides(original=True)
+    selected = overview_sections.atlas_enclosing_sides()
+    assert original[n] == float(whole.projected)
+    drawn = set(overview_sections.atlas_regularized())
+    if n not in drawn:
+        assert selected[n] == original[n]
+    entry = next(entry for entry in regularized_entries() if entry["n"] in drawn)
+    view = view_witness(entry)
+    assert side_from_witness(view) == frame_from_witness(view).container_side
+    assert selected[view["n"]] == float(frame_from_witness(view).container_side.projected)
+
+
 def test_atlas_scale_refuses_an_invalid_exact_root_declaration(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

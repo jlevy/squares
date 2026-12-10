@@ -144,6 +144,7 @@ from sqpack.render.model import (
     PackingFrame,
     Point2,
     RenderSpec,
+    ScalarSource,
     SquareGeometry,
 )
 from sqpack.render.numbers import (
@@ -1773,6 +1774,15 @@ def frame_from_witness(witness: dict, *, pose: Pose = IDENTITY) -> PackingFrame:
         source_id=str(witness["id"]),
         source_url=str(source.get("url", "")),
     )
+
+
+def side_from_witness(witness: dict) -> ScalarSource:
+    """The enclosing side `frame_from_witness` gives a witness's frame, for a reader
+    that wants no square: the same reading of the scalar declaration, the side and the
+    claim, with no corner made. A frame's side is read from the witness's `side` and
+    `scalar` alone, so this is that frame's `container_side`, without the tens of
+    milliseconds a witness's corners cost to materialize and project."""
+    return frame_from_witness({**witness, "squares": []}).container_side
 
 
 def _render(witness: dict) -> str:
