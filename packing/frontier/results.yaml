@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-08'
+last_reviewed: '2026-12-10'
 results:
   - id: T-001
     kind: lower-bound
@@ -57933,6 +57933,12 @@ results:
       refused. Every realized count matches its registered design by bijective D4 pose
       correspondence, including n = 295 against Sergio Fernández Rubio (GeiserX)'s earlier
       #1037 rational certificate.
+
+      In particular, n = 295's exact degree-12 algebraic realization (n295.minpoly.json.gz)
+      has three exact orientation classes: 0° (212 axis-aligned squares in the regularized
+      drawing), 29.185410° (the diagonal ribbon), and 0.388228° (the 11-square horizontal
+      row near the bottom, drawn in blue). That blue row is exact optimal geometry locked
+      by the contact system rather than an unregularized artifact.
     scope: {n_values: [109, 129, 172, 175, 199, 237, 262, 268, 269, 292, 295]}
     verification: V3
     confirmation: C3
@@ -58910,6 +58916,322 @@ results:
       December 2026 upstream revision carries a Claude Opus 5.5 trailer (review F-2).
     next_rung: None for V3/C3. V4 and C4 would require a second accepted adversarial review by a distinct
       reviewer and a retained human oversight record.
+  - id: T-379
+    kind: lower-bound
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "`s(31) > 11956481/2000000 = 5.9782405` verified, concentric wall extension of T-366"
+    claim: >-
+      Joost de Winter's issue #1177 submission of 9 December 2026 proves
+      s(31) > 11956481/2000000 = 5.9782405 for unrestricted unit-square packing with
+      independent rotations and pairwise disjoint interiors, raising the verified lower
+      bound at n = 31 by 481/2000000 = 0.0002405 above T-366's 2989/500 = 5.978.
+
+      The construction embeds T-366's 536-orbit rectangle density concentrically inside the
+      enlarged closed board of side 11956481/2000000 (padding eta = 481/4000000 per side)
+      with every mass scaled uniformly to total 30999999999/1000000000 < 31. Any unit square
+      inside the inner board [0, 2989/500]^2 captures at least 1 by T-366; every square
+      crossing a wall of the inner board is excluded by an exact boundary scan (4,988
+      angle/side intervals in the source's checker).
+
+      The blind Stage 4 mathematical review of 9 December 2026 accepted the argument as
+      mathematically sound with no gap found and decided the entire wall-crossing region
+      independently in clean-room Python 3.14 and C (12,785 gapless angle intervals covering
+      [0, tan(pi/8)], 6,612,068 centre boxes, least accepted bound 1.00000000017; the
+      unraised field passes too), verified exact rational premises for all 4,988 source jobs,
+      passed all self-tests and controls, and reproduced the source's recompiled checker.
+
+      The wall-crossing half is confirmed by independent clean-room reimplementation, while
+      interior unit squares inside [0, 2989/500]^2 rest on T-366's complete 5,925-direction
+      sqverify-fast replay (reproduced with the producer's code). Because the corner square
+      drops below 1 at side 5.978240675, this bound takes 99.93% of what T-366's field can
+      give concentrically. Open issue #1132 (claiming s(31) = 6) remains tracked separately.
+    scope:
+      n_values:
+      - 31
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises the verified and reported lower bound at open count n = 31 by
+        481/2000000 = 0.0002405 above T-366 (2989/500 = 5.978) to
+        11956481/2000000 = 5.9782405, taking 99.93% of what T-366's field yields
+        concentrically and narrowing the verified gap to 0.0217595. Matches the S3 tier of
+        T-366 and T-374; the review notes S2 as a conservative alternative since the
+        concentric wall-extension reduction is already registered in T-375.
+      scored: '2026-12-10'
+      by: >-
+        think-t6c0 import, following docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n31 wall extension 1177 2026-12-09]'
+      published: '2026-12-09'
+    composition: >-
+      Compound across two confirmed halves: every wall-crossing unit square is decided by
+      independent clean-room reimplementation (E-n031-de-winter-1177-review-wall-replay,
+      V-de-winter-1177-review-wall-bnb), while every unit square inside the inner board
+      [0, 2989/500]^2 is discharged by T-366's complete 5,925-direction sqverify-fast replay
+      (E-n031-wlo2-1112-5978-sqverify-fast-replay, reproduced with the producer's code).
+      Both halves stand at V3/C3, with T-366 setting the implementation-independence floor.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), blind Stage 4 mathematical and computational review lane r1177
+        (think-t6c0), prompted separately
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-09'
+      scope: >-
+        Re-derivation of the concentric wall-extension reduction, clean-room Python 3.14 and
+        C branch-and-bound decision of every wall-crossing pose across 12,785 gapless angle
+        intervals (6,612,068 boxes, raised and unraised fields), exact rational premise check
+        of all 4,988 source jobs, 31/31 self-tests, K0-K6 controls, and recompiled source
+        replay.
+      verdict: accepted
+      covers:
+      - T-379
+    evidence:
+    - E-n031-de-winter-1177-report
+    - E-n031-de-winter-1177-review-wall-replay
+    artifacts:
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/README.md
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/assemble.json
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/decide-default.json.gz
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/refine.json.gz
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-boxes.json
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-replay.json
+    - docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+    controls:
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/selftest.json
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/controls.json
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/controls-axis.json
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/ladder.json
+    notes: >-
+      Reported in issue #1177 and imported on think-t6c0. The archive is kept external under
+      OR-18; MIT repository licence, with LICENSE-wlo2.md and HOSONO-LICENSE bundled. Issue
+      #1177 credits GPT 6.2 and the package README names OpenAI Codex under Joost de Winter's
+      direction. Three minor packaging findings (missing ISSUE.md in SHA256SUMS, two unlisted
+      prebuilt binaries removed before recompiling, and the 4,988 rows published as a digest)
+      do not affect the mathematics.
+    next_rung: >-
+      Independent clean-room verification of T-366's inner board [0, 2989/500]^2 would remove
+      the producer-code dependency on the interior half; V4/C4 additionally requires a second
+      distinct adversarial review and a retained human oversight record.
+  - id: T-380
+    kind: lower-bound
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "`s(161) > 128646284261/10000000000` (12.864628…) and `s(188) > 346612557/25000000` (13.864502…)"
+    claim: >-
+      Joost de Winter's issue #1185 submission of 10 December 2026 proves two strict lower
+      bounds for unrestricted unit-square packing with independent rotations and pairwise
+      disjoint interiors: s(161) > 128646284261/10000000000 = 12.8646284261 and
+      s(188) > 346612557/25000000 = 13.86450228. They raise the verified lower bounds above
+      T-375 by 8284261/10000000000 = 0.0008284261 at n = 161 and 20057/25000000 = 0.00080228
+      at n = 188, narrowing the verified gaps to 0.1353715739 and 0.13549772.
+
+      Each bound rests on a single explicit D4-symmetric rectangle density built by cutting a
+      lifted field at distance 17/4 from each wall, shifting blocks apart by strip width
+      1/4000 (n = 161) or 3/20000 (n = 188), and scaling to exact total mass
+      160999999999/1000000000 < 161 (61,048 rectangles) or 187999999999/1000000000 < 188
+      (73,924 rectangles) with no atoms.
+
+      The blind Stage 4 mathematical review of 10 December 2026 accepted both bounds as
+      mathematically sound with no gap found and decided both final densities directly over
+      the entire closed-board pose space before reading any source program: 576 cells,
+      174,004 leaves, and 10,729,804 boxes at n = 161 (least bound 1.0000000032); 676 cells,
+      210,303 leaves, and 13,433,085 boxes at n = 188 (least bound 1.0000000005), using exact
+      rational premises and outward-rounded binary64 Brunn-Minkowski corner bounds.
+
+      Both lifted intermediate densities were also decided over their full boards, 40/40
+      self-tests and K0-K6 controls passed, 6,000 exact unit squares were sampled with none
+      below 1 (least found 1.00180 and 1.00247, leaving room for larger sides), and the
+      source's own verify.py reproduced all 88 checksums and nine steps cleanly. Because the
+      clean-room checker decides the final densities directly, neither bound depends on T-375
+      or any other registered result.
+    scope:
+      n_values:
+      - 161
+      - 188
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises the verified and reported lower bounds at two open counts — s(161) >
+        128646284261/10000000000 = 12.8646284261 (+0.0008284261 above T-375) and s(188) >
+        346612557/25000000 = 13.86450228 (+0.00080228 above T-375) — introducing lifted
+        marker-and-slit densities decided completely clean-room over the whole pose space
+        with zero T-375 dependency, thereby also independently surpassing T-375's
+        producer-code bounds at both counts.
+      scored: '2026-12-10'
+      by: >-
+        think-kv87 import, following docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+      published: '2026-12-10'
+    composition: >-
+      Not compound. V3/C3 is earned directly by E-n161-n188-de-winter-1185-review-replay,
+      the blind clean-room Python 3.14 and C verifier V-de-winter-1185-review-slit-bnb
+      written and executed on both counts before any source program was opened. It decides
+      every unit square in both closed boards with zero dependency on T-375 or any other
+      registered result.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), blind Stage 4 mathematical and computational review lane r1185
+        (think-kv87), model tier fable and high reasoning, prompted separately
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-10'
+      scope: >-
+        Clean-room rebuild and exact rational premise verification of both slit densities,
+        full closed-board pose-space branch-and-bound decision at n = 161 (576 cells,
+        174,004 leaves) and n = 188 (676 cells, 210,303 leaves) plus both lifted T1 fields,
+        exact construction-order identity, 40/40 self-tests, K0-K6 controls, 6,000 exact
+        unit-square samples, and clean source verify.py replay.
+      verdict: accepted
+      covers:
+      - T-380
+    evidence:
+    - E-n161-n188-de-winter-1185-report
+    - E-n161-n188-de-winter-1185-review-replay
+    artifacts:
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/README.md
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/decide-161.json.gz
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/decide-188.json.gz
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/lift-161.json.gz
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/lift-188.json.gz
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/post-161.json
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/post-188.json
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/source-replay.json
+    - docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+    controls:
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/selftest.json
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/controls-161.json
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/controls-188.json
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/controls-161-k3d.json
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/controls-188-k3d.json
+    notes: >-
+      Reported in issue #1185 and imported on think-kv87. The archive is kept external under
+      OR-18; repository LICENSE is MIT (Joost de Winter), while the archive carries no
+      licence file of its own (review F1). Issue #1185 credits OpenAI GPT 6.2 Sol under
+      Joost de Winter's direction. Review F5 notes that neither bound is at the limit of its
+      field (least exact unit-square capture found 1.00180 and 1.00247).
+    next_rung: >-
+      None for V3/C3. V4 and C4 would require a second accepted adversarial review by a
+      distinct reviewer and a retained human oversight record.
+  - id: T-381
+    kind: case-exclusion
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "Three pure-Python restricted orientation exclusions at n = 20 (common tilt, one-axis, small-tilt)"
+    claim: >-
+      Joost de Winter's issue #1055 extension of 21 November 2026 establishes three restricted
+      orientation exclusions for 20 interior-disjoint unit squares: (1) common-orientation:
+      across all common tilts, the minimum enclosing side is 5, and the closed board S = 5 is
+      excluded whenever the common tilt is not a multiple of 90 degrees;
+      (2) n20-one-axis-equal-magnitude: one axis-aligned square and 19 independently signed
+      equal-magnitude tilts on 0 <= tan(theta/2) <= 1/24 cannot pack in S < 5 (with S = 5
+      attained at zero tilt); and (3) small-equal-tilt: 20 independently signed tilts on
+      0 < tan(theta/2) <= 1/24 cannot pack in S < 5.
+
+      These are restricted-orientation case exclusions and change no unrestricted bound on
+      s(20), which remains open with verified lower bound 491274373/100000000 = 4.91274373
+      (T-374) and upper bound 5. All unrestricted #1055 lower-bound claims (4.95 and 4.99755)
+      and the [1/24, 23/25] large-angle band remain strictly excluded and unverified because
+      they depend on unlicensed Mira-Cult/math files.
+
+      The Stage 4 mathematical review of 7 December 2026 independently reimplemented all three
+      verifiers in pure Python 3.14 standard-library exact integer and rational arithmetic
+      without importing any contributor module or touching any Mira-Cult/math file:
+      common-orientation (41 near-zero duals / 5,685 graphs, 31 middle intervals / 1,647,030
+      twenty-cell choices, 27 closed-boundary pixel covers / 55,724 pixels with max mass
+      19.8571571 < 20, 14/14 controls), n20-one-axis-equal-magnitude (8 exact Bernstein
+      prerequisites, 576 polynomial certs, 3,671 canonical D4 cases / 273,584 separation
+      graphs covered by explicit rule-set inclusion, 11/11 controls), and small-equal-tilt
+      (6 prerequisites, 117 certs, 992 one-diagonal chains, 3,636 sign assignments / 26,611
+      mixed graphs covered, 11/11 controls), 36/36 controls total.
+    scope:
+      n_values:
+      - 20
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Settles two exact restricted-orientation minima at n = 20 (common-orientation across
+        all angles and one axis-aligned plus 19 small equal-magnitude tilts on
+        0 <= tan(theta/2) <= 1/24) and completes the small-angle half of equal-absolute-tilt,
+        verified independently in exact pure Python with 36/36 controls and zero unlicensed
+        dependencies. Matches the S2 tier of review-2026-12-07-de-winter-1055-restricted.md
+        and T-345: unrestricted lower bounds at n = 20 do not move.
+      scored: '2026-12-10'
+      by: >-
+        think-guls import, confirming the S2 tier of docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n20 restricted 1055 2026-11-21]'
+      published: '2026-11-21'
+    composition: >-
+      Not compound across the verified scope. V3/C3 is earned by
+      E-n020-de-winter-1055-restricted-review-replay, the pure Python 3.14 standard-library
+      exact reimplementation V-de-winter-1055-review-restricted (Gemini family, written after
+      reading MIT-licensed proof notes and Python sources, importing zero contributor modules
+      and touching zero Mira-Cult/math files) covering all three restricted sub-claims and
+      36/36 controls.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google), Stage 4 verification lane for #1055 pure-Python restricted
+        sub-claims (think-guls), prompted separately
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-07'
+      scope: >-
+        Independent pure Python 3.14 exact rational and integer reimplementation and
+        verification of common-orientation (all angles, 14/14 controls),
+        n20-one-axis-equal-magnitude (0 <= tan(theta/2) <= 1/24, 3,671 cases / 273,584
+        separation graphs, 11/11 controls), and small-equal-tilt (0 < tan(theta/2) <= 1/24,
+        26,611 mixed graphs, 11/11 controls), enforcing strict exclusion of all unlicensed
+        Mira-Cult/math files.
+      verdict: accepted
+      covers:
+      - T-381
+    evidence:
+    - E-n020-de-winter-1055-restricted-report
+    - E-n020-de-winter-1055-restricted-review-replay
+    artifacts:
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/README.md
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/README.md
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_common_receipt.json
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_one_axis_full_receipt.json
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_small_equal_tilt_receipt.json
+    - docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+    controls:
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_common_receipt.json
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_one_axis_full_receipt.json
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_small_equal_tilt_receipt.json
+    notes: >-
+      Reported in issue #1055 extension comment 7058955337 and imported on think-guls.
+      Submitter identifies GPT6.2 Astra under Joost de Winter's direction; repository
+      LICENSE is MIT for de Winter's pure-Python code and data. Unrestricted #1055 lower
+      bounds (4.95 on think-6ul3 and 4.99755 on think-guls), the [1/24, 23/25] large-angle
+      band, full equal-absolute-tilt, and angle-diversity remain strictly blocked on
+      unlicensed Mira-Cult/math files and are not registered here.
+    next_rung: >-
+      None for V3/C3 on the three verified pure-Python restricted claims. V4 and C4 would
+      require a second accepted adversarial review by a distinct reviewer and a retained
+      human oversight record; the blocked unrestricted #1055 claims await upstream licensing
+      or an independent first-party geometry kernel.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
