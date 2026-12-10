@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(31) > 11956481/2000000 = 5.9782405, a wall-cro
 kind: task
 status: in_progress
 priority: 2
-version: 4
+version: 5
 delegate: r1177
 labels:
   - result-import
@@ -13,7 +13,7 @@ dependencies: []
 hold: null
 hold_until: null
 created_at: 2026-12-09T21:53:28.493Z
-updated_at: 2026-12-09T23:05:35.851Z
+updated_at: 2026-12-09T23:20:12.415Z
 started_at: 2026-12-09T21:53:30.380Z
 ---
 
@@ -25,3 +25,4 @@ Findings: none blocking or major; three minor about the package (verify.py canno
 Cost: about 0.7 CPU-hours. Source pinned at JoostdeWinter/square-packing db4638ed, archive SHA-256 c5288abb...8769. Licence: repository MIT; archive carries wlo2 and Hosono licence files, none of its own.
 Owner questions (not decided by the lane): report order against pending issue 1132 (s(31) = 6); rungs for a derived claim on T-366; S2 or S3; credit and AI-disclosure wording (issue and README differ); whether to ask the author to repair the package before import; whether the retained 4,988-row list suffices; optional full sqverify-fast run at the new side.
 Review: docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md. Packet: packing/resources/web/de-winter-n31-1177-review-2026-12-09/.
+Hosted CI on head 5c8d04a413: all 16 non-skipped checks success (2026-12-09); PR 1179 draft, mergeable clean. Worktree removed; bead left open for the coordinator.
