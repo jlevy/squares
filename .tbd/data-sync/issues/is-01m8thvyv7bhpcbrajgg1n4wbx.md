@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 22
+version: 23
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -28,7 +28,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-10T01:34:27.332Z
+updated_at: 2026-12-10T02:30:46.269Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -41,3 +41,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-09 ~23:40Z: blind stage-4 review of issue 1177 (de Winter, s(31) > 11956481/2000000) merged as PR 1179 (main 31525c8aa1): sound, no gap; wall extension decided by a clean-room checker, old board rests on T-366; minor findings F1-F3 (ISSUE.md missing from archive, unlisted prebuilt binaries, intervals published as count+digest). Import (think-t6c0) held on owner questions: report order vs issue 1132, rungs, significance, credit wording, republish-before-import. PR 1178 (triage entry) took main in at d9f37d5715 for a fresh CI run.
 
 2026-12-10 ~01:30Z: PR 1180 merged (764b63c4f0; atlas enclosing sides read without building frames; two suite-b tests from ~45 s to ~10 s hosted; independent review approve-with-nits, nits fixed; bead think-cjiy closed). PR 1178 merged (ac7666ca86; issue 1177 entered as triage pending). Acknowledgement posted on issue 1177: issuecomment-7571754679 at 2026-12-10T01:30:33Z — reply record in result-requests.yaml still owed. Import think-t6c0 held on owner questions.
+
+2026-12-10 ~02:35Z: PR 1181 merged (fb7347ff59; reply on issue 1177 recorded, watch read). Follow-ups posted on closed issues 366, 485, 977, 1001 (issuecomments 7572322776, 7572323099, 7572323412, 7572323685) and recorded by PR 1182 (merged). Six follow-up drafts held for the owner: 910, 914, 1009 (superseded by T-369/T-375 with credit unchanged — wording), 1126 (empty, duplicate of 1127), 1127 and 1130 (unnamed evidence id only). Lane bead think-6fs6 open for those.
