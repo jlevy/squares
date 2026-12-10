@@ -2784,3 +2784,11 @@ repositories:
       review of that issue's wall extension at 31 with its packet, and #1180 has the
       overview read atlas enclosing sides without making corners, with its tests. None
       registers a result, and main retains all of it. Nothing to import.
+  - url: https://github.com/jlevy/squares
+    read_through: fb7347ff592cf91f5713b5b0c1066e29a9be8aff
+    read_on: '2026-12-10'
+    note: >-
+      Main through #1181: the two commits of 10 December past the ac7666c read, the merged
+      pull request #1181 and its one commit. It records the acknowledgement on #1177, the
+      read of main at ac7666c and a no-public-change record. It registers no result, and
+      main retains it. Nothing to import.
