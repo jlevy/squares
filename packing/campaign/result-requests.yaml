@@ -1869,6 +1869,95 @@ issues:
             confirmation: C3
             status: confirmed
             position: superseded
+      - url: https://github.com/jlevy/squares/issues/366#issuecomment-7572322776
+        date: '2026-12-10'
+        by: jlevy
+        kind: follow-up
+        reported:
+          - result: n18-470
+            id: T-096
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: n18-4704
+            id: T-099
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: n18-4704
+            id: E-n018-wand125-mixed-4704-sqverify-fast-replay
+            status: confirmed
+          - result: n19-48229
+            id: T-100
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: n19-48229
+            id: E-n019-wand125-mixed-48229-sqverify-fast-replay
+            status: confirmed
+          - result: check2-t-102
+            id: T-102
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-103
+            id: T-103
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-104
+            id: T-104
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-105
+            id: T-105
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-106
+            id: T-106
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-107
+            id: T-107
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-108
+            id: T-108
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-109
+            id: T-109
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-110
+            id: T-110
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
+          - result: check2-t-111
+            id: T-111
+            verification: V3
+            confirmation: C3
+            status: confirmed
+            position: superseded
     close_when: >-
       The s(18) certificate is confirmed or refuted and the reply saying so is posted from
       main, and the offered sqverify_fast change is taken in or declined; and the two
@@ -1914,6 +2003,17 @@ issues:
       stays closed. It names no reply in `corrects`, as #914's and #927's follow-ups of 16
       November do: the moved positions are a field the register shows, which `reported`
       records, and the earlier reply was not wrong when made. read_through is unchanged.
+
+      The follow-up of 10 December 2026 (issuecomment-7572322776, posted by jlevy at
+      02:00:34Z) was drafted with check_requests --draft from main and is recorded under
+      think-6fs6. It answers the 31 October follow-up's statement of T-102 and T-111 as
+      current: both now read V3/C3, confirmed, superseded. It restates each of the
+      issue's thirteen register entries at V3/C3, confirmed, with its position,
+      superseded for all thirteen, names the two sqverify-fast replay evidence entries
+      as confirmed, and restates the queued ask on binding the check2 inputs. It names
+      no superseding entry (on the register T-374 holds the bound at 18 and T-375 at 41,
+      both from other issues), no bead, and no reply in `corrects`, as the follow-up of
+      20 November names none. The issue stays closed and read_through is unchanged.
 
   - number: 363
     title: "New lower bound for s(12): 7943/2000 = 3.9715 (Daniel's points re-weighted, building on Route B)"
@@ -6414,6 +6514,72 @@ issues:
         id: E-n040-wand125-sqverify-continuous-6718-replay
         status: confirmed
       beads: [think-flxm]
+    - url: https://github.com/jlevy/squares/issues/485#issuecomment-7572323099
+      date: '2026-12-10'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: s40-clipped-corner
+        id: T-133
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: s40-clipped-corner
+        id: E-n040-guzhou-clipped-corner-sqverify-fast-replay
+        status: confirmed
+      - result: s40-clipped-corner
+        id: E-n040-guzhou-clipped-corner-finite-audit
+        status: confirmed
+      - result: s40-full-core
+        id: T-133
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: s40-full-core
+        id: E-n040-guzhou-clipped-corner-sqverify-fast-replay
+        status: confirmed
+      - result: s40-continuous-pose
+        id: T-145
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: s40-continuous-pose
+        id: E-n040-guzhou-continuous-pose-kernel-replay
+        status: confirmed
+      - result: s40-continuous-pose
+        id: E-n040-guzhou-continuous-pose-finite-audit
+        status: confirmed
+      - result: s40-continuous-pose
+        id: E-n040-guzhou-continuous-pose-crate-axis
+        status: confirmed
+      - result: s40-new-supports
+        id: T-157
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: s40-new-supports
+        id: E-n040-guzhou-new-supports-kernel-replay
+        status: confirmed
+      - result: s40-new-supports
+        id: E-n040-guzhou-new-supports-finite-audit
+        status: confirmed
+      - result: s40-new-supports
+        id: E-n040-guzhou-new-supports-crate-axis
+        status: confirmed
+      - result: s40-continuous-angle-mode
+        id: T-157
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: s40-continuous-angle-mode
+        id: E-n040-wand125-sqverify-continuous-6718-replay
+        status: confirmed
+      - result: s40-support-family-obstruction
     close_when: The import and its review disposition are on main and the owner has posted the resulting
       state; optimality and first-publication priority are outside this request.
   - number: 486
@@ -34745,6 +34911,23 @@ issues:
       - result: n297-double-step
         id: E-de-winter-s297-certificate-report
         status: reviewed
+    - url: https://github.com/jlevy/squares/issues/977#issuecomment-7572323412
+      date: '2026-12-10'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n297-double-step
+        id: T-299
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: n297-double-step
+        id: E-de-winter-s297-exact-feasibility
+        status: confirmed
+      - result: n297-double-step
+        id: E-de-winter-s297-review-exact-feasibility
+        status: confirmed
     close_when: >-
       T-299 is on main at V3/C3 with the stage 4 review mapped and adopted as the house at 297,
       and the reply on main says what was retained and replayed, what the review found and
@@ -34852,6 +35035,16 @@ issues:
       T-299 stays at V3/C3, confirmed and current, and the packet keeps its pin and records
       the answers in its README. read_through stays at the final reply, since the answers
       came by commit.
+
+      The follow-up of 10 December 2026 (issuecomment-7572323412, posted by jlevy at
+      02:00:36Z) was drafted with check_requests --draft from main and is recorded under
+      think-6fs6. It answers the final reply's statement of T-299 as current: T-299 now
+      reads V3/C3, confirmed, superseded. It names E-de-winter-s297-exact-feasibility
+      and E-de-winter-s297-review-exact-feasibility as confirmed, and does not name the
+      certificate report. It names no superseding entry (on the register T-370 holds the
+      bound at 297), no bead, and no reply in `corrects`: the moved position is a field
+      the register shows, and the final reply was not wrong when made. The issue stays
+      closed and read_through is unchanged.
   - number: 979
     title: 'Lowered upper bounds for n = 332 and n = 409: registration request'
     author: JoostdeWinter
@@ -36533,6 +36726,73 @@ issues:
         confirmation: C3
         status: confirmed
         position: superseded
+    - url: https://github.com/jlevy/squares/issues/1001#issuecomment-7572323685
+      date: '2026-12-10'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n127-kodaj-improved
+        id: T-305
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: n127-kodaj-improved
+        id: E-joegun-1001-exact-feasibility
+        status: confirmed
+      - result: n127-kodaj-improved
+        id: E-joegun-1001-review-exact-feasibility
+        status: confirmed
+      - result: n204-kodaj-improved
+        id: T-306
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: n204-kodaj-improved
+        id: E-joegun-1001-exact-feasibility
+        status: confirmed
+      - result: n204-kodaj-improved
+        id: E-joegun-1001-review-exact-feasibility
+        status: confirmed
+      - result: n232-kodaj-improved
+        id: T-307
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: n232-kodaj-improved
+        id: E-joegun-1001-exact-feasibility
+        status: confirmed
+      - result: n232-kodaj-improved
+        id: E-joegun-1001-review-exact-feasibility
+        status: confirmed
+      - result: n264-kodaj-improved
+        id: T-308
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: n264-kodaj-improved
+        id: E-joegun-1001-exact-feasibility
+        status: confirmed
+      - result: n264-kodaj-improved
+        id: E-joegun-1001-review-exact-feasibility
+        status: confirmed
+      - result: n305-kodaj-improved
+        id: T-309
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded
+      - result: n305-kodaj-improved
+        id: E-joegun-1001-exact-feasibility
+        status: confirmed
+      - result: n305-kodaj-improved
+        id: E-joegun-1001-review-exact-feasibility
+        status: confirmed
+      - result: n270-kodaj-quoted
+      - result: local-minimum-check
     close_when: >-
       T-305 to T-309 are on main with the stage 4 review mapped and each adopted as its case's
       house, and the reply on main says what was retained, replayed and reviewed and that the
@@ -36673,6 +36933,17 @@ issues:
       follow-up of 16 November does: T-305's moved position is a field the register shows,
       which `reported` records, and the final reply was not wrong when made. read_through is
       unchanged.
+
+      The follow-up of 10 December 2026 (issuecomment-7572323685, posted by jlevy at
+      02:00:36Z) was drafted with check_requests --draft from main and is recorded under
+      think-6fs6. It answers the final reply's statement of T-306 as current: T-306 now
+      reads V3/C3, confirmed, superseded. It restates T-305 and T-307 to T-309 at V3/C3,
+      confirmed, superseded, names E-joegun-1001-exact-feasibility and
+      E-joegun-1001-review-exact-feasibility as confirmed under each of the five
+      results, and restates the two items not registered. It names no superseding entry
+      (on the register T-370 holds the bound at 204), no bead, and no reply in
+      `corrects`, as the earlier follow-ups name none. The issue stays closed and
+      read_through is unchanged.
   - number: 1005
     title: 's(292) ≤ 17.590104218682: improved packing (registration request)'
     author: kenaznia-doga
