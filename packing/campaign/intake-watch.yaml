@@ -2774,3 +2774,13 @@ repositories:
       a unary Turing machine and the consistency of PA under
       turing-machines/stair-unary-halter/ (156 files), with README lines. Zero
       square-packing files changed; nothing to import.
+  - url: https://github.com/jlevy/squares
+    read_through: ac7666ca86372956099592716e0d509f9d249c6c
+    read_on: '2026-12-10'
+    note: >-
+      Main through #1180: the 13 commits of 9 and 10 December past the ea16b91 read, the
+      three merged pull requests #1178 to #1180 with their branches. #1178 enters issue
+      #1177 with triage pending and records three watch reads, #1179 adds the stage 4
+      review of that issue's wall extension at 31 with its packet, and #1180 has the
+      overview read atlas enclosing sides without making corners, with its tests. None
+      registers a result, and main retains all of it. Nothing to import.

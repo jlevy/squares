@@ -41881,7 +41881,14 @@ issues:
       bead: think-t6c0
     beads: [think-t6c0, think-4lqe]
     answer_bead: think-t6c0
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1177#issuecomment-7571754679
+      date: '2026-12-10'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n31-lower-11956481-over-2000000
+      beads: [think-t6c0]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -41901,4 +41908,13 @@ issues:
       It also ships two prebuilt x86-64 executables (profile, batch) under
       core/run/runtime-cache/ beside their .cpp sources, outside the manifest. Nothing
       was executed here. Open #1132 (wlo2, 3 December, s(31) = 6, triage pending) claims
-      a stronger lower bound at this count.
+      a stronger lower bound at this count. The acknowledgement of 10 December
+      (issuecomment-7571754679, 01:30:33Z) states the filing with its pin and suggested
+      credit, says the result is not yet in the register and that its import, on
+      think-t6c0, waits on the maintainer's decisions on ordering against the open s(31)
+      report and on how the record is scored, and names no register entry of this
+      issue. It links docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+      as a first mathematical review that found no gap, passes on the review's three
+      packaging points (the ISSUE.md line of SHA256SUMS, the two unlisted prebuilt
+      executables, and the 4,988 intervals published as a count and one digest), and
+      answers the author's notes on #1163 and #1127.
