@@ -55,7 +55,8 @@ size, SHA-256, and combined `tree_sha256`.
 | `corpus/pose-bundles/n-1-324-v<N>` | Quantized `SQPB` v1 binary pose shard (`poses-1-324.bin`) and `meta.json` (`build_atlas_pose_bundle`) | Immutable per version |
 | `corpus/pose-bundles/n-1-1024-v<N>` | Split `SQPB` v1 binary pose shards (`1..324` and `325..1024`) and `meta.json` | Immutable per version |
 | `corpus/n-325-1024/witnesses/v<N>` | Exact-verified `Witness/v2` records for $n = 325\ldots1024$ | Immutable per version |
-| `corpus/n-325-1024/regularized/v<N>` | Strict regularized views (`.yaml.gz`) for $n = 325\ldots1024$ | Immutable per version |
+| `corpus/n-325-1024/regularized/v<N>` | Strict regularized views (`.yaml.gz`), per-count receipts, and D4 flip poses for $n = 325\ldots1024$ | Immutable per version |
+| `corpus/n-325-1024/frontier-records/v<N>` | Schema-validated `SquarePackingCase/v2` Markdown records (`n-0325.md`–`n-1024.md`) | Immutable per version |
 | `imports/<source>/<batch>` | Staged primary upstream source packages and verification receipts | Immutable per batch |
 | `posters/n-1-1024/v<N>` | Phase 5 high-resolution vector PDF, SVG, and PNG posters | Immutable per version |
 | `_smoke/<run-id>` | Ephemeral end-to-end verification prefix; automatically removed after `smoke-test` | Ephemeral only |
@@ -114,6 +115,11 @@ stays auditable alongside the repository.
 | 2026-12-09 | Smoke test | `gs://squaremath-org/squaremath/_smoke/...` | End-to-end `push`, idempotency, conflict refusal (HTTP 412), full SHA-256 `verify`, `cat`, `pull`, and cleanup (`4` ephemeral objects removed) |
 | 2026-12-09 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/pose-bundles/n-1-324-v1` | 2 files (`446,842` B: `meta.json` + `poses-1-324.bin`), verified via `verify --full`, pulled to `packing/storage/local/`, and confirmed byte-identical by `build_atlas_pose_bundle --check` |
 | 2026-12-09 | Pushed & verified partition | `gs://squaremath-org/squaremath/baselines/n-325-1024/v1` | 66 files (`11,219,961` B: 65 exact-verified `Witness/v2` baselines + `index.json`), verified remotely, pulled to `packing/storage/local/`, and confirmed idempotent on second pull |
+| 2026-12-09 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/witnesses/v1` | 701 files (`75,574,807` B: 700 two-route exact-verified `Witness/v2` packings `n = 325..1024` + `manifest.json`; `tree_sha256=c1f5c787a1d4ab64...`), verified remotely (`0` problems) |
+| 2026-12-10 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/pose-bundles/n-1-1024-v1` | 3 files (`4,986,326` B: `meta.json` + `poses-1-324.bin` + `poses-325-1024.bin`; 466 grid, 558 non-grid, 507 regularized+original, `0` provisional; `tree_sha256=e88b6080f77d102d...`), verified via `verify --full` |
+| 2026-12-10 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/regularized/v1` | 1,078 files (`24,912,492` B: 376 strict regularized `.yaml.gz` views + 700 per-count receipts + `regularization-manifest.json` + `flip-poses-325-1024.json`; `0` pending; `tree_sha256=efe28cd0ef1e7031...`), verified remotely |
+| 2026-12-10 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/frontier-records/v1` | 700 files (`3,115,551` B: schema-validated `SquarePackingCase/v2` records `n-0325.md`–`n-1024.md`, `0` validation errors; `tree_sha256=dcba7f6ac5310375...`), verified remotely |
+| 2026-12-10 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v1` | 4 files (`21,619,908` B: `known-best-1-1024.{pdf,svg,png}` + `poster-receipt.json`; `137.30 × 97.70 in` vector PDF, grouped-path SVG, quantized `2400 × 1708` px PNG; `tree_sha256=cd6574339cc13571...`), verified via `verify --full` |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
