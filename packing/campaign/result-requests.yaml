@@ -40743,7 +40743,7 @@ issues:
       open univariate degree at n = 227 (T-225) with a primitive irreducible degree-480
       minimal side polynomial, S_480 Galois group, and Q(W) coordinate-field equality;
       this follow-up is confirmed clean-room at V3/C3 (S3) and registered as T-378.
-    read_through: '2026-12-08T20:23:12Z'
+    read_through: '2026-12-09T21:49:29Z'
     results:
     - key: n264-rational-refinement
       claim: >-
@@ -40852,7 +40852,11 @@ issues:
       clean-room review (docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md)
       verified every step deterministically (12/12 negative controls rejected), registered
       as T-378 (exact-side, V3/C3, S3, think-9kgh). Follow-up Stage 7 reply will be posted
-      after merge and live deployment.
+      after merge and live deployment. On 9 December 2026 (21:49:29Z) the author's
+      comment #7566936920 said the 227 archive is now listed in attachments/SHA256SUMS:
+      commit db4638ed adds its line with the digest pinned here, the archive's bytes are
+      unchanged, and all 23 entries of the manifest pass. Nothing on main changes, and
+      the comment asks for nothing.
   - number: 1128
     title: 'Exact side polynomials for 83, 84 and 86'
     author: JoostdeWinter
@@ -41777,7 +41781,7 @@ issues:
       review of 8 December 2026 (22/22 sharp negative controls rejected, zero python-flint,
       zero Monte Carlo steps). No new layout or bound improvement is claimed; the
       unrequested n293-local/ bundle inside exact-293.zip is outside #1163's scope.
-    read_through: '2026-12-08T20:22:44Z'
+    read_through: '2026-12-09T21:49:06Z'
     results:
     - key: n146-t187-degree-2128-exact-side
       claim: >-
@@ -41836,4 +41840,65 @@ issues:
       credits stay with Evan Daniel (T-187; T-271 after Chris Deotte's multi-gadget
       method). Issue #1163 credits OpenAI GPT 6.2 (inner READMEs name OpenAI Codex; commit
       ea30ecbc carries Claude Opus 5.5 trailer; F-5). Stage 7 closing reply will be posted
-      after merge and live deployment.
+      after merge and live deployment. On 9 December 2026 (21:49:06Z) the author's
+      comment #7566927575 answered finding F-2: commit db4638ed replaces
+      attachments/exact-293.zip with a copy (5,282,215 bytes, SHA-256
+      37af3c8273b7ef0e166ad57bb90a6c4f1bffd95b46b2e66e9eabfe00da8dd4f2) whose only changed
+      member is n293/degree-293/SHA256SUMS, the two lines for quick.py and side.py, and
+      lists both archives in attachments/SHA256SUMS. Measured here: all 10 entries of that
+      inner manifest and all 23 of the repository manifest now pass, and the other 97
+      members are byte-identical. The pins on main are of the submitted copy at ea30ecbc
+      (dab6c809...), which that commit still serves; exact-146.zip is unchanged. No
+      register entry, packet or review changes, and the comment asks for nothing.
+  - number: 1177
+    title: 's(31) > 5.9782405: extension of T-366'
+    author: JoostdeWinter
+    opened: '2026-12-09'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports s(31) > 11956481/2000000 = 5.9782405, 481/2000000 above
+      T-366's 2989/500: wlo2's rectangle measure of #1112 with its mass raised uniformly
+      to 31 - 1/1000000000 and embedded in the concentric larger board. Squares inside
+      the old board are covered by T-366's verified capture, and an exact integer checker
+      covers the squares crossing an old side over 4,988 angle/side intervals. The proof
+      search and verification were done by GPT 6.2 under the author's direction.
+    read_through: '2026-12-09T21:47:46Z'
+    results:
+    - key: n31-lower-11956481-over-2000000
+      claim: >-
+        Thirty-one unit squares with disjoint interiors do not fit in a square of side
+        11956481/2000000, so s(31) > 5.9782405, by a wall-crossing extension of T-366's
+        measure with 4,988 checked angle/side intervals.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is not yet retained, and neither the extension
+        argument (the uniform mass raise, the reliance on T-366's capture inside the old
+        board, the symmetry reduction to two boundary scans) nor the boundary replay has
+        been reviewed or run here.
+      queued: true
+      bead: think-t6c0
+    beads: [think-t6c0, think-4lqe]
+    answer_bead: think-t6c0
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: JoostdeWinter/square-packing at
+      db4638ed694dfc9376e94732127ec80571ec5166 (2026-12-09T21:43:57Z), the head when the
+      issue was opened, file attachments/n31-wall-extension.zip (133,502 bytes, 22
+      members, SHA-256 c5288abb90b299be802a13c3c109aef72aa23f0681dcb4f912a6caf2020b8769,
+      matching attachments/SHA256SUMS). The repository's LICENSE is MIT (Joost de Winter);
+      the archive carries sources/LICENSE-wlo2.md and sources/HOSONO-LICENSE. Its
+      sources/n31-wlo2.json.gz is byte-identical to the candidate.json.gz retained for
+      T-366 (32,188 bytes, SHA-256 d5b8d54a...) from wlo2/s31-lower-bound-5978 at
+      e637aa6afdc1a645b2c850655fce5752f63303c4. Suggested credit: Joost de Winter after
+      wlo2 and Hiroaki Hosono; the issue and README also name Tokoharu, Doğa Özden and
+      Levy in the lineage. The issue credits GPT 6.2, the README OpenAI Codex, and the
+      commit carries a Claude Opus 5.5 trailer. Seen at triage, not yet reviewed: the
+      archive's SHA256SUMS lists ISSUE.md, which the archive lacks, so verify.py as
+      shipped stops at its checksum loop before the replay; the other 14 entries pass.
+      It also ships two prebuilt x86-64 executables (profile, batch) under
+      core/run/runtime-cache/ beside their .cpp sources, outside the manifest. Nothing
+      was executed here. Open #1132 (wlo2, 3 December, s(31) = 6, triage pending) claims
+      a stronger lower bound at this count.
