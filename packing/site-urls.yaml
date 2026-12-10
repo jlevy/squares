@@ -5307,7 +5307,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/100.html
   canonical: cases/100.html
@@ -5483,7 +5483,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-11-08'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/120.html
   canonical: cases/120.html
@@ -5491,7 +5491,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/121.html
   canonical: cases/121.html
@@ -5691,7 +5691,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/144.html
   canonical: cases/144.html
@@ -5747,7 +5747,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/150.html
   canonical: cases/150.html
@@ -5907,7 +5907,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/169.html
   canonical: cases/169.html
@@ -6011,7 +6011,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/180.html
   canonical: cases/180.html
@@ -6147,7 +6147,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/196.html
   canonical: cases/196.html
@@ -6411,7 +6411,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/225.html
   canonical: cases/225.html
@@ -6547,7 +6547,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/240.html
   canonical: cases/240.html
@@ -6683,7 +6683,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/256.html
   canonical: cases/256.html
@@ -6723,7 +6723,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/260.html
   canonical: cases/260.html
@@ -6971,7 +6971,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/289.html
   canonical: cases/289.html
@@ -7075,7 +7075,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/30.html
   canonical: cases/30.html
@@ -7291,7 +7291,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/324.html
   canonical: cases/324.html
@@ -7323,7 +7323,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/36.html
   canonical: cases/36.html
@@ -7435,7 +7435,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/49.html
   canonical: cases/49.html
@@ -7451,7 +7451,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/50.html
   canonical: cases/50.html
@@ -7571,7 +7571,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/64.html
   canonical: cases/64.html
@@ -7715,7 +7715,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/80.html
   canonical: cases/80.html
@@ -7723,7 +7723,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/81.html
   canonical: cases/81.html
@@ -7883,7 +7883,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/index.html
   canonical: atlas.html
@@ -28314,6 +28314,156 @@ urls:
     - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_one_axis_full_receipt.json
     - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_small_equal_tilt_receipt.json
     - docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+- path: result/t-382.html
+  canonical: result/t-382.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 31
+    established: null
+    attribution:
+      source_keys:
+      - '[wlo2 s31 exact proof 2026-12-03]'
+      published: '2026-12-03'
+    builds_on: null
+    evidence:
+    - E-n031-wlo2-1132-exact-report
+    - E-n031-wlo2-1132-review-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/README.md
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/cover_receipt.json
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/table_and_fine_receipt.json
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/recount_receipt.json
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/guards_receipt.json
+- path: result/t-383.html
+  canonical: result/t-383.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 18
+    established: null
+    attribution:
+      source_keys:
+      - '[Mira Cult n18 exact proof 2026-11-20]'
+      published: '2026-11-20'
+    builds_on: null
+    evidence:
+    - E-n018-mira-cult-1050-report
+    - E-n018-mira-cult-1050-review-audit
+    artifacts:
+    - docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/README.md
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/orbits.json
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/mutations.json
+    - packing/resources/web/mira-cult-n18-construction-2026-11-20/README.md
+- path: result/t-384.html
+  canonical: result/t-384.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 26
+    established: null
+    attribution:
+      source_keys:
+      - '[Li n26 exact proof 2026-11-27]'
+      published: '2026-11-27'
+    builds_on: null
+    evidence:
+    - E-n026-li-1114-report
+    - E-n026-li-1114-review-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-02-li-1114-n26.md
+    - packing/resources/web/li-n26-1114-review-2026-12-02/README.md
+    - packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
+    - packing/resources/web/li-n26-1114-review-2026-12-02/out/cover.json
+    - packing/resources/web/li-n26-1114-review-2026-12-02/out/lean-axioms.txt
+- path: result/t-385.html
+  canonical: result/t-385.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: formalization
+    scope:
+      n_values:
+      - 5
+      - 12
+    established: null
+    attribution:
+      source_keys:
+      - '[Lee HOL Light square packing 2026-12-03]'
+      published: '2026-12-03'
+    builds_on: null
+    evidence:
+    - E-lee-1142-hol-light-report
+    - E-lee-1142-hol-light-source-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+- path: result/t-386.html
+  canonical: result/t-386.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: formalization
+    scope:
+      n_values:
+      - 3
+      - 8
+      - 15
+      - 24
+      - 35
+      - 48
+      - 63
+      - 80
+      - 99
+      - 120
+      - 143
+      - 168
+      - 195
+      - 224
+      - 255
+      - 288
+      - 323
+    established: null
+    attribution:
+      source_keys:
+      - '[Karakuş strip measure Lean 2026-11-29]'
+      published: '2026-11-29'
+    builds_on: null
+    evidence:
+    - E-karakus-1144-lean-report
+    - E-karakus-1144-lean-source-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
 - path: results.html
   canonical: results.html
   kind: page

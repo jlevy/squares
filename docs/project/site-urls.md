@@ -669,7 +669,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | atlas/trump11-overview.svg | atlas/trump11-overview.svg | asset-file | overview | 2026-10-07 | 2026-10-22 | live |
 | cases.html | atlas.html | forwarder | overview | 2026-09-29 | 2026-10-22 | forwarded → atlas.html |
 | cases/1.html | cases/1.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/10.html | cases/10.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/10.html | cases/10.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/100.html | cases/100.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/101.html | cases/101.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/102.html | cases/102.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -691,8 +691,8 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/117.html | cases/117.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/118.html | cases/118.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/119.html | cases/119.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/12.html | cases/12.html | record | overview | 2026-10-03 | 2026-11-08 | live |
-| cases/120.html | cases/120.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/12.html | cases/12.html | record | overview | 2026-10-03 | 2026-12-10 | live |
+| cases/120.html | cases/120.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/121.html | cases/121.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/122.html | cases/122.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/123.html | cases/123.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -717,14 +717,14 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/140.html | cases/140.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/141.html | cases/141.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/142.html | cases/142.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/143.html | cases/143.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/143.html | cases/143.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/144.html | cases/144.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/145.html | cases/145.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/146.html | cases/146.html | record | overview | 2026-10-03 | 2026-12-08 | live |
 | cases/147.html | cases/147.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/148.html | cases/148.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/149.html | cases/149.html | record | overview | 2026-10-03 | 2026-11-04 | live |
-| cases/15.html | cases/15.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/15.html | cases/15.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/150.html | cases/150.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/151.html | cases/151.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/152.html | cases/152.html | record | overview | 2026-10-03 | 2026-10-14 | live |
@@ -744,7 +744,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/165.html | cases/165.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/166.html | cases/166.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/167.html | cases/167.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/168.html | cases/168.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/168.html | cases/168.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/169.html | cases/169.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/17.html | cases/17.html | record | overview | 2026-10-03 | 2026-10-13 | live |
 | cases/170.html | cases/170.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -757,7 +757,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/177.html | cases/177.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/178.html | cases/178.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/179.html | cases/179.html | record | overview | 2026-10-03 | 2026-11-21 | live |
-| cases/18.html | cases/18.html | record | overview | 2026-10-03 | 2026-12-07 | live |
+| cases/18.html | cases/18.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/180.html | cases/180.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/181.html | cases/181.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/182.html | cases/182.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -774,7 +774,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/192.html | cases/192.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/193.html | cases/193.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/194.html | cases/194.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/195.html | cases/195.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/195.html | cases/195.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/196.html | cases/196.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/197.html | cases/197.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/198.html | cases/198.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -807,7 +807,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/221.html | cases/221.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/222.html | cases/222.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/223.html | cases/223.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/224.html | cases/224.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/224.html | cases/224.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/225.html | cases/225.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/226.html | cases/226.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/227.html | cases/227.html | record | overview | 2026-10-03 | 2026-12-08 | live |
@@ -824,7 +824,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/237.html | cases/237.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/238.html | cases/238.html | record | overview | 2026-10-03 | 2026-10-17 | live |
 | cases/239.html | cases/239.html | record | overview | 2026-10-03 | 2026-10-17 | live |
-| cases/24.html | cases/24.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/24.html | cases/24.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/240.html | cases/240.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/241.html | cases/241.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/242.html | cases/242.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -841,12 +841,12 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/252.html | cases/252.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/253.html | cases/253.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/254.html | cases/254.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/255.html | cases/255.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/255.html | cases/255.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/256.html | cases/256.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/257.html | cases/257.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/258.html | cases/258.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/259.html | cases/259.html | record | overview | 2026-10-03 | 2026-11-21 | live |
-| cases/26.html | cases/26.html | record | overview | 2026-10-03 | 2026-12-07 | live |
+| cases/26.html | cases/26.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/260.html | cases/260.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/261.html | cases/261.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/262.html | cases/262.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -877,7 +877,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/285.html | cases/285.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/286.html | cases/286.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/287.html | cases/287.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/288.html | cases/288.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/288.html | cases/288.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/289.html | cases/289.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/29.html | cases/29.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/290.html | cases/290.html | record | overview | 2026-10-03 | 2026-10-31 | live |
@@ -890,7 +890,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/297.html | cases/297.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/298.html | cases/298.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/299.html | cases/299.html | record | overview | 2026-10-03 | 2026-12-07 | live |
-| cases/3.html | cases/3.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/3.html | cases/3.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/30.html | cases/30.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/300.html | cases/300.html | record | overview | 2026-10-03 | 2026-10-14 | live |
 | cases/301.html | cases/301.html | record | overview | 2026-10-03 | 2026-10-16 | live |
@@ -917,11 +917,11 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/320.html | cases/320.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/321.html | cases/321.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/322.html | cases/322.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/323.html | cases/323.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/323.html | cases/323.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/324.html | cases/324.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/33.html | cases/33.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/34.html | cases/34.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/35.html | cases/35.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/35.html | cases/35.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/36.html | cases/36.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/37.html | cases/37.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/38.html | cases/38.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -935,9 +935,9 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/45.html | cases/45.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/46.html | cases/46.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/47.html | cases/47.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/48.html | cases/48.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/48.html | cases/48.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/49.html | cases/49.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/5.html | cases/5.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/5.html | cases/5.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/50.html | cases/50.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/51.html | cases/51.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/52.html | cases/52.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -952,7 +952,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/60.html | cases/60.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/61.html | cases/61.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/62.html | cases/62.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/63.html | cases/63.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/63.html | cases/63.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/64.html | cases/64.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/65.html | cases/65.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/66.html | cases/66.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -970,8 +970,8 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/77.html | cases/77.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/78.html | cases/78.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/79.html | cases/79.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/8.html | cases/8.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/80.html | cases/80.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/8.html | cases/8.html | record | overview | 2026-10-03 | 2026-12-10 | live |
+| cases/80.html | cases/80.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/81.html | cases/81.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/82.html | cases/82.html | record | overview | 2026-10-03 | 2026-12-07 | live |
 | cases/83.html | cases/83.html | record | overview | 2026-10-03 | 2026-12-07 | live |
@@ -991,7 +991,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/96.html | cases/96.html | record | overview | 2026-10-03 | 2026-11-02 | live |
 | cases/97.html | cases/97.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/98.html | cases/98.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/99.html | cases/99.html | record | overview | 2026-10-03 | 2026-10-31 | live |
+| cases/99.html | cases/99.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/index.html | atlas.html | forwarder | overview | 2026-09-29 | 2026-10-22 | forwarded → atlas.html |
 | changelog.html | changelog.html | page | overview | 2026-10-26 | 2026-10-26 | live |
 | contributors/erich-friedman.html | profiles/erich-friedman.html | forwarder | overview | 2026-10-10 | 2026-10-22 | forwarded → profiles/erich-friedman.html |
@@ -1522,6 +1522,11 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-379.html | result/t-379.html | result | overview | 2026-12-10 | 2026-12-10 | live |
 | result/t-380.html | result/t-380.html | result | overview | 2026-12-10 | 2026-12-10 | live |
 | result/t-381.html | result/t-381.html | result | overview | 2026-12-10 | 2026-12-10 | live |
+| result/t-382.html | result/t-382.html | result | overview | 2026-12-10 | 2026-12-10 | live |
+| result/t-383.html | result/t-383.html | result | overview | 2026-12-10 | 2026-12-10 | live |
+| result/t-384.html | result/t-384.html | result | overview | 2026-12-10 | 2026-12-10 | live |
+| result/t-385.html | result/t-385.html | result | overview | 2026-12-10 | 2026-12-10 | live |
+| result/t-386.html | result/t-386.html | result | overview | 2026-12-10 | 2026-12-10 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |

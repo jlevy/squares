@@ -15286,6 +15286,167 @@ sources:
     n20-one-axis-equal-magnitude, small-equal-tilt; 36/36 controls, zero Mira-Cult files).
     Unrestricted #1055 lower bounds (4.95, 4.99755) and [1/24, 23/25] large-angle claims
     remain blocked on unlicensed Mira-Cult/math files and are excluded.
+- id: wlo2-n31-1132-exact-2026-12-03
+  title: wlo2’s reported computer-assisted optimality proof s(31) = 6
+  role: source-repository
+  url: https://github.com/wlo2/s31-exact-proof/tree/c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9
+  local: resources/web/wlo2-n31-1132-review-2026-12-06/
+  source_key: '[wlo2 s31 exact proof 2026-12-03]'
+  scope:
+    n_values:
+    - 31
+  reviewed: '2026-12-10'
+  source_date: '2026-12-03'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-031.md
+  - resources/web/wlo2-n31-1132-review-2026-12-06/README.md
+  - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+  evidence:
+  - E-n031-wlo2-1132-exact-report
+  - E-n031-wlo2-1132-review-audit
+  notes: >-
+    T-382 (optimality, V0/C1, S5, issue #1132, think-t2ex) registers wlo2’s reported
+    s(31) = 6 claim on the reported lane of n-031.md while keeping verified_lower_bound
+    at 11956481/2000000 = 5.9782405 (T-379, V3/C3) and status open. Stage 4 verified
+    Bentz’s 33-mark cover, 64/128-bin tables, 8,979,920-leaf recount and digest
+    bijection, guards, Lean definitions, and 223 pigeonhole leaves; the ~230 CPU-h C++
+    replay is above compute policy, Lean 4.36.0 was not built locally, and the C++
+    kernel depends on unlicensed Mira-Cult/math (pinned by digest only; zero unlicensed
+    code copied).
+- id: mira-cult-n18-1050-exact-2026-11-20
+  title: Mira Cult’s reported computer-assisted optimality proof s(18) = (7 + √7)/2
+  role: source-repository
+  url: https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18
+  local: resources/web/mira-cult-n18-1050-review-2026-11-20/
+  source_key: '[Mira Cult n18 exact proof 2026-11-20]'
+  scope:
+    n_values:
+    - 18
+  reviewed: '2026-12-10'
+  source_date: '2026-11-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-018.md
+  - resources/web/mira-cult-n18-1050-review-2026-11-20/README.md
+  - resources/web/mira-cult-n18-construction-2026-11-20/README.md
+  - docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+  evidence:
+  - E-n018-mira-cult-1050-report
+  - E-n018-mira-cult-1050-review-audit
+  notes: >-
+    T-383 (optimality, V0/C1, S5, issue #1050, think-8x11) registers Mira Cult’s reported
+    s(18) = (7 + sqrt(7))/2 claim on the reported lane of n-018.md while keeping
+    verified_lower_bound at 117633327/25000000 = 4.70533308 (T-374, V3/C3) and status
+    open. Stage 4 verified both Q(sqrt 7) packings, the 21-mark cover, 187 orbits, and a
+    48-min 428-terminal producer-code replay (5/5 mutants refused), but the clean-room
+    refuter decided 0/6 sampled cases and Mira-Cult/math carries no open-source licence
+    (pinned by digest only; only factual six-tilt18.json is retained).
+- id: li-n26-1114-exact-2026-11-27
+  title: Michael Lingzhi Li’s reported computer-assisted optimality proof s(26) = (7 + 3√2)/2
+  role: source-repository
+  url: https://github.com/MichaelLLi/packing-26-unit-squares/tree/00d2fe1a
+  local: resources/web/li-n26-1114-review-2026-12-02/
+  source_key: '[Li n26 exact proof 2026-11-27]'
+  scope:
+    n_values:
+    - 26
+  reviewed: '2026-12-10'
+  source_date: '2026-11-27'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-026.md
+  - resources/web/li-n26-1114-review-2026-12-02/README.md
+  - docs/project/reviews/review-2026-12-02-li-1114-n26.md
+  evidence:
+  - E-n026-li-1114-report
+  - E-n026-li-1114-review-audit
+  notes: >-
+    T-384 (optimality, V0/C1, S5, issue #1114, think-ie0h) registers Michael Lingzhi Li’s
+    reported s(26) = (7 + 3*sqrt(2))/2 optimality claim and nested strict lower bounds
+    (28/5, 279/50, 1113/200) on the reported lane of n-026.md while keeping
+    verified_lower_bound at 555540001/100000000 = 5.55540001 (T-375, V3/C3) and status
+    open. Bulk h1 tree certificates (8.49 GB) and 51 side-case problem files are
+    unpublished and full board regeneration (~150-250 CPU-h) is above compute policy.
+- id: lee-1142-hol-light-2026-12-03
+  title: Juneyoung Lee’s HOL Light formalizations of s(12) = 4, s(10) = 3 + √2/2, and s(5) = 2 + √2/2
+  role: source-repository
+  url: https://github.com/hol-light-family/SquarePacking/tree/5507e1c4915593ad19f65afc483e48d3a054db5e
+  local: ../docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+  source_key: '[Lee HOL Light square packing 2026-12-03]'
+  scope:
+    n_values:
+    - 5
+    - 10
+    - 12
+  reviewed: '2026-12-10'
+  source_date: '2026-12-03'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-005.md
+  - frontier/n-010.md
+  - frontier/n-012.md
+  - docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+  evidence:
+  - E-lee-1142-hol-light-report
+  - E-lee-1142-hol-light-source-audit
+  notes: >-
+    T-385 (formalization, proves_kind optimality, V0/C1, S5, issue #1142) registers
+    Juneyoung Lee’s pure-kernel, zero-native_decide HOL Light formalizations of s(12) = 4
+    (T-245), s(5) = 2 + sqrt(2)/2 (T-237), and s(10) = 3 + sqrt(2)/2 (including the
+    independently verified Stromquist 2003 Steps 3-4 gap and Memo II repair). Repository
+    has no open-source licence (pinned by revision and digest only; zero unlicensed
+    source copied), commits no make.log at 5507e1c4, and awaits local OCaml 5.5.2 / HOL
+    Light rebuild.
+- id: karakus-1144-strip-measure-lean-2026-11-29
+  title: Hakan Karakuş’s Lean 4.36.0 formalization of T-083 and T-084 via StripMeasure
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/07ca71838f80616c9dafb20c8385cfc28ef3f78a
+  local: ../docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+  source_key: '[Karakuş strip measure Lean 2026-11-29]'
+  scope:
+    n_values:
+    - 3
+    - 8
+    - 15
+    - 24
+    - 35
+    - 48
+    - 63
+    - 80
+    - 99
+    - 120
+    - 143
+    - 168
+    - 195
+    - 224
+    - 255
+    - 288
+    - 323
+  reviewed: '2026-12-10'
+  source_date: '2026-11-29'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+  evidence:
+  - E-karakus-1144-lean-report
+  - E-karakus-1144-lean-source-audit
+  notes: >-
+    T-386 (formalization, proves_kind optimality, V0/C1, S3, issue #1144) registers Hakan
+    Karakuş’s Apache-2.0 Lean 4.36.0 / Mathlib formalization of minimumSide_sq_sub_one
+    (T-084 + k = 2) and minimumSide_lower (T-083 for all nonsquare N >= 8). Stage 4
+    audited all 1,046 new Lean lines across 8 StripMeasure modules and 103 .lean files
+    with zero defects and zero kernel escapes; awaits local Lean 4.36.0 build.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

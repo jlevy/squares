@@ -724,10 +724,11 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
     assert view.superseding(records.results["T-037"], records) == ("T-060",)
     # T-019's counts are held now by R071's replay at n = 17 (T-093), Overbeck's
     # candidate equality (T-153, a report at C1) on n = 17's reported lane, de Winter's
-    # issue-1039 lower bound at n = 19 (T-372), and de Winter's issue-1042 lower bound
-    # at n = 18 (T-374), both verified on 7 December 2026.
+    # issue-1039 lower bound at n = 19 (T-372), de Winter's issue-1042 lower bound at
+    # n = 18 (T-374), both verified on 7 December 2026, and Mira Cult's reported exact
+    # optimality claim at n = 18 (T-383, V0/C1, registered 10 December 2026).
     assert view.position_marks(records.results["T-019"], view.SUPERSEDED, records) == [
-        "superseded by T-093, T-153 (reported), T-372 and T-374"
+        "superseded by T-093, T-153 (reported), T-372, T-374 and T-383 (reported)"
     ]
     # Only a bound supersedes: at n = 13 and 46 a correction and an audit carry the
     # lower bound's evidence beside the optimality results that hold it, at n = 46 since
@@ -770,15 +771,17 @@ def test_a_superseding_report_is_named_as_one() -> None:
     record = records.results["T-044"]
     (mark,) = view.supersessions(record, view.standing(record, records), records)
     assert "T-375" in mark.by
-    assert mark.reported == frozenset()
-    assert "(reported)" not in mark.words()
+    # Li's reported optimality claim at n = 26 (T-384, V0/C1) holds n = 26's reported lane.
+    assert mark.reported == frozenset({"T-384"})
+    assert "T-384 (reported)" in mark.words()
+    assert "T-375 (reported)" not in mark.words()
     reported = {**records.results["T-375"], "confirmation": "C1"}
     before = dataclasses.replace(records, results={**records.results, "T-375": reported})
     (mark,) = view.supersessions(record, view.standing(record, before), before)
     assert mark.reported == {
         result for result in mark.by if before.results[result]["confirmation"] in ("C0", "C1")
     }
-    assert mark.reported == {"T-375"}
+    assert mark.reported == {"T-375", "T-384"}
     assert "T-375 (reported)" in mark.words()
     assert "T-362 (reported)" not in mark.words()
     other = records.results["T-037"]
@@ -787,8 +790,9 @@ def test_a_superseding_report_is_named_as_one() -> None:
     assert all("(reported)" not in words for words in marks)
     other = records.results["T-019"]
     (mark,) = view.supersessions(other, view.standing(other, records), records)
-    assert mark.reported == {"T-153"}
+    assert mark.reported == {"T-153", "T-383"}
     assert "T-153 (reported)" in mark.words()
+    assert "T-383 (reported)" in mark.words()
     assert "T-093 (reported)" not in mark.words()
 
 
