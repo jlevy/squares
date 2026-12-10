@@ -2838,3 +2838,36 @@ repositories:
       pull request #1182 and its one commit. It records the follow-ups posted on closed
       #366, #485, #977 and #1001, the read of main at fb7347f and a no-public-change
       record. It registers no result, and main retains it. Nothing to import.
+  # The afternoon sweep of 10 December 2026, lane t1210c (think-ibg8).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 04a7ec6d1499b53aa503dfcabdc40d2fb55f7227
+    read_on: '2026-12-10'
+    bead: think-8n5b
+    note: >-
+      Two commits of 10 December (10:23:38Z and 11:34:12Z) past the 74e4523 read. 7390ca3
+      ("update wasted space proof", 23 files) replaces the proof of W(k + 1/2) =
+      Omega(k^(3/5)) and of its rectangle bound: the diagonal Fourier mode and a phase
+      edge flux in place of the two phases tested against Fejer kernels. It rewrites
+      papers/the-cost-of-half-a-unit-in-square-packing and docs/wasted-space.md, revises
+      the deficiency manuscript to cite it, changes SquarePacking/WastedSpace.lean, seven
+      modules under Fourier/ and three under Transport/, and adds three and one. The
+      three public statements of WastedSpace.lean keep their names and wording, and no
+      bound, exponent or s(n) value changes; no file under Geometry/, StripMeasure/ or
+      Deficiency/ changes. The record holds both asymptotic rows from the
+      karakus-asymptotic-lean-2026-11-29 packet at 258736fc, whose review read the
+      earlier proof; think-nxp7 holds the revision for the owner's word on importing it.
+      04a7ec6 ("complete formalization of hypercube packing", 24 files) adds 16 modules
+      under SquarePacking/HypercubePacking/ and changes the public module, three others,
+      the hypercube manuscript, README.md and verification/Axioms.lean: Lean now proves
+      the one-deletion theorem and both transfers in every dimension d >= 2. Hypercubes
+      are outside the record's scope, and at d = 2 its statements are the planar ones
+      already held. think-8n5b still holds the strip-measure formalization of 07ca7183
+      (issue #1144), which no packet pins. Apache-2.0 code and CC BY 4.0 papers.
+  - url: https://github.com/jlevy/squares
+    read_through: c7f5edf1b5c76da21b8ebc2cfd1ed9b30a29a273
+    read_on: '2026-12-10'
+    note: >-
+      Main through #1183: the two commits of 10 December past the f3be8fb read, the merged
+      pull request #1183 and its one commit, which records three watch reads in
+      intake-watch.yaml alone. It registers no result, and main retains it. Nothing to
+      import.
