@@ -7734,6 +7734,86 @@ def test_atlas_scale_projects_algebraic_coefficients_as_one_exact_side() -> None
     assert side != 16 / 3
 
 
+@pytest.mark.parametrize("n", [1, 5, 29, 51])
+def test_the_side_read_alone_is_the_side_of_the_whole_frame(n: int) -> None:
+    """The atlas reads each enclosing side without making a corner
+    (`side_from_witness`), and that is the frame's own side, source identity and
+    projection both, for each scalar kind and representation the atlas holds: rational
+    corners, decimal center-angle, rational and algebraic center-basis. None of the four
+    is drawn from a regularized view, so each has one side in both of the atlas's
+    modes."""
+    from devtools.build_known_best_atlas import (  # noqa: PLC0415
+        frame_from_witness,
+        side_from_witness,
+    )
+    from sqpack.yamlio import load_yaml  # noqa: PLC0415
+
+    witness = load_yaml(
+        (overview_data.REPO / f"packing/witnesses/known-best/n-{n:03d}.yaml").read_text()
+    )["witness"]
+    assert witness["squares"]
+    whole = frame_from_witness(witness).container_side
+    assert side_from_witness(witness) == whole
+    assert n not in overview_sections.atlas_regularized()
+    assert overview_sections.atlas_enclosing_sides(original=True)[n] == float(whole.projected)
+    assert overview_sections.atlas_enclosing_sides()[n] == float(whole.projected)
+
+
+def test_the_selected_sides_are_the_drawn_views_and_leave_the_house_sides_alone() -> None:
+    """The selected mode takes its sides from the house reading and replaces only those
+    of the cases drawn from a regularized view, each with its view's own side. Every
+    drawn view is read here, since most keep their house side and would not show a
+    view that was ignored: the cases whose view is narrower than the house packing
+    (n = 106, 152, 177 and 301 among them) are what tell the two apart. The house table
+    is the one the selected mode read from, so it is held to the house witnesses
+    afterwards, not only to itself. A case with a view that is not drawn, n = 29, keeps
+    its house side. A view's scalars are its source's, rational or in a number field,
+    and the side read alone is the whole frame's for one of each."""
+    from devtools.build_known_best_atlas import (  # noqa: PLC0415
+        frame_from_witness,
+        side_from_witness,
+    )
+    from devtools.render_regularized_atlas import (  # noqa: PLC0415
+        regularized_entries,
+        view_witness,
+    )
+    from sqpack.yamlio import load_yaml  # noqa: PLC0415
+
+    def house(n: int) -> float:
+        path = overview_data.REPO / f"packing/witnesses/known-best/n-{n:03d}.yaml"
+        return float(side_from_witness(load_yaml(path.read_text())["witness"]).projected)
+
+    original = overview_sections.atlas_enclosing_sides(original=True)
+    before = dict(original)
+    selected = overview_sections.atlas_enclosing_sides()
+    assert overview_sections.atlas_enclosing_sides(original=True) == before
+    assert selected is not original
+    drawn = set(overview_sections.atlas_regularized())
+    entries = {entry["n"]: entry for entry in regularized_entries()}
+    assert drawn <= set(entries)
+    assert set(selected) == set(original)
+    kinds: dict[str, dict] = {}
+    differing = []
+    for n in sorted(drawn):
+        view = view_witness(entries[n])
+        assert selected[n] == float(side_from_witness(view).projected), n
+        kinds.setdefault(view["scalar"]["kind"], view)
+        if selected[n] != original[n]:
+            differing.append(n)
+    assert {106, 152, 177, 301} <= set(differing)
+    for n in differing:
+        assert original[n] == house(n), n
+        assert selected[n] < original[n], n
+    assert set(kinds) == {"rational", "algebraic-number-field"}
+    for view in kinds.values():
+        assert side_from_witness(view) == frame_from_witness(view).container_side
+    assert 29 in entries
+    assert 29 not in drawn
+    assert selected[29] == original[29] == house(29)
+    for n in set(original) - drawn:
+        assert selected[n] == original[n], n
+
+
 def test_atlas_scale_refuses_an_invalid_exact_root_declaration(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

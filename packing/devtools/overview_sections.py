@@ -3303,31 +3303,41 @@ def atlas_enclosing_sides(*, original: bool = False) -> dict[int, float]:
     renderer draws. Project the same scalar
     sources as the renderer to browser precision without changing the witnesses.
     The shared frame reader preserves algebraic coefficient vectors and their root
-    declarations as one exact side.
+    declarations as one exact side, and is asked for the side alone
+    (`build_known_best_atlas.side_from_witness`): reading every square's corners too,
+    and every house witness once for each of the two modes, was 28 s of a first call
+    here against 4 s now.
     """
-    from devtools.build_known_best_atlas import frame_from_witness  # noqa: PLC0415
+    from devtools.build_known_best_atlas import side_from_witness  # noqa: PLC0415
     from devtools.render_regularized_atlas import (  # noqa: PLC0415
         regularized_entries,
         view_witness,
     )
     from sqpack.yamlio import load_yaml  # noqa: PLC0415
 
-    manifest = json.loads((REPO / "packing/atlas/known-best/manifest.json").read_text())
-    drawn = set() if original else set(atlas_regularized())
-    views = {entry["n"]: entry for entry in regularized_entries() if entry["n"] in drawn}
-    sides: dict[int, float] = {}
-    for entry in manifest["atlas"]["entries"]:
-        n = entry["n"]
-        witness = (
-            view_witness(views[n])
-            if n in views
-            else load_yaml((REPO / "packing" / entry["witness"]["path"]).read_text())["witness"]
-        )
-        side = float(frame_from_witness(witness).container_side.projected)
+    def side_of(n: int, witness: dict) -> float:
+        side = float(side_from_witness(witness).projected)
         if witness["n"] != n or not math.isfinite(side) or side <= 0:
             raise ValueError(f"n={n}: invalid atlas enclosing side {witness['side']!r}")
-        sides[n] = side
-    return sides
+        return side
+
+    if not original:
+        # The selected drawings differ from the house ones only where a regularized
+        # view is drawn, so every other side is the house reading, made once.
+        drawn = set(atlas_regularized())
+        views = {entry["n"]: entry for entry in regularized_entries() if entry["n"] in drawn}
+        return {
+            n: side_of(n, view_witness(views[n])) if n in views else side
+            for n, side in atlas_enclosing_sides(original=True).items()
+        }
+    manifest = json.loads((REPO / "packing/atlas/known-best/manifest.json").read_text())
+    return {
+        entry["n"]: side_of(
+            entry["n"],
+            load_yaml((REPO / "packing" / entry["witness"]["path"]).read_text())["witness"],
+        )
+        for entry in manifest["atlas"]["entries"]
+    }
 
 
 @cache
