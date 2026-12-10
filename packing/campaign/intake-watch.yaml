@@ -2891,3 +2891,12 @@ repositories:
       pull request #1184 and its one commit, which records two watch reads in
       intake-watch.yaml alone. It registers no result, and main retains it. Nothing to
       import.
+  - url: https://github.com/jlevy/squares
+    read_through: 1da06d14273613693fcf648894777f3e658e44de
+    read_on: '2026-12-10'
+    note: >-
+      Main through #1187: the seven commits of 10 December past the 2ac7b1d read, the
+      merged pull requests #1186 and #1187 with their branches. #1186 enters issue #1185
+      with triage pending and two result keys and records two watch reads, and #1187 adds
+      the stage 4 review of that issue's bounds at 161 and 188 with its packet. Neither
+      registers a result, and main retains all of it. Nothing to import.

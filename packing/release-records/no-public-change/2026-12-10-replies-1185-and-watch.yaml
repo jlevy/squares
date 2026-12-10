@@ -1,0 +1,18 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The reply pass of 10 December 2026 changes packing/campaign/result-requests.yaml
+  alone among this paper's inputs: the acknowledgement and the review follow-up posted
+  on #1185 are recorded under that issue's replies, with its read_through and notes, and
+  the not_registered text of #1185 and #1177 now cites each issue's merged stage 4
+  review. packing/campaign/intake-watch.yaml gains one read, of this repository's main.
+  Registers no result, changes no rung and no triage state. Against origin/main
+  1da06d1427, devtools.compare_paper_renders
+  rendered paper:square-packing-methods-survey twice with this branch's ledger and once
+  with origin/main's bytes swapped in: 43 files, byte-identical across the three
+  renders. The paper keeps v0.2.7.
