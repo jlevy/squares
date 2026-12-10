@@ -6,9 +6,11 @@ components:
 paths:
   - packing/atlas/known-best/bound-citations.json
   - packing/atlas/known-best/composite-figure.json
+  - packing/devtools/site_urls.py
   - packing/frontier/README.md
   - packing/frontier/n-295.md
   - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
 outputs:
   - papers/n11-lower-bounds-explainer.html
   - papers/n11-lower-bounds-explainer.md

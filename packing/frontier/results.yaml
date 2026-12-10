@@ -58920,7 +58920,7 @@ results:
     kind: lower-bound
     registered: '2026-12-10'
     landed: '2026-12-10'
-    headline: "`s(31) > 11956481/2000000 = 5.9782405` verified, concentric wall extension of T-366"
+    headline: "Concentric wall extension of T-366 proves s(31) > 11956481/2000000 = 5.9782405"
     claim: >-
       Joost de Winter's issue #1177 submission of 9 December 2026 proves
       s(31) > 11956481/2000000 = 5.9782405 for unrestricted unit-square packing with
@@ -59024,7 +59024,7 @@ results:
     kind: lower-bound
     registered: '2026-12-10'
     landed: '2026-12-10'
-    headline: "`s(161) > 128646284261/10000000000` (12.864628…) and `s(188) > 346612557/25000000` (13.864502…)"
+    headline: "Slit-density lower bounds verified clean-room at n = 161 (> 12.8646284261) and 188 (> 13.86450228)"
     claim: >-
       Joost de Winter's issue #1185 submission of 10 December 2026 proves two strict lower
       bounds for unrestricted unit-square packing with independent rotations and pairwise
