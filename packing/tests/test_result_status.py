@@ -598,6 +598,9 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-176", "T-178", "T-200", "T-201", "T-202", "T-203", "T-204", "T-205", "T-206",
         "T-207", "T-208", "T-209", "T-210", "T-211", "T-212", "T-213", "T-214", "T-215",
         "T-217", "T-232", "T-233", "T-266", "T-327", "T-373",
+        # T-379 (s(31) > 11956481/2000000 = 5.9782405) supersedes T-366 (2989/500 = 5.978)
+        # at its only count, n = 31, on 10 December 2026 (issue #1177, think-t6c0).
+        "T-366",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets

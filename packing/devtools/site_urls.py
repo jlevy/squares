@@ -282,8 +282,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-124.html": (
-        400_000,
-        "Complete broad scope history and prepared exact bounds measure 304,237 bytes.",
+        450_000,
+        (
+            "Complete 178-case broad scope history and prepared exact bounds measured "
+            "304,237 bytes on 10 October 2026. On 10 December 2026, once T-379 (n = 31), "
+            "T-380 (n = 161, 188), and T-381 (n = 20) joined its 178-case scope chain, "
+            "the page measured 407,335 bytes locally, past 400,000, so the ceiling moves "
+            "to 450,000 as a measured choice, leaving ~42.7 KB of headroom (matching "
+            "result/t-174.html's step). Its timing was not re-measured; how a broad scope "
+            "history scales is think-rp0d."
+        ),
     ),
     "result/t-019.html": (
         350_000,

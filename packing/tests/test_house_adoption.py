@@ -2846,6 +2846,11 @@ LATER_HISTORY_REWRITES: dict[tuple[int, str], tuple[str, str, str]] = {
             "checker, and it says nothing about AI assistance."
         ),
     ),
+    (295, "T-370"): (
+        " ### The $0.388^\\circ$ blue row and regularization",
+        "(`uneven_axis` 53 → 42, adding 14 house contacts).",
+        "",
+    ),
 }
 
 

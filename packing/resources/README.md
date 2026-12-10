@@ -2205,6 +2205,39 @@ review.
   [web/de-winter-n227-exact-poly-2026-12-08/](web/de-winter-n227-exact-poly-2026-12-08/README.md)
   and frozen clean-room review programs and receipts in
   [web/de-winter-1127-n227-review-2026-12-08/](web/de-winter-1127-n227-review-2026-12-08/README.md).
+- **[de Winter n31 wall extension 1177 2026-12-09]** records Joost de Winter’s
+  concentric wall-crossing extension of `wlo2`’s `T-366` measure proving
+  $s(31) > 11956481/2000000 = 5.9782405$,
+  [jlevy/squares#1177](https://github.com/jlevy/squares/issues/1177)
+  (`JoostdeWinter/square-packing@db4638ed`, MIT, `n31-wall-extension.zip` 133,502 bytes
+  pinned by SHA-256 only under `OR-18`), supporting [T-379](../frontier/RESULTS.md)
+  (`lower-bound`, `V3/C3`, `S3`), with blind Stage 4 clean-room review programs and
+  receipts in
+  [web/de-winter-n31-1177-review-2026-12-09/](web/de-winter-n31-1177-review-2026-12-09/README.md).
+- **[de Winter n161 n188 slit densities 1185 2026-12-10]** records Joost de Winter’s
+  slit-density lower bounds $s(161) > 128646284261/10000000000 = 12.8646284261$ and
+  $s(188) > 346612557/25000000 = 13.86450228$,
+  [jlevy/squares#1185](https://github.com/jlevy/squares/issues/1185)
+  (`JoostdeWinter/square-packing@90dbab52`, MIT, `lower-161-188.zip` 1,119,235 bytes
+  pinned by SHA-256 only under `OR-18`), supporting [T-380](../frontier/RESULTS.md)
+  (`lower-bound`, `V3/C3`, `S3`), with blind Stage 4 clean-room whole-pose-space review
+  programs and receipts in
+  [web/de-winter-n161-n188-1185-review-2026-12-10/](web/de-winter-n161-n188-1185-review-2026-12-10/README.md).
+- **[de Winter n20 restricted 1055 2026-11-21]** records the three pure-Python
+  MIT-licensed restricted-orientation theorems at $n = 20$ (`common-orientation`,
+  `n20-one-axis-equal-magnitude`, and `small-equal-tilt`) from Joost de Winter’s
+  follow-up comment
+  [#7058955337](https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337) on
+  [jlevy/squares#1055](https://github.com/jlevy/squares/issues/1055)
+  (`JoostdeWinter/square-packing@dad9c3fd`, `n20-proof-499755.zip` 1,425,895 bytes
+  pinned by SHA-256 only under `OR-18`), supporting [T-381](../frontier/RESULTS.md)
+  (`case-exclusion`, `V3/C3`, `S2`), with preparation receipts and Stage 4 pure-Python
+  verifiers in
+  [web/de-winter-n20-1055-preparation-2026-11-21/](web/de-winter-n20-1055-preparation-2026-11-21/README.md)
+  and
+  [web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/](web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/README.md).
+  Unrestricted `#1055` lower bounds and `[1/24, 23/25]` large-angle claims remain
+  blocked on unlicensed `Mira-Cult/math@78bec6aa` files and are excluded.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
