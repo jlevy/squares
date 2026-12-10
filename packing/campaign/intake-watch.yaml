@@ -2792,3 +2792,49 @@ repositories:
       pull request #1181 and its one commit. It records the acknowledgement on #1177, the
       read of main at ac7666c and a no-public-change record. It registers no result, and
       main retains it. Nothing to import.
+  # The morning sweep of 10 December 2026, lane t1210c (think-trt0).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 74e45234eb4e3361ddd83ae44cd0bf3cce6bce08
+    read_on: '2026-12-10'
+    bead: think-8n5b
+    note: >-
+      One commit of 10 December (08:55:20Z) past the 56e7e0f read: 74e4523 ("hypercube
+      packing") touches 35 files. It adds the manuscript "From square packing to
+      hypercube packing" under papers/ and 17 Lean modules under
+      SquarePacking/HypercubePacking/ with the public SquarePacking/HypercubePacking.lean:
+      s_d(k^d - 1) = k for unit d-cubes, a wasted-volume transfer W_d(x) >= C_d W_2(x)
+      and c_d*(k) >= 1 + floor(a_d c_2*(k)), with Lean in dimensions two and three. It
+      revises the cube manuscript and six CubePacking modules, adds two, and extends
+      README.md, CITATION.cff, papers/citations.bib and verification/Axioms.lean. Cubes
+      and hypercubes are outside the record's scope. Its planar statements restate what
+      the record holds: minimumSide_sq_sub_one at d = 2 rewrites to
+      StripMeasure.minimumSide_sq_sub_one (T-084) through an equivalence of the two
+      packing models, and the planar deletion bound follows from it. No file under
+      Geometry/, StripMeasure/, WastedSpace/ or Deficiency/ changes. Nothing new to
+      import; think-8n5b still holds the strip-measure formalization of 07ca7183 (issue
+      #1144), which no packet pins. Apache-2.0 code and CC BY 4.0 papers.
+  - url: https://github.com/RobertBarnettProjects/square-packing-research
+    read_through: 09ee91602f38ad9f34fc4360d7ffdfbe1d5b568c
+    read_on: '2026-12-10'
+    note: >-
+      Two commits of 10 December (06:49:55Z and 06:54:59Z) past the 52cf1cc read. 9fbe363
+      moves every square-packing file under square-packing/ unchanged (22 renames at
+      100 per cent, the README carried there with its run-from path reworded), adds a
+      top-level README that calls the repository Math and says it was renamed from
+      square-packing-research, and adds 50 files under collatz/ on the 3x + 1 problem,
+      outside the record's scope. 09ee916 edits square-packing/README.md alone: the 146
+      and 261 results are now said to be registered as T-150 after an independent exact
+      replay, with links to the results page and pull request #516, and 2,043 to be
+      beyond the catalogue's size limit. That is what the record holds: T-150 is issue
+      505's two certificates. n146.cert, n261.cert and n2043.cert keep the blobs and
+      SHA-256 digests the barnett-refinements-2026-10-11 packet pins, and no
+      certificate, side or result file is added or changed. The address still resolves,
+      as a redirect to RobertBarnettProjects/math. Nothing to import.
+  - url: https://github.com/jlevy/squares
+    read_through: f3be8fb415cb1d98c188563fb367d1a0c963c2aa
+    read_on: '2026-12-10'
+    note: >-
+      Main through #1182: the two commits of 10 December past the fb7347f read, the merged
+      pull request #1182 and its one commit. It records the follow-ups posted on closed
+      #366, #485, #977 and #1001, the read of main at fb7347f and a no-public-change
+      record. It registers no result, and main retains it. Nothing to import.
