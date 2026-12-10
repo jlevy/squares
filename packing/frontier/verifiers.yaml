@@ -10,7 +10,7 @@ softschema:
 # the rendered view. `devtools.backfill_verifier_relation` fills `verifiers` from replay
 # commands, packets and digests, audits the relation, and prints what it cannot decide.
 
-last_reviewed: '2026-12-07'
+last_reviewed: '2026-12-10'
 verifiers:
   - id: V-evand-verify-exact
     program: verify_exact.py
@@ -12385,3 +12385,151 @@ verifiers:
           standing witness W-known-best-n227; no producer code imported.
     note: SHA-256 b7e56742756f2a7d996ed5fb1757edc9b4e7499c7e1c97c873e2f9d95635e868. Receipt
       at packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/comparison-1127-n227-t225-receipt.json.
+  - id: V-de-winter-1177-review-wall-bnb
+    program: r1177_decide.py + r1177_refine.py + r1177_assemble.py + r1177_bnb.c
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    - C
+    methods:
+    - interval-certified
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room Python 3.14 and C branch-and-bound verifier deciding capture >= 1 over
+      every wall-crossing unit square in the concentric board of side 11956481/2000000
+      around T-366's board [0, 2989/500]^2: exact rational field/mass/cover premises and
+      outward-rounded IEEE-754 binary64 square-core branch and bound across 12,785 angle
+      intervals covering [0, tan(pi/8)] with zero gaps (6,612,068 boxes, least accepted
+      bound 1.00000000017), plus exact rational verification of all 4,988 source job
+      premises and all controls.
+    source:
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_common.py
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_cover.py
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_axis.py
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_bnb.c
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_decide.py
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_refine.py
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_assemble.py
+    independence_record: docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+    independence:
+      read:
+      - mathematics
+      - certificate-format
+      - specification
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: blind Stage 4 mathematical and computational review lane r1177 (think-t6c0)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Core clean-room checker frozen before any source program was opened, using
+          square cores and outward-rounded binary64 instead of the source's octagon and
+          integer Brunn-Minkowski kernel; issue credits GPT 6.2 and README credits OpenAI
+          Codex under Joost de Winter's direction.
+    note: Receipts in packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/
+      (assemble.json, decide-default.json.gz, refine.json.gz, selftest.json, controls*.json).
+      Decides the wall-crossing strip only; unit squares inside [0, 2989/500]^2 rest on
+      T-366 (V-sqverify-fast).
+  - id: V-de-winter-1185-review-slit-bnb
+    program: r1185_decide.py + r1185_bnb.c + r1185_common.py + r1185_cover.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    - C
+    methods:
+    - interval-certified
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room Python 3.14 and C branch-and-bound verifier deciding capture >= 1 over
+      the entire closed-board pose space (every centre and orientation) for Joost de
+      Winter's #1185 slit densities at n = 161 (side 128646284261/10000000000, 576 cells,
+      174,004 leaves, 10,729,804 boxes) and n = 188 (side 346612557/25000000, 676 cells,
+      210,303 leaves, 13,433,085 boxes) using exact rational density/bin/cover premises
+      and outward-rounded IEEE-754 binary64 Brunn-Minkowski corner bounds, with zero
+      dependency on T-375 or the source's intermediate chain.
+    source:
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_common.py
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_cover.py
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_bnb.c
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_decide.py
+    independence_record: docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - certificate-format
+      - specification
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          blind Stage 4 mathematical and computational review lane r1185 (think-kv87),
+          model tier fable and high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Frozen and executed on both counts before any source program was opened;
+          shares no code with the producer's Python/C++ chain and uses no step of T-375;
+          issue credits OpenAI GPT 6.2 Sol under Joost de Winter's direction.
+    note: Receipts in packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/
+      (decide-161.json.gz, decide-188.json.gz, lift-161.json.gz, lift-188.json.gz,
+      post-161.json, post-188.json, selftest.json, controls-*.json).
+  - id: V-de-winter-1055-review-restricted
+    program: verify_common_cleanroom.py.txt + verify_one_axis_full_cleanroom.py.txt + verify_small_equal_tilt_cleanroom.py.txt
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Pure Python 3.14 standard-library exact rational and integer verifiers independently
+      deciding the three unblocked MIT-licensed n = 20 restricted orientation claims of
+      #1055: common-orientation across all common tilts (41 near-zero duals / 5,685
+      graphs, 31 middle intervals / 1,647,030 twenty-cell choices, 27 closed-boundary
+      pixel covers / 55,724 pixels, 14/14 controls), n20-one-axis-equal-magnitude on
+      0 <= tan(theta/2) <= 1/24 (8 Bernstein prerequisites, 576 polynomial certs, 3,671
+      canonical cases / 273,584 separation graphs with explicit rule-set inclusion, 11/11
+      controls), and small-equal-tilt on 0 < tan(theta/2) <= 1/24 (6 prerequisites, 117
+      certs, 992 chains, 3,636 sign assignments / 26,611 mixed graphs, 11/11 controls),
+      touching zero unlicensed Mira-Cult/math files.
+    source:
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_common_cleanroom.py.txt
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_one_axis_full_cleanroom.py.txt
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_small_equal_tilt_cleanroom.py.txt
+    independence_record: docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - certificate-format
+      - producer-code
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google)
+        setting: Stage 4 verification lane for #1055 pure-Python restricted sub-claims (think-guls)
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: Reimplemented from scratch in Python 3.14 standard library by Gemini (Google)
+          after reading MIT-licensed proof notes and Python sources; imports no contributor
+          module and touches zero Mira-Cult/math files; submitter identifies GPT6.2 Astra
+          under Joost de Winter's direction.
+    note: Receipts in packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/
+      (cleanroom_common_receipt.json, cleanroom_one_axis_full_receipt.json,
+      cleanroom_small_equal_tilt_receipt.json).

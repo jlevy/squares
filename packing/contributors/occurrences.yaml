@@ -17004,10 +17004,10 @@ occurrences:
     path: packing/frontier/n-031.md
     record_key: '31'
     field: /reported_lower_bound/proved_by/0
-  expected_text: wlo2
+  expected_text: de Winter
   start: 0
-  end: 4
-  label: wlo2
+  end: 9
+  label: de Winter
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -36498,6 +36498,150 @@ occurrences:
   end: 29
   label: Daniel
   role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    field: /credit
+  expected_text: de Winter after wlo2, Hosono, Tokoharu, Ozden, Levy
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    field: /credit
+  expected_text: de Winter after wlo2, Hosono, Tokoharu, Ozden, Levy
+  start: 16
+  end: 20
+  label: wlo2
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    field: /credit
+  expected_text: de Winter after wlo2, Hosono, Tokoharu, Ozden, Levy
+  start: 22
+  end: 28
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    field: /credit
+  expected_text: de Winter after wlo2, Hosono, Tokoharu, Ozden, Levy
+  start: 30
+  end: 38
+  label: Tokoharu
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    field: /credit
+  expected_text: de Winter after wlo2, Hosono, Tokoharu, Ozden, Levy
+  start: 40
+  end: 45
+  label: Ozden
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    field: /credit
+  expected_text: de Winter after wlo2, Hosono, Tokoharu, Ozden, Levy
+  start: 47
+  end: 51
+  label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+    field: /credit
+  expected_text: de Winter after Hosono
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+    field: /credit
+  expected_text: de Winter after Hosono
+  start: 16
+  end: 22
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n20 restricted 1055 2026-11-21]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n20 restricted 1055 2026-11-21]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
   disposition: unresolved
   evidence: []
   note: Identity review pending.

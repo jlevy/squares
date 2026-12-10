@@ -15202,6 +15202,90 @@ sources:
     attachments/exact-146.zip (6,049,573 bytes) and attachments/exact-293.zip
     (5,282,187 bytes) are pinned by commit and SHA-256 only under OR-18. Unrequested
     n293-local/ inside exact-293.zip is excluded from #1163 registration (review F-3).
+- id: de-winter-n31-wall-extension-1177-2026-12-09
+  title: Joost de Winter’s concentric wall-crossing extension of T-366 proving s(31) > 11956481/2000000 = 5.9782405
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/db4638ed694dfc9376e94732127ec80571ec5166
+  local: resources/web/de-winter-n31-1177-review-2026-12-09/
+  source_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+  scope:
+    n_values:
+    - 31
+  reviewed: '2026-12-10'
+  source_date: '2026-12-09'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-031.md
+  - resources/web/de-winter-n31-1177-review-2026-12-09/README.md
+  - docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+  evidence:
+  - E-n031-de-winter-1177-report
+  - E-n031-de-winter-1177-review-wall-replay
+  notes: >-
+    T-379 (V3/C3, S3, issue #1177, think-t6c0) raises both lower lanes at n = 31 from
+    2989/500 = 5.978 (T-366) to 11956481/2000000 = 5.9782405. Wall-crossing unit squares
+    were decided clean-room across 12,785 gapless angle intervals and 6,612,068 boxes;
+    interior squares inside [0, 2989/500]^2 rest on T-366's complete sqverify-fast replay.
+    Archive attachments/n31-wall-extension.zip (133,502 bytes) is kept external under OR-18.
+- id: de-winter-n161-n188-slit-densities-1185-2026-12-10
+  title: Joost de Winter’s slit densities proving s(161) > 128646284261/10000000000 and s(188) > 346612557/25000000
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/90dbab52f0b01a1b2755e321c5c380f7a94368ec
+  local: resources/web/de-winter-n161-n188-1185-review-2026-12-10/
+  source_key: '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+  scope:
+    n_values:
+    - 161
+    - 188
+  reviewed: '2026-12-10'
+  source_date: '2026-12-10'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-161.md
+  - frontier/n-188.md
+  - resources/web/de-winter-n161-n188-1185-review-2026-12-10/README.md
+  - docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+  evidence:
+  - E-n161-n188-de-winter-1185-report
+  - E-n161-n188-de-winter-1185-review-replay
+  notes: >-
+    T-380 (V3/C3, S3, issue #1185, think-kv87) raises both lower lanes at n = 161
+    (128646284261/10000000000 = 12.8646284261) and n = 188 (346612557/25000000 =
+    13.86450228), decided completely clean-room over the whole pose space (576 and 676
+    cells; 174,004 and 210,303 leaves) with zero T-375 dependency. Archive
+    attachments/lower-161-188.zip (1,119,235 bytes) is kept external under OR-18.
+- id: de-winter-n20-restricted-1055-2026-11-21
+  title: Joost de Winter’s three pure-Python MIT-licensed restricted orientation exclusions at n = 20
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/dad9c3fd3443bcb9f8950bc302445bdf1e3fbbcc
+  local: resources/web/de-winter-n20-1055-preparation-2026-11-21/
+  source_key: '[de Winter n20 restricted 1055 2026-11-21]'
+  scope:
+    n_values:
+    - 20
+  reviewed: '2026-12-10'
+  source_date: '2026-11-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-020.md
+  - resources/web/de-winter-n20-1055-preparation-2026-11-21/README.md
+  - resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/README.md
+  - docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+  evidence:
+  - E-n020-de-winter-1055-restricted-report
+  - E-n020-de-winter-1055-restricted-review-replay
+  notes: >-
+    T-381 (case-exclusion, V3/C3, S2, issue #1055 follow-up, think-guls) registers the
+    three pure-Python MIT-licensed restricted exclusions at n = 20 (common-orientation,
+    n20-one-axis-equal-magnitude, small-equal-tilt; 36/36 controls, zero Mira-Cult files).
+    Unrestricted #1055 lower bounds (4.95, 4.99755) and [1/24, 23/25] large-angle claims
+    remain blocked on unlicensed Mira-Cult/math files and are excluded.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

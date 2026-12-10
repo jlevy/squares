@@ -160,7 +160,11 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # (n = 227) (jlevy/squares#1127 follow-up comment 7530091215); exact-side entry
     # claiming no new bound.
     assert without["T-378"] == "exact-side"
-    assert len(without) == 27
+    # T-381, from 2026-12-10: Joost de Winter's three pure-Python restricted-orientation
+    # exclusions at n = 20 (jlevy/squares#1055 follow-up); case-exclusion entry claiming
+    # no unrestricted bound on s(20).
+    assert without["T-381"] == "case-exclusion"
+    assert len(without) == 28
 
 
 def test_standing_agrees_with_the_recent_rows(

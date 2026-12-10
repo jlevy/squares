@@ -5851,7 +5851,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/162.html
   canonical: cases/162.html
@@ -6083,7 +6083,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/189.html
   canonical: cases/189.html
@@ -6195,7 +6195,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/200.html
   canonical: cases/200.html
@@ -7171,7 +7171,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-09'
+  lastmod: '2026-12-10'
   status: live
 - path: cases/310.html
   canonical: cases/310.html
@@ -28222,6 +28222,98 @@ urls:
     - packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json
     - packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/comparison-1127-n227-t225-receipt.json
     - docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md
+- path: result/t-379.html
+  canonical: result/t-379.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 31
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n31 wall extension 1177 2026-12-09]'
+      published: '2026-12-09'
+    builds_on: null
+    evidence:
+    - E-n031-de-winter-1177-report
+    - E-n031-de-winter-1177-review-wall-replay
+    artifacts:
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/README.md
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/assemble.json
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/decide-default.json.gz
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/refine.json.gz
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-boxes.json
+    - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-replay.json
+    - docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+- path: result/t-380.html
+  canonical: result/t-380.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 161
+      - 188
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+      published: '2026-12-10'
+    builds_on: null
+    evidence:
+    - E-n161-n188-de-winter-1185-report
+    - E-n161-n188-de-winter-1185-review-replay
+    artifacts:
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/README.md
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/decide-161.json.gz
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/decide-188.json.gz
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/lift-161.json.gz
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/lift-188.json.gz
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/post-161.json
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/post-188.json
+    - packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/source-replay.json
+    - docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+- path: result/t-381.html
+  canonical: result/t-381.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-10'
+  lastmod: '2026-12-10'
+  status: live
+  identity:
+    kind: case-exclusion
+    scope:
+      n_values:
+      - 20
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n20 restricted 1055 2026-11-21]'
+      published: '2026-11-21'
+    builds_on: null
+    evidence:
+    - E-n020-de-winter-1055-restricted-report
+    - E-n020-de-winter-1055-restricted-review-replay
+    artifacts:
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/README.md
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/README.md
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_common_receipt.json
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_one_axis_full_receipt.json
+    - packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_small_equal_tilt_receipt.json
+    - docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
 - path: results.html
   canonical: results.html
   kind: page
