@@ -15,6 +15,7 @@ paths:
   - packing/devtools/upper_bound_reports.py
   - packing/frontier/results.yaml
   - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
 outputs:
   - papers/n11-lower-bounds-explainer.html
   - papers/n11-lower-bounds-explainer.md

@@ -190,8 +190,8 @@ houses:
     result: T-344
     landed: '2026-11-23'
   - n: 264
-    result: T-355
-    landed: '2026-12-07'
+    result: T-390
+    landed: '2026-12-11'
   - n: 267
     result: T-134
     landed: '2026-10-12'
@@ -225,6 +225,9 @@ houses:
   - n: 297
     result: T-370
     landed: '2026-12-07'
+  - n: 298
+    result: T-390
+    landed: '2026-12-11'
   - n: 299
     result: T-369
     landed: '2026-12-07'

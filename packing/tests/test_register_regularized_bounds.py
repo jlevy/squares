@@ -142,7 +142,9 @@ def test_a_count_a_later_house_holds_keeps_the_view_as_history() -> None:
     16 + sqrt(2)/2 packing on 18 November 2026, the first adoption there. Samanyu-dev's
     T-335 replaced the prior n = 109 house on 21 November 2026. At n = 202, Joost de
     Winter's quadratic certificate (T-344) replaced T-155 on 22 November 2026. At n = 234,
-    Evan Daniel's issue-1135 certificate (T-349) replaced T-155 on 7 December 2026."""
+    Evan Daniel's issue-1135 certificate (T-349) replaced T-155 on 7 December 2026. At
+    n = 298, Joost de Winter's issue-1198 certificate (T-390) replaced T-155 on
+    11 December 2026."""
     assert [n for n in registered.committed() if registered.readopted(n)] == [
         29,
         109,
@@ -156,6 +158,7 @@ def test_a_count_a_later_house_holds_keeps_the_view_as_history() -> None:
         262,
         264,
         293,
+        298,
         299,
     ]
     for n in (109, 202, 234, 293, 299):
