@@ -324,24 +324,29 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # Both 7 December S5 items lead the box in frozen (date desc, id asc) order —
-    # Karakuş's Lean 4 asymptotic formalization (#1145, #1117) and wlo2's exact
-    # optimality proof at n = 27 (T-367, #1157, #1130) — followed by T-245's item of
-    # 25 October. Newer S5 items have moved T-194 off the homepage; the archive keeps it.
+    # PR #1190's 11 December S5 item (T-382..T-386) leads the box, followed by both
+    # 7 December S5 items in frozen (date desc, id asc) order — Karakuş's Lean 4
+    # asymptotic formalization (#1145, #1117) and wlo2's exact optimality proof at
+    # n = 27 (T-367, #1157, #1130). Newer S5 items have moved T-245 and T-194 off the
+    # homepage; the archive keeps them.
     cards = _cards(news_highlights.render(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
+        "v0-optimality-and-formalizations-t382-t386",
         "karakus-asymptotic-waste-and-deficiency-lean",
         "wlo2-s27-exact-optimality",
-        "jatloe-n12-reported-proof",
     ]
+    newest = cards["v0-optimality-and-formalizations-t382-t386"]
+    assert 'datetime="2026-12-11"' in newest
+    assert "T-382" in newest
+    assert "V0/C1" in newest
     lead = cards["wlo2-s27-exact-optimality"]
     assert 'datetime="2026-12-07"' in lead
     assert "T-367" in lead
     assert "V3/C3" in lead
     assert 'href="https://squaremath.org/results.html#t-367"' in lead
     assert 'datetime="2026-12-07"' in cards["karakus-asymptotic-waste-and-deficiency-lean"]
-    latest = cards["jatloe-n12-reported-proof"]
+    latest = _cards(render_changelog.render_news(document))["jatloe-n12-reported-proof"]
     assert 'datetime="2026-10-25"' in latest
     assert "T-245 remains reported at V0/C0" in latest
     assert "the Lean build has not been replayed" in latest
