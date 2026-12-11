@@ -42511,7 +42511,7 @@ issues:
       arrangements, the 298 one descending from T-333's 299-square packing and the 264
       one built from an earlier stage of it, with no optimality proved. Claude Opus 5.5
       (Anthropic) is credited with AI assistance.
-    read_through: '2026-12-11T06:22:44Z'
+    read_through: '2026-12-11T07:41:12Z'
     results:
     - key: n298-rational-certificate
       claim: >-
@@ -42520,8 +42520,14 @@ issues:
         17.77817459305202.
       source: body
       not_registered: >-
-        Triage is pending. The folder is pinned and not yet retained, and neither the
-        packing nor any of the source's checkers has been reviewed or run here.
+        Triage is pending and the folder is pinned, not retained. The stage 4 review of
+        11 December
+        (docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md,
+        receipts in packing/resources/web/de-winter-1198-review-2026-12-11/) accepts the
+        bound, its findings all notes: it decided the 298 squares, the walls and all
+        44,253 pairs in exact rational arithmetic with a clean-room checker, and replayed
+        the source's verify_exact.py and check_area.py. The import waits on the owner's
+        decisions on credit and scoring (think-79k7).
       queued: true
       bead: think-79k7
     - key: n264-rational-certificate
@@ -42531,13 +42537,35 @@ issues:
         16.7721683022601861.
       source: body
       not_registered: >-
-        Triage is pending. The folder is pinned and not yet retained, and neither the
-        packing nor any of the source's checkers has been reviewed or run here.
+        Triage is pending and the folder is pinned, not retained. The stage 4 review of
+        11 December
+        (docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md,
+        receipts in packing/resources/web/de-winter-1198-review-2026-12-11/) accepts the
+        bound, its findings all notes: it decided the 264 squares, the walls and all
+        34,716 pairs in exact rational arithmetic with a clean-room checker, and replayed
+        the source's verify_exact.py and check_area.py. The import waits on the owner's
+        decisions on credit and scoring (think-79k7).
       queued: true
       bead: think-79k7
     beads: [think-79k7, think-mc26]
     answer_bead: think-79k7
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1198#issuecomment-7613167694
+      date: '2026-12-11'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n298-rational-certificate
+      - result: n264-rational-certificate
+      beads: [think-79k7]
+    - url: https://github.com/jlevy/squares/issues/1198#issuecomment-7613644424
+      date: '2026-12-11'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n298-rational-certificate
+      - result: n264-rational-certificate
+      beads: [think-79k7]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Filing account: this issue was opened by the GitHub account JoostdeWinter641. Every
@@ -42593,4 +42621,31 @@ issues:
       (bbarclay6), 0.00167536632917 below it, which the source's README says shows a
       better packing exists that is not public. How those values are treated is not
       decided here. The files were read from Git objects of a clone made without a
-      checkout; nothing in them was executed or reviewed at triage.
+      checkout; nothing in them was executed or reviewed at triage. The
+      acknowledgement of 11 December (issuecomment-7613167694, 07:19:40Z) states the
+      filing with its two bounds, the credit as filed and the disclosed assistance, the
+      pin, the four data files' sizes and digests and the two checkers, the comparison
+      with the register's values at 298 and with T-355 at 264, that no other open report
+      states a bound at either count, and that the Kaggle side-only values are recorded
+      as context; it says the issue came from the account JoostdeWinter641 where the
+      earlier reports came from JoostdeWinter, and that the record leaves the credit to
+      the maintainer. It says nothing has been checked and neither bound is in the
+      register, and names think-79k7 with a mathematical review to come first. The
+      follow-up of the same day (issuecomment-7613644424, 07:41:12Z) links
+      docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md as
+      accepting both bounds: every square exactly unit and every corner in the box, in
+      both data forms, which are the same packings; all 44,253 pairs at 298 and all
+      34,716 at 264 interior-disjoint by two methods that agree; the issue's two decimals
+      the exact sides rounded up at 12 places; all by a checker written and frozen
+      before the source's programs were read, with verify_exact.py and check_area.py then
+      replayed from the pinned commit, printing OK with 726 and 653 close pairs, and the
+      project's packing-witness verify passing. It says both are new arrangements
+      against the register, not refinements, with the resemblance to T-333 visible in
+      the coordinates, and passes on two notes: no pair touches exactly, the near
+      contacts held open by about 1e-60, and the two scripts duplicate their reader and
+      corner construction, so "share no code" holds in the sense that neither imports
+      the other. It says neither bound is in the register yet and that the import, on
+      think-79k7, waits on the maintainer's decisions about credit and scoring. Open
+      with the author: the follow-up asks for a short confirmation from the account
+      JoostdeWinter that JoostdeWinter641 is also theirs; no answer is on the issue at
+      this read, and the question of credit stays the owner's.

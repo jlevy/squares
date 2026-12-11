@@ -3003,3 +3003,14 @@ repositories:
       degree-8 form of T-347's packing, with its packet, document-map and SYNOPSIS rows,
       and touches no record. #1197 records two replies on #1194 and cites the merged
       review. None registers a result, and main retains all of it. Nothing to import.
+  # The reply pass on issue 1198 on 11 December 2026, lane t1211e (think-lho2).
+  - url: https://github.com/jlevy/squares
+    read_through: b7328f4097494f34926f1f93909b6fc4bcdd19bf
+    read_on: '2026-12-11'
+    note: >-
+      Main through #1200: the seven commits of 11 December past the c5a746a read, the
+      merged pull requests #1199 and #1200 with their branches. #1199 enters issue #1198
+      pending with two watch reads. #1200 adds the stage 4 review of #1198's packings of
+      298 and 264 unit squares, with its packet, document-map and SYNOPSIS rows, and
+      touches no record. Neither registers a result, and main retains all of it. Nothing
+      to import.
