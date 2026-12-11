@@ -2908,3 +2908,49 @@ repositories:
       295, and leaves result-requests.yaml as it was. Main retains all of it; the request
       entries of #1177 and #1185 follow in this change, and #1055's entry still lists its
       restricted results as queued with no register link. Nothing to import.
+  # The watch reads of 11 December 2026, lane t1211a (think-n3j6).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 3def015a210ec538e16992b05a89ee3e58f86678
+    read_on: '2026-12-11'
+    bead: think-8n5b
+    note: >-
+      Two commits of 10 December (21:10:30Z and 22:47:31Z) past the 04a7ec6 read, on 33
+      files. 015e6fb ("s_3(22)=3, and more cube and hypercube packing results") adds 21
+      Lean modules under SquarePacking/CubePacking/, a manuscript "Twenty-two unit cubes
+      require a cube of side three" and docs/higher-dimensional-packing.md, and changes
+      README.md, CITATION.cff, papers/citations.bib and verification/Axioms.lean: Lean
+      now proves s_3(n) = 3 for 22 <= n <= 27 in three dimensions and two transfers from
+      the planar deletion threshold to the cubic one, with limit ratio at least 39/28.
+      3def015 adds an animation of the 22 cubes. All of it is about cubes and
+      hypercubes, outside the record's scope; the transfers take planar equalities the
+      record already holds as hypotheses and state no planar bound. No file under
+      Geometry/, StripMeasure/, Deficiency/, Fourier/ or Transport/ changes, nor
+      WastedSpace.lean, and the README keeps its planar rows, moving the cube and
+      hypercube rows to the new document. No new planar result. think-8n5b still holds
+      the strip-measure formalization of 07ca7183 (issue #1144, now T-386 at V0/C1),
+      which no packet pins. Apache-2.0 code and CC BY 4.0 papers.
+  - url: https://github.com/hol-light-family/SquarePacking
+    read_through: d5187e7313a03f7b267151eacd7a338bfdd9e533
+    read_on: '2026-12-11'
+    bead: think-8n5b
+    note: >-
+      One commit of 8 December (23:41:13Z) past the 5507e1c read, "Add HOL Light benchmark
+      badge": two lines of README.md, a badge linking hol-light.github.io/benchmark-results
+      and saying the proofs are continuously checked there. No proof file under n5/, n10/,
+      n12/ or shared/ changes, and no statement changes. The root still has no licence
+      file. No new result. think-8n5b still holds the three formalizations of 5507e1c
+      (issue #1142, now T-385 at V0/C1), which no packet pins.
+  - url: https://github.com/jlevy/squares
+    read_through: aee0e8330ec867a2d1f3d5a6b79fc72760a14df0
+    read_on: '2026-12-11'
+    note: >-
+      Main through #1192: the 16 commits of 10 and 11 December past the 8c88184 read, the
+      merged pull requests #1188, #1190, #1191 and #1192 with their branches. #1188
+      records two replies on issue #1185, points the entries of #1177 and #1185 at T-379
+      and T-380 and reads main. #1190 registers T-382 to T-386 at V0/C1 as reported: the
+      optimality claims at 31, 18 and 26 of issues #1132, #1050 and #1114, and the
+      formalizations of issues #1142 and #1144. #1191 registers T-387 and T-388 at V0/C1:
+      the rows of issues #1042 and #1060 that rest on T-180, and #1060's rows at 28 and
+      42. #1192 records the ten replies of 11 December and four closes in
+      result-requests.yaml, links those entries to T-381 to T-388, and drops three bead
+      pointers from intake-watch.yaml. Main retains all of it. Nothing to import.
