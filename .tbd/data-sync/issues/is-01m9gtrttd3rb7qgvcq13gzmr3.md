@@ -5,7 +5,7 @@ title: "Intake triage 2026-12-10: record the two replies on #1185, fix stale not
 kind: task
 status: in_progress
 priority: 2
-version: 3
+version: 4
 delegate: t1210e
 labels: []
 dependencies: []
@@ -13,10 +13,10 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-10T20:36:59.341Z
-updated_at: 2026-12-10T21:07:15.846Z
+updated_at: 2026-12-11T00:18:12.630Z
 started_at: 2026-12-10T20:37:02.881Z
 ---
 
 ## Notes
 
-Lane t1210e, 10 Dec 2026: PR 1188 (draft, label intake), head 30c319cdfd. Records the two replies on issue 1185, fixes stale not_registered wording on 1185 and 1177, watch read of main at 1da06d1427, no-public-change record. Local --records and --edit pass; check_requests --github 0 differences. Hosted CI: frontend failed in its Chromium install step (apt could not locate font packages on the runner; no test ran), so packing-required failed; every other non-skipped check succeeded. Not re-run. Left open for the coordinator.
+Lane t1210e, 11 Dec 2026: PR 1188 (draft, label intake), head 281035f898. Records the two replies on issue 1185; after main registered T-379 (issue 1177) and T-380 (issue 1185) in PR 1189 without touching result-requests.yaml, both request entries now carry the register link with triage done; replies kept as posted, so each issue owes a stage-7 reply (not drafted, not posted). Watch reads of main at 1da06d1427 and 8c88184c8f; no-public-change record. Local --records and --edit pass; check_requests --github 0 differences. Hosted CI on 281035f898: all 16 non-skipped checks success. Left open for the coordinator.
