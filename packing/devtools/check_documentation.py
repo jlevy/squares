@@ -302,8 +302,9 @@ def check() -> list[str]:
         if path.is_file()
         and not is_vendored(path)
         # cargo doc emits third-party font licenses beneath this crate's default
-        # build directory (think-k8hl). Exclude that generated tree, not authored
-        # documents in unrelated directories that happen to be named `target`.
+        # build directory (think-k8hl), and `packing/storage/local` holds gitignored
+        # local object-storage hydrations and preview builds (OR-18). Exclude those
+        # generated trees, not authored documents in unrelated directories.
         and path.relative_to(REPO).parts[:3]
         not in {
             ("packing", "sqsearch", "target"),
@@ -311,6 +312,7 @@ def check() -> list[str]:
             ("packing", "sqverify_fast", "target"),
             ("packing", "n17bb_native", "target"),
             ("packing", "n17_kernel_verify", "target"),
+            ("packing", "storage", "local"),
         }
         and not any(
             part in IGNORED_PARTS or part.startswith(".")

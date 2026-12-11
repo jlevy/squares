@@ -22,6 +22,7 @@ paths:
   - packing/devtools/overview_sections.py
   - packing/devtools/register_regularized_bounds.py
   - packing/devtools/regularize_axis_components.py
+  - packing/devtools/regularize_grid_slack.py
   - packing/devtools/regularized_drawings.py
   - packing/devtools/render_frontier_page.py
   - packing/devtools/render_n1024_cases.py
@@ -46,9 +47,10 @@ outputs:
   - papers/square-packing-methods-survey.md
 reason: >-
   Adds n = 1..1024 coverage-expansion tooling, storage sync, Canvas 2D tiled atlas
-  infrastructure, poster engine, and 4-digit case-path readiness while keeping the live
+  infrastructure, poster engine, upgraded large-n grid regularizers (regularize_grid_slack,
+  regularize_grid_blocks), and 4-digit case-path readiness while keeping the live
   corpus at n = 1..324 and leaving all n = 11 claims, proofs, bounds, figures, and
-  prose unchanged. Against origin/main (8324d45adb), devtools.compare_paper_renders
+  prose unchanged. Against origin/main (9ba97bbb7a), devtools.compare_paper_renders
   confirmed that paper:n11-optimality-review, paper:n11-threshold-bound-review, and
   paper:square-packing-methods-survey are deterministic and byte-identical across all 42
   non-HTML files (including every .md output, figure, and asset), and differ in their
