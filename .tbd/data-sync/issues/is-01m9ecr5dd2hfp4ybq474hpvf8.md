@@ -3,18 +3,23 @@ type: is
 id: is-01m9ecr5dd2hfp4ybq474hpvf8
 title: "Import Joost de Winter: s(31) > 11956481/2000000 = 5.9782405, a wall-crossing extension of T-366 (#1177)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: r1177
 labels:
   - result-import
 dependencies: []
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-09T21:53:28.493Z
-updated_at: 2026-12-09T23:20:12.415Z
+updated_at: 2026-12-11T02:31:03.215Z
 started_at: 2026-12-09T21:53:30.380Z
+closed_at: 2026-12-11T02:31:03.215Z
+close_reason: "Registered, verified live on squaremath.org, Stage 7 closing reply posted, GitHub issue closed, and watch link cleared on main (PRs #1175/#1189/#1192)."
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes

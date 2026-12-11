@@ -3,9 +3,9 @@ type: is
 id: is-01m8tja84pbf6y68pxa18az2w3
 title: "Import wlo2: s(31) >= 2989/500, Hosono's mixed_n31_L59775 dilated with an enlarged core (issue 1112)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: antigravity-coordinator
 labels:
   - result-import
@@ -14,9 +14,14 @@ dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-02T05:05:55.349Z
-updated_at: 2026-12-09T14:03:50.654Z
+updated_at: 2026-12-11T02:31:01.264Z
 started_at: 2026-12-09T10:56:29.716Z
+closed_at: 2026-12-11T02:31:01.264Z
+close_reason: "Registered, verified live on squaremath.org, Stage 7 closing reply posted, GitHub issue closed, and watch link cleared on main (PRs #1175/#1189/#1192)."
+resolution: null
+duplicate_of: null
 ---
 Stage 1-2 triage of jlevy/squares issue 1112 (wlo2, opened 2026-11-26, no comments). Facts only; no verdict.
 
