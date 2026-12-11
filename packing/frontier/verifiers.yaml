@@ -12533,3 +12533,157 @@ verifiers:
     note: Receipts in packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/
       (cleanroom_common_receipt.json, cleanroom_one_axis_full_receipt.json,
       cleanroom_small_equal_tilt_receipt.json).
+  - id: V-wlo2-1132-review-audit
+    program: r1132_cover.py, r1132_table_and_fine.py, r1132_recount.py, r1132_guards.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Exact rational Stage 4 review checkers for jlevy/squares#1132 (wlo2/s31-exact-proof):
+      decide Bentz's 33-mark cover on closed [0, 6]^2 with 9 negative controls, all 64
+      initial-table rows and all 128 fine-stage rows (across 4 rounding variants) with 2
+      controls, the complete 273-class / 17,959,567-node / 8,979,920-leaf recount and
+      SHA-256 bijection, chord_floor == chordFloor on all 192 bins, 273-class Lean-to-CSV
+      bijection, guard controls, and structural audit of all 223 pigeonhole leaves of
+      class 1fffffcff. Does not replay the 230 CPU-h C++ exclusion kernel.
+    source:
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_cover.py
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_table_and_fine.py
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_recount.py
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_guards.py
+    independence_record: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      - producer-code
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google DeepMind)
+        setting: >-
+          blind Stage 4 mathematical review lane r1132-1206 (think-t2ex), strongest tier
+          with high reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Producer used Claude (Anthropic) agents; reviewer is Gemini (Google DeepMind).
+          r1132_cover.py, r1132_table_and_fine.py, and r1132_recount.py were written
+          clean-room before opening any source program; r1132_guards.py was written after
+          reading S31Guard.lean and tools/n31b.py.
+    note: Receipts in packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/.
+  - id: V-mira-cult-1050-review-audit
+    program: r1050_construction.py, r1050_rack.py, r1050_orbits.py, r1050_locate.py, r1050_mutations.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Exact rational Stage 4 review checkers for jlevy/squares#1050 (Mira-Cult/math at
+      78bec6aa): decide both six-tilt and eight-tilt packings in Q(sqrt 7) with 32
+      controls, the 21-mark covering lemma on [0, 4.822876]^2 with 5 controls, the 187
+      mark-triple orbits and Burnside count, placement of both optimal packings into
+      case 53 chord-guard terminals, and 5/5 mutation refusals against the producer's
+      428-terminal replay. Does not independently decide the 428 lower-bound terminals
+      (the review's clean-room refuter r1050_refute.py decided 0/6 sampled cases).
+    source:
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_q7.py
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_construction.py
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_rack.py
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_orbits.py
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_locate.py
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_mutations.py
+    independence_record: docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      - producer-code
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          blind Stage 4 mathematical review lane r1050 (think-5jr0), strongest tier
+          (tbd-strong-max) with maximum reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Producer used GPT-6.2 Astra (OpenAI); reviewer is Claude (Anthropic).
+          r1050_construction.py, r1050_rack.py, and r1050_orbits.py were frozen clean-room
+          before opening any source program; r1050_locate.py and r1050_mutations.py ran
+          after the freeze.
+    note: Receipts in packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/.
+  - id: V-li-1114-review-audit
+    program: r1114_packing.py, r1114_marks.py, r1114_cases.py, r1114_check.py, r1114_leaf.py, r1114_cover.py, r1114_lemma.py, r1114_sample.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Exact Stage 4 review checkers for jlevy/squares#1114 (MichaelLLi/packing-26-unit-squares):
+      decide all 4 Q(sqrt 2) packings, the 30-mark cover on all 4 boards with 6 controls,
+      all 13,755 half-turn orbits and table completeness, the 15-square lemma catalogue
+      tightness, 18/18 test and 44/44 synthetic certificates, 73/76 regenerated production
+      certificates, 1/51 side cases end-to-end (case (10,12,13,18)), all 1,764 published
+      leaf domains and 2,591 Lean f1 leaves, and the 51-case restriction cover, alongside
+      the local Lean 4.36.0 core build on 3 standard axioms. Does not replay all 4 boards
+      in bulk.
+    source:
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_packing.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_marks.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cases.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_check.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_leaf.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cover.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_lemma.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_sample.py
+    independence_record: docs/project/reviews/review-2026-12-02-li-1114-n26.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      - producer-code
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          blind Stage 4 mathematical review lane r1114 (think-i6g0), strongest tier
+          (tbd-strong-max) with maximum reasoning
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Both producer and reviewer used Claude (Anthropic) models in separate prompts
+          and separate code. The 10 deciding checkers were frozen clean-room before
+          opening any source program; r1114_sample.py and the Lean drivers ran after the
+          freeze.
+    note: Receipts in packing/resources/web/li-n26-1114-review-2026-12-02/out/.

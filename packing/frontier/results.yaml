@@ -59233,6 +59233,411 @@ results:
       human oversight record; the blocked unrestricted #1055 claims await upstream licensing
       or an independent first-party geometry kernel.
 
+  - id: T-382
+    kind: optimality
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "wlo2 reports a computer-assisted optimality proof for 31 squares (side 6)"
+    claim: |-
+      `wlo2` reports a computer-assisted proof that `s(31) = 6` for unrestricted rotations and pairwise disjoint interiors, meeting the trivial 6 x 6 grid upper bound and settling the `k = 6` case of `s(k^2 - 5) = k` (3 December 2026, issue 1132).
+
+      The argument embeds any putative packing below side 6 into `[0, 6]^2` via Stromquist box scaling, applies Bentz's 33-mark cover to partition the 528 vacant mark pairs into 273 mirror orbits, and splits them into 273 binary trees totaling 17,959,567 nodes and 8,979,920 leaves (2,298,962 closed by Mira Cult's C++17 integer geometry kernel in a 230 CPU-hour Apple M4 run, 6,680,735 closed by band guards, and 223 closed by pigeonhole guards). A conditional Lean 4.36.0 assembly (`P6.s31_eq_six_except`, 81 `native_decide` axioms) reduces `IsMinimumSide 31 6` to the C++ verdict rows and one unformalized pigeonhole class (index 228).
+
+      The blind Stage 4 review of 6 December 2026 found no mathematical gap and independently verified in exact rational arithmetic Bentz's 33-mark cover on closed `[0, 6]^2`, all 64 initial rows and all 128 fine-stage rows, the full 273-class / 8,979,920-leaf recount and digest bijection, Lean statement fidelity and coordinate bijection, guard soundness, and all 223 pigeonhole leaves of class index 228. Neither the ~230 CPU-hour C++ exclusion kernel replay nor a local Lean 4.36.0 build has run here, and the C++ kernel depends on unlicensed `Mira-Cult/math` (pinned by revision and digest only, with zero unlicensed source copied). The claim stands at `V0/C1`; the verified lower bound at `n = 31` stays `11956481/2000000 = 5.9782405` (`T-379`).
+
+      `wlo2`, [s31-exact-proof](https://github.com/wlo2/s31-exact-proof/tree/c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9), 3 December 2026.
+    scope:
+      n_values:
+      - 31
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: >-
+        Scored S5 as a claim settling a central open integer-optimum case (`n = 31`, open
+        since the trivial grid, closing the 0.0218 gap above T-379's 5.9782405 and completing
+        `s(k^2 - 5) = k` at `k = 6`), matching T-245's S5 tier at `n = 12`. The Stage 4
+        review noted S4 vs S3 as a conservative alternative because `n = 31` is an integer
+        optimum; significance scores the claim, independent of its V0/C1 rung.
+      scored: '2026-12-10'
+      by: status-2026-12-10 records pass, building on docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[wlo2 s31 exact proof 2026-12-03]'
+      published: '2026-12-03'
+    composition: |-
+      One reported optimality claim (`E-n031-wlo2-1132-exact-report`), which carries the blind Stage 4 review of 6 December 2026 as its `external_review` (`informally-verified`) and sets `V0/C1`. The upper half is the trivial 6 x 6 grid (`E-basic-grid-upper`), omitted here so this reported entry does not displace the verified upper-bound citation.
+
+      `E-n031-wlo2-1132-review-audit` (`claim: derived-structure`) records what the Stage 4 clean-room checkers verified in full (cover, 64/128-bin tables, 8,979,920-leaf recount, Lean defs, guards, and 223 pigeonhole leaves). It does not replay the ~230 CPU-hour C++ exclusion kernel or compile Lean, so it does not raise `V` or `C` above `V0/C1`.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google DeepMind), strongest tier with high reasoning, blind Stage 4 review
+        lane r1132-1206 (think-t2ex), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-06'
+      scope: >-
+        Exact rational clean-room verification of Bentz's 33-mark cover on closed [0, 6]^2
+        (9/9 controls), all 64 initial rows and 128 fine-stage rows (2/2 controls), full
+        recount of 273 classes, 17,959,567 nodes, and 8,979,920 leaves with digest
+        bijection, Lean statement fidelity and 273-class coordinate bijection, band and
+        pigeonhole guard soundness and controls, INC_MAIN audit, and structural audit of
+        all 223 pigeonhole leaves of class index 228. Did not execute the 230 CPU-hour
+        C++ replay or local Lean 4.36.0 build.
+      verdict: accepted
+      covers:
+      - T-382
+    evidence:
+    - E-n031-wlo2-1132-exact-report
+    - E-n031-wlo2-1132-review-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/README.md
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/cover_receipt.json
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/table_and_fine_receipt.json
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/recount_receipt.json
+    - packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/guards_receipt.json
+    next_rung: |-
+      V3 and C3 require either a complete independent replay of the ~230 CPU-hour C++ exclusion kernel (reproduced with the producer's code, currently above this project's compute policy and blocked on an open-source licence for Mira-Cult/math) or completing the engine-free Lean walk across all 273 classes with a clean single-pass local Lean 4.36.0 build closing the pigeonhole class (index 228) and the 128 fine-stage rows.
+
+      V4 and C4 additionally require a second accepted adversarial review by a distinct reviewer and a retained human oversight record.
+    unfinished_confirmations:
+    - what: >-
+        complete independent replay of all 8,979,920 leaves through the C++ exclusion
+        kernel (blocked by compute policy and unlicensed Mira-Cult/math) or completion of
+        the engine-free Lean 4.36.0 walk across all 273 classes
+      rung: C3
+      link: think-t2ex
+      estimated_cost:
+        cpu_hours: 230
+        basis: Producer's recorded Apple M4 C++ replay time (230.0 CPU-h across 273 classes)
+        priced: '2026-12-06'
+    notes: |-
+      Registered on 10 December 2026 under think-t2ex for jlevy/squares#1132. Moves `n-031.md`'s `reported_status` to `proved` and `reported_lower_bound` to `6` while leaving `verified_lower_bound` at `11956481/2000000 = 5.9782405` (`T-379`) and `status: open`, matching the `T-245` / `n-012.md` convention.
+
+      `wlo2`'s files are dual-licensed MIT / CC BY 4.0 and `lean_cover/ported/` is Apache-2.0, but the C++ exclusion kernel depends on 20 unlicensed upstream files of `Mira-Cult/math` (pinned by revision and digest only; zero unlicensed code copied) and bulk proof archives (22.8 MB, 63.8 MB, and 518 MB release asset) stay out of Git under OR-18. Source discloses Claude (Anthropic) agent assistance under `wlo2`'s direction with no human audit.
+  - id: T-383
+    kind: optimality
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "Mira Cult reports a computer-assisted optimality proof for 18 squares (side (7 + √7)/2)"
+    claim: |-
+      Mira Cult reports a computer-assisted proof that `s(18) = (7 + √7)/2 = 4.82287565553229…` for unrestricted rotations and pairwise disjoint interiors, matching Hämäläinen's 1980 eight-tilt packing and a new six-tilt exact packing over `Q(√7)` (20 November 2026, issue 1050).
+
+      The lower-bound proof places 21 marks in the test box `[0, 4.822876]^2`, partitions the 1,330 unoccupied mark triples into 187 symmetry orbits, refutes 181 orbits across 235 terminal regions using a patch-generated C++17 integer-lattice geometry kernel, and shows that the remaining 6 orbits (cases 53, 55, 82, 92, 115, 137) force side at least `(7 + √7)/2` across 193 chord, two-face, and perpendicular-probe guard terminals.
+
+      The blind Stage 4 review of 20 November 2026 found no mathematical gap: independent exact programs verified both six-tilt and eight-tilt packings in `Q(√7)`, the 21-mark covering lemma, all 187 orbits, and placement of both optimal packings in case 53 chord terminals, and a full 428-terminal replay using the producer's code passed in 48 minutes with 5/5 pre-stated mutations refused. The claim stays on the `V0/C1` reported lane because the review's clean-room refuter decided 0/6 sampled cases (leaving the 428 terminals on one implementation), `Mira-Cult/math` has no open-source licence (pinned by revision and digest only; only factual `six-tilt18.json` is retained), and the source README prints a wrong decimal from the tenth place.
+
+      Mira Cult, [Mira-Cult/math](https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18), 20 November 2026.
+    scope:
+      n_values:
+      - 18
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: >-
+        S5, movement on a central open case: if independently confirmed, settles `s(18)`,
+        open since Hämäläinen's 1980 packing, closing the 0.1175 gap above T-374's
+        4.70533308. Matches the S5 assessment of the Stage 4 review of 20 November 2026;
+        significance scores the claim independent of its V0/C1 rung.
+      scored: '2026-12-10'
+      by: status-2026-12-10 records pass, confirming docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Mira Cult n18 exact proof 2026-11-20]'
+      published: '2026-11-20'
+    composition: |-
+      One reported optimality claim (`E-n018-mira-cult-1050-report`), carrying the blind Stage 4 review of 20 November 2026 as its `external_review` (`informally-verified`) and setting `V0/C1`. The upper half is already verified independently in `Q(√7)` (`E-lifted-q7-upper`), omitted here so this reported entry does not displace the verified upper-bound citation.
+
+      `E-n018-mira-cult-1050-review-audit` (`claim: derived-structure`) records what the Stage 4 review verified (six-tilt and eight-tilt packings, 21-mark cover, 187 orbits, case 53 location, and the 48-minute 428-terminal replay with the producer's code plus 5/5 mutation refusals). Because `Mira-Cult/math` has no open-source licence and the clean-room refuter decided 0/6 sampled cases, the result remains on the `V0/C1` reported lane.
+    reviews:
+    - path: docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), strongest tier (tbd-strong-max) with maximum reasoning, blind
+        Stage 4 review lane r1050 (think-5jr0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-11-20'
+      scope: >-
+        Independent exact verification of both six-tilt and eight-tilt packings in
+        Q(sqrt 7), the 21-mark covering lemma with controls, the 187-orbit census, and
+        witness location in case 53; hand re-derivation of every kernel, patch, cut, and
+        guard rule; 48-minute full 428-terminal replay using the producer's code with 5/5
+        mutants refused; and an attempted clean-room refuter on 6 sampled cases (0/6
+        decided).
+      verdict: accepted
+      covers:
+      - T-383
+    evidence:
+    - E-n018-mira-cult-1050-report
+    - E-n018-mira-cult-1050-review-audit
+    artifacts:
+    - docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/README.md
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/orbits.json
+    - packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/mutations.json
+    - packing/resources/web/mira-cult-n18-construction-2026-11-20/README.md
+    next_rung: |-
+      V3 and C3 require an open-source licence on Mira-Cult/math so the deciding C++ sources can be retained and archived (or an independent re-implementation / proof-assistant formalization deciding all 428 terminals, which would also move beyond single-implementation reproduction with the producer's code).
+
+      V4 and C4 additionally require a second accepted adversarial review by a distinct reviewer and a retained human oversight record.
+    unfinished_confirmations:
+    - what: >-
+        open-source licensing of Mira-Cult/math and an independent re-implementation or
+        formalization deciding all 428 lower-bound terminals
+      rung: C3
+      link: think-8x11
+    notes: |-
+      Registered on 10 December 2026 under think-8x11 for jlevy/squares#1050. Moves `n-018.md`'s `reported_status` to `proved` and `reported_lower_bound` to `(7/2) + (1/2)sqrt(7)` while keeping `verified_lower_bound` at `117633327/25000000 = 4.70533308` (`T-374`) and `status: open`.
+
+      `Mira-Cult/math` has no open-source licence: zero unlicensed source code is copied into this repository (pinned by revision and digest only; only factual `six-tilt18.json` is retained in `mira-cult-n18-construction-2026-11-20`). The source README prints a wrong decimal from the tenth place (`4.822875655286…` instead of `4.82287565553229…`); the exact expression is unaffected. Source discloses GPT-6.2 Astra under Mira Cult's direction and an OpenAI model replay.
+  - id: T-384
+    kind: optimality
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "Li reports a computer-assisted optimality proof for 26 squares (side (7 + 3√2)/2)"
+    claim: |-
+      Michael Lingzhi Li reports a computer-assisted proof that `s(26) = (7 + 3√2)/2 = 5.62132034355964…` for unrestricted rotations and pairwise disjoint interiors, meeting Friedman's 1997 packing, together with three nested strict lower bounds `s(26) > 28/5`, `s(26) > 279/50`, and `s(26) > 1113/200` (27 November 2026, issue 1114).
+
+      On the main board `[0, 28107/5000]^2` and the three lower boards, a 30-mark cover partitions the 27,405 four-mark unowned sets into 13,755 half-turn orbits. On the main board, 13,704 orbits are excluded by GMP exact proof trees (`e1check`) and 51 side cases close through a 15-square lemma (`e1check2` and leaf verifiers), accompanied by a Lean 4.36.0 formalization (`Final/S26.lean`).
+
+      The blind Stage 4 review of 2 December 2026 found no mathematical gap and independently verified all four `Q(√2)` packings, the 30-mark cover on all four boards, all 13,755 orbits and tables, the 15-square lemma, 73 of 76 regenerated production certificates, one of 51 side cases end-to-end, 1,764 published leaf domains plus 2,591 Lean `f1` leaves, the 51-case cover, and Lean core soundness on three standard axioms. The claim stands at `V0/C1` because bulk `h1` tree certificates (8.49 GB) and 51 side-case problem files are unpublished (so `Final/S26.lean` cannot compile from the release) and regenerating all four boards (~150–250 CPU-hours) is above repository compute policy.
+
+      Michael Lingzhi Li, [packing-26-unit-squares](https://github.com/MichaelLLi/packing-26-unit-squares/tree/00d2fe1a), 27 November 2026.
+    scope:
+      n_values:
+      - 26
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: >-
+        S5, movement on a central open case: if independently confirmed, settles `s(26)`,
+        open since Friedman's 1997 packing, closing the 0.0659 gap above T-375's
+        5.55540001 (and surpassing the three nested strict lower bounds 28/5, 279/50,
+        1113/200). Matches the S5 rating of the Stage 4 review of 2 December 2026;
+        significance scores the claim independent of its V0/C1 rung.
+      scored: '2026-12-10'
+      by: status-2026-12-10 records pass, confirming docs/project/reviews/review-2026-12-02-li-1114-n26.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Li n26 exact proof 2026-11-27]'
+      published: '2026-11-27'
+    composition: |-
+      One reported optimality claim (`E-n026-li-1114-report`), carrying the blind Stage 4 review of 2 December 2026 as its `external_review` (`informally-verified`) and setting `V0/C1`. The upper half is already verified independently in `Q(√2)` (`E-gobel-offcentre-upper`), omitted here so this reported entry does not displace the verified upper-bound citation.
+
+      `E-n026-li-1114-review-audit` (`claim: derived-structure`) records what the Stage 4 review verified (four packings, 30-mark cover on all four boards, 13,755 orbits, 15-square lemma, 73/76 regenerated production certificates, one side case end-to-end, 1,764 + 2,591 leaf checks, 51-case cover, and Lean core soundness). Because bulk `h1` certificates (8.49 GB) and side-case problem files are unpublished and full regeneration (~150–250 CPU-hours) has not run here, the result stays at `V0/C1`.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-02-li-1114-n26.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), strongest tier (tbd-strong-max) with maximum reasoning, blind
+        Stage 4 review lane r1114 (think-i6g0), prompted separately from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-02'
+      scope: >-
+        Independent exact verification of 4 Q(sqrt 2) packings, the 30-mark cover on all
+        4 boards, 13,755 orbits and table completeness, the 15-square lemma, 18/18 test
+        and 44/44 synthetic certificates, 73/76 regenerated production certificates, 1/51
+        side cases end-to-end, 1,764 published + 2,591 Lean f1 leaves, the 51-case cover,
+        and local Lean 4.36.0 core build on 3 standard axioms. Did not replay the 4 boards
+        in bulk.
+      verdict: accepted
+      covers:
+      - T-384
+    evidence:
+    - E-n026-li-1114-report
+    - E-n026-li-1114-review-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-02-li-1114-n26.md
+    - packing/resources/web/li-n26-1114-review-2026-12-02/README.md
+    - packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
+    - packing/resources/web/li-n26-1114-review-2026-12-02/out/cover.json
+    - packing/resources/web/li-n26-1114-review-2026-12-02/out/lean-axioms.txt
+    next_rung: |-
+      V3 and C3 require publication of the 226 stored tree certificates of agent h1 (8.49 GB) and the 51 side-case problem files (so Final/S26.lean and all 51 side cases become publicly recoverable) plus a complete board replay (reproduced with the producer's code, ~82 CPU-hours for the main board and ~150–250 CPU-hours across all four boards, currently above this project's compute policy).
+
+      V4 and C4 additionally require a second accepted adversarial review by a distinct reviewer family and a retained human oversight record.
+    unfinished_confirmations:
+    - what: >-
+        publication of the 8.49 GB h1 tree certificates and 51 side-case specs/*.json
+        files plus complete board replay across all 13,755 orbits (above compute policy)
+      rung: C3
+      link: think-ie0h
+      estimated_cost:
+        cpu_hours: 150
+        cpu_hours_high: 250
+        basis: Source's recorded replay times across the 4 boards (~82 CPU-h for main board 28107/5000 alone, ~28–70 CPU-h per lower board)
+        priced: '2026-12-02'
+    notes: |-
+      Registered on 10 December 2026 under think-ie0h for jlevy/squares#1114 (covering Claim 1 `s(26) = (7 + 3√2)/2` and nested strict lower-bound Claims 2–4 `> 28/5`, `> 279/50`, `> 1113/200`). Moves `n-026.md`'s `reported_status` to `proved` and `reported_lower_bound` to `(7/2) + (3/2)sqrt(2)` while keeping `verified_lower_bound` at `555540001/100000000 = 5.55540001` (`T-375`) and `status: open`.
+
+      Licensed MIT; source discloses Claude models (Fable 5.2, Opus 5.5) under Michael Lingzhi Li's direction and a GPT-6.2 Astra review, with no human proof audit. Note that the Stage 4 reviewer (Claude) belongs to the same model family as the source's authors (review finding F8).
+  - id: T-385
+    kind: formalization
+    proves_kind: optimality
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "Lee reports HOL Light optimality proofs for 12 (T-245), 5 (T-237), and 10 squares"
+    claim: |-
+      Juneyoung Lee reports pure-kernel, zero-`native_decide` HOL Light formalizations of `T-245` (`SQUARE_PACKING_SIDE_12` and `PACKS_12`, `s(12) = 4`, porting Jatloe and coauthors plus an independent `7943/2000 <= s(12) <= 4` check) and `T-237` at `n = 5` (`SQUARE_PACKING_SIDE_5` and `PACKS_5`, `s(5) = 2 + √2/2`), together with `SQUARE_PACKING_SIDE_10` and `PACKS_10` (`s(10) = 3 + √2/2`, following Stromquist 1984/2003 and repairing a gap in Steps 3 and 4 of Stromquist 2003), all for unrestricted unit-square packing (3 December 2026, issue 1142).
+
+      The blind Stage 4 review of 7 December 2026 verified that `shared/squares_defs.ml` and all three `statement.ml` files faithfully state unrestricted packing and attainment, found zero kernel or parser escapes across all 1,669 `.ml` files (checking only `INFINITY_AX`, `SELECT_AX`, and `ETA_AX`), and independently verified the `n = 10` counterexample square (centre `(1.802, 1.499)`, tilt `35.2°`) breaking Stromquist (2003) Steps 3–4 together with its repair via Stromquist's 1984 Memo II rotated inner pair `(I_v, J_v)`.
+
+      All three formalizations stand at `V0/C1`: the repository carries no open-source licence (pinned by revision and digest only; zero unlicensed source copied), commits no `make.log` build receipt at the pinned revision, and has not yet been rebuilt locally in OCaml 5.5.2 / HOL Light.
+
+      Juneyoung Lee, [hol-light-family/SquarePacking](https://github.com/hol-light-family/SquarePacking/tree/5507e1c4915593ad19f65afc483e48d3a054db5e), 3 December 2026.
+    scope:
+      n_values:
+      - 5
+      - 12
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: >-
+        S5 on the `n = 12` pure-kernel zero-`native_decide` HOL Light proof of `s(12) = 4`
+        (which would settle a central open case in an independent LCF kernel without
+        trusting Lean's compiler, after T-245), paired with a verified mathematical repair
+        to Steps 3 and 4 of Stromquist (2003) for `s(10)` and a HOL Light formalization of
+        `s(5)`. Significance scores the claim independent of its V0/C1 rung.
+      scored: '2026-12-10'
+      by: status-2026-12-10 records pass, building on docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Lee HOL Light square packing 2026-12-03]'
+      published: '2026-12-03'
+    composition: |-
+      One reported formal-proof entry (`E-lee-1142-hol-light-report`, `reported_method: proof-assistant-checked`), carrying the blind Stage 4 source audit of 7 December 2026 as its `external_review` (`informally-verified`) and setting `V0/C1`. `E-lee-1142-hol-light-source-audit` (`claim: derived-structure`) records the audited definitions, zero kernel escapes across 1,669 `.ml` files, and the independently verified `n = 10` Stromquist (2003) Step 3/4 counterexample and repair; it runs no HOL Light build, so rungs stay at `V0/C1`.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google DeepMind), blind Stage 4 review lane for jlevy/squares#1142,
+        prompted independently of the intake triage lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-07'
+      scope: >-
+        Source audit of shared/squares_defs.ml, n5/n10/n12 statement.ml and assembly
+        files, exhaustive kernel/parser escape scan across all 1,669 .ml files, axiom
+        checks, and independent Python verification of the n = 10 Stromquist (2003)
+        Steps 3-4 counterexample square and Memo II (I_v, J_v) repair against the retained
+        primary paper. Did not execute HOL Light locally.
+      verdict: accepted
+      covers:
+      - T-385
+    evidence:
+    - E-lee-1142-hol-light-report
+    - E-lee-1142-hol-light-source-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+    next_rung: |-
+      V3 and C3 require a complete local replay of `n5/make.ml`, `n10/make.ml`, and `n12/make.ml` in OCaml 5.5.2 / HOL Light with `HOLLIGHT_USE_MODULE=0` (reproduced with the producer's code, ~16.6 CPU-hours total for `n = 12`), capturing full build and `axioms()` receipts, plus clarification of an open-source licence before any source retention.
+
+      V4 and C4 additionally require a second accepted adversarial review and a retained human oversight record; V5/C5 require independent human formalization reviews.
+    unfinished_confirmations:
+    - what: >-
+        complete local HOL Light replay of n5/make.ml (~6.5 min), n10/make.ml (~20-30
+        CPU-min), and n12/make.ml (~16.6 CPU-h) on OCaml 5.5.2 with HOLLIGHT_USE_MODULE=0
+      rung: C3
+      link: https://github.com/jlevy/squares/issues/1142
+      estimated_cost:
+        cpu_hours: 17.5
+        cpu_hours_high: 20
+        basis: Source's recorded 96-core Arm build times (~16.6 CPU-h for n12, ~0.5 CPU-h for n10, ~0.1 CPU-h for n5)
+        priced: '2026-12-07'
+    notes: |-
+      Registered on 10 December 2026 for jlevy/squares#1142 as `kind: formalization` (`proves_kind: optimality`) scoped to `n = 5` (`T-237`) and `n = 12` (`T-245`). The same repository also formalizes `s(10) = 3 + √2/2` with the verified Stromquist (2003) Steps 3–4 repair; `n = 10` is recorded on `n-010.md` and in `E-lee-1142-hol-light-report` / `E-lee-1142-hol-light-source-audit` (omitted from `scope.n_values` solely because Stromquist's classical `s(10)` proof has no registered `T-xxx` optimality target yet, per the `T-237`/`T-238` convention).
+
+      `hol-light-family/SquarePacking` carries no licence file (all rights reserved): pinned by revision and digest only, with zero unlicensed source copied. No `make.log` is committed at the pinned revision, and the source makes no AI-assistance disclosure.
+  - id: T-386
+    kind: formalization
+    proves_kind: optimality
+    registered: '2026-12-10'
+    landed: '2026-12-10'
+    headline: "Karakuş reports a Lean 4.36.0 proof of s(k² − 1) = k (T-084, k ≥ 2) and T-083"
+    claim: |-
+      Hakan Karakuş reports a Lean 4.36.0 / Mathlib formalization of `T-084` (`SquarePacking.StripMeasure.minimumSide_sq_sub_one`, proving `s(k^2 - 1) = k` for every integer `k >= 2`, covering `T-237`'s `s(3) = 2` and `T-084`'s `s(8) = 3, s(15) = 4, s(24) = 5, s(35) = 6, s(48) = 7, s(63) = 8, s(80) = 9, s(99) = 10, s(120) = 11, s(143) = 12, s(168) = 13, s(195) = 14, s(224) = 15, s(255) = 16, s(288) = 17, and s(323) = 18`) together with `T-083` (`minimumSide_lower`, proving `s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) > sqrt(N)` for every nonsquare `N >= 8`), via `rectangle_bound` (29 November 2026, issue 1144).
+
+      The formalization adds 8 `StripMeasure` modules (1,046 new Lean lines, Apache-2.0 licence for Lean code and CC BY 4.0 for manuscripts) over the same `Geometry/Basic.lean` packing definitions already bridged to Mathlib's topological interior in the issue 1117 review, proving Proposition 5.1 purely algebraically (with no branch-and-bound) and guarding all six main theorems in `verification/Axioms.lean` against `[propext, Classical.choice, Quot.sound]` only.
+
+      The blind Stage 4 review of 7 December 2026 audited all 1,046 new Lean lines line by line and scanned all 103 `.lean` files, finding zero defects and zero kernel escapes. The formalization stands at `V0/C1` pending a ~1–2 minute local Lean 4.36.0 build and retained axiom receipt.
+
+      Hakan Karakuş, [Hakkush-07/square-packing](https://github.com/Hakkush-07/square-packing/tree/07ca71838f80616c9dafb20c8385cfc28ef3f78a), 29 November 2026.
+    scope:
+      n_values: [3, 8, 15, 24, 35, 48, 63, 80, 99, 120, 143, 168, 195, 224, 255, 288, 323]
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 3
+      rationale: >-
+        S3, a machine audit and end-to-end formalization: mechanizes every step of T-083
+        and T-084 from the geometric packing definition through the strip measure,
+        purely algebraic Proposition 5.1, and both corollaries theorem-wide (all nonsquare
+        N >= 8 and all k >= 2), supplying a second independent machine method beside
+        devtools.check_karakus_strip_measure once built locally. Matches the S3 rating of
+        the Stage 4 review of 7 December 2026.
+      scored: '2026-12-10'
+      by: status-2026-12-10 records pass, confirming docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş strip measure Lean 2026-11-29]'
+      published: '2026-11-29'
+    composition: |-
+      One reported formalization (`E-karakus-1144-lean-report`, `reported_method: proof-assistant-checked`), carrying the blind Stage 4 source audit of 7 December 2026 as its `external_review` (`informally-verified`) and setting `V0/C1`. `E-karakus-1144-lean-source-audit` (`claim: derived-structure`) records the line-by-line audit of all 1,046 new Lean lines and the 103-file escape scan. Neither runs Lean 4.36.0 locally, so rungs remain `V0/C1`. `T-083`'s and `T-084`'s interval-check evidence is not cited here.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google DeepMind), blind Stage 4 review lane for jlevy/squares#1144,
+        prompted independently of the intake triage lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-07'
+      scope: >-
+        Diff from issue 1117, escape-token scan over all 103 .lean files, line-by-line
+        reading and manual mathematical re-derivation of all 8 new StripMeasure modules
+        (1,046 Lean lines), and audit of the 6 #guard_msgs axiom assertions in
+        verification/Axioms.lean. Did not execute Lean 4.36.0 locally.
+      verdict: accepted
+      covers:
+      - T-386
+    evidence:
+    - E-karakus-1144-lean-report
+    - E-karakus-1144-lean-source-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    next_rung: |-
+      V3 and C3 require a local Lean 4.36.0 build (`lake build`, `verification/Axioms.lean`, and `verification/replay.sh`, reproduced with the producer's code, ~1–2 minutes incremental with Mathlib cache or ~10 minutes fresh), retaining build and axiom receipts.
+
+      V4 and C4 additionally require a second accepted adversarial review and a retained human oversight record; V5/C5 require independent human formalization reviews.
+    unfinished_confirmations:
+    - what: >-
+        local Lean 4.36.0 build (lake build, verification/Axioms.lean, replay.sh) on the
+        8 new StripMeasure modules with retained build and axiom receipts
+      rung: C3
+      link: https://github.com/jlevy/squares/issues/1144
+      estimated_cost:
+        cpu_hours: 0.1
+        cpu_hours_high: 0.2
+        basis: Stage 4 review estimate (~1-2 min incremental with Mathlib cache, ~9-10 min full fresh build)
+        priced: '2026-12-07'
+    notes: |-
+      Registered on 10 December 2026 for jlevy/squares#1144. Scoped to the 17 exact values `s(k^2 - 1) = k` for `k = 2..18` (`T-237` and `T-084`) with `proves_kind: optimality`; the same Lean library also proves `minimumSide_lower` (`T-083`) for every nonsquare integer `N >= 8`.
+
+      Licensed Apache-2.0 for Lean source, scripts, and build config, and CC BY 4.0 for manuscripts, README, and figures. The source README discloses that ChatGPT assisted in developing the mathematical argument and Codex assisted with the Lean formalization.
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:

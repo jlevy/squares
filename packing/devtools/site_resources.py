@@ -681,6 +681,52 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " replay passed here (T-367)."
         ),
     ),
+    (
+        "https://github.com/wlo2/s31-exact-proof",
+        "wlo2",
+        (
+            "Reported computer-assisted optimality proof s(31) = 6 via Bentz's 33-mark"
+            " cover, 273 mirror orbits, an 8.98-million-leaf C++ tree search, and a"
+            " conditional Lean 4.36.0 assembly; recorded at V0/C1 (T-382)."
+        ),
+    ),
+    (
+        "https://github.com/Mira-Cult/math",
+        "Mira Cult",
+        (
+            "Reported computer-assisted optimality proof s(18) = (7 + \u221a7)/2 via a"
+            " 21-mark cover, 187 orbits, 428 terminal regions, and an exact six-tilt"
+            " Q(\u221a7) packing; unlicensed, pinned by digest only at V0/C1 (T-383)."
+        ),
+    ),
+    (
+        "https://github.com/MichaelLLi/packing-26-unit-squares",
+        "Michael Lingzhi Li",
+        (
+            "Reported computer-assisted optimality proof s(26) = (7 + 3\u221a2)/2 and"
+            " nested strict lower bounds via a 30-mark cover, 13,755 orbits, GMP proof"
+            " trees, and Lean 4.36.0; recorded at V0/C1 (T-384)."
+        ),
+    ),
+    (
+        "https://github.com/hol-light-family/SquarePacking",
+        "Juneyoung Lee",
+        (
+            "Reported pure-kernel HOL Light formalizations of s(12) = 4 (T-245),"
+            " s(5) = 2 + \u221a2/2 (T-237), and s(10) = 3 + \u221a2/2 (repairing"
+            " Stromquist 2003 Steps 3\u20134); unlicensed, pinned by digest only at"
+            " V0/C1 (T-385)."
+        ),
+    ),
+    (
+        "https://github.com/Hakkush-07/square-packing",
+        "Hakan Karaku\u015f",
+        (
+            "Reported Apache-2.0 Lean 4.36.0 / Mathlib formalization of the strip-measure"
+            " lower bound (T-083) and s(k\u00b2 \u2212 1) = k for k \u2265 2 (T-084);"
+            " audited line by line and recorded at V0/C1 pending local build (T-386)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.

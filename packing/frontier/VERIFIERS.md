@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **356** programs: **65** external and **291** first-party; **256** decide claims and **100** check premises.
-- **882** of **1152** evidence entries name the programs that verified them: 454 independently re-implemented, 344 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **359** programs: **65** external and **294** first-party; **259** decide claims and **100** check premises.
+- **886** of **1162** evidence entries name the programs that verified them: 457 independently re-implemented, 345 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -364,7 +364,7 @@ second implementation agrees.
 | [`V-wlo2-1112-review-premises`](#v-wlo2-1112-review-premises) | r1112_premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-wlo2-1112-review-clean-coverage`](#v-wlo2-1112-review-clean-coverage) | r1112_clean_coverage.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-wlo2-1112-review-replay`](#v-wlo2-1112-review-replay) | r1112_replay_and_audit.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
-| [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 2 | 1 |
+| [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 3 | 2 |
 | [`V-wlo2-s27-check`](#v-wlo2-s27-check) | s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) + s27_opposite.py + s27_cover_check.py + data/recount.py | wlo2 | external | decides | 2 | 1 |
 | [`V-n228-algebraic-reader`](#v-n228-algebraic-reader) | devtools.n228_algebraic_report | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-n228-independent-review`](#v-n228-independent-review) | checker.py.txt (frozen degree-seven full-corpus successor) | Squares Project (Levy) | first-party | decides | 1 | 1 |
@@ -388,6 +388,9 @@ second implementation agrees.
 | [`V-de-winter-1177-review-wall-bnb`](#v-de-winter-1177-review-wall-bnb) | r1177_decide.py + r1177_refine.py + r1177_assemble.py + r1177_bnb.c | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-1185-review-slit-bnb`](#v-de-winter-1185-review-slit-bnb) | r1185_decide.py + r1185_bnb.c + r1185_common.py + r1185_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-1055-review-restricted`](#v-de-winter-1055-review-restricted) | verify_common_cleanroom.py.txt + verify_one_axis_full_cleanroom.py.txt + verify_small_equal_tilt_cleanroom.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-wlo2-1132-review-audit`](#v-wlo2-1132-review-audit) | r1132_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-mira-cult-1050-review-audit`](#v-mira-cult-1050-review-audit) | r1050_construction.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-li-1114-review-audit`](#v-li-1114-review-audit) | r1114_packing.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -6643,6 +6646,7 @@ Decides unavoidable-mark exclusion certificate trees (cut reasons 0, 1, 2, 4, br
 | --- | --- | --- | --- | --- |
 | `E-n027-wlo2-1130-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-367 |
 | `E-n027-wlo2-1130-replay` | replayed here | reproduced with the producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | T-367 |
+| `E-n026-li-1114-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-384 |
 
 ### `V-wlo2-s27-check`
 
@@ -7013,6 +7017,54 @@ Pure Python 3.14 standard-library exact rational and integer verifiers independe
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n020-de-winter-1055-restricted-review-replay` | replayed here | independently re-implemented after reading the producer’s code | full: all three pure-Python restricted sub-claims: common-orientation (zero-tilt + 41 near-zero duals / 5,685 graphs + 31 middle intervals / 1,647,030 twenty-cell choices + 27 closed-boundary covers / 55,724 pixels, 14/14 controls), n20-one-axis-equal-magnitude (8 Bernstein prerequisites + 576 polynomial certs + 3,671 canonical cases / 273,584 separation graphs with explicit rule-set inclusion, 11/11 controls), and small-equal-tilt (6 prerequisites + 117 certs + 992 chains + 3,636 sign assignments / 26,611 mixed graphs, 11/11 controls) | T-381 |
+
+### `V-wlo2-1132-review-audit`
+
+**r1132_cover.py, r1132_table_and_fine.py, r1132_recount.py, r1132_guards.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Exact rational Stage 4 review checkers for jlevy/squares#1132 (wlo2/s31-exact-proof): decide Bentz's 33-mark cover on closed [0, 6]^2 with 9 negative controls, all 64 initial-table rows and all 128 fine-stage rows (across 4 rounding variants) with 2 controls, the complete 273-class / 17,959,567-node / 8,979,920-leaf recount and SHA-256 bijection, chord_floor == chordFloor on all 192 bins, 273-class Lean-to-CSV bijection, guard controls, and structural audit of all 223 pigeonhole leaves of class 1fffffcff. Does not replay the 230 CPU-h C++ exclusion kernel.
+
+- Source: [`packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_cover.py`](../../packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_cover.py), [`packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_table_and_fine.py`](../../packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_table_and_fine.py), [`packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_recount.py`](../../packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_recount.py), [`packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_guards.py`](../../packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_guards.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md`](../../docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Gemini (Google DeepMind) (blind Stage 4 mathematical review lane r1132-1206 (think-t2ex), strongest tier with high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Producer used Claude (Anthropic) agents; reviewer is Gemini (Google DeepMind). r1132_cover.py, r1132_table_and_fine.py, and r1132_recount.py were written clean-room before opening any source program; r1132_guards.py was written after reading S31Guard.lean and tools/n31b.py.
+- Note: Receipts in packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n031-wlo2-1132-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 4 of 4: Stage 4 finite-premise and recount checks for jlevy/squares#1132: Bentz 33-mark cover on closed [0, 6]^2 with 9 negative controls, 64-bin and 128-bin fine-stage table V1/V2 checks with 2 controls, complete 273-class / 17,959,567-node / 8,979,920-leaf recount and SHA-256 bijection (verdict_sha256 match), and 192-bin chordFloor / 273-class Lean-to-CSV / guard-control / 223-pigeon-leaf audit (not the 230 CPU-hour C++ exclusion kernel replay) | T-382 |
+
+### `V-mira-cult-1050-review-audit`
+
+**r1050_construction.py, r1050_rack.py, r1050_orbits.py, r1050_locate.py, r1050_mutations.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Exact rational Stage 4 review checkers for jlevy/squares#1050 (Mira-Cult/math at 78bec6aa): decide both six-tilt and eight-tilt packings in Q(sqrt 7) with 32 controls, the 21-mark covering lemma on [0, 4.822876]^2 with 5 controls, the 187 mark-triple orbits and Burnside count, placement of both optimal packings into case 53 chord-guard terminals, and 5/5 mutation refusals against the producer's 428-terminal replay. Does not independently decide the 428 lower-bound terminals (the review's clean-room refuter r1050_refute.py decided 0/6 sampled cases).
+
+- Source: [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_q7.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_q7.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_construction.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_construction.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_rack.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_rack.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_orbits.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_orbits.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_locate.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_locate.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_mutations.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_mutations.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-11-20-mira-1050-n18.md`](../../docs/project/reviews/review-2026-11-20-mira-1050-n18.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1050 (think-5jr0), strongest tier (tbd-strong-max) with maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, Producer used GPT-6.2 Astra (OpenAI); reviewer is Claude (Anthropic). r1050_construction.py, r1050_rack.py, and r1050_orbits.py were frozen clean-room before opening any source program; r1050_locate.py and r1050_mutations.py ran after the freeze.
+- Note: Receipts in packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-mira-cult-1050-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 5 of 5: Stage 4 finite-premise checks and producer-code replay audit for jlevy/squares#1050: exact Q(sqrt 7) verification of both six-tilt and eight-tilt packings with 32 controls, exact 21-mark cover on [0, 4.822876]^2 with 5 controls, 187-orbit Burnside census, witness placement into case 53 chord-guard terminals, and 48-minute full 428-terminal producer-code replay with 5/5 mutants refused (clean-room refuter decided 0/6 sampled cases) | T-383 |
+
+### `V-li-1114-review-audit`
+
+**r1114_packing.py, r1114_marks.py, r1114_cases.py, r1114_check.py, r1114_leaf.py, r1114_cover.py, r1114_lemma.py, r1114_sample.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Exact Stage 4 review checkers for jlevy/squares#1114 (MichaelLLi/packing-26-unit-squares): decide all 4 Q(sqrt 2) packings, the 30-mark cover on all 4 boards with 6 controls, all 13,755 half-turn orbits and table completeness, the 15-square lemma catalogue tightness, 18/18 test and 44/44 synthetic certificates, 73/76 regenerated production certificates, 1/51 side cases end-to-end (case (10,12,13,18)), all 1,764 published leaf domains and 2,591 Lean f1 leaves, and the 51-case restriction cover, alongside the local Lean 4.36.0 core build on 3 standard axioms. Does not replay all 4 boards in bulk.
+
+- Source: [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_packing.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_packing.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_marks.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_marks.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cases.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cases.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_check.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_check.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_leaf.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_leaf.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cover.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cover.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_lemma.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_lemma.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_sample.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_sample.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-02-li-1114-n26.md`](../../docs/project/reviews/review-2026-12-02-li-1114-n26.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1114 (think-i6g0), strongest tier (tbd-strong-max) with maximum reasoning), with its own prompt and code; authorship in common with the producer’s: system-family, Both producer and reviewer used Claude (Anthropic) models in separate prompts and separate code. The 10 deciding checkers were frozen clean-room before opening any source program; r1114_sample.py and the Lean drivers ran after the freeze.
+- Note: Receipts in packing/resources/web/li-n26-1114-review-2026-12-02/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n026-li-1114-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 9 of 9: Stage 4 finite-premise, sample, and Lean-core checks for jlevy/squares#1114: 4 Q(sqrt 2) packings, 30-mark cover on all 4 boards, 13,755 orbits and tables, 15-square lemma, 73/76 regenerated production certificates, 1/51 side cases end-to-end, 1,764 + 2,591 leaf checks, 51-case restriction cover, and local Lean 4.36.0 core build on 3 standard axioms (not a bulk replay of the 4 boards) | T-384 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

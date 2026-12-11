@@ -72866,3 +72866,466 @@ evidence:
       s(20) > 4.99755) and [1/24, 23/25] large-angle exclusions remain strictly blocked
       on unlicensed Mira-Cult/math@78bec6aa files.
     source_reviewed: '2026-12-10'
+  - id: E-n031-wlo2-1132-exact-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 31
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[wlo2 s31 exact proof 2026-12-03]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google DeepMind), strongest tier with high reasoning, blind Stage 4
+        mathematical review lane r1132-1206 (bead think-t2ex)
+      note: >-
+        docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md audited wlo2/s31-exact-proof
+        at commit c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9 (tag claim-2026-12-03) and found
+        no mathematical gap. Clean-room exact rational programs verified Bentz's 33-mark
+        cover on closed [0, 6]^2 with 9 negative controls, all 64 initial-table rows and
+        all 128 fine-stage rows (across 4 rounding variants) with 2 controls, the complete
+        273-class / 17,959,567-node / 8,979,920-leaf recount and SHA-256 bijection
+        (verdict_sha256 127a5091d5b32ac56291234e3af795099da04f6dcf1a9d3d21cb9228ce57c934),
+        chord_floor == chordFloor on all 192 bins, the 273-class Lean-to-CSV coordinate
+        bijection, Lean statement fidelity (IsMinimumSide 31 6), INC_MAIN, band and
+        pigeonhole guards, and all 223 pigeonhole leaves of class 1fffffcff (all plain on
+        grid 64). What was NOT executed: the ~230 CPU-hour C++ replay through Mira Cult's
+        unlicensed kernel (Mira-Cult/math@78bec6aa, pin-by-digest only; zero unlicensed
+        code copied) and local Lean 4.36.0 compilation of P6.s31_eq_six_except (which is
+        conditional on hypotheses claims and rest for class 1fffffcff, with 81
+        native_decide axioms).
+    limitations: >-
+      wlo2/s31-exact-proof at commit c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9 (tag
+      claim-2026-12-03, jlevy/squares#1132) reports s(31) = 6 via Stromquist box form,
+      Bentz's 33-mark cover, 273 mirror orbits, 8,979,920 leaves (2,298,962 closed,
+      6,680,735 band guard, 223 pigeonhole guard), and Mira Cult's C++17 integer geometry
+      kernel (Mira-Cult/math@78bec6aacebf304d942a9225e16c2f18165778ff, no open-source
+      licence, pinned by digest only with zero unlicensed code copied) replayed by the
+      producer in 230.0 CPU-hours on an Apple M4, plus a conditional Lean 4.36.0 assembly
+      (P6.s31_eq_six_except, 81 native_decide axioms, open hypotheses claims on 8,975,239
+      rows and rest on class 1fffffcff). The ~230 CPU-hour C++ leaf replay is above
+      repository compute policy and has not run here, Lean 4.36.0 was not built locally,
+      and bulk archives (cases.json.xz 22.8 MB, parts.tar.xz 63.8 MB, release asset
+      518 MB) remain out of Git under OR-18. Holds V0/C1; verified lower bound at n = 31
+      remains unchanged.
+    source_reviewed: '2026-12-10'
+  - id: E-n031-wlo2-1132-review-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 31
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[wlo2 s31 exact proof 2026-12-03]'
+    certificate: packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/recount_receipt.json
+    replay: >-
+      With wlo2/s31-exact-proof staged at commit c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9,
+      run packing/.venv/bin/python3 on r1132_cover.py, r1132_table_and_fine.py,
+      r1132_recount.py, and r1132_guards.py in
+      packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/ as documented in
+      that packet's README.md.
+    replay_status: passed
+    verifiers:
+    - V-wlo2-1132-review-audit
+    independence_record: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Stage 4 finite-premise and recount checks for jlevy/squares#1132: Bentz 33-mark
+          cover on closed [0, 6]^2 with 9 negative controls, 64-bin and 128-bin fine-stage
+          table V1/V2 checks with 2 controls, complete 273-class / 17,959,567-node /
+          8,979,920-leaf recount and SHA-256 bijection (verdict_sha256 match), and
+          192-bin chordFloor / 273-class Lean-to-CSV / guard-control / 223-pigeon-leaf
+          audit (not the 230 CPU-hour C++ exclusion kernel replay)
+        checked: 4
+        of: 4
+    limitations: >-
+      Scoped strictly to what the Stage 4 review (think-t2ex) independently decided in
+      exact rational arithmetic on 6 December 2026 (~8 minutes wall): Bentz's 33-mark
+      cover on closed [0, 6]^2 (9/9 negative controls uncovered), all 64 initial rows and
+      all 128 fine-stage rows across 4 rounding variants (2/2 controls rejected), the
+      complete recount of 273 classes / 17,959,567 nodes / 8,979,920 verdict rows with
+      all 273 part-file SHA-256 digests and verdict_sha256 matching bit for bit, Lean
+      definition and 273-class coordinate bijection audit, guard controls, and all 223
+      pigeonhole leaves of class 1fffffcff (all plain, grid 64). Does NOT replay the
+      230 CPU-hour C++ exclusion kernel or compile Lean 4.36.0, and establishes no
+      verified lower bound on s(31).
+    source_reviewed: '2026-12-10'
+  - id: E-n018-mira-cult-1050-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 18
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Mira Cult n18 exact proof 2026-11-20]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-11-20'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier (tbd-strong-max) with maximum reasoning, blind
+        Stage 4 mathematical review lane r1050 (bead think-5jr0)
+      note: >-
+        docs/project/reviews/review-2026-11-20-mira-1050-n18.md audited Mira-Cult/math
+        (notes/geometry/unit-square-packing-18/) at commit
+        78bec6aacebf304d942a9225e16c2f18165778ff and found no mathematical gap. Clean-room
+        exact programs verified both six-tilt and eight-tilt packings in Q(sqrt 7), the
+        21-mark covering lemma on [0, 4.822876]^2, all 187 orbits, and placement of both
+        optimal packings into case 53 chord-guard terminals. The producer's full
+        428-terminal replay (verify_exact_18.py) also passed here in 48 minutes with 5/5
+        pre-stated mutations refused, and every kernel and guard rule was re-derived by
+        hand. Held at V0/C1 because the clean-room refuter (r1050_refute.py) decided 0/6
+        sampled cases (single implementation only), Mira-Cult/math carries no open-source
+        licence (pin-by-digest only; zero unlicensed source copied; only factual
+        six-tilt18.json retained), and the source README prints a wrong decimal from the
+        tenth place (4.822875655286... vs 4.82287565553229...).
+    limitations: >-
+      Mira-Cult/math at commit 78bec6aacebf304d942a9225e16c2f18165778ff
+      (jlevy/squares#1050) reports s(18) = (7 + sqrt(7))/2 via a 21-mark cover on
+      [0, 4.822876]^2, 187 orbits (181 refuted in 235 terminals, 6 kept cases closing in
+      193 guard terminals), and a six-tilt exact Q(sqrt 7) packing alongside Hämäläinen's
+      eight-tilt layout. Held on the V0/C1 reported lane: Mira-Cult/math carries no
+      open-source licence, so no source code is copied into this repository (pin-by-digest
+      only; only the factual six-tilt18.json coordinate set is retained in
+      web/mira-cult-n18-construction-2026-11-20/); the Stage 4 clean-room refuter decided
+      0/6 sampled cases, leaving the 428 terminals on a single patch-generated C++17
+      implementation; and the source README prints a wrong decimal from the tenth place.
+      Verified lower bound at n = 18 remains T-374's 117633327/25000000 = 4.70533308.
+    source_reviewed: '2026-12-10'
+  - id: E-n018-mira-cult-1050-review-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 18
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Mira Cult n18 exact proof 2026-11-20]'
+    certificate: packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/orbits.json
+    replay: >-
+      With Mira-Cult/math staged at commit 78bec6aacebf304d942a9225e16c2f18165778ff, run
+      packing/.venv/bin/python3 on r1050_construction.py, r1050_rack.py, r1050_orbits.py,
+      r1050_locate.py, and r1050_mutations.py in
+      packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/ as documented
+      in that packet's README.md.
+    replay_status: passed
+    verifiers:
+    - V-mira-cult-1050-review-audit
+    independence_record: docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Stage 4 finite-premise checks and producer-code replay audit for
+          jlevy/squares#1050: exact Q(sqrt 7) verification of both six-tilt and eight-tilt
+          packings with 32 controls, exact 21-mark cover on [0, 4.822876]^2 with 5
+          controls, 187-orbit Burnside census, witness placement into case 53 chord-guard
+          terminals, and 48-minute full 428-terminal producer-code replay with 5/5
+          mutants refused (clean-room refuter decided 0/6 sampled cases)
+        checked: 5
+        of: 5
+    limitations: >-
+      Scoped strictly to what the Stage 4 review (think-5jr0) verified on 20 November
+      2026: exact Q(sqrt 7) feasibility of both six-tilt and eight-tilt packings (32
+      controls refused), exact 21-mark cover in 11.4 CPU-s (5 controls uncovered), 187
+      orbits, witness placement in case 53 chord terminals, hand re-derivation of every
+      kernel and guard rule, and a 48-minute full 428-terminal replay using the
+      producer's own code with 5/5 mutants refused. Does NOT independently decide the
+      428 lower-bound terminals (clean-room r1050_refute.py decided 0/6 sampled cases),
+      does not retain unlicensed Mira-Cult/math source code, and establishes no verified
+      lower bound on s(18).
+    source_reviewed: '2026-12-10'
+  - id: E-n026-li-1114-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 26
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Li n26 exact proof 2026-11-27]'
+    replay_status: not-attempted
+    verifiers:
+    - V-li-e1check
+    external_review:
+      state: informally-verified
+      date: '2026-12-02'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier (tbd-strong-max) with maximum reasoning, blind
+        Stage 4 mathematical review lane r1114 (bead think-i6g0)
+      note: >-
+        docs/project/reviews/review-2026-12-02-li-1114-n26.md audited
+        MichaelLLi/packing-26-unit-squares at commits 62c2534d (claim-2026-11-26) and
+        00d2fe1a (replay-complete-2026-11-27) and found no mathematical gap. Independent
+        programs verified all 4 Q(sqrt 2) packings, the 30-mark cover on all 4 boards
+        (28107/5000, 28/5, 279/50, 1113/200), all 13,755 orbits and tables, the 15-square
+        lemma, 18/18 test and 44/44 synthetic certificates, 73/76 regenerated production
+        certificates (all 76 matching SHA-256 and accepted by e1check), 1/51 side cases
+        end-to-end (case (10,12,13,18)), 1,764 published leaf domains + 2,591 Lean f1
+        leaves, the 51-case cover, and a local Lean 4.36.0 core build on propext,
+        Classical.choice, and Quot.sound only. Held at V0/C1 because the 226 stored tree
+        certificates of agent h1 (8.49 GB) and 51 side-case problem files are unpublished
+        so lean/Final/S26.lean cannot compile from the release, and regenerating all 4
+        boards (~150-250 CPU-hours) is above repository compute policy.
+    limitations: >-
+      MichaelLLi/packing-26-unit-squares at commits 62c2534d (claim-2026-11-26) and
+      00d2fe1a (replay-complete-2026-11-27, jlevy/squares#1114, MIT licence) reports
+      s(26) = (7 + 3*sqrt(2))/2 (meeting Friedman's 1997 packing) and strict lower bounds
+      s(26) > 28/5, > 279/50, and > 1113/200 via a 30-mark cover, 13,755 half-turn orbits
+      (13,704 exclusions + 51 side cases through a 15-square lemma), exact GMP checkers
+      e1check/e1check2, and Lean 4.36.0 assembly. Held on the V0/C1 reported lane: bulk
+      h1 tree certificates (8.49 GB, covering 7 side cases alone and part of an 8th) and
+      51 side-case specs/*.json problem files are unpublished so Final/S26.lean cannot
+      compile from the release, and regenerating all 4 boards (~150-250 CPU-hours total)
+      is above repository compute policy and has not run here. Verified lower bound at
+      n = 26 remains T-375's 555540001/100000000 = 5.55540001.
+    source_reviewed: '2026-12-10'
+  - id: E-n026-li-1114-review-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 26
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Li n26 exact proof 2026-11-27]'
+    certificate: packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
+    replay: >-
+      With MichaelLLi/packing-26-unit-squares staged at commit 00d2fe1a (tag
+      replay-complete-2026-11-27), run packing/.venv/bin/python3 on the frozen checkers
+      in packing/resources/web/li-n26-1114-review-2026-12-02/programs/ as documented in
+      that packet's README.md.
+    replay_status: passed
+    verifiers:
+    - V-li-1114-review-audit
+    independence_record: docs/project/reviews/review-2026-12-02-li-1114-n26.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Stage 4 finite-premise, sample, and Lean-core checks for jlevy/squares#1114:
+          4 Q(sqrt 2) packings, 30-mark cover on all 4 boards, 13,755 orbits and tables,
+          15-square lemma, 73/76 regenerated production certificates, 1/51 side cases
+          end-to-end, 1,764 + 2,591 leaf checks, 51-case restriction cover, and local
+          Lean 4.36.0 core build on 3 standard axioms (not a bulk replay of the 4 boards)
+        checked: 9
+        of: 9
+    limitations: >-
+      Scoped strictly to what the Stage 4 review (think-i6g0) independently verified on
+      2 December 2026 (~9 CPU-hours): all 4 Q(sqrt 2) packings, the 30-mark cover on all
+      4 boards (6/6 controls uncovered), all 13,755 half-turn orbits and table
+      completeness, the 15-square lemma, 18/18 test + 44/44 synthetic certificates,
+      73/76 regenerated production certificates (76/76 digests equal and accepted by
+      e1check), 1/51 side cases end-to-end (case (10,12,13,18)), all 1,764 published
+      leaf domains and 2,591 Lean f1 leaves, the 51-case restriction cover, 2 rebuilt
+      Lean exclusion facts matching .olean SHA-256 digests, and local Lean 4.36.0 core
+      build of packs_26_iff_of_complete and checker soundness on 3 standard axioms only.
+      Does NOT replay the 4 boards in bulk and establishes no verified lower bound on
+      s(26).
+    source_reviewed: '2026-12-10'
+  - id: E-lee-1142-hol-light-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 5
+      - 10
+      - 12
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Lee HOL Light square packing 2026-12-03]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: >-
+        Gemini (Google DeepMind), blind Stage 4 review lane for jlevy/squares#1142
+      note: >-
+        docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md audited
+        hol-light-family/SquarePacking at commit 5507e1c4915593ad19f65afc483e48d3a054db5e.
+        Definitions in shared/squares_defs.ml and statements in n5/statement.ml,
+        n10/statement.ml, and n12/statement.ml faithfully express unrestricted s(5) =
+        2 + sqrt(2)/2, s(10) = 3 + sqrt(2)/2, and s(12) = 4 with attainment; an
+        exhaustive scan across all 1,669 .ml files found zero kernel or parser escapes,
+        and check_axioms() permits only INFINITY_AX, SELECT_AX, and ETA_AX. The review
+        independently verified the n = 10 counterexample square at (1.802, 1.499) tilted
+        35.2 deg that breaks Stromquist (2003) Steps 3-4 and confirmed the repair via
+        Stromquist's 1984 Memo II rotated inner pair (I_v, J_v). Held at V0/C1 because
+        no open-source licence is present (all rights reserved, pin-by-digest only; zero
+        unlicensed code copied), no make.log receipt is committed at 5507e1c4, and no
+        local OCaml 5.5.2 / HOL Light build has run here.
+    limitations: >-
+      hol-light-family/SquarePacking at commit 5507e1c4915593ad19f65afc483e48d3a054db5e
+      (2026-12-03, jlevy/squares#1142) reports pure-kernel zero-native_decide HOL Light
+      formalizations of SQUARE_PACKING_SIDE_12 / PACKS_12 (porting Jatloe et al.'s T-245,
+      plus independent 7943/2000 <= s(12) <= 4 check in n12/bounds/),
+      SQUARE_PACKING_SIDE_10 / PACKS_10 (repairing Stromquist 2003 Steps 3-4 via Memo II
+      rotated inner pair), and SQUARE_PACKING_SIDE_5 / PACKS_5. No licence file is
+      present (all rights reserved): pinned by commit and digest only with zero
+      unlicensed source copied. No make.log build receipt is committed at 5507e1c4, and
+      OCaml 5.5.2 / HOL Light (jrh13/hol-light@bafe174fda3f) is not installed locally so
+      none of the builds (~6.5 min for n5, ~20-30 CPU-min for n10, ~16.6 CPU-h for n12)
+      has been replayed here.
+    source_reviewed: '2026-12-10'
+  - id: E-lee-1142-hol-light-source-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 5
+      - 10
+      - 12
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Lee HOL Light square packing 2026-12-03]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+      theorem: >-
+        Source audit of hol-light-family/SquarePacking@5507e1c4: faithful unrestricted
+        definitions (shared/squares_defs.ml) and theorem statements (n5, n10, n12), zero
+        kernel/parser escapes across all 1,669 .ml files, three standard HOL Light axioms
+        only, and independent verification of the n = 10 Stromquist (2003) Steps 3-4
+        counterexample and Memo II (I_v, J_v) repair.
+      scope: >-
+        Definitions, statements, kernel hygiene across 1,669 .ml files, and the n = 10
+        Stromquist (2003) Step 3/4 counterexample and repair; does not execute HOL Light.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md; upstream
+        hol-light-family/SquarePacking@5507e1c4915593ad19f65afc483e48d3a054db5e
+        shared/squares_defs.ml, n5/statement.ml, n10/statement.ml, n10/PROOF_STRUCTURE.md,
+        n12/statement.ml, n12/assembly.ml, shared/tools/par.ml.
+      assumptions:
+      - Upstream repository hol-light-family/SquarePacking has no open-source licence and
+        is pinned by commit and digest only (zero source files copied).
+      - No local HOL Light build was run (OCaml 5.5.2 and HOL Light bafe174 absent on
+        review host).
+      audit_record: docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+    limitations: >-
+      Scoped strictly to the Stage 4 source audit of 7 December 2026 on
+      hol-light-family/SquarePacking@5507e1c4: verified unrestricted packing definitions,
+      statement fidelity for n = 5, 10, 12, zero kernel/parser escapes across all 1,669
+      .ml files (mk_thm, CHEAT_TAC, Obj.magic, Marshal, parser mutations = 0), axiom
+      checks restricting to [INFINITY_AX; SELECT_AX; ETA_AX], and independent Python
+      verification of the n = 10 counterexample square (centre (1.802, 1.499), tilt 35.2
+      deg) against retained stromquist-2003-packing-10-or-11-unit-squares.md and its
+      Memo II (I_v, J_v) repair. Does NOT execute HOL Light or prove any bound locally.
+    source_reviewed: '2026-12-10'
+  - id: E-karakus-1144-lean-report
+    claim: exact-value
+    scope:
+      n_values: [3, 8, 15, 24, 35, 48, 63, 80, 99, 120, 143, 168, 195, 224, 255, 288, 323]
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş strip measure Lean 2026-11-29]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: >-
+        Gemini (Google DeepMind), blind Stage 4 review lane for jlevy/squares#1144
+      note: >-
+        docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md audited
+        Hakkush-07/square-packing at commit 07ca71838f80616c9dafb20c8385cfc28ef3f78a
+        (Apache-2.0 for Lean source, CC BY 4.0 for manuscripts) line by line across all
+        8 new StripMeasure modules (1,046 new Lean lines) and scanned all 103 .lean files.
+        Zero defects and zero kernel escapes (0 sorry, admit, axiom, native_decide,
+        unsafe, implemented_by, extern, or syntax/macro overrides); Proposition 5.1 is
+        proved purely algebraically; statements match T-083 (all nonsquare N >= 8) and
+        T-084 (all k >= 2) over the exact Geometry/Basic.lean packing definitions already
+        bridged to Mathlib topological interior in the #1117 review. Held at V0/C1
+        because no build log is committed at 07ca7183 and Lean 4.36.0 is not installed
+        locally yet (~1-2 min incremental build expected).
+    limitations: >-
+      Hakkush-07/square-packing at commit 07ca71838f80616c9dafb20c8385cfc28ef3f78a
+      (2026-11-29, jlevy/squares#1144, Apache-2.0 code / CC BY 4.0 manuscripts) reports
+      Lean 4.36.0 / Mathlib fc4f59e5 proofs of SquarePacking.StripMeasure.rectangle_bound,
+      minimumSide_lower (T-083 for every nonsquare N >= 8), and minimumSide_sq_sub_one
+      (T-084 for every k >= 2), with 6 #guard_msgs axiom assertions restricting to
+      [propext, Classical.choice, Quot.sound]. README discloses ChatGPT assisted in the
+      mathematical argument and Codex assisted with the Lean formalization. No build log
+      is committed at 07ca7183 (CI verifies via GitHub Actions) and Lean 4.36.0 has not
+      yet been run locally here (~1-2 min incremental build expected).
+    source_reviewed: '2026-12-10'
+  - id: E-karakus-1144-lean-source-audit
+    claim: derived-structure
+    scope:
+      n_values: [3, 8, 15, 24, 35, 48, 63, 80, 99, 120, 143, 168, 195, 224, 255, 288, 323]
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Karakuş strip measure Lean 2026-11-29]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+      theorem: >-
+        Line-by-line source audit of Hakkush-07/square-packing@07ca7183 StripMeasure
+        formalization (8 new modules, 1,046 Lean lines, Apache-2.0): zero defects and
+        zero kernel escapes across all 103 .lean files; purely algebraic proof of
+        Proposition 5.1; exact statement match to T-083 and T-084 over the bridged
+        Geometry/Basic.lean definitions.
+      scope: >-
+        Diff 258736fc..07ca7183, 103-file escape-token scan, and line-by-line proof
+        audit of all 8 StripMeasure Lean modules; does not run Lean 4.36.0 locally.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md; upstream
+        Hakkush-07/square-packing@07ca71838f80616c9dafb20c8385cfc28ef3f78a
+        SquarePacking/StripMeasure.lean, StripMeasure/{Profile,CapArea,TileMass,Sections,Measure,Rectangle,SmallBox}.lean,
+        verification/Axioms.lean.
+      assumptions:
+      - Local Lean 4.36.0 build (lake build and verification/Axioms.lean) has not yet run
+        on this host.
+      audit_record: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    limitations: >-
+      Scoped strictly to the Stage 4 source audit of 7 December 2026 on
+      Hakkush-07/square-packing@07ca7183: verified diff from #1117 pin 258736fc (leaving
+      Geometry/Basic.lean, Deficiency/Basic.lean, lean-toolchain v4.36.0, and Mathlib
+      fc4f59e5 unchanged), zero escape tokens across all 103 .lean files, line-by-line
+      mathematical re-derivation of all 1,046 new Lean lines (purely algebraic
+      Proposition 5.1, strip measure, rectangle_bound, minimumSide_lower,
+      minimumSide_sq_sub_one), and 6 #guard_msgs axiom assertions. Does NOT execute Lean
+      4.36.0 locally yet.
+    source_reviewed: '2026-12-10'

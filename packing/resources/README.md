@@ -2239,6 +2239,47 @@ review.
   Unrestricted `#1055` lower bounds and `[1/24, 23/25]` large-angle claims remain
   blocked on unlicensed `Mira-Cult/math@78bec6aa` files and are excluded.
 
+- **[wlo2 s31 exact proof 2026-12-03]** pins `wlo2`’s reported optimality proof of
+  $s(31) = 6$, [jlevy/squares#1132](https://github.com/jlevy/squares/issues/1132)
+  (`wlo2/s31-exact-proof@c9e65f42`, tag `claim-2026-12-03`, MIT / CC BY 4.0 for `wlo2`’s
+  files, Apache-2.0 for ported `Geometry.lean`; depends on unlicensed
+  `Mira-Cult/math@78bec6aa`, pinned by digest only with zero unlicensed source copied,
+  and bulk proof archives kept out of Git under `OR-18`), supporting
+  [T-382](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4 review
+  checkers and receipts in
+  [web/wlo2-n31-1132-review-2026-12-06/](web/wlo2-n31-1132-review-2026-12-06/README.md).
+- **[Mira Cult n18 exact proof 2026-11-20]** pins Mira Cult’s reported optimality proof
+  of $s(18) = (7 + \sqrt{7})/2$,
+  [jlevy/squares#1050](https://github.com/jlevy/squares/issues/1050)
+  (`Mira-Cult/math@78bec6aa`, `notes/geometry/unit-square-packing-18/`, no open-source
+  licence, pinned by commit and digest only with zero unlicensed source copied; factual
+  `six-tilt18.json` retained in
+  [web/mira-cult-n18-construction-2026-11-20/](web/mira-cult-n18-construction-2026-11-20/README.md)),
+  supporting [T-383](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4
+  review checkers and receipts in
+  [web/mira-cult-n18-1050-review-2026-11-20/](web/mira-cult-n18-1050-review-2026-11-20/README.md).
+- **[Li n26 exact proof 2026-11-27]** pins Michael Lingzhi Li’s reported optimality
+  proof of $s(26) = (7 + 3\sqrt{2})/2$ and strict lower bounds $28/5$, $279/50$, and
+  $1113/200$, [jlevy/squares#1114](https://github.com/jlevy/squares/issues/1114)
+  (`MichaelLLi/packing-26-unit-squares@62c2534d` and `00d2fe1a`, MIT; bulk `h1` tree
+  certificates and side-case problem files unpublished), supporting
+  [T-384](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4 review
+  checkers and receipts in
+  [web/li-n26-1114-review-2026-12-02/](web/li-n26-1114-review-2026-12-02/README.md).
+- **[Lee HOL Light square packing 2026-12-03]** pins Juneyoung Lee’s pure-kernel HOL
+  Light formalizations of $s(12) = 4$, $s(10) = 3 + \sqrt{2}/2$ (repairing Stromquist
+  2003 Steps 3–4), and $s(5) = 2 + \sqrt{2}/2$,
+  [jlevy/squares#1142](https://github.com/jlevy/squares/issues/1142)
+  (`hol-light-family/SquarePacking@5507e1c4`, no open-source licence, pinned by commit
+  and digest only with zero unlicensed source copied), supporting
+  [T-385](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`).
+- **[Karakuş strip measure Lean 2026-11-29]** pins Hakan Karakuş’s Lean 4.36.0
+  formalization of the strip-measure lower bound (`T-083`) and $s(k^2 - 1) = k$
+  (`T-084`), [jlevy/squares#1144](https://github.com/jlevy/squares/issues/1144)
+  (`Hakkush-07/square-packing@07ca7183`, Apache-2.0 for Lean source, CC BY 4.0 for
+  manuscripts), supporting [T-386](../frontier/RESULTS.md) (`formalization`, `V0/C1`,
+  `S3`).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

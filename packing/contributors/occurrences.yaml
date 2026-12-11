@@ -16721,10 +16721,10 @@ occurrences:
     path: packing/frontier/n-018.md
     record_key: '18'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Mira Cult
   start: 0
   end: 9
-  label: de Winter
+  label: Mira Cult
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -16877,10 +16877,10 @@ occurrences:
     path: packing/frontier/n-026.md
     record_key: '26'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Michael Lingzhi Li
   start: 0
-  end: 9
-  label: de Winter
+  end: 18
+  label: Michael Lingzhi Li
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17004,10 +17004,10 @@ occurrences:
     path: packing/frontier/n-031.md
     record_key: '31'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: wlo2
   start: 0
-  end: 9
-  label: de Winter
+  end: 4
+  label: wlo2
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -36642,6 +36642,222 @@ occurrences:
   end: 9
   label: de Winter
   role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s31 exact proof 2026-12-03]'
+    field: /authors/0
+  expected_text: wlo2
+  start: 0
+  end: 4
+  label: wlo2
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s31 exact proof 2026-12-03]'
+    field: /credit
+  expected_text: wlo2 after Bentz, Mira Cult, de Winter, chelokot
+  start: 0
+  end: 4
+  label: wlo2
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s31 exact proof 2026-12-03]'
+    field: /credit
+  expected_text: wlo2 after Bentz, Mira Cult, de Winter, chelokot
+  start: 11
+  end: 16
+  label: Bentz
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s31 exact proof 2026-12-03]'
+    field: /credit
+  expected_text: wlo2 after Bentz, Mira Cult, de Winter, chelokot
+  start: 18
+  end: 27
+  label: Mira Cult
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s31 exact proof 2026-12-03]'
+    field: /credit
+  expected_text: wlo2 after Bentz, Mira Cult, de Winter, chelokot
+  start: 29
+  end: 38
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[wlo2 s31 exact proof 2026-12-03]'
+    field: /credit
+  expected_text: wlo2 after Bentz, Mira Cult, de Winter, chelokot
+  start: 40
+  end: 48
+  label: chelokot
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Mira Cult n18 exact proof 2026-11-20]'
+    field: /authors/0
+  expected_text: Mira Cult
+  start: 0
+  end: 9
+  label: Mira Cult
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Li n26 exact proof 2026-11-27]'
+    field: /authors/0
+  expected_text: Michael Lingzhi Li
+  start: 0
+  end: 18
+  label: Michael Lingzhi Li
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /authors/0
+  expected_text: Lee
+  start: 0
+  end: 3
+  label: Lee
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /credit
+  expected_text: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+  start: 0
+  end: 3
+  label: Lee
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /credit
+  expected_text: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+  start: 10
+  end: 16
+  label: Jatloe
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /credit
+  expected_text: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+  start: 18
+  end: 27
+  label: Gurevitch
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /credit
+  expected_text: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+  start: 29
+  end: 34
+  label: Lewis
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /credit
+  expected_text: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+  start: 36
+  end: 41
+  label: Ahmed
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /credit
+  expected_text: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+  start: 43
+  end: 53
+  label: Stromquist
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /credit
+  expected_text: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+  start: 55
+  end: 60
+  label: Gobel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Lee HOL Light square packing 2026-12-03]'
+    field: /credit
+  expected_text: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+  start: 62
+  end: 70
+  label: Friedman
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş strip measure Lean 2026-11-29]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
   disposition: unresolved
   evidence: []
   note: Identity review pending.
