@@ -5,7 +5,7 @@ title: "Import MichaelLLi/packing-26-unit-squares at 249c2d99: the author's answ
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
 delegate: lane-r1114b
 labels:
   - result-import
@@ -15,7 +15,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-11T15:02:31.977Z
-updated_at: 2026-12-11T22:32:24.554Z
+updated_at: 2026-12-11T22:47:28.663Z
 started_at: 2026-12-11T16:54:27.310Z
 ---
 Found by the watch read of 11 December 2026 (lane t1211h). MichaelLLi/packing-26-unit-squares moved three commits past the 23f8aac3 read, to 249c2d997b7611b0a71c18b5749911c8e713a864 (2026-12-11T14:46:32Z). They are the author's answer to the project's stage 4 review of 2 December 2026 of issue 1114 (T-384, V0/C1). Nothing was imported, run or decided by the read; the clone was made without a checkout and read with git log and git show only.
@@ -43,3 +43,5 @@ Cost: about 20.3 CPU-hours of the lane's 30; with the first review's 9, about 29
 Did not go to plan: the driver fault above (amendment 3); the session ended the board run and later the clean-room sample at its two-hour limit for a background command (the board's remaining cases were started as a new command; the sample was not restarted); the host's memory limit killed one clean-room check of an h1 tree and the lane stopped another, both run once more alone (amendment 4); the h1 clean-room sample was cut to four files.
 
 Held for the owner (seven questions in the review): whether claim 4 is recorded on its own; whether the replay with five cases from a second pass is complete; whether regenerated certificates pinned by digest count as the certificate; whether the producer's Lean build is a complete producer build under the rule; whether the pin moves to 249c2d99 and the release assets are retained; which other boards are wanted (about 8.6, 22 and 47 CPU-hours at this host's ratio); whether a reviewer of another model family is wanted. No rung was changed and T-384 was not edited.
+
+Hosted checks on head 69c1ed43fb (2026-12-11T22:47Z): 69 check-runs, 16 success, 53 skipped, none failed. Local on the head: packing-validate --records 55 of 55 steps, --edit 71 of 71. The PR stays a draft; the lane did not merge, mark ready or comment.
