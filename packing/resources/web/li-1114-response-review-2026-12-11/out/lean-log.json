@@ -1,0 +1,79 @@
+{
+ "log_sha256_gzip": "c4524a4b8b1cd0b4826a98e22534b3693ea24336dd240ac4b363ed3fa42627e5",
+ "log_sha256_raw": "bae12ae2b04e2bd7584769043b0f507e1dcde4e3b5e02e0055d1a57d38adaf2e",
+ "log_sha256_raw_equals_receipt": true,
+ "log_lines": 14120,
+ "log_bytes_raw": 823765,
+ "first_two_lines": [
+  "_root_.packs_26_iff : \u2200 (L : \u211d), Packs 26 L \u2194 U \u2264 L",
+  "s26 : sInf {L | Packs 26 L} = U"
+ ],
+ "last_two_lines": [
+  "(13704, 51, 0, 0)",
+  "module Final/S26.lean exit code 0 seconds 67 ended 09:19:41"
+ ],
+ "axioms_listed": 14116,
+ "axioms_distinct": 14116,
+ "standard": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "exclusion_fact_axioms": 13704,
+ "tree_case_axioms": 51,
+ "tree_group_axioms": 358,
+ "native_decide_axioms": 14113,
+ "other_axioms": [],
+ "sorryAx": 0,
+ "all_non_standard_names_end_in_native_decide": true,
+ "exclusion_axiom_cases_distinct": 13704,
+ "exclusion_axiom_cases_equal_excluded_cases_of_status_table": true,
+ "tree_case_axiom_cases_equal_side_cases_of_status_table": true,
+ "tree_group_axiom_cases_subset_of_side_cases": true,
+ "side_cases_with_a_tree_group_axiom": 51,
+ "side_cases_without_a_tree_group_axiom": [],
+ "index_axioms_exclusion_cases_equal_excluded_cases": true,
+ "index_axioms_listed": 13707,
+ "receipt_status": "PRODUCER_BUILD_RECORDED",
+ "receipt_build_kind": "producer build in two stages on two machines; not a clean single-machine build",
+ "receipt_source_digests_equal_head": {
+  "lean/Final/S26.lean": true,
+  "lean/L0Index/L0ex.lean": true,
+  "lean/lake-manifest.json": true,
+  "lean/lean-toolchain": true,
+  "lean/tools/gen_fact.py": true,
+  "lean/tools/gen_s26.py": true,
+  "lean/tools/mk_ext.sh": true
+ },
+ "receipt_record_table_digests_equal_head": {
+  "lean_facts/records/exclusion_L3/facts_master.tsv": true,
+  "lean_facts/records/trees_L5/tree_facts.tsv": true
+ },
+ "lean_toolchain_file": "leanprover/lean4:v4.36.0",
+ "mathlib_rev_in_manifest": [
+  "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+ ],
+ "receipt_mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+ "receipt_names_commit_of_source": false,
+ "receipt_keys": [
+  "axioms_of_s26",
+  "build_kind",
+  "compiled_fact_digests",
+  "definitions",
+  "exclusion_index_axioms",
+  "final_log",
+  "how_the_build_was_done",
+  "hypotheses",
+  "import_closure_of_Final.S26",
+  "index_log",
+  "rebuild",
+  "receipt",
+  "repository",
+  "source_sha256",
+  "status",
+  "theorems",
+  "toolchain",
+  "trust_boundary",
+  "written"
+ ]
+}

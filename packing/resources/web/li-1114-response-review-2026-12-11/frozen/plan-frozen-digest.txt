@@ -1,0 +1,5 @@
+# Plan freeze, lane r1114b (bead think-qc5k). Frozen at 2026-12-11T16:59:56Z, before the source repository,
+# its release assets or the response document were fetched or opened.
+# Verify from this directory: sha256sum -c frozen/plan-frozen-digest.txt
+a3c348697f5e37f69371d1b681d8273683808872138804d6c190b3454a380509  programs/review-plan.md
+58e12109db91ae460d37e97ecbd9e98f789ba1c2226ac73e20fbfec6f31a652a  programs/issue-1114-comments-2026-12-11.json

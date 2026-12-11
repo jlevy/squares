@@ -1235,6 +1235,7 @@ case or experiment separately.
 | [Mira Cult’s Computer-Assisted Proof of $s(18) = (7+\sqrt7)/2$ (#1050): Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-20-mira-1050-n18.md) | dated review record | record | retained | — |
 | [zengxiaohan66-ui’s 18-Square Case Exclusion (#1115): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-02-zeng-1115-n18-case.md) | dated review record | record | retained | — |
 | [Michael Lingzhi Li’s Computer-Assisted Proof of $s(26) = (7+3\sqrt2)/2$ (#1114): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-02-li-1114-n26.md) | dated review record | record | retained | — |
+| [Michael Lingzhi Li’s Response on $s(26)$ (#1114) and a Replay of Board 1113/200: Stage 4 Re-Review](docs/project/reviews/review-2026-12-11-li-1114-response.md) | dated review record | record | retained | — |
 | [Özden’s s(228) Certificate of #1038: Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-20-ozden-1038.md) | dated review record | record | retained | — |
 | [de Winter’s Transcription of Kodaj’s s(109) Packing, #1012: Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-20-de-winter-1012-n109.md) | dated review record | record | retained | — |
 | [De Winter’s Packing for $s(305) \le 17.945755838742$ (#1052): Stage 4 Mathematical Review](docs/project/reviews/review-2026-11-20-de-winter-1052-n305.md) | dated review record | record | retained | — |
