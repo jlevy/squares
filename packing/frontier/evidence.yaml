@@ -73329,3 +73329,200 @@ evidence:
       minimumSide_sq_sub_one), and 6 #guard_msgs axiom assertions. Does NOT execute Lean
       4.36.0 locally yet.
     source_reviewed: '2026-12-10'
+  - id: E-de-winter-1042-t180-conditional-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1042 public replay 2026-11-20]'
+    certificate: packing/resources/web/de-winter-1042-public-replay-2026-11-20/README.md
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Squares Project intake triage (think-4iec) and Stage 4 Wave B1 review (think-fv42)
+      note: >-
+        Archive custody, exact Fraction endpoints, scalar triage
+        (packing/resources/web/de-winter-1042-public-replay-2026-11-20/receipts/claim-dispositions.tsv),
+        and T-180 dependency boundaries were audited in
+        packing/resources/web/de-winter-1042-public-replay-2026-11-20/README.md and
+        docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md. All 61
+        family_cut rows rely on Hosono's V0/C1 T-180 (~5,000 CPU-h, not replayed under compute
+        policy) for coverage away from modified corners and remain reported-only (V0/C1).
+    limitations: >-
+      Joost de Winter (jlevy/squares#1042 comment 7022143149, 20 November 2026 revision,
+      retaining squaremath_public_replay.zip; disclosing GPT6.2 Astra under his direction,
+      measures after Hiroaki Hosono) reports 61 T-180-dependent family_cut lower bounds across
+      n = 152-159, 179-186, 207-215, 235-240, 242-246, 267-272, 274-279, and 301-313. Each
+      replaces corners of a T-180 measure while inheriting T-180 coverage on the unchanged
+      region; because T-180 (~4,294 source CPU-h, ~5,250 local CPU-h) is not replayed under
+      compute policy, these 61 rows stand at V0/C1 on the reported lane only. All 60 rows
+      other than n = 279 are strictly superseded on the reported lane by #1060 Attachment D
+      (T-388), and n = 279 is already strictly superseded on both lanes by V3/C3 T-375.
+    source_reviewed: '2026-12-10'
+  - id: E-de-winter-1060-v0-conditional-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 28
+      - 42
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1060 lower bounds 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-1063-2026-11-21/README.md
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Squares Project dependency audit and Stage 4 blind mathematical review (think-uz7g)
+      note: >-
+        Archive custody, exact claims-final.csv endpoints, and dependency boundaries were
+        audited in
+        packing/resources/web/de-winter-1060-1063-2026-11-21/lower/review-dependencies/README.md
+        and docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md. All 62 held rows
+        remain reported-only (V0/C1): 60 baseline family_cut rows depend on Hosono's T-180
+        (~5,000 CPU-h, not replayed under compute policy), n = 28 extends V0/C1 T-192, and
+        n = 42 extends un-replayed mixed_n42_L68725.
+    limitations: >-
+      Joost de Winter (jlevy/squares#1060, 21 November 2026, Attachment D claims-final.csv
+      across external digest-pinned lower-bounds-{A,B,C,D}.zip under OR-18, MIT licence,
+      disclosing GPT-6.2 Astra / Codex under his direction) reports 62 lower bounds held back
+      from V3/C3 T-375 because they rest on un-replayed V0 base certificates: 60 weak '>='
+      baseline family_cut rows (152-159, 179-186, 207-215, 235-240, 242-246, 267-272, 274-278,
+      301-313) depending on Hosono's V0/C1 T-180 (~5,000 CPU-h, not replayed under compute
+      policy), plus strict '>' bounds at n = 28 (11490681/2000000 = 5.7453405, extending V0/C1
+      T-192) and n = 42 (274907/40000 = 6.872675, extending un-replayed mixed_n42_L68725).
+      Recorded on the reported lane only at V0/C1; every verified lower bound is unchanged.
+    source_reviewed: '2026-12-10'
