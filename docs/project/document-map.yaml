@@ -1640,6 +1640,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md
+    role: review
+    authority: record
+    lifecycle: retained
 
   - {path: packing/cases/register_candidates/think-4z8z-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}
   - {path: packing/cases/register_candidates/think-huum-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}

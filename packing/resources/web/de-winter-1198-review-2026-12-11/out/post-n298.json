@@ -1,0 +1,50 @@
+{
+ "lane": "r1198",
+ "file": "n298_exact.json",
+ "n": 298,
+ "pairs_with_centres_closer_than_sqrt2": 726,
+ "pairs_of_margin_below_1e-3_not_among_them": 175,
+ "least_margin": "52800276274349430165614922531632285996949631525113194816649056685722375427116082864515935708945316177631386796143263819217463170665474863033695529940987303159030414576803898522107853728069503854408677091090797/52800276281270746423361174641426492406972872085085042109906190038680308744348466006328901515848567170457369964092034968497088059088016370482000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+ "least_margin_sci": "9.99999999868e-61",
+ "sqpack_minimum_best_pair_gap_equals_least_margin": true,
+ "sqpack_pairs_tested": 44253,
+ "sqpack_minimum_containment_clearance": "0",
+ "mirror_in_a_diagonal_binary64": {
+  "transpose": {
+   "squares_with_a_mirror_partner_within": {
+    "1e-9": 127,
+    "1e-3": 154,
+    "1e-2": 271,
+    "1e-1": 286
+   },
+   "largest_distance_to_a_mirror_partner": 0.37178350653669534
+  },
+  "anti-transpose": {
+   "squares_with_a_mirror_partner_within": {
+    "1e-9": 72,
+    "1e-3": 80,
+    "1e-2": 84,
+    "1e-1": 100
+   },
+   "largest_distance_to_a_mirror_partner": 0.8260099588136037
+  }
+ },
+ "quoted_decimals": [
+  {
+   "decimal": "17.776880389306",
+   "decimal_minus_side": "7.78832e-13"
+  },
+  {
+   "decimal": "17.776880389376",
+   "decimal_minus_side": "7.07788e-11"
+  },
+  {
+   "decimal": "17.77817459305202",
+   "decimal_minus_side": "1.29420e-3"
+  },
+  {
+   "decimal": "17.77817459305203",
+   "decimal_minus_side": "1.29420e-3"
+  }
+ ]
+}
