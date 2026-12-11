@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 38
+version: 39
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -38,7 +38,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T04:48:24.943Z
+updated_at: 2026-12-11T05:10:57.596Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -69,3 +69,4 @@ started_at: 2026-12-02T04:59:30.756Z
 - Notes from the review: the exact form is of the regularized view, not T-347's certificate (56 squares differ); S* is 1.83e-34 below T-347 shrunk to first contact; twelve squares can still translate alone.
 - Import bead think-9u52 held: owner decides how the exact side is recorded (exact-side entry beside T-347 or a change at 209), whether option D applies, and whether a same-model reviewer supports C3.
 - Lane t1211c recording the two replies and the review link (branch claude/intake-2026-12-11-replies-1194).
+- PR 1197 merged: the two replies on 1194 and the review link are in the request record (triage stays pending, think-9u52 held for the owner).
