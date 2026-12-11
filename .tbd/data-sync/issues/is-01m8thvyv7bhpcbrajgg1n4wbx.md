@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 42
+version: 43
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -40,7 +40,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T07:19:41.184Z
+updated_at: 2026-12-11T07:41:28.259Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -77,3 +77,4 @@ started_at: 2026-12-02T04:59:30.756Z
 
 - Issue 1198 (upper bounds at 298 and 264, credited Joost de Winter, filed by account JoostdeWinter641, not JoostdeWinter): triage merged as PR 1199; source pinned at JoostdeWinter/square-packing 62fed1f2; import bead think-79k7 held. Acknowledgement posted. Blind review lane r1198 running on claude/intake-2026-12-11-review-1198.
 - Open for the owner: credit given the account difference; treatment of Kaggle side-only values (bbarclay6 at 264 is 0.0017 lower, no coordinates).
+- Blind review of 1198 merged as PR 1200 (b7328f4097), CI 16 success / 53 skipped: both bounds accepted; all pairs and walls decided in exact rationals by a clean-room checker; both are new arrangements against the register; about 12 CPU-minutes. Follow-up posted (issuecomment-7613644424), asking the author to confirm the second account. Lane t1211e recording the replies (branch claude/intake-2026-12-11-replies-1198). Import think-79k7 held for the owner (credit, Kaggle values, scoring, V/C rungs with one system family on both sides).
