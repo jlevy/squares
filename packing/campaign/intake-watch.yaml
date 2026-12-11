@@ -3045,3 +3045,16 @@ repositories:
       issue #1198 in result-requests.yaml, cites the merged stage 4 review in the two
       queued results, reads main in intake-watch.yaml and adds a no-public-change release
       record. It registers no result, and main retains it. Nothing to import.
+  # The watch read of 11 December 2026, lane t1211g (think-sjeu).
+  - url: https://github.com/Mira-Cult/math
+    read_through: 6e6f6375e623ff90429427049045f2de43d2181e
+    read_on: '2026-12-11'
+    note: >-
+      One commit of 11 December (10:12:19Z) past the e4b885d read: 6e6f637 publishes
+      claim 0144 of the finite simple Bol loops notes, that exactly two finite simple
+      proper left Bol loops, of orders 504 and 1512, have a canonical left multiplication
+      group with socle PSL2(8)^2. It touches seven files under
+      notes/finite-simple-bol-loops/ alone: the claim, two manuscripts, a GAP script and
+      three catalogue files. The "square" of its title is a direct square of groups, and
+      the "packing" its manuscript speaks of is of sections inside a group. Zero
+      square-packing files changed; nothing to import.
