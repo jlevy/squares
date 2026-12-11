@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 48
+version: 49
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -43,7 +43,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T11:57:29.222Z
+updated_at: 2026-12-11T12:21:14.496Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -83,3 +83,4 @@ started_at: 2026-12-02T04:59:30.756Z
 - Blind review of 1198 merged as PR 1200 (b7328f4097), CI 16 success / 53 skipped: both bounds accepted; all pairs and walls decided in exact rationals by a clean-room checker; both are new arrangements against the register; about 12 CPU-minutes. Follow-up posted (issuecomment-7613644424), asking the author to confirm the second account. Lane t1211e recording the replies (branch claude/intake-2026-12-11-replies-1198). Import think-79k7 held for the owner (credit, Kaggle values, scoring, V/C rungs with one system family on both sides).
 - PR 1201 merged: the two replies on 1198, the review citation and a watch read of main are recorded; entry stays pending.
 - PR 1202 merged: watch reads of de Winter 4993a091 (registration-note wording only; no pinned file changed) and main. Follow-up on 1112 (T-366 superseded by T-379) held with the other six for the owner.
+- PR 1206 merged: watch read of Mira-Cult/math 6e6f6375 (group theory, out of scope). Other session registered T-389 for 1194 (PR 1203) and opened PR 1205 to register 1198 as T-390; this session did not register either.
