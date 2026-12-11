@@ -1,0 +1,18 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The reply pass of 11 December 2026 changes packing/campaign/result-requests.yaml
+  alone among this paper's inputs: the acknowledgement and the re-review follow-up
+  posted on #1114 are recorded under that issue's replies, with its read_through,
+  summary and notes; the not-registered text of its queued response cites the merged
+  stage 4 re-review, and the author's ask for a replay of board 1113/200 is marked done
+  while the ask about the rung stays queued. Registers no result and changes no rung.
+  Against origin/main e27a1b079d, devtools.compare_paper_renders rendered
+  paper:square-packing-methods-survey twice with this branch's ledger and once with
+  origin/main's bytes swapped in: 43 files, byte-identical across the three renders.
+  The paper keeps v0.2.7.

@@ -40711,8 +40711,9 @@ issues:
       the replay command passed for all 13,755 cases. His comment of 11 December
       answers the stage 4 review of 2 December finding by finding at a later commit,
       and asks that the verification rung of the exact value be reconsidered and that
-      board 1113/200 be replayed.
-    read_through: '2026-12-11T16:45:40Z'
+      board 1113/200 be replayed. The stage 4 re-review of 11 December reads the response
+      and replays that board with the author's code; T-384 is unchanged at V0/C1.
+    read_through: '2026-12-11T22:48:37Z'
     results:
     - key: n26-exact-value
       claim: >-
@@ -40765,10 +40766,17 @@ issues:
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       not_registered: >-
         No new bound, packing or value: an answer to the review of the four claims this
-        entry maps to T-384, supplying inputs and records. Nothing of it was fetched, run
-        or checked in recording the comment. think-qc5k owns its import: the watch read
-        of 11 December 2026 found the repository at this commit with both cited commits
-        as ancestors and the one file the record pins by digest unchanged.
+        entry maps to T-384, supplying inputs and records. The stage 4 re-review of 11
+        December (docs/project/reviews/review-2026-12-11-li-1114-response.md, receipts in
+        packing/resources/web/li-1114-response-review-2026-12-11/) read it at this commit:
+        findings F1, F2, F4, F5, F6 and F7 closed, F1 as to publication and F7 for the
+        files; F3 answered by records read and counted with no Lean fact built here; F8,
+        one model family, stands. It replayed board 1113/200 with the author's code. The
+        review registers nothing and sets no rung: T-384 stays V0/C1, and what the
+        evidence supports under the record's rules is the owner's to decide, on the seven
+        questions the review puts to the owner. think-qc5k owns the import: the watch
+        read of 11 December 2026 found the repository at this commit with both cited
+        commits as ancestors and the one file the record pins by digest unchanged.
       queued: true
       bead: think-qc5k
     asks:
@@ -40781,17 +40789,29 @@ issues:
       note: >-
         From the comment of 2026-12-11T16:45:40Z. Nothing is decided by recording it:
         T-384 stays at V0/C1, and whether a rung moves is the owner's decision after the
-        response is reviewed.
+        response is reviewed. The re-review of 11 December has reported
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md) and the follow-up of
+        22:48:37Z says the rung is unchanged for now and the maintainer's decision; the
+        ask stays queued for the owner.
       bead: think-qc5k
     - what: >-
         Replay board 1113/200, which by the author's records takes 15.1 CPU-hours and so
         fits within the project's compute policy.
-      state: queued
+      state: done
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       note: >-
-        From the comment of 2026-12-11T16:45:40Z. The figure is the author's and was not
-        measured here; the project's cap is 40 CPU-hours per item. No replay was started
-        by recording the ask.
+        From the comment of 2026-12-11T16:45:40Z. The re-review of 11 December
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md, section B1; receipts
+        in packing/resources/web/li-1114-response-review-2026-12-11/) ran the replay with
+        the author's code: all 13,755 certificates regenerated with his engine, each with
+        the SHA-256 of his case table and accepted by his e1check, in 8.7 CPU-hours here.
+        Five cases are counted from a second pass, after a fault of the reviewer's own
+        driver spoiled five lines of the first, under a rerun rule committed before the
+        reruns. A separately written checker accepted a sample of 756 cases with equal
+        cut counts. The follow-up of 22:48:37Z reported it to the author. The ask was for
+        a replay and is done as that; it is a replay with the producer's code and sets no
+        rung. Whether it stands as complete with five cases from a second pass, and what
+        it is recorded as, are the owner's (the review's questions 1 to 3).
       bead: think-qc5k
     beads: [think-ie0h, think-i6g0, think-qc5k]
     answer_bead: think-ie0h
@@ -40835,6 +40855,19 @@ issues:
         confirmation: C1
         status: reviewed
         position: current
+    - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7628709604
+      date: '2026-12-11'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: review-response-2026-12-11
+      beads: [think-qc5k]
+    - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7637596014
+      date: '2026-12-11'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: review-response-2026-12-11
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: MichaelLLi/packing-26-unit-squares at
@@ -40866,6 +40899,50 @@ issues:
       Recording it decides nothing: no rung, register entry, frontier row or claim
       changes, and no reply is recorded here, the acknowledgement being drafted for the
       coordinator to post.
+
+      Two replies of 11 December followed and are recorded under replies (think-6jkr).
+      The acknowledgement (issuecomment-7628709604, 17:21:49Z) states what the comment
+      reports at 249c2d9, tag h1-trees-2026-12-11: the 177 tree certificates of h1 as
+      release assets with their digest list, the 83 problem files and grid scripts, the
+      fresh-clone replay of 34 trees, the build log and receipt for Final/S26.lean, the
+      fact-rebuild script, the corrected count of 408 cases with a split, and the replay
+      costs of 15.1, 14.9 and 39.1 CPU-hours for the three lower boards. It says the two
+      commits the record cites are ancestors of the new head and that
+      independent_check/e1check.cpp is unchanged there, records the two requests as
+      open, and names think-qc5k. It says nothing of the response had been checked,
+      that T-384 stood at V0/C1, that a re-review was starting and would attempt the
+      replay of board 1113/200 within the cap of 40 CPU-hours per item, and that any
+      change of rung is the maintainer's decision, with no outcome or date promised.
+      The follow-up (issuecomment-7637596014, 22:48:37Z) links the re-review,
+      docs/project/reviews/review-2026-12-11-li-1114-response.md, and gives its cost as
+      about 20 CPU-hours, the item standing at about 29 of 40 with the first review. On
+      board 1113/200 it reports the replay complete with the author's code: all 13,755
+      certificates regenerated with his engine, each with the SHA-256 of his case table
+      and accepted by his e1check, in 8.7 CPU-hours, with five cases counted from a
+      second pass after a fault in the reviewer's own driver spoiled five lines of the
+      first, the rerun rule committed before the reruns; and a separately written
+      checker accepting a sample of 756 cases (5.5 percent) with cut counts equal to
+      e1check's. On the findings of 2 December it reports F1 closed as to publication
+      (both archives and all 177 files match the published digests; e1check2 accepts 33
+      files and the separate checker four; the other 144 read for digests only), F2
+      closed (83 files; six trees regenerate with the recorded digests; all seven grid
+      rules reproduce their grids), F3 partly closed and read only (14,116 axioms and no
+      sorryAx in the log; no Lean fact built here; the receipt says the build was not a
+      clean single-machine build), F4 closed (13,704 facts counted; six of the 92
+      regenerated and accepted by both checkers), F5 closed (408 cases with splits, 893
+      splits), F6 closed (3,666 of 3,666 leaves verified), F7 closed for the files, and
+      F8 standing: source, response and both reviews are by models of one family. It
+      says T-384 is unchanged for now and that whether the verification rung moves, for
+      the 1113/200 bound or for the exact value, is the maintainer's decision. Open with
+      the author: the follow-up asks four questions, from which commit the Lean facts and
+      the final file were built, whether one recorded run can compile the whole closure
+      on one machine with its log, whether any h1 tree has been regenerated since the
+      response, and whether the 15.1 CPU-hour figure is CPU time or summed wall time; no
+      answer is on the issue at this read. None is recorded under awaiting_author: they
+      bear on the owner's decision about the rung and change no credit, lineage or
+      pinned file of the record. The replay ask is done as a replay; the rung ask stays
+      queued for the owner. No rung, register entry, frontier row, claim, witness or
+      result changes.
   - number: 1115
     title: 'n=18 case exclusion with 16 axis-parallel squares and two tilts of at least 36°'
     author: zengxiaohan66-ui
