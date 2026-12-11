@@ -1,0 +1,5 @@
+n26rows_1113_200.txt         board 1113_200   marks 30  pairwise distinct True  equal to data/boards.json True  OK
+n26rows_279_50.txt           board 279_50     marks 30  pairwise distinct True  equal to data/boards.json True  OK
+n26rows_28_5.txt             board 28_5       marks 30  pairwise distinct True  equal to data/boards.json True  OK
+n26master_56214_10000.txt    board 28107_5000 marks 30  pairwise distinct True  equal to data/boards.json True  OK
+BOARD_MARKS_DISTINCT PASS: 4 board files, 0 problems; the control with a repeated mark was reported for each file

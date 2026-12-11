@@ -1,0 +1,40 @@
+{
+ "verdict": "LEAF_FILES_EQUAL",
+ "rows": [
+  {
+   "name": "c5_14_16_17_family_ext_n6_sel3_1",
+   "files": [
+    {
+     "file": "f2own-cpy/c5_14_16_17_family_ext_n6_sel3_1.chk",
+     "bytes": 19784,
+     "sha256": "e5004972b64fe20777194304c01b54da65e3f193bf63ac33d3f065f27d6d52cd",
+     "leaves": 3
+    },
+    {
+     "file": "f2own-pypy/c5_14_16_17_family_ext_n6_sel3_1.chk",
+     "bytes": 19784,
+     "sha256": "e5004972b64fe20777194304c01b54da65e3f193bf63ac33d3f065f27d6d52cd",
+     "leaves": 3,
+     "byte_equal_to_first": true,
+     "parsed_equal_to_first": true
+    },
+    {
+     "file": "chk/c5_14_16_17_family_ext_n6_sel3_1.chk",
+     "bytes": 20150,
+     "sha256": "678d6d22e95068690d9cdd9f163b4fd1e169a3d3613e8be2dcccd68b3a35bf53",
+     "leaves": 3,
+     "byte_equal_to_first": false,
+     "parsed_equal_to_first": true
+    },
+    {
+     "file": "chk_e1/c5_14_16_17_family_ext_n6_sel3_1.chk",
+     "bytes": 20063,
+     "sha256": "a234bfdd1cbe7d6afd98f984b1feee6e5cb3b61f79f207b5e1b2b2af9d354487",
+     "leaves": 3,
+     "byte_equal_to_first": false,
+     "parsed_equal_to_first": true
+    }
+   ]
+  }
+ ]
+}

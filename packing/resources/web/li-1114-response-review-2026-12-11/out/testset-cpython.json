@@ -1,0 +1,205 @@
+{
+ "verdict": "TESTSET_AS_EXPECTED",
+ "files": 18,
+ "wrong": 0,
+ "rows": [
+  {
+   "file": "tests/certificates/mutants/base_class_6_8_16_22.cert.gz",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": null,
+   "steps": 75723,
+   "splits": 0,
+   "cpu_s": 33.113
+  },
+  {
+   "file": "tests/certificates/splitset/ctl_other_tile_accept.cert.gz",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": null,
+   "steps": 151502,
+   "splits": 1,
+   "cpu_s": 74.443
+  },
+  {
+   "file": "tests/certificates/splitset/ctl_other_tile_reject.cert",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 113: leaf E on a tile that still has poses",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.062
+  },
+  {
+   "file": "tests/certificates/splitset/ctl_valid_split_kind0.cert.gz",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": null,
+   "steps": 151447,
+   "splits": 1,
+   "cpu_s": 75.07
+  },
+  {
+   "file": "tests/certificates/splitset/ctl_valid_split_kind2.cert.gz",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": null,
+   "steps": 151447,
+   "splits": 1,
+   "cpu_s": 66.144
+  },
+  {
+   "file": "tests/certificates/splitset/k0_false.cert",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 58: reason 0 fails",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.062
+  },
+  {
+   "file": "tests/certificates/splitset/k0_vacuous_false.cert",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 58: reason 0 fails",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.051
+  },
+  {
+   "file": "tests/certificates/splitset/k1_false.cert",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 58: reason 0 fails",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.049
+  },
+  {
+   "file": "tests/certificates/splitset/k1_vacuous_false.cert",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 58: reason 0 fails",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.052
+  },
+  {
+   "file": "tests/certificates/splitset/memo_split.cert",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 58: reason 0 fails",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.049
+  },
+  {
+   "file": "tests/certificates/splitset/nested_false.cert",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 115: reason 0 fails",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.053
+  },
+  {
+   "file": "tests/certificates/mutants/d01_core_C_minus1024.cert.gz",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 445: reason 0 fails",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.093
+  },
+  {
+   "file": "tests/certificates/mutants/d04_pair_C_minus1.cert.gz",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": null,
+   "steps": 75723,
+   "splits": 0,
+   "cpu_s": 35.509
+  },
+  {
+   "file": "tests/certificates/mutants/d05_near_C_minus1.cert.gz",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": null,
+   "steps": 75723,
+   "splits": 0,
+   "cpu_s": 33.317
+  },
+  {
+   "file": "tests/certificates/mutants/d10_leaf_deleted.cert.gz",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "the proof ends before the tree is closed",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 35.122
+  },
+  {
+   "file": "tests/certificates/mutants/d13_pair_partner_changed.cert.gz",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "step 60026: reason 4 fails",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 12.062
+  },
+  {
+   "file": "tests/certificates/mutants/d17_rho_half.cert.gz",
+   "expected": "REJECT",
+   "r1114_check": "REJECT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": "RHO must lie strictly between 0 and 1/2",
+   "steps": null,
+   "splits": null,
+   "cpu_s": 0.027
+  },
+  {
+   "file": "tests/certificates/mutants/d23_empty_piece_valid.cert.gz",
+   "expected": "ACCEPT",
+   "r1114_check": "ACCEPT",
+   "digest_equal": true,
+   "bytes_equal": true,
+   "why": null,
+   "steps": 75724,
+   "splits": 0,
+   "cpu_s": 35.209
+  }
+ ]
+}

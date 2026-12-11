@@ -1,0 +1,12 @@
+[
+ {
+  "name": "K5_c10_13_16_19_h1A_n6_sel0_1_pA.cert",
+  "pos": 9,
+  "cls": "(10,13,16,19)",
+  "cert": "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114b-h1/h1_certs/c10_13_16_19_h1A_n6_sel0_1_pA.cert",
+  "unowned": "10,13,14,16",
+  "expected_sha256": "ea090b021f8edc74103a404d7f1b33c65d1316d11aa06d5cad23016056138289",
+  "recorded_e1check2_s": "53.1",
+  "true_unowned": "10,13,16,19"
+ }
+]

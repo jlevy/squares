@@ -1,0 +1,72 @@
+{
+ "lean": "lean",
+ "plugins": [],
+ "results": [
+  {
+   "case": "C_0_22_24_28",
+   "cert_sha256_recorded": "ad62e5a3fb3106f103def0669831877b890d2787fc20aa9441285e232905f14c",
+   "olean_sha256_recorded": "3b2e604a24464ef3bcb1471525756b92604a82dea162b4d70e6bce7671ce06b6",
+   "lean_seconds_recorded": "779.11",
+   "source": "c5 manifest class_id 3445 (engine_c5v3, u128 n60)",
+   "engine_result": "EXCLUDED",
+   "regen_seconds": 14.5,
+   "cert_sha256": "ad62e5a3fb3106f103def0669831877b890d2787fc20aa9441285e232905f14c",
+   "status": "CERT_OK"
+  },
+  {
+   "case": "C_1_6_22_24",
+   "cert_sha256_recorded": "2e689d7579fb840c74765a64e171215e53dec9616970627a2481232f73b6eaad",
+   "olean_sha256_recorded": "1403fce2d35f03bec1c44dba126f3a0fc6906607ecf726455d0281bbbfcca162",
+   "lean_seconds_recorded": "895.75",
+   "source": "c5 manifest class_id 4831 (engine_c5v3, u128 n60)",
+   "engine_result": "EXCLUDED",
+   "regen_seconds": 10.7,
+   "cert_sha256": "2e689d7579fb840c74765a64e171215e53dec9616970627a2481232f73b6eaad",
+   "status": "CERT_OK"
+  },
+  {
+   "case": "C_1_11_22_24",
+   "cert_sha256_recorded": "c7a377ff16dbe99b0cfd26929f7ec99bc7d9e2187ee008cd515d232b2ca6d168",
+   "olean_sha256_recorded": "771d3699e24065661f123bf43514e5489e7f72b729b9922b49bb835ddf1d48b4",
+   "lean_seconds_recorded": "1074.26",
+   "source": "c5 manifest class_id 5658 (engine_c5v3, u128 n60)",
+   "engine_result": "EXCLUDED",
+   "regen_seconds": 10.6,
+   "cert_sha256": "c7a377ff16dbe99b0cfd26929f7ec99bc7d9e2187ee008cd515d232b2ca6d168",
+   "status": "CERT_OK"
+  },
+  {
+   "case": "C_1_12_17_23",
+   "cert_sha256_recorded": "1a7db1ecac481bcd4129186f5ba808fc14070159d004fad682d8be834976ea85",
+   "olean_sha256_recorded": "10360e326d9eac95a0bcfb3c58909f80c8fce87f9b3d5038da9106ae0259d835",
+   "lean_seconds_recorded": "906.40",
+   "source": "c5 manifest class_id 5731 (engine_c5v3, u128 n60)",
+   "engine_result": "EXCLUDED",
+   "regen_seconds": 10.5,
+   "cert_sha256": "1a7db1ecac481bcd4129186f5ba808fc14070159d004fad682d8be834976ea85",
+   "status": "CERT_OK"
+  },
+  {
+   "case": "C_2_9_15_23",
+   "cert_sha256_recorded": "33cbbe4913ed6e2086176a93208ff43fe64f885ed6addbfa2cc211b6052fd80b",
+   "olean_sha256_recorded": "8945ed995fb65301343590bcae4271b1514bdd77338bb499d774bb2e107eb817",
+   "lean_seconds_recorded": "1815.92",
+   "source": "c5 manifest class_id 7639 (engine_c5v3, u128 n60)",
+   "engine_result": "EXCLUDED",
+   "regen_seconds": 32.7,
+   "cert_sha256": "33cbbe4913ed6e2086176a93208ff43fe64f885ed6addbfa2cc211b6052fd80b",
+   "status": "CERT_OK"
+  },
+  {
+   "case": "C_7_12_17_22",
+   "cert_sha256_recorded": "b49ca8e3c7005076a676c7057826394d1c83935b1558aebd4e76e0138e54b4df",
+   "olean_sha256_recorded": "1033c8068eeb370e4b30a48223ab1ea873d02ca6df7ed51bc74d6078ea7ae602",
+   "lean_seconds_recorded": "644.19",
+   "source": "c5 manifest class_id 13149 (engine_c5v3, u128 n60)",
+   "engine_result": "EXCLUDED",
+   "regen_seconds": 4.7,
+   "cert_sha256": "b49ca8e3c7005076a676c7057826394d1c83935b1558aebd4e76e0138e54b4df",
+   "status": "CERT_OK"
+  }
+ ]
+}

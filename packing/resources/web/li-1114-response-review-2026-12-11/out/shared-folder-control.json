@@ -1,0 +1,11 @@
+{
+ "note": "Control of amendment 3: two processes of the first-pass driver in one work folder on different cases (the first 40 of the order and the last 40), on purpose.",
+ "total": {
+  "cases": 80,
+  "digest_equal_and_accept": 48,
+  "digest_differs_and_reject": 31,
+  "no_certificate": 1,
+  "digest_differs_and_accept": 0,
+  "digest_equal_and_reject": 0
+ }
+}
