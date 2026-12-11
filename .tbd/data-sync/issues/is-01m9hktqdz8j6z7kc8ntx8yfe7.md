@@ -3,9 +3,9 @@ type: is
 id: is-01m9hktqdz8j6z7kc8ntx8yfe7
 title: "Intake triage 2026-12-11: enter #1194 (exact degree-8 side of T-347 at n = 209) pending, watch reads"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: t1211b
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-11T03:54:55.807Z
-updated_at: 2026-12-11T04:42:51.908Z
+updated_at: 2026-12-11T04:43:52.636Z
 started_at: 2026-12-11T03:54:59.295Z
+closed_at: 2026-12-11T04:43:52.636Z
+close_reason: Merged as PR 1195; acknowledgement posted on issue 1194
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
