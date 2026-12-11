@@ -42127,7 +42127,7 @@ issues:
     opened: '2026-12-09'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports s(31) > 11956481/2000000 = 5.9782405, 481/2000000 above
       T-366's 2989/500: wlo2's rectangle measure of #1112 with its mass raised uniformly
@@ -42143,13 +42143,8 @@ issues:
         11956481/2000000, so s(31) > 5.9782405, by a wall-crossing extension of T-366's
         measure with 4,988 checked angle/side intervals.
       source: body
-      not_registered: >-
-        Triage is pending. The archive is not yet retained, and neither the extension
-        argument (the uniform mass raise, the reliance on T-366's capture inside the old
-        board, the symmetry reduction to two boundary scans) nor the boundary replay has
-        been reviewed or run here.
-      queued: true
-      bead: think-t6c0
+      register:
+      - T-379
     beads: [think-t6c0, think-4lqe]
     answer_bead: think-t6c0
     replies:
@@ -42188,14 +42183,17 @@ issues:
       as a first mathematical review that found no gap, passes on the review's three
       packaging points (the ISSUE.md line of SHA256SUMS, the two unlisted prebuilt
       executables, and the 4,988 intervals published as a count and one digest), and
-      answers the author's notes on #1163 and #1127.
+      answers the author's notes on #1163 and #1127. On 10 December the register entered
+      the result as T-379 (V3/C3, S3) on that review: the wall-crossing squares confirmed
+      by the review's clean-room programs, the squares inside the old board resting on
+      T-366. No reply on the issue has stated the id yet.
   - number: 1185
     title: 's(161) > 12.8646284261 and s(188) > 13.86450228'
     author: JoostdeWinter
     opened: '2026-12-10'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports two strict lower bounds, s(161) > 128646284261/10000000000
       and s(188) > 346612557/25000000, each above T-375's verified bound at its count, by
@@ -42203,7 +42201,7 @@ issues:
       nonnegative density of total mass n - 1/1000000000 of which every unit square in
       the board captures at least 1. The report gives a full replay of about 85 minutes
       by the author. OpenAI GPT 6.2 Sol is credited with AI assistance.
-    read_through: '2026-12-10T17:56:25Z'
+    read_through: '2026-12-10T20:35:23Z'
     results:
     - key: n161-lower-128646284261-over-10000000000
       claim: >-
@@ -42211,25 +42209,35 @@ issues:
         of side 128646284261/10000000000, so s(161) > 12.8646284261, which is
         8284261/10000000000 = 0.0008284261 above T-375's verified 64319/5000 = 12.8638.
       source: body
-      not_registered: >-
-        Triage is pending. The archive is not yet retained, and neither the density
-        construction nor its replay has been reviewed or run here.
-      queued: true
-      bead: think-kv87
+      register:
+      - T-380
     - key: n188-lower-346612557-over-25000000
       claim: >-
         One hundred eighty-eight unit squares with disjoint interiors do not fit in a
         square of side 346612557/25000000, so s(188) > 13.86450228, which is
         20057/25000000 = 0.00080228 above T-375's verified 138637/10000 = 13.8637.
       source: body
-      not_registered: >-
-        Triage is pending. The archive is not yet retained, and neither the density
-        construction nor its replay has been reviewed or run here.
-      queued: true
-      bead: think-kv87
+      register:
+      - T-380
     beads: [think-kv87, think-wcnv]
     answer_bead: think-kv87
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1185#issuecomment-7596095613
+      date: '2026-12-10'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n161-lower-128646284261-over-10000000000
+      - result: n188-lower-346612557-over-25000000
+      beads: [think-kv87]
+    - url: https://github.com/jlevy/squares/issues/1185#issuecomment-7599653061
+      date: '2026-12-10'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n161-lower-128646284261-over-10000000000
+      - result: n188-lower-346612557-over-25000000
+      beads: [think-kv87]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -42244,4 +42252,21 @@ issues:
       reported and verified lower bound, 64319/5000 at 161 and 138637/10000 at 188, and
       the gains the issue states, 0.0008284261 and 0.00080228, are exact. Both upper
       bounds are the grid's, 13 and 14. The archive was pinned from Git objects and its
-      member list read; nothing in it was executed or reviewed at triage.
+      member list read; nothing in it was executed or reviewed at triage. The
+      acknowledgement of 10 December (issuecomment-7596095613, 18:22:56Z) states the
+      filing with its pin, digest and suggested credit and the two exact gains over
+      T-375, says nothing has been checked and neither bound is in the register, and
+      names think-kv87 with a mathematical review to come first. The follow-up of the
+      same day (issuecomment-7599653061, 20:35:23Z) links
+      docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md as having
+      found no gap: both bounds decided by separately written programs from the two
+      shipped field files over the whole pose space (576 of 576 cells at 161, 676 of 676
+      at 188), using neither the construction chain nor T-375, with verify.py replayed
+      from source and the chain read, not re-derived. It says neither bound is in the
+      register yet and that the import, on think-kv87, waits on the maintainer's
+      decisions on how the record is scored and worded, names no register entry, and
+      passes on one packaging note: the archive carries no licence file, the
+      Hosono-derived base density travelling without the HOSONO-LICENSE the earlier
+      n31-wall-extension.zip carried. Later on 10 December the register entered both
+      bounds as T-380 (V3/C3, S3) on that review's clean-room decision. No reply on the
+      issue has stated the id yet.

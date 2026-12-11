@@ -2891,3 +2891,23 @@ repositories:
       pull request #1184 and its one commit, which records two watch reads in
       intake-watch.yaml alone. It registers no result, and main retains it. Nothing to
       import.
+  - url: https://github.com/jlevy/squares
+    read_through: 1da06d14273613693fcf648894777f3e658e44de
+    read_on: '2026-12-10'
+    note: >-
+      Main through #1187: the seven commits of 10 December past the 2ac7b1d read, the
+      merged pull requests #1186 and #1187 with their branches. #1186 enters issue #1185
+      with triage pending and two result keys and records two watch reads, and #1187 adds
+      the stage 4 review of that issue's bounds at 161 and 188 with its packet. Neither
+      registers a result, and main retains all of it. Nothing to import.
+  - url: https://github.com/jlevy/squares
+    read_through: 8c88184c8feb15ca644fb9f8de76da976ab5b0bf
+    read_on: '2026-12-11'
+    note: >-
+      Main through #1189: the five commits of 10 December past the 1da06d1 read, the
+      merged pull request #1189 and its four commits. It registers T-379 (issue #1177's
+      bound at 31), T-380 (issue #1185's bounds at 161 and 188) and T-381 (three
+      restricted exclusions at 20 from issue #1055), each at V3/C3, documents the row at
+      295, and leaves result-requests.yaml as it was. Main retains all of it; the request
+      entries of #1177 and #1185 follow in this change, and #1055's entry still lists its
+      restricted results as queued with no register link. Nothing to import.
