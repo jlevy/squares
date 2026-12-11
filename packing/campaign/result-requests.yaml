@@ -42401,7 +42401,7 @@ issues:
       quarter turn about the box centre, exactly in that field. The issue says this is the
       same packing as T-347, not a new one, and claims no optimality. Claude (Claude Code)
       assistance is disclosed by the commit's trailer.
-    read_through: '2026-12-11T03:55:31Z'
+    read_through: '2026-12-11T04:47:05Z'
     results:
     - key: n209-t347-degree-8-exact-side
       claim: >-
@@ -42415,13 +42415,34 @@ issues:
         the centre square.
       source: body
       not_registered: >-
-        Triage is pending. The three files are pinned and not yet retained, and neither
-        the exact form nor either checker has been reviewed or run here.
+        Triage is pending and the three files are pinned, not retained. The stage 4
+        review of 11 December
+        (docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md, receipts in
+        packing/resources/web/evand-1194-review-2026-12-11/) found no gap: it decided the
+        polynomials, the feasibility of the 209 squares and the quarter-turn invariance
+        in exact arithmetic with a clean-room checker, and replayed the source's
+        verify_exact.py and verify_sym.py. The import waits on the owner's decision on
+        how an exact side about 1.5e-19 below T-347's rational one is recorded
+        (think-9u52).
       queued: true
       bead: think-9u52
     beads: [think-9u52, think-j0wt]
     answer_bead: think-9u52
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1194#issuecomment-7610115990
+      date: '2026-12-11'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n209-t347-degree-8-exact-side
+      beads: [think-9u52]
+    - url: https://github.com/jlevy/squares/issues/1194#issuecomment-7610173663
+      date: '2026-12-11'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n209-t347-degree-8-exact-side
+      beads: [think-9u52]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: evand/square-packing at 412e53061de276471314532b26aeb777939f2f20
@@ -42450,4 +42471,28 @@ issues:
       whether a side 1.5e-19 smaller changes the reported or verified bound at 209 or
       enters as an exact-side entry beside T-347, as T-376 and T-377 stand beside T-187
       and T-271, is not decided here. The files were pinned from Git objects of a clone
-      made without a checkout; nothing in them was executed or reviewed at triage.
+      made without a checkout; nothing in them was executed or reviewed at triage. The
+      acknowledgement of 11 December (issuecomment-7610115990, 04:43:49Z) states the
+      filing with its pin, the three files' sizes and digests and the suggested credit,
+      the comparison with T-347's rational side and the dilation, and that the filing is
+      recorded as the same packing as T-347; it says nothing has been checked and no
+      exact form is in the register, and names think-9u52 with a mathematical review to
+      come first. The follow-up of the same day (issuecomment-7610173663, 04:47:05Z)
+      links docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md as having
+      found no gap: f irreducible of degree 8, p the minimal polynomial of the side and
+      S* its only root in the stated interval; all 836 wall conditions (56 touching, 780
+      strict) and all 21,736 pairs (576 touching, 21,160 strict) decided; the quarter
+      turn exact with 52 orbits of four and the centre square; the author's counts
+      1236, 4860 and 21048 rebuilt; all in Q[t]/f by a checker written and frozen before
+      the source's programs were read, with verify_exact.py and verify_sym.py then
+      replayed from the pinned commit. It passes on three notes: the exact form has the
+      576 contacts of T-347's regularized view and is not coordinate-identical to
+      T-347's own certificate, 56 squares differing by up to 0.079 in centre position;
+      "no rattler" holds for coordinates, while twelve squares in three orbits of four
+      can each still translate alone by a small amount, and whether a joint motion
+      lowers the side was not attempted; and the base form
+      runs/exact-cur/s209_1210/cand.minpoly.json is not in the pinned commit, whose
+      EXACT_FORMS.md still lists 209 as open. It says nothing is in the register yet
+      and that the import, on think-9u52, waits on the maintainer's decision about how
+      an exact side 1.5e-19 below the registered rational one is recorded, and names no
+      register entry.
