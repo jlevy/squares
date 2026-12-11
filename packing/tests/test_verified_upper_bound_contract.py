@@ -90,6 +90,38 @@ DECLARED_CONSUMER_TREES = {
 }
 
 DECLARED_CONSUMERS = {
+    "packing/devtools/assemble_n1024_lower_bounds.py": (
+        "computes universal exact lower bounds for n = 325..1024 and compares them against "
+        "each count's verified upper ceiling only to confirm lower <= ceiling; never reads "
+        "verified_upper_bound as s(n)"
+    ),
+    "packing/devtools/audit_n1024_sources.py": (
+        "inventories candidate upper-bound sources for n = 325..1024 and distinguishes "
+        "verified ceilings from reported/claim-only upper bounds; never equates a ceiling "
+        "with s(n)"
+    ),
+    "packing/devtools/render_n1024_cases.py": (
+        "writes staged SquarePackingCase/v2 records for n = 325..1024 where "
+        "verified_upper_bound records the certified two-route witness ceiling (never s(n)) "
+        "separately from reported_upper_bound and notes any trailing ceiling explicitly"
+    ),
+    "packing/tests/test_assemble_n1024_lower_bounds.py": (
+        "checks lower-bound assembly against ceilings and parity fixtures; treats "
+        "verified_upper_bound strictly as an upper ceiling, never s(n)"
+    ),
+    "packing/tests/test_audit_n1024_sources.py": (
+        "tests the n = 325..1024 source inventory's separation between verified ceilings "
+        "and reported upper bounds; never reads verified_upper_bound as s(n)"
+    ),
+    "packing/tests/test_n1000_scaling_contracts.py": (
+        "checks 4-digit SquarePackingCase/v2 schema compatibility with synthetic fixtures "
+        "carrying verified_upper_bound as an upper ceiling, never s(n)"
+    ),
+    "packing/tests/test_render_n1024_cases.py": (
+        "tests staged n = 325..1024 case-record and HTML generation, verifying that "
+        "verified_upper_bound stores only the certified ceiling and stays distinct from "
+        "reported_upper_bound and s(n)"
+    ),
     "packing/devtools/regularize_evand.py": (
         "the regularization driver reads each case's verified bound as U, the ceiling a "
         "regularized view's exact side is compared with (policy rows 3 and 4), held exactly: "
@@ -978,11 +1010,13 @@ def _consumer_paths(root: Path) -> list[Path]:
         parent = Path(directory)
         # Dot-directories hold vendored agent skills and tooling state, not our prose.
         # Mutate this list before os.walk descends: filtering the resulting files is late.
+        # Skip gitignored local object-storage hydrations and preview trees (OR-18).
         subdirectories[:] = [
             name
             for name in sorted(subdirectories)
             if name not in SKIPPED_PARTS
             and not name.startswith(".")
+            and (parent / name).relative_to(root).parts[:3] != ("packing", "storage", "local")
             and not stat.S_ISLNK((parent / name).lstat().st_mode)
         ]
         for name in sorted(filenames):
@@ -991,7 +1025,7 @@ def _consumer_paths(root: Path) -> list[Path]:
                 path.suffix not in SEARCHED_SUFFIXES
                 or name in SKIPPED_PARTS
                 or name.startswith(".")
-                or re.fullmatch(r"n-\d{3}\.md", name)
+                or re.fullmatch(r"n-\d{3,4}\.md", name)
             ):
                 continue
             metadata = path.lstat()

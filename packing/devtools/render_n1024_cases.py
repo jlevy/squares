@@ -56,7 +56,6 @@ from jsonschema_rs import Draft202012Validator
 from strif import atomic_output_file
 
 from devtools import assemble_n1024_lower_bounds as lower_bounds
-from devtools import audit_n1024_sources as audit
 from devtools import build_atlas_pose_bundle as pose_bundle
 from devtools import check_basic_bounds, render_overview
 from devtools import render_frontier_page as frontier
@@ -89,6 +88,7 @@ SCHEMA_REGULARIZATION_GENERATORS: frozenset[str] = frozenset(
         "regularize_grid_slack/1",
         "regularize_grid_slack/2",
         "regularize_grid_slack/3",
+        "regularize_grid_blocks/1",
         "regularize_local_stencil/1",
         "regularize_local_stencil/2",
     }
@@ -435,7 +435,7 @@ def build_case_frontmatter(
     source_reviewed: str = SOURCE_REVIEWED_DEFAULT,
 ) -> dict[str, Any]:
     """Build a schema-valid `SquarePackingCase/v2` `packing` payload for one count `n`."""
-    k = audit.ceil_sqrt(n)
+    k = math.isqrt(n - 1) + 1
     tier = str(witness_entry.get("source_tier") or "grid")
     scalar_kind = str(witness_entry.get("kind") or "rational")
     side_exact_raw = str(witness_entry.get("side_exact") or str(k))

@@ -38,7 +38,6 @@ from typing import Any
 import yaml
 from strif import atomic_output_file
 
-from cases.gobel_offcentre import packing as offcentre_packing
 from devtools import goebel_construction as goebel
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -299,11 +298,22 @@ def hosono_t180_lower_bound(
         return best, best_idx
 
 
+def _offcentre_admits(a: int, b: int) -> bool:
+    """Friedman off-centre admissibility (`a - 1/2 < b/sqrt(2) < a + 1/2`), matching
+    `cases.gobel_offcentre.packing.admits` without pulling `cases/` into `devtools/`."""
+    return a >= 1 and b >= 1 and (2 * a - 1) ** 2 < 2 * b * b < (2 * a + 1) ** 2
+
+
+def _offcentre_count(a: int, b: int) -> int:
+    """Friedman off-centre count `2a^2 + 4a + b^2 + 1` (matches `cases.gobel_offcentre`)."""
+    return 2 * a * a + 4 * a + b * b + 1
+
+
 def build_friedman_offcentre_table(n_max: int) -> tuple[goebel.Form | None, ...]:
     """Compute Friedman's off-centre family (with deletion) up to `n_max`.
 
-    Uses `cases.gobel_offcentre.packing.admits` and `.count` directly: each member
-    packs `n = 2a^2 + 4a + b^2 + 1` squares in side `a + 3/2 + (b/2)*sqrt(2)`.
+    Matches `cases.gobel_offcentre.packing.admits` and `.count`: each member packs
+    `n = 2a^2 + 4a + b^2 + 1` squares in side `a + 3/2 + (b/2)*sqrt(2)`.
     Building up to `limit = max(n_max + 500, (ceil_sqrt(n_max) + 2) ** 2)` guarantees
     that every member with side <= `ceil_sqrt(n_max) + 1` is included before deletion.
     """
@@ -319,10 +329,7 @@ def build_friedman_offcentre_table(n_max: int) -> tuple[goebel.Form | None, ...]
         )
         for a in range(1, a_max + 1)
         for b in range(1, b_max + 1)
-        if (
-            offcentre_packing.admits(a, b)
-            and (member_n := offcentre_packing.count(a, b)) <= limit
-        )
+        if _offcentre_admits(a, b) and (member_n := _offcentre_count(a, b)) <= limit
     ]
     return goebel.least_table(forms, limit)
 

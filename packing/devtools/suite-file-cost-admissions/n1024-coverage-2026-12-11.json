@@ -1,0 +1,179 @@
+{
+  "schema": "packing.squares:TestFileCosts/2",
+  "shard": null,
+  "provenance": {},
+  "exit_status": 0,
+  "tests": 205,
+  "seconds": 138.916,
+  "files": [
+    {
+      "file": "packages/workbench/tests/test_build_candidate_cache.py",
+      "tests": 3,
+      "seconds": 2.859
+    },
+    {
+      "file": "packing/tests/test_assemble_n1024_baselines.py",
+      "tests": 10,
+      "seconds": 27.98
+    },
+    {
+      "file": "packing/tests/test_assemble_n1024_lower_bounds.py",
+      "tests": 10,
+      "seconds": 4.233
+    },
+    {
+      "file": "packing/tests/test_assemble_n1024_packings.py",
+      "tests": 7,
+      "seconds": 0.864
+    },
+    {
+      "file": "packing/tests/test_atlas_canvas_renderer.py",
+      "tests": 5,
+      "seconds": 0.764
+    },
+    {
+      "file": "packing/tests/test_atlas_pose_bundle.py",
+      "tests": 32,
+      "seconds": 20.985
+    },
+    {
+      "file": "packing/tests/test_audit_n1024_sources.py",
+      "tests": 23,
+      "seconds": 0.736
+    },
+    {
+      "file": "packing/tests/test_color_spatial_bucketing.py",
+      "tests": 5,
+      "seconds": 2.887
+    },
+    {
+      "file": "packing/tests/test_frontend_scaling_unblockers.py",
+      "tests": 4,
+      "seconds": 6.095
+    },
+    {
+      "file": "packing/tests/test_frontier_n1024.py",
+      "tests": 5,
+      "seconds": 20.248
+    },
+    {
+      "file": "packing/tests/test_n1000_scaling_contracts.py",
+      "tests": 30,
+      "seconds": 0.031
+    },
+    {
+      "file": "packing/tests/test_n1024_validation_readiness.py",
+      "tests": 21,
+      "seconds": 1.265
+    },
+    {
+      "file": "packing/tests/test_regularize_grid_blocks.py",
+      "tests": 10,
+      "seconds": 10.729
+    },
+    {
+      "file": "packing/tests/test_regularize_n1024_batch.py",
+      "tests": 7,
+      "seconds": 1.879
+    },
+    {
+      "file": "packing/tests/test_render_n1024_cases.py",
+      "tests": 5,
+      "seconds": 14.628
+    },
+    {
+      "file": "packing/tests/test_render_poster_n1024.py",
+      "tests": 7,
+      "seconds": 0.337
+    },
+    {
+      "file": "packing/tests/test_site_horizons.py",
+      "tests": 6,
+      "seconds": 1.636
+    },
+    {
+      "file": "packing/tests/test_site_n1024_wiring.py",
+      "tests": 7,
+      "seconds": 20.706
+    },
+    {
+      "file": "packing/tests/test_storage_sync.py",
+      "tests": 8,
+      "seconds": 0.054
+    }
+  ],
+  "module_scope": {
+    "requested_files": [
+      "packages/workbench/tests/test_build_candidate_cache.py",
+      "packing/tests/test_assemble_n1024_baselines.py",
+      "packing/tests/test_assemble_n1024_lower_bounds.py",
+      "packing/tests/test_assemble_n1024_packings.py",
+      "packing/tests/test_atlas_canvas_renderer.py",
+      "packing/tests/test_atlas_pose_bundle.py",
+      "packing/tests/test_audit_n1024_sources.py",
+      "packing/tests/test_color_spatial_bucketing.py",
+      "packing/tests/test_frontend_scaling_unblockers.py",
+      "packing/tests/test_frontier_n1024.py",
+      "packing/tests/test_n1000_scaling_contracts.py",
+      "packing/tests/test_n1024_validation_readiness.py",
+      "packing/tests/test_regularize_grid_blocks.py",
+      "packing/tests/test_regularize_n1024_batch.py",
+      "packing/tests/test_render_n1024_cases.py",
+      "packing/tests/test_render_poster_n1024.py",
+      "packing/tests/test_site_horizons.py",
+      "packing/tests/test_site_n1024_wiring.py",
+      "packing/tests/test_storage_sync.py"
+    ],
+    "keyword": "",
+    "markexpr": "",
+    "collection_patterns": {
+      "python_files": [
+        "test_*.py"
+      ],
+      "python_classes": [
+        "Test"
+      ],
+      "python_functions": [
+        "test"
+      ]
+    },
+    "collection_overrides": [],
+    "collection_controls": {
+      "ignore": [],
+      "ignore_glob": [],
+      "deselect": [],
+      "confcutdir": null,
+      "noconftest": false,
+      "pyargs": false,
+      "keepduplicates": false,
+      "lf": false,
+      "stepwise": false,
+      "stepwise_skip": false,
+      "setuponly": false,
+      "setupplan": false,
+      "collectonly": false
+    },
+    "collected_tests": {
+      "packages/workbench/tests/test_build_candidate_cache.py": 3,
+      "packing/tests/test_assemble_n1024_baselines.py": 10,
+      "packing/tests/test_assemble_n1024_lower_bounds.py": 10,
+      "packing/tests/test_assemble_n1024_packings.py": 7,
+      "packing/tests/test_atlas_canvas_renderer.py": 5,
+      "packing/tests/test_atlas_pose_bundle.py": 32,
+      "packing/tests/test_audit_n1024_sources.py": 23,
+      "packing/tests/test_color_spatial_bucketing.py": 5,
+      "packing/tests/test_frontend_scaling_unblockers.py": 4,
+      "packing/tests/test_frontier_n1024.py": 5,
+      "packing/tests/test_n1000_scaling_contracts.py": 30,
+      "packing/tests/test_n1024_validation_readiness.py": 21,
+      "packing/tests/test_regularize_grid_blocks.py": 10,
+      "packing/tests/test_regularize_n1024_batch.py": 7,
+      "packing/tests/test_render_n1024_cases.py": 5,
+      "packing/tests/test_render_poster_n1024.py": 7,
+      "packing/tests/test_site_horizons.py": 6,
+      "packing/tests/test_site_n1024_wiring.py": 7,
+      "packing/tests/test_storage_sync.py": 8
+    },
+    "deselected_tests": 0
+  }
+}
