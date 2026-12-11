@@ -42386,3 +42386,68 @@ issues:
       bounds as T-380 (V3/C3, S3) on that review's clean-room decision. The final reply of
       11 December (issuecomment-7606222275) reported T-380 (V3/C3, confirmed) live on
       squaremath.org and closed the issue.
+  - number: 1194
+    title: 's(209): exact algebraic side (degree 8) and an exactly four-fold symmetric configuration for T-347: registration request'
+    author: evand
+    opened: '2026-12-11'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Evan Daniel reports an exact form of the packing registered as T-347 (#1135) at
+      n = 209: its side S* is the unique root, in a stated interval of width 2e-25, of a
+      stated degree-8 integer polynomial, about 1.5e-19 below T-347's rational side, with
+      all 209 centres in one degree-8 field and the configuration invariant under a
+      quarter turn about the box centre, exactly in that field. The issue says this is the
+      same packing as T-347, not a new one, and claims no optimality. Claude (Claude Code)
+      assistance is disclosed by the commit's trailer.
+    read_through: '2026-12-11T03:55:31Z'
+    results:
+    - key: n209-t347-degree-8-exact-side
+      claim: >-
+        The exact algebraic side of T-347 is S* = 14.94132244125930069652396770201498...,
+        the unique root of x^8 - 68x^7 + 1905x^6 - 28450x^5 + 243533x^4 - 1160952x^3 +
+        2346759x^2 + 2406990x - 14142262 in a stated interval of width 2e-25, about
+        1.4941e-19 below T-347's rational side, so s(209) <= S*. All 209 centres lie in
+        K = Q[t]/f with f of degree 8 and t the tangent of half the one tilt angle, and
+        the configuration, the regularized view of #1135 made exact, is invariant under
+        the quarter turn (x, y) -> (S* - y, x) exactly in K: 52 orbits of four squares and
+        the centre square.
+      source: body
+      not_registered: >-
+        Triage is pending. The three files are pinned and not yet retained, and neither
+        the exact form nor either checker has been reviewed or run here.
+      queued: true
+      bead: think-9u52
+    beads: [think-9u52, think-j0wt]
+    answer_bead: think-9u52
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: evand/square-packing at 412e53061de276471314532b26aeb777939f2f20
+      (2026-12-11T03:08:55Z), the head of main at this read, three files.
+      search/packer/candidates/s209_1204_sym.minpoly.json: Git blob
+      6dcb53336fbfb46d33fc59ea6f7f57e8b8b0621d, 100,544 bytes, SHA-256
+      18c86ffee92bac751300be6705db44450ab178a5f882546b738ee67c797b279c.
+      search/exact/verify_exact.py: Git blob 28bf54710e05e92c1788e57014425217ba1a4692,
+      10,735 bytes, SHA-256
+      a0f38ca87c13c7e1b1d6ca99d69adea47df6008a645e3b4dbb79e8e0af35bab4.
+      search/exact/verify_sym.py: Git blob d73b41ba54faf38cceabcfcbb9d533517c2981b8, 4,406
+      bytes, SHA-256 c4869f522ca803e0d9c660c21e624d7b9bdc9dc8aee323e7e98497d782007779. All
+      three digests match the issue's table. The repository's LICENSE is MIT (Evan
+      Daniel). Suggested credit, as the issue asks: Evan Daniel. One result key holds both
+      statements, the exact side and the exact symmetric configuration, as #1163's keys
+      hold a side with its coordinate field; whether the symmetry is recorded apart is for
+      the import. Compared with the register by exact value: n = 209 holds T-347 as
+      reported and verified upper bound,
+      3735330610314825174168345231607/250000000000000000000000000000, with
+      algebraic_degree 1 and no minimal polynomial. That side exceeds the upper end of the
+      issue's interval by 298826248826026721703/(2*10^39), about 1.49413124e-19, and the
+      lower end by about 1.49413324e-19; the first is 1.0000007e-20 of the side, the
+      dilation the issue names. The stated polynomial changes sign across the interval,
+      which is arithmetic on the issue's numbers and not a check of the packing. The claim
+      is of the same arrangement at its undilated side, so it is no new arrangement, and
+      whether a side 1.5e-19 smaller changes the reported or verified bound at 209 or
+      enters as an exact-side entry beside T-347, as T-376 and T-377 stand beside T-187
+      and T-271, is not decided here. The files were pinned from Git objects of a clone
+      made without a checkout; nothing in them was executed or reviewed at triage.
