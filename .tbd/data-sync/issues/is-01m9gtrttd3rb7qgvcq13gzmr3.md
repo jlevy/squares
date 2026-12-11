@@ -3,9 +3,9 @@ type: is
 id: is-01m9gtrttd3rb7qgvcq13gzmr3
 title: "Intake triage 2026-12-10: record the two replies on #1185, fix stale not_registered wording on #1177 and #1185, watch read of main"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: t1210e
 labels: []
 dependencies: []
@@ -13,8 +13,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-10T20:36:59.341Z
-updated_at: 2026-12-11T00:18:12.630Z
+updated_at: 2026-12-11T00:19:09.641Z
 started_at: 2026-12-10T20:37:02.881Z
+closed_at: 2026-12-11T00:19:09.640Z
+close_reason: Merged as PR 1188
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
