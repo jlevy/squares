@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 46
+version: 47
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -42,7 +42,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T09:55:45.696Z
+updated_at: 2026-12-11T10:18:43.839Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -81,3 +81,4 @@ started_at: 2026-12-02T04:59:30.756Z
 - Open for the owner: credit given the account difference; treatment of Kaggle side-only values (bbarclay6 at 264 is 0.0017 lower, no coordinates).
 - Blind review of 1198 merged as PR 1200 (b7328f4097), CI 16 success / 53 skipped: both bounds accepted; all pairs and walls decided in exact rationals by a clean-room checker; both are new arrangements against the register; about 12 CPU-minutes. Follow-up posted (issuecomment-7613644424), asking the author to confirm the second account. Lane t1211e recording the replies (branch claude/intake-2026-12-11-replies-1198). Import think-79k7 held for the owner (credit, Kaggle values, scoring, V/C rungs with one system family on both sides).
 - PR 1201 merged: the two replies on 1198, the review citation and a watch read of main are recorded; entry stays pending.
+- PR 1202 merged: watch reads of de Winter 4993a091 (registration-note wording only; no pinned file changed) and main. Follow-up on 1112 (T-366 superseded by T-379) held with the other six for the owner.
