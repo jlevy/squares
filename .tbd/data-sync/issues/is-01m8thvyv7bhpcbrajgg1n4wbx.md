@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 56
+version: 57
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -47,7 +47,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T22:50:28.603Z
+updated_at: 2026-12-11T23:27:03.248Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -93,3 +93,4 @@ started_at: 2026-12-02T04:59:30.756Z
 - The final comment on 1194 was posted damaged (shell-expanded dollar signs); not edited by this session.
 - Issue 1114: author commented 16:45Z on 11 Dec answering the 2 December review and asking for a replay of board 1113/200 and a rung reconsideration. Comment and asks recorded (PR 1208 merged); acknowledgement posted. Re-review lane r1114b running on claude/intake-2026-12-11-rereview-1114, capped at 30 CPU-hours, notes on think-qc5k. The reply itself is still to be recorded (do it with the re-review follow-up).
 - Re-review of the 1114 response merged as PR 1209 (e27a1b079d), CI 16 success / 53 skipped. Board 1113/200 replayed in full with the producer's code (13,755 of 13,755 certificates regenerated with matching digests and accepted by e1check; five cases from a second pass after a fault in the reviewer's driver), 8.7 CPU-hours; clean-room sample of 756 cases all accepted; F1, F2, F4 to F7 closed, F3 partly (Lean build read only), F8 stands. About 20.3 CPU-hours; item at about 29 of 40. Follow-up posted (issuecomment-7637596014) with four questions to the author. Lane t1211j recording the replies. T-384 unchanged; rung decisions are the owner's (think-qc5k).
+- PR 1210 merged: the two replies on 1114 and the re-review citation recorded; replay ask marked done (run and reported; completeness and rung stay with the owner), rung ask queued.
