@@ -1,0 +1,5 @@
+778884d09f88ce159ea2cea2134d30fb14bf01bf58fc9e69c6f3d77433da8168  ./CREDITS.md
+c51886c0f7e6724a7d89fc22cb237a1688ba1bbff04cb21a13b8e1a01fb15578  ./LICENSE
+a0f38ca87c13c7e1b1d6ca99d69adea47df6008a645e3b4dbb79e8e0af35bab4  ./search/exact/verify_exact.py
+c4869f522ca803e0d9c660c21e624d7b9bdc9dc8aee323e7e98497d782007779  ./search/exact/verify_sym.py
+18c86ffee92bac751300be6705db44450ab178a5f882546b738ee67c797b279c  ./search/packer/candidates/s209_1204_sym.minpoly.json

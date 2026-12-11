@@ -6275,7 +6275,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-11'
   status: live
 - path: cases/21.html
   canonical: cases/21.html
@@ -28638,6 +28638,37 @@ urls:
     - packing/resources/web/de-winter-1060-1063-2026-11-21/lower/D/claims-final.csv.gz
     - packing/resources/web/de-winter-1060-1063-2026-11-21/lower/review-dependencies/README.md
     - docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md
+- path: result/t-389.html
+  canonical: result/t-389.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-11'
+  lastmod: '2026-12-11'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 209
+    established: null
+    attribution:
+      source_keys:
+      - '[Daniel n209 exact side 2026-12-11]'
+      published: '2026-12-11'
+    builds_on: null
+    evidence:
+    - E-n209-evand-1194-exact-report
+    - E-n209-evand-1194-review-exact-replay
+    artifacts:
+    - packing/resources/web/evand-1194-n209-exact-2026-12-11/README.md
+    - packing/resources/web/evand-1194-n209-exact-2026-12-11/acquisition/sources.json
+    - packing/resources/web/evand-1194-n209-exact-2026-12-11/source/search/packer/candidates/s209_1204_sym.minpoly.json.gz
+    - packing/resources/web/evand-1194-review-2026-12-11/README.md
+    - packing/resources/web/evand-1194-review-2026-12-11/out/check.json
+    - packing/resources/web/evand-1194-review-2026-12-11/out/identity.json
+    - packing/resources/web/evand-1194-review-2026-12-11/out/post.json
+    - docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md
 - path: results.html
   canonical: results.html
   kind: page

@@ -12687,3 +12687,104 @@ verifiers:
           opening any source program; r1114_sample.py and the Lean drivers ran after the
           freeze.
     note: Receipts in packing/resources/web/li-n26-1114-review-2026-12-02/out/.
+  - id: V-evand-1194-review-exact
+    program: r1194_check.py and r1194_exact.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room Python 3.14.7 standard-library verifier written and frozen before opening
+      any source checker for jlevy/squares#1194 (evand/square-packing s209_1204_sym.minpoly.json):
+      decides irreducibility of f and p modulo 3, real-root counts by Sturm chains, p as
+      minimal polynomial of S.in_K with unique root S* in S.interval, Galois group S_8 for
+      f and p across 301 primes below 2,000, all 836 wall conditions (56 touching, 780
+      strict) and all 21,736 unordered pairs (576 touching, 21,160 strict, 0 overlapping)
+      by exact separating axes and signs in K = Q[t]/(f) with no distance filter, exact
+      quarter-turn invariance (52 four-cycles plus fixed centre square 179), class split
+      (97 tilted, 112 axis-parallel), centre denominators (at most 16), and full rank
+      419/419 of the 464 contact equalities, backed by 68/68 self-tests (including 600
+      random pairs against exact polygon clipping) and 26/26 negative and symmetry controls.
+    source:
+    - packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_exact.py
+    - packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_check.py
+    - packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_controls.py
+    - packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_selftest.py
+    independence_record: docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md
+    independence:
+      read:
+      - mathematics
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          blind Stage 4 mathematical review lane r1194 (think-9u52), model tier "fable",
+          reasoning setting "high"
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          The source commit carries a Co-Authored-By trailer naming Claude Fable 5.2, the
+          same model family and tier as this reviewer (review F5). Independence is of code
+          and method: all four deciding programs were written from the mathematics and
+          frozen before any producer checker was opened, using separating axes on signs in
+          K and irreducibility modulo 3 rather than the producer's corner-vs-sideline
+          interval test.
+    note: >-
+      Frozen SHA-256 digests in
+      packing/resources/web/evand-1194-review-2026-12-11/frozen/checker-frozen-digests.txt;
+      receipts in out/check.json, out/controls.json, and out/selftest.json.
+  - id: V-evand-1194-review-post
+    program: r1194_identity_v2.py and r1194_post.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: premises
+    summary: >-
+      Post-freeze Python 3.14.7 standard-library comparison and audit scripts for
+      jlevy/squares#1194: compares the exact K configuration against T-347's rational
+      certificate (153 squares match to 6e-31 after dilation, 56 displaced up to 0.0794),
+      the source's regularized view (within 2.05e-19, 576/576 contacts), and the project's
+      regularized view (within 5.12e-19, 576/576 contacts); rebuilds the source's counts
+      (21,048; 1,236; 4,860) and 3,060 incidence equations; compares S* against T-347's
+      contracted side (1.83e-34 below) and solver decimals; and identifies twelve squares
+      in three quarter-turn orbits free to translate alone by 1e-30.
+    source:
+    - packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_identity_v2.py
+    - packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_post.py
+    independence_record: docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md
+    independence:
+      read:
+      - mathematics
+      - certificate-format
+      - producer-code
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          post-freeze audit in Stage 4 mathematical review lane r1194 (think-9u52), model
+          tier "fable", reasoning setting "high"
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written after the checker freeze and after reading the producer's checkers to
+          compare against main's standing T-347 files and rebuild the source's printed
+          counts; shares no code with the producer.
+    note: >-
+      Receipts in packing/resources/web/evand-1194-review-2026-12-11/out/identity.json and
+      out/post.json (with out/contraction-n209-T347.json from devtools.contraction_margin).
