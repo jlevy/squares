@@ -1,0 +1,16 @@
+{
+ "number": 1198,
+ "title": "Lowered upper bounds for n = 298 and n = 264",
+ "state": "open",
+ "created_at": "2026-12-11T06:22:44Z",
+ "updated_at": "2026-12-11T06:22:44Z",
+ "comments": 0,
+ "html_url": "https://github.com/jlevy/squares/issues/1198",
+ "body": "\n**Credit name.** Joost de Winter, Delft University of Technology.\n\n**Claim.**\n- n = 298: side 17.776880389306 (rounded up at 12 places). The record holds 17.77817459305202 (Kingbird catalogue). The gain is 0.001294.\n- n = 264: side 16.770288527716 (rounded up at 12 places). The record holds 16.7721683022601861 (Kodaj, JoeGun, Özden, de Winter). The gain is 0.00188.\n\nBoth record values are as listed at commit 3fb65d1 of jlevy/squares (11 December 2026). The exact rational sides are in the certificates.\n\n**Certificate.** Exact rational coordinates of all squares and the side, in the folders `n298` and `n264` of https://github.com/JoostdeWinter/square-packing. Each folder holds `nXXX_exact.json` (centre and unit edge direction of each square), `nXXX_witness.yaml` (Witness/v2, corners, rational), the 250-digit solution of the contact equations, a figure of the packing and a figure of the record and the new packing side by side.\n\n**Checking.** For each count:\n1. `verify_exact.py` (Python `fractions.Fraction`, separating-axis test): OK, 726 close pairs for 298 and 653 for 264.\n2. `check_area.py` (Python `fractions.Fraction`, area of the clipped intersection exactly 0): OK, same pairs.\n3. `packing-witness verify --rational-backend gmp` on the witness file (sqpack 0.2.0 at commit 1da06d1, Python 3.14.6): VERIFIED, method exact-algebraic, 44253 pairs tested for 298 and 34716 for 264.\nEach check takes seconds on one core. The two scripts share no code. The project's checker reads the witness file, which was written from the same exact coordinates.\n\n**Not done.** A proof of local or global optimality is missing. Both packings were optimized with linear programs over all squares and with random restarts. A linear program then found no first-order improvement. The contact equations were solved in 340-digit arithmetic (3171 equations for 298, 2419 for 264), and the rational sides are less than 2e-59 above these solutions.\n\n**Kaggle.** At 298, Cats and boxes reported 17.776880389376 on the \"Squares in Squares\" leaderboard (28 October 2026), without coordinates. This packing is 7.1e-11 below that value, so the two are probably the same local optimum. At 264, Cats and boxes reported 16.770288527750 (3.5e-11 above this packing, probably the same local optimum). bbarclay6 reported 16.768613161386, which is 0.0017 below this packing, also without coordinates.\n\n**Lineage and credit.** The 298 arrangement descends from the 299-square packing in my repository (T-333), which was built from public Kaggle packings in Asterios Panoras's compilation (prvsiyan, areebbb, jazivxt, alexchilton). The 264 arrangement is the same design one size smaller. The register's packings at 298 and 264 were not used.\n\n**AI assistance.** The search, optimization, high-precision solution and rational certificates were produced with Claude Opus 5.5 (Anthropic) under my direction.",
+ "user": {
+  "login": "JoostdeWinter641",
+  "id": 142662415
+ },
+ "author_association": "NONE",
+ "labels": []
+}
