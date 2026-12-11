@@ -2292,6 +2292,18 @@ review.
   manuscripts), supporting [T-386](../frontier/RESULTS.md) (`formalization`, `V0/C1`,
   `S3`).
 
+- **[Daniel n209 exact side 2026-12-11]** records Evan Daniel’s exact degree-8 algebraic
+  side ($p(x)$ irreducible of degree 8, Galois group $S_8$) and exact $C_4$ quarter-turn
+  symmetry (52 orbits of four plus centre square 179, all 209 centres in
+  $K = \mathbb{Q}[t]/(f_8)$) for the regularized view of `T-347` at $n = 209$,
+  [jlevy/squares#1194](https://github.com/jlevy/squares/issues/1194)
+  (`evand/square-packing@412e5306`, MIT, `s209_1204_sym.minpoly.json` 100,544 bytes
+  retained compressed in
+  [web/evand-1194-n209-exact-2026-12-11/](web/evand-1194-n209-exact-2026-12-11/README.md)),
+  supporting [T-389](../frontier/RESULTS.md) (`exact-side`, `V3/C3`, `S3`), with frozen
+  clean-room review programs and receipts in
+  [web/evand-1194-review-2026-12-11/](web/evand-1194-review-2026-12-11/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

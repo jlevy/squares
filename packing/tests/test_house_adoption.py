@@ -2684,6 +2684,16 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "Since 7 December 2026 the register also holds [`T-363`]",
         ),
     ),
+    (209, "T-347"): (
+        (
+            (
+                "E-n209-evand-1194-exact-report",
+                "E-n209-evand-1194-review-exact-replay",
+            ),
+            "[Daniel n209 exact side 2026-12-11]",
+            "## Exact Algebraic Side (T-389)",
+        ),
+    ),
     (227, "T-225"): (
         (
             (

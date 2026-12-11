@@ -1,0 +1,34 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "evand-1194-n209-exact",
+  "source_url": "https://github.com/evand/square-packing",
+  "source_ref": "412e53061de276471314532b26aeb777939f2f20",
+  "source_commit": "412e53061de276471314532b26aeb777939f2f20",
+  "retrieved_at_utc": "2026-12-11T10:08Z",
+  "git_scope": "Shallow checkout of evand/square-packing at commit 412e53061de276471314532b26aeb777939f2f20 (committed 2026-12-11T03:08:55Z, 's(209): exact form of the four-fold symmetric regularized view'), which Evan Daniel's issue jlevy/squares#1194 names. Retained: LICENSE and search/packer/candidates/s209_1204_sym.minpoly.json (100,544 bytes uncompressed, stored as deterministic gzip). CREDITS.md (identical to evand-issue1135-2026-12-05/source/CREDITS.md) and the two standalone source checkers (search/exact/verify_exact.py and search/exact/verify_sym.py) are pinned by commit and SHA-256 digest only. The blind Stage 4 review (docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md) independently decided every claim in exact arithmetic over Q[t]/(f) using clean-room Python 3.14.7 programs frozen in packing/resources/web/evand-1194-review-2026-12-11/ before opening any source checker, and separately replayed both source checkers.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Evan Daniel (LICENSE retained). CREDITS.md says the repository's work was produced with Claude (Anthropic) under human direction; commit 412e53061de276471314532b26aeb777939f2f20 carries a Co-Authored-By trailer naming Claude Fable 5.2 (review F5).",
+  "claims": [
+    "209 unit squares fit in a square of exact algebraic side S* = 14.94132244125930069652396770201498663914846..., the unique root in a stated rational interval of width 2e-25 (and the second of four real roots) of the irreducible degree-8 integer minimal polynomial p(x) = x^8 - 68x^7 + 1905x^6 - 28450x^5 + 243533x^4 - 1160952x^3 + 2346759x^2 + 2406990x - 14142262 (Galois group S_8), 1.494132244130133609e-19 below T-347's rational house side (1.829758927768e-34 below T-347 contracted to first contact at pair (12, 60)).",
+    "All 209 square centres lie in the degree-8 number field K = Q[t]/(f) with f(t) = t^8 + 2t^7 + 4t^6 + 14t^5 + 10t^4 + 4t^3 - 10t^2 - 8t - 1 (t* = -0.15725101710863185638971933..., tilt -17.873275533647834..., Galois group S_8), with one tilted class of 97 squares (u = t) and 112 axis-parallel squares (u = 0) and centre denominators at most 16, satisfying all 836 wall conditions (56 exact contacts) and 21,736 pair conditions (576 exact contacts) in K.",
+    "The configuration is invariant under the quarter turn (x, y) -> (S* - y, x) exactly in K (52 orbits of four squares plus fixed centre square 179), and is the exact algebraic realization of T-347's regularized view (within 5.12e-19 of the project's regularized view and 2.05e-19 of the source's, sharing all 576 pair contacts and 56 wall contacts; 56 of 209 squares differ from T-347's rational certificate by up to 0.0794 as loose squares moved into contact). Neither a new arrangement nor global optimality is claimed, and T-347 remains the standing rational house at n = 209."
+  ],
+  "scope": [
+    "LICENSE",
+    "CREDITS.md",
+    "search/exact/verify_exact.py",
+    "search/exact/verify_sym.py",
+    "search/packer/candidates/s209_1204_sym.minpoly.json"
+  ],
+  "pinned_only": [
+    {
+      "match": "CREDITS.md",
+      "reason": "Byte-identical to the copy already retained in evand-issue1135-2026-12-05.",
+      "identical_to": "packing/resources/web/evand-issue1135-2026-12-05/source/CREDITS.md"
+    },
+    {
+      "match": "search/exact/verify_*.py",
+      "reason": "The source's two standalone standard-library checkers (verify_exact.py, 10,735 bytes, and verify_sym.py, 4,406 bytes) pinned by commit and SHA-256 digest only; replayed during Stage 4 review, with independent clean-room verification retained in evand-1194-review-2026-12-11."
+    }
+  ]
+}

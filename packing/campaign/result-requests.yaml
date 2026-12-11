@@ -42392,15 +42392,17 @@ issues:
     opened: '2026-12-11'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      Evan Daniel reports an exact form of the packing registered as T-347 (#1135) at
-      n = 209: its side S* is the unique root, in a stated interval of width 2e-25, of a
-      stated degree-8 integer polynomial, about 1.5e-19 below T-347's rational side, with
-      all 209 centres in one degree-8 field and the configuration invariant under a
-      quarter turn about the box centre, exactly in that field. The issue says this is the
-      same packing as T-347, not a new one, and claims no optimality. Claude (Claude Code)
-      assistance is disclosed by the commit's trailer.
+      Evan Daniel's exact degree-8 algebraic realization and exact four-fold C_4 symmetry
+      (52 orbits of four plus centre square 179) for T-347's regularized view at n = 209
+      (minimal side polynomial p(x) of degree 8, Galois group S_8, all 209 centres in
+      K = Q[t]/(f_8), 97 tilted and 112 axis-parallel squares, 1.4941e-19 below T-347's
+      rational house side) is confirmed clean-room at V3/C3 (S3) by the blind Stage 4
+      review of 11 December 2026 and registered as T-389 (exact-side). Neither a new
+      arrangement nor global optimality is claimed, and T-347 remains the standing
+      rational house at n = 209. Claude (Claude Code / Claude Fable 5.2) assistance is
+      disclosed by CREDITS.md and the commit trailer.
     read_through: '2026-12-11T04:47:05Z'
     results:
     - key: n209-t347-degree-8-exact-side
@@ -42414,18 +42416,11 @@ issues:
         the quarter turn (x, y) -> (S* - y, x) exactly in K: 52 orbits of four squares and
         the centre square.
       source: body
-      not_registered: >-
-        Triage is pending and the three files are pinned, not retained. The stage 4
-        review of 11 December
-        (docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md, receipts in
-        packing/resources/web/evand-1194-review-2026-12-11/) found no gap: it decided the
-        polynomials, the feasibility of the 209 squares and the quarter-turn invariance
-        in exact arithmetic with a clean-room checker, and replayed the source's
-        verify_exact.py and verify_sym.py. The import waits on the owner's decision on
-        how an exact side about 1.5e-19 below T-347's rational one is recorded
-        (think-9u52).
-      queued: true
-      bead: think-9u52
+      register:
+      - T-389
+      evidence:
+      - E-n209-evand-1194-exact-report
+      - E-n209-evand-1194-review-exact-replay
     beads: [think-9u52, think-j0wt]
     answer_bead: think-9u52
     replies:
@@ -42495,7 +42490,11 @@ issues:
       EXACT_FORMS.md still lists 209 as open. It says nothing is in the register yet
       and that the import, on think-9u52, waits on the maintainer's decision about how
       an exact side 1.5e-19 below the registered rational one is recorded, and names no
-      register entry.
+      register entry. Later on 11 December the source certificate
+      s209_1204_sym.minpoly.json (100,544 bytes) was retained compressed in
+      packing/resources/web/evand-1194-n209-exact-2026-12-11/ and registered as T-389
+      (exact-side, V3/C3, S3, think-9u52), leaving T-347 as the standing rational house.
+      The Stage 7 final reply will be posted after merge and live deployment.
   - number: 1198
     title: Lowered upper bounds for n = 298 and n = 264
     author: JoostdeWinter641

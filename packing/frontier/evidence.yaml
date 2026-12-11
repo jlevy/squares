@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:FrontierEvidenceSet/v1
   schema: frontier-evidence.schema.yaml
   status: enforced
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-11'
 evidence:
   - id: E-n017-kleddamag-rational-upper
     claim: upper-bound
@@ -73526,3 +73526,83 @@ evidence:
       T-192) and n = 42 (274907/40000 = 6.872675, extending un-replayed mixed_n42_L68725).
       Recorded on the reported lane only at V0/C1; every verified lower bound is unchanged.
     source_reviewed: '2026-12-10'
+  - id: E-n209-evand-1194-exact-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 209
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Daniel n209 exact side 2026-12-11]'
+    certificate: packing/resources/web/evand-1194-n209-exact-2026-12-11/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      evand/square-packing at 412e53061de276471314532b26aeb777939f2f20
+      (2026-12-11T03:08:55Z), search/packer/candidates/s209_1204_sym.minpoly.json (100,544
+      bytes, SHA-256 18c86ffee92bac751300be6705db44450ab178a5f882546b738ee67c797b279c,
+      retained as deterministic gzip in web/evand-1194-n209-exact-2026-12-11/), reported on
+      jlevy/squares#1194, states that the exact algebraic side of T-347's regularized view
+      at n = 209 is S* = 14.94132244125930069652396770201498663914846..., the unique root
+      in a stated rational interval of width 2e-25 of the degree-8 integer polynomial
+      p(x) = x^8 - 68x^7 + 1905x^6 - 28450x^5 + 243533x^4 - 1160952x^3 + 2346759x^2 +
+      2406990x - 14142262, with all 209 centres in K = Q[t]/(f) (f of degree 8, 97 tilted
+      and 112 axis-parallel squares) and exact C_4 quarter-turn symmetry (52 orbits of four
+      plus centre square 179). No new arrangement or global optimality is claimed, and
+      T-347 remains the standing rational house. This entry records the external report;
+      independent clean-room verification is in E-n209-evand-1194-review-exact-replay.
+    source_reviewed: '2026-12-11'
+  - id: E-n209-evand-1194-review-exact-replay
+    claim: derived-structure
+    scope:
+      n_values:
+      - 209
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Daniel n209 exact side 2026-12-11]'
+    certificate: packing/resources/web/evand-1194-review-2026-12-11/out/check.json
+    replay: >-
+      Decompress
+      packing/resources/web/evand-1194-n209-exact-2026-12-11/source/search/packer/candidates/s209_1204_sym.minpoly.json.gz
+      and run the frozen clean-room Python 3.14.7 standard-library programs in
+      packing/resources/web/evand-1194-review-2026-12-11/programs/ (r1194_selftest.py,
+      r1194_check.py, r1194_controls.py, r1194_identity_v2.py, r1194_post.py) with -I.
+    replay_status: passed
+    verifiers:
+    - V-evand-1194-review-exact
+    - V-evand-1194-review-post
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          irreducibility of f and p modulo 3, Sturm real-root isolation (S* second of four
+          real roots of p, unique in S.interval of width 2e-25; t* third of four real roots
+          of f), characteristic polynomial and power rank 8 proving p minimal, Galois group
+          S_8 for f and p over 301 primes below 2,000, exact gap R - S* =
+          1.494132244130133609e-19 to T-347 and 1.829758927768e-34 below T-347 contracted
+          to first contact at pair (12, 60), all 836 wall conditions (56 identities, 780
+          strict) and all 21,736 pairs (576 identities, 21,160 strict, 0 overlapping) by
+          separating axes on signs in K with no distance filter, exact quarter-turn
+          permutation (52 four-cycles plus fixed centre square 179), class split (97 tilted,
+          112 axis-parallel) and centre denominators (<= 16), full rank 419/419 of the 464
+          contact equalities at three primes, identity against T-347's certificate and both
+          regularized views, rebuilt source counts (21,048; 1,236; 4,860) and 3,060
+          incidence equations, 68/68 self-tests, and 26/26 sharp and symmetry controls
+    limitations: >-
+      Run on 11 December 2026 by the blind Stage 4 mathematical review lane r1194
+      (Claude Fable 5.2, think-9u52) with clean-room Python 3.14.7 standard-library
+      programs frozen before opening any source checker; both producer checkers
+      (verify_exact.py, verify_sym.py) were also replayed separately. Shares system family
+      with the producer's commit trailer (review F5); independence is of code and method.
+      Trusts CPython 3.14.7 integers and fractions. Establishes no unrestricted lower bound,
+      rigidity (twelve squares in three orbits still translate alone by 1e-30; review F3),
+      or global optimality for s(209).
+    source_reviewed: '2026-12-11'

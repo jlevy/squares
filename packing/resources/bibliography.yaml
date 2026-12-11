@@ -7023,6 +7023,27 @@ sources:
       formalization." No committed build log at 07ca7183; awaits ~1-2 min local Lean
       4.36.0 build. Blind Stage 4 review in
       docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md.
+  - key: '[Daniel n209 exact side 2026-12-11]'
+    authors:
+    - Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-11'
+    lineage: independent
+    credit: Daniel
+    note: >-
+      evand/square-packing at 412e53061de276471314532b26aeb777939f2f20
+      (2026-12-11T03:08:55Z), search/packer/candidates/s209_1204_sym.minpoly.json (100,544
+      bytes, SHA-256 18c86ffee92bac751300be6705db44450ab178a5f882546b738ee67c797b279c),
+      reported on jlevy/squares#1194: exact degree-8 algebraic realization and exact C_4
+      quarter-turn symmetry (52 orbits of four plus centre square 179) for the regularized
+      view of T-347 at n = 209, over K = Q[t]/(f) with minimal side polynomial p(x) of
+      degree 8 (Galois group S_8), 97 tilted squares and 112 axis-parallel squares,
+      1.494132244130133609e-19 below T-347's rational house side. MIT-licensed (LICENSE and
+      s209_1204_sym.minpoly.json.gz retained in web/evand-1194-n209-exact-2026-12-11/;
+      verify_exact.py and verify_sym.py pinned by digest). Issue #1194 names no AI
+      assistance; CREDITS.md credits Claude (Anthropic) under human direction and commit
+      412e5306 carries a Co-Authored-By trailer naming Claude Fable 5.2 (review F5).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

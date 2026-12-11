@@ -15447,6 +15447,39 @@ sources:
     (T-084 + k = 2) and minimumSide_lower (T-083 for all nonsquare N >= 8). Stage 4
     audited all 1,046 new Lean lines across 8 StripMeasure modules and 103 .lean files
     with zero defects and zero kernel escapes; awaits local Lean 4.36.0 build.
+- id: evand-1194-n209-exact-2026-12-11
+  title: Evan Daniel’s exact degree-8 algebraic side and four-fold symmetric realization for T-347 (n = 209)
+  role: first-party-release
+  url: https://github.com/evand/square-packing/tree/412e53061de276471314532b26aeb777939f2f20
+  local: resources/web/evand-1194-n209-exact-2026-12-11/
+  source_key: '[Daniel n209 exact side 2026-12-11]'
+  scope:
+    n_values:
+    - 209
+  reviewed: '2026-12-11'
+  source_date: '2026-12-11'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-209.md
+  - resources/web/evand-1194-n209-exact-2026-12-11/acquisition/sources.json
+  - resources/web/evand-1194-review-2026-12-11/README.md
+  - docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md
+  evidence:
+  - E-n209-evand-1194-exact-report
+  - E-n209-evand-1194-review-exact-replay
+  notes: >-
+    T-389 (n = 209, degree 8, Galois group S_8, coordinate field K = Q[t]/(f) with 97
+    tilted and 112 axis-parallel squares, exact C_4 quarter-turn symmetry in 52 orbits of
+    four plus centre square 179, zero-tolerance feasibility over 836 walls and 21,736
+    pairs) registers Evan Daniel's issue #1194 exact realization of T-347's regularized
+    view at V3/C3, S3 without changing T-347's standing rational house. Every claim was
+    independently decided clean-room in Python 3.14.7 standard-library arithmetic by the
+    blind Stage 4 review of 11 December 2026 (68/68 self-tests, 26/26 controls), and both
+    source checkers (verify_exact.py, verify_sym.py) were replayed separately. MIT-licensed
+    s209_1204_sym.minpoly.json (100,544 bytes) is retained compressed in
+    resources/web/evand-1194-n209-exact-2026-12-11/.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

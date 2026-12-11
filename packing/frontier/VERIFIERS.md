@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **359** programs: **65** external and **294** first-party; **259** decide claims and **100** check premises.
-- **886** of **1164** evidence entries name the programs that verified them: 457 independently re-implemented, 345 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **361** programs: **65** external and **296** first-party; **260** decide claims and **101** check premises.
+- **887** of **1166** evidence entries name the programs that verified them: 458 independently re-implemented, 345 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -391,6 +391,8 @@ second implementation agrees.
 | [`V-wlo2-1132-review-audit`](#v-wlo2-1132-review-audit) | r1132_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-mira-cult-1050-review-audit`](#v-mira-cult-1050-review-audit) | r1050_construction.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-li-1114-review-audit`](#v-li-1114-review-audit) | r1114_packing.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-evand-1194-review-exact`](#v-evand-1194-review-exact) | r1194_check.py and r1194_exact.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-evand-1194-review-post`](#v-evand-1194-review-post) | r1194_identity_v2.py and r1194_post.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 
 ## By Program
 
@@ -7065,6 +7067,38 @@ Exact Stage 4 review checkers for jlevy/squares#1114 (MichaelLLi/packing-26-unit
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n026-li-1114-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 9 of 9: Stage 4 finite-premise, sample, and Lean-core checks for jlevy/squares#1114: 4 Q(sqrt 2) packings, 30-mark cover on all 4 boards, 13,755 orbits and tables, 15-square lemma, 73/76 regenerated production certificates, 1/51 side cases end-to-end, 1,764 + 2,591 leaf checks, 51-case restriction cover, and local Lean 4.36.0 core build on 3 standard axioms (not a bulk replay of the 4 boards) | T-384 |
+
+### `V-evand-1194-review-exact`
+
+**r1194_check.py and r1194_exact.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room Python 3.14.7 standard-library verifier written and frozen before opening any source checker for jlevy/squares#1194 (evand/square-packing s209_1204_sym.minpoly.json): decides irreducibility of f and p modulo 3, real-root counts by Sturm chains, p as minimal polynomial of S.in_K with unique root S* in S.interval, Galois group S_8 for f and p across 301 primes below 2,000, all 836 wall conditions (56 touching, 780 strict) and all 21,736 unordered pairs (576 touching, 21,160 strict, 0 overlapping) by exact separating axes and signs in K = Q[t]/(f) with no distance filter, exact quarter-turn invariance (52 four-cycles plus fixed centre square 179), class split (97 tilted, 112 axis-parallel), centre denominators (at most 16), and full rank 419/419 of the 464 contact equalities, backed by 68/68 self-tests (including 600 random pairs against exact polygon clipping) and 26/26 negative and symmetry controls.
+
+- Source: [`packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_exact.py`](../../packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_exact.py), [`packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_check.py`](../../packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_check.py), [`packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_controls.py`](../../packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_controls.py), [`packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_selftest.py`](../../packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md`](../../docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1194 (think-9u52), model tier "fable", reasoning setting "high"), with its own prompt and code; authorship in common with the producer’s: system-family, The source commit carries a Co-Authored-By trailer naming Claude Fable 5.2, the same model family and tier as this reviewer (review F5). Independence is of code and method: all four deciding programs were written from the mathematics and frozen before any producer checker was opened, using separating axes on signs in K and irreducibility modulo 3 rather than the producer's corner-vs-sideline interval test.
+- Note: Frozen SHA-256 digests in packing/resources/web/evand-1194-review-2026-12-11/frozen/checker-frozen-digests.txt; receipts in out/check.json, out/controls.json, and out/selftest.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n209-evand-1194-review-exact-replay` | replayed here | independently re-implemented, clean-room | full: irreducibility of f and p modulo 3, Sturm real-root isolation (S* second of four real roots of p, unique in S.interval of width 2e-25; t* third of four real roots of f), characteristic polynomial and power rank 8 proving p minimal, Galois group S_8 for f and p over 301 primes below 2,000, exact gap R - S* = 1.494132244130133609e-19 to T-347 and 1.829758927768e-34 below T-347 contracted to first contact at pair (12, 60), all 836 wall conditions (56 identities, 780 strict) and all 21,736 pairs (576 identities, 21,160 strict, 0 overlapping) by separating axes on signs in K with no distance filter, exact quarter-turn permutation (52 four-cycles plus fixed centre square 179), class split (97 tilted, 112 axis-parallel) and centre denominators (<= 16), full rank 419/419 of the 464 contact equalities at three primes, identity against T-347's certificate and both regularized views, rebuilt source counts (21,048; 1,236; 4,860) and 3,060 incidence equations, 68/68 self-tests, and 26/26 sharp and symmetry controls | T-389 |
+
+### `V-evand-1194-review-post`
+
+**r1194_identity_v2.py and r1194_post.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Post-freeze Python 3.14.7 standard-library comparison and audit scripts for jlevy/squares#1194: compares the exact K configuration against T-347's rational certificate (153 squares match to 6e-31 after dilation, 56 displaced up to 0.0794), the source's regularized view (within 2.05e-19, 576/576 contacts), and the project's regularized view (within 5.12e-19, 576/576 contacts); rebuilds the source's counts (21,048; 1,236; 4,860) and 3,060 incidence equations; compares S* against T-347's contracted side (1.83e-34 below) and solver decimals; and identifies twelve squares in three quarter-turn orbits free to translate alone by 1e-30.
+
+- Source: [`packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_identity_v2.py`](../../packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_identity_v2.py), [`packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_post.py`](../../packing/resources/web/evand-1194-review-2026-12-11/programs/r1194_post.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md`](../../docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md)
+- Independence: its authors read mathematics, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (post-freeze audit in Stage 4 mathematical review lane r1194 (think-9u52), model tier "fable", reasoning setting "high"), with its own prompt and code; authorship in common with the producer’s: system-family, Written after the checker freeze and after reading the producer's checkers to compare against main's standing T-347 files and rebuild the source's printed counts; shares no code with the producer.
+- Note: Receipts in packing/resources/web/evand-1194-review-2026-12-11/out/identity.json and out/post.json (with out/contraction-n209-T347.json from devtools.contraction_margin).
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n209-evand-1194-review-exact-replay` | replayed here | independently re-implemented, clean-room | full: irreducibility of f and p modulo 3, Sturm real-root isolation (S* second of four real roots of p, unique in S.interval of width 2e-25; t* third of four real roots of f), characteristic polynomial and power rank 8 proving p minimal, Galois group S_8 for f and p over 301 primes below 2,000, exact gap R - S* = 1.494132244130133609e-19 to T-347 and 1.829758927768e-34 below T-347 contracted to first contact at pair (12, 60), all 836 wall conditions (56 identities, 780 strict) and all 21,736 pairs (576 identities, 21,160 strict, 0 overlapping) by separating axes on signs in K with no distance filter, exact quarter-turn permutation (52 four-cycles plus fixed centre square 179), class split (97 tilted, 112 axis-parallel) and centre denominators (<= 16), full rank 419/419 of the 464 contact equalities at three primes, identity against T-347's certificate and both regularized views, rebuilt source counts (21,048; 1,236; 4,860) and 3,060 incidence equations, 68/68 self-tests, and 26/26 sharp and symmetry controls | T-389 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
