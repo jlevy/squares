@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 53
+version: 54
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -46,7 +46,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T16:54:58.994Z
+updated_at: 2026-12-11T17:21:50.728Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -90,3 +90,4 @@ started_at: 2026-12-02T04:59:30.756Z
 - PR 1207 merged: closes and final replies of 1194 (T-389) and 1198 (T-390), made by the other session, recorded; watch reads of wand125 (cubes, out of scope), main, and MichaelLLi/packing-26-unit-squares 249c2d99.
 - MichaelLLi's three commits answer the 2 December stage-4 review of issue 1114 (T-384, V0/C1): inputs, Lean build receipts, response document. No pinned file changed. Import bead think-qc5k created, not started: about 8.5 GB of release assets and replay cost against the 40 CPU-hour cap; think-ie0h (1114 import) is the other session's.
 - The final comment on 1194 was posted damaged (shell-expanded dollar signs); not edited by this session.
+- Issue 1114: author commented 16:45Z on 11 Dec answering the 2 December review and asking for a replay of board 1113/200 and a rung reconsideration. Comment and asks recorded (PR 1208 merged); acknowledgement posted. Re-review lane r1114b running on claude/intake-2026-12-11-rereview-1114, capped at 30 CPU-hours, notes on think-qc5k. The reply itself is still to be recorded (do it with the re-review follow-up).
