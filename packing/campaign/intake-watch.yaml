@@ -2650,7 +2650,6 @@ repositories:
   - url: https://github.com/wlo2/s31-lower-bound-5978
     read_through: e637aa6afdc1a645b2c850655fce5752f63303c4
     read_on: '2026-12-07'
-    bead: think-cmzb
     note: >-
       Open-issue repository for #1112 (s(31) >= 2989/500 = 5.978 Format M certificate).
       Head matches #1112's pin; zero newer commits. Held on think-cmzb until a packet
@@ -2743,7 +2742,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: db4638ed694dfc9376e94732127ec80571ec5166
     read_on: '2026-12-09'
-    bead: think-t6c0
     note: >-
       One commit of 9 December (21:43:57Z) past the ea30ecbc read, touching four files
       under attachments/. It adds n31-wall-extension.zip (133,502 bytes), the certificate
@@ -2875,7 +2873,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 90dbab52f0b01a1b2755e321c5c380f7a94368ec
     read_on: '2026-12-10'
-    bead: think-kv87
     note: >-
       One commit of 10 December (17:47:33Z) past the db4638e read, touching three files
       under attachments/. It adds lower-161-188.zip (1,119,235 bytes), the certificates
