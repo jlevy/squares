@@ -690,6 +690,41 @@ allowlist:
   - path: packages/workbench/tools/workbench_tools/poster.py
     kind: generated-artifact
     boundary: A poster names the captured video it is cut from (G1).
+  - path: packing/src/sqpack/storage.py
+    kind: download
+    boundary: >-
+      Bulk data partitions hosted in external object storage outside Git (OR-18): every
+      uploaded or downloaded partition manifest, file entry, and tree digest is verified
+      by SHA-256 across the local-to-GCS transport boundary before accepting cached or
+      fetched bytes. No repository source file is hashed or pinned.
+  - path: packages/workbench/tools/workbench_tools/build_candidate.py
+    kind: generated-artifact
+    boundary: >-
+      Cache correctness for generated per-transition match caches in the local build
+      directory: each cached JSON record is keyed by its generated parameter digest and
+      the input pair digests so stale build products are recomputed rather than reused.
+      No repository source file is hashed or pinned.
+  - path: packing/devtools/assemble_n1024_baselines.py
+    kind: download
+    boundary: >-
+      Each tiling/border recipe's external parent certificate from retained beyond-horizon
+      packets is held against the SHA-256 pinned in the acquisition record before
+      materializing derived n = 325..1024 baseline witnesses, matching construction_checker.
+      No repository source file is hashed or pinned.
+  - path: packing/devtools/assemble_n1024_packings.py
+    kind: generated-artifact
+    boundary: >-
+      Resume cache correctness for generated out-of-Git n = 325..1024 rational Witness/v2
+      YAML artifacts staged for external object-storage upload (OR-18): a cached summary
+      entry is reused only when the generated YAML bytes on disk match its recorded SHA-256,
+      else the witness is re-verified directly on both exact routes.
+  - path: packing/devtools/render_poster_n1024.py
+    kind: generated-artifact
+    boundary: >-
+      Generated out-of-Git n = 1..1024 poster artifacts (PDF, SVG, PNG) and their build
+      receipt are bound to the generated pose-bundle SHA-256 and each rendered file's
+      SHA-256 so hosted poster bundles match the pose data they claim to depict (OR-18).
+      No repository source file is hashed or pinned.
 
 # The baseline: every other file holding sites, by count. First seeded on 2026-10-03 from
 # the tree at f4642c051; `--inventory` prints the current total. Only growth is a finding:
