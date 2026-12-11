@@ -40708,8 +40708,11 @@ issues:
       each in strict form and independent of the first. The certificates are per-case
       proof trees over thirty marks, replayed in exact arithmetic, with a Lean 4
       formalization. His comment of 27 November reports every Lean fact compiled and
-      the replay command passed for all 13,755 cases.
-    read_through: '2026-11-27T19:39:50Z'
+      the replay command passed for all 13,755 cases. His comment of 11 December
+      answers the stage 4 review of 2 December finding by finding at a later commit,
+      and asks that the verification rung of the exact value be reconsidered and that
+      board 1113/200 be replayed.
+    read_through: '2026-12-11T16:45:40Z'
     results:
     - key: n26-exact-value
       claim: >-
@@ -40737,7 +40740,60 @@ issues:
       register:
       - T-384
       bead: think-ie0h
-    beads: [think-ie0h, think-i6g0]
+    - key: review-response-2026-12-11
+      claim: >-
+        The author's answer to the stage 4 review of 2 December 2026, at
+        MichaelLLi/packing-26-unit-squares 249c2d997b7611b0a71c18b5749911c8e713a864, tag
+        h1-trees-2026-12-11, whose docs/RESPONSE_TRACKER_REVIEW_2026-12-02.md answers
+        findings F1 to F8 and questions 1 to 8. The comment reports: the 177 stored tree
+        certificates of agent h1 that the side argument uses published as assets of the
+        release of that tag (two archives of 1.37 GB unpacking to 8.49 GB, with a digest
+        list equal to recheck/trees_e1check2.csv); the 83 problem files and their grid
+        scripts; a fresh-clone replay of 34 trees (16 regenerated, 18 read) with the
+        recorded digests and 82 containment leaves verified; the build log of
+        Final/S26.lean with the output of #print axioms s26 (propext, Classical.choice,
+        Quot.sound and 14,113 native_decide axioms, no sorryAx) and a build receipt; a
+        script that rebuilds exclusion facts, two rebuilt on a Windows PC with the
+        recorded .olean digests; a table of the certificate each Lean fact was compiled
+        from, differing from the case table in 92 cases; 408 cases with a split (893
+        splits) where the earlier figure was 404; the 381 leaf-domain files of f1 and 3,102
+        leaves over the 51 side cases; a test of the 30 board marks; and replay costs of
+        15.1, 14.9 and 39.1 CPU-hours for boards 1113/200, 279/50 and 28/5, counting one
+        accepted record per case, with about 82 CPU-hours for the exact value. It knows of
+        no replay by a third party, and that all authors and the reviewer are models of
+        one family stands as a limit.
+      source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
+      not_registered: >-
+        No new bound, packing or value: an answer to the review of the four claims this
+        entry maps to T-384, supplying inputs and records. Nothing of it was fetched, run
+        or checked in recording the comment. think-qc5k owns its import: the watch read
+        of 11 December 2026 found the repository at this commit with both cited commits
+        as ancestors and the one file the record pins by digest unchanged.
+      queued: true
+      bead: think-qc5k
+    asks:
+    - what: >-
+        Reconsider the verification rung of the exact value under the rule for producer
+        builds, now that the trees of h1 are published and the build log and receipt are
+        in the release.
+      state: queued
+      source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
+      note: >-
+        From the comment of 2026-12-11T16:45:40Z. Nothing is decided by recording it:
+        T-384 stays at V0/C1, and whether a rung moves is the owner's decision after the
+        response is reviewed.
+      bead: think-qc5k
+    - what: >-
+        Replay board 1113/200, which by the author's records takes 15.1 CPU-hours and so
+        fits within the project's compute policy.
+      state: queued
+      source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
+      note: >-
+        From the comment of 2026-12-11T16:45:40Z. The figure is the author's and was not
+        measured here; the project's cap is 40 CPU-hours per item. No replay was started
+        by recording the ask.
+      bead: think-qc5k
+    beads: [think-ie0h, think-i6g0, think-qc5k]
     answer_bead: think-ie0h
     replies:
     - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7336235906
@@ -40793,6 +40849,23 @@ issues:
       nine cases' tree certificates and about 84 GB of compiled Lean facts are not in
       the repository. The issue's own limits: no human check, native_decide facts, one
       model family for all programs. The record holds T-233, s(26) >= 1111/200.
+
+      The author's comment of 2026-12-11T16:45:40Z
+      (https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359), the fourth
+      on the issue, was read into the entry on 11 December 2026 (think-81ir). It thanks
+      the project for the review of 2 December and the registration as T-384, and points
+      at commit 249c2d9, tag h1-trees-2026-12-11 (an annotated tag whose target is
+      249c2d997b7611b0a71c18b5749911c8e713a864, the repository's head, by git ls-remote
+      on 11 December). The watch read of that day had already found the commit, before
+      the comment was posted, and opened think-qc5k for its import; think-ie0h, the
+      original import under another session, is unchanged and stays the answer bead.
+      The response is the result review-response-2026-12-11, not registered and queued
+      on think-qc5k, and the comment's two asks are queued there. The comment restates
+      the earlier release's costs for the lower boards as 28.0, 29.7 and 69.1 CPU-hours,
+      where the issue body gives 69.6, and says they counted cases that ran twice.
+      Recording it decides nothing: no rung, register entry, frontier row or claim
+      changes, and no reply is recorded here, the acknowledgement being drafted for the
+      coordinator to post.
   - number: 1115
     title: 'n=18 case exclusion with 16 axis-parallel squares and two tilts of at least 36°'
     author: zengxiaohan66-ui
