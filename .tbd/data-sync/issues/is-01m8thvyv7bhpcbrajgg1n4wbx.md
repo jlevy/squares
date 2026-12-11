@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 41
+version: 42
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -40,7 +40,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T06:55:33.442Z
+updated_at: 2026-12-11T07:19:41.184Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -72,3 +72,8 @@ started_at: 2026-12-02T04:59:30.756Z
 - Import bead think-9u52 held: owner decides how the exact side is recorded (exact-side entry beside T-347 or a change at 209), whether option D applies, and whether a same-model reviewer supports C3.
 - Lane t1211c recording the two replies and the review link (branch claude/intake-2026-12-11-replies-1194).
 - PR 1197 merged: the two replies on 1194 and the review link are in the request record (triage stays pending, think-9u52 held for the owner).
+
+## 2026-12-11 (issue 1198)
+
+- Issue 1198 (upper bounds at 298 and 264, credited Joost de Winter, filed by account JoostdeWinter641, not JoostdeWinter): triage merged as PR 1199; source pinned at JoostdeWinter/square-packing 62fed1f2; import bead think-79k7 held. Acknowledgement posted. Blind review lane r1198 running on claude/intake-2026-12-11-review-1198.
+- Open for the owner: credit given the account difference; treatment of Kaggle side-only values (bbarclay6 at 264 is 0.0017 lower, no coordinates).
