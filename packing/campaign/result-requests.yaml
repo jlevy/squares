@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-09'
+last_reviewed: '2026-12-11'
 issues:
   - number: 420
     title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -39576,7 +39576,8 @@ issues:
     title: Raised lower bounds for 48 square counts between 50 and 218, including s(136) ≥ 11.868
     author: JoostdeWinter
     opened: '2026-11-19'
-    state: open
+    state: closed
+    closed: '2026-12-11'
     kind: result-report
     triage: done
     summary: >-
@@ -39624,13 +39625,8 @@ issues:
         lower_bounds_2026_11_19 at 21d944c. The 61 family_cut rows depend on T-180's
         unchanged-region coverage. The withdrawn 19-square row is absent.
       source: https://github.com/jlevy/squares/issues/1042#issuecomment-7022143149
-      not_registered: >-
-        Exclusive non-T-180 counts n = 18 and n = 20 were replayed and registered at V3/C3
-        in T-374 on 7 December 2026, and the remaining 92 non-T-180 rows are strictly
-        superseded by T-375 (#1060). All 61 T-180-dependent family_cut rows remain
-        explicitly held and unregistered behind V0/C1 T-180 on think-4iec (with n = 279
-        independently freed onto a periodic regional proof in T-375).
-      queued: true
+      register:
+      - T-387
       bead: think-4iec
     beads:
     - think-fv42
@@ -39703,6 +39699,29 @@ issues:
         status: confirmed
       - result: n18-n313-public-replay
       beads: [think-4iec]
+    - url: https://github.com/jlevy/squares/issues/1042#issuecomment-7607156300
+      date: '2026-12-11'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n18-n313-public-replay
+        id: T-387
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: superseded
+      - result: n50-n218-lower-bounds
+        id: T-374
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n161-four-region-follow-up
+        id: T-374
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: >-
       The bounds and both follow-ups are triaged, retained, registered, replayed within the
       cap or held on validation beads, and the reply on main says what was registered and
@@ -39738,11 +39757,8 @@ issues:
     - key: n18-global-optimality
       claim: Mira Cult asserts that no packing of 18 unit squares has smaller side.
       source: body
-      not_registered: >-
-        The review reproduces the original terminal replay and establishes the stated
-        covering lemma and symmetry cases. Its independent terminal samples remained
-        undecided. Retention permission and further independent replay remain outstanding.
-      queued: true
+      register:
+      - T-383
       bead: think-8x11
     beads:
     - think-8x11
@@ -39768,6 +39784,17 @@ issues:
       reported:
       - result: n18-six-tilt-construction
       - result: n18-global-optimality
+    - url: https://github.com/jlevy/squares/issues/1050#issuecomment-7606224346
+      date: '2026-12-11'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n18-global-optimality
+        id: T-383
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
   - number: 1052
     title: 'Lowered upper bound for n = 305 (side 17.945755838742)'
@@ -40002,16 +40029,12 @@ issues:
         geometry/equal_magnitude.md of the attachment.
       source: https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337
       not_registered: >-
-        Both pure-Python components are 100% independently verified clean-room at V3/C3 in
-        docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md with zero
-        Mira-Cult dependency: common-orientation across all common tilts (closed board S = 5
-        excluded for nonzero tilt; 41 near-zero duals / 5,685 graphs, 31 middle intervals /
-        1,647,030 twenty-cell choices, 27 closed-boundary covers / 55,724 pixels with max mass
-        19.8571571 < 20, 14/14 controls) and small-equal-tilt on 0 < tan(theta/2) <= 1/24
-        (6 exact prerequisites, 117 polynomial certificates, 992 one-diagonal chains, 3,636
-        surviving sign assignments / 430 mixed D4 orbits / 26,611 mixed graphs with 0
-        uncovered, 11/11 controls). The full theorem remains strictly blocked on the
-        [1/24, 23/25] large-angle band’s Mira-Cult/math@78bec6aa licence on think-guls.
+        Both pure-Python components (common-orientation across all common tilts and
+        small-equal-tilt on 0 < tan(theta/2) <= 1/24) are 100% independently verified
+        clean-room at V3/C3 in docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+        and registered in T-381 (PR #1189) with zero Mira-Cult dependency. The full theorem
+        remains strictly blocked on the [1/24, 23/25] large-angle band’s
+        Mira-Cult/math@78bec6aa licence on think-guls.
       queued: true
       bead: think-guls
     - key: n20-angle-diversity
@@ -40032,23 +40055,8 @@ issues:
         An exact-result pointer for one aligned square and nineteen equal-magnitude small tilts,
         in geometry/one_axis_equal.md of the attachment.
       source: https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337
-      not_registered: >-
-        100% independently verified clean-room at V3/C3 (S2) as a restricted theorem on
-        0 <= tan(theta/2) <= 1/24 in
-        docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md (packet in
-        packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/),
-        with zero Mira-Cult dependency. Building on the seven prior independent slices
-        (576 polynomial certs, 3,488 bridge profiles, 3,671 D4 sign orbits, 29,008 path
-        profiles, 18,128 path covariance checks, 554,159 case-clause bindings, and 16-case
-        graph pilot), clean-room verification confirms all 8 exact rational Bernstein
-        prerequisites, re-verifies all 576 polynomial certificates, completes all-case DPLL
-        enumeration across all 3,671 canonical cases (273,584 separation graphs, 16/16 pilot
-        match), extracts exact geometric rules directly, and confirms explicit rule-set
-        inclusion for 273,584/273,584 graphs (0 uncovered; 532/576 distinct certs used) with
-        11/11 predeclared controls. Restricted-orientation theorem only; does not alter the
-        unrestricted s(20) frontier and stays queued on think-guls without assigning a new
-        T-NNN entry in this review PR.
-      queued: true
+      register:
+      - T-381
       bead: think-guls
     beads:
     - think-6ul3
@@ -40101,6 +40109,19 @@ issues:
       - result: n20-lower-99-over-20
       - result: n20-lower-99951-over-20000
       beads: [think-6ul3, think-guls]
+    - url: https://github.com/jlevy/squares/issues/1055#issuecomment-7606223467
+      date: '2026-12-11'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n20-one-axis-equal-magnitude
+        id: T-381
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: n20-equal-absolute-tilt
+      - result: n20-lower-99-over-20
+      - result: n20-lower-99951-over-20000
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Read issuecomment-7058955337 on 21 November 2026. The new n20-proof-499755.zip (file
@@ -40127,7 +40148,8 @@ issues:
     title: 'Raised lower bounds for 166 counts, including s(129) > 11.49685 and s(318) > 17.97459518711171'
     author: JoostdeWinter
     opened: '2026-11-21'
-    state: open
+    state: closed
+    closed: '2026-12-11'
     kind: result-report
     triage: done
     summary: >-
@@ -40157,12 +40179,8 @@ issues:
         242–246, 267–272, 274–278, 301–313) and 2 wand125 V0-base rows (n = 28, 42) in
         attachment D’s claims-final.csv.
       source: body
-      not_registered: >-
-        Explicitly held and excluded from T-375: 60 family_cut rows remain held behind
-        unverified V0/C1 T-180, and 2 wand125 V0-base rows (n = 28 extending V0/C1 T-192;
-        n = 42 extending unregistered mixed_n42_L68725) remain held pending independent
-        base-certificate verification on think-uz7g.
-      queued: true
+      register:
+      - T-388
       bead: think-uz7g
     beads: [think-uz7g]
     answer_bead: think-uz7g
@@ -40207,6 +40225,23 @@ issues:
         status: confirmed
       - result: n28-n313-held-t180-and-v0-bases
       beads: [think-uz7g]
+    - url: https://github.com/jlevy/squares/issues/1060#issuecomment-7607157607
+      date: '2026-12-11'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n28-n313-held-t180-and-v0-bases
+        id: T-388
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
+      - result: n26-n318-final-lower-166
+        id: T-375
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       All four source ZIPs were downloaded and pinned. Attachment D inventories 166 distinct
@@ -40666,7 +40701,7 @@ issues:
     opened: '2026-11-27'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Michael Lingzhi Li reports four claims at 26: the exact value s(26) = (7 + 3
       sqrt 2)/2 by a new lower half, and the lower bounds 28/5, 279/50 and 1113/200,
@@ -40681,28 +40716,26 @@ issues:
         s(26) = (7 + 3 sqrt 2)/2, about 5.62132: no packing of 26 unit squares has a
         smaller side. The upper half is Friedman's packing of 1997.
       source: body
-      not_registered: >-
-        Triage is pending. The source is not yet retained, and no certificate, replay
-        or Lean build has been run here.
-      queued: true
+      register:
+      - T-384
       bead: think-ie0h
     - key: n26-lower-28-over-5
       claim: s(26) >= 28/5, reported proved in strict form.
       source: body
-      not_registered: Triage is pending. The source is not yet retained or replayed here.
-      queued: true
+      register:
+      - T-384
       bead: think-ie0h
     - key: n26-lower-279-over-50
       claim: s(26) >= 279/50, reported proved in strict form.
       source: body
-      not_registered: Triage is pending. The source is not yet retained or replayed here.
-      queued: true
+      register:
+      - T-384
       bead: think-ie0h
     - key: n26-lower-1113-over-200
       claim: s(26) >= 1113/200, reported proved in strict form.
       source: body
-      not_registered: Triage is pending. The source is not yet retained or replayed here.
-      queued: true
+      register:
+      - T-384
       bead: think-ie0h
     beads: [think-ie0h, think-i6g0]
     answer_bead: think-ie0h
@@ -40717,6 +40750,35 @@ issues:
       - result: n26-lower-279-over-50
       - result: n26-lower-1113-over-200
       beads: [think-ie0h]
+    - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7606224758
+      date: '2026-12-11'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n26-exact-value
+        id: T-384
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
+      - result: n26-lower-28-over-5
+        id: T-384
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
+      - result: n26-lower-279-over-50
+        id: T-384
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
+      - result: n26-lower-1113-over-200
+        id: T-384
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: MichaelLLi/packing-26-unit-squares at
@@ -41400,7 +41462,7 @@ issues:
     opened: '2026-12-03'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       wlo2 reports s(31) >= 6, closing the open case n = 31 with the 6 x 6 grid upper
       bound to give s(31) = 6 (the k = 6 case of s(k^2 - 5) = k). The proof uses
@@ -41414,10 +41476,8 @@ issues:
         s(31) = 6: every packing of 31 unit squares has side at least 6, matching the
         6 x 6 grid upper bound.
       source: body
-      not_registered: >-
-        Triage is pending. The source is not yet retained, and neither the proof nor the
-        230 CPU-hour replay has been reviewed or run here.
-      queued: true
+      register:
+      - T-382
       bead: think-t2ex
     beads: [think-t2ex]
     answer_bead: think-t2ex
@@ -41427,6 +41487,17 @@ issues:
       by: jlevy
       kind: acknowledgement
       reported: []
+    - url: https://github.com/jlevy/squares/issues/1132#issuecomment-7606223885
+      date: '2026-12-11'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n31-exact-value
+        id: T-382
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: wlo2/s31-exact-proof at
@@ -41815,7 +41886,7 @@ issues:
     opened: '2026-12-07'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Maintainer-opened upstream pointer issue (not an author registration request, so no
       author acknowledgement reply is owed) tracking Juneyoung Lee's pure-kernel HOL Light
@@ -41833,13 +41904,8 @@ issues:
         native_decide and a reported 1.5 h fresh build, plus n12/bounds/ proving
         7943/2000 <= s(12) <= 4.
       source: body
-      not_registered: >-
-        Stage 4 blind audit complete (docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md):
-        definitions, statements, and kernel/parser hygiene across all 1,669 .ml files audit
-        clean. Not yet registered: the source declares no licence (all rights reserved; pin
-        by commit/digest only), commits no make.log at 5507e1c4, and no HOL Light replay
-        has run here (V0/C1; needs OCaml 5.5.2 + HOL Light bafe174 host, ~16.6 CPU-h).
-      queued: true
+      register:
+      - T-385
       bead: think-8n5b
     - key: n10-hol-light-optimality
       claim: >-
@@ -41848,13 +41914,8 @@ issues:
         trees (nav.ml) and repairing a Step 4 gap where a rotated square slips between I
         and (2, 1).
       source: body
-      not_registered: >-
-        Stage 4 blind audit complete (docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md):
-        statements, kernel hygiene, and the Stromquist 2003 Step 3/4 counterexample and
-        (Iv, Jv) repair independently confirmed. Not yet registered: no licence declared
-        (pin by commit/digest only), no retained make.log at 5507e1c4, and no HOL Light
-        replay has run here (V0/C1; ~16 min wall on OCaml 5.5.2 + HOL Light bafe174).
-      queued: true
+      register:
+      - T-385
       bead: think-8n5b
     - key: n5-hol-light-optimality
       claim: >-
@@ -41862,17 +41923,35 @@ issues:
         s(5) = 2 + sqrt(2)/2, formalizing Göbel's packing and the Göbel–Friedman
         unavoidable-points lower bound.
       source: body
-      not_registered: >-
-        Stage 4 blind audit complete (docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md):
-        definitions, statements, and kernel hygiene audit clean. Not yet registered: no
-        licence declared (pin by commit/digest only), no retained make.log at 5507e1c4, and
-        no HOL Light replay has run here (V0/C1; ~6.5 min on OCaml 5.5.2 + HOL Light
-        bafe174).
-      queued: true
+      register:
+      - T-385
       bead: think-8n5b
     beads: [think-8n5b]
     answer_bead: think-8n5b
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1142#issuecomment-7606225152
+      date: '2026-12-11'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n12-hol-light-optimality
+        id: T-385
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: second certificate
+      - result: n10-hol-light-optimality
+        id: T-385
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: second certificate
+      - result: n5-hol-light-optimality
+        id: T-385
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: second certificate
     close_when: >-
       The intake record gives the disposition of the HOL Light formalizations and a status
       comment records it on GitHub.
@@ -41983,7 +42062,7 @@ issues:
     opened: '2026-12-07'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Maintainer-opened upstream pointer issue (not an author registration request, so no
       author acknowledgement reply is owed) tracking Hakan Karakuş's Lean 4 formalization
@@ -42000,18 +42079,23 @@ issues:
         s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) for nonsquare N >= 8), and
         minimumSide_sq_sub_one (T-084, s(k^2 - 1) = k for k >= 2).
       source: body
-      not_registered: >-
-        Stage 4 blind audit complete (docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md):
-        all 8 new StripMeasure Lean modules (1,046 lines, Lean 4.36.0 / Mathlib fc4f59e5)
-        audited line by line with 0 defects and 0 escape tokens, matching T-083 and T-084
-        theorem-wide. Not yet retained or replayed locally (no committed build log at
-        07ca7183 and no Lean on this host; V0/C1, target V3/C3 after ~2-10 min Lean 4.36.0
-        replay, S3 formalization / second machine method on T-083 and T-084).
-      queued: true
+      register:
+      - T-386
       bead: think-8n5b
     beads: [think-8n5b]
     answer_bead: think-8n5b
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1144#issuecomment-7606225652
+      date: '2026-12-11'
+      by: jlevy
+      kind: import
+      reported:
+      - result: strip-measure-lean-formalization
+        id: T-386
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: second certificate
     close_when: >-
       The intake record gives the disposition of the StripMeasure.lean formalization for
       T-083 and T-084 and a status comment records it on GitHub.
@@ -42125,7 +42209,8 @@ issues:
     title: 's(31) > 5.9782405: extension of T-366'
     author: JoostdeWinter
     opened: '2026-12-09'
-    state: open
+    state: closed
+    closed: '2026-12-11'
     kind: result-report
     triage: done
     summary: >-
@@ -42155,6 +42240,17 @@ issues:
       reported:
       - result: n31-lower-11956481-over-2000000
       beads: [think-t6c0]
+    - url: https://github.com/jlevy/squares/issues/1177#issuecomment-7606221080
+      date: '2026-12-11'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n31-lower-11956481-over-2000000
+        id: T-379
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -42186,12 +42282,14 @@ issues:
       answers the author's notes on #1163 and #1127. On 10 December the register entered
       the result as T-379 (V3/C3, S3) on that review: the wall-crossing squares confirmed
       by the review's clean-room programs, the squares inside the old board resting on
-      T-366. No reply on the issue has stated the id yet.
+      T-366. The final reply of 11 December (issuecomment-7606221080) reported T-379
+      (V3/C3, confirmed) live on squaremath.org and closed the issue.
   - number: 1185
     title: 's(161) > 12.8646284261 and s(188) > 13.86450228'
     author: JoostdeWinter
     opened: '2026-12-10'
-    state: open
+    state: closed
+    closed: '2026-12-11'
     kind: result-report
     triage: done
     summary: >-
@@ -42238,6 +42336,23 @@ issues:
       - result: n161-lower-128646284261-over-10000000000
       - result: n188-lower-346612557-over-25000000
       beads: [think-kv87]
+    - url: https://github.com/jlevy/squares/issues/1185#issuecomment-7606222275
+      date: '2026-12-11'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n161-lower-128646284261-over-10000000000
+        id: T-380
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n188-lower-346612557-over-25000000
+        id: T-380
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -42268,5 +42383,6 @@ issues:
       passes on one packaging note: the archive carries no licence file, the
       Hosono-derived base density travelling without the HOSONO-LICENSE the earlier
       n31-wall-extension.zip carried. Later on 10 December the register entered both
-      bounds as T-380 (V3/C3, S3) on that review's clean-room decision. No reply on the
-      issue has stated the id yet.
+      bounds as T-380 (V3/C3, S3) on that review's clean-room decision. The final reply of
+      11 December (issuecomment-7606222275) reported T-380 (V3/C3, confirmed) live on
+      squaremath.org and closed the issue.
