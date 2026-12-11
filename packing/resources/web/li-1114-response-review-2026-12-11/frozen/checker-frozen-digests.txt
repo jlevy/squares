@@ -1,0 +1,14 @@
+# Checker freeze, lane r1114b (bead think-qc5k). Frozen at 2026-12-11T17:00:49Z, before any program of the
+# source (*.py, *.cpp, *.lean, *.sh) was opened or run by this lane, and before the source was fetched.
+# The first seven are the clean-room programs of lane r1114, frozen on 2026-12-02T06:04:08Z, reused
+# unchanged from ../li-n26-1114-review-2026-12-02/ (same digests as its frozen/checker-frozen-digests.txt).
+# The last two are new. Verify from this directory: sha256sum -c frozen/checker-frozen-digests.txt
+932d0c0335ddfb8b6c7edaf739608df0c1fe9559684e46fb36c23a0ea0c5a430  ../li-n26-1114-review-2026-12-02/programs/r1114_check.py
+5ebb9b4c00dc7a459a4004f250163180531c48f3e09c359f1a91280566749c0d  ../li-n26-1114-review-2026-12-02/programs/r1114_leaf.py
+19f483c3ef95d64cb784ef86fc97e7af64f7a184f5c3bc8a92f3563511aa2d8d  ../li-n26-1114-review-2026-12-02/programs/r1114_marks.py
+f96dafb989a8b51a13f46713fc380bd88d7a00b8b708baf7bfb63d89111562f9  ../li-n26-1114-review-2026-12-02/programs/r1114_cases.py
+431e864218d4193430040b9bf202fcff6f34622dfd1b956d0431ab90a4146802  ../li-n26-1114-review-2026-12-02/programs/r1114_mutate.py
+0b457bee45c32cfb5795d586aa47bd830074cc701e4014afcb3b0718d2345f09  ../li-n26-1114-review-2026-12-02/programs/r1114_selftest.py
+b054dfb25db02db58dd99a0446c09141652b6234d2074534f9aac57c2da57f7a  ../li-n26-1114-review-2026-12-02/programs/r1114_testset.py
+204efb88c0ac6eff3862c964ec962bd1eb0547eedae2f6221d9fa4fde6f3457d  programs/r1114b_order.py
+b76004a47de76344b41c08f80e0c90cdf4d6dfeda34d31ce6474ab4cd8080a28  programs/r1114b_tally.py
