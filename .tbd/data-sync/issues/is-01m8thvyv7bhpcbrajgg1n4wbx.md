@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 36
+version: 37
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -37,7 +37,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T03:54:55.807Z
+updated_at: 2026-12-11T04:47:26.410Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -60,3 +60,11 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-11 ~00:40Z: another session's PR 1189 (merged as jlevy) registered T-379 (issue 1177), T-380 (issue 1185, both counts) and T-381 (issue 1055 restricted exclusions), all V3/C3, without updating result-requests.yaml. PR 1188 merged: replies on 1185 recorded, 1177 and 1185 request entries linked to T-379/T-380 with triage done; stage-7 closing replies on 1177 and 1185 now owed (not posted by this session; the other session said it will post 1177's). Reported to owner: T-379's evidence E-n031-de-winter-1177-review-wall-replay is classed same-implementation although its verifier is the review's clean-room programs, so a generated reply would say "author's own checker" falsely; issue 1055's request entry is stale against T-381; draft PR 1190 (T-382..T-386) would repeat the pattern.
 
 2026-12-11 ~03:30Z: other session (antigravity-coordinator) merged PRs 1190, 1191, 1192: T-382..T-388 registered, replies posted on 1042, 1050, 1055, 1060, 1114, 1132, 1142, 1144, 1177, 1185; 1042, 1060, 1177, 1185 closed; request records updated by its PR 1192 (this session's parallel reconcile lane stopped at the duplicate guard; patch kept in scratchpad t1211a/). This session merged PR 1193 (watch reads: Hakkush-07 3def015a, hol-light-family d5187e73, jlevy/squares aee0e833; no new planar result). Reported to owner, undecided: T-382 S5 vs review's S4; report order 1132 vs T-379; closes of 1042/1060 with V0/C1 results and no validation bead; T-384 folding three lower bounds; T-379 evidence class; PR 1192 recording differences (status/position not in reply text; 1042 key not linked to T-374; 1055 two T-381 results left queued). This session now limits itself to triage of new arrivals, blind reviews and watch reads until the owner sets the split.
+
+## 2026-12-11 (issue 1194)
+
+- Issue 1194 (evand, exact degree-8 side at n = 209, beside T-347): triage merged as PR 1195 (679ed0e8b7); acknowledgement posted (issuecomment-7610115990).
+- Blind stage-4 review merged as PR 1196 (e3fd6125f5), CI 16 success / 53 skipped: sound, no gap; polynomials, all 836 wall conditions, all 21,736 pairs and the quarter-turn symmetry decided in exact arithmetic by a clean-room checker; about 2 CPU-minutes of review compute. Review follow-up posted (issuecomment-7610173663).
+- Notes from the review: the exact form is of the regularized view, not T-347's certificate (56 squares differ); S* is 1.83e-34 below T-347 shrunk to first contact; twelve squares can still translate alone.
+- Import bead think-9u52 held: owner decides how the exact side is recorded (exact-side entry beside T-347 or a change at 209), whether option D applies, and whether a same-model reviewer supports C3.
+- Lane t1211c recording the two replies and the review link (branch claude/intake-2026-12-11-replies-1194).
