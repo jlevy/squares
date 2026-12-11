@@ -235,7 +235,7 @@ def test_perturbed_non_grid_regularizes_verifies_flips_and_resumes(
 def test_decided_no_better_when_strong_passes_yield_no_view(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """If both passes yield no improving view on an uneven house, state is decided-no-better."""
+    """If all passes yield no improving view on an uneven house, state is decided-no-better."""
     witness_dir = tmp_path / "witnesses"
     output_dir = tmp_path / "out"
     witness_dir.mkdir()
@@ -245,6 +245,11 @@ def test_decided_no_better_when_strong_passes_yield_no_view(
         batch,
         "run_grid_slack_pass",
         lambda *_a, **_k: (None, {"generator": "regularize_grid_slack/3", "timed_out": False}),
+    )
+    monkeypatch.setattr(
+        batch,
+        "run_grid_blocks_pass",
+        lambda *_a, **_k: (None, {"generator": "regularize_grid_blocks/1", "timed_out": False}),
     )
     monkeypatch.setattr(
         batch,
@@ -264,7 +269,87 @@ def test_decided_no_better_when_strong_passes_yield_no_view(
     assert receipt["state"] == "decided-no-better"
     assert receipt["drawn"] == "house"
     assert receipt["view"] is None
+    assert receipt["runs"]["grid_blocks"]["generator"] == "regularize_grid_blocks/1"
     _validate_flip_schema(flip_doc)
+
+
+def test_grid_blocks_fallback_when_grid_slack_yields_no_view(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When grid_slack yields no view, grid_blocks/1 regularizes and verifies on both routes."""
+    witness_dir = tmp_path / "witnesses"
+    output_dir = tmp_path / "out"
+    witness_dir.mkdir()
+    _write_witness(witness_dir / "n-0004.yaml", _make_perturbed_rational_witness(n_id=4))
+
+    monkeypatch.setattr(
+        batch,
+        "run_grid_slack_pass",
+        lambda *_a, **_k: (None, {"generator": "regularize_grid_slack/3", "timed_out": False}),
+    )
+
+    config = batch.BatchConfig(workers=1, time_limit=10.0, wall_timeout=30.0)
+    manifest, flip_doc = batch.run_batch(witness_dir, output_dir, config)
+
+    assert manifest["totals"]["pending"] == 0
+    assert manifest["totals"]["states"]["regularized"] == 1
+    assert manifest["totals"]["after"]["near_axis"] == 0
+    assert manifest["totals"]["after"]["light_axis"] == 0
+    receipt = json.loads((output_dir / "per_n" / "n-0004.json").read_text(encoding="utf-8"))
+    assert receipt["state"] == "regularized"
+    assert receipt["generator"] == "regularize_grid_blocks/1"
+    assert receipt["improvement"]["per_square_regressions"] == 0
+    assert receipt["improvement"]["routes"]["exact_verify"]["passed"] is True
+    assert receipt["improvement"]["routes"]["independent"]["passed"] is True
+    assert receipt["runs"]["axis_components"] is None
+    _validate_flip_schema(flip_doc)
+
+
+def test_prefer_candidate_picks_pareto_and_lower_light_axis() -> None:
+    """prefer_candidate favors Pareto gains and breaks ties toward fewer light squares."""
+
+    def _eval(
+        generator: str, *, light: int, uneven: int, near: int, house: int, stage: int
+    ) -> batch.CandidateEvaluation:
+        return batch.CandidateEvaluation(
+            generator=generator,
+            admitted=True,
+            reason="better",
+            view={},
+            view_text="",
+            routes={},
+            measures={
+                "light_axis": light,
+                "uneven_axis": uneven,
+                "near_axis": near,
+                "classes": 2,
+                "hues": 2,
+                "house_total": house,
+                "stage_total": stage,
+            },
+            house_histogram=[0, 0, 0, 0, 0],
+            stage_histogram=[0, 0, 0, 0, 0],
+            better=["light_axis"],
+            worse=[],
+            per_square_regressions=0,
+            side_relation="same",
+        )
+
+    weak_slack = _eval(
+        "regularize_grid_slack/3", light=24, uneven=102, near=0, house=2200, stage=2350
+    )
+    strong_blocks = _eval(
+        "regularize_grid_blocks/1", light=18, uneven=91, near=0, house=2300, stage=2360
+    )
+    assert batch.prefer_candidate(strong_blocks, weak_slack) is True
+    assert batch.prefer_candidate(weak_slack, strong_blocks) is False
+
+    # Trade-off where stage_total differs slightly: fewer light/uneven + higher house wins.
+    tradeoff_blocks = _eval(
+        "regularize_grid_blocks/1", light=6, uneven=41, near=0, house=2399, stage=2340
+    )
+    assert batch.prefer_candidate(tradeoff_blocks, weak_slack) is True
+    assert batch.prefer_candidate(weak_slack, tradeoff_blocks) is False
 
 
 def test_forbidden_output_dir_is_refused(tmp_path: Path) -> None:

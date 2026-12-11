@@ -19,22 +19,27 @@ the owner's standing ruling (`think-68js`, 2026-12-09):
    exact axis-aligned at an exact half-integer centre `(i + 1/2, j + 1/2)` in `[0, k)^2`,
    and `uneven_axis == 0 and near_axis == 0`, classify immediately as `regular-as-published`
    without running the MILP or emitting a view file.
-3. **Strong regularization (`regularize_grid_slack/3`).** On every non-grid witness, run
-   the exact maintained `devtools.regularize_grid_slack` pipeline at the witness's own exact
-   side (`s_W`, over `Q` or the witness's number field `Q(alpha)`): near-axis straightening,
-   HiGHS coincidence MILP preserving existing house and stage contacts, elastic flush
-   re-placement LP, and exact re-solve. Short-circuits when zero squares move or straighten
-   on an already exact-verified witness.
+3. **Strong regularization (`regularize_grid_slack/3`) + rigid-block refinement
+   (`regularize_grid_blocks/1`).** On every non-grid witness, run the exact maintained
+   `devtools.regularize_grid_slack` pipeline at the witness's own exact side (`s_W`, over
+   `Q` or the witness's number field `Q(alpha)`): near-axis straightening, HiGHS
+   coincidence MILP preserving existing house and stage contacts, elastic flush
+   re-placement LP (with exact penetration margin retry), and exact re-solve. Short-circuits
+   when zero squares move or straighten on an already exact-verified witness. Whenever
+   `grid_slack/3` yields no admitted view — or its admitted view still leaves light, uneven,
+   or near-axis squares — also run `devtools.regularize_grid_blocks` (fast continuous IRL1
+   LP + independent 1D X/Y-lattice group decomposition over `Q` or `Q(alpha)`) and keep the
+   stronger admitted view under `improvement_rule`.
 4. **Two-route exact verification and strict improvement rule.** Any candidate view is
    schema-validated as `Witness/v2`, decided on BOTH maintained exact routes
    (`sqpack.witness.exact_verify` and `check_rational_witness_independent` /
    `check_algebraic_witness_independent` via `register_regularized_bounds.decide_view`),
    checked for exact `view_side <= witness_side`, checked for zero per-square contact
    regressions (Policy Row 7), and judged strictly by `devtools.improvement_rule.judge`.
-5. **Secondary axis-components pass (`regularize_axis_components/2`).** If grid-slack
-   yields no admitted view and the witness still has `uneven_axis > 0` or `near_axis > 0`,
-   run `devtools.regularize_axis_components.regularize` and apply the same two-route exact
-   verification and strict improvement gate.
+5. **Fallback axis-components pass (`regularize_axis_components/2`).** If neither strong
+   pass yields an admitted view and the witness still has `uneven_axis > 0` or
+   `near_axis > 0`, run `devtools.regularize_axis_components.regularize` and apply the same
+   two-route exact verification and strict improvement gate.
 6. **Strict resting state.** Every count lands in one of `default_drawings.RESTING`:
    `regularized` (compressed `views/n-NNNN-regularized.yaml.gz` written),
    `regular-as-published` (`uneven_axis == 0 and near_axis == 0` with no admitted
@@ -81,6 +86,7 @@ from devtools import improvement_rule
 from devtools import register_regularized_bounds as rrb
 from devtools import regularize_axis_components as axis
 from devtools import regularize_evand as driver
+from devtools import regularize_grid_blocks as blocks
 from devtools import regularize_grid_slack as grid
 from devtools import regularize_same_side as same
 from devtools.build_known_best_atlas import frame_from_witness
@@ -103,6 +109,7 @@ DEFAULT_TIME_LIMIT = 20.0
 DEFAULT_WALL_TIMEOUT = 90.0
 DEFAULT_NEAR_AXIS_DEGREES = grid.NEAR_AXIS_DEGREES
 DEFAULT_TRUST = grid.TRUST
+BLOCKS_TIMEOUT_CAP = 60.0
 AXIS_FALLBACK_TIMEOUT_CAP = 120.0
 LARGE_N_ANCHORED_THRESHOLD = 400
 
@@ -605,6 +612,33 @@ def _grid_attempt_direct(
         return None, record, None
 
     view, exact_report, verdicts = _exact_view_gmp(witness, frame, poses, changed)
+    if (
+        view is None
+        and "penetrated:" in str(exact_report.get("refusal") or "")
+        and settings.contact_mode == grid.CONTACT_MODE_PAIR
+        and not settings.disjunctive_corners
+    ):
+        widened = grid.replace_flush(
+            g,
+            kept.rows,
+            placement.chosen,
+            settings,
+            separation_margin=grid.REPAIR_LP_MARGIN,
+        )
+        if widened.status == "placed" and widened.x is not None and widened.y is not None:
+            repaired_poses, repaired_changed = grid.float_poses(frame, g, widened)
+            repaired_view, repaired_report, repaired_verdicts = _exact_view_gmp(
+                witness, frame, repaired_poses, repaired_changed
+            )
+            if repaired_view is not None:
+                record["placement"]["lp_margin_repair"] = grid.REPAIR_LP_MARGIN
+                record["placement"]["lp_margin_dropped"] = widened.detail.get("dropped", 0)
+                record["changed_squares"] = len(repaired_changed)
+                view, exact_report, verdicts = (
+                    repaired_view,
+                    repaired_report,
+                    repaired_verdicts,
+                )
     record["exact"] = exact_report
     if view is None:
         record["refusal"] = exact_report.get("refusal")
@@ -704,6 +738,98 @@ def run_grid_slack_pass(
         )
     report["seconds"] = round(time.perf_counter() - started, 2)
     return None, report
+
+
+def run_grid_blocks_pass(
+    witness: Mapping[str, Any],
+    house_metrics: DrawingMetrics,
+    config: BatchConfig,
+    *,
+    wall_timeout: float,
+) -> tuple[CandidateEvaluation | None, dict[str, Any]]:
+    """Run `regularize_grid_blocks/1` (IRL1 LP + 1D X/Y-lattice groups) under a wall timer."""
+    started = time.perf_counter()
+    blocks_trust = min(config.trust, blocks.TRUST)
+    blocks_time_limit = min(config.time_limit, wall_timeout)
+    report: dict[str, Any] = {
+        "generator": blocks.ALGORITHM,
+        "settings": {
+            "near_axis_degrees": config.near_axis_degrees,
+            "trust": blocks_trust,
+            "time_limit": blocks_time_limit,
+            "wall_timeout": wall_timeout,
+        },
+        "timed_out": False,
+    }
+    try:
+        with _wall_timer(wall_timeout):
+            view, blocks_report = blocks.regularize(
+                witness,
+                near_axis_degrees=config.near_axis_degrees,
+                trust=blocks_trust,
+                time_limit=blocks_time_limit,
+            )
+            report["status"] = blocks_report.get("status")
+            if "blocks" in blocks_report:
+                report["blocks"] = blocks_report["blocks"]
+            if view is None:
+                report["refusal"] = blocks_report.get("refusal") or "no view"
+                report["seconds"] = round(time.perf_counter() - started, 2)
+                return None, report
+            evaluation = evaluate_candidate(
+                witness,
+                house_metrics,
+                view,
+                generator=blocks.ALGORITHM,
+                preverified_routes=blocks_report.get("routes"),
+            )
+            report["evaluation"] = {
+                "admitted": evaluation.admitted,
+                "reason": evaluation.reason,
+                "better": evaluation.better,
+                "worse": evaluation.worse,
+                "per_square_regressions": evaluation.per_square_regressions,
+                "side_relation": evaluation.side_relation,
+                "measures": evaluation.measures,
+            }
+            report["seconds"] = round(time.perf_counter() - started, 2)
+            if evaluation.admitted:
+                return evaluation, report
+            report["refusal"] = evaluation.reason
+            return None, report
+    except _CountWallTimeoutError:
+        report["timed_out"] = True
+        report["refusal"] = f"wall-clock timeout after {wall_timeout:g}s"
+    except blocks.GridBlocksError as error:
+        report["refusal"] = f"grid-blocks refused: {error}"
+    report["seconds"] = round(time.perf_counter() - started, 2)
+    return None, report
+
+
+def _candidate_rank(evaluation: CandidateEvaluation) -> tuple[int, ...]:
+    """Deterministic tie-breaking rank among already-admitted views (smaller is better)."""
+    m = evaluation.measures
+    side_rank = 0 if evaluation.side_relation == "smaller" else 1
+    return (
+        side_rank,
+        m["light_axis"] + m["near_axis"],
+        m["uneven_axis"] + m["near_axis"],
+        m["near_axis"],
+        -m["house_total"],
+        -m["stage_total"],
+        m["hues"],
+        m["classes"],
+    )
+
+
+def prefer_candidate(challenger: CandidateEvaluation, incumbent: CandidateEvaluation) -> bool:
+    """Return True iff `challenger` should replace an already-admitted `incumbent` view."""
+    gains, worse = improvement_rule.compare(challenger.measures, incumbent.measures)
+    if gains and not worse:
+        return True
+    if worse and not gains:
+        return False
+    return _candidate_rank(challenger) < _candidate_rank(incumbent)
 
 
 def run_axis_components_pass(
@@ -842,12 +968,31 @@ def regularize_one(
 
     admitted: CandidateEvaluation | None = None
     grid_report: dict[str, Any] | None = None
+    blocks_report: dict[str, Any] | None = None
     axis_report: dict[str, Any] | None = None
 
     if not canonical_grid:
         admitted, grid_report = run_grid_slack_pass(
             witness, house_metrics, config, house_verified=house_verified
         )
+        needs_blocks = admitted is None or (
+            admitted.measures["light_axis"] > 0
+            or admitted.measures["uneven_axis"] > 0
+            or admitted.measures["near_axis"] > 0
+        )
+        if needs_blocks and (
+            house_metrics.measures["light_axis"] > 0
+            or house_metrics.measures["uneven_axis"] > 0
+            or house_metrics.measures["near_axis"] > 0
+        ):
+            blocks_timeout = min(config.wall_timeout, BLOCKS_TIMEOUT_CAP)
+            blocks_eval, blocks_report = run_grid_blocks_pass(
+                witness, house_metrics, config, wall_timeout=blocks_timeout
+            )
+            if blocks_eval is not None and (
+                admitted is None or prefer_candidate(blocks_eval, admitted)
+            ):
+                admitted = blocks_eval
         if admitted is None and (
             house_metrics.measures["uneven_axis"] > 0 or house_metrics.measures["near_axis"] > 0
         ):
@@ -909,8 +1054,10 @@ def regularize_one(
         **flip_decision.record(),
     }
 
-    timed_out = bool((grid_report or {}).get("timed_out")) or bool(
-        (axis_report or {}).get("timed_out")
+    timed_out = (
+        bool((grid_report or {}).get("timed_out"))
+        or bool((blocks_report or {}).get("timed_out"))
+        or bool((axis_report or {}).get("timed_out"))
     )
     receipt: dict[str, Any] = {
         "n": n,
@@ -943,6 +1090,7 @@ def regularize_one(
         },
         "runs": {
             "grid_slack": grid_report,
+            "grid_blocks": blocks_report,
             "axis_components": axis_report,
         },
         "flip": flip_entry,

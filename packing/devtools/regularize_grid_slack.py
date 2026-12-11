@@ -226,6 +226,25 @@ EXACT_GAP = 1e-13
 """A tight row between two unchanged squares is closed only if the witness's own gap is
 this small: what is left is the witness's exact contacts and its rotation classes' merge."""
 LP_TOLERANCE = 1e-10
+SMALL_MATRIX_VALUE = 1e-12
+"""Lowest matrix cutoff HiGHS accepts; used only when a matrix has nonzero entries at or
+below HiGHS's default `1e-9` drop threshold (unsnapped sub-`1e-9`-radian squares)."""
+SMALL_MATRIX_THRESHOLD = 1e-9
+FEASIBLE_LP_TIME_LIMIT = 2.0
+"""Per-LP wall cap inside `feasible()` so HiGHS cannot cycle unbounded on large models."""
+PHASE1_SLACK_CAP = 10.0
+SNAP_TINY_DEGREES = 1e-6
+"""Near-axis tilts below this are tried as one fast batch before bisection in `choose_snaps`."""
+SNAP_BISECT_THRESHOLD = 8
+"""Above this many near-axis squares, `choose_snaps` bisects in tilt order instead of O(k)."""
+LARGE_N_ANCHORED_THRESHOLD = 325
+"""From this count up, `exact_view` tries anchored variants before unanchored elimination."""
+POSITIVE_GAP_DEFER = 1e-12
+"""Incidental near-contacts with float gap above this are deferred during penetration repair."""
+MAX_UNANCHOR_ROUNDS = 4
+MAX_UNANCHOR_SQUARES = 16
+REPAIR_LP_MARGIN = 1e-8
+"""Safety margin added to non-flush separation rows when retrying a penetrated LP placement."""
 HIGHS_RETRIES: tuple[tuple[float | None, bool], ...] = (
     (None, True),
     (1e-9, True),
@@ -273,14 +292,26 @@ class Settings:
     contact_mode: str = CONTACT_MODE_PAIR
     disjunctive_corners: bool = False
     from_current: bool = False
+    mip_rel_gap: float = 0.0
+    retry_budget: float | None = None
 
     def __post_init__(self) -> None:
         # The tie-break's weight divides by the trust region (`place`), and a region of
         # no width moves nothing (review B of #530, B5).
         if not self.trust > 0:
             raise GridSlackError(f"the trust region must be positive, not {self.trust}")
+        if not (math.isfinite(self.time_limit) and self.time_limit > 0):
+            raise GridSlackError(f"the time limit must be positive, not {self.time_limit}")
         if self.contact_mode not in CONTACT_MODES:
             raise GridSlackError(f"unknown contact mode {self.contact_mode!r}")
+        if not (math.isfinite(self.mip_rel_gap) and self.mip_rel_gap >= 0.0):
+            raise GridSlackError(
+                f"the MIP relative gap must be non-negative, not {self.mip_rel_gap}"
+            )
+        if self.retry_budget is not None and not (
+            math.isfinite(self.retry_budget) and self.retry_budget > 0
+        ):
+            raise GridSlackError(f"the retry budget must be positive, not {self.retry_budget}")
 
 
 def move_bound_for(trust: float) -> float:
@@ -379,16 +410,31 @@ class Rows:
         cols: list[int] = []
         for row, coefficients in enumerate(self.entries):
             for column, value in coefficients.items():
+                if value == 0.0:
+                    continue
                 rows.append(row)
                 cols.append(column)
                 data.append(value)
         return csr_array((data, (rows, cols)), shape=(len(self.entries), columns))
 
 
+def _matrix_has_small_entries(matrix: csr_array) -> bool:
+    """Whether `matrix` carries nonzero values at or below HiGHS's default `1e-9` cutoff."""
+    if matrix.nnz == 0:
+        return False
+    magnitudes = np.abs(matrix.data)
+    nonzero = magnitudes > 0.0
+    return bool(nonzero.any() and float(magnitudes[nonzero].min()) <= SMALL_MATRIX_THRESHOLD)
+
+
 def _pair_form(i: int, j: int, vector: Vector) -> dict[int, float]:
     """`vector . (c_j - c_i)` as a row."""
     vx, vy = vector
-    return {2 * i: -vx, 2 * i + 1: -vy, 2 * j: vx, 2 * j + 1: vy}
+    return {
+        column: value
+        for column, value in ((2 * i, -vx), (2 * i + 1, -vy), (2 * j, vx), (2 * j + 1, vy))
+        if value != 0.0
+    }
 
 
 def _support(rotation: Vector, normal: Vector) -> float:
@@ -422,13 +468,20 @@ def near_pairs(g: Geometry, reach: float) -> list[tuple[int, int]]:
     return [(int(i), int(j)) for i, j in zip(*np.nonzero(close), strict=True)]
 
 
-def separation_rows(g: Geometry, trust: float) -> Rows:
-    """Every pair that could meet within the trust region, kept apart along its normal."""
+def _separation_rows_for_pairs(g: Geometry, pairs: Sequence[tuple[int, int]]) -> Rows:
+    """Keep each pair in `pairs` apart along its start separating normal."""
     rows = Rows()
-    for i, j in near_pairs(g, math.sqrt(2) + 2 * math.sqrt(2) * trust + 0.05):
+    for i, j in pairs:
         normal, reach, _gap = best_normal(g, i, j)
         rows.add(_pair_form(i, j, normal), reach, math.inf, f"apart {i + 1} {j + 1}")
     return rows
+
+
+def separation_rows(g: Geometry, trust: float) -> Rows:
+    """Every pair that could meet within the trust region, kept apart along its normal."""
+    return _separation_rows_for_pairs(
+        g, near_pairs(g, math.sqrt(2) + 2 * math.sqrt(2) * trust + 0.05)
+    )
 
 
 def coordinate_bounds(g: Geometry, trust: float) -> tuple[np.ndarray, np.ndarray]:
@@ -508,13 +561,28 @@ class Kept:
     unstated: list[str]
 
 
-def kept_contacts(witness: Mapping[str, Any], g: Geometry) -> Kept:
-    """Rows keeping every house and stage contact of the witness from getting worse."""
+@dataclass(frozen=True)
+class _WitnessContacts:
+    """Precomputed house/stage contact tables for a witness, reused across `choose_snaps`."""
+
+    house: Sequence[Sequence[Any]]
+    stage: Sequence[Sequence[Any]]
+    index: dict[str, int]
+
+
+def _extract_witness_contacts(witness: Mapping[str, Any]) -> _WitnessContacts:
     exact, frame, _degrees = shades.packings_from_witness(dict(witness))
-    index = _id_index(witness)
+    return _WitnessContacts(
+        house=shades.edge_rule_contacts(exact, HOUSE),
+        stage=shades.centre_rule_contacts(frame, STAGE),
+        index=_id_index(witness),
+    )
+
+
+def _kept_contacts_from(contacts: _WitnessContacts, g: Geometry) -> Kept:
+    """Rows keeping every house and stage contact in `contacts` from getting worse."""
     rows, unstated = Rows(), []
-    house = shades.edge_rule_contacts(exact, HOUSE)
-    for i, found in enumerate(house):
+    for i, found in enumerate(contacts.house):
         for contact in found:
             if contact.other in WALL_FACES:
                 if not g.axis[i]:
@@ -523,15 +591,14 @@ def kept_contacts(witness: Mapping[str, Any], g: Geometry) -> Kept:
                 axis, high = WALL_FACES[contact.other]
                 _wall_row(rows, g, i, axis=axis, high=high)
                 continue
-            j = index[contact.other]
+            j = contacts.index[contact.other]
             if j < i:
                 continue
             if g.key[i] != g.key[j]:
                 unstated.append(f"house {i + 1} {j + 1}: two rotation classes")
                 continue
             _flush_rows(rows, g, i, j)
-    stage = shades.centre_rule_contacts(frame, STAGE)
-    for i, found in enumerate(stage):
+    for i, found in enumerate(contacts.stage):
         for contact in found:
             if contact.other in WALL_FACES:
                 axis, high = WALL_FACES[contact.other]
@@ -543,11 +610,16 @@ def kept_contacts(witness: Mapping[str, Any], g: Geometry) -> Kept:
                     {2 * i + axis: 1.0}, centre - bound, centre + bound, f"stage {i + 1} wall"
                 )
                 continue
-            j = index[contact.other]
+            j = contacts.index[contact.other]
             if j < i:
                 continue
             _stage_rows(rows, g, i, j)
     return Kept(rows, unstated)
+
+
+def kept_contacts(witness: Mapping[str, Any], g: Geometry) -> Kept:
+    """Rows keeping every house and stage contact of the witness from getting worse."""
+    return _kept_contacts_from(_extract_witness_contacts(witness), g)
 
 
 def _wall_row(rows: Rows, g: Geometry, i: int, *, axis: int, high: bool) -> None:
@@ -625,26 +697,96 @@ def _l1_rows(rows: Rows, g: Geometry, *, move_bound: float = MOVE_BOUND) -> None
         rows.add({2 * n + 2 * i: 1.0, 2 * n + 2 * i + 1: 1.0}, 0.0, move_bound, "move bound")
 
 
-def feasible(g: Geometry, kept: Rows, trust: float) -> bool:
-    """Whether any placement exists with these rotations: an LP with no objective.
+def _phase1_system(rows: Rows, columns: int) -> tuple[csr_array, np.ndarray, np.ndarray, bool]:
+    """One-variable Phase-1 elastic system `lo - s <= a . v <= hi + s`, always feasible and
+    dual-bounded so HiGHS dual simplex never enters an unbounded-ray cycling stall."""
+    slack_col = columns
+    data: list[float] = []
+    row_idx: list[int] = []
+    col_idx: list[int] = []
+    lo_out: list[float] = []
+    hi_out: list[float] = []
+    has_small = False
+    out_row = 0
+    for coefficients, lo_v, hi_v in zip(rows.entries, rows.lo, rows.hi, strict=True):
+        nonzero = [(col, val) for col, val in coefficients.items() if val != 0.0]
+        if not has_small and any(abs(val) <= SMALL_MATRIX_THRESHOLD for _col, val in nonzero):
+            has_small = True
+        if math.isfinite(lo_v):
+            for col, val in nonzero:
+                row_idx.append(out_row)
+                col_idx.append(col)
+                data.append(val)
+            row_idx.append(out_row)
+            col_idx.append(slack_col)
+            data.append(1.0)
+            lo_out.append(lo_v)
+            hi_out.append(math.inf)
+            out_row += 1
+        if math.isfinite(hi_v):
+            for col, val in nonzero:
+                row_idx.append(out_row)
+                col_idx.append(col)
+                data.append(val)
+            row_idx.append(out_row)
+            col_idx.append(slack_col)
+            data.append(-1.0)
+            lo_out.append(-math.inf)
+            hi_out.append(hi_v)
+            out_row += 1
+    matrix = csr_array((data, (row_idx, col_idx)), shape=(out_row, columns + 1))
+    return matrix, np.array(lo_out), np.array(hi_out), has_small
+
+
+def feasible(
+    g: Geometry,
+    kept: Rows,
+    trust: float,
+    *,
+    time_limit: float | None = FEASIBLE_LP_TIME_LIMIT,
+    separation: Rows | None = None,
+) -> bool:
+    """Whether any placement exists with these rotations: a bounded Phase-1 LP (`min s`).
 
     It holds the rows `place` holds, the move bound included (`_l1_rows`, with their
     auxiliary columns), so a straightening it accepts never leaves the placement
-    infeasible (review B of #530, B5).
+    infeasible (review B of #530, B5). Using a single bounded slack variable `s >= 0`
+    keeps the LP always primal-feasible and dual-bounded, preventing HiGHS dual simplex
+    from cycling unbounded on large infeasible models (`n = 901, 902, 975`), and
+    `small_matrix_value = 1e-12` is passed whenever sub-`1e-9` rotation entries appear.
     """
     n = len(g.rotation)
-    rows = separation_rows(g, trust)
+    if n == 0:
+        return True
+    rows = Rows()
+    _extend(rows, separation if separation is not None else separation_rows(g, trust))
     _extend(rows, kept)
     _l1_rows(rows, g, move_bound=move_bound_for(trust))
     lo, hi = coordinate_bounds(g, trust)
-    result = linprog(
-        np.zeros(4 * n),
-        bounds=[*zip(lo, hi, strict=True), *[(0.0, None)] * (2 * n)],
-        method="highs",
-        options={"primal_feasibility_tolerance": LP_TOLERANCE},
-        **_two_sided(rows, 4 * n),
+    matrix, row_lo, row_hi, has_small = _phase1_system(rows, 4 * n)
+    objective = np.zeros(4 * n + 1)
+    objective[-1] = 1.0
+    bounds = (
+        np.concatenate([lo, np.zeros(2 * n), np.array([0.0])]),
+        np.concatenate([hi, np.full(2 * n, np.inf), np.array([PHASE1_SLACK_CAP])]),
     )
-    return bool(result.status == 0)
+    options: dict[str, Any] = {"primal_feasibility_tolerance": LP_TOLERANCE}
+    if time_limit is not None:
+        options["time_limit"] = time_limit
+    if has_small:
+        options["small_matrix_value"] = SMALL_MATRIX_VALUE
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="Unrecognized options detected")
+        result = milp(
+            objective,
+            constraints=(matrix, row_lo, row_hi),
+            integrality=np.zeros(4 * n + 1),
+            bounds=bounds,
+            options=options,
+        )
+    return bool(
+        result.status == 0 and result.fun is not None and float(result.fun) <= LP_TOLERANCE
+    )
 
 
 def _extend(rows: Rows, other: Rows) -> None:
@@ -695,32 +837,47 @@ def _milp(
     integrality: np.ndarray,
     settings: Settings,
 ) -> Any:
-    """HiGHS through `milp`, retried over `HIGHS_RETRIES` until it returns a point.
+    """HiGHS through `milp`, retried over `HIGHS_RETRIES` within a shared wall-clock budget.
 
     HiGHS checks its own MIP solution at the end and reports a solve error, with no point,
     when a row is off by more than its feasibility tolerance: a binary `1e-6` short of one
     times a big-M is such a row. Which tolerance and presolve setting avoids it depends on
     the model (n = 154 needed `1e-9`; n = 302 and 303 with wider kept rows needed the
     defaults), and the point is only a proposal that `replace_flush` re-solves, so each
-    setting is tried in turn. `milp` passes options it does not know to HiGHS verbatim,
-    with a warning this silences.
+    setting is tried in turn until a feasible incumbent (`result.x is not None`) is found
+    or the shared retry budget (`settings.retry_budget or settings.time_limit`) expires.
+    `milp` passes options it does not know to HiGHS verbatim, with a warning this silences.
     """
+    matrix = rows.matrix(columns)
+    row_lo = np.array(rows.lo)
+    row_hi = np.array(rows.hi)
+    needs_small = _matrix_has_small_entries(matrix)
+    total_budget = (
+        settings.retry_budget if settings.retry_budget is not None else settings.time_limit
+    )
+    deadline = time.perf_counter() + total_budget
     result: Any = None
-    for tolerance, presolve in HIGHS_RETRIES:
+    for index, (tolerance, presolve) in enumerate(HIGHS_RETRIES):
+        remaining = deadline - time.perf_counter()
+        if index > 0 and remaining <= 0.25:
+            break
+        per_call_limit = min(settings.time_limit, max(0.25, remaining))
         options: dict[str, Any] = {
-            "time_limit": settings.time_limit,
-            "mip_rel_gap": 0.0,
+            "time_limit": per_call_limit,
+            "mip_rel_gap": settings.mip_rel_gap,
             "presolve": presolve,
         }
         if tolerance is not None:
             options["mip_feasibility_tolerance"] = tolerance
             options["primal_feasibility_tolerance"] = tolerance
+        if needs_small:
+            options["small_matrix_value"] = SMALL_MATRIX_VALUE
         with warnings.catch_warnings():
             warnings.filterwarnings("ignore", message="Unrecognized options detected")
             result = milp(
                 objective,
                 # `milp` takes `(A, lb, ub)` and `(lb, ub)` for its constraints and bounds.
-                constraints=(rows.matrix(columns), np.array(rows.lo), np.array(rows.hi)),
+                constraints=(matrix, row_lo, row_hi),
                 integrality=integrality,
                 bounds=bounds,
                 options=options,
@@ -1090,6 +1247,21 @@ def place(
     if n_d:
         detail["disjunctive_pairs"] = n_d
     if result.x is None:
+        # If the MILP hit its time limit or errored without an incumbent (not proven
+        # infeasible), fall back to an LP-only placement preserving already-flush pairs
+        # when using standard pair constraints.
+        if int(result.status) != 2 and not use_per_square and not disj_pairs:
+            already_flush = _already_flush_candidates(g, found)
+            fallback = replace_flush(g, kept, already_flush, settings, separation=sep_fixed)
+            if fallback.status == "placed":
+                detail["milp_fallback"] = "lp-only"
+                detail["sides_switched_on"] = sum(
+                    2 if c.kind == "pair" else 1 for c in fallback.chosen
+                )
+                detail.update(fallback.detail)
+                fallback.seconds = time.perf_counter() - started
+                fallback.detail = detail
+                return fallback
         return Placement("milp-failed", None, None, [], None, None, milp_seconds, detail)
     chosen = [c for c, z in zip(found, result.x[4 * n : 4 * n + n_z], strict=True) if z > 0.5]
     bound = getattr(result, "mip_dual_bound", None)
@@ -1134,6 +1306,25 @@ def place(
     return replaced
 
 
+def _already_flush_candidates(g: Geometry, found: Sequence[Candidate]) -> list[Candidate]:
+    """Candidates already flush at `g`'s start pose within `EPSILON`, for LP-only fallback."""
+    flush: list[Candidate] = []
+    for candidate in found:
+        if candidate.kind == "pair":
+            dx = float(g.x0[candidate.j] - g.x0[candidate.i])
+            dy = float(g.y0[candidate.j] - g.y0[candidate.i])
+            along = candidate.along[0] * dx + candidate.along[1] * dy
+            across = candidate.across[0] * dx + candidate.across[1] * dy
+            if abs(along - 1.0) <= EPSILON and abs(across) <= EPSILON:
+                flush.append(candidate)
+        else:
+            start = float((g.x0, g.y0)[candidate.j][candidate.i])
+            target = g.side - 0.5 if candidate.high else 0.5
+            if abs(start - target) <= EPSILON:
+                flush.append(candidate)
+    return flush
+
+
 def _flush(g: Geometry, candidate: Candidate) -> list[tuple[dict[int, float], float]]:
     """A coincidence as equality rows `a . v = t`."""
     if candidate.kind == "pair":
@@ -1146,6 +1337,27 @@ def _flush(g: Geometry, candidate: Candidate) -> list[tuple[dict[int, float], fl
     return [({2 * candidate.i + candidate.j: 1.0}, target)]
 
 
+def _separation_with_margin(base: Rows, chosen: Sequence[Candidate], margin: float) -> Rows:
+    """Copy `base`, widening non-flush pair lower bounds by `margin`."""
+    if margin <= 0.0:
+        return base
+    flush_pairs = {(min(c.i, c.j), max(c.i, c.j)) for c in chosen if c.kind == "pair"}
+    widened = Rows()
+    for coeffs, lo_v, hi_v, label in zip(
+        base.entries, base.lo, base.hi, base.labels, strict=True
+    ):
+        squares = sorted({col // 2 for col in coeffs})
+        if (
+            len(squares) == 2
+            and (squares[0], squares[1]) not in flush_pairs
+            and math.isfinite(lo_v)
+        ):
+            widened.add(coeffs, lo_v + margin, hi_v, label)
+        else:
+            widened.add(coeffs, lo_v, hi_v, label)
+    return widened
+
+
 def _flush_lp(
     g: Geometry,
     kept: Rows,
@@ -1154,12 +1366,14 @@ def _flush_lp(
     *,
     elastic: bool,
     separation: Rows | None = None,
+    separation_margin: float = 0.0,
 ) -> Any:
     """The L1-nearest placement with `chosen` flush: exactly, or, `elastic`, with a priced
     slack on each equality so that an inconsistent set still solves and shows which."""
     n = len(g.rotation)
     rows = Rows()
-    _extend(rows, separation if separation is not None else separation_rows(g, settings.trust))
+    base_sep = separation if separation is not None else separation_rows(g, settings.trust)
+    _extend(rows, _separation_with_margin(base_sep, chosen, separation_margin))
     _extend(rows, kept)
     _l1_rows(rows, g, move_bound=move_bound_for(settings.trust))
     equalities = [row for candidate in chosen for row in _flush(g, candidate)]
@@ -1176,16 +1390,27 @@ def _flush_lp(
     )
     lower = np.concatenate([lo, np.zeros(columns - 2 * n)])
     upper = np.concatenate([hi, np.full(columns - 2 * n, np.inf)])
-    return linprog(
-        objective,
-        bounds=list(zip(lower, upper, strict=True)),
-        method="highs",
-        options={
-            "primal_feasibility_tolerance": LP_TOLERANCE,
-            "dual_feasibility_tolerance": LP_TOLERANCE,
-        },
-        **_two_sided(rows, columns),
-    )
+    two_sided = _two_sided(rows, columns)
+    options: dict[str, Any] = {
+        "primal_feasibility_tolerance": LP_TOLERANCE,
+        "dual_feasibility_tolerance": LP_TOLERANCE,
+        "time_limit": settings.time_limit,
+    }
+    if any(
+        _matrix_has_small_entries(two_sided[key])
+        for key in ("A_ub", "A_eq")
+        if key in two_sided
+    ):
+        options["small_matrix_value"] = SMALL_MATRIX_VALUE
+    with warnings.catch_warnings():
+        warnings.filterwarnings("ignore", message="Unrecognized options detected")
+        return linprog(
+            objective,
+            bounds=list(zip(lower, upper, strict=True)),
+            method="highs",
+            options=options,
+            **two_sided,
+        )
 
 
 def replace_flush(
@@ -1195,6 +1420,7 @@ def replace_flush(
     settings: Settings,
     *,
     separation: Rows | None = None,
+    separation_margin: float = 0.0,
 ) -> Placement:
     """The LP with the chosen coincidences as equalities, nearest the witness in L1.
 
@@ -1206,10 +1432,26 @@ def replace_flush(
     started = time.perf_counter()
     n = len(g.rotation)
     kept_set = list(chosen)
-    result = _flush_lp(g, kept, kept_set, settings, elastic=False, separation=separation)
+    result = _flush_lp(
+        g,
+        kept,
+        kept_set,
+        settings,
+        elastic=False,
+        separation=separation,
+        separation_margin=separation_margin,
+    )
     detail: dict[str, Any] = {"lp_status": int(result.status), "dropped": 0}
     if result.status != 0:
-        relaxed = _flush_lp(g, kept, kept_set, settings, elastic=True, separation=separation)
+        relaxed = _flush_lp(
+            g,
+            kept,
+            kept_set,
+            settings,
+            elastic=True,
+            separation=separation,
+            separation_margin=separation_margin,
+        )
         if relaxed.status == 0:
             slacks = np.asarray(relaxed.x)[4 * n :]
             position, survivors = 0, []
@@ -1221,7 +1463,13 @@ def replace_flush(
             detail["dropped"] = len(kept_set) - len(survivors)
             kept_set = survivors
             result = _flush_lp(
-                g, kept, kept_set, settings, elastic=False, separation=separation
+                g,
+                kept,
+                kept_set,
+                settings,
+                elastic=False,
+                separation=separation,
+                separation_margin=separation_margin,
             )
             detail["lp_status"] = int(result.status)
     seconds = time.perf_counter() - started
@@ -1256,27 +1504,99 @@ def choose_snaps(
     )
     if not near:
         return [], [], tilts
-    g = geometry(frame, near, freeze=freeze)
-    snap_kept = (
-        Rows()
+    contacts = (
+        None
         if settings.contact_mode == CONTACT_MODE_PER_SQUARE
-        else kept_contacts(witness, g).rows
+        else _extract_witness_contacts(witness)
     )
-    if feasible(g, snap_kept, settings.trust):
-        return near, [], tilts
-    kept_snaps: list[int] = []
-    refused: list[int] = []
-    for index in near:
-        trial = geometry(frame, [*kept_snaps, index], freeze=freeze)
-        trial_kept = (
-            Rows()
-            if settings.contact_mode == CONTACT_MODE_PER_SQUARE
-            else kept_contacts(witness, trial).rows
+    base_g = geometry(frame, [], freeze=freeze)
+    base_pairs = near_pairs(base_g, math.sqrt(2) + 2 * math.sqrt(2) * settings.trust + 0.05)
+
+    def check_snaps(
+        snap_list: Sequence[int], *, use_freeze: bool, lp_limit: float | None = None
+    ) -> bool:
+        trial = geometry(frame, snap_list, freeze=use_freeze)
+        trial_kept = Rows() if contacts is None else _kept_contacts_from(contacts, trial).rows
+        sep = _separation_rows_for_pairs(trial, base_pairs)
+        return feasible(
+            trial,
+            trial_kept,
+            settings.trust,
+            time_limit=FEASIBLE_LP_TIME_LIMIT if lp_limit is None else lp_limit,
+            separation=sep,
         )
-        if feasible(trial, trial_kept, settings.trust):
-            kept_snaps.append(index)
-        else:
-            refused.append(index)
+
+    if check_snaps(near, use_freeze=freeze):
+        return near, [], tilts
+    if len(near) <= SNAP_BISECT_THRESHOLD:
+        kept_snaps: list[int] = []
+        refused: list[int] = []
+        for index in near:
+            if check_snaps([*kept_snaps, index], use_freeze=freeze):
+                kept_snaps.append(index)
+            else:
+                refused.append(index)
+        return kept_snaps, refused, tilts
+
+    started = time.perf_counter()
+    snap_budget = min(settings.time_limit, 12.0)
+    overall_deadline = started + snap_budget
+    kept_snaps = []
+    refused = []
+
+    def search_ordered(
+        candidates_in: Sequence[int], *, use_freeze: bool, deadline: float
+    ) -> list[int]:
+        """Accept feasible chunks in tilt order, returning the subset refused."""
+        rejected: list[int] = []
+        to_bisect = list(candidates_in)
+        tiny = [idx for idx in to_bisect if tilts[idx] < SNAP_TINY_DEGREES]
+        if tiny and len(tiny) < len(to_bisect):
+            rem = deadline - time.perf_counter()
+            if rem > 0.1 and check_snaps(
+                [*kept_snaps, *tiny],
+                use_freeze=use_freeze,
+                lp_limit=min(FEASIBLE_LP_TIME_LIMIT, max(0.3, rem)),
+            ):
+                kept_snaps.extend(tiny)
+                to_bisect = [idx for idx in to_bisect if tilts[idx] >= SNAP_TINY_DEGREES]
+
+        def bisect(chunk: Sequence[int]) -> None:
+            if not chunk:
+                return
+            rem = deadline - time.perf_counter()
+            if rem <= 0.1:
+                rejected.extend(chunk)
+                return
+            if check_snaps(
+                [*kept_snaps, *chunk],
+                use_freeze=use_freeze,
+                lp_limit=min(FEASIBLE_LP_TIME_LIMIT, max(0.3, rem)),
+            ):
+                kept_snaps.extend(chunk)
+                return
+            if len(chunk) == 1:
+                rejected.append(chunk[0])
+                return
+            mid = len(chunk) // 2
+            bisect(chunk[:mid])
+            bisect(chunk[mid:])
+
+        bisect(to_bisect)
+        return rejected
+
+    if freeze:
+        refused = search_ordered(near, use_freeze=True, deadline=overall_deadline)
+    else:
+        # Monotonicity: any snap set feasible with tilted squares frozen (`freeze=True`)
+        # is also feasible with tilted squares free (`freeze=False`), since freezing only
+        # tightens coordinate bounds. Harvest the frozen-feasible prefix quickly first,
+        # then test only the small remainder with tilted squares free.
+        frozen_deadline = started + 0.6 * snap_budget
+        remainder = search_ordered(near, use_freeze=True, deadline=frozen_deadline)
+        refused = search_ordered(remainder, use_freeze=False, deadline=overall_deadline)
+        kept_snaps.sort(key=lambda index: (tilts[index], index))
+        refused.sort(key=lambda index: (tilts[index], index))
     return kept_snaps, refused, tilts
 
 
@@ -1576,6 +1896,278 @@ def negative_row_gaps(solution: same.Solution) -> dict[str, Any]:
     return {"total": total, "sample": sample}
 
 
+def _evaluate_settled(
+    rows: str,
+    *,
+    closing_count: int,
+    left_count: int,
+    held_count: int,
+    solution: same.Solution,
+    promoted: Sequence[same.Row],
+    rounds: int,
+    reopened: int,
+    frame: same.Frame,
+    poses: Sequence[same.GeneratorPose],
+    matched: Sequence[same.Matched],
+) -> Settled:
+    """Run cheap exact-settlement checks (penetration, blowup, binary64 clearance)."""
+    centers = [(solution.values[2 * i], solution.values[2 * i + 1]) for i in range(len(poses))]
+    distances = (
+        math.hypot(float(x) - float(p.x), float(y) - float(p.y))
+        for (x, y), p in zip(centers, poses, strict=True)
+    )
+    square, displacement = max(enumerate(distances, 1), key=lambda item: item[1])
+    penetrated = negative_row_gaps(solution)
+    record: dict[str, Any] = {
+        "rows": rows,
+        "closed": closing_count + reopened,
+        "left_open": left_count - reopened,
+        "reopened": reopened,
+        "used": len(solution.used),
+        "dependent": len(solution.dependent),
+        "relaxed": len(solution.relaxed),
+        "promoted": len(promoted),
+        "rounds": rounds,
+        "free_coordinates": len(solution.free_columns),
+        "anchored": held_count,
+        "displacement": displacement,
+        "max_displacement_square": square,
+    }
+    refusal = None
+    if penetrated["total"]:
+        record["negative_row_gaps"] = penetrated
+        refusal = (
+            f"penetrated: {penetrated['total']} selected separation rows violated at this side"
+        )
+    elif displacement > BLOWUP:
+        refusal = f"ill-conditioned: a re-solved centre moved {displacement:.3g}"
+    else:
+        clearance, where = float_clearance(frame.side, matched, centers)
+        record["float_clearance"] = clearance
+        if clearance < -FLOAT_OVERLAP:
+            refusal = f"overlap in binary64: {where}, {clearance:.3g}"
+    record["refusal"] = refusal
+    return Settled(rows, solution, centers, record, refusal)
+
+
+def _settle_for_held(
+    rows: str,
+    *,
+    base_closing: Sequence[same.Row],
+    base_left: Sequence[same.Row],
+    held_set: set[int],
+    defer_anchored: bool,
+    defer_positive_gap: bool,
+    frame: same.Frame,
+    poses: Sequence[same.GeneratorPose],
+    matched: Sequence[same.Matched],
+    generator: Sequence[tuple[Fraction, Fraction]],
+) -> Settled | None:
+    """Settle one held/deferral configuration; return None on `literal-too-large`."""
+    if held_set:
+        closing = [
+            row
+            for row in base_closing
+            if not (row.kind == "pair" and _squares_of(row) <= held_set)
+        ]
+        left = [
+            row
+            for row in base_left
+            if not (row.kind == "pair" and _squares_of(row) <= held_set)
+        ]
+    else:
+        closing = list(base_closing)
+        left = list(base_left)
+    if defer_anchored and held_set:
+        deferred = [
+            row for row in closing if row.kind == "pair" and bool(_squares_of(row) & held_set)
+        ]
+        if deferred:
+            closing = [
+                row
+                for row in closing
+                if not (row.kind == "pair" and bool(_squares_of(row) & held_set))
+            ]
+            left = [*left, *deferred]
+    if defer_positive_gap:
+        gen_values: dict[int, Fraction] = {
+            2 * index + axis: (
+                frame.centers[index][axis] if index in held_set else generator[index][axis]
+            )
+            for index in range(len(generator))
+            for axis in (0, 1)
+        }
+        incidental = [row for row in closing if float(row.gap(gen_values)) > POSITIVE_GAP_DEFER]
+        if incidental:
+            inc_priorities = {row.priority for row in incidental}
+            closing = [row for row in closing if row.priority not in inc_priorities]
+            left = [*left, *incidental]
+    fixed = {
+        2 * index + axis: frame.centers[index][axis] for index in held_set for axis in (0, 1)
+    }
+    try:
+        solution, promoted, rounds, reopened = settle_reopening(closing, left, generator, fixed)
+    except same.SameSideError as error:
+        if error.reason != "literal-too-large":
+            raise
+        return None
+    return _evaluate_settled(
+        rows,
+        closing_count=len(closing),
+        left_count=len(left),
+        held_count=len(held_set),
+        solution=solution,
+        promoted=promoted,
+        rounds=rounds,
+        reopened=reopened,
+        frame=frame,
+        poses=poses,
+        matched=matched,
+    )
+
+
+def _conflict_anchored_squares(
+    solution: same.Solution,
+    orig_by_priority: Mapping[tuple[int, ...], same.Row],
+    cur_held: set[int],
+) -> set[int]:
+    """Anchored squares directly incident on penetrated rows, else on their `used` component."""
+    neg_rows = [row for row in solution.relaxed if row.gap(solution.values) < 0]
+    if not neg_rows:
+        return set()
+    direct = {
+        sq
+        for row in neg_rows
+        for sq in _squares_of(orig_by_priority.get(row.priority, row))
+        if sq in cur_held
+    }
+    if direct:
+        return direct
+    adjacency: dict[int, list[same.Row]] = {}
+    for row in solution.used:
+        for col in row.coefficients:
+            adjacency.setdefault(col, []).append(row)
+    visited = {col for row in neg_rows for col in row.coefficients}
+    queue = list(visited)
+    comp_anchored: set[int] = set()
+    seen_rows: set[tuple[int, ...]] = set()
+    while queue:
+        col = queue.pop(0)
+        for row in adjacency.get(col, ()):
+            if row.priority in seen_rows:
+                continue
+            seen_rows.add(row.priority)
+            for sq in _squares_of(orig_by_priority.get(row.priority, row)):
+                if sq in cur_held:
+                    comp_anchored.add(sq)
+            for other in row.coefficients:
+                if other not in visited:
+                    visited.add(other)
+                    queue.append(other)
+    return comp_anchored
+
+
+def _repair_penetrated(
+    rows: str,
+    *,
+    initial: Settled,
+    base_closing: Sequence[same.Row],
+    base_left: Sequence[same.Row],
+    held_set: set[int],
+    frame: same.Frame,
+    poses: Sequence[same.GeneratorPose],
+    matched: Sequence[same.Matched],
+    generator: Sequence[tuple[Fraction, Fraction]],
+) -> Settled:
+    """Recover from exact penetration caused by overconstrained near-contacts.
+
+    Tries three progressively relaxed exact re-solves, returning the first that achieves
+    zero penetration and passes all cheap checks (`refusal is None`), else returning
+    `initial` unchanged:
+    1. `defer-anchored`: move rows touching an anchored square into `left` so axis-to-axis
+       and wall contacts close first and anchored-touching rows reopen only if penetrated.
+    2. `defer-positive-gap`: also move incidental near-contacts (`gap > 1e-12` at the
+       generator pose) into `left`.
+    3. `unanchor-conflict`: iteratively un-anchor the small set of anchored squares
+       directly pinching a remaining penetrated row (up to `MAX_UNANCHOR_SQUARES`).
+    """
+    latest = initial
+    if held_set:
+        candidate = _settle_for_held(
+            rows,
+            base_closing=base_closing,
+            base_left=base_left,
+            held_set=held_set,
+            defer_anchored=True,
+            defer_positive_gap=False,
+            frame=frame,
+            poses=poses,
+            matched=matched,
+            generator=generator,
+        )
+        if candidate is not None:
+            if candidate.refusal is None:
+                candidate.record["repair"] = "defer-anchored"
+                return candidate
+            latest = candidate
+
+    candidate = _settle_for_held(
+        rows,
+        base_closing=base_closing,
+        base_left=base_left,
+        held_set=held_set,
+        defer_anchored=bool(held_set),
+        defer_positive_gap=True,
+        frame=frame,
+        poses=poses,
+        matched=matched,
+        generator=generator,
+    )
+    if candidate is not None:
+        if candidate.refusal is None:
+            candidate.record["repair"] = "defer-positive-gap"
+            return candidate
+        cand_neg = int((candidate.record.get("negative_row_gaps") or {}).get("total", 0))
+        lat_neg = int((latest.record.get("negative_row_gaps") or {}).get("total", 0))
+        if cand_neg and (not lat_neg or cand_neg < lat_neg):
+            latest = candidate
+
+    if held_set and (latest.record.get("negative_row_gaps") or {}).get("total"):
+        orig_by_priority = {row.priority: row for row in (*base_closing, *base_left)}
+        cur_held = set(held_set)
+        cur_solution = latest.solution
+        for _ in range(MAX_UNANCHOR_ROUNDS):
+            conflict = _conflict_anchored_squares(cur_solution, orig_by_priority, cur_held)
+            if (
+                not conflict
+                or (len(held_set) - len(cur_held) + len(conflict)) > MAX_UNANCHOR_SQUARES
+            ):
+                break
+            cur_held = cur_held - conflict
+            repaired = _settle_for_held(
+                rows,
+                base_closing=base_closing,
+                base_left=base_left,
+                held_set=cur_held,
+                defer_anchored=True,
+                defer_positive_gap=False,
+                frame=frame,
+                poses=poses,
+                matched=matched,
+                generator=generator,
+            )
+            if repaired is None:
+                break
+            if repaired.refusal is None:
+                repaired.record["repair"] = "unanchor-conflict"
+                repaired.record["unanchored"] = len(held_set) - len(cur_held)
+                return repaired
+            if not (repaired.record.get("negative_row_gaps") or {}).get("total"):
+                break
+            cur_solution = repaired.solution
+    return initial
+
+
 def settle_variant(
     rows: str,
     *,
@@ -1594,19 +2186,25 @@ def settle_variant(
     """
     generator = [(same.rounded_fraction(p.x), same.rounded_fraction(p.y)) for p in poses]
     if rows == "all-tight":
-        closing, left = list(tight), []
+        base_closing, base_left = list(tight), []
     else:
-        closing, left = closable(tight, frame, changed)
-    left = [*left, *watched]
+        base_closing, base_left = closable(tight, frame, changed)
+    base_left = [*base_left, *watched]
     held = anchored_squares(rows, frame, matched, changed)
-    if held:
-        held_set = set(held)
+    held_set = set(held)
+    if held_set:
         closing = [
-            row for row in closing if not (row.kind == "pair" and _squares_of(row) <= held_set)
+            row
+            for row in base_closing
+            if not (row.kind == "pair" and _squares_of(row) <= held_set)
         ]
         left = [
-            row for row in left if not (row.kind == "pair" and _squares_of(row) <= held_set)
+            row
+            for row in base_left
+            if not (row.kind == "pair" and _squares_of(row) <= held_set)
         ]
+    else:
+        closing, left = list(base_closing), list(base_left)
     fixed = {2 * index + axis: frame.centers[index][axis] for index in held for axis in (0, 1)}
     try:
         solution, promoted, rounds, reopened = settle_reopening(closing, left, generator, fixed)
@@ -1630,43 +2228,32 @@ def settle_variant(
             "refusal": refusal,
         }
         return Settled(rows, empty, [], refused_record, refusal)
-    centers = [(solution.values[2 * i], solution.values[2 * i + 1]) for i in range(len(poses))]
-    distances = (
-        math.hypot(float(x) - float(p.x), float(y) - float(p.y))
-        for (x, y), p in zip(centers, poses, strict=True)
+    initial = _evaluate_settled(
+        rows,
+        closing_count=len(closing),
+        left_count=len(left),
+        held_count=len(held),
+        solution=solution,
+        promoted=promoted,
+        rounds=rounds,
+        reopened=reopened,
+        frame=frame,
+        poses=poses,
+        matched=matched,
     )
-    square, displacement = max(enumerate(distances, 1), key=lambda item: item[1])
-    penetrated = negative_row_gaps(solution)
-    record: dict[str, Any] = {
-        "rows": rows,
-        "closed": len(closing) + reopened,
-        "left_open": len(left) - reopened,
-        "reopened": reopened,
-        "used": len(solution.used),
-        "dependent": len(solution.dependent),
-        "relaxed": len(solution.relaxed),
-        "promoted": len(promoted),
-        "rounds": rounds,
-        "free_coordinates": len(solution.free_columns),
-        "anchored": len(held),
-        "displacement": displacement,
-        "max_displacement_square": square,
-    }
-    refusal = None
-    if penetrated["total"]:
-        record["negative_row_gaps"] = penetrated
-        refusal = (
-            f"penetrated: {penetrated['total']} selected separation rows violated at this side"
+    if initial.refusal is not None:
+        return _repair_penetrated(
+            rows,
+            initial=initial,
+            base_closing=base_closing,
+            base_left=base_left,
+            held_set=held_set,
+            frame=frame,
+            poses=poses,
+            matched=matched,
+            generator=generator,
         )
-    elif displacement > BLOWUP:
-        refusal = f"ill-conditioned: a re-solved centre moved {displacement:.3g}"
-    else:
-        clearance, where = float_clearance(frame.side, matched, centers)
-        record["float_clearance"] = clearance
-        if clearance < -FLOAT_OVERLAP:
-            refusal = f"overlap in binary64: {where}, {clearance:.3g}"
-    record["refusal"] = refusal
-    return Settled(rows, solution, centers, record, refusal)
+    return initial
 
 
 def verified_variant(
@@ -1753,7 +2340,7 @@ def exact_view(
         for row in same.tight_rows(frame, poses, matched, tight=WATCH)
         if row.priority not in keys
     ]
-    if _high_precision_rational(frame):
+    if _high_precision_rational(frame) or len(frame.rotations) >= LARGE_N_ANCHORED_THRESHOLD:
         order: tuple[str, ...] = (*ANCHORED, "witness-contacts", "all-tight")
     elif frame.kind in ("rational", scalars.NUMBER_FIELD):
         order = ("witness-contacts", "all-tight", *ANCHORED)
@@ -1912,6 +2499,30 @@ def attempt(
     poses, changed = float_poses(start_frame, g, placement)
     record["changed_squares"] = len(changed)
     exact = exact_view(witness, start_frame, poses, changed, relation)
+    if (
+        exact.witness is None
+        and "penetrated:" in str(exact.report.get("refusal") or "")
+        and settings.contact_mode == CONTACT_MODE_PAIR
+        and not settings.disjunctive_corners
+    ):
+        _phase("re-placement-lp-margin")
+        widened = replace_flush(
+            g,
+            kept.rows,
+            placement.chosen,
+            settings,
+            separation_margin=REPAIR_LP_MARGIN,
+        )
+        if widened.status == "placed" and widened.x is not None and widened.y is not None:
+            repaired_poses, repaired_changed = float_poses(start_frame, g, widened)
+            repaired_exact = exact_view(
+                witness, start_frame, repaired_poses, repaired_changed, relation
+            )
+            if repaired_exact.witness is not None:
+                record["placement"]["lp_margin_repair"] = REPAIR_LP_MARGIN
+                record["placement"]["lp_margin_dropped"] = widened.detail.get("dropped", 0)
+                record["changed_squares"] = len(repaired_changed)
+                exact = repaired_exact
     record["exact"] = exact.report
     if exact.witness is None:
         record["refusal"] = exact.report.get("refusal")
@@ -1932,6 +2543,10 @@ def _new_report(settings: Settings) -> dict[str, Any]:
         recorded["disjunctive_corners"] = True
     if settings.from_current:
         recorded["from_current"] = True
+    if settings.mip_rel_gap != 0.0:
+        recorded["mip_rel_gap"] = settings.mip_rel_gap
+    if settings.retry_budget is not None:
+        recorded["retry_budget"] = settings.retry_budget
     return {
         "generator": GENERATOR,
         "settings": recorded,
@@ -2566,6 +3181,17 @@ def parser() -> argparse.ArgumentParser:
     command.add_argument("--trust", type=positive, default=TRUST)
     command.add_argument("--time-limit", type=float, default=TIME_LIMIT)
     command.add_argument(
+        "--mip-rel-gap",
+        type=float,
+        default=0.0,
+        help="relative MIP optimality gap passed to HiGHS (default 0.0)",
+    )
+    command.add_argument(
+        "--retry-budget",
+        type=positive,
+        help="total seconds shared across HiGHS MILP retries (default: --time-limit)",
+    )
+    command.add_argument(
         "--contact-mode",
         choices=CONTACT_MODES,
         default=CONTACT_MODE_PAIR,
@@ -2598,6 +3224,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         contact_mode=args.contact_mode,
         disjunctive_corners=args.disjunctive_corners,
         from_current=args.from_current,
+        mip_rel_gap=args.mip_rel_gap,
+        retry_budget=args.retry_budget,
     )
     failed = 0
     for n in args.n:
