@@ -2977,3 +2977,29 @@ repositories:
       pull request #1193 and its one commit, which records three watch reads in
       intake-watch.yaml alone. It registers no result, and main retains it. Nothing to
       import.
+  # The triage of issue 1198 on 11 December 2026, lane t1211d (think-mc26).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7
+    read_on: '2026-12-11'
+    bead: think-79k7
+    note: >-
+      Two commits of 11 December past the 90dbab5 read. 76994f4b (06:19:13Z) adds the
+      folders n298 and n264, ten files each: an exact rational packing
+      (nNNN_exact.json), the same packing as a Witness/v2 file, a 250-digit solution of
+      the contact equations, two figures, verify_exact.py, check_area.py, README.md,
+      REGISTRATION.md and SHA256SUMS. They are the certificates jlevy/squares#1198
+      (06:22:44Z) reports for s(298) <= 17.776880389306 and s(264) <= 16.770288527716.
+      62fed1f2 (06:20:26Z) names the model, Claude Opus 5.5, in both README.md and
+      REGISTRATION.md files and updates the two SHA256SUMS. think-79k7 owns both folders
+      until a packet pins them. No other file changes, and the pins on main of earlier
+      files are unaffected.
+  - url: https://github.com/jlevy/squares
+    read_through: c5a746ac0d74d95074c26c8134dc3b8a9609213b
+    read_on: '2026-12-11'
+    note: >-
+      Main through #1197: the nine commits of 11 December past the 0f10fd8 read, the
+      merged pull requests #1195, #1196 and #1197 with their branches. #1195 enters issue
+      #1194 pending with two watch reads. #1196 adds the stage 4 review of #1194's exact
+      degree-8 form of T-347's packing, with its packet, document-map and SYNOPSIS rows,
+      and touches no record. #1197 records two replies on #1194 and cites the merged
+      review. None registers a result, and main retains all of it. Nothing to import.
