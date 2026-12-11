@@ -42496,3 +42496,101 @@ issues:
       and that the import, on think-9u52, waits on the maintainer's decision about how
       an exact side 1.5e-19 below the registered rational one is recorded, and names no
       register entry.
+  - number: 1198
+    title: Lowered upper bounds for n = 298 and n = 264
+    author: JoostdeWinter641
+    opened: '2026-12-11'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      The issue, with credit name Joost de Winter (Delft University of Technology),
+      reports two upper bounds from exact rational packings: s(298) <= 17.776880389306,
+      about 0.001294 below the register's value from the Kingbird catalogue, and
+      s(264) <= 16.770288527716, about 0.00188 below T-355. It describes both as new
+      arrangements, the 298 one descending from T-333's 299-square packing and the 264
+      one built from an earlier stage of it, with no optimality proved. Claude Opus 5.5
+      (Anthropic) is credited with AI assistance.
+    read_through: '2026-12-11T06:22:44Z'
+    results:
+    - key: n298-rational-certificate
+      claim: >-
+        s(298) <= 17.776880389306, rounded upward at 12 places from the rational side of
+        n298/n298_exact.json, which the issue puts 0.001294 below the register's
+        17.77817459305202.
+      source: body
+      not_registered: >-
+        Triage is pending. The folder is pinned and not yet retained, and neither the
+        packing nor any of the source's checkers has been reviewed or run here.
+      queued: true
+      bead: think-79k7
+    - key: n264-rational-certificate
+      claim: >-
+        s(264) <= 16.770288527716, rounded upward at 12 places from the rational side of
+        n264/n264_exact.json, which the issue puts 0.00188 below the register's
+        16.7721683022601861.
+      source: body
+      not_registered: >-
+        Triage is pending. The folder is pinned and not yet retained, and neither the
+        packing nor any of the source's checkers has been reviewed or run here.
+      queued: true
+      bead: think-79k7
+    beads: [think-79k7, think-mc26]
+    answer_bead: think-79k7
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Filing account: this issue was opened by the GitHub account JoostdeWinter641. Every
+      earlier issue credited to Joost de Winter in this record, #1127, #1163, #1177 and
+      #1185 among them, was opened by the account JoostdeWinter, which owns the source
+      repository. What the source shows: the folders n298 and n264 exist in
+      JoostdeWinter/square-packing, added by commit 76994f4b (2026-12-11T06:19:13Z) and
+      amended by 62fed1f2 (06:20:26Z), the second of them 2 minutes 18 seconds before the
+      issue (06:22:44Z). Both commits carry the author and committer address
+      31475448+JoostdeWinter@users.noreply.github.com and an SSH signature whose public
+      key block opens as that of all 52 earlier commits of the repository does; the
+      signatures were read, not verified. Each folder's REGISTRATION.md holds the text of
+      the issue's claim for its count. The account profile was not read. Whether the two
+      accounts are one person, and whose credit the result carries, is the owner's
+      question and is not decided here. Source pin: JoostdeWinter/square-packing at
+      62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7, the head of main at this read, ten files
+      in each folder. n298/n298_exact.json: Git blob
+      0f2e24db65a917992feb454f2e490a09912853ec, 188,388 bytes, SHA-256
+      f8702cee57fc9ada7a8d2e2fd0d711dd85ffe5c2896639de992ed7bd6370d39f.
+      n298/n298_witness.yaml: Git blob a7802c737a27866a84558ba997ee0e9c57b0759f, 737,399
+      bytes, SHA-256 7b17528e7659474d32466357091ea56bce87c943570c58884518e76893ef53d1.
+      n264/n264_exact.json: Git blob 917f2ca0de06523c5af8b7c5247312f32b54e9be, 190,248
+      bytes, SHA-256 aa5e53fd6aead7c101b395070dcd41c4683f13f2a82806290bb2a8189fb79db8.
+      n264/n264_witness.yaml: Git blob eef633deaae478198c443f93e0b124ae1598c44c, 746,249
+      bytes, SHA-256 cdd0f1b330fcc8ca8cf69f9de23849be0792e25bbe8ff3650b55f52fc085aa78.
+      Both folders hold the same verify_exact.py (Git blob
+      e33049d69f19d2ad7970f3aa445f3d90d2efcf38, 2,631 bytes, SHA-256
+      76119299b04f801fa39123a74d0e9c3e28d1f90fb0a55339abc6374c2514d189) and check_area.py
+      (Git blob 87d48575a3cc103dc052188eb78762c18d5c9dc7, 3,541 bytes, SHA-256
+      fc123d58a710229eb6f0c57014e1140e6820eeb04316d8b62f56890e78c1d81f). All 18 lines of
+      the two SHA256SUMS files match the pinned blobs; the issue itself states no digest.
+      The repository's LICENSE is MIT (Joost de Winter). Compared with the register,
+      arithmetic on stated numbers only. At 298 the reported upper bound is
+      17.77817459305202, 10 + (11/2)sqrt(2) from the Kingbird catalogue, as the issue
+      says, and the verified bound is
+      4444543648263005692146767432271/250000000000000000000000000000; the side stated in
+      n298_exact.json and n298_witness.yaml, a rational with denominator 5*10^129 that
+      begins 17.77688038930522116717, is 0.00129420374680160 below that verified bound
+      and no greater than the issue's 17.776880389306. At 264 the reported and verified
+      bound is T-355's side, 16.7721683022601861 rounded up, credited to Kodaj, JoeGun,
+      Özden and de Winter as the issue says; the side stated in n264_exact.json and
+      n264_witness.yaml, a rational with denominator 2.5*10^129 that begins
+      16.77028852771517313624, is 0.00187977454501294 below T-355's exact side and no
+      greater than the issue's 16.770288527716. Both register values the issue quotes
+      match main, which is unchanged at those two counts since the commit 3fb65d1 it
+      names. No other open request states a bound at 298 or at 264, so no report-order
+      question arises at this read. The issue describes both as arrangements the
+      register does not hold; that, and the comparison with T-355 under the rule for
+      re-certifications, is for the review and the import. Leaderboard values the issue
+      gives as context, all side-only: at 298, 17.776880389376 (Cats and boxes, 28
+      October 2026), 7.08e-11 above the stated side; at 264, 16.770288527750 (Cats and
+      boxes, also quoted in #1099), 3.48e-11 above the stated side, and 16.768613161386
+      (bbarclay6), 0.00167536632917 below it, which the source's README says shows a
+      better packing exists that is not public. How those values are treated is not
+      decided here. The files were read from Git objects of a clone made without a
+      checkout; nothing in them was executed or reviewed at triage.
