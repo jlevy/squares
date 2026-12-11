@@ -271,14 +271,17 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         "Complete broad scope history and prepared exact bounds measure 509,332 bytes.",
     ),
     "result/t-046.html": (
-        450_000,
+        500_000,
         (
             "Complete broad scope history and prepared exact bounds measure 355,078 bytes. "
             "On 31 October 2026 the page measures 401,561 bytes, past the 400,000 ceiling "
             "with T-252 listed at n = 44 among its 48 counts' register results; the "
             "ceiling moves to 450,000 as a measured choice, about 30 more listed results "
-            "at 1.5 KB each. Its timing was not re-measured. How the page scales is "
-            "think-rp0d."
+            "at 1.5 KB each. On 10 December 2026, once T-382 through T-386 joined the "
+            "register (PR #1190 overview CI), the page measures 454,567 bytes, past "
+            "450,000, so the ceiling moves to 500,000 as a measured choice, leaving "
+            "45,433 bytes of headroom. Its timing was not re-measured. How the page "
+            "scales is think-rp0d."
         ),
     ),
     "result/t-124.html": (
@@ -473,7 +476,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-261.html": (
-        575_000,
+        625_000,
         (
             "The grade-C local minima at 233 counts, the scopes of its three evidence "
             "entries and prepared math measure 470,189 bytes on 31 October 2026, as T-124's "
@@ -485,7 +488,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "KB. On 7 December 2026, hosted run 47785501977 (overview job 146515132492) "
             "measures 528,069 bytes once T-355 through T-361 are listed, past 525,000, so "
             "the ceiling moves to 575,000 as a measured choice, leaving 46,931 bytes of "
-            "room. A byte measurement only; the page's timing is owed under think-v4me."
+            "room. On 10 December 2026, once T-382 through T-386 joined the register "
+            "(PR #1190 overview CI), the page measures 577,511 bytes, past 575,000, so the "
+            "ceiling moves to 625,000 as a measured choice, leaving 47,489 bytes of "
+            "headroom. A byte measurement only; the page's timing is owed under think-v4me."
         ),
     ),
     "result/t-101.html": (
