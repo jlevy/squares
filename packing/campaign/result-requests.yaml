@@ -42390,7 +42390,8 @@ issues:
     title: 's(209): exact algebraic side (degree 8) and an exactly four-fold symmetric configuration for T-347: registration request'
     author: evand
     opened: '2026-12-11'
-    state: open
+    state: closed
+    closed: '2026-12-11'
     kind: result-report
     triage: done
     summary: >-
@@ -42403,7 +42404,7 @@ issues:
       arrangement nor global optimality is claimed, and T-347 remains the standing
       rational house at n = 209. Claude (Claude Code / Claude Fable 5.2) assistance is
       disclosed by CREDITS.md and the commit trailer.
-    read_through: '2026-12-11T04:47:05Z'
+    read_through: '2026-12-11T11:30:45Z'
     results:
     - key: n209-t347-degree-8-exact-side
       claim: >-
@@ -42438,6 +42439,16 @@ issues:
       reported:
       - result: n209-t347-degree-8-exact-side
       beads: [think-9u52]
+    - url: https://github.com/jlevy/squares/issues/1194#issuecomment-7618986417
+      date: '2026-12-11'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n209-t347-degree-8-exact-side
+        id: T-389
+        verification: V3
+        confirmation: C3
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: evand/square-packing at 412e53061de276471314532b26aeb777939f2f20
@@ -42494,12 +42505,30 @@ issues:
       s209_1204_sym.minpoly.json (100,544 bytes) was retained compressed in
       packing/resources/web/evand-1194-n209-exact-2026-12-11/ and registered as T-389
       (exact-side, V3/C3, S3, think-9u52), leaving T-347 as the standing rational house.
-      The Stage 7 final reply will be posted after merge and live deployment.
+      The final comment of 11 December (issuecomment-7618986417, 11:30:45Z) states T-389
+      at V3/C3, exact-side, confirmed, independent-implementation, S3, as registered in
+      pull request #1203 and live at squaremath.org/result/t-389.html and
+      squaremath.org/cases/209.html, and lists what the stage 4 review of pull request
+      #1196 verified: the irreducible degree-8 polynomials, all 836 wall conditions and
+      21,736 pairs in Q[t]/(f_8), the exact quarter turn with 52 orbits of four and the
+      centre square, and the relation to T-347's regularized view, with T-347 the
+      standing house and the upper bounds unchanged. It names no bead and no evidence
+      entry and states no position, and GitHub shows the issue closed at 11:30:46Z.
+      Read against the register, the comment as posted differs in three places. It
+      reads "($ Galois group)" where the register gives the Galois group S_8, and
+      "(.4941 \times 10^{-19}$ below T-347's rational side" where the register gives
+      1.494132244130133609e-19: the symbol and the leading digit are missing from the
+      posted text. It says "exact match with T-347's regularized view", where the
+      register says the exact form realizes that view, within 5.12e-19 of the project's
+      and 2.05e-19 of the source's, with the same 576 pair contacts and 56 wall
+      contacts. The comment is recorded as posted; nothing was posted or edited by this
+      read.
   - number: 1198
     title: Lowered upper bounds for n = 298 and n = 264
     author: JoostdeWinter641
     opened: '2026-12-11'
-    state: open
+    state: closed
+    closed: '2026-12-11'
     kind: result-report
     triage: done
     summary: >-
@@ -42512,7 +42541,7 @@ issues:
       sides, and registered as T-390 (upper-bound). Both are new arrangements
       descending from T-333 with no optimality proved. Claude Opus 5.5 (Anthropic) is
       credited with AI assistance.
-    read_through: '2026-12-11T07:41:12Z'
+    read_through: '2026-12-11T12:58:32Z'
     results:
     - key: n298-rational-certificate
       claim: >-
@@ -42557,6 +42586,23 @@ issues:
       - result: n298-rational-certificate
       - result: n264-rational-certificate
       beads: [think-79k7]
+    - url: https://github.com/jlevy/squares/issues/1198#issuecomment-7621221726
+      date: '2026-12-11'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n298-rational-certificate
+        id: T-390
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n264-rational-certificate
+        id: T-390
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Filing account: this issue was opened by the GitHub account JoostdeWinter641. Every
@@ -42644,5 +42690,24 @@ issues:
       packing/resources/web/de-winter-1198-n298-n264-2026-12-11/, re-certified through
       sqpack exact routes with sharp controls, adopted as the new standing houses at
       n = 264 and n = 298 with same-side regularized default views, and registered as
-      T-390 (upper-bound, V3/C3, S3, think-79k7). The Stage 7 final reply will be posted
-      after merge and live deployment.
+      T-390 (upper-bound, V3/C3, S3, think-79k7). The final comment of 11 December
+      (issuecomment-7621221726, 12:58:32Z) states T-390 at V3/C3, upper-bound, confirmed,
+      independent-implementation, S3, as registered in pull request #1205, adopted as the
+      new houses at 264 and 298 with regularization at the same sides, and live at
+      squaremath.org/result/t-390.html, squaremath.org/cases/264.html and
+      squaremath.org/cases/298.html. It gives s(264) <= 16.770288527716 as 1.88e-3 below
+      T-355 and s(298) <= 17.776880389306 as 1.29e-3 below "Kingbird T-101", and says
+      both certificates passed the clean-room exact rational verification of pull request
+      #1200 and the maintained exact verification with sharp controls. It names no bead
+      and no evidence entry, and GitHub shows the issue closed at 12:58:34Z. Read against
+      the register, two things differ. Its counts of "4-contact axis-aligned squares",
+      18 to 123 at 264 and 67 to 146 at 298, are stated nowhere on main in those words:
+      they equal the green count less the light count of the house shades in
+      packing/atlas/known-best/regularized/index.json before and after the
+      regularization (164 - 146 and 166 - 43 at 264; 194 - 127 and 195 - 49 at 298).
+      And where it measures 298 from "Kingbird T-101", the register measures from
+      T-101's verified ceiling 17.77817459305203 of the catalogue's 10 + (11/2)sqrt(2).
+      It does not return to the follow-up's question whether the account
+      JoostdeWinter641 is the author's, which no comment on the issue has answered; all
+      three comments on the issue are the maintainer's. The comment is recorded as
+      posted; nothing was posted or edited by this read.

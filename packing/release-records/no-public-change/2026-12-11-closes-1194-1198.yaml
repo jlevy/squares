@@ -1,0 +1,17 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records the closes of #1194 and #1198 in packing/campaign/result-requests.yaml, which
+  this change touches alone among this paper's inputs: each issue's final comment of 11
+  December 2026 goes under its replies as final with the id, rungs, status and position
+  it stated (T-389; T-390), and the entry gains its closed state and date, its
+  read_through and a note of what the comment says. Registers no result and changes no
+  rung. Against origin/main 222a03e469, devtools.compare_paper_renders rendered
+  paper:square-packing-methods-survey twice with this branch's ledger and once with
+  origin/main's bytes swapped in: 43 files, byte-identical across the three renders. The
+  paper keeps v0.2.7.
