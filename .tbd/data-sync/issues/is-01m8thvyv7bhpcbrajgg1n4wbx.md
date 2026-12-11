@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 33
+version: 34
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -35,7 +35,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T01:57:15.047Z
+updated_at: 2026-12-11T03:17:33.944Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -56,3 +56,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-10 ~22:55Z: issue 1185 (de Winter, s(161) > 128646284261/10^10, s(188) > 346612557/25000000) entered by PR 1186 (merged), acknowledged (issuecomment-7596095613), blind stage-4 review merged as PR 1187 (no gap; both bounds decided clean-room from the shipped fields; ~4.8 CPU-h), follow-up posted (issuecomment-7599653061). Import think-kv87 held on owner questions (rungs, significance, verifier registration, credit/AI wording, missing licence file). PR 1188 (reply records for 1185, wording fixes on 1177/1185 entries) open draft at 30c319cd: `frontend` failed in runner setup (apt could not find Playwright font packages; no test ran); not re-run — waiting for owner permission or main to move. Lane bead think-m3db open.
 
 2026-12-11 ~00:40Z: another session's PR 1189 (merged as jlevy) registered T-379 (issue 1177), T-380 (issue 1185, both counts) and T-381 (issue 1055 restricted exclusions), all V3/C3, without updating result-requests.yaml. PR 1188 merged: replies on 1185 recorded, 1177 and 1185 request entries linked to T-379/T-380 with triage done; stage-7 closing replies on 1177 and 1185 now owed (not posted by this session; the other session said it will post 1177's). Reported to owner: T-379's evidence E-n031-de-winter-1177-review-wall-replay is classed same-implementation although its verifier is the review's clean-room programs, so a generated reply would say "author's own checker" falsely; issue 1055's request entry is stale against T-381; draft PR 1190 (T-382..T-386) would repeat the pattern.
+
+2026-12-11 ~03:30Z: other session (antigravity-coordinator) merged PRs 1190, 1191, 1192: T-382..T-388 registered, replies posted on 1042, 1050, 1055, 1060, 1114, 1132, 1142, 1144, 1177, 1185; 1042, 1060, 1177, 1185 closed; request records updated by its PR 1192 (this session's parallel reconcile lane stopped at the duplicate guard; patch kept in scratchpad t1211a/). This session merged PR 1193 (watch reads: Hakkush-07 3def015a, hol-light-family d5187e73, jlevy/squares aee0e833; no new planar result). Reported to owner, undecided: T-382 S5 vs review's S4; report order 1132 vs T-379; closes of 1042/1060 with V0/C1 results and no validation bead; T-384 folding three lower bounds; T-379 evidence class; PR 1192 recording differences (status/position not in reply text; 1042 key not linked to T-374; 1055 two T-381 results left queued). This session now limits itself to triage of new arrivals, blind reviews and watch reads until the owner sets the split.
