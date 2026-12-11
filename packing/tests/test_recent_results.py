@@ -164,7 +164,11 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # exclusions at n = 20 (jlevy/squares#1055 follow-up); case-exclusion entry claiming
     # no unrestricted bound on s(20).
     assert without["T-381"] == "case-exclusion"
-    assert len(without) == 28
+    # T-389, from 2026-12-11: Evan Daniel's exact degree-8 minimal side polynomial,
+    # S_8 Galois group, and exact C_4 quarter-turn symmetry for T-347's regularized view
+    # at n = 209 (jlevy/squares#1194); exact-side entry claiming no new bound.
+    assert without["T-389"] == "exact-side"
+    assert len(without) == 29
 
 
 def test_standing_agrees_with_the_recent_rows(

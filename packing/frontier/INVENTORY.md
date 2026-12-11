@@ -8,8 +8,8 @@ ours, which rest on someone else's argument, and how far each has been checked.
 
 ## The short version
 
-- **1164** evidence records. **680** are formal; **665** of those were established here. **27** are samples, counted separately.
-- **450** rest on an argument made elsewhere, of which **8** have been read by nobody here.
+- **1166** evidence records. **681** are formal; **666** of those were established here. **27** are samples, counted separately.
+- **451** rest on an argument made elsewhere, of which **8** have been read by nobody here.
 - **1** formal record proves a theorem only under a hypothesis nothing here has replayed, and is verified as that implication alone: `E-k2m4-evand-bentz4-lean-build` (ValidTilt9).
 - **43** claim to be first established here. **19** make no novelty statement at all - not assessed, which is not the same as not novel.
 
@@ -1187,13 +1187,15 @@ results, it is a statement about what this repository has itself examined.
 | `E-karakus-1144-lean-source-audit` | 0 | derived-structure | verified | whatever its theorem states | here | - | previously-published | no code | not recorded | - |
 | `E-de-winter-1042-t180-conditional-report` | 0 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
 | `E-de-winter-1060-v0-conditional-report` | 62 | lower-bound | reported | - | elsewhere | informally-verified | previously-published | producer’s code | not recorded | *none held* |
+| `E-n209-evand-1194-exact-report` | 0 | derived-structure | reported | - | elsewhere | - | previously-published | producer’s code | not recorded | *none held* |
+| `E-n209-evand-1194-review-exact-replay` | 0 | derived-structure | verified | equalities and inequalities, no tolerance | here | - | previously-published | independent | full: irreducibility of f and p modulo 3, Sturm real-root isolation (S* second of four real roots of p, unique in S.interval of width 2e-25; t* third of four real roots of f), characteristic polynomial and power rank 8 proving p minimal, Galois group S_8 for f and p over 301 primes below 2,000, exact gap R - S* = 1.494132244130133609e-19 to T-347 and 1.829758927768e-34 below T-347 contracted to first contact at pair (12, 60), all 836 wall conditions (56 identities, 780 strict) and all 21,736 pairs (576 identities, 21,160 strict, 0 overlapping) by separating axes on signs in K with no distance filter, exact quarter-turn permutation (52 four-cycles plus fixed centre square 179), class split (97 tilted, 112 axis-parallel) and centre denominators (<= 16), full rank 419/419 of the 464 contact equalities at three primes, identity against T-347's certificate and both regularized views, rebuilt source counts (21,048; 1,236; 4,860) and 3,060 incidence equations, 68/68 self-tests, and 26/26 sharp and symmetry controls | `V-evand-1194-review-exact`, `V-evand-1194-review-post` |
 
 ## What the register rests on
 
-- **assurance**: numerically-checked 12, reported 449, verified 703
-- **method**: exact-algebraic 416, interval-certified 261, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 6, published-proof 14, reported 449
-- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1098
-- **relationship to the producer's code**: generator 7, independent-implementation 457, not-applicable 49, same-implementation 586, shared-components 59, unknown-historical 6
+- **assurance**: numerically-checked 12, reported 450, verified 704
+- **method**: exact-algebraic 417, interval-certified 261, numerical-f64 7, numerical-multiprecision 5, proof-assistant-checked 6, proof-audited 6, published-proof 14, reported 450
+- **novelty**: apparently-novel 43, common-knowledge 4, not assessed 19, previously-published 1100
+- **relationship to the producer's code**: generator 7, independent-implementation 458, not-applicable 49, same-implementation 587, shared-components 59, unknown-historical 6
 
 The `cases` column is how many frontier records cite each piece of evidence, and it is the reason to read this table rather than count records. Ranked below are the *formal* records only: a `reported` record cited across the frontier may be a shared catalogue and is labelled as such, which is the register working rather than risk. The risk is a verified claim resting on an argument nobody has examined.
 

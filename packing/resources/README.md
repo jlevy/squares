@@ -2155,6 +2155,7 @@ review.
   MIT), supporting [T-372](../frontier/RESULTS.md) (`V3/C3`, `S3`; $n = 19$ current on
   `main`), with compact Wave B1 replay and control receipts in
   [web/de-winter-lower-bounds-2026-11-19/](web/de-winter-lower-bounds-2026-11-19/README.md).
+
 - **[de Winter octagon lower bounds 1041 2026-11-19]** records Joost de Winter’s 34
   standalone exact-rational octagon-gram lower bounds ($n = 50\text{–}137$,
   [jlevy/squares#1041](https://github.com/jlevy/squares/issues/1041),
@@ -2162,6 +2163,7 @@ review.
   [T-373](../frontier/RESULTS.md) (`V3/C3`, `S3`; superseded in report order), with
   independent frozen R1 sample receipts in
   [web/de-winter-lower-r1-review-2026-11-20/](web/de-winter-lower-r1-review-2026-11-20/README.md).
+
 - **[de Winter issue 1042 lower bounds 2026-11-19]** records the 43 standalone
   octagon-gram certificates and 6 derived repeated-strip, four-region envelope, and
   corner-trim transfers of
@@ -2171,6 +2173,7 @@ review.
   **[de Winter issue 1042 public replay 2026-11-20]** as [T-374](../frontier/RESULTS.md)
   (`V3/C3`, `S3`), with R2 receipts in
   [web/de-winter-1042-r2-review-2026-11-20/](web/de-winter-1042-r2-review-2026-11-20/README.md).
+
 - **[de Winter issue 1060 lower bounds 2026-11-21]** records Joost de Winter’s 95 active
   non-`T-180` rational lower bounds across six proof families ($n = 26\text{–}318$,
   [jlevy/squares#1060](https://github.com/jlevy/squares/issues/1060), Attachment D
@@ -2180,6 +2183,7 @@ review.
   [web/de-winter-1060-1063-2026-11-21/](web/de-winter-1060-1063-2026-11-21/README.md)
   and the frozen Stage 4 clean-room premise verifier and receipt in
   [web/de-winter-1060-review-2026-12-07/](web/de-winter-1060-review-2026-12-07/README.md).
+
 - **[de Winter n146 n293 exact sides 2026-12-08]** records Joost de Winter’s exact
   irreducible minimal side polynomials, full symmetric Galois groups, coordinate fields,
   real-conjugate exclusions ($n = 293$), and global contact-family obstructions for Evan
@@ -2192,6 +2196,7 @@ review.
   [web/de-winter-n146-n293-exact-sides-2026-12-08/](web/de-winter-n146-n293-exact-sides-2026-12-08/README.md)
   and frozen clean-room review programs and unified receipt in
   [web/de-winter-1163-review-2026-12-08/](web/de-winter-1163-review-2026-12-08/README.md).
+
 - **[de Winter n227 exact poly 2026-12-08]** records Joost de Winter’s exact primitive
   irreducible degree-480 minimal side polynomial $P_{227}(W)$ (height 616 digits, 33rd
   of 50 real roots), full symmetric Galois group $S_{480}$, coordinate-field equality
@@ -2205,6 +2210,7 @@ review.
   [web/de-winter-n227-exact-poly-2026-12-08/](web/de-winter-n227-exact-poly-2026-12-08/README.md)
   and frozen clean-room review programs and receipts in
   [web/de-winter-1127-n227-review-2026-12-08/](web/de-winter-1127-n227-review-2026-12-08/README.md).
+
 - **[de Winter n31 wall extension 1177 2026-12-09]** records Joost de Winter’s
   concentric wall-crossing extension of `wlo2`’s `T-366` measure proving
   $s(31) > 11956481/2000000 = 5.9782405$,
@@ -2214,6 +2220,7 @@ review.
   (`lower-bound`, `V3/C3`, `S3`), with blind Stage 4 clean-room review programs and
   receipts in
   [web/de-winter-n31-1177-review-2026-12-09/](web/de-winter-n31-1177-review-2026-12-09/README.md).
+
 - **[de Winter n161 n188 slit densities 1185 2026-12-10]** records Joost de Winter’s
   slit-density lower bounds $s(161) > 128646284261/10000000000 = 12.8646284261$ and
   $s(188) > 346612557/25000000 = 13.86450228$,
@@ -2223,6 +2230,7 @@ review.
   (`lower-bound`, `V3/C3`, `S3`), with blind Stage 4 clean-room whole-pose-space review
   programs and receipts in
   [web/de-winter-n161-n188-1185-review-2026-12-10/](web/de-winter-n161-n188-1185-review-2026-12-10/README.md).
+
 - **[de Winter n20 restricted 1055 2026-11-21]** records the three pure-Python
   MIT-licensed restricted-orientation theorems at $n = 20$ (`common-orientation`,
   `n20-one-axis-equal-magnitude`, and `small-equal-tilt`) from Joost de Winter’s
@@ -2248,6 +2256,7 @@ review.
   [T-382](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4 review
   checkers and receipts in
   [web/wlo2-n31-1132-review-2026-12-06/](web/wlo2-n31-1132-review-2026-12-06/README.md).
+
 - **[Mira Cult n18 exact proof 2026-11-20]** pins Mira Cult’s reported optimality proof
   of $s(18) = (7 + \sqrt{7})/2$,
   [jlevy/squares#1050](https://github.com/jlevy/squares/issues/1050)
@@ -2258,6 +2267,7 @@ review.
   supporting [T-383](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4
   review checkers and receipts in
   [web/mira-cult-n18-1050-review-2026-11-20/](web/mira-cult-n18-1050-review-2026-11-20/README.md).
+
 - **[Li n26 exact proof 2026-11-27]** pins Michael Lingzhi Li’s reported optimality
   proof of $s(26) = (7 + 3\sqrt{2})/2$ and strict lower bounds $28/5$, $279/50$, and
   $1113/200$, [jlevy/squares#1114](https://github.com/jlevy/squares/issues/1114)
@@ -2266,6 +2276,7 @@ review.
   [T-384](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4 review
   checkers and receipts in
   [web/li-n26-1114-review-2026-12-02/](web/li-n26-1114-review-2026-12-02/README.md).
+
 - **[Lee HOL Light square packing 2026-12-03]** pins Juneyoung Lee’s pure-kernel HOL
   Light formalizations of $s(12) = 4$, $s(10) = 3 + \sqrt{2}/2$ (repairing Stromquist
   2003 Steps 3–4), and $s(5) = 2 + \sqrt{2}/2$,
@@ -2273,12 +2284,25 @@ review.
   (`hol-light-family/SquarePacking@5507e1c4`, no open-source licence, pinned by commit
   and digest only with zero unlicensed source copied), supporting
   [T-385](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`).
+
 - **[Karakuş strip measure Lean 2026-11-29]** pins Hakan Karakuş’s Lean 4.36.0
   formalization of the strip-measure lower bound (`T-083`) and $s(k^2 - 1) = k$
   (`T-084`), [jlevy/squares#1144](https://github.com/jlevy/squares/issues/1144)
   (`Hakkush-07/square-packing@07ca7183`, Apache-2.0 for Lean source, CC BY 4.0 for
   manuscripts), supporting [T-386](../frontier/RESULTS.md) (`formalization`, `V0/C1`,
   `S3`).
+
+- **[Daniel n209 exact side 2026-12-11]** records Evan Daniel’s exact degree-8 algebraic
+  side ($p(x)$ irreducible of degree 8, Galois group $S_8$) and exact $C_4$ quarter-turn
+  symmetry (52 orbits of four plus centre square 179, all 209 centres in
+  $K = \mathbb{Q}[t]/(f_8)$) for the regularized view of `T-347` at $n = 209$,
+  [jlevy/squares#1194](https://github.com/jlevy/squares/issues/1194)
+  (`evand/square-packing@412e5306`, MIT, `s209_1204_sym.minpoly.json` 100,544 bytes
+  retained compressed in
+  [web/evand-1194-n209-exact-2026-12-11/](web/evand-1194-n209-exact-2026-12-11/README.md)),
+  supporting [T-389](../frontier/RESULTS.md) (`exact-side`, `V3/C3`, `S3`), with frozen
+  clean-room review programs and receipts in
+  [web/evand-1194-review-2026-12-11/](web/evand-1194-review-2026-12-11/README.md).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

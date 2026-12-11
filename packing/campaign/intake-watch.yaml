@@ -2966,9 +2966,11 @@ repositories:
       adds search/exact/symview.py, search/exact/verify_sym.py and
       search/packer/candidates/s209_1204_sym.minpoly.json (100,544 bytes), the exact
       degree-8 form of T-347's packing at n = 209 that jlevy/squares#1194 (03:17:25Z)
-      reports, with lines in search/exact/README.md, Completed.md and TODO.md. think-9u52
-      owns it until a packet pins it. search/exact/verify_exact.py is unchanged over the
-      three commits, and the pins on main of earlier files are unaffected.
+      reports, with lines in search/exact/README.md, Completed.md and TODO.md. Retained
+      compressed in packing/resources/web/evand-1194-n209-exact-2026-12-11/ and
+      registered as T-389 (exact-side, V3/C3, S3, think-9u52), leaving T-347 as the
+      standing rational house. search/exact/verify_exact.py is unchanged over the three
+      commits, and the pins on main of earlier files are unaffected.
   - url: https://github.com/jlevy/squares
     read_through: 0f10fd8eac40a8144d516ab897318223d159a832
     read_on: '2026-12-11'
