@@ -1,0 +1,6 @@
+$ python3 -I search/exact/verify_exact.py search/packer/candidates/s209_1204_sym.minpoly.json
+search/packer/candidates/s209_1204_sym.minpoly.json: VALID.  n = 209: s(209) <= S*, S* the unique root of p (degree 8) in [14.9413224412593, 14.9413224412593]; field degree 8; 1236 touching incidences proved as identities in K, 4860 strict by intervals, 21048 pairs by discs
+exit 0, 5.2683 s wall
+$ python3 -I search/exact/verify_sym.py search/packer/candidates/s209_1204_sym.minpoly.json
+search/packer/candidates/s209_1204_sym.minpoly.json: SYMMETRIC.  n = 209: invariant under the quarter turn (x, y) -> (S - y, x) about the box centre, exactly in K (field degree 8); orbits: 52 of size 4, 1 of size 1
+exit 0, .03871 s wall
