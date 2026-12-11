@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 30
+version: 33
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -31,10 +31,11 @@ child_order_hints:
   - is-01m9ghnv9htkgnemszyzbrj6cf
   - is-01m9ghnvwn27mc0cngs7jfvgmw
   - is-01m9gtrttd3rb7qgvcq13gzmr3
+  - is-01m9hd3858wc568gqfza7kw3mb
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-10T20:36:59.341Z
+updated_at: 2026-12-11T01:57:15.047Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -51,3 +52,7 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-10 ~02:35Z: PR 1181 merged (fb7347ff59; reply on issue 1177 recorded, watch read). Follow-ups posted on closed issues 366, 485, 977, 1001 (issuecomments 7572322776, 7572323099, 7572323412, 7572323685) and recorded by PR 1182 (merged). Six follow-up drafts held for the owner: 910, 914, 1009 (superseded by T-369/T-375 with credit unchanged — wording), 1126 (empty, duplicate of 1127), 1127 and 1130 (unnamed evidence id only). Lane bead think-6fs6 open for those.
 
 2026-12-10 ~14:30Z: watch reads merged as PRs 1183 and 1184 (Hakkush-07 through 04a7ec6d, Barnett through 09ee9160, jlevy/squares). No new bound. Hakkush 7390ca37 replaces the proof of W(k+1/2) = Omega(k^(3/5)) (statements unchanged; record pins the earlier proof at 258736fc, issue 1117): held for the owner on think-nxp7. Owner questions also open: Barnett repository rename to RobertBarnettProjects/math.
+
+2026-12-10 ~22:55Z: issue 1185 (de Winter, s(161) > 128646284261/10^10, s(188) > 346612557/25000000) entered by PR 1186 (merged), acknowledged (issuecomment-7596095613), blind stage-4 review merged as PR 1187 (no gap; both bounds decided clean-room from the shipped fields; ~4.8 CPU-h), follow-up posted (issuecomment-7599653061). Import think-kv87 held on owner questions (rungs, significance, verifier registration, credit/AI wording, missing licence file). PR 1188 (reply records for 1185, wording fixes on 1177/1185 entries) open draft at 30c319cd: `frontend` failed in runner setup (apt could not find Playwright font packages; no test ran); not re-run — waiting for owner permission or main to move. Lane bead think-m3db open.
+
+2026-12-11 ~00:40Z: another session's PR 1189 (merged as jlevy) registered T-379 (issue 1177), T-380 (issue 1185, both counts) and T-381 (issue 1055 restricted exclusions), all V3/C3, without updating result-requests.yaml. PR 1188 merged: replies on 1185 recorded, 1177 and 1185 request entries linked to T-379/T-380 with triage done; stage-7 closing replies on 1177 and 1185 now owed (not posted by this session; the other session said it will post 1177's). Reported to owner: T-379's evidence E-n031-de-winter-1177-review-wall-replay is classed same-implementation although its verifier is the review's clean-room programs, so a generated reply would say "author's own checker" falsely; issue 1055's request entry is stale against T-381; draft PR 1190 (T-382..T-386) would repeat the pattern.
