@@ -4,6 +4,7 @@ components:
   - paper:n11-threshold-bound-review
   - paper:square-packing-methods-survey
 paths:
+  - packing/devtools/apply_closed_form.py
   - packing/devtools/site_urls.py
   - packing/frontier/n-153.md
   - packing/frontier/n-154.md

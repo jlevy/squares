@@ -6,6 +6,51 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: v0-optimality-and-formalizations-t382-t386
+    date: '2026-12-11'
+    title: Five Reported Optimality Proofs and Proof-Assistant Formalizations (T-382 to T-386)
+    significance:
+      score: 5
+      rationale: >-
+        Registers four S5 previously-published reported optimality and formalization claims
+        plus one S4 formalization at V0/C1 on the reported lane without changing any
+        verified bound: wlo2's computer-assisted s(31) = 6 (T-382, #1132), Mira Cult's
+        s(18) = (7 + sqrt(7))/2 (T-383, #1050), Michael Lingzhi Li's s(26) = (7 + 3 sqrt(2))/2
+        (T-384, #1114), Juneyoung Lee's HOL Light optimality formalizations of s(12) = 4,
+        s(10) = 3 + sqrt(2)/2, and s(5) = 2 + sqrt(2)/2 (T-385, #1142), and Hakan Karakuş's
+        Lean 4.36.0 formalization of T-083 and T-084 (T-386, #1144).
+    topics: [optimality, formalization, verification]
+    categories: [records]
+    pull_requests: [1190]
+    issues: [1050, 1114, 1132, 1142, 1144]
+    result_ids: [T-382, T-383, T-384, T-385, T-386]
+    summary: >-
+      Five external optimality claims and proof-assistant formalizations were recorded at
+      `V0/C1` on the reported lane without altering any verified bound: `wlo2`’s reported
+      $s(31) = 6$ (`T-382`, #1132), Mira Cult’s reported $s(18) = (7 + \sqrt{7})/2$ (`T-383`,
+      #1050), Michael Lingzhi Li’s reported $s(26) = (7 + 3\sqrt{2})/2$ (`T-384`, #1114),
+      Juneyoung Lee’s HOL Light formalizations of $s(12) = 4$, $s(10) = 3 + \sqrt{2}/2$, and
+      $s(5) = 2 + \sqrt{2}/2$ (`T-385`, #1142), and Hakan Karakuş’s Lean 4.36.0 formalization
+      of `T-083` and `T-084` (`T-386`, #1144).
+    details: >-
+      Each claim was audited in a dedicated stage 4 review while remaining at `V0/C1` pending
+      complete local replay or upstream licence clearance: `T-382` (33-mark cover, 8.98M C++
+      leaves, conditional Lean 4 assembly), `T-383` (21-mark cover and six-tilt $\mathbb{Q}(\sqrt{7})$
+      packing, unlicensed), `T-384` (30-mark cover, 13,755 orbits, GMP proof trees, Lean 4.36.0),
+      `T-385` (HOL Light proofs repairing Stromquist 2003 Steps 3–4 at $n = 10$, unlicensed), and
+      `T-386` (Apache-2.0 Lean 4.36.0 / Mathlib formalization of the strip-measure bound and
+      $s(k^2 - 1) = k$). Every verified bound and status remains unchanged.
+    references:
+      - label: Review of wlo2's s(31) = 6 proof (#1132)
+        target: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+      - label: Review of Mira Cult's s(18) proof (#1050)
+        target: docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+      - label: Review of Michael Lingzhi Li's s(26) proof (#1114)
+        target: docs/project/reviews/review-2026-12-02-li-1114-n26.md
+      - label: Review of Juneyoung Lee's HOL Light formalizations (#1142)
+        target: docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+      - label: Review of Hakan Karakuş's Lean 4 formalization (#1144)
+        target: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
   - id: de-winter-1060-ninety-five-lower-bounds
     date: '2026-12-07'
     title: Ninety-Five Verified Lower Bounds Across Six Proof Families
@@ -3377,6 +3422,11 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1190
+  title: 'records(V0/C1): register reported optimality claims and formalizations T-382..T-386'
+  merged_at: '2026-12-11T00:43:23Z'
+  base_ref: main
+  merge_commit: ad3b9e37ef2a7eb1c7882380431fe38859978bc5
 - number: 1160
   title: 'intake(think-dhjz): register Wave B lower bounds T-372..T-375 (#1039, #1041, #1042, #1060, V3/C3, S4)'
   merged_at: '2026-12-07T23:13:17Z'
@@ -4212,6 +4262,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1190
   - 1160
   - 1157
   - 1154
