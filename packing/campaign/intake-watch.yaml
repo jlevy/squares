@@ -3014,3 +3014,32 @@ repositories:
       298 and 264 unit squares, with its packet, document-map and SYNOPSIS rows, and
       touches no record. Neither registers a result, and main retains all of it. Nothing
       to import.
+  # The watch reads of 11 December 2026, lane t1211f (think-8hlt).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 4993a091a4e0599524dcbc9249b6d775cf7ee0bf
+    read_on: '2026-12-11'
+    bead: think-79k7
+    note: >-
+      One commit of 11 December (08:24:07Z) past the 62fed1f2 read, "State what the two
+      checkers share in the n = 298 and n = 264 registration notes", on four files:
+      n298/REGISTRATION.md and n264/REGISTRATION.md, one line each, and the REGISTRATION.md
+      line of each folder's SHA256SUMS. Under "What the checkers share" the sentence "They
+      share no code." becomes a statement that neither script imports the other, that both
+      contain the same code for reading the file, building the corners, the unit-vector
+      and container checks and the sqrt(2) skip, and that the overlap tests are separate
+      code. That is the wording finding F4 of the merged stage 4 review of
+      jlevy/squares#1198 asked about; the commit follows the review follow-up posted
+      there. No certificate or checker changes: nNNN_exact.json, nNNN_witness.yaml,
+      verify_exact.py and check_area.py of both folders keep their blobs, so the eight
+      digests the request entry of #1198 pins still hold at this head, and every other
+      SHA256SUMS line is unchanged. No new result. think-79k7 still owns both folders
+      until a packet pins them.
+  - url: https://github.com/jlevy/squares
+    read_through: 8324d45adb9f12130414f01f088a0044ba7ff42b
+    read_on: '2026-12-11'
+    note: >-
+      Main through #1201: the two commits of 11 December past the b7328f4 read, the merged
+      pull request #1201 and its one commit. It records the two replies of 11 December on
+      issue #1198 in result-requests.yaml, cites the merged stage 4 review in the two
+      queued results, reads main in intake-watch.yaml and adds a no-public-change release
+      record. It registers no result, and main retains it. Nothing to import.
