@@ -22686,47 +22686,11 @@ occurrences:
     path: packing/frontier/n-264.md
     record_key: '264'
     field: /reported_upper_bound/found_by/0
-  expected_text: Tomáš Kodaj
-  start: 0
-  end: 11
-  label: Tomáš Kodaj
-  role: construction-finder
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/frontier/n-264.md
-    record_key: '264'
-    field: /reported_upper_bound/improved_by/0
-  expected_text: JoeGun
-  start: 0
-  end: 6
-  label: JoeGun
-  role: construction-improver
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/frontier/n-264.md
-    record_key: '264'
-    field: /reported_upper_bound/improved_by/1
-  expected_text: Doğa Özden
-  start: 0
-  end: 10
-  label: Doğa Özden
-  role: construction-improver
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
-- origin:
-    path: packing/frontier/n-264.md
-    record_key: '264'
-    field: /reported_upper_bound/improved_by/2
   expected_text: Joost de Winter
   start: 0
   end: 15
   label: Joost de Winter
-  role: construction-improver
+  role: construction-finder
   disposition: unresolved
   evidence: []
   note: Identity review pending.
@@ -23410,6 +23374,18 @@ occurrences:
   note: Reviewed packing/frontier/n-298.md [298] /reported_lower_bound/proved_by/0
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+- origin:
+    path: packing/frontier/n-298.md
+    record_key: '298'
+    field: /reported_upper_bound/found_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-finder
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-299.md
     record_key: '299'
@@ -36572,6 +36548,90 @@ occurrences:
   end: 6
   label: Daniel
   role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    field: /credit
+  expected_text: de Winter after Panoras, prvsiyan, areebbb, jazivxt, Chilton
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    field: /credit
+  expected_text: de Winter after Panoras, prvsiyan, areebbb, jazivxt, Chilton
+  start: 16
+  end: 23
+  label: Panoras
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    field: /credit
+  expected_text: de Winter after Panoras, prvsiyan, areebbb, jazivxt, Chilton
+  start: 25
+  end: 33
+  label: prvsiyan
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    field: /credit
+  expected_text: de Winter after Panoras, prvsiyan, areebbb, jazivxt, Chilton
+  start: 35
+  end: 42
+  label: areebbb
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    field: /credit
+  expected_text: de Winter after Panoras, prvsiyan, areebbb, jazivxt, Chilton
+  start: 44
+  end: 51
+  label: jazivxt
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    field: /credit
+  expected_text: de Winter after Panoras, prvsiyan, areebbb, jazivxt, Chilton
+  start: 53
+  end: 60
+  label: Chilton
+  role: prerequisite
   disposition: unresolved
   evidence: []
   note: Identity review pending.

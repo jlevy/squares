@@ -2109,6 +2109,12 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     # The intake pass of 7 December 2026 (think-g2jf): Joost de Winter's issue 1127 Part 2
     # rational refinement at 264, 2.780e-9 below T-343 and 2.775e-9 below T-346.
     "[de Winter s264 upper bound 2026-12-02]": _import("de-winter-s264-upper-bound-2026-12-02"),
+    # The intake pass of 11 December 2026 (think-79k7): Joost de Winter's issue 1198 new
+    # arrangements at 298 and 264, descending from T-333 (1.294e-3 below T-101,
+    # 1.880e-3 below T-355).
+    "[de Winter n298 n264 upper bounds 1198 2026-12-11]": _import(
+        "de-winter-1198-n298-n264-2026-12-11"
+    ),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }

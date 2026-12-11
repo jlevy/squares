@@ -122,6 +122,19 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "is think-rp0d's question."
         ),
     ),
+    "cases/264.html": (
+        360_000,
+        (
+            "A section for each packing that has been the house, seven adoptions at 264, "
+            "each listing every other side; prepared HTML measures 319,341 bytes locally on "
+            "11 December 2026 after T-390's adoption (#1198, think-79k7), past the 300,000 "
+            "record ceiling. An adoption grows a case page by 27 to 33 KB (cases/204.html's "
+            "measurements), so the ceiling moves to 360,000 as a measured choice, leaving "
+            "40,659 bytes of headroom for one more adoption at the larger growth. Its timing "
+            "was not re-measured; how a page that grows with every adoption scales is "
+            "think-rp0d's question."
+        ),
+    ),
     "cases/268.html": (
         340_000,
         (

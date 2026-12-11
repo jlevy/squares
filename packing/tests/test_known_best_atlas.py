@@ -99,8 +99,9 @@ from sqpack.yamlio import safe_load
 #: Ono's issue 985 packet (T-302), and that of 18 November n = 262 onto Mykhailo
 #: Polkovskyi's issue 1009 packet (T-319). On 21 November n = 109 moved to Samanyu-dev's
 #: canonical packet (T-335); on 22 November n = 202 moved to the GeiserX quadratic packet
-#: (T-344); on 7 December n = 234 moved to Evan Daniel's issue-1135 packet (T-349).
-GOLDEN_DERIVED_ABOVE_100: dict[str, int] = {"n=1..100": 0, "n=1..200": 20, "n=1..324": 36}
+#: (T-344); on 7 December n = 234 moved to Evan Daniel's issue-1135 packet (T-349);
+#: on 11 December n = 298 moved to Joost de Winter's issue-1198 packet (T-390).
+GOLDEN_DERIVED_ABOVE_100: dict[str, int] = {"n=1..100": 0, "n=1..200": 20, "n=1..324": 35}
 #: The cases whose retained upstream rendering is the UnitSquare release, per corpus.
 GOLDEN_UNITSQUARE: dict[str, set[int]] = {
     # 68, 103, 105, 110 and 131 moved onto Francisco Couzo's packet on 2026-09-29, and 69
@@ -146,10 +147,11 @@ GOLDEN_SOURCE_KINDS: dict[str, dict[str, int]] = {
     # moved from Kingbird to Samanyu-dev's canonical packet (T-335).
     # On 22 November n = 202 moved from Kingbird to the GeiserX quadratic packet.
     # On 7 December n = 234 moved from Kingbird to Evan Daniel's issue-1135 packet (T-349).
+    # On 11 December n = 298 moved from Kingbird to Joost de Winter's issue-1198 packet (T-390).
     "n=1..324": {
         "exact-grid": 172,
-        "kingbird-derived-facts": 65,
-        "packet-derived-facts": 87,
+        "kingbird-derived-facts": 64,
+        "packet-derived-facts": 88,
     },
 }
 
@@ -2771,7 +2773,9 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     T-346 briefly added Kaelan Yim's at 264, and T-355 replaces it with Joost de Winter's
     refinement (a name already printed), leaving Kodaj, JoeGun and Özden held at 264.
     T-368 replaces T-334 at 228 and credits Joost de Winter as improver, a name already
-    printed, so 228 no longer falls back to Özden and leaves the hold."""
+    printed, so 228 no longer falls back to Özden and leaves the hold.
+    T-390 replaces T-355 at 264 and T-101 at 298 with new arrangements credited to Joost
+    de Winter alone (already printed), so 264 leaves the hold and 298 needs none."""
     held = known_best_builder.PRINT_CREDIT_HELD
     assert held == {
         **dict.fromkeys((202, 204, 210, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
@@ -2782,7 +2786,6 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         90: ("jazivxt",),
         109: ("Samanyu-dev",),
         **dict.fromkeys((232, 305), ("Tomáš Kodaj", "JoeGun")),
-        264: ("Tomáš Kodaj", "JoeGun", "Doğa Özden"),
     }
     record = json.loads((ATLAS / "bound-citations.json").read_text(encoding="utf-8"))
     citations = {entry["n"]: entry for entry in record["citations"]["entries"]}
@@ -2805,7 +2808,8 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (228, [], ["Joost de Winter"]),
         (127, ["Joost de Winter"], []),
         (232, ["Tomáš Kodaj"], ["JoeGun"]),
-        (264, ["Tomáš Kodaj"], ["JoeGun", "Doğa Özden", "Joost de Winter"]),
+        (264, ["Joost de Winter"], []),
+        (298, ["Joost de Winter"], []),
         (305, ["Tomáš Kodaj"], ["JoeGun", "Joost de Winter"]),
         (237, ["Doğa Özden"], []),
         (268, ["Joost de Winter"], []),
@@ -2820,7 +2824,8 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     assert citations[299]["upper"]["text"] == "de Winter 2026, GitHub"
     assert citations[109]["upper"]["text"] == "Samanyu-dev 2026, GitHub"
     assert citations[109]["upper"]["confirmed_by"] == ["T-335"]
-    assert citations[264]["upper"]["confirmed_by"] == ["T-355"]
+    assert citations[264]["upper"]["confirmed_by"] == ["T-390"]
+    assert citations[298]["upper"]["confirmed_by"] == ["T-390"]
     for n in (260,):
         reported = build_bound_citations.load_case(n)["reported_upper_bound"]
         assert reported["found_by"] == ["Evan Daniel"]

@@ -7044,6 +7044,29 @@ sources:
       verify_exact.py and verify_sym.py pinned by digest). Issue #1194 names no AI
       assistance; CREDITS.md credits Claude (Anthropic) under human direction and commit
       412e5306 carries a Co-Authored-By trailer naming Claude Fable 5.2 (review F5).
+  - key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-11'
+    lineage: independent
+    credit: de Winter after Panoras, prvsiyan, areebbb, jazivxt, Chilton
+    short_credit: de Winter after Panoras et al.
+    note: >-
+      JoostdeWinter/square-packing at 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7
+      (2026-12-11T06:20:26Z, following 76994f4b at 06:19:13Z), n298/ and n264/, reported
+      in jlevy/squares#1198 (filed by GitHub account JoostdeWinter641; credit name Joost
+      de Winter, review finding F7): exact rational certificates n298_exact.json and
+      n264_exact.json (and identical Witness/v2 corner twins n298_witness.yaml and
+      n264_witness.yaml) for s(298) <= 17.77688038930522116717... (12-place ceiling
+      17.776880389306, 1.294e-3 below T-101) and s(264) <= 16.77028852771517313624...
+      (12-place ceiling 16.770288527716, 1.880e-3 below T-355). Both packings descend
+      from T-333 (n = 299, itself after Panoras's Kaggle compilation and notebooks by
+      prvsiyan, areebbb, jazivxt and alexchilton) and are new arrangements against the
+      register at 298 and 264. Claude Opus 5.5 (Anthropic) assistance disclosed. MIT
+      licensed by root LICENSE at the pin. Retained in
+      web/de-winter-1198-n298-n264-2026-12-11/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

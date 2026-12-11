@@ -42501,15 +42501,17 @@ issues:
     opened: '2026-12-11'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      The issue, with credit name Joost de Winter (Delft University of Technology),
-      reports two upper bounds from exact rational packings: s(298) <= 17.776880389306,
-      about 0.001294 below the register's value from the Kingbird catalogue, and
-      s(264) <= 16.770288527716, about 0.00188 below T-355. It describes both as new
-      arrangements, the 298 one descending from T-333's 299-square packing and the 264
-      one built from an earlier stage of it, with no optimality proved. Claude Opus 5.5
-      (Anthropic) is credited with AI assistance.
+      Joost de Winter's (Delft University of Technology) two exact rational packings
+      lowering the upper bounds at n = 298 (s(298) <= 17.776880389306, 0.001294204
+      below T-101) and n = 264 (s(264) <= 16.770288527716, 0.001879775 below T-355)
+      are confirmed clean-room at V3/C3 (S3) by the blind Stage 4 review of 11
+      December 2026, independently re-certified through sqpack exact routes, adopted
+      as the new standing houses with regularized default views at the exact same
+      sides, and registered as T-390 (upper-bound). Both are new arrangements
+      descending from T-333 with no optimality proved. Claude Opus 5.5 (Anthropic) is
+      credited with AI assistance.
     read_through: '2026-12-11T07:41:12Z'
     results:
     - key: n298-rational-certificate
@@ -42518,34 +42520,24 @@ issues:
         n298/n298_exact.json, which the issue puts 0.001294 below the register's
         17.77817459305202.
       source: body
-      not_registered: >-
-        Triage is pending and the folder is pinned, not retained. The stage 4 review of
-        11 December
-        (docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md,
-        receipts in packing/resources/web/de-winter-1198-review-2026-12-11/) accepts the
-        bound, its findings all notes: it decided the 298 squares, the walls and all
-        44,253 pairs in exact rational arithmetic with a clean-room checker, and replayed
-        the source's verify_exact.py and check_area.py. The import waits on the owner's
-        decisions on credit and scoring (think-79k7).
-      queued: true
-      bead: think-79k7
+      register:
+      - T-390
+      evidence:
+      - E-de-winter-1198-upper-report
+      - E-de-winter-1198-exact-feasibility
+      - E-de-winter-1198-review-exact-feasibility
     - key: n264-rational-certificate
       claim: >-
         s(264) <= 16.770288527716, rounded upward at 12 places from the rational side of
         n264/n264_exact.json, which the issue puts 0.00188 below the register's
         16.7721683022601861.
       source: body
-      not_registered: >-
-        Triage is pending and the folder is pinned, not retained. The stage 4 review of
-        11 December
-        (docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md,
-        receipts in packing/resources/web/de-winter-1198-review-2026-12-11/) accepts the
-        bound, its findings all notes: it decided the 264 squares, the walls and all
-        34,716 pairs in exact rational arithmetic with a clean-room checker, and replayed
-        the source's verify_exact.py and check_area.py. The import waits on the owner's
-        decisions on credit and scoring (think-79k7).
-      queued: true
-      bead: think-79k7
+      register:
+      - T-390
+      evidence:
+      - E-de-winter-1198-upper-report
+      - E-de-winter-1198-exact-feasibility
+      - E-de-winter-1198-review-exact-feasibility
     beads: [think-79k7, think-mc26]
     answer_bead: think-79k7
     replies:
@@ -42647,4 +42639,10 @@ issues:
       think-79k7, waits on the maintainer's decisions about credit and scoring. Open
       with the author: the follow-up asks for a short confirmation from the account
       JoostdeWinter that JoostdeWinter641 is also theirs; no answer is on the issue at
-      this read, and the question of credit stays the owner's.
+      this read, and the question of credit stays the owner's. Later on 11 December the
+      MIT-licensed source certificates were retained compressed in
+      packing/resources/web/de-winter-1198-n298-n264-2026-12-11/, re-certified through
+      sqpack exact routes with sharp controls, adopted as the new standing houses at
+      n = 264 and n = 298 with same-side regularized default views, and registered as
+      T-390 (upper-bound, V3/C3, S3, think-79k7). The Stage 7 final reply will be posted
+      after merge and live deployment.
