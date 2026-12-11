@@ -2954,3 +2954,26 @@ repositories:
       42. #1192 records the ten replies of 11 December and four closes in
       result-requests.yaml, links those entries to T-381 to T-388, and drops three bead
       pointers from intake-watch.yaml. Main retains all of it. Nothing to import.
+  # The triage of issue 1194 on 11 December 2026, lane t1211b (think-j0wt).
+  - url: https://github.com/evand/square-packing
+    read_through: 412e53061de276471314532b26aeb777939f2f20
+    read_on: '2026-12-11'
+    bead: think-9u52
+    note: >-
+      Three commits of 6 to 11 December past the 06d9a45 read. c14542c and 0d8810b
+      (6 December) change the task pool and the claim store of the search packer, with
+      one new test file: tooling, no bound or packing. 412e530 (11 December, 03:08:55Z)
+      adds search/exact/symview.py, search/exact/verify_sym.py and
+      search/packer/candidates/s209_1204_sym.minpoly.json (100,544 bytes), the exact
+      degree-8 form of T-347's packing at n = 209 that jlevy/squares#1194 (03:17:25Z)
+      reports, with lines in search/exact/README.md, Completed.md and TODO.md. think-9u52
+      owns it until a packet pins it. search/exact/verify_exact.py is unchanged over the
+      three commits, and the pins on main of earlier files are unaffected.
+  - url: https://github.com/jlevy/squares
+    read_through: 0f10fd8eac40a8144d516ab897318223d159a832
+    read_on: '2026-12-11'
+    note: >-
+      Main through #1193: the two commits of 11 December past the aee0e83 read, the merged
+      pull request #1193 and its one commit, which records three watch reads in
+      intake-watch.yaml alone. It registers no result, and main retains it. Nothing to
+      import.
