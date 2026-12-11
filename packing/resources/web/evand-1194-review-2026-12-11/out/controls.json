@@ -1,0 +1,1003 @@
+{
+ "lane": "r1194",
+ "controls": [
+  {
+   "id": "K-base",
+   "what": "the subject unchanged",
+   "expected": "feasible and symmetric",
+   "outcome": {
+    "feasible": true,
+    "walls_failing": [],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 576,
+    "symmetric": true,
+    "symmetry_reason": null,
+    "cycle_lengths": {
+     "4": 52,
+     "1": 1
+    }
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1",
+   "what": "square 90 (touching the left wall): x lowered by 1e-30",
+   "expected": "refused at the wall; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [
+     [
+      90,
+      "L"
+     ]
+    ],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 1,
+    "wall_touching": 55,
+    "pairs_touching": 573,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1",
+   "what": "square 115 (touching the left wall): x lowered by 1e-30",
+   "expected": "refused at the wall; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [
+     [
+      115,
+      "L"
+     ]
+    ],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 1,
+    "wall_touching": 55,
+    "pairs_touching": 573,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1",
+   "what": "square 193 (touching the left wall): x lowered by 1e-30",
+   "expected": "refused at the wall; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [
+     [
+      193,
+      "L"
+     ]
+    ],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 1,
+    "wall_touching": 55,
+    "pairs_touching": 574,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1",
+   "what": "square 0 (touching square 171 on its right along the x axis): x raised by 1e-30",
+   "expected": "refused at that pair; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      0,
+      171
+     ],
+     [
+      0,
+      175
+     ]
+    ],
+    "n_overlaps": 2,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 571,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1",
+   "what": "square 126 (touching square 122 on its right along the x axis): x raised by 1e-30",
+   "expected": "refused at that pair; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      122,
+      126
+     ]
+    ],
+    "n_overlaps": 1,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 572,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1",
+   "what": "square 204 (touching square 207 on its right along the x axis): x raised by 1e-30",
+   "expected": "refused at that pair; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      204,
+      207
+     ]
+    ],
+    "n_overlaps": 1,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 573,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1b",
+   "what": "square 143 (free to move right by 1e-30): x raised by 1e-30",
+   "expected": "probe: feasibility reported; symmetry refused",
+   "outcome": {
+    "feasible": true,
+    "walls_failing": [],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 0,
+    "wall_touching": 55,
+    "pairs_touching": 576,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1b",
+   "what": "square 153 (free to move right by 1e-30): x raised by 1e-30",
+   "expected": "probe: feasibility reported; symmetry refused",
+   "outcome": {
+    "feasible": true,
+    "walls_failing": [],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 573,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1b",
+   "what": "square 164 (free to move right by 1e-30): x raised by 1e-30",
+   "expected": "probe: feasibility reported; symmetry refused",
+   "outcome": {
+    "feasible": true,
+    "walls_failing": [],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 575,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1b-count",
+   "what": "squares that can move right by 1e-30 without any overlap or wall crossing",
+   "outcome": {
+    "count": 5,
+    "squares": [
+     143,
+     152,
+     153,
+     163,
+     164
+    ]
+   }
+  },
+  {
+   "id": "K2",
+   "what": "the same field data at the real root t = -2.31706709553102843043",
+   "expected": "refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      0,
+      124
+     ],
+     [
+      0,
+      128
+     ],
+     [
+      0,
+      158
+     ],
+     [
+      0,
+      162
+     ],
+     [
+      1,
+      121
+     ],
+     [
+      1,
+      125
+     ]
+    ],
+    "n_overlaps": 124,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 440,
+    "symmetric": true,
+    "symmetry_reason": null,
+    "cycle_lengths": {
+     "4": 52,
+     "1": 1
+    },
+    "side_at_this_root": "15.55185603271866930643",
+    "root": "-2.31706709553102843043",
+    "side_in_S_interval": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K2",
+   "what": "the same field data at the real root t = -0.55157547828597323895",
+   "expected": "refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [
+     [
+      88,
+      "L"
+     ],
+     [
+      89,
+      "B"
+     ],
+     [
+      180,
+      "T"
+     ],
+     [
+      181,
+      "R"
+     ]
+    ],
+    "pairs_overlapping": [
+     [
+      76,
+      186
+     ],
+     [
+      77,
+      163
+     ],
+     [
+      78,
+      164
+     ],
+     [
+      79,
+      185
+     ],
+     [
+      84,
+      183
+     ],
+     [
+      84,
+      186
+     ]
+    ],
+    "n_overlaps": 16,
+    "n_walls_failing": 4,
+    "wall_touching": 56,
+    "pairs_touching": 536,
+    "symmetric": true,
+    "symmetry_reason": null,
+    "cycle_lengths": {
+     "4": 52,
+     "1": 1
+    },
+    "side_at_this_root": "15.76264165235791494712",
+    "root": "-0.55157547828597323895",
+    "side_in_S_interval": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K2",
+   "what": "the same field data at the real root t = 0.82830503218256874133",
+   "expected": "refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [
+     [
+      0,
+      "L"
+     ],
+     [
+      0,
+      "T"
+     ],
+     [
+      1,
+      "L"
+     ],
+     [
+      1,
+      "B"
+     ],
+     [
+      2,
+      "R"
+     ],
+     [
+      2,
+      "B"
+     ]
+    ],
+    "pairs_overlapping": [
+     [
+      0,
+      68
+     ],
+     [
+      0,
+      106
+     ],
+     [
+      0,
+      110
+     ],
+     [
+      0,
+      124
+     ],
+     [
+      0,
+      128
+     ],
+     [
+      1,
+      69
+     ]
+    ],
+    "n_overlaps": 360,
+    "n_walls_failing": 476,
+    "wall_touching": 56,
+    "pairs_touching": 516,
+    "symmetric": true,
+    "symmetry_reason": null,
+    "cycle_lengths": {
+     "4": 52,
+     "1": 1
+    },
+    "side_at_this_root": "-1.83704600817582659531",
+    "root": "0.82830503218256874133",
+    "side_in_S_interval": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K2-count",
+   "what": "real roots of f other than t*",
+   "outcome": 3
+  },
+  {
+   "id": "K3",
+   "what": "container side S* - 1e-30",
+   "expected": "refused at the far walls",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [
+     [
+      182,
+      "R"
+     ],
+     [
+      183,
+      "T"
+     ],
+     [
+      184,
+      "T"
+     ],
+     [
+      185,
+      "R"
+     ],
+     [
+      186,
+      "T"
+     ],
+     [
+      187,
+      "R"
+     ]
+    ],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 28,
+    "wall_touching": 28,
+    "pairs_touching": 576,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K3",
+   "what": "container side S* (1 - 1e-30)",
+   "expected": "refused at the far walls",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [
+     [
+      182,
+      "R"
+     ],
+     [
+      183,
+      "T"
+     ],
+     [
+      184,
+      "T"
+     ],
+     [
+      185,
+      "R"
+     ],
+     [
+      186,
+      "T"
+     ],
+     [
+      187,
+      "R"
+     ]
+    ],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 28,
+    "wall_touching": 28,
+    "pairs_touching": 576,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K3",
+   "what": "container side R (T-347's rational side), squares unchanged",
+   "expected": "feasible, fewer wall contacts, not symmetric about the new centre, p(R) != 0",
+   "outcome": {
+    "feasible": true,
+    "walls_failing": [],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 0,
+    "wall_touching": 28,
+    "pairs_touching": 576,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null,
+    "p_of_R": "True"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K4",
+   "what": "tilted square 0: u negated",
+   "expected": "refused with a named pair; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      0,
+      175
+     ]
+    ],
+    "n_overlaps": 3,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 572,
+    "symmetric": false,
+    "symmetry_reason": "image orientation differs",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K4",
+   "what": "tilted square 48: u negated",
+   "expected": "refused with a named pair; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      16,
+      48
+     ],
+     [
+      20,
+      48
+     ],
+     [
+      48,
+      52
+     ],
+     [
+      48,
+      64
+     ]
+    ],
+    "n_overlaps": 4,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 573,
+    "symmetric": false,
+    "symmetry_reason": "image orientation differs",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K4",
+   "what": "tilted square 181: u negated",
+   "expected": "refused with a named pair; symmetry refused",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      75,
+      181
+     ],
+     [
+      79,
+      181
+     ],
+     [
+      87,
+      181
+     ],
+     [
+      181,
+      192
+     ]
+    ],
+    "n_overlaps": 4,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 572,
+    "symmetric": false,
+    "symmetry_reason": "image orientation differs",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K4",
+   "what": "every tilted square: u negated, centres unchanged",
+   "expected": "refused with named pairs",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      0,
+      4
+     ],
+     [
+      0,
+      20
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      1,
+      21
+     ],
+     [
+      2,
+      6
+     ],
+     [
+      2,
+      22
+     ]
+    ],
+    "n_overlaps": 132,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 320,
+    "symmetric": true,
+    "symmetry_reason": null,
+    "cycle_lengths": {
+     "4": 52,
+     "1": 1
+    }
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K5",
+   "what": "p with its constant term raised by 1",
+   "expected": "p(s) != 0 in K",
+   "outcome": {
+    "p_of_s_is_zero": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K5",
+   "what": "S.interval shifted up and down by its own width",
+   "expected": "no root of p in either",
+   "outcome": {
+    "roots_up": 0,
+    "roots_down": 0
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K5",
+   "what": "f with its linear coefficient raised by 1; the stored centres read in the changed field",
+   "expected": "refused: p(s) != 0 and no real root gives a packing",
+   "outcome": {
+    "f_changed_irreducible_by_patterns": true,
+    "p_of_s_is_zero_in_changed_field": false,
+    "real_roots": 4,
+    "runs": [
+     {
+      "feasible": false,
+      "walls_failing": [],
+      "pairs_overlapping": [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        20
+       ],
+       [
+        0,
+        64
+       ],
+       [
+        0,
+        158
+       ],
+       [
+        0,
+        162
+       ],
+       [
+        1,
+        5
+       ]
+      ],
+      "n_overlaps": 214,
+      "n_walls_failing": 0,
+      "wall_touching": 56,
+      "pairs_touching": 304,
+      "symmetric": true,
+      "symmetry_reason": null,
+      "cycle_lengths": {
+       "4": 52,
+       "1": 1
+      },
+      "root": "-2.320439027389"
+     },
+     {
+      "feasible": false,
+      "walls_failing": [
+       [
+        88,
+        "L"
+       ],
+       [
+        89,
+        "B"
+       ],
+       [
+        180,
+        "T"
+       ],
+       [
+        181,
+        "R"
+       ]
+      ],
+      "pairs_overlapping": [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        20
+       ],
+       [
+        0,
+        24
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        21
+       ],
+       [
+        1,
+        25
+       ]
+      ],
+      "n_overlaps": 196,
+      "n_walls_failing": 4,
+      "wall_touching": 56,
+      "pairs_touching": 304,
+      "symmetric": true,
+      "symmetry_reason": null,
+      "cycle_lengths": {
+       "4": 52,
+       "1": 1
+      },
+      "root": "-0.430021187866"
+     },
+     {
+      "feasible": false,
+      "walls_failing": [],
+      "pairs_overlapping": [
+       [
+        0,
+        4
+       ],
+       [
+        0,
+        20
+       ],
+       [
+        0,
+        24
+       ],
+       [
+        0,
+        171
+       ],
+       [
+        1,
+        5
+       ],
+       [
+        1,
+        21
+       ]
+      ],
+      "n_overlaps": 216,
+      "n_walls_failing": 0,
+      "wall_touching": 56,
+      "pairs_touching": 304,
+      "symmetric": true,
+      "symmetry_reason": null,
+      "cycle_lengths": {
+       "4": 52,
+       "1": 1
+      },
+      "root": "-0.207638882177"
+     },
+     {
+      "feasible": false,
+      "walls_failing": [
+       [
+        0,
+        "L"
+       ],
+       [
+        0,
+        "T"
+       ],
+       [
+        1,
+        "L"
+       ],
+       [
+        1,
+        "B"
+       ],
+       [
+        2,
+        "R"
+       ],
+       [
+        2,
+        "B"
+       ]
+      ],
+      "pairs_overlapping": [
+       [
+        0,
+        48
+       ],
+       [
+        0,
+        68
+       ],
+       [
+        0,
+        106
+       ],
+       [
+        0,
+        124
+       ],
+       [
+        0,
+        128
+       ],
+       [
+        0,
+        158
+       ]
+      ],
+      "n_overlaps": 544,
+      "n_walls_failing": 468,
+      "wall_touching": 56,
+      "pairs_touching": 304,
+      "symmetric": true,
+      "symmetry_reason": null,
+      "cycle_lengths": {
+       "4": 52,
+       "1": 1
+      },
+      "root": "0.812890552366"
+     }
+    ]
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K6",
+   "what": "squares 0 and 4 (different orbits) exchanged in the list",
+   "expected": "feasible and symmetric, same orbit structure",
+   "outcome": {
+    "feasible": true,
+    "walls_failing": [],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 576,
+    "symmetric": true,
+    "symmetry_reason": null,
+    "cycle_lengths": {
+     "4": 52,
+     "1": 1
+    }
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K6",
+   "what": "square 0 alone reflected in the vertical mid-line",
+   "expected": "symmetry refused (feasibility reported)",
+   "outcome": {
+    "feasible": false,
+    "walls_failing": [],
+    "pairs_overlapping": [
+     [
+      0,
+      49
+     ],
+     [
+      0,
+      53
+     ],
+     [
+      0,
+      57
+     ],
+     [
+      0,
+      65
+     ],
+     [
+      0,
+      69
+     ]
+    ],
+    "n_overlaps": 5,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 571,
+    "symmetric": false,
+    "symmetry_reason": "image centre is no centre",
+    "cycle_lengths": null
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K6",
+   "what": "the whole configuration reflected in the vertical mid-line",
+   "expected": "feasible and symmetric: the mirror image, tilt +theta",
+   "outcome": {
+    "feasible": true,
+    "walls_failing": [],
+    "pairs_overlapping": [],
+    "n_overlaps": 0,
+    "n_walls_failing": 0,
+    "wall_touching": 56,
+    "pairs_touching": 576,
+    "symmetric": true,
+    "symmetry_reason": null,
+    "cycle_lengths": {
+     "4": 52,
+     "1": 1
+    }
+   },
+   "as_expected": true
+  }
+ ],
+ "not_as_expected": 0,
+ "cpu_seconds": 26.4
+}
