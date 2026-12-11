@@ -235,8 +235,17 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "under think-v4me."
         ),
     ),
+    "result/t-056.html": (
+        350_000,
+        (
+            "Broad scope history and prepared exact bounds measure 300,713 bytes on 10 "
+            "December 2026 once T-387 and T-388 join the register, past the 300,000 default "
+            "result ceiling; the ceiling moves to 350,000 as a measured choice, leaving "
+            "49,287 bytes of headroom. Byte measurement only; timing is owed under think-v4me."
+        ),
+    ),
     "result/t-085.html": (
-        900_000,
+        950_000,
         (
             "Complete broad scope history and prepared exact bounds measure 694,374 bytes. "
             "Hosted run 44700685021 measures 796,607 bytes on main 935e79c36 on 20 November "
@@ -247,8 +256,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "land, room for about 34 more listed results at 1.4 KB. On 7 December 2026, "
             "hosted run 47814959378 measures 852,453 bytes once T-363 through T-366 join the "
             "register, past 850,000, so the ceiling moves to 900,000 as a measured choice, "
-            "leaving 47,547 bytes of headroom. Its timing was not re-measured, and is owed "
-            "under think-v4me."
+            "leaving 47,547 bytes of headroom. On 10 December 2026, once T-387 and T-388 "
+            "join the register, the page measures 901,365 bytes, past 900,000, so the "
+            "ceiling moves to 950,000 as a measured choice, leaving 48,635 bytes of "
+            "headroom. Its timing was not re-measured, and is owed under think-v4me."
         ),
     ),
     "result/t-083.html": (
@@ -271,19 +282,30 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         "Complete broad scope history and prepared exact bounds measure 509,332 bytes.",
     ),
     "result/t-046.html": (
-        450_000,
+        500_000,
         (
             "Complete broad scope history and prepared exact bounds measure 355,078 bytes. "
             "On 31 October 2026 the page measures 401,561 bytes, past the 400,000 ceiling "
             "with T-252 listed at n = 44 among its 48 counts' register results; the "
             "ceiling moves to 450,000 as a measured choice, about 30 more listed results "
-            "at 1.5 KB each. Its timing was not re-measured. How the page scales is "
-            "think-rp0d."
+            "at 1.5 KB each. On 10 December 2026, once T-382 through T-386 joined the "
+            "register (PR #1190 overview CI), the page measures 454,567 bytes, past "
+            "450,000, so the ceiling moves to 500,000 as a measured choice, leaving "
+            "45,433 bytes of headroom. Its timing was not re-measured. How the page "
+            "scales is think-rp0d."
         ),
     ),
     "result/t-124.html": (
-        400_000,
-        "Complete broad scope history and prepared exact bounds measure 304,237 bytes.",
+        450_000,
+        (
+            "Complete 178-case broad scope history and prepared exact bounds measured "
+            "304,237 bytes on 10 October 2026. On 10 December 2026, once T-379 (n = 31), "
+            "T-380 (n = 161, 188), and T-381 (n = 20) joined its 178-case scope chain, "
+            "the page measured 407,335 bytes locally, past 400,000, so the ceiling moves "
+            "to 450,000 as a measured choice, leaving ~42.7 KB of headroom (matching "
+            "result/t-174.html's step). Its timing was not re-measured; how a broad scope "
+            "history scales is think-rp0d."
+        ),
     ),
     "result/t-019.html": (
         350_000,
@@ -465,7 +487,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-261.html": (
-        575_000,
+        625_000,
         (
             "The grade-C local minima at 233 counts, the scopes of its three evidence "
             "entries and prepared math measure 470,189 bytes on 31 October 2026, as T-124's "
@@ -477,7 +499,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "KB. On 7 December 2026, hosted run 47785501977 (overview job 146515132492) "
             "measures 528,069 bytes once T-355 through T-361 are listed, past 525,000, so "
             "the ceiling moves to 575,000 as a measured choice, leaving 46,931 bytes of "
-            "room. A byte measurement only; the page's timing is owed under think-v4me."
+            "room. On 10 December 2026, once T-382 through T-386 joined the register "
+            "(PR #1190 overview CI), the page measures 577,511 bytes, past 575,000, so the "
+            "ceiling moves to 625,000 as a measured choice, leaving 47,489 bytes of "
+            "headroom. A byte measurement only; the page's timing is owed under think-v4me."
         ),
     ),
     "result/t-101.html": (

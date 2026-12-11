@@ -1,0 +1,727 @@
+{
+ "lane": "r1194",
+ "passed": 68,
+ "total": 68,
+ "tests": [
+  {
+   "name": "K0c reducible (x^4+1)(x^4+2) not reported irreducible",
+   "pass": true,
+   "detail": {
+    "primes": [
+     {
+      "p": 5,
+      "degrees": [
+       2,
+       2,
+       4
+      ]
+     }
+    ],
+    "remaining_factor_degrees": [
+     2,
+     4,
+     6
+    ]
+   }
+  },
+  {
+   "name": "K0c (x^2-2)^4 not reported irreducible",
+   "pass": true,
+   "detail": {
+    "primes": [],
+    "remaining_factor_degrees": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "name": "K0c x^8-16 not reported irreducible",
+   "pass": true,
+   "detail": {
+    "primes": [],
+    "remaining_factor_degrees": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "name": "cyclotomic Phi_5 reported irreducible",
+   "pass": true,
+   "detail": {
+    "primes": [
+     {
+      "p": 2,
+      "degrees": [
+       4
+      ]
+     }
+    ],
+    "remaining_factor_degrees": []
+   }
+  },
+  {
+   "name": "x^8 - x - 1 reported irreducible",
+   "pass": true,
+   "detail": {
+    "primes": [
+     {
+      "p": 2,
+      "degrees": [
+       2,
+       6
+      ]
+     },
+     {
+      "p": 3,
+      "degrees": [
+       3,
+       5
+      ]
+     }
+    ],
+    "remaining_factor_degrees": []
+   }
+  },
+  {
+   "name": "x^4 + 1: the pattern method does not decide (honest failure)",
+   "pass": true,
+   "detail": {
+    "primes": [
+     {
+      "p": 3,
+      "degrees": [
+       2,
+       2
+      ]
+     }
+    ],
+    "remaining_factor_degrees": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "factor degrees of x^2+1 mod 5 are [1,1]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "factor degrees of x^2+1 mod 7 are [2]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "factor degrees refuse a non-squarefree reduction",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "x^5-x-1 mod 2 has degrees [2,3]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "Sturm: three real roots",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "Sturm: one root in (3/2, 5/2]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "Sturm: isolation gives three intervals",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "Sturm: x^2+1 has no real root",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "Sturm refuses a double root",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "Sturm: x^5-2 has one real root",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "disc(x^2+bx+c) = b^2-4c",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "disc(x^3-2) = -108",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "is_square_rational",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "(t+1)^2 = 2 in K",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "inverse of sqrt 2",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "charpoly of sqrt 2 is x^2 - 2",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "charpoly of a rational is (x-3)^2",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "power rank: sqrt 2 has degree 2, 3 has degree 1",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0c zero written unreduced has sign 0",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0c a nonzero element of size 1e-60 is positive",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0c and its negative is negative",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "sign of sqrt 2 - 1.41421356 is positive",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "sign of sqrt 2 - 1.41421357 is negative",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "enclosure of sqrt 2 squares around 2",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "decimal truncation of sqrt 2",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "pi enclosure",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "8 arctan(sqrt 2 - 1) = pi",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "matches_decimal: rounding and truncation",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "rank mod p",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0a packing0 is VALID",
+   "pass": true,
+   "detail": {
+    "valid": true,
+    "walls": {
+     "conditions": 16,
+     "touching": 4,
+     "strict": 12,
+     "failing": [],
+     "corner_on_wall_incidences": 5
+    },
+    "pairs": {
+     "total": 6,
+     "strict": 2,
+     "touching": 4,
+     "overlap": []
+    },
+    "corner_on_side_incidences": 14,
+    "corner_incidences_per_touching_pair_histogram": {
+     "1": 2,
+     "4": 1,
+     "8": 1
+    },
+    "touching_pairs_without_corner_incidence": 0,
+    "corners_strictly_inside": []
+   }
+  },
+  {
+   "name": "K0a walls: 4 touching, 12 strict",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0a wall contacts are the expected ones",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0a pairs: 4 touching, 2 strict",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0a touching pairs are the expected ones",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0a 14 corner-on-side incidences, 5 corner-on-wall",
+   "pass": true,
+   "detail": {
+    "valid": true,
+    "walls": {
+     "conditions": 16,
+     "touching": 4,
+     "strict": 12,
+     "failing": [],
+     "corner_on_wall_incidences": 5
+    },
+    "pairs": {
+     "total": 6,
+     "strict": 2,
+     "touching": 4,
+     "overlap": []
+    },
+    "corner_on_side_incidences": 14,
+    "corner_incidences_per_touching_pair_histogram": {
+     "1": 2,
+     "4": 1,
+     "8": 1
+    },
+    "touching_pairs_without_corner_incidence": 0,
+    "corners_strictly_inside": []
+   }
+  },
+  {
+   "name": "K0a no corner strictly inside another square",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0a packing0 is not four-fold symmetric",
+   "pass": true,
+   "detail": {
+    "reason": "image centre is no centre",
+    "square": 0
+   }
+  },
+  {
+   "name": "determinacy runs at two primes with a root of f",
+   "pass": true,
+   "detail": {
+    "unknowns": 9,
+    "touching_pairs_one_axis": 3,
+    "touching_pairs_two_axes": 1,
+    "wall_contacts": 4,
+    "corner_incidences": 14,
+    "corner_wall_incidences": 5,
+    "primes": [
+     {
+      "p": 103,
+      "root": 37,
+      "A_single_axis_and_walls": {
+       "equations": 7,
+       "rank": 7
+      },
+      "B_with_two_axis_pairs": {
+       "equations": 9,
+       "rank": 8
+      },
+      "C_corner_incidences": {
+       "equations": 19,
+       "rank": 9
+      }
+     },
+     {
+      "p": 113,
+      "root": 50,
+      "A_single_axis_and_walls": {
+       "equations": 7,
+       "rank": 7
+      },
+      "B_with_two_axis_pairs": {
+       "equations": 9,
+       "rank": 8
+      },
+      "C_corner_incidences": {
+       "equations": 19,
+       "rank": 9
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "determinacy: 3 one-axis pairs and 1 two-axis pair",
+   "pass": true,
+   "detail": {
+    "unknowns": 9,
+    "touching_pairs_one_axis": 3,
+    "touching_pairs_two_axes": 1,
+    "wall_contacts": 4,
+    "corner_incidences": 14,
+    "corner_wall_incidences": 5,
+    "primes": [
+     {
+      "p": 103,
+      "root": 37,
+      "A_single_axis_and_walls": {
+       "equations": 7,
+       "rank": 7
+      },
+      "B_with_two_axis_pairs": {
+       "equations": 9,
+       "rank": 8
+      },
+      "C_corner_incidences": {
+       "equations": 19,
+       "rank": 9
+      }
+     },
+     {
+      "p": 113,
+      "root": 50,
+      "A_single_axis_and_walls": {
+       "equations": 7,
+       "rank": 7
+      },
+      "B_with_two_axis_pairs": {
+       "equations": 9,
+       "rank": 8
+      },
+      "C_corner_incidences": {
+       "equations": 19,
+       "rank": 9
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "K0b square moved 1e-40 into its neighbours is refused",
+   "pass": true,
+   "detail": [
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ]
+  },
+  {
+   "name": "K0b and a corner is then strictly inside",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0b side lowered by 1e-40 is refused at the ceiling",
+   "pass": true,
+   "detail": [
+    [
+     3,
+     "T"
+    ]
+   ]
+  },
+  {
+   "name": "K0b a duplicated square is refused",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0b the other real root is refused",
+   "pass": true,
+   "detail": {
+    "valid": false,
+    "walls": {
+     "conditions": 16,
+     "touching": 1,
+     "strict": 8,
+     "failing": [
+      [
+       0,
+       "L"
+      ],
+      [
+       0,
+       "B"
+      ],
+      [
+       1,
+       "L"
+      ],
+      [
+       1,
+       "B"
+      ],
+      [
+       2,
+       "L"
+      ],
+      [
+       2,
+       "B"
+      ],
+      [
+       3,
+       "L"
+      ]
+     ],
+     "corner_on_wall_incidences": 5
+    },
+    "pairs": {
+     "total": 6,
+     "strict": 2,
+     "touching": 4,
+     "overlap": []
+    },
+    "corner_on_side_incidences": 14,
+    "corner_incidences_per_touching_pair_histogram": {
+     "1": 2,
+     "4": 1,
+     "8": 1
+    },
+    "touching_pairs_without_corner_incidence": 0,
+    "corners_strictly_inside": []
+   }
+  },
+  {
+   "name": "a square moved 1e-40 into the square above is refused",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "side raised by 1e-40 stays VALID with one wall contact fewer",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0d packing1 is VALID",
+   "pass": true,
+   "detail": {
+    "valid": true,
+    "walls": {
+     "conditions": 20,
+     "touching": 4,
+     "strict": 16,
+     "failing": [],
+     "corner_on_wall_incidences": 4
+    },
+    "pairs": {
+     "total": 10,
+     "strict": 6,
+     "touching": 4,
+     "overlap": []
+    },
+    "corner_on_side_incidences": 4,
+    "corner_incidences_per_touching_pair_histogram": {
+     "1": 4
+    },
+    "touching_pairs_without_corner_incidence": 0,
+    "corners_strictly_inside": []
+   }
+  },
+  {
+   "name": "K0d packing1: 4 touching pairs, 6 strict, 4 wall contacts",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0d packing1 is SYMMETRIC with one orbit of four and one fixed square",
+   "pass": true,
+   "detail": {
+    "1": 1,
+    "4": 1
+   }
+  },
+  {
+   "name": "K0d sigma is the expected permutation",
+   "pass": true,
+   "detail": [
+    0,
+    2,
+    3,
+    4,
+    1
+   ]
+  },
+  {
+   "name": "determinacy of packing1: rank 7 without (two chains of four equations share the side) and 10 of 11 with the quarter turn (the pinwheel slide is the one flat direction)",
+   "pass": true,
+   "detail": {
+    "p": 103,
+    "root": 37,
+    "A_single_axis_and_walls": {
+     "equations": 8,
+     "rank": 7,
+     "rank_with_quarter_turn": 10
+    },
+    "B_with_two_axis_pairs": {
+     "equations": 8,
+     "rank": 7,
+     "rank_with_quarter_turn": 10
+    },
+    "C_corner_incidences": {
+     "equations": 8,
+     "rank": 7,
+     "rank_with_quarter_turn": 10
+    },
+    "quarter_turn_alone": {
+     "equations": 10,
+     "rank": 8
+    }
+   }
+  },
+  {
+   "name": "K0d one square moved by 1e-40: symmetry refused",
+   "pass": true,
+   "detail": {
+    "reason": "image centre is no centre",
+    "square": 1
+   }
+  },
+  {
+   "name": "K0d one orientation changed: symmetry refused",
+   "pass": true,
+   "detail": {
+    "reason": "image orientation differs",
+    "square": 1,
+    "image": 2
+   }
+  },
+  {
+   "name": "K0d one square removed: symmetry refused",
+   "pass": true,
+   "detail": {
+    "reason": "image centre is no centre",
+    "square": 3
+   }
+  },
+  {
+   "name": "diamonds at -45 degrees are the same squares: VALID and SYMMETRIC",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "identity: bijection by index",
+   "pass": true,
+   "detail": {
+    "reflect_x_first": false,
+    "quarter_turns": 0
+   }
+  },
+  {
+   "name": "identity: centres within 1e-15, none beyond",
+   "pass": true,
+   "detail": {
+    "max_upper_bound": "3.05424739e-20",
+    "histogram_by_decade": {
+     "1e-20": 4
+    },
+    "within_1e-15": 4,
+    "beyond_1e-15": [],
+    "beyond_1e-15_count": 0
+   }
+  },
+  {
+   "name": "identity: the four contacts and four wall contacts are shared",
+   "pass": true,
+   "detail": {
+    "threshold": "1e-15",
+    "exact_touching_pairs": 4,
+    "rational_near_pairs": 4,
+    "shared": 4,
+    "only_exact": [],
+    "only_exact_count": 0,
+    "only_rational": [],
+    "only_rational_count": 0,
+    "rational_gap_histogram_below_1e-3": {
+     "1e-20": 4
+    },
+    "rational_pairs_overlapping": 0,
+    "rational_gap_at_exact_touching_pairs": {
+     "min": "1.000000e-20",
+     "max": "1.207106e-20"
+    }
+   }
+  },
+  {
+   "name": "identity: a turned copy is matched through a board symmetry",
+   "pass": true,
+   "detail": {
+    "reflect_x_first": false,
+    "quarter_turns": 3
+   }
+  },
+  {
+   "name": "decade",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "name": "K0e separating axes agree with exact clipping on 600 random rational pairs",
+   "pass": true,
+   "detail": {
+    "counts": {
+     "strict": 432,
+     "touching": 78,
+     "overlap": 90
+    },
+    "bad": []
+   }
+  },
+  {
+   "name": "K0e the random pairs include each kind",
+   "pass": true,
+   "detail": {
+    "strict": 432,
+    "touching": 78,
+    "overlap": 90
+   }
+  }
+ ]
+}

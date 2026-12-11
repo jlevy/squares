@@ -1,0 +1,199 @@
+{
+ "program": "r1177_selftest.py",
+ "ok": true,
+ "tests": 31,
+ "results": [
+  {
+   "test": "cover: touching intervals leave no gap",
+   "ok": true
+  },
+  {
+   "test": "cover: a gap is reported",
+   "ok": true
+  },
+  {
+   "test": "cover: a short start is reported",
+   "ok": true
+  },
+  {
+   "test": "cover: a short end is reported",
+   "ok": true
+  },
+  {
+   "test": "cover: no interval at all",
+   "ok": true
+  },
+  {
+   "test": "cover: unsorted and nested input",
+   "ok": true
+  },
+  {
+   "test": "cover: a gap of 1e-30",
+   "ok": true
+  },
+  {
+   "test": "bins: only the last bin of T-366's declared net lies above the fold",
+   "ok": true
+  },
+  {
+   "test": "bins: every other bin of that net meets the premise",
+   "ok": true
+  },
+  {
+   "test": "bins: the net covers [0, 41422/100000]",
+   "ok": true
+  },
+  {
+   "test": "bins: 41422/100000 is above the fold",
+   "ok": true
+  },
+  {
+   "test": "bins: core 99994/100000 fails the premise at every bin below 5000",
+   "ok": true
+  },
+  {
+   "test": "bins: one bin removed leaves a gap",
+   "ok": true
+  },
+  {
+   "test": "bins: a split covers its parent and meets the premise",
+   "ok": true
+  },
+  {
+   "test": "bins: rho(0) = 1/2 and rho rises to the fold",
+   "ok": true
+  },
+  {
+   "test": "bins: RHO_CAP^2 > 1/2",
+   "ok": true
+  },
+  {
+   "test": "exact: a core inside a uniform rectangle captures density times area",
+   "ok": true
+  },
+  {
+   "test": "exact: an axis square half outside captures half",
+   "ok": true
+  },
+  {
+   "test": "exact: a rotated square centred on a wall captures half its area",
+   "ok": true
+  },
+  {
+   "test": "exact: inside_board is closed",
+   "ok": true
+  },
+  {
+   "test": "bnb: no box bound exceeds an exact capture inside the box",
+   "ok": true,
+   "poses": 144,
+   "worst": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "test": "bnb: the estimate is a lower bound within 1e-9 of the exact capture",
+   "ok": true,
+   "worst": 0.0
+  },
+  {
+   "test": "rounding: uniform densities around the threshold get the four verdicts",
+   "ok": true,
+   "outcomes": {
+    "above": "DECIDED",
+    "exactly_one": "UNDECIDED",
+    "core_below": "REFUSED_CORE",
+    "square_below": "REFUTED_SQUARE"
+   }
+  },
+  {
+   "test": "rounding: a bin with a false premise is not searched",
+   "ok": true
+  },
+  {
+   "test": "axis: no random centre captures less than the least vertex",
+   "ok": true,
+   "least": 0.00010073739130264554
+  },
+  {
+   "test": "axis: threshold at the minimum decides, just above it refuses",
+   "ok": true,
+   "verdicts": [
+    "DECIDED",
+    "REFUSED_CORE"
+   ]
+  },
+  {
+   "test": "axis: the driver routes node 0 and reports a refusal",
+   "ok": true,
+   "verdict": "REFUSED_CORE"
+  },
+  {
+   "test": "t232: the retained candidate's measure premises hold",
+   "ok": true,
+   "total": "3099999/100000"
+  },
+  {
+   "test": "t232: every bin of its net meets the premise",
+   "ok": true
+  },
+  {
+   "test": "t232: at eta = 0 the wall strips lie in T-232's verified domain and are decided",
+   "ok": true,
+   "records": [
+    {
+     "key": 0,
+     "verdict": "DECIDED",
+     "boxes": null,
+     "cpu": null,
+     "least_accepted_bound": 1.0015764106381722,
+     "least_pose_capture": 1.0015764106409806
+    },
+    {
+     "key": 1,
+     "verdict": "DECIDED",
+     "boxes": 123,
+     "cpu": 0.003,
+     "least_accepted_bound": 1.0001364335945118,
+     "least_pose_capture": 1.0016150180799253
+    },
+    {
+     "key": 700,
+     "verdict": "DECIDED",
+     "boxes": 797,
+     "cpu": 0.012,
+     "least_accepted_bound": 1.000002428512313,
+     "least_pose_capture": 1.0016240348206933
+    },
+    {
+     "key": 1400,
+     "verdict": "DECIDED",
+     "boxes": 675,
+     "cpu": 0.017,
+     "least_accepted_bound": 1.000001497372767,
+     "least_pose_capture": 1.0016027229121727
+    },
+    {
+     "key": 2072,
+     "verdict": "DECIDED",
+     "boxes": 507,
+     "cpu": 0.009,
+     "least_accepted_bound": 1.0000677146091121,
+     "least_pose_capture": null
+    }
+   ]
+  },
+  {
+   "test": "t232: the 99/100 mutant is refused at each of them",
+   "ok": true,
+   "verdicts": [
+    "REFUSED_CORE",
+    "REFUTED_SQUARE",
+    "REFUTED_SQUARE",
+    "REFUTED_SQUARE",
+    "REFUTED_SQUARE"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "program": "r1185_selftest.py",
+ "passed": 40,
+ "tests": 40,
+ "results": [
+  {
+   "test": "tmax above the fold",
+   "ok": true
+  },
+  {
+   "test": "level 0 tiles [0, tmax]",
+   "ok": true
+  },
+  {
+   "test": "children partition their parent; premises hold",
+   "ok": true
+  },
+  {
+   "test": "K6: core 1 - z refused by the premise",
+   "ok": true
+  },
+  {
+   "test": "core corners lie in the unit squares of the bin",
+   "ok": true
+  },
+  {
+   "test": "uniform: axis square",
+   "ok": true
+  },
+  {
+   "test": "uniform: rotated square",
+   "ok": true
+  },
+  {
+   "test": "uniform: square half outside",
+   "ok": true
+  },
+  {
+   "test": "two halves: symmetric square gives the mean",
+   "ok": true,
+   "value": "2"
+  },
+  {
+   "test": "inside_board",
+   "ok": true
+  },
+  {
+   "test": "rho",
+   "ok": true
+  },
+  {
+   "test": "slit: premises",
+   "ok": true,
+   "rects": 9
+  },
+  {
+   "test": "slit: square astride a strip loses w",
+   "ok": true
+  },
+  {
+   "test": "slit: square off the strips keeps 1",
+   "ok": true
+  },
+  {
+   "test": "slit: square at a crossing",
+   "ok": true
+  },
+  {
+   "test": "premises refuse an asymmetric list",
+   "ok": true
+  },
+  {
+   "test": "premises refuse mass in a strip",
+   "ok": true
+  },
+  {
+   "test": "premises refuse a wrong total",
+   "ok": true
+  },
+  {
+   "test": "expand: images and total",
+   "ok": true,
+   "rects": 4
+  },
+  {
+   "test": "cover: every level-0 bin on the cell",
+   "ok": true
+  },
+  {
+   "test": "K2a: a level-0 leaf removed",
+   "ok": true
+  },
+  {
+   "test": "cover: children in its place",
+   "ok": true
+  },
+  {
+   "test": "K2a: half a child's box missing",
+   "ok": true
+  },
+  {
+   "test": "cover: bins above the fold owe nothing",
+   "ok": true,
+   "above": [
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  {
+   "test": "cover: the wall cell owes centres up to side - rho(a)",
+   "ok": true
+  },
+  {
+   "test": "K2a: a wall leaf short by 1e-9",
+   "ok": true
+  },
+  {
+   "test": "kernel: no estimate above the exact capture",
+   "ok": true,
+   "largest_shortfall": 6.278958918821192e-12
+  },
+  {
+   "test": "kernel: estimates within 1e-9 of exact",
+   "ok": true
+  },
+  {
+   "test": "kernel: no box bound above an exact capture in the box",
+   "ok": true,
+   "bounds_within_10_percent": 57
+  },
+  {
+   "test": "kernel: some box bounds are tight",
+   "ok": true
+  },
+  {
+   "test": "kernel: a job outside its cell is refused",
+   "ok": true
+  },
+  {
+   "test": "K0a: uniform 1 + 1e-3 is decided on every cell",
+   "ok": true,
+   "cells": 36,
+   "least": 1.0002994226224176
+  },
+  {
+   "test": "K2a: a real leaf removed leaves a gap",
+   "ok": true
+  },
+  {
+   "test": "K0b: uniform 1 is not decided and not refuted",
+   "ok": true
+  },
+  {
+   "test": "K0b: uniform 1 - 1e-6 is refuted exactly",
+   "ok": true,
+   "witnesses": 5
+  },
+  {
+   "test": "K0b: uniform 99/100 is refuted",
+   "ok": true
+  },
+  {
+   "test": "K0c: holed field with worst square 1 + 2e-3 is decided",
+   "ok": true,
+   "least": 1.000000003096025
+  },
+  {
+   "test": "K0c: holed field with worst square 1 - 1e-4 is refuted at that value",
+   "ok": true,
+   "witnesses": 4
+  },
+  {
+   "test": "K0d: slit of width 1/5000 under density 1.001 is decided",
+   "ok": true
+  },
+  {
+   "test": "K0d: slit of width 1/500 under density 1.001 is refuted",
+   "ok": true,
+   "witnesses": 25,
+   "lowest": 0.9970000039999402
+  }
+ ]
+}

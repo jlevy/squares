@@ -1,0 +1,188 @@
+{
+ "program": "r1177_assemble.py",
+ "receipts_agree_on_the_field_and_sides": true,
+ "certificate_sha256": "d5b8d54ac0eeab94926e7c6296fbaf8a86b113ebf7bb19e5b480b534576e52d7",
+ "old_side": "2989/500",
+ "eta": "481/4000000",
+ "new_side": "11956481/2000000",
+ "total_mass": "30999999999/1000000000",
+ "tally": {
+  "default bins handed to the refinement": 457,
+  "default DECIDED": 5467,
+  "default VACUOUS": 1,
+  "refined DECIDED": 7318
+ },
+ "bins_left_undecided": [],
+ "decided_intervals": 12785,
+ "target": [
+  "0",
+  "20711/50000"
+ ],
+ "target_is_above_the_fold": true,
+ "cover_gaps": [],
+ "least_accepted_bound": 1.0000000001725604,
+ "boxes": 6612068,
+ "cpu_seconds": 212.8,
+ "least_exact_core_capture_found": {
+  "capture": 1.0000018587687471,
+  "bin": [
+   "691/28600",
+   "63/2600",
+   "173/7150",
+   "99993/100000"
+  ],
+  "centre": [
+   "17856855276100361/3273749924000000",
+   "2521142615735741/562949953421312"
+  ]
+ },
+ "status": "DECIDED",
+ "source": {
+  "rows": 4988,
+  "digest_recomputed": "b7f925aa60e6dbdfe7f6dbd2029b077cb5d8584c97366781c5636ea006fe8880",
+  "certificate_wall_checks": 4988,
+  "certificate_wall_digest": "b7f925aa60e6dbdfe7f6dbd2029b077cb5d8584c97366781c5636ea006fe8880",
+  "count_and_digest_match": true,
+  "all_pass_lines": true,
+  "axes": [
+   {
+    "axis": 0,
+    "intervals": 3484,
+    "by_level_k": {
+     "384": 164,
+     "1152": 356,
+     "3456": 477,
+     "10368": 992,
+     "31104": 602,
+     "93312": 889,
+     "279936": 1,
+     "839808": 1,
+     "2519424": 2
+    },
+    "narrowest_span": "83/503884800",
+    "cover_gaps": [],
+    "K2b_removed": [
+     {
+      "removed": "first",
+      "span": [
+       "-83/1007769600",
+       "83/1007769600"
+      ],
+      "gaps": [
+       [
+        "0",
+        "83/1007769600"
+       ]
+      ]
+     },
+     {
+      "removed": "interior",
+      "span": [
+       "770821/12441600",
+       "2312629/37324800"
+      ],
+      "gaps": [
+       [
+        "770821/12441600",
+        "2312629/37324800"
+       ]
+      ]
+     },
+     {
+      "removed": "last below the target",
+      "span": [
+       "4233/10240",
+       "63661/153600"
+      ],
+      "gaps": [
+       [
+        "4233/10240",
+        "20711/50000"
+       ]
+      ]
+     }
+    ],
+    "K2b_end_moved_inward": {
+     "by": "1/1007769600000",
+     "gaps": [
+      [
+       "52459568999/1007769600000",
+       "23987/460800"
+      ]
+     ]
+    }
+   },
+   {
+    "axis": 1,
+    "intervals": 1504,
+    "by_level_k": {
+     "384": 233,
+     "1152": 200,
+     "3456": 694,
+     "10368": 101,
+     "31104": 226,
+     "93312": 46,
+     "279936": 1,
+     "839808": 1,
+     "2519424": 2
+    },
+    "narrowest_span": "83/503884800",
+    "cover_gaps": [],
+    "K2b_removed": [
+     {
+      "removed": "first",
+      "span": [
+       "-83/1007769600",
+       "83/1007769600"
+      ],
+      "gaps": [
+       [
+        "0",
+        "83/1007769600"
+       ]
+      ]
+     },
+     {
+      "removed": "interior",
+      "span": [
+       "29299/460800",
+       "5893/92160"
+      ],
+      "gaps": [
+       [
+        "29299/460800",
+        "5893/92160"
+       ]
+      ]
+     },
+     {
+      "removed": "last below the target",
+      "span": [
+       "4233/10240",
+       "63661/153600"
+      ],
+      "gaps": [
+       [
+        "4233/10240",
+        "20711/50000"
+       ]
+      ]
+     }
+    ],
+    "K2b_end_moved_inward": {
+     "by": "1/1007769600000",
+     "gaps": [
+      [
+       "24142292999/1007769600000",
+       "11039/460800"
+      ]
+     ]
+    }
+   }
+  ],
+  "cover_exact": true,
+  "K2b_pass": true,
+  "intervals_mapped_onto_decided_bins": 4988,
+  "intervals_not_mapped": []
+ }
+}

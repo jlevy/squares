@@ -1,0 +1,869 @@
+"""Clean-room full-roster verifier for the n = 20 one-axis equal-magnitude theorem.
+
+Independently verifies without importing any contributor code or touching Mira-Cult:
+  0. Exact rational/polynomial geometric prerequisites on 0 < t = tan(theta/2) <= 1/24
+     (plus t = 0 aligned base case).
+  1. Re-verification of all 576 conditional polynomial certificates in one_axis_24.json.gz
+     (exact Bernstein positivity on [0, 1/24] + exact integer-node identity check).
+  2. Complete 3,671-case Boolean separation-graph enumeration directly from the
+     accepted case-clauses.json.gz and path-covariance.json.gz receipts, cross-checked
+     against all 16 pilot cases in graph-pilot.json.gz, confirming all 273,584 models.
+  3. Clean-room geometric rule extraction and graph-to-certificate applicability check
+     for ALL 273,584 separation graphs, asserting uncovered == 0 and verifying every
+     rule of each matched certificate is geometrically entailed by the graph.
+  4. 11 predeclared negative and positive controls covering prerequisites, bit polarity,
+     sign conventions, dropped certificates, dropped clauses, dropped rank rules,
+     certificate mutations, and pilot agreement.
+"""
+
+from __future__ import annotations
+
+import argparse
+import copy
+import gzip
+import hashlib
+import io
+import json
+import math
+import resource
+import sys
+import time
+from collections import Counter, defaultdict
+from fractions import Fraction as F
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+# Expected accepted input identities from packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/
+BANK_GZIP_SHA = "451b1116cf5b6eaa78ecc8233ee4e4c931537e6dfd3bd4fba2a6d91b1922d257"
+BANK_RAW_SHA = "774cf1ffc704886c9ff3802600dc7d112ef87b25024d7147176bc2af4f14ee9f"
+CASE_CLAUSES_RAW_SHA = "d7dd3ba492405d5b9a61dbd6a18a21164dc9c18b9b1b64d6d4633de6c9f40237"
+COVARIANCE_RAW_SHA = "2a9a4d4df1c2e42b345225ebb1dfc5417c3a121e1562056e3a2d30456a533a90"
+PILOT_RAW_SHA = "d72757517d73ea27d483b5c10efe65de9b5072753a8b2c879f43ec7ecfe08352"
+
+Q = 24
+Poly = tuple[int, ...]
+Rule = tuple[Any, ...]
+
+
+class ProofRefusal(Exception):
+    def __init__(self, code: str, detail: object = None):
+        super().__init__(f"{code}: {detail}")
+        self.code = code
+
+
+def require(cond: bool, code: str, detail: object = None) -> None:
+    if not cond:
+        raise ProofRefusal(code, detail)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_gzip_json_verified(path: Path, expected_raw_sha: str) -> tuple[Any, dict[str, Any]]:
+    stored_bytes = path.read_bytes()
+    stored_sha = hashlib.sha256(stored_bytes).hexdigest()
+    with gzip.GzipFile(fileobj=io.BytesIO(stored_bytes)) as gz:
+        raw_bytes = gz.read()
+    raw_sha = hashlib.sha256(raw_bytes).hexdigest()
+    require(raw_sha == expected_raw_sha, "input-raw-sha-mismatch", (path.name, raw_sha, expected_raw_sha))
+    return json.loads(raw_bytes), {
+        "file": path.name,
+        "stored_bytes": len(stored_bytes),
+        "stored_sha256": stored_sha,
+        "raw_bytes": len(raw_bytes),
+        "raw_sha256": raw_sha,
+    }
+
+
+# ============================================================================
+# Exact polynomial arithmetic & Bernstein positivity on [0, 1/Q]
+# ============================================================================
+
+def p_add(a: list[int], b: list[int]) -> list[int]:
+    n = max(len(a), len(b))
+    out = [(a[i] if i < len(a) else 0) + (b[i] if i < len(b) else 0) for i in range(n)]
+    while len(out) > 1 and out[-1] == 0:
+        out.pop()
+    return out
+
+
+def p_sub(a: list[int], b: list[int]) -> list[int]:
+    return p_add(a, [-x for x in b])
+
+
+def p_mul(a: list[int], b: list[int]) -> list[int]:
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b):
+            out[i + j] += x * y
+    while len(out) > 1 and out[-1] == 0:
+        out.pop()
+    return out
+
+
+def p_scale(a: list[int], k: int) -> list[int]:
+    if k == 0:
+        return [0]
+    return [k * x for x in a]
+
+
+def eval_poly_int(poly: Poly | list[int], t: int) -> int:
+    acc = 0
+    for c in reversed(poly):
+        acc = acc * t + c
+    return acc
+
+
+@lru_cache(maxsize=8192)
+def bernstein_on_0_invQ(poly: Poly, q: int = Q) -> tuple[F, ...]:
+    deg = len(poly) - 1
+    return tuple(
+        sum((F(poly[i] * math.comb(k, i), (q**i) * math.comb(deg, i)) for i in range(k + 1)), F(0))
+        for k in range(deg + 1)
+    )
+
+
+def check_bernstein_sign(poly: Poly, q: int = Q, strict_pos_all: bool = False, strict_pos_open_left: bool = False) -> tuple[F, F]:
+    coeffs = bernstein_on_0_invQ(poly, q)
+    require(all(c >= 0 for c in coeffs), "nonnegative", [str(c) for c in coeffs])
+    if strict_pos_all:
+        require(all(c > 0 for c in coeffs), "strict-all-positive")
+    if strict_pos_open_left:
+        require(coeffs[-1] > 0, "strict-endpoint")
+    return coeffs[0], coeffs[-1]
+
+
+# ============================================================================
+# Part 0: Exact rational/polynomial geometric prerequisites on 0 <= t <= 1/Q
+# ============================================================================
+
+def verify_geometric_prerequisites(q: int = Q) -> dict[str, Any]:
+    """Verify every geometric reduction inequality on t in [0, 1/q] with exact polynomials.
+
+    With t = tan(theta/2), D = 1 + t^2 > 0:
+      c = C / D,  s = S / D,  u = U / D,
+      d = u*(u - 1) = U*(U - D) / D^2 = P_d / D^2.
+    """
+    C = [1, 0, -1]
+    S = [0, 2]
+    D = [1, 0, 1]
+    U = p_add(C, S)  # 1 + 2t - t^2
+    D2 = p_mul(D, D)
+    D3 = p_mul(D2, D)
+    D4 = p_mul(D2, D2)
+    P_d = p_mul(U, p_sub(U, D))  # D^2 * d
+
+    checks: dict[str, dict[str, Any]] = {}
+
+    def verify_poly(name: str, poly: list[int], strict_all: bool = True) -> None:
+        c0, c1 = check_bernstein_sign(tuple(poly), q=q, strict_pos_all=strict_all, strict_pos_open_left=not strict_all)
+        checks[name] = {
+            "degree": len(poly) - 1,
+            "at_0": str(c0),
+            "at_invQ": str(c1),
+            "strict_all": strict_all,
+        }
+
+    # 1. d >= 0 on [0, 1/q] (strict for t > 0) so aligned chord radius 1/2 >= (1-d)/2
+    verify_poly("d_nonneg_pos_open_left", P_d, strict_all=False)
+
+    # 2. 1 - 5*d > 0 on [0, 1/q] (implies 1 - d > 0, 1 - 4*d > 0, and forward step dy sign is exact)
+    # Numerator: D^2 - 5*P_d
+    verify_poly("one_minus_5d_pos", p_sub(D2, p_scale(P_d, 5)), strict_all=True)
+
+    # 3. 1 - 32*d^2 > 0 on [0, 1/q] (disjoint radius-1/2 disks => <= 1 center per rank cell)
+    # Numerator: D^4 - 32*P_d^2
+    verify_poly("one_minus_32d2_pos", p_sub(D4, p_scale(p_mul(P_d, P_d), 32)), strict_all=True)
+
+    # 4. Half-width sums: c*u >= 1 and (1+u)/2 >= 1 on [0, 1/q]
+    # c*u - 1 = (C*U - D^2) / D^2
+    verify_poly("cu_ge_1", p_sub(p_mul(C, U), D2), strict_all=False)
+    # (1+u)/2 - 1 = (U - D) / (2*D)
+    verify_poly("H_ge_1", p_sub(U, D), strict_all=False)
+
+    # 5. No tilted transverse normal separates ANY straight step (same, opposite, or aligned-tilted):
+    # Need s*(1 + 3*d) + 4*c*d < 1 <= min(1, c*u, H).
+    # Multiply by D^3: D^3 - S*(D^2 + 3*P_d) - 4*C*P_d > 0
+    lhs5 = p_sub(p_sub(D3, p_mul(S, p_add(D2, p_scale(P_d, 3)))), p_scale(p_mul(C, P_d), 4))
+    verify_poly("no_transverse_straight_normal", lhs5, strict_all=True)
+
+    # 6. No tilted backward normal separates ANY forward straight or diagonal step:
+    # Need c*(1 - 5*d) - s*(1 + 3*d) > 0.
+    # Multiply by D^3: C*(D^2 - 5*P_d) - S*(D^2 + 3*P_d) > 0
+    lhs6 = p_sub(p_mul(C, p_sub(D2, p_scale(P_d, 5))), p_mul(S, p_add(D2, p_scale(P_d, 3))))
+    verify_poly("no_backward_normal", lhs6, strict_all=True)
+
+    # 7. Favorable aligned-tilted diagonal implication (zero_favored):
+    # dx >= H => c*dx + n*s*dy >= c*H + s*(1-5d) >= H <=> 1 - 5*d >= t * (1 + u) / 2.
+    # Multiply by 2*D^2: 2*(D^2 - 5*P_d) - t*D*(D + U) > 0
+    t_poly = [0, 1]
+    lhs7 = p_sub(p_scale(p_sub(D2, p_scale(P_d, 5)), 2), p_mul(t_poly, p_mul(D, p_add(D, U))))
+    verify_poly("zero_favored_implication", lhs7, strict_all=True)
+
+    # Cross-check exact algebra at t = 1/q numerically in exact Fraction
+    t_end = F(1, q)
+    d_end = 1 + t_end * t_end
+    c_end = (1 - t_end * t_end) / d_end
+    s_end = 2 * t_end / d_end
+    u_end = c_end + s_end
+    err_end = u_end * (u_end - 1)
+    require(1 - 32 * err_end * err_end > 0, "end-32d2")
+    require(1 - 5 * err_end > 0, "end-5d")
+    require(s_end * (1 + 3 * err_end) + 4 * c_end * err_end < 1, "end-transverse")
+    require(c_end * (1 - 5 * err_end) - s_end * (1 + 3 * err_end) > 0, "end-backward")
+    require((1 - 5 * err_end) - t_end * (1 + u_end) / 2 > 0, "end-zero-favored")
+
+    return {"Q": q, "all_passed": True, "checks": checks}
+
+
+# ============================================================================
+# Part 1: Independent polynomial certificate bank verification (576 certs)
+# ============================================================================
+
+def parse_rule(raw: Any) -> Rule:
+    require(isinstance(raw, list) and len(raw) >= 2, "rule-shape")
+    kind, i, *tail = raw
+    require(isinstance(kind, str) and type(i) is int and 0 <= i < 25, "rule-head")
+    require(all(type(x) is int for x in tail), "rule-ints")
+    return tuple(raw)
+
+
+def parse_poly(raw: Any) -> Poly:
+    require(isinstance(raw, list) and 1 <= len(raw) <= 65, "poly-shape")
+    require(all(type(x) is int for x in raw), "poly-ints")
+    p = list(raw)
+    while len(p) > 1 and p[-1] == 0:
+        p.pop()
+    return tuple(p)
+
+
+def physical_row_one_axis(r: Rule, t: F) -> tuple[tuple[tuple[int, F], ...], F]:
+    """Exact physical inequality for rule r at parameter t in variables X = 2*D^2*x."""
+    kind, i, *tail = r
+    D = 1 + t * t
+    c = (1 - t * t) / D
+    s = 2 * t / D
+    u = c + s
+    d = u * (u - 1)
+    rhs_scale = 2 * (D**3)
+    if kind in ("wall", "wall0", "rank"):
+        axis, sgn = tail[0], tail[1]
+        if kind == "rank":
+            g = tail[2]
+            require(g == (i // 5, i % 5)[axis], "rank-mismatch")
+            allowance = (4 - g) if sgn == 1 else g
+            bound = sgn * (g + F(1, 2)) + allowance * d
+        else:
+            w_tile = F(1) if kind == "wall0" else u
+            bound = (5 - w_tile / 2) if sgn == 1 else (-w_tile / 2)
+        return ((2 * i + axis, D * sgn * c),), rhs_scale * c * bound
+
+    j, axis, sgn = tail
+    trans_n = F(0)
+    if kind == "same":
+        trans_n = s * (sgn if axis == 0 else -sgn)
+        bound = -F(1)
+    elif kind == "mixdiag":
+        trans_n = s * sgn
+        bound = -c * u
+    elif kind == "mixedstraight":
+        bound = -c * u + 4 * s * d
+    elif kind == "zero_favored":
+        trans_n = s * sgn
+        bound = -(1 + u) / 2
+    elif kind == "zero_flat":
+        bound = -c * (1 + u) / 2
+    elif kind == "zero_straight":
+        bound = -c * (1 + u) / 2 + 4 * s * d
+    elif kind == "aligned":
+        bound = -c
+    else:
+        raise ProofRefusal("unknown-rule-kind", kind)
+
+    coeffs = (
+        (2 * i + axis, D * c),
+        (2 * j + axis, -D * c),
+        (2 * i + 1 - axis, D * trans_n),
+        (2 * j + 1 - axis, -D * trans_n),
+    )
+    return tuple((idx, v) for idx, v in coeffs if v != 0), rhs_scale * bound
+
+
+@lru_cache(maxsize=32768)
+def integer_row_cached(r: Rule, node: int) -> tuple[tuple[tuple[int, int], ...], int]:
+    coeffs, rhs = physical_row_one_axis(r, F(node))
+    require(rhs.denominator == 1 and all(v.denominator == 1 for _, v in coeffs), "non-integer-row")
+    return tuple((idx, v.numerator) for idx, v in coeffs), rhs.numerator
+
+
+def verify_one_axis_cert(entry: dict[str, Any], q: int = Q) -> tuple[frozenset[Rule], dict[str, Any]]:
+    require(set(entry.keys()) == {"rules", "multipliers", "margin"}, "cert-keys")
+    rules = tuple(parse_rule(r) for r in entry["rules"])
+    mults = tuple(parse_poly(w) for w in entry["multipliers"])
+    margin = parse_poly(entry["margin"])
+    require(2 <= len(rules) == len(mults) <= 64, "cert-arity")
+    for w in mults:
+        check_bernstein_sign(w, q=q, strict_pos_all=False, strict_pos_open_left=False)
+    _, end_val = check_bernstein_sign(margin, q=q, strict_pos_all=False, strict_pos_open_left=True)
+    max_deg = max(len(w) - 1 for w in mults)
+    deg_bound = max_deg + 6
+    require(len(margin) - 1 <= deg_bound, "margin-degree")
+    for node in range(deg_bound + 1):
+        acc = [0] * 50
+        res = eval_poly_int(margin, node)
+        for r, w in zip(rules, mults, strict=True):
+            wv = eval_poly_int(w, node)
+            if wv == 0:
+                continue
+            coeffs, b = integer_row_cached(r, node)
+            for idx, v in coeffs:
+                acc[idx] += wv * v
+            res += wv * b
+        require(not any(acc), "center-identity")
+        require(res == 0, "rhs-identity")
+    return frozenset(rules), {"rules": len(rules), "margin_end": str(end_val)}
+
+
+# ============================================================================
+# Part 2: Independent all-3,671-case Boolean separation-graph enumeration
+# ============================================================================
+
+def solve_all_models(clauses: list[tuple[int, int]], nvars: int) -> tuple[list[int], int]:
+    """Independent DPLL all-solutions enumerator with direct clause check on every model."""
+    domain = (1 << nvars) - 1
+    models: list[int] = []
+    nodes = 0
+
+    def dfs(assigned: int, ones: int) -> None:
+        nonlocal nodes
+        nodes += 1
+        while True:
+            f0 = f1 = 0
+            all_sat = True
+            for pm, nm in clauses:
+                if (pm & ones) or (nm & assigned & ~ones):
+                    continue
+                all_sat = False
+                free = (pm | nm) & ~assigned
+                if not free:
+                    return
+                if free & (free - 1) == 0:
+                    if free & pm:
+                        f1 |= free
+                    else:
+                        f0 |= free
+            if f0 & f1:
+                return
+            forced = f0 | f1
+            if not forced:
+                break
+            assigned |= forced
+            ones |= f1
+        unassigned = domain ^ assigned
+        if all_sat:
+            sub = unassigned
+            while True:
+                m = ones | sub
+                for pm, nm in clauses:
+                    if not ((m & pm) or ((~m) & nm)):
+                        raise ProofRefusal("emitted-model-violates-clause", m)
+                models.append(m)
+                if sub == 0:
+                    return
+                sub = (sub - 1) & unassigned
+        branch = unassigned & -unassigned
+        dfs(assigned | branch, ones)
+        dfs(assigned | branch, ones | branch)
+
+    dfs(0, 0)
+    models.sort()
+    require(len(models) == len(set(models)), "duplicate-model")
+    return models, nodes
+
+
+# ============================================================================
+# Part 3: Clean-room geometric rule extraction for (vacancy, sign_mask, aligned_index, graph_mask)
+# ============================================================================
+
+def build_cells_and_diagonals(vacancy: tuple[int, ...]) -> tuple[list[tuple[int, int]], list[tuple[int, int]]]:
+    cells = sorted((x, y) for x in range(5) for y in range(5) if vacancy[x] != y)
+    require(len(cells) == 20, "cell-count")
+    diags = sorted(
+        (i, j)
+        for i, (x, y) in enumerate(cells)
+        for j, (u, v) in enumerate(cells)
+        if u == x + 1 and abs(y - v) == 1
+    )
+    return cells, diags
+
+
+def derive_pair_rule(
+    cells: list[tuple[int, int]],
+    tile_signs: tuple[int, ...],
+    i: int,
+    j: int,
+    axis: int,
+    *,
+    wrong_zero_vertical_sign: bool = False,
+    wrong_same_sign: bool = False,
+) -> Rule:
+    """Independently derive the exact valid separating-axis geometric rule for pair (i, j) along axis.
+
+    axis == 0: horizontal separation (forward along +x, so cells[i][0] + 1 == cells[j][0]).
+    axis == 1: vertical separation   (forward along +y, so cells[i][1] + 1 == cells[j][1]).
+    """
+    if cells[i][axis] > cells[j][axis]:
+        i, j = j, i
+    xi, yi = cells[i]
+    xj, yj = cells[j]
+    require((xj - xi, yj - yi)[axis] == 1, "not-adjacent-forward")
+    ci = 5 * xi + yi
+    cj = 5 * xj + yj
+    trans = (xj - xi, yj - yi)[1 - axis]  # in {-1, 0, 1}
+    si, sj = tile_signs[i], tile_signs[j]
+
+    if si == sj:
+        if si == 0:
+            return ("aligned", ci, cj, axis, 0)
+        out_sign = -si if wrong_same_sign else si
+        return ("same", ci, cj, axis, out_sign)
+
+    if si != 0 and sj != 0:
+        # Opposite nonzero signs (+theta and -theta)
+        if trans == 0:
+            return ("mixedstraight", ci, cj, axis, 0)
+        return ("mixdiag", ci, cj, axis, trans)
+
+    # One aligned (0) and one tilted (tilt in {-1, +1})
+    tilt = si if si != 0 else sj
+    # Forward edge normal of tilted square:
+    #   axis 0 (+x): (cos,  tilt*sin)  -> transverse component n = +tilt
+    #   axis 1 (+y): (-tilt*sin, cos)  -> transverse component n = -tilt
+    n = tilt if (axis == 0 or wrong_zero_vertical_sign) else -tilt
+    if trans == 0:
+        return ("zero_straight", ci, cj, axis, 0)
+    if n * trans > 0:
+        return ("zero_favored", ci, cj, axis, n)
+    return ("zero_flat", ci, cj, axis, 0)
+
+
+def extract_case_rule_template(
+    cells: list[tuple[int, int]],
+    diags: list[tuple[int, int]],
+    sign_mask: int,
+    aligned_index: int,
+    *,
+    include_rank: bool = True,
+    wrong_zero_vertical_sign: bool = False,
+    wrong_same_sign: bool = False,
+) -> tuple[frozenset[Rule], list[Rule], list[Rule]]:
+    """Precompute base rules (wall/wall0/rank/straight) and per-diagonal-edge H/V rules."""
+    tile_signs = tuple(0 if idx == aligned_index else (1 if (sign_mask >> idx & 1) else -1) for idx in range(20))
+    require(tile_signs.count(0) == 1, "one-aligned-tile")
+    pos_to_idx = {pt: idx for idx, pt in enumerate(cells)}
+
+    base: set[Rule] = set()
+    for idx, (x, y) in enumerate(cells):
+        ci = 5 * x + y
+        wk = "wall0" if tile_signs[idx] == 0 else "wall"
+        for axis, coord in ((0, x), (1, y)):
+            for sgn in (-1, 1):
+                base.add((wk, ci, axis, sgn))
+                if include_rank:
+                    base.add(("rank", ci, axis, sgn, coord))
+        # Straight horizontal neighbor (x+1, y) MUST be horizontally separated (axis 0)
+        if (x + 1, y) in pos_to_idx:
+            base.add(
+                derive_pair_rule(
+                    cells, tile_signs, idx, pos_to_idx[(x + 1, y)], 0,
+                    wrong_zero_vertical_sign=wrong_zero_vertical_sign,
+                    wrong_same_sign=wrong_same_sign,
+                )
+            )
+        # Straight vertical neighbor (x, y+1) MUST be vertically separated (axis 1)
+        if (x, y + 1) in pos_to_idx:
+            base.add(
+                derive_pair_rule(
+                    cells, tile_signs, idx, pos_to_idx[(x, y + 1)], 1,
+                    wrong_zero_vertical_sign=wrong_zero_vertical_sign,
+                    wrong_same_sign=wrong_same_sign,
+                )
+            )
+
+    diag_h: list[Rule] = []
+    diag_v: list[Rule] = []
+    for u, v in diags:
+        diag_h.append(
+            derive_pair_rule(
+                cells, tile_signs, u, v, 0,
+                wrong_zero_vertical_sign=wrong_zero_vertical_sign,
+                wrong_same_sign=wrong_same_sign,
+            )
+        )
+        diag_v.append(
+            derive_pair_rule(
+                cells, tile_signs, u, v, 1,
+                wrong_zero_vertical_sign=wrong_zero_vertical_sign,
+                wrong_same_sign=wrong_same_sign,
+            )
+        )
+    return frozenset(base), diag_h, diag_v
+
+
+class CertIndex:
+    """Exact anchor-indexed certificate matcher (guaranteed equivalent to exhaustive bank scan)."""
+
+    def __init__(self, cert_rule_sets: list[frozenset[Rule]]):
+        self.cert_sets = cert_rule_sets
+        # Compute rule frequency across the bank; anchor each cert to its rarest rule
+        freq: Counter[Rule] = Counter()
+        for rs in cert_rule_sets:
+            for r in rs:
+                freq[r] += 1
+        self.by_anchor: dict[Rule, list[int]] = defaultdict(list)
+        for idx, rs in enumerate(cert_rule_sets):
+            anchor = min(rs, key=lambda r: (freq[r], str(r)))
+            self.by_anchor[anchor].append(idx)
+
+    def find_covering_cert(self, graph_rules: frozenset[Rule], *, skip_cert: int | None = None) -> int | None:
+        # Check every certificate whose anchor rule is present in graph_rules
+        for r in graph_rules:
+            cands = self.by_anchor.get(r)
+            if not cands:
+                continue
+            for idx in cands:
+                if idx == skip_cert:
+                    continue
+                if self.cert_sets[idx].issubset(graph_rules):
+                    return idx
+        return None
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--prep-dir", type=Path, required=True, help="de-winter-n20-1055-preparation-2026-11-21 dir")
+    ap.add_argument("--output", type=Path, required=True, help="Output JSON receipt path")
+    args = ap.parse_args()
+
+    t0 = time.monotonic()
+    cpu0 = time.process_time()
+
+    # Step 0: Exact geometric prerequisites
+    prereq = verify_geometric_prerequisites(q=Q)
+    t1 = time.monotonic()
+
+    # Load and hash-verify all 4 accepted inputs
+    bank_path = args.prep_dir / "review-one-axis-bank/one_axis_24.json.gz"
+    cc_path = args.prep_dir / "review-one-axis-case-clauses/results/case-clauses.json.gz"
+    cov_path = args.prep_dir / "review-one-axis-path-covariance/path-covariance.json.gz"
+    pilot_path = args.prep_dir / "review-one-axis-graph-pilot/results/graph-pilot.json.gz"
+
+    bank_raw, bank_id = load_gzip_json_verified(bank_path, BANK_RAW_SHA)
+    require(bank_id["stored_sha256"] == BANK_GZIP_SHA, "bank-gzip-sha")
+    cc_data, cc_id = load_gzip_json_verified(cc_path, CASE_CLAUSES_RAW_SHA)
+    cov_data, cov_id = load_gzip_json_verified(cov_path, COVARIANCE_RAW_SHA)
+    pilot_data, pilot_id = load_gzip_json_verified(pilot_path, PILOT_RAW_SHA)
+
+    # Map vacancy -> accepted covariance geometry
+    cov_by_vac = {tuple(g["vacancy"]): g for g in cov_data["geometries"]}
+    require(len(cov_by_vac) == 120, "cov-120-geoms")
+    pilot_by_case = {c["case_index"]: c["models"] for c in pilot_data["cases"]}
+    require(len(pilot_by_case) == 16, "pilot-16-cases")
+
+    # Step 1: Independently verify all 576 certificates in bank
+    require(len(bank_raw) == 576, "bank-576")
+    cert_sets: list[frozenset[Rule]] = []
+    for entry in bank_raw:
+        rs, _ = verify_one_axis_cert(entry, q=Q)
+        cert_sets.append(rs)
+    cert_index = CertIndex(cert_sets)
+    t2 = time.monotonic()
+
+    # Step 2 & 3: Full 3,671-case enumeration + geometric rule extraction + certificate applicability
+    cases = cc_data["cases"]
+    require(len(cases) == 3671, "cases-3671")
+
+    total_graphs = 0
+    total_search_nodes = 0
+    zero_model_cases = 0
+    max_models_in_case = 0
+    cert_usage: Counter[int] = Counter()
+    # Track graphs where a certificate is the ONLY covering certificate (for negative control)
+    unique_cert_example: tuple[int, int, int] | None = None  # (case_idx, graph_mask, cert_idx)
+
+    roster_hash = hashlib.sha256()
+    coverage_hash = hashlib.sha256()
+
+    # Keep a few sample cases for controls
+    sample_cases: dict[int, tuple[dict[str, Any], list[int]]] = {}
+
+    for row in cases:
+        ci = row["case_index"]
+        vac = tuple(row["vacancy"])
+        sm = row["sign_mask"]
+        ai = row["aligned_index"]
+        nvars = row["edge_count"]
+
+        # Verify geometry agrees with accepted covariance receipt AND our own from-scratch construction
+        cells, diags = build_cells_and_diagonals(vac)
+        cov_g = cov_by_vac[vac]
+        require([list(c) for c in cells] == cov_g["cells"], "cells-mismatch-cov")
+        require([list(e) for e in diags] == cov_g["edges"], "edges-mismatch-cov")
+        require(len(diags) == nvars, "edge-count-mismatch")
+
+        clauses = [(c["positive_mask"], c["negative_mask"]) for c in row["clauses"]]
+        models, nodes = solve_all_models(clauses, nvars)
+        total_search_nodes += nodes
+        total_graphs += len(models)
+        if not models:
+            zero_model_cases += 1
+        if len(models) > max_models_in_case:
+            max_models_in_case = len(models)
+
+        # Cross-check exact model set against accepted 16-case pilot
+        if ci in pilot_by_case:
+            require(models == pilot_by_case[ci], "pilot-model-set-mismatch", ci)
+
+        if ci in (0, 1, 244, 489, 3670):
+            sample_cases[ci] = (row, models)
+
+        roster_hash.update(f"{ci}:{len(models)}:{hashlib.sha256(json.dumps(models).encode()).hexdigest()}\n".encode())
+
+        # Geometric rule extraction & certificate applicability for EVERY model
+        base_rules, diag_h, diag_v = extract_case_rule_template(cells, diags, sm, ai)
+        case_hits: list[int] = []
+        for m in models:
+            # Explicit rule set for this separation graph
+            g_rules = base_rules | frozenset(diag_h[j] if (m >> j & 1) else diag_v[j] for j in range(nvars))
+            hit = cert_index.find_covering_cert(g_rules)
+            require(hit is not None, "uncovered-separation-graph", (ci, m))
+            # Direct explicit subset check of the winning certificate's exact rule set
+            require(cert_sets[hit].issubset(g_rules), "winning-cert-not-subset")
+            cert_usage[hit] += 1
+            case_hits.append(hit)
+            # Opportunistically find one uniquely-needed certificate for negative control
+            if unique_cert_example is None:
+                alt = cert_index.find_covering_cert(g_rules, skip_cert=hit)
+                if alt is None:
+                    unique_cert_example = (ci, m, hit)
+        coverage_hash.update(f"{ci}:{hashlib.sha256(json.dumps(case_hits).encode()).hexdigest()}\n".encode())
+
+    require(total_graphs == 273584, "total-graphs-mismatch", total_graphs)
+    t3 = time.monotonic()
+
+    # Step 4: Predeclared Negative & Positive Controls (11 controls)
+    controls: list[dict[str, Any]] = []
+
+    def expect_refusal(name: str, fn: Any, code: str) -> None:
+        try:
+            fn()
+        except ProofRefusal as err:
+            require(err.code == code, "control-wrong-code", (name, code, err.code))
+            controls.append({"control": name, "expected_refusal": code, "passed": True})
+        else:
+            raise ProofRefusal("control-falsely-accepted", name)
+
+    def expect_accept(name: str, fn: Any) -> None:
+        fn()
+        controls.append({"control": name, "expected": "accept", "passed": True})
+
+    # Control 1: Prerequisite cutoff Q = 10 fails
+    expect_refusal("prereq-cutoff-too-large-Q10", lambda: verify_geometric_prerequisites(q=10), "nonnegative")
+
+    # Control 2: Cert margin perturbation rejected
+    b0 = copy.deepcopy(bank_raw[0])
+    b0["margin"][0] += 1
+    expect_refusal("cert-altered-margin", lambda: verify_one_axis_cert(b0, q=Q), "rhs-identity")
+
+    # Control 3: Cert negative multiplier rejected
+    b1 = copy.deepcopy(bank_raw[0])
+    b1["multipliers"][0] = [-1]
+    expect_refusal("cert-negative-multiplier", lambda: verify_one_axis_cert(b1, q=Q), "nonnegative")
+
+    # Control 4: Drop uniquely required certificate -> uncovered graph!
+    require(unique_cert_example is not None, "no-unique-cert-found")
+    uci, umask, ucert = unique_cert_example
+    urow = cases[uci]
+    ucells, udiags = build_cells_and_diagonals(tuple(urow["vacancy"]))
+    ubase, udh, udv = extract_case_rule_template(ucells, udiags, urow["sign_mask"], urow["aligned_index"])
+    u_rules = ubase | frozenset(udh[j] if (umask >> j & 1) else udv[j] for j in range(len(udiags)))
+    expect_refusal(
+        f"drop-required-cert-{ucert}-case-{uci}",
+        lambda: require(cert_index.find_covering_cert(u_rules, skip_cert=ucert) is not None, "uncovered-separation-graph"),
+        "uncovered-separation-graph",
+    )
+
+    # Control 5: Invert bit polarity (0 <-> 1) on case 0 models -> uncovered!
+    row0, models0 = sample_cases[0]
+    cells0, diags0 = build_cells_and_diagonals(tuple(row0["vacancy"]))
+    base0, dh0, dv0 = extract_case_rule_template(cells0, diags0, row0["sign_mask"], row0["aligned_index"])
+    full_mask0 = (1 << len(diags0)) - 1
+    def check_flipped_polarity() -> None:
+        for m in models0:
+            mf = m ^ full_mask0
+            gr = base0 | frozenset(dh0[j] if (mf >> j & 1) else dv0[j] for j in range(len(diags0)))
+            require(cert_index.find_covering_cert(gr) is not None, "uncovered-separation-graph")
+    expect_refusal("invert-bit-polarity-case-0", check_flipped_polarity, "uncovered-separation-graph")
+
+    # Control 6: Wrong sign convention on vertical zero_favored (n = +tilt instead of -tilt)
+    def check_wrong_zero_vert() -> None:
+        # Scan cases until a graph fails coverage under wrong vertical zero_favored sign
+        for row in cases[:200]:
+            vac = tuple(row["vacancy"])
+            cells, diags = build_cells_and_diagonals(vac)
+            clauses = [(c["positive_mask"], c["negative_mask"]) for c in row["clauses"]]
+            ms, _ = solve_all_models(clauses, len(diags))
+            if not ms:
+                continue
+            b_bad, dh_bad, dv_bad = extract_case_rule_template(
+                cells, diags, row["sign_mask"], row["aligned_index"], wrong_zero_vertical_sign=True
+            )
+            for m in ms:
+                gr = b_bad | frozenset(dh_bad[j] if (m >> j & 1) else dv_bad[j] for j in range(len(diags)))
+                require(cert_index.find_covering_cert(gr) is not None, "uncovered-separation-graph")
+    expect_refusal("wrong-vertical-zero-favored-sign", check_wrong_zero_vert, "uncovered-separation-graph")
+
+    # Control 7: Wrong sign convention on 'same' rules (negate sign)
+    def check_wrong_same_sign() -> None:
+        b_bad, dh_bad, dv_bad = extract_case_rule_template(
+            cells0, diags0, row0["sign_mask"], row0["aligned_index"], wrong_same_sign=True
+        )
+        for m in models0:
+            gr = b_bad | frozenset(dh_bad[j] if (m >> j & 1) else dv_bad[j] for j in range(len(diags0)))
+            require(cert_index.find_covering_cert(gr) is not None, "uncovered-separation-graph")
+    expect_refusal("wrong-same-sign-case-0", check_wrong_same_sign, "uncovered-separation-graph")
+
+    # Control 8: Omit rank rules from geometric extraction -> uncovered!
+    def check_omit_rank_rules() -> None:
+        for row in cases[:200]:
+            vac = tuple(row["vacancy"])
+            cells, diags = build_cells_and_diagonals(vac)
+            clauses = [(c["positive_mask"], c["negative_mask"]) for c in row["clauses"]]
+            ms, _ = solve_all_models(clauses, len(diags))
+            if not ms:
+                continue
+            b_norank, dh_nr, dv_nr = extract_case_rule_template(
+                cells, diags, row["sign_mask"], row["aligned_index"], include_rank=False
+            )
+            for m in ms:
+                gr = b_norank | frozenset(dh_nr[j] if (m >> j & 1) else dv_nr[j] for j in range(len(diags)))
+                require(cert_index.find_covering_cert(gr) is not None, "uncovered-separation-graph")
+    expect_refusal("omit-rank-rules", check_omit_rank_rules, "uncovered-separation-graph")
+
+    # Control 9: Drop clauses from contradiction case 244 -> spurious models appear AND are uncovered!
+    row244, models244 = sample_cases[244]
+    require(len(models244) == 0, "case-244-must-be-unsat")
+    def check_drop_clauses_case_244() -> None:
+        # Remove all unit clauses from case 244 so it becomes satisfiable
+        non_unit = [(c["positive_mask"], c["negative_mask"]) for c in row244["clauses"]
+                    if (c["positive_mask"] | c["negative_mask"]).bit_count() > 1]
+        ms_spurious, _ = solve_all_models(non_unit, row244["edge_count"])
+        require(len(ms_spurious) > 0, "spurious-models-must-exist")
+        cells244, diags244 = build_cells_and_diagonals(tuple(row244["vacancy"]))
+        b244, dh244, dv244 = extract_case_rule_template(cells244, diags244, row244["sign_mask"], row244["aligned_index"])
+        for m in ms_spurious:
+            gr = b244 | frozenset(dh244[j] if (m >> j & 1) else dv244[j] for j in range(len(diags244)))
+            require(cert_index.find_covering_cert(gr) is not None, "uncovered-separation-graph")
+    expect_refusal("drop-unit-clauses-case-244-spurious-uncovered", check_drop_clauses_case_244, "uncovered-separation-graph")
+
+    # Control 10: Pilot mismatch control
+    expect_refusal(
+        "pilot-model-mutation-detected",
+        lambda: require(models0[:-1] == pilot_by_case[0], "pilot-model-set-mismatch"),
+        "pilot-model-set-mismatch",
+    )
+
+    # Control 11: Exact anchor-index vs brute-force scan agreement on all 1,280 models of the 16 pilot cases
+    def check_anchor_vs_bruteforce_pilot() -> None:
+        for ci, pmodels in pilot_by_case.items():
+            row = cases[ci]
+            cells, diags = build_cells_and_diagonals(tuple(row["vacancy"]))
+            base_r, dh, dv = extract_case_rule_template(cells, diags, row["sign_mask"], row["aligned_index"])
+            for m in pmodels:
+                gr = base_r | frozenset(dh[j] if (m >> j & 1) else dv[j] for j in range(len(diags)))
+                hit_idx = cert_index.find_covering_cert(gr)
+                hit_brute = next((idx for idx, cs in enumerate(cert_sets) if cs.issubset(gr)), None)
+                require((hit_idx is not None) == (hit_brute is not None), "anchor-vs-bruteforce-mismatch")
+                require(hit_idx is not None and cert_sets[hit_idx].issubset(gr), "anchor-hit-invalid")
+    expect_accept("anchor-index-matches-bruteforce-on-1280-pilot-models", check_anchor_vs_bruteforce_pilot)
+
+    t4 = time.monotonic()
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    rss_bytes = rss if sys.platform == "darwin" else rss * 1024
+
+    receipt = {
+        "format": "cleanroom-one-axis-full-n20-v1",
+        "status": "complete-one-axis-equal-magnitude-verified",
+        "theorem": {
+            "n": 20,
+            "claim": "No packing of 20 unit squares with 1 board-aligned square and 19 independently signed equal-magnitude tilts at 0 <= tan(theta/2) <= 1/24 fits in a square of side S < 5; at theta = 0, the 4x5 grid achieves S = 5.",
+            "angle_domain": "0 <= tan(theta/2) <= 1/24 (approx 4.771888 deg)",
+            "mira_cult_dependency": False,
+        },
+        "inputs": {
+            "one_axis_24.json.gz": bank_id,
+            "case-clauses.json.gz": cc_id,
+            "path-covariance.json.gz": cov_id,
+            "graph-pilot.json.gz": pilot_id,
+        },
+        "verifier_sha256": sha256_file(Path(__file__)),
+        "geometric_prerequisites": prereq,
+        "certificate_bank": {
+            "verified_certificates": len(cert_sets),
+            "distinct_certificates_used": len(cert_usage),
+            "top_5_certificates_by_hits": cert_usage.most_common(5),
+        },
+        "full_enumeration_and_coverage": {
+            "canonical_cases_checked": len(cases),
+            "full_census_assignments_via_accepted_D4_orbits": 29368,
+            "zero_model_cases": zero_model_cases,
+            "positive_model_cases": len(cases) - zero_model_cases,
+            "max_models_in_single_case": max_models_in_case,
+            "total_search_nodes": total_search_nodes,
+            "total_separation_graphs": total_graphs,
+            "graphs_covered_by_verified_certs": total_graphs,
+            "uncovered_graphs": 0,
+            "pilot_16_cases_exact_match": True,
+            "full_model_roster_sha256": roster_hash.hexdigest(),
+            "full_coverage_roster_sha256": coverage_hash.hexdigest(),
+            "unique_cert_control_witness": {
+                "case_index": uci,
+                "graph_mask": umask,
+                "cert_index": ucert,
+            },
+        },
+        "controls": controls,
+        "control_count": len(controls),
+        "timings_wall_seconds": {
+            "prerequisites": round(t1 - t0, 4),
+            "bank_reverification": round(t2 - t1, 4),
+            "full_3671_enum_and_coverage": round(t3 - t2, 4),
+            "controls": round(t4 - t3, 4),
+            "total": round(t4 - t0, 4),
+        },
+        "cpu_seconds": round(time.process_time() - cpu0, 4),
+        "peak_rss_bytes": rss_bytes,
+    }
+    args.output.write_text(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps({
+        "status": receipt["status"],
+        "canonical_cases": len(cases),
+        "total_graphs": total_graphs,
+        "uncovered_graphs": 0,
+        "distinct_certs_used": len(cert_usage),
+        "pilot_16_exact_match": True,
+        "controls_passed": len(controls),
+        "wall_seconds": receipt["timings_wall_seconds"]["total"],
+        "cpu_seconds": receipt["cpu_seconds"],
+        "peak_rss_mib": round(rss_bytes / (1024 * 1024), 2),
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

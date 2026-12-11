@@ -9,9 +9,41 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-11"></a>
+
+### 2026-12-11
+
+<a id="changelog-entry-v0-optimality-and-formalizations-t382-t386"></a>
+
+#### Five Reported Optimality Proofs and Proof-Assistant Formalizations (T-382 to T-386)
+
+Significance S5: Registers four S5 previously-published reported optimality and formalization claims plus one S4 formalization at V0/C1 on the reported lane without changing any verified bound: wlo2&\#x27;s computer-assisted s(31) = 6 (T-382, \#1132), Mira Cult&\#x27;s s(18) = (7 + sqrt(7))/2 (T-383, \#1050), Michael Lingzhi Li&\#x27;s s(26) = (7 + 3 sqrt(2))/2 (T-384, \#1114), Juneyoung Lee&\#x27;s HOL Light optimality formalizations of s(12) = 4, s(10) = 3 + sqrt(2)/2, and s(5) = 2 + sqrt(2)/2 (T-385, \#1142), and Hakan Karakuş&\#x27;s Lean 4.36.0 formalization of T-083 and T-084 (T-386, \#1144).
+
+Five external optimality claims and proof-assistant formalizations were recorded at V0/C1 on the reported lane with no verified bound changed: wlo2’s s(31) = 6 (T-382, #1132), Mira Cult’s s(18) = (7 + √7)/2 (T-383, #1050), Michael Lingzhi Li’s s(26) = (7 + 3√2)/2 (T-384, #1114), Juneyoung Lee’s HOL Light proofs for 12, 10, and 5 squares (T-385, #1142), and Hakan Karakuş’s Lean 4.36.0 proof of T-083 and T-084 (T-386, #1144).
+
+Each claim received a stage 4 review while remaining at V0/C1 pending complete local replay or upstream licence clearance: T-382 (33-mark cover, 8.98M C++ leaves, Lean 4 assembly), T-383 (21-mark cover and six-tilt Q(√7) packing, unlicensed), T-384 (30-mark cover, 13,755 orbits, GMP trees, Lean 4.36.0), T-385 (HOL Light proofs repairing Stromquist 2003 Steps 3–4 at n = 10, unlicensed), and T-386 (Apache-2.0 Lean 4.36.0 / Mathlib formalization of T-083 and s(k² − 1) = k). Verified bounds are unchanged.
+
+Issues, PRs and supporting records: [Issue \#1050](https://github.com/jlevy/squares/issues/1050) · [Issue \#1114](https://github.com/jlevy/squares/issues/1114) · [Issue \#1132](https://github.com/jlevy/squares/issues/1132) · [Issue \#1142](https://github.com/jlevy/squares/issues/1142) · [Issue \#1144](https://github.com/jlevy/squares/issues/1144) · [PR \#1190](https://github.com/jlevy/squares/pull/1190) · [Review of wlo2&\#x27;s s(31) = 6 proof (\#1132)](docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md) · [Review of Mira Cult&\#x27;s s(18) proof (\#1050)](docs/project/reviews/review-2026-11-20-mira-1050-n18.md) · [Review of Michael Lingzhi Li&\#x27;s s(26) proof (\#1114)](docs/project/reviews/review-2026-12-02-li-1114-n26.md) · [Review of Juneyoung Lee&\#x27;s HOL Light formalizations (\#1142)](docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md) · [Review of Hakan Karakuş&\#x27;s Lean 4 formalization (\#1144)](docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md).
+
 <a id="changelog-date-2026-12-07"></a>
 
 ### 2026-12-07
+
+<a id="changelog-entry-de-winter-1060-ninety-five-lower-bounds"></a>
+
+#### Ninety-Five Verified Lower Bounds Across Six Proof Families
+
+Significance S4: Largest single verified lower-bound advance in the register: raises verified lower bounds at 95 open counts from n = 26 to n = 318 (plus 3 exclusive counts in Wave B companions T-372 and T-374 for 98 total verified moves) across six non-T-180 proof families — wall-bounds, overnight-combined, fine-verify/reserve, wallplus/baseline, wall/small-search, and L2-L5 mixed/edges/repairs — with zero T-180 or V0-base contamination, complete replay here (34/34 native controls refused), and an accepted blind stage 4 review (95/95 clean-room premises, 12/12 controls refused; T-375, V3/C3).
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) raised verified lower bounds at 95 open counts from 26 through 318 in issue #1060 (`T-375`, `V3/C3`, `S4`), alongside companions at 19 (`T-372`, #1039) and 18 and 20 (`T-374`, #1042) — 98 verified moves with zero `T-180` dependency. The update lifts 44 counts past `T-180`, lifts 40 off Karakuş’s strip floor, frees 279 from `T-180`, and enters 8 of the 10 smallest open gaps (including s(318) > 17.97459518711171 and s(162) > 12.896484854176723).
+
+Issue #1060 Attachment D combines six non-`T-180` proof families — `wall-bounds` (14), `overnight/combined` (2), `fine_verify` and `reserve` (9), `wallplus` and periodic `baseline` (11), batched `wall` and `small_search` (10), and L2–L5 `mixed`, edges, boundaries, and `local_corner` repairs (49) — while holding 60 `T-180` rows and 2 `V0`-base rows (28, 42) open. Full replay here passed 95/95 counts across all five C++17 integer kernels in 10.49 CPU-h (34/34 native controls refused), linked with Wave B1’s 9,671 base `mixedproj` directions and committed `T-266` at 94; the blind stage 4 review independently verified all 95 counts’ premises (86,256 parallel-chord boxes and 12/12 clean-room controls refused), confirming `T-375` at `V3/C3`.
+
+Published artifacts: [Result T-375 in the register](https://squaremath.org/results.html#t-375) · [Companion result T-374 (n = 18, 20)](https://squaremath.org/results.html#t-374) · [Companion result T-372 (n = 19)](https://squaremath.org/results.html#t-372).
+
+[Publication evidence](https://github.com/jlevy/squares/actions/runs/47942183911).
+
+Issues, PRs and supporting records: [Issue \#1039](https://github.com/jlevy/squares/issues/1039) · [Issue \#1042](https://github.com/jlevy/squares/issues/1042) · [Issue \#1060](https://github.com/jlevy/squares/issues/1060) · [PR \#1160](https://github.com/jlevy/squares/pull/1160) · [Retained source packet and replay receipts (OR-18)](packing/resources/web/de-winter-1060-1063-2026-11-21/README.md) · [Blind stage 4 mathematical review (7 December 2026)](docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md) · [Clean-room review packet](packing/resources/web/de-winter-1060-review-2026-12-07/README.md).
 
 <a id="changelog-entry-de-winter-cut-and-insert-eight-lower-bounds"></a>
 

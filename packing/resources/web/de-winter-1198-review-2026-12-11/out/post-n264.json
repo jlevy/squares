@@ -1,0 +1,50 @@
+{
+ "lane": "r1198",
+ "file": "n264_exact.json",
+ "n": 264,
+ "pairs_with_centres_closer_than_sqrt2": 653,
+ "pairs_of_margin_below_1e-3_not_among_them": 100,
+ "least_margin": "13220069352987282825807216276946148010627549088107681695409633895652988531501270656896676905806400661804501451869909956197202567391812140700396907736121220739586730346235614322177635701283068307334178826679773/13220069354287878901717555927108242270980038605113553364565513772862811754869589497008363946679921427563672222127256934441378494145427578764500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+ "least_margin_sci": "9.99999999901e-61",
+ "sqpack_minimum_best_pair_gap_equals_least_margin": true,
+ "sqpack_pairs_tested": 34716,
+ "sqpack_minimum_containment_clearance": "0",
+ "mirror_in_a_diagonal_binary64": {
+  "transpose": {
+   "squares_with_a_mirror_partner_within": {
+    "1e-9": 91,
+    "1e-3": 95,
+    "1e-2": 197,
+    "1e-1": 256
+   },
+   "largest_distance_to_a_mirror_partner": 0.5776114902592164
+  },
+  "anti-transpose": {
+   "squares_with_a_mirror_partner_within": {
+    "1e-9": 40,
+    "1e-3": 48,
+    "1e-2": 48,
+    "1e-1": 92
+   },
+   "largest_distance_to_a_mirror_partner": 0.76896708067352
+  }
+ },
+ "quoted_decimals": [
+  {
+   "decimal": "16.770288527716",
+   "decimal_minus_side": "8.26863e-13"
+  },
+  {
+   "decimal": "16.770288527750",
+   "decimal_minus_side": "3.48268e-11"
+  },
+  {
+   "decimal": "16.768613161386",
+   "decimal_minus_side": "-1.67536e-3"
+  },
+  {
+   "decimal": "16.7721683022601861",
+   "decimal_minus_side": "1.87977e-3"
+  }
+ ]
+}

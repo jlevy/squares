@@ -225,9 +225,11 @@ def pair_gap(left: _RationalSquare, right: _RationalSquare) -> Rational:
     return _separation(left, right, _own_intervals(left), _own_intervals(right))
 
 
-def check(path: Path) -> dict[str, Any]:
+def check(
+    path: Path, *, rational_backend: Literal["fraction", "gmp"] = "fraction"
+) -> dict[str, Any]:
     squares, side = parse(path)
-    return check_squares(squares, side)
+    return check_squares(squares, side, rational_backend=rational_backend)
 
 
 def check_squares(

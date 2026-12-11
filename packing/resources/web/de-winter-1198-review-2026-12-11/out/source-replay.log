@@ -1,0 +1,14 @@
+$ env -i PATH=/usr/bin:/bin HOME=<scratch>/home TMPDIR=<scratch>/tmp python3 -I -B n298/verify_exact.py n298_exact.json   (CPython 3.14.7; program written out of the pinned commit with git cat-file; run from an empty directory)
+OK: 298 unit squares, pairwise interior-disjoint (726 close pairs tested), inside a square of side
+    17.7768803893052211671718622382952915069068... (exact rational in the file)
+exit=0 wall=1.046992887s
+$ env -i PATH=/usr/bin:/bin HOME=<scratch>/home TMPDIR=<scratch>/tmp python3 -I -B n298/check_area.py n298_exact.json   (CPython 3.14.7; program written out of the pinned commit with git cat-file; run from an empty directory)
+OK: 298 unit squares inside a square of side 17.776880389305219; 726 close pairs, every intersection has area exactly 0
+exit=0 wall=.527557893s
+$ env -i PATH=/usr/bin:/bin HOME=<scratch>/home TMPDIR=<scratch>/tmp python3 -I -B n264/verify_exact.py n264_exact.json   (CPython 3.14.7; program written out of the pinned commit with git cat-file; run from an empty directory)
+OK: 264 unit squares, pairwise interior-disjoint (653 close pairs tested), inside a square of side
+    16.7702885277151731362391415588917692402517... (exact rational in the file)
+exit=0 wall=.948890949s
+$ env -i PATH=/usr/bin:/bin HOME=<scratch>/home TMPDIR=<scratch>/tmp python3 -I -B n264/check_area.py n264_exact.json   (CPython 3.14.7; program written out of the pinned commit with git cat-file; run from an empty directory)
+OK: 264 unit squares inside a square of side 16.770288527715174; 653 close pairs, every intersection has area exactly 0
+exit=0 wall=.518917465s

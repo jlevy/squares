@@ -7747,9 +7747,9 @@ RUN_DIRECTORIES = {
 #: Then the strong generators on each pending count, grid-slack at its three thresholds
 #: and Evan Daniel's driver, and the selection, which prints the `layer` commands.
 STRONG_COMMANDS = (
-    "regularize_grid_slack --n {n} --run-dir $RUNS/{grid05}",
-    "regularize_grid_slack --n {n} --run-dir $RUNS/{grid1} --near-axis-degrees 1",
-    "regularize_grid_slack --n {n} --run-dir $RUNS/{grid5} --near-axis-degrees 5",
+    "regularize_grid_slack --n {n} --run-dir $RUNS/{grid05} --escalate",
+    "regularize_grid_slack --n {n} --run-dir $RUNS/{grid1} --near-axis-degrees 1 --escalate",
+    "regularize_grid_slack --n {n} --run-dir $RUNS/{grid5} --near-axis-degrees 5 --escalate",
     "regularize_evand run --run-dir $RUNS/{evand} --n {n} --workers $WORKERS",
     (
         "regularize_select --evand-run $RUNS/{evand} --grid-run $RUNS/{grid05} "

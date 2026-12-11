@@ -46,6 +46,7 @@ marks a certificate whose only receipt failed closed, kept as
 | `mixed_n30_L58835` | 30 | M | VERIFIED | 832 | 251,711,359 | 1.0000000000570795 | clears | 3890.8 | 5.0 | none: first complete check here | - | - | - | CONTROLS_REFUSED |
 | `mixed_n30_L58925` | 30 | M | VERIFIED | 2073 | 702,952,674 | 1.000000000029295 | clears | 10667.1 | 2.9 | none: first complete check here | - | - | - | CONTROLS_REFUSED |
 | `mixed_n31_L59775` | 31 | M | VERIFIED | 2073 | 787,004,724 | 1.000000000022577 | clears | 14607.6 | 5.1 | none: first complete check here | - | - | - | CONTROLS_REFUSED |
+| `mixed_n31_L5978` | 31 | M | VERIFIED | 5925 | 2,235,226,568 | 1.0000000000026954 | clears | 33785.5 | 32.3 | none: first complete check here | - | - | - | CONTROLS_REFUSED |
 | `mixed_n37_L644` | 37 | M | VERIFIED | 201 | 49,002,652 | 1.000000001365918 | clears | 621.1 | 1.8 | all 201 | 18,462 | 620.9 | 30x | - |
 | `mixed_n37_L64975` | 37 | M | VERIFIED | 2073 | 864,953,550 | 1.0000000000165958 | clears | 12667.7 | 0.9 | none: first complete check here | - | - | - | CONTROLS_REFUSED |
 | `mixed_n39_L665` | 39 | M | VERIFIED | 416 | 182,222,199 | 1.0000000001966394 | clears | 3869.8 | 6.4 | none: first complete check here | - | - | - | CONTROLS_REFUSED |
@@ -131,7 +132,7 @@ marks a certificate whose only receipt failed closed, kept as
 | `mixed_n108_L1062` | 108 | M | VERIFIED | 201 | 136,113,602 | 1.0000000001765084 | clears | 2086.8 | 9.5 | none: first complete check here | - | - | - | CONTROLS_REFUSED |
 | `mixed_n108_L1063` | 108 | M | VERIFIED | 401 | 266,337,510 | 1.0000000000543061 | clears | 4624.0 | 3.3 | none: first complete check here | - | - | - | CONTROLS_REFUSED |
 
-103 of 103 certificates verified; 299355 recorded aggregate process CPU seconds in all.
+104 of 104 certificates verified; 333140 recorded aggregate process CPU seconds in all.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

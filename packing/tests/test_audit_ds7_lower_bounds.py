@@ -131,17 +131,16 @@ def test_indexed_external17_report_holds_the_verified_lane_at_the_selectors_fixe
 
 
 def test_a_stronger_non_ds7_report_at_n18_is_left_in_place() -> None:
-    """Hosono's check2 report on its finest declared net (T-102) outranks its certificates
-    of 5 and 6 October (T-096, T-099), R012, its rectangle certificate and the DS7
-    candidates at n = 18.
+    """Mira Cult's reported exact optimality proof s(18) = (7 + sqrt(7))/2 (T-383)
+    outranks de Winter's verified lower bound (T-374), Hosono's check2 report (T-102),
+    R012, and the DS7 candidates at n = 18.
 
     The DS7 selector must neither lower nor replace the reported one.
     """
     case = ds7.read_case(REPO, None, 18)
-    assert case["reported_lower_bound"]["exact_form"] == "117633327/25000000"
+    assert case["reported_lower_bound"]["exact_form"] == "(7/2) + (1/2)sqrt(7)"
     assert (
-        case["reported_lower_bound"]["source_key"]
-        == "[de Winter issue 1042 public replay 2026-11-20]"
+        case["reported_lower_bound"]["source_key"] == "[Mira Cult n18 exact proof 2026-11-20]"
     )
     assert ds7.select_update(case) is None
 

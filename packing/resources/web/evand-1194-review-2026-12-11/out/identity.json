@@ -1,0 +1,607 @@
+{
+ "lane": "r1194",
+ "exact_valid": true,
+ "comparisons": [
+  {
+   "label": "T-347-certificate",
+   "path": "s209_1204.cert",
+   "rational_side": "3735330610314825174168345231607/250000000000000000000000000000",
+   "bijection": true,
+   "board_symmetry": {
+    "reflect_x_first": false,
+    "quarter_turns": 0
+   },
+   "matching_is_index_identity": true,
+   "centre_distance": {
+    "max_upper_bound": "7.94383497e-2",
+    "histogram_by_decade": {
+     "1e-21": 1,
+     "1e-20": 53,
+     "1e-19": 99,
+     "1e-4": 1,
+     "1e-3": 39,
+     "1e-2": 16
+    },
+    "within_1e-15": 153,
+    "beyond_1e-15": [
+     {
+      "square": 183,
+      "distance": "7.943834e-2"
+     },
+     {
+      "square": 182,
+      "distance": "7.845361e-2"
+     },
+     {
+      "square": 143,
+      "distance": "2.659880e-2"
+     },
+     {
+      "square": 144,
+      "distance": "2.073472e-2"
+     },
+     {
+      "square": 86,
+      "distance": "2.017168e-2"
+     },
+     {
+      "square": 85,
+      "distance": "1.793302e-2"
+     },
+     {
+      "square": 163,
+      "distance": "1.776726e-2"
+     },
+     {
+      "square": 186,
+      "distance": "1.689982e-2"
+     },
+     {
+      "square": 133,
+      "distance": "1.577454e-2"
+     },
+     {
+      "square": 151,
+      "distance": "1.553504e-2"
+     },
+     {
+      "square": 184,
+      "distance": "1.479062e-2"
+     },
+     {
+      "square": 154,
+      "distance": "1.360040e-2"
+     },
+     {
+      "square": 152,
+      "distance": "1.337863e-2"
+     },
+     {
+      "square": 153,
+      "distance": "1.329678e-2"
+     },
+     {
+      "square": 87,
+      "distance": "1.118338e-2"
+     },
+     {
+      "square": 84,
+      "distance": "1.090378e-2"
+     },
+     {
+      "square": 185,
+      "distance": "8.606837e-3"
+     },
+     {
+      "square": 155,
+      "distance": "6.284121e-3"
+     },
+     {
+      "square": 142,
+      "distance": "6.282753e-3"
+     },
+     {
+      "square": 140,
+      "distance": "6.128844e-3"
+     },
+     {
+      "square": 195,
+      "distance": "6.094855e-3"
+     },
+     {
+      "square": 164,
+      "distance": "5.917978e-3"
+     },
+     {
+      "square": 89,
+      "distance": "5.907847e-3"
+     },
+     {
+      "square": 141,
+      "distance": "5.576922e-3"
+     },
+     {
+      "square": 181,
+      "distance": "5.288219e-3"
+     },
+     {
+      "square": 206,
+      "distance": "5.216293e-3"
+     },
+     {
+      "square": 78,
+      "distance": "5.130178e-3"
+     },
+     {
+      "square": 79,
+      "distance": "4.714920e-3"
+     },
+     {
+      "square": 74,
+      "distance": "4.712590e-3"
+     },
+     {
+      "square": 159,
+      "distance": "4.680528e-3"
+     },
+     {
+      "square": 132,
+      "distance": "4.466447e-3"
+     },
+     {
+      "square": 75,
+      "distance": "4.325517e-3"
+     },
+     {
+      "square": 208,
+      "distance": "3.882505e-3"
+     },
+     {
+      "square": 178,
+      "distance": "3.871233e-3"
+     },
+     {
+      "square": 175,
+      "distance": "3.770371e-3"
+     },
+     {
+      "square": 63,
+      "distance": "3.303853e-3"
+     },
+     {
+      "square": 62,
+      "distance": "3.209858e-3"
+     },
+     {
+      "square": 147,
+      "distance": "3.121053e-3"
+     },
+     {
+      "square": 180,
+      "distance": "2.894793e-3"
+     },
+     {
+      "square": 134,
+      "distance": "2.814611e-3"
+     }
+    ],
+    "beyond_1e-15_count": 56
+   },
+   "centre_distance_after_dilation_by_R_over_S": {
+    "max_upper_bound": "7.94383497e-2",
+    "histogram_by_decade": {
+     "1e-32": 10,
+     "1e-31": 143,
+     "1e-4": 1,
+     "1e-3": 39,
+     "1e-2": 16
+    },
+    "within_1e-15": 153
+   },
+   "angle_sine_mod_quarter_turn": {
+    "max_upper_bound": "3.95622973e-3",
+    "histogram_by_decade": {
+     "0": 99,
+     "1e-36": 97,
+     "1e-5": 1,
+     "1e-4": 9,
+     "1e-3": 3
+    }
+   },
+   "contacts": {
+    "threshold": "1e-15",
+    "exact_touching_pairs": 576,
+    "rational_near_pairs": 455,
+    "shared": 455,
+    "only_exact": [
+     [
+      0,
+      175
+     ],
+     [
+      1,
+      176
+     ],
+     [
+      2,
+      177
+     ],
+     [
+      3,
+      178
+     ],
+     [
+      4,
+      20
+     ],
+     [
+      4,
+      24
+     ],
+     [
+      4,
+      28
+     ],
+     [
+      4,
+      63
+     ],
+     [
+      4,
+      175
+     ],
+     [
+      5,
+      21
+     ],
+     [
+      5,
+      25
+     ],
+     [
+      5,
+      29
+     ],
+     [
+      5,
+      60
+     ],
+     [
+      5,
+      176
+     ],
+     [
+      6,
+      22
+     ],
+     [
+      6,
+      26
+     ],
+     [
+      6,
+      30
+     ],
+     [
+      6,
+      61
+     ],
+     [
+      6,
+      177
+     ],
+     [
+      7,
+      23
+     ],
+     [
+      7,
+      27
+     ],
+     [
+      7,
+      31
+     ],
+     [
+      7,
+      62
+     ],
+     [
+      7,
+      178
+     ],
+     [
+      8,
+      60
+     ],
+     [
+      9,
+      61
+     ],
+     [
+      10,
+      62
+     ],
+     [
+      11,
+      63
+     ],
+     [
+      16,
+      24
+     ],
+     [
+      24,
+      36
+     ],
+     [
+      24,
+      40
+     ],
+     [
+      56,
+      72
+     ],
+     [
+      57,
+      73
+     ],
+     [
+      58,
+      74
+     ],
+     [
+      59,
+      75
+     ],
+     [
+      60,
+      72
+     ],
+     [
+      60,
+      76
+     ],
+     [
+      61,
+      73
+     ],
+     [
+      61,
+      77
+     ],
+     [
+      62,
+      74
+     ],
+     [
+      62,
+      78
+     ],
+     [
+      63,
+      75
+     ],
+     [
+      63,
+      79
+     ],
+     [
+      68,
+      84
+     ],
+     [
+      69,
+      85
+     ],
+     [
+      70,
+      86
+     ],
+     [
+      71,
+      87
+     ],
+     [
+      72,
+      84
+     ],
+     [
+      72,
+      180
+     ],
+     [
+      73,
+      85
+     ],
+     [
+      73,
+      88
+     ],
+     [
+      74,
+      86
+     ],
+     [
+      74,
+      89
+     ],
+     [
+      75,
+      87
+     ],
+     [
+      75,
+      181
+     ],
+     [
+      76,
+      176
+     ],
+     [
+      76,
+      180
+     ],
+     [
+      77,
+      88
+     ],
+     [
+      77,
+      177
+     ],
+     [
+      78,
+      89
+     ]
+    ],
+    "only_exact_count": 121,
+    "only_rational": [],
+    "only_rational_count": 0,
+    "rational_gap_histogram_below_1e-3": {
+     "1e-20": 352,
+     "1e-21": 103,
+     "1e-4": 29
+    },
+    "rational_pairs_overlapping": 0,
+    "rational_gap_at_exact_touching_pairs": {
+     "min": "9.999999e-21",
+     "max": "2.017168e-2"
+    }
+   },
+   "walls": {
+    "exact_touching": 56,
+    "rational_near": 45,
+    "shared": 45,
+    "rational_wall_slack_negative": 0
+   }
+  },
+  {
+   "label": "source-regularized-view",
+   "path": "s209_1204_regularized.cert",
+   "rational_side": "3735330610314825174168345231607/250000000000000000000000000000",
+   "bijection": true,
+   "board_symmetry": {
+    "reflect_x_first": false,
+    "quarter_turns": 0
+   },
+   "matching_is_index_identity": true,
+   "centre_distance": {
+    "max_upper_bound": "2.04231140e-19",
+    "histogram_by_decade": {
+     "1e-21": 1,
+     "1e-20": 73,
+     "1e-19": 135
+    },
+    "within_1e-15": 209,
+    "beyond_1e-15": [],
+    "beyond_1e-15_count": 0
+   },
+   "centre_distance_after_dilation_by_R_over_S": {
+    "max_upper_bound": "5.74571178e-31",
+    "histogram_by_decade": {
+     "1e-32": 11,
+     "1e-31": 198
+    },
+    "within_1e-15": 209
+   },
+   "angle_sine_mod_quarter_turn": {
+    "max_upper_bound": "9.58363612e-36",
+    "histogram_by_decade": {
+     "0": 112,
+     "1e-36": 97
+    }
+   },
+   "contacts": {
+    "threshold": "1e-15",
+    "exact_touching_pairs": 576,
+    "rational_near_pairs": 576,
+    "shared": 576,
+    "only_exact": [],
+    "only_exact_count": 0,
+    "only_rational": [],
+    "only_rational_count": 0,
+    "rational_gap_histogram_below_1e-3": {
+     "1e-20": 427,
+     "1e-21": 149
+    },
+    "rational_pairs_overlapping": 0,
+    "rational_gap_at_exact_touching_pairs": {
+     "min": "9.999999e-21",
+     "max": "1.129325e-20"
+    }
+   },
+   "walls": {
+    "exact_touching": 56,
+    "rational_near": 56,
+    "shared": 56,
+    "rational_wall_slack_negative": 0
+   }
+  },
+  {
+   "label": "project-regularized-view",
+   "path": "n-209-regularized.yaml.gz",
+   "rational_side": "3735330610314825174168345231607/250000000000000000000000000000",
+   "bijection": true,
+   "board_symmetry": {
+    "reflect_x_first": false,
+    "quarter_turns": 0
+   },
+   "matching_is_index_identity": true,
+   "centre_distance": {
+    "max_upper_bound": "5.11513237e-19",
+    "histogram_by_decade": {
+     "1e-60": 28,
+     "1e-36": 13,
+     "1e-35": 125,
+     "1e-19": 43
+    },
+    "within_1e-15": 209,
+    "beyond_1e-15": [],
+    "beyond_1e-15_count": 0
+   },
+   "centre_distance_after_dilation_by_R_over_S": {
+    "max_upper_bound": "6.31292355e-19",
+    "histogram_by_decade": {
+     "1e-21": 2,
+     "1e-20": 85,
+     "1e-19": 122
+    },
+    "within_1e-15": 209
+   },
+   "angle_sine_mod_quarter_turn": {
+    "max_upper_bound": "9.58363612e-36",
+    "histogram_by_decade": {
+     "0": 112,
+     "1e-36": 97
+    }
+   },
+   "contacts": {
+    "threshold": "1e-15",
+    "exact_touching_pairs": 576,
+    "rational_near_pairs": 576,
+    "shared": 576,
+    "only_exact": [],
+    "only_exact_count": 0,
+    "only_rational": [],
+    "only_rational_count": 0,
+    "rational_gap_histogram_below_1e-3": {
+     "1e-19": 31,
+     "<=0": 545
+    },
+    "rational_pairs_overlapping": 0,
+    "rational_gap_at_exact_touching_pairs": {
+     "min": "0",
+     "max": "1.649508e-19"
+    }
+   },
+   "walls": {
+    "exact_touching": 56,
+    "rational_near": 56,
+    "shared": 56,
+    "rational_wall_slack_negative": 0
+   }
+  }
+ ],
+ "cpu_seconds": 12.54
+}

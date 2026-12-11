@@ -88,7 +88,10 @@ ASSISTANCE = (
 )
 #: The dated paragraphs another writer keeps directly under the title, which this one
 #: follows: `register_regularized_bounds` writes its own first on every application.
-LEADS = ("**Exact regularized certificate,",)
+LEADS = (
+    "**Exact regularized certificate,",
+    "**Joost de Winter’s `#1060` conditional lower bound,",
+)
 #: The previous holder of the reported lane, as the paragraph names it.
 HOLDERS = {
     "nagamochi": "Nagamochi’s closed form",

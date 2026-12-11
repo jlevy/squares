@@ -26,7 +26,8 @@ from __future__ import annotations
 
 import base64
 import re
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator, Mapping
+from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import cache
 from html import escape
@@ -80,6 +81,7 @@ class SiteAssets:
     def __init__(self) -> None:
         self._files: dict[str, SiteAsset] = {}
         self._faces: dict[str, AssetRef] = {}
+        self._recordings: list[set[str]] = []
 
     def _add(self, folder: str, name: str, data: bytes, loading: AssetLoading) -> AssetRef:
         source = PurePosixPath(name)
@@ -99,7 +101,47 @@ class SiteAssets:
             mode="hashed",
         )
         self._files[output] = SiteAsset(ref, data)
+        for recording in self._recordings:
+            recording.add(output)
         return ref
+
+    @contextmanager
+    def recorded(self) -> Iterator[set[str]]:
+        """The path of every file added while the block runs, whether or not the bundle
+        already held it: what a render adds to a bundle, for a caller that keeps the
+        render and has to give its files to a bundle that never ran it (`restore`)."""
+        recording: set[str] = set()
+        self._recordings.append(recording)
+        try:
+            yield recording
+        finally:
+            # By identity: two blocks that recorded the same paths hold equal sets.
+            self._recordings[:] = [kept for kept in self._recordings if kept is not recording]
+
+    def restore(self, files: Mapping[str, bytes]) -> None:
+        """Add `files`, by path under `assets/` as another bundle wrote them, as the
+        render that wrote them would have. Each is added under the name and the kind
+        its path gives and has to come back at that path, so bytes that no longer match
+        their content-identified name fail instead of being served."""
+        loading: dict[str, AssetLoading] = {
+            "css": "stylesheet",
+            "js": "classic",
+            "fonts": "resource",
+            "images": "resource",
+        }
+        for output, data in files.items():
+            folder, _, file = output.partition("/")
+            stem, _, suffix = file.rpartition(".")
+            name, _, digest = stem.rpartition(".")
+            if folder not in loading or not name or not digest or "/" in file:
+                raise SystemExit(f"not a site asset path: {output!r}")
+            plain = f"{name}.{suffix}"
+            if folder == "fonts":
+                written = self.face(plain, data).removeprefix("../")
+            else:
+                written = self._add(folder, plain, data, loading[folder]).output_path
+            if written != output:
+                raise SystemExit(f"{output} does not hold the bytes it is named for")
 
     def face(self, name: str, data: bytes) -> str:
         """A face, as a stylesheet in `css/` names it: a `FaceSink`

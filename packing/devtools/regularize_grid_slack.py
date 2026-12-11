@@ -130,6 +130,7 @@ from strif import atomic_output_file
 from devtools import census_atlas_contact_shades as shades
 from devtools import census_drawing_regularity as regularity
 from devtools import exact_scalars as scalars
+from devtools import improvement_rule
 from devtools import regularize_axis_components as layer
 from devtools import regularize_evand as driver
 from devtools import regularize_same_side as same
@@ -197,7 +198,12 @@ STAGE_LP_MARGIN = 0.00995
 """Slightly wider stage box for re-placement LP so `1e-6` MILP slack stays feasible."""
 CONTACT_MODE_PAIR = "pair"
 CONTACT_MODE_PER_SQUARE = "per-square"
-CONTACT_MODES = (CONTACT_MODE_PAIR, CONTACT_MODE_PER_SQUARE)
+CONTACT_MODE_NONE = "none"
+CONTACT_MODES = (CONTACT_MODE_PAIR, CONTACT_MODE_PER_SQUARE, CONTACT_MODE_NONE)
+WIDE_TRUST = 0.65
+"""Trust radius used by `--escalate` to unblock free squares just past legacy `TRUST = 0.45`."""
+HIGH_PRECISION_BITS = 200
+"""Rational literal bit-length above which `exact_view` tries anchored variants first."""
 CORNER_GAP = 0.25
 """Gap band for `--disjunctive-corners`: near-corner pairs with two near-separating axes."""
 DEFAULT_SETTINGS = {
@@ -294,6 +300,7 @@ class Settings:
     from_current: bool = False
     mip_rel_gap: float = 0.0
     retry_budget: float | None = None
+    escalate: bool = False
 
     def __post_init__(self) -> None:
         # The tie-break's weight divides by the trust region (`place`), and a region of
@@ -1024,6 +1031,8 @@ def _per_square_contacts(
     found: Sequence[Candidate],
     stage_offset: int,
     move_bound: float,
+    *,
+    reference: Mapping[str, Any] | None = None,
 ) -> tuple[list[_StageChoice], Rows, list[int]]:
     """Encode Policy Row 7 per-square contact non-regression without hard-locking every pair.
 
@@ -1031,7 +1040,10 @@ def _per_square_contacts(
     contact for another as long as its house contact count does not fall. Stage-only
     contacts (existing `0.01` stage contacts not covered by a house coincidence) receive
     conditional binaries `w_s`, so an accidental near-miss may relax whenever every square
-    keeps its stage contact count through kept or newly closed contacts.
+    keeps its stage contact count through kept or newly closed contacts. When `reference`
+    is supplied (the layer's current view when starting from the witness, or the witness
+    when `--from-current` is set), each square's floor is the maximum over both so neither
+    reference loses per-square contacts under Policy Row 7.
     """
     n = len(g.rotation)
     exact, frame, _degrees = shades.packings_from_witness(dict(source))
@@ -1077,6 +1089,19 @@ def _per_square_contacts(
                 stage_only_keys[key] = None
             representable += 1
         s_req[i] = min(4, representable)
+
+    if reference is not None and len(reference.get("squares", ())) == n:
+        ref_exact, ref_frame, _ref_deg = shades.packings_from_witness(dict(reference))
+        ref_house = shades.edge_rule_contacts(ref_exact, HOUSE)
+        ref_stage = shades.centre_rule_contacts(ref_frame, STAGE)
+        ref_ids = [str(row["id"]) for row in reference["squares"]]
+        for ref_i, sq_id in enumerate(ref_ids):
+            src_i = index.get(sq_id)
+            if src_i is None:
+                continue
+            h_req[src_i] = max(h_req[src_i], min(4, len(ref_house[ref_i])))
+            s_req[src_i] = max(s_req[src_i], min(4, len(ref_stage[ref_i])))
+            house_degrees[src_i] = max(house_degrees[src_i], len(ref_house[ref_i]))
 
     choices = [
         _stage_choice(g, key, stage_offset + idx, move_bound)
@@ -1127,6 +1152,7 @@ def place(
     settings: Settings,
     *,
     source: Mapping[str, Any] | None = None,
+    reference: Mapping[str, Any] | None = None,
 ) -> Placement:
     """Maximize full shared sides within the trust region, then re-place exactly flush."""
     started = time.perf_counter()
@@ -1140,7 +1166,7 @@ def place(
     house_degrees: list[int] | None = None
     if use_per_square and source is not None:
         stage_choices, per_square_rows, house_degrees = _per_square_contacts(
-            source, g, found, 4 * n + n_z, move_bound
+            source, g, found, 4 * n + n_z, move_bound, reference=reference
         )
     elif settings.disjunctive_corners and source is not None:
         exact_s, _frame_s, _deg_s = shades.packings_from_witness(dict(source))
@@ -1504,11 +1530,8 @@ def choose_snaps(
     )
     if not near:
         return [], [], tilts
-    contacts = (
-        None
-        if settings.contact_mode == CONTACT_MODE_PER_SQUARE
-        else _extract_witness_contacts(witness)
-    )
+    relaxed_snaps = settings.contact_mode in (CONTACT_MODE_PER_SQUARE, CONTACT_MODE_NONE)
+    contacts = None if relaxed_snaps else _extract_witness_contacts(witness)
     base_g = geometry(frame, [], freeze=freeze)
     base_pairs = near_pairs(base_g, math.sqrt(2) + 2 * math.sqrt(2) * settings.trust + 0.05)
 
@@ -2282,13 +2305,36 @@ def verified_variant(
     return variant, document
 
 
-def _high_precision_rational(frame: same.Frame) -> bool:
-    """Whether a rational frame carries large exact literals (>256 bits) where unanchored
-    elimination across unchanged tilted squares risks exponential fill-in."""
-    return (
-        frame.kind == "rational"
-        and isinstance(frame.side, Fraction)
-        and max(frame.side.numerator.bit_length(), frame.side.denominator.bit_length()) > 256
+def _fraction_bits(value: Any) -> int:
+    if isinstance(value, Fraction):
+        return max(value.numerator.bit_length(), value.denominator.bit_length())
+    return 0
+
+
+def large_center_literals(frame: same.Frame) -> bool:
+    """Whether any rational centre coordinate exceeds 256 bits (e.g. a previously eliminated
+    view), where anchoring all unchanged squares first avoids re-eliminating huge fractions."""
+    if frame.kind != "rational":
+        return False
+    return any(_fraction_bits(coord) > 256 for center in frame.centers for coord in center)
+
+
+def high_precision_rational(frame: same.Frame) -> bool:
+    """Whether a rational frame carries large exact literals (>200 bits on side, centres, or
+    rotations) where unanchored elimination across unchanged tilted squares risks exponential
+    fill-in."""
+    if frame.kind != "rational":
+        return False
+    if _fraction_bits(frame.side) > HIGH_PRECISION_BITS:
+        return True
+    if any(
+        _fraction_bits(coord) > HIGH_PRECISION_BITS
+        for center in frame.centers
+        for coord in center
+    ):
+        return True
+    return any(
+        _fraction_bits(coord) > HIGH_PRECISION_BITS for rot in frame.rotations for coord in rot
     )
 
 
@@ -2340,8 +2386,15 @@ def exact_view(
         for row in same.tight_rows(frame, poses, matched, tight=WATCH)
         if row.priority not in keys
     ]
-    if _high_precision_rational(frame) or len(frame.rotations) >= LARGE_N_ANCHORED_THRESHOLD:
-        order: tuple[str, ...] = (*ANCHORED, "witness-contacts", "all-tight")
+    if large_center_literals(frame):
+        order: tuple[str, ...] = (
+            "anchored",
+            "anchored-tilted",
+            "witness-contacts",
+            "all-tight",
+        )
+    elif high_precision_rational(frame) or len(frame.rotations) >= LARGE_N_ANCHORED_THRESHOLD:
+        order = (*ANCHORED, "witness-contacts", "all-tight")
     elif frame.kind in ("rational", scalars.NUMBER_FIELD):
         order = ("witness-contacts", "all-tight", *ANCHORED)
     else:
@@ -2471,13 +2524,27 @@ def attempt(
     g = geometry(start_frame, snaps, freeze=freeze)
     kept = (
         Kept(Rows(), [])
-        if settings.contact_mode == CONTACT_MODE_PER_SQUARE
+        if settings.contact_mode in (CONTACT_MODE_PER_SQUARE, CONTACT_MODE_NONE)
         else kept_contacts(source, g)
     )
     record["kept_rows"] = len(kept.rows.entries)
     record["unstated_contacts"] = kept.unstated
+    reference: Mapping[str, Any] | None = None
+    if settings.contact_mode == CONTACT_MODE_PER_SQUARE:
+        if used_current:
+            reference = witness
+        else:
+            current = driver.current_view(int(witness["n"]))
+            if current is not None:
+                reference = current[1]
     _phase("placement-model")
-    placement = place(g, kept.rows, settings, source=source)
+    placement = place(
+        g,
+        kept.rows,
+        settings,
+        source=None if settings.contact_mode == CONTACT_MODE_NONE else source,
+        reference=reference,
+    )
     record["placement"] = {
         "status": placement.status,
         "objective": placement.objective,
@@ -2547,6 +2614,8 @@ def _new_report(settings: Settings) -> dict[str, Any]:
         recorded["mip_rel_gap"] = settings.mip_rel_gap
     if settings.retry_budget is not None:
         recorded["retry_budget"] = settings.retry_budget
+    if settings.escalate:
+        recorded["escalate"] = True
     return {
         "generator": GENERATOR,
         "settings": recorded,
@@ -2744,6 +2813,104 @@ def _wall_timer(seconds: float | None) -> Iterator[None]:
         signal.setitimer(signal.ITIMER_REAL, *previous_timer)
 
 
+def _measure_goals(measured: Mapping[str, Any]) -> dict[str, int]:
+    """The seven improvement-rule measures of a `measure()` dictionary."""
+    drawn = measured["drawing"]
+    shaded = measured["shades"]
+    return {
+        "light_axis": int(drawn["light_axis"]),
+        "uneven_axis": int(drawn["uneven_axis"]),
+        "near_axis": int(drawn["near_axis"]),
+        "classes": int(drawn["classes"]),
+        "hues": int(drawn["hues"]),
+        "house_total": driver.total_contacts(shaded["house"]["after"]),
+        "stage_total": driver.total_contacts(shaded["stage"]["after"]),
+    }
+
+
+def _admissible_one_to_one(report: Mapping[str, Any], witness: Mapping[str, Any]) -> bool:
+    if "measured" not in report:
+        return False
+    if not report["measured"]["identity"].get("one_to_one"):
+        return False
+    return decided(report, witness).decision == "admit"
+
+
+def _needs_escalation(report: Mapping[str, Any], witness: Mapping[str, Any]) -> bool:
+    if not _admissible_one_to_one(report, witness):
+        return True
+    drawn = report["measured"]["drawing"]
+    return bool(drawn["uneven_axis"] > 0 or drawn["near_axis"] > 0)
+
+
+def _candidate_improves(
+    candidate: Mapping[str, Any], incumbent: Mapping[str, Any], witness: Mapping[str, Any]
+) -> bool:
+    if not _admissible_one_to_one(candidate, witness):
+        return False
+    if not _admissible_one_to_one(incumbent, witness):
+        return True
+    better, worse = improvement_rule.compare(
+        _measure_goals(candidate["measured"]), _measure_goals(incumbent["measured"])
+    )
+    return bool(better) and not worse
+
+
+def _escalation_profiles(n: int, settings: Settings) -> list[tuple[str, Settings]]:
+    """Stronger flush-grid profiles tried by `--escalate` when the base pass leaves
+    non-flush faces or fails Policy Row 10 admission."""
+    has_current = driver.current_view(n) is not None
+    base = replace(settings, escalate=False)
+    candidates_list: list[tuple[str, Settings]] = [
+        (
+            "per-square-disjunctive",
+            replace(
+                base,
+                contact_mode=CONTACT_MODE_PER_SQUARE,
+                disjunctive_corners=True,
+                from_current=has_current,
+            ),
+        ),
+        (
+            "per-square-wide-trust",
+            replace(
+                base,
+                contact_mode=CONTACT_MODE_PER_SQUARE,
+                disjunctive_corners=False,
+                trust=max(base.trust, WIDE_TRUST),
+                from_current=False,
+            ),
+        ),
+    ]
+    if has_current:
+        candidates_list.append(
+            (
+                "per-square-current",
+                replace(
+                    base,
+                    contact_mode=CONTACT_MODE_PER_SQUARE,
+                    disjunctive_corners=False,
+                    from_current=True,
+                ),
+            )
+        )
+    seen = {
+        (base.contact_mode, base.disjunctive_corners, base.trust, base.from_current),
+    }
+    profiles: list[tuple[str, Settings]] = []
+    for label, profile in candidates_list:
+        sig = (
+            profile.contact_mode,
+            profile.disjunctive_corners,
+            profile.trust,
+            profile.from_current,
+        )
+        if sig not in seen:
+            seen.add(sig)
+            profiles.append((label, profile))
+    return profiles
+
+
 def run_one(
     n: int, run_dir: Path, settings: Settings, *, wall_timeout: float | None = None
 ) -> dict[str, Any]:
@@ -2769,12 +2936,62 @@ def run_one(
     started = time.perf_counter()
     progress = _TimedRun()
     token = _TIMED_RUN.set(progress if wall_timeout is not None else None)
+    best_view: dict[str, Any] | None = None
+    best_report: dict[str, Any] | None = None
+    escalation_tried: list[dict[str, Any]] = []
+    escalation_winner = "base"
+    timed_out_stage: str | None = None
     try:
         with _wall_timer(wall_timeout):
-            view, report = regularize(witness, settings)
+            base_settings = replace(settings, escalate=False)
+            view, report = regularize(witness, base_settings)
+            report["n"] = n
             if view is not None:
+                straightened = [row["square"] for row in report["straightened"]]
+                _phase("measure")
+                report["measured"] = measure(n, witness, view, straightened)
+            best_view, best_report = view, report
+            if settings.escalate and _needs_escalation(best_report, witness):
+                escalation_tried.append(
+                    {
+                        "profile": "base",
+                        "decision": decided(best_report, witness).decision,
+                        "seconds": best_report.get("seconds"),
+                    }
+                )
+                for label, profile in _escalation_profiles(n, settings):
+                    timed_out_stage = label
+                    cand_view, cand_report = regularize(witness, profile)
+                    cand_report["n"] = n
+                    if cand_view is not None:
+                        cand_straight = [row["square"] for row in cand_report["straightened"]]
+                        _phase("measure")
+                        cand_report["measured"] = measure(n, witness, cand_view, cand_straight)
+                    escalation_tried.append(
+                        {
+                            "profile": label,
+                            "decision": decided(cand_report, witness).decision,
+                            "seconds": cand_report.get("seconds"),
+                        }
+                    )
+                    if cand_view is not None and _candidate_improves(
+                        cand_report, best_report, witness
+                    ):
+                        best_view, best_report = cand_view, cand_report
+                        escalation_winner = label
+                        if not _needs_escalation(best_report, witness):
+                            break
+                timed_out_stage = None
+            report = best_report
+            if settings.escalate:
+                report["settings"]["escalate"] = True
+                report["escalation"] = {
+                    "winner": escalation_winner,
+                    "tried": escalation_tried,
+                }
+            if best_view is not None:
                 _phase("write-view")
-                text = witness_document(view)
+                text = witness_document(best_view)
                 validate_witness_document(
                     load_yaml(text),
                     path=directory / "view.yaml",
@@ -2783,18 +3000,36 @@ def run_one(
                 stored = gzip.compress(text.encode("utf-8"), mtime=0)
                 _write(directory / "view.yaml.gz", stored)
                 report["view"] = {"path": "view.yaml.gz", "git_blob": git_blob(stored)}
-                straightened = [row["square"] for row in report["straightened"]]
-                _phase("measure")
-                report["measured"] = measure(n, witness, view, straightened)
                 _phase("drawing")
-                _write(directory / "drawing.svg", drawing(n, witness, view).encode("utf-8"))
+                _write(
+                    directory / "drawing.svg", drawing(n, witness, best_view).encode("utf-8")
+                )
     except _WallTimeoutError:
-        for stale in ("view.yaml.gz", "drawing.svg"):
-            (directory / stale).unlink(missing_ok=True)
-        report = _new_report(settings)
-        report["attempts"] = progress.attempts
-        report["last_phase"] = progress.last_phase
-        report["refusal"] = "wall-clock timeout; generator incomplete"
+        if timed_out_stage is not None and best_view is not None and best_report is not None:
+            report = best_report
+            report["settings"]["escalate"] = True
+            report["escalation"] = {
+                "winner": escalation_winner,
+                "tried": escalation_tried,
+                "timed_out_during": timed_out_stage,
+            }
+            text = witness_document(best_view)
+            validate_witness_document(
+                load_yaml(text),
+                path=directory / "view.yaml",
+                fallback_schema=WITNESS_SCHEMA,
+            )
+            stored = gzip.compress(text.encode("utf-8"), mtime=0)
+            _write(directory / "view.yaml.gz", stored)
+            report["view"] = {"path": "view.yaml.gz", "git_blob": git_blob(stored)}
+            _write(directory / "drawing.svg", drawing(n, witness, best_view).encode("utf-8"))
+        else:
+            for stale in ("view.yaml.gz", "drawing.svg"):
+                (directory / stale).unlink(missing_ok=True)
+            report = _new_report(settings)
+            report["attempts"] = progress.attempts
+            report["last_phase"] = progress.last_phase
+            report["refusal"] = "wall-clock timeout; generator incomplete"
     finally:
         _TIMED_RUN.reset(token)
     if wall_timeout is not None:
@@ -3162,12 +3397,18 @@ def summary(report: Mapping[str, Any]) -> str:
     drawn = measured["drawing"]
     ident = measured["identity"]
     shaded = measured["shades"]
+    soft_faces = {
+        cause: count
+        for cause, count in (drawn.get("open_faces") or {}).items()
+        if cause in regularity.SOFT and count
+    }
+    residual = f"; residual_soft {soft_faces}" if soft_faces else ""
     return (
         f"n={n} ({report['relation']}): light {drawn['light_axis']}, uneven "
         f"{drawn['uneven_axis']} of {drawn['axis']} axis, near-axis {drawn['near_axis']}; "
         f"house {shaded['house']}, stage {shaded['stage']}; totals fall "
         f"{measured['totals_fall']}; one-to-one {ident.get('one_to_one')} max move "
-        f"{ident.get('max_move')}; {report['seconds']} s"
+        f"{ident.get('max_move')}{residual}; {report['seconds']} s"
     )
 
 
@@ -3195,7 +3436,10 @@ def parser() -> argparse.ArgumentParser:
         "--contact-mode",
         choices=CONTACT_MODES,
         default=CONTACT_MODE_PAIR,
-        help="keep contacts per pair (default) or per square (Policy Row 7)",
+        help=(
+            "keep contacts per pair (default), per square (Policy Row 7), or none "
+            "(review diagnostic)"
+        ),
     )
     command.add_argument(
         "--disjunctive-corners",
@@ -3206,6 +3450,14 @@ def parser() -> argparse.ArgumentParser:
         "--from-current",
         action="store_true",
         help="start same-side placement from the layer's current same-side view when present",
+    )
+    command.add_argument(
+        "--escalate",
+        action="store_true",
+        help=(
+            "if the base pass leaves uneven/near-axis squares or fails Row 10, try stronger "
+            "per-square / disjunctive-corner / wide-trust passes and keep the best Row 10 view"
+        ),
     )
     command.add_argument(
         "--wall-timeout",
@@ -3226,6 +3478,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         from_current=args.from_current,
         mip_rel_gap=args.mip_rel_gap,
         retry_budget=args.retry_budget,
+        escalate=args.escalate,
     )
     failed = 0
     for n in args.n:

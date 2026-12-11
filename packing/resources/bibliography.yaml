@@ -6800,6 +6800,229 @@ sources:
       across n = 26–318 in six proof families (35 strict ''>'', 60 weak ''>=''), MIT licence, disclosing
       GPT-6.2 Astra / Codex under his direction. Registered as T-375 (V3/C3, S4); 60 T-180 rows, 2 V0-base
       rows (28, 42), and 9 T-362/T-367-superseded rows remain strictly excluded.'
+  - key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-08'
+    lineage: independent
+    credit: de Winter after Daniel, Deotte
+    note: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), which jlevy/squares#1163 names: exact irreducible minimal
+      side polynomials over Q, full symmetric Galois groups S_d, exact coordinate-field
+      reconstructions, and global contact-family obstructions for Evan Daniel's standing
+      packings at n = 146 (T-187, degree 2,128, height 2,489 digits, root #35 of 56,
+      S_2128, 35-tile/24-contact obstruction) and n = 293 (T-271, after Chris Deotte's
+      multi-gadget method, degree 2,717, height 3,901 digits, S_2717, infeasibility of
+      all 3 non-physical real conjugates in (3/16, 3/8), and global fold obstruction on
+      two disjoint 20-tile/18-contact sets). Design credits stay as registered; licensed
+      MIT (root LICENSE); bulk archives attachments/exact-146.zip (6,049,573 bytes) and
+      attachments/exact-293.zip (5,282,187 bytes) pinned by commit and SHA-256 only under
+      OR-18 in web/de-winter-n146-n293-exact-sides-2026-12-08/. The unrequested
+      n293-local/ directory inside exact-293.zip is outside #1163's scope.
+  - key: '[de Winter n227 exact poly 2026-12-08]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-08'
+    lineage: independent
+    credit: de Winter after Couzo, Daniel
+    note: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), which Joost de Winter's follow-up comment
+      jlevy/squares#1127#issuecomment-7530091215 names: exact primitive irreducible
+      degree-480 minimal side polynomial P_227(W) (height 616 digits, 33rd of 50 real
+      roots in (249/16, 997/64)), full symmetric Galois group S_480, coordinate-field
+      equality Q(x*, y*, z*) = Q(W*) for all 227 squares, and zero-tolerance geometry
+      for the standing T-225 packing at n = 227 (resolving the univariate degree left
+      open by T-363). Layout credits stay as registered (Joost de Winter, Francisco
+      Couzo, Evan Daniel); licensed MIT (root LICENSE plus bundled Evan-Daniel-MIT.txt);
+      archive attachments/exact-227-polynomial.zip (193,286 bytes) pinned by commit and
+      SHA-256 only under OR-18 in web/de-winter-n227-exact-poly-2026-12-08/.
+  - key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-09'
+    lineage: builds-on-project
+    credit: de Winter after wlo2, Hosono, Tokoharu, Ozden, Levy
+    short_credit: de Winter after wlo2, Hosono et al.
+    note: >-
+      JoostdeWinter/square-packing at db4638ed694dfc9376e94732127ec80571ec5166
+      (2026-12-09T21:43:57Z), reported in jlevy/squares#1177, archive
+      attachments/n31-wall-extension.zip (133,502 bytes, SHA-256
+      c5288abb90b299be802a13c3c109aef72aa23f0681dcb4f912a6caf2020b8769, pinned by commit
+      and SHA-256 under OR-18): concentric wall-crossing extension of wlo2's T-366
+      measure (sources/n31-wlo2.json.gz, byte-identical to retained T-366 candidate)
+      with mass raised to 31 - 10^-9, proving s(31) > 11956481/2000000 = 5.9782405.
+      Repository LICENSE is MIT (Joost de Winter); archive carries LICENSE-wlo2.md and
+      HOSONO-LICENSE. Issue credits GPT 6.2 and README names OpenAI Codex under Joost
+      de Winter's direction. Review packet in web/de-winter-n31-1177-review-2026-12-09/.
+  - key: '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-10'
+    lineage: independent
+    credit: de Winter after Hosono
+    note: >-
+      JoostdeWinter/square-packing at 90dbab52f0b01a1b2755e321c5c380f7a94368ec
+      (2026-12-10T17:47:33Z), reported in jlevy/squares#1185, archive
+      attachments/lower-161-188.zip (1,119,235 bytes, SHA-256
+      3e1b9791b54ad713376b4528c0a48df89796b302b0d9f2f5ff63fb0e7cd0308e, pinned by commit
+      and SHA-256 under OR-18): slit densities proving s(161) > 128646284261/10000000000
+      = 12.8646284261 and s(188) > 346612557/25000000 = 13.86450228. Repository LICENSE
+      is MIT (Joost de Winter). Issue credits OpenAI GPT 6.2 Sol under Joost de Winter's
+      direction. Blind clean-room Stage 4 review packet in
+      web/de-winter-n161-n188-1185-review-2026-12-10/ decides both final densities over
+      the whole pose space with zero T-375 dependency.
+  - key: '[de Winter n20 restricted 1055 2026-11-21]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-21'
+    lineage: independent
+    credit: de Winter
+    note: >-
+      JoostdeWinter/square-packing at dad9c3fd3443bcb9f8950bc302445bdf1e3fbbcc, archive
+      attachments/n20-proof-499755.zip (1,425,895 bytes, SHA-256
+      475d7ef50e21ce4a83cfb4c8415c9e9852d619beeade5c4c8745c2c963d6c867, pinned by commit
+      and SHA-256 under OR-18), reported in jlevy/squares#1055#issuecomment-7058955337:
+      pure-Python MIT-licensed restricted orientation theorems for n = 20
+      (common-orientation across all angles, n20-one-axis-equal-magnitude on
+      0 <= tan(theta/2) <= 1/24, and the small-equal-tilt sub-lemma on
+      0 < tan(theta/2) <= 1/24). Submitter identifies GPT6.2 Astra under Joost de
+      Winter's direction. Unrestricted #1055 lower bounds (s(20) > 4.95 and
+      s(20) > 4.99755) and [1/24, 23/25] large-angle claims remain strictly blocked on
+      unlicensed Mira-Cult/math@78bec6aa files and are excluded from this citation.
+  - key: '[wlo2 s31 exact proof 2026-12-03]'
+    authors:
+    - wlo2
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-03'
+    lineage: independent
+    credit: wlo2 after Bentz, Mira Cult, de Winter, chelokot
+    ai_assistance:
+      sentence: >-
+        docs/AI_ASSISTANCE.md states that Claude (Anthropic) agents in Claude Code devised
+        the box form, guards, search, programs, and Lean proofs under wlo2’s direction,
+        with no human audit.
+      marker: Claude (Anthropic)
+      anchor: T-382
+    note: >-
+      wlo2/s31-exact-proof at c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9 (tag
+      claim-2026-12-03), submitted on jlevy/squares#1132: reports s(31) = 6 (the k = 6
+      case of s(k^2 - 5) = k) via Stromquist box form, Bentz's 33-mark cover, 273 mirror
+      orbits, 8,979,920 leaves, and Mira Cult's C++17 exclusion kernel
+      (Mira-Cult/math@78bec6aacebf304d942a9225e16c2f18165778ff, no open-source licence;
+      pinned by commit and digest only, zero unlicensed source copied) replayed by the
+      producer in 230.0 CPU-h on an Apple M4, plus a conditional Lean 4.36.0 assembly
+      (P6.s31_eq_six_except, 81 native_decide axioms, open hypotheses claims and rest on
+      class 1fffffcff). Licensed MIT (code, Lean, data) and CC BY 4.0 (docs, receipts)
+      for wlo2's files, Apache-2.0 for ported Geometry.lean; bulk archives
+      data/cases.json.xz (22.8 MB), data/parts.tar.xz (63.8 MB), and release asset
+      n31_replay_out.zip (518 MB) kept out of Git per OR-18. Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md with clean-room checkers
+      and receipts in web/wlo2-n31-1132-review-2026-12-06/.
+  - key: '[Mira Cult n18 exact proof 2026-11-20]'
+    authors:
+    - Mira Cult
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-20'
+    lineage: independent
+    ai_assistance:
+      sentence: >-
+        The source states that GPT-6.2 Astra developed the lower bound and exact
+        construction under Mira Cult’s direction, and a separate OpenAI model review reran
+        the seven certificate groups.
+      marker: GPT-6.2 Astra
+      anchor: T-383
+    note: >-
+      Mira-Cult/math folder notes/geometry/unit-square-packing-18/ at commit
+      78bec6aacebf304d942a9225e16c2f18165778ff (2026-11-20T16:11:46Z), submitted on
+      jlevy/squares#1050: reports s(18) = (7 + sqrt(7))/2 via a 21-mark cover on
+      [0, 4.822876]^2, 187 orbits (181 refuted in 235 terminals, 6 kept cases closing in
+      193 guard terminals), and a six-tilt exact Q(sqrt 7) construction alongside
+      Hämäläinen's eight-tilt layout. No open-source licence on Mira-Cult/math: pinned by
+      commit and digest only, zero unlicensed source copied; only the factual coordinate
+      file six-tilt18.json (775 bytes) is retained in web/mira-cult-n18-construction-2026-11-20/.
+      Source README prints a wrong decimal from the tenth place (4.822875655286... vs
+      4.82287565553229...). Blind Stage 4 review in
+      docs/project/reviews/review-2026-11-20-mira-1050-n18.md with checkers and receipts
+      in web/mira-cult-n18-1050-review-2026-11-20/.
+  - key: '[Li n26 exact proof 2026-11-27]'
+    authors:
+    - Michael Lingzhi Li
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-27'
+    lineage: independent
+    ai_assistance:
+      sentence: >-
+        The source states that Claude models (Fable 5.2 and Opus 5.5) devised the strategy
+        and wrote the programs, specifications, and Lean proofs under Michael Lingzhi Li’s
+        direction, and GPT-6.2 Astra reviewed the release, with no human proof audit.
+      marker: Claude models
+      anchor: T-384
+    note: >-
+      MichaelLLi/packing-26-unit-squares at 62c2534d67872d16757482f12a92a4a87c42ed75 (tag
+      claim-2026-11-26) and 00d2fe1a (tag replay-complete-2026-11-27), submitted on
+      jlevy/squares#1114 (MIT licence): reports s(26) = (7 + 3*sqrt(2))/2 (meeting
+      Friedman's 1997 packing) via a 30-mark cover on [0, 28107/5000]^2, 13,755 orbits
+      (13,704 exclusions + 51 side cases through a 15-square lemma), plus three strict
+      lower bounds s(26) > 28/5, > 279/50, and > 1113/200. Bulk h1 tree certificates
+      (8.49 GB, 226 trees) and 51 side-case problem files are unpublished, so
+      lean/Final/S26.lean cannot compile from the release, and full 4-board regeneration
+      (~150-250 CPU-h) is above repository compute policy. Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-02-li-1114-n26.md with checkers and receipts in
+      web/li-n26-1114-review-2026-12-02/.
+  - key: '[Lee HOL Light square packing 2026-12-03]'
+    authors:
+    - Lee
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-03'
+    lineage: independent
+    credit: Lee after Jatloe, Gurevitch, Lewis, Ahmed, Stromquist, Gobel, Friedman
+    short_credit: Lee after Jatloe, Gurevitch et al.
+    note: >-
+      hol-light-family/SquarePacking at 5507e1c4915593ad19f65afc483e48d3a054db5e
+      (2026-12-03), by Juneyoung Lee, tracked by jlevy/squares#1142: pure-kernel
+      zero-native_decide HOL Light formalizations of s(12) = 4 (SQUARE_PACKING_SIDE_12,
+      PACKS_12, porting Jatloe et al.'s T-245, plus independent 7943/2000 <= s(12) <= 4
+      check), s(10) = 3 + sqrt(2)/2 (SQUARE_PACKING_SIDE_10, PACKS_10, repairing a gap in
+      Stromquist 2003 Steps 3 and 4 via Stromquist 1984 Memo II rotated inner pair), and
+      s(5) = 2 + sqrt(2)/2 (SQUARE_PACKING_SIDE_5, PACKS_5). No licence file (all rights
+      reserved): pinned by commit and digest only, zero unlicensed source copied. No
+      committed make.log at 5507e1c4 and no AI-assistance disclosure stated. Blind Stage 4
+      review in docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md.
+  - key: '[Karakuş strip measure Lean 2026-11-29]'
+    authors:
+    - Karakuş
+    year: 2026
+    venue: GitHub
+    dated: '2026-11-29'
+    lineage: independent
+    note: >-
+      Hakkush-07/square-packing at 07ca71838f80616c9dafb20c8385cfc28ef3f78a (2026-11-29,
+      "add s(k^2-1)=k paper and formalization"), by Hakan Karakuş (Hakkush-07), tracked
+      by jlevy/squares#1144: Lean 4.36.0 / Mathlib fc4f59e5 formalization (Apache-2.0 for
+      Lean source, CC BY 4.0 for manuscripts) adding 8 StripMeasure modules (1,046 new
+      lines) proving rectangle_bound, minimumSide_lower (T-083 for every nonsquare
+      N >= 8), and minimumSide_sq_sub_one (T-084 for every k >= 2), with purely algebraic
+      Proposition 5.1 and 6 #guard_msgs axiom assertions. README.md states: "ChatGPT
+      assisted in developing the mathematical argument. Codex assisted with the Lean
+      formalization." No committed build log at 07ca7183; awaits ~1-2 min local Lean
+      4.36.0 build. Blind Stage 4 review in
+      docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -6870,3 +7093,6 @@ credited_names:
   Jiahao He: He
   wlo2: wlo2
   Michael Lingzhi Li: Michael Lingzhi Li
+  Mira Cult: Mira Cult
+  Juneyoung Lee: Lee
+  Hakan Karakuş: Karakuş

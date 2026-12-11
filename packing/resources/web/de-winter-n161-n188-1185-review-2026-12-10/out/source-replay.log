@@ -1,0 +1,32 @@
+All file checksums passed.
+Running lower/inset_mix.py --parent-component A
+source replayed 315 checks
+PASS inset donor component A 161 643/50 80719462809020907/501918556000000
+Running lower/inset_mix.py --parent-component R
+PASS inset donor component R 161 643/50 80609040726700907/501918556000000
+Running lower/inset_fit.py --replay-step state/inset-fit-proofs/161_128641284261_10000000000_fb8208cb381f5421.json
+PASS fitted inset extension 161 128641284261/10000000000
+Running lower/inset_lift.py --geometry-only state/inset-lift-fields/a4cbe5181f0445b6c645.proof.json
+marker lift 161 12.8641284261 q 0.996 markers 44 added 0.043999999999897454 reserve 0.1276689605473365
+PASS geometric step of pointwise rectangle lift 161 128641284261/10000000000 a4cbe5181f0445b6c6452603435b274de8f77e1619e640123ffc292a908c11e1
+Running lower/dec09_lift_check.py --verify-step state/lower-lift-slit-proofs/n161-6.json
+cover 0,1 0 closed 192 open 0
+cover 1,1 0 closed 178 open 0
+PASS lifted-slit step 161 128646284261/10000000000
+PASS s(161) > 128646284261/10000000000
+Running lower/inset_mix.py --parent-component E
+PASS inset donor component E 188 693/50 376735009573578527/2007674224000000
+Running lower/inset_fit.py --replay-step state/inset-fit-proofs/188_346605057_25000000_85e864513216e81c.json
+PASS fitted inset extension 188 346605057/25000000
+Running lower/inset_lift.py --geometry-only state/inset-lift-fields/5277a2783e54aa9be088.proof.json
+marker lift 188 13.86420228 q 0.996 markers 48 added 0.02879999999993288 reserve 0.04342159986833122
+PASS geometric step of pointwise rectangle lift 188 346605057/25000000 5277a2783e54aa9be088e4a930c2068dcb9050a82081dbcaf39de88eb80a4389
+Running lower/dec09_lift_check.py --verify-step state/lower-lift-slit-proofs/n188-transfer-2.json
+cover 0,1 0 closed 212 open 0
+cover 1,1 0 closed 212 open 0
+PASS lifted-slit step 188 346612557/25000000
+PASS s(188) > 346612557/25000000
+
+real	66m26.969s
+user	65m10.803s
+sys	0m10.573s

@@ -1,0 +1,3 @@
+K1 None ['DECIDED', 'DECIDED', 'DECIDED', 'DECIDED', 'DECIDED'] ['DECIDED', 'DECIDED', 'REFUTED']
+K2a True {'none_removed': 0, 'first_tangent_leaf': 4096, 'last_level0_leaf': 3551, 'deepest_leaf': 1024, 'middle_leaf': 4096, 'all_leaves': 1211871}
+# stopped here by the lane with SIGTERM, 14 minutes into K3a; the interpreter's shutdown traceback is not kept

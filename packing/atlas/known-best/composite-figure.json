@@ -802,7 +802,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"6","minimal_polynomial":"s - 6 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(31) ≥ 5.977880","evidence":["E-de-winter-1060-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"5.97788"},
+        "lower": {"correction":false,"display":"s(31) ≥ 5.978240","evidence":["E-n031-de-winter-1177-review-wall-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"5.9782405"},
         "n": 31,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -4246,7 +4246,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"13","minimal_polynomial":"s - 13 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(161) ≥ 12.863800","evidence":["E-de-winter-1060-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"12.8638"},
+        "lower": {"correction":false,"display":"s(161) ≥ 12.864628","evidence":["E-n161-n188-de-winter-1185-review-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"12.8646284261"},
         "n": 161,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
@@ -4962,7 +4962,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"14","minimal_polynomial":"s - 14 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(188) ≥ 13.863700","evidence":["E-de-winter-1060-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"13.8637"},
+        "lower": {"correction":false,"display":"s(188) ≥ 13.864502","evidence":["E-n161-n188-de-winter-1185-review-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"13.86450228"},
         "n": 188,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
