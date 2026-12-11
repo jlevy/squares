@@ -3058,3 +3058,62 @@ repositories:
       three catalogue files. The "square" of its title is a direct square of groups, and
       the "packing" its manuscript speaks of is of sections inside a group. Zero
       square-packing files changed; nothing to import.
+  # The watch reads of 11 December 2026, lane t1211h (think-4wyr).
+  - url: https://github.com/MichaelLLi/packing-26-unit-squares
+    read_through: 249c2d997b7611b0a71c18b5749911c8e713a864
+    read_on: '2026-12-11'
+    bead: think-qc5k
+    note: >-
+      Three commits of 11 December (14:21:43Z to 14:46:32Z) past the 23f8aac3 read, the
+      author's answer to the stage 4 review of 2 December of jlevy/squares#1114 (T-384).
+      3a926a98 adds 549 files and changes eight documents: the 83 problem files of the
+      trees (endgame/specs, trees_f2/specs, open_case/specs) with their drivers and grid
+      scripts, the digest list of the 177 stored trees of agent h1, which it says are
+      assets of the release h1-trees-2026-12-11, lean/verification/ with the build log of
+      Final/S26.lean, the output of #print axioms s26 and a build receipt,
+      scripts/rebuild_lean_facts.py with the 445 tree-fact sources, a table of the
+      certificate each Lean fact was compiled from (92 differ from the case table), the
+      381 leaf-domain files of agent f1 and a test that the board marks are distinct.
+      fbe39f22 adds docs/RESPONSE_TRACKER_REVIEW_2026-12-02.md, which answers findings F1
+      to F8 and questions 1 to 8 of the review one by one and keeps F8 (one model family)
+      as a limitation, and the summary of a replay of three cases from a fresh clone.
+      249c2d99 rewords one paragraph of REVIEW_GUIDE.md. No claim changes and no new
+      bound, packing or value is stated: by its own words the update supplies inputs and
+      records and adds no independent check. README.md, REVIEW_GUIDE.md, STATUS.md and
+      claims.yaml now give 408 certificates with a split and 3,102 leaves for the side
+      cases. The commits the record cites, 62c2534d and 00d2fe1a, are ancestors of the
+      head, and independent_check/e1check.cpp, which verifiers.yaml pins at 62c2534d,
+      keeps its blob. The release assets were not read, and no comment on #1114 announces
+      the update. Nothing was run or imported. Whether the head is pinned, the review's
+      findings are re-read against it and T-384's rungs move is think-qc5k's, beside
+      think-ie0h.
+  - url: https://github.com/wand125/square-packing
+    read_through: 7c3e68ec3fa770afd5f46cc501802ea65af34321
+    read_on: '2026-12-11'
+    note: >-
+      One commit of 11 December (14:38:15Z) past the 4019a83 read, "Themes: note
+      Hakkush-07's cube and hypercube results, add s3(25) = s3(26) = 3", on four files:
+      docs/data/about.json, docs/data/themes.json, problems/cubes-in-cube/README.md and
+      problems/cubes-n-dim/README.md. It links Hakkush-07/square-packing from the site's
+      list and from three themes, lists the source's own s3(25) = s3(26) = 3 of October
+      on the cubes theme, and says Hakkush-07 proves in Lean s3(n) = 3 for 22 <= n <= 27
+      and that k^d - 1 unit d-cubes need a d-cube of side k, the first of which the source
+      says it rebuilt at that repository's commit 3def015a. Under the closed theme of s(k^2 - 3) = k it adds one line: that
+      Hakkush-07 derives s3(k^3 - 4) = k from it. All of it concerns unit cubes in a cube
+      or in higher dimension, outside unit squares in a square; the one theme on squares
+      gains a pointer and no statement about squares. No certificate, checker or
+      lower-bound file changes, and no path a packet retains is touched. Nothing to
+      import.
+  - url: https://github.com/jlevy/squares
+    read_through: 222a03e4696895ee34879c94bb64a598e5675ea7
+    read_on: '2026-12-11'
+    note: >-
+      Main through #1205: the twelve commits of 11 December past the 8324d45 read, the
+      merged pull requests #1202, #1203, #1206 and #1205 with their branches. #1202 and
+      #1206 each record watch reads in intake-watch.yaml alone. #1203 registers T-389,
+      the exact degree-8 side and four-fold symmetric form of T-347's packing at 209 from
+      issue #1194, with its packet evand-1194-n209-exact-2026-12-11. #1205 registers
+      T-390, de Winter's upper bounds at 298 and 264 from issue #1198, with its packet
+      de-winter-1198-n298-n264-2026-12-11, adopts both as houses and regularizes them at
+      the same sides. Both results were reported on issues this record already holds and
+      main retains all of it. Nothing to import.
