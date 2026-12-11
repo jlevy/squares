@@ -3765,6 +3765,81 @@ RESULTS: dict[str, Prose] = {
         ),
         diversity="by a Gemini agent, a distinct model family from OpenAI GPT-6.2 Astra",
     ),
+    "T-390": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1198](https://github.com/jlevy/squares/issues/1198) "
+            "(filed by GitHub account `JoostdeWinter641`; review finding F7), pinned at "
+            "[JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7)"
+        ),
+        producer_route=True,
+        ai=(
+            "Issue 1198 and both folder READMEs disclose that the search, optimization, "
+            "high-precision solution, rational certificates, repository files, checks and "
+            "figures were produced with Claude Opus 5.5 (Anthropic) under Joost de Winter’s "
+            "direction."
+        ),
+        routes=(
+            "The first route, `sqpack`’s rational witness verifier, reproduces the "
+            "`packing-witness verify --rational-backend gmp` run reported on the issue; "
+            "the two maintained routes share certificate parsing, exact rational arithmetic "
+            "and separating axes with each other, while the 11 December review’s clean-room "
+            "checker shares no code with either route or the source. The source’s own "
+            "`verify_exact.py` and `check_area.py` were replayed in isolation during the "
+            "review and both printed `OK`."
+        ),
+        lineage_at={
+            298: (
+                "The folder’s `README.md` describes a construction descending from T-333 "
+                "(n = 299, itself after Asterios Panoras’s Kaggle compilation and notebooks "
+                "by prvsiyan, areebbb, jazivxt and alexchilton) by mirroring one half across "
+                "a diagonal, followed by local search, linear-program refinement and a "
+                "340-digit contact-equation solve. Measured here and by the 11 December "
+                "review, it is a new arrangement against T-101: no symmetry pairs nearest "
+                "centres one to one, and the optimal assignment moves 202 of 298 squares "
+                "beyond a tenth. The exact side is $1.294204 \\times 10^{-3}$ below T-101 "
+                "($7.3 \\times 10^{15}$ times T-101’s contraction margin of "
+                "$1.778 \\times 10^{-19}$, `within_margin: false`), with its own contraction "
+                "margin $1.678 \\times 10^{-59}$ (binding pair 112 and 168). Cats and boxes’s "
+                "side-only Kaggle entry $17.776880389376$ (28 October 2026) lies "
+                "$7.08 \\times 10^{-11}$ above this side without coordinates. Both files are "
+                "MIT licensed at the pin."
+            ),
+            264: (
+                "The folder’s `README.md` describes a construction starting from an earlier "
+                "stage of the 298-square packing (descending from T-333, n = 299) placed in "
+                "a smaller container and mirrored across a diagonal, followed by local "
+                "search, linear-program refinement and a 340-digit contact-equation solve. "
+                "Measured here and by the 11 December review, it is a new arrangement "
+                "against T-355, T-346, T-343, T-308 and T-370: no symmetry pairs nearest "
+                "centres one to one, and the optimal assignment moves 95 of 264 squares "
+                "beyond a tenth against T-355. The exact side is $1.879775 \\times 10^{-3}$ "
+                "below T-355 ($1.1 \\times 10^{54}$ times T-355’s contraction margin of "
+                "$1.677 \\times 10^{-57}$, `within_margin: false`), with its own contraction "
+                "margin $1.577 \\times 10^{-59}$ (binding pair 12 and 44). Side-only Kaggle "
+                "leaderboard entries are noted as context without coordinates "
+                "($16.770288527750$ by Cats and boxes, $3.48 \\times 10^{-11}$ above; "
+                "$16.768613161386$ by bbarclay6, $1.675 \\times 10^{-3}$ below). Both files "
+                "are MIT licensed at the pin."
+            ),
+        },
+        third_route=(
+            ", and the 11 December review’s clean-room checker, written and frozen using "
+            "only the Python 3.14 standard library before any source script or README was "
+            "read, decided every unit-square norm, every wall inequality and every pair "
+            "in exact `fractions.Fraction` arithmetic by both separating edge normals "
+            "without distance filter and exact Sutherland–Hodgman convex polygon clipping, "
+            "confirmed both JSON and YAML forms encode the exact same packing, and passed "
+            "all 62 synthetic self-tests and all 90 pre-declared controls per count"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1198), of the same system family as the producer’s "
+            "disclosed Claude Opus 5.5 assistance (finding F8), separated by clean-room "
+            "code frozen before any source script was read"
+        ),
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -5165,15 +5240,13 @@ CREDITS: dict[int, Credit] = {
         (DE_WINTER,),
         "Joost de Winter’s quadratic certificate of Sergio Fernández Rubio’s packing",
     ),
-    # T-343 refines the T-308 packing and retains its finder and improvement credit.
-    # T-346 (7 December 2026, think-5wwa) compacted T-343; T-355 (7 December 2026,
-    # think-g2jf) supersedes T-346 with Joost de Winter's refinement of T-343's arrangement
-    # (#1127 Part 2), re-optimizing both centres and angles (633.09x T-343's margin).
+    # T-355 (7 December 2026) superseded T-346 at 264; T-390 (11 December 2026,
+    # think-79k7) supersedes T-355 with Joost de Winter's new arrangement descending
+    # from T-333 (n = 299), 1.880e-3 below T-355.
     264: Credit(
-        (KODAJ,),
-        (JOEGUN, OZDEN, DE_WINTER),
-        "Joost de Winter’s refinement of Tomáš Kodaj’s packing as JoeGun and Doğa Özden "
-        "refined it",
+        (DE_WINTER,),
+        (),
+        "Joost de Winter’s new arrangement descending from T-333 (n = 299)",
     ),
     267: _couzo("Xu"),
     # T-289 (adopted on 11 November 2026), Doğa Özden's issue 945: a new arrangement relative
@@ -5285,6 +5358,13 @@ CREDITS: dict[int, Credit] = {
         (DE_WINTER,),
         "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing (with 66 "
         "lower squares from Asterios Panoras’s compilation)",
+    ),
+    # T-390 (11 December 2026, think-79k7): Joost de Winter's issue 1198 new arrangement
+    # at 298 descending from T-333 (n = 299), 1.294e-3 below T-101.
+    298: Credit(
+        (DE_WINTER,),
+        (),
+        "Joost de Winter’s new arrangement descending from T-333 (n = 299)",
     ),
     # T-263 (adopted on 4 November 2026), Doğa Özden's further arrangement of issue 893 of
     # T-258's packing, one to one with it under the identity (the 4 November review): the

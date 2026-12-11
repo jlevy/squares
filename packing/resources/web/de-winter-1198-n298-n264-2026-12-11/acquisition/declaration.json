@@ -1,0 +1,41 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-1198-n298-n264-2026-12-11",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7",
+  "source_commit": "62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7",
+  "retrieved_at_utc": "2026-12-11T10:09Z",
+  "git_scope": "A sparse blobless clone of JoostdeWinter/square-packing, a watched repository, checked out at commit 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7 (committed 2026-12-11T06:20:26Z, 'Name the model in the n = 298 and n = 264 write-ups', following 76994f4b9e71ee84abaccd52a877f3a1e31a5c7a at 2026-12-11T06:19:13Z, 'Add packings for n = 298 and n = 264'), the pin named in jlevy/squares#1198 (filed 2026-12-11T06:22:44Z by GitHub account JoostdeWinter641, credit name Joost de Winter; bead think-79k7) and accepted by Stage 4 review PR #1200 (docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md). The scope is the root LICENSE and the n298/ and n264/ folders. LICENSE (MIT, 1,072 bytes) is retained under source/LICENSE. The exact certificates (n298/n298_exact.json, n264/n264_exact.json), corner witnesses (n298/n298_witness.yaml, n264/n264_witness.yaml), folder READMEs, REGISTRATION.md and SHA256SUMS are retained; the two JSON certificates and two YAML witnesses are stored as deterministic gzip under OR-18. Both folders' verify_exact.py and check_area.py are byte-identical to the copies retained by de-winter-s90-64d5ee7-2026-11-15 and are pinned against those copies without execution; the raster figures and 250-digit numerical solution files are pinned by digest only. No source program ran in writing this packet.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7 (1,072 bytes, byte-identical to the LICENSE retained by de-winter-upper-bounds-227-229-260-2026-10-17); the root README states all files are released under MIT and neither n298/ nor n264/ declares another licence. Both packings descend from T-333 (n = 299), whose own source says it took slices of public Kaggle packings in Asterios Panoras's compilation (prvsiyan, areebbb, jazivxt, alexchilton); no file of those is in the repository.",
+  "claims": [
+    "n298/n298_exact.json states 298 unit squares as centre and unit edge direction rows of exact rationals, with exact rational side 88884401946526105835859311191476457534534332630668167275071790170965979526105835859311191476457534534332630668167275071706286564033 / (5 * 10^129), terminating at 130 decimal places as 17.776880389305221167171862238295291506906866526133633455014358..., whose 12-place ceiling is 17.776880389306. n298/n298_witness.yaml states the exact same 298-square packing as a Witness/v2 document of rational corners. Issue #1198 notes the prior register side 17.77817459305202 (T-101, verified ceiling 17.77817459305203), a reduction of 0.001294, and notes Cats and boxes's uncoordinated Kaggle score 17.776880389376 (28 October 2026), 7.1e-11 above this side.",
+    "n264/n264_exact.json states 264 unit squares as centre and unit edge direction rows of exact rationals, with exact rational side 41925721319287932840597853897229423100629330284234605631086979943174782287932840597853897229423100629330284234605631086940517453463 / (25 * 10^128), terminating at 130 decimal places as 16.770288527715173136239141558891769240251732113693842252434791..., whose 12-place ceiling is 16.770288527716. n264/n264_witness.yaml states the exact same 264-square packing as a Witness/v2 document of rational corners. Issue #1198 notes the prior register side 16.7721683022601861 (T-355), a reduction of 0.00188, and notes uncoordinated Kaggle leaderboard values 16.770288527750 (Cats and boxes, 3.5e-11 above) and 16.768613161386 (bbarclay6, 0.0017 below).",
+    "Both folders describe the construction descending from T-333 (n = 299) by mirroring one half across a diagonal and running local search, LP refinement and 340-digit contact-equation solves, and disclose that the search, optimization, high-precision solution, rational certificates, repository files, checks and figures were produced with Claude Opus 5.5 (Anthropic) under Joost de Winter's direction. No global or formal local optimality or rigidity is claimed. Those statements are the author's; no source program ran in writing this packet."
+  ],
+  "scope": [
+    "LICENSE",
+    "n298",
+    "n264"
+  ],
+  "pinned_only": [
+    {
+      "match": "n*/verify_exact.py",
+      "reason": "The folder's separating-axis checker, byte-identical to n90/verify_exact.py retained by de-winter-s90-64d5ee7-2026-11-15; never executed in writing this packet.",
+      "identical_to": "packing/resources/web/de-winter-s90-64d5ee7-2026-11-15/source/n90/verify_exact.py"
+    },
+    {
+      "match": "n*/check_area.py",
+      "reason": "The folder's clipped-area checker, byte-identical to n90/check_area.py retained by de-winter-s90-64d5ee7-2026-11-15; never executed in writing this packet.",
+      "identical_to": "packing/resources/web/de-winter-s90-64d5ee7-2026-11-15/source/n90/check_area.py"
+    },
+    {
+      "match": "n*/*.png",
+      "reason": "Raster figures of the packings, which decide nothing; pinned by digest only."
+    },
+    {
+      "match": "n*/*_solution_250_digits.txt",
+      "reason": "250-digit numerical contact-equation solution, not an exact certificate; pinned by digest only."
+    }
+  ]
+}

@@ -525,6 +525,7 @@ def test_the_574_algebraic_sides_against_the_case_records() -> None:
     # T-319, below it. On 21 November 2026, T-335 moved n109 below the algebraic side
     # from PR #574. T-344 does the same at n202 with the GeiserX quadratic certificate.
     # On 7 December 2026 (think-kfx0), T-349 moved n234 below PR #574's (29 + sqrt(7))/2.
+    # On 11 December 2026 (think-79k7), T-390 moved n298 below PR #574's 10 + (11/2)sqrt(2).
     # The remaining sides are at or below their cases.
     assert {n for n, row in rows.items() if row["case"]["verified_relation"] == "above"} == {
         109,
@@ -535,6 +536,7 @@ def test_the_574_algebraic_sides_against_the_case_records() -> None:
         234,
         260,
         262,
+        298,
         299,
         302,
     }
@@ -556,12 +558,18 @@ def test_the_574_algebraic_sides_against_the_case_records() -> None:
             rows[n]["case"]["reported_source_key"]
             == "[de Winter rational enclosures 1063 2026-11-21]"
         )
-    for n in (109, 147, 202, 260, 262, 299):
+    # The pass of 11 December 2026 (think-79k7) moved 298 to Joost de Winter's
+    # issue-1198 rational packing (T-390), lower again.
+    assert (
+        rows[298]["case"]["reported_source_key"]
+        == "[de Winter n298 n264 upper bounds 1198 2026-12-11]"
+    )
+    for n in (109, 147, 202, 260, 262, 298, 299):
         assert rows[n]["case"]["reported_relation"] == "above"
     assert all(
         row["case"]["verified_relation"] in {"equal", "below"}
         for n, row in rows.items()
-        if n not in {109, 147, 202, 227, 229, 234, 260, 262, 299, 302}
+        if n not in {109, 147, 202, 227, 229, 234, 260, 262, 298, 299, 302}
     )
     # 207 was below every other report until its side became the house there.
     assert sorted(n for n, row in rows.items() if row["below_every_other"]) == []

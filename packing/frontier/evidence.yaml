@@ -73606,3 +73606,170 @@ evidence:
       rigidity (twelve squares in three orbits still translate alone by 1e-30; review F3),
       or global optimality for s(209).
     source_reviewed: '2026-12-11'
+
+  - id: E-de-winter-1198-upper-report
+    claim: upper-bound
+    scope:
+      n_values: [264, 298]
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    certificate: packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n298/n298_exact.json.gz
+    replay_status: not-attempted
+    verifiers: []
+    source_reviewed: '2026-12-11'
+    limitations: >-
+      Joost de Winter's issue #1198 submission (filed by GitHub account JoostdeWinter641;
+      review finding F7) at JoostdeWinter/square-packing@62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7
+      (MIT licensed by root LICENSE), reporting exact rational centre-direction certificates
+      n298/n298_exact.json and n264/n264_exact.json and identical Witness/v2 corner twins
+      n298/n298_witness.yaml and n264/n264_witness.yaml, disclosing Claude Opus 5.5
+      (Anthropic) assistance under Joost de Winter's direction. The source folders include
+      verify_exact.py and check_area.py and report packing-witness verify --rational-backend
+      gmp VERIFIED. No source program ran in writing the import packet; the maintained replay
+      and the blind Stage 4 review have separate evidence.
+
+  - id: E-de-winter-1198-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [264, 298]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    certificate: packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n298/n298_exact.json.gz
+    replay: >-
+      The 11 December maintained import replay retained in
+      packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/exact-certification.json.xz:
+      n298/n298_exact.json and n264/n264_exact.json read through the center-direction-json
+      adapter with n298/n298_witness.yaml and n264/n264_witness.yaml confirmed identical
+      through witness-corners-opposite, 6 jobs across both maintained exact routes
+      (473,814 pair decisions, 144.52 route CPU seconds). Both routes accepted both
+      certificates at exact wall clearance 0 and least pair gaps just below 1e-60, and
+      refused the duplicate-square and outside-container controls for both counts. The
+      retained sharp-controls-n264.json and sharp-controls-n298.json record all sharp
+      controls as expected, at exact contact and 1e-30 beyond it.
+      packing-witness verify --rational-backend gmp also returned VERIFIED on both witness
+      files (44,253 and 34,716 pairs).
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    independence:
+      coverage:
+        extent: full
+        unit: Both certificates (n = 264 and n = 298), every square, wall and pair on both maintained routes.
+        checked: 2
+        of: 2
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          The project's earlier verification and import lanes. Their individual tiers and
+          reasoning settings are unrecorded.
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: false
+        note: >-
+          The issue reports running packing-witness verify --rational-backend gmp, which is
+          the first maintained route (V-sqpack-verify), and both the source (Claude Opus
+          5.5) and the maintained routes were written with Claude (Anthropic). The two
+          maintained routes share parsing, exact rational arithmetic and separating axes
+          with each other; the blind Stage 4 review uses separate clean-room code.
+    limitations: >-
+      The first maintained route reproduces the source's packing-witness verify run, and the
+      two maintained routes share certificate parsing, exact rational arithmetic and
+      separating axes with each other. Both producer and maintained routes belong to the
+      Claude (Anthropic) system family (finding F8). The separately retained Stage 4 review
+      uses independent standard-library code frozen clean-room and also decides separation
+      by exact Sutherland-Hodgman polygon clipping.
+    source_reviewed: '2026-12-11'
+
+  - id: E-de-winter-1198-review-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values: [264, 298]
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+    certificate: packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n298/n298_exact.json.gz
+    replay: >-
+      The accepted blind Stage 4 review's CPython 3.14.7 run on 11 December 2026 (python -I,
+      standard library only), retained in
+      packing/resources/web/de-winter-1198-review-2026-12-11/out/check-n298.json and
+      check-n264.json. r1198_check.py returned VALID on all four files (both JSON and YAML
+      forms for n = 298 and n = 264) and confirmed both forms encode the exact same packing
+      in exact corner order: all 298 and 264 unit norms, all 1,192 and 1,056 wall
+      inequalities (58 and 52 exact wall contacts), and all 44,253 and 34,716 pairs were
+      decided in exact fractions.Fraction arithmetic by both separating edge normals (no
+      distance filter) and exact Sutherland-Hodgman convex polygon clipping, with zero
+      disagreements, 62/62 synthetic self-tests passed, and 90 pre-declared controls per
+      count (66 must-accept/refuse all as expected, 24 probes, 0 unexpected). Maintained
+      contraction-margin and measure-identity receipts confirmed new arrangements and
+      within_margin: false against T-101 and T-355.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1198-review-exact
+    independence:
+      coverage:
+        extent: full
+        unit: Both certificates (n = 264 and n = 298) in both JSON and YAML forms, every square, wall and pair by both clean-room methods.
+        checked: 2
+        of: 2
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          blind Stage 4 mathematical review lane r1198 (think-79k7), model tier "fable";
+          reasoning setting unrecorded
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Issue #1198 discloses Claude Opus 5.5 (Anthropic) assistance; reviewer lane r1198
+          is also a Claude (Anthropic) agent (finding F8), separated by clean-room code
+          frozen before any source script or README was read and sharing no code with the
+          source or repository verifiers.
+    independence_record: docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md
+    external_review:
+      state: informally-verified
+      date: '2026-12-11'
+      reviewed_by: Claude AI agent, blind Stage 4 review lane r1198 (think-79k7)
+      note: >-
+        Accepted: complete finite feasibility at both exact rational sides terminating at
+        130 decimal places (12-place ceilings 17.776880389306 at n = 298 and
+        16.770288527716 at n = 264), both JSON and YAML forms identical, 62/62 self-tests
+        and 90 controls per count with zero unexpected outcomes, zero blocking/major/minor
+        findings (8 notes F1-F8).
+    limitations: >-
+      Decides finite construction feasibility and exact decimal ceilings only; says nothing
+      about local optimality, rigidity or global optimality. Producer and reviewer belong to
+      one system family (Claude, finding F8), though separated by frozen clean-room code. No
+      human oversight record is retained.
+    source_reviewed: '2026-12-11'

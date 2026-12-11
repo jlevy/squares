@@ -1,0 +1,104 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-11T10:09Z",
+  "git_scope": "A sparse blobless clone of JoostdeWinter/square-packing, a watched repository, checked out at commit 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7 (committed 2026-12-11T06:20:26Z, 'Name the model in the n = 298 and n = 264 write-ups', following 76994f4b9e71ee84abaccd52a877f3a1e31a5c7a at 2026-12-11T06:19:13Z, 'Add packings for n = 298 and n = 264'), the pin named in jlevy/squares#1198 (filed 2026-12-11T06:22:44Z by GitHub account JoostdeWinter641, credit name Joost de Winter; bead think-79k7) and accepted by Stage 4 review PR #1200 (docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md). The scope is the root LICENSE and the n298/ and n264/ folders. LICENSE (MIT, 1,072 bytes) is retained under source/LICENSE. The exact certificates (n298/n298_exact.json, n264/n264_exact.json), corner witnesses (n298/n298_witness.yaml, n264/n264_witness.yaml), folder READMEs, REGISTRATION.md and SHA256SUMS are retained; the two JSON certificates and two YAML witnesses are stored as deterministic gzip under OR-18. Both folders' verify_exact.py and check_area.py are byte-identical to the copies retained by de-winter-s90-64d5ee7-2026-11-15 and are pinned against those copies without execution; the raster figures and 250-digit numerical solution files are pinned by digest only. No source program ran in writing this packet.",
+  "sources": [
+    {
+      "id": "de-winter-1198-n298-n264-2026-12-11",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7",
+      "source_commit": "62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7",
+      "committed_utc": "2026-12-11T06:20:26Z",
+      "git_tree": "db4df3e44c2bc67805821029e11564ff968a0420",
+      "archived_path": "packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source",
+      "subtree_manifest": "packing/resources/web/de-winter-1198-n298-n264-2026-12-11/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "n298",
+        "n264"
+      ],
+      "subtree_file_count": 21,
+      "subtree_total_bytes": 3106423,
+      "retained_file_count": 11,
+      "retained_total_bytes": 1879911,
+      "compressed": [
+        "source/n264/n264_exact.json.gz",
+        "source/n264/n264_witness.yaml.gz",
+        "source/n298/n298_exact.json.gz",
+        "source/n298/n298_witness.yaml.gz"
+      ],
+      "pinned_only": [
+        {
+          "path": "n264/check_area.py",
+          "bytes": 3541,
+          "sha256": "fc123d58a710229eb6f0c57014e1140e6820eeb04316d8b62f56890e78c1d81f",
+          "reason": "The folder's clipped-area checker, byte-identical to n90/check_area.py retained by de-winter-s90-64d5ee7-2026-11-15; never executed in writing this packet.",
+          "identical_to": "packing/resources/web/de-winter-s90-64d5ee7-2026-11-15/source/n90/check_area.py"
+        },
+        {
+          "path": "n264/n264_before_after.png",
+          "bytes": 298463,
+          "sha256": "6a0dcbe0549990bc8f2807c60d450d6924c95942fa8c5214b9bac5e8953fbd13",
+          "reason": "Raster figures of the packings, which decide nothing; pinned by digest only."
+        },
+        {
+          "path": "n264/n264_record.png",
+          "bytes": 124883,
+          "sha256": "4f1b49ddeb2483afeb3d60b78c5371022a2e79b541ee95128d2b8a2f83ad192a",
+          "reason": "Raster figures of the packings, which decide nothing; pinned by digest only."
+        },
+        {
+          "path": "n264/n264_solution_250_digits.txt",
+          "bytes": 200635,
+          "sha256": "5620d97a130dadfb6f44b1ef62fdc3f35d09840654cc5d5a4e7934b174424479",
+          "reason": "250-digit numerical contact-equation solution, not an exact certificate; pinned by digest only."
+        },
+        {
+          "path": "n264/verify_exact.py",
+          "bytes": 2631,
+          "sha256": "76119299b04f801fa39123a74d0e9c3e28d1f90fb0a55339abc6374c2514d189",
+          "reason": "The folder's separating-axis checker, byte-identical to n90/verify_exact.py retained by de-winter-s90-64d5ee7-2026-11-15; never executed in writing this packet.",
+          "identical_to": "packing/resources/web/de-winter-s90-64d5ee7-2026-11-15/source/n90/verify_exact.py"
+        },
+        {
+          "path": "n298/check_area.py",
+          "bytes": 3541,
+          "sha256": "fc123d58a710229eb6f0c57014e1140e6820eeb04316d8b62f56890e78c1d81f",
+          "reason": "The folder's clipped-area checker, byte-identical to n90/check_area.py retained by de-winter-s90-64d5ee7-2026-11-15; never executed in writing this packet.",
+          "identical_to": "packing/resources/web/de-winter-s90-64d5ee7-2026-11-15/source/n90/check_area.py"
+        },
+        {
+          "path": "n298/n298_before_after.png",
+          "bytes": 240130,
+          "sha256": "4eb8808bbb5d19abed562e0785b825c52b842157d1a35c7e6b31f1a8d0943821",
+          "reason": "Raster figures of the packings, which decide nothing; pinned by digest only."
+        },
+        {
+          "path": "n298/n298_record.png",
+          "bytes": 123645,
+          "sha256": "f01e978ca86b0811cd6a213cfdcc9cfae85bf46737ef89c61a3e524ab0489f9e",
+          "reason": "Raster figures of the packings, which decide nothing; pinned by digest only."
+        },
+        {
+          "path": "n298/n298_solution_250_digits.txt",
+          "bytes": 226412,
+          "sha256": "f2022c6c6c062448fb4888c32e97f624bc7286d41e16ac573bf9cfea0bc9fc21",
+          "reason": "250-digit numerical contact-equation solution, not an exact certificate; pinned by digest only."
+        },
+        {
+          "path": "n298/verify_exact.py",
+          "bytes": 2631,
+          "sha256": "76119299b04f801fa39123a74d0e9c3e28d1f90fb0a55339abc6374c2514d189",
+          "reason": "The folder's separating-axis checker, byte-identical to n90/verify_exact.py retained by de-winter-s90-64d5ee7-2026-11-15; never executed in writing this packet.",
+          "identical_to": "packing/resources/web/de-winter-s90-64d5ee7-2026-11-15/source/n90/verify_exact.py"
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7 (1,072 bytes, byte-identical to the LICENSE retained by de-winter-upper-bounds-227-229-260-2026-10-17); the root README states all files are released under MIT and neither n298/ nor n264/ declares another licence. Both packings descend from T-333 (n = 299), whose own source says it took slices of public Kaggle packings in Asterios Panoras's compilation (prvsiyan, areebbb, jazivxt, alexchilton); no file of those is in the repository.",
+      "claims": [
+        "n298/n298_exact.json states 298 unit squares as centre and unit edge direction rows of exact rationals, with exact rational side 88884401946526105835859311191476457534534332630668167275071790170965979526105835859311191476457534534332630668167275071706286564033 / (5 * 10^129), terminating at 130 decimal places as 17.776880389305221167171862238295291506906866526133633455014358..., whose 12-place ceiling is 17.776880389306. n298/n298_witness.yaml states the exact same 298-square packing as a Witness/v2 document of rational corners. Issue #1198 notes the prior register side 17.77817459305202 (T-101, verified ceiling 17.77817459305203), a reduction of 0.001294, and notes Cats and boxes's uncoordinated Kaggle score 17.776880389376 (28 October 2026), 7.1e-11 above this side.",
+        "n264/n264_exact.json states 264 unit squares as centre and unit edge direction rows of exact rationals, with exact rational side 41925721319287932840597853897229423100629330284234605631086979943174782287932840597853897229423100629330284234605631086940517453463 / (25 * 10^128), terminating at 130 decimal places as 16.770288527715173136239141558891769240251732113693842252434791..., whose 12-place ceiling is 16.770288527716. n264/n264_witness.yaml states the exact same 264-square packing as a Witness/v2 document of rational corners. Issue #1198 notes the prior register side 16.7721683022601861 (T-355), a reduction of 0.00188, and notes uncoordinated Kaggle leaderboard values 16.770288527750 (Cats and boxes, 3.5e-11 above) and 16.768613161386 (bbarclay6, 0.0017 below).",
+        "Both folders describe the construction descending from T-333 (n = 299) by mirroring one half across a diagonal and running local search, LP refinement and 340-digit contact-equation solves, and disclose that the search, optimization, high-precision solution, rational certificates, repository files, checks and figures were produced with Claude Opus 5.5 (Anthropic) under Joost de Winter's direction. No global or formal local optimality or rigidity is claimed. Those statements are the author's; no source program ran in writing this packet."
+      ]
+    }
+  ]
+}

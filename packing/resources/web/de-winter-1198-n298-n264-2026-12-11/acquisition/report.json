@@ -1,0 +1,97 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1198",
+  "author": "Joost de Winter",
+  "source_key": "[de Winter n298 n264 upper bounds 1198 2026-12-11]",
+  "report_evidence": "E-de-winter-1198-upper-report",
+  "receipt_format": "de-winter-1198-exact-replay-v1",
+  "witness_prefix": "W-de-winter-1198-n",
+  "claim_limitations": "Complete 2026-12-11 exact rational centre-direction certificates n298/n298_exact.json and n264/n264_exact.json (and identical Witness/v2 corner twins n298/n298_witness.yaml and n264/n264_witness.yaml) at JoostdeWinter/square-packing@62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7, reported in jlevy/squares#1198. Finite construction feasibility only; local optimum, KKT, rigidity, same-packing, novelty, priority and global optimality are not replayed here.",
+  "read_on": "2026-12-11",
+  "read_at_main": "8324d45adb9f12130414f01f088a0044ba7ff42b",
+  "certificates": [
+    {
+      "n": 264,
+      "path": "n264/n264_exact.json",
+      "format": "center-direction-json",
+      "offered": "16.770288527716",
+      "first_committed": "2026-12-11T06:19:13Z",
+      "same_packing": [
+        {
+          "path": "n264/n264_witness.yaml",
+          "format": "witness-corners-opposite"
+        }
+      ]
+    },
+    {
+      "n": 298,
+      "path": "n298/n298_exact.json",
+      "format": "center-direction-json",
+      "offered": "17.776880389306",
+      "first_committed": "2026-12-11T06:19:13Z",
+      "same_packing": [
+        {
+          "path": "n298/n298_witness.yaml",
+          "format": "witness-corners-opposite"
+        }
+      ]
+    }
+  ],
+  "requested": [
+    264,
+    298
+  ],
+  "replayed": [
+    264,
+    298
+  ],
+  "houses": [
+    {
+      "n": 264,
+      "reader": "[de Winter s264 upper bound 2026-12-02]",
+      "source_key": "[de Winter s264 upper bound 2026-12-02]",
+      "holders": "Tomáš Kodaj, improved by JoeGun, Doğa Özden and Joost de Winter",
+      "result": "T-355",
+      "reported_value": "16.7721683022601861",
+      "verified_value": "16.7721683022601861",
+      "evidence": [
+        "E-de-winter-1127-n264-exact-feasibility",
+        "E-de-winter-1127-n264-review-exact-feasibility"
+      ]
+    },
+    {
+      "n": 298,
+      "reader": "[evand exact optima 2026-10-05]",
+      "source_key": "[Kingbird]",
+      "holders": "Kingbird catalogue, certified by Evan Daniel",
+      "result": "T-101",
+      "reported_value": "17.77817459305202",
+      "verified_value": "17.77817459305203",
+      "evidence": [
+        "E-evand-exact-ceilings-2026-10-05-exact-replay",
+        "E-evand-exact-ceilings-2026-10-05-source-replay",
+        "E-regularized-bounds-2026-10-12-exact-decision"
+      ],
+      "reported_rounding": "unstated"
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Joost de Winter's packings of 298 and 264 unit squares at JoostdeWinter/square-packing 62fed1f, issue 1198",
+    "headline": "de Winter lowers upper bounds for n = 298 to 17.776880389306 and n = 264 to 16.770288527716",
+    "significance": 3,
+    "source_checks": "The source folders include verify_exact.py (separating axes) and check_area.py (exact clipped area), both in Python fractions.Fraction, and report packing-witness verify --rational-backend gmp VERIFIED on both witness files. Both scripts are pinned identical to de-winter-s90-64d5ee7-2026-11-15 and were replayed in isolation during the Stage 4 review.",
+    "credit": "Credit Joost de Winter (filing account JoostdeWinter641 per review finding F7; commits in JoostdeWinter/square-packing), descending from T-333 (n = 299, itself after Panoras's Kaggle compilation and notebooks by prvsiyan, areebbb, jazivxt and alexchilton), with Claude Opus 5.5 (Anthropic) assistance disclosed on #1198. MIT licensed.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review (from a distinct model family) and documented human oversight.",
+    "bead": "think-79k7",
+    "bibliography": {
+      "authors": [
+        "de Winter"
+      ],
+      "lineage": "independent",
+      "credit": "de Winter after Panoras, prvsiyan, areebbb, jazivxt, Chilton",
+      "short_credit": "de Winter after Panoras et al.",
+      "note": "JoostdeWinter/square-packing at 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7 (2026-12-11T06:20:26Z, following 76994f4b at 06:19:13Z), n298/ and n264/, reported in jlevy/squares#1198 (filed by GitHub account JoostdeWinter641; credit name Joost de Winter): exact rational certificates for s(298) <= 17.77688038930522116717... (12-place ceiling 17.776880389306, 1.294e-3 below T-101) and s(264) <= 16.77028852771517313624... (12-place ceiling 16.770288527716, 1.880e-3 below T-355). Both packings descend from T-333 (n = 299) and are new arrangements against the register at 298 and 264. Claude Opus 5.5 (Anthropic) assistance disclosed. MIT licensed. Retained in web/de-winter-1198-n298-n264-2026-12-11/."
+    }
+  }
+}

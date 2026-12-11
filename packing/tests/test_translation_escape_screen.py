@@ -282,6 +282,9 @@ GOLDEN_UNSTABLE = {
         # 295 joined on 7 December 2026 with T-370's issue-1037 certificate (think-36ui).
         295,
         297,
+        # 298 joined on 11 December 2026 with Joost de Winter's issue-1198 certificate
+        # (T-390, think-79k7); 264 stays out as T-390 there is stable across tolerances.
+        298,
         299,
         301,
         # 303 left on 9 November 2026: Doğa Özden's certificate there (T-278, think-463r)
