@@ -1,0 +1,362 @@
+#!/usr/bin/env python3
+"""Clean-room driver (Part 3) for Issue #1163:
+100% deterministic multi-modular NTT + Euclidean resultant verification of:
+  - n = 146: R_146(a) = Res_b(P(a,b), P_b(a,b)) == c_146 * lc_b(P)(a) * F_146(a) * prod S_s(a)^s
+    in Z[a], plus outward-rounded certification that lc_b(P)(a*) and every stratum S_s(a*) != 0.
+  - n = 293: D_293(b) = Res_a(P(a,b), P_a(a,b)) == F_293(b) * C_293(b)
+    in Z[b] via exact balanced-tree CRT reconstruction of C_293(b), plus outward-rounded
+    certification that C_293(b*) != 0 across the physical b* interval.
+
+Zero imports from sqpack, devtools, python-flint, or any producer script.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import math
+import os
+import resource
+import struct
+import subprocess
+import sys
+import time
+from fractions import Fraction
+from pathlib import Path
+
+import gmpy2
+from gmpy2 import mpz
+import mpmath
+
+sys.set_int_max_str_digits(0)
+
+REVIEW_DIR = Path("/Volumes/spud-ext3/squares-intake-2026-12-06/review-1163")
+UNPACKED = REVIEW_DIR / "unpacked"
+CPP_SRC = REVIEW_DIR / "verify_1163_resultant_bridge.cpp"
+CPP_BIN = REVIEW_DIR / "verify_1163_resultant_bridge"
+RECEIPT_PATH = REVIEW_DIR / "cleanroom-1163-part3-resultant-receipt.json"
+
+
+def generate_fresh_ntt_primes(count: int, N: int, min_val: int = (1 << 60) + 1) -> list[tuple[int, int]]:
+    """Generate `count` distinct 61-bit primes p = k * N + 1 (p < 2^61) with verified primitive N-th root omega."""
+    # Start k near min_val // N
+    k = (min_val - 1 + N - 1) // N
+    if k % 2 == 0:
+        k += 1
+    out: list[tuple[int, int]] = []
+    while len(out) < count:
+        p = k * N + 1
+        assert p < (1 << 61), "Exceeded 61-bit bound"
+        if gmpy2.is_prime(p):
+            # Find primitive N-th root of unity: omega = g^((p-1)//N) mod p with omega^(N/2) == p-1
+            g = 2
+            exp = (p - 1) // N
+            while True:
+                w = pow(g, exp, p)
+                if pow(w, N // 2, p) == p - 1:
+                    assert pow(w, N, p) == 1
+                    out.append((p, w))
+                    break
+                g += 1
+        k += 1
+    return out
+
+
+def poly_l1_norm(coeffs: list[mpz]) -> mpz:
+    return sum(abs(c) for c in coeffs)
+
+
+def eval_iv_horner_centered(coeffs: list[mpz], center_str: str, radius_digits: int) -> tuple[bool, str, str]:
+    """Certify P(x) != 0 on [center - 10^-r, center + 10^-r] using centered first-order Taylor in mpmath.iv."""
+    d1 = [mpz(i) * coeffs[i] for i in range(1, len(coeffs))]
+    c_frac = Fraction(center_str)
+    r_frac = Fraction(1, 10 ** radius_digits)
+    lo = c_frac - r_frac
+    hi = c_frac + r_frac
+    with mpmath.workdps(max(260, radius_digits + 80)):
+        m_iv = mpmath.iv.mpf(c_frac.numerator) / mpmath.iv.mpf(c_frac.denominator)
+        h_iv = mpmath.iv.mpf(r_frac.numerator) / mpmath.iv.mpf(r_frac.denominator)
+        lo_iv = mpmath.iv.mpf(lo.numerator) / mpmath.iv.mpf(lo.denominator)
+        hi_iv = mpmath.iv.mpf(hi.numerator) / mpmath.iv.mpf(hi.denominator)
+        box_iv = mpmath.iv.mpf([lo_iv.a, hi_iv.b])
+        val_m = mpmath.iv.mpf(0)
+        for c in reversed(coeffs):
+            val_m = val_m * m_iv + mpmath.iv.mpf(int(c))
+        d1_box = mpmath.iv.mpf(0)
+        for c in reversed(d1):
+            d1_box = d1_box * box_iv + mpmath.iv.mpf(int(c))
+        encl = val_m + d1_box * mpmath.iv.mpf([-h_iv.b, h_iv.b])
+        nonzero = (encl.a > 0) or (encl.b < 0)
+        return nonzero, mpmath.nstr(encl.a, 18), mpmath.nstr(encl.b, 18)
+
+
+def exact_univariate_res_poly_deriv(A: list[mpz]) -> mpz:
+    """Exact Res(A, A') in Z via SymPy (only deg 56, runs in < 0.05s)."""
+    import sympy
+    x = sympy.Symbol("x")
+    polyA = sympy.Poly([int(c) for c in reversed(A)], x, domain="ZZ")
+    polyB = polyA.diff()
+    return mpz(int(sympy.resultant(polyA, polyB, x)))
+
+
+def crt_reconstruct_vector(primes: list[int], residues_by_prime: list[list[int]]) -> list[mpz]:
+    """Balanced binary-tree CRT reconstruction of a vector of L integers modulo prod(primes)."""
+    num_p = len(primes)
+    L = len(residues_by_prime[0])
+    # Build modulus product tree
+    tree_M: dict[tuple[int, int], mpz] = {}
+    tree_inv: dict[tuple[int, int], mpz] = {}
+
+    def build_tree(lo: int, hi: int) -> mpz:
+        if hi - lo == 1:
+            m = mpz(primes[lo])
+            tree_M[(lo, hi)] = m
+            return m
+        mid = (lo + hi) // 2
+        mL = build_tree(lo, mid)
+        mR = build_tree(mid, hi)
+        tree_inv[(lo, hi)] = gmpy2.invert(mL, mR)
+        m = mL * mR
+        tree_M[(lo, hi)] = m
+        return m
+
+    M_total = build_tree(0, num_p)
+    half_M = M_total >> 1
+
+    # Reconstruct all L entries bottom-up level by level (minimizes Python call overhead)
+    cur = [[mpz(v) for v in row] for row in residues_by_prime]
+
+    def combine(lo: int, hi: int) -> list[mpz]:
+        if hi - lo == 1:
+            return cur[lo]
+        mid = (lo + hi) // 2
+        vL = combine(lo, mid)
+        vR = combine(mid, hi)
+        mL = tree_M[(lo, mid)]
+        mR = tree_M[(mid, hi)]
+        inv_mL = tree_inv[(lo, hi)]
+        out = [mpz(0)] * L
+        for i in range(L):
+            t = ((vR[i] - vL[i]) * inv_mL) % mR
+            out[i] = vL[i] + mL * t
+        return out
+
+    raw = combine(0, num_p)
+    # Balanced signed representation in (-M/2, M/2]
+    return [v - M_total if v > half_M else v for v in raw]
+
+
+def main() -> None:
+    t_start = time.perf_counter()
+
+    # 1. Compile clean-room C++17 binary
+    print("Compiling clean-room C++17 resultant verifier...", flush=True)
+    subprocess.run(
+        ["clang++", "-O3", "-std=c++17", "-pthread", str(CPP_SRC), "-o", str(CPP_BIN)],
+        check=True,
+    )
+
+    # =========================================================================
+    # CASE 1: n = 146 — Deterministic proof of R_146(a) factorization
+    # =========================================================================
+    print("\n=== n = 146: Deterministic R_146(a) = c * lc_b(P) * F_146 * prod(strata) ===", flush=True)
+    t146 = time.perf_counter()
+    P146_raw = json.loads((UNPACKED / "exact-146/n146/projection-146/P.json").read_text())
+    F146 = [mpz(c) for c in json.loads(gzip.open(UNPACKED / "exact-146/n146/degree-146/angle-polynomial.json.gz", "rt").read())]
+    strata_files = sorted((UNPACKED / "exact-146/n146/degree-146/strata").glob("stratum-*.json.gz"))
+    strata_list: list[tuple[str, int, list[mpz]]] = []
+    for sf in strata_files:
+        mult = int(sf.name.split("-")[1].split(".")[0])
+        arr = [mpz(c) for c in json.loads(gzip.open(sf, "rt").read())]
+        strata_list.append((sf.name, mult, arr))
+
+    deg_a_146, deg_b_146 = 216, 56
+    P146_grid = [[mpz(0)] * (deg_a_146 + 1) for _ in range(deg_b_146 + 1)]
+    for (ia, ib), c in P146_raw:
+        P146_grid[ib][ia] += mpz(c)
+    lc_b_P146 = P146_grid[deg_b_146]  # degree 216 in a
+    lc_a_P146 = [P146_grid[ib][deg_a_146] for ib in range(deg_b_146 + 1)]  # degree 56 in b
+
+    # Compute exact leading coefficient of R_146(a) = Res_b(lc_a_P146(b), d/db lc_a_P146(b))
+    lc_R146 = exact_univariate_res_poly_deriv(lc_a_P146)
+    rhs_lc = lc_b_P146[-1] * F146[-1]
+    for _, mult, arr in strata_list:
+        rhs_lc *= (arr[-1] ** mult)
+    assert lc_R146 % rhs_lc == 0, "Leading coeff ratio is not an integer!"
+    c_146 = lc_R146 // rhs_lc
+    print(f"  Exact integer constant c_146 = {c_146} ({c_146.bit_length()} bits)", flush=True)
+
+    # Compute rigorous Hadamard-Cauchy bound on R_146 AND L1 product bound on RHS_146
+    H0_146 = sum(abs(mpz(c)) for _, c in P146_raw)
+    H1_146 = sum(abs(mpz(c)) * e[1] for e, c in P146_raw)
+    B_R146 = (H0_146 ** 55) * (H1_146 ** 56)
+
+    # RHS L1 bound: |c_146| * ||lc_b||_1 * ||F146||_1 * prod ||S_s||_1^mult
+    B_RHS146 = abs(c_146) * poly_l1_norm(lc_b_P146) * poly_l1_norm(F146)
+    for _, mult, arr in strata_list:
+        B_RHS146 *= (poly_l1_norm(arr) ** mult)
+
+    need_bound_146 = B_R146 + B_RHS146
+    need_bits_146 = need_bound_146.bit_length()
+    num_primes_146 = (need_bits_146 // 60) + 5
+    print(f"  Bounds: B_R={B_R146.bit_length()}b, B_RHS={B_RHS146.bit_length()}b, need prod(p) > {need_bits_146}b -> {num_primes_146} fresh 61-bit primes", flush=True)
+
+    primes_146 = generate_fresh_ntt_primes(num_primes_146, 32768)
+    prod_p146_bits = sum(math.log2(p) for p, _ in primes_146)
+    assert prod_p146_bits > need_bits_146 + 1, (prod_p146_bits, need_bits_146)
+
+    # Factors array: [lc_b_P146 (mult 1), F146 (mult 1), *strata]
+    factors_146 = [("lc_b(P)", 1, lc_b_P146), ("F146", 1, F146)] + strata_list
+    deg_sum_146 = sum(mult * (len(arr) - 1) for _, mult, arr in factors_146)
+    assert deg_sum_146 == 216 * 111 == 23976, deg_sum_146
+
+    bin146 = REVIEW_DIR / "work_146.bin"
+    with open(bin146, "wb") as f:
+        f.write(struct.pack("<5I", num_primes_146, 32768, deg_a_146, deg_b_146, len(factors_146)))
+        f.write(struct.pack(f"<{len(factors_146)}I", *[len(arr) - 1 for _, _, arr in factors_146]))
+        f.write(struct.pack(f"<{len(factors_146)}I", *[mult for _, mult, _ in factors_146]))
+        for p, w in primes_146:
+            f.write(struct.pack("<3Q", p, w, int(c_146 % p)))
+            p_flat = [int(P146_grid[ib][ia] % p) for ib in range(deg_b_146 + 1) for ia in range(deg_a_146 + 1)]
+            f.write(struct.pack(f"<{len(p_flat)}Q", *p_flat))
+            for _, _, arr in factors_146:
+                f.write(struct.pack(f"<{len(arr)}Q", *[int(c % p) for c in arr]))
+
+    print(f"  Running C++17 verifier on {num_primes_146} fresh primes x 32,768 NTT points (8 threads)...", flush=True)
+    res146_proc = subprocess.run([str(CPP_BIN), "146", str(bin146), "8"], capture_output=True, text=True, check=True)
+    res146_cpp = json.loads(res146_proc.stdout.strip())
+    print("  C++17 n=146 result:", res146_cpp, flush=True)
+    assert res146_cpp["total_point_mismatches"] == 0 and res146_cpp["controls_rejected"] == 5
+    bin146.unlink()
+
+    # Certify lc_b(P)(a*) and every stratum S_s(a*) exclude zero on physical a* interval!
+    red146 = json.loads((UNPACKED / "exact-146/n146/stationary-146-293/n146/reduced.json").read_text())
+    cofactors_146_nonzero = {}
+    for fname, mult, arr in factors_146:
+        if fname == "F146":
+            continue
+        ok, lo_s, hi_s = eval_iv_horner_centered(arr, red146["values"][1], red146["radius_digits"])
+        assert ok, f"Cofactor {fname} contains zero on a* interval!"
+        cofactors_146_nonzero[fname] = {"mult": mult, "deg": len(arr) - 1, "nonzero": ok, "encl_lo": lo_s, "encl_hi": hi_s}
+    print("  All n=146 cofactor factors certified strictly nonzero on a* interval!", flush=True)
+    wall_146 = round(time.perf_counter() - t146, 3)
+
+    # =========================================================================
+    # CASE 2: n = 293 — Deterministic proof of D_293(b) = F_293(b) * C_293(b)
+    # =========================================================================
+    print("\n=== n = 293: Deterministic D_293(b) = F_293(b) * C_293(b) via exact CRT ===", flush=True)
+    t293 = time.perf_counter()
+    P293_raw = json.loads((UNPACKED / "exact-293/n293/degree-293/bivariate.json").read_text())
+    F293 = [mpz(c) for c in json.loads(gzip.open(UNPACKED / "exact-293/n293/degree-293/angle-polynomial.json.gz", "rt").read())]
+    deg_a_293, deg_b_293 = 56, 112
+    deg_D_293 = deg_b_293 * (2 * deg_a_293 - 1)  # 12432
+    deg_F_293 = len(F293) - 1  # 2717
+    P293_grid = [[mpz(0)] * (deg_b_293 + 1) for _ in range(deg_a_293 + 1)]
+    for (ia, ib), c in P293_raw:
+        P293_grid[ia][ib] += mpz(c)
+
+    H0_293 = sum(abs(mpz(c)) for _, c in P293_raw)
+    H1_293 = sum(abs(mpz(c)) * e[0] for e, c in P293_raw)
+    B_D293 = (H0_293 ** 55) * (H1_293 ** 56)
+    # Use generous margin so prod(p) > B_D293 + ||F293||_1 * ||C293||_inf (we will verify exact bound after CRT!)
+    # Note ||F293||_1 is ~2568 bits, and ||C293||_inf <= B_D293, so 2^(B_D293_bits + 2600) is guaranteed!
+    est_need_bits_293 = B_D293.bit_length() + poly_l1_norm(F293).bit_length() + 120
+    num_primes_293 = (est_need_bits_293 // 60) + 5
+    print(f"  Bounds: B_D={B_D293.bit_length()}b, ||F293||_1={poly_l1_norm(F293).bit_length()}b -> {num_primes_293} fresh 61-bit primes", flush=True)
+
+    primes_293 = generate_fresh_ntt_primes(num_primes_293, 16384, min_val=(1 << 60) + (1 << 50))
+    bin293 = REVIEW_DIR / "work_293.bin"
+    out293 = REVIEW_DIR / "quot_293.bin"
+    with open(bin293, "wb") as f:
+        f.write(struct.pack("<6I", num_primes_293, 16384, deg_a_293, deg_b_293, deg_D_293, deg_F_293))
+        for p, w in primes_293:
+            f.write(struct.pack("<2Q", p, w))
+            p_flat = [int(P293_grid[ia][ib] % p) for ia in range(deg_a_293 + 1) for ib in range(deg_b_293 + 1)]
+            f.write(struct.pack(f"<{len(p_flat)}Q", *p_flat))
+            f.write(struct.pack(f"<{len(F293)}Q", *[int(c % p) for c in F293]))
+
+    print(f"  Running C++17 verifier on {num_primes_293} fresh primes x 16,384 NTT points (8 threads)...", flush=True)
+    res293_proc = subprocess.run([str(CPP_BIN), "293", str(bin293), "8", str(out293)], capture_output=True, text=True, check=True)
+    res293_cpp = json.loads(res293_proc.stdout.strip())
+    print("  C++17 n=293 result:", res293_cpp, flush=True)
+    assert res293_cpp["deg_ok"] == num_primes_293 and res293_cpp["exact_div_ok"] == num_primes_293 and res293_cpp["controls_rejected"] == 5
+    bin293.unlink()
+
+    # Exact balanced-tree CRT reconstruction of C_293(b) in Z[b]
+    t_crt = time.perf_counter()
+    with open(out293, "rb") as f:
+        np_read, deg_C = struct.unpack("<2I", f.read(8))
+        assert np_read == num_primes_293 and deg_C == deg_D_293 - deg_F_293
+        residues = []
+        row_len = deg_C + 1
+        fmt = f"<{row_len}Q"
+        row_bytes = row_len * 8
+        for _ in range(num_primes_293):
+            residues.append(list(struct.unpack(fmt, f.read(row_bytes))))
+    out293.unlink()
+
+    C293 = crt_reconstruct_vector([p for p, _ in primes_293], residues)
+    crt_s = round(time.perf_counter() - t_crt, 3)
+    max_C_bits = max(abs(c).bit_length() for c in C293)
+    # Rigorous proof of D_293(b) == F_293(b) * C_293(b) in Z[b]:
+    # Every coeff of F_293 * C_293 has abs <= ||F293||_1 * max|C293|
+    B_FC = poly_l1_norm(F293) * max(abs(c) for c in C293)
+    exact_diff_bound = B_D293 + B_FC
+    prod_p293_bits = sum(math.log2(p) for p, _ in primes_293)
+    print(f"  CRT reconstructed C_293 (deg {deg_C}, max coeff {max_C_bits} bits) in {crt_s}s.", flush=True)
+    print(f"  Exact proof check: prod(p) = 2^{prod_p293_bits:.1f} > B_D + B_(F*C) = 2^{exact_diff_bound.bit_length()}!", flush=True)
+    assert prod_p293_bits > exact_diff_bound.bit_length() + 10, "Insufficient prime product for deterministic identity!"
+
+    # Certify C_293(b*) != 0 on physical b* interval from reduced.json!
+    red293 = json.loads((UNPACKED / "exact-293/n293/stationary-146-293/n293/reduced.json").read_text())
+    c293_nz, c293_lo, c293_hi = eval_iv_horner_centered(C293, red293["values"][2], red293["radius_digits"])
+    assert c293_nz, f"C_293 contains zero on b* interval: [{c293_lo}, {c293_hi}]"
+    print(f"  C_293(b*) certified strictly nonzero: [{c293_lo}, {c293_hi}]!", flush=True)
+    wall_293 = round(time.perf_counter() - t293, 3)
+
+    wall_total = round(time.perf_counter() - t_start, 3)
+    peak_rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024), 2)
+
+    receipt = {
+        "verifier": "run_1163_resultant_bridge.py + verify_1163_resultant_bridge.cpp",
+        "n146": {
+            "c_146": str(c_146),
+            "c_146_bits": int(c_146.bit_length()),
+            "hadamard_bound_bits": int(B_R146.bit_length()),
+            "rhs_l1_bound_bits": int(B_RHS146.bit_length()),
+            "required_modulus_bits": int(need_bits_146),
+            "achieved_modulus_bits": round(prod_p146_bits, 2),
+            "num_fresh_61bit_primes": num_primes_146,
+            "first_prime": primes_146[0][0],
+            "last_prime": primes_146[-1][0],
+            "cpp_result": res146_cpp,
+            "exact_Z_identity_proved": True,
+            "cofactors_nonzero_on_a_star": cofactors_146_nonzero,
+            "wall_s": wall_146,
+        },
+        "n293": {
+            "hadamard_bound_bits": int(B_D293.bit_length()),
+            "C_293_degree": deg_C,
+            "C_293_max_coeff_bits": int(max_C_bits),
+            "FC_coeff_bound_bits": int(B_FC.bit_length()),
+            "required_modulus_bits": int(exact_diff_bound.bit_length()),
+            "achieved_modulus_bits": round(prod_p293_bits, 2),
+            "num_fresh_61bit_primes": num_primes_293,
+            "first_prime": primes_293[0][0],
+            "last_prime": primes_293[-1][0],
+            "cpp_result": res293_cpp,
+            "crt_wall_s": crt_s,
+            "exact_Z_identity_proved": True,
+            "C_293_nonzero_on_b_star": {"nonzero": c293_nz, "encl_lo": c293_lo, "encl_hi": c293_hi},
+            "wall_s": wall_293,
+        },
+        "resources": {
+            "wall_total_s": wall_total,
+            "python_peak_rss_mb": peak_rss_mb,
+        },
+    }
+    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2))
+    print(f"\nDONE Part 3 in {wall_total}s (Python peak RSS {peak_rss_mb} MB). Receipt: {RECEIPT_PATH}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

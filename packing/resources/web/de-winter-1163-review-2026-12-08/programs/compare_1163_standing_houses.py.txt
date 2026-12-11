@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Post-freeze comparison of #1163 certified algebraic packings against
+main's standing witnesses W-known-best-n146 and W-known-best-n293.
+
+Read-only on /Users/levy/wrk/github/squares. Zero imports from sqpack/devtools/flint.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import time
+from fractions import Fraction
+from pathlib import Path
+from typing import Any
+
+import mpmath as mp
+import numpy as np
+import yaml
+from scipy.optimize import linear_sum_assignment
+
+ROOT = Path("/Volumes/spud-ext3/squares-intake-2026-12-06/review-1163")
+UNPACKED = ROOT / "unpacked"
+REPO = Path("/Users/levy/wrk/github/squares")
+OUT_PATH = ROOT / "cleanroom-1163-standing-comparison-receipt.json"
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def parse_frac(s: str | int | float) -> Fraction:
+    return Fraction(str(s).strip())
+
+
+def eval_system_poses(sysd: dict[str, Any]) -> tuple[mp.mpf, list[dict[str, Any]]]:
+    """Compute square centers and orientations (mod pi/2) from system.json values."""
+    mp.mp.dps = 120
+    vals = [mp.mpf(v) for v in sysd["values"]]
+    W = vals[0]
+    nr = sysd["nr"]
+    sqs: list[dict[str, Any]] = []
+    for idx, pose in enumerate(sysd["poses"]):
+        kind = pose[0]
+        if kind == "free":
+            fx, fy, fu = parse_frac(pose[1]), parse_frac(pose[2]), parse_frac(pose[3])
+            cx = mp.mpf(fx.numerator) / mp.mpf(fx.denominator)
+            cy = mp.mpf(fy.numerator) / mp.mpf(fy.denominator)
+            u = mp.mpf(fu.numerator) / mp.mpf(fu.denominator)
+            d = 1 + u * u
+            ex = (1 - u * u) / d
+            ey = (2 * u) / d
+            cls = -1
+        else:
+            _, cls, sgn, ur, vr = pose
+            u_loc = (mp.mpf(ur[0]) * W + mp.mpf(ur[2])) / 2
+            if ur[3] >= 0:
+                u_loc = u_loc + mp.mpf(ur[1]) * vals[ur[3]]
+            v_loc = (mp.mpf(vr[0]) * W + mp.mpf(vr[2])) / 2
+            if vr[3] >= 0:
+                v_loc = v_loc + mp.mpf(vr[1]) * vals[vr[3]]
+            if cls == 0:
+                ex, ey = mp.mpf(1), mp.mpf(0)
+            else:
+                t = mp.mpf(sgn) * vals[nr + cls - 1]
+                d = 1 + t * t
+                ex = (1 - t * t) / d
+                ey = (2 * t) / d
+            cx = W / 2 + u_loc * ex - v_loc * ey
+            cy = W / 2 + u_loc * ey + v_loc * ex
+        theta = float(mp.atan2(ey, ex)) % (math.pi / 2.0)
+        if abs(theta - math.pi / 2.0) < 1e-12:
+            theta = 0.0
+        sqs.append({
+            "idx": idx,
+            "kind": kind,
+            "cls": cls,
+            "x": float(cx),
+            "y": float(cy),
+            "x_mp": cx,
+            "y_mp": cy,
+            "ex_mp": ex,
+            "ey_mp": ey,
+            "theta": theta,
+        })
+    return W, sqs
+
+
+def load_witness_yaml(path: Path) -> tuple[Fraction, list[dict[str, Any]]]:
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    w = data["witness"]
+    side = parse_frac(w["side"])
+    sqs: list[dict[str, Any]] = []
+    for sq in w["squares"]:
+        cx = parse_frac(sq["center"][0])
+        cy = parse_frac(sq["center"][1])
+        bx = parse_frac(sq["basis"][0])
+        by = parse_frac(sq["basis"][1])
+        ang = math.atan2(float(by), float(bx)) % (math.pi / 2.0)
+        if abs(ang - math.pi / 2.0) < 1e-12:
+            ang = 0.0
+        sqs.append({
+            "id": sq["id"],
+            "x": float(cx),
+            "y": float(cy),
+            "x_mp": mp.mpf(cx.numerator) / mp.mpf(cx.denominator),
+            "y_mp": mp.mpf(cy.numerator) / mp.mpf(cy.denominator),
+            "bx_mp": mp.mpf(bx.numerator) / mp.mpf(bx.denominator),
+            "by_mp": mp.mpf(by.numerator) / mp.mpf(by.denominator),
+            "theta": ang,
+        })
+    return side, sqs
+
+
+def apply_d4_mp(x: mp.mpf, y: mp.mpf, ex: mp.mpf, ey: mp.mpf, W: mp.mpf, op: int) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf]:
+    ref = op >= 4
+    rot = op % 4
+    if ref:
+        x = W - x
+        ex = -ex
+    for _ in range(rot):
+        x, y = W - y, x
+        ex, ey = -ey, ex
+    return x, y, ex, ey
+
+
+def angle_diff_mp(ex1: mp.mpf, ey1: mp.mpf, ex2: mp.mpf, ey2: mp.mpf) -> mp.mpf:
+    """Exact orientation distance mod pi/2 between unit basis vectors (ex1, ey1) and (ex2, ey2)."""
+    # Normalize just in case witness basis is rational approximation
+    n1 = mp.sqrt(ex1 * ex1 + ey1 * ey1)
+    n2 = mp.sqrt(ex2 * ex2 + ey2 * ey2)
+    u1x, u1y = ex1 / n1, ey1 / n1
+    u2x, u2y = ex2 / n2, ey2 / n2
+    # Maximum |dot| over 90-degree rotations of u2 is max(|u1.u2|, |u1 x u2|)
+    c1 = abs(u1x * u2x + u1y * u2y)
+    c2 = abs(u1x * u2y - u1y * u2x)
+    # sin(delta) = min(c1, c2)
+    s_delta = min(c1, c2)
+    if s_delta > 1:
+        s_delta = mp.mpf(1)
+    return mp.asin(s_delta)
+
+
+D4_NAMES = [
+    "id",
+    "rot90",
+    "rot180",
+    "rot270",
+    "reflect_x",
+    "reflect_x_then_rot90",
+    "reflect_x_then_rot180",
+    "reflect_x_then_rot270",
+]
+
+
+def compare_case(
+    label: str,
+    sys_path: Path,
+    witness_path: Path,
+    side_root_info: dict[str, Any],
+) -> dict[str, Any]:
+    t0 = time.perf_counter()
+    mp.mp.dps = 120
+
+    # Exact dyadic bracket for algebraic side alpha
+    lo_num = int(side_root_info["tight_lo_num"])
+    hi_num = int(side_root_info["tight_hi_num"])
+    den_pow2 = int(side_root_info["tight_den_pow2"])
+    den = 1 << den_pow2
+    alpha_lo = Fraction(lo_num, den)
+    alpha_hi = Fraction(hi_num, den)
+    alpha_mid_mp = (mp.mpf(lo_num) + mp.mpf(hi_num)) / (2 * mp.mpf(den))
+
+    w_side_frac, w_sqs = load_witness_yaml(witness_path)
+    gap_lo = w_side_frac - alpha_hi
+    gap_hi = w_side_frac - alpha_lo
+    assert gap_lo > 0, f"Expected house side > algebraic side for {label}"
+    gap_mid_mp = (mp.mpf(gap_lo.numerator) / mp.mpf(gap_lo.denominator) + mp.mpf(gap_hi.numerator) / mp.mpf(gap_hi.denominator)) / 2
+
+    sysd = json.loads(sys_path.read_text(encoding="utf-8"))
+    W_sys, sys_sqs = eval_system_poses(sysd)
+    assert abs(W_sys - alpha_mid_mp) < mp.mpf("1e-100"), f"W_sys vs alpha mismatch: {abs(W_sys - alpha_mid_mp)}"
+    n = len(sys_sqs)
+    assert len(w_sqs) == n
+
+    W_float = float(W_sys)
+    best_op = -1
+    best_sum_dist = float("inf")
+    best_assign: tuple[np.ndarray, np.ndarray] | None = None
+
+    for op in range(8):
+        cost = np.zeros((n, n), dtype=np.float64)
+        for i, s in enumerate(sys_sqs):
+            tx, ty, _, _ = apply_d4_mp(s["x_mp"], s["y_mp"], s["ex_mp"], s["ey_mp"], W_sys, op)
+            txf, tyf = float(tx), float(ty)
+            for j, w in enumerate(w_sqs):
+                dx = txf - w["x"]
+                dy = tyf - w["y"]
+                cost[i, j] = math.hypot(dx, dy)
+        ri, cj = linear_sum_assignment(cost)
+        sdist = float(cost[ri, cj].sum())
+        if sdist < best_sum_dist:
+            best_sum_dist = sdist
+            best_op = op
+            best_assign = (ri, cj)
+
+    assert best_assign is not None
+    ri, cj = best_assign
+
+    # High-precision evaluation of distances under best D4 symmetry
+    all_dists: list[tuple[mp.mpf, int, int, str, int]] = []
+    all_angs: list[tuple[mp.mpf, int, int, str, int]] = []
+    for i, j in zip(ri.tolist(), cj.tolist()):
+        s = sys_sqs[i]
+        w = w_sqs[j]
+        tx, ty, tex, tey = apply_d4_mp(s["x_mp"], s["y_mp"], s["ex_mp"], s["ey_mp"], W_sys, best_op)
+        d = mp.hypot(tx - w["x_mp"], ty - w["y_mp"])
+        ang = angle_diff_mp(tex, tey, w["bx_mp"], w["by_mp"])
+        all_dists.append((d, i, w["id"], s["kind"], s["cls"]))
+        all_angs.append((ang, i, w["id"], s["kind"], s["cls"]))
+
+    non_free_dists = [x for x in all_dists if x[3] != "free"]
+    tilted_dists = [x for x in all_dists if x[3] != "free" and x[4] != 0]
+    free_dists = [x for x in all_dists if x[3] == "free"]
+    upright_dists = [x for x in all_dists if x[3] != "free" and x[4] == 0]
+
+    non_free_angs = [x for x in all_angs if x[3] != "free"]
+    tilted_angs = [x for x in all_angs if x[3] != "free" and x[4] != 0]
+
+    max_all_d = max(all_dists, key=lambda x: x[0])
+    max_nf_d = max(non_free_dists, key=lambda x: x[0])
+    max_tilt_d = max(tilted_dists, key=lambda x: x[0])
+    max_up_d = max(upright_dists, key=lambda x: x[0])
+    max_all_a = max(all_angs, key=lambda x: x[0])
+    max_nf_a = max(non_free_angs, key=lambda x: x[0])
+    max_tilt_a = max(tilted_angs, key=lambda x: x[0])
+
+    # Count tiles moved by > 1e-10
+    moved_gt_1e10 = [
+        {"sys_idx": i, "witness_id": wid, "kind": k, "cls": c, "dist": float(d)}
+        for d, i, wid, k, c in sorted(all_dists, key=lambda x: -x[0])
+        if d > mp.mpf("1e-10")
+    ]
+
+    return {
+        "case": label,
+        "n": n,
+        "witness_path": str(witness_path),
+        "witness_sha256": sha256_file(witness_path),
+        "house_side_exact": f"{w_side_frac.numerator}/{w_side_frac.denominator}",
+        "house_side_decimal_35": mp.nstr(mp.mpf(w_side_frac.numerator) / mp.mpf(w_side_frac.denominator), 35),
+        "algebraic_side_decimal_35": mp.nstr(alpha_mid_mp, 35),
+        "gap_house_minus_algebraic_strictly_positive": True,
+        "gap_decimal_15": mp.nstr(gap_mid_mp, 15),
+        "gap_exact_bracket_width": mp.nstr(mp.mpf((gap_hi - gap_lo).numerator) / mp.mpf((gap_hi - gap_lo).denominator), 6),
+        "winning_d4": D4_NAMES[best_op],
+        "one_to_one_bijection": len(set(cj.tolist())) == n,
+        "counts": {
+            "total": n,
+            "free": len(free_dists),
+            "upright_non_free": len(upright_dists),
+            "tilted_non_free": len(tilted_dists),
+        },
+        "max_center_move_all": mp.nstr(max_all_d[0], 10),
+        "max_center_move_all_tile": {"sys_idx": max_all_d[1], "witness_id": max_all_d[2], "kind": max_all_d[3], "cls": max_all_d[4]},
+        "max_center_move_non_free": mp.nstr(max_nf_d[0], 10),
+        "max_center_move_non_free_tile": {"sys_idx": max_nf_d[1], "witness_id": max_nf_d[2], "kind": max_nf_d[3], "cls": max_nf_d[4]},
+        "max_center_move_upright_non_free": mp.nstr(max_up_d[0], 10),
+        "max_center_move_tilted": mp.nstr(max_tilt_d[0], 10),
+        "max_angle_turn_rad_all": mp.nstr(max_all_a[0], 10),
+        "max_angle_turn_rad_non_free": mp.nstr(max_nf_a[0], 10),
+        "max_angle_turn_rad_tilted": mp.nstr(max_tilt_a[0], 10),
+        "num_tiles_moved_gt_1e-10": len(moved_gt_1e10),
+        "top_moved_tiles": moved_gt_1e10[:10],
+        "wall_s": round(time.perf_counter() - t0, 3),
+    }
+
+
+def main() -> None:
+    p1 = json.loads((ROOT / "cleanroom-1163-part1-receipt.json").read_text(encoding="utf-8"))
+    res = {
+        "script": "compare_1163_standing_houses.py",
+        "n146": compare_case(
+            "n146",
+            UNPACKED / "exact-146/n146/stationary-146-293/n146/system.json",
+            REPO / "packing/witnesses/known-best/n-146.yaml",
+            p1["root_isolation"]["P146"],
+        ),
+        "n293": compare_case(
+            "n293",
+            UNPACKED / "exact-293/n293/stationary-146-293/n293/system.json",
+            REPO / "packing/witnesses/known-best/n-293.yaml",
+            p1["root_isolation"]["P293"],
+        ),
+    }
+    OUT_PATH.write_text(json.dumps(res, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(res, indent=2))
+
+
+if __name__ == "__main__":
+    main()

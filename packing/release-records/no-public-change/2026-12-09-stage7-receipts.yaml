@@ -1,0 +1,12 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records Stage 7 GitHub closing/final comment receipts for issues #1163 (PR #1170
+  T-376/T-377 closing reply and closed state) and #1127 (PR #1173 T-378 n=227 follow-up
+  reply) in packing/campaign/result-requests.yaml. No paper prose, figures, or numbers
+  change; no PDF is reprinted and no paper version changes.

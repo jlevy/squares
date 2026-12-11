@@ -1,0 +1,374 @@
+#!/usr/bin/env python3
+"""Clean-room verifier (Part 5) for Issue #1163:
+Exhaustive outward-rounded interval bisection for the n = 293 global 20-tile
+contact-family obstruction on (a, b) in [0, 1] x [3/16, B], using exact
+Horner-nested centered mean-value enclosures (preserving sign cancellation in
+both value and gradient!), exact pre-expanded discriminants disc_c(F) and
+disc_d(G), and interval Newton tightening for c and d.
+"""
+from __future__ import annotations
+
+import json
+import math
+import resource
+import time
+from fractions import Fraction
+from pathlib import Path
+
+import mpmath
+
+REVIEW_DIR = Path("/Volumes/spud-ext3/squares-intake-2026-12-06/review-1163")
+UNPACKED = REVIEW_DIR / "unpacked"
+RECEIPT_PATH = REVIEW_DIR / "cleanroom-1163-part5-293-bisection-receipt.json"
+
+
+# Fast exact-sound IEEE-754 outward-rounded interval arithmetic (using math.nextafter!)
+# Every +, -, *, / widens by 1 ulp outward, guaranteed mathematically sound over R!
+def iv_make(lo: float, hi: float) -> tuple[float, float]:
+    return (lo, hi)
+
+def iv_add(x: tuple[float, float], y: tuple[float, float]) -> tuple[float, float]:
+    return (math.nextafter(x[0] + y[0], -math.inf), math.nextafter(x[1] + y[1], math.inf))
+
+def iv_sub(x: tuple[float, float], y: tuple[float, float]) -> tuple[float, float]:
+    return (math.nextafter(x[0] - y[1], -math.inf), math.nextafter(x[1] - y[0], math.inf))
+
+def iv_mul(x: tuple[float, float], y: tuple[float, float]) -> tuple[float, float]:
+    a, b = x; c, d = y
+    p1, p2, p3, p4 = a * c, a * d, b * c, b * d
+    return (math.nextafter(min(p1, p2, p3, p4), -math.inf), math.nextafter(max(p1, p2, p3, p4), math.inf))
+
+def iv_div(x: tuple[float, float], y: tuple[float, float]) -> tuple[float, float]:
+    assert y[0] > 0.0 or y[1] < 0.0
+    a, b = x; c, d = y
+    q1, q2, q3, q4 = a / c, a / d, b / c, b / d
+    return (math.nextafter(min(q1, q2, q3, q4), -math.inf), math.nextafter(max(q1, q2, q3, q4), math.inf))
+
+def iv_sqrt(x: tuple[float, float]) -> tuple[float, float]:
+    lo = 0.0 if x[0] <= 0.0 else math.nextafter(math.sqrt(x[0]), -math.inf)
+    hi = math.nextafter(math.sqrt(max(0.0, x[1])), math.inf)
+    return (lo, hi)
+
+def iv_absmax(x: tuple[float, float]) -> float:
+    return max(abs(x[0]), abs(x[1]))
+
+def build_nested_2d(terms: list[tuple[tuple[int, int], int]]):
+    """Group polynomial sum c a^ea b^eb by ea -> list of (eb, c) for tight Horner evaluation."""
+    if not terms:
+        return []
+    max_a = max(ea for (ea, _), _ in terms)
+    by_a = [[] for _ in range(max_a + 1)]
+    for (ea, eb), c in terms:
+        by_a[ea].append((eb, float(c)))
+    out = []
+    for ea in range(max_a + 1):
+        if by_a[ea]:
+            mb = max(eb for eb, _ in by_a[ea])
+            arr = [0.0] * (mb + 1)
+            for eb, c in by_a[ea]:
+                arr[eb] += c
+            out.append(arr)
+        else:
+            out.append([])
+    return out
+
+def eval_horner_1d_iv(coeffs: list[float], x: tuple[float, float]) -> tuple[float, float]:
+    if not coeffs:
+        return (0.0, 0.0)
+    acc = (coeffs[-1], coeffs[-1])
+    for c in reversed(coeffs[:-1]):
+        acc = iv_add(iv_mul(acc, x), (c, c))
+    return acc
+
+def eval_2d_iv(nested: list[list[float]], a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
+    if not nested:
+        return (0.0, 0.0)
+    acc = eval_horner_1d_iv(nested[-1], b)
+    for row in reversed(nested[:-1]):
+        acc = iv_mul(acc, a)
+        if row:
+            acc = iv_add(acc, eval_horner_1d_iv(row, b))
+    return acc
+
+def diff_2d(terms, var_i: int):
+    out = []
+    for (ea, eb), c in terms:
+        if var_i == 0 and ea >= 1:
+            out.append(((ea - 1, eb), c * ea))
+        elif var_i == 1 and eb >= 1:
+            out.append(((ea, eb - 1), c * eb))
+    return out
+
+def eval_2d_mv(nested_f, nested_fa, nested_fb, a: tuple[float, float], b: tuple[float, float]) -> tuple[float, float]:
+    am = 0.5 * (a[0] + a[1])
+    bm = 0.5 * (b[0] + b[1])
+    ah = math.nextafter(max(am - a[0], a[1] - am), math.inf)
+    bh = math.nextafter(max(bm - b[0], b[1] - bm), math.inf)
+    fm = eval_2d_iv(nested_f, (am, am), (bm, bm))
+    ga = eval_2d_iv(nested_fa, a, b)
+    gb = eval_2d_iv(nested_fb, a, b)
+    rad = math.nextafter(iv_absmax(ga) * ah + iv_absmax(gb) * bh, math.inf)
+    return (math.nextafter(fm[0] - rad, -math.inf), math.nextafter(fm[1] + rad, math.inf))
+
+def build_nested_4d(terms):
+    """Group 4D poly in (a, b, c, d) as nested list[a][b][c][d] for tight Horner evaluation."""
+    ma = max(e[0] for e, _ in terms)
+    # Represent compactly: dict ea -> list of (eb, dict ec -> dense_d)
+    grid = {}
+    for (ea, eb, ec, ed), c in terms:
+        grid.setdefault(ea, {}).setdefault(eb, {}).setdefault(ec, {})[ed] = float(c)
+    out = []
+    for ea in range(ma + 1):
+        if ea not in grid:
+            out.append(None)
+            continue
+        mb = max(grid[ea].keys())
+        b_list = []
+        for eb in range(mb + 1):
+            if eb not in grid[ea]:
+                b_list.append(None)
+                continue
+            mc = max(grid[ea][eb].keys())
+            c_list = []
+            for ec in range(mc + 1):
+                if ec not in grid[ea][eb]:
+                    c_list.append(None)
+                    continue
+                md = max(grid[ea][eb][ec].keys())
+                d_arr = [0.0] * (md + 1)
+                for ed, c in grid[ea][eb][ec].items():
+                    d_arr[ed] = c
+                c_list.append(d_arr)
+            b_list.append(c_list)
+        out.append(b_list)
+    return out
+
+def eval_4d_iv(nested, a, b, c, d):
+    acc_a = (0.0, 0.0)
+    for b_list in reversed(nested):
+        acc_a = iv_mul(acc_a, a)
+        if b_list is None:
+            continue
+        acc_b = (0.0, 0.0)
+        for c_list in reversed(b_list):
+            acc_b = iv_mul(acc_b, b)
+            if c_list is None:
+                continue
+            acc_c = (0.0, 0.0)
+            for d_arr in reversed(c_list):
+                acc_c = iv_mul(acc_c, c)
+                if d_arr is not None:
+                    acc_c = iv_add(acc_c, eval_horner_1d_iv(d_arr, d))
+            acc_b = iv_add(acc_b, acc_c)
+        acc_a = iv_add(acc_a, acc_b)
+    return acc_a
+
+def diff_4d(terms, vi: int):
+    out = []
+    for exps, c in terms:
+        if exps[vi] >= 1:
+            ne = list(exps); ne[vi] -= 1
+            out.append((tuple(ne), c * exps[vi]))
+    return out
+
+def mul_2d_exact(t1, t2):
+    d = {}
+    for (a1, b1), c1 in t1:
+        for (a2, b2), c2 in t2:
+            k = (a1 + a2, b1 + b2)
+            d[k] = d.get(k, 0) + c1 * c2
+    return [(k, v) for k, v in d.items() if v]
+
+def sub_2d_exact(t1, t2):
+    d = dict(t1)
+    for k, v in t2:
+        d[k] = d.get(k, 0) - v
+    return [(k, v) for k, v in d.items() if v]
+
+
+def main() -> None:
+    t0 = time.perf_counter()
+    mpmath.mp.dps = 50
+    mpmath.iv.dps = 50
+
+    F_raw = json.loads((UNPACKED / "exact-293/n293/F.json").read_text())
+    G_raw = json.loads((UNPACKED / "exact-293/n293/G.json").read_text())
+    H_raw = json.loads((UNPACKED / "exact-293/n293/H.json").read_text())
+
+    # 1. Exact S(b) > S* outside (3/16, B) in 50-digit mpmath.iv
+    B_frac = Fraction(math.ceil((1 << 28) * 0.320207519), 1 << 28)
+    B_mp = mpmath.mpf(B_frac.numerator) / mpmath.mpf(B_frac.denominator)
+    S_star_hi = mpmath.mpf("17.623065212060702")
+    N_c = [-18, -32, -8, -28, 10]
+    A_c = [-1, -2, 0, -2, 1]
+    Np_c = [i * N_c[i] for i in range(1, 5)]
+    Ap_c = [i * A_c[i] for i in range(1, 5)]
+    d_c = [0] * 8
+    for i in range(4):
+        for j in range(5):
+            d_c[i + j] += Np_c[i] * A_c[j] - Ap_c[i] * N_c[j]
+
+    def eval_S_and_d(b_iv):
+        N_b = (((10 * b_iv - 28) * b_iv - 8) * b_iv - 32) * b_iv - 18
+        A_b = (((b_iv - 2) * b_iv) * b_iv - 2) * b_iv - 1
+        bm = mpmath.iv.mpf((b_iv.a + b_iv.b) / 2)
+        bh = (b_iv.b - b_iv.a) / 2
+        vm = mpmath.iv.mpf(0)
+        for c in reversed(d_c): vm = vm * bm + c
+        db = mpmath.iv.mpf(0)
+        for i in range(len(d_c) - 1, 0, -1): db = db * b_iv + i * d_c[i]
+        return N_b / A_b, vm + db * mpmath.iv.mpf([-bh, bh]), A_b
+
+    s_316, _, _ = eval_S_and_d(mpmath.iv.mpf(3) / 16)
+    assert s_316.a > S_star_hi
+    for k in range(16):
+        _, dn, ab = eval_S_and_d(mpmath.iv.mpf([mpmath.mpf(3 * k) / 256, mpmath.mpf(3 * (k + 1)) / 256]))
+        assert dn.b < 0 and ab.b < 0
+    s_B, _, _ = eval_S_and_d(mpmath.iv.mpf(B_frac.numerator) / mpmath.iv.mpf(B_frac.denominator))
+    assert s_B.a > S_star_hi
+    for k in range(32):
+        lo = B_mp + (mpmath.mpf(1) - B_mp) * k / 32
+        hi = B_mp + (mpmath.mpf(1) - B_mp) * (k + 1) / 32
+        _, dn, ab = eval_S_and_d(mpmath.iv.mpf([lo, hi]))
+        assert dn.a > 0 and ab.b < 0
+
+    # 2. Build exact nested Horner + gradient + discriminant evaluators for F, G, H
+    F_c = [[], [], []]
+    for (ea, eb, ec, ed), cstr in F_raw: F_c[ec].append(((ea, eb), int(cstr)))
+    G_d = [[], [], []]
+    for (ea, eb, ec, ed), cstr in G_raw: G_d[ed].append(((ea, eb), int(cstr)))
+    H_t = [((ea, eb, ec, ed), int(cstr)) for (ea, eb, ec, ed), cstr in H_raw]
+
+    def make_mv_2d(terms):
+        return (build_nested_2d(terms), build_nested_2d(diff_2d(terms, 0)), build_nested_2d(diff_2d(terms, 1)))
+
+    Fc_mv = [make_mv_2d(F_c[k]) for k in range(3)]
+    Gd_mv = [make_mv_2d(G_d[k]) for k in range(3)]
+    discF_terms = sub_2d_exact(mul_2d_exact(F_c[1], F_c[1]), [(k, 4 * v) for k, v in mul_2d_exact(F_c[2], F_c[0])])
+    discG_terms = sub_2d_exact(mul_2d_exact(G_d[1], G_d[1]), [(k, 4 * v) for k, v in mul_2d_exact(G_d[2], G_d[0])])
+    discF_mv = make_mv_2d(discF_terms)
+    discG_mv = make_mv_2d(discG_terms)
+
+    H_n = build_nested_4d(H_t)
+    Ha_n = build_nested_4d(diff_4d(H_t, 0))
+    Hb_n = build_nested_4d(diff_4d(H_t, 1))
+    Hc_n = build_nested_4d(diff_4d(H_t, 2))
+    Hd_n = build_nested_4d(diff_4d(H_t, 3))
+
+    def eval_H_mv(a, b, c, d):
+        am, bm, cm, dm = 0.5*(a[0]+a[1]), 0.5*(b[0]+b[1]), 0.5*(c[0]+c[1]), 0.5*(d[0]+d[1])
+        ah = math.nextafter(max(am-a[0], a[1]-am), math.inf)
+        bh = math.nextafter(max(bm-b[0], b[1]-bm), math.inf)
+        ch = math.nextafter(max(cm-c[0], c[1]-cm), math.inf)
+        dh = math.nextafter(max(dm-d[0], d[1]-dm), math.inf)
+        fm = eval_4d_iv(H_n, (am, am), (bm, bm), (cm, cm), (dm, dm))
+        ga = eval_4d_iv(Ha_n, a, b, c, d)
+        gb = eval_4d_iv(Hb_n, a, b, c, d)
+        gc = eval_4d_iv(Hc_n, a, b, c, d)
+        gd = eval_4d_iv(Hd_n, a, b, c, d)
+        rad = math.nextafter(iv_absmax(ga)*ah + iv_absmax(gb)*bh + iv_absmax(gc)*ch + iv_absmax(gd)*dh, math.inf)
+        return (math.nextafter(fm[0] - rad, -math.inf), math.nextafter(fm[1] + rad, math.inf))
+
+    def quad_enclose(c0, c1, c2, disc):
+        if disc[1] < 0.0:
+            return []
+        if c2[0] > 0.0 or c2[1] < 0.0:
+            sd = iv_sqrt(disc)
+            neg_c1 = (-c1[1], -c1[0])
+            den = iv_mul((2.0, 2.0), c2)
+            out = []
+            for num in (iv_sub(neg_c1, sd), iv_add(neg_c1, sd)):
+                r = iv_div(num, den)
+                lo, hi = max(0.0, r[0]), min(1.0, r[1])
+                if lo <= hi:
+                    # 2-step interval Newton tightening!
+                    box = (lo, hi)
+                    for _ in range(3):
+                        xm = 0.5 * (box[0] + box[1])
+                        fm = iv_add(iv_mul(iv_add(iv_mul(c2, (xm, xm)), c1), (xm, xm)), c0)
+                        df = iv_add(iv_mul(iv_mul((2.0, 2.0), c2), box), c1)
+                        if df[0] > 0.0 or df[1] < 0.0:
+                            rn = iv_sub((xm, xm), iv_div(fm, df))
+                            nlo, nhi = max(box[0], rn[0]), min(box[1], rn[1])
+                            if nlo > nhi:
+                                box = None
+                                break
+                            box = (nlo, nhi)
+                    if box is not None:
+                        out.append(box)
+            return out
+        return [(0.0, 1.0)]
+
+    # Exact outward float64 bounds for B and fold square
+    B_hi = math.nextafter(float(B_frac), math.inf)
+    sq_a_lo, sq_a_hi = 0.351398 - 0.0005, 0.351398 + 0.0005
+    sq_b_lo, sq_b_hi = 0.320208 - 0.0005, 0.320208 + 0.0005
+
+    stack = [(0.0, 1.0, 3.0 / 16.0, B_hi, 0)]
+    stats = {"visited": 0, "excl_F": 0, "excl_G": 0, "excl_H": 0, "inside_fold_square": 0, "unresolved": 0}
+    while stack:
+        alo, ahi, blo, bhi, depth = stack.pop()
+        stats["visited"] += 1
+        if alo >= sq_a_lo and ahi <= sq_a_hi and blo >= sq_b_lo and bhi <= sq_b_hi:
+            stats["inside_fold_square"] += 1
+            continue
+        a_iv, b_iv = (alo, ahi), (blo, bhi)
+        dF = eval_2d_mv(*discF_mv, a_iv, b_iv)
+        if dF[1] < 0.0:
+            stats["excl_F"] += 1
+            continue
+        fc = [eval_2d_mv(*Fc_mv[k], a_iv, b_iv) for k in range(3)]
+        c_boxes = quad_enclose(fc[0], fc[1], fc[2], dF)
+        if not c_boxes:
+            stats["excl_F"] += 1
+            continue
+        dG = eval_2d_mv(*discG_mv, a_iv, b_iv)
+        if dG[1] < 0.0:
+            stats["excl_G"] += 1
+            continue
+        gd = [eval_2d_mv(*Gd_mv[k], a_iv, b_iv) for k in range(3)]
+        d_boxes = quad_enclose(gd[0], gd[1], gd[2], dG)
+        if not d_boxes:
+            stats["excl_G"] += 1
+            continue
+        any_H = False
+        for cb in c_boxes:
+            for db in d_boxes:
+                hv = eval_H_mv(a_iv, b_iv, cb, db)
+                if hv[0] <= 0.0 <= hv[1]:
+                    any_H = True
+                    break
+            if any_H:
+                break
+        if not any_H:
+            stats["excl_H"] += 1
+            continue
+        if depth >= 30:
+            stats["unresolved"] += 1
+            continue
+        if (ahi - alo) >= (bhi - blo):
+            mid = 0.5 * (alo + ahi)
+            stack.append((alo, mid, blo, bhi, depth + 1))
+            stack.append((mid, ahi, blo, bhi, depth + 1))
+        else:
+            mid = 0.5 * (blo + bhi)
+            stack.append((alo, ahi, blo, mid, depth + 1))
+            stack.append((alo, ahi, mid, bhi, depth + 1))
+
+    assert stats["unresolved"] == 0, stats
+    wall_s = round(time.perf_counter() - t0, 3)
+    peak_rss_mb = round(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 * 1024), 2)
+    receipt = {
+        "verifier": "verify_1163_293_global_bisection.py",
+        "b_upper_B": str(B_frac),
+        "S_gt_S_star_on_0_to_3_16": True,
+        "S_gt_S_star_on_B_to_1": True,
+        "bisection_stats": stats,
+        "resources": {"wall_s": wall_s, "peak_rss_mb": peak_rss_mb},
+    }
+    RECEIPT_PATH.write_text(json.dumps(receipt, indent=2))
+    print(f"DONE Part 5 in {wall_s}s: {stats}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

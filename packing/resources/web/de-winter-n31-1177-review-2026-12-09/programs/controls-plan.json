@@ -1,0 +1,18 @@
+{
+ "lane": "r1177",
+ "written": "before any program of this lane ran on the subject and before the source's programs were read",
+ "controls": [
+  {"id": "K0a", "kind": "must-accept", "what": "the decider on a sample of T-366's own verified per-bin domains (the corner box next to the wall, default core) for directions 1, 1674, 2962, 5924", "expected": "DECIDED"},
+  {"id": "K0b", "kind": "must-accept / rounding", "what": "synthetic uniform density (1 + 1e-9)/B^2 on a rectangle containing every core of the domain", "expected": "DECIDED"},
+  {"id": "K0c", "kind": "must-not-accept / rounding and strictness", "what": "synthetic uniform densities 1/B^2 (capture exactly 1, which outward rounding cannot accept) and (1 - 1e-9)/B^2", "expected": "not DECIDED for the first; REFUSED_CORE with an exact witness for the second"},
+  {"id": "K1", "kind": "probe, last rung must-refuse", "what": "larger sides: eta multiplied by 101/100, 11/10, 3/2, 2, 4, 16, then eta = (6 - L)/2 (side 6); at each rung the decider on the bins of r = 0 and of the least-margin directions found, a refusal confirmed as an exact unit-square capture below 1 at a placement inside the larger board, on the kappa-scaled field", "expected": "the first refusing rung is not known in advance and is reported; side 6 must be refused with an exact unit-square witness"},
+  {"id": "K2a", "kind": "must-refuse", "what": "r1177_cover.py on this lane's bins with one bin removed (an interior one, the first, the last)", "expected": "gap reported, each time"},
+  {"id": "K2b", "kind": "must-refuse", "what": "r1177_cover.py on the source's interval list with one interval removed (an interior one, the first and the last of each side), and with one endpoint moved inward by the smallest amount the list's denominators allow", "expected": "gap reported, each time"},
+  {"id": "K3a", "kind": "must-refuse", "what": "all masses times 99/100 (after kappa), bins of directions 0, 1674, 2962, 5924", "expected": "REFUSED_CORE with exact witness at each, and an exact unit-square witness below 1 at one of them at least"},
+  {"id": "K3b", "kind": "must-refuse, sharp", "what": "all masses times f = (1 - 1e-7)/m, m the least exact unit-square capture this lane finds in a wall-crossing placement; the decider at that bin with core 1 - 1e-9 on a one-node bin", "expected": "refused with an exact witness below 1"},
+  {"id": "K3c", "kind": "must-refuse", "what": "one row mutated: the row contributing most to the least exact capture found has its mass halved, the total left as declared", "expected": "refused with an exact witness below 1 at that bin"},
+  {"id": "K4", "kind": "must-refuse", "what": "a configuration that fits: 31 unit squares in the 6 x 6 grid inside side 6. For the kappa-scaled field embedded concentrically in the board of side 6, the sum of exact captures over the 36 grid cells is at most the total mass, so at least six cells capture less than 1; the exact captures of all 36 cells are computed and the decider must refuse the bin of r = 0", "expected": "at least 6 of 36 cells below 1 exactly; r = 0 refused with an exact unit-square witness"},
+  {"id": "K5", "kind": "must-accept", "what": "the unscaled field (kappa = 1) on the subject's own domain", "expected": "probe: reported whether the uniform raise of the mass is needed for the decision"},
+  {"id": "K6", "kind": "must-refuse", "what": "a bin whose premise fails: core 99994/100000 on T-366's net", "expected": "premise refusal before any search"}
+ ]
+}

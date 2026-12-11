@@ -240,14 +240,18 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     assert re.findall(r'data-news-entry="([^"]+)"', home) == carried
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
-    # Today News holds six S5 articles, so the box opens on S5 and shows both 7 December
-    # items in frozen (date desc, id asc) order — Karakuş's Lean 4 asymptotic
-    # formalization (asymptotic register, no T-NNN id) and wlo2's n = 27 optimality proof
-    # (T-367) — followed by T-245.
+    # Today News holds seven S5 articles, so the box opens on S5 and shows PR #1190's
+    # 11 December item (T-382..T-386) followed by both 7 December items in frozen
+    # (date desc, id asc) order — Karakuş's Lean 4 asymptotic formalization (asymptotic
+    # register, no T-NNN id) and wlo2's n = 27 optimality proof (T-367).
     assert levels == (5,)
-    assert selected[0]["id"] == "karakus-asymptotic-waste-and-deficiency-lean"
-    assert selected[1]["id"] == "wlo2-s27-exact-optimality"
-    assert [entry.get("result_ids") for entry in selected] == [None, ["T-367"], ["T-245"]]
+    assert selected[0]["id"] == "v0-optimality-and-formalizations-t382-t386"
+    assert selected[1]["id"] == "karakus-asymptotic-waste-and-deficiency-lean"
+    assert [entry.get("result_ids") for entry in selected] == [
+        ["T-382", "T-383", "T-384", "T-385", "T-386"],
+        None,
+        ["T-367"],
+    ]
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])
         assert f'href="news.html#{anchor}"' in home

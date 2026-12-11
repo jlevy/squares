@@ -22,7 +22,7 @@ from pathlib import Path
 from textwrap import dedent
 from threading import Barrier, Event, Lock
 from threading import enumerate as enumerate_threads
-from typing import Any, override
+from typing import Any, cast, override
 
 import pytest
 
@@ -63,12 +63,13 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # closes, was reported-proved already (T-081), so this lane does not move for it.
 # 2026-11-14: Khalili and Gharabaghi's reported s(k^2 - 5) = k (T-298) closes n = 116,
 # 139, 164, 191, 220, 251, 284 and 319 in this lane only. 2026-12-07: T-367 closes n = 27
-# in both lanes, so this one too.
+# in both lanes, so this one too. 2026-12-10: T-382 (n = 31), T-383 (n = 18) and T-384
+# (n = 26) at V0/C1 close those three counts in this lane only.
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (52, 48),
-    "n=1..200": (76, 124),
-    "n=1..324": (100, 224),
-    "n=1..1024": (184, 840),
+    "n=1..100": (55, 45),
+    "n=1..200": (79, 121),
+    "n=1..324": (103, 221),
+    "n=1..1024": (187, 837),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"
@@ -4690,10 +4691,22 @@ def test_the_site_layout_step_requires_a_chromium_and_runs_all_its_files(
             validate.SITE_LOAD_BUDGET_TEST,
         ),
     ]
+    # One directory of shared page renders for all three commands, gone with the step.
+    named = cast("list[dict[str, str]]", environments)
+    (shared,) = {environment[validate.SITE_RENDERS] for environment in named}
+    assert Path(shared).name.startswith("sqpack-site-renders-")
+    assert not Path(shared).exists()
+    (run,) = {environment[validate.SITE_RENDERS_RUN] for environment in named}
+    assert re.fullmatch(r"[0-9a-f]{32}", run)
+    common_environment = {
+        validate.REQUIRE_CHROMIUM: "1",
+        validate.SITE_RENDERS: shared,
+        validate.SITE_RENDERS_RUN: run,
+    }
     assert environments == [
-        {validate.REQUIRE_CHROMIUM: "1"},
-        {validate.REQUIRE_CHROMIUM: "1", "DEBUGP": "1", "DEBUG": "pw:api"},
-        {validate.REQUIRE_CHROMIUM: "1"},
+        common_environment,
+        {**common_environment, "DEBUGP": "1", "DEBUG": "pw:api"},
+        common_environment,
     ]
     assert output == "command 1 passed\ncommand 2 passed\ncommand 3 passed"
     assert validate.REQUIRE_CHROMIUM == site_browser.REQUIRED
@@ -4724,7 +4737,14 @@ def test_site_forwarder_diagnostics_do_not_leak_to_other_commands_or_the_parent(
     )
     validate._site_layout_tests(context)
     validate._run(context, ("next-command",))
-    chromium_environment = {**parent_environment, validate.REQUIRE_CHROMIUM: "1"}
+    chromium_environment = {
+        **parent_environment,
+        validate.REQUIRE_CHROMIUM: "1",
+        validate.SITE_RENDERS: seen[0][validate.SITE_RENDERS],
+        validate.SITE_RENDERS_RUN: seen[0][validate.SITE_RENDERS_RUN],
+    }
+    assert validate.SITE_RENDERS not in parent_environment
+    assert validate.SITE_RENDERS_RUN not in parent_environment
     assert seen == [
         chromium_environment,
         {**chromium_environment, "DEBUGP": "1", "DEBUG": "pw:api"},
@@ -4734,6 +4754,54 @@ def test_site_forwarder_diagnostics_do_not_leak_to_other_commands_or_the_parent(
     assert context.environment == {"KEPT": "1", "DEBUGP": "caller-wire", "DEBUG": "caller-api"}
     assert os.environ["DEBUGP"] == "caller-wire"
     assert os.environ["DEBUG"] == "caller-api"
+
+
+def test_the_site_layout_step_reports_what_sharing_renders_did(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The step's output ends with the journal's totals, on a pass and on a failure, so
+    a hosted log says what was rendered once and what waiting on a render cost."""
+    journal = [
+        {"key": "page index.html", "event": "rendered", "waited": 0.0, "seconds": 46.0},
+        {"key": "page index.html", "event": "reused", "waited": 45.5, "seconds": 0.1},
+        {"key": "raw case records", "event": "rendered", "waited": 0.0, "seconds": 32.0},
+        {"key": "page index.html", "event": "reused", "waited": 0.0, "seconds": 0.1},
+    ]
+    report = (
+        "site renders shared by the step's processes: 2 rendered once in 78.0s, read back "
+        "2 times, 45.5s waited on another process's render; costliest: "
+        "page index.html 46.0s, raw case records 32.0s"
+    )
+    fail_on: list[int] = []
+    ran: list[int] = []
+
+    def write(_context: validate.Context, _command: Sequence[str], **options: Any) -> str:
+        ran.append(len(ran) + 1)
+        directory = Path(options["extra_environment"][validate.SITE_RENDERS])
+        # Every command is given the marker the step wrote into the directory.
+        marker = (directory / validate.SITE_RENDER_MARKER).read_text(encoding="utf-8")
+        assert marker == options["extra_environment"][validate.SITE_RENDERS_RUN]
+        if len(ran) == 1:
+            (directory / validate.SITE_RENDER_JOURNAL).write_text(
+                "".join(json.dumps(line) + "\n" for line in journal), encoding="utf-8"
+            )
+        if ran[-1] in fail_on:
+            raise validate.StepFailureError("command failed")
+        return "passed"
+
+    monkeypatch.setattr(validate, "_run", write)
+    monkeypatch.setattr(validate, "_pytest_workers", lambda _jobs: 2)
+    context = validate.Context(
+        deep=False, strict=False, jobs=1, inner_jobs=1, environment=os.environ.copy()
+    )
+    assert validate._site_layout_tests(context) == f"passed\npassed\npassed\n{report}"
+    ran.clear()
+    fail_on.append(2)
+    with pytest.raises(validate.StepFailureError) as failure:
+        validate._site_layout_tests(context)
+    assert str(failure.value) == f"passed\ncommand failed\n{report}"
+    # A journal nobody wrote, or one cut short, is no report and no failure.
+    assert validate._site_render_report(Path("/nonexistent")) == ()
 
 
 def test_only_the_wire_logged_forwarders_report_a_bounded_tail(

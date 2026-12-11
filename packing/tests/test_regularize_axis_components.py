@@ -1082,3 +1082,38 @@ def test_a_reclassified_copy_of_a_run_records_no_cost_of_its_own(
         "other's reclassified copy: write `reclassified.from`, the run it was copied from, "
         "into the copy's receipt.json"
     ) in check_atlas(layout)
+
+
+def test_the_atlas_asks_the_independent_checker_for_gmp_rationals(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """think-2qo6: the independent checker tests every pair, and on `Fraction` it was
+    most of `--verify-atlas` (75.2 of 82.4 s of the drawn view's decision at n=260,
+    profiled). Both atlas paths,
+    a record's re-derivation and a drawn view's re-decision, ask it for GMP rationals,
+    and the record that comes out is the one `Fraction` gives."""
+    monkeypatch.setenv("PACK_JOBS", "1")
+    layout = scratch_atlas(tmp_path)
+    assert main(["--update-atlas"], layout=layout) == 0
+    entry = {"n": 4, "witness": {"path": "w/n-004.yaml"}}
+    asked: list[str] = []
+    decide = axis.independent.check_squares
+
+    def recorded(squares: Any, side: Any, *, rational_backend: Any = "fraction") -> Any:
+        asked.append(rational_backend)
+        return decide(squares, side, rational_backend=rational_backend)
+
+    monkeypatch.setattr(axis.independent, "check_squares", recorded)
+    assert axis.ATLAS_CHECK_BACKEND == "gmp"
+    accelerated = atlas_record(entry, layout)[:2]
+    assert accelerated[0]["status"] == "regularized"
+    assert asked == ["gmp"]
+    drawn_by_another_generator(layout, 4)
+    drawn = next(
+        record for record in json.loads(layout.index.read_text())["entries"] if record["n"] == 4
+    )
+    assert decide_drawn_view(drawn, layout)[1] == []
+    assert asked == ["gmp", "gmp"]
+    monkeypatch.setattr(axis, "ATLAS_CHECK_BACKEND", "fraction")
+    assert atlas_record(entry, layout)[:2] == accelerated
+    assert asked == ["gmp", "gmp", "fraction"]

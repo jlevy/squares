@@ -2180,6 +2180,105 @@ review.
   [web/de-winter-1060-1063-2026-11-21/](web/de-winter-1060-1063-2026-11-21/README.md)
   and the frozen Stage 4 clean-room premise verifier and receipt in
   [web/de-winter-1060-review-2026-12-07/](web/de-winter-1060-review-2026-12-07/README.md).
+- **[de Winter n146 n293 exact sides 2026-12-08]** records Joost de Winter’s exact
+  irreducible minimal side polynomials, full symmetric Galois groups, coordinate fields,
+  real-conjugate exclusions ($n = 293$), and global contact-family obstructions for Evan
+  Daniel’s standing packings at $n = 146$ (`T-187`, degree 2,128, $S_{2128}$) and
+  $n = 293$ (`T-271`, degree 2,717, $S_{2717}$),
+  [jlevy/squares#1163](https://github.com/jlevy/squares/issues/1163)
+  (`JoostdeWinter/square-packing@ea30ecbc`, MIT, both bulk ZIPs 10.81 MiB pinned by
+  SHA-256 only under `OR-18`), supporting [T-376 and T-377](../frontier/RESULTS.md)
+  (`exact-side`, `V3/C3`, `S3`), with source metadata in
+  [web/de-winter-n146-n293-exact-sides-2026-12-08/](web/de-winter-n146-n293-exact-sides-2026-12-08/README.md)
+  and frozen clean-room review programs and unified receipt in
+  [web/de-winter-1163-review-2026-12-08/](web/de-winter-1163-review-2026-12-08/README.md).
+- **[de Winter n227 exact poly 2026-12-08]** records Joost de Winter’s exact primitive
+  irreducible degree-480 minimal side polynomial $P_{227}(W)$ (height 616 digits, 33rd
+  of 50 real roots), full symmetric Galois group $S_{480}$, coordinate-field equality
+  $\mathbb{Q}(x^*, y^*, z^*) = \mathbb{Q}(W^*)$, and zero-tolerance geometry for the
+  standing $n = 227$ packing (`T-225`), follow-up comment
+  [#7530091215](https://github.com/jlevy/squares/issues/1127#issuecomment-7530091215) on
+  [jlevy/squares#1127](https://github.com/jlevy/squares/issues/1127)
+  (`JoostdeWinter/square-packing@ea30ecbc`, MIT, `exact-227-polynomial.zip` 193,286
+  bytes pinned by SHA-256 only under `OR-18`), supporting
+  [T-378](../frontier/RESULTS.md) (`exact-side`, `V3/C3`, `S3`), with source metadata in
+  [web/de-winter-n227-exact-poly-2026-12-08/](web/de-winter-n227-exact-poly-2026-12-08/README.md)
+  and frozen clean-room review programs and receipts in
+  [web/de-winter-1127-n227-review-2026-12-08/](web/de-winter-1127-n227-review-2026-12-08/README.md).
+- **[de Winter n31 wall extension 1177 2026-12-09]** records Joost de Winter’s
+  concentric wall-crossing extension of `wlo2`’s `T-366` measure proving
+  $s(31) > 11956481/2000000 = 5.9782405$,
+  [jlevy/squares#1177](https://github.com/jlevy/squares/issues/1177)
+  (`JoostdeWinter/square-packing@db4638ed`, MIT, `n31-wall-extension.zip` 133,502 bytes
+  pinned by SHA-256 only under `OR-18`), supporting [T-379](../frontier/RESULTS.md)
+  (`lower-bound`, `V3/C3`, `S3`), with blind Stage 4 clean-room review programs and
+  receipts in
+  [web/de-winter-n31-1177-review-2026-12-09/](web/de-winter-n31-1177-review-2026-12-09/README.md).
+- **[de Winter n161 n188 slit densities 1185 2026-12-10]** records Joost de Winter’s
+  slit-density lower bounds $s(161) > 128646284261/10000000000 = 12.8646284261$ and
+  $s(188) > 346612557/25000000 = 13.86450228$,
+  [jlevy/squares#1185](https://github.com/jlevy/squares/issues/1185)
+  (`JoostdeWinter/square-packing@90dbab52`, MIT, `lower-161-188.zip` 1,119,235 bytes
+  pinned by SHA-256 only under `OR-18`), supporting [T-380](../frontier/RESULTS.md)
+  (`lower-bound`, `V3/C3`, `S3`), with blind Stage 4 clean-room whole-pose-space review
+  programs and receipts in
+  [web/de-winter-n161-n188-1185-review-2026-12-10/](web/de-winter-n161-n188-1185-review-2026-12-10/README.md).
+- **[de Winter n20 restricted 1055 2026-11-21]** records the three pure-Python
+  MIT-licensed restricted-orientation theorems at $n = 20$ (`common-orientation`,
+  `n20-one-axis-equal-magnitude`, and `small-equal-tilt`) from Joost de Winter’s
+  follow-up comment
+  [#7058955337](https://github.com/jlevy/squares/issues/1055#issuecomment-7058955337) on
+  [jlevy/squares#1055](https://github.com/jlevy/squares/issues/1055)
+  (`JoostdeWinter/square-packing@dad9c3fd`, `n20-proof-499755.zip` 1,425,895 bytes
+  pinned by SHA-256 only under `OR-18`), supporting [T-381](../frontier/RESULTS.md)
+  (`case-exclusion`, `V3/C3`, `S2`), with preparation receipts and Stage 4 pure-Python
+  verifiers in
+  [web/de-winter-n20-1055-preparation-2026-11-21/](web/de-winter-n20-1055-preparation-2026-11-21/README.md)
+  and
+  [web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/](web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/README.md).
+  Unrestricted `#1055` lower bounds and `[1/24, 23/25]` large-angle claims remain
+  blocked on unlicensed `Mira-Cult/math@78bec6aa` files and are excluded.
+
+- **[wlo2 s31 exact proof 2026-12-03]** pins `wlo2`’s reported optimality proof of
+  $s(31) = 6$, [jlevy/squares#1132](https://github.com/jlevy/squares/issues/1132)
+  (`wlo2/s31-exact-proof@c9e65f42`, tag `claim-2026-12-03`, MIT / CC BY 4.0 for `wlo2`’s
+  files, Apache-2.0 for ported `Geometry.lean`; depends on unlicensed
+  `Mira-Cult/math@78bec6aa`, pinned by digest only with zero unlicensed source copied,
+  and bulk proof archives kept out of Git under `OR-18`), supporting
+  [T-382](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4 review
+  checkers and receipts in
+  [web/wlo2-n31-1132-review-2026-12-06/](web/wlo2-n31-1132-review-2026-12-06/README.md).
+- **[Mira Cult n18 exact proof 2026-11-20]** pins Mira Cult’s reported optimality proof
+  of $s(18) = (7 + \sqrt{7})/2$,
+  [jlevy/squares#1050](https://github.com/jlevy/squares/issues/1050)
+  (`Mira-Cult/math@78bec6aa`, `notes/geometry/unit-square-packing-18/`, no open-source
+  licence, pinned by commit and digest only with zero unlicensed source copied; factual
+  `six-tilt18.json` retained in
+  [web/mira-cult-n18-construction-2026-11-20/](web/mira-cult-n18-construction-2026-11-20/README.md)),
+  supporting [T-383](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4
+  review checkers and receipts in
+  [web/mira-cult-n18-1050-review-2026-11-20/](web/mira-cult-n18-1050-review-2026-11-20/README.md).
+- **[Li n26 exact proof 2026-11-27]** pins Michael Lingzhi Li’s reported optimality
+  proof of $s(26) = (7 + 3\sqrt{2})/2$ and strict lower bounds $28/5$, $279/50$, and
+  $1113/200$, [jlevy/squares#1114](https://github.com/jlevy/squares/issues/1114)
+  (`MichaelLLi/packing-26-unit-squares@62c2534d` and `00d2fe1a`, MIT; bulk `h1` tree
+  certificates and side-case problem files unpublished), supporting
+  [T-384](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4 review
+  checkers and receipts in
+  [web/li-n26-1114-review-2026-12-02/](web/li-n26-1114-review-2026-12-02/README.md).
+- **[Lee HOL Light square packing 2026-12-03]** pins Juneyoung Lee’s pure-kernel HOL
+  Light formalizations of $s(12) = 4$, $s(10) = 3 + \sqrt{2}/2$ (repairing Stromquist
+  2003 Steps 3–4), and $s(5) = 2 + \sqrt{2}/2$,
+  [jlevy/squares#1142](https://github.com/jlevy/squares/issues/1142)
+  (`hol-light-family/SquarePacking@5507e1c4`, no open-source licence, pinned by commit
+  and digest only with zero unlicensed source copied), supporting
+  [T-385](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`).
+- **[Karakuş strip measure Lean 2026-11-29]** pins Hakan Karakuş’s Lean 4.36.0
+  formalization of the strip-measure lower bound (`T-083`) and $s(k^2 - 1) = k$
+  (`T-084`), [jlevy/squares#1144](https://github.com/jlevy/squares/issues/1144)
+  (`Hakkush-07/square-packing@07ca7183`, Apache-2.0 for Lean source, CC BY 4.0 for
+  manuscripts), supporting [T-386](../frontier/RESULTS.md) (`formalization`, `V0/C1`,
+  `S3`).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

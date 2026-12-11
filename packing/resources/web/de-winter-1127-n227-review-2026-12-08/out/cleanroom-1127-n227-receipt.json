@@ -1,0 +1,429 @@
+{
+  "schema": "cleanroom-stage4-1127-n227-v1",
+  "timestamp_utc": "2026-12-09T08:50:40Z",
+  "zip_sha256": "cb1b45685b2be1baaa7646089b7857b5d639ee928acacb8cc532577135145100",
+  "zip_bytes": 193286,
+  "selftests": {
+    "selftests_passed": 6
+  },
+  "polynomials": {
+    "P_W_degree": 480,
+    "P_W_content": 1,
+    "P_W_height_digits": 616,
+    "P_W_exact_root_bound": 16384,
+    "P_W_exact_real_root_count": 50,
+    "P_W_root_index": 33,
+    "P_W_root33_65digits": "15.563625652325149084636807467177986214563930598561062461166309874",
+    "P_W_in_claimed_interval_249_16_997_64": true,
+    "P_W_all_50_claimed_intervals_verified": true,
+    "P_y_degree": 480,
+    "P_y_content": 1,
+    "P_y_height_digits": 197,
+    "P_y_unique_root_in_box": true,
+    "author_primes_galois_W": {
+      "degree": 480,
+      "irreducible": true,
+      "has_odd_permutation": true,
+      "odd_primes": [
+        1009,
+        1013,
+        1019,
+        1303
+      ],
+      "jordan_witnesses": [
+        {
+          "prime": 1303,
+          "cycle_length": 409,
+          "degrees": [
+            1,
+            3,
+            8,
+            11,
+            15,
+            33,
+            409
+          ]
+        }
+      ],
+      "galois_is_S_d": true,
+      "prime_records": [
+        {
+          "prime": 1009,
+          "valid": true,
+          "degrees": [
+            4,
+            9,
+            11,
+            21,
+            435
+          ],
+          "odd": true,
+          "jordan_prime_cycle": null
+        },
+        {
+          "prime": 1013,
+          "valid": true,
+          "degrees": [
+            1,
+            1,
+            2,
+            2,
+            9,
+            20,
+            76,
+            150,
+            219
+          ],
+          "odd": true,
+          "jordan_prime_cycle": null
+        },
+        {
+          "prime": 1019,
+          "valid": true,
+          "degrees": [
+            8,
+            34,
+            438
+          ],
+          "odd": true,
+          "jordan_prime_cycle": null
+        },
+        {
+          "prime": 1031,
+          "valid": true,
+          "degrees": [
+            1,
+            4,
+            225,
+            250
+          ],
+          "odd": false,
+          "jordan_prime_cycle": null
+        },
+        {
+          "prime": 1303,
+          "valid": true,
+          "degrees": [
+            1,
+            3,
+            8,
+            11,
+            15,
+            33,
+            409
+          ],
+          "odd": true,
+          "jordan_prime_cycle": 409
+        }
+      ]
+    },
+    "fresh_primes_galois_W": {
+      "degree": 480,
+      "irreducible": true,
+      "has_odd_permutation": true,
+      "odd_primes": [
+        2081
+      ],
+      "jordan_witnesses": [
+        {
+          "prime": 2089,
+          "cycle_length": 293,
+          "degrees": [
+            2,
+            3,
+            11,
+            85,
+            86,
+            293
+          ]
+        }
+      ],
+      "galois_is_S_d": true,
+      "prime_records": [
+        {
+          "prime": 2027,
+          "valid": true,
+          "degrees": [
+            3,
+            8,
+            14,
+            21,
+            57,
+            377
+          ],
+          "odd": false,
+          "jordan_prime_cycle": null
+        },
+        {
+          "prime": 2069,
+          "valid": true,
+          "degrees": [
+            1,
+            1,
+            1,
+            3,
+            112,
+            362
+          ],
+          "odd": false,
+          "jordan_prime_cycle": null
+        },
+        {
+          "prime": 2081,
+          "valid": true,
+          "degrees": [
+            2,
+            13,
+            66,
+            108,
+            291
+          ],
+          "odd": true,
+          "jordan_prime_cycle": null
+        },
+        {
+          "prime": 2089,
+          "valid": true,
+          "degrees": [
+            2,
+            3,
+            11,
+            85,
+            86,
+            293
+          ],
+          "odd": false,
+          "jordan_prime_cycle": 293
+        }
+      ]
+    },
+    "P_W_P_y_ddf_multisets_identical_all_primes": true,
+    "elapsed_s": 237.277
+  },
+  "krawczyk": {
+    "certified": true,
+    "strict_contained": true,
+    "input_radius": "1e-145",
+    "norm_M_inf": 4.7338573680197065e-141,
+    "max_K_radius_str": "4.01961602451e-186",
+    "y_box_inside_angle_box": true,
+    "W_box_inside_side_box": true,
+    "W_box_overlaps_root33": true,
+    "y_box_overlaps_angle_root": true
+  },
+  "geometry": {
+    "n": 227,
+    "orientations_verified": 5,
+    "walls": {
+      "total": 908,
+      "strict": 851,
+      "identically_zero": 57,
+      "ideal_divisible": 0,
+      "fail": 0,
+      "min_strict_margin": 0.00015,
+      "contact_examples": [
+        [
+          0,
+          "R"
+        ],
+        [
+          0,
+          "B"
+        ],
+        [
+          1,
+          "B"
+        ],
+        [
+          2,
+          "B"
+        ],
+        [
+          3,
+          "B"
+        ]
+      ]
+    },
+    "pairs": {
+      "total": 25651,
+      "coord_strict": 24945,
+      "edge_strict": 33,
+      "identically_zero": 671,
+      "ideal_divisible": 2,
+      "fail": 0,
+      "min_strict_margin": 9.999993759471482e-09,
+      "contact_examples": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          7
+        ]
+      ]
+    },
+    "W_enclosure_lo": "15.5636256523251490846368074671779862145639306",
+    "W_enclosure_hi": "15.5636256523251490846368074671779862145639306",
+    "W_enclosure_width": "1.1869614e-258",
+    "passed": true,
+    "elapsed_s": 133.0
+  },
+  "algebraic_bridge": {
+    "deterministic_zero_monte_carlo": true,
+    "z_elimination": {
+      "prem_identities_verified_exact": true,
+      "removed_factors_nonzero_on_box": [
+        "lc_z(F1)",
+        "g0",
+        "g2",
+        "R1"
+      ],
+      "T_bidegree": [
+        20,
+        36
+      ],
+      "H_bidegree": [
+        21,
+        44
+      ],
+      "factor_products_verified_exact": true,
+      "elapsed_s": 4.836
+    },
+    "x_resultant": {
+      "deg_x_T": 20,
+      "deg_y_T": 36,
+      "deg_x_H": 21,
+      "deg_y_H": 44,
+      "deg_bound": 1636,
+      "exact_degree": 1596,
+      "hadamard_cauchy_bits": 2558,
+      "ntt_size": 2048,
+      "num_primes": 43,
+      "prime_product_bits": 2581,
+      "max_coeff_bits": 1686,
+      "gauss_fallbacks": 86,
+      "elapsed_s": 62.926,
+      "P_y_divides_Res_x_exact": true,
+      "cofactor_Q_y_degree": 1116,
+      "cofactor_Q_y_excludes_zero_on_box": true,
+      "cofactor_Q_y_min_abs_str": "2.2130486e+102",
+      "division_elapsed_s": 19.798
+    },
+    "side_bridge": {
+      "G_y_degree": 960,
+      "P_y_divides_G_y_exact": true,
+      "quotient_degree": 480,
+      "D_y_excludes_zero_on_box": true,
+      "proves_P_W_vanishes_at_W_star": true,
+      "proves_Q_W_equals_Q_y": true
+    },
+    "coordinate_field_equality": {
+      "sylvester_author_witness": {
+        "prime": 1013,
+        "y0": 762,
+        "P_y_vanishes_mod_p": true,
+        "lc_T_nonzero_mod_p": true,
+        "lc_H_nonzero_mod_p": true,
+        "sylvester_size": 41,
+        "rank_mod_p": 40,
+        "nullity_mod_p": 1,
+        "certified_nullity_one": true
+      },
+      "sylvester_fresh_witness": {
+        "prime": 2003,
+        "y0": 1808,
+        "P_y_vanishes_mod_p": true,
+        "lc_T_nonzero_mod_p": true,
+        "lc_H_nonzero_mod_p": true,
+        "sylvester_size": 41,
+        "rank_mod_p": 40,
+        "nullity_mod_p": 1,
+        "certified_nullity_one": true
+      },
+      "R1_excludes_zero_on_box": true,
+      "proves_x_z_in_Q_W": true,
+      "proves_all_227_centers_and_rotations_in_Q_W": true
+    },
+    "side_and_field_elapsed_s": 13.988
+  },
+  "negative_controls": {
+    "total": 12,
+    "rejected": 12,
+    "all_passed": true,
+    "elapsed_s": 321.893,
+    "details": {
+      "C01_non_primitive_2P": {
+        "rejected": true
+      },
+      "C02_reducible_W_plus_1_times_P": {
+        "rejected": true
+      },
+      "C03_perturbed_PW_a0": {
+        "root_isolation_rejected": true,
+        "side_bridge_rejected": true,
+        "rejected": true
+      },
+      "C04_wrong_root_index_32_34": {
+        "rejected": true
+      },
+      "C05_bad_prime_ramified_and_no_jordan": {
+        "p2_divides_lc_rejected": true,
+        "repeated_factor_rejected": true,
+        "missing_jordan_cycle_rejected": true,
+        "rejected": true
+      },
+      "C06_perturbed_krawczyk_1e-50": {
+        "rejected": true
+      },
+      "C07_side_shrunk_1e-30": {
+        "rejected": true,
+        "wall_fails": 29
+      },
+      "C08_wall_contact_pushed_1e-30": {
+        "square": 0,
+        "wall": "R",
+        "rejected": true,
+        "wall_fails": 1
+      },
+      "C09_pair_overlap_1e-30_and_duplicate": {
+        "contact_pair": [
+          0,
+          1
+        ],
+        "pair_push_rejected": true,
+        "pair_push_fails": 1,
+        "duplicate_rejected": true,
+        "duplicate_fails": 1,
+        "rejected": true
+      },
+      "C10_reversed_tilt_sense": {
+        "rejected": true,
+        "wall_fails": 0,
+        "pair_fails": 70
+      },
+      "C11_corrupted_Py_plus_1_fails_resultant_div": {
+        "rejected": true
+      },
+      "C12_sylvester_nonroot_y0": {
+        "P_y_vanishes_mod_p": false,
+        "rank_mod_p": 41,
+        "rejected": true
+      }
+    }
+  },
+  "total_elapsed_s": 796.051,
+  "verdict": "PASS_DETERMINISTIC_V3_C3"
+}

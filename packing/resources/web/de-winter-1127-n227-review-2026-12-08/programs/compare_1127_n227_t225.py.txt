@@ -1,0 +1,323 @@
+#!/usr/bin/env python3
+"""Post-freeze comparison of Joost de Winter's #1127 (n=227, deg 480) exact packing
+against the registered T-225 house (packing/witnesses/known-best/n-227.yaml)
+and independent check of comparison.json's uniform-contraction claim.
+"""
+
+from __future__ import annotations
+
+import gzip
+import hashlib
+import json
+import math
+import pathlib
+import time
+from fractions import Fraction
+from typing import Any
+
+import mpmath
+from mpmath import iv
+import yaml
+
+WORK_DIR = pathlib.Path("/Volumes/spud-ext3/squares-intake-2026-12-06/review-1127-n227")
+EXTRACTED = WORK_DIR / "extracted"
+T225_PATH = pathlib.Path("/Users/levy/wrk/github/squares/packing/witnesses/known-best/n-227.yaml")
+OUT_RECEIPT = WORK_DIR / "comparison-1127-n227-t225-receipt.json"
+
+
+def parse_poly3(raw_terms: list[Any]) -> list[tuple[tuple[int, int, int], Fraction]]:
+    return [((int(e[0]), int(e[1]), int(e[2])), Fraction(cs)) for e, cs in raw_terms if Fraction(cs) != 0]
+
+
+def eval_rat3_mpf(rat: list[Any], ts: list[mpmath.mpf]) -> mpmath.mpf:
+    def ev(terms):
+        acc = mpmath.mpf(0)
+        for (e0, e1, e2), fr in terms:
+            acc += (mpmath.mpf(fr.numerator) / mpmath.mpf(fr.denominator)) * (ts[0] ** e0) * (ts[1] ** e1) * (ts[2] ** e2)
+        return acc
+
+    return ev(parse_poly3(rat[0])) / ev(parse_poly3(rat[1]))
+
+
+def angle_mod_90_deg(c: float, s: float) -> float:
+    ang = math.degrees(math.atan2(s, c)) % 90.0
+    return ang
+
+
+def angle_diff_mod_90_deg(a1: float, a2: float) -> float:
+    d = abs(a1 - a2) % 90.0
+    return min(d, 90.0 - d)
+
+
+def d4_transform_pt(x: float, y: float, W: float, op: int) -> tuple[float, float]:
+    # op in 0..7: 4 rotations x (identity or x-flip) around [0, W]^2
+    u, v = x, y
+    if op >= 4:
+        u = W - u
+    r = op % 4
+    for _ in range(r):
+        u, v = W - v, u
+    return u, v
+
+
+def d4_transform_angle(ang_deg: float, op: int) -> float:
+    a = ang_deg
+    if op >= 4:
+        a = (-a) % 90.0
+    # 90-degree rotations preserve angle mod 90!
+    return a % 90.0
+
+
+def main() -> None:
+    t0 = time.perf_counter()
+    mpmath.mp.dps = 120
+    iv.dps = 120
+
+    coords = json.loads((EXTRACTED / "coordinates.json").read_text())
+    side_json = json.loads((EXTRACTED / "n227-side.json").read_text())
+    comp_json = json.loads((EXTRACTED / "comparison.json").read_text())
+
+    # 1. Exact witness byte-for-byte SHA-256 check
+    t225_bytes = T225_PATH.read_bytes()
+    t225_sha = hashlib.sha256(t225_bytes).hexdigest()
+    bundled_bytes = gzip.decompress((EXTRACTED / "source-rational-pose.yaml.gz").read_bytes())
+    bundled_sha = hashlib.sha256(bundled_bytes).hexdigest()
+    assert t225_sha == bundled_sha == comp_json["witness_sha256"]
+
+    w_doc = yaml.safe_load(t225_bytes)["witness"]
+    n = w_doc["n"]
+    assert n == 227
+    r_house = Fraction(w_doc["side"])
+    assert r_house == Fraction(coords["reported_fraction"])
+
+    # 2. Exact algebraic side enclosure from n227-side.json (already certified in clean-room run)
+    sc = Fraction(side_json["center"])
+    sr = Fraction(side_json["radius"])
+    W_lo = sc - sr
+    W_hi = sc + sr
+    gap_lo = r_house - W_hi
+    gap_hi = r_house - W_lo
+    assert gap_lo > 0
+
+    gap_lo_mp = mpmath.mpf(gap_lo.numerator) / mpmath.mpf(gap_lo.denominator)
+    gap_hi_mp = mpmath.mpf(gap_hi.numerator) / mpmath.mpf(gap_hi.denominator)
+
+    # 3. Bijective D_4 pose correspondence against T-225
+    ts = [mpmath.mpf(Fraction(s).numerator) / mpmath.mpf(Fraction(s).denominator) for s in coords["t"]]
+    W_alg = float(eval_rat3_mpf(coords["side"], ts))
+    W_house = float(r_house)
+
+    alg_poses = []
+    for i, sq in enumerate(coords["squares"]):
+        cx = float(eval_rat3_mpf(sq[0], ts))
+        cy = float(eval_rat3_mpf(sq[1], ts))
+        vidx = int(sq[2])
+        if vidx == 0:
+            u = float(Fraction(sq[5]))
+        else:
+            u = float(int(sq[3]) * ts[vidx - 1])
+        c = (1.0 - u * u) / (1.0 + u * u)
+        s = (2.0 * u) / (1.0 + u * u)
+        alg_poses.append((cx, cy, angle_mod_90_deg(c, s)))
+
+    house_poses = []
+    for sq in w_doc["squares"]:
+        cx = float(Fraction(sq["center"][0]))
+        cy = float(Fraction(sq["center"][1]))
+        bx = float(Fraction(sq["basis"][0]))
+        by = float(Fraction(sq["basis"][1]))
+        house_poses.append((cx, cy, angle_mod_90_deg(bx, by)))
+
+    best_d4 = None
+    free_indices = {57, 71}
+    for op in range(8):
+        # Greedy nearest-neighbor matching from alg -> house
+        matched_house: set[int] = set()
+        max_dist = 0.0
+        max_dist_nonfree = 0.0
+        max_ang = 0.0
+        max_ang_nonfree = 0.0
+        exact_index_match = True
+        for i, (ax, ay, aang) in enumerate(alg_poses):
+            tx, ty = d4_transform_pt(ax, ay, W_alg, op)
+            tang = d4_transform_angle(aang, op)
+            best_j = -1
+            best_d = 1e99
+            for j, (hx, hy, hang) in enumerate(house_poses):
+                d = math.hypot(tx - hx, ty - hy)
+                if d < best_d:
+                    best_d = d
+                    best_j = j
+            matched_house.add(best_j)
+            if best_j != i:
+                exact_index_match = False
+            da = angle_diff_mod_90_deg(tang, house_poses[best_j][2])
+            if best_d > max_dist:
+                max_dist = best_d
+            if da > max_ang:
+                max_ang = da
+            if i not in free_indices:
+                if best_d > max_dist_nonfree:
+                    max_dist_nonfree = best_d
+                if da > max_ang_nonfree:
+                    max_ang_nonfree = da
+        cand = {
+            "d4_op": op,
+            "one_to_one": len(matched_house) == n,
+            "matched_count": len(matched_house),
+            "exact_index_match": exact_index_match,
+            "max_center_move": max_dist,
+            "max_center_move_nonfree": max_dist_nonfree,
+            "max_turn_deg": max_ang,
+            "max_turn_deg_nonfree": max_ang_nonfree,
+        }
+        if best_d4 is None or (cand["one_to_one"], -cand["max_center_move"]) > (
+            best_d4["one_to_one"],
+            -best_d4["max_center_move"],
+        ):
+            best_d4 = cand
+
+    assert best_d4 is not None and best_d4["one_to_one"]
+
+    # High-precision (60-digit) non-free pose differences under identity (d4_op == 0, exact index match)
+    max_d_nf_hp = mpmath.mpf(0)
+    max_ang_nf_hp = mpmath.mpf(0)
+    free_details = []
+    if best_d4["d4_op"] == 0 and best_d4["exact_index_match"]:
+        for i, (sq, wsq) in enumerate(zip(coords["squares"], w_doc["squares"])):
+            ax = eval_rat3_mpf(sq[0], ts)
+            ay = eval_rat3_mpf(sq[1], ts)
+            hx = mpmath.mpf(Fraction(wsq["center"][0]).numerator) / mpmath.mpf(Fraction(wsq["center"][0]).denominator)
+            hy = mpmath.mpf(Fraction(wsq["center"][1]).numerator) / mpmath.mpf(Fraction(wsq["center"][1]).denominator)
+            d = mpmath.hypot(ax - hx, ay - hy)
+            vidx = int(sq[2])
+            u = (
+                mpmath.mpf(Fraction(sq[5]).numerator) / mpmath.mpf(Fraction(sq[5]).denominator)
+                if vidx == 0
+                else int(sq[3]) * ts[vidx - 1]
+            )
+            ac, as_ = (1 - u * u) / (1 + u * u), 2 * u / (1 + u * u)
+            hc = mpmath.mpf(Fraction(wsq["basis"][0]).numerator) / mpmath.mpf(Fraction(wsq["basis"][0]).denominator)
+            hs = mpmath.mpf(Fraction(wsq["basis"][1]).numerator) / mpmath.mpf(Fraction(wsq["basis"][1]).denominator)
+            ang_a = mpmath.degrees(mpmath.atan2(as_, ac)) % 90
+            ang_h = mpmath.degrees(mpmath.atan2(hs, hc)) % 90
+            da = abs(ang_a - ang_h) % 90
+            da = min(da, 90 - da)
+            if i not in free_indices:
+                if d > max_d_nf_hp:
+                    max_d_nf_hp = d
+                if da > max_ang_nf_hp:
+                    max_ang_nf_hp = da
+            else:
+                free_details.append({
+                    "index_0based": i,
+                    "witness_id": int(wsq["id"]),
+                    "center_move": mpmath.nstr(d, 8),
+                    "turn_deg": mpmath.nstr(da, 8),
+                })
+        best_d4["max_center_move_nonfree_hp"] = mpmath.nstr(max_d_nf_hp, 10)
+        best_d4["max_turn_deg_nonfree_hp"] = mpmath.nstr(max_ang_nf_hp, 10)
+        best_d4["free_squares"] = free_details
+
+    # 4. Exact rational verification of uniform-contraction comparison in comparison.json
+    # Scale centers by s_claim = Fraction(comp_json["scale"]), keep exact rational unit bases!
+    s_claim = Fraction(comp_json["scale"])
+    tight_claim = Fraction(comp_json["tight_side"])
+    gain_lo_claim = Fraction(comp_json["gain_after_contraction_lower"])
+    gain_hi_claim = Fraction(comp_json["gain_after_contraction_upper"])
+    pair_claim = tuple(comp_json["first_touching_pair"])
+
+    # Exact rational square representations from T-225
+    rat_sq = []
+    for sq in w_doc["squares"]:
+        cx = Fraction(sq["center"][0]) * s_claim
+        cy = Fraction(sq["center"][1]) * s_claim
+        bx = Fraction(sq["basis"][0])
+        by = Fraction(sq["basis"][1])
+        assert bx * bx + by * by == 1
+        # Half-extent in x and y is (|bx| + |by|) / 2
+        hx = (abs(bx) + abs(by)) / 2
+        rat_sq.append((cx, cy, bx, by, hx))
+
+    # Compute exact tight bounding box of contracted squares
+    min_x = min(cx - hx for cx, cy, bx, by, hx in rat_sq)
+    max_x = max(cx + hx for cx, cy, bx, by, hx in rat_sq)
+    min_y = min(cy - hx for cx, cy, bx, by, hx in rat_sq)
+    max_y = max(cy + hx for cx, cy, bx, by, hx in rat_sq)
+    rebox_side = max(max_x - min_x, max_y - min_y)
+    assert rebox_side == tight_claim, f"Tight side mismatch: {rebox_side} vs {tight_claim}"
+
+    # Verify ALL 25,651 pairs are non-overlapping at exact rational scale s_claim,
+    # and check pair_claim (170, 181) touches with exact margin 0!
+    exact_touch_pairs = []
+    overlap_pairs = 0
+    for i in range(n):
+        cxi, cyi, bxi, byi, hxi = rat_sq[i]
+        for j in range(i + 1, n):
+            cxj, cyj, bxj, byj, hxj = rat_sq[j]
+            dx = cxj - cxi
+            dy = cyj - cyi
+            # Fast exact AABB check
+            if abs(dx) > hxi + hxj or abs(dy) > hxi + hxj:
+                continue
+            # Check all 4 unit edge axes: (bxi, byi), (-byi, bxi), (bxj, byj), (-byj, bxj)
+            axes = [
+                (bxi, byi),
+                (-byi, bxi),
+                (bxj, byj),
+                (-byj, bxj),
+            ]
+            best_margin = None
+            for ax, ay in axes:
+                # Center separation along axis minus sum of half-extents along axis
+                # Half-extent of square k along unit axis a is (|e1_k . a| + |e2_k . a|) / 2
+                sep = abs(dx * ax + dy * ay)
+                hi_a = (abs(bxi * ax + byi * ay) + abs(-byi * ax + bxi * ay)) / 2
+                hj_a = (abs(bxj * ax + byj * ay) + abs(-byj * ax + bxj * ay)) / 2
+                m = sep - (hi_a + hj_a)
+                if best_margin is None or m > best_margin:
+                    best_margin = m
+            assert best_margin is not None
+            if best_margin < 0:
+                overlap_pairs += 1
+            elif best_margin == 0:
+                exact_touch_pairs.append((int(w_doc["squares"][i]["id"]), int(w_doc["squares"][j]["id"])))
+
+    assert overlap_pairs == 0, f"Found {overlap_pairs} overlaps at contracted scale!"
+    assert pair_claim in exact_touch_pairs, f"Claimed pair {pair_claim} not in touching pairs {exact_touch_pairs}"
+
+    # Check gain_after_contraction = tight_side - W^*
+    contr_gap_lo = rebox_side - W_hi
+    contr_gap_hi = rebox_side - W_lo
+    assert contr_gap_lo > 0
+    # Check overlap/consistency with claimed [gain_lo_claim, gain_hi_claim]
+    assert max(contr_gap_lo, gain_lo_claim) <= min(contr_gap_hi, gain_hi_claim)
+
+    contr_gap_str = mpmath.nstr(mpmath.mpf(contr_gap_lo.numerator) / mpmath.mpf(contr_gap_lo.denominator), 20)
+    raw_gap_str = mpmath.nstr(gap_lo_mp, 20)
+
+    receipt = {
+        "schema": "comparison-1127-n227-t225-v1",
+        "t225_sha256": t225_sha,
+        "bundled_source_pose_sha256": bundled_sha,
+        "witness_bytes_identical": True,
+        "r_house_fraction": f"{r_house.numerator}/{r_house.denominator}",
+        "raw_gap_below_T225_str": raw_gap_str,
+        "d4_pose_correspondence": best_d4,
+        "uniform_contraction_check": {
+            "scale_verified": True,
+            "tight_side_exact_match": True,
+            "all_25651_pairs_nonoverlapping": True,
+            "exact_touching_pairs": [list(p) for p in exact_touch_pairs],
+            "claimed_first_touching_pair_verified": True,
+            "gain_after_contraction_str": contr_gap_str,
+            "matches_comparison_json_bounds": True,
+        },
+        "elapsed_s": round(time.perf_counter() - t0, 3),
+    }
+    OUT_RECEIPT.write_text(json.dumps(receipt, indent=2) + "\n")
+    print(json.dumps(receipt, indent=2))
+
+
+if __name__ == "__main__":
+    main()

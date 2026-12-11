@@ -1,0 +1,253 @@
+{
+ "lane": "r1194",
+ "written": "after the checker freeze and after the source's checkers were read",
+ "source_counts_rebuilt": {
+  "pairs_with_centre_distance_squared_above_3": 21048,
+  "other_pairs": 688,
+  "touching_pairs_same_class": 548,
+  "touching_pairs_mixed_class": 28,
+  "corner_on_wall_identities": 112,
+  "identities": 1236,
+  "conditions": 6096,
+  "strict": 4860,
+  "source": {
+   "identities": 1236,
+   "strict": 4860,
+   "discs": 21048
+  },
+  "agree": true
+ },
+ "equations_against_incidences": {
+  "file_C": 2948,
+  "mine_C": 2948,
+  "C_equal_as_sets": true,
+  "file_W": 112,
+  "mine_W": 112,
+  "W_equal_as_sets": true,
+  "C_only_file": 0,
+  "C_only_mine": 0
+ },
+ "against_T347_contracted": {
+  "T347_side_R": "3735330610314825174168345231607/250000000000000000000000000000",
+  "T347_contracted_side": "3827697426303450967209322491297869731495212696962883041459982783048874157231390672720129520913981865454478/256181970595424807203452696436175717502358741022042640005125479954823911335725759958958694112524282574113",
+  "T347_margin": "1.49413224413013177875e-19",
+  "p_of_contracted_side_sign": 1,
+  "roots_of_p_between_interval_floor_and_contracted_side": 1,
+  "S_star_minus_contracted_side": [
+   "-1.829758927768e-34",
+   "-1.829758927768e-34"
+  ],
+  "S_star_below_contracted_side": true,
+  "S_star_above_contracted_side": false,
+  "R_minus_S_star": [
+   "1.49413224413013360851e-19",
+   "1.49413224413013360851e-19"
+  ]
+ },
+ "solver_report": {
+  "S_exact": "14.941322441259300696523967702014986639148462050630530555276216619",
+  "decimals": 63,
+  "abs_difference_upper_bound": "4.325223e-64",
+  "is_rounding_of_S_star": true,
+  "free_squares": [
+   143,
+   144,
+   151,
+   152,
+   153,
+   154,
+   163,
+   164,
+   182,
+   183,
+   184,
+   185,
+   186
+  ],
+  "second_order_status": "local minimum of S, strict modulo 63 exact flat motions (PD on the rest of null(J_A)); the configuration is not isolated",
+  "dim_null": 63
+ },
+ "point_file_side": {
+  "side": "14.94132244125930069652396770201498663914846205063053055527621661943252",
+  "decimals": 68,
+  "abs_difference_upper_bound": "2.312582e-69",
+  "is_rounding_of_S_star": true
+ },
+ "squares_that_can_translate_alone_by_1e-30": {
+  "directions_tried": [
+   [
+    1,
+    0
+   ],
+   [
+    -1,
+    0
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    -1
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    -1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    -1,
+    -1
+   ]
+  ],
+  "count": 12,
+  "squares": {
+   "143": [
+    [
+     1,
+     0
+    ]
+   ],
+   "144": [
+    [
+     0,
+     1
+    ]
+   ],
+   "151": [
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "152": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "153": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "154": [
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     1
+    ]
+   ],
+   "163": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     -1
+    ]
+   ],
+   "164": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "182": [
+    [
+     -1,
+     0
+    ]
+   ],
+   "183": [
+    [
+     0,
+     -1
+    ]
+   ],
+   "185": [
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     1
+    ]
+   ],
+   "186": [
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     -1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ]
+  },
+  "closed_under_the_quarter_turn": true
+ },
+ "cpu_seconds": 10.8
+}

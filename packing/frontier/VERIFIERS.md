@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **344** programs: **65** external and **279** first-party; **246** decide claims and **98** check premises.
-- **874** of **1138** evidence entries name the programs that verified them: 448 independently re-implemented, 342 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **359** programs: **65** external and **294** first-party; **259** decide claims and **100** check premises.
+- **886** of **1164** evidence entries name the programs that verified them: 457 independently re-implemented, 345 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -182,7 +182,7 @@ second implementation agrees.
 | [`V-audit-wand125-point-and-mixed`](#v-audit-wand125-point-and-mixed) | devtools.audit_wand125_point_and_mixed | Squares Project (Levy) | first-party | premises | 17 | 7 |
 | [`V-audit-wand125-declared-net`](#v-audit-wand125-declared-net) | devtools.audit_wand125_declared_net | Squares Project (Levy) | first-party | premises | 2 | 2 |
 | [`V-audit-wand125-linear`](#v-audit-wand125-linear) | devtools.audit_wand125_linear | Squares Project (Levy) | first-party | premises | 4 | 4 |
-| [`V-sqverify-fast`](#v-sqverify-fast) | sqverify-fast | Squares Project (Levy) | first-party | decides | 174 | 38 |
+| [`V-sqverify-fast`](#v-sqverify-fast) | sqverify-fast | Squares Project (Levy) | first-party | decides | 175 | 39 |
 | [`V-replay-chelokot-lean`](#v-replay-chelokot-lean) | devtools.replay_chelokot_lean | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-replay-evand-zmx2`](#v-replay-evand-zmx2) | devtools.replay_evand_zmx2 | Squares Project (Levy) | first-party | premises | 8 | 8 |
 | [`V-replay-k2m5-family`](#v-replay-k2m5-family) | devtools.replay_k2m5_family | Squares Project (Levy) | first-party | premises | 1 | 1 |
@@ -350,6 +350,7 @@ second implementation agrees.
 | [`V-de-winter-1128-1129-review-bridges`](#v-de-winter-1128-1129-review-bridges) | verify_algebraic_bridges.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
 | [`V-zeng-1131-review-audit`](#v-zeng-1131-review-audit) | r1131_audit_geometry.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-zeng-1131-review-highs-audit`](#v-zeng-1131-review-highs-audit) | r1131_highs_audit.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
+| [`V-zeng-1131-full-highs-replay`](#v-zeng-1131-full-highs-replay) | r1131_full_highs_replay.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-zeng-1131-review-search`](#v-zeng-1131-review-search) | r1131_search.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-de-winter-1134-cut-verifier`](#v-de-winter-1134-cut-verifier) | gram.cpp | Joost de Winter | external | decides | 2 | 1 |
 | [`V-de-winter-1134-review-premises`](#v-de-winter-1134-review-premises) | audit_premises.py | Squares Project (Levy) | first-party | premises | 2 | 1 |
@@ -363,7 +364,7 @@ second implementation agrees.
 | [`V-wlo2-1112-review-premises`](#v-wlo2-1112-review-premises) | r1112_premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-wlo2-1112-review-clean-coverage`](#v-wlo2-1112-review-clean-coverage) | r1112_clean_coverage.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-wlo2-1112-review-replay`](#v-wlo2-1112-review-replay) | r1112_replay_and_audit.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
-| [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 2 | 1 |
+| [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 3 | 2 |
 | [`V-wlo2-s27-check`](#v-wlo2-s27-check) | s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) + s27_opposite.py + s27_cover_check.py + data/recount.py | wlo2 | external | decides | 2 | 1 |
 | [`V-n228-algebraic-reader`](#v-n228-algebraic-reader) | devtools.n228_algebraic_report | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-n228-independent-review`](#v-n228-independent-review) | checker.py.txt (frozen degree-seven full-corpus successor) | Squares Project (Levy) | first-party | decides | 1 | 1 |
@@ -376,6 +377,20 @@ second implementation agrees.
 | [`V-de-winter-r2-independent-derived-checker`](#v-de-winter-r2-independent-derived-checker) | rr2_strips.py + rr2_envelope.py + rr2_envelope.cpp + rr2_selftest.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
 | [`V-de-winter-1060-lower-suite`](#v-de-winter-1060-lower-suite) | wall-bounds/replay.py | Joost de Winter (with OpenAI GPT-6.2 Astra / Codex) | external | decides | 4 | 2 |
 | [`V-de-winter-1060-review-clean-premises`](#v-de-winter-1060-review-clean-premises) | verify_b2_premises.py.txt | Squares Project (Levy) | first-party | premises | 2 | 1 |
+| [`V-de-winter-1163-review-polys`](#v-de-winter-1163-review-polys) | verify_1163_polys_galois_norm.py.txt with ddf_fp_cleanroom.cpp | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1163-review-geometry`](#v-de-winter-1163-review-geometry) | verify_1163_geometry_field_obstructions.py.txt | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1163-review-resultant`](#v-de-winter-1163-review-resultant) | run_1163_resultant_bridge.py.txt with verify_1163_resultant_bridge.cpp | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1163-review-angular`](#v-de-winter-1163-review-angular) | verify_1163_angular_to_bivariate.py.txt | Squares Project (Levy) | first-party | decides | 2 | 2 |
+| [`V-de-winter-1163-review-bisection`](#v-de-winter-1163-review-bisection) | verify_1163_293_global_bisection.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1163-review-standing`](#v-de-winter-1163-review-standing) | compare_1163_standing_houses.py.txt | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-de-winter-1127-n227-review-cleanroom`](#v-de-winter-1127-n227-review-cleanroom) | verify_1127_n227_cleanroom.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1127-n227-review-comparison`](#v-de-winter-1127-n227-review-comparison) | compare_1127_n227_t225.py.txt | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-de-winter-1177-review-wall-bnb`](#v-de-winter-1177-review-wall-bnb) | r1177_decide.py + r1177_refine.py + r1177_assemble.py + r1177_bnb.c | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1185-review-slit-bnb`](#v-de-winter-1185-review-slit-bnb) | r1185_decide.py + r1185_bnb.c + r1185_common.py + r1185_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1055-review-restricted`](#v-de-winter-1055-review-restricted) | verify_common_cleanroom.py.txt + verify_one_axis_full_cleanroom.py.txt + verify_small_equal_tilt_cleanroom.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-wlo2-1132-review-audit`](#v-wlo2-1132-review-audit) | r1132_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-mira-cult-1050-review-audit`](#v-mira-cult-1050-review-audit) | r1050_construction.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-li-1114-review-audit`](#v-li-1114-review-audit) | r1114_packing.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -3568,6 +3583,7 @@ Decides a measure-capture lower-bound certificate of format T, M or L on the 201
 | `E-ozden-890-n94-9965-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 600 of 600: complete legal core-centre domains at every declared-net direction | T-262 |
 | `E-ozden-910-n94-9972-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 4,972 of 4,972: complete legal core-centre domains at every declared-net direction | T-266 |
 | `E-de-winter-1018-n108-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 401 of 401: complete legal core-centre domains at every declared-net direction | T-327 |
+| `E-n031-wlo2-1112-5978-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 5,925 of 5,925: complete legal core-centre domains at every declared-net direction | T-366 |
 
 ### `V-replay-chelokot-lean`
 
@@ -6398,6 +6414,22 @@ Clean-room SciPy HiGHS sparse MILP audit of 205 stratified leaves of issue 1131 
 | --- | --- | --- | --- | --- |
 | `E-n018-zeng-1131-review-highs-sample` | replayed here | independently re-implemented, clean-room | sample, 135 of 574: stratified leaves of the 574-leaf proof (205 tested: 135 INFEASIBLE including 51/51 tested group and pair leaves, 0 FEASIBLE, 70 UNKNOWN at time cap; 4/4 sharp controls FEASIBLE) | - |
 
+### `V-zeng-1131-full-highs-replay`
+
+**r1131_full_highs_replay.py** · Squares Project (Levy) · first-party · decides · Python · numerical-f64
+
+Clean-room SciPy HiGHS MILP verifier deciding all 574 of 574 leaves of issue 1131 (147 base, 7 strong, 126 group, 294 pair; 33,766 subproblems; 0 FEASIBLE, 0 UNKNOWN; 3.025 CPU-h) via conservative continuous-coordinate outer relaxation and exact hierarchical band-union pose splits, plus 7 controls (N1-N4, M1-M2, P1) and 16-file SHA256SUMS custody verification.
+
+- Source: [`packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py`](../../packing/resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md`](../../docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md)
+- Independence: its authors read mathematics, proof-text; it shares none of the producer’s code; written by Gemini (Google) (the follow-up full 574-leaf replay lane of 7 December 2026 (think-5of4), extending the blind stage 4 review lane r1131-1206 (think-3huz)), with its own prompt and code; authorship in common with the producer’s: none, Independent continuous-relaxed SciPy HiGHS pose-split formulation written by Gemini (Google) reading only the mathematics and pinned JSONL leaf roster as data, sharing no code with the source's OR-Tools CP-SAT scripts (which disclosed OpenAI Codex assistance).
+- Note: Kept with verbatim receipt out/full-574-highs-receipt.json (SHA-256 6d281282d7ccf48a57b021c6cddf094fcaf2907045a39850fd526a6573568c07; 574-leaf roster SHA-256 60a148fdf92bb5babf8041ad465345d9c401594e9fb3823f6c25db2b7e359bfb) in zeng-n18-1131-review-2026-12-06.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-zeng-1131-full-highs-replay` | replayed here | independently re-implemented, clean-room | full, 574 of 574: all 574 leaves of n18_fifteen_verified.jsonl (147 base, 7 strong, 126 group, 294 pair; 33,766 MILP subproblems; 0 FEASIBLE, 0 UNKNOWN; 3.025 CPU-h) plus 7 controls (N1-N4, M1-M2, P1) | T-358 |
+
 ### `V-zeng-1131-review-search`
 
 **r1131_search.py** · Squares Project (Levy) · first-party · decides · Python · numerical-f64
@@ -6614,6 +6646,7 @@ Decides unavoidable-mark exclusion certificate trees (cut reasons 0, 1, 2, 4, br
 | --- | --- | --- | --- | --- |
 | `E-n027-wlo2-1130-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-367 |
 | `E-n027-wlo2-1130-replay` | replayed here | reproduced with the producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | T-367 |
+| `E-n026-li-1114-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-384 |
 
 ### `V-wlo2-s27-check`
 
@@ -6803,6 +6836,235 @@ Frozen stdlib-only Python 3.14 clean-room verifier of the Stage 4 review of issu
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1060-lower-replay` | replayed here | reproduced with the producer’s code | full, 95 of 95: all 95 active non-T-180 #1060 Attachment D lower-bound counts across all 6 proof families and 15 sub-families | T-375 |
 | `E-de-winter-1060-review-premises` | audited here | not applicable | full, 95 of 95: all 95 active #1060 counts' exact premises, 86,256 parallel-chord boxes, n = 279 Abel sum, mixed gaps/overrides, T-266 binding, and 12 negative controls | T-375 |
+
+### `V-de-winter-1163-review-polys`
+
+**verify_1163_polys_galois_norm.py.txt with ddf_fp_cleanroom.cpp** · Squares Project (Levy) · first-party · decides · Python, C++ · exact-algebraic
+
+Clean-room verifier deciding primitivity, exact deterministic angle-to-side norms (2x2 for n = 146 and 4x4 for n = 293 via Kronecker integer packing), irreducibility over Q and full symmetric Galois groups S_2128 and S_2717 via compiled C++17 DDF over author and disjoint fresh primes (> 1,009), 1,050-bit Mobius-Descartes root isolation, global real-root counts (56 for n = 146 with angle root #23 and side root #35; 4 on (3/16, 3/8) for n = 293), 4/4 self-tests, and 6/6 sharp negative controls.
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_polys_galois_norm.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_polys_galois_norm.py.txt), [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/ddf_fp_cleanroom.cpp`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/ddf_fp_cleanroom.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) from mathematical definitions and archive JSON schemas before reading any producer script or log; producer names OpenAI GPT 6.2 / Codex (and Claude Opus 5.5 commit trailer).
+- Note: SHA-256 2113f9c3ac7cdf686156bfc22b0d5ee1ed4472496a9f5da850f564ac70c54738 (Python) and af68d9322c699b00f5e47f56b186ee8de2e8c1badf50ed6416900e067b17ad21 (C++). Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-geometry`
+
+**verify_1163_geometry_field_obstructions.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic, interval-certified
+
+Clean-room verifier certifying 240-dps Krawczyk uniqueness, exact reverse-topological ring proofs for all system.json polynomials (29/29 at n = 146, 76/76 at n = 293), zero-tolerance wall and pair geometry with no distance filter (584 walls and 10,585 pairs at n = 146; 1,172 walls and 42,778 pairs at n = 293), coordinate fields Q(W) and Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8) at n = 293, global n = 146 35-tile/24-contact obstruction and n = 293 disjoint 20-tile fold curvature plus pointwise competing-axis blocking and positive dual stresses, and 6/6 sharp negative controls.
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_geometry_field_obstructions.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_geometry_field_obstructions.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) before reading any producer script or registered frontier case file.
+- Note: SHA-256 c15170cc22153d3232c2842cdf5e361f3f22a4d273a2eeb491b2a6d0c5790bd2. Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-resultant`
+
+**run_1163_resultant_bridge.py.txt with verify_1163_resultant_bridge.cpp** · Squares Project (Levy) · first-party · decides · Python, C++ · exact-algebraic
+
+Clean-room deterministic multi-modular NTT resultant verifier over fresh 61-bit primes proving the full degree-23,976 Sylvester resultant identity for n = 146 (408 primes, 13,369,344 exact evaluations, 0 mismatches, nonvanishing stratum factors) and the degree-12,432 discriminant divisibility and exact degree-9,715 CRT integer cofactor C_293(b) nonvanishing for n = 293 (292 primes, 0 mismatches), with 10/10 sharp negative controls rejected and zero Monte Carlo steps.
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/run_1163_resultant_bridge.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/run_1163_resultant_bridge.py.txt), [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_resultant_bridge.cpp`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_resultant_bridge.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) with zero python-flint and zero producer code.
+- Note: SHA-256 123a6f9308869be61d6038fb4197267394950512203af45a76f8ea9b34b36159 (Python) and 6ca9f185ad0d9c79f3d51fdabde05c0993a41ea3250d4c04ca629a7dc3983ec0 (C++). Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-angular`
+
+**verify_1163_angular_to_bivariate.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Clean-room exact multivariate elimination verifier over Z[a,b,t_3] and Z[a,b] linking the reduced angular systems (f_0, f_1, f_2) for n = 146 and (F, G, H) for n = 293 to bivariate.json's P_146(a, b) and P_293(a, b) with exact extraneous factors.
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_angular_to_bivariate.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_angular_to_bivariate.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) before reading any producer script.
+- Note: SHA-256 803101dfe718d5b144ad5a1fe3eb5ee68bb2c75254b6f0f520c0dd7332bad48b. Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-bisection`
+
+**verify_1163_293_global_bisection.py.txt** · Squares Project (Levy) · first-party · decides · Python · interval-certified, exact-algebraic
+
+Clean-room global fold obstruction verifier for n = 293 certifying exact boundary monotonicity S(b) > S* on [0, 3/16] and [21488763/67108864, 1] and exhaustive sound outward-rounded IEEE-754 centered mean-value bisection over [0, 1] x [3/16, 21488763/67108864] (1,311 boxes visited, 5 inside the certified fold square, 0 unresolved).
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_293_global_bisection.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/verify_1163_293_global_bisection.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) before reading any producer script.
+- Note: SHA-256 05863e5792b195e9fe9fc58475841476a7bfce58729715f3b2f051b4d1734f6b. Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1163-review-standing`
+
+**compare_1163_standing_houses.py.txt** · Squares Project (Levy) · first-party · checks premises · Python · numerical-multiprecision
+
+Post-freeze comparison checking exact r_house - alpha gaps (1.2584e-19 at n = 146, 1.7623e-19 at n = 293) and D_4 = id one-to-one square-ID pose bijections between the certified algebraic endpoints and main's standing witnesses W-known-best-n146 (T-187) and W-known-best-n293 (T-271).
+
+- Source: [`packing/resources/web/de-winter-1163-review-2026-12-08/programs/compare_1163_standing_houses.py.txt`](../../packing/resources/web/de-winter-1163-review-2026-12-08/programs/compare_1163_standing_houses.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (post-freeze comparison in Stage 4 intake review lane for #1163 (think-t610), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written by Gemini (Google) using mpmath and scipy against main's standing witness YAML files; no producer code imported.
+- Note: SHA-256 3fb2303ede7474bcd6b8a8e5b36f2b0a0b4199d75b1183389f838eda049f7fb3. Unified receipt at packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n146-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm, irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019, 1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real roots, angle root #23, side root #35), exact angular elimination to bivariate.json, deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344 evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs, coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n146, and sharp negative controls | T-376 |
+| `E-n293-de-winter-1163-review-exact-side` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm, irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019, 1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and exact count of 4 real roots on (3/16, 3/8), exact angular elimination to bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing, 240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S), infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact disjointness and global fold obstruction on both 20-tile/18-contact sets (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved, plus pointwise competing-axis blocking and positive dual stresses), standing-house comparison against W-known-best-n293, and sharp negative controls | T-377 |
+
+### `V-de-winter-1127-n227-review-cleanroom`
+
+**verify_1127_n227_cleanroom.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic, interval-certified
+
+Clean-room Python 3.14.7 verifier (zero python-flint, zero Monte Carlo steps) deciding archive provenance, primitivity of degree-480 P_W and P_y, global Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16, 997/64)), irreducibility and G = S_480 over author and disjoint fresh primes (2027, 2069, 2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius 4.02e-186), zero-tolerance geometry over all 908 walls and 25,651 pairs (57 wall contacts, 671 zero + 2 ideal-divisible pair contacts, 0 failures), exact z-elimination to plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit NTT/CRT reconstruction of the degree-1,596 integer x-resultant and nonvanishing cofactor Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester rank-40 / nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013, 762) and fresh (2003, 1808), 6/6 self-tests, and 12/12 sharp negative controls.
+
+- Source: [`packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/verify_1127_n227_cleanroom.py.txt`](../../packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/verify_1127_n227_cleanroom.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (blind Stage 4 intake review lane for #1127 follow-up (think-9kgh), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room by Gemini (Google) from mathematical definitions and archive JSON schemas before reading any producer script, replay.log, or case file; producer credits OpenAI Codex (and Claude Opus 5.5 commit trailer).
+- Note: SHA-256 8ffa9a9f6b8a95837dff2391387b938178e1b7fc1a18abf1f9422b483f258781. Receipt at packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n227-de-winter-1127-review-exact-poly` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity of degree-480 P_W and P_y, global Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16, 997/64)), irreducibility and G = S_480 over author and disjoint fresh primes (2027, 2069, 2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius 4.02e-186), zero-tolerance geometry over all 908 walls and 25,651 pairs (57 wall contacts, 671 zero + 2 ideal-divisible pair contacts, 0 failures), exact z-elimination to plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit NTT/CRT reconstruction of the degree-1,596 integer x-resultant and nonvanishing cofactor Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester rank-40 / nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013, 762) and fresh (2003, 1808), exact standing-house pose and contraction comparison against W-known-best-n227 (T-225), 6/6 self-tests, and 12/12 sharp negative controls | T-378 |
+
+### `V-de-winter-1127-n227-review-comparison`
+
+**compare_1127_n227_t225.py.txt** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic, numerical-multiprecision
+
+Post-freeze comparison verifying byte-for-byte SHA-256 equality between bundled source-rational-pose.yaml.gz and W-known-best-n227 (T-225), 1:1 identity D_4 pose correspondence across all 227 squares (non-free max move 3.08e-18, max turn 3.87e-34 deg; two rational rattlers at 0-based indices 57 and 71), raw gap 1.5564e-19, and exact rational uniform contraction to unique first-contact pair (170, 181) with residual gap 1.4335e-34.
+
+- Source: [`packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/compare_1127_n227_t225.py.txt`](../../packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/compare_1127_n227_t225.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md`](../../docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md)
+- Independence: its authors read mathematics, certificate-format; it shares none of the producer’s code; written by Gemini (Google) (post-freeze comparison in Stage 4 intake review lane for #1127 follow-up (think-9kgh), strong sub-agent tier and medium reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written by Gemini (Google) using gmpy2, mpmath, and PyYAML against main's standing witness W-known-best-n227; no producer code imported.
+- Note: SHA-256 b7e56742756f2a7d996ed5fb1757edc9b4e7499c7e1c97c873e2f9d95635e868. Receipt at packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/comparison-1127-n227-t225-receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n227-de-winter-1127-review-exact-poly` | replayed here | independently re-implemented, clean-room | full: archive SHA-256 provenance, primitivity of degree-480 P_W and P_y, global Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16, 997/64)), irreducibility and G = S_480 over author and disjoint fresh primes (2027, 2069, 2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius 4.02e-186), zero-tolerance geometry over all 908 walls and 25,651 pairs (57 wall contacts, 671 zero + 2 ideal-divisible pair contacts, 0 failures), exact z-elimination to plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit NTT/CRT reconstruction of the degree-1,596 integer x-resultant and nonvanishing cofactor Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester rank-40 / nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013, 762) and fresh (2003, 1808), exact standing-house pose and contraction comparison against W-known-best-n227 (T-225), 6/6 self-tests, and 12/12 sharp negative controls | T-378 |
+
+### `V-de-winter-1177-review-wall-bnb`
+
+**r1177_decide.py + r1177_refine.py + r1177_assemble.py + r1177_bnb.c** · Squares Project (Levy) · first-party · decides · Python, C · interval-certified, exact-algebraic
+
+Clean-room Python 3.14 and C branch-and-bound verifier deciding capture >= 1 over every wall-crossing unit square in the concentric board of side 11956481/2000000 around T-366's board [0, 2989/500]^2: exact rational field/mass/cover premises and outward-rounded IEEE-754 binary64 square-core branch and bound across 12,785 angle intervals covering [0, tan(pi/8)] with zero gaps (6,612,068 boxes, least accepted bound 1.00000000017), plus exact rational verification of all 4,988 source job premises and all controls.
+
+- Source: [`packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_common.py`](../../packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_common.py), [`packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_cover.py`](../../packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_cover.py), [`packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_axis.py`](../../packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_axis.py), [`packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_bnb.c`](../../packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_bnb.c), [`packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_decide.py`](../../packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_decide.py), [`packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_refine.py`](../../packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_refine.py), [`packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_assemble.py`](../../packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/r1177_assemble.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md`](../../docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md)
+- Independence: its authors read mathematics, certificate-format, specification; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical and computational review lane r1177 (think-t6c0)), with its own prompt and code; authorship in common with the producer’s: none, Core clean-room checker frozen before any source program was opened, using square cores and outward-rounded binary64 instead of the source's octagon and integer Brunn-Minkowski kernel; issue credits GPT 6.2 and README credits OpenAI Codex under Joost de Winter's direction.
+- Note: Receipts in packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/ (assemble.json, decide-default.json.gz, refine.json.gz, selftest.json, controls*.json). Decides the wall-crossing strip only; unit squares inside [0, 2989/500]^2 rest on T-366 (V-sqverify-fast).
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n031-de-winter-1177-review-wall-replay` | replayed here | reproduced with the producer’s code | full: all wall-crossing unit squares over [0, tan(pi/8)] via 12,785 gapless angle intervals and 6,612,068 centre boxes (least accepted bound 1.00000000017), exact rational premises of all 4,988 source jobs, unraised kappa = 1 wall decision, 31/31 self-tests, and K0-K6 controls | T-379 |
+
+### `V-de-winter-1185-review-slit-bnb`
+
+**r1185_decide.py + r1185_bnb.c + r1185_common.py + r1185_cover.py** · Squares Project (Levy) · first-party · decides · Python, C · interval-certified, exact-algebraic
+
+Clean-room Python 3.14 and C branch-and-bound verifier deciding capture >= 1 over the entire closed-board pose space (every centre and orientation) for Joost de Winter's #1185 slit densities at n = 161 (side 128646284261/10000000000, 576 cells, 174,004 leaves, 10,729,804 boxes) and n = 188 (side 346612557/25000000, 676 cells, 210,303 leaves, 13,433,085 boxes) using exact rational density/bin/cover premises and outward-rounded IEEE-754 binary64 Brunn-Minkowski corner bounds, with zero dependency on T-375 or the source's intermediate chain.
+
+- Source: [`packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_common.py`](../../packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_common.py), [`packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_cover.py`](../../packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_cover.py), [`packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_bnb.c`](../../packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_bnb.c), [`packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_decide.py`](../../packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_decide.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md`](../../docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md)
+- Independence: its authors read mathematics, proof-text, certificate-format, specification; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical and computational review lane r1185 (think-kv87), model tier fable and high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Frozen and executed on both counts before any source program was opened; shares no code with the producer's Python/C++ chain and uses no step of T-375; issue credits OpenAI GPT 6.2 Sol under Joost de Winter's direction.
+- Note: Receipts in packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/ (decide-161.json.gz, decide-188.json.gz, lift-161.json.gz, lift-188.json.gz, post-161.json, post-188.json, selftest.json, controls-*.json).
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n161-n188-de-winter-1185-review-replay` | replayed here | independently re-implemented, clean-room | full: entire closed-board pose space (every quadrant centre and tangent in [0, sqrt(2) - 1]) for both counts: 576/576 cells, 174,004 leaves, 10,729,804 boxes (least bound 1.0000000032) at n = 161 and 676/676 cells, 210,303 leaves, 13,433,085 boxes (least bound 1.0000000005) at n = 188, exact density identity with the source's order of construction, full lifted-field T1 verification, 40/40 self-tests, 6,000 exact unit-square checks, and K0-K6 controls | T-380 |
+
+### `V-de-winter-1055-review-restricted`
+
+**verify_common_cleanroom.py.txt + verify_one_axis_full_cleanroom.py.txt + verify_small_equal_tilt_cleanroom.py.txt** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Pure Python 3.14 standard-library exact rational and integer verifiers independently deciding the three unblocked MIT-licensed n = 20 restricted orientation claims of #1055: common-orientation across all common tilts (41 near-zero duals / 5,685 graphs, 31 middle intervals / 1,647,030 twenty-cell choices, 27 closed-boundary pixel covers / 55,724 pixels, 14/14 controls), n20-one-axis-equal-magnitude on 0 <= tan(theta/2) <= 1/24 (8 Bernstein prerequisites, 576 polynomial certs, 3,671 canonical cases / 273,584 separation graphs with explicit rule-set inclusion, 11/11 controls), and small-equal-tilt on 0 < tan(theta/2) <= 1/24 (6 prerequisites, 117 certs, 992 chains, 3,636 sign assignments / 26,611 mixed graphs, 11/11 controls), touching zero unlicensed Mira-Cult/math files.
+
+- Source: [`packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_common_cleanroom.py.txt`](../../packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_common_cleanroom.py.txt), [`packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_one_axis_full_cleanroom.py.txt`](../../packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_one_axis_full_cleanroom.py.txt), [`packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_small_equal_tilt_cleanroom.py.txt`](../../packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_small_equal_tilt_cleanroom.py.txt)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md`](../../docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md)
+- Independence: its authors read mathematics, proof-text, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (Stage 4 verification lane for), with its own prompt and code; authorship in common with the producer’s: none, Reimplemented from scratch in Python 3.14 standard library by Gemini (Google) after reading MIT-licensed proof notes and Python sources; imports no contributor module and touches zero Mira-Cult/math files; submitter identifies GPT6.2 Astra under Joost de Winter's direction.
+- Note: Receipts in packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/ (cleanroom_common_receipt.json, cleanroom_one_axis_full_receipt.json, cleanroom_small_equal_tilt_receipt.json).
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n020-de-winter-1055-restricted-review-replay` | replayed here | independently re-implemented after reading the producer’s code | full: all three pure-Python restricted sub-claims: common-orientation (zero-tilt + 41 near-zero duals / 5,685 graphs + 31 middle intervals / 1,647,030 twenty-cell choices + 27 closed-boundary covers / 55,724 pixels, 14/14 controls), n20-one-axis-equal-magnitude (8 Bernstein prerequisites + 576 polynomial certs + 3,671 canonical cases / 273,584 separation graphs with explicit rule-set inclusion, 11/11 controls), and small-equal-tilt (6 prerequisites + 117 certs + 992 chains + 3,636 sign assignments / 26,611 mixed graphs, 11/11 controls) | T-381 |
+
+### `V-wlo2-1132-review-audit`
+
+**r1132_cover.py, r1132_table_and_fine.py, r1132_recount.py, r1132_guards.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Exact rational Stage 4 review checkers for jlevy/squares#1132 (wlo2/s31-exact-proof): decide Bentz's 33-mark cover on closed [0, 6]^2 with 9 negative controls, all 64 initial-table rows and all 128 fine-stage rows (across 4 rounding variants) with 2 controls, the complete 273-class / 17,959,567-node / 8,979,920-leaf recount and SHA-256 bijection, chord_floor == chordFloor on all 192 bins, 273-class Lean-to-CSV bijection, guard controls, and structural audit of all 223 pigeonhole leaves of class 1fffffcff. Does not replay the 230 CPU-h C++ exclusion kernel.
+
+- Source: [`packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_cover.py`](../../packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_cover.py), [`packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_table_and_fine.py`](../../packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_table_and_fine.py), [`packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_recount.py`](../../packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_recount.py), [`packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_guards.py`](../../packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/r1132_guards.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md`](../../docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Gemini (Google DeepMind) (blind Stage 4 mathematical review lane r1132-1206 (think-t2ex), strongest tier with high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Producer used Claude (Anthropic) agents; reviewer is Gemini (Google DeepMind). r1132_cover.py, r1132_table_and_fine.py, and r1132_recount.py were written clean-room before opening any source program; r1132_guards.py was written after reading S31Guard.lean and tools/n31b.py.
+- Note: Receipts in packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n031-wlo2-1132-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 4 of 4: Stage 4 finite-premise and recount checks for jlevy/squares#1132: Bentz 33-mark cover on closed [0, 6]^2 with 9 negative controls, 64-bin and 128-bin fine-stage table V1/V2 checks with 2 controls, complete 273-class / 17,959,567-node / 8,979,920-leaf recount and SHA-256 bijection (verdict_sha256 match), and 192-bin chordFloor / 273-class Lean-to-CSV / guard-control / 223-pigeon-leaf audit (not the 230 CPU-hour C++ exclusion kernel replay) | T-382 |
+
+### `V-mira-cult-1050-review-audit`
+
+**r1050_construction.py, r1050_rack.py, r1050_orbits.py, r1050_locate.py, r1050_mutations.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Exact rational Stage 4 review checkers for jlevy/squares#1050 (Mira-Cult/math at 78bec6aa): decide both six-tilt and eight-tilt packings in Q(sqrt 7) with 32 controls, the 21-mark covering lemma on [0, 4.822876]^2 with 5 controls, the 187 mark-triple orbits and Burnside count, placement of both optimal packings into case 53 chord-guard terminals, and 5/5 mutation refusals against the producer's 428-terminal replay. Does not independently decide the 428 lower-bound terminals (the review's clean-room refuter r1050_refute.py decided 0/6 sampled cases).
+
+- Source: [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_q7.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_q7.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_construction.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_construction.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_rack.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_rack.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_orbits.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_orbits.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_locate.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_locate.py), [`packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_mutations.py`](../../packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/r1050_mutations.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-11-20-mira-1050-n18.md`](../../docs/project/reviews/review-2026-11-20-mira-1050-n18.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1050 (think-5jr0), strongest tier (tbd-strong-max) with maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, Producer used GPT-6.2 Astra (OpenAI); reviewer is Claude (Anthropic). r1050_construction.py, r1050_rack.py, and r1050_orbits.py were frozen clean-room before opening any source program; r1050_locate.py and r1050_mutations.py ran after the freeze.
+- Note: Receipts in packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n018-mira-cult-1050-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 5 of 5: Stage 4 finite-premise checks and producer-code replay audit for jlevy/squares#1050: exact Q(sqrt 7) verification of both six-tilt and eight-tilt packings with 32 controls, exact 21-mark cover on [0, 4.822876]^2 with 5 controls, 187-orbit Burnside census, witness placement into case 53 chord-guard terminals, and 48-minute full 428-terminal producer-code replay with 5/5 mutants refused (clean-room refuter decided 0/6 sampled cases) | T-383 |
+
+### `V-li-1114-review-audit`
+
+**r1114_packing.py, r1114_marks.py, r1114_cases.py, r1114_check.py, r1114_leaf.py, r1114_cover.py, r1114_lemma.py, r1114_sample.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Exact Stage 4 review checkers for jlevy/squares#1114 (MichaelLLi/packing-26-unit-squares): decide all 4 Q(sqrt 2) packings, the 30-mark cover on all 4 boards with 6 controls, all 13,755 half-turn orbits and table completeness, the 15-square lemma catalogue tightness, 18/18 test and 44/44 synthetic certificates, 73/76 regenerated production certificates, 1/51 side cases end-to-end (case (10,12,13,18)), all 1,764 published leaf domains and 2,591 Lean f1 leaves, and the 51-case restriction cover, alongside the local Lean 4.36.0 core build on 3 standard axioms. Does not replay all 4 boards in bulk.
+
+- Source: [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_packing.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_packing.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_marks.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_marks.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cases.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cases.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_check.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_check.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_leaf.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_leaf.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cover.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cover.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_lemma.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_lemma.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_sample.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_sample.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-02-li-1114-n26.md`](../../docs/project/reviews/review-2026-12-02-li-1114-n26.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1114 (think-i6g0), strongest tier (tbd-strong-max) with maximum reasoning), with its own prompt and code; authorship in common with the producer’s: system-family, Both producer and reviewer used Claude (Anthropic) models in separate prompts and separate code. The 10 deciding checkers were frozen clean-room before opening any source program; r1114_sample.py and the Lean drivers ran after the freeze.
+- Note: Receipts in packing/resources/web/li-n26-1114-review-2026-12-02/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n026-li-1114-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 9 of 9: Stage 4 finite-premise, sample, and Lean-core checks for jlevy/squares#1114: 4 Q(sqrt 2) packings, 30-mark cover on all 4 boards, 13,755 orbits and tables, 15-square lemma, 73/76 regenerated production certificates, 1/51 side cases end-to-end, 1,764 + 2,591 leaf checks, 51-case restriction cover, and local Lean 4.36.0 core build on 3 standard axioms (not a bulk replay of the 4 boards) | T-384 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

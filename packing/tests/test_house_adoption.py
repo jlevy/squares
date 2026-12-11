@@ -2624,6 +2624,16 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "## Exact Algebraic Side",
         ),
     ),
+    (146, "T-187"): (
+        (
+            (
+                "E-n146-de-winter-1163-exact-side-report",
+                "E-n146-de-winter-1163-review-exact-side",
+            ),
+            "[de Winter n146 n293 exact sides 2026-12-08]",
+            "Since 8 December 2026 the register also holds [`T-376`]",
+        ),
+    ),
     (157, "T-293"): (
         (
             (
@@ -2682,6 +2692,14 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             ),
             "[de Winter exact sides 11 2026-12-02]",
             "Since 7 December 2026 the register also holds [`T-363`]",
+        ),
+        (
+            (
+                "E-n227-de-winter-1127-exact-poly-report",
+                "E-n227-de-winter-1127-review-exact-poly",
+            ),
+            "[de Winter n227 exact poly 2026-12-08]",
+            "Since 8 December 2026 the register also holds [`T-378`]",
         ),
     ),
     (234, "T-349"): (
@@ -2766,6 +2784,16 @@ LATER_PENDING_REPORTS: dict[tuple[int, str], tuple[tuple[tuple[str, ...], str, s
             "## Exact Algebraic Side",
         ),
     ),
+    (293, "T-271"): (
+        (
+            (
+                "E-n293-de-winter-1163-exact-side-report",
+                "E-n293-de-winter-1163-review-exact-side",
+            ),
+            "[de Winter n146 n293 exact sides 2026-12-08]",
+            "Since 8 December 2026 the register also holds [`T-377`]",
+        ),
+    ),
     (295, "T-370"): (
         (
             (
@@ -2817,6 +2845,11 @@ LATER_HISTORY_REWRITES: dict[tuple[int, str], tuple[str, str, str]] = {
             "It reports an outward interval check at 80 digits but publishes no boxes or "
             "checker, and it says nothing about AI assistance."
         ),
+    ),
+    (295, "T-370"): (
+        " ### The $0.388^\\circ$ blue row and regularization",
+        "(`uneven_axis` 53 → 42, adding 14 house contacts).",
+        "",
     ),
 }
 
@@ -3847,7 +3880,7 @@ def _t375_lower_front_projection(n: int, held: dict[str, Any]) -> None:
         "evidence": ["E-de-winter-1060-lower-replay"],
     }
     assert all(held["evidence"].count(e) == 1 for e in T375_EVIDENCE)
-    assert held["resources"][-1] == T375_RESOURCE
+    assert held["resources"].count(T375_RESOURCE) == 1
     held["source_reviewed"] = prior_sr
     held["verified_lower_bound"] = prior_vlb
     held["reported_lower_bound"] = {
@@ -3855,7 +3888,7 @@ def _t375_lower_front_projection(n: int, held: dict[str, Any]) -> None:
         "exact_form": prior_rlb_exact,
     }
     held["evidence"] = [e for e in held["evidence"] if e not in T375_EVIDENCE]
-    held["resources"] = held["resources"][:-1]
+    held["resources"] = [r for r in held["resources"] if r != T375_RESOURCE]
 
 
 def _t375_lower_body_projection(n: int, body: str) -> str:
@@ -3876,6 +3909,72 @@ def _t375_lower_projection(
     """Check T-375's lower adoption on 7 December 2026, then project back to the prior state."""
     _t375_lower_front_projection(n, held)
     return _t375_lower_body_projection(n, body)
+
+
+T387_RESOURCE = {
+    "key": "[de Winter issue 1042 public replay 2026-11-20]",
+    "role": "lower-bound-proof",
+    "local": "web/de-winter-1042-public-replay-2026-11-20",
+    "url": "https://github.com/jlevy/squares/issues/1042",
+    "retrieved": True,
+}
+T388_EVIDENCE = (
+    "E-de-winter-1042-t180-conditional-report",
+    "E-de-winter-1060-v0-conditional-report",
+)
+T388_LOWER_ADOPTED: frozenset[int] = frozenset(
+    {
+        *range(153, 158),
+        *range(179, 184),
+        *range(207, 212),
+        *range(236, 241),
+        *range(267, 273),
+        *range(302, 309),
+    }
+)
+T388_PARAGRAPH_RE = re.compile(
+    r"\*\*Joost de Winter’s `#1060` conditional lower bound, 10 December 2026\.\*\*.*?"
+    r"and the verified lower bound is unchanged\."
+)
+
+
+def _t388_lower_front_projection(n: int, held: dict[str, Any], wrote: dict[str, Any]) -> None:
+    """Check T-388's V0/C1 reported-lane adoption on 10 December 2026 and project it out."""
+    assert held["reported_lower_bound"]["source_key"] == T375_RESOURCE["key"]
+    assert held["reported_lower_bound"]["evidence"] == [
+        "E-de-winter-1060-v0-conditional-report"
+    ]
+    assert all(held["evidence"].count(e) == 1 for e in T388_EVIDENCE), n
+    assert held["resources"].count(T387_RESOURCE) == 1, n
+    assert held["resources"].count(T375_RESOURCE) == 1, n
+    held["reported_lower_bound"] = wrote["reported_lower_bound"]
+    held["evidence"] = [e for e in held["evidence"] if e not in T388_EVIDENCE]
+    held["resources"] = [
+        r for r in held["resources"] if r not in (T387_RESOURCE, T375_RESOURCE)
+    ]
+
+
+def _t388_lower_body_projection(n: int, body: str) -> str:
+    """Strip T-388's added paragraph and historical T-180 tense rewrite from the body."""
+    matches = list(T388_PARAGRAPH_RE.finditer(body))
+    assert len(matches) == 1, f"n={n}: expected 1 T-388 paragraph, got {len(matches)}"
+    body = T388_PARAGRAPH_RE.sub("", body, count=1)
+    body, cnt1 = re.subn(
+        r"so the reported lower bound here was previously \$([0-9.]+)\$",
+        rf"so the reported lower bound here is now $s({n}) \\ge \1$",
+        body,
+        count=1,
+    )
+    assert cnt1 == 1, f"n={n}: expected historical T-180 reported-lane rewrite"
+    body, cnt2 = re.subn(
+        r"no record of it has been replayed here, "
+        r"so the verified lower bound was then unchanged\.",
+        "no record of it has been replayed here, so the verified lower bound is unchanged.",
+        body,
+        count=1,
+    )
+    assert cnt2 == 1, f"n={n}: expected historical T-180 verified-lane rewrite"
+    return _flat(body)
 
 
 def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
@@ -3912,6 +4011,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         held, wrote = _front(committed), _front(written)
         if move.n in T375_LOWER_BY_N:
             _t375_lower_front_projection(move.n, held)
+        if move.n in T388_LOWER_ADOPTED:
+            _t388_lower_front_projection(move.n, held, wrote)
         if (move.n, move.house.result) in LATER_PENDING_REPORTS:
             committed = _later_pending_projection((move.n, move.house.result), held, committed)
         if (move.n, move.house.result) in LATER_CITATIONS:
@@ -3923,6 +4024,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
             )
         if move.n in T375_LOWER_BY_N:
             historical_body = _t375_lower_body_projection(move.n, historical_body)
+        if move.n in T388_LOWER_ADOPTED:
+            historical_body = _t388_lower_body_projection(move.n, historical_body)
         if move.n == 108:
             historical_body = _n108_later_lower_projection(held, wrote, historical_body)
         elif move.n in FINE_NET_LOWER_19_OCTOBER:
@@ -4227,16 +4330,17 @@ def test_a_refresh_limited_to_named_counts_leaves_the_others_unread(
     replayed: list[adopt.Move], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """`--refresh --n` writes the named records and does not replay n108's later layer,
-    which the full refresh refuses (review A1 of #692). The named record is n = 153's:
-    n = 70's was until T-375 raised its lower lanes on 7 December 2026 (as n = 29's was
+    which the full refresh refuses (review A1 of #692). The named record is n = 175's:
+    n = 153's was until T-388 raised its reported lower lane on 10 December 2026 (as
+    n = 70's was until T-375 raised its lower lanes on 7 December 2026 and n = 29's was
     until T-132 raised its lower lanes in the pass of 17 November 2026), and its full
     refresh now refuses that later layer as n108's does."""
-    moves = [move for move in replayed if move.n in (108, 153)]
-    marker = f"**House adoption, {adopt.day_words(153)}.**"
+    moves = [move for move in replayed if move.n in (108, 175)]
+    marker = f"**House adoption, {adopt.day_words(175)}.**"
     paths = {}
     for move in moves:
         text = select.case_path(move.n).read_text(encoding="utf-8")
-        if move.n == 153:
+        if move.n == 175:
             before, after = text.split(marker, 1)
             text = before + marker + " Stale opening.\n\n" + after.split("\n\n", 1)[1]
         paths[move.n] = tmp_path / f"n-{move.n:03d}.md"
@@ -4246,12 +4350,12 @@ def test_a_refresh_limited_to_named_counts_leaves_the_others_unread(
     monkeypatch.setattr(adopt, "held_counts", lambda: [108])
     monkeypatch.setattr(select, "case_path", lambda n: tmp_path / f"n-{n:03d}.md")
     monkeypatch.setattr(adopt, "COVERAGE", _coverage_copy(tmp_path))
-    assert adopt.main(["--refresh", "--n", "153"]) == 0
-    assert "Stale opening." not in paths[153].read_text()
-    assert _flat(adopt.opening(moves[1])) in _flat(paths[153].read_text())
+    assert adopt.main(["--refresh", "--n", "175"]) == 0
+    assert "Stale opening." not in paths[175].read_text()
+    assert _flat(adopt.opening(moves[1])) in _flat(paths[175].read_text())
     assert paths[108].read_bytes() == untouched
     with pytest.raises(SystemExit):
-        adopt.main(["--check", "--n", "153"])
+        adopt.main(["--check", "--n", "175"])
 
 
 def _coverage_copy(directory: Path) -> Path:
@@ -5031,9 +5135,9 @@ def test_an_adoption_names_what_each_re_housed_count_owes_the_regularized_layer(
         "build_known_best_atlas --update",
         f"regularize_axis_components --update-atlas --n {spaced}",
         "default_drawings --update",
-        f"{grid}-0.5",
-        f"{grid}-1 --near-axis-degrees 1",
-        f"{grid}-5 --near-axis-degrees 5",
+        f"{grid}-0.5 --escalate",
+        f"{grid}-1 --near-axis-degrees 1 --escalate",
+        f"{grid}-5 --near-axis-degrees 5 --escalate",
         f"regularize_evand run --run-dir $RUNS/{label}-evand --n {spaced} --workers $WORKERS",
     ]
     assert commands[7].startswith(

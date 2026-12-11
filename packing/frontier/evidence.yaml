@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:FrontierEvidenceSet/v1
   schema: frontier-evidence.schema.yaml
   status: enforced
-last_reviewed: '2026-11-23'
+last_reviewed: '2026-12-10'
 evidence:
   - id: E-n017-kleddamag-rational-upper
     claim: upper-bound
@@ -69794,16 +69794,17 @@ evidence:
         pinned_ordinary, verified.jsonl).
       assumptions:
         - Packed unit squares have pairwise disjoint interiors and lie in the closed container [0, L]^2.
-        - The source's 574 OR-Tools CP-SAT 9.15.6755 integer-relaxation subproblems (135/205 stratified leaves independently confirmed INFEASIBLE by clean-room SciPy HiGHS; 439 leaves un-replayed here) correctly decide infeasibility.
+        - The source's 574 OR-Tools CP-SAT 9.15.6755 integer-relaxation subproblems and the repository's independent clean-room SciPy HiGHS MILP replay (574/574 leaves INFEASIBLE across 33,766 subproblems) correctly decide MILP infeasibility (solver-trusted without an exact proof log).
       audit_record: >-
         docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md, the blind
-        stage 4 review of 6 December 2026: geometric reduction, 4,900 -> 241 -> 161
-        symmetry census, conservative integer relaxation, and 100% 574-leaf cover verified
-        with zero soundness gaps; 135/205 stratified leaves independently confirmed
-        INFEASIBLE via clean-room HiGHS MILP (0 FEASIBLE, 4/4 controls FEASIBLE);
-        600-start SLP search found zero counterexamples and proved exact bracket
-        4.82288 < s_15flat(18) <= 243853/50000 = 4.87706. One AI review; 439 leaves
-        un-replayed pending full solver pass (F1).
+        stage 4 review of 6 December 2026 and its 7 December 2026 addendum: geometric
+        reduction, 4,900 -> 241 -> 161 symmetry census, conservative integer relaxation,
+        and 100% 574-leaf cover verified in exact rationals with zero soundness gaps; all
+        574/574 leaves (147 base, 7 strong, 126 group, 294 pair; 33,766 subproblems,
+        3.025 CPU-h) independently decided INFEASIBLE via clean-room HiGHS MILP (0
+        FEASIBLE, 0 UNKNOWN, 7/7 controls passed, closing F1); 600-start SLP search found
+        zero counterexamples and proved exact bracket 4.82288 < s_15flat(18) <=
+        243853/50000 = 4.87706.
     external_review:
       state: informally-verified
       date: '2026-12-06'
@@ -69813,21 +69814,22 @@ evidence:
         from the import lane
       note: >-
         docs/project/reviews/review-2026-12-06-zeng-1131-n18-four-tilted.md found zero
-        soundness gaps in the geometric reduction, census, or 574-leaf cover, confirmed
-        135/205 stratified leaves INFEASIBLE via clean-room HiGHS MILP (51/51 tested group
-        and pair leaves INFEASIBLE, 4/4 sharp controls FEASIBLE), and found no prior
-        published proof in the archived literature. Moderate finding F1: 439 of 574 leaves
-        remain un-replayed pending a full OR-Tools or pose-split HiGHS pass (~40 CPU-min).
-        Minor findings: missing -O guard in audit/controls scripts (F2), fragile sentinel
-        and top-level ortools import (F3), missing licence and zengxiaohan33/zengxiaohan66-ui
-        handle split (F6).
+        soundness gaps in the geometric reduction, census, or 574-leaf cover, initially
+        checked 135/205 stratified leaves INFEASIBLE via clean-room HiGHS MILP, and found
+        no prior published proof in the archived literature. Its 7 December 2026 addendum
+        closed finding F1 completely by deciding all 574/574 leaves INFEASIBLE via
+        clean-room HiGHS MILP (33,766 subproblems, 7/7 controls passed). Minor findings
+        remain: missing -O guard in audit/controls scripts (F2), fragile sentinel and
+        top-level ortools import (F3), and missing licence and
+        zengxiaohan33/zengxiaohan66-ui handle split (F6).
     limitations: >-
       Published on GitHub by its author, unrefereed, with OpenAI Codex assistance
-      disclosed. Moves neither bound on unrestricted s(18). Only 135 of the 574 CP-SAT
-      leaves were independently re-solved here via clean-room HiGHS (leaving 439 leaves
-      resting on the source's archived CP-SAT outputs until a full 574-leaf replay runs).
-      No licence stated and repo-owner handle differs from submitter (think-5of4).
-    source_reviewed: '2026-12-06'
+      disclosed. Moves neither bound on unrestricted s(18). All 574 CP-SAT leaves were
+      independently decided INFEASIBLE here on 7 December 2026 via clean-room HiGHS MILP
+      (E-n018-zeng-1131-full-highs-replay), which trusts floating-point MILP solvers
+      without an exact rational proof log. No licence stated and repo-owner handle differs
+      from submitter (think-5of4).
+    source_reviewed: '2026-12-07'
 
   - id: E-n018-zeng-1131-review-audit
     claim: derived-structure
@@ -69886,10 +69888,49 @@ evidence:
         checked: 135
         of: 574
     limitations: >-
-      Stratified clean-room HiGHS MILP sample confirming 135/574 leaves INFEASIBLE with 0
-      FEASIBLE and 4/4 controls FEASIBLE; 439 leaves remain un-replayed pending a full
-      OR-Tools or pose-split HiGHS pass. Sampled evidence; derives no rung above C1.
+      Stratified clean-room HiGHS MILP sample from the initial 6 December 2026 review
+      confirming 135/574 leaves INFEASIBLE with 0 FEASIBLE and 4/4 controls FEASIBLE;
+      later superseded by the complete 574/574-leaf replay
+      E-n018-zeng-1131-full-highs-replay. Sampled evidence; derives no rung.
     source_reviewed: '2026-12-06'
+
+  - id: E-n018-zeng-1131-full-highs-replay
+    claim: derived-structure
+    scope: {n_values: [18]}
+    assurance: numerically-checked
+    method: numerical-f64
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[zengxiaohan66-ui n18 four tilted 2026-12-03]'
+    precision: {binary_bits: 53, rounding: nearest-even}
+    tolerance: '1e-7'
+    certificate: resources/web/zeng-n18-1131-review-2026-12-06/out/full-574-highs-receipt.json
+    replay: >-
+      From packing/, run .venv/bin/python3
+      resources/web/zeng-n18-1131-review-2026-12-06/programs/r1131_full_highs_replay.py
+      --source-dir <checkout of zengxiaohan33/n18-at-least-four-tilted@a0b24b275c>
+      --work-dir resources/web/zeng-n18-1131-review-2026-12-06/out --workers 6.
+    replay_status: passed
+    verifiers: [V-zeng-1131-full-highs-replay]
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          all 574 leaves of n18_fifteen_verified.jsonl (147 base, 7 strong, 126 group,
+          294 pair; 33,766 MILP subproblems; 0 FEASIBLE, 0 UNKNOWN; 3.025 CPU-h) plus
+          7 controls (N1-N4, M1-M2, P1)
+        checked: 574
+        of: 574
+    limitations: >-
+      Clean-room continuous-relaxed SciPy 1.17.1 HiGHS MILP replay with exact Fraction
+      constraint construction and conservative outward rounding decides all 574/574 leaves
+      INFEASIBLE (roster SHA-256 60a148fdf92bb5babf8041ad465345d9c401594e9fb3823f6c25db2b7e359bfb)
+      with 7/7 controls passed, closing finding F1. Trusts floating-point IEEE 754 binary64
+      HiGHS simplex/branch-and-bound without an exact rational proof log, so it supports
+      C2 confirmation and does not reach C3.
+    source_reviewed: '2026-12-07'
 
   - id: E-n018-zeng-1131-review-search
     claim: derived-structure
@@ -70626,6 +70667,115 @@ evidence:
       30-of-5,925 direction sample plus full r = 0 and decides nothing about the remaining
       5,895 rotated directions; it sets no rung on its own.
     source_reviewed: '2026-12-07'
+
+  - id: E-n031-wlo2-1112-5978-sqverify-fast-replay
+    claim: lower-bound
+    scope: {n_values: [31]}
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    independence:
+      coverage:
+        extent: full
+        unit: complete legal core-centre domains at every declared-net direction
+        checked: 5925
+        of: 5925
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[wlo2 n31 lower bound 2026-11-26]'
+    certificate: packing/resources/web/wlo2-n31-lower-5978-2026-11-26/source/candidate.json.gz
+    replay: >-
+      From packing/, in a tree whose crate is reviewed source (.venv/bin/python3 -m
+      devtools.sqverify_fast_census --source-digest prints its source_sha256 and exits 0;
+      these receipts' build is d97758bb..., the source at 910b6b12c), after building
+      sqverify_fast/ to match the retained build (rustc 1.98.0 (88d9e12ae 2026-08-18),
+      release, aarch64-apple-darwin): .venv/bin/python3 -m devtools.sqverify_fast_census
+      --family mixed --binary sqverify_fast/target/release/sqverify-fast --out
+      benchmarks/measure-verifier/census-mixed --threads 2 --only mixed_n31_L5978 runs
+      sqverify-fast on the retained candidate at all 5925 directions of the net it declares
+      at the threshold it declares, 1, and records the case in census.json there; --check
+      --only mixed_n31_L5978 must then print 1 of 1 retained certificates VERIFIED (every
+      direction verified, summary VERIFIED, exit 0, and the exact capture at the least-bound
+      leaf's centre at least 1). The same command with --control in place of --threads 2
+      must write status CONTROLS_REFUSED. The receipts are
+      benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/mixed_n31_L5978.jsonl.gz
+      and
+      benchmarks/measure-verifier/census-mixed/wlo2-n31-lower-5978-2026-11-26/mixed_n31_L5978.control.json,
+      held by tests/test_sqverify_fast_census.py, which admits the row only for a build of
+      reviewed source.
+    replay_status: passed
+    verifiers: [V-sqverify-fast]
+    proof:
+      source: packing/sqverify_fast/SOUNDNESS.md
+      theorem: >-
+        The net-and-shrink measure-capture obstruction of SOUNDNESS.md (The Claim; Formats M
+        and L, lemma D for format M's per-bin domain), applied to wlo2's mixed_n31_L5978,
+        Hiroaki Hosono's mixed_n31_L59775 dilated by 11956/11955 at core side 99993/100000:
+        no 31 unit squares pack in a square of side 2989/500, so s(31) >= 2989/500.
+      scope: Unrestricted square packing with disjoint interiors and arbitrary rotations.
+      pinpoints: >-
+        SOUNDNESS.md's theorem and lemmas, accepted with the crate by
+        docs/project/reviews/review-2026-10-03-sqverify-fast-soundness.md, and lemma N0 and
+        the declared-net change by
+        docs/project/reviews/review-2026-10-06-sqverify-fast-declared-net-soundness.md; the
+        certificate's mathematics read in
+        docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md; the census route
+        accepted as a complete replay here in
+        docs/project/reviews/review-2026-10-05-wand125-october-5-and-independent-replays.md;
+        the census row, receipts and control receipt named in replay.
+      assumptions:
+        - The density is nonnegative and exact, of total mass 3099999/100000 < 31, which admission recomputes from the retained candidate.
+        - Every angle and legal centre is covered by the net its candidate declares (proof_net), lemma N0 of SOUNDNESS.md, of 5925 half-angles of step 1/14300 at core side 99993/100000 and format M's per-bin centre domains, which admission checks in exact rationals.
+        - Binary64 arithmetic has IEEE-754 semantics with directed rounding per operation, as SOUNDNESS.md's Floating Point section uses it.
+        - The candidate is the retained original gzip whose stored and decompressed SHA-256 the source's SHA256SUMS and the packet's acquisition record pin, which the stage 4 review's exact audit verified row by row against the T-232 packet's retained mixed_n31_L59775 and regenerated byte for byte via source/tools/dilate2.py.
+      audit_record: docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
+    limitations: >-
+      sqverify-fast, this repository's maintained measure verifier, decided the retained
+      candidate mixed_n31_L5978 at all 5925 net directions on 2026-12-09. The receipts name
+      the stored gzip file's SHA-256 d5b8d54a..., which decompresses to the SHA-256
+      5aa1a25f... the packet's acquisition record pins (devtools.retained_data check ties
+      the two). Admission recomputed in exact rationals n = 31, L = 2989/500, the total mass
+      3099999/100000 < 31, the core side 99993/100000 with B(1 + D/(1 - D^2/4)) < 1 and the
+      net its candidate declares (proof_net), of 5925 half-angles of step 1/14300, with B(1
+      + D) = 1429999893/1430000000 < 1 and the last tangent 1481/3575 past tan(pi/8) and at
+      most 1/2 (SOUNDNESS.md, lemma N0), from 536 rectangle rows (4,244 distinct images) and
+      no point or segment, and took format M's per-bin centre domain, at threshold 1. The
+      axis direction was decided by an exact-event vertex sweep over 11,874,916 vertices,
+      least certified capture 1.0013683964570719; the other 5924 by interval branch and
+      bound over 2,235,226,568 boxes, least certified lower bound 1.0000000000026954 at
+      index 1674; the exact capture at the least-bound leaf's centre (index 1674) is
+      1.0334941555. Every direction verified, summary VERIFIED, native exit 0, 33,786
+      aggregate process CPU seconds (wait4) at 6 threads and 7,792 seconds of wall time.
+      Per-direction CPU is unavailable; no zero CPU measurement is inferred from the native
+      summary. The recorded load average 32.3 was measured at start. The run's premises,
+      threshold, direction count (5,925), status (VERIFIED), empty refused list, and total
+      oblique node count (2,235,226,568) match the retained source/verify/summary.json
+      identically (replayed here on pinned rustc 1.98.0 versus the producer's rustc 1.94.0
+      with --ignore-rust-version). The build is rustc 1.98.0 (88d9e12ae 2026-08-18),
+      release, aarch64-apple-darwin, source_sha256 d97758bb...: the crate source at
+      910b6b12c: the source of e020eb1e2 (7c49cf79...) with the declared net of format M
+      (proof_net, SOUNDNESS.md lemma N0) and its review fixes, a diff the soundness review
+      docs/project/reviews/review-2026-10-06-sqverify-fast-declared-net-soundness.md read in
+      full and accepted. The producer decided the certificate with this repository's
+      sqverify-fast, built unmodified from the same reviewed crate source, and its receipts
+      are retained in its packet; this replay reproduces that run with the producer's code.
+      No second implementation or second method is run here. Its node counts and bounds are
+      its own, not the certificate's records. Controls: the original verified again at index
+      1674; every mass scaled by 99/100 refused at 5925 of the 5925 net directions, each a
+      coverage refusal at a centre in the per-bin domain where the mutant's exact capture is
+      below 1 (the crate's confirmed witness, or at the axis the vertex sweep's least
+      vertex, where the capture lies in the enclosure the sweep held there,
+      [0.991354712492477, 0.9913547126454397], whose lower end is the crate's bound to the
+      bit); and every mass scaled by 0.9676 so that the exact capture at the least-bound
+      leaf's centre is at most 1 - 10^-6 refused (counterexample-candidate, exact capture
+      below 1 at the least-bound leaf's centre); each capture below 1 was evaluated again by
+      an exact evaluator written apart from the crate, and
+      tests/test_sqverify_fast_census.py holds the receipts. The source's bulk receipt
+      archives (verify/directions.jsonl.gz and verify/receipts.tar.gz) remain external and
+      digest-pinned under OR-18; the stage 4 review's full r = 0 sweep and 30-direction
+      stratified sample are retained beside this replay as E-n031-wlo2-1112-review-sample.
+    source_reviewed: '2026-12-09'
 
   - id: E-n027-wlo2-1130-report
     claim: lower-bound
@@ -72209,3 +72359,1170 @@ evidence:
       replay in E-de-winter-1060-lower-replay; therefore classified as sampled/premise confirmation and
       sets no independent C3 rung on its own.
     source_reviewed: '2026-12-07'
+  - id: E-n146-de-winter-1163-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 146
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    certificate: packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), archive attachments/exact-146.zip (6,049,573 bytes, SHA-256
+      99ceb1fd81f842cd3e59fe9c3c8f4bc2c3ec13350c40a354c98da32b10051878, pinned by digest
+      under OR-18), reports that the exact algebraic side of Evan Daniel's registered
+      146-square packing T-187 is root #35 of 56 real roots of a primitive irreducible
+      degree-2,128 integer polynomial P_146(W) (height 2,489 digits) with full symmetric
+      Galois group S_2128, exact coordinate field Q(W) for all 146 squares, and a global
+      35-tile/24-contact obstruction. No new layout or unrestricted optimality is claimed.
+      This entry records the external report; deterministic clean-room verification is in
+      E-n146-de-winter-1163-review-exact-side.
+    source_reviewed: '2026-12-08'
+  - id: E-n146-de-winter-1163-review-exact-side
+    claim: derived-structure
+    scope:
+      n_values:
+      - 146
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    certificate: packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    replay: Extract attachments/exact-146.zip at commit ea30ecbcba55d850a79e73ada272201b958922dc,
+      compile ddf_fp_cleanroom.cpp and verify_1163_resultant_bridge.cpp with clang++ -O3
+      -std=c++17, and run the frozen clean-room Python 3.14.7 scripts in
+      packing/resources/web/de-winter-1163-review-2026-12-08/programs/ with gmpy2, mpmath,
+      numpy, sympy, and scipy.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1163-review-polys
+    - V-de-winter-1163-review-geometry
+    - V-de-winter-1163-review-resultant
+    - V-de-winter-1163-review-angular
+    - V-de-winter-1163-review-standing
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          archive SHA-256 provenance, primitivity, exact 2x2 angle-to-side norm,
+          irreducibility and G = S_2128 over author and fresh primes (1009, 1013, 1019,
+          1051), 1,050-bit Mobius-Descartes root isolation and exact global count (56 real
+          roots, angle root #23, side root #35), exact angular elimination to bivariate.json,
+          deterministic 408-prime degree-23,976 NTT Sylvester resultant identity (13,369,344
+          evaluations, 0 mismatches), 240-dps Krawczyk uniqueness, 29/29 exact system.json
+          ring proofs, zero-tolerance geometry over all 584 walls and 10,585 pairs,
+          coordinate field Q(W), global 35-tile/24-contact obstruction (with pointwise
+          competing-axis blocking and positive dual stresses), standing-house comparison
+          against W-known-best-n146, and sharp negative controls
+    limitations: Run on 8 December 2026 by the blind Stage 4 review (Gemini family,
+      think-t610) with clean-room Python 3.14.7 and C++17 programs written before reading
+      any producer script, log, or registered case file, with zero python-flint and zero
+      Monte Carlo steps. Trusts CPython 3.14.7, Apple clang++ 21.0.0, gmpy2 2.3.1, mpmath
+      1.3.0, numpy 2.5.2, sympy 1.14.0, and scipy 1.17.1 (post-freeze assignment only).
+      Compares competing-axis blocking and dual-stress positivity pointwise at the
+      stationary endpoint without replaying uniform box-wide interval-Newton integration
+      over the declared 10^-8/10^-9 open-contact neighborhood boxes (review F-3).
+      Establishes no unrestricted lower bound or global optimality for s(146).
+    source_reviewed: '2026-12-08'
+  - id: E-n293-de-winter-1163-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 293
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    certificate: packing/resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), archive attachments/exact-293.zip (5,282,187 bytes, SHA-256
+      dab6c8098e630c8d0d0387a6ac6d34b0ef419028a62ec92d19f80e5d35122d07, pinned by digest
+      under OR-18), reports that the exact algebraic side of Evan Daniel's registered
+      293-square packing T-271 is a real root of a primitive irreducible degree-2,717
+      integer polynomial P_293(S) (height 3,901 digits) with full symmetric Galois group
+      S_2717, exact coordinate field Q(S) for all 293 squares, infeasibility of all 3
+      non-physical real conjugates in (3/16, 3/8), and a global fold obstruction on two
+      disjoint 20-tile/18-contact sets. No new layout or unrestricted optimality is
+      claimed; the unrequested n293-local/ bundle inside exact-293.zip is excluded from
+      #1163 (review F-3). This entry records the external report; deterministic clean-room
+      verification is in E-n293-de-winter-1163-review-exact-side.
+    source_reviewed: '2026-12-08'
+  - id: E-n293-de-winter-1163-review-exact-side
+    claim: derived-structure
+    scope:
+      n_values:
+      - 293
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+    certificate: packing/resources/web/de-winter-1163-review-2026-12-08/out/cleanroom-1163-receipt.json
+    replay: Extract attachments/exact-293.zip at commit ea30ecbcba55d850a79e73ada272201b958922dc,
+      compile ddf_fp_cleanroom.cpp and verify_1163_resultant_bridge.cpp with clang++ -O3
+      -std=c++17, and run the frozen clean-room Python 3.14.7 scripts in
+      packing/resources/web/de-winter-1163-review-2026-12-08/programs/ with gmpy2, mpmath,
+      numpy, sympy, and scipy.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1163-review-polys
+    - V-de-winter-1163-review-geometry
+    - V-de-winter-1163-review-resultant
+    - V-de-winter-1163-review-angular
+    - V-de-winter-1163-review-bisection
+    - V-de-winter-1163-review-standing
+    independence:
+      coverage:
+        extent: full
+        unit: archive SHA-256 provenance, primitivity, exact 4x4 angle-to-side norm,
+          irreducibility and G = S_2717 over author and fresh primes (1009, 1013, 1019,
+          1021, 1031, 1033, 1061, 1063), 1,050-bit Mobius-Descartes root isolation and
+          exact count of 4 real roots on (3/16, 3/8), exact angular elimination to
+          bivariate.json, deterministic 292-prime degree-12,432 NTT discriminant
+          divisibility and exact degree-9,715 CRT cofactor C_293(b*) nonvanishing,
+          240-dps Krawczyk uniqueness, 76/76 exact system.json ring proofs, zero-tolerance
+          geometry over all 1,172 walls and 42,778 pairs, coordinate field Q(S),
+          infeasibility of all 3 non-physical real conjugates in (3/16, 3/8), exact
+          disjointness and global fold obstruction on both 20-tile/18-contact sets
+          (boundary monotonicity + 1,311-box outward-rounded 2D bisection, 0 unresolved,
+          plus pointwise competing-axis blocking and positive dual stresses), standing-house
+          comparison against W-known-best-n293, and sharp negative controls
+    limitations: Run on 8 December 2026 by the blind Stage 4 review (Gemini family,
+      think-t610) with clean-room Python 3.14.7 and C++17 programs written before reading
+      any producer script, log, or registered case file, with zero python-flint and zero
+      Monte Carlo steps. Trusts CPython 3.14.7, Apple clang++ 21.0.0, gmpy2 2.3.1, mpmath
+      1.3.0, numpy 2.5.2, sympy 1.14.0, and scipy 1.17.1 (post-freeze assignment only).
+      Does not verify the unrequested n293-local/ unrestricted local-minimality bundle
+      packaged inside exact-293.zip, and checks competing-axis blocking and positive dual
+      stresses pointwise at the stationary endpoint without replaying uniform box-wide
+      interval-Newton integration over the declared 5e-5/2.5e-5 open-contact neighborhood
+      boxes (review F-3). Establishes no unrestricted lower bound or global optimality for
+      s(293).
+    source_reviewed: '2026-12-08'
+  - id: E-n227-de-winter-1127-exact-poly-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 227
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n227 exact poly 2026-12-08]'
+    certificate: packing/resources/web/de-winter-n227-exact-poly-2026-12-08/acquisition/sources.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at ea30ecbcba55d850a79e73ada272201b958922dc
+      (2026-12-08T20:20:11Z), archive attachments/exact-227-polynomial.zip (193,286
+      bytes, SHA-256 cb1b45685b2be1baaa7646089b7857b5d639ee928acacb8cc532577135145100,
+      pinned by digest under OR-18), reported in jlevy/squares#1127#issuecomment-7530091215,
+      states that the exact algebraic side of the registered 227-square packing T-225 is
+      the 33rd of 50 real roots of a primitive irreducible degree-480 integer polynomial
+      P_227(W) (height 616 digits) with full symmetric Galois group S_480, exact
+      coordinate field Q(W) for all 227 squares, and zero-tolerance feasibility over all
+      908 walls and 25,651 pairs. Resolves the univariate degree left open by T-363; no
+      new layout or unrestricted optimality is claimed. This entry records the external
+      report; deterministic clean-room verification is in
+      E-n227-de-winter-1127-review-exact-poly.
+    source_reviewed: '2026-12-08'
+  - id: E-n227-de-winter-1127-review-exact-poly
+    claim: derived-structure
+    scope:
+      n_values:
+      - 227
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n227 exact poly 2026-12-08]'
+    certificate: packing/resources/web/de-winter-1127-n227-review-2026-12-08/out/cleanroom-1127-n227-receipt.json
+    replay: Extract attachments/exact-227-polynomial.zip at commit
+      ea30ecbcba55d850a79e73ada272201b958922dc and run the frozen clean-room Python 3.14.7
+      scripts in packing/resources/web/de-winter-1127-n227-review-2026-12-08/programs/
+      with gmpy2, mpmath, numpy, sympy, and pyyaml.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1127-n227-review-cleanroom
+    - V-de-winter-1127-n227-review-comparison
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          archive SHA-256 provenance, primitivity of degree-480 P_W and P_y, global
+          Mobius-Descartes isolation of all 50 real roots of P_W (33rd in (249/16,
+          997/64)), irreducibility and G = S_480 over author and disjoint fresh primes
+          (2027, 2069, 2081, 2089 with 293-cycle), 260-dps Krawczyk uniqueness (radius
+          4.02e-186), zero-tolerance geometry over all 908 walls and 25,651 pairs (57
+          wall contacts, 671 zero + 2 ideal-divisible pair contacts, 0 failures), exact
+          z-elimination to plane curves T(x,y) and H(x,y), deterministic 43-prime 60-bit
+          NTT/CRT reconstruction of the degree-1,596 integer x-resultant and nonvanishing
+          cofactor Q_y (>= 2.21e+102), exact side bridge P_y | D^480 P_W(N/D), Sylvester
+          rank-40 / nullity-1 coordinate-field equality Q(x*,y*,z*) = Q(W*) at (1013,
+          762) and fresh (2003, 1808), exact standing-house pose and contraction
+          comparison against W-known-best-n227 (T-225), 6/6 self-tests, and 12/12 sharp
+          negative controls
+    limitations: Run on 8 December 2026 by the blind Stage 4 review (Gemini family,
+      think-9kgh) with clean-room Python 3.14.7 scripts written before reading any
+      producer script, replay.log, or registered case file, with zero python-flint and
+      zero Monte Carlo steps. Trusts CPython 3.14.7, gmpy2 2.3.1, mpmath 1.3.0, numpy
+      2.5.2, sympy 1.14.0, and PyYAML (post-freeze comparison only). Establishes no
+      unrestricted lower bound or global optimality for s(227).
+    source_reviewed: '2026-12-08'
+  - id: E-n031-de-winter-1177-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 31
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    certificate: packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-replay.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at db4638ed694dfc9376e94732127ec80571ec5166
+      (2026-12-09T21:43:57Z), archive attachments/n31-wall-extension.zip (133,502 bytes,
+      SHA-256 c5288abb90b299be802a13c3c109aef72aa23f0681dcb4f912a6caf2020b8769, pinned by
+      commit and SHA-256 under OR-18), reported in jlevy/squares#1177, proves
+      s(31) > 11956481/2000000 = 5.9782405 by concentric wall-crossing extension of
+      wlo2's T-366 measure (sources/n31-wlo2.json.gz, byte-identical to retained T-366
+      candidate) with mass raised uniformly to 31 - 10^-9 and 4,988 checked angle/side
+      intervals. This entry records the external report; clean-room wall-strip
+      verification and T-366 composition are in
+      E-n031-de-winter-1177-review-wall-replay and
+      E-n031-wlo2-1112-5978-sqverify-fast-replay.
+    source_reviewed: '2026-12-10'
+  - id: E-n031-de-winter-1177-review-wall-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 31
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+    certificate: packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/assemble.json
+    replay: >-
+      Run the frozen clean-room Python 3.14 and C programs in
+      packing/resources/web/de-winter-n31-1177-review-2026-12-09/programs/
+      (r1177_selftest.py, r1177_decide.py, r1177_refine.py, r1177_assemble.py,
+      r1177_controls.py, r1177_controls_axis.py, r1177_ladder.py) against retained
+      T-366 candidate.json.gz with --eta 481/4000000 --total 30999999999/1000000000,
+      compiling r1177_bnb.c with gcc -O2 -ffp-contract=off.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1177-review-wall-bnb
+    proof:
+      source: docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+      theorem: >-
+        Concentric wall-crossing extension of T-366: every unit square in the closed
+        board [-eta, L + eta]^2 of side L' = 11956481/2000000 = 5.9782405 (where
+        L = 2989/500 and eta = 481/4000000) either lies in [0, L]^2 (covered by T-366)
+        or crosses a wall of [0, L]^2 (decided clean-room here with capture >= 1 over
+        every wall-crossing pose); total mass 30999999999/1000000000 < 31 with no atoms
+        implies s(31) > 11956481/2000000.
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: >-
+        Steps 1-5 of docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md;
+        retained clean-room receipts assemble.json, decide-default.json.gz,
+        refine.json.gz, unscaled-summary.json, source-boxes.json, selftest.json,
+        controls.json, controls-axis.json, and ladder.json in
+        packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/.
+      assumptions:
+        - Every unit square inside the inner closed board [0, 2989/500]^2 captures at least 1 under T-366's density, resting on T-366's complete 5,925-direction sqverify-fast replay E-n031-wlo2-1112-5978-sqverify-fast-replay (V3/C3, confirmed, reproduced with the producer's code), which sets the same-implementation floor for the composed bound.
+        - IEEE-754 binary64 arithmetic with directed outward rounding and gcc 13.3 with -ffp-contract=off.
+        - The field file sources/n31-wlo2.json.gz is byte-identical to retained T-366 candidate.json.gz (verified by SHA-256), with exact rational total mass 30999999999/1000000000 < 31 and no atoms.
+      audit_record: docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          all wall-crossing unit squares over [0, tan(pi/8)] via 12,785 gapless angle
+          intervals and 6,612,068 centre boxes (least accepted bound 1.00000000017),
+          exact rational premises of all 4,988 source jobs, unraised kappa = 1 wall
+          decision, 31/31 self-tests, and K0-K6 controls
+    limitations: >-
+      Decides the wall-crossing strip completely clean-room (Claude family, blind Stage
+      4 lane r1177, 213 CPU-s for the wall decision, ~0.7 CPU-h total including controls
+      and ladder), with square cores and outward-rounded binary64 independent of the
+      source's octagon and integer Brunn-Minkowski kernel; the source's own recompiled
+      checker also reproduced all 4,988 rows and digest b7f925aa...8880 in 37 s. Does
+      not re-decide unit squares inside [0, 2989/500]^2, which rest on T-366's complete
+      5,925-direction sqverify-fast replay (E-n031-wlo2-1112-5978-sqverify-fast-replay,
+      reproduced with the producer's code).
+    source_reviewed: '2026-12-10'
+  - id: E-n161-n188-de-winter-1185-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 161
+      - 188
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+    certificate: packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/source-replay.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at 90dbab52f0b01a1b2755e321c5c380f7a94368ec
+      (2026-12-10T17:47:33Z), archive attachments/lower-161-188.zip (1,119,235 bytes,
+      SHA-256 3e1b9791b54ad713376b4528c0a48df89796b302b0d9f2f5ff63fb0e7cd0308e, pinned by
+      commit and SHA-256 under OR-18), reported in jlevy/squares#1185, proves
+      s(161) > 128646284261/10000000000 = 12.8646284261 and
+      s(188) > 346612557/25000000 = 13.86450228 via six-step lifted-and-slit densities.
+      This entry records the external report; the complete clean-room whole-pose-space
+      verification is in E-n161-n188-de-winter-1185-review-replay.
+    source_reviewed: '2026-12-10'
+  - id: E-n161-n188-de-winter-1185-review-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 161
+      - 188
+    assurance: verified
+    method: interval-certified
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+    certificate: packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/decide-161.json.gz
+    replay: >-
+      Extract attachments/lower-161-188.zip at 90dbab52f0b01a1b2755e321c5c380f7a94368ec
+      and run the frozen clean-room Python 3.14 and C programs in
+      packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/
+      (r1185_selftest.py, r1185_decide.py on both slit fields and lifted fields,
+      r1185_controls_bounded.py, r1185_post.py), compiling r1185_bnb.c with
+      gcc -O2 -std=c11 -ffp-contract=off -fno-fast-math.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1185-review-slit-bnb
+    proof:
+      source: docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+      theorem: >-
+        Direct measure-capture lower bounds over the whole closed-board pose space: the
+        rebuilt slit densities on [0, 128646284261/10000000000]^2 (61,048 rectangles,
+        total mass 160999999999/1000000000 < 161) and [0, 346612557/25000000]^2
+        (73,924 rectangles, total mass 187999999999/1000000000 < 188) are nonnegative,
+        atomless, D4-symmetric, and give capture >= 1 to every closed unit square in
+        their boards, proving s(161) > 128646284261/10000000000 and
+        s(188) > 346612557/25000000 with zero dependency on T-375.
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: >-
+        The Argument, Re-Derived and What This Review Decided sections of
+        docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md;
+        retained receipts decide-161.json.gz, decide-188.json.gz, lift-161.json.gz,
+        lift-188.json.gz, post-161.json, post-188.json, selftest.json,
+        controls-161.json, controls-188.json, controls-161-k3d.json,
+        controls-188-k3d.json, and source-replay.json in
+        packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/out/.
+      assumptions:
+        - Exact rational density premises (nonnegative, exact total n - 10^-9, support in board, empty strips, D4 invariance) and exact rational tangent-bin and cover premises, all checked in Python 3.14 exact rationals.
+        - IEEE-754 binary64 arithmetic with directed outward rounding and gcc with -O2 -std=c11 -ffp-contract=off -fno-fast-math.
+      audit_record: docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          entire closed-board pose space (every quadrant centre and tangent in
+          [0, sqrt(2) - 1]) for both counts: 576/576 cells, 174,004 leaves, 10,729,804
+          boxes (least bound 1.0000000032) at n = 161 and 676/676 cells, 210,303 leaves,
+          13,433,085 boxes (least bound 1.0000000005) at n = 188, exact density identity
+          with the source's order of construction, full lifted-field T1 verification,
+          40/40 self-tests, 6,000 exact unit-square checks, and K0-K6 controls
+    limitations: >-
+      Decided completely clean-room on 10 December 2026 by blind Stage 4 lane r1185
+      (Claude family, fable/high, ~0.72 CPU-h for both main decisions, ~4.8 CPU-h total)
+      before any source program was opened; shares zero code with the producer and does
+      not depend on T-375 or any other registered result. The source's own verify.py
+      also reproduced all 88 checksums and nine steps in 66 minutes (3,921 CPU-s) with
+      an empty environment and zero precompiled binaries.
+    source_reviewed: '2026-12-10'
+  - id: E-n020-de-winter-1055-restricted-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 20
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter n20 restricted 1055 2026-11-21]'
+    certificate: packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/receipts/custody.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at dad9c3fd3443bcb9f8950bc302445bdf1e3fbbcc, archive
+      attachments/n20-proof-499755.zip (1,425,895 bytes, SHA-256
+      475d7ef50e21ce4a83cfb4c8415c9e9852d619beeade5c4c8745c2c963d6c867, pinned by commit
+      and SHA-256 under OR-18), reported in jlevy/squares#1055#issuecomment-7058955337,
+      contains three unblocked MIT-licensed pure-Python restricted-orientation theorems
+      for n = 20: common-orientation, n20-one-axis-equal-magnitude, and small-equal-tilt
+      (0 < tan(theta/2) <= 1/24). Unrestricted #1055 lower bounds (s(20) > 4.95,
+      s(20) > 4.99755) and [1/24, 23/25] large-angle claims remain blocked on unlicensed
+      Mira-Cult/math@78bec6aa files and are excluded. Independent verification is in
+      E-n020-de-winter-1055-restricted-review-replay.
+    source_reviewed: '2026-12-10'
+  - id: E-n020-de-winter-1055-restricted-review-replay
+    claim: derived-structure
+    scope:
+      n_values:
+      - 20
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter n20 restricted 1055 2026-11-21]'
+    certificate: packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/cleanroom_one_axis_full_receipt.json
+    replay: >-
+      Run the three pure Python 3.14 standard-library verifiers in
+      packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/
+      (verify_common_cleanroom.py.txt, verify_one_axis_full_cleanroom.py.txt,
+      verify_small_equal_tilt_cleanroom.py.txt) against the retained coefficient data
+      and accepted preparation receipts, touching zero Mira-Cult/math files.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1055-review-restricted
+    proof:
+      source: docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+      theorem: >-
+        Three restricted-orientation exclusions for 20 interior-disjoint unit squares:
+        (1) common-orientation: minimum enclosing side is 5 across all common tilts,
+        with closed board S = 5 excluded whenever theta != 0 (mod pi/2);
+        (2) n20-one-axis-equal-magnitude: one axis-aligned square and 19 independently
+        signed tilts +/-theta on 0 <= tan(theta/2) <= 1/24 cannot pack in S < 5
+        (S = 5 attained at theta = 0);
+        (3) small-equal-tilt: 20 independently signed tilts +/-theta on
+        0 < tan(theta/2) <= 1/24 cannot pack in S < 5.
+      scope: Restricted-orientation unit-square packings at n = 20; changes no unrestricted bound on s(20).
+      pinpoints: >-
+        Mathematical Methodology and Verification Details of
+        docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md; retained
+        receipts cleanroom_common_receipt.json, cleanroom_one_axis_full_receipt.json,
+        and cleanroom_small_equal_tilt_receipt.json in
+        packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/,
+        building on the seven accepted preparation slices in
+        packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/.
+      assumptions:
+        - CPython 3.14.7 exact arbitrary-precision integer and fractions.Fraction arithmetic (zero third-party libraries, zero floating-point proofs).
+        - Exact custody and byte-parity of the retained MIT-licensed coefficient files and accepted preparation receipts against the pinned archive SHA-256.
+      audit_record: docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          all three pure-Python restricted sub-claims: common-orientation (zero-tilt +
+          41 near-zero duals / 5,685 graphs + 31 middle intervals / 1,647,030 twenty-cell
+          choices + 27 closed-boundary covers / 55,724 pixels, 14/14 controls),
+          n20-one-axis-equal-magnitude (8 Bernstein prerequisites + 576 polynomial certs
+          + 3,671 canonical cases / 273,584 separation graphs with explicit rule-set
+          inclusion, 11/11 controls), and small-equal-tilt (6 prerequisites + 117 certs
+          + 992 chains + 3,636 sign assignments / 26,611 mixed graphs, 11/11 controls)
+    limitations: >-
+      Independent reimplementation in pure Python 3.14 standard library by Gemini
+      (Google) on 7 December 2026 (think-guls) after reading MIT-licensed proof notes
+      and Python sources (not a blind review; imports zero contributor modules and
+      touches zero Mira-Cult/math files). Applies only to the three restricted
+      orientation regimes; unrestricted #1055 lower bounds (s(20) > 4.95,
+      s(20) > 4.99755) and [1/24, 23/25] large-angle exclusions remain strictly blocked
+      on unlicensed Mira-Cult/math@78bec6aa files.
+    source_reviewed: '2026-12-10'
+  - id: E-n031-wlo2-1132-exact-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 31
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[wlo2 s31 exact proof 2026-12-03]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-06'
+      reviewed_by: >-
+        Gemini (Google DeepMind), strongest tier with high reasoning, blind Stage 4
+        mathematical review lane r1132-1206 (bead think-t2ex)
+      note: >-
+        docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md audited wlo2/s31-exact-proof
+        at commit c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9 (tag claim-2026-12-03) and found
+        no mathematical gap. Clean-room exact rational programs verified Bentz's 33-mark
+        cover on closed [0, 6]^2 with 9 negative controls, all 64 initial-table rows and
+        all 128 fine-stage rows (across 4 rounding variants) with 2 controls, the complete
+        273-class / 17,959,567-node / 8,979,920-leaf recount and SHA-256 bijection
+        (verdict_sha256 127a5091d5b32ac56291234e3af795099da04f6dcf1a9d3d21cb9228ce57c934),
+        chord_floor == chordFloor on all 192 bins, the 273-class Lean-to-CSV coordinate
+        bijection, Lean statement fidelity (IsMinimumSide 31 6), INC_MAIN, band and
+        pigeonhole guards, and all 223 pigeonhole leaves of class 1fffffcff (all plain on
+        grid 64). What was NOT executed: the ~230 CPU-hour C++ replay through Mira Cult's
+        unlicensed kernel (Mira-Cult/math@78bec6aa, pin-by-digest only; zero unlicensed
+        code copied) and local Lean 4.36.0 compilation of P6.s31_eq_six_except (which is
+        conditional on hypotheses claims and rest for class 1fffffcff, with 81
+        native_decide axioms).
+    limitations: >-
+      wlo2/s31-exact-proof at commit c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9 (tag
+      claim-2026-12-03, jlevy/squares#1132) reports s(31) = 6 via Stromquist box form,
+      Bentz's 33-mark cover, 273 mirror orbits, 8,979,920 leaves (2,298,962 closed,
+      6,680,735 band guard, 223 pigeonhole guard), and Mira Cult's C++17 integer geometry
+      kernel (Mira-Cult/math@78bec6aacebf304d942a9225e16c2f18165778ff, no open-source
+      licence, pinned by digest only with zero unlicensed code copied) replayed by the
+      producer in 230.0 CPU-hours on an Apple M4, plus a conditional Lean 4.36.0 assembly
+      (P6.s31_eq_six_except, 81 native_decide axioms, open hypotheses claims on 8,975,239
+      rows and rest on class 1fffffcff). The ~230 CPU-hour C++ leaf replay is above
+      repository compute policy and has not run here, Lean 4.36.0 was not built locally,
+      and bulk archives (cases.json.xz 22.8 MB, parts.tar.xz 63.8 MB, release asset
+      518 MB) remain out of Git under OR-18. Holds V0/C1; verified lower bound at n = 31
+      remains unchanged.
+    source_reviewed: '2026-12-10'
+  - id: E-n031-wlo2-1132-review-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 31
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[wlo2 s31 exact proof 2026-12-03]'
+    certificate: packing/resources/web/wlo2-n31-1132-review-2026-12-06/out/recount_receipt.json
+    replay: >-
+      With wlo2/s31-exact-proof staged at commit c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9,
+      run packing/.venv/bin/python3 on r1132_cover.py, r1132_table_and_fine.py,
+      r1132_recount.py, and r1132_guards.py in
+      packing/resources/web/wlo2-n31-1132-review-2026-12-06/programs/ as documented in
+      that packet's README.md.
+    replay_status: passed
+    verifiers:
+    - V-wlo2-1132-review-audit
+    independence_record: docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Stage 4 finite-premise and recount checks for jlevy/squares#1132: Bentz 33-mark
+          cover on closed [0, 6]^2 with 9 negative controls, 64-bin and 128-bin fine-stage
+          table V1/V2 checks with 2 controls, complete 273-class / 17,959,567-node /
+          8,979,920-leaf recount and SHA-256 bijection (verdict_sha256 match), and
+          192-bin chordFloor / 273-class Lean-to-CSV / guard-control / 223-pigeon-leaf
+          audit (not the 230 CPU-hour C++ exclusion kernel replay)
+        checked: 4
+        of: 4
+    limitations: >-
+      Scoped strictly to what the Stage 4 review (think-t2ex) independently decided in
+      exact rational arithmetic on 6 December 2026 (~8 minutes wall): Bentz's 33-mark
+      cover on closed [0, 6]^2 (9/9 negative controls uncovered), all 64 initial rows and
+      all 128 fine-stage rows across 4 rounding variants (2/2 controls rejected), the
+      complete recount of 273 classes / 17,959,567 nodes / 8,979,920 verdict rows with
+      all 273 part-file SHA-256 digests and verdict_sha256 matching bit for bit, Lean
+      definition and 273-class coordinate bijection audit, guard controls, and all 223
+      pigeonhole leaves of class 1fffffcff (all plain, grid 64). Does NOT replay the
+      230 CPU-hour C++ exclusion kernel or compile Lean 4.36.0, and establishes no
+      verified lower bound on s(31).
+    source_reviewed: '2026-12-10'
+  - id: E-n018-mira-cult-1050-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 18
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Mira Cult n18 exact proof 2026-11-20]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-11-20'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier (tbd-strong-max) with maximum reasoning, blind
+        Stage 4 mathematical review lane r1050 (bead think-5jr0)
+      note: >-
+        docs/project/reviews/review-2026-11-20-mira-1050-n18.md audited Mira-Cult/math
+        (notes/geometry/unit-square-packing-18/) at commit
+        78bec6aacebf304d942a9225e16c2f18165778ff and found no mathematical gap. Clean-room
+        exact programs verified both six-tilt and eight-tilt packings in Q(sqrt 7), the
+        21-mark covering lemma on [0, 4.822876]^2, all 187 orbits, and placement of both
+        optimal packings into case 53 chord-guard terminals. The producer's full
+        428-terminal replay (verify_exact_18.py) also passed here in 48 minutes with 5/5
+        pre-stated mutations refused, and every kernel and guard rule was re-derived by
+        hand. Held at V0/C1 because the clean-room refuter (r1050_refute.py) decided 0/6
+        sampled cases (single implementation only), Mira-Cult/math carries no open-source
+        licence (pin-by-digest only; zero unlicensed source copied; only factual
+        six-tilt18.json retained), and the source README prints a wrong decimal from the
+        tenth place (4.822875655286... vs 4.82287565553229...).
+    limitations: >-
+      Mira-Cult/math at commit 78bec6aacebf304d942a9225e16c2f18165778ff
+      (jlevy/squares#1050) reports s(18) = (7 + sqrt(7))/2 via a 21-mark cover on
+      [0, 4.822876]^2, 187 orbits (181 refuted in 235 terminals, 6 kept cases closing in
+      193 guard terminals), and a six-tilt exact Q(sqrt 7) packing alongside Hämäläinen's
+      eight-tilt layout. Held on the V0/C1 reported lane: Mira-Cult/math carries no
+      open-source licence, so no source code is copied into this repository (pin-by-digest
+      only; only the factual six-tilt18.json coordinate set is retained in
+      web/mira-cult-n18-construction-2026-11-20/); the Stage 4 clean-room refuter decided
+      0/6 sampled cases, leaving the 428 terminals on a single patch-generated C++17
+      implementation; and the source README prints a wrong decimal from the tenth place.
+      Verified lower bound at n = 18 remains T-374's 117633327/25000000 = 4.70533308.
+    source_reviewed: '2026-12-10'
+  - id: E-n018-mira-cult-1050-review-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 18
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Mira Cult n18 exact proof 2026-11-20]'
+    certificate: packing/resources/web/mira-cult-n18-1050-review-2026-11-20/out/orbits.json
+    replay: >-
+      With Mira-Cult/math staged at commit 78bec6aacebf304d942a9225e16c2f18165778ff, run
+      packing/.venv/bin/python3 on r1050_construction.py, r1050_rack.py, r1050_orbits.py,
+      r1050_locate.py, and r1050_mutations.py in
+      packing/resources/web/mira-cult-n18-1050-review-2026-11-20/programs/ as documented
+      in that packet's README.md.
+    replay_status: passed
+    verifiers:
+    - V-mira-cult-1050-review-audit
+    independence_record: docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Stage 4 finite-premise checks and producer-code replay audit for
+          jlevy/squares#1050: exact Q(sqrt 7) verification of both six-tilt and eight-tilt
+          packings with 32 controls, exact 21-mark cover on [0, 4.822876]^2 with 5
+          controls, 187-orbit Burnside census, witness placement into case 53 chord-guard
+          terminals, and 48-minute full 428-terminal producer-code replay with 5/5
+          mutants refused (clean-room refuter decided 0/6 sampled cases)
+        checked: 5
+        of: 5
+    limitations: >-
+      Scoped strictly to what the Stage 4 review (think-5jr0) verified on 20 November
+      2026: exact Q(sqrt 7) feasibility of both six-tilt and eight-tilt packings (32
+      controls refused), exact 21-mark cover in 11.4 CPU-s (5 controls uncovered), 187
+      orbits, witness placement in case 53 chord terminals, hand re-derivation of every
+      kernel and guard rule, and a 48-minute full 428-terminal replay using the
+      producer's own code with 5/5 mutants refused. Does NOT independently decide the
+      428 lower-bound terminals (clean-room r1050_refute.py decided 0/6 sampled cases),
+      does not retain unlicensed Mira-Cult/math source code, and establishes no verified
+      lower bound on s(18).
+    source_reviewed: '2026-12-10'
+  - id: E-n026-li-1114-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 26
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Li n26 exact proof 2026-11-27]'
+    replay_status: not-attempted
+    verifiers:
+    - V-li-e1check
+    external_review:
+      state: informally-verified
+      date: '2026-12-02'
+      reviewed_by: >-
+        Claude (Anthropic), strongest tier (tbd-strong-max) with maximum reasoning, blind
+        Stage 4 mathematical review lane r1114 (bead think-i6g0)
+      note: >-
+        docs/project/reviews/review-2026-12-02-li-1114-n26.md audited
+        MichaelLLi/packing-26-unit-squares at commits 62c2534d (claim-2026-11-26) and
+        00d2fe1a (replay-complete-2026-11-27) and found no mathematical gap. Independent
+        programs verified all 4 Q(sqrt 2) packings, the 30-mark cover on all 4 boards
+        (28107/5000, 28/5, 279/50, 1113/200), all 13,755 orbits and tables, the 15-square
+        lemma, 18/18 test and 44/44 synthetic certificates, 73/76 regenerated production
+        certificates (all 76 matching SHA-256 and accepted by e1check), 1/51 side cases
+        end-to-end (case (10,12,13,18)), 1,764 published leaf domains + 2,591 Lean f1
+        leaves, the 51-case cover, and a local Lean 4.36.0 core build on propext,
+        Classical.choice, and Quot.sound only. Held at V0/C1 because the 226 stored tree
+        certificates of agent h1 (8.49 GB) and 51 side-case problem files are unpublished
+        so lean/Final/S26.lean cannot compile from the release, and regenerating all 4
+        boards (~150-250 CPU-hours) is above repository compute policy.
+    limitations: >-
+      MichaelLLi/packing-26-unit-squares at commits 62c2534d (claim-2026-11-26) and
+      00d2fe1a (replay-complete-2026-11-27, jlevy/squares#1114, MIT licence) reports
+      s(26) = (7 + 3*sqrt(2))/2 (meeting Friedman's 1997 packing) and strict lower bounds
+      s(26) > 28/5, > 279/50, and > 1113/200 via a 30-mark cover, 13,755 half-turn orbits
+      (13,704 exclusions + 51 side cases through a 15-square lemma), exact GMP checkers
+      e1check/e1check2, and Lean 4.36.0 assembly. Held on the V0/C1 reported lane: bulk
+      h1 tree certificates (8.49 GB, covering 7 side cases alone and part of an 8th) and
+      51 side-case specs/*.json problem files are unpublished so Final/S26.lean cannot
+      compile from the release, and regenerating all 4 boards (~150-250 CPU-hours total)
+      is above repository compute policy and has not run here. Verified lower bound at
+      n = 26 remains T-375's 555540001/100000000 = 5.55540001.
+    source_reviewed: '2026-12-10'
+  - id: E-n026-li-1114-review-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 26
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Li n26 exact proof 2026-11-27]'
+    certificate: packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
+    replay: >-
+      With MichaelLLi/packing-26-unit-squares staged at commit 00d2fe1a (tag
+      replay-complete-2026-11-27), run packing/.venv/bin/python3 on the frozen checkers
+      in packing/resources/web/li-n26-1114-review-2026-12-02/programs/ as documented in
+      that packet's README.md.
+    replay_status: passed
+    verifiers:
+    - V-li-1114-review-audit
+    independence_record: docs/project/reviews/review-2026-12-02-li-1114-n26.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Stage 4 finite-premise, sample, and Lean-core checks for jlevy/squares#1114:
+          4 Q(sqrt 2) packings, 30-mark cover on all 4 boards, 13,755 orbits and tables,
+          15-square lemma, 73/76 regenerated production certificates, 1/51 side cases
+          end-to-end, 1,764 + 2,591 leaf checks, 51-case restriction cover, and local
+          Lean 4.36.0 core build on 3 standard axioms (not a bulk replay of the 4 boards)
+        checked: 9
+        of: 9
+    limitations: >-
+      Scoped strictly to what the Stage 4 review (think-i6g0) independently verified on
+      2 December 2026 (~9 CPU-hours): all 4 Q(sqrt 2) packings, the 30-mark cover on all
+      4 boards (6/6 controls uncovered), all 13,755 half-turn orbits and table
+      completeness, the 15-square lemma, 18/18 test + 44/44 synthetic certificates,
+      73/76 regenerated production certificates (76/76 digests equal and accepted by
+      e1check), 1/51 side cases end-to-end (case (10,12,13,18)), all 1,764 published
+      leaf domains and 2,591 Lean f1 leaves, the 51-case restriction cover, 2 rebuilt
+      Lean exclusion facts matching .olean SHA-256 digests, and local Lean 4.36.0 core
+      build of packs_26_iff_of_complete and checker soundness on 3 standard axioms only.
+      Does NOT replay the 4 boards in bulk and establishes no verified lower bound on
+      s(26).
+    source_reviewed: '2026-12-10'
+  - id: E-lee-1142-hol-light-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 5
+      - 10
+      - 12
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Lee HOL Light square packing 2026-12-03]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: >-
+        Gemini (Google DeepMind), blind Stage 4 review lane for jlevy/squares#1142
+      note: >-
+        docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md audited
+        hol-light-family/SquarePacking at commit 5507e1c4915593ad19f65afc483e48d3a054db5e.
+        Definitions in shared/squares_defs.ml and statements in n5/statement.ml,
+        n10/statement.ml, and n12/statement.ml faithfully express unrestricted s(5) =
+        2 + sqrt(2)/2, s(10) = 3 + sqrt(2)/2, and s(12) = 4 with attainment; an
+        exhaustive scan across all 1,669 .ml files found zero kernel or parser escapes,
+        and check_axioms() permits only INFINITY_AX, SELECT_AX, and ETA_AX. The review
+        independently verified the n = 10 counterexample square at (1.802, 1.499) tilted
+        35.2 deg that breaks Stromquist (2003) Steps 3-4 and confirmed the repair via
+        Stromquist's 1984 Memo II rotated inner pair (I_v, J_v). Held at V0/C1 because
+        no open-source licence is present (all rights reserved, pin-by-digest only; zero
+        unlicensed code copied), no make.log receipt is committed at 5507e1c4, and no
+        local OCaml 5.5.2 / HOL Light build has run here.
+    limitations: >-
+      hol-light-family/SquarePacking at commit 5507e1c4915593ad19f65afc483e48d3a054db5e
+      (2026-12-03, jlevy/squares#1142) reports pure-kernel zero-native_decide HOL Light
+      formalizations of SQUARE_PACKING_SIDE_12 / PACKS_12 (porting Jatloe et al.'s T-245,
+      plus independent 7943/2000 <= s(12) <= 4 check in n12/bounds/),
+      SQUARE_PACKING_SIDE_10 / PACKS_10 (repairing Stromquist 2003 Steps 3-4 via Memo II
+      rotated inner pair), and SQUARE_PACKING_SIDE_5 / PACKS_5. No licence file is
+      present (all rights reserved): pinned by commit and digest only with zero
+      unlicensed source copied. No make.log build receipt is committed at 5507e1c4, and
+      OCaml 5.5.2 / HOL Light (jrh13/hol-light@bafe174fda3f) is not installed locally so
+      none of the builds (~6.5 min for n5, ~20-30 CPU-min for n10, ~16.6 CPU-h for n12)
+      has been replayed here.
+    source_reviewed: '2026-12-10'
+  - id: E-lee-1142-hol-light-source-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 5
+      - 10
+      - 12
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Lee HOL Light square packing 2026-12-03]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+      theorem: >-
+        Source audit of hol-light-family/SquarePacking@5507e1c4: faithful unrestricted
+        definitions (shared/squares_defs.ml) and theorem statements (n5, n10, n12), zero
+        kernel/parser escapes across all 1,669 .ml files, three standard HOL Light axioms
+        only, and independent verification of the n = 10 Stromquist (2003) Steps 3-4
+        counterexample and Memo II (I_v, J_v) repair.
+      scope: >-
+        Definitions, statements, kernel hygiene across 1,669 .ml files, and the n = 10
+        Stromquist (2003) Step 3/4 counterexample and repair; does not execute HOL Light.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md; upstream
+        hol-light-family/SquarePacking@5507e1c4915593ad19f65afc483e48d3a054db5e
+        shared/squares_defs.ml, n5/statement.ml, n10/statement.ml, n10/PROOF_STRUCTURE.md,
+        n12/statement.ml, n12/assembly.ml, shared/tools/par.ml.
+      assumptions:
+      - Upstream repository hol-light-family/SquarePacking has no open-source licence and
+        is pinned by commit and digest only (zero source files copied).
+      - No local HOL Light build was run (OCaml 5.5.2 and HOL Light bafe174 absent on
+        review host).
+      audit_record: docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+    limitations: >-
+      Scoped strictly to the Stage 4 source audit of 7 December 2026 on
+      hol-light-family/SquarePacking@5507e1c4: verified unrestricted packing definitions,
+      statement fidelity for n = 5, 10, 12, zero kernel/parser escapes across all 1,669
+      .ml files (mk_thm, CHEAT_TAC, Obj.magic, Marshal, parser mutations = 0), axiom
+      checks restricting to [INFINITY_AX; SELECT_AX; ETA_AX], and independent Python
+      verification of the n = 10 counterexample square (centre (1.802, 1.499), tilt 35.2
+      deg) against retained stromquist-2003-packing-10-or-11-unit-squares.md and its
+      Memo II (I_v, J_v) repair. Does NOT execute HOL Light or prove any bound locally.
+    source_reviewed: '2026-12-10'
+  - id: E-karakus-1144-lean-report
+    claim: exact-value
+    scope:
+      n_values: [3, 8, 15, 24, 35, 48, 63, 80, 99, 120, 143, 168, 195, 224, 255, 288, 323]
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Karakuş strip measure Lean 2026-11-29]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: >-
+        Gemini (Google DeepMind), blind Stage 4 review lane for jlevy/squares#1144
+      note: >-
+        docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md audited
+        Hakkush-07/square-packing at commit 07ca71838f80616c9dafb20c8385cfc28ef3f78a
+        (Apache-2.0 for Lean source, CC BY 4.0 for manuscripts) line by line across all
+        8 new StripMeasure modules (1,046 new Lean lines) and scanned all 103 .lean files.
+        Zero defects and zero kernel escapes (0 sorry, admit, axiom, native_decide,
+        unsafe, implemented_by, extern, or syntax/macro overrides); Proposition 5.1 is
+        proved purely algebraically; statements match T-083 (all nonsquare N >= 8) and
+        T-084 (all k >= 2) over the exact Geometry/Basic.lean packing definitions already
+        bridged to Mathlib topological interior in the #1117 review. Held at V0/C1
+        because no build log is committed at 07ca7183 and Lean 4.36.0 is not installed
+        locally yet (~1-2 min incremental build expected).
+    limitations: >-
+      Hakkush-07/square-packing at commit 07ca71838f80616c9dafb20c8385cfc28ef3f78a
+      (2026-11-29, jlevy/squares#1144, Apache-2.0 code / CC BY 4.0 manuscripts) reports
+      Lean 4.36.0 / Mathlib fc4f59e5 proofs of SquarePacking.StripMeasure.rectangle_bound,
+      minimumSide_lower (T-083 for every nonsquare N >= 8), and minimumSide_sq_sub_one
+      (T-084 for every k >= 2), with 6 #guard_msgs axiom assertions restricting to
+      [propext, Classical.choice, Quot.sound]. README discloses ChatGPT assisted in the
+      mathematical argument and Codex assisted with the Lean formalization. No build log
+      is committed at 07ca7183 (CI verifies via GitHub Actions) and Lean 4.36.0 has not
+      yet been run locally here (~1-2 min incremental build expected).
+    source_reviewed: '2026-12-10'
+  - id: E-karakus-1144-lean-source-audit
+    claim: derived-structure
+    scope:
+      n_values: [3, 8, 15, 24, 35, 48, 63, 80, 99, 120, 143, 168, 195, 224, 255, 288, 323]
+    assurance: verified
+    method: proof-audited
+    performed_by: repository
+    relationship_to_generator: not-applicable
+    origin: audited-here
+    novelty: previously-published
+    source_key: '[Karakuş strip measure Lean 2026-11-29]'
+    replay_status: not-attempted
+    proof:
+      source: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+      theorem: >-
+        Line-by-line source audit of Hakkush-07/square-packing@07ca7183 StripMeasure
+        formalization (8 new modules, 1,046 Lean lines, Apache-2.0): zero defects and
+        zero kernel escapes across all 103 .lean files; purely algebraic proof of
+        Proposition 5.1; exact statement match to T-083 and T-084 over the bridged
+        Geometry/Basic.lean definitions.
+      scope: >-
+        Diff 258736fc..07ca7183, 103-file escape-token scan, and line-by-line proof
+        audit of all 8 StripMeasure Lean modules; does not run Lean 4.36.0 locally.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md; upstream
+        Hakkush-07/square-packing@07ca71838f80616c9dafb20c8385cfc28ef3f78a
+        SquarePacking/StripMeasure.lean, StripMeasure/{Profile,CapArea,TileMass,Sections,Measure,Rectangle,SmallBox}.lean,
+        verification/Axioms.lean.
+      assumptions:
+      - Local Lean 4.36.0 build (lake build and verification/Axioms.lean) has not yet run
+        on this host.
+      audit_record: docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+    limitations: >-
+      Scoped strictly to the Stage 4 source audit of 7 December 2026 on
+      Hakkush-07/square-packing@07ca7183: verified diff from #1117 pin 258736fc (leaving
+      Geometry/Basic.lean, Deficiency/Basic.lean, lean-toolchain v4.36.0, and Mathlib
+      fc4f59e5 unchanged), zero escape tokens across all 103 .lean files, line-by-line
+      mathematical re-derivation of all 1,046 new Lean lines (purely algebraic
+      Proposition 5.1, strip measure, rectangle_bound, minimumSide_lower,
+      minimumSide_sq_sub_one), and 6 #guard_msgs axiom assertions. Does NOT execute Lean
+      4.36.0 locally yet.
+    source_reviewed: '2026-12-10'
+  - id: E-de-winter-1042-t180-conditional-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1042 public replay 2026-11-20]'
+    certificate: packing/resources/web/de-winter-1042-public-replay-2026-11-20/README.md
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Squares Project intake triage (think-4iec) and Stage 4 Wave B1 review (think-fv42)
+      note: >-
+        Archive custody, exact Fraction endpoints, scalar triage
+        (packing/resources/web/de-winter-1042-public-replay-2026-11-20/receipts/claim-dispositions.tsv),
+        and T-180 dependency boundaries were audited in
+        packing/resources/web/de-winter-1042-public-replay-2026-11-20/README.md and
+        docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md. All 61
+        family_cut rows rely on Hosono's V0/C1 T-180 (~5,000 CPU-h, not replayed under compute
+        policy) for coverage away from modified corners and remain reported-only (V0/C1).
+    limitations: >-
+      Joost de Winter (jlevy/squares#1042 comment 7022143149, 20 November 2026 revision,
+      retaining squaremath_public_replay.zip; disclosing GPT6.2 Astra under his direction,
+      measures after Hiroaki Hosono) reports 61 T-180-dependent family_cut lower bounds across
+      n = 152-159, 179-186, 207-215, 235-240, 242-246, 267-272, 274-279, and 301-313. Each
+      replaces corners of a T-180 measure while inheriting T-180 coverage on the unchanged
+      region; because T-180 (~4,294 source CPU-h, ~5,250 local CPU-h) is not replayed under
+      compute policy, these 61 rows stand at V0/C1 on the reported lane only. All 60 rows
+      other than n = 279 are strictly superseded on the reported lane by #1060 Attachment D
+      (T-388), and n = 279 is already strictly superseded on both lanes by V3/C3 T-375.
+    source_reviewed: '2026-12-10'
+  - id: E-de-winter-1060-v0-conditional-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 28
+      - 42
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+    assurance: reported
+    reported_method: interval-certified
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter issue 1060 lower bounds 2026-11-21]'
+    certificate: packing/resources/web/de-winter-1060-1063-2026-11-21/README.md
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-07'
+      reviewed_by: Squares Project dependency audit and Stage 4 blind mathematical review (think-uz7g)
+      note: >-
+        Archive custody, exact claims-final.csv endpoints, and dependency boundaries were
+        audited in
+        packing/resources/web/de-winter-1060-1063-2026-11-21/lower/review-dependencies/README.md
+        and docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md. All 62 held rows
+        remain reported-only (V0/C1): 60 baseline family_cut rows depend on Hosono's T-180
+        (~5,000 CPU-h, not replayed under compute policy), n = 28 extends V0/C1 T-192, and
+        n = 42 extends un-replayed mixed_n42_L68725.
+    limitations: >-
+      Joost de Winter (jlevy/squares#1060, 21 November 2026, Attachment D claims-final.csv
+      across external digest-pinned lower-bounds-{A,B,C,D}.zip under OR-18, MIT licence,
+      disclosing GPT-6.2 Astra / Codex under his direction) reports 62 lower bounds held back
+      from V3/C3 T-375 because they rest on un-replayed V0 base certificates: 60 weak '>='
+      baseline family_cut rows (152-159, 179-186, 207-215, 235-240, 242-246, 267-272, 274-278,
+      301-313) depending on Hosono's V0/C1 T-180 (~5,000 CPU-h, not replayed under compute
+      policy), plus strict '>' bounds at n = 28 (11490681/2000000 = 5.7453405, extending V0/C1
+      T-192) and n = 42 (274907/40000 = 6.872675, extending un-replayed mixed_n42_L68725).
+      Recorded on the reported lane only at V0/C1; every verified lower bound is unchanged.
+    source_reviewed: '2026-12-10'

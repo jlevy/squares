@@ -1,0 +1,17 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The evening triage of 9 December 2026 changes packing/campaign/result-requests.yaml
+  alone among this paper's inputs: issue #1177 enters with triage pending, and the
+  author's comments of 9 December on closed #1127 and #1163 are read into those
+  entries' read_through and notes. packing/campaign/intake-watch.yaml gains three
+  reads. Registers no result and changes no rung. Against origin/main ea16b91ba3,
+  devtools.compare_paper_renders
+  rendered paper:square-packing-methods-survey twice with this branch's ledger and once
+  with origin/main's bytes swapped in: 43 files, byte-identical across the three
+  renders. The paper keeps v0.2.7.

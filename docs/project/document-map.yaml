@@ -1632,6 +1632,22 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md
+    role: review
+    authority: record
+    lifecycle: retained
 
   - {path: packing/cases/register_candidates/think-4z8z-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}
   - {path: packing/cases/register_candidates/think-huum-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}
@@ -1652,6 +1668,18 @@ documents:
     authority: record
     lifecycle: retained
   - path: docs/project/reviews/review-2026-12-07-de-winter-1042-r2-derived-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md
     role: review
     authority: record
     lifecycle: retained

@@ -15137,6 +15137,316 @@ sources:
   notes: MIT licence; four upstream ZIP archives (57,826,763 bytes total) remain external and digest-pinned
     under OR-18. T-375 registers all 95 active non-T-180 counts at V3/C3 (S4), with 60 T-180 rows, 2 wand125
     V0-base rows (28, 42), and 9 T-362/T-367-superseded rows strictly excluded.
+- id: de-winter-n146-n293-exact-sides-2026-12-08
+  title: Joost de Winter’s exact irreducible minimal side polynomials, S_d Galois groups, and contact obstructions for T-187 (n = 146) and T-271 (n = 293)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/ea30ecbcba55d850a79e73ada272201b958922dc
+  local: resources/web/de-winter-n146-n293-exact-sides-2026-12-08/
+  source_key: '[de Winter n146 n293 exact sides 2026-12-08]'
+  scope:
+    n_values:
+    - 146
+    - 293
+  reviewed: '2026-12-08'
+  source_date: '2026-12-08'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-146.md
+  - frontier/n-293.md
+  - resources/web/de-winter-n146-n293-exact-sides-2026-12-08/acquisition/sources.json
+  - resources/web/de-winter-1163-review-2026-12-08/README.md
+  - docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md
+  evidence:
+  - E-n146-de-winter-1163-exact-side-report
+  - E-n146-de-winter-1163-review-exact-side
+  - E-n293-de-winter-1163-exact-side-report
+  - E-n293-de-winter-1163-review-exact-side
+  notes: >-
+    T-376 (n = 146, degree 2,128, S_2128, 35-tile/24-contact obstruction) and T-377
+    (n = 293, degree 2,717, S_2717, 3 non-physical real conjugates excluded, disjoint
+    20-tile/18-contact global fold obstruction) register Joost de Winter's exact
+    algebraic characterizations of Evan Daniel's standing houses T-187 and T-271 at
+    V3/C3, S3.
+- id: de-winter-n227-exact-poly-2026-12-08
+  title: Joost de Winter’s exact degree-480 minimal side polynomial and S_480 Galois certificate for T-225 (n = 227)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/ea30ecbcba55d850a79e73ada272201b958922dc
+  local: resources/web/de-winter-n227-exact-poly-2026-12-08/
+  source_key: '[de Winter n227 exact poly 2026-12-08]'
+  scope:
+    n_values:
+    - 227
+  reviewed: '2026-12-08'
+  source_date: '2026-12-08'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-227.md
+  - resources/web/de-winter-n227-exact-poly-2026-12-08/acquisition/sources.json
+  - resources/web/de-winter-1127-n227-review-2026-12-08/README.md
+  - docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md
+  evidence:
+  - E-n227-de-winter-1127-exact-poly-report
+  - E-n227-de-winter-1127-review-exact-poly
+  notes: >-
+    T-378 (n = 227, degree 480, height 616 digits, 33rd of 50 real roots, S_480,
+    coordinate field Q(W), zero-tolerance geometry over 908 walls and 25,651 pairs)
+    registers Joost de Winter's 8 December 2026 follow-up comment on #1127 at V3/C3,
+    S3, resolving the univariate degree left open by T-363 without changing T-225's
+    standing rational house. Every load-bearing step was independently and deterministically verified
+    clean-room by the blind Stage 4 review of 8 December 2026 with zero python-flint
+    and zero Monte Carlo steps (22/22 sharp negative controls rejected). Bulk archives
+    attachments/exact-146.zip (6,049,573 bytes) and attachments/exact-293.zip
+    (5,282,187 bytes) are pinned by commit and SHA-256 only under OR-18. Unrequested
+    n293-local/ inside exact-293.zip is excluded from #1163 registration (review F-3).
+- id: de-winter-n31-wall-extension-1177-2026-12-09
+  title: Joost de Winter’s concentric wall-crossing extension of T-366 proving s(31) > 11956481/2000000 = 5.9782405
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/db4638ed694dfc9376e94732127ec80571ec5166
+  local: resources/web/de-winter-n31-1177-review-2026-12-09/
+  source_key: '[de Winter n31 wall extension 1177 2026-12-09]'
+  scope:
+    n_values:
+    - 31
+  reviewed: '2026-12-10'
+  source_date: '2026-12-09'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-031.md
+  - resources/web/de-winter-n31-1177-review-2026-12-09/README.md
+  - docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+  evidence:
+  - E-n031-de-winter-1177-report
+  - E-n031-de-winter-1177-review-wall-replay
+  notes: >-
+    T-379 (V3/C3, S3, issue #1177, think-t6c0) raises both lower lanes at n = 31 from
+    2989/500 = 5.978 (T-366) to 11956481/2000000 = 5.9782405. Wall-crossing unit squares
+    were decided clean-room across 12,785 gapless angle intervals and 6,612,068 boxes;
+    interior squares inside [0, 2989/500]^2 rest on T-366's complete sqverify-fast replay.
+    Archive attachments/n31-wall-extension.zip (133,502 bytes) is kept external under OR-18.
+- id: de-winter-n161-n188-slit-densities-1185-2026-12-10
+  title: Joost de Winter’s slit densities proving s(161) > 128646284261/10000000000 and s(188) > 346612557/25000000
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/90dbab52f0b01a1b2755e321c5c380f7a94368ec
+  local: resources/web/de-winter-n161-n188-1185-review-2026-12-10/
+  source_key: '[de Winter n161 n188 slit densities 1185 2026-12-10]'
+  scope:
+    n_values:
+    - 161
+    - 188
+  reviewed: '2026-12-10'
+  source_date: '2026-12-10'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-161.md
+  - frontier/n-188.md
+  - resources/web/de-winter-n161-n188-1185-review-2026-12-10/README.md
+  - docs/project/reviews/review-2026-12-10-de-winter-1185-n161-n188-lower.md
+  evidence:
+  - E-n161-n188-de-winter-1185-report
+  - E-n161-n188-de-winter-1185-review-replay
+  notes: >-
+    T-380 (V3/C3, S3, issue #1185, think-kv87) raises both lower lanes at n = 161
+    (128646284261/10000000000 = 12.8646284261) and n = 188 (346612557/25000000 =
+    13.86450228), decided completely clean-room over the whole pose space (576 and 676
+    cells; 174,004 and 210,303 leaves) with zero T-375 dependency. Archive
+    attachments/lower-161-188.zip (1,119,235 bytes) is kept external under OR-18.
+- id: de-winter-n20-restricted-1055-2026-11-21
+  title: Joost de Winter’s three pure-Python MIT-licensed restricted orientation exclusions at n = 20
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/dad9c3fd3443bcb9f8950bc302445bdf1e3fbbcc
+  local: resources/web/de-winter-n20-1055-preparation-2026-11-21/
+  source_key: '[de Winter n20 restricted 1055 2026-11-21]'
+  scope:
+    n_values:
+    - 20
+  reviewed: '2026-12-10'
+  source_date: '2026-11-21'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-020.md
+  - resources/web/de-winter-n20-1055-preparation-2026-11-21/README.md
+  - resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/README.md
+  - docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md
+  evidence:
+  - E-n020-de-winter-1055-restricted-report
+  - E-n020-de-winter-1055-restricted-review-replay
+  notes: >-
+    T-381 (case-exclusion, V3/C3, S2, issue #1055 follow-up, think-guls) registers the
+    three pure-Python MIT-licensed restricted exclusions at n = 20 (common-orientation,
+    n20-one-axis-equal-magnitude, small-equal-tilt; 36/36 controls, zero Mira-Cult files).
+    Unrestricted #1055 lower bounds (4.95, 4.99755) and [1/24, 23/25] large-angle claims
+    remain blocked on unlicensed Mira-Cult/math files and are excluded.
+- id: wlo2-n31-1132-exact-2026-12-03
+  title: wlo2’s reported computer-assisted optimality proof s(31) = 6
+  role: source-repository
+  url: https://github.com/wlo2/s31-exact-proof/tree/c9e65f422b1a5fa7a9d2adcb4fe675d34d3ca5d9
+  local: resources/web/wlo2-n31-1132-review-2026-12-06/
+  source_key: '[wlo2 s31 exact proof 2026-12-03]'
+  scope:
+    n_values:
+    - 31
+  reviewed: '2026-12-10'
+  source_date: '2026-12-03'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-031.md
+  - resources/web/wlo2-n31-1132-review-2026-12-06/README.md
+  - docs/project/reviews/review-2026-12-06-wlo2-1132-n31.md
+  evidence:
+  - E-n031-wlo2-1132-exact-report
+  - E-n031-wlo2-1132-review-audit
+  notes: >-
+    T-382 (optimality, V0/C1, S5, issue #1132, think-t2ex) registers wlo2’s reported
+    s(31) = 6 claim on the reported lane of n-031.md while keeping verified_lower_bound
+    at 11956481/2000000 = 5.9782405 (T-379, V3/C3) and status open. Stage 4 verified
+    Bentz’s 33-mark cover, 64/128-bin tables, 8,979,920-leaf recount and digest
+    bijection, guards, Lean definitions, and 223 pigeonhole leaves; the ~230 CPU-h C++
+    replay is above compute policy, Lean 4.36.0 was not built locally, and the C++
+    kernel depends on unlicensed Mira-Cult/math (pinned by digest only; zero unlicensed
+    code copied).
+- id: mira-cult-n18-1050-exact-2026-11-20
+  title: Mira Cult’s reported computer-assisted optimality proof s(18) = (7 + √7)/2
+  role: source-repository
+  url: https://github.com/Mira-Cult/math/tree/78bec6aacebf304d942a9225e16c2f18165778ff/notes/geometry/unit-square-packing-18
+  local: resources/web/mira-cult-n18-1050-review-2026-11-20/
+  source_key: '[Mira Cult n18 exact proof 2026-11-20]'
+  scope:
+    n_values:
+    - 18
+  reviewed: '2026-12-10'
+  source_date: '2026-11-20'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-018.md
+  - resources/web/mira-cult-n18-1050-review-2026-11-20/README.md
+  - resources/web/mira-cult-n18-construction-2026-11-20/README.md
+  - docs/project/reviews/review-2026-11-20-mira-1050-n18.md
+  evidence:
+  - E-n018-mira-cult-1050-report
+  - E-n018-mira-cult-1050-review-audit
+  notes: >-
+    T-383 (optimality, V0/C1, S5, issue #1050, think-8x11) registers Mira Cult’s reported
+    s(18) = (7 + sqrt(7))/2 claim on the reported lane of n-018.md while keeping
+    verified_lower_bound at 117633327/25000000 = 4.70533308 (T-374, V3/C3) and status
+    open. Stage 4 verified both Q(sqrt 7) packings, the 21-mark cover, 187 orbits, and a
+    48-min 428-terminal producer-code replay (5/5 mutants refused), but the clean-room
+    refuter decided 0/6 sampled cases and Mira-Cult/math carries no open-source licence
+    (pinned by digest only; only factual six-tilt18.json is retained).
+- id: li-n26-1114-exact-2026-11-27
+  title: Michael Lingzhi Li’s reported computer-assisted optimality proof s(26) = (7 + 3√2)/2
+  role: source-repository
+  url: https://github.com/MichaelLLi/packing-26-unit-squares/tree/00d2fe1a
+  local: resources/web/li-n26-1114-review-2026-12-02/
+  source_key: '[Li n26 exact proof 2026-11-27]'
+  scope:
+    n_values:
+    - 26
+  reviewed: '2026-12-10'
+  source_date: '2026-11-27'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-026.md
+  - resources/web/li-n26-1114-review-2026-12-02/README.md
+  - docs/project/reviews/review-2026-12-02-li-1114-n26.md
+  evidence:
+  - E-n026-li-1114-report
+  - E-n026-li-1114-review-audit
+  notes: >-
+    T-384 (optimality, V0/C1, S5, issue #1114, think-ie0h) registers Michael Lingzhi Li’s
+    reported s(26) = (7 + 3*sqrt(2))/2 optimality claim and nested strict lower bounds
+    (28/5, 279/50, 1113/200) on the reported lane of n-026.md while keeping
+    verified_lower_bound at 555540001/100000000 = 5.55540001 (T-375, V3/C3) and status
+    open. Bulk h1 tree certificates (8.49 GB) and 51 side-case problem files are
+    unpublished and full board regeneration (~150-250 CPU-h) is above compute policy.
+- id: lee-1142-hol-light-2026-12-03
+  title: Juneyoung Lee’s HOL Light formalizations of s(12) = 4, s(10) = 3 + √2/2, and s(5) = 2 + √2/2
+  role: source-repository
+  url: https://github.com/hol-light-family/SquarePacking/tree/5507e1c4915593ad19f65afc483e48d3a054db5e
+  local: ../docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+  source_key: '[Lee HOL Light square packing 2026-12-03]'
+  scope:
+    n_values:
+    - 5
+    - 10
+    - 12
+  reviewed: '2026-12-10'
+  source_date: '2026-12-03'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-005.md
+  - frontier/n-010.md
+  - frontier/n-012.md
+  - docs/project/reviews/review-2026-12-07-lee-1142-hol-light.md
+  evidence:
+  - E-lee-1142-hol-light-report
+  - E-lee-1142-hol-light-source-audit
+  notes: >-
+    T-385 (formalization, proves_kind optimality, V0/C1, S5, issue #1142) registers
+    Juneyoung Lee’s pure-kernel, zero-native_decide HOL Light formalizations of s(12) = 4
+    (T-245), s(5) = 2 + sqrt(2)/2 (T-237), and s(10) = 3 + sqrt(2)/2 (including the
+    independently verified Stromquist 2003 Steps 3-4 gap and Memo II repair). Repository
+    has no open-source licence (pinned by revision and digest only; zero unlicensed
+    source copied), commits no make.log at 5507e1c4, and awaits local OCaml 5.5.2 / HOL
+    Light rebuild.
+- id: karakus-1144-strip-measure-lean-2026-11-29
+  title: Hakan Karakuş’s Lean 4.36.0 formalization of T-083 and T-084 via StripMeasure
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/07ca71838f80616c9dafb20c8385cfc28ef3f78a
+  local: ../docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+  source_key: '[Karakuş strip measure Lean 2026-11-29]'
+  scope:
+    n_values:
+    - 3
+    - 8
+    - 15
+    - 24
+    - 35
+    - 48
+    - 63
+    - 80
+    - 99
+    - 120
+    - 143
+    - 168
+    - 195
+    - 224
+    - 255
+    - 288
+    - 323
+  reviewed: '2026-12-10'
+  source_date: '2026-11-29'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - docs/project/reviews/review-2026-12-07-karakus-1144-strip-measure.md
+  evidence:
+  - E-karakus-1144-lean-report
+  - E-karakus-1144-lean-source-audit
+  notes: >-
+    T-386 (formalization, proves_kind optimality, V0/C1, S3, issue #1144) registers Hakan
+    Karakuş’s Apache-2.0 Lean 4.36.0 / Mathlib formalization of minimumSide_sq_sub_one
+    (T-084 + k = 2) and minimumSide_lower (T-083 for all nonsquare N >= 8). Stage 4
+    audited all 1,046 new Lean lines across 8 StripMeasure modules and 103 .lean files
+    with zero defects and zero kernel escapes; awaits local Lean 4.36.0 build.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

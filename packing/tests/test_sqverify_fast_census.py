@@ -1716,6 +1716,53 @@ def test_the_1018_replay_entry_is_what_the_census_prints() -> None:
     assert "separate step that this theorem does not state" not in flat
 
 
+def test_the_1112_dilation_is_read_at_its_upstream_path_and_reproduces_the_producer() -> None:
+    """#1112's dilation of T-232's measure onto 5,925 declared directions is a case at its
+    own upstream path, classified as #890's, #910's and #1018's are: the source ran this
+    repository's own crate, so the row reproduces the producer's run. It verifies every
+    direction of that net and refuses none."""
+    packet = "wlo2-n31-lower-5978-2026-11-26"
+    found = {name: case for name, case in cases().items() if case.packet == packet}
+    assert list(found) == ["mixed_n31_L5978"]
+    case = found["mixed_n31_L5978"]
+    assert case.candidate == census.WEB / packet / "source/candidate.json.gz"
+    assert (case.n, case.side) == (31, "2989/500")
+    assert census.net_directions(case) == 5925
+    assert packet in census.SAME_CRATE_PACKETS
+    assert packet not in census.SHARED_CRATE_PACKETS | census.INDEPENDENT_MIXED_PACKETS
+    fields, _ = census.mixed_relationship(case)
+    assert fields == ["    relationship_to_generator: same-implementation"]
+    row = entries()["mixed_n31_L5978"]
+    assert (row["status"], row["L"], row["n"]) == ("VERIFIED", "2989/500", 31)
+    assert row["directions_verified"] == census.net_directions(case)
+    assert row["refused_directions"] == []
+    assert row["least_certified_bound"] >= 1
+
+
+def test_the_1112_replay_entry_is_what_the_census_prints() -> None:
+    """E-n031-wlo2-1112-5978-sqverify-fast-replay is `--evidence`'s entry for
+    mixed_n31_L5978, field for field, with the stage 4 review of 7 December as its audit
+    record."""
+    name = "mixed_n31_L5978"
+    text = census.evidence_entry(
+        cases()[name],
+        FOLDER,
+        entries()[name],
+        audit_record="docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md",
+        date="2026-12-09",
+    )
+    (generated,) = safe_load(text)
+    assert generated["id"] == "E-n031-wlo2-1112-5978-sqverify-fast-replay"
+    register = safe_load(EVIDENCE.read_text(encoding="utf-8"))
+    (committed,) = (item for item in register["evidence"] if item["id"] == generated["id"])
+    assert generated == committed
+    flat = " ".join(text.split())
+    for wording in ("Hiroaki Hosono's mixed_n31_L5978", "mixed-fetch", "tarball", "clean-room"):
+        assert wording not in flat, wording
+    assert "applied to wlo2's mixed_n31_L5978" in flat
+    assert "source/verify/summary.json" in flat
+
+
 def test_the_890_replay_entry_is_what_the_census_prints() -> None:
     """E-ozden-890-n94-9965-sqverify-fast-replay is `--evidence`'s entry for
     mixed_n94_L9965, field for field (F1 of #898's review): Özden's dilation as the

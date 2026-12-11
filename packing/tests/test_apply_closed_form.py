@@ -35,7 +35,11 @@ def test_the_lanes_it_raises_and_the_ones_it_leaves() -> None:
     # replayed #1060 non-T-180 lower bounds (T-375) lift 44 counts cleanly above T-180
     # (104-107, 111-115, 128-131, 134-138, 160-163, 187-190, 216-219, 247-250, 279-283,
     # 314-318), bringing the remaining T-180 closed-form lanes from 141 to 97.
-    assert len(raised) == 97
+    # 2026-12-10: de Winter's reported #1060 V0-conditional bounds (T-388) lift the 60
+    # T-180-dependent family_cut counts (152-159, 179-186, 207-215, 235-240, 242-246,
+    # 267-272, 274-278, 301-313) above T-180 on the reported lane, bringing the remaining
+    # T-180 closed-form lanes from 97 to 37.
+    assert len(raised) == 37
     t375_lifted = {
         *range(104, 108),
         *range(111, 116),
@@ -48,7 +52,18 @@ def test_the_lanes_it_raises_and_the_ones_it_leaves() -> None:
         *range(279, 284),
         *range(314, 319),
     }
+    t388_lifted = {
+        *range(152, 160),
+        *range(179, 187),
+        *range(207, 216),
+        *range(235, 241),
+        *range(242, 247),
+        *range(267, 273),
+        *range(274, 279),
+        *range(301, 314),
+    }
     assert not t375_lifted & raised
+    assert not t388_lifted & raised
     assert not {110, 116, 132, 133, 139, 164, 191, 220, 251, 284, 319} & raised
     # The later fine-net adoption now holds a stronger lane at 108.
     assert 108 not in raised

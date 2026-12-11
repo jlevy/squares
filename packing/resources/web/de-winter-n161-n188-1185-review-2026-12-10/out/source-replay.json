@@ -1,0 +1,42 @@
+{
+ "written": "by hand from the run's log (source-replay.log) and from custody checks, lane r1185, 2026-12-10",
+ "status": "replayed only: the source's own programs, run on this host; no part of it is this lane's decision",
+ "repository": "JoostdeWinter/square-packing",
+ "commit": "90dbab52f0b01a1b2755e321c5c380f7a94368ec",
+ "commit_date": "2026-12-10T18:47:33+01:00",
+ "archive": {
+  "path": "attachments/lower-161-188.zip",
+  "bytes": 1119235,
+  "sha256": "3e1b9791b54ad713376b4528c0a48df89796b302b0d9f2f5ff63fb0e7cd0308e",
+  "members": 89,
+  "sha256sums_entries": 88,
+  "sha256sums_matching": 88,
+  "members_not_listed": ["SHA256SUMS"],
+  "compiled_executables": 0,
+  "licence_file_in_archive": false,
+  "repository_licence": "MIT, Copyright (c) 2026 Joost de Winter"
+ },
+ "run": {
+  "command": "env -i PATH=/usr/bin:/bin HOME=<empty dir> TMPDIR=<empty dir> python3 -I verify.py, on a copy of the extraction",
+  "python": "CPython 3.14.7 with NumPy 2.5.2 and SciPy 1.17.1",
+  "compiler": "c++ (Ubuntu 13.3.0) 13.3.0",
+  "network": "no proxy variables in the environment, so no outbound route on this host",
+  "started_utc": "2026-12-10T19:00",
+  "wall_seconds": 3987,
+  "cpu_seconds": 3921,
+  "steps": [
+   ["checksums", "All file checksums passed."],
+   ["lower/inset_mix.py --parent-component A", "PASS inset donor component A 161 643/50 80719462809020907/501918556000000"],
+   ["lower/inset_mix.py --parent-component R", "PASS inset donor component R 161 643/50 80609040726700907/501918556000000"],
+   ["lower/inset_fit.py --replay-step state/inset-fit-proofs/161_128641284261_10000000000_fb8208cb381f5421.json", "PASS fitted inset extension 161 128641284261/10000000000"],
+   ["lower/inset_lift.py --geometry-only state/inset-lift-fields/a4cbe5181f0445b6c645.proof.json", "PASS geometric step of pointwise rectangle lift 161 128641284261/10000000000 a4cbe518...11e1"],
+   ["lower/dec09_lift_check.py --verify-step state/lower-lift-slit-proofs/n161-6.json", "PASS lifted-slit step 161 128646284261/10000000000"],
+   ["lower/inset_mix.py --parent-component E", "PASS inset donor component E 188 693/50 376735009573578527/2007674224000000"],
+   ["lower/inset_fit.py --replay-step state/inset-fit-proofs/188_346605057_25000000_85e864513216e81c.json", "PASS fitted inset extension 188 346605057/25000000"],
+   ["lower/inset_lift.py --geometry-only state/inset-lift-fields/5277a2783e54aa9be088.proof.json", "PASS geometric step of pointwise rectangle lift 188 346605057/25000000 5277a278...4389"],
+   ["lower/dec09_lift_check.py --verify-step state/lower-lift-slit-proofs/n188-transfer-2.json", "PASS lifted-slit step 188 346612557/25000000"]
+  ],
+  "final_lines": ["PASS s(161) > 128646284261/10000000000", "PASS s(188) > 346612557/25000000"],
+  "tree_after": "every SHA256SUMS entry still matches; no file added or changed in the copy; HOME and TMPDIR left empty"
+ }
+}

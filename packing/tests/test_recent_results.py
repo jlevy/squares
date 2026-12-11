@@ -149,7 +149,22 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # T-371, from 2026-12-07: Joost de Winter's exact number-field realizations for
     # eleven existing constructions and three side identities; claims no bound.
     assert without["T-371"] == "exact-side"
-    assert len(without) == 24
+    # T-376 and T-377, from 2026-12-08: Joost de Winter's exact degree-2,128 and
+    # degree-2,717 minimal side polynomials, S_d Galois groups, and global contact
+    # obstructions for T-187 (n = 146) and T-271 (n = 293) (jlevy/squares#1163);
+    # exact-side entries claiming no new bound.
+    assert without["T-376"] == "exact-side"
+    assert without["T-377"] == "exact-side"
+    # T-378, from 2026-12-08: Joost de Winter's exact degree-480 minimal side
+    # polynomial, S_480 Galois group, and Q(W) coordinate-field equality for T-225
+    # (n = 227) (jlevy/squares#1127 follow-up comment 7530091215); exact-side entry
+    # claiming no new bound.
+    assert without["T-378"] == "exact-side"
+    # T-381, from 2026-12-10: Joost de Winter's three pure-Python restricted-orientation
+    # exclusions at n = 20 (jlevy/squares#1055 follow-up); case-exclusion entry claiming
+    # no unrestricted bound on s(20).
+    assert without["T-381"] == "case-exclusion"
+    assert len(without) == 28
 
 
 def test_standing_agrees_with_the_recent_rows(

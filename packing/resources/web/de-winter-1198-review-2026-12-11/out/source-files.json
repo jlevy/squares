@@ -1,0 +1,160 @@
+{
+ "lane": "r1198",
+ "repository": "https://github.com/JoostdeWinter/square-packing",
+ "head": "62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7",
+ "read": "git clone --no-checkout; files written with git cat-file; nothing run from inside the clone",
+ "used_by_the_checker": [
+  "n298/n298_exact.json",
+  "n298/n298_witness.yaml",
+  "n264/n264_exact.json",
+  "n264/n264_witness.yaml"
+ ],
+ "files": [
+  {
+   "path": "LICENSE",
+   "bytes": 1072,
+   "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a",
+   "git_blob": "17e795f2a70c232c04633f4d7318191f7c198abe"
+  },
+  {
+   "path": "n264/README.md",
+   "bytes": 3699,
+   "sha256": "31924516f6ffee961caa31a69d1b159d68e018853479fea652b94d505e0b01f3",
+   "git_blob": "9d718a3e94a5e83f5f27fcd55ae144668ec5d692"
+  },
+  {
+   "path": "n264/REGISTRATION.md",
+   "bytes": 3879,
+   "sha256": "1b3a17adf94dcffef39773d76d6776c0d638bad41418bb1d29b283b0ad02fbd0",
+   "git_blob": "c1df8e54b6215aeb0fc7785bcb274f219e95f64c"
+  },
+  {
+   "path": "n264/SHA256SUMS",
+   "bytes": 751,
+   "sha256": "9e79e529a9cf29bd57c3af05d56e535a603163bf40590659b6984fc0485ef4d7",
+   "git_blob": "758c57ed8ad4978d1c6f215a42e2c82e35b063ae"
+  },
+  {
+   "path": "n264/check_area.py",
+   "bytes": 3541,
+   "sha256": "fc123d58a710229eb6f0c57014e1140e6820eeb04316d8b62f56890e78c1d81f",
+   "git_blob": "87d48575a3cc103dc052188eb78762c18d5c9dc7"
+  },
+  {
+   "path": "n264/n264_before_after.png",
+   "bytes": 298463,
+   "sha256": "6a0dcbe0549990bc8f2807c60d450d6924c95942fa8c5214b9bac5e8953fbd13",
+   "git_blob": "c791160501f3a8eae86ff08118e4aa3f8a16cd2c"
+  },
+  {
+   "path": "n264/n264_exact.json",
+   "bytes": 190248,
+   "sha256": "aa5e53fd6aead7c101b395070dcd41c4683f13f2a82806290bb2a8189fb79db8",
+   "git_blob": "917f2ca0de06523c5af8b7c5247312f32b54e9be"
+  },
+  {
+   "path": "n264/n264_record.png",
+   "bytes": 124883,
+   "sha256": "4f1b49ddeb2483afeb3d60b78c5371022a2e79b541ee95128d2b8a2f83ad192a",
+   "git_blob": "26518f6bcae1731427f049a7f4750a5f9831c29d"
+  },
+  {
+   "path": "n264/n264_solution_250_digits.txt",
+   "bytes": 200635,
+   "sha256": "5620d97a130dadfb6f44b1ef62fdc3f35d09840654cc5d5a4e7934b174424479",
+   "git_blob": "1e1a0d38d2a67292580b0e2f2a371b9a371916a0"
+  },
+  {
+   "path": "n264/n264_witness.yaml",
+   "bytes": 746249,
+   "sha256": "cdd0f1b330fcc8ca8cf69f9de23849be0792e25bbe8ff3650b55f52fc085aa78",
+   "git_blob": "eef633deaae478198c443f93e0b124ae1598c44c"
+  },
+  {
+   "path": "n264/verify_exact.py",
+   "bytes": 2631,
+   "sha256": "76119299b04f801fa39123a74d0e9c3e28d1f90fb0a55339abc6374c2514d189",
+   "git_blob": "e33049d69f19d2ad7970f3aa445f3d90d2efcf38"
+  },
+  {
+   "path": "n298/README.md",
+   "bytes": 3686,
+   "sha256": "35ca1876c80b90ccd0e884929d4e0a9c961614f8fa0ce3425c0bbe852cbe9459",
+   "git_blob": "716d39b4249c1e8d935ac0935e65428f647f9843"
+  },
+  {
+   "path": "n298/REGISTRATION.md",
+   "bytes": 3789,
+   "sha256": "bf3a1d3119f668ef83702b76017190be524635843f44db175a69aea02e3b3f25",
+   "git_blob": "2a93b8c7f669a14e6e53f85a276bbf0a792a050d"
+  },
+  {
+   "path": "n298/SHA256SUMS",
+   "bytes": 751,
+   "sha256": "cd31f24fb56269417200297eed924d9431eb4408116f9f1be505ccd823496fef",
+   "git_blob": "897603d906dd6e6f05aed2a874166a0a9e4e83e3"
+  },
+  {
+   "path": "n298/check_area.py",
+   "bytes": 3541,
+   "sha256": "fc123d58a710229eb6f0c57014e1140e6820eeb04316d8b62f56890e78c1d81f",
+   "git_blob": "87d48575a3cc103dc052188eb78762c18d5c9dc7"
+  },
+  {
+   "path": "n298/n298_before_after.png",
+   "bytes": 240130,
+   "sha256": "4eb8808bbb5d19abed562e0785b825c52b842157d1a35c7e6b31f1a8d0943821",
+   "git_blob": "2554633c9f9c8635060fba278abe1639b6bee59a"
+  },
+  {
+   "path": "n298/n298_exact.json",
+   "bytes": 188388,
+   "sha256": "f8702cee57fc9ada7a8d2e2fd0d711dd85ffe5c2896639de992ed7bd6370d39f",
+   "git_blob": "0f2e24db65a917992feb454f2e490a09912853ec"
+  },
+  {
+   "path": "n298/n298_record.png",
+   "bytes": 123645,
+   "sha256": "f01e978ca86b0811cd6a213cfdcc9cfae85bf46737ef89c61a3e524ab0489f9e",
+   "git_blob": "4463deb59fcd95122e1c068e3ac42ec1e67c373c"
+  },
+  {
+   "path": "n298/n298_solution_250_digits.txt",
+   "bytes": 226412,
+   "sha256": "f2022c6c6c062448fb4888c32e97f624bc7286d41e16ac573bf9cfea0bc9fc21",
+   "git_blob": "e443e11f1baf5dc8e0407cb0688cb20e67db30e5"
+  },
+  {
+   "path": "n298/n298_witness.yaml",
+   "bytes": 737399,
+   "sha256": "7b17528e7659474d32466357091ea56bce87c943570c58884518e76893ef53d1",
+   "git_blob": "a7802c737a27866a84558ba997ee0e9c57b0759f"
+  },
+  {
+   "path": "n298/verify_exact.py",
+   "bytes": 2631,
+   "sha256": "76119299b04f801fa39123a74d0e9c3e28d1f90fb0a55339abc6374c2514d189",
+   "git_blob": "e33049d69f19d2ad7970f3aa445f3d90d2efcf38"
+  }
+ ],
+ "commits_touching_n298_and_n264": [
+  {
+   "commit": "62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7",
+   "author_date": "2026-12-11T07:20:26+01:00",
+   "author": "Joost de Winter",
+   "author_email": "31475448+JoostdeWinter@users.noreply.github.com",
+   "committer": "Joost de Winter",
+   "committer_email": "31475448+JoostdeWinter@users.noreply.github.com",
+   "subject": "Name the model in the n = 298 and n = 264 write-ups"
+  },
+  {
+   "commit": "76994f4b9e71ee84abaccd52a877f3a1e31a5c7a",
+   "author_date": "2026-12-11T07:19:13+01:00",
+   "author": "Joost de Winter",
+   "author_email": "31475448+JoostdeWinter@users.noreply.github.com",
+   "committer": "Joost de Winter",
+   "committer_email": "31475448+JoostdeWinter@users.noreply.github.com",
+   "subject": "Add packings for n = 298 and n = 264"
+  }
+ ]
+}
