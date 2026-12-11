@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 51
+version: 52
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -45,7 +45,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-11T15:02:32.564Z
+updated_at: 2026-12-11T15:32:03.123Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -86,3 +86,6 @@ started_at: 2026-12-02T04:59:30.756Z
 - PR 1201 merged: the two replies on 1198, the review citation and a watch read of main are recorded; entry stays pending.
 - PR 1202 merged: watch reads of de Winter 4993a091 (registration-note wording only; no pinned file changed) and main. Follow-up on 1112 (T-366 superseded by T-379) held with the other six for the owner.
 - PR 1206 merged: watch read of Mira-Cult/math 6e6f6375 (group theory, out of scope). Other session registered T-389 for 1194 (PR 1203) and opened PR 1205 to register 1198 as T-390; this session did not register either.
+- PR 1207 merged: closes and final replies of 1194 (T-389) and 1198 (T-390), made by the other session, recorded; watch reads of wand125 (cubes, out of scope), main, and MichaelLLi/packing-26-unit-squares 249c2d99.
+- MichaelLLi's three commits answer the 2 December stage-4 review of issue 1114 (T-384, V0/C1): inputs, Lean build receipts, response document. No pinned file changed. Import bead think-qc5k created, not started: about 8.5 GB of release assets and replay cost against the 40 CPU-hour cap; think-ie0h (1114 import) is the other session's.
+- The final comment on 1194 was posted damaged (shell-expanded dollar signs); not edited by this session.
