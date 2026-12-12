@@ -42893,7 +42893,7 @@ issues:
       optimality, and says a second, algebraic packing lies slightly below the rational
       side. It asks that the construction credits of T-370 and of Alex Chilton's public
       packing be kept. GPT-6.3 Astra is named as the AI tool.
-    read_through: '2026-12-12T03:04:10Z'
+    read_through: '2026-12-12T05:09:17Z'
     results:
     - key: n210-rational-certificate
       claim: >-
@@ -42902,13 +42902,32 @@ issues:
         side and below T-370 contracted to first contact.
       source: body
       not_registered: >-
-        Triage is pending. The folder is pinned and not yet retained, and neither the
-        packing nor any of the source's checkers has been reviewed or run here.
+        Triage is pending and the folder is pinned, not retained. The stage 4 review of
+        12 December (docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md,
+        receipts in packing/resources/web/de-winter-1214-review-2026-12-12/) accepts the
+        bound, its findings all notes: it decided the 210 squares, the walls and all
+        21,945 pairs in exact rational arithmetic with a clean-room checker, and replayed
+        the source's compare.py, its two polygon verifiers and its clearance check. The
+        import waits on the owner's decisions on credit and scoring (think-ujbp).
       queued: true
       bead: think-ujbp
     beads: [think-ujbp, think-jxps]
     answer_bead: think-ujbp
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1214#issuecomment-7644341381
+      date: '2026-12-12'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n210-rational-certificate
+      beads: [think-ujbp]
+    - url: https://github.com/jlevy/squares/issues/1214#issuecomment-7645087498
+      date: '2026-12-12'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n210-rational-certificate
+      beads: [think-ujbp]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Filing account: this issue was opened by the GitHub account JoostdeWinter641, as
@@ -42988,4 +43007,46 @@ issues:
       whether it is a second result is not decided here. AI assistance as the issue
       states it: GPT-6.3 Astra, which the repository's README attributes to OpenAI;
       #1198 named Claude Opus 5.5. The files were read from Git objects of a clone made
-      without a checkout; nothing in them was executed or reviewed at triage.
+      without a checkout; nothing in them was executed or reviewed at triage. The
+      acknowledgement of 12 December (issuecomment-7644341381, 04:24:17Z) states the
+      filing with its bound, the credit as filed and the disclosed assistance, the pin,
+      the three data files' sizes and digests, compare.py and freecheck.py with the
+      other checkers, and that all 24 lines of SHA256SUMS match; the comparison with
+      T-370 as the reported and verified bound at 210, the stated side about 2.977e-8
+      below it, and that no other open report states a bound at 210; that the author
+      describes a refinement of the existing layout started from Alex Chilton's public
+      packing and asks for T-370's construction credits to be kept; and that the
+      algebraic packing is recorded as stated, with no separate bound claimed. It says
+      the issue came from the account JoostdeWinter641, as #1198 did, where the earlier
+      reports came from JoostdeWinter, that the record leaves the credit to the
+      maintainer, and that the confirmation asked for on #1198 would still help. It
+      says nothing has been checked and the bound is not in the register, and names
+      think-ujbp with a mathematical review to come first. The follow-up of the same
+      day (issuecomment-7645087498, 05:09:17Z) links
+      docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md as accepting
+      the bound, decided in exact rational arithmetic by a checker frozen before any
+      program of the folder was opened: all 210 squares exactly unit and strictly
+      inside the container, the least wall clearance exactly 1e-74; all 21,945 pairs
+      strictly apart by two methods that agree; the issue's 24-place and 12-place
+      values the exact side rounded up, and witnesses/n-210.yaml the same packing as
+      rational/n210.cert. It says the decrease of 2.977066564445e-8 against T-370 is
+      reproduced and that this is T-370's arrangement refined: the squares pair one to
+      one, 44 move by more than 1e-3, and one contact of T-370's is lost while 26 are
+      gained. It says compare.py, the polygon verifier and the clearance check were
+      then replayed from the pinned commit and reproduce the author's outputs, and that
+      the algebraic packing's check.py and freecheck.py pass, its argument replayed,
+      not examined, with the bound not resting on it. It passes on two notes: no pair
+      touches exactly, the certificate keeping a margin of 1e-74, and the "491 close
+      pairs" are pairs with centres at most sqrt(2) apart, a different count from the
+      508 near contacts. It says the bound is not in the register yet and that the
+      import, on think-ujbp, waits on the maintainer's decisions about credit and
+      scoring. Open with the author: the follow-up asks three questions, whether the
+      account JoostdeWinter641 is the author's, which a short note from the
+      JoostdeWinter account would settle; whether this issue is the filing of this
+      result, since the folder's README says no issue has been filed through this
+      search; and whether Alex Chilton's Kaggle notebook includes a 210-square packing
+      from which T-370's layout descends, and in which version. No answer is on the
+      issue at this read, which holds two comments, both the maintainer's. None is
+      recorded under awaiting_author; the questions of the account, of credit and of
+      the lineage stay the owner's. No register entry, frontier row, claim, witness or
+      result changes.

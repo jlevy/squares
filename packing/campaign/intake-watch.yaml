@@ -3200,3 +3200,13 @@ repositories:
       T-384 and moves the release pin. #1213 records the live registration reply on
       #1114. Main retains all of it, and nothing in it touches the case at 210. Nothing
       to import.
+  # The reply pass on issue 1214 on 12 December 2026, lane t1212c (think-x93v).
+  - url: https://github.com/jlevy/squares
+    read_through: bf126955f7ce08ecb575ea12d6e79f13839188d4
+    read_on: '2026-12-12'
+    note: >-
+      Main through #1216: the eight commits of 12 December past the 336d831 read, the
+      merged pull requests #1215 and #1216 with their branches. #1215 enters issue #1214
+      pending with two watch reads. #1216 adds the stage 4 review of #1214's packing of
+      210 unit squares, with its packet, document-map and SYNOPSIS rows, and touches no
+      record. Neither registers a result, and main retains all of it. Nothing to import.
