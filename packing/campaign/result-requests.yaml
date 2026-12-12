@@ -40717,7 +40717,7 @@ issues:
       the author's code (8.7 CPU-hours): s(26) > 1113/200 = 5.565 is now registered as
       T-391 (V3/C3, same-implementation), raising n-026's verified lower bound, while
       T-384 is updated with the 11 December response and remains at V0/C1.
-    read_through: '2026-12-11T22:48:37Z'
+    read_through: '2026-12-12T01:41:37Z'
     results:
     - key: n26-exact-value
       claim: >-
@@ -40865,6 +40865,24 @@ issues:
       by: jlevy
       kind: follow-up
       reported:
+      - result: review-response-2026-12-11
+    - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7641510164
+      date: '2026-12-12'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n26-lower-1113-over-200
+        id: T-391
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n26-exact-value
+        id: T-384
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
       - result: review-response-2026-12-11
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
