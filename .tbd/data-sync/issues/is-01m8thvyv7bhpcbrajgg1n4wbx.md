@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 63
+version: 64
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -51,7 +51,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-12T03:57:47.831Z
+updated_at: 2026-12-12T04:24:18.262Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -103,3 +103,4 @@ started_at: 2026-12-02T04:59:30.756Z
 
 - PR 1211 merged: watch reads of main and of Hakkush-07/square-packing at 79e7a2e6. Commit 79e7a2e adds planar Lean statements no issue reports: W(k - delta) >= c k^(3/8) uniformly for 0 < delta <= 1/2; s(k^2 - m)^2 - (k^2 - m) >= min(m, c k^(3/8)) for 0 <= m <= k; s(k^2 + m) - k >= m^(3/8) k^(-5/8)/3 for k^(3/5) <= m <= k. Import bead think-s786 created, not started; owner decides whether and how to import (new asymptotic row, extension of the 3/8 row, or folded into think-nxp7).
 - 12 Dec: other session registered T-391 (s(26) > 1113/200, V3/C3, same-implementation) from the 1114 re-review (PR 1212) and recorded its reply (PR 1213). Exact-value rung and Hakkush planar statements (think-s786) still with the owner.
+- Issue 1214 (upper bound at 210, 2.98e-8 below T-370, a refinement by the issue's own words; filed by JoostdeWinter641; AI tool named is GPT-6.3 Astra): triage merged as PR 1215, pinned at JoostdeWinter/square-packing 4336db05, import bead think-ujbp held. Acknowledgement posted. Blind review lane r1214 running. Owner questions: credit and the two accounts; option D (refinement of T-370); the algebraic packing as a second result; the unreported earlier private certificate.

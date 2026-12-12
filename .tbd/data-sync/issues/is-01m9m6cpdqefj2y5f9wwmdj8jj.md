@@ -3,9 +3,9 @@ type: is
 id: is-01m9m6cpdqefj2y5f9wwmdj8jj
 title: "Intake triage 2026-12-12: enter #1214 (upper bound at 210, de Winter) pending, watch reads"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 4
+version: 5
 delegate: lane-t1212b
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-12T03:57:47.831Z
-updated_at: 2026-12-12T04:23:16.843Z
+updated_at: 2026-12-12T04:24:17.927Z
 started_at: 2026-12-12T03:57:53.514Z
+closed_at: 2026-12-12T04:24:17.927Z
+close_reason: null
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
