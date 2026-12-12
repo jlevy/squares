@@ -1,0 +1,58 @@
+Lane r1214: findings, frozen before any program, README, note or replay log of the
+source's folder n210 was opened. Written 2026-12-12 UTC from the receipts in out/.
+
+Subject: JoostdeWinter/square-packing at 4336db053ee766f2c1e9a74cd157ffd6086234d4,
+n210/rational/n210.cert (98,786 bytes, 36f55317...db39e) and n210/witnesses/n-210.yaml
+(151,779 bytes, 5840aec1...6a55). Squares are numbered from 1 in file order.
+
+1. VALID, both forms, both methods. 210 squares declared, listed and expected; every
+   square exactly unit; wall slacks 0 negative, 0 zero, 840 positive; method A: 21,945
+   pairs strict, 0 touching, 0 overlapping; method B: 21,743 separated by boxes, 202
+   clipped to area exactly 0, 0 positive; no disagreement between A and B.
+2. The two forms are one packing: same side, same squares, same order, and every basis
+   equals the direction its row's tangent gives.
+3. The side is 9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471
+   / (625 * 10^96) = 14.971210632445025053223526638432063239219646600842005194356192...,
+   terminating at 100 places. The issue's 14.971210632445025053223527 is its ceiling at 24
+   places (3.616e-25 above) and 14.971210632446 its ceiling at 12 places (9.749e-13 above).
+4. The container is open in the certificate: no corner is on a wall. 46 wall slacks equal
+   1e-74 exactly, 49 are below 1e-9, the side is 1e-74 above the largest corner
+   coordinate and the least corner coordinate is 1e-74. No pair touches: the least pair
+   margin is 1.000e-74 (squares 160 and 170), 503 pairs lie within a factor 2 of it, one
+   more is at 4.08e-57 (111, 183), three are at 1.869e-13 (26-111, 111-122, 111-127), one
+   at 2.715e-16 (147, 184), and 21 lie between 1e-9 and 1e-3.
+5. Controls: 62 of 62 reused self-tests and 74 of 74 new ones; on the subject 102 control
+   records, 78 as stated beforehand, 24 probes, none unexpected.
+6. Against the register (facts; nothing decided about the record). T-370's side R, as main
+   holds it, less S is 2.977066564445e-8, the issue's figure; R rounded up at 24 and at 12
+   places is what the issue prints. devtools.contraction_margin: T-370's margin is
+   1.497e-67 (1 - lambda* = 1e-68, binding pair 169, 182), so its side at first contact
+   has the same 24 places; the gain is 1.99e59 margins; within_margin false. The new
+   certificate's own margin is 1.597e-73 (binding pair 66, 187); both maintained exact
+   routes accept both certificates as given and at first contact.
+7. Arrangement. devtools.measure_identity pairs the packing with T-370 square for square
+   under the identity: 195 squares moved beyond 1e-9, 107 beyond 1e-6, 44 beyond 1e-3, 30
+   beyond 1e-2 and one beyond 0.1 (0.326); largest turn 2.868 degrees. With T-317 it also
+   pairs one to one (7 beyond 0.1, largest turn 21.76 degrees); with T-174 and T-098 no
+   symmetry pairs it. This lane's own measurement, in file order: every square's nearest
+   centre in T-370 has the same index; square 162 moved 0.326; squares 6 and 159 turned
+   by 2.87 and 2.84 degrees; square 111 is exactly axis-parallel here and turned by
+   0.2476 degrees in T-370. Near contacts (margin below 1e-9): 508 here, 483 in T-370,
+   482 shared, 26 only here, 1 only in T-370 (162, 170). So: T-370's arrangement refined,
+   with contacts changed, and not T-370's packing re-certified.
+8. The issue's row for the earlier private certificate is reproduced as arithmetic:
+   14.971210662215689510765049 less S is 2.977066445754e-8, and that printed side is
+   1.187e-15 below T-370's. No file was known for it when the plan was written; the
+   folder lists inputs/previous.cert (83,163 bytes), not yet opened.
+9. packing-witness verify --rational-backend gmp on the witness file: verification_passed
+   true, 21,945 pairs, containment clearance 1e-74, and a minimum_best_pair_gap equal as a
+   rational to this lane's least margin. The project's program: not an independent check.
+10. For the owner, not decided: the issue was filed by JoostdeWinter641 (id 142662415); the
+    pinned commit names Joost de Winter <31475448+JoostdeWinter@users.noreply.github.com>
+    as author and committer and is dated 2026-12-12T03:02:07Z, 2 minutes 3 seconds before
+    the issue; issue 1198, filed by the same account, has three comments, all by the
+    maintainer, and was closed with no reply from either account. The issue names GPT-6.3
+    Astra; this reviewer is Claude, so producer's tools and reviewer are not of one system
+    family. The issue cites no side-only value.
+
+Not yet read: every program and note of the folder, replay/, inputs/, algebraic/, LICENSE.

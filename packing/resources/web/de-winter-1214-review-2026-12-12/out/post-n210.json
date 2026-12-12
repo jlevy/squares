@@ -1,0 +1,209 @@
+{
+ "lane": "r1214",
+ "close_pairs": {
+  "pairs_with_centres_at_most_sqrt2_apart": 491,
+  "pairs_of_margin_below_1e-9": 508,
+  "of_those_with_centres_more_than_sqrt2_apart": 122
+ },
+ "clearance": {
+  "wall_slacks_below_1e-9_by_wall": {
+   "left": 12,
+   "right": 13,
+   "bottom": 11,
+   "top": 13
+  },
+  "wall_slacks_equal_to_1e-74_by_wall": {
+   "left": 11,
+   "right": 13,
+   "bottom": 9,
+   "top": 13
+  },
+  "least_pair_margin_minus_1e-74": "1.75442e-98",
+  "least_pair_margin_at_least_1e-74": true
+ },
+ "squares_the_issue_names_binary64": [
+  {
+   "issue_number_from_zero": 186,
+   "square": 187,
+   "moved_from_t370": 0.000570492,
+   "turned_from_t370_degrees": 0.080985
+  },
+  {
+   "issue_number_from_zero": 199,
+   "square": 200,
+   "moved_from_t370": 0.02952787,
+   "turned_from_t370_degrees": 0.344049
+  },
+  {
+   "issue_number_from_zero": 201,
+   "square": 202,
+   "moved_from_t370": 0.000655942,
+   "turned_from_t370_degrees": 0.112992
+  },
+  {
+   "issue_number_from_zero": 141,
+   "square": 142,
+   "moved_from_t370": 3.5462e-05,
+   "turned_from_t370_degrees": 0.002308
+  },
+  {
+   "issue_number_from_zero": 142,
+   "square": 143,
+   "moved_from_t370": 2.6129e-05,
+   "turned_from_t370_degrees": 0.002308
+  },
+  {
+   "issue_number_from_zero": 176,
+   "square": 177,
+   "moved_from_t370": 7.943e-05,
+   "turned_from_t370_degrees": 0.002308
+  },
+  {
+   "issue_number_from_zero": 173,
+   "square": 174,
+   "moved_from_t370": 3.3204e-05,
+   "turned_from_t370_degrees": 0.003094
+  }
+ ],
+ "pair_142_173_of_the_issue_here_143_174": {
+  "margin_in_subject": "1.00767e-74",
+  "margin_in_t370": "5.50941e-5"
+ },
+ "source_first_contact_of_t370": {
+  "side_equals_t370_side": true,
+  "factor_equals_lambda_star_of_the_maintained_tool": true,
+  "contracted_equals_contracted_side_of_the_maintained_tool": true,
+  "contracted_minus_subject_side": "2.97706656444529e-8"
+ },
+ "previous_cert": {
+  "file": "previous.cert",
+  "decision": {
+   "verdict": "VALID",
+   "failures": [],
+   "n_declared": 210,
+   "n_squares": 210,
+   "not_unit_count": 0,
+   "method_a": {
+    "strict": 21945,
+    "touching": 0,
+    "overlap": 0
+   },
+   "method_b": {
+    "bbox": 21741,
+    "clip_zero": 204,
+    "clip_positive": 0
+   },
+   "least_positive_margin": [
+    "9.99999999e-75",
+    169,
+    182
+   ],
+   "positive_margin_below": {
+    "1e-50": 485,
+    "1e-30": 485,
+    "1e-12": 485,
+    "1e-9": 485,
+    "1e-6": 487,
+    "1e-3": 521
+   },
+   "side_minus_extent": "1.00000000e-74",
+   "walls": {
+    "negative": 0,
+    "zero": 0,
+    "positive": 840,
+    "least_positive": [
+     "1.00000000e-74",
+     1,
+     "left"
+    ]
+   }
+  },
+  "side": "7485605331107844755382524169632690298990283517872219923148395101312583654707072845557/500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "side_floor_60": "14.971210662215689510765048339265380597980567035744439846296790",
+  "side_ceiling_24": "14.971210662215689510765049",
+  "t370_side_minus_side": "1.186911380065e-15",
+  "side_minus_subject_side": "2.97706644575415e-8",
+  "side_minus_subject_side_rounded": "2.97706644575415e-8",
+  "against_t370_in_file_order": {
+   "squares_whose_nearest_centre_has_the_same_index": 210,
+   "moved_beyond": {
+    "1e-12": 100,
+    "1e-9": 50,
+    "1e-6": 50,
+    "1e-3": 0,
+    "1e-2": 0,
+    "1e-1": 0
+   },
+   "largest_moves_square_distance": [
+    [
+     159,
+     0.000233628
+    ],
+    [
+     6,
+     0.000171868
+    ],
+    [
+     111,
+     0.000170594
+    ],
+    [
+     177,
+     0.000123012
+    ],
+    [
+     142,
+     9.9941e-05
+    ],
+    [
+     200,
+     7.1895e-05
+    ]
+   ]
+  },
+  "subject_against_it_in_file_order": {
+   "squares_whose_nearest_centre_has_the_same_index": 210,
+   "moved_beyond": {
+    "1e-12": 195,
+    "1e-9": 195,
+    "1e-6": 107,
+    "1e-3": 44,
+    "1e-2": 30,
+    "1e-1": 1
+   },
+   "largest_moves_square_distance": [
+    [
+     162,
+     0.325778631
+    ],
+    [
+     184,
+     0.078368369
+    ],
+    [
+     141,
+     0.072035189
+    ],
+    [
+     3,
+     0.06626975
+    ],
+    [
+     4,
+     0.065288489
+    ],
+    [
+     106,
+     0.061657469
+    ]
+   ]
+  }
+ },
+ "algebraic_side_interval_of_the_source": {
+  "lower": "14.9712106324450250532235266384320632392196466008420051943561923630647222794173259",
+  "upper": "14.9712106324450250532235266384320632392196466008420051943561923630647222794173280",
+  "subject_side_minus_upper": "1.59711e-73",
+  "subject_side_minus_lower": "1.59713e-73",
+  "upper_below_subject_side": true
+ }
+}
