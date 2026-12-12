@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 66
+version: 67
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -52,7 +52,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-12T05:10:30.883Z
+updated_at: 2026-12-12T05:37:14.722Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -107,3 +107,4 @@ started_at: 2026-12-02T04:59:30.756Z
 - Issue 1214 (upper bound at 210, 2.98e-8 below T-370, a refinement by the issue's own words; filed by JoostdeWinter641; AI tool named is GPT-6.3 Astra): triage merged as PR 1215, pinned at JoostdeWinter/square-packing 4336db05, import bead think-ujbp held. Acknowledgement posted. Blind review lane r1214 running. Owner questions: credit and the two accounts; option D (refinement of T-370); the algebraic packing as a second result; the unreported earlier private certificate.
 - Blind review of 1214 merged as PR 1216 (bf126955f7), CI 16 success / 41 skipped: bound accepted; all 21,945 pairs and walls decided in exact rationals; T-370's arrangement refined (gain 2.977e-8, about 2e59 times T-370's contraction margin; within_margin false); about 5 CPU-minutes. Producer names GPT-6.3 Astra, reviewer is a Claude agent. Follow-up posted (issuecomment-7645087498) with three author questions. Lane t1212c recording the replies. Import think-ujbp held for the owner.
 - The synopsis page is about 1,000 bytes under its 750,000-byte ceiling (think-3d9e): the review lane shortened its title to fit; the next SYNOPSIS row will hit it.
+- PR 1217 merged: the two replies on 1214, the review citation and a watch read of main recorded; entry stays pending.
