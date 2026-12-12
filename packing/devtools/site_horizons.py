@@ -5,9 +5,11 @@ dedicated Visual Atlas (`atlas.html`), the Frontier Survey (`frontier.html`), an
 interactive Workbench (`workbench/`) — reads its default case horizon, available ceiling,
 and interactive `Range` toggle stops from `PAGE_HORIZONS`.
 
-All four pages currently keep `default_max_n = 324` pending owner decision `think-vm2u` on
-the final per-page rollout defaults. Once `think-vm2u` is decided, flipping any page's
-default to `1024` is a single-line change in `PAGE_HORIZONS`.
+The homepage (`index.html`) and Visual Atlas (`atlas.html`) default to `1024`
+(`EXTENDED_HORIZON_MAX_N`), clamping automatically to `KNOWN_BEST_CORPUS.last_n` (`324`)
+whenever extended data is not wired so existing `1..324` builds remain unchanged. The
+Frontier Survey (`frontier.html`) and Workbench (`workbench/`) retain `default_max_n = 324`
+pending owner decision `think-vm2u` while offering `1..1024` via the Range toggle.
 """
 
 from __future__ import annotations
@@ -60,21 +62,22 @@ class PageHorizon:
 
 #: Single-source per-page horizon policy.
 #:
-#: Every surface defaults to `324` (`1..324`) while offering `1..1024` once data past `324` is
-#: available, preserving 100% compatibility with the `n = 1..324` site contracts. Flipping
-#: any surface's initial default to `1024` after owner decision `think-vm2u` is a one-line
-#: edit to its `default_max_n` field here.
+#: `homepage` and `atlas` default to `1024` (`EXTENDED_HORIZON_MAX_N`) while clamping
+#: automatically via `resolve_page_horizon` to `<= available_max_n` (so `corpus = 324`
+#: builds keep `324` with zero change, and `--available-max-n 1024` builds open directly
+#: at `1..1024` with the `1..324` / `1..1024` Range toggle). `frontier` and `workbench`
+#: remain at `324` until owner decision `think-vm2u`.
 PAGE_HORIZONS: dict[str, PageHorizon] = {
     "homepage": PageHorizon(
         page="homepage",
-        default_max_n=DEFAULT_HORIZON_MAX_N,
+        default_max_n=EXTENDED_HORIZON_MAX_N,
         available_max_n=EXTENDED_HORIZON_MAX_N,
         range_stops=DEFAULT_RANGE_STOPS,
         allow_toggle=True,
     ),
     "atlas": PageHorizon(
         page="atlas",
-        default_max_n=DEFAULT_HORIZON_MAX_N,
+        default_max_n=EXTENDED_HORIZON_MAX_N,
         available_max_n=EXTENDED_HORIZON_MAX_N,
         range_stops=DEFAULT_RANGE_STOPS,
         allow_toggle=True,

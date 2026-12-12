@@ -116,6 +116,7 @@ def _assert_admitted_two_route(
 def test_algorithm_and_parameter_validation() -> None:
     """Public metadata matches contract and invalid parameters raise `GridBlocksError`."""
     assert gb.ALGORITHM == "regularize_grid_blocks/1"
+    assert gb.CREDIT == "Regularized by the Squares Project (regularize_grid_blocks/1)"
     witness = _make_canonical_grid(4)
     with pytest.raises(gb.GridBlocksError):
         gb.regularize(witness, near_axis_degrees=0.0)
@@ -296,6 +297,7 @@ def test_cli_smoke_and_output_guard(tmp_path: Path, capsys: pytest.CaptureFixtur
     assert out.is_file()
     loaded = load_witness(out, fallback_schema=gb.WITNESS_SCHEMA)
     assert loaded["certificate"]["generator"] == gb.ALGORITHM
+    assert loaded["certificate"]["credit"] == gb.CREDIT
 
     with pytest.raises(gb.GridBlocksError):
         gb.main([str(src), "--output", str(gb.WITNESSES / "forbidden.yaml")])

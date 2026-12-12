@@ -851,9 +851,11 @@
     let currentMaxN = resolvedDefaultMaxN;
     /** @type {Record<number, number>} */
     const starts = {};
-    for (const tile of cells.querySelectorAll("[data-atlas-grid-from]")) {
-      const n = Number(tile.getAttribute("data-atlas-n"));
-      starts[row(n)] = n;
+    if (!externalLayout) {
+      for (const tile of cells.querySelectorAll("[data-atlas-grid-from]")) {
+        const n = Number(tile.getAttribute("data-atlas-n"));
+        starts[row(n)] = n;
+      }
     }
     /** The tiles a line holds and the last case shown, as last arranged. */
     let arranged = "";

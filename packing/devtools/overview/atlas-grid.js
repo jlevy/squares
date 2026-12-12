@@ -21,23 +21,37 @@
   }
   const scoped = grid.hasAttribute("data-atlas-preview");
   /** @typedef {{ row: Element, images: HTMLImageElement[], firstTile: Element | null, lastTile: Element | null }} RowEntry */
-  const rowEntries = [...cells.querySelectorAll(".site-atlas-row")].map((row) => {
-    const tiles = row.querySelectorAll(".site-atlas-cell");
-    return {
-      row,
-      images: [...row.querySelectorAll("img")],
-      firstTile: tiles[0] ?? null,
-      lastTile: tiles.length > 0 ? (tiles[tiles.length - 1] ?? null) : null,
-    };
-  });
-  const images = [...cells.querySelectorAll("img")];
-  const rawMaxN = cells.dataset.atlasMaxN ?? grid.dataset.atlasMaxN ?? "";
-  const parsedMaxN = /^\d+$/.test(rawMaxN) ? Number(rawMaxN) : 0;
-  const maxN = parsedMaxN >= 1 ? parsedMaxN : images.length;
   const poseBundle = cells.dataset.atlasPoseBundle ?? grid.dataset.atlasPoseBundle ?? "";
   /** @type {SiteAtlasCanvasApi | undefined} */
   const canvasApi = globalThis.SiteAtlasCanvas;
   const useCanvas = poseBundle !== "" && typeof canvasApi === "object" && canvasApi !== null;
+  /** @type {RowEntry[]} */
+  let rowEntries = [];
+  /** @type {HTMLImageElement[]} */
+  let images = [];
+  let fallbackWired = false;
+  const ensureFallbackRows = () => {
+    if (fallbackWired) {
+      return;
+    }
+    fallbackWired = true;
+    rowEntries = [...cells.querySelectorAll(".site-atlas-row")].map((row) => {
+      const tiles = row.querySelectorAll(".site-atlas-cell");
+      return {
+        row,
+        images: [...row.querySelectorAll("img")],
+        firstTile: tiles[0] ?? null,
+        lastTile: tiles.length > 0 ? (tiles[tiles.length - 1] ?? null) : null,
+      };
+    });
+    images = [...cells.querySelectorAll("img")];
+  };
+  if (!useCanvas) {
+    ensureFallbackRows();
+  }
+  const rawMaxN = cells.dataset.atlasMaxN ?? grid.dataset.atlasMaxN ?? "";
+  const parsedMaxN = /^\d+$/.test(rawMaxN) ? Number(rawMaxN) : 0;
+  const maxN = parsedMaxN >= 1 ? parsedMaxN : images.length;
   /** @type {AtlasCanvasController | null} */
   let canvasController = null;
   // Decode visible and near-viewport rows first with bounded concurrency. Keep draining
@@ -230,6 +244,30 @@
     scoped,
   });
 
+  let fallbackListenersAttached = false;
+  const attachFallbackListeners = () => {
+    if (fallbackListenersAttached) {
+      return;
+    }
+    fallbackListenersAttached = true;
+    ensureFallbackRows();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    if (typeof MutationObserver === "function") {
+      const observer = new MutationObserver(schedule);
+      observer.observe(grid, {
+        attributes: true,
+        attributeFilter: [
+          "data-atlas-view",
+          "data-atlas-size",
+          "data-atlas-scale",
+          "data-atlas-follow",
+          "data-atlas-range",
+        ],
+      });
+    }
+  };
+
   if (useCanvas && typeof canvasApi === "object" && canvasApi !== null) {
     const rawInitialMaxN = cells.dataset.atlasMaxN ?? "";
     const initialMaxN = /^\d+$/.test(rawInitialMaxN) ? Number.parseInt(rawInitialMaxN, 10) : maxN;
@@ -270,25 +308,13 @@
       canvasController?.destroy();
       canvasController = null;
       delete grid.dataset.atlasCanvasActive;
+      grid.dataset.atlasCanvasFailed = "true";
+      attachFallbackListeners();
       readyToPrepare = true;
       schedule();
     });
-  }
-
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule, { passive: true });
-  if (typeof MutationObserver === "function") {
-    const observer = new MutationObserver(schedule);
-    observer.observe(grid, {
-      attributes: true,
-      attributeFilter: [
-        "data-atlas-view",
-        "data-atlas-size",
-        "data-atlas-scale",
-        "data-atlas-follow",
-        "data-atlas-range",
-      ],
-    });
+  } else {
+    attachFallbackListeners();
   }
   void views.fontsReady.then(() => {
     if (canvasController !== null) {

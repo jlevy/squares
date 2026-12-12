@@ -93,6 +93,15 @@ SCHEMA_REGULARIZATION_GENERATORS: frozenset[str] = frozenset(
         "regularize_local_stencil/2",
     }
 )
+#: Wholly first-party Squares Project generators (no upstream regularizer lineage).
+FIRST_PARTY_REGULARIZATION_GENERATORS: frozenset[str] = frozenset(
+    {
+        "regularize_axis_components/2",
+        "regularize_grid_blocks/1",
+        "regularize_local_stencil/1",
+        "regularize_local_stencil/2",
+    }
+)
 
 _CLAIM_ONLY_RE = re.compile(
     r"s\s*=\s*([0-9]+(?:\.[0-9]+)?)\s+by\s+(.+?)\s*\((\d{4}-\d{2}-\d{2})\)"
@@ -377,6 +386,61 @@ def _resources_for_case(
     return resources
 
 
+def regularization_credit_phrase(generator: str, *, typographic: bool = False) -> str:
+    """Concise layered credit phrase for a regularized view (policy section 7)."""
+    apos = "\u2019" if typographic else "'"
+    if generator.startswith("regularize_grid_slack/"):
+        return (
+            f"Squares Project regularization, building on Evan Daniel{apos}s method "
+            f"({generator})"
+        )
+    if generator in FIRST_PARTY_REGULARIZATION_GENERATORS:
+        return f"Squares Project regularization ({generator})"
+    if generator == "evand-regularize":
+        return (
+            f"Evan Daniel{apos}s regularizer with Squares Project modifications ({generator})"
+        )
+    if generator == "evand-author-regularize/1":
+        return "Regularized by Evan Daniel (evand/square-packing, MIT)"
+    return f"Regularized view ({generator})"
+
+
+def regularization_frontmatter_credit(generator: str) -> str:
+    """Structured `SquarePackingCase/v2` `regularization.items[].credit` line."""
+    if generator.startswith("regularize_grid_slack/"):
+        return (
+            "Squares Project regularization, building on Evan Daniel's method "
+            f"({generator}, evand/square-packing, MIT); "
+            "pure regularization proving no new bound."
+        )
+    if generator in FIRST_PARTY_REGULARIZATION_GENERATORS:
+        return (
+            f"Squares Project regularization ({generator}); "
+            "pure regularization proving no new bound."
+        )
+    if generator == "evand-regularize":
+        return (
+            "Evan Daniel's regularizer with Squares Project modifications "
+            "(evand/square-packing, MIT); pure regularization proving no new bound."
+        )
+    if generator == "evand-author-regularize/1":
+        return (
+            "Regularized by Evan Daniel (evand/square-packing, MIT); "
+            "pure regularization proving no new bound."
+        )
+    return (
+        f"Regularized by the Squares Project ({generator}); "
+        "pure regularization proving no new bound."
+    )
+
+
+def regularization_by(generator: str) -> str:
+    """Schema-valid `by` value for `SquarePackingCase/v2` regularization items."""
+    if generator == "evand-author-regularize/1":
+        return "[Daniel issue 914 2026-11-05]"
+    return "project"
+
+
 def _regularization_frontmatter(
     n: int, reg_entry: Mapping[str, Any] | None
 ) -> dict[str, Any] | None:
@@ -396,10 +460,8 @@ def _regularization_frontmatter(
         "solved",
     }:
         side_rel = str(improvement["side_relation"])
-    credit = (
-        f"Regularized by the Squares Project ({generator}); pure regularization proving no "
-        "new bound."
-    )
+    credit = regularization_frontmatter_credit(generator)
+    phrase = regularization_credit_phrase(generator)
     flip_info = reg_entry.get("flip")
     pose_note = ""
     if isinstance(flip_info, Mapping):
@@ -408,14 +470,14 @@ def _regularization_frontmatter(
         if rot or flp:
             pose_note = f" Drawn in canonical D4 pose (rotate={rot}, flip={flp})."
     note = (
-        f"Regularized view drawn by the Squares Project using {generator} at the witness's "
-        f"exact verified side (side relation: {side_rel}); two-route exact-verified.{pose_note}"
+        f"{phrase} at the witness's exact verified side "
+        f"(side relation: {side_rel}); two-route exact-verified.{pose_note}"
     )
     return {
         "note": note,
         "items": [
             {
-                "by": "project",
+                "by": regularization_by(generator),
                 "credit": credit,
                 "generator": generator,
                 "side": side_rel,
@@ -678,6 +740,8 @@ def render_case_markdown(
         lines.append(
             f"- **Resting state:** `{state}`{gen_clause}; canonical D4 flip pose `{pose_desc}`."
         )
+        if state == "regularized" and generator:
+            lines.append(f"- **Credit:** {regularization_credit_phrase(str(generator))}.")
 
     lines.extend(["", "## The lower bound", ""])
     v_src = lower_entry.get("verified_lower_bound_source") or {}
@@ -1287,9 +1351,8 @@ def _render_one_case_page(task: _CaseRenderTask, shell: _CasePageShell) -> tuple
     )
     if r_entry is not None and r_entry.get("state") == "regularized":
         gen_name = str(r_entry.get("generator") or "regularized")
-        caption += (
-            f'. <span class="site-case-regularized">Regularized view ({_esc(gen_name)})</span>'
-        )
+        caption_reg = regularization_credit_phrase(gen_name, typographic=True)
+        caption += f'. <span class="site-case-regularized">{_esc(caption_reg)}</span>'
 
     # 4. Bounds panels.
     source_html = (
@@ -1399,7 +1462,12 @@ def _render_one_case_page(task: _CaseRenderTask, shell: _CasePageShell) -> tuple
             )
         reg_detail = f"State: <code>{_esc(state)}</code>"
         if gen:
-            reg_detail += f" via <code>{_esc(gen)}</code>"
+            if state == "regularized":
+                reg_detail += (
+                    f": {_esc(regularization_credit_phrase(str(gen), typographic=True))}"
+                )
+            else:
+                reg_detail += f" via <code>{_esc(gen)}</code>"
         reg_detail += f". Canonical D4 flip pose: {_esc(pose_text)}."
         reg_html = (
             '<div class="site-case-note"><span class="site-card-label">Regularization</span>'

@@ -3018,31 +3018,92 @@ ATLAS_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
 PDF_CARD_SPECS = ATLAS_CARDS[:2]
 VIDEO_CARD_SPEC = ATLAS_CARDS[2]
 
+#: Optional third poster card covering n = 1 to 1,024, enabled only when a staged
+#: poster directory (`--poster-1024-dir`) supplies `known-best-1-1024.{pdf,svg,png}`.
+PDF_1024_CARD_SPEC: tuple[str, str, str, str, str] = (
+    "known-best-1-1024.pdf",
+    "known-best-1-1024.png",
+    "PDF",
+    "n = 1 to 1,024",
+    (
+        "All 1,024 best-known square packings in a 32-row right-aligned triangle on one "
+        "vector sheet."
+    ),
+)
+#: Default intrinsic preview dimensions for `known-best-1-1024.png` (2400 px wide).
+POSTER_1024_PREVIEW_DIMENSIONS: tuple[int, int] = (2400, 1708)
+
+
+def _media_card_markup(spec: tuple[str, str, str, str, str], *, size: CardSize) -> str:
+    href, hero, label, value, note = spec
+    return link_card(href, label, tex_bounds(value), tex_bounds(note), hero=hero, size=size)
+
 
 def _media_cards(specs: Sequence[tuple[str, str, str, str, str]]) -> str:
     """Direct media links with their existing thumbnails, labels and descriptions."""
+    size = SECTION_CARD_SIZES["atlas"]
+    return _cards([_media_card_markup(spec, size=size) for spec in specs])
+
+
+def poster_1024_card(
+    *,
+    size: CardSize | None = None,
+    poster_1024_dir: Path | None = None,
+) -> str:
+    """Direct PDF card for the optional staged `n = 1 to 1,024` vector poster."""
+    from devtools.render_overview import image_dimensions  # noqa: PLC0415
+
+    href, hero, label, raw_value, raw_note = PDF_1024_CARD_SPEC
+    value = tex_bounds(raw_value)
+    note = tex_bounds(raw_note)
+    width, height = POSTER_1024_PREVIEW_DIMENSIONS
+    if poster_1024_dir is not None:
+        preview = poster_1024_dir / hero
+        if preview.is_file():
+            width, height = image_dimensions(preview)
+    hero_html = (
+        '<span class="site-card-hero">'
+        f'<img src="{_esc(hero)}" alt="" width="{width}" height="{height}" '
+        'loading="lazy" decoding="async"></span>'
+    )
+    heading = (
+        f"{hero_html}"
+        f'<span class="site-card-label">{_esc(label)}</span>'
+        f'<span class="site-card-value"{headline_math_face(value)}>{value}</span>'
+    )
+    body = heading + f'<span class="site-card-note">{note}</span>'
+    sized = _size_attribute(size or SECTION_CARD_SIZES["atlas"], value, note)
+    return (
+        f'<a class="site-card site-card-link" href="{_esc(href)}" type="application/pdf" '
+        f'data-go="page" {sized} target="_blank" rel="noopener noreferrer">{body}</a>'
+    )
+
+
+def pdf_cards(
+    *,
+    include_1024: bool = False,
+    poster_1024_dir: Path | None = None,
+) -> str:
+    """Poster PDF cards on `posters.html` (two tracked, plus optional 1..1,024 third card)."""
+    if not include_1024:
+        return _media_cards(PDF_CARD_SPECS)
+    size = SECTION_CARD_SIZES["atlas"]
     return _cards(
         [
-            link_card(
-                href,
-                label,
-                tex_bounds(value),
-                tex_bounds(note),
-                hero=hero,
-                size=SECTION_CARD_SIZES["atlas"],
-            )
-            for href, hero, label, value, note in specs
+            *(_media_card_markup(spec, size=size) for spec in PDF_CARD_SPECS),
+            poster_1024_card(size=size, poster_1024_dir=poster_1024_dir),
         ]
     )
 
 
-def pdf_cards() -> str:
-    """Both poster PDFs on Papers."""
-    return _media_cards(PDF_CARD_SPECS)
-
-
-def homepage_pdf_card() -> str:
-    """The complete 324-case poster as the homepage's featured PDF."""
+def homepage_pdf_card(
+    *,
+    include_1024: bool = False,
+    poster_1024_dir: Path | None = None,
+) -> str:
+    """The homepage's featured poster PDF card (`1 to 324` by default, or `1 to 1,024`)."""
+    if include_1024:
+        return _cards([poster_1024_card(size="large", poster_1024_dir=poster_1024_dir)])
     href, hero, label, value, note = PDF_CARD_SPECS[1]
     return _cards(
         [link_card(href, label, tex_bounds(value), tex_bounds(note), hero=hero, size="large")]
@@ -3062,14 +3123,18 @@ def homepage_video(film_url: str) -> str:
     )
 
 
-def pdf_note() -> str:
+def pdf_note(*, include_1024: bool = False) -> str:
     """Retained SVG/source links for the packing posters."""
     atlas = REPO / "packing" / "atlas" / "known-best"
+    svg_links = (
+        f'<a href="{branch_file(atlas / "known-best-1-100.svg")}">1 to 100</a>, '
+        f'<a href="{branch_file(atlas / "known-best-1-324.svg")}">1 to 324</a>'
+    )
+    if include_1024:
+        svg_links += ', <a href="known-best-1-1024.svg">1 to 1,024</a>'
     return (
-        '<p class="site-atlas-note site-navigation-copy">Each poster is also an SVG '
-        f'(<a href="{branch_file(atlas / "known-best-1-100.svg")}">1 to 100</a>, '
-        f'<a href="{branch_file(atlas / "known-best-1-324.svg")}">1 to 324</a>), '
-        f'and the <a href="{branch_file(atlas / "README.md")}">atlas README</a> '
+        f'<p class="site-atlas-note site-navigation-copy">Each poster is also an SVG '
+        f'({svg_links}), and the <a href="{branch_file(atlas / "README.md")}">atlas README</a> '
         "describes them all.</p>"
     )
 

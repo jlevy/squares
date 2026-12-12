@@ -15,6 +15,7 @@ from xml.etree import ElementTree as ET
 import pytest
 from PIL import Image
 
+from devtools import overview_sections, render_overview
 from devtools.build_atlas_pose_bundle import (
     CaseGeometry,
     SquarePoseFill,
@@ -30,14 +31,17 @@ from devtools.render_poster_n1024 import (
     PDF_SIGNATURE,
     PNG_SIGNATURE,
     POSTER_OUTER_MARGIN,
+    POSTER_REGULARIZATION_LINE,
     RECEIPT_CONTRACT,
     SUMMARY_CARD_WIDTH,
+    SUMMARY_SQUARE_STROKE,
     CairoUnavailableError,
     cairo_available,
     canonical_grid_shade_rects,
     canonical_grid_stroke_segments,
     check_poster,
     compute_poster_layout,
+    format_side_caption,
     load_cairocffi,
     load_pose_bundle,
     main,
@@ -48,6 +52,7 @@ from devtools.render_poster_n1024 import (
     render_pdf,
     render_png,
     render_poster,
+    square_stroke_width,
 )
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
@@ -132,7 +137,7 @@ def test_layout_math_at_n1024_and_n324() -> None:
     assert layout_1024.width_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.height_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.fits_pdf_17_limit is True
-    assert layout_1024.info_scale == 1.0
+    assert layout_1024.info_scale == pytest.approx(1.75, abs=1e-6)
     assert len(layout_1024.tiles) == 1024
     assert len(layout_1024.grid_markers) == 32
 
@@ -147,6 +152,7 @@ def test_layout_math_at_n1024_and_n324() -> None:
     layout_324 = compute_poster_layout(324)
     assert (layout_324.rows, layout_324.columns) == (18, 35)
     assert (layout_324.width_units, layout_324.height_units) == (7497, 5361)
+    assert layout_324.info_scale == 1.0
 
 
 def test_canonical_grid_shade_decomposition_matches_per_cell_rule() -> None:
@@ -429,3 +435,107 @@ def test_render_poster_svg_only_without_cairo(
     )
     assert set(receipt["outputs"]) == {"svg"}
     assert check_poster(bundle_dir, out_dir, max_n=16, formats=("svg",)) == []
+
+
+def test_polished_poster_typography_badges_and_stroke_tapering(tmp_path: Path) -> None:
+    """Verify house legend copy, italic `s`, badges, deg-gap shortening, and stroke tapering."""
+    assert "Squares Project regularized views" in POSTER_REGULARIZATION_LINE
+    assert "SQPB" not in POSTER_REGULARIZATION_LINE
+
+    # Stroke stays exact 0.42 through side=18 (n<=324) and tapers proportionally at side=32.
+    assert square_stroke_width(4.0) == pytest.approx(SUMMARY_SQUARE_STROKE)
+    assert square_stroke_width(18.0) == pytest.approx(SUMMARY_SQUARE_STROKE)
+    assert 0.20 < square_stroke_width(32.0) < SUMMARY_SQUARE_STROKE
+
+    # Long degree captions step down from 5 to 4 decimals without weakening the upper bound.
+    caption_128 = format_side_caption(
+        128, 12, 11.8250612, is_grid=False, proved_optimal=False, degree=40
+    )
+    assert caption_128 == "s(128) ≤ 11.8251"
+    caption_11 = format_side_caption(
+        11, 4, 3.87708359, is_grid=False, proved_optimal=True, degree=8
+    )
+    assert caption_11 == "s(11) = 3.87708"
+
+    # SVG carries clean house attribution, two-column legend, italic s, and all badge types.
+    bundle_dir = _build_fixture_bundle(tmp_path / "bundle", max_n=16, primary_shard_max_n=16)
+    bundle = load_pose_bundle(bundle_dir, max_n=16)
+    layout = compute_poster_layout(bundle.max_n, grid_flags=[c.grid for c in bundle.cases])
+    svg_path = tmp_path / "polished.svg"
+    render_grouped_svg(bundle, layout, svg_path)
+    svg_text = svg_path.read_text(encoding="utf-8")
+
+    assert "Squares Project regularized views" in svg_text
+    assert "SQPB bundle" not in svg_text
+    assert "proved optimal" in svg_text
+    assert "exact value known" in svg_text
+    assert "only known numerically" in svg_text
+    assert "rigid (" in svg_text
+    assert 'font-style="italic"' in svg_text
+    # Case 16 is a perfect 4x4 square tiling: O, =, and R badges.
+    assert bundle.cases[15].badges == (("O", True), ("=", True), ("R", True))
+    # Case 5 in the synthetic non-grid fixture has only_numerical badge `≈`.
+    assert bundle.cases[4].badges == (("≈", False),)
+
+
+def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -> None:
+    """`--poster-1024-dir` wires the 3rd poster while default builds stay byte-identical."""
+    # Default posters.html and overview_page stay 100% identical to the 2-poster 1..324 build.
+    default_posters = render_overview.posters_page()
+    explicit_false_posters = render_overview.posters_page(include_1024=False)
+    assert default_posters.html == explicit_false_posters.html
+    assert "known-best-1-1024" not in default_posters.html
+    assert default_posters.html.count('type="application/pdf"') == 2
+    assert "square-packings-100-20261008.pdf" in default_posters.html
+    assert "square-packings-324-20261008.pdf" in default_posters.html
+    assert overview_sections.pdf_note() == overview_sections.pdf_note(include_1024=False)
+    assert "known-best-1-1024.svg" not in overview_sections.pdf_note()
+
+    # Create a staged 1..1024 poster directory with a valid PNG preview.
+    staged = tmp_path / "posters-1-1024"
+    staged.mkdir()
+    (staged / "known-best-1-1024.pdf").write_bytes(b"%PDF-1.7\n%%EOF\n")
+    (staged / "known-best-1-1024.svg").write_text(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"/>\n', encoding="utf-8"
+    )
+    Image.new("RGB", (2400, 1708), color=(255, 255, 255)).save(
+        staged / "known-best-1-1024.png", format="PNG"
+    )
+
+    loaded = render_overview.load_poster_1024_files(staged)
+    assert set(loaded) == set(render_overview.POSTER_1024_FILES)
+
+    # Enabling include_1024 adds the 3rd PDF card and SVG link on posters.html.
+    three_posters = render_overview.posters_page(include_1024=True, poster_1024_dir=staged)
+    assert three_posters.html.count('type="application/pdf"') == 3
+    assert 'href="square-packings-100-20261008.pdf"' in three_posters.html
+    assert 'href="square-packings-324-20261008.pdf"' in three_posters.html
+    assert 'href="known-best-1-1024.pdf"' in three_posters.html
+    assert 'src="known-best-1-1024.png"' in three_posters.html
+    assert 'width="2400" height="1708"' in three_posters.html
+    assert 'href="known-best-1-1024.svg">1 to 1,024</a>' in three_posters.html
+
+    # Homepage Download PDF and Visuals card switch cleanly when include_1024=True,
+    # while default overview_page keeps the 324-case poster unchanged.
+    default_home = render_overview.overview_page()
+    home_1024 = render_overview.overview_page(include_1024=True, poster_1024_dir=staged)
+    assert "known-best-1-1024.pdf" not in default_home.html
+    assert 'href="square-packings-324-20261008.pdf"' in default_home.html
+    assert 'href="known-best-1-1024.pdf"' in home_1024.html
+    assert 'src="known-best-1-1024.png"' in home_1024.html
+
+    # Site file copy & staleness roundtrip.
+    out_site = tmp_path / "site"
+    out_site.mkdir()
+    assert sorted(render_overview.stale_poster_1024_files(out_site, loaded)) == sorted(
+        render_overview.POSTER_1024_FILES
+    )
+    render_overview.write_poster_1024_files(out_site, loaded)
+    assert render_overview.stale_poster_1024_files(out_site, loaded) == []
+    for name in render_overview.POSTER_1024_FILES:
+        assert (out_site / name).read_bytes() == loaded[name]
+
+    # Missing staged file raises cleanly.
+    (staged / "known-best-1-1024.svg").unlink()
+    with pytest.raises(FileNotFoundError, match=r"known-best-1-1024\.svg"):
+        render_overview.load_poster_1024_files(staged)

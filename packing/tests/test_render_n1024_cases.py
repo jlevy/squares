@@ -364,7 +364,16 @@ def test_export_synthetic_square_packing_case_v2_records(tmp_path: Path) -> None
 
     # n = 999: admitted regularized view emitted cleanly under schema constraints.
     assert "regularization" in parsed[999]
-    assert parsed[999]["regularization"]["items"][0]["generator"] == "regularize_grid_slack/3"
+    reg_999 = parsed[999]["regularization"]
+    assert reg_999["items"][0]["generator"] == "regularize_grid_slack/3"
+    assert reg_999["items"][0]["credit"].startswith(
+        "Squares Project regularization, building on Evan Daniel's method "
+        "(regularize_grid_slack/3, evand/square-packing, MIT)"
+    )
+    assert reg_999["note"].startswith(
+        "Squares Project regularization, building on Evan Daniel's method "
+        "(regularize_grid_slack/3)"
+    )
     assert "regularization" not in parsed[325]
     assert "regularization" not in parsed[1024]
 
@@ -583,7 +592,10 @@ def test_parallel_extended_case_pages_contract_and_checks(
 
     html_999 = by_name["cases/999.html"]
     assert '<article class="site-case" data-case="999" data-status="open">' in html_999
-    assert "regularize_grid_slack/3" in html_999
+    assert (
+        "Squares Project regularization, building on Evan Daniel\u2019s method "
+        "(regularize_grid_slack/3)"
+    ) in html_999
     assert '<details class="site-case-published"><summary>As published</summary>' in html_999
 
     html_1024 = by_name["cases/1024.html"]
@@ -747,3 +759,114 @@ def test_live_chromium_atlas_n1024_popover_and_324_325_stepping(
     finally:
         server.shutdown()
         server.server_close()
+
+
+@pytest.mark.parametrize(
+    "case",
+    [
+        (
+            "regularize_grid_slack/3",
+            "project",
+            (
+                "Squares Project regularization, building on Evan Daniel's method "
+                "(regularize_grid_slack/3)"
+            ),
+            "evand-derived",
+        ),
+        (
+            "regularize_grid_blocks/1",
+            "project",
+            "Squares Project regularization (regularize_grid_blocks/1)",
+            "first-party",
+        ),
+        (
+            "regularize_axis_components/2",
+            "project",
+            "Squares Project regularization (regularize_axis_components/2)",
+            "first-party",
+        ),
+        (
+            "regularize_local_stencil/1",
+            "project",
+            "Squares Project regularization (regularize_local_stencil/1)",
+            "first-party",
+        ),
+        (
+            "regularize_local_stencil/2",
+            "project",
+            "Squares Project regularization (regularize_local_stencil/2)",
+            "first-party",
+        ),
+        (
+            "evand-regularize",
+            "project",
+            "Evan Daniel's regularizer with Squares Project modifications (evand-regularize)",
+            "evand-direct",
+        ),
+        (
+            "evand-author-regularize/1",
+            "[Daniel issue 914 2026-11-05]",
+            "Regularized by Evan Daniel (evand/square-packing, MIT)",
+            "evand-direct",
+        ),
+    ],
+)
+def test_layered_regularization_credit_across_all_generator_tiers(
+    tmp_path: Path,
+    rendered_extended_site: dict[str, Any],
+    case: tuple[str, str, str, str],
+) -> None:
+    """Exported `SquarePackingCase/v2` records and rendered HTML apply Policy Section 7's
+    three-tier regularization credit wording across every supported generator."""
+    generator, expected_by, expected_phrase, credit_tier = case
+    witness_entry = next(item for item in _synthetic_witness_entries() if item["n"] == 999)
+    lower_entry = lower_bounds.assemble_lower_bounds(n_min=999, n_max=999)["records"][0]
+    reg_entry = {
+        "n": 999,
+        "state": "regularized",
+        "drawn": "view",
+        "canonical_grid": False,
+        "generator": generator,
+        "view": "views/n-0999-regularized.yaml.gz",
+        "flip": {"rotate": 0, "flip": False, "decided_by": "quadrants"},
+    }
+
+    payload = render_n1024_cases.build_case_frontmatter(
+        999, witness_entry, lower_entry, reg_entry=reg_entry
+    )
+    assert render_n1024_cases.validate_case_payload(payload) == []
+    reg = payload["regularization"]
+    item = reg["items"][0]
+    assert item["by"] == expected_by
+    assert item["generator"] == generator
+    assert reg["note"].startswith(expected_phrase)
+    if credit_tier == "first-party":
+        assert "Evan Daniel" not in item["credit"]
+        assert item["credit"].startswith(expected_phrase)
+    else:
+        assert "evand/square-packing, MIT" in item["credit"]
+
+    md_text = render_n1024_cases.render_case_markdown(
+        999, payload, witness_entry, lower_entry, reg_entry=reg_entry
+    )
+    assert f"- **Credit:** {expected_phrase}." in md_text
+
+    # Render one HTML case page via compiled pose bundle and verify caption + note.
+    built: bundle_builder.BuiltBundle = rendered_extended_site["built"]
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(json.dumps({"entries": [witness_entry]}), encoding="utf-8")
+    reg_path = tmp_path / "regularization-manifest.json"
+    reg_path.write_text(json.dumps({"entries": [reg_entry]}), encoding="utf-8")
+    (page,) = render_n1024_cases.render_extended_case_pages(
+        pose_bundle_files=built.files,
+        witness_manifest_path=manifest_path,
+        regularization_manifest_path=reg_path,
+        n_min=999,
+        n_max=999,
+        workers=1,
+    )
+    expected_html_phrase = expected_phrase.replace("'", "\u2019")
+    assert f'<span class="site-case-regularized">{expected_html_phrase}</span>' in page.html
+    assert f"State: <code>regularized</code>: {expected_html_phrase}." in page.html
+    if credit_tier == "first-party":
+        assert "Evan Daniel" not in page.html

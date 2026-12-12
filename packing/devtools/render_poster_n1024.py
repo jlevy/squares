@@ -44,12 +44,13 @@ from xml.etree import ElementTree as ET
 
 from strif import atomic_output_file
 
-from devtools import atlas_print_font
+from devtools import atlas_legend, atlas_print_font
 from sqpack import release
 from sqpack.known_best import RETRIEVED_DATE, display_bound_value
 from sqpack.render.color import hex_oklch, square_fill_palette
 from sqpack.render.model import RenderSpec
-from sqpack.render.style import LABEL_MUTED_COLOR, PAPER_THEME
+from sqpack.render.style import FIRST_PARTY_ACCENT_COLOR, LABEL_MUTED_COLOR, PAPER_THEME
+from sqpack.yamlio import safe_load
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent
@@ -136,22 +137,30 @@ POSTER_GRID_MARKER_SIZE = 15.0
 POSTER_GRID_MARKER_CLEARANCE_RATIO = 0.90
 SUMMARY_LABEL_BASELINE = 203.0
 SUMMARY_BOUND_BASELINE = 220.0
+SUMMARY_LOWER_BASELINE = 237.0
 SUMMARY_BADGE_SIZE = 19.0
+SUMMARY_BADGE_GAP = 4.0
 SUMMARY_BADGE_FONT_SIZE = 15.0
 SUMMARY_LABEL_CAP_RATIO = 0.70
 SUMMARY_LABEL_SIZE = 29.0
 SUMMARY_SMALL_SIZE = 14.0
 POSTER_BOUND_DECIMAL_PLACES = 5
+POSTER_BOUND_DEGREE_GAP = 5.0
 SUMMARY_ITALIC_KERN = 0.055
+#: Ratio of square border width to unit-square side at k=18 (0.42 / (158/18) ~= 0.048).
+#: Keeps exact house 0.42 stroke through n=324 and prevents over-dark borders at k=19..32.
+DENSE_SQUARE_STROKE_RATIO = 0.048
 
 POSTER_TITLE_SIZE = 144.0
+POSTER_TITLE_TRACKING = 4.5
 POSTER_PROBLEM_SIZE = 66.0
 POSTER_BODY_SIZE = 48.0
 POSTER_BODY_LINE_PITCH = 72.0
 POSTER_PROBLEM_LINE_PITCH = 99.0
 POSTER_INFORMATION_WIDTH = 2600.0
-POSTER_LEGEND_SWATCH_GAP = 16.0
-POSTER_LEGEND_COLUMN_GAP = 160.0
+POSTER_LEGEND_SWATCH_GAP = 20.0
+POSTER_LEGEND_COLUMN_GAP = 180.0
+POSTER_INFO_MAX_SCALE = 1.75
 
 POSTER_TITLE = "BEST KNOWN SQUARE PACKINGS"
 POSTER_EXPLAINER_LINES: tuple[tuple[tuple[str, bool], ...], ...] = (
@@ -171,13 +180,17 @@ POSTER_EXPLAINER_LINES: tuple[tuple[tuple[str, bool], ...], ...] = (
 POSTER_DIAGRAM_CREDIT = "Diagram by Joshua Levy"
 POSTER_PROJECT_NAME = "The Squares Project"
 POSTER_REPOSITORY = "github.com/jlevy/squares"
-POSTER_REGULARIZATION_LINE = (
-    "Default drawings include canonical orientation and regularized views from the SQPB bundle"
+POSTER_REGULARIZATION_LINES: tuple[str, ...] = (
+    "Drawn packings use Squares Project regularized views for cleaner display,",
+    "based on Daniel\u2019s regularizer.",
 )
+POSTER_REGULARIZATION_LINE = " ".join(POSTER_REGULARIZATION_LINES)
+DEFAULT_FIGURE_RECORD = ROOT / "atlas/known-best/composite-figure.json"
 
 BACKGROUND_HEX = PAPER_THEME.background
 BORDER_HEX = PAPER_THEME.container
 INK_HEX = "#000000"
+ACCENT_HEX = FIRST_PARTY_ACCENT_COLOR
 LABEL_MUTED_HEX = LABEL_MUTED_COLOR
 BADGE_MUTED_HEX = PAPER_THEME.muted
 SVG_FONT_STACK = f"{atlas_print_font.FAMILY}, 'Liberation Sans', Arial, Helvetica, sans-serif"
@@ -270,8 +283,15 @@ def _hex_to_rgb(color: str) -> tuple[float, float, float]:
 _BACKGROUND_RGB = _hex_to_rgb(BACKGROUND_HEX)
 _BORDER_RGB = _hex_to_rgb(BORDER_HEX)
 _INK_RGB = _hex_to_rgb(INK_HEX)
+_ACCENT_RGB = _hex_to_rgb(ACCENT_HEX)
 _LABEL_MUTED_RGB = _hex_to_rgb(LABEL_MUTED_HEX)
 _BADGE_MUTED_RGB = _hex_to_rgb(BADGE_MUTED_HEX)
+
+
+def square_stroke_width(side: float) -> float:
+    """Keep house 0.42 stroke through k=18 (n<=324) and taper proportionally for dense tiles."""
+    unit = SUMMARY_PACKING_SIZE / side
+    return min(SUMMARY_SQUARE_STROKE, unit * DENSE_SQUARE_STROKE_RATIO)
 
 
 def _fmt(value: float, decimals: int = DEFAULT_SVG_DECIMALS) -> str:
@@ -299,31 +319,96 @@ def _format_human_date(iso_date: str) -> str:
     return f"{day:%B} {day.day}, {day.year}"
 
 
-def _format_side_caption(
+def format_side_caption(
     n: int,
     k: int,
     side: float,
     *,
     is_grid: bool,
     proved_optimal: bool,
+    degree: int | None = None,
     explicit_display: str | None = None,
 ) -> str:
-    """Format the compact `s(n) = ...` or `s(n) <= ...` card caption."""
+    """Format the compact `s(n) = ...` or `s(n) <= ...` card caption.
+
+    Shortens to 4 decimals when a long `deg ...` label on the same line needs room to keep
+    at least `POSTER_BOUND_DEGREE_GAP` units of clearance (matching `build_known_best_atlas`).
+    """
     if explicit_display:
         return explicit_display
     relation = "=" if proved_optimal else "≤"
     if is_grid and abs(side - k) <= 1e-9:
-        value = str(k)
-    elif abs(side - round(side)) <= 1e-12:
-        value = str(round(side))
-    else:
-        direction: Literal["exact", "upper"] = "exact" if proved_optimal else "upper"
+        return f"s({n}) {relation} {k}"
+    if abs(side - round(side)) <= 1e-12:
+        return f"s({n}) {relation} {round(side)}"
+    direction: Literal["exact", "upper"] = "exact" if proved_optimal else "upper"
+    raw_side = f"{side:.15g}"
+    if degree is None or degree < 2:
         value = display_bound_value(
-            f"{side:.15g}",
+            raw_side,
             decimal_places=POSTER_BOUND_DECIMAL_PLACES,
             direction=direction,
         )
-    return f"s({n}) {relation} {value}"
+        return f"s({n}) {relation} {value}"
+    deg_width = _measure_print_text_width(f"deg {degree}", SUMMARY_SMALL_SIZE)
+    italic_kern = SUMMARY_SMALL_SIZE * SUMMARY_ITALIC_KERN
+    caption = ""
+    for decimals in (POSTER_BOUND_DECIMAL_PLACES, POSTER_BOUND_DECIMAL_PLACES - 1, 3):
+        value = display_bound_value(raw_side, decimal_places=decimals, direction=direction)
+        caption = f"s({n}) {relation} {value}"
+        extent = _measure_print_text_width(caption, SUMMARY_SMALL_SIZE) + italic_kern
+        if extent + POSTER_BOUND_DEGREE_GAP + deg_width <= SUMMARY_PACKING_SIZE:
+            return caption
+    return caption
+
+
+def _format_lower_caption(n: int, value: str) -> str:
+    """Format the compact `s(n) >= ...` lower-bound card caption, floored at 5 decimals."""
+    formatted = display_bound_value(
+        value,
+        decimal_places=POSTER_BOUND_DECIMAL_PLACES,
+        direction="lower",
+    )
+    return f"s({n}) ≥ {formatted}"
+
+
+def _matches_real_corpus(raw_cases: Sequence[Mapping[str, Any]], max_n: int) -> bool:
+    """Return True when the bundle's early non-grid cases match the real known-best corpus."""
+    for idx in range(min(max_n, 16)):
+        credit = str(raw_cases[idx].get("credit") or "")
+        if credit.startswith("Synthetic"):
+            return False
+    if max_n >= 5 and abs(float(raw_cases[4]["side"]) - (2.0 + math.sqrt(0.5))) > 1e-4:
+        return False
+    return not (max_n >= 11 and abs(float(raw_cases[10]["side"]) - 3.877083590022814) > 1e-3)
+
+
+def _load_figure_entries(path: Path) -> dict[int, Mapping[str, Any]]:
+    """Read `composite-figure.json` entries keyed by `n` (1..324)."""
+    if not path.is_file():
+        return {}
+    document = json.loads(path.read_text(encoding="utf-8"))
+    entries = document.get("figure", {}).get("entries", [])
+    return {int(entry["n"]): entry for entry in entries if isinstance(entry, Mapping)}
+
+
+def _load_frontier_case_facts(frontier_dir: Path | None, n: int) -> Mapping[str, Any] | None:
+    """Read `packing` frontmatter from an optional staged `SquarePackingCase/v2` file."""
+    if frontier_dir is None:
+        return None
+    for candidate in (frontier_dir / f"n-{n:04d}.md", frontier_dir / f"n-{n:03d}.md"):
+        if candidate.is_file():
+            text = candidate.read_text(encoding="utf-8")
+            if not text.startswith("---\n"):
+                return None
+            parts = text.split("---\n", 2)
+            if len(parts) < 3:
+                return None
+            parsed = safe_load(parts[1])
+            if isinstance(parsed, Mapping) and isinstance(parsed.get("packing"), Mapping):
+                return parsed["packing"]
+            return None
+    return None
 
 
 def _resolve_default_data_date(meta: Mapping[str, Any]) -> str:
@@ -357,6 +442,26 @@ class BundleCase:
     proved_optimal: bool
     exact_value: bool
     side_display: str
+    only_numerical: bool = False
+    known_rigid: bool = False
+    degree: int | None = None
+    lower_display: str | None = None
+    recent_upper: bool = False
+    recent_lower: bool = False
+
+    @property
+    def badges(self) -> tuple[tuple[str, bool], ...]:
+        """House print badge list `(glyph, solid)` in canonical left-to-right order."""
+        items: list[tuple[str, bool]] = []
+        if self.proved_optimal:
+            items.append(("O", True))
+        if self.exact_value:
+            items.append(("=", True))
+        elif self.only_numerical:
+            items.append(("≈", False))
+        if self.known_rigid:
+            items.append(("R", True))
+        return tuple(items)
 
 
 @dataclass(frozen=True, slots=True)
@@ -404,6 +509,10 @@ class PoseBundle:
     non_grid_cases: int
     proved_optimal_cases: int
     total_squares: int
+    exact_value_cases: int = 0
+    only_numerical_cases: int = 0
+    known_rigid_cases: int = 0
+    recent_result_cases: int = 0
 
 
 def _validate_shard_header(data: bytes, filename: str) -> ShardHeader:
@@ -444,6 +553,8 @@ def load_pose_bundle(
     *,
     max_n: int = DEFAULT_MAX_N,
     data_date: str | None = None,
+    figure_record_path: Path | None = DEFAULT_FIGURE_RECORD,
+    frontier_dir: Path | None = None,
 ) -> PoseBundle:
     """Load and validate a compiled `SQPB` pose bundle for cases `1..max_n`."""
     if max_n < 1:
@@ -496,11 +607,27 @@ def load_pose_bundle(
     if not isinstance(shard_metas, list):
         raise TypeError(f"{meta_path}: shards must be a list")
 
+    real_corpus = _matches_real_corpus(raw_cases, max_n)
+    figure_entries: dict[int, Mapping[str, Any]] = {}
+    recent_by_case: Mapping[int, Any] = {}
+    if real_corpus and figure_record_path is not None and figure_record_path.is_file():
+        figure_entries = _load_figure_entries(figure_record_path)
+        try:
+            from devtools.result_status import recent_contributions_by_case  # noqa: PLC0415
+
+            recent_by_case = recent_contributions_by_case()
+        except OSError, RuntimeError, ValueError:
+            recent_by_case = {}
+
     cases: list[BundleCase] = []
     referenced_shards: set[int] = set()
     grid_cases = 0
     non_grid_cases = 0
     proved_optimal_cases = 0
+    exact_value_cases = 0
+    only_numerical_cases = 0
+    known_rigid_cases = 0
+    recent_result_cases = 0
 
     for expected_n in range(1, max_n + 1):
         entry = raw_cases[expected_n - 1]
@@ -532,29 +659,113 @@ def load_pose_bundle(
                 )
             referenced_shards.add(shard_idx)
 
-        if "proved_optimal" in entry:
-            proved_optimal = bool(entry["proved_optimal"])
-        else:
-            # Universal theorem across all k >= 1: s(k^2 - c) = k for c in {0, 1, 2, 3}
-            # (trivial, T-084, T-086, T-064).
-            proved_optimal = is_grid and abs(side - k) <= 1e-9 and 0 <= (k * k - n) <= 3
+        is_exact_integer_grid = is_grid and abs(side - k) <= 1e-9
+        cf_entry = figure_entries.get(n)
+        frontier_facts = (
+            _load_frontier_case_facts(frontier_dir, n) if cf_entry is None else None
+        )
 
-        if "exact_value" in entry:
-            exact_value = bool(entry["exact_value"])
+        degree: int | None = None
+        lower_display: str | None = None
+        recent_upper = False
+        recent_lower = False
+        known_rigid = False
+
+        if cf_entry is not None:
+            proved_optimal = cf_entry.get("optimality", {}).get("status") == "proved"
+            cf_side = float(cf_entry["side"]["value"])
+            side_matches = abs(side - cf_side) <= 1e-4
+            if side_matches:
+                badges = cf_entry.get("badges", ())
+                exact_value = any(b.get("glyph") == "=" for b in badges)
+                only_numerical = any(b.get("glyph") == "≈" for b in badges)
+                known_rigid = bool(cf_entry.get("rigidity", {}).get("known_rigid", False))
+                raw_deg = cf_entry.get("exactness", {}).get("degree")
+                degree = int(raw_deg) if isinstance(raw_deg, int) and raw_deg >= 2 else None
+            else:
+                exact_value = is_exact_integer_grid
+                only_numerical = not exact_value
+                known_rigid = is_exact_integer_grid and n == k * k
+            lower_info = cf_entry.get("lower")
+            if (
+                isinstance(lower_info, Mapping)
+                and lower_info.get("shown")
+                and not proved_optimal
+                and lower_info.get("value") is not None
+            ):
+                lower_display = _format_lower_caption(n, str(lower_info["value"]))
+            recent = recent_by_case.get(n)
+            if recent is not None:
+                recent_upper = bool(recent.upper and side_matches)
+                recent_lower = bool(recent.lower and lower_display is not None)
+        elif frontier_facts is not None:
+            proved_optimal = frontier_facts.get("status") == "proved" or (
+                is_exact_integer_grid and 0 <= (k * k - n) <= 3
+            )
+            ub = frontier_facts.get("reported_upper_bound") or {}
+            if is_exact_integer_grid:
+                exact_value = True
+                only_numerical = False
+                known_rigid = n == k * k
+            elif isinstance(ub, Mapping) and ub.get("exact_form"):
+                exact_value = True
+                only_numerical = False
+                raw_deg = ub.get("algebraic_degree")
+                degree = int(raw_deg) if isinstance(raw_deg, int) and raw_deg >= 2 else None
+            else:
+                exact_value = False
+                only_numerical = True
+            vlb = frontier_facts.get("verified_lower_bound")
+            if (
+                not proved_optimal
+                and isinstance(vlb, Mapping)
+                and vlb.get("value") is not None
+                and str(vlb["value"]).strip()
+            ):
+                lower_display = _format_lower_caption(n, str(vlb["value"]).strip())
         else:
-            exact_value = proved_optimal or (is_grid and abs(side - k) <= 1e-9)
+            if "proved_optimal" in entry:
+                proved_optimal = bool(entry["proved_optimal"])
+            else:
+                # Universal theorem across all k >= 1: s(k^2 - c) = k for c in {0, 1, 2, 3}
+                # (trivial, T-084, T-086, T-064).
+                proved_optimal = is_exact_integer_grid and 0 <= (k * k - n) <= 3
+
+            if "exact_value" in entry:
+                exact_value = bool(entry["exact_value"])
+            else:
+                exact_value = proved_optimal or is_exact_integer_grid
+
+            only_numerical = not exact_value
+            known_rigid = (
+                bool(entry["known_rigid"])
+                if "known_rigid" in entry
+                else (is_exact_integer_grid and n == k * k)
+            )
+            raw_deg = entry.get("degree")
+            if isinstance(raw_deg, int) and raw_deg >= 2:
+                degree = raw_deg
 
         if proved_optimal:
             proved_optimal_cases += 1
+        if exact_value:
+            exact_value_cases += 1
+        if only_numerical:
+            only_numerical_cases += 1
+        if known_rigid:
+            known_rigid_cases += 1
+        if recent_upper or recent_lower:
+            recent_result_cases += 1
 
         explicit_display = entry.get("side_display")
         explicit_text = str(explicit_display) if isinstance(explicit_display, str) else None
-        side_display = _format_side_caption(
+        side_display = format_side_caption(
             n,
             k,
             side,
             is_grid=is_grid,
             proved_optimal=proved_optimal,
+            degree=degree,
             explicit_display=explicit_text,
         )
         cases.append(
@@ -570,6 +781,12 @@ def load_pose_bundle(
                 proved_optimal=proved_optimal,
                 exact_value=exact_value,
                 side_display=side_display,
+                only_numerical=only_numerical,
+                known_rigid=known_rigid,
+                degree=degree,
+                lower_display=lower_display,
+                recent_upper=recent_upper,
+                recent_lower=recent_lower,
             )
         )
 
@@ -637,6 +854,10 @@ def load_pose_bundle(
         non_grid_cases=non_grid_cases,
         proved_optimal_cases=proved_optimal_cases,
         total_squares=max_n * (max_n + 1) // 2,
+        exact_value_cases=exact_value_cases,
+        only_numerical_cases=only_numerical_cases,
+        known_rigid_cases=known_rigid_cases,
+        recent_result_cases=recent_result_cases,
     )
 
 
@@ -752,9 +973,15 @@ def compute_poster_layout(
 
     info_left = POSTER_GRID_LEFT + SUMMARY_PACKING_INSET_X
     info_top = POSTER_OUTER_MARGIN
-    # Full 1.0 house information scale for >= 15 rows (including 1..324 and 1..1024),
-    # scaling down proportionally on tiny test fixtures so text never touches tiles.
-    info_scale = 1.0 if rows >= 15 else max(0.12, (rows - 1) / 14.0)
+    # Exact 1.0 house information scale for 15..18 rows (matching known-best-1-324),
+    # scaling proportionally up to POSTER_INFO_MAX_SCALE on larger 32-row triangles so
+    # the upper-left header balances the full sheet, and scaling down on small fixtures.
+    if rows < 15:
+        info_scale = max(0.12, (rows - 1) / 14.0)
+    elif rows <= 18:
+        info_scale = 1.0
+    else:
+        info_scale = round(min(POSTER_INFO_MAX_SCALE, rows / 18.0), 4)
 
     tiles: list[TilePlacement] = []
     markers: list[GridMarkerPlacement] = []
@@ -1064,25 +1291,120 @@ def _svg_badge_markup(
     font_size = size * (SUMMARY_BADGE_FONT_SIZE / SUMMARY_BADGE_SIZE)
     rx = size * (4.5 / SUMMARY_BADGE_SIZE)
     sw = size * (1.2 / SUMMARY_BADGE_SIZE)
-    baseline = top + size * 0.78
+    try:
+        dec_size = Decimal(str(round(font_size, 4)))
+        g_left, g_top, g_right, g_bottom = (
+            float(value) for value in atlas_print_font.ink_bounds(glyph, dec_size)
+        )
+        text_x = x + size / 2.0 - (g_left + g_right) / 2.0
+        baseline = top + size / 2.0 - (g_top + g_bottom) / 2.0
+        anchor = "start"
+    except FileNotFoundError, ValueError:
+        text_x = x + size / 2.0
+        baseline = top + size * 0.78
+        anchor = "middle"
     return (
         f'<rect data-feature="evidence-badge" x="{_fmt(x, decimals)}" '
         f'y="{_fmt(top, decimals)}" width="{_fmt(size, decimals)}" '
         f'height="{_fmt(size, decimals)}" rx="{_fmt(rx, decimals)}" '
         f'fill="{fill}" stroke="{stroke}" stroke-width="{_fmt(sw, decimals)}"/>'
-        f'<text x="{_fmt(x + size / 2.0, decimals)}" y="{_fmt(baseline, decimals)}" '
-        f'text-anchor="middle" font-family="{SVG_FONT_STACK}" '
+        f'<text x="{_fmt(text_x, decimals)}" y="{_fmt(baseline, decimals)}" '
+        f'text-anchor="{anchor}" font-family="{SVG_FONT_STACK}" '
         f'font-size="{_fmt(font_size, decimals)}" font-weight="700" '
         f'fill="{glyph_fill}">{xml_escape(glyph)}</text>'
     )
 
 
+def _split_function_display(display: str) -> tuple[str, str, str]:
+    """Split `s(n) <= 3.87708` into `(func, mid, value)` for italic `s` and optional accent."""
+    if len(display) >= 2 and display[0] == "s" and display[1] == "(":
+        rest = display[1:]
+        head, sep, value = rest.rpartition(" ")
+        if sep:
+            return "s", head + sep, value
+        return "s", rest, ""
+    return "", display, ""
+
+
+def _svg_function_text(
+    feature: str,
+    display: str,
+    *,
+    x: str,
+    y: str,
+    font_size: float,
+    accent: bool = False,
+) -> str:
+    """Emit `<text>` with italic `s`, house kerning, and optional crimson value accent."""
+    func, mid, value = _split_function_display(display)
+    kern = _fmt(font_size * SUMMARY_ITALIC_KERN)
+    parts: list[str] = []
+    if func:
+        parts.append(
+            f'<tspan font-style="italic" font-family="{SVG_ITALIC_FONT_STACK}">'
+            f"{xml_escape(func)}</tspan>"
+        )
+        if accent and value:
+            parts.append(f'<tspan dx="{kern}">{xml_escape(mid)}</tspan>')
+            parts.append(f'<tspan fill="{ACCENT_HEX}">{xml_escape(value)}</tspan>')
+        else:
+            parts.append(f'<tspan dx="{kern}">{xml_escape(mid + value)}</tspan>')
+    else:
+        parts.append(xml_escape(display))
+    return (
+        f'<text data-feature="{feature}" x="{x}" y="{y}" '
+        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(font_size, 1)}" '
+        f'font-weight="700" fill="{INK_HEX}">{"".join(parts)}</text>'
+    )
+
+
+def _measure_print_text_width(text: str, size: float) -> float:
+    try:
+        return float(atlas_print_font.text_width(text, Decimal(str(round(size, 4)))))
+    except FileNotFoundError, ValueError:
+        return len(text) * size * 0.56
+
+
+def _legend_columns(
+    bundle: PoseBundle,
+) -> tuple[tuple[tuple[str, bool, str], ...], tuple[tuple[str, str], ...]]:
+    """Return left status-badge rows and right color/notation rows matching `atlas_legend`."""
+    left_rows = (
+        ("O", True, f"proved optimal ({bundle.proved_optimal_cases:,} of {bundle.max_n:,})"),
+        ("=", True, f"exact value known ({bundle.exact_value_cases:,} of {bundle.max_n:,})"),
+        (
+            "≈",
+            False,
+            f"only known numerically ({bundle.only_numerical_cases:,} of {bundle.max_n:,})",
+        ),
+        ("R", True, f"rigid ({bundle.known_rigid_cases:,} of {bundle.max_n:,})"),
+    )
+    recent_suffix = atlas_legend.recent_label().removeprefix("recent result, ")
+    right_rows = (
+        ("angles", "colors indicate distinct tilt angles"),
+        ("shades", "shade indicates number of full-side contacts"),
+        ("degree", "deg is the algebraic degree of that side length"),
+        ("recent", f" ({recent_suffix})"),
+    )
+    return left_rows, right_rows
+
+
+def _provenance_lines(bundle: PoseBundle) -> tuple[str, ...]:
+    if bundle.max_n > 324:
+        return (
+            "Packings and bounds for 1\u2013324 from the Squares Project audited frontier;",
+            f"cases 325\u2013{bundle.max_n:,} compiled from verified community packings.",
+        )
+    return ("Bounds, proofs, and constructions from the Squares Project audited frontier.",)
+
+
 def _svg_information_block(bundle: PoseBundle, layout: PosterLayout) -> str:
-    """Render the upper-left title, subtitle, legend, and edition stamp in SVG."""
+    """Render the upper-left title, explainer, two-column legend, credits, and stamp in SVG."""
     s = layout.info_scale
     left = layout.info_left
     top = layout.info_top
     title_size = POSTER_TITLE_SIZE * s
+    subtitle_size = POSTER_BODY_SIZE * 1.12 * s
     problem_size = POSTER_PROBLEM_SIZE * s
     body_size = POSTER_BODY_SIZE * s
     body_pitch = POSTER_BODY_LINE_PITCH * s
@@ -1091,25 +1413,24 @@ def _svg_information_block(bundle: PoseBundle, layout: PosterLayout) -> str:
 
     chunks: list[str] = [f'<g data-feature="poster-information" data-scale="{_fmt(s, 4)}">']
 
-    # Title + range subtitle.
+    # Monumental title matching known-best-1-324.
     title_y = top + title_size
     chunks.append(
         f'<text data-feature="poster-title" x="{_fmt(left)}" y="{_fmt(title_y)}" '
         f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(title_size)}" '
-        f'font-weight="700" letter-spacing="{_fmt(4.5 * s)}" fill="{INK_HEX}">'
-        f"{xml_escape(POSTER_TITLE)}</text>"
+        f'font-weight="700" letter-spacing="{_fmt(POSTER_TITLE_TRACKING * s)}" '
+        f'fill="{INK_HEX}">{xml_escape(POSTER_TITLE)}</text>'
     )
 
-    subtitle_y = title_y + body_pitch * 1.15
-    subtitle = (
-        f"n = 1\u2013{bundle.max_n} ({layout.rows}\u00d7{layout.columns} triangle, "
-        f"{bundle.total_squares:,} unit squares; {bundle.non_grid_cases} non-grid, "
-        f"{bundle.grid_cases} canonical grid)"
-    )
+    # Clean range subtitle (italic n, muted slate).
+    subtitle_y = title_y + body_pitch * 1.25
+    sub_kern = _fmt(subtitle_size * SUMMARY_ITALIC_KERN)
     chunks.append(
         f'<text data-feature="poster-subtitle" x="{_fmt(left)}" y="{_fmt(subtitle_y)}" '
-        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
-        f'font-weight="700" fill="{LABEL_MUTED_HEX}">{xml_escape(subtitle)}</text>'
+        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(subtitle_size)}" '
+        f'font-weight="700" fill="{LABEL_MUTED_HEX}">'
+        f'<tspan font-style="italic" font-family="{SVG_ITALIC_FONT_STACK}">n</tspan>'
+        f'<tspan dx="{sub_kern}"> = 1 to {bundle.max_n:,}</tspan></text>'
     )
 
     # Two-line problem explainer with italic s and n.
@@ -1136,107 +1457,115 @@ def _svg_information_block(bundle: PoseBundle, layout: PosterLayout) -> str:
         )
         y += problem_pitch
 
-    # Legend (badges + angle hues + contact shades).
-    y += section_gap * 0.65
+    # Two-column 8-item legend matching known-best-1-324.
+    y += section_gap * 0.85
+    legend_top_y = y
     badge_size = body_size * 0.96
-    swatch_size = body_size * 0.96
+    swatch_size = body_size
     mark_gap = POSTER_LEGEND_SWATCH_GAP * s
     angles, shades = _legend_palette_swatches()
+    left_rows, right_rows = _legend_columns(bundle)
+
+    left_col_width = max(
+        badge_size + mark_gap + _measure_print_text_width(text, body_size)
+        for _glyph, _solid, text in left_rows
+    )
+    right_col_x = left + left_col_width + POSTER_LEGEND_COLUMN_GAP * s
 
     chunks.append('<g data-feature="evidence-legend">')
-    # Row 1: proved optimal badge.
-    chunks.append(
-        _svg_badge_markup("O", x=left, top=y - badge_size * 0.82, size=badge_size, solid=True)
-    )
-    chunks.append(
-        f'<text x="{_fmt(left + badge_size + mark_gap)}" y="{_fmt(y)}" '
-        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
-        f'font-weight="700" fill="{INK_HEX}">'
-        f"proved optimal ({bundle.proved_optimal_cases} of {bundle.max_n})</text>"
-    )
-    y += body_pitch
-
-    # Row 2: canonical grid count.
-    chunks.append(
-        _svg_badge_markup("=", x=left, top=y - badge_size * 0.82, size=badge_size, solid=False)
-    )
-    chunks.append(
-        f'<text x="{_fmt(left + badge_size + mark_gap)}" y="{_fmt(y)}" '
-        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
-        f'font-weight="700" fill="{INK_HEX}">'
-        f"canonical integer grid ({bundle.grid_cases} of {bundle.max_n})</text>"
-    )
-    y += body_pitch
-
-    # Row 3: angle hue swatches.
-    swatch_top = y - swatch_size * 0.82
-    cursor = left
-    for fill, label in angles:
+    for idx, (glyph, solid, label_text) in enumerate(left_rows):
+        row_y = legend_top_y + idx * body_pitch
         chunks.append(
-            f'<rect data-feature="legend-swatch" x="{_fmt(cursor)}" y="{_fmt(swatch_top)}" '
-            f'width="{_fmt(swatch_size)}" height="{_fmt(swatch_size)}" fill="{fill}" '
-            f'stroke="{BORDER_HEX}" stroke-width="{_fmt(1.6 * s)}"/>'
-        )
-        if label:
-            text_fill = _swatch_text_hex(fill, label)
-            chunks.append(
-                f'<text x="{_fmt(cursor + swatch_size / 2.0)}" '
-                f'y="{_fmt(swatch_top + swatch_size * 0.72)}" text-anchor="middle" '
-                f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size * 0.52)}" '
-                f'font-weight="700" fill="{text_fill}">{xml_escape(label)}</text>'
+            _svg_badge_markup(
+                glyph,
+                x=left,
+                top=row_y - badge_size * 0.82,
+                size=badge_size,
+                solid=solid,
             )
-        cursor += swatch_size
-    chunks.append(
-        f'<text x="{_fmt(cursor + mark_gap)}" y="{_fmt(y)}" '
-        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
-        f'font-weight="700" fill="{INK_HEX}">colors indicate distinct tilt angles</text>'
-    )
-    y += body_pitch
+        )
+        chunks.append(
+            f'<text data-feature="legend-label" x="{_fmt(left + badge_size + mark_gap)}" '
+            f'y="{_fmt(row_y)}" font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
+            f'font-weight="700" fill="{INK_HEX}">{xml_escape(label_text)}</text>'
+        )
 
-    # Row 4: contact shade swatches.
-    swatch_top = y - swatch_size * 0.82
-    cursor = left
-    for fill, label in shades:
-        chunks.append(
-            f'<rect data-feature="legend-swatch" x="{_fmt(cursor)}" y="{_fmt(swatch_top)}" '
-            f'width="{_fmt(swatch_size)}" height="{_fmt(swatch_size)}" fill="{fill}" '
-            f'stroke="{BORDER_HEX}" stroke-width="{_fmt(1.6 * s)}"/>'
-        )
-        text_fill = _swatch_text_hex(fill, label)
-        chunks.append(
-            f'<text x="{_fmt(cursor + swatch_size / 2.0)}" '
-            f'y="{_fmt(swatch_top + swatch_size * 0.72)}" text-anchor="middle" '
-            f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size * 0.56)}" '
-            f'font-weight="700" fill="{text_fill}">{xml_escape(label)}</text>'
-        )
-        cursor += swatch_size
-    chunks.append(
-        f'<text x="{_fmt(cursor + mark_gap)}" y="{_fmt(y)}" '
-        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
-        f'font-weight="700" fill="{INK_HEX}">'
-        "shade indicates number of full-side contacts</text>"
-    )
+    for idx, (kind, label_text) in enumerate(right_rows):
+        row_y = legend_top_y + idx * body_pitch
+        if kind in {"angles", "shades"}:
+            swatch_list = angles if kind == "angles" else shades
+            swatch_top = row_y - swatch_size * 0.78
+            cursor = right_col_x
+            label_ratio = 0.50 if kind == "angles" else 0.56
+            for fill, swatch_label in swatch_list:
+                chunks.append(
+                    f'<rect data-feature="legend-swatch" x="{_fmt(cursor)}" '
+                    f'y="{_fmt(swatch_top)}" width="{_fmt(swatch_size)}" '
+                    f'height="{_fmt(swatch_size)}" fill="{fill}" '
+                    f'stroke="{BORDER_HEX}" stroke-width="{_fmt(1.6 * s)}"/>'
+                )
+                if swatch_label:
+                    text_fill = _swatch_text_hex(fill, swatch_label)
+                    chunks.append(
+                        f'<text x="{_fmt(cursor + swatch_size / 2.0)}" '
+                        f'y="{_fmt(swatch_top + swatch_size * 0.70)}" text-anchor="middle" '
+                        f'font-family="{SVG_FONT_STACK}" '
+                        f'font-size="{_fmt(body_size * label_ratio)}" '
+                        f'font-weight="700" fill="{text_fill}">'
+                        f"{xml_escape(swatch_label)}</text>"
+                    )
+                cursor += swatch_size
+            chunks.append(
+                f'<text data-feature="legend-label" x="{_fmt(cursor + mark_gap)}" '
+                f'y="{_fmt(row_y)}" font-family="{SVG_FONT_STACK}" '
+                f'font-size="{_fmt(body_size)}" font-weight="700" fill="{INK_HEX}">'
+                f"{xml_escape(label_text)}</text>"
+            )
+        elif kind == "recent":
+            chunks.append(
+                f'<text data-feature="legend-label" x="{_fmt(right_col_x)}" y="{_fmt(row_y)}" '
+                f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
+                f'font-weight="700" fill="{INK_HEX}">'
+                f'<tspan fill="{ACCENT_HEX}">recent result</tspan>'
+                f"{xml_escape(label_text)}</text>"
+            )
+        else:
+            chunks.append(
+                f'<text data-feature="legend-label" x="{_fmt(right_col_x)}" y="{_fmt(row_y)}" '
+                f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
+                f'font-weight="700" fill="{INK_HEX}">{xml_escape(label_text)}</text>'
+            )
     chunks.append("</g>")
 
-    # Regularization note, credit, data-date stamp, and project URL.
-    y += section_gap
+    # Editorial footer paragraphs matching known-best-1-324 cadence.
+    y = legend_top_y + len(left_rows) * body_pitch + section_gap * 0.9
     stamp_text = (
         f"{_format_human_date(bundle.data_date)} \u00b7 "
         f"{layout.width_in:.2f} \u00d7 {layout.height_in:.2f} in"
     )
-    stamp_lines = (
-        ("regularization-note", POSTER_REGULARIZATION_LINE, LABEL_MUTED_HEX),
-        ("credit", POSTER_DIAGRAM_CREDIT, INK_HEX),
-        ("release-stamp", stamp_text, INK_HEX),
-        ("citations", f"{POSTER_PROJECT_NAME} \u00b7 {POSTER_REPOSITORY}", INK_HEX),
+    paragraphs: tuple[tuple[str, tuple[str, ...]], ...] = (
+        ("regularization-credit-line", POSTER_REGULARIZATION_LINES),
+        ("provenance-line", _provenance_lines(bundle)),
+        ("credit", (POSTER_DIAGRAM_CREDIT, stamp_text)),
+        ("citations", (POSTER_PROJECT_NAME, POSTER_REPOSITORY)),
     )
-    for feature, content, fill in stamp_lines:
-        chunks.append(
-            f'<text data-feature="{feature}" x="{_fmt(left)}" y="{_fmt(y)}" '
-            f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
-            f'font-weight="700" fill="{fill}">{xml_escape(content)}</text>'
-        )
-        y += body_pitch
+    for para_idx, (feature, lines) in enumerate(paragraphs):
+        if para_idx > 0:
+            y += section_gap * 0.72
+        for line_idx, content in enumerate(lines):
+            line_feature = (
+                "release-stamp"
+                if feature == "credit" and line_idx == 1
+                else "repository"
+                if feature == "citations" and line_idx == 1
+                else feature
+            )
+            chunks.append(
+                f'<text data-feature="{line_feature}" x="{_fmt(left)}" y="{_fmt(y)}" '
+                f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
+                f'font-weight="700" fill="{INK_HEX}">{xml_escape(content)}</text>'
+            )
+            y += body_pitch
 
     chunks.append("</g>")
     return "".join(chunks)
@@ -1330,14 +1659,16 @@ def render_grouped_svg(
         px_local = _fmt(SUMMARY_PACKING_INSET_X, decimals)
         py_local = _fmt(SUMMARY_PACKING_INSET_Y, decimals)
         size_local = _fmt(SUMMARY_PACKING_SIZE, decimals)
-        stroke_sq = _fmt(SUMMARY_SQUARE_STROKE, decimals)
         stroke_box = _fmt(SUMMARY_CONTAINER_STROKE, decimals)
         label_y = _fmt(SUMMARY_LABEL_BASELINE, decimals)
         bound_y = _fmt(SUMMARY_BOUND_BASELINE, decimals)
+        lower_y = _fmt(SUMMARY_LOWER_BASELINE, decimals)
         badge_top = SUMMARY_LABEL_BASELINE - SUMMARY_LABEL_SIZE * SUMMARY_LABEL_CAP_RATIO
         badge_right = SUMMARY_PACKING_INSET_X + SUMMARY_PACKING_SIZE
+        right_local = _fmt(badge_right, decimals)
 
         for case, tile in zip(bundle.cases, layout.tiles, strict=True):
+            stroke_sq = _fmt(square_stroke_width(case.side), decimals)
             emit(
                 f'<g data-feature="packing-card" data-n="{case.n}" data-row="{tile.row}" '
                 f'data-segment="{tile.segment}" '
@@ -1422,23 +1753,47 @@ def render_grouped_svg(
                 f'font-weight="700" letter-spacing="-0.5" fill="{LABEL_MUTED_HEX}">'
                 f"{case.n}</text>"
             )
-            if case.proved_optimal:
+            badge_x = badge_right - SUMMARY_BADGE_SIZE
+            for glyph, solid in reversed(case.badges):
                 emit(
                     _svg_badge_markup(
-                        "O",
-                        x=badge_right - SUMMARY_BADGE_SIZE,
+                        glyph,
+                        x=badge_x,
                         top=badge_top,
                         size=SUMMARY_BADGE_SIZE,
-                        solid=True,
+                        solid=solid,
                         decimals=decimals,
                     )
                 )
+                badge_x -= SUMMARY_BADGE_SIZE + SUMMARY_BADGE_GAP
             emit(
-                f'<text data-feature="side-bound" x="{px_local}" y="{bound_y}" '
-                f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(SUMMARY_SMALL_SIZE, 1)}" '
-                f'font-weight="700" fill="{INK_HEX}">'
-                f"{xml_escape(case.side_display)}</text>"
+                _svg_function_text(
+                    "side-bound",
+                    case.side_display,
+                    x=px_local,
+                    y=bound_y,
+                    font_size=SUMMARY_SMALL_SIZE,
+                    accent=case.recent_upper,
+                )
             )
+            if case.degree is not None and case.degree >= 2:
+                emit(
+                    f'<text data-feature="algebraic-degree" x="{right_local}" y="{bound_y}" '
+                    f'text-anchor="end" font-family="{SVG_FONT_STACK}" '
+                    f'font-size="{_fmt(SUMMARY_SMALL_SIZE, 1)}" font-weight="700" '
+                    f'fill="{INK_HEX}">deg {case.degree}</text>'
+                )
+            if case.lower_display is not None:
+                emit(
+                    _svg_function_text(
+                        "lower-bound",
+                        case.lower_display,
+                        x=px_local,
+                        y=lower_y,
+                        font_size=SUMMARY_SMALL_SIZE,
+                        accent=case.recent_lower,
+                    )
+                )
             emit("</g>")
 
         emit("</g>")
@@ -1532,6 +1887,63 @@ def _cairo_draw_badge(
     ctx.show_text(glyph)
 
 
+def _cairo_show_tracked_text(
+    ctx: Any, text: str, *, x: float, y: float, tracking: float
+) -> None:
+    """Render text with explicit positive letter-spacing matching SVG `letter-spacing`."""
+    cursor = x
+    for char in text:
+        ctx.move_to(cursor, y)
+        ctx.show_text(char)
+        cursor += ctx.text_extents(char)[4] + tracking
+
+
+def _cairo_show_function_text(
+    ctx: Any,
+    cairo: Any,
+    display: str,
+    *,
+    x: float,
+    y: float,
+    size: float,
+    accent: bool,
+    use_retained_font: bool,
+) -> None:
+    """Render `s(n) ...` with italic `s`, house kerning, and optional crimson value accent."""
+    func, mid, value = _split_function_display(display)
+    cursor = x
+    if func:
+        _select_cairo_font(
+            ctx, cairo, size=size, italic=True, use_retained_font=use_retained_font
+        )
+        ctx.set_source_rgb(*_INK_RGB)
+        ctx.move_to(cursor, y)
+        ctx.show_text(func)
+        cursor += ctx.text_extents(func)[4] + size * SUMMARY_ITALIC_KERN
+        _select_cairo_font(
+            ctx, cairo, size=size, italic=False, use_retained_font=use_retained_font
+        )
+        if accent and value:
+            ctx.set_source_rgb(*_INK_RGB)
+            ctx.move_to(cursor, y)
+            ctx.show_text(mid)
+            cursor += ctx.text_extents(mid)[4]
+            ctx.set_source_rgb(*_ACCENT_RGB)
+            ctx.move_to(cursor, y)
+            ctx.show_text(value)
+        else:
+            ctx.set_source_rgb(*_INK_RGB)
+            ctx.move_to(cursor, y)
+            ctx.show_text(mid + value)
+    else:
+        _select_cairo_font(
+            ctx, cairo, size=size, italic=False, use_retained_font=use_retained_font
+        )
+        ctx.set_source_rgb(*_INK_RGB)
+        ctx.move_to(cursor, y)
+        ctx.show_text(display)
+
+
 def _cairo_draw_information_block(
     ctx: Any,
     cairo: Any,
@@ -1544,30 +1956,35 @@ def _cairo_draw_information_block(
     left = layout.info_left
     top = layout.info_top
     title_size = POSTER_TITLE_SIZE * s
+    subtitle_size = POSTER_BODY_SIZE * 1.12 * s
     problem_size = POSTER_PROBLEM_SIZE * s
     body_size = POSTER_BODY_SIZE * s
     body_pitch = POSTER_BODY_LINE_PITCH * s
     problem_pitch = POSTER_PROBLEM_LINE_PITCH * s
     section_gap = body_size * 2.2
 
-    # Title.
+    # Monumental tracked title matching known-best-1-324.
     title_y = top + title_size
     _select_cairo_font(ctx, cairo, size=title_size, use_retained_font=use_retained_font)
     ctx.set_source_rgb(*_INK_RGB)
-    ctx.move_to(left, title_y)
-    ctx.show_text(POSTER_TITLE)
-
-    # Subtitle.
-    subtitle_y = title_y + body_pitch * 1.15
-    subtitle = (
-        f"n = 1\u2013{bundle.max_n} ({layout.rows}\u00d7{layout.columns} triangle, "
-        f"{bundle.total_squares:,} unit squares; {bundle.non_grid_cases} non-grid, "
-        f"{bundle.grid_cases} canonical grid)"
+    _cairo_show_tracked_text(
+        ctx, POSTER_TITLE, x=left, y=title_y, tracking=POSTER_TITLE_TRACKING * s
     )
-    _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
+
+    # Clean range subtitle (italic n, muted slate).
+    subtitle_y = title_y + body_pitch * 1.25
     ctx.set_source_rgb(*_LABEL_MUTED_RGB)
+    _select_cairo_font(
+        ctx, cairo, size=subtitle_size, italic=True, use_retained_font=use_retained_font
+    )
     ctx.move_to(left, subtitle_y)
-    ctx.show_text(subtitle)
+    ctx.show_text("n")
+    sub_cursor = left + ctx.text_extents("n")[4] + subtitle_size * SUMMARY_ITALIC_KERN
+    _select_cairo_font(
+        ctx, cairo, size=subtitle_size, italic=False, use_retained_font=use_retained_font
+    )
+    ctx.move_to(sub_cursor, subtitle_y)
+    ctx.show_text(f" = 1 to {bundle.max_n:,}")
 
     # Problem explainer with italic s and n.
     y = subtitle_y + section_gap
@@ -1592,119 +2009,108 @@ def _cairo_draw_information_block(
             prev_italic = italic
         y += problem_pitch
 
-    # Legend.
-    y += section_gap * 0.65
+    # Two-column 8-item legend matching known-best-1-324.
+    y += section_gap * 0.85
+    legend_top_y = y
     badge_size = body_size * 0.96
-    swatch_size = body_size * 0.96
+    swatch_size = body_size
     mark_gap = POSTER_LEGEND_SWATCH_GAP * s
     angles, shades = _legend_palette_swatches()
+    left_rows, right_rows = _legend_columns(bundle)
 
-    _cairo_draw_badge(
-        ctx,
-        cairo,
-        "O",
-        x=left,
-        top=y - badge_size * 0.82,
-        size=badge_size,
-        solid=True,
-        use_retained_font=use_retained_font,
+    _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
+    left_col_width = max(
+        badge_size + mark_gap + ctx.text_extents(label_text)[4]
+        for _glyph, _solid, label_text in left_rows
     )
-    _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
-    ctx.set_source_rgb(*_INK_RGB)
-    ctx.move_to(left + badge_size + mark_gap, y)
-    ctx.show_text(f"proved optimal ({bundle.proved_optimal_cases} of {bundle.max_n})")
-    y += body_pitch
+    right_col_x = left + left_col_width + POSTER_LEGEND_COLUMN_GAP * s
 
-    _cairo_draw_badge(
-        ctx,
-        cairo,
-        "=",
-        x=left,
-        top=y - badge_size * 0.82,
-        size=badge_size,
-        solid=False,
-        use_retained_font=use_retained_font,
-    )
-    _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
-    ctx.set_source_rgb(*_INK_RGB)
-    ctx.move_to(left + badge_size + mark_gap, y)
-    ctx.show_text(f"canonical integer grid ({bundle.grid_cases} of {bundle.max_n})")
-    y += body_pitch
-
-    # Angle hue swatches.
-    swatch_top = y - swatch_size * 0.82
-    cursor = left
-    for fill_hex, label in angles:
-        ctx.set_source_rgb(*_hex_to_rgb(fill_hex))
-        ctx.rectangle(cursor, swatch_top, swatch_size, swatch_size)
-        ctx.fill()
-        ctx.set_source_rgb(*_BORDER_RGB)
-        ctx.set_line_width(1.6 * s)
-        ctx.rectangle(cursor, swatch_top, swatch_size, swatch_size)
-        ctx.stroke()
-        if label:
-            _select_cairo_font(
-                ctx, cairo, size=body_size * 0.52, use_retained_font=use_retained_font
-            )
-            xb, yb, tw, th, _xa, _ya = ctx.text_extents(label)
-            ctx.set_source_rgb(*_hex_to_rgb(_swatch_text_hex(fill_hex, label)))
-            ctx.move_to(
-                cursor + (swatch_size - tw) / 2.0 - xb,
-                swatch_top + (swatch_size - th) / 2.0 - yb,
-            )
-            ctx.show_text(label)
-        cursor += swatch_size
-    _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
-    ctx.set_source_rgb(*_INK_RGB)
-    ctx.move_to(cursor + mark_gap, y)
-    ctx.show_text("colors indicate distinct tilt angles")
-    y += body_pitch
-
-    # Contact shade swatches.
-    swatch_top = y - swatch_size * 0.82
-    cursor = left
-    for fill_hex, label in shades:
-        ctx.set_source_rgb(*_hex_to_rgb(fill_hex))
-        ctx.rectangle(cursor, swatch_top, swatch_size, swatch_size)
-        ctx.fill()
-        ctx.set_source_rgb(*_BORDER_RGB)
-        ctx.set_line_width(1.6 * s)
-        ctx.rectangle(cursor, swatch_top, swatch_size, swatch_size)
-        ctx.stroke()
-        _select_cairo_font(
-            ctx, cairo, size=body_size * 0.56, use_retained_font=use_retained_font
+    for idx, (glyph, solid, label_text) in enumerate(left_rows):
+        row_y = legend_top_y + idx * body_pitch
+        _cairo_draw_badge(
+            ctx,
+            cairo,
+            glyph,
+            x=left,
+            top=row_y - badge_size * 0.82,
+            size=badge_size,
+            solid=solid,
+            use_retained_font=use_retained_font,
         )
-        xb, yb, tw, th, _xa, _ya = ctx.text_extents(label)
-        ctx.set_source_rgb(*_hex_to_rgb(_swatch_text_hex(fill_hex, label)))
-        ctx.move_to(
-            cursor + (swatch_size - tw) / 2.0 - xb,
-            swatch_top + (swatch_size - th) / 2.0 - yb,
-        )
-        ctx.show_text(label)
-        cursor += swatch_size
-    _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
-    ctx.set_source_rgb(*_INK_RGB)
-    ctx.move_to(cursor + mark_gap, y)
-    ctx.show_text("shade indicates number of full-side contacts")
+        _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
+        ctx.set_source_rgb(*_INK_RGB)
+        ctx.move_to(left + badge_size + mark_gap, row_y)
+        ctx.show_text(label_text)
 
-    # Credits, data date, dimensions, project link.
-    y += section_gap
+    for idx, (kind, label_text) in enumerate(right_rows):
+        row_y = legend_top_y + idx * body_pitch
+        if kind in {"angles", "shades"}:
+            swatch_list = angles if kind == "angles" else shades
+            swatch_top = row_y - swatch_size * 0.78
+            cursor = right_col_x
+            label_ratio = 0.50 if kind == "angles" else 0.56
+            for fill_hex, swatch_label in swatch_list:
+                ctx.set_source_rgb(*_hex_to_rgb(fill_hex))
+                ctx.rectangle(cursor, swatch_top, swatch_size, swatch_size)
+                ctx.fill_preserve()
+                ctx.set_source_rgb(*_BORDER_RGB)
+                ctx.set_line_width(1.6 * s)
+                ctx.stroke()
+                if swatch_label:
+                    _select_cairo_font(
+                        ctx,
+                        cairo,
+                        size=body_size * label_ratio,
+                        use_retained_font=use_retained_font,
+                    )
+                    xb, yb, tw, th, _xa, _ya = ctx.text_extents(swatch_label)
+                    ctx.set_source_rgb(*_hex_to_rgb(_swatch_text_hex(fill_hex, swatch_label)))
+                    ctx.move_to(
+                        cursor + (swatch_size - tw) / 2.0 - xb,
+                        swatch_top + (swatch_size - th) / 2.0 - yb,
+                    )
+                    ctx.show_text(swatch_label)
+                cursor += swatch_size
+            _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
+            ctx.set_source_rgb(*_INK_RGB)
+            ctx.move_to(cursor + mark_gap, row_y)
+            ctx.show_text(label_text)
+        elif kind == "recent":
+            _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
+            ctx.set_source_rgb(*_ACCENT_RGB)
+            ctx.move_to(right_col_x, row_y)
+            ctx.show_text("recent result")
+            recent_advance = ctx.text_extents("recent result")[4]
+            ctx.set_source_rgb(*_INK_RGB)
+            ctx.move_to(right_col_x + recent_advance, row_y)
+            ctx.show_text(label_text)
+        else:
+            _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
+            ctx.set_source_rgb(*_INK_RGB)
+            ctx.move_to(right_col_x, row_y)
+            ctx.show_text(label_text)
+
+    # Editorial footer paragraphs matching known-best-1-324 cadence.
+    y = legend_top_y + len(left_rows) * body_pitch + section_gap * 0.9
     stamp_text = (
         f"{_format_human_date(bundle.data_date)} \u00b7 "
         f"{layout.width_in:.2f} \u00d7 {layout.height_in:.2f} in"
     )
-    footer_lines = (
-        (POSTER_REGULARIZATION_LINE, _LABEL_MUTED_RGB),
-        (POSTER_DIAGRAM_CREDIT, _INK_RGB),
-        (stamp_text, _INK_RGB),
-        (f"{POSTER_PROJECT_NAME} \u00b7 {POSTER_REPOSITORY}", _INK_RGB),
+    paragraphs: tuple[tuple[str, ...], ...] = (
+        POSTER_REGULARIZATION_LINES,
+        _provenance_lines(bundle),
+        (POSTER_DIAGRAM_CREDIT, stamp_text),
+        (POSTER_PROJECT_NAME, POSTER_REPOSITORY),
     )
     _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
-    for text, rgb in footer_lines:
-        ctx.set_source_rgb(*rgb)
-        ctx.move_to(left, y)
-        ctx.show_text(text)
-        y += body_pitch
+    ctx.set_source_rgb(*_INK_RGB)
+    for para_idx, lines in enumerate(paragraphs):
+        if para_idx > 0:
+            y += section_gap * 0.72
+        for text in lines:
+            ctx.move_to(left, y)
+            ctx.show_text(text)
+            y += body_pitch
 
 
 def _draw_poster_cairo(
@@ -1773,6 +2179,8 @@ def _draw_poster_cairo(
         ctx.rectangle(px, py, SUMMARY_PACKING_SIZE, SUMMARY_PACKING_SIZE)
         ctx.fill()
 
+        sq_stroke = square_stroke_width(case.side)
+
         if case.grid:
             rects_by_shade = canonical_grid_shade_rects(case.n, case.k, SUMMARY_PACKING_SIZE)
             for shade_idx in sorted(rects_by_shade):
@@ -1786,8 +2194,11 @@ def _draw_poster_cairo(
                     case.n, case.k, SUMMARY_PACKING_SIZE
                 )
                 if horizontals or verticals:
-                    ctx.set_source_rgba(*_BORDER_RGB, stroke_alpha)
-                    ctx.set_line_width(SUMMARY_SQUARE_STROKE)
+                    if stroke_alpha >= 0.999:
+                        ctx.set_source_rgb(*_BORDER_RGB)
+                    else:
+                        ctx.set_source_rgba(*_BORDER_RGB, stroke_alpha)
+                    ctx.set_line_width(sq_stroke)
                     for y, x0, length in horizontals:
                         ctx.move_to(px + x0, py + y)
                         ctx.line_to(px + x0 + length, py + y)
@@ -1806,8 +2217,6 @@ def _draw_poster_cairo(
             polys_by_color: dict[
                 int, list[tuple[float, float, float, float, float, float]]
             ] = {}
-            all_rects: list[tuple[float, float]] = []
-            all_polys: list[tuple[float, float, float, float, float, float]] = []
 
             for cx_q, cy_q, theta_q, color_idx, sq_flags in shard.iter_case_records(
                 case.offset or 0, case.n
@@ -1815,10 +2224,7 @@ def _draw_poster_cairo(
                 tx = px + cx_q * inv_coord_base
                 ty = py + SUMMARY_PACKING_SIZE - cy_q * inv_coord_base
                 if (sq_flags & SQ_FLAG_AXIS_ALIGNED) != 0 or theta_q == 0:
-                    entry_r = (tx - half, ty - half)
-                    rects_by_color.setdefault(color_idx, []).append(entry_r)
-                    if draw_square_stroke:
-                        all_rects.append(entry_r)
+                    rects_by_color.setdefault(color_idx, []).append((tx - half, ty - half))
                 else:
                     theta = theta_q * angle_scale
                     c = math.cos(theta)
@@ -1829,10 +2235,12 @@ def _draw_poster_cairo(
                     vy = c * unit
                     x0 = tx - 0.5 * (ux + vx)
                     y0 = ty - 0.5 * (uy + vy)
-                    entry_p = (x0, y0, ux, uy, vx, vy)
-                    polys_by_color.setdefault(color_idx, []).append(entry_p)
-                    if draw_square_stroke:
-                        all_polys.append(entry_p)
+                    polys_by_color.setdefault(color_idx, []).append((x0, y0, ux, uy, vx, vy))
+
+            stroke_this_tile = draw_square_stroke and stroke_alpha > 0.02
+            if stroke_this_tile:
+                ctx.set_line_width(sq_stroke)
+                ctx.set_line_join(cairo.LINE_JOIN_ROUND)
 
             color_indices = sorted(set(rects_by_color) | set(polys_by_color))
             for color_idx in color_indices:
@@ -1841,7 +2249,6 @@ def _draw_poster_cairo(
                     if color_idx < len(bundle.palette_rgb)
                     else bundle.grid_shades_rgb[0]
                 )
-                ctx.set_source_rgb(*rgb)
                 for rx, ry in rects_by_color.get(color_idx, ()):
                     ctx.rectangle(rx, ry, unit, unit)
                 for x0, y0, ux, uy, vx, vy in polys_by_color.get(color_idx, ()):
@@ -1850,21 +2257,16 @@ def _draw_poster_cairo(
                     ctx.rel_line_to(vx, vy)
                     ctx.rel_line_to(-ux, -uy)
                     ctx.close_path()
-                ctx.fill()
-
-            if draw_square_stroke and stroke_alpha > 0.02:
-                ctx.set_source_rgba(*_BORDER_RGB, stroke_alpha)
-                ctx.set_line_width(SUMMARY_SQUARE_STROKE)
-                ctx.set_line_join(cairo.LINE_JOIN_ROUND)
-                for rx, ry in all_rects:
-                    ctx.rectangle(rx, ry, unit, unit)
-                for x0, y0, ux, uy, vx, vy in all_polys:
-                    ctx.move_to(x0, y0)
-                    ctx.rel_line_to(ux, uy)
-                    ctx.rel_line_to(vx, vy)
-                    ctx.rel_line_to(-ux, -uy)
-                    ctx.close_path()
-                ctx.stroke()
+                ctx.set_source_rgb(*rgb)
+                if stroke_this_tile:
+                    ctx.fill_preserve()
+                    if stroke_alpha >= 0.999:
+                        ctx.set_source_rgb(*_BORDER_RGB)
+                    else:
+                        ctx.set_source_rgba(*_BORDER_RGB, stroke_alpha)
+                    ctx.stroke()
+                else:
+                    ctx.fill()
 
         # Crisp container outline.
         ctx.set_source_rgb(*_BORDER_RGB)
@@ -1880,25 +2282,54 @@ def _draw_poster_cairo(
             ctx.set_source_rgb(*_LABEL_MUTED_RGB)
             ctx.move_to(px, tile.card_y + SUMMARY_LABEL_BASELINE)
             ctx.show_text(str(case.n))
-            if case.proved_optimal:
+            badge_x = px + SUMMARY_PACKING_SIZE - SUMMARY_BADGE_SIZE
+            for glyph, solid in reversed(case.badges):
                 _cairo_draw_badge(
                     ctx,
                     cairo,
-                    "O",
-                    x=px + SUMMARY_PACKING_SIZE - SUMMARY_BADGE_SIZE,
+                    glyph,
+                    x=badge_x,
                     top=tile.card_y + badge_offset_y,
                     size=SUMMARY_BADGE_SIZE,
-                    solid=True,
+                    solid=solid,
                     use_retained_font=use_retained_font,
                 )
+                badge_x -= SUMMARY_BADGE_SIZE + SUMMARY_BADGE_GAP
 
         if draw_card_bound:
-            _select_cairo_font(
-                ctx, cairo, size=SUMMARY_SMALL_SIZE, use_retained_font=use_retained_font
+            _cairo_show_function_text(
+                ctx,
+                cairo,
+                case.side_display,
+                x=px,
+                y=tile.card_y + SUMMARY_BOUND_BASELINE,
+                size=SUMMARY_SMALL_SIZE,
+                accent=case.recent_upper,
+                use_retained_font=use_retained_font,
             )
-            ctx.set_source_rgb(*_INK_RGB)
-            ctx.move_to(px, tile.card_y + SUMMARY_BOUND_BASELINE)
-            ctx.show_text(case.side_display)
+            if case.degree is not None and case.degree >= 2:
+                deg_text = f"deg {case.degree}"
+                _select_cairo_font(
+                    ctx, cairo, size=SUMMARY_SMALL_SIZE, use_retained_font=use_retained_font
+                )
+                ctx.set_source_rgb(*_INK_RGB)
+                deg_advance = ctx.text_extents(deg_text)[4]
+                ctx.move_to(
+                    px + SUMMARY_PACKING_SIZE - deg_advance,
+                    tile.card_y + SUMMARY_BOUND_BASELINE,
+                )
+                ctx.show_text(deg_text)
+            if case.lower_display is not None:
+                _cairo_show_function_text(
+                    ctx,
+                    cairo,
+                    case.lower_display,
+                    x=px,
+                    y=tile.card_y + SUMMARY_LOWER_BASELINE,
+                    size=SUMMARY_SMALL_SIZE,
+                    accent=case.recent_lower,
+                    use_retained_font=use_retained_font,
+                )
 
     if draw_markers and layout.grid_markers:
         _select_cairo_font(
@@ -2159,6 +2590,7 @@ def render_poster(
     png_width: int = DEFAULT_PNG_WIDTH,
     receipt_path: Path | None = None,
     svg_decimals: int = DEFAULT_SVG_DECIMALS,
+    frontier_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Render requested poster formats from `bundle_dir` into `output_dir` and write receipt."""
     selected = tuple(dict.fromkeys(fmt.lower() for fmt in formats))
@@ -2166,7 +2598,12 @@ def render_poster(
     if unknown:
         raise ValueError(f"unsupported poster format(s): {', '.join(unknown)}")
 
-    bundle = load_pose_bundle(bundle_dir, max_n=max_n, data_date=data_date)
+    bundle = load_pose_bundle(
+        bundle_dir,
+        max_n=max_n,
+        data_date=data_date,
+        frontier_dir=frontier_dir,
+    )
     layout = compute_poster_layout(
         bundle.max_n,
         grid_flags=[case.grid for case in bundle.cases],
@@ -2218,6 +2655,10 @@ def render_poster(
         "grid_cases": bundle.grid_cases,
         "non_grid_cases": bundle.non_grid_cases,
         "proved_optimal_cases": bundle.proved_optimal_cases,
+        "exact_value_cases": bundle.exact_value_cases,
+        "only_numerical_cases": bundle.only_numerical_cases,
+        "known_rigid_cases": bundle.known_rigid_cases,
+        "recent_result_cases": bundle.recent_result_cases,
         "data_date": bundle.data_date,
         "bundle_sha256": bundle.bundle_sha256,
         "dimensions": {
@@ -2248,10 +2689,16 @@ def check_poster(
     formats: Sequence[str] = DEFAULT_FORMATS,
     png_width: int = DEFAULT_PNG_WIDTH,
     receipt_path: Path | None = None,
+    frontier_dir: Path | None = None,
 ) -> list[str]:
     """Verify existing poster outputs and `poster-receipt.json` against `bundle_dir`."""
     problems: list[str] = []
-    bundle = load_pose_bundle(bundle_dir, max_n=max_n, data_date=data_date)
+    bundle = load_pose_bundle(
+        bundle_dir,
+        max_n=max_n,
+        data_date=data_date,
+        frontier_dir=frontier_dir,
+    )
     layout = compute_poster_layout(
         bundle.max_n,
         grid_flags=[case.grid for case in bundle.cases],
@@ -2408,6 +2855,12 @@ def parser() -> argparse.ArgumentParser:
         help=f"target width in pixels for the preview PNG (default {DEFAULT_PNG_WIDTH})",
     )
     command.add_argument(
+        "--frontier-dir",
+        type=Path,
+        default=None,
+        help="optional staged frontier-325-1024 directory for exactness and lower bounds",
+    )
+    command.add_argument(
         "--receipt",
         type=Path,
         default=None,
@@ -2435,6 +2888,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 formats=formats,
                 png_width=args.png_width,
                 receipt_path=args.receipt,
+                frontier_dir=args.frontier_dir,
             )
             if problems:
                 for item in problems:
@@ -2454,6 +2908,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             formats=formats,
             png_width=args.png_width,
             receipt_path=args.receipt,
+            frontier_dir=args.frontier_dir,
         )
         dims = receipt["dimensions"]
         print(

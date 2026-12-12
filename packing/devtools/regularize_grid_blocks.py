@@ -82,6 +82,7 @@ WITNESS_SCHEMA = WITNESSES / "witness.schema.yaml"
 FORBIDDEN_OUTPUT_ROOTS = (WITNESSES, ROOT / "atlas")
 
 ALGORITHM = "regularize_grid_blocks/1"
+CREDIT = "Regularized by the Squares Project (regularize_grid_blocks/1)"
 METHOD = (
     "regularize_grid_blocks/1: rigid-block 1D X/Y-lattice IRL1 LP placement with "
     "exact rational/field realization, non-regression repair, and two-route exact verification"
@@ -2023,6 +2024,7 @@ def _build_view_document(
         "kind": "regularized-view",
         "label": "regularized",
         "generator": ALGORITHM,
+        "credit": CREDIT,
         "method": METHOD,
         "side_relation": "same",
         "derived_from": ctx.witness["id"],

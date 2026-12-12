@@ -1491,6 +1491,8 @@ def overview_page(
     available_max_n: int | None = None,
     default_max_n: int | None = None,
     pose_bundle: str | None = None,
+    include_1024: bool = False,
+    poster_1024_dir: Path | None = None,
 ) -> Page:
     """A short introduction, bounded previews, papers, and links to the full pages."""
     from devtools import (  # noqa: PLC0415
@@ -1536,13 +1538,20 @@ def overview_page(
         "CHANGELOG_PREVIEW": overview_sections.changelog_preview(overview, document),
         "ATLAS_GRID": atlas_markup,
         "PAPER_CARDS": overview_sections.homepage_paper_cards(),
-        "PDF_CARDS": overview_sections.homepage_pdf_card(),
+        "PDF_CARDS": overview_sections.homepage_pdf_card(
+            include_1024=include_1024,
+            poster_1024_dir=poster_1024_dir,
+        ),
         "RECENT": overview_sections.recent_table(overview),
         "RESULTS_LINK_ATTRIBUTES": overview_sections.all_results_link_attributes(overview),
         "PROFILES": render_contributors.profile_preview(),
         "ARROW_RIGHT": overview_sections.arrow_icon("right"),
         "ARROW_DOWNLOAD": overview_sections.arrow_icon("download"),
-        "ATLAS_PDF": overview_sections.PDF_CARD_SPECS[1][0],
+        "ATLAS_PDF": (
+            overview_sections.PDF_1024_CARD_SPEC[0]
+            if include_1024
+            else overview_sections.PDF_CARD_SPECS[1][0]
+        ),
     }
     markdown = _template_markdown(OVERVIEW_ARTICLE, values)
     return kpress_page(
@@ -1827,15 +1836,22 @@ def tutorials_page() -> Page:
     )
 
 
-def posters_page() -> Page:
-    """The two packing-poster PDFs and their retained source links."""
+def posters_page(
+    *,
+    include_1024: bool = False,
+    poster_1024_dir: Path | None = None,
+) -> Page:
+    """The packing-poster PDFs and their source links (plus optional 1..1,024 poster)."""
     from devtools import overview_sections  # noqa: PLC0415
 
     markdown = _template_markdown(
         POSTERS_ARTICLE,
         {
-            "PDF_CARDS": overview_sections.pdf_cards(),
-            "PDF_NOTE": overview_sections.pdf_note(),
+            "PDF_CARDS": overview_sections.pdf_cards(
+                include_1024=include_1024,
+                poster_1024_dir=poster_1024_dir,
+            ),
+            "PDF_NOTE": overview_sections.pdf_note(include_1024=include_1024),
         },
     )
     return kpress_page(
@@ -2199,11 +2215,19 @@ def render_all(
     available_max_n: int | None = None,
     default_max_n: int | None = None,
     pose_bundle: str | None = None,
+    include_1024: bool = False,
+    poster_1024_dir: Path | None = None,
 ) -> list[Page]:
     """Every page, in a fixed order."""
     from devtools.site_documents import chapter_pages  # noqa: PLC0415
 
-    if available_max_n is None and default_max_n is None and pose_bundle is None:
+    if (
+        available_max_n is None
+        and default_max_n is None
+        and pose_bundle is None
+        and not include_1024
+        and poster_1024_dir is None
+    ):
         return [*[build() for build in PAGES.values()], *chapter_pages()]
     rendered: list[Page] = []
     for name, build in PAGES.items():
@@ -2213,6 +2237,8 @@ def render_all(
                     available_max_n=available_max_n,
                     default_max_n=default_max_n,
                     pose_bundle=pose_bundle,
+                    include_1024=include_1024,
+                    poster_1024_dir=poster_1024_dir,
                 )
             )
         elif name == "atlas.html":
@@ -2228,6 +2254,13 @@ def render_all(
                 frontier_page(
                     available_max_n=available_max_n,
                     default_max_n=default_max_n,
+                )
+            )
+        elif name == "posters.html":
+            rendered.append(
+                posters_page(
+                    include_1024=include_1024,
+                    poster_1024_dir=poster_1024_dir,
                 )
             )
         else:
@@ -2439,17 +2472,27 @@ def render_site(
     witness_manifest: Path | None = None,
     regularized_manifest: Path | None = None,
     case_workers: int = 8,
+    include_1024: bool = False,
+    poster_1024_dir: Path | None = None,
 ) -> list[Page]:
     """Every page, result, case, profile and historical address this build serves."""
     from devtools.render_contributors import contributor_pages  # noqa: PLC0415
 
     all_pages = (
         render_all()
-        if (available_max_n is None and default_max_n is None and pose_bundle is None)
+        if (
+            available_max_n is None
+            and default_max_n is None
+            and pose_bundle is None
+            and not include_1024
+            and poster_1024_dir is None
+        )
         else render_all(
             available_max_n=available_max_n,
             default_max_n=default_max_n,
             pose_bundle=pose_bundle,
+            include_1024=include_1024,
+            poster_1024_dir=poster_1024_dir,
         )
     )
     all_records = (
@@ -2669,6 +2712,48 @@ def resolve_pose_bundle(
     )
 
 
+#: Staged `n = 1..1024` poster artifacts copied to site root when `--poster-1024-dir` is given.
+POSTER_1024_FILES: tuple[str, ...] = (
+    "known-best-1-1024.pdf",
+    "known-best-1-1024.svg",
+    "known-best-1-1024.png",
+)
+
+
+def load_poster_1024_files(poster_dir: Path) -> dict[str, bytes]:
+    """Read and validate `known-best-1-1024.{pdf,svg,png}` from a staged poster directory."""
+    files: dict[str, bytes] = {}
+    for name in POSTER_1024_FILES:
+        source = poster_dir / name
+        if not source.is_file():
+            raise FileNotFoundError(f"staged 1..1024 poster file missing: {source}")
+        files[name] = source.read_bytes()
+    return files
+
+
+def write_poster_1024_files(output: Path, poster_files: Mapping[str, bytes]) -> list[Path]:
+    """Write staged `known-best-1-1024.{pdf,svg,png}` files into the output site root."""
+    from kpress.output import write_bytes_atomic  # noqa: PLC0415
+
+    written: list[Path] = []
+    for name in sorted(poster_files):
+        target = output / name
+        data = poster_files[name]
+        if not target.is_file() or target.read_bytes() != data:
+            write_bytes_atomic(target, data)
+        written.append(target)
+    return written
+
+
+def stale_poster_1024_files(output: Path, poster_files: Mapping[str, bytes]) -> list[str]:
+    """Return site-relative paths of missing or drifted staged 1..1024 poster files."""
+    return [
+        name
+        for name, data in sorted(poster_files.items())
+        if not (output / name).is_file() or (output / name).read_bytes() != data
+    ]
+
+
 def write_site(
     output: Path,
     files: Sequence[Page],
@@ -2676,6 +2761,7 @@ def write_site(
     pose_bundle_dir: Path | None = None,
     pose_bundle_files: Mapping[str, bytes] | None = None,
     atlas_extra_files: Mapping[str, bytes] | None = None,
+    poster_1024_files: Mapping[str, bytes] | None = None,
 ) -> None:
     """Write `files` under `output`, with the shared assets they name under `assets/`,
     and drop any result fragment, case record file, profile, profile forwarder or asset
@@ -2725,6 +2811,8 @@ def write_site(
             data = atlas_extra_files[name]
             if not target.is_file() or target.read_bytes() != data:
                 write_bytes_atomic(target, data)
+    if poster_1024_files:
+        write_poster_1024_files(output, poster_1024_files)
     from devtools.site_urls import write_crawl_files  # noqa: PLC0415
 
     write_crawl_files(output)
@@ -2821,6 +2909,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         default=8,
         help="worker processes for rendering extended cases/325..max_n.html pages (default 8)",
     )
+    parser.add_argument(
+        "--poster-1024-dir",
+        type=Path,
+        default=None,
+        metavar="DIR",
+        help=(
+            "optional staged directory containing known-best-1-1024.{pdf,svg,png} to copy into "
+            "the site root and wire as the third PDF poster on posters.html and index.html"
+        ),
+    )
     args = parser.parse_args(argv)
     if args.check_paper_titles:
         problems = paper_title_problems()
@@ -2850,6 +2948,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         witness_dir=args.witness_dir,
         regularized_dir=args.regularized_dir,
     )
+    poster_1024_files = (
+        load_poster_1024_files(args.poster_1024_dir)
+        if args.poster_1024_dir is not None
+        else None
+    )
+    include_1024 = poster_1024_files is not None
     output = args.output.resolve()
     pages = (
         render_all()
@@ -2857,11 +2961,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             bundle.available_max_n is None
             and bundle.default_max_n is None
             and bundle.pose_bundle_url is None
+            and not include_1024
         )
         else render_all(
             available_max_n=bundle.available_max_n,
             default_max_n=bundle.default_max_n,
             pose_bundle=bundle.pose_bundle_url,
+            include_1024=include_1024,
+            poster_1024_dir=args.poster_1024_dir,
         )
     )
     fragments = result_fragments()
@@ -2946,6 +3053,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 if not (output / ATLAS_DATA_DIR / name).is_file()
                 or (output / ATLAS_DATA_DIR / name).read_bytes() != data
             ]
+        if poster_1024_files is not None:
+            stale += stale_poster_1024_files(output, poster_1024_files)
         if stale:
             print(f"stale or missing: {', '.join(stale)}", file=sys.stderr)
             return 1
@@ -2960,6 +3069,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         [*pages, *fragments, *records, *contributors, *forwarders],
         pose_bundle_files=bundle.files,
         atlas_extra_files=extra_frontier or None,
+        poster_1024_files=poster_1024_files,
     )
     for page in pages:
         print(f"wrote {output / page.name} ({len(page.html) // 1024} KB)")
@@ -2975,6 +3085,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(
             f"wrote {len(bundle.files)} pose bundle files under {output / ATLAS_DATA_DIR}/ "
             f"({bundle_bytes // 1024} KB in all)"
+        )
+    if poster_1024_files is not None:
+        poster_bytes = sum(len(data) for data in poster_1024_files.values())
+        print(
+            f"wrote {len(poster_1024_files)} staged 1..1024 poster files under {output}/ "
+            f"({poster_bytes // 1024} KB in all)"
         )
     total = sum(len(fragment.html.encode("utf-8")) for fragment in fragments)
     places = sorted({(output / fragment.name).parent for fragment in fragments})

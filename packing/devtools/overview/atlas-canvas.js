@@ -2232,6 +2232,7 @@
       !isReducedMotion();
     if (following) {
       currentSize = "xlarge";
+      stage.style.height = `${Math.max(1, window.innerHeight || 900)}px`;
     }
 
     /** @type {AtlasSize} */
@@ -3692,8 +3693,9 @@
       rangesEl.hidden = false;
     }
 
-    // Boot: fetch `meta.json` if not provided, fetch only the shard(s) needed for initial `maxN`,
-    // compute geometry, and render the first crisp frame.
+    // Boot: fetch `meta.json` if not provided, compute geometry, then load shards progressively:
+    // Stage 1 fetches shard 0 (`1..324`) first and paints rows 1..18 immediately;
+    // Stage 2 streams extended shards (`325..1024`) non-blockingly in the background.
     const ready = (async () => {
       if (meta === null) {
         const metaUrl = new URL("meta.json", new URL(bundleBase, document.baseURI)).href;
@@ -3706,9 +3708,27 @@
       currentMaxN = Math.max(1, Math.min(currentMaxN, meta.max_n));
       syncControlAttributes();
       recomputeGeometry(true);
-      await ensureShardsForMaxN(currentMaxN);
+
+      const firstShard = meta.shards[0];
+      const hasPrimary = firstShard !== undefined && firstShard.first_n <= currentMaxN;
+      const needsExtended = meta.shards.some(
+        (shardMeta, idx) => idx > 0 && shardMeta.first_n <= currentMaxN,
+      );
+      if (hasPrimary) {
+        await ensureShard(0);
+        if (!destroyed) {
+          renderFrame();
+          block.dataset.atlasCanvasStage = needsExtended ? "primary" : "complete";
+        }
+      }
+      if (needsExtended || !hasPrimary) {
+        await ensureShardsForMaxN(currentMaxN);
+        if (!destroyed) {
+          renderFrame();
+          block.dataset.atlasCanvasStage = "complete";
+        }
+      }
       if (!destroyed) {
-        renderFrame();
         block.dataset.atlasCanvasReady = "true";
       }
     })();
@@ -3797,6 +3817,7 @@
         for (const item of hiddenStatic) {
           item.el.style.display = item.prevDisplay;
         }
+        delete block.dataset.atlasCanvasStage;
         delete block.dataset.atlasCanvasReady;
         delete block.atlasCanvas;
         flushSettled();

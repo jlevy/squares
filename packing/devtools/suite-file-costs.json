@@ -381,6 +381,7 @@
     "packing/tests/test_math_startup.py": 0.298,
     "packing/tests/test_measure_atlas_views.py": 0.03,
     "packing/tests/test_measure_core.py": 0.482,
+    "packing/tests/test_measure_homepage_n1024.py": 0.201,
     "packing/tests/test_measure_release_assets.py": 1.323,
     "packing/tests/test_measure_threshold_net_refinement.py": 0.557,
     "packing/tests/test_merge_conflicts.py": 0.276,
@@ -1294,6 +1295,20 @@
           "report": "packing/devtools/suite-file-cost-admissions/n1024-coverage-2026-12-11.json",
           "provenance": {},
           "tests": 205
+        }
+      ]
+    },
+    {
+      "method": "successful-unsharded-unfiltered-whole-module-local-reports",
+      "aggregation": "per-file-geometric-mean",
+      "files": [
+        "packing/tests/test_measure_homepage_n1024.py"
+      ],
+      "reports": [
+        {
+          "report": "packing/devtools/suite-file-cost-admissions/homepage-n1024-2026-12-12.json",
+          "provenance": {},
+          "tests": 3
         }
       ]
     }

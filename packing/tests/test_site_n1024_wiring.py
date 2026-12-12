@@ -31,6 +31,7 @@ from devtools import (
 )
 from devtools import (
     check_site_scripts,
+    measure_homepage_n1024,
     preview_site,
     render_overview,
 )
@@ -196,12 +197,12 @@ def test_render_overview_n1024_wiring_assets_markup_and_script_inventory(
         )
 
         assert 'data-atlas-pose-bundle="atlas-data/"' in html_text, page_name
-        assert 'data-atlas-max-n="324"' in html_text, page_name
-        assert 'data-atlas-default-max-n="324"' in html_text, page_name
+        assert 'data-atlas-max-n="1024"' in html_text, page_name
+        assert 'data-atlas-default-max-n="1024"' in html_text, page_name
         assert 'data-atlas-available-max-n="1024"' in html_text, page_name
         assert "data-atlas-ranges" in html_text, page_name
-        assert 'data-atlas-range-tab="324" aria-selected="true"' in html_text, page_name
-        assert 'data-atlas-range-tab="1024" aria-selected="false"' in html_text, page_name
+        assert 'data-atlas-range-tab="324" aria-selected="false"' in html_text, page_name
+        assert 'data-atlas-range-tab="1024" aria-selected="true"' in html_text, page_name
         assert ">1\u2013324</button>" in html_text, page_name
         assert ">1\u20131024</button>" in html_text, page_name
 
@@ -213,15 +214,15 @@ def test_render_overview_n1024_wiring_assets_markup_and_script_inventory(
         for record in declarations
     )
 
-    # 4. `--default-max-n 1024` selects `1-1024` initially while keeping `1-324` selectable.
+    # 4. `--default-max-n 324` selects `1-324` initially while keeping `1-1024` selectable.
     flipped_atlas = render_overview.atlas_page(
         available_max_n=1024,
-        default_max_n=1024,
+        default_max_n=324,
         pose_bundle="atlas-data/",
     )
-    assert 'data-atlas-max-n="1024"' in flipped_atlas.html
-    assert 'data-atlas-range-tab="324" aria-selected="false"' in flipped_atlas.html
-    assert 'data-atlas-range-tab="1024" aria-selected="true"' in flipped_atlas.html
+    assert 'data-atlas-max-n="324"' in flipped_atlas.html
+    assert 'data-atlas-range-tab="324" aria-selected="true"' in flipped_atlas.html
+    assert 'data-atlas-range-tab="1024" aria-selected="false"' in flipped_atlas.html
 
     # 5. `resolve_pose_bundle` infers available_max_n from meta.json and rejects invalid combos.
     inferred = render_overview.resolve_pose_bundle(pose_bundle_dir=bundle_dir)
@@ -288,6 +289,7 @@ def test_live_chromium_rendered_pages_mount_canvas_and_toggle_range(
         page = wiring_browser.new_page(viewport=DESKTOP)
         errors: list[str] = []
         shard_requests: list[str] = []
+        fallback_svg_requests: list[str] = []
 
         def on_console(msg: Any) -> None:
             if msg.type == "error":
@@ -300,6 +302,8 @@ def test_live_chromium_rendered_pages_mount_canvas_and_toggle_range(
             req_url = str(req.url)
             if "/atlas-data/poses-" in req_url and req_url.endswith(".bin"):
                 shard_requests.append(req_url.rsplit("/", 1)[-1])
+            elif re.search(r"/atlas/(?:regularized|house)/n-\d+\.svg(?:$|\?)", req_url):
+                fallback_svg_requests.append(req_url)
 
         page.on("console", on_console)
         page.on("pageerror", on_pageerror)
@@ -318,53 +322,57 @@ def test_live_chromium_rendered_pages_mount_canvas_and_toggle_range(
             assert ranges.is_visible()
             tab_324 = page.locator('[data-atlas-range-tab="324"]')
             tab_1024 = page.locator('[data-atlas-range-tab="1024"]')
-            assert tab_324.get_attribute("aria-selected") == "true"
-            assert tab_1024.get_attribute("aria-selected") == "false"
-
-            page.wait_for_timeout(150)
-            info_324 = page.evaluate(INSPECT)
-            assert info_324 is not None
-            assert info_324["state"]["maxN"] == 324
-            assert info_324["state"]["availableMaxN"] == 1024
-            assert info_324["state"]["loadedShards"] == [0]
-            assert "poses-1-324.bin" in shard_requests
-            assert "poses-325-1024.bin" not in shard_requests
-            assert info_324["nonBlankPixels"] > 0
-            assert info_324["coloredPixels"] > 0
-
-            # Switch to `1-1024` via the Range tab button.
-            tab_1024.click()
-            page.locator('[data-atlas-grid][data-atlas-max-n="1024"]').wait_for(
-                state="attached", timeout=10_000
-            )
-            page.wait_for_timeout(250)
-
             assert tab_1024.get_attribute("aria-selected") == "true"
             assert tab_324.get_attribute("aria-selected") == "false"
-            if page_name == "atlas.html":
-                assert "max-n=1024" in page.url
 
+            page.wait_for_timeout(150)
             info_1024 = page.evaluate(INSPECT)
             assert info_1024 is not None
             assert info_1024["state"]["maxN"] == 1024
+            assert info_1024["state"]["availableMaxN"] == 1024
             assert info_1024["state"]["loadedShards"] == [0, 1]
+            assert "poses-1-324.bin" in shard_requests
             assert shard_requests.count("poses-325-1024.bin") == 1
+            assert fallback_svg_requests == [], (
+                f"{page_name} unexpectedly fetched fallback SVGs: {fallback_svg_requests[:5]}"
+            )
             assert info_1024["nonBlankPixels"] > 0
             assert info_1024["coloredPixels"] > 0
 
-            # Switch back to `1-324` and verify cached shard is not re-fetched.
+            # Switch to `1-324` via the Range tab button.
             tab_324.click()
             page.locator('[data-atlas-grid][data-atlas-max-n="324"]').wait_for(
                 state="attached", timeout=10_000
             )
-            page.wait_for_timeout(150)
+            page.wait_for_timeout(200)
 
             assert tab_324.get_attribute("aria-selected") == "true"
             assert tab_1024.get_attribute("aria-selected") == "false"
+            if page_name == "atlas.html":
+                assert "max-n=324" in page.url
+
+            info_324 = page.evaluate(INSPECT)
+            assert info_324 is not None
+            assert info_324["state"]["maxN"] == 324
+            assert info_324["nonBlankPixels"] > 0
+            assert info_324["coloredPixels"] > 0
+
+            # Switch back to `1-1024` and verify cached shard 1 is not re-fetched.
+            tab_1024.click()
+            page.locator('[data-atlas-grid][data-atlas-max-n="1024"]').wait_for(
+                state="attached", timeout=10_000
+            )
+            page.wait_for_timeout(150)
+
+            assert tab_1024.get_attribute("aria-selected") == "true"
+            assert tab_324.get_attribute("aria-selected") == "false"
+            if page_name == "atlas.html":
+                assert "max-n=" not in page.url
             info_back = page.evaluate(INSPECT)
             assert info_back is not None
-            assert info_back["state"]["maxN"] == 324
+            assert info_back["state"]["maxN"] == 1024
             assert shard_requests.count("poses-325-1024.bin") == 1
+            assert fallback_svg_requests == []
 
             assert errors == [], f"{page_name} reported browser errors: {errors}"
         finally:
@@ -426,6 +434,91 @@ def test_atlas_canvas_sticky_scroll_and_dark_to_light_repaint(
             assert errors == [], f"browser errors during scroll/theme check: {errors}"
         finally:
             ctx.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_homepage_n1024_progressive_two_stage_load_and_sticky_scroll(
+    rendered_n1024_site: dict[str, Any],
+    wiring_browser: Any,
+) -> None:
+    """Homepage `index.html` paints rows 1..18 crisply from shard 0 before shard 1 arrives,
+    fetches zero fallback SVG `<img>` files, and scrolls cleanly past row 32 into News."""
+    site_dir: Path = rendered_n1024_site["site_dir"]
+    server = preview_site.serve(site_dir, 0, as_pages=True)
+    try:
+        url = f"http://127.0.0.1:{server.server_port}/index.html"
+        page = wiring_browser.new_page(viewport=DESKTOP)
+        errors: list[str] = []
+        fallback_svgs: list[str] = []
+        held_routes: list[Any] = []
+
+        page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
+        page.on(
+            "console",
+            lambda msg: (
+                errors.append(f"console.error: {msg.text}") if msg.type == "error" else None
+            ),
+        )
+        page.on(
+            "request",
+            lambda req: (
+                fallback_svgs.append(str(req.url))
+                if re.search(r"/atlas/(?:regularized|house)/n-\d+\.svg(?:$|\?)", str(req.url))
+                else None
+            ),
+        )
+
+        def hold_route(route: Any) -> None:
+            held_routes.append(route)
+
+        # Hold extended shard 1 (`poses-325-1024.bin`) until after Stage 1 paint is verified.
+        page.route("**/poses-325-1024.bin", hold_route)
+
+        try:
+            page.goto(url, wait_until="domcontentloaded")
+            page.locator('[data-atlas-grid][data-atlas-canvas-stage="primary"]').wait_for(
+                state="attached", timeout=15_000
+            )
+            page.wait_for_timeout(150)
+
+            stage1 = page.evaluate(INSPECT)
+            assert stage1 is not None
+            assert stage1["state"]["maxN"] == 1024
+            assert stage1["state"]["loadedShards"] == [0]
+            assert stage1["nonBlankPixels"] > 0
+            assert stage1["coloredPixels"] > 0
+            assert fallback_svgs == [], f"fallback SVGs fetched during Stage 1: {fallback_svgs}"
+
+            # Release shard 1 and verify Stage 2 completes cleanly.
+            assert len(held_routes) == 1
+            held_routes.pop().continue_()
+            page.locator('[data-atlas-grid][data-atlas-canvas-ready="true"]').wait_for(
+                state="attached", timeout=15_000
+            )
+            page.wait_for_timeout(150)
+            stage2 = page.evaluate(INSPECT)
+            assert stage2 is not None
+            assert stage2["state"]["loadedShards"] == [0, 1]
+            assert fallback_svgs == []
+
+            # Sweep the full homepage runway from Hero through row 32 into News below.
+            scroll_probe = probe(
+                measure_homepage_n1024.PROBES,
+                "measure_homepage_n1024/scroll_and_layout",
+            )
+            scroll = page.evaluate(scroll_probe, {"steps": 36})
+            assert scroll["unpinnedInRunwayCount"] == 0, scroll["unpinnedExamples"]
+            assert scroll["reachedCase1024"] is True
+            assert scroll["anyOverlapBelowAtlas"] is False
+            assert scroll["newsVisibleAtScroll"] is True
+            assert scroll["stageUnpinnedBelowAtlas"] is True
+            assert scroll["p95WorkMs"] < 50.0, scroll
+
+            assert errors == [], f"homepage n=1024 browser errors: {errors}"
+        finally:
+            page.close()
     finally:
         server.shutdown()
         server.server_close()

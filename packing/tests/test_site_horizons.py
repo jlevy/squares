@@ -15,13 +15,18 @@ PACKING_ROOT = Path(__file__).resolve().parents[1]
 ATLAS_VIEW_NODE_TEST = PACKING_ROOT / "tests/node/overview_atlas_view/atlas-view.test.mjs"
 
 
-def test_page_horizons_keep_324_defaults_across_all_surfaces_pending_owner_decision() -> None:
-    expected_pages = {"homepage", "atlas", "frontier", "workbench"}
-    assert set(site_horizons.PAGE_HORIZONS) == expected_pages
-    for page in expected_pages:
+def test_page_horizons_default_homepage_and_atlas_to_1024_and_others_to_324() -> None:
+    expected_defaults = {
+        "homepage": 1024,
+        "atlas": 1024,
+        "frontier": 324,
+        "workbench": 324,
+    }
+    assert set(site_horizons.PAGE_HORIZONS) == set(expected_defaults)
+    for page, expected_default in expected_defaults.items():
         horizon = site_horizons.PAGE_HORIZONS[page]
         assert horizon.page == page
-        assert horizon.default_max_n == 324
+        assert horizon.default_max_n == expected_default
         assert horizon.available_max_n == 1024
         assert horizon.range_stops == (324, 1024)
         assert horizon.allow_toggle is True
@@ -29,27 +34,36 @@ def test_page_horizons_keep_324_defaults_across_all_surfaces_pending_owner_decis
 
 
 def test_resolve_page_horizon_clamps_and_computes_toggle_visibility() -> None:
-    for page in ("homepage", "atlas", "frontier", "workbench"):
+    expected_defaults = {
+        "homepage": 1024,
+        "atlas": 1024,
+        "frontier": 324,
+        "workbench": 324,
+    }
+    for page, config_default in expected_defaults.items():
         at_live = site_horizons.resolve_page_horizon(page)
         assert at_live.available_max_n == min(1024, KNOWN_BEST_CORPUS.last_n)
-        assert at_live.default_max_n == min(324, at_live.available_max_n)
+        assert at_live.default_max_n == min(config_default, at_live.available_max_n)
 
+        # Corpus = 324 always clamps cleanly to 324 with no toggle, preserving 1..324 builds.
         at_324 = site_horizons.resolve_page_horizon(page, corpus_max_n=324)
         assert at_324.default_max_n == 324
         assert at_324.available_max_n == 324
         assert at_324.range_stops == (324,)
         assert at_324.toggle_visible is False
 
+        # Corpus = 1024 honors each surface's declared default while keeping both stops.
         at_1024 = site_horizons.resolve_page_horizon(page, corpus_max_n=1024)
-        assert at_1024.default_max_n == 324
+        assert at_1024.default_max_n == config_default
         assert at_1024.available_max_n == 1024
         assert at_1024.range_stops == (324, 1024)
         assert at_1024.toggle_visible is True
 
+        # Explicit available_override = 1024 unlocks 1..1024 defaults on homepage and atlas.
         overridden = site_horizons.resolve_page_horizon(
             page, corpus_max_n=324, available_override=1024
         )
-        assert overridden.default_max_n == 324
+        assert overridden.default_max_n == config_default
         assert overridden.available_max_n == 1024
         assert overridden.range_stops == (324, 1024)
         assert overridden.toggle_visible is True
@@ -60,11 +74,17 @@ def test_resolve_page_horizon_clamps_and_computes_toggle_visibility() -> None:
     assert below.range_stops == (100,)
     assert below.toggle_visible is False
 
-    intermediate = site_horizons.resolve_page_horizon("atlas", corpus_max_n=600)
-    assert intermediate.default_max_n == 324
-    assert intermediate.available_max_n == 600
-    assert intermediate.range_stops == (324, 600)
-    assert intermediate.toggle_visible is True
+    intermediate_atlas = site_horizons.resolve_page_horizon("atlas", corpus_max_n=600)
+    assert intermediate_atlas.default_max_n == 600
+    assert intermediate_atlas.available_max_n == 600
+    assert intermediate_atlas.range_stops == (324, 600)
+    assert intermediate_atlas.toggle_visible is True
+
+    intermediate_frontier = site_horizons.resolve_page_horizon("frontier", corpus_max_n=600)
+    assert intermediate_frontier.default_max_n == 324
+    assert intermediate_frontier.available_max_n == 600
+    assert intermediate_frontier.range_stops == (324, 600)
+    assert intermediate_frontier.toggle_visible is True
 
     with pytest.raises(KeyError):
         site_horizons.resolve_page_horizon("unknown-page")
@@ -111,20 +131,30 @@ def test_atlas_grid_preserves_324_markup_and_emits_range_controls_when_extended(
     assert "data-atlas-pose-bundle" not in baseline
     assert 'data-atlas-max-n="324"' in baseline
 
-    extended = overview_sections.atlas_grid(available_max_n=1024, pose_bundle="atlas-data/")
-    assert "data-atlas-ranges" in extended
-    assert 'data-atlas-range-tab="324"' in extended
-    assert 'data-atlas-range-tab="1024"' in extended
-    assert ">1\u2013324</button>" in extended
-    assert ">1\u20131024</button>" in extended
+    for homepage_flag in (False, True):
+        extended = overview_sections.atlas_grid(
+            homepage=homepage_flag, available_max_n=1024, pose_bundle="atlas-data/"
+        )
+        assert "data-atlas-ranges" in extended
+        assert 'data-atlas-range-tab="324"' in extended
+        assert 'data-atlas-range-tab="1024"' in extended
+        assert ">1\u2013324</button>" in extended
+        assert ">1\u20131024</button>" in extended
 
-    cells_match = re.search(r'<div class="site-atlas-cells"([^>]*)>', extended)
-    assert cells_match is not None
-    attrs = cells_match[1]
-    assert 'data-atlas-max-n="324"' in attrs
-    assert 'data-atlas-default-max-n="324"' in attrs
-    assert 'data-atlas-available-max-n="1024"' in attrs
-    assert 'data-atlas-pose-bundle="atlas-data/"' in attrs
+        cells_match = re.search(r'<div class="site-atlas-cells"([^>]*)>', extended)
+        assert cells_match is not None
+        attrs = cells_match[1]
+        assert 'data-atlas-max-n="1024"' in attrs
+        assert 'data-atlas-default-max-n="1024"' in attrs
+        assert 'data-atlas-available-max-n="1024"' in attrs
+        assert 'data-atlas-pose-bundle="atlas-data/"' in attrs
+
+    explicit_324 = overview_sections.atlas_grid(
+        default_max_n=324, available_max_n=1024, pose_bundle="atlas-data/"
+    )
+    assert 'data-atlas-max-n="324"' in explicit_324
+    assert 'data-atlas-default-max-n="324"' in explicit_324
+    assert 'data-atlas-available-max-n="1024"' in explicit_324
 
     css = render_overview.SITE_CSS.read_text(encoding="utf-8")
     for selector in (

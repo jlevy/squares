@@ -2723,7 +2723,7 @@ html:has(.site-atlas-grid[data-atlas-zoom]) {
 /* kpress clips a narrow document with `overflow-x: hidden`, which makes it the scroller a
    sticky stage would pin to. Clipping it instead pins the stage to the window. */
 @container kpress-doc (max-width: 47.99rem) {
-  .kpress-doc:has(.site-atlas-grid[data-atlas-zoom]) {
+  .kpress-doc:has(.site-atlas-grid:is([data-atlas-zoom], [data-atlas-canvas-active])) {
     overflow-x: clip;
   }
 }
@@ -2816,13 +2816,22 @@ html[data-site-atlas-view="triangle"] .site-atlas-grid:where([data-atlas-grid]) 
   line-height: 1.15;
   margin-block-start: calc(var(--site-atlas-tile) * 0.04);
 }
-/* Viewport-sized Canvas 2D atlas stage when progressively enhanced with a pose bundle. */
+/* Viewport-sized Canvas 2D atlas stage when progressively enhanced with a pose bundle.
+   When scripting is active (`data-site-nav-enhanced="true"` set by pre-paint `embed.js`)
+   and a pose bundle is declared, keep static fallback SVG rows out of layout before
+   `atlas-grid.js` runs so the browser never fetches fallback SVGs or pays a 324-tile
+   initial style/layout pass. If Canvas initialization fails (`data-atlas-canvas-failed`),
+   the static fallback rows immediately reappear. */
 html .site-page .site-atlas-grid[data-atlas-canvas-active] .site-atlas-cells {
   direction: ltr;
   display: block;
   overflow: visible;
 }
-html .site-page .site-atlas-grid[data-atlas-canvas-active] .site-atlas-row {
+html .site-page .site-atlas-grid[data-atlas-canvas-active] .site-atlas-row,
+html[data-site-nav-enhanced="true"]
+  .site-page
+  .site-atlas-grid:not([data-atlas-canvas-failed]):has(.site-atlas-cells[data-atlas-pose-bundle])
+  .site-atlas-row {
   display: none;
 }
 .site-atlas-canvas-host {

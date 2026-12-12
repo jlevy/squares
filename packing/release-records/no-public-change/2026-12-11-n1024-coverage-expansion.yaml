@@ -20,6 +20,12 @@ paths:
   - packing/devtools/intake_ledger.py
   - packing/devtools/overview/embed.js
   - packing/devtools/overview_sections.py
+  - packing/devtools/probes/measure_homepage_n1024/case_target.js
+  - packing/devtools/probes/measure_homepage_n1024/instrument.js
+  - packing/devtools/probes/measure_homepage_n1024/load_report.js
+  - packing/devtools/probes/measure_homepage_n1024/scroll_and_layout.js
+  - packing/devtools/probes/measure_homepage_n1024/theme_pixels.js
+  - packing/devtools/probes/measure_homepage_n1024/types.d.ts
   - packing/devtools/register_regularized_bounds.py
   - packing/devtools/regularize_axis_components.py
   - packing/devtools/regularize_grid_slack.py
@@ -47,14 +53,16 @@ outputs:
   - papers/square-packing-methods-survey.md
 reason: >-
   Adds n = 1..1024 coverage-expansion tooling, storage sync, Canvas 2D tiled atlas
-  infrastructure, poster engine, upgraded large-n grid regularizers (regularize_grid_slack,
-  regularize_grid_blocks), and 4-digit case-path readiness while keeping the live
-  corpus at n = 1..324 and leaving all n = 11 claims, proofs, bounds, figures, and
-  prose unchanged. Against origin/main (9ba97bbb7a), devtools.compare_paper_renders
-  confirmed that paper:n11-optimality-review, paper:n11-threshold-bound-review, and
-  paper:square-packing-methods-survey are deterministic and byte-identical across all 42
-  non-HTML files (including every .md output, figure, and asset), and differ in their
-  inlined HTML shell only by the 9-line ?max-n= URL parameter guard in
-  packing/devtools/overview/embed.js, which is strictly pathname-gated to
-  /(atlas.html|index.html|frontier.html)?$ and is a complete no-op on /papers/*.html.
-  No mathematical content, table, figure, or PDF changes, and no paper version changes.
+  infrastructure, homepage n=1024 benchmark probes, poster engine, upgraded large-n grid
+  regularizers (regularize_grid_slack, regularize_grid_blocks), and 4-digit case-path
+  readiness while keeping the live corpus at n = 1..324 and leaving all n = 11 claims,
+  proofs, bounds, figures, and prose unchanged. Against origin/main (fd3acec19f),
+  devtools.compare_paper_renders confirmed that paper:n11-optimality-review,
+  paper:n11-threshold-bound-review, and paper:square-packing-methods-survey are
+  deterministic and byte-identical across all 42 non-HTML files (including every .md
+  output, figure, and asset), and differ in their inlined HTML shell only by the 9-line
+  ?max-n= URL parameter guard in packing/devtools/overview/embed.js, which is strictly
+  pathname-gated to /(atlas.html|index.html|frontier.html)?$ and is a complete no-op on
+  /papers/*.html. The measure_homepage_n1024 probes are local benchmark helpers never
+  loaded by any published paper. No mathematical content, table, figure, or PDF changes,
+  and no paper version changes.

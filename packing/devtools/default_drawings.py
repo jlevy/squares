@@ -53,8 +53,8 @@ So the record's `states` gives every count n = 1..324 what is drawn, the drawn p
 measures, the witness it was decided on (its id, its source's key, path and revision, and
 its side), the runs that decided that witness, and one state:
 
-- `regularized`: a view from Evan Daniel's regularizer, grid-slack or exact local placement
-  is drawn (`STRONG_GENERATORS`);
+- `regularized`: a view from Evan Daniel's regularizer, grid-slack, rigid-block grid
+  placement, or exact local placement is drawn (`STRONG_GENERATORS`);
 - `regular-as-published`: the house drawing has no uneven and no near-axis square, no
   strong view of the count has lapsed, and `PENDING_ALLOWED` does not hold it for the
   runs its bead owes;
@@ -238,15 +238,17 @@ RETIRED = frozenset({OWED})
 #: the intake review of 26 October 2026).
 EXEMPTION_REVIEW_DAYS = 14
 #: The generators whose drawn view makes a count `regularized`: Evan Daniel's regularizer,
-#: the grid-slack port of his placement, and exact local placement. The axis tool supplies
-#: the reference and fallback drawing (policy section 4). `regularize_local_stencil/2`
-#: (partial face-tweak patches on top of the axis view) is intentionally excluded so a
-#: partial patch cannot mask an unregularized grid as `regularized`.
+#: the grid-slack regularizer, rigid-block grid placement (`regularize_grid_blocks/1`), and
+#: exact local placement. The axis tool supplies the reference and fallback drawing (policy
+#: section 4). `regularize_local_stencil/2` (partial face-tweak patches on top of the axis
+#: view) is intentionally excluded so a partial patch cannot mask an unregularized grid as
+#: `regularized`.
 STRONG_GENERATORS = frozenset(
     {
         EVAND_GENERATOR,
         EVAND_AUTHOR_GENERATOR,
         LOCAL_STENCIL_GENERATOR,
+        "regularize_grid_blocks/1",
         "regularize_grid_slack/0",
         "regularize_grid_slack/1",
         "regularize_grid_slack/2",
