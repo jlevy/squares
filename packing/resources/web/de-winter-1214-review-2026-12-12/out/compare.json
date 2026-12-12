@@ -1,0 +1,629 @@
+{
+ "lane": "r1198",
+ "inputs": {
+  "issue-1214": {
+   "format": "evandcert",
+   "file": "n210.cert",
+   "side": "9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "side_floor_40": "14.9712106324450250532235266384320632392196",
+   "census": {
+    "squares": 210,
+    "axis_parallel": 136,
+    "turned": 74,
+    "turned_below_45_degrees": 0,
+    "turned_above_45_degrees": 74,
+    "turned_angle_range_mod_90_degrees": [
+     56.43981341967596,
+     69.20275665154207
+    ],
+    "angle_clusters_at_0.01_degrees": 22,
+    "largest_clusters_degrees_count": [
+     [
+      66.61,
+      11
+     ],
+     [
+      66.53,
+      9
+     ],
+     [
+      66.63,
+      8
+     ],
+     [
+      67.98,
+      5
+     ],
+     [
+      66.81,
+      4
+     ],
+     [
+      67.14,
+      4
+     ],
+     [
+      68.1,
+      4
+     ],
+     [
+      68.49,
+      4
+     ],
+     [
+      69.18,
+      4
+     ],
+     [
+      66.19,
+      3
+     ],
+     [
+      66.59,
+      3
+     ],
+     [
+      65.72,
+      2
+     ]
+    ]
+   }
+  },
+  "T-370": {
+   "format": "evandcert",
+   "file": "n210.cert.gz",
+   "side": "14971210662215690697676428404983383369893977942817536021190216261561265748360293/1000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "side_floor_40": "14.9712106622156906976764284049833833698939",
+   "census": {
+    "squares": 210,
+    "axis_parallel": 135,
+    "turned": 75,
+    "turned_below_45_degrees": 0,
+    "turned_above_45_degrees": 75,
+    "turned_angle_range_mod_90_degrees": [
+     56.442639417798446,
+     89.75244433000003
+    ],
+    "angle_clusters_at_0.01_degrees": 24,
+    "largest_clusters_degrees_count": [
+     [
+      66.53,
+      13
+     ],
+     [
+      66.6,
+      11
+     ],
+     [
+      66.65,
+      8
+     ],
+     [
+      67.98,
+      5
+     ],
+     [
+      66.81,
+      4
+     ],
+     [
+      67.14,
+      4
+     ],
+     [
+      68.09,
+      4
+     ],
+     [
+      68.47,
+      4
+     ],
+     [
+      69.24,
+      4
+     ],
+     [
+      66.19,
+      3
+     ],
+     [
+      68.24,
+      2
+     ],
+     [
+      56.44,
+      1
+     ]
+    ]
+   }
+  },
+  "T-317": {
+   "format": "evandcert",
+   "file": "n210.cert",
+   "side": "14971214601588191477949459822729/1000000000000000000000000000000",
+   "side_floor_40": "14.9712146015881914779494598227290000000000",
+   "census": {
+    "squares": 210,
+    "axis_parallel": 136,
+    "turned": 74,
+    "turned_below_45_degrees": 0,
+    "turned_above_45_degrees": 74,
+    "turned_angle_range_mod_90_degrees": [
+     56.48980940446562,
+     89.99527577468604
+    ],
+    "angle_clusters_at_0.01_degrees": 24,
+    "largest_clusters_degrees_count": [
+     [
+      66.57,
+      11
+     ],
+     [
+      67.97,
+      10
+     ],
+     [
+      66.5,
+      8
+     ],
+     [
+      66.7,
+      8
+     ],
+     [
+      67.03,
+      5
+     ],
+     [
+      67.13,
+      4
+     ],
+     [
+      68.39,
+      4
+     ],
+     [
+      69.65,
+      4
+     ],
+     [
+      66.13,
+      3
+     ],
+     [
+      66.6,
+      3
+     ],
+     [
+      56.49,
+      1
+     ],
+     [
+      59.01,
+      1
+     ]
+    ]
+   }
+  },
+  "T-098": {
+   "format": "evandcert",
+   "file": "n-210.cert",
+   "side": "3743250279146906435495754512617/250000000000000000000000000000",
+   "side_floor_40": "14.9730011165876257419830180504680000000000",
+   "census": {
+    "squares": 210,
+    "axis_parallel": 133,
+    "turned": 77,
+    "turned_below_45_degrees": 27,
+    "turned_above_45_degrees": 50,
+    "turned_angle_range_mod_90_degrees": [
+     4.427912606077493,
+     89.99427042204657
+    ],
+    "angle_clusters_at_0.01_degrees": 28,
+    "largest_clusters_degrees_count": [
+     [
+      72.37,
+      11
+     ],
+     [
+      26.49,
+      8
+     ],
+     [
+      25.61,
+      7
+     ],
+     [
+      25.82,
+      5
+     ],
+     [
+      72.38,
+      5
+     ],
+     [
+      73.11,
+      5
+     ],
+     [
+      71.9,
+      4
+     ],
+     [
+      68.36,
+      3
+     ],
+     [
+      71.86,
+      3
+     ],
+     [
+      72.82,
+      3
+     ],
+     [
+      24.1,
+      2
+     ],
+     [
+      25.96,
+      2
+     ]
+    ]
+   }
+  },
+  "W-known-best-n210": {
+   "format": "cbyaml",
+   "file": "n-210.yaml",
+   "side": "14971210662215690697676428404983383369893977942817536021190216261561265748360293/1000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "side_floor_40": "14.9712106622156906976764284049833833698939",
+   "census": {
+    "squares": 210,
+    "axis_parallel": 135,
+    "turned": 75,
+    "turned_below_45_degrees": 0,
+    "turned_above_45_degrees": 75,
+    "turned_angle_range_mod_90_degrees": [
+     56.442639417798446,
+     89.75244433000003
+    ],
+    "angle_clusters_at_0.01_degrees": 24,
+    "largest_clusters_degrees_count": [
+     [
+      66.53,
+      13
+     ],
+     [
+      66.6,
+      11
+     ],
+     [
+      66.65,
+      8
+     ],
+     [
+      67.98,
+      5
+     ],
+     [
+      66.81,
+      4
+     ],
+     [
+      67.14,
+      4
+     ],
+     [
+      68.09,
+      4
+     ],
+     [
+      68.47,
+      4
+     ],
+     [
+      69.24,
+      4
+     ],
+     [
+      66.19,
+      3
+     ],
+     [
+      68.24,
+      2
+     ],
+     [
+      56.44,
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "pairs": [
+  {
+   "view": "issue-1214",
+   "against": "issue-1214",
+   "side_of_against_minus_side_of_view_exact": "0",
+   "side_of_against_minus_side_of_view": "0",
+   "nearest_centres": {
+    "placements_tried": 32,
+    "best_symmetry_of_against": "identity",
+    "best_alignment": {
+     "shifted_in_x_by_side_difference": false,
+     "shifted_in_y_by_side_difference": false
+    },
+    "total_squared_distance": 0.0,
+    "runner_up": {
+     "symmetry": "identity",
+     "total_squared_distance": 0.0
+    },
+    "worst_placement_total_squared_distance": 21.243017969517577,
+    "view_squares": 210,
+    "against_squares": 210,
+    "distinct_nearest_squares_used": 210,
+    "nearest_is_one_to_one": true,
+    "view_squares_with_nearest_within": {
+     "1e-09": 210,
+     "1e-06": 210,
+     "0.001": 210,
+     "0.01": 210,
+     "0.1": 210
+    },
+    "nearest_distance_median": 0.0,
+    "nearest_distance_largest": 0.0,
+    "of_those_within_0.1": {
+     "count": 210,
+     "angle_within_1e-3_degrees": 210,
+     "angle_within_0.1_degrees": 210,
+     "angle_within_1_degree": 210
+    },
+    "turned_squares_of_view": {
+     "count": 74,
+     "nearest_within_1e-3": 74,
+     "nearest_within_0.1": 74,
+     "within_0.1_and_angle_within_1e-3_degrees": 74,
+     "within_0.1_and_angle_within_0.1_degrees": 74,
+     "within_0.1_and_angle_within_1_degree": 74
+    }
+   }
+  },
+  {
+   "view": "T-370",
+   "against": "W-known-best-n210",
+   "side_of_against_minus_side_of_view_exact": "0",
+   "side_of_against_minus_side_of_view": "0",
+   "nearest_centres": {
+    "placements_tried": 32,
+    "best_symmetry_of_against": "identity",
+    "best_alignment": {
+     "shifted_in_x_by_side_difference": false,
+     "shifted_in_y_by_side_difference": false
+    },
+    "total_squared_distance": 0.0,
+    "runner_up": {
+     "symmetry": "identity",
+     "total_squared_distance": 0.0
+    },
+    "worst_placement_total_squared_distance": 21.242075611380603,
+    "view_squares": 210,
+    "against_squares": 210,
+    "distinct_nearest_squares_used": 210,
+    "nearest_is_one_to_one": true,
+    "view_squares_with_nearest_within": {
+     "1e-09": 210,
+     "1e-06": 210,
+     "0.001": 210,
+     "0.01": 210,
+     "0.1": 210
+    },
+    "nearest_distance_median": 0.0,
+    "nearest_distance_largest": 0.0,
+    "of_those_within_0.1": {
+     "count": 210,
+     "angle_within_1e-3_degrees": 210,
+     "angle_within_0.1_degrees": 210,
+     "angle_within_1_degree": 210
+    },
+    "turned_squares_of_view": {
+     "count": 75,
+     "nearest_within_1e-3": 75,
+     "nearest_within_0.1": 75,
+     "within_0.1_and_angle_within_1e-3_degrees": 75,
+     "within_0.1_and_angle_within_0.1_degrees": 75,
+     "within_0.1_and_angle_within_1_degree": 75
+    }
+   }
+  },
+  {
+   "view": "issue-1214",
+   "against": "T-370",
+   "side_of_against_minus_side_of_view_exact": "18606666027783063604094575081671457088734706766771264936560339667989533706515682431254732529/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "side_of_against_minus_side_of_view": "2.97706656444e-8",
+   "nearest_centres": {
+    "placements_tried": 32,
+    "best_symmetry_of_against": "identity",
+    "best_alignment": {
+     "shifted_in_x_by_side_difference": true,
+     "shifted_in_y_by_side_difference": true
+    },
+    "total_squared_distance": 0.15243628497633227,
+    "runner_up": {
+     "symmetry": "identity",
+     "total_squared_distance": 0.15243628639249004
+    },
+    "worst_placement_total_squared_distance": 21.288341465767996,
+    "view_squares": 210,
+    "against_squares": 210,
+    "distinct_nearest_squares_used": 210,
+    "nearest_is_one_to_one": true,
+    "view_squares_with_nearest_within": {
+     "1e-09": 79,
+     "1e-06": 103,
+     "0.001": 166,
+     "0.01": 180,
+     "0.1": 209
+    },
+    "nearest_distance_median": 8.587766726364513e-06,
+    "nearest_distance_largest": 0.3258228158284063,
+    "of_those_within_0.1": {
+     "count": 209,
+     "angle_within_1e-3_degrees": 148,
+     "angle_within_0.1_degrees": 202,
+     "angle_within_1_degree": 207
+    },
+    "turned_squares_of_view": {
+     "count": 74,
+     "nearest_within_1e-3": 56,
+     "nearest_within_0.1": 73,
+     "within_0.1_and_angle_within_1e-3_degrees": 13,
+     "within_0.1_and_angle_within_0.1_degrees": 67,
+     "within_0.1_and_angle_within_1_degree": 71
+    }
+   }
+  },
+  {
+   "view": "issue-1214",
+   "against": "T-317",
+   "side_of_against_minus_side_of_view_exact": "2480714479015453708240185585475487720874473746753527379773084548575264350581515682431254732529/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "side_of_against_minus_side_of_view": "3.96914316642e-6",
+   "nearest_centres": {
+    "placements_tried": 32,
+    "best_symmetry_of_against": "identity",
+    "best_alignment": {
+     "shifted_in_x_by_side_difference": true,
+     "shifted_in_y_by_side_difference": true
+    },
+    "total_squared_distance": 0.5093127081563676,
+    "runner_up": {
+     "symmetry": "identity",
+     "total_squared_distance": 0.5093138738206021
+    },
+    "worst_placement_total_squared_distance": 21.368019995226458,
+    "view_squares": 210,
+    "against_squares": 210,
+    "distinct_nearest_squares_used": 210,
+    "nearest_is_one_to_one": true,
+    "view_squares_with_nearest_within": {
+     "1e-09": 82,
+     "1e-06": 82,
+     "0.001": 131,
+     "0.01": 177,
+     "0.1": 203
+    },
+    "nearest_distance_median": 3.92540692545359e-05,
+    "nearest_distance_largest": 0.41269828042214945,
+    "of_those_within_0.1": {
+     "count": 203,
+     "angle_within_1e-3_degrees": 136,
+     "angle_within_0.1_degrees": 185,
+     "angle_within_1_degree": 200
+    },
+    "turned_squares_of_view": {
+     "count": 74,
+     "nearest_within_1e-3": 22,
+     "nearest_within_0.1": 71,
+     "within_0.1_and_angle_within_1e-3_degrees": 5,
+     "within_0.1_and_angle_within_0.1_degrees": 53,
+     "within_0.1_and_angle_within_1_degree": 68
+    }
+   }
+  },
+  {
+   "view": "issue-1214",
+   "against": "T-098",
+   "side_of_against_minus_side_of_view_exact": "1119052589125430474682132522460475487720874473746753527379773084548575264350581515682431254732529/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "side_of_against_minus_side_of_view": "1.79048414260e-3",
+   "nearest_centres": {
+    "placements_tried": 32,
+    "best_symmetry_of_against": "identity",
+    "best_alignment": {
+     "shifted_in_x_by_side_difference": false,
+     "shifted_in_y_by_side_difference": false
+    },
+    "total_squared_distance": 6.681666690699953,
+    "runner_up": {
+     "symmetry": "identity",
+     "total_squared_distance": 6.682905392313465
+    },
+    "worst_placement_total_squared_distance": 21.352010324815176,
+    "view_squares": 210,
+    "against_squares": 210,
+    "distinct_nearest_squares_used": 205,
+    "nearest_is_one_to_one": false,
+    "view_squares_with_nearest_within": {
+     "1e-09": 16,
+     "1e-06": 16,
+     "0.001": 19,
+     "0.01": 91,
+     "0.1": 155
+    },
+    "nearest_distance_median": 0.022476177830245032,
+    "nearest_distance_largest": 0.7894697513539716,
+    "of_those_within_0.1": {
+     "count": 155,
+     "angle_within_1e-3_degrees": 121,
+     "angle_within_0.1_degrees": 122,
+     "angle_within_1_degree": 123
+    },
+    "turned_squares_of_view": {
+     "count": 74,
+     "nearest_within_1e-3": 0,
+     "nearest_within_0.1": 30,
+     "within_0.1_and_angle_within_1e-3_degrees": 0,
+     "within_0.1_and_angle_within_0.1_degrees": 0,
+     "within_0.1_and_angle_within_1_degree": 0
+    }
+   }
+  },
+  {
+   "view": "T-370",
+   "against": "T-317",
+   "side_of_against_minus_side_of_view_exact": "3939372500780273031417745616630106022057182463978809783738438734251639707/1000000000000000000000000000000000000000000000000000000000000000000000000000000",
+   "side_of_against_minus_side_of_view": "3.93937250078e-6",
+   "nearest_centres": {
+    "placements_tried": 32,
+    "best_symmetry_of_against": "identity",
+    "best_alignment": {
+     "shifted_in_x_by_side_difference": true,
+     "shifted_in_y_by_side_difference": true
+    },
+    "total_squared_distance": 0.2483830412146351,
+    "runner_up": {
+     "symmetry": "identity",
+     "total_squared_distance": 0.24838401074412728
+    },
+    "worst_placement_total_squared_distance": 21.32088343901762,
+    "view_squares": 210,
+    "against_squares": 210,
+    "distinct_nearest_squares_used": 210,
+    "nearest_is_one_to_one": true,
+    "view_squares_with_nearest_within": {
+     "1e-09": 79,
+     "1e-06": 79,
+     "0.001": 129,
+     "0.01": 168,
+     "0.1": 206
+    },
+    "nearest_distance_median": 0.0001020316460529358,
+    "nearest_distance_largest": 0.26946469264654754,
+    "of_those_within_0.1": {
+     "count": 206,
+     "angle_within_1e-3_degrees": 137,
+     "angle_within_0.1_degrees": 185,
+     "angle_within_1_degree": 205
+    },
+    "turned_squares_of_view": {
+     "count": 75,
+     "nearest_within_1e-3": 23,
+     "nearest_within_0.1": 74,
+     "within_0.1_and_angle_within_1e-3_degrees": 5,
+     "within_0.1_and_angle_within_0.1_degrees": 53,
+     "within_0.1_and_angle_within_1_degree": 73
+    }
+   }
+  }
+ ]
+}

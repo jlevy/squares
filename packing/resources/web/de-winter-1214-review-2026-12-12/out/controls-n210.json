@@ -1,0 +1,4769 @@
+{
+ "lane": "r1214",
+ "expected_n": 210,
+ "records": 102,
+ "as_expected": 78,
+ "probes": 24,
+ "unexpected": 0,
+ "cpu_seconds": 183.5,
+ "controls": [
+  {
+   "id": "K1",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "the pair of least positive margin, squares 160 and 170, margin 1.00000000e-74: square 170 moved to 1e-30 past contact",
+   "expected": "refused by A and B, naming the pair",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21944,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 201,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      160,
+      170,
+      "-1.00000000e-30",
+      "-1.00000000e-30"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      160,
+      170,
+      "1.98468850e-30"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     148,
+     149
+    ],
+    "one_minus_lambda_star": "-1.00000000e-30"
+   }
+  },
+  {
+   "id": "K1",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "the pair of least positive margin, squares 160 and 170, margin 1.00000000e-74: square 170 moved to contact",
+   "expected": "accepted, the pair touching",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21944,
+     "touching": 1,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     148,
+     149
+    ],
+    "one_minus_lambda_star": "0"
+   },
+   "note": "touching pairs 0 -> 1"
+  },
+  {
+   "id": "K1",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "the middle pair of those with positive margin below 1e-9, squares 81 and 92, margin 1.00000000e-74: square 92 moved to 1e-30 past contact",
+   "expected": "refused by A and B, naming the pair",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21741,
+     "clip_zero": 202,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      81,
+      92,
+      "-1.00000000e-30",
+      "-1.00000000e-30"
+     ],
+     [
+      82,
+      92,
+      "-1.00000000e-30",
+      "-1.00000000e-30"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      81,
+      92,
+      "6.35886558e-32"
+     ],
+     [
+      82,
+      92,
+      "1.93641134e-30"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-1.00000000e-30"
+   }
+  },
+  {
+   "id": "K1",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "the middle pair of those with positive margin below 1e-9, squares 81 and 92, margin 1.00000000e-74: square 92 moved to contact",
+   "expected": "accepted, the pair touching",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21943,
+     "touching": 2,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "0"
+   },
+   "note": "touching pairs 0 -> 2"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 1 moved 1e-6 along +x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21741,
+     "clip_zero": 202,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      1,
+      13,
+      "-9.99999999e-7",
+      "-9.99999999e-7"
+     ],
+     [
+      1,
+      133,
+      "-9.99999999e-7",
+      "-9.99999999e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      13,
+      "1.99992983e-6"
+     ],
+     [
+      1,
+      133,
+      "7.01674844e-11"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-1.00000100e-6"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 1 moved 1e-6 along -x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 1,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [
+     [
+      1,
+      "left",
+      "-9.99999999e-7"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.00000400e-6"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 1 moved 1e-6 along +y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "free to move 1e-6 in this direction"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 1 moved 1e-6 along -y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "free to move 1e-6 in this direction"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 106 moved 1e-6 along +x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "free to move 1e-6 in this direction"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 106 moved 1e-6 along -x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "free to move 1e-6 in this direction"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 106 moved 1e-6 along +y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21944,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21742,
+     "clip_zero": 202,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      106,
+      120,
+      "-9.99999999e-7",
+      "-9.99999999e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      106,
+      120,
+      "1.16579065e-6"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-1.00000100e-6"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 106 moved 1e-6 along -y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 1,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [
+     [
+      106,
+      "bottom",
+      "-9.99999999e-7"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.00000400e-6"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 210 moved 1e-6 along +x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 200,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      188,
+      210,
+      "-9.17931095e-7",
+      "-9.17931095e-7"
+     ],
+     [
+      209,
+      210,
+      "-3.55436457e-7",
+      "-3.55436457e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      188,
+      210,
+      "1.89252270e-11"
+     ],
+     [
+      209,
+      210,
+      "6.87632245e-7"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-8.98359742e-7"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 210 moved 1e-6 along -x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 200,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      75,
+      210,
+      "-3.55436457e-7",
+      "-3.55436457e-7"
+     ],
+     [
+      206,
+      210,
+      "-9.30327720e-7",
+      "-9.30327720e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      75,
+      210,
+      "3.80267773e-13"
+     ],
+     [
+      206,
+      210,
+      "7.14783072e-11"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-9.24763231e-7"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 210 moved 1e-6 along +y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 200,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      206,
+      210,
+      "-3.66729236e-7",
+      "-3.66729236e-7"
+     ],
+     [
+      209,
+      210,
+      "-9.34700446e-7",
+      "-9.34700446e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      206,
+      210,
+      "1.11069138e-11"
+     ],
+     [
+      209,
+      210,
+      "1.80828189e-6"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-9.34701320e-7"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "square 210 moved 1e-6 along -y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 200,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      75,
+      210,
+      "-9.34700446e-7",
+      "-9.34700446e-7"
+     ],
+     [
+      188,
+      210,
+      "-3.96739843e-7",
+      "-3.96739843e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      75,
+      210,
+      "2.62972586e-12"
+     ],
+     [
+      188,
+      210,
+      "3.53535125e-12"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-8.16284133e-7"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K2",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "side lowered to the extent minus 1e-30",
+   "expected": "refused by a wall",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 26,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [
+     [
+      12,
+      "top",
+      "-1.00000000e-30"
+     ],
+     [
+      19,
+      "top",
+      "-1.00000000e-30"
+     ],
+     [
+      24,
+      "top",
+      "-1.00000000e-30"
+     ],
+     [
+      27,
+      "top",
+      "-1.00000000e-30"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.00000000e-30"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "side lowered to the extent (side minus 1.00000000e-74)",
+   "expected": "accepted",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 26,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "0"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "tangent-cert",
+   "kind": "probe",
+   "what": "side lowered by one unit of its denominator (1.60000000e-99)",
+   "expected": "VALID, since the slack to the extent is 1.00000000e-74",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "side lowered by 1e-9",
+   "expected": "refused by a wall",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 26,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [
+     [
+      12,
+      "top",
+      "-9.99999999e-10"
+     ],
+     [
+      19,
+      "top",
+      "-9.99999999e-10"
+     ],
+     [
+      24,
+      "top",
+      "-9.99999999e-10"
+     ],
+     [
+      27,
+      "top",
+      "-9.99999999e-10"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.00000000e-9"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "side raised to the issue's decimal 14.971210632446",
+   "expected": "accepted with the same pairs",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "centres and side contracted by lambda* = 1 - 9.99999999e-75",
+   "expected": "accepted",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21944,
+     "touching": 1,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.44523171e-99",
+     33,
+     193
+    ],
+    "one_minus_lambda_star": "0"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "centres and side contracted by lambda* - 1e-30",
+   "expected": "refused",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21441,
+     "touching": 0,
+     "overlap": 504
+    },
+    "method_b": {
+     "bbox": 21356,
+     "clip_zero": 85,
+     "clip_positive": 504
+    },
+    "walls_negative": 49,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      1,
+      13,
+      "-9.99999999e-31",
+      "-9.99999999e-31"
+     ],
+     [
+      1,
+      133,
+      "-9.99999999e-31",
+      "-9.99999999e-31"
+     ],
+     [
+      2,
+      14,
+      "-9.99999999e-31",
+      "-9.99999999e-31"
+     ],
+     [
+      2,
+      15,
+      "-9.99999999e-31",
+      "-9.99999999e-31"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      13,
+      "1.99992983e-30"
+     ],
+     [
+      1,
+      133,
+      "7.01674844e-35"
+     ],
+     [
+      2,
+      14,
+      "1.98829967e-30"
+     ],
+     [
+      2,
+      15,
+      "1.17003280e-32"
+     ]
+    ],
+    "walls_negative_first": [
+     [
+      1,
+      "left",
+      "-4.99999999e-31"
+     ],
+     [
+      2,
+      "left",
+      "-4.99999999e-31"
+     ],
+     [
+      3,
+      "left",
+      "-4.99999999e-31"
+     ],
+     [
+      4,
+      "left",
+      "-4.99999999e-31"
+     ]
+    ],
+    "least_positive_margin": [
+     "2.71501241e-16",
+     147,
+     184
+    ],
+    "one_minus_lambda_star": "-1.00000000e-30"
+   }
+  },
+  {
+   "id": "K3",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "square 210 replaced by a copy of square 1",
+   "expected": "refused by overlap, margin -1",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21944,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21748,
+     "clip_zero": 196,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      1,
+      210,
+      "-1.00000000e+0",
+      "-1.00000000e+0"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      210,
+      "2.00000000e+0"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K3",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "last square removed, declared count kept",
+   "expected": "refused by the count",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "count"
+    ],
+    "method_a": {
+     "strict": 21736,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21540,
+     "clip_zero": 196,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K3",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "last square removed, declared count lowered",
+   "expected": "refused by the count against the expected n",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "count"
+    ],
+    "method_a": {
+     "strict": 21736,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21540,
+     "clip_zero": 196,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K3",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "square 1 appended again",
+   "expected": "refused by the count and by overlap",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "count",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 22154,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21952,
+     "clip_zero": 202,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      1,
+      211,
+      "-1.00000000e+0",
+      "-1.00000000e+0"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      211,
+      "2.00000000e+0"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "the first square (1) enlarged by a factor 1e-30, its corners scaled about the centre",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape",
+     "wall",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21741,
+     "clip_zero": 202,
+     "clip_positive": 2
+    },
+    "walls_negative": 1,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 1,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "2.00000000e-30",
+      "len2_defect": "2.00000000e-30",
+      "direction_defect": null,
+      "is_a_square": true,
+      "larger_than_unit": true
+     }
+    ],
+    "overlaps_a_first": [
+     [
+      1,
+      13,
+      null,
+      "-2.49999999e-61"
+     ],
+     [
+      1,
+      133,
+      null,
+      "-2.49999999e-61"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      13,
+      "9.99964916e-31"
+     ],
+     [
+      1,
+      133,
+      "3.50837422e-35"
+     ]
+    ],
+    "walls_negative_first": [
+     [
+      1,
+      "left",
+      "-4.99999999e-31"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-9.99999999e-31"
+   },
+   "note": "geometry as given: refused by wall, overlap"
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "the first square (1) reduced by a factor 1e-30, its corners scaled about the centre",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 1,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "-1.99999999e-30",
+      "len2_defect": "-1.99999999e-30",
+      "direction_defect": null,
+      "is_a_square": true,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "geometry as given: feasible"
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "one corner of the first square (1) moved by 1e-30",
+   "expected": "NOT_UNIT, not a parallelogram",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21741,
+     "clip_zero": 202,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 1,
+      "parallelogram": false,
+      "perpendicular": false,
+      "len1_defect": "2.00000000e-30",
+      "len2_defect": "1.00000000e-60",
+      "direction_defect": null,
+      "is_a_square": false,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [
+     [
+      1,
+      13,
+      null,
+      "-9.99929833e-61"
+     ],
+     [
+      1,
+      133,
+      null,
+      "-9.99999999e-61"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      13,
+      "9.99929833e-31"
+     ],
+     [
+      1,
+      133,
+      "7.01662535e-35"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-1.00000000e-30"
+   }
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "the first turned square (6) enlarged by a factor 1e-30, its corners scaled about the centre",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 6,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "2.00000000e-30",
+      "len2_defect": "2.00000000e-30",
+      "direction_defect": null,
+      "is_a_square": true,
+      "larger_than_unit": true
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "geometry as given: feasible"
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "the first turned square (6) reduced by a factor 1e-30, its corners scaled about the centre",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 6,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "-1.99999999e-30",
+      "len2_defect": "-1.99999999e-30",
+      "direction_defect": null,
+      "is_a_square": true,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "geometry as given: feasible"
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "one corner of the first turned square (6) moved by 1e-30",
+   "expected": "NOT_UNIT, not a parallelogram",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 6,
+      "parallelogram": false,
+      "perpendicular": false,
+      "len1_defect": "1.86968552e-30",
+      "len2_defect": "7.10123970e-31",
+      "direction_defect": null,
+      "is_a_square": false,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "the last square (210) enlarged by a factor 1e-30, its corners scaled about the centre",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21941,
+     "touching": 0,
+     "overlap": 4
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 198,
+     "clip_positive": 4
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 210,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "2.00000000e-30",
+      "len2_defect": "2.00000000e-30",
+      "direction_defect": null,
+      "is_a_square": true,
+      "larger_than_unit": true
+     }
+    ],
+    "overlaps_a_first": [
+     [
+      75,
+      210,
+      null,
+      "-2.49999999e-61"
+     ],
+     [
+      188,
+      210,
+      null,
+      "-2.72261225e-61"
+     ],
+     [
+      206,
+      210,
+      null,
+      "-2.56054352e-61"
+     ],
+     [
+      209,
+      210,
+      null,
+      "-2.49999999e-61"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      75,
+      210,
+      "7.52498410e-61"
+     ],
+     [
+      188,
+      210,
+      "6.11514457e-60"
+     ],
+     [
+      206,
+      210,
+      "2.11463052e-59"
+     ],
+     [
+      209,
+      210,
+      "9.67305922e-31"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-5.10661018e-31"
+   },
+   "note": "geometry as given: refused by overlap"
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "the last square (210) reduced by a factor 1e-30, its corners scaled about the centre",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 210,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "-1.99999999e-30",
+      "len2_defect": "-1.99999999e-30",
+      "direction_defect": null,
+      "is_a_square": true,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "geometry as given: feasible"
+  },
+  {
+   "id": "K4",
+   "form": "tangent-cert",
+   "kind": "must-refuse",
+   "what": "one corner of the last square (210) moved by 1e-30",
+   "expected": "NOT_UNIT, not a parallelogram",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21944,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 201,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 210,
+      "parallelogram": false,
+      "perpendicular": false,
+      "len1_defect": "1.86940089e-30",
+      "len2_defect": "7.10872915e-31",
+      "direction_defect": null,
+      "is_a_square": false,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [
+     [
+      209,
+      210,
+      null,
+      "-1.26335075e-61"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      209,
+      210,
+      "3.55056530e-31"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-3.55436457e-31"
+   }
+  },
+  {
+   "id": "K5",
+   "form": "tangent-cert",
+   "kind": "must-refuse / probe",
+   "what": "turned square 6 mirrored in place, t replaced by -t",
+   "expected": "refused where the square is in contact",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21942,
+     "touching": 0,
+     "overlap": 3
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 199,
+     "clip_positive": 3
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      6,
+      7,
+      "-1.00825646e-1",
+      "-1.00825646e-1"
+     ],
+     [
+      6,
+      159,
+      "-2.05602052e-1",
+      "-2.05602052e-1"
+     ],
+     [
+      6,
+      175,
+      "-1.07304920e-1",
+      "-1.07304920e-1"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      6,
+      7,
+      "1.85697606e-2"
+     ],
+     [
+      6,
+      159,
+      "8.51453039e-2"
+     ],
+     [
+      6,
+      175,
+      "2.30378638e-2"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.05549419e-1"
+   }
+  },
+  {
+   "id": "K5",
+   "form": "tangent-cert",
+   "kind": "must-refuse / probe",
+   "what": "turned square 174 mirrored in place, t replaced by -t",
+   "expected": "refused where the square is in contact",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21940,
+     "touching": 0,
+     "overlap": 5
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 197,
+     "clip_positive": 5
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      143,
+      174,
+      "-1.98665830e-1",
+      "-1.98665830e-1"
+     ],
+     [
+      164,
+      174,
+      "-1.85515525e-1",
+      "-1.85515525e-1"
+     ],
+     [
+      171,
+      174,
+      "-2.05741930e-1",
+      "-2.05741930e-1"
+     ],
+     [
+      173,
+      174,
+      "-5.62461946e-2",
+      "-5.62461946e-2"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      143,
+      174,
+      "7.92814927e-2"
+     ],
+     [
+      164,
+      174,
+      "6.88777222e-2"
+     ],
+     [
+      171,
+      174,
+      "7.69055418e-2"
+     ],
+     [
+      173,
+      174,
+      "6.35842111e-3"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.05741930e-1"
+   }
+  },
+  {
+   "id": "K5",
+   "form": "tangent-cert",
+   "kind": "must-refuse / probe",
+   "what": "turned square 210 mirrored in place, t replaced by -t",
+   "expected": "refused where the square is in contact",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21939,
+     "touching": 0,
+     "overlap": 6
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 196,
+     "clip_positive": 6
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      75,
+      210,
+      "-8.66257118e-2",
+      "-8.66257118e-2"
+     ],
+     [
+      188,
+      210,
+      "-1.07552015e-1",
+      "-1.07552015e-1"
+     ],
+     [
+      203,
+      210,
+      "-1.62335882e-1",
+      "-1.62335882e-1"
+     ],
+     [
+      204,
+      210,
+      "-1.43426962e-1",
+      "-1.43426962e-1"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      75,
+      210,
+      "2.25870342e-2"
+     ],
+     [
+      188,
+      210,
+      "2.31440149e-2"
+     ],
+     [
+      203,
+      210,
+      "5.09131462e-2"
+     ],
+     [
+      204,
+      210,
+      "4.13213548e-2"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.05891540e-1"
+   }
+  },
+  {
+   "id": "K5",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "turned square 6 given by its corners listed from the next one",
+   "expected": "accepted with identical counts",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K6",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "reflected, x -> S - x",
+   "expected": "accepted with the same counts and least margin",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K6",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "half turn",
+   "expected": "accepted with the same counts and least margin",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K6",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "transposed",
+   "expected": "accepted with the same counts and least margin",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K6",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "squares in reversed order",
+   "expected": "accepted with the same counts and least margin",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     41,
+     51
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K9",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "turned square 6 restated with the tangent (1 + t)/(1 - t)",
+   "expected": "the same square; accepted with identical counts",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K9",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "turned square 6 restated with the tangent -1/t",
+   "expected": "the same square; accepted with identical counts",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K9",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "turned square 174 restated with the tangent (1 + t)/(1 - t)",
+   "expected": "the same square; accepted with identical counts",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K9",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "turned square 174 restated with the tangent -1/t",
+   "expected": "the same square; accepted with identical counts",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K9",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "turned square 210 restated with the tangent (1 + t)/(1 - t)",
+   "expected": "the same square; accepted with identical counts",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K9",
+   "form": "tangent-cert",
+   "kind": "must-accept",
+   "what": "turned square 210 restated with the tangent -1/t",
+   "expected": "the same square; accepted with identical counts",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K8",
+   "form": "tangent-cert",
+   "what": "the issue's decimal 14.971210632446 against the exact side",
+   "expected": "0 <= D - S < 1e-12, D the ceiling at 12 places, D less one unit below S",
+   "observed": {
+    "decimal_minus_side": "9.74946776e-13",
+    "ceiling": "14.971210632446",
+    "decimal_less_one_unit_minus_side": "-2.50532235e-14"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K8",
+   "form": "tangent-cert",
+   "what": "the issue's decimal 14.971210632445025053223527 against the exact side",
+   "expected": "0 <= D - S < 1e-24, D the ceiling at 24 places, D less one unit below S",
+   "observed": {
+    "decimal_minus_side": "3.61567936e-25",
+    "ceiling": "14.971210632445025053223527",
+    "decimal_less_one_unit_minus_side": "-6.38432063e-25"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K1",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "the pair of least positive margin, squares 160 and 170, margin 1.00000000e-74: square 170 moved to 1e-30 past contact",
+   "expected": "refused by A and B, naming the pair",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21944,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 201,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      160,
+      170,
+      "-1.00000000e-30",
+      "-1.00000000e-30"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      160,
+      170,
+      "1.98468850e-30"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     148,
+     149
+    ],
+    "one_minus_lambda_star": "-1.00000000e-30"
+   }
+  },
+  {
+   "id": "K1",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "the pair of least positive margin, squares 160 and 170, margin 1.00000000e-74: square 170 moved to contact",
+   "expected": "accepted, the pair touching",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21944,
+     "touching": 1,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     148,
+     149
+    ],
+    "one_minus_lambda_star": "0"
+   },
+   "note": "touching pairs 0 -> 1"
+  },
+  {
+   "id": "K1",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "the middle pair of those with positive margin below 1e-9, squares 81 and 92, margin 1.00000000e-74: square 92 moved to 1e-30 past contact",
+   "expected": "refused by A and B, naming the pair",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21741,
+     "clip_zero": 202,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      81,
+      92,
+      "-1.00000000e-30",
+      "-1.00000000e-30"
+     ],
+     [
+      82,
+      92,
+      "-1.00000000e-30",
+      "-1.00000000e-30"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      81,
+      92,
+      "6.35886558e-32"
+     ],
+     [
+      82,
+      92,
+      "1.93641134e-30"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-1.00000000e-30"
+   }
+  },
+  {
+   "id": "K1",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "the middle pair of those with positive margin below 1e-9, squares 81 and 92, margin 1.00000000e-74: square 92 moved to contact",
+   "expected": "accepted, the pair touching",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21943,
+     "touching": 2,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "0"
+   },
+   "note": "touching pairs 0 -> 2"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 1 moved 1e-6 along +x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21741,
+     "clip_zero": 202,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      1,
+      13,
+      "-9.99999999e-7",
+      "-9.99999999e-7"
+     ],
+     [
+      1,
+      133,
+      "-9.99999999e-7",
+      "-9.99999999e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      13,
+      "1.99992983e-6"
+     ],
+     [
+      1,
+      133,
+      "7.01674844e-11"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-1.00000100e-6"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 1 moved 1e-6 along -x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 1,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [
+     [
+      1,
+      "left",
+      "-9.99999999e-7"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.00000400e-6"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 1 moved 1e-6 along +y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "free to move 1e-6 in this direction"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 1 moved 1e-6 along -y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "free to move 1e-6 in this direction"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 106 moved 1e-6 along +x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "free to move 1e-6 in this direction"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 106 moved 1e-6 along -x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "free to move 1e-6 in this direction"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 106 moved 1e-6 along +y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21944,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21742,
+     "clip_zero": 202,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      106,
+      120,
+      "-9.99999999e-7",
+      "-9.99999999e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      106,
+      120,
+      "1.16579065e-6"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-1.00000100e-6"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 106 moved 1e-6 along -y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 1,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [
+     [
+      106,
+      "bottom",
+      "-9.99999999e-7"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.00000400e-6"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 210 moved 1e-6 along +x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 200,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      188,
+      210,
+      "-9.17931095e-7",
+      "-9.17931095e-7"
+     ],
+     [
+      209,
+      210,
+      "-3.55436457e-7",
+      "-3.55436457e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      188,
+      210,
+      "1.89252270e-11"
+     ],
+     [
+      209,
+      210,
+      "6.87632245e-7"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-8.98359742e-7"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 210 moved 1e-6 along -x",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 200,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      75,
+      210,
+      "-3.55436457e-7",
+      "-3.55436457e-7"
+     ],
+     [
+      206,
+      210,
+      "-9.30327720e-7",
+      "-9.30327720e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      75,
+      210,
+      "3.80267773e-13"
+     ],
+     [
+      206,
+      210,
+      "7.14783072e-11"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-9.24763231e-7"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 210 moved 1e-6 along +y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 200,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      206,
+      210,
+      "-3.66729236e-7",
+      "-3.66729236e-7"
+     ],
+     [
+      209,
+      210,
+      "-9.34700446e-7",
+      "-9.34700446e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      206,
+      210,
+      "1.11069138e-11"
+     ],
+     [
+      209,
+      210,
+      "1.80828189e-6"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-9.34701320e-7"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K1b",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "square 210 moved 1e-6 along -y",
+   "expected": "reported",
+   "as_expected": null,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 200,
+     "clip_positive": 2
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      75,
+      210,
+      "-9.34700446e-7",
+      "-9.34700446e-7"
+     ],
+     [
+      188,
+      210,
+      "-3.96739843e-7",
+      "-3.96739843e-7"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      75,
+      210,
+      "2.62972586e-12"
+     ],
+     [
+      188,
+      210,
+      "3.53535125e-12"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-8.16284133e-7"
+   },
+   "note": "blocked"
+  },
+  {
+   "id": "K2",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "side lowered to the extent minus 1e-30",
+   "expected": "refused by a wall",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 26,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [
+     [
+      12,
+      "top",
+      "-1.00000000e-30"
+     ],
+     [
+      19,
+      "top",
+      "-1.00000000e-30"
+     ],
+     [
+      24,
+      "top",
+      "-1.00000000e-30"
+     ],
+     [
+      27,
+      "top",
+      "-1.00000000e-30"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.00000000e-30"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "side lowered to the extent (side minus 1.00000000e-74)",
+   "expected": "accepted",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 26,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "0"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "centre-basis-yaml",
+   "kind": "probe",
+   "what": "side lowered by one unit of its denominator (1.60000000e-99)",
+   "expected": "VALID, since the slack to the extent is 1.00000000e-74",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "side lowered by 1e-9",
+   "expected": "refused by a wall",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 26,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [
+     [
+      12,
+      "top",
+      "-9.99999999e-10"
+     ],
+     [
+      19,
+      "top",
+      "-9.99999999e-10"
+     ],
+     [
+      24,
+      "top",
+      "-9.99999999e-10"
+     ],
+     [
+      27,
+      "top",
+      "-9.99999999e-10"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.00000000e-9"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "side raised to the issue's decimal 14.971210632446",
+   "expected": "accepted with the same pairs",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "centres and side contracted by lambda* = 1 - 9.99999999e-75",
+   "expected": "accepted",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21944,
+     "touching": 1,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.44523171e-99",
+     33,
+     193
+    ],
+    "one_minus_lambda_star": "0"
+   }
+  },
+  {
+   "id": "K2",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "centres and side contracted by lambda* - 1e-30",
+   "expected": "refused",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "wall",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21441,
+     "touching": 0,
+     "overlap": 504
+    },
+    "method_b": {
+     "bbox": 21356,
+     "clip_zero": 85,
+     "clip_positive": 504
+    },
+    "walls_negative": 49,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      1,
+      13,
+      "-9.99999999e-31",
+      "-9.99999999e-31"
+     ],
+     [
+      1,
+      133,
+      "-9.99999999e-31",
+      "-9.99999999e-31"
+     ],
+     [
+      2,
+      14,
+      "-9.99999999e-31",
+      "-9.99999999e-31"
+     ],
+     [
+      2,
+      15,
+      "-9.99999999e-31",
+      "-9.99999999e-31"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      13,
+      "1.99992983e-30"
+     ],
+     [
+      1,
+      133,
+      "7.01674844e-35"
+     ],
+     [
+      2,
+      14,
+      "1.98829967e-30"
+     ],
+     [
+      2,
+      15,
+      "1.17003280e-32"
+     ]
+    ],
+    "walls_negative_first": [
+     [
+      1,
+      "left",
+      "-4.99999999e-31"
+     ],
+     [
+      2,
+      "left",
+      "-4.99999999e-31"
+     ],
+     [
+      3,
+      "left",
+      "-4.99999999e-31"
+     ],
+     [
+      4,
+      "left",
+      "-4.99999999e-31"
+     ]
+    ],
+    "least_positive_margin": [
+     "2.71501241e-16",
+     147,
+     184
+    ],
+    "one_minus_lambda_star": "-1.00000000e-30"
+   }
+  },
+  {
+   "id": "K3",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "square 210 replaced by a copy of square 1",
+   "expected": "refused by overlap, margin -1",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21944,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21748,
+     "clip_zero": 196,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      1,
+      210,
+      "-1.00000000e+0",
+      "-1.00000000e+0"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      210,
+      "2.00000000e+0"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K3",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "last square removed, declared count kept",
+   "expected": "refused by the count",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "count"
+    ],
+    "method_a": {
+     "strict": 21736,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21540,
+     "clip_zero": 196,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K3",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "last square removed, declared count lowered",
+   "expected": "refused by the count against the expected n",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "count"
+    ],
+    "method_a": {
+     "strict": 21736,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21540,
+     "clip_zero": 196,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K3",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "square 1 appended again",
+   "expected": "refused by the count and by overlap",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "count",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 22154,
+     "touching": 0,
+     "overlap": 1
+    },
+    "method_b": {
+     "bbox": 21952,
+     "clip_zero": 202,
+     "clip_positive": 1
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      1,
+      211,
+      "-1.00000000e+0",
+      "-1.00000000e+0"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      211,
+      "2.00000000e+0"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K4",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "the first square (1) enlarged by a factor 1e-30, its basis scaled",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape",
+     "wall",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21943,
+     "touching": 0,
+     "overlap": 2
+    },
+    "method_b": {
+     "bbox": 21741,
+     "clip_zero": 202,
+     "clip_positive": 2
+    },
+    "walls_negative": 1,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 1,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "2.00000000e-30",
+      "len2_defect": "2.00000000e-30",
+      "direction_defect": "2.00000000e-30",
+      "is_a_square": true,
+      "larger_than_unit": true
+     }
+    ],
+    "overlaps_a_first": [
+     [
+      1,
+      13,
+      null,
+      "-2.49999999e-61"
+     ],
+     [
+      1,
+      133,
+      null,
+      "-2.49999999e-61"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      1,
+      13,
+      "9.99964916e-31"
+     ],
+     [
+      1,
+      133,
+      "3.50837422e-35"
+     ]
+    ],
+    "walls_negative_first": [
+     [
+      1,
+      "left",
+      "-4.99999999e-31"
+     ]
+    ],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-9.99999999e-31"
+   },
+   "note": "geometry as given: refused by wall, overlap"
+  },
+  {
+   "id": "K4",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "the first square (1) reduced by a factor 1e-30, its basis scaled",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 1,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "-1.99999999e-30",
+      "len2_defect": "-1.99999999e-30",
+      "direction_defect": "-1.99999999e-30",
+      "is_a_square": true,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "geometry as given: feasible"
+  },
+  {
+   "id": "K4",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "the first turned square (6) enlarged by a factor 1e-30, its basis scaled",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 6,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "2.00000000e-30",
+      "len2_defect": "2.00000000e-30",
+      "direction_defect": "2.00000000e-30",
+      "is_a_square": true,
+      "larger_than_unit": true
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "geometry as given: feasible"
+  },
+  {
+   "id": "K4",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "the first turned square (6) reduced by a factor 1e-30, its basis scaled",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 6,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "-1.99999999e-30",
+      "len2_defect": "-1.99999999e-30",
+      "direction_defect": "-1.99999999e-30",
+      "is_a_square": true,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "geometry as given: feasible"
+  },
+  {
+   "id": "K4",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "the last square (210) enlarged by a factor 1e-30, its basis scaled",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape",
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21941,
+     "touching": 0,
+     "overlap": 4
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 198,
+     "clip_positive": 4
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 210,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "2.00000000e-30",
+      "len2_defect": "2.00000000e-30",
+      "direction_defect": "2.00000000e-30",
+      "is_a_square": true,
+      "larger_than_unit": true
+     }
+    ],
+    "overlaps_a_first": [
+     [
+      75,
+      210,
+      null,
+      "-2.49999999e-61"
+     ],
+     [
+      188,
+      210,
+      null,
+      "-2.72261225e-61"
+     ],
+     [
+      206,
+      210,
+      null,
+      "-2.56054352e-61"
+     ],
+     [
+      209,
+      210,
+      null,
+      "-2.49999999e-61"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      75,
+      210,
+      "7.52498410e-61"
+     ],
+     [
+      188,
+      210,
+      "6.11514457e-60"
+     ],
+     [
+      206,
+      210,
+      "2.11463052e-59"
+     ],
+     [
+      209,
+      210,
+      "9.67305922e-31"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-5.10661018e-31"
+   },
+   "note": "geometry as given: refused by overlap"
+  },
+  {
+   "id": "K4",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse",
+   "what": "the last square (210) reduced by a factor 1e-30, its basis scaled",
+   "expected": "NOT_UNIT",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "shape"
+    ],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 1,
+    "not_unit_first": [
+     {
+      "square": 210,
+      "parallelogram": true,
+      "perpendicular": true,
+      "len1_defect": "-1.99999999e-30",
+      "len2_defect": "-1.99999999e-30",
+      "direction_defect": "-1.99999999e-30",
+      "is_a_square": true,
+      "larger_than_unit": false
+     }
+    ],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   },
+   "note": "geometry as given: feasible"
+  },
+  {
+   "id": "K5",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse / probe",
+   "what": "turned square 6 mirrored in place, basis (c, s) replaced by (c, -s)",
+   "expected": "refused where the square is in contact",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21942,
+     "touching": 0,
+     "overlap": 3
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 199,
+     "clip_positive": 3
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      6,
+      7,
+      "-1.00825646e-1",
+      "-1.00825646e-1"
+     ],
+     [
+      6,
+      159,
+      "-2.05602052e-1",
+      "-2.05602052e-1"
+     ],
+     [
+      6,
+      175,
+      "-1.07304920e-1",
+      "-1.07304920e-1"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      6,
+      7,
+      "1.85697606e-2"
+     ],
+     [
+      6,
+      159,
+      "8.51453039e-2"
+     ],
+     [
+      6,
+      175,
+      "2.30378638e-2"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.05549419e-1"
+   }
+  },
+  {
+   "id": "K5",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse / probe",
+   "what": "turned square 174 mirrored in place, basis (c, s) replaced by (c, -s)",
+   "expected": "refused where the square is in contact",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21940,
+     "touching": 0,
+     "overlap": 5
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 197,
+     "clip_positive": 5
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      143,
+      174,
+      "-1.98665830e-1",
+      "-1.98665830e-1"
+     ],
+     [
+      164,
+      174,
+      "-1.85515525e-1",
+      "-1.85515525e-1"
+     ],
+     [
+      171,
+      174,
+      "-2.05741930e-1",
+      "-2.05741930e-1"
+     ],
+     [
+      173,
+      174,
+      "-5.62461946e-2",
+      "-5.62461946e-2"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      143,
+      174,
+      "7.92814927e-2"
+     ],
+     [
+      164,
+      174,
+      "6.88777222e-2"
+     ],
+     [
+      171,
+      174,
+      "7.69055418e-2"
+     ],
+     [
+      173,
+      174,
+      "6.35842111e-3"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.05741930e-1"
+   }
+  },
+  {
+   "id": "K5",
+   "form": "centre-basis-yaml",
+   "kind": "must-refuse / probe",
+   "what": "turned square 210 mirrored in place, basis (c, s) replaced by (c, -s)",
+   "expected": "refused where the square is in contact",
+   "as_expected": true,
+   "observed": {
+    "verdict": "REFUSED",
+    "failures": [
+     "overlap"
+    ],
+    "method_a": {
+     "strict": 21939,
+     "touching": 0,
+     "overlap": 6
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 196,
+     "clip_positive": 6
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [
+     [
+      75,
+      210,
+      "-8.66257118e-2",
+      "-8.66257118e-2"
+     ],
+     [
+      188,
+      210,
+      "-1.07552015e-1",
+      "-1.07552015e-1"
+     ],
+     [
+      203,
+      210,
+      "-1.62335882e-1",
+      "-1.62335882e-1"
+     ],
+     [
+      204,
+      210,
+      "-1.43426962e-1",
+      "-1.43426962e-1"
+     ]
+    ],
+    "overlaps_b_first": [
+     [
+      75,
+      210,
+      "2.25870342e-2"
+     ],
+     [
+      188,
+      210,
+      "2.31440149e-2"
+     ],
+     [
+      203,
+      210,
+      "5.09131462e-2"
+     ],
+     [
+      204,
+      210,
+      "4.13213548e-2"
+     ]
+    ],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "-2.05891540e-1"
+   }
+  },
+  {
+   "id": "K5",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "turned square 6 given by its quarter-turned basis",
+   "expected": "accepted with identical counts",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K6",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "reflected, x -> S - x",
+   "expected": "accepted with the same counts and least margin",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K6",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "half turn",
+   "expected": "accepted with the same counts and least margin",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K6",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "transposed",
+   "expected": "accepted with the same counts and least margin",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     160,
+     170
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K6",
+   "form": "centre-basis-yaml",
+   "kind": "must-accept",
+   "what": "squares in reversed order",
+   "expected": "accepted with the same counts and least margin",
+   "as_expected": true,
+   "observed": {
+    "verdict": "VALID",
+    "failures": [],
+    "method_a": {
+     "strict": 21945,
+     "touching": 0,
+     "overlap": 0
+    },
+    "method_b": {
+     "bbox": 21743,
+     "clip_zero": 202,
+     "clip_positive": 0
+    },
+    "walls_negative": 0,
+    "walls_zero": 0,
+    "not_unit_count": 0,
+    "not_unit_first": [],
+    "overlaps_a_first": [],
+    "overlaps_b_first": [],
+    "walls_negative_first": [],
+    "least_positive_margin": [
+     "1.00000000e-74",
+     41,
+     51
+    ],
+    "one_minus_lambda_star": "9.99999999e-75"
+   }
+  },
+  {
+   "id": "K8",
+   "form": "centre-basis-yaml",
+   "what": "the issue's decimal 14.971210632446 against the exact side",
+   "expected": "0 <= D - S < 1e-12, D the ceiling at 12 places, D less one unit below S",
+   "observed": {
+    "decimal_minus_side": "9.74946776e-13",
+    "ceiling": "14.971210632446",
+    "decimal_less_one_unit_minus_side": "-2.50532235e-14"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K8",
+   "form": "centre-basis-yaml",
+   "what": "the issue's decimal 14.971210632445025053223527 against the exact side",
+   "expected": "0 <= D - S < 1e-24, D the ceiling at 24 places, D less one unit below S",
+   "observed": {
+    "decimal_minus_side": "3.61567936e-25",
+    "ceiling": "14.971210632445025053223527",
+    "decimal_less_one_unit_minus_side": "-6.38432063e-25"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K7",
+   "what": "square 1 of the tangent form moved by 1e-30, against the centre-basis form",
+   "expected": "one square differs; not the same packing",
+   "observed": {
+    "same_side": true,
+    "side_difference": "0",
+    "n": [
+     210,
+     210
+    ],
+    "squares_equal_by_index": 209,
+    "squares_differing_by_index": 1,
+    "first_differences": [
+     [
+      1,
+      "1.00000000e-30"
+     ]
+    ],
+    "same_multiset_of_squares": false,
+    "same_packing_exactly": false,
+    "same_order": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K7",
+   "what": "first and last square of the tangent form exchanged, against the centre-basis form",
+   "expected": "the same multiset as the unexchanged comparison, in another order",
+   "observed": {
+    "same_side": true,
+    "side_difference": "0",
+    "n": [
+     210,
+     210
+    ],
+    "squares_equal_by_index": 208,
+    "squares_differing_by_index": 2,
+    "first_differences": [
+     [
+      1,
+      "9.67381938e+0"
+     ],
+     [
+      210,
+      "9.67381938e+0"
+     ]
+    ],
+    "same_multiset_of_squares": true,
+    "same_packing_exactly": true,
+    "same_order": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K7",
+   "what": "the side of the tangent form lowered by one unit of its denominator, against the centre-basis form",
+   "expected": "the sides differ; not the same packing",
+   "observed": {
+    "same_side": false,
+    "side_difference": "-1.60000000e-99",
+    "n": [
+     210,
+     210
+    ],
+    "squares_equal_by_index": 210,
+    "squares_differing_by_index": 0,
+    "first_differences": [],
+    "same_multiset_of_squares": true,
+    "same_packing_exactly": false,
+    "same_order": false
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K10",
+   "kind": "arithmetic",
+   "what": "T-370's side rounded up at 24 places",
+   "expected": "14.971210662215690697676429",
+   "observed": {
+    "side_of_t370": "14971210662215690697676428404983383369893977942817536021190216261561265748360293/1000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "ceiling_24": "14.971210662215690697676429"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K10",
+   "kind": "arithmetic",
+   "what": "T-370's side rounded up at 12 places",
+   "expected": "14.971210662216",
+   "observed": {
+    "ceiling_12": "14.971210662216"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K10",
+   "kind": "arithmetic",
+   "what": "T-370's side less the side of the certificate",
+   "expected": "2.977066564445e-8",
+   "observed": {
+    "exact": "18606666027783063604094575081671457088734706766771264936560339667989533706515682431254732529/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "truncated": "2.977066564445e-8",
+    "rounded": "2.977066564445e-8"
+   },
+   "as_expected": true
+  },
+  {
+   "id": "K10",
+   "kind": "arithmetic",
+   "what": "the earlier private certificate's printed side less the side of the certificate (the certificate itself was not available when the plan was written)",
+   "expected": "2.977066445754e-8",
+   "observed": {
+    "from_the_printed_ceiling_truncated": "2.977066445754e-8",
+    "from_the_printed_ceiling_rounded": "2.977066445754e-8",
+    "from_the_ceiling_less_1e-24_truncated": "2.977066445754e-8",
+    "from_the_ceiling_less_1e-24_rounded": "2.977066445754e-8",
+    "t370_side_minus_printed_ceiling": "1.18691e-15"
+   },
+   "as_expected": true
+  }
+ ]
+}
