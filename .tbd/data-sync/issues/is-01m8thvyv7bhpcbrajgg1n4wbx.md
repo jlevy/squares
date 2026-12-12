@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 60
+version: 61
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -49,7 +49,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-12T01:20:31.686Z
+updated_at: 2026-12-12T02:52:45.625Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -100,3 +100,4 @@ started_at: 2026-12-02T04:59:30.756Z
 ## 2026-12-12
 
 - PR 1211 merged: watch reads of main and of Hakkush-07/square-packing at 79e7a2e6. Commit 79e7a2e adds planar Lean statements no issue reports: W(k - delta) >= c k^(3/8) uniformly for 0 < delta <= 1/2; s(k^2 - m)^2 - (k^2 - m) >= min(m, c k^(3/8)) for 0 <= m <= k; s(k^2 + m) - k >= m^(3/8) k^(-5/8)/3 for k^(3/5) <= m <= k. Import bead think-s786 created, not started; owner decides whether and how to import (new asymptotic row, extension of the 3/8 row, or folded into think-nxp7).
+- 12 Dec: other session registered T-391 (s(26) > 1113/200, V3/C3, same-implementation) from the 1114 re-review (PR 1212) and recorded its reply (PR 1213). Exact-value rung and Hakkush planar statements (think-s786) still with the owner.
