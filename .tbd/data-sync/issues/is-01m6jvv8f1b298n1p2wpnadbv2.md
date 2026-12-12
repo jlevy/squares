@@ -5,12 +5,14 @@ title: Credit Özden as improved_by at 299 on the posters at the next infographi
 kind: task
 status: open
 priority: 3
-version: 10
+version: 11
 labels: []
-dependencies: []
+dependencies:
+  - type: blocks
+    target: is-01m9n3060qr55x5d6zcwj5qyn0
 parent_id: is-01m684vnbc5mmkjn950c3edw3w
 created_at: 2026-11-04T08:47:10.817Z
-updated_at: 2026-11-06T02:44:26.702Z
+updated_at: 2026-12-12T13:02:25.014Z
 ---
 T-263 (#893) and T-264 (#894) are Doğa Özden's further arrangements of Evan Daniel's packings at 299 and 204. #897 adopted both as their counts' houses (think-ybep). As the stage 4 review of record's F8 asks, the case records credit `found_by: [Evan Daniel]` and `improved_by: [Doğa Özden]` in `reported_upper_bound`, and so do `devtools/adopt_houses.py`'s CREDITS, the case pages' Improved by row, the bound citations ('Daniel & Özden, GitHub') and the register.
 
