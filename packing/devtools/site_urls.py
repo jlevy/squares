@@ -502,13 +502,26 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-068.html": (
-        350_000,
+        400_000,
         (
             "The rectangle-density result's 34 counts, each with every register result on "
             "it, and prepared math measure 300,689 bytes on 2 November 2026, after T-184 and "
             "T-191 settled 76 and 95 among them, past the 300,000 a result page is given; "
-            "the ceiling is a measured choice. A byte measurement only; the page's timing "
-            "is owed under think-v4me."
+            "the ceiling moved to 350,000 as a measured choice. On 12 December 2026, once "
+            "T-391 joins the register at n = 26, the page measures 351,327 bytes locally, "
+            "past 350,000, so the ceiling moves to 400,000 as a measured choice, leaving "
+            "48,673 bytes of headroom. A byte measurement only; the page's timing is owed "
+            "under think-v4me."
+        ),
+    ),
+    "result/t-074.html": (
+        350_000,
+        (
+            "Broad lower-bound scope history and prepared exact bounds measure 302,527 bytes "
+            "locally on 12 December 2026 once T-391 joins the register at n = 26, past the "
+            "300,000 default result ceiling; the ceiling moves to 350,000 as a measured "
+            "choice, leaving 47,473 bytes of headroom. Byte measurement only; timing is owed "
+            "under think-v4me."
         ),
     ),
     "result/t-261.html": (

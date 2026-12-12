@@ -707,7 +707,9 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         (
             "Reported computer-assisted optimality proof s(26) = (7 + 3\u221a2)/2 and"
             " nested strict lower bounds via a 30-mark cover, 13,755 orbits, GMP proof"
-            " trees, and Lean 4.36.0; recorded at V0/C1 (T-384)."
+            " trees, and Lean 4.36.0; board 1113/200 (s(26) > 5.565) is replayed in full"
+            " at V3/C3 (T-391), while the optimality claim remains recorded at V0/C1"
+            " (T-384)."
         ),
     ),
     (

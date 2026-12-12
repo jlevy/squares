@@ -11672,6 +11672,13 @@ verifiers:
           with Apple clang 21.0.0 and GMP (binary SHA-256
           1310c7070f42871bfc8e9bc06fc0b640d773b88b53bdea7f0beb0a6abca1a3a3) for the T-367
           complete replay of all 7,479 exclusion certificates (E-n027-wlo2-1130-replay).
+      - sha256: 9078389d7c1a883d1a14f184f36bbea6605392993d8b0b9d87628dfb18b629e8
+        revision: 249c2d997b7611b0a71c18b5749911c8e713a864
+        note: >-
+          Byte-identical e1check.cpp at tag h1-trees-2026-12-11, compiled with g++ -O2
+          -std=c++17 (13.3.0) and GMP (binary SHA-256 prefix 305c30d4 in
+          out/source-binaries.sha256) for the T-391 complete replay of all 13,755
+          half-turn orbits on board 1113/200 (E-n026-li-1114-1113-200-replay, 8.7 CPU-h).
 
   - id: V-wlo2-s27-check
     program: >-
@@ -12838,3 +12845,63 @@ verifiers:
           and separate code frozen clean-room before any source script or README was
           opened.
     note: Receipts and frozen digests in packing/resources/web/de-winter-1198-review-2026-12-11/.
+  - id: V-li-1114-response-review
+    program: >-
+      r1114_marks.py, r1114_cases.py, r1114_check.py, r1114_leaf.py, r1114b_order.py,
+      r1114b_tally.py, r1114b_tables.py, r1114b_grids.py, r1114b_lean_log.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: premises
+    summary: >-
+      Stage 4 re-review checkers and premise/audit verifiers for jlevy/squares#1114
+      (MichaelLLi/packing-26-unit-squares@249c2d99, tag h1-trees-2026-12-11): decide the
+      30-mark cover on board 1113/200 by clean-room exact branch-and-bound (1,161,848
+      capture cells, 2,664 infeasible, depth 39) and exact case-table completeness
+      (27,405 sets -> 13,755 half-turn orbits, TABLES_COMPLETE), independently tally all
+      13,755 board-1113/200 replay lines (BOARD_COMPLETE with 13,750 first-pass + 5
+      second-pass under amendment 3), run the 756/13,755 clean-room certificate sample
+      (all ACCEPT with matching cut counts) and controls K1-K5 and K7, and verify
+      findings F1/F2/F4/F5/F6/F7 (177/177 h1 tree digests, 83 problem files, 7/7 grid
+      rules, 3,666/3,666 leaves) plus the F3 Lean build log and 14,116 axiom names.
+    source:
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_marks.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cases.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_check.py
+    - packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_leaf.py
+    - packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_order.py
+    - packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_tally.py
+    - packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_tables.py
+    - packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_grids.py
+    - packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_lean_log.py
+    independence_record: docs/project/reviews/review-2026-12-11-li-1114-response.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      - producer-code
+      - producer-output
+      clean_room: false
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          Stage 4 re-review lane r1114b (think-qc5k), reusing seven frozen clean-room
+          checkers from lane r1114 (think-i6g0) plus frozen r1114b_order.py and
+          r1114b_tally.py and post-freeze table/log/grid readers
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Source, first review (r1114), and re-review (r1114b) are all Claude (Anthropic)
+          models (finding F8). The deciding checkers and tally were frozen clean-room
+          before opening the source; post-freeze table/log/grid readers ran after reading
+          source files, so clean_room is false for the combined suite.
+    note: Receipts and frozen digests in packing/resources/web/li-1114-response-review-2026-12-11/.

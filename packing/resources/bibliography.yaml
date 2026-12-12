@@ -6978,12 +6978,14 @@ sources:
       jlevy/squares#1114 (MIT licence): reports s(26) = (7 + 3*sqrt(2))/2 (meeting
       Friedman's 1997 packing) via a 30-mark cover on [0, 28107/5000]^2, 13,755 orbits
       (13,704 exclusions + 51 side cases through a 15-square lemma), plus three strict
-      lower bounds s(26) > 28/5, > 279/50, and > 1113/200. Bulk h1 tree certificates
-      (8.49 GB, 226 trees) and 51 side-case problem files are unpublished, so
-      lean/Final/S26.lean cannot compile from the release, and full 4-board regeneration
-      (~150-250 CPU-h) is above repository compute policy. Blind Stage 4 review in
-      docs/project/reviews/review-2026-12-02-li-1114-n26.md with checkers and receipts in
-      web/li-n26-1114-review-2026-12-02/.
+      lower bounds s(26) > 28/5, > 279/50, and > 1113/200. Updated on 11 December 2026 at
+      249c2d99 (tag h1-trees-2026-12-11, see [Li n26 response 2026-12-11]), which
+      publishes the 177 h1 side-case tree files (8.49 GB), 83 problem files, grid rules,
+      381 f1 leaf-domain files, and the two-stage Lean build log/receipt; board 1113/200
+      is replayed in full as T-391 (V3/C3), while T-384 stays at V0/C1 because the larger
+      boards are not replayed here and the Lean build was two-stage across two machines.
+      Stage 4 reviews in docs/project/reviews/review-2026-12-02-li-1114-n26.md and
+      docs/project/reviews/review-2026-12-11-li-1114-response.md.
   - key: '[Lee HOL Light square packing 2026-12-03]'
     authors:
     - Lee
@@ -7067,6 +7069,31 @@ sources:
       register at 298 and 264. Claude Opus 5.5 (Anthropic) assistance disclosed. MIT
       licensed by root LICENSE at the pin. Retained in
       web/de-winter-1198-n298-n264-2026-12-11/.
+  - key: '[Li n26 response 2026-12-11]'
+    authors:
+    - Michael Lingzhi Li
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-11'
+    lineage: independent
+    ai_assistance:
+      sentence: >-
+        The author states that Claude models wrote the source and the 11 December 2026
+        response under Michael Lingzhi Li’s direction with no human proof audit; both
+        Stage 4 reviews in this repository are also Claude models (finding F8).
+      marker: Claude models
+      anchor: T-391
+    note: >-
+      MichaelLLi/packing-26-unit-squares at 249c2d997b7611b0a71c18b5749911c8e713a864 (tag
+      h1-trees-2026-12-11, MIT licence) and its release assets (177 h1 tree files, 8.49 GB
+      unpacked, pinned by SHA-256 under OR-18), answering the 2 December Stage 4 review on
+      jlevy/squares#1114. No engine, checker, lemma, or data table changed from 00d2fe1a;
+      e1check.cpp retains SHA-256 9078389d...b629e8 (V-li-e1check). Closes findings F1,
+      F2, F4, F5, F6, and F7, supplies the two-stage Lean build log and 14,116 axiom names
+      (F3), and backs the full 13,755-orbit replay of board 1113/200 (s(26) > 1113/200 =
+      5.565, T-391, V3/C3, same-implementation) in
+      docs/project/reviews/review-2026-12-11-li-1114-response.md (receipts in
+      web/li-1114-response-review-2026-12-11/).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

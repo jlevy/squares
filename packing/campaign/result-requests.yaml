@@ -40709,11 +40709,15 @@ issues:
       proof trees over thirty marks, replayed in exact arithmetic, with a Lean 4
       formalization. His comment of 27 November reports every Lean fact compiled and
       the replay command passed for all 13,755 cases. His comment of 11 December
-      answers the stage 4 review of 2 December finding by finding at a later commit,
-      and asks that the verification rung of the exact value be reconsidered and that
-      board 1113/200 be replayed. The stage 4 re-review of 11 December reads the response
-      and replays that board with the author's code; T-384 is unchanged at V0/C1.
-    read_through: '2026-12-11T22:48:37Z'
+      answers the stage 4 review of 2 December finding by finding at a later commit
+      (249c2d99, tag h1-trees-2026-12-11), and asks that the verification rung of the
+      exact value be reconsidered and that board 1113/200 be replayed. The stage 4
+      re-review of 11 December closed findings F1, F2, F4, F5, F6 and F7, audited F3's
+      Lean build log and 14,116 axiom names, and replayed board 1113/200 in full with
+      the author's code (8.7 CPU-hours): s(26) > 1113/200 = 5.565 is now registered as
+      T-391 (V3/C3, same-implementation), raising n-026's verified lower bound, while
+      T-384 is updated with the 11 December response and remains at V0/C1.
+    read_through: '2026-12-12T01:41:37Z'
     results:
     - key: n26-exact-value
       claim: >-
@@ -40739,8 +40743,8 @@ issues:
       claim: s(26) >= 1113/200, reported proved in strict form.
       source: body
       register:
+      - T-391
       - T-384
-      bead: think-ie0h
     - key: review-response-2026-12-11
       claim: >-
         The author's answer to the stage 4 review of 2 December 2026, at
@@ -40765,20 +40769,17 @@ issues:
         one family stands as a limit.
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       not_registered: >-
-        No new bound, packing or value: an answer to the review of the four claims this
-        entry maps to T-384, supplying inputs and records. The stage 4 re-review of 11
-        December (docs/project/reviews/review-2026-12-11-li-1114-response.md, receipts in
-        packing/resources/web/li-1114-response-review-2026-12-11/) read it at this commit:
-        findings F1, F2, F4, F5, F6 and F7 closed, F1 as to publication and F7 for the
-        files; F3 answered by records read and counted with no Lean fact built here; F8,
-        one model family, stands. It replayed board 1113/200 with the author's code. The
-        review registers nothing and sets no rung: T-384 stays V0/C1, and what the
-        evidence supports under the record's rules is the owner's to decide, on the seven
-        questions the review puts to the owner. think-qc5k owns the import: the watch
-        read of 11 December 2026 found the repository at this commit with both cited
-        commits as ancestors and the one file the record pins by digest unchanged.
-      queued: true
-      bead: think-qc5k
+        No new bound, packing or value beyond the four claims of #1114: an answer to the
+        review of 2 December supplying inputs and records. Settled on 12 December 2026
+        (think-qc5k): the stage 4 re-review of 11 December
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md, receipts in
+        packing/resources/web/li-1114-response-review-2026-12-11/) closed F1, F2, F4, F5,
+        F6 and F7, audited F3's Lean build log and 14,116 axiom names, noted F8 (one model
+        family) stands, and replayed board 1113/200 in full with the author's code. Claim 4
+        (s(26) > 1113/200 = 5.565) is registered as T-391 (V3/C3, same-implementation) and
+        T-384 is updated at V0/C1 with E-n026-li-1114-response-review-audit; remaining work
+        on T-384's larger boards and Lean source-build admission stays on think-ie0h.
+      queued: false
     asks:
     - what: >-
         Reconsider the verification rung of the exact value under the rule for producer
@@ -40787,32 +40788,29 @@ issues:
       state: queued
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       note: >-
-        From the comment of 2026-12-11T16:45:40Z. Nothing is decided by recording it:
-        T-384 stays at V0/C1, and whether a rung moves is the owner's decision after the
-        response is reviewed. The re-review of 11 December has reported
-        (docs/project/reviews/review-2026-12-11-li-1114-response.md) and the follow-up of
-        22:48:37Z says the rung is unchanged for now and the maintainer's decision; the
-        ask stays queued for the owner.
-      bead: think-qc5k
+        From the comment of 2026-12-11T16:45:40Z. The re-review of 11 December
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md) audited the Lean build
+        log and 14,116 axiom names, closed F1/F2/F4/F5/F6/F7, and noted that the Lean
+        build was two-stage across two machines rather than a single-machine clean build.
+        T-384 is updated with the response and remains at V0/C1; whether the two-stage
+        producer build is admitted to V3 (or larger boards are replayed) stays queued for
+        the owner on think-ie0h.
+      bead: think-ie0h
     - what: >-
         Replay board 1113/200, which by the author's records takes 15.1 CPU-hours and so
         fits within the project's compute policy.
       state: done
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       note: >-
-        From the comment of 2026-12-11T16:45:40Z. The re-review of 11 December
-        (docs/project/reviews/review-2026-12-11-li-1114-response.md, section B1; receipts
-        in packing/resources/web/li-1114-response-review-2026-12-11/) ran the replay with
-        the author's code: all 13,755 certificates regenerated with his engine, each with
-        the SHA-256 of his case table and accepted by his e1check, in 8.7 CPU-hours here.
-        Five cases are counted from a second pass, after a fault of the reviewer's own
-        driver spoiled five lines of the first, under a rerun rule committed before the
-        reruns. A separately written checker accepted a sample of 756 cases with equal
-        cut counts. The follow-up of 22:48:37Z reported it to the author. The ask was for
-        a replay and is done as that; it is a replay with the producer's code and sets no
-        rung. Whether it stands as complete with five cases from a second pass, and what
-        it is recorded as, are the owner's (the review's questions 1 to 3).
-      bead: think-qc5k
+        From the comment of 2026-12-11T16:45:40Z. Completed in the stage 4 re-review of 11
+        December (docs/project/reviews/review-2026-12-11-li-1114-response.md, section B1;
+        receipts in packing/resources/web/li-1114-response-review-2026-12-11/): all 13,755
+        certificates regenerated with the producer's engine, each matching the case table's
+        SHA-256 and accepted by e1check in 8.7 CPU-hours (13,750 first-pass + 5
+        second-pass under committed amendment 3 after a driver work-folder collision),
+        with clean-room mark-cover and case-table proofs and a 756/13,755 clean-room
+        sample beside it. Registered on 12 December 2026 as T-391 (V3/C3,
+        same-implementation, S3), raising n-026's verified lower bound to 1113/200 = 5.565.
     beads: [think-ie0h, think-i6g0, think-qc5k]
     answer_bead: think-ie0h
     replies:
@@ -40867,6 +40865,24 @@ issues:
       by: jlevy
       kind: follow-up
       reported:
+      - result: review-response-2026-12-11
+    - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7641510164
+      date: '2026-12-12'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n26-lower-1113-over-200
+        id: T-391
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n26-exact-value
+        id: T-384
+        verification: V0
+        confirmation: C1
+        status: reviewed
+        position: current
       - result: review-response-2026-12-11
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
@@ -42861,3 +42877,176 @@ issues:
       JoostdeWinter641 is the author's, which no comment on the issue has answered; all
       three comments on the issue are the maintainer's. The comment is recorded as
       posted; nothing was posted or edited by this read.
+  - number: 1214
+    title: 's(210) ≤ 14.971210632446: smaller certified upper bound than T-370'
+    author: JoostdeWinter641
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      The issue, naming Joost de Winter as the author of the optimization and
+      verification, reports an upper bound from an exact rational packing:
+      s(210) <= 14.971210632446, about 2.977e-8 below T-370, the register's reported and
+      verified bound. It describes the packing as a refinement of the existing layout
+      with changed contacts in a tilted band, claims neither a new arrangement nor
+      optimality, and says a second, algebraic packing lies slightly below the rational
+      side. It asks that the construction credits of T-370 and of Alex Chilton's public
+      packing be kept. GPT-6.3 Astra is named as the AI tool.
+    read_through: '2026-12-12T05:09:17Z'
+    results:
+    - key: n210-rational-certificate
+      claim: >-
+        s(210) <= 14.971210632446, rounded upward at 12 places from the rational side of
+        n210/rational/n210.cert, which the issue puts 2.977066564445e-8 below T-370's
+        side and below T-370 contracted to first contact.
+      source: body
+      not_registered: >-
+        Triage is pending and the folder is pinned, not retained. The stage 4 review of
+        12 December (docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md,
+        receipts in packing/resources/web/de-winter-1214-review-2026-12-12/) accepts the
+        bound, its findings all notes: it decided the 210 squares, the walls and all
+        21,945 pairs in exact rational arithmetic with a clean-room checker, and replayed
+        the source's compare.py, its two polygon verifiers and its clearance check. The
+        import waits on the owner's decisions on credit and scoring (think-ujbp).
+      queued: true
+      bead: think-ujbp
+    beads: [think-ujbp, think-jxps]
+    answer_bead: think-ujbp
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1214#issuecomment-7644341381
+      date: '2026-12-12'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n210-rational-certificate
+      beads: [think-ujbp]
+    - url: https://github.com/jlevy/squares/issues/1214#issuecomment-7645087498
+      date: '2026-12-12'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n210-rational-certificate
+      beads: [think-ujbp]
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Filing account: this issue was opened by the GitHub account JoostdeWinter641, as
+      #1198 was. Every other issue credited to Joost de Winter in this record, #1042,
+      #1060, #1127, #1163, #1177 and #1185 among them, was opened by the account
+      JoostdeWinter, which owns the source repository. The follow-up of 11 December on
+      #1198 asked for a short confirmation from the JoostdeWinter account that
+      JoostdeWinter641 is also the author's; at this read #1198 holds three comments, all
+      the maintainer's, and this issue holds none, so no answer exists in either. T-390
+      was registered from #1198 with credit to Joost de Winter, its record stating the
+      filing account. What the source shows: the folder n210 exists in
+      JoostdeWinter/square-packing, added by the one commit 4336db05
+      (2026-12-12T03:02:07Z), 2 minutes 3 seconds before the issue (03:04:10Z). The
+      commit carries the author and committer address
+      31475448+JoostdeWinter@users.noreply.github.com and an SSH signature whose public
+      key block opens as that of all 55 earlier commits of the repository does; the
+      signature was read, not verified. n210/ISSUE.md, which the folder's README calls
+      draft registration text, is the issue's body character for character below its
+      title. The account profile was not read. Whether the two accounts are one person,
+      and whose credit the result carries, is the owner's question and is not decided
+      here. Source pin: JoostdeWinter/square-packing at
+      4336db053ee766f2c1e9a74cd157ffd6086234d4, the head of main at this read, 25 files
+      in the folder. n210/rational/n210.cert: Git blob
+      0be07eaf5a6569c4223d49ae5bcf47dbf32ed7f4, 98,786 bytes, SHA-256
+      36f5531767fd32936843854e651a72c6ecc9cf4ea8d78e0d0193c614f87db39e.
+      n210/witnesses/n-210.yaml: Git blob e373b4956566b55cd22286e8810bb080a3fc20cf,
+      151,779 bytes, SHA-256
+      5840aec195fa8fe04e7c669d168a337722f687bfc44624e65e43d60d23896a55.
+      n210/algebraic/n210.json: Git blob 72e42abdb22b13b1f1da9907a6b639d572a579bb, 31,259
+      bytes, SHA-256 4c93e9ab03996ed7cef5dd80fbe2fe7ae585ffe8271dc7503645fce6d6a52752.
+      n210/compare.py: Git blob 52c96354d3dbaa09ae7f5f896f5508ecceb2fed8, 3,531 bytes,
+      SHA-256 408c495fb92809d625acfed250f70cdc27821cb66b2fa2df1820b33870e03fad.
+      n210/freecheck.py: Git blob 0903e5516ca598829549cca47b3725c8063332ed, 7,907 bytes,
+      SHA-256 4743c15f85ae28c8f7c89499e7d23505e7b165c3b0ffafbb5a775d0c1364ae52.
+      n210/check.py: Git blob fc1037151e13da4e59ce7344be922c458e0c431d, 5,888 bytes,
+      SHA-256 461008f966c2d222e84d5200be6e32eae8502ef8d08a195602d688d84d21b81a.
+      n210/verify_cert.py: Git blob 187f5b325699be132179bfb6a1fcaddfcb1e2cfc, 3,401
+      bytes, SHA-256 3299ca0c0f02f7c221deeea69a9a85b5a90db6bc410b20727fdff211c92bed52.
+      n210/verify_cert2.py: Git blob 713cc8ce27d098a19335a8dfa2ce0d587ef53ba8, 3,101
+      bytes, SHA-256 55140a35d95d9eaa64a14c3b044641efbcda94ebfc3b12b7dec9fa52692e31d3.
+      n210/system261.py: Git blob 9fa1fe280c4f96e3d0ca974fe0864dd8e03c6822, 3,022 bytes,
+      SHA-256 89d84ed2a2930cdc08b430c489a352fccb1d6fdc3f522ab6f2af77e4823a2a9a. The
+      comparison inputs: n210/inputs/n210.yaml (Git blob
+      fc10092fdd08dc58dfb899224ca34014bbe66019, 135,173 bytes, SHA-256
+      b7b9d7e85a1040059357fda614b5a7ce50c95b0a071a5cd65046de4ce8b47324), which is main's
+      packing/witnesses/known-best/n-210.yaml byte for byte, and
+      n210/inputs/previous.cert (Git blob 986a9aaa5b96973406816513ad52e1043d41d463,
+      83,163 bytes, SHA-256
+      5ae71272c0bfe0d75a23b262ee037fa3df6a7a58b4c324006502a75588c6b423), the "earlier
+      private certificate" of the issue's table, which no issue reports. All 24 lines of
+      n210/SHA256SUMS match the pinned blobs; the issue itself states no digest. The
+      repository's LICENSE is MIT (Joost de Winter); n210/LICENSE-Evan-Daniel.txt is an
+      MIT notice (Evan Daniel, 2026) for what the README calls his two rational geometry
+      verifiers. Compared with the register, arithmetic on stated numbers only. At 210
+      the reported and verified bound is T-370's exact side, a rational with denominator
+      10^78 displayed upward as 14.9712106622156907, found by Sergio Fernández Rubio and
+      improved by Joost de Winter, from #1037, as the issue says; it is this case's
+      house. The side stated in n210.cert and in n-210.yaml, one rational with
+      denominator 625*10^96 that begins 14.97121063244502505322352663, is
+      2.97706656444529e-8 below T-370's exact side, no greater than the issue's
+      14.971210632446, and rounds upward at 24 places to the issue's
+      14.971210632445025053223527. The T-370 values the issue quotes, 14.971210662216
+      at 12 places and 14.971210662215690697676429 at 24, match main, whose witness and
+      case file at 210 are unchanged since 7 and 11 December. The issue's second row,
+      T-370 contracted to first contact, shows the same 24 places as the first; the
+      source's replay text puts that side about 1.5e-61 below T-370's, which was not
+      measured here. No other open request states a bound at 210: #1009 (T-317,
+      14.971214601589) and #1037 (T-370) are closed and registered, so no report-order
+      question arises at this read. The issue states a lineage: the search started from
+      Alex Chilton's public Kaggle packing, refined in earlier work, and the comparison
+      is T-370; it asks that those construction credits be kept. Whether the packing is
+      a refinement of T-370's arrangement, as the witness file's limitations line says,
+      and how it stands under the rule for re-certifications, is for the review and the
+      import. The algebraic packing is stated only as lying slightly below the rational
+      side, with an isolating interval in the source's replay text that begins
+      14.97121063244502505322352663843; the issue claims no separate bound from it, and
+      whether it is a second result is not decided here. AI assistance as the issue
+      states it: GPT-6.3 Astra, which the repository's README attributes to OpenAI;
+      #1198 named Claude Opus 5.5. The files were read from Git objects of a clone made
+      without a checkout; nothing in them was executed or reviewed at triage. The
+      acknowledgement of 12 December (issuecomment-7644341381, 04:24:17Z) states the
+      filing with its bound, the credit as filed and the disclosed assistance, the pin,
+      the three data files' sizes and digests, compare.py and freecheck.py with the
+      other checkers, and that all 24 lines of SHA256SUMS match; the comparison with
+      T-370 as the reported and verified bound at 210, the stated side about 2.977e-8
+      below it, and that no other open report states a bound at 210; that the author
+      describes a refinement of the existing layout started from Alex Chilton's public
+      packing and asks for T-370's construction credits to be kept; and that the
+      algebraic packing is recorded as stated, with no separate bound claimed. It says
+      the issue came from the account JoostdeWinter641, as #1198 did, where the earlier
+      reports came from JoostdeWinter, that the record leaves the credit to the
+      maintainer, and that the confirmation asked for on #1198 would still help. It
+      says nothing has been checked and the bound is not in the register, and names
+      think-ujbp with a mathematical review to come first. The follow-up of the same
+      day (issuecomment-7645087498, 05:09:17Z) links
+      docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md as accepting
+      the bound, decided in exact rational arithmetic by a checker frozen before any
+      program of the folder was opened: all 210 squares exactly unit and strictly
+      inside the container, the least wall clearance exactly 1e-74; all 21,945 pairs
+      strictly apart by two methods that agree; the issue's 24-place and 12-place
+      values the exact side rounded up, and witnesses/n-210.yaml the same packing as
+      rational/n210.cert. It says the decrease of 2.977066564445e-8 against T-370 is
+      reproduced and that this is T-370's arrangement refined: the squares pair one to
+      one, 44 move by more than 1e-3, and one contact of T-370's is lost while 26 are
+      gained. It says compare.py, the polygon verifier and the clearance check were
+      then replayed from the pinned commit and reproduce the author's outputs, and that
+      the algebraic packing's check.py and freecheck.py pass, its argument replayed,
+      not examined, with the bound not resting on it. It passes on two notes: no pair
+      touches exactly, the certificate keeping a margin of 1e-74, and the "491 close
+      pairs" are pairs with centres at most sqrt(2) apart, a different count from the
+      508 near contacts. It says the bound is not in the register yet and that the
+      import, on think-ujbp, waits on the maintainer's decisions about credit and
+      scoring. Open with the author: the follow-up asks three questions, whether the
+      account JoostdeWinter641 is the author's, which a short note from the
+      JoostdeWinter account would settle; whether this issue is the filing of this
+      result, since the folder's README says no issue has been filed through this
+      search; and whether Alex Chilton's Kaggle notebook includes a 210-square packing
+      from which T-370's layout descends, and in which version. No answer is on the
+      issue at this read, which holds two comments, both the maintainer's. None is
+      recorded under awaiting_author; the questions of the account, of credit and of
+      the lineage stay the owner's. No register entry, frontier row, claim, witness or
+      result changes.

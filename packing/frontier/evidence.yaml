@@ -73094,17 +73094,21 @@ evidence:
         boards (~150-250 CPU-hours) is above repository compute policy.
     limitations: >-
       MichaelLLi/packing-26-unit-squares at commits 62c2534d (claim-2026-11-26) and
-      00d2fe1a (replay-complete-2026-11-27, jlevy/squares#1114, MIT licence) reports
+      00d2fe1a (replay-complete-2026-11-27), updated at 249c2d99 (tag
+      h1-trees-2026-12-11, 11 December 2026, jlevy/squares#1114, MIT licence), reports
       s(26) = (7 + 3*sqrt(2))/2 (meeting Friedman's 1997 packing) and strict lower bounds
       s(26) > 28/5, > 279/50, and > 1113/200 via a 30-mark cover, 13,755 half-turn orbits
       (13,704 exclusions + 51 side cases through a 15-square lemma), exact GMP checkers
-      e1check/e1check2, and Lean 4.36.0 assembly. Held on the V0/C1 reported lane: bulk
-      h1 tree certificates (8.49 GB, covering 7 side cases alone and part of an 8th) and
-      51 side-case specs/*.json problem files are unpublished so Final/S26.lean cannot
-      compile from the release, and regenerating all 4 boards (~150-250 CPU-hours total)
-      is above repository compute policy and has not run here. Verified lower bound at
-      n = 26 remains T-375's 555540001/100000000 = 5.55540001.
-    source_reviewed: '2026-12-10'
+      e1check/e1check2, and Lean 4.36.0 assembly. The 11 December response closed findings
+      F1 (177/177 h1 tree files = 8.49 GB published with matching SHA-256), F2 (83 problem
+      files and 7/7 grid rules), F4, F5, F6 (3,666/3,666 leaves), and F7, supplied the
+      two-stage Lean build log and 14,116 axiom names (F3), and enabled the complete replay
+      of board 1113/200 as T-391 (V3/C3, raising verified_lower_bound to 1113/200 = 5.565).
+      T-384 stays on the V0/C1 reported lane because the larger boards (279/50, 28/5,
+      28107/5000) have not been replayed here under repository compute policy, the Lean
+      build was two-stage across two machines rather than a single-machine clean build,
+      and finding F8 (single model family: Claude) stands.
+    source_reviewed: '2026-12-12'
   - id: E-n026-li-1114-review-audit
     claim: derived-structure
     scope:
@@ -73773,3 +73777,186 @@ evidence:
       one system family (Claude, finding F8), though separated by frozen clean-room code. No
       human oversight record is retained.
     source_reviewed: '2026-12-11'
+  - id: E-n026-li-1114-1113-200-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 26
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Li n26 response 2026-12-11]'
+    replay_status: not-attempted
+    verifiers:
+    - V-li-e1check
+    external_review:
+      state: informally-verified
+      date: '2026-12-11'
+      reviewed_by: >-
+        Claude (Anthropic), Stage 4 re-review lane r1114b (bead think-qc5k), prompted
+        separately from the import lane
+      note: >-
+        docs/project/reviews/review-2026-12-11-li-1114-response.md verified custody at
+        MichaelLLi/packing-26-unit-squares@249c2d99 (tag h1-trees-2026-12-11; no engine,
+        checker, lemma, or data table changed from 00d2fe1a) and replayed board 1113/200 in
+        full (discharged by E-n026-li-1114-1113-200-replay).
+    limitations: >-
+      Author's reported strict lower bound s(26) > 1113/200 = 5.565 from
+      MichaelLLi/packing-26-unit-squares (originally at 62c2534d / 00d2fe1a on 27 November
+      2026 and unchanged in code and data at 249c2d99, tag h1-trees-2026-12-11, MIT
+      licence, jlevy/squares#1114). Author reports Claude models wrote the source and
+      response under his direction with no human proof audit. Discharged on the verified
+      lane by E-n026-li-1114-1113-200-replay.
+    source_reviewed: '2026-12-12'
+  - id: E-n026-li-1114-1113-200-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 26
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Li n26 response 2026-12-11]'
+    certificate: packing/resources/web/li-1114-response-review-2026-12-11/out/tally-1113_200.json
+    replay: >-
+      From a git-archive extract of MichaelLLi/packing-26-unit-squares at
+      249c2d997b7611b0a71c18b5749911c8e713a864 (tag h1-trees-2026-12-11, MIT), build
+      exclusion/engine_v1.cpp and independent_check/e1check.cpp (SHA-256
+      9078389d7c1a883d1a14f184f36bbea6605392993d8b0b9d87628dfb18b629e8, V-li-e1check) with
+      g++ -O2 -std=c++17 and GMP; run the frozen clean-room premise checkers
+      r1114_marks.py (--board 1113_200 -> COVERED, 1,161,848 capture cells) and
+      r1114_cases.py (-> TABLES_COMPLETE); order cases with r1114b_order.py, regenerate
+      and check all 13,755 half-turn orbits with r1114b_replay.py (env -i unshare -n, 8.7
+      CPU-h; 13,750 first-pass + 5 second-pass under committed amendment 3), and verify
+      BOARD_COMPLETE with r1114b_tally.py plus controls K1-K5 and K7 (receipts in
+      packing/resources/web/li-1114-response-review-2026-12-11/out/).
+    replay_status: passed
+    verifiers:
+    - V-li-e1check
+    - V-li-1114-response-review
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          half-turn orbits of four unowned marks among the 30 marks on [0, 1113/200]^2
+          (27,405 four-mark sets partitioned into 13,755 orbits: 13,750 counted from the
+          first pass plus 5 from the second pass under committed amendment 3)
+        checked: 13755
+        of: 13755
+    proof:
+      source: docs/project/reviews/review-2026-12-11-li-1114-response.md
+      theorem: >-
+        No 26 unit squares with pairwise disjoint open interiors fit in a square of side
+        1113/200 = 5.565, hence s(26) > 1113/200 = 5.565.
+      scope: >-
+        Unrestricted unit-square packing with independent rotations, pairwise disjoint open
+        interiors, and boundary contact allowed.
+      pinpoints: >-
+        Stage 4 re-review docs/project/reviews/review-2026-12-11-li-1114-response.md
+        (sections B1, B2, Controls) and first-review derivation in
+        docs/project/reviews/review-2026-12-02-li-1114-n26.md; replay receipts
+        tally-1113_200.json, summary-b1.json, summary-b2.json, marks-1113_200.json,
+        cases.json, controls-k1-k2-k3.json, controls-k4-tally.json, and
+        shared-folder-control.json in
+        packing/resources/web/li-1114-response-review-2026-12-11/out/.
+      assumptions:
+      - >-
+        Every unit square inside [0, 1113/200]^2 has at least one of the 30 pairwise
+        distinct marks of data/boards.json within rho = 99999/200000 < 1/2 in its own
+        L_infinity frame (proved independently by clean-room exact branch-and-bound
+        r1114_marks.py: COVERED, 1,161,848 capture cells, 2,664 infeasible, depth 39,
+        388 CPU-s).
+      - >-
+        Disjoint open interiors and rho < 1/2 force 26 unit squares to own 26 distinct
+        marks, leaving 4 unowned marks; the C(30, 4) = 27,405 sets form 13,755 half-turn
+        orbits (proved independently by clean-room r1114_cases.py: TABLES_COMPLETE and
+        re-enumerated by frozen r1114b_tally.py).
+      - >-
+        All 13,755 orbits are excluded by exact GMP proof trees regenerated here with
+        exclusion/engine_v1.cpp (50.04 GB total, 1,229,685,242 cuts), every certificate
+        matching data/cases_1113_200.csv by SHA-256 and accepted by e1check (V-li-e1check,
+        SHA-256 9078389d...b629e8) for the driver-named unowned set with marks used
+        disjoint from it (8.7 CPU-h; 13,750 from first pass + 5 from second pass under
+        committed amendment 3).
+      - >-
+        Exactness of GMP integer arithmetic in e1check.cpp (audited line by line in the
+        2 December review with no defect found, backed by controls K1-K5 and K7 and by a
+        756/13,755 clean-room sample in r1114_check.py that agreed on verdict and cut
+        counts in 756/756 cases).
+      audit_record: docs/project/reviews/review-2026-12-11-li-1114-response.md
+    limitations: >-
+      Confirmed at V3/C3, reproduced with the producer's code (same-implementation): all
+      13,755 exclusion certificates of board 1113/200 were regenerated with the producer's
+      engine and checked with e1check (V-li-e1check, SHA-256 9078389d...b629e8) in 8.7
+      CPU-hours (50.04 GB generated and deleted after SHA-256 pinning under OR-18,
+      1,229,685,242 cuts checked), alongside clean-room exact proofs of the mark property
+      (1,161,848 cells) and case tables (TABLES_COMPLETE) and passing controls K1-K5 and
+      K7. Two explicit qualifications stand beside this replay: (1) 13,750 cases are
+      counted from the first pass and 5 from a second pass under committed amendment 3
+      after a driver work-folder collision spoiled 5 first-pass lines (the first pass as
+      written tallies BOARD_INCOMPLETE with 5 rejects; K7 reproduced that exact fault);
+      (2) the clean-room checker r1114_check.py checked a 756/13,755 (5.5%) sample (756/756
+      ACCEPT with equal cut counts, 4.93 CPU-h), which is stated beside the replay as a
+      sample and never sets the confirmation level. Single model family limitation (F8):
+      the source, the 2 December review, and the 11 December re-review are all Claude
+      models. Does not replay boards 279/50, 28/5, or 28107/5000 and does not confirm
+      T-384's optimality claim.
+    source_reviewed: '2026-12-12'
+  - id: E-n026-li-1114-response-review-audit
+    claim: derived-structure
+    scope:
+      n_values:
+      - 26
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Li n26 response 2026-12-11]'
+    certificate: packing/resources/web/li-1114-response-review-2026-12-11/out/tables.json
+    replay: >-
+      With MichaelLLi/packing-26-unit-squares staged at 249c2d99 (tag h1-trees-2026-12-11)
+      and the two release archives unpacked to h1_certs/, run sha256sum -c
+      h1_tree_certificates_SHA256SUMS.txt and the programs r1114b_tables.py,
+      r1114b_lean_log.py, r1114b_grids.py, r1114_leaves_run.py, and r1114b_check_files.py
+      as documented in packing/resources/web/li-1114-response-review-2026-12-11/README.md.
+    replay_status: passed
+    verifiers:
+    - V-li-1114-review-audit
+    - V-li-1114-response-review
+    independence_record: docs/project/reviews/review-2026-12-11-li-1114-response.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          response-finding checks of the 11 December Stage 4 re-review on jlevy/squares#1114
+          at 249c2d99: F1 publication digests (177/177 h1 tree files = 8.49 GB), F2 problem
+          files (83/83) and grid rules (7/7), F3 Lean log and axiom audit (14,116 axiom
+          names read, no Lean build), F4 fact-certificate table (13,704 rows, 92 differing),
+          F5 split count (408 rows, 893 splits), F6 all leaves (3,666/3,666 verified, 3,102
+          on the 51 side cases), and F7 distinct-marks test and specification
+        checked: 7
+        of: 7
+    limitations: >-
+      Scoped strictly to what the 11 December 2026 Stage 4 re-review (lane r1114b,
+      think-qc5k) checked on MichaelLLi/packing-26-unit-squares@249c2d99 (tag
+      h1-trees-2026-12-11): closes F1 as to publication (177/177 h1 tree files = 8.49 GB
+      pass SHA-256; 33 checked with e1check2, 4 checked clean-room, 144 read for digest
+      only), F2 (83 problem files, 7/7 grid rules exact, 6 trees regenerated, 2 checked
+      clean-room), F4 (13,704 rows, 6/92 regenerated and checked by both checkers), F5
+      (408 split rows, 893 splits), F6 (3,666/3,666 leaves verified across 807 leaf-domain
+      files, least margin 4.4e-5), and F7 (board marks test passes, SPEC.md updated; checker
+      unchanged). For F3, audits final_s26.log.gz (14,120 lines, exit 0 in 67 s, 14,116
+      axiom names: 3 standard + 14,113 native_decide covering all 13,704 excluded and 51
+      side cases, no sorryAx), but rebuilds no Lean module and notes the producer's build
+      was two-stage across two machines rather than a single-machine clean build. Finding
+      F8 (single model family: Claude) stands. Does not replay boards 279/50, 28/5, or
+      28107/5000 and does not raise T-384 above V0/C1.
+    source_reviewed: '2026-12-12'

@@ -3021,7 +3021,6 @@ repositories:
   - url: https://github.com/evand/square-packing
     read_through: 412e53061de276471314532b26aeb777939f2f20
     read_on: '2026-12-11'
-    bead: think-9u52
     note: >-
       Three commits of 6 to 11 December past the 06d9a45 read. c14542c and 0d8810b
       (6 December) change the task pool and the claim store of the search packer, with
@@ -3046,7 +3045,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7
     read_on: '2026-12-11'
-    bead: think-79k7
     note: >-
       Two commits of 11 December past the 90dbab5 read. 76994f4b (06:19:13Z) adds the
       folders n298 and n264, ten files each: an exact rational packing
@@ -3083,7 +3081,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 4993a091a4e0599524dcbc9249b6d775cf7ee0bf
     read_on: '2026-12-11'
-    bead: think-79k7
     note: >-
       One commit of 11 December (08:24:07Z) past the 62fed1f2 read, "State what the two
       checkers share in the n = 298 and n = 264 registration notes", on four files:
@@ -3125,7 +3122,6 @@ repositories:
   - url: https://github.com/MichaelLLi/packing-26-unit-squares
     read_through: 249c2d997b7611b0a71c18b5749911c8e713a864
     read_on: '2026-12-11'
-    bead: think-qc5k
     note: >-
       Three commits of 11 December (14:21:43Z to 14:46:32Z) past the 23f8aac3 read, the
       author's answer to the stage 4 review of 2 December of jlevy/squares#1114 (T-384).
@@ -3194,3 +3190,86 @@ repositories:
       author's code, with its packet li-1114-response-review-2026-12-11 and its
       document-map and SYNOPSIS rows, and touches no record. None registers a result or
       changes a rung, and main retains all of it. Nothing to import.
+  # The watch reads of 12 December 2026, lane t1212a (think-b98d).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 79e7a2e63ea3f1fe8b24fc24c57b6f45ee679ef1
+    read_on: '2026-12-12'
+    bead: think-s786
+    note: >-
+      Three commits of 11 and 12 December (21:24:23Z, 23:11:44Z and 00:14:54Z) past the
+      3def015 read, on 74 files. 2e57a73 ("cube deficiency and wasted volume results", 45
+      files) adds a working manuscript on cubic deficiency and wasted volume, 17 modules
+      under CubePacking/Asymptotics/ and vendor/evand/, fourteen Lean modules its README
+      says are Evan Daniel's Sqpack at 412e530 (MIT) with edited headers. From Daniel's
+      packs_ryu_thm12, Asymptotics/Staircase.lean proves c*(k) = O(k^(2/5)) in this
+      source's packing model and a cubic O(k^(7/5)): a bridge to an upper bound the
+      record holds as reported from Daniel's formalization, not a new planar bound.
+      f89820e ("lean proof improvements on recent results", 24 files) is cube and
+      hypercube work alone. 79e7a2e ("s_3(19)=3 and more", 20 files) adds cube and
+      hypercube modules and an animation, and changes planar material. It adds
+      WastedSpace/BelowInteger.lean, WastedSpace/AboveInteger.lean and
+      Transport/RealSectionDefect.lean, generalizes Deficiency/ChordCounting.lean and
+      Deficiency/CompressionNecessity.lean to real sides, keeping the earlier public
+      theorems with their statements, and adds two sections to docs/wasted-space.md and
+      one planar row to the README. The new statements, in Lean and in no manuscript:
+      W(k - delta) >= c k^(3/8) for all large integers k, uniformly over
+      0 < delta <= 1/2; two rectangle forms; s(k^2 - m)^2 - (k^2 - m) >=
+      min(m, c k^(3/8)) for 0 <= m <= k; and s(k^2 + m) - k >= m^(3/8) k^(-5/8) / 3 for
+      k^(3/5) <= m <= k, which the source says is by area alone. The record holds only
+      the limit of the first, c*(k) = Omega(k^(3/8)) with W(k^-) = c*(k) + 1, so these
+      are new planar statements no issue reports. Not imported, not reviewed, nothing
+      run: think-s786 holds them for the owner's word, beside think-nxp7 (the 7390ca3
+      proof revision) and think-8n5b (the strip-measure formalization of 07ca7183,
+      issue #1144). The two changed Deficiency modules are in the closure of the
+      karakus-asymptotic-lean-2026-11-29 packet, whose pin at 258736fc is by commit and
+      stands. No file under Geometry/, StripMeasure/ or Fourier/ changes, nor
+      WastedSpace.lean, Deficiency.lean or a planar paper. Apache-2.0 code and CC BY 4.0
+      papers.
+  - url: https://github.com/jlevy/squares
+    read_through: fd3acec19f87ea9185f219792aa686d32d3ccaba
+    read_on: '2026-12-12'
+    note: >-
+      Main through #1210: the two commits of 11 December past the e27a1b0 read, the merged
+      pull request #1210 and its one commit. It records the two replies of 11 December
+      on issue #1114 in result-requests.yaml, cites the merged re-review there, reads
+      main at e27a1b0 and adds a no-public-change record. It registers no result and
+      changes no rung, and main retains it. Nothing to import.
+  # The triage of issue 1214 on 12 December 2026, lane t1212b (think-jxps).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 4336db053ee766f2c1e9a74cd157ffd6086234d4
+    read_on: '2026-12-12'
+    bead: think-ujbp
+    note: >-
+      One commit of 12 December (03:02:07Z) past the 4993a09 read, "Add n = 210
+      packing", on 26 files. It adds the folder n210, 25 files: an exact rational packing
+      (rational/n210.cert), the same packing as a Witness/v2 file (witnesses/n-210.yaml),
+      an algebraic system with an isolating box (algebraic/n210.json), nine programs and
+      a shell script, four replay texts, four comparison inputs (main's house witness at
+      210, a private earlier certificate, a copy of the witness schema and a comparison
+      file), README.md, PROOF.md, ISSUE.md, an MIT notice for Evan Daniel's verifiers and
+      SHA256SUMS. It is the certificate jlevy/squares#1214 (03:04:10Z) reports for
+      s(210) <= 14.971210632446. The root README.md gains a table row for 210 and a
+      sentence naming GPT-6.3 Astra (OpenAI). think-ujbp owns the folder until a packet
+      pins it. No other file changes, and the pins on main of earlier files are
+      unaffected.
+  - url: https://github.com/jlevy/squares
+    read_through: 336d831e9180ad8daed89ef3907e22fd1cf5cf3a
+    read_on: '2026-12-12'
+    note: >-
+      Main through #1213: the seven commits of 12 December past the fd3acec read, the
+      merged pull requests #1211, #1212 and #1213 with their branches. #1211 records the
+      watch reads of Hakkush-07/square-packing at 79e7a2e and of main at fd3acec. #1212
+      registers T-391 (s(26) > 1113/200, V3/C3) from issue #1114's response, updates
+      T-384 and moves the release pin. #1213 records the live registration reply on
+      #1114. Main retains all of it, and nothing in it touches the case at 210. Nothing
+      to import.
+  # The reply pass on issue 1214 on 12 December 2026, lane t1212c (think-x93v).
+  - url: https://github.com/jlevy/squares
+    read_through: bf126955f7ce08ecb575ea12d6e79f13839188d4
+    read_on: '2026-12-12'
+    note: >-
+      Main through #1216: the eight commits of 12 December past the 336d831 read, the
+      merged pull requests #1215 and #1216 with their branches. #1215 enters issue #1214
+      pending with two watch reads. #1216 adds the stage 4 review of #1214's packing of
+      210 unit squares, with its packet, document-map and SYNOPSIS rows, and touches no
+      record. Neither registers a result, and main retains all of it. Nothing to import.

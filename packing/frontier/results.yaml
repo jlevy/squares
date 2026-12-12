@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-11'
+last_reviewed: '2026-12-12'
 results:
   - id: T-001
     kind: lower-bound
@@ -59403,13 +59403,17 @@ results:
     landed: '2026-12-10'
     headline: "Li reports a computer-assisted optimality proof for 26 squares (side (7 + 3√2)/2)"
     claim: |-
-      Michael Lingzhi Li reports a computer-assisted proof that `s(26) = (7 + 3√2)/2 = 5.62132034355964…` for unrestricted rotations and pairwise disjoint interiors, meeting Friedman's 1997 packing, together with three nested strict lower bounds `s(26) > 28/5`, `s(26) > 279/50`, and `s(26) > 1113/200` (27 November 2026, issue 1114).
+      Michael Lingzhi Li reports a computer-assisted proof that `s(26) = (7 + 3√2)/2 = 5.62132034355964…` for unrestricted rotations and pairwise disjoint interiors, meeting Friedman's 1997 packing, together with three nested strict lower bounds `s(26) > 28/5`, `s(26) > 279/50`, and `s(26) > 1113/200` (27 November 2026, updated 11 December 2026, issue 1114).
 
       On the main board `[0, 28107/5000]^2` and the three lower boards, a 30-mark cover partitions the 27,405 four-mark unowned sets into 13,755 half-turn orbits. On the main board, 13,704 orbits are excluded by GMP exact proof trees (`e1check`) and 51 side cases close through a 15-square lemma (`e1check2` and leaf verifiers), accompanied by a Lean 4.36.0 formalization (`Final/S26.lean`).
 
-      The blind Stage 4 review of 2 December 2026 found no mathematical gap and independently verified all four `Q(√2)` packings, the 30-mark cover on all four boards, all 13,755 orbits and tables, the 15-square lemma, 73 of 76 regenerated production certificates, one of 51 side cases end-to-end, 1,764 published leaf domains plus 2,591 Lean `f1` leaves, the 51-case cover, and Lean core soundness on three standard axioms. The claim stands at `V0/C1` because bulk `h1` tree certificates (8.49 GB) and 51 side-case problem files are unpublished (so `Final/S26.lean` cannot compile from the release) and regenerating all four boards (~150–250 CPU-hours) is above repository compute policy.
+      The blind Stage 4 review of 2 December 2026 found no mathematical gap and independently verified all four `Q(√2)` packings, the 30-mark cover on all four boards, all 13,755 orbits and tables, the 15-square lemma, 73 of 76 regenerated production certificates, one of 51 side cases end-to-end, 1,764 published leaf domains plus 2,591 Lean `f1` leaves, the 51-case cover, and Lean core soundness on three standard axioms.
 
-      Michael Lingzhi Li, [packing-26-unit-squares](https://github.com/MichaelLLi/packing-26-unit-squares/tree/00d2fe1a), 27 November 2026.
+      Li's 11 December response (tag `h1-trees-2026-12-11`), audited in the Stage 4 re-review of 11 December 2026, closed findings F1 (all 177 `h1` side-case tree files = 8.49 GB published with matching digests), F2 (all 83 problem files and 7/7 grid rules), F4, F5 (408 split rows, 893 splits), F6 (all 3,666 containment leaves verified across 807 leaf-domain files, 3,102 on the 51 side cases), and F7 (distinct-marks test and spec), and supplied the Lean build log and 14,116 axiom names (F3: 3 standard + 14,113 `native_decide`, zero `sorryAx`). The smallest nested lower board `1113/200 = 5.565` was replayed in full and is registered separately as `T-391` (`V3/C3`, `same-implementation`).
+
+      `T-384` remains at `V0/C1` because the larger boards (`279/50`, `28/5`, `28107/5000`) have not been replayed here under repository compute policy, the producer's Lean build was a two-stage build across two machines rather than a single-machine clean build (no Lean module was rebuilt here), and finding F8 (single model family: Claude) stands.
+
+      Michael Lingzhi Li, [packing-26-unit-squares](https://github.com/MichaelLLi/packing-26-unit-squares/tree/h1-trees-2026-12-11), 27 November / 11 December 2026.
     scope:
       n_values:
       - 26
@@ -59419,21 +59423,23 @@ results:
       score: 5
       rationale: >-
         S5, movement on a central open case: if independently confirmed, settles `s(26)`,
-        open since Friedman's 1997 packing, closing the 0.0659 gap above T-375's
-        5.55540001 (and surpassing the three nested strict lower bounds 28/5, 279/50,
-        1113/200). Matches the S5 rating of the Stage 4 review of 2 December 2026;
-        significance scores the claim independent of its V0/C1 rung.
+        open since Friedman's 1997 packing, closing the 0.05632 verified gap remaining
+        above T-391's replayed 1113/200 = 5.565 (previously 0.06592 above T-375's
+        5.55540001) and surpassing the nested strict lower bounds 28/5 and 279/50. Matches
+        the S5 rating of the Stage 4 review of 2 December 2026; significance scores the
+        claim independent of its V0/C1 rung.
       scored: '2026-12-10'
       by: status-2026-12-10 records pass, confirming docs/project/reviews/review-2026-12-02-li-1114-n26.md
     novelty: previously-published
     attribution:
       source_keys:
       - '[Li n26 exact proof 2026-11-27]'
+      - '[Li n26 response 2026-12-11]'
       published: '2026-11-27'
     composition: |-
       One reported optimality claim (`E-n026-li-1114-report`), carrying the blind Stage 4 review of 2 December 2026 as its `external_review` (`informally-verified`) and setting `V0/C1`. The upper half is already verified independently in `Q(√2)` (`E-gobel-offcentre-upper`), omitted here so this reported entry does not displace the verified upper-bound citation.
 
-      `E-n026-li-1114-review-audit` (`claim: derived-structure`) records what the Stage 4 review verified (four packings, 30-mark cover on all four boards, 13,755 orbits, 15-square lemma, 73/76 regenerated production certificates, one side case end-to-end, 1,764 + 2,591 leaf checks, 51-case cover, and Lean core soundness). Because bulk `h1` certificates (8.49 GB) and side-case problem files are unpublished and full regeneration (~150–250 CPU-hours) has not run here, the result stays at `V0/C1`.
+      `E-n026-li-1114-review-audit` (`claim: derived-structure`) records what the 2 December Stage 4 review verified, and `E-n026-li-1114-response-review-audit` (`claim: derived-structure`) records what the 11 December Stage 4 re-review verified on the `h1-trees-2026-12-11` release (closing F1/F2/F4/F5/F6/F7: 177/177 `h1` tree files = 8.49 GB by digest, 83 problem files and 7/7 grid rules, 3,666/3,666 leaves, plus auditing F3's Lean build log and 14,116 axiom names). The smallest nested board `1113/200` is replayed in full as `T-391` (`V3/C3`). Because the larger boards (`279/50`, `28/5`, `28107/5000`) have not been replayed here, the Lean build was two-stage across two machines rather than a single-machine clean build, and F8 (single model family) stands, `T-384` stays at `V0/C1`.
     reviews:
     - path: docs/project/reviews/review-2026-12-02-li-1114-n26.md
       kind: adversarial
@@ -59453,34 +59459,64 @@ results:
       verdict: accepted
       covers:
       - T-384
+    - path: docs/project/reviews/review-2026-12-11-li-1114-response.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), Stage 4 re-review lane r1114b (think-qc5k), prompted
+        separately from the import lane; same model family as the source and first review
+        (finding F8)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-11'
+      scope: >-
+        Audit of MichaelLLi/packing-26-unit-squares tag h1-trees-2026-12-11:
+        closed F1 (177/177 h1 tree files = 8.49 GB by digest, 33 checked with e1check2,
+        4 clean-room), F2 (83 problem files, 7/7 grid rules, 6 regenerated trees), F4
+        (13,704 rows, 6/92 regenerated), F5 (408 split rows, 893 splits), F6 (3,666/3,666
+        leaves across 807 files), and F7 (distinct-marks test and spec); audited F3 Lean
+        build log and 14,116 axiom names (no Lean rebuild); completed full 13,755-orbit
+        replay of board 1113/200 (8.7 CPU-h, T-391) with 756-case clean-room sample and
+        controls K1-K5 and K7. Did not replay boards 279/50, 28/5, or 28107/5000.
+      verdict: accepted
+      covers:
+      - T-384
+      - T-391
     evidence:
     - E-n026-li-1114-report
     - E-n026-li-1114-review-audit
+    - E-n026-li-1114-response-review-audit
     artifacts:
     - docs/project/reviews/review-2026-12-02-li-1114-n26.md
     - packing/resources/web/li-n26-1114-review-2026-12-02/README.md
     - packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
     - packing/resources/web/li-n26-1114-review-2026-12-02/out/cover.json
     - packing/resources/web/li-n26-1114-review-2026-12-02/out/lean-axioms.txt
+    - docs/project/reviews/review-2026-12-11-li-1114-response.md
+    - packing/resources/web/li-1114-response-review-2026-12-11/README.md
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/tables.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/lean-log.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/grids.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/leaves-all.json
     next_rung: |-
-      V3 and C3 require publication of the 226 stored tree certificates of agent h1 (8.49 GB) and the 51 side-case problem files (so Final/S26.lean and all 51 side cases become publicly recoverable) plus a complete board replay (reproduced with the producer's code, ~82 CPU-hours for the main board and ~150–250 CPU-hours across all four boards, currently above this project's compute policy).
+      Public recoverability (F1/F2) is now satisfied at tag h1-trees-2026-12-11. Moving T-384 to V3 requires either owner admission of a clean single-machine Lean build of Final/S26.lean (the retained log is a two-stage build across two machines) or a complete replay of the main board 28107/5000 and all 51 side cases here (~82 CPU-hours in the source's records, ~47 CPU-hours projected on the review host, above the remaining compute cap); C3 requires a complete confirming replay of the main board here.
 
-      V4 and C4 additionally require a second accepted adversarial review by a distinct reviewer family and a retained human oversight record.
+      V4 and C4 additionally require a second accepted adversarial review by a distinct model family (closing F8) and a retained human oversight record.
     unfinished_confirmations:
     - what: >-
-        publication of the 8.49 GB h1 tree certificates and 51 side-case specs/*.json
-        files plus complete board replay across all 13,755 orbits (above compute policy)
+        complete confirming replay of the main board 28107/5000 (13,704 exclusions + 51
+        side cases) or owner decision on clean single-machine Lean build admission for V3
+        (above remaining compute cap)
       rung: C3
       link: think-ie0h
       estimated_cost:
-        cpu_hours: 150
-        cpu_hours_high: 250
-        basis: Source's recorded replay times across the 4 boards (~82 CPU-h for main board 28107/5000 alone, ~28–70 CPU-h per lower board)
-        priced: '2026-12-02'
+        cpu_hours: 47
+        cpu_hours_high: 82
+        basis: Main board 28107/5000 alone (~82 CPU-h in source records; ~47 CPU-h projected at the review host's 57% ratio from board 1113/200)
+        priced: '2026-12-11'
     notes: |-
-      Registered on 10 December 2026 under think-ie0h for jlevy/squares#1114 (covering Claim 1 `s(26) = (7 + 3√2)/2` and nested strict lower-bound Claims 2–4 `> 28/5`, `> 279/50`, `> 1113/200`). Moves `n-026.md`'s `reported_status` to `proved` and `reported_lower_bound` to `(7/2) + (3/2)sqrt(2)` while keeping `verified_lower_bound` at `555540001/100000000 = 5.55540001` (`T-375`) and `status: open`.
+      Registered on 10 December 2026 under think-ie0h for jlevy/squares#1114 (covering Claim 1 `s(26) = (7 + 3√2)/2` and nested strict lower-bound Claims 2–4 `> 28/5`, `> 279/50`, `> 1113/200`). Updated on 12 December 2026 (think-qc5k) after Li's 11 December response (tag `h1-trees-2026-12-11`): Claim 4 (`s(26) > 1113/200 = 5.565`) is now confirmed separately as `T-391` (`V3/C3`), raising `n-026.md`'s `verified_lower_bound` from `555540001/100000000` (`T-375`) to `1113/200 = 5.565`, while `n-026.md` keeps `reported_status: proved`, `reported_lower_bound: (7/2) + (3/2)sqrt(2)`, and `status: open`.
 
-      Licensed MIT; source discloses Claude models (Fable 5.2, Opus 5.5) under Michael Lingzhi Li's direction and a GPT-6.2 Astra review, with no human proof audit. Note that the Stage 4 reviewer (Claude) belongs to the same model family as the source's authors (review finding F8).
+      Licensed MIT; source discloses Claude models (Fable 5.2, Opus 5.5) under Michael Lingzhi Li's direction and a GPT-6.2 Astra review, with no human proof audit. Note that both Stage 4 reviews (2 December and 11 December) are Claude models from the same model family as the source's authors (review finding F8).
   - id: T-385
     kind: formalization
     proves_kind: optimality
@@ -60153,6 +60189,133 @@ results:
       verdict: accepted
       covers:
       - T-390
+
+  - id: T-391
+    kind: lower-bound
+    registered: '2026-12-12'
+    landed: '2026-12-12'
+    headline: Li's lower bound s(26) > 1113/200 = 5.565, replayed in full
+    claim: >-
+      Michael Lingzhi Li's strict lower bound s(26) > 1113/200 = 5.565 for unrestricted
+      unit-square packing with independent rotations and pairwise disjoint open interiors
+      (MichaelLLi/packing-26-unit-squares, issue #1114, 27 November 2026 and unchanged in
+      code and data in the 11 December release h1-trees-2026-12-11, MIT licence) raises the
+      verified lower bound at n = 26 by +0.00959999 above T-375's 555540001/100000000 =
+      5.55540001, narrowing the verified gap below Friedman's 1997 packing
+      (7 + 3*sqrt(2))/2 from 0.06592 to 0.05632.
+
+      On [0, 1113/200]^2 with 30 pairwise distinct marks and rho = 99999/200000 < 1/2, the
+      mark-covering property (proved independently here by frozen clean-room exact
+      branch-and-bound in 1,161,848 capture cells, 2,664 infeasible, depth 39) forces 26
+      disjoint unit squares to own 26 distinct marks and leave 4 unowned, partitioning the
+      27,405 four-mark sets into 13,755 half-turn orbits (verified independently as
+      TABLES_COMPLETE).
+
+      All 13,755 exclusion certificates were regenerated here with the producer's engine
+      (50.04 GB, 1,229,685,242 cuts), every certificate matching the case table's recorded
+      digest and accepted by the pinned e1check (V-li-e1check) in 8.7 CPU-hours
+      (BOARD_COMPLETE: 13,750 cases counted from the first pass plus 5 from a second pass
+      under committed amendment 3 after a driver work-folder collision spoiled 5 first-pass
+      lines; the raw first pass tallies BOARD_INCOMPLETE with 5 rejects).
+
+      Confirmed at V3/C3, reproduced with the producer's code (same-implementation), with
+      controls K1-K5 and K7 passed and a 756/13,755 (5.5%) clean-room sample accepted with
+      matching cut counts stated beside the replay and never as its confirmation level. The
+      author states that Claude models wrote the source and response under his direction
+      with no human proof audit; both Stage 4 reviews in this repository are also Claude
+      models (single model family, finding F8). Neither global optimality (T-384, V0/C1)
+      nor the larger boards (279/50, 28/5, 28107/5000) is replayed here.
+    scope:
+      n_values:
+      - 26
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises the verified lower bound on the open case n = 26 from 555540001/100000000 =
+        5.55540001 (T-375) to 1113/200 = 5.565 (+0.00959999), narrowing the verified gap
+        from 0.06592 to 0.05632 via a complete 13,755-orbit exact GMP replay. S3 rather
+        than S4 or S5 because n = 26 remains open on the verified lane (gap 0.05632) and
+        the 30-mark exclusion method is already represented in the register (T-367).
+      scored: '2026-12-12'
+      by: >-
+        think-qc5k import lane, following the Stage 4 re-review of 11 December 2026
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Li n26 exact proof 2026-11-27]'
+      - '[Li n26 response 2026-12-11]'
+      published: '2026-11-27'
+    composition: >-
+      Not compound. V3/C3 is earned by E-n026-li-1114-1113-200-replay (exact-algebraic,
+      replayed here, same-implementation / reproduced with the producer's code): all 13,755
+      half-turn orbits of board 1113/200 regenerated and accepted by the pinned e1check
+      (V-li-e1check) in 8.7 CPU-hours with 13,755/13,755 recorded-digest matches (13,750
+      first-pass + 5 second-pass under committed amendment 3), alongside clean-room exact
+      proofs of the 30-mark cover (1,161,848 cells) and case tables (TABLES_COMPLETE),
+      passing controls K1-K5 and K7, and a 756/13,755 clean-room sample stated beside the
+      replay (never as its level). Producer, first review, and re-review all belong to the
+      Claude model family (finding F8).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-11-li-1114-response.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), Stage 4 re-review lane r1114b (think-qc5k), prompted
+        separately from the import lane; same model family as the source and first review
+        (finding F8)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-11'
+      scope: >-
+        Complete 13,755-orbit replay of board 1113/200 with producer's engine and pinned
+        e1check (V-li-e1check, 8.7 CPU-h, 13,750 first-pass + 5 second-pass under committed
+        amendment 3), clean-room mark cover (1,161,848 cells) and case tables
+        (TABLES_COMPLETE), 756/13,755 clean-room checker sample (756/756 ACCEPT with equal
+        cut counts), controls K1-K5 and K7, and response audit of findings F1-F8 at tag
+        h1-trees-2026-12-11.
+      verdict: accepted
+      covers:
+      - T-384
+      - T-391
+    evidence:
+    - E-n026-li-1114-1113-200-report
+    - E-n026-li-1114-1113-200-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-11-li-1114-response.md
+    - packing/resources/web/li-1114-response-review-2026-12-11/README.md
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/tally-1113_200.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/tally-first-pass-as-written.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/summary-b1.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/summary-b2.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/marks-1113_200.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/cases.json
+    controls:
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/controls-k1-k2-k3.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/controls-k4-tally.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/shared-folder-control.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/testset-cpython.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/selftest-cpython.json
+    next_rung: >-
+      Full independent re-implementation of all 13,755 certificate checks (beyond the
+      756-case clean-room sample) would raise confirmation independence above reproduction
+      with the producer's code; V4 and C4 require a second accepting adversarial review
+      from a distinct model family (closing F8) and a retained human oversight record.
+    unfinished_confirmations:
+    - what: >-
+        second accepting adversarial review from a distinct model family (closing F8) and a
+        retained human oversight record
+      rung: C4
+    notes: >-
+      Registered on 12 December 2026 under think-qc5k for Claim 4 of jlevy/squares#1114
+      (s(26) > 1113/200 = 5.565), superseding T-375 at n = 26 (leaving T-375 active at its
+      other 94 counts). Per OR-18, the 50.04 GB of regenerated certificates are not
+      retained in Git; each case's digest and e1check verdict are kept in the compressed
+      result lines of packing/resources/web/li-1114-response-review-2026-12-11/out/.
+      Licensed MIT; source states Claude models wrote the source and response under Michael
+      Lingzhi Li's direction with no human proof audit, and both Stage 4 reviews are Claude
+      models (finding F8).
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

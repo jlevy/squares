@@ -1,0 +1,379 @@
+{
+ "lane": "r1198",
+ "tests": 62,
+ "passed": 62,
+ "results": [
+  {
+   "id": "K0a",
+   "name": "grid 2 by 2 in side 2: six touching pairs, eight wall contacts",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0a",
+   "name": "3-4-5 square corner on an edge, side 12/5",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 1, 'overlap': 0} B={'bbox': 1, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0a",
+   "name": "corner to corner, side 2",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 1, 'overlap': 0} B={'bbox': 1, 'clip_zero': 0, 'clip_positive': 0} walls=0/4"
+  },
+  {
+   "id": "K0a",
+   "name": "one 3-4-5 square with a corner on each wall, side 7/5",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 0, 'overlap': 0} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 0} walls=0/4"
+  },
+  {
+   "id": "K0a",
+   "name": "contraction to first contact of a loose pair: lambda* = 5/6, side 2",
+   "ok": true,
+   "detail": "5/6 2"
+  },
+  {
+   "id": "K0a",
+   "name": "contraction of the touching grid: lambda* = 1",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "id": "K0a",
+   "name": "grid in corner form, corners listed counter-clockwise",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0a",
+   "name": "grid in corner form, corners listed clockwise",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0a",
+   "name": "grid in corner form, corners listed rotated start",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0b",
+   "name": "grid, square 2 moved 1e-40 into square 1",
+   "ok": true,
+   "detail": "REFUSED ['overlap'] A={'strict': 0, 'touching': 5, 'overlap': 1} B={'bbox': 5, 'clip_zero': 0, 'clip_positive': 1} walls=0/7"
+  },
+  {
+   "id": "K0b",
+   "name": "grid, side lowered by 1e-40",
+   "ok": true,
+   "detail": "REFUSED ['wall'] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=4/4"
+  },
+  {
+   "id": "K0b",
+   "name": "grid, square 4 a copy of square 1",
+   "ok": true,
+   "detail": "REFUSED ['overlap'] A={'strict': 0, 'touching': 5, 'overlap': 1} B={'bbox': 5, 'clip_zero': 0, 'clip_positive': 1} walls=0/8"
+  },
+  {
+   "id": "K0b",
+   "name": "grid, square 1 moved 1e-40 through the left wall",
+   "ok": true,
+   "detail": "REFUSED ['wall'] A={'strict': 2, 'touching': 4, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=1/7"
+  },
+  {
+   "id": "K0b",
+   "name": "3-4-5 square moved 1e-40 into the edge",
+   "ok": true,
+   "detail": "REFUSED ['overlap'] A={'strict': 0, 'touching': 0, 'overlap': 1} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 1} walls=0/1"
+  },
+  {
+   "id": "K0b",
+   "name": "3-4-5 square moved 1e-40 away: strict, margin exactly 1e-40",
+   "ok": true,
+   "detail": "['1.00000000e-40', 1, 2]"
+  },
+  {
+   "id": "K0b",
+   "name": "corner to corner, moved 1e-40 along the diagonal",
+   "ok": true,
+   "detail": "REFUSED ['overlap'] A={'strict': 0, 'touching': 0, 'overlap': 1} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 1} walls=0/2"
+  },
+  {
+   "id": "K0c",
+   "name": "centre-direction form, direction scaled larger by 1e-40",
+   "ok": true,
+   "detail": "REFUSED ['shape', 'wall', 'overlap'] A={'strict': 0, 'touching': 3, 'overlap': 3} B={'bbox': 3, 'clip_zero': 0, 'clip_positive': 3} walls=2/6"
+  },
+  {
+   "id": "K0c",
+   "name": "corner form, corners scaled larger by 1e-40",
+   "ok": true,
+   "detail": "REFUSED ['shape', 'wall', 'overlap'] A={'strict': 0, 'touching': 3, 'overlap': 3} B={'bbox': 3, 'clip_zero': 0, 'clip_positive': 3} walls=2/6"
+  },
+  {
+   "id": "K0c",
+   "name": "centre-direction form, direction scaled smaller by 1e-40",
+   "ok": true,
+   "detail": "REFUSED ['shape'] A={'strict': 3, 'touching': 3, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/6"
+  },
+  {
+   "id": "K0c",
+   "name": "corner form, corners scaled smaller by 1e-40",
+   "ok": true,
+   "detail": "REFUSED ['shape'] A={'strict': 3, 'touching': 3, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/6"
+  },
+  {
+   "id": "K0c",
+   "name": "corner form, one corner moved 1e-40: not a parallelogram",
+   "ok": true,
+   "detail": "REFUSED ['shape'] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0c",
+   "name": "corner form, a 1 by (1 - 1e-40) rectangle",
+   "ok": true,
+   "detail": "REFUSED ['shape'] A={'strict': 0, 'touching': 0, 'overlap': 0} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0c",
+   "name": "corner form, a unit rhombus that is not a square",
+   "ok": true,
+   "detail": "REFUSED ['shape'] A={'strict': 0, 'touching': 0, 'overlap': 0} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0c",
+   "name": "declared count 5 with four squares",
+   "ok": true,
+   "detail": "REFUSED ['count'] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0c",
+   "name": "expected count 5 with four squares",
+   "ok": true,
+   "detail": "REFUSED ['count'] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0d",
+   "name": "2,000 random pairs: methods A and B agree",
+   "ok": true,
+   "detail": "{'strict': 1347, 'touching': 0, 'overlap': 653} disagreements=0"
+  },
+  {
+   "id": "K0d",
+   "name": "200 built pairs: touching, 1e-40 in (overlap), 1e-40 out (strict)",
+   "ok": true,
+   "detail": "{'touching': 0, 'in': 0, 'out': 0}"
+  },
+  {
+   "id": "K0d",
+   "name": "method B reached its clipping route on built touching pairs and found area 0",
+   "ok": true,
+   "detail": "clipped=195"
+  },
+  {
+   "id": "K0e",
+   "name": "the good JSON is read and decided",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 0, 'overlap': 0} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0e",
+   "name": "the good YAML is read and decided",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 0, 'overlap': 0} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON zero denominator is refused by the reader",
+   "ok": true,
+   "detail": "zero denominator"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON NaN is refused by the reader",
+   "ok": true,
+   "detail": "non-finite number NaN"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON missing coordinate is refused by the reader",
+   "ok": true,
+   "detail": "square 1: not four scalars"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON non-positive side is refused by the reader",
+   "ok": true,
+   "detail": "a side that is not positive"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON negative side is refused by the reader",
+   "ok": true,
+   "detail": "a side that is not positive"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON exponent text is refused by the reader",
+   "ok": true,
+   "detail": "not a rational: '5e-1'"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON unknown key is refused by the reader",
+   "ok": true,
+   "detail": "unexpected keys ['tolerance'] or missing keys []"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON duplicate key is refused by the reader",
+   "ok": true,
+   "detail": "duplicate key 'n'"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON square_size not 1 is refused by the reader",
+   "ok": true,
+   "detail": "square_size is not 1"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON zero direction is refused by the reader",
+   "ok": true,
+   "detail": "a zero direction"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML zero denominator is refused by the reader",
+   "ok": true,
+   "detail": "zero denominator"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML NaN is refused by the reader",
+   "ok": true,
+   "detail": "not a rational: '.nan'"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML three corners is refused by the reader",
+   "ok": true,
+   "detail": "square 1: 3 corners"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML missing second coordinate is refused by the reader",
+   "ok": true,
+   "detail": "square 1: 3 corners"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML unexpected header line is refused by the reader",
+   "ok": true,
+   "detail": "line 7: unexpected header line '  tolerance: 1e-9'"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML second side is refused by the reader",
+   "ok": true,
+   "detail": "line 8: 'side' given twice"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML wrong representation is refused by the reader",
+   "ok": true,
+   "detail": "header 'representation' is 'center-basis', not 'corners'"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML square id out of sequence is refused by the reader",
+   "ok": true,
+   "detail": "line 16: expected the id of square 1"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML non-positive side is refused by the reader",
+   "ok": true,
+   "detail": "a side that is not positive"
+  },
+  {
+   "id": "K0e",
+   "name": "YAML degenerate square is refused by the reader",
+   "ok": true,
+   "detail": "four corners that are not a convex quadrilateral"
+  },
+  {
+   "id": "K0e",
+   "name": "JSON count that differs from the number of squares",
+   "ok": true,
+   "detail": "REFUSED ['count'] A={'strict': 0, 'touching': 0, 'overlap': 0} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0e",
+   "name": "a JSON number 2.5 is read as 5/2 from its text",
+   "ok": true,
+   "detail": "5/2"
+  },
+  {
+   "id": "K0f",
+   "name": "dec_ceil",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0f",
+   "name": "dec_floor",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0f",
+   "name": "sci",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0f",
+   "name": "compare_forms: the same squares listed otherwise are the same packing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0f",
+   "name": "compare_forms: reversed order is the same multiset, not the same order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0f",
+   "name": "compare_forms: one square moved 1e-40 is a different packing",
+   "ok": true,
+   "detail": "[[3, '1.00000000e-40']]"
+  },
+  {
+   "id": "K0f",
+   "name": "compare_forms: a side changed by 1e-40 is a different packing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0g",
+   "name": "check program on synthetic files: VALID, both forms the same packing",
+   "ok": true,
+   "detail": "rc=0 True"
+  },
+  {
+   "id": "K0g",
+   "name": "controls program on synthetic files: nothing unexpected",
+   "ok": true,
+   "detail": "rc=0 records=82 as_expected=56 probes=26 unexpected=0"
+  },
+  {
+   "id": "K0g",
+   "name": "every must-refuse control on the synthetic files was refused",
+   "ok": true,
+   "detail": "must-refuse=31"
+  }
+ ]
+}

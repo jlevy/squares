@@ -664,7 +664,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":2,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"(7/2) + (3/2)sqrt(2)","minimal_polynomial":"4*s**2 - 28*s + 31 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(26) ≥ 5.555400","evidence":["E-de-winter-1060-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"5.55540001"},
+        "lower": {"correction":false,"display":"s(26) ≥ 5.565000","evidence":["E-n026-li-1114-1113-200-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"5.565"},
         "n": 26,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {

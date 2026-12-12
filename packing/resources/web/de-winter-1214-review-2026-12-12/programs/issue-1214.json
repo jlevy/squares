@@ -1,0 +1,18 @@
+{
+ "author_association": "NONE",
+ "body": "I request registration of this improvement for 210 squares.\n\nThe packing of 210 unit squares fits in a square of side **14.971210632445025053223527**, rounding the exact rational side upward at 24 decimal places. The 12-place upper bound changes from 14.971210662216 to **14.971210632446**.\n\n| Comparison | Earlier side rounded upward at 24 places | Decrease in side |\n|---|---:|---:|\n| Adopted T-370 | 14.971210662215690697676429 | 2.977066564445E-8 |\n| T-370 after uniform contraction to first contact | 14.971210662215690697676429 | 2.977066564445E-8 |\n| Earlier private certificate | 14.971210662215689510765049 | 2.977066445754E-8 |\n\nA numerical search changed the contacts within a tilted band of the existing layout. Subsequent steps applied temporary forces to individual squares, allowed the surrounding rows to move, removed the forces, and refined all coordinates and orientations with high-precision residuals. A further improvement changed the orientation of squares 186, 199 and 201 (numbered from zero in the numerical input), among others. The final refinement moved squares 141, 142 and 176 along a tilted row until 142 reached 173. Solving the resulting contact equations, repositioning three loose squares and adding a small clearance gave the rational certificate. The claimed bound follows from the exact rational packing alone. No claim of a new arrangement or global optimality is made.\n\nThe files are in folder n210 of https://github.com/JoostdeWinter/square-packing. There, rational/n210.cert gives the side, 210 centre pairs and 210 half-angle tangents. The equivalent file witnesses/n-210.yaml uses the project's centre-basis representation. The check compares the exact sides and the original packing contracted to first contact. The independent polygon verifier checks the closed squares in the open container.\n\nRun `python3 compare.py` in that folder with Python 3.11 or newer. Both geometry checks and the strict comparison use only the standard library. Detailed output is in replay/.\n\nAn additional algebraic packing lies slightly below the rational side. Its 201 polynomial equations have degree at most five. Its isolating box and geometric checks are included in the comparison. The independent command `python3 freecheck.py algebraic/n210.json` uses NumPy and SymPy.\n\nThe comparison is [SquareMath T-370](https://squaremath.org/cases/210.html), credited to Sergio Fern\u00e1ndez Rubio (GeiserX) and Joost de Winter in [issue 1037](https://github.com/jlevy/squares/issues/1037). The numerical search started from [Alex Chilton\u2019s public packing](https://www.kaggle.com/code/alexchilton/fault-line-dp-basin-hopping-lb-22-2620), refined in earlier work. Please keep those construction credits. The present optimization and verification were carried out by Joost de Winter with GPT-6.3 Astra.",
+ "comments": 0,
+ "created_at": "2026-12-12T03:04:10Z",
+ "html_url": "https://github.com/jlevy/squares/issues/1214",
+ "labels": [
+  "intake"
+ ],
+ "number": 1214,
+ "state": "open",
+ "title": "s(210) \u2264 14.971210632446: smaller certified upper bound than T-370",
+ "updated_at": "2026-12-12T03:57:57Z",
+ "user": {
+  "id": 142662415,
+  "login": "JoostdeWinter641"
+ }
+}
