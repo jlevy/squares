@@ -3,9 +3,9 @@ type: is
 id: is-01m9jt14sabcvjqhy8qnprdnpt
 title: "Import MichaelLLi/packing-26-unit-squares at 249c2d99: the author's answer to the 2 December review of issue 1114 (h1 trees released, problem files, Lean build log and receipt, fact-rebuild script; no new bound)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 6
+version: 7
 delegate: lane-r1114b
 labels:
   - result-import
@@ -14,9 +14,14 @@ dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
+review: null
 created_at: 2026-12-11T15:02:31.977Z
-updated_at: 2026-12-11T22:47:28.663Z
+updated_at: 2026-12-12T01:28:38.596Z
 started_at: 2026-12-11T16:54:27.310Z
+closed_at: 2026-12-12T01:28:38.596Z
+close_reason: "Settled: Stage 4 re-review merged (#1209), T-391 (s(26) > 1113/200, V3/C3) registered and T-384 updated at V0/C1 (#1212), watch & request holds cleared."
+resolution: null
+duplicate_of: null
 ---
 Found by the watch read of 11 December 2026 (lane t1211h). MichaelLLi/packing-26-unit-squares moved three commits past the 23f8aac3 read, to 249c2d997b7611b0a71c18b5749911c8e713a864 (2026-12-11T14:46:32Z). They are the author's answer to the project's stage 4 review of 2 December 2026 of issue 1114 (T-384, V0/C1). Nothing was imported, run or decided by the read; the clone was made without a checkout and read with git log and git show only.
 
