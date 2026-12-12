@@ -36635,6 +36635,18 @@ occurrences:
   disposition: unresolved
   evidence: []
   note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Li n26 response 2026-12-11]'
+    field: /authors/0
+  expected_text: Michael Lingzhi Li
+  start: 0
+  end: 18
+  label: Michael Lingzhi Li
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 inspections:
 - path: packing/resources/papers/addis-locatelli-schoen-2008-disk-packing-square.pdf
   status: pending

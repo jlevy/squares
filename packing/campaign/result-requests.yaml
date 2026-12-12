@@ -40709,10 +40709,14 @@ issues:
       proof trees over thirty marks, replayed in exact arithmetic, with a Lean 4
       formalization. His comment of 27 November reports every Lean fact compiled and
       the replay command passed for all 13,755 cases. His comment of 11 December
-      answers the stage 4 review of 2 December finding by finding at a later commit,
-      and asks that the verification rung of the exact value be reconsidered and that
-      board 1113/200 be replayed. The stage 4 re-review of 11 December reads the response
-      and replays that board with the author's code; T-384 is unchanged at V0/C1.
+      answers the stage 4 review of 2 December finding by finding at a later commit
+      (249c2d99, tag h1-trees-2026-12-11), and asks that the verification rung of the
+      exact value be reconsidered and that board 1113/200 be replayed. The stage 4
+      re-review of 11 December closed findings F1, F2, F4, F5, F6 and F7, audited F3's
+      Lean build log and 14,116 axiom names, and replayed board 1113/200 in full with
+      the author's code (8.7 CPU-hours): s(26) > 1113/200 = 5.565 is now registered as
+      T-391 (V3/C3, same-implementation), raising n-026's verified lower bound, while
+      T-384 is updated with the 11 December response and remains at V0/C1.
     read_through: '2026-12-11T22:48:37Z'
     results:
     - key: n26-exact-value
@@ -40739,8 +40743,8 @@ issues:
       claim: s(26) >= 1113/200, reported proved in strict form.
       source: body
       register:
+      - T-391
       - T-384
-      bead: think-ie0h
     - key: review-response-2026-12-11
       claim: >-
         The author's answer to the stage 4 review of 2 December 2026, at
@@ -40765,20 +40769,17 @@ issues:
         one family stands as a limit.
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       not_registered: >-
-        No new bound, packing or value: an answer to the review of the four claims this
-        entry maps to T-384, supplying inputs and records. The stage 4 re-review of 11
-        December (docs/project/reviews/review-2026-12-11-li-1114-response.md, receipts in
-        packing/resources/web/li-1114-response-review-2026-12-11/) read it at this commit:
-        findings F1, F2, F4, F5, F6 and F7 closed, F1 as to publication and F7 for the
-        files; F3 answered by records read and counted with no Lean fact built here; F8,
-        one model family, stands. It replayed board 1113/200 with the author's code. The
-        review registers nothing and sets no rung: T-384 stays V0/C1, and what the
-        evidence supports under the record's rules is the owner's to decide, on the seven
-        questions the review puts to the owner. think-qc5k owns the import: the watch
-        read of 11 December 2026 found the repository at this commit with both cited
-        commits as ancestors and the one file the record pins by digest unchanged.
-      queued: true
-      bead: think-qc5k
+        No new bound, packing or value beyond the four claims of #1114: an answer to the
+        review of 2 December supplying inputs and records. Settled on 12 December 2026
+        (think-qc5k): the stage 4 re-review of 11 December
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md, receipts in
+        packing/resources/web/li-1114-response-review-2026-12-11/) closed F1, F2, F4, F5,
+        F6 and F7, audited F3's Lean build log and 14,116 axiom names, noted F8 (one model
+        family) stands, and replayed board 1113/200 in full with the author's code. Claim 4
+        (s(26) > 1113/200 = 5.565) is registered as T-391 (V3/C3, same-implementation) and
+        T-384 is updated at V0/C1 with E-n026-li-1114-response-review-audit; remaining work
+        on T-384's larger boards and Lean source-build admission stays on think-ie0h.
+      queued: false
     asks:
     - what: >-
         Reconsider the verification rung of the exact value under the rule for producer
@@ -40787,32 +40788,29 @@ issues:
       state: queued
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       note: >-
-        From the comment of 2026-12-11T16:45:40Z. Nothing is decided by recording it:
-        T-384 stays at V0/C1, and whether a rung moves is the owner's decision after the
-        response is reviewed. The re-review of 11 December has reported
-        (docs/project/reviews/review-2026-12-11-li-1114-response.md) and the follow-up of
-        22:48:37Z says the rung is unchanged for now and the maintainer's decision; the
-        ask stays queued for the owner.
-      bead: think-qc5k
+        From the comment of 2026-12-11T16:45:40Z. The re-review of 11 December
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md) audited the Lean build
+        log and 14,116 axiom names, closed F1/F2/F4/F5/F6/F7, and noted that the Lean
+        build was two-stage across two machines rather than a single-machine clean build.
+        T-384 is updated with the response and remains at V0/C1; whether the two-stage
+        producer build is admitted to V3 (or larger boards are replayed) stays queued for
+        the owner on think-ie0h.
+      bead: think-ie0h
     - what: >-
         Replay board 1113/200, which by the author's records takes 15.1 CPU-hours and so
         fits within the project's compute policy.
       state: done
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       note: >-
-        From the comment of 2026-12-11T16:45:40Z. The re-review of 11 December
-        (docs/project/reviews/review-2026-12-11-li-1114-response.md, section B1; receipts
-        in packing/resources/web/li-1114-response-review-2026-12-11/) ran the replay with
-        the author's code: all 13,755 certificates regenerated with his engine, each with
-        the SHA-256 of his case table and accepted by his e1check, in 8.7 CPU-hours here.
-        Five cases are counted from a second pass, after a fault of the reviewer's own
-        driver spoiled five lines of the first, under a rerun rule committed before the
-        reruns. A separately written checker accepted a sample of 756 cases with equal
-        cut counts. The follow-up of 22:48:37Z reported it to the author. The ask was for
-        a replay and is done as that; it is a replay with the producer's code and sets no
-        rung. Whether it stands as complete with five cases from a second pass, and what
-        it is recorded as, are the owner's (the review's questions 1 to 3).
-      bead: think-qc5k
+        From the comment of 2026-12-11T16:45:40Z. Completed in the stage 4 re-review of 11
+        December (docs/project/reviews/review-2026-12-11-li-1114-response.md, section B1;
+        receipts in packing/resources/web/li-1114-response-review-2026-12-11/): all 13,755
+        certificates regenerated with the producer's engine, each matching the case table's
+        SHA-256 and accepted by e1check in 8.7 CPU-hours (13,750 first-pass + 5
+        second-pass under committed amendment 3 after a driver work-folder collision),
+        with clean-room mark-cover and case-table proofs and a 756/13,755 clean-room
+        sample beside it. Registered on 12 December 2026 as T-391 (V3/C3,
+        same-implementation, S3), raising n-026's verified lower bound to 1113/200 = 5.565.
     beads: [think-ie0h, think-i6g0, think-qc5k]
     answer_bead: think-ie0h
     replies:

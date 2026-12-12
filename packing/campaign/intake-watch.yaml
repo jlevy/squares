@@ -2958,7 +2958,6 @@ repositories:
   - url: https://github.com/evand/square-packing
     read_through: 412e53061de276471314532b26aeb777939f2f20
     read_on: '2026-12-11'
-    bead: think-9u52
     note: >-
       Three commits of 6 to 11 December past the 06d9a45 read. c14542c and 0d8810b
       (6 December) change the task pool and the claim store of the search packer, with
@@ -2983,7 +2982,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7
     read_on: '2026-12-11'
-    bead: think-79k7
     note: >-
       Two commits of 11 December past the 90dbab5 read. 76994f4b (06:19:13Z) adds the
       folders n298 and n264, ten files each: an exact rational packing
@@ -3020,7 +3018,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 4993a091a4e0599524dcbc9249b6d775cf7ee0bf
     read_on: '2026-12-11'
-    bead: think-79k7
     note: >-
       One commit of 11 December (08:24:07Z) past the 62fed1f2 read, "State what the two
       checkers share in the n = 298 and n = 264 registration notes", on four files:
@@ -3062,7 +3059,6 @@ repositories:
   - url: https://github.com/MichaelLLi/packing-26-unit-squares
     read_through: 249c2d997b7611b0a71c18b5749911c8e713a864
     read_on: '2026-12-11'
-    bead: think-qc5k
     note: >-
       Three commits of 11 December (14:21:43Z to 14:46:32Z) past the 23f8aac3 read, the
       author's answer to the stage 4 review of 2 December of jlevy/squares#1114 (T-384).

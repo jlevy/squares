@@ -6723,7 +6723,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-12'
   status: live
 - path: cases/260.html
   canonical: cases/260.html
@@ -28377,7 +28377,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-10'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-12'
   status: live
   identity:
     kind: optimality
@@ -28388,17 +28388,51 @@ urls:
     attribution:
       source_keys:
       - '[Li n26 exact proof 2026-11-27]'
+      - '[Li n26 response 2026-12-11]'
       published: '2026-11-27'
     builds_on: null
     evidence:
     - E-n026-li-1114-report
     - E-n026-li-1114-review-audit
+    - E-n026-li-1114-response-review-audit
     artifacts:
     - docs/project/reviews/review-2026-12-02-li-1114-n26.md
     - packing/resources/web/li-n26-1114-review-2026-12-02/README.md
     - packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
     - packing/resources/web/li-n26-1114-review-2026-12-02/out/cover.json
     - packing/resources/web/li-n26-1114-review-2026-12-02/out/lean-axioms.txt
+    - docs/project/reviews/review-2026-12-11-li-1114-response.md
+    - packing/resources/web/li-1114-response-review-2026-12-11/README.md
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/tables.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/lean-log.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/grids.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/leaves-all.json
+  amendments:
+  - date: '2026-12-12'
+    reason: Adds the 11 December 2026 response source ([Li n26 response 2026-12-11]), Stage 4 re-review
+      audit evidence (E-n026-li-1114-response-review-audit), and response review receipts closing
+      findings F1/F2/F4/F5/F6/F7 and auditing F3; T-384 stays at V0/C1 while Claim 4 (s(26) > 1113/200)
+      is registered separately as T-391 (V3/C3).
+    previous:
+      kind: optimality
+      scope:
+        n_values:
+        - 26
+      established: null
+      attribution:
+        source_keys:
+        - '[Li n26 exact proof 2026-11-27]'
+        published: '2026-11-27'
+      builds_on: null
+      evidence:
+      - E-n026-li-1114-report
+      - E-n026-li-1114-review-audit
+      artifacts:
+      - docs/project/reviews/review-2026-12-02-li-1114-n26.md
+      - packing/resources/web/li-n26-1114-review-2026-12-02/README.md
+      - packing/resources/web/li-n26-1114-review-2026-12-02/out/cases.json
+      - packing/resources/web/li-n26-1114-review-2026-12-02/out/cover.json
+      - packing/resources/web/li-n26-1114-review-2026-12-02/out/lean-axioms.txt
 - path: result/t-385.html
   canonical: result/t-385.html
   kind: result
@@ -28714,6 +28748,38 @@ urls:
     - packing/resources/web/de-winter-1198-review-2026-12-11/out/contraction-n264-T355-vs-issue1198.json
     - packing/resources/web/de-winter-1198-review-2026-12-11/out/identity-n298.json
     - packing/resources/web/de-winter-1198-review-2026-12-11/out/identity-n264.json
+- path: result/t-391.html
+  canonical: result/t-391.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-12'
+  lastmod: '2026-12-12'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 26
+    established: null
+    attribution:
+      source_keys:
+      - '[Li n26 exact proof 2026-11-27]'
+      - '[Li n26 response 2026-12-11]'
+      published: '2026-11-27'
+    builds_on: null
+    evidence:
+    - E-n026-li-1114-1113-200-report
+    - E-n026-li-1114-1113-200-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-11-li-1114-response.md
+    - packing/resources/web/li-1114-response-review-2026-12-11/README.md
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/tally-1113_200.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/tally-first-pass-as-written.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/summary-b1.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/summary-b2.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/marks-1113_200.json
+    - packing/resources/web/li-1114-response-review-2026-12-11/out/cases.json
 - path: results.html
   canonical: results.html
   kind: page
