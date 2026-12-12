@@ -1,0 +1,77 @@
+Lane r1214: the source's programs, replayed only. CPython 3.14.7 (packing/.venv/bin/python3), 2026-12-12 UTC.
+Each program ran from a copy of the folder n210 written out of the pinned commit with git cat-file, outside the clone, as
+  env -i PATH=/usr/bin:/bin HOME=<scratch> TMPDIR=<scratch> OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+    python3 -I -B -c 'import sys,runpy; sys.path.append(<copy>); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0], run_name="__main__")' PROGRAM ARGS
+with the copy as working directory, since the programs open inputs/, rational/ and algebraic/ by relative path and import
+each other. compare.py starts verify_cert2.py as a child process itself; the child's line is printed first here because the
+parent's output is buffered.
+
+### compare compare.py
+VALID: 210 closed unit squares pairwise disjoint inside the open box of side 14.971210632445025368 (491 close pairs checked)
+T-370 side 14.971210662215690697676428404983383369893977942817536021190216261561265748360293
+First-contact side 14.97121066221569069767642840498338336989397794281753602119021626156111603625367031453867247787786330430829116349393318685978049733
+Previous private side 14.971210662215689510765048339265380597980567035744439846296790202625167309414145691114
+New exact rational side 9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+New upper bound rounded upward to 28 places 14.9712106324450250532235266385
+12-place ceilings 14.971210662216 to 14.971210632446
+Decrease over T-370 2.97706656444529E-8
+Decrease after first contact 2.97706656444529E-8
+Decrease over private 2.97706644575415E-8
+algebraic/n210.json
+  201 equations, degree <= 5, residual after preconditioning 3.52e-96, Lipschitz bound 2.96e-11
+  checked 21945 pairs and 840 wall inequalities
+  wall equalities 49 exact pair separations via contacts or shared coordinates 1128
+  PASS 210 squares. The exact construction side is in
+  [14.9712106324450250532235266384320632392196466008420051943561923630647222794173259, 14.9712106324450250532235266384320632392196466008420051943561923630647222794173280]
+PASS strictly smaller after first contact and both exact geometry tests
+
+real	0m3.382s
+user	0m3.359s
+sys	0m0.016s
+### exit 0
+### verify_cert verify_cert.py rational/n210.cert
+n = 210, S = 9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000 (~14.971210632445025368)
+  min wall clearance  = 1.000e-74  (square #0)
+  min pair separation = 1.000e-74  (squares #159, #169; 491 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+
+real	0m0.557s
+user	0m0.548s
+sys	0m0.009s
+### exit 0
+### verify_cert2 verify_cert2.py rational/n210.cert
+VALID: 210 closed unit squares pairwise disjoint inside the open box of side 14.971210632445025368 (491 close pairs checked)
+
+real	0m1.693s
+user	0m1.692s
+sys	0m0.000s
+### exit 0
+### freecheck freecheck.py algebraic/n210.json
+algebraic/n210.json
+Contraction check 201 1.7928024304462564e-09 3.520032203284482e-96
+PASS geometry 210 near pairs 1563 independent interval inequalities 435
+
+real	0m1.666s
+user	0m1.496s
+sys	0m0.052s
+### exit 0
+### verify_export verify_export.py inputs/witness.schema.yaml
+PASS 210 schema and exact equality of all centres, bases and container side
+
+real	0m0.220s
+user	0m0.204s
+sys	0m0.016s
+### exit 0
+### export export.py
+
+real	0m0.041s
+user	0m0.033s
+sys	0m0.008s
+### exit 0
+### regenerated witnesses/n-210.yaml against the pinned file
+byte-identical
+5840aec195fa8fe04e7c669d168a337722f687bfc44624e65e43d60d23896a55  witnesses/n-210.yaml
+
+### against the replay/ logs of the pinned commit
+replay/clearance.txt, replay/algebraic.txt, replay/schema.txt: byte-identical to the output above
+replay/comparison.txt: the same 17 lines; the line of verify_cert2.py is last there and first here
