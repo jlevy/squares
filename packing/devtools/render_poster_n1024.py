@@ -109,15 +109,16 @@ DEFAULT_MAX_N = 1024
 DEFAULT_PNG_WIDTH = 2400
 DEFAULT_PNG_MAX_COLORS = 256
 DEFAULT_SVG_DECIMALS = 2
-DEFAULT_ROW_SCALE_START = 2.0
+DEFAULT_ROW_SCALE_START = 2.8
 DEFAULT_ROW_SCALE_END = 0.9
+ROW_SCALE_SHIFT = 4.0
 DEFAULT_FORMATS: tuple[str, ...] = ("pdf", "svg", "png")
 VALID_FORMATS: frozenset[str] = frozenset(DEFAULT_FORMATS)
 
 # Tightened `n = 1..1024` triangular poster geometry (derived from house card anatomy in
 # `devtools/build_known_best_atlas.py`, with ~36% tighter horizontal outline gaps and ~38%
-# tighter inter-row vertical whitespace, plus linear per-row scaling from `2.0x` at row 1
-# down to `0.9x` at the final row while keeping typography fixed).
+# tighter inter-row vertical whitespace, plus strictly monotonic shifted power-law per-row
+# scaling from `2.8x` at row 1 down to `0.9x` at the final row while keeping typography fixed).
 CSS_PIXELS_PER_INCH = 96.0
 POINTS_PER_INCH = 72.0
 POINTS_PER_UNIT = POINTS_PER_INCH / CSS_PIXELS_PER_INCH
@@ -915,7 +916,7 @@ class TilePlacement:
 
 @dataclass(frozen=True, slots=True)
 class RowLayout:
-    """Per-row geometry summary for row `k` under linear per-row scaling."""
+    """Per-row geometry summary for row `k` under monotonic power-law per-row scaling."""
 
     row: int
     scale: float
@@ -1009,17 +1010,30 @@ def row_scale_factor(
     *,
     scale_start: float = DEFAULT_ROW_SCALE_START,
     scale_end: float = DEFAULT_ROW_SCALE_END,
+    shift: float = ROW_SCALE_SHIFT,
 ) -> float:
-    """Return the linear per-row scaling factor `s_k` for row `k` in `1..rows`."""
+    """Return the monotonic shifted power-law scaling factor `s_k` for row `k` in `1..rows`.
+
+    Uses `s_k = scale_start * ((k + shift) / (1 + shift)) ** (-alpha)` with
+    `alpha = ln(scale_start / scale_end) / ln((rows + shift) / (1 + shift))` so row widths
+    `W_k ~ (2k - 1) * s_k` increase strictly monotonically all the way to the final row
+    (avoiding the parabolic bottom tuck-in of linear decay) while keeping a clean outward
+    diagonal silhouette across 32 rows.
+    """
     if rows < 1 or not 1 <= row <= rows:
         raise ValueError(f"row={row} must be in 1..rows={rows}")
     if scale_start <= 0.0 or not math.isfinite(scale_start):
         raise ValueError(f"row_scale_start must be positive and finite, got {scale_start!r}")
     if scale_end <= 0.0 or not math.isfinite(scale_end):
         raise ValueError(f"row_scale_end must be positive and finite, got {scale_end!r}")
+    if shift <= -1.0 or not math.isfinite(shift):
+        raise ValueError(f"shift must be > -1 and finite, got {shift!r}")
     if rows == 1:
         return 1.0
-    return scale_start + (scale_end - scale_start) * (row - 1) / (rows - 1)
+    if abs(scale_start - scale_end) <= 1e-12:
+        return scale_start
+    alpha = math.log(scale_start / scale_end) / math.log((rows + shift) / (1.0 + shift))
+    return scale_start * (((row + shift) / (1.0 + shift)) ** (-alpha))
 
 
 def tile_packing_geometry(
@@ -1070,18 +1084,14 @@ def compute_poster_layout(
     row_scale_start: float = DEFAULT_ROW_SCALE_START,
     row_scale_end: float = DEFAULT_ROW_SCALE_END,
 ) -> PosterLayout:
-    """Compute right-aligned poster coordinates with tightened gaps and linear per-row scaling.
+    """Compute right-aligned poster coordinates with tightened gaps and monotonic row scaling.
 
     Each row `k` in `1..rows` scales its packing slots and proportional horizontal/vertical
-    gaps by `s_k = row_scale_start + (row_scale_end - row_scale_start) * (k - 1) / (rows - 1)`
-    (with `s_1 = 1.0` for single-row posters) while keeping all card typography, badges, and
-    caption vertical offsets fixed. Every row is right-aligned against `max_row_width` (which
-    peaks near row 29 when `2.0 -> 0.9` at `max_n = 1024`).
-
-    At `max_n = 1024` (`2.0 -> 0.9`):
-    - `rows = 32`, `columns = 63`, widest row = 29
-    - `width_units = 11,109`, `height_units = 11,384`
-    - `115.72 x 118.58 in` (`8,331.75 x 8,538.00 pt`, inside PDF 1.7's `14,400 pt` limit).
+    gaps by the shifted power-law factor `row_scale_factor(k, rows)` (`2.8x` at row 1 down
+    to `0.9x` at row 32, with `s_1 = 1.0` for single-row posters) while keeping all card
+    typography, badges, and caption vertical offsets fixed. Row widths increase strictly
+    monotonically through the final row (`widest_row == rows`), and every row is
+    right-aligned against `max_row_width`.
     """
     if max_n < 1:
         raise ValueError(f"max_n must be positive, got {max_n}")
@@ -3290,7 +3300,7 @@ def parser() -> argparse.ArgumentParser:
         default=DEFAULT_ROW_SCALE_START,
         help=(
             f"square & gap scaling factor for row 1 (default {DEFAULT_ROW_SCALE_START}, "
-            "linearly interpolated to --row-scale-end)"
+            "monotonically interpolated via shifted power-law to --row-scale-end)"
         ),
     )
     command.add_argument(
@@ -3299,7 +3309,7 @@ def parser() -> argparse.ArgumentParser:
         default=DEFAULT_ROW_SCALE_END,
         help=(
             f"square & gap scaling factor for the final row (default {DEFAULT_ROW_SCALE_END}, "
-            "linearly interpolated from --row-scale-start)"
+            "monotonically interpolated via shifted power-law from --row-scale-start)"
         ),
     )
     command.add_argument(

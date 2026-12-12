@@ -147,20 +147,20 @@ def _build_fixture_bundle(
 
 
 def test_layout_math_at_n1024_and_n324() -> None:
-    """Verify linear per-row scaling, tightened spacing, max-row alignment, and PDF 1.7 fit."""
+    """Verify monotonic power-law per-row scaling, tightened gaps, and PDF 1.7 fit."""
     layout_1024 = compute_poster_layout(1024)
     assert layout_1024.rows == 32
     assert layout_1024.columns == 63
     assert layout_1024.stem == "known-best-1-1024"
-    assert layout_1024.row_scale_start == DEFAULT_ROW_SCALE_START == 2.0
+    assert layout_1024.row_scale_start == DEFAULT_ROW_SCALE_START == 2.8
     assert layout_1024.row_scale_end == DEFAULT_ROW_SCALE_END == 0.9
-    assert layout_1024.widest_row == 29
-    assert layout_1024.width_units == 11109
-    assert layout_1024.height_units == 11384
-    assert layout_1024.width_in == pytest.approx(115.72, abs=0.01)
-    assert layout_1024.height_in == pytest.approx(118.58, abs=0.01)
-    assert layout_1024.width_pt == pytest.approx(8331.75, abs=0.01)
-    assert layout_1024.height_pt == pytest.approx(8538.00, abs=0.01)
+    assert layout_1024.widest_row == 32
+    assert layout_1024.width_units == 10982
+    assert layout_1024.height_units == 11146
+    assert layout_1024.width_in == pytest.approx(114.40, abs=0.01)
+    assert layout_1024.height_in == pytest.approx(116.10, abs=0.01)
+    assert layout_1024.width_pt == pytest.approx(8236.50, abs=0.01)
+    assert layout_1024.height_pt == pytest.approx(8359.50, abs=0.01)
     assert layout_1024.width_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.height_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.fits_pdf_17_limit is True
@@ -169,19 +169,20 @@ def test_layout_math_at_n1024_and_n324() -> None:
     assert len(layout_1024.grid_markers) == 32
     assert len(layout_1024.row_layouts) == 32
 
-    # Verify linear per-row scale progression from 2.0x (row 1) to 0.9x (row 32).
-    assert layout_1024.row_layouts[0].scale == pytest.approx(2.0, abs=1e-9)
-    assert layout_1024.row_layouts[0].packing_size == pytest.approx(316.0, abs=1e-9)
+    # Verify strictly monotonic shifted power-law scaling from 2.8x (row 1) to 0.9x (row 32).
+    assert layout_1024.row_layouts[0].scale == pytest.approx(2.8, abs=1e-9)
+    assert layout_1024.row_layouts[0].packing_size == pytest.approx(158.0 * 2.8, abs=1e-9)
     assert layout_1024.row_layouts[17].scale == pytest.approx(
-        2.0 + (0.9 - 2.0) * 17 / 31, abs=1e-9
+        row_scale_factor(18, 32), abs=1e-9
     )
-    assert layout_1024.row_layouts[28].row == 29
-    assert layout_1024.row_layouts[28].width == pytest.approx(
-        layout_1024.max_row_width, abs=1e-9
-    )
+    assert layout_1024.row_layouts[31].row == 32
     assert layout_1024.row_layouts[31].scale == pytest.approx(0.9, abs=1e-9)
     assert layout_1024.row_layouts[31].packing_size == pytest.approx(142.2, abs=1e-9)
-    assert layout_1024.row_layouts[28].width > layout_1024.row_layouts[31].width
+    assert layout_1024.row_layouts[31].width == pytest.approx(
+        layout_1024.max_row_width, abs=1e-9
+    )
+    row_widths = [row.width for row in layout_1024.row_layouts]
+    assert all(row_widths[idx] > row_widths[idx - 1] for idx in range(1, len(row_widths)))
 
     # Every complete row k ends on the exact common right edge (both card and packing box).
     expected_right = layout_1024.width_units - POSTER_OUTER_MARGIN
@@ -215,7 +216,7 @@ def test_layout_math_at_n1024_and_n324() -> None:
     # Verify 18-row layout keeps 1.0 information scale.
     layout_324 = compute_poster_layout(324)
     assert (layout_324.rows, layout_324.columns) == (18, 35)
-    assert (layout_324.width_units, layout_324.height_units) == (6350, 6500)
+    assert (layout_324.width_units, layout_324.height_units) == (6270, 6611)
     assert layout_324.info_scale == 1.0
 
 
@@ -558,7 +559,7 @@ def test_row_reference_frames_stroke_parity_fixed_opt_out_and_fixed_typography(
     root = ET.fromstring(row_svg.read_text(encoding="utf-8"))
 
     assert root.attrib["data-packing-sizing"] == "row"
-    assert root.attrib["data-row-scale"] == "2:0.9"
+    assert root.attrib["data-row-scale"] == "2.8:0.9"
     assert root.find(f".//{SVG_NS}g[@data-feature='row-reference-legend']") is not None
     website_node = root.find(f".//{SVG_NS}text[@data-feature='website']")
     assert website_node is not None
