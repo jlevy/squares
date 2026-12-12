@@ -1,4 +1,4 @@
-# Joost de Winter’s Refined Packing of 210 Unit Squares, $s(210) \le 14.971210632446$ (#1214): Stage 4 Mathematical Review
+# Joost de Winter’s Refinement of the 210-Square Packing T-370 (#1214): Stage 4 Mathematical Review
 
 **Date:** 2026-12-12 UTC. **Subject:** the claims of issue
 [#1214](https://github.com/jlevy/squares/issues/1214) (“s(210) ≤ 14.971210632446:
@@ -493,6 +493,12 @@ against it. The bound does not rest on it.
   $1 - 10^{-74}$ to the digits printed.
 - **The plan’s clock time is approximate.** It says about 04:05 UTC; the commit that
   froze it is dated 04:02.
+- **The title carries no formula.** With the bound set as mathematics in the title, the
+  generated SYNOPSIS row put the site page `synopsis/the-program-at-a-glance.html` at
+  750,022 bytes against its ceiling of 750,000, and the hosted `overview` job failed on
+  the first head of this review’s pull request.
+  `main` measures 748,651 bytes.
+  The title was shortened; the ceiling was not touched.
 - **One text edit used the wrong interpreter.** Before the checker freeze, one
   substitution in `r1214_controls.py` was made with the `python3` on `PATH`, which this
   repository forbids. It computed nothing; every program ran under CPython 3.14.7.

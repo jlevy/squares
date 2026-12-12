@@ -158,7 +158,7 @@ Code Is Kept”) and are not registered in `verifiers.yaml`.
 | `source-replay.log` | The output of the source’s six programs on this host |
 | `source-files.json` | Digests, sizes and the commit |
 
-Seven things did not go to plan, and each is kept as it happened.
+Eight things did not go to plan, and each is kept as it happened.
 
 - **The tangent file opens with a comment line.** The plan said it holds nothing but the
   header and the rows.
@@ -180,8 +180,12 @@ Seven things did not go to plan, and each is kept as it happened.
   repository forbids. It computed nothing; every program ran under CPython 3.14.7.
 - **The first commit stopped at the commit hook**, which needs `npm ci`; nothing was
   committed until it had run.
+- **The review’s title lost its formula.** The first head of the pull request failed the
+  hosted `overview` job: the generated SYNOPSIS row, with the bound set as mathematics,
+  put `synopsis/the-program-at-a-glance.html` at 750,022 bytes against a ceiling of
+  750,000 (`main`: 748,651). The title was shortened and the ceiling left alone.
 
-Total cost: about 5 CPU-minutes.
+Total cost: about 5 CPU-minutes of review compute.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
