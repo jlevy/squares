@@ -8,9 +8,10 @@ records, whichever generator made it: this project’s `regularize_grid_slack/3`
 on Evan Daniel’s coincidence-placement method), its wholly first-party generators
 (`regularize_grid_blocks/1`, `regularize_axis_components/2`, and
 `regularize_local_stencil/1,2`), Evan Daniel’s vendored regularizer (`evand-regularize`)
-or imported author certificates (`evand-author-regularize/1`), the large-$n$ batch
-driver (`regularize_n1024_batch`), exact same-side re-solve (`regularize_same_side`),
-flip regularization (`flip_regularization`), or a reviewed adjustment of any of them.
+or imported author certificates (`evand-author-regularize/1`), the $n = 325\ldots1024$
+batch driver (`regularize_n1024_batch`), exact same-side re-solve
+(`regularize_same_side`), flip regularization (`flip_regularization`), or a reviewed
+adjustment of any of them.
 It says what a regularized view must satisfy, what the automated pass decides by itself,
 what a reviewer decides, and how each decision is recorded and credited.
 

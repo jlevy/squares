@@ -35,6 +35,7 @@ paths:
   - packing/devtools/render_overview.py
   - packing/devtools/render_research_tables.py
   - packing/devtools/site_horizons.py
+  - packing/devtools/site_urls.py
   - packing/devtools/upper_bound_reports.py
   - packing/devtools/validate_schemas.py
   - packing/frontier/square-packing-case.schema.yaml

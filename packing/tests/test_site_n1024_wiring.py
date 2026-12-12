@@ -504,11 +504,7 @@ def test_homepage_n1024_progressive_two_stage_load_and_sticky_scroll(
             assert fallback_svgs == []
 
             # Sweep the full homepage runway from Hero through row 32 into News below.
-            scroll_probe = probe(
-                measure_homepage_n1024.PROBES,
-                "measure_homepage_n1024/scroll_and_layout",
-            )
-            scroll = page.evaluate(scroll_probe, {"steps": 36})
+            scroll = measure_homepage_n1024.evaluate_scroll_and_layout(page, steps=36)
             assert scroll["unpinnedInRunwayCount"] == 0, scroll["unpinnedExamples"]
             assert scroll["reachedCase1024"] is True
             assert scroll["anyOverlapBelowAtlas"] is False

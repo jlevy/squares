@@ -50,6 +50,13 @@ _SCROLL_AND_LAYOUT = probe(PROBES, "measure_homepage_n1024/scroll_and_layout")
 _CASE_TARGET = probe(PROBES, "measure_homepage_n1024/case_target")
 _THEME_PIXELS = probe(PROBES, "measure_homepage_n1024/theme_pixels")
 
+
+def evaluate_scroll_and_layout(page: Any, *, steps: int = 36) -> dict[str, Any]:
+    """Run the checked `scroll_and_layout` probe on a loaded Playwright page."""
+    result: dict[str, Any] = page.evaluate(_SCROLL_AND_LAYOUT, {"steps": steps})
+    return result
+
+
 #: Default desktop viewport for live measurements.
 DEFAULT_VIEWPORT = (1280, 900)
 #: Extended cases verified via live Canvas hit-test + popover open.
