@@ -3131,3 +3131,47 @@ repositories:
       author's code, with its packet li-1114-response-review-2026-12-11 and its
       document-map and SYNOPSIS rows, and touches no record. None registers a result or
       changes a rung, and main retains all of it. Nothing to import.
+  # The watch reads of 12 December 2026, lane t1212a (think-b98d).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: 79e7a2e63ea3f1fe8b24fc24c57b6f45ee679ef1
+    read_on: '2026-12-12'
+    bead: think-s786
+    note: >-
+      Three commits of 11 and 12 December (21:24:23Z, 23:11:44Z and 00:14:54Z) past the
+      3def015 read, on 74 files. 2e57a73 ("cube deficiency and wasted volume results", 45
+      files) adds a working manuscript on cubic deficiency and wasted volume, 17 modules
+      under CubePacking/Asymptotics/ and vendor/evand/, fourteen Lean modules its README
+      says are Evan Daniel's Sqpack at 412e530 (MIT) with edited headers. From Daniel's
+      packs_ryu_thm12, Asymptotics/Staircase.lean proves c*(k) = O(k^(2/5)) in this
+      source's packing model and a cubic O(k^(7/5)): a bridge to an upper bound the
+      record holds as reported from Daniel's formalization, not a new planar bound.
+      f89820e ("lean proof improvements on recent results", 24 files) is cube and
+      hypercube work alone. 79e7a2e ("s_3(19)=3 and more", 20 files) adds cube and
+      hypercube modules and an animation, and changes planar material. It adds
+      WastedSpace/BelowInteger.lean, WastedSpace/AboveInteger.lean and
+      Transport/RealSectionDefect.lean, generalizes Deficiency/ChordCounting.lean and
+      Deficiency/CompressionNecessity.lean to real sides, keeping the earlier public
+      theorems with their statements, and adds two sections to docs/wasted-space.md and
+      one planar row to the README. The new statements, in Lean and in no manuscript:
+      W(k - delta) >= c k^(3/8) for all large integers k, uniformly over
+      0 < delta <= 1/2; two rectangle forms; s(k^2 - m)^2 - (k^2 - m) >=
+      min(m, c k^(3/8)) for 0 <= m <= k; and s(k^2 + m) - k >= m^(3/8) k^(-5/8) / 3 for
+      k^(3/5) <= m <= k, which the source says is by area alone. The record holds only
+      the limit of the first, c*(k) = Omega(k^(3/8)) with W(k^-) = c*(k) + 1, so these
+      are new planar statements no issue reports. Not imported, not reviewed, nothing
+      run: think-s786 holds them for the owner's word, beside think-nxp7 (the 7390ca3
+      proof revision) and think-8n5b (the strip-measure formalization of 07ca7183,
+      issue #1144). The two changed Deficiency modules are in the closure of the
+      karakus-asymptotic-lean-2026-11-29 packet, whose pin at 258736fc is by commit and
+      stands. No file under Geometry/, StripMeasure/ or Fourier/ changes, nor
+      WastedSpace.lean, Deficiency.lean or a planar paper. Apache-2.0 code and CC BY 4.0
+      papers.
+  - url: https://github.com/jlevy/squares
+    read_through: fd3acec19f87ea9185f219792aa686d32d3ccaba
+    read_on: '2026-12-12'
+    note: >-
+      Main through #1210: the two commits of 11 December past the e27a1b0 read, the merged
+      pull request #1210 and its one commit. It records the two replies of 11 December
+      on issue #1114 in result-requests.yaml, cites the merged re-review there, reads
+      main at e27a1b0 and adds a no-public-change record. It registers no result and
+      changes no rung, and main retains it. Nothing to import.
