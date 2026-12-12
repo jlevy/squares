@@ -15,6 +15,7 @@ import {
   simulationSnapshot,
   translateSimulation,
 } from "./kernel.ts";
+import { type RelationMask, validateRelationMask } from "./relation.ts";
 
 const DEGREES_TO_RADIANS = Math.PI / 180;
 
@@ -73,7 +74,7 @@ export interface TrajectoryRequest {
   effectiveSeed: number;
   pairLaw: AtlasLaw;
   wallLaw: AtlasLaw;
-  relatedMask: Uint8Array | null;
+  relatedMask: RelationMask | null;
   anneal: AnnealConfiguration;
   physics: TrajectoryPhysicsConfiguration;
   blind: BlindTrajectoryConfiguration;
@@ -316,9 +317,7 @@ function validateConfiguration(request: TrajectoryRequest): void {
   if (blind.close <= blind.hold) {
     throw new RangeError("blind close must follow its hold");
   }
-  if (request.relatedMask !== null && request.relatedMask.length !== (pair.n + 1) ** 2) {
-    throw new RangeError("trajectory relationship mask must be n by n");
-  }
+  validateRelationMask(request.relatedMask, pair.n + 1, "trajectory relationship mask");
 }
 
 function emptiestSpot(

@@ -117,7 +117,7 @@ def drawn_line(citation: Mapping[str, Any]) -> str:
 HEAD_TYPE = ("family", "size", "weight", "spacing", "transform", "color")
 
 #: The frontier record on the CITATION head's line: the word and the case record's name.
-RECORD_LINE = re.compile(r"recordn-\d{3}")
+RECORD_LINE = re.compile(r"recordn-\d{3,}")
 
 #: How far a formula in the legend's sentence may stand from the sentence's own baseline, in
 #: stage pixels: half a pixel of the poster, which is less than any offset the eye can see and

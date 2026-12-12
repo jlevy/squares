@@ -178,7 +178,8 @@ jobs:
 
   # Run 35579234418 measured 2435.7s across the eight Steps formerly serialized in
   # `deferred-steps`. The four explicit jobs keep each Step whole and balance their
-  # measured work at 695.8s, 589.8s, 578.1s and 572.0s.
+  # measured work at 695.8s, 589.8s, 578.1s and 572.0s. The corpus-independent step name
+  # `known-best atlas rebuild` stays invariant when `KNOWN_BEST_CORPUS` widens to 1..1024.
   deferred-atlas-grid:
     if: >-
       github.event_name == 'workflow_dispatch'
@@ -220,7 +221,7 @@ jobs:
         run: >-
           uv run --frozen --all-extras --group dev
           packing-validate
-          --only "known-best n=1..324 atlas rebuild"
+          --only "known-best atlas rebuild"
           --only "finer-net dilation-limit record, 720 steps"
           --only "exact rational grid replay"
           --jobs 1 --inner-jobs 2

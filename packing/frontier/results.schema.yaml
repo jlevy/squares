@@ -71,7 +71,7 @@ properties:
             identity: {$ref: '#/$defs/result/properties/regularizations/items/properties/identity'}
             view:
               type: string
-              pattern: '^packing/atlas/known-best/regularized/n-[0-9]{3}-regularized\.yaml\.gz$'
+              pattern: '^packing/atlas/known-best/regularized/n-[0-9]{3,}-regularized\.yaml\.gz$'
           if: {properties: {by: {const: '[Daniel issue 914 2026-11-05]'}}}
           then:
             properties:

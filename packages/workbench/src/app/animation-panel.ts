@@ -8,7 +8,12 @@ import {
 } from "../data/animation.ts";
 import { paintAnimation } from "../view/animation-scene.ts";
 import type { ColourSystem } from "../view/colour.js";
-import { renderStage, sceneSvg } from "../view/stage-renderer.ts";
+import {
+  CanvasStageRenderer,
+  renderStage,
+  resolveStageRenderMode,
+  sceneSvg,
+} from "../view/stage-renderer.ts";
 import { AnimationEditor, AnimationPlayback } from "./animation-editor.ts";
 import { captureIllustration } from "./capture.ts";
 
@@ -73,7 +78,12 @@ export function mountAnimationPanel(options: AnimationPanelOptions): AnimationPa
   const poses = element(document, "animation-poses", HTMLTextAreaElement);
   const duration = element(document, "animation-duration", HTMLInputElement);
   const play = element(document, "animation-play", HTMLButtonElement);
+  const stageContainer = element(document, "stage", HTMLElement);
   const stage = element(document, "packing-svg", SVGSVGElement);
+  const maybeCanvas = document.getElementById("packing-canvas");
+  const canvas = maybeCanvas instanceof HTMLCanvasElement ? maybeCanvas : null;
+  const canvasRenderer =
+    canvas === null ? null : new CanvasStageRenderer(canvas, { cssWidth: 1056, cssHeight: 1056 });
   const world = element(document, "world", SVGGElement);
   const catalogueSquares = element(document, "squares", SVGGElement);
   const traceSquares = document.createElementNS(SVG_NS, "g");
@@ -103,28 +113,47 @@ export function mountAnimationPanel(options: AnimationPanelOptions): AnimationPa
     if (!active || current === null) {
       return;
     }
-    for (const identity of sample.squareIds) {
-      if (!squareNodes.has(identity)) {
-        const node = document.createElementNS(SVG_NS, "g");
-        node.dataset.identity = String(identity);
-        const shape = document.createElementNS(SVG_NS, "rect");
-        for (const [key, value] of Object.entries({
-          x: "-0.5",
-          y: "-0.5",
-          width: "1",
-          height: "1",
-          stroke: "#000000",
-          "stroke-width": "1.5",
-          "vector-effect": "non-scaling-stroke",
-        })) {
-          shape.setAttribute(key, value);
-        }
-        node.append(shape);
-        traceSquares.append(node);
-        squareNodes.set(identity, { node, shape });
-      }
+    const painted = paintAnimation(sample, current, colours);
+    const useCanvas =
+      canvasRenderer !== null &&
+      resolveStageRenderMode("auto", painted.scene.squares.length) === "canvas";
+    if (canvas !== null) {
+      canvas.hidden = !useCanvas;
     }
-    renderStage(targets, paintAnimation(sample, current, colours));
+    stageContainer.classList.toggle("is-canvas-stage", useCanvas);
+    if (useCanvas && canvasRenderer !== null) {
+      const view = painted.scene.viewBox;
+      stage.setAttribute("viewBox", `${view.x} ${view.y} ${view.size} ${view.size}`);
+      targets.containerRect.setAttribute("width", String(painted.scene.containerSide));
+      targets.containerRect.setAttribute("height", String(painted.scene.containerSide));
+      targets.mark.setAttribute("opacity", "0");
+      targets.links.setAttribute("opacity", "0");
+      targets.ghost.setAttribute("opacity", "0");
+      canvasRenderer.render(painted, { containerStroke: null });
+    } else {
+      for (const identity of sample.squareIds) {
+        if (!squareNodes.has(identity)) {
+          const node = document.createElementNS(SVG_NS, "g");
+          node.dataset.identity = String(identity);
+          const shape = document.createElementNS(SVG_NS, "rect");
+          for (const [key, value] of Object.entries({
+            x: "-0.5",
+            y: "-0.5",
+            width: "1",
+            height: "1",
+            stroke: "#000000",
+            "stroke-width": "1.5",
+            "vector-effect": "non-scaling-stroke",
+          })) {
+            shape.setAttribute(key, value);
+          }
+          node.append(shape);
+          traceSquares.append(node);
+          squareNodes.set(identity, { node, shape });
+        }
+      }
+      renderStage(targets, painted);
+    }
     lastSample = sample;
     time.value = String(editor.logicalTime);
     status.value = `${current.name} · n = ${sample.n} · ${sample.guided ? "guided history" : "no recorded guidance"} · ${sample.interpolated ? "interpolated illustration" : sample.assessment?.valid === true ? "geometry passes numerical checks" : "invalid packing geometry"}${sample.label === null ? "" : ` · ${sample.label}`}`;
@@ -235,6 +264,10 @@ export function mountAnimationPanel(options: AnimationPanelOptions): AnimationPa
       captureGeneration++;
       playback.pause();
       active = false;
+      if (canvas !== null) {
+        canvas.hidden = true;
+      }
+      stageContainer.classList.remove("is-canvas-stage");
       traceSquares.toggleAttribute("hidden", true);
       catalogueSquares.toggleAttribute("hidden", false);
       document.body.classList.remove("trace-active");

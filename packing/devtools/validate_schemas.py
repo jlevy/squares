@@ -39,7 +39,7 @@ from sqpack.assurance import (
 )
 from sqpack.contributor_occurrences import OccurrenceError, load_occurrences
 from sqpack.contributors import ContributorError, load_contributor, load_contributors
-from sqpack.known_best import KNOWN_BEST_CORPUS
+from sqpack.known_best import KNOWN_BEST_CORPUS, sorted_case_paths
 from sqpack.yamlio import load_yaml, safe_load
 
 FRONTIER = pathlib.Path(__file__).resolve().parent.parent / "frontier"
@@ -290,7 +290,7 @@ def cross_checks() -> list[str]:
     errs.extend(verifier_problems(evidence_records))
 
     case_numbers: list[int] = []
-    for case in sorted(FRONTIER.glob("n-*.md")):
+    for case in sorted_case_paths(FRONTIER.glob("n-*.md")):
         doc = safe_load(case.read_text(encoding="utf-8").split("---\n")[1])
         packing = doc["packing"]
         case_numbers.append(packing["n"])
@@ -385,7 +385,7 @@ def corpus_paths() -> tuple[list[pathlib.Path], list[pathlib.Path]]:
     corpus this step does. A second enumeration would drift, and the first thing it
     would stop covering is whatever was added last.
     """
-    md = sorted(FRONTIER.glob("n-*.md")) + sorted(CONTRIBUTORS.glob("*.md"))
+    md = sorted_case_paths(FRONTIER.glob("n-*.md")) + sorted(CONTRIBUTORS.glob("*.md"))
     datasets = sorted(p for p in FRONTIER.glob("*.yaml") if not p.name.endswith(".schema.yaml"))
     datasets.append(CONTRIBUTOR_OCCURRENCES)
     datasets += [FRONTIER.parent / "defects.yaml"]

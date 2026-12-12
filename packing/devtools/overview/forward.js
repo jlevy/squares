@@ -190,7 +190,14 @@
     "best-known-results",
     "frontier-table",
   ].includes(id);
-  const surveyRow = /^n-\d+$/.test(id) && Number(id.slice(2)) >= 1 && Number(id.slice(2)) <= 324;
+  const rawAtlasMaxN =
+    document.documentElement.dataset.siteAtlasMaxN ??
+    document.querySelector("[data-atlas-max-n]")?.getAttribute("data-atlas-max-n") ??
+    null;
+  const parsedAtlasMaxN = rawAtlasMaxN && /^\d+$/.test(rawAtlasMaxN) ? Number(rawAtlasMaxN) : 324;
+  const atlasMaxN = parsedAtlasMaxN >= 1 ? parsedAtlasMaxN : 324;
+  const surveyRow =
+    /^n-\d+$/.test(id) && Number(id.slice(2)) >= 1 && Number(id.slice(2)) <= atlasMaxN;
   if (
     new URL(window.location.href).pathname.endsWith("/atlas.html") &&
     (surveySection || surveyRow)

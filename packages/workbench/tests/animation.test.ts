@@ -135,7 +135,7 @@ test("unknown versions, shapes, reordered IDs, nonmonotone times and unsupported
     () => decodeAnimation({ ...value, palette: { hue: "record-proof" } }),
     /hue scheme/,
   );
-  assert.throws(() => decodeAnimation({ ...value, n: 325 }), /at most 324/);
+  assert.throws(() => decodeAnimation({ ...value, n: 1025 }), /at most 1024/);
   const second = value.frames[1];
   assert.ok(second !== undefined);
   second.square_ids = [7, 3];

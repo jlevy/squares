@@ -2,6 +2,7 @@ import type { AtlasLaw } from "../api/workbench-api.js";
 import type { GeometrySnapshot } from "../core/geometry.js";
 import { parseUint32Seed, seededRandom } from "../core/runtime-contracts.ts";
 import { forceAtGap, forceLawAttracts } from "./force-law.ts";
+import { type RelationMask, relationAllows, validateRelationMask } from "./relation.ts";
 
 const SQUARE_INERTIA = 1 / 6;
 const QUARTER_TURN = Math.PI / 2;
@@ -102,8 +103,8 @@ export interface SimulationStep {
   container: { originX: number; originY: number; side: number };
   pairLaw: AtlasLaw;
   wallLaw: AtlasLaw;
-  /** Row-major n × n mask. Null or omitted means every pair may attract. */
-  relatedMask?: Uint8Array | null;
+  /** Sparse relation or legacy row-major n × n mask. Null or omitted means every pair may attract. */
+  relatedMask?: RelationMask | null;
   baseCell: number;
   contactDamping: number;
   contactScale: number;
@@ -236,11 +237,7 @@ function validateStep(state: SimulationState, step: SimulationStep): void {
   finite(step.forcing.time, "forcing time");
   positive(step.maxSpeed, "maximum speed");
   positive(step.maxSpin, "maximum spin");
-  if (step.relatedMask !== undefined && step.relatedMask !== null) {
-    if (step.relatedMask.length !== state.squareCount * state.squareCount) {
-      throw new RangeError("relationship mask must be n by n");
-    }
-  }
+  validateRelationMask(step.relatedMask, state.squareCount, "relationship mask");
   if (step.pinned !== undefined) {
     if (
       !Number.isSafeInteger(step.pinned.body) ||
@@ -568,12 +565,8 @@ function applyPairForce(
   }
   const differenceX = read(state.squareX, second) - read(state.squareX, first);
   const differenceY = read(state.squareY, second) - read(state.squareY, first);
-  const relation = step.relatedMask;
   const pull =
-    attractionReach > 0 &&
-    (relation === undefined ||
-      relation === null ||
-      relation[first * state.squareCount + second] !== 0)
+    attractionReach > 0 && relationAllows(step.relatedMask, state.squareCount, first, second)
       ? attractionReach
       : 0;
   const reach =

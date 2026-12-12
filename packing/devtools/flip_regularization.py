@@ -94,6 +94,7 @@ from typing import Any, Protocol, Self
 from strif import atomic_output_file
 
 from sqpack import retained_json
+from sqpack.known_best import KNOWN_BEST_CORPUS
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent
@@ -111,7 +112,7 @@ RENDERINGS = "packing/atlas/known-best/rendering"
 VIEW_RENDERINGS = "packing/atlas/known-best/regularized/rendering"
 #: What a count's default picture is: its regularized view, or its house drawing.
 VIEW, HOUSE = "view", "house"
-COUNTS = range(1, 325)
+COUNTS = KNOWN_BEST_CORPUS.numbers
 
 ROTATIONS = (0, 90, 180, 270)
 TOLERANCE = 1e-9
@@ -731,7 +732,14 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="also decide each picture from all eight poses; exit 1 unless all draw the same",
     )
-    command.add_argument("--n", type=int, nargs="+", help="counts to print (default 1..324)")
+    command.add_argument(
+        "--n",
+        type=int,
+        nargs="+",
+        help=(
+            f"counts to print (default {KNOWN_BEST_CORPUS.first_n}..{KNOWN_BEST_CORPUS.last_n})"
+        ),
+    )
     command.add_argument("--json", action="store_true", help="print the decisions as JSON")
     return command
 

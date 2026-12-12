@@ -7,7 +7,7 @@ Usage, from `packing/`, after
 `uv run --frozen --all-extras --group dev python -m devtools.default_drawings`:
 
     --update [--workers K]
-    --check [--workers K]
+    --check [--sample STRIDE] [--workers K]
     --check-state [--base-ref REF]
     --retain-runs
     --compare EARLIER
@@ -53,8 +53,8 @@ So the record's `states` gives every count n = 1..324 what is drawn, the drawn p
 measures, the witness it was decided on (its id, its source's key, path and revision, and
 its side), the runs that decided that witness, and one state:
 
-- `regularized`: a view from Evan Daniel's regularizer, grid-slack or exact local placement
-  is drawn (`STRONG_GENERATORS`);
+- `regularized`: a view from Evan Daniel's regularizer, grid-slack, rigid-block grid
+  placement, or exact local placement is drawn (`STRONG_GENERATORS`);
 - `regular-as-published`: the house drawing has no uneven and no near-axis square, no
   strong view of the count has lapsed, and `PENDING_ALLOWED` does not hold it for the
   runs its bead owes;
@@ -180,6 +180,7 @@ from devtools.regularize_axis_components import (
     LOCAL_STENCIL_GENERATOR,
 )
 from sqpack import retained_json
+from sqpack.known_best import DEFAULT_DRAWINGS_SAMPLE_STRIDE, sampled_sequence
 from sqpack.workers import worker_count
 from sqpack.yamlio import load_yaml
 
@@ -237,15 +238,17 @@ RETIRED = frozenset({OWED})
 #: the intake review of 26 October 2026).
 EXEMPTION_REVIEW_DAYS = 14
 #: The generators whose drawn view makes a count `regularized`: Evan Daniel's regularizer,
-#: the grid-slack port of his placement, and exact local placement. The axis tool supplies
-#: the reference and fallback drawing (policy section 4). `regularize_local_stencil/2`
-#: (partial face-tweak patches on top of the axis view) is intentionally excluded so a
-#: partial patch cannot mask an unregularized grid as `regularized`.
+#: the grid-slack regularizer, rigid-block grid placement (`regularize_grid_blocks/1`), and
+#: exact local placement. The axis tool supplies the reference and fallback drawing (policy
+#: section 4). `regularize_local_stencil/2` (partial face-tweak patches on top of the axis
+#: view) is intentionally excluded so a partial patch cannot mask an unregularized grid as
+#: `regularized`.
 STRONG_GENERATORS = frozenset(
     {
         EVAND_GENERATOR,
         EVAND_AUTHOR_GENERATOR,
         LOCAL_STENCIL_GENERATOR,
+        "regularize_grid_blocks/1",
         "regularize_grid_slack/0",
         "regularize_grid_slack/1",
         "regularize_grid_slack/2",
@@ -2290,6 +2293,214 @@ def check(*, workers: int = 1) -> int:
     return 0
 
 
+def sampled_counts(counts: Sequence[int], stride: int) -> tuple[int, ...]:
+    """Every ``stride``-th count from ``counts``, always including both endpoints."""
+    if type(stride) is not int or stride < 1:
+        raise ValueError("a sample stride must be a positive integer")
+    selected = sampled_sequence(counts, stride)
+    if counts and selected[-1] != counts[-1]:
+        return (*selected, counts[-1])
+    return selected
+
+
+def _retained_metadata_problems(
+    retained: Mapping[str, Any],
+    retained_text: str,
+    every: Mapping[int, Mapping[str, Any]],
+    entries: Mapping[int, Mapping[str, Any]],
+) -> list[str]:
+    """Structural, metadata, totals and whole-index checks requiring no geometry measurement."""
+    found: list[str] = []
+    expected_header: dict[str, Any] = {
+        "softschema": {"contract": CONTRACT, "schema": SCHEMA, "status": "enforced"},
+        "contract": CONTRACT,
+        "generated_by": f"{GENERATOR} --update",
+        "policy_document": improvement_rule.POLICY_DOCUMENT,
+        "rule": improvement_rule.SECTION,
+        "measures": list(MEASURES),
+    }
+    for key, expected_value in expected_header.items():
+        if retained.get(key) != expected_value:
+            found.append(f"{RECORD_PATH} field {key!r} does not match the current contract")
+    if retained_text != text(retained):
+        found.append(f"{RECORD_PATH} is not canonically formatted")
+
+    raw_entries = retained.get("entries") or []
+    raw_states = retained.get("states") or []
+    entry_ns = [int(row["n"]) for row in raw_entries]
+    state_ns = [int(row["n"]) for row in raw_states]
+    expected_entry_ns = sorted(entries)
+    expected_state_ns = sorted(every)
+
+    if entry_ns != expected_entry_ns:
+        found.append(
+            f"{RECORD_PATH} entries do not match the index's "
+            f"{len(expected_entry_ns)} drawn views"
+        )
+    if state_ns != expected_state_ns:
+        found.append(
+            f"{RECORD_PATH} states do not match the index's {len(expected_state_ns)} counts"
+        )
+
+    retained_entries = {int(row["n"]): row for row in raw_entries}
+    retained_states = {int(row["n"]): row for row in raw_states}
+
+    for n in sorted(set(retained_entries) & set(entries)):
+        row = retained_entries[n]
+        entry = entries[n]
+        if row.get("view") != entry["view"]["path"]:
+            found.append(f"n={n}: retained view path disagrees with index")
+        if row.get("generator") != entry.get("generator"):
+            found.append(f"n={n}: retained view generator disagrees with index")
+        if row.get("exact_routes") != _routes(entry):
+            found.append(f"n={n}: retained exact_routes disagrees with index")
+        if row.get("default") == REGULARIZED and (
+            not row.get("exact_routes") or not row.get("better") or row.get("worse")
+        ):
+            found.append(f"n={n}: regularized default breaks stored rule invariants")
+
+    for n in sorted(set(retained_states) & set(every)):
+        state_row = retained_states[n]
+        index_entry = every[n]
+        witness = state_row.get("witness") or {}
+        if witness.get("id") != index_entry["source"]["id"]:
+            found.append(
+                f"n={n}: retained witness id {witness.get('id')!r} disagrees with "
+                f"index {index_entry['source']['id']!r}"
+            )
+        entry_row = retained_entries.get(n)
+        viewed = entry_row is not None and entry_row.get("default") == REGULARIZED
+        expected_drawn = VIEW if viewed else HOUSE
+        expected_generator = index_entry.get("generator") if viewed else None
+        if state_row.get("drawn") != expected_drawn:
+            found.append(
+                f"n={n}: retained state drawn={state_row.get('drawn')!r} disagrees with "
+                f"entries ({expected_drawn!r})"
+            )
+        if state_row.get("generator") != expected_generator:
+            found.append(
+                f"n={n}: retained state generator={state_row.get('generator')!r} "
+                f"disagrees with entries ({expected_generator!r})"
+            )
+
+    drawn_count = sum(1 for row in raw_entries if row.get("default") == REGULARIZED)
+    expected_totals = {
+        "views": len(raw_entries),
+        REGULARIZED: drawn_count,
+        HOUSE: len(raw_entries) - drawn_count,
+        "states": {
+            state: sum(1 for row in raw_states if row.get("state") == state) for state in STATES
+        },
+    }
+    if retained.get("totals") != expected_totals:
+        found.append(f"{RECORD_PATH} totals do not match its retained entries and states")
+    return found
+
+
+def sample_problems(
+    stride: int = DEFAULT_DRAWINGS_SAMPLE_STRIDE,
+    *,
+    workers: int = 1,
+    tree: Path = REPO,
+    index: Path = INDEX,
+    record: Path = RECORD,
+) -> tuple[list[str], list[str], dict[str, Any] | None, tuple[int, ...], int]:
+    """Check the retained record's full metadata/index consistency and re-measure a sample.
+
+    Every ``stride``-th count plus both corpus endpoints is re-measured against its view
+    (when drawn) and house witness, catching global rule, renderer, or witness drift on
+    the pull-request surface while keeping wall time bounded as the corpus widens.
+    """
+    if type(stride) is not int or stride < 1:
+        raise ValueError("a sample stride must be a positive integer")
+    every = index_entries(index)
+    all_counts = sorted(every)
+    selected = sampled_counts(all_counts, stride)
+    found = list(improvement_rule.problems())
+    if not record.is_file():
+        found.append(f"{RECORD_PATH} is missing")
+        return found, [], None, selected, len(every)
+
+    retained_text = record.read_text(encoding="utf-8")
+    retained: dict[str, Any] = json.loads(retained_text)
+    entries = {n: entry for n, entry in every.items() if entry["status"] == REGULARIZED}
+    found.extend(_retained_metadata_problems(retained, retained_text, every, entries))
+
+    retained_entries = {int(row["n"]): row for row in retained.get("entries") or []}
+    retained_states = {int(row["n"]): row for row in retained.get("states") or []}
+
+    units = [(tree, n, entries) for n in reversed(selected)]
+    named = [(tree, every[n]) for n in selected]
+    if workers > 1 and len(units) > 1:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            measured = list(pool.map(_measure, units))
+            identities = list(pool.map(_identify, named))
+    else:
+        measured = [_measure(unit) for unit in units]
+        identities = [_identify(unit) for unit in named]
+
+    by_n = {int(row["n"]): row["measured"] for row in measured}
+    witnesses = dict(zip(selected, identities, strict=True))
+    for n in selected:
+        if n in entries:
+            expected_entry = by_n[n]
+            retained_entry = retained_entries.get(n)
+            if (
+                retained_entry is not None
+                and retained_entry.get("default") == REGULARIZED
+                and expected_entry["default"] != REGULARIZED
+            ):
+                found.append(
+                    f"n={n} is drawn regularized by default, and the rule says not: "
+                    f"{expected_entry['reason']}"
+                )
+            elif retained_entry != expected_entry:
+                found.append(f"n={n}: default entry is not what a re-measurement produces")
+        expected_state = count_state(n, every[n], by_n[n], witnesses[n])
+        if retained_states.get(n) != expected_state:
+            found.append(f"n={n}: regularization state is not what a re-measurement produces")
+
+    kept = [
+        f"n={row['n']} keeps the house picture: {row['reason']}"
+        for row in retained.get("entries") or []
+        if row.get("default") == HOUSE
+    ]
+    return found, kept, retained, selected, len(every)
+
+
+def check_sample(
+    stride: int = DEFAULT_DRAWINGS_SAMPLE_STRIDE,
+    *,
+    workers: int = 1,
+    tree: Path = REPO,
+    index: Path = INDEX,
+    record: Path = RECORD,
+) -> int:
+    """Verify whole-record/index consistency and re-measure every ``stride``-th count."""
+    found, kept, retained, selected, total = sample_problems(
+        stride, workers=workers, tree=tree, index=index, record=record
+    )
+    for line in kept:
+        print(line)
+    if found or retained is None:
+        for problem in found:
+            print(f"default drawings drift: {problem}")
+        print(f"run `{GENERATOR} --update`, or say why the rule has changed")
+        return 1
+    endpoints = (
+        f"every {stride}th from n={selected[0]}, endpoints n={selected[0]}..{selected[-1]}"
+        if selected
+        else f"stride {stride}, 0 counts"
+    )
+    print(f"rule ({improvement_rule.SECTION}): {improvement_rule.statement()}")
+    print(f"regularization states: {_states_summary(retained['states'])}")
+    print(
+        f"default drawings sample check passed: {len(selected)} of {total} counts measured "
+        f"({endpoints}); retained record: {_summary(retained)}"
+    )
+    return 0
+
+
 #: What a row of `states` says a reader sees, which `drawing_changes` compares.
 SEEN = ("state", "drawn", "generator", "witness")
 
@@ -2442,6 +2653,16 @@ def parser() -> argparse.ArgumentParser:
         ),
     )
     command.add_argument(
+        "--sample",
+        type=int,
+        metavar="STRIDE",
+        default=None,
+        help=(
+            "with --check, verify the retained record's full metadata, totals and index "
+            "consistency, and re-measure every STRIDEth count plus both endpoints"
+        ),
+    )
+    command.add_argument(
         "--workers",
         type=int,
         default=None,
@@ -2455,12 +2676,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = command.parse_args(argv)
     if args.base_ref is not None and not args.check_state:
         command.error("--base-ref goes with --check-state")
+    if args.sample is not None and not args.check:
+        command.error("--sample goes with --check")
+    if args.sample is not None and args.sample < 1:
+        command.error("--sample must be a positive integer")
     if args.check_state:
         return check_state(args.base_ref)
     if args.retain_runs:
         return retain()
     if args.compare is not None:
         return compare(args.compare)
+    if args.sample is not None:
+        selected_len = len(sampled_counts(sorted(index_entries()), args.sample))
+        workers = args.workers if args.workers is not None else worker_count(selected_len)
+        return check_sample(args.sample, workers=workers)
     workers = args.workers if args.workers is not None else worker_count(len(index_entries()))
     if args.update:
         return update(workers=workers)

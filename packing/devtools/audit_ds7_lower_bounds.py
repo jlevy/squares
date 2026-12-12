@@ -38,11 +38,12 @@ import yaml
 from cases.trump11.packing import S_MIN_POLY
 from sqpack import retained_json
 from sqpack.field import NumberField
+from sqpack.known_best import KNOWN_BEST_CORPUS, sorted_case_paths
 from sqpack.yamlio import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTIER = ROOT / "frontier"
-MAX_N = 324
+MAX_N = KNOWN_BEST_CORPUS.last_n
 GREEN9 = "E-green-ds7-theorem9-reported-lower"
 GREEN10 = "E-green-ds7-theorem10-reported-lower"
 OPAQUE_TABLE = "E-friedman-ds7-table2-opaque-lower"
@@ -587,7 +588,7 @@ def update_records(repo: Path, first_n: int = 1, last_n: int = MAX_N) -> list[in
         "This is the default across almost the whole open frontier, and outside this "
         "repository’s own displacements it has not been improved since 2005."
     )
-    for path in sorted((repo / "packing" / "frontier").glob("n-*.md")):
+    for path in sorted_case_paths((repo / "packing" / "frontier").glob("n-*.md")):
         original = path.read_text()
         _, front, body = original.split("---", 2)
         document = load_yaml(front)
@@ -931,7 +932,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser.add_argument(
         "--extension-ref", help="optional Git revision for n>100; default reads the worktree"
     )
-    parser.add_argument("--max-n", type=int, default=324)
+    parser.add_argument("--max-n", type=int, default=MAX_N)
     parser.add_argument("--output", type=Path)
     parser.add_argument(
         "--check",
@@ -952,7 +953,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         if args.base_ref or args.extension_ref:
             parser.error("--update cannot target historical Git revisions")
         if not 1 <= args.update_min_n <= args.update_max_n <= MAX_N:
-            parser.error("update interval must lie in 1..324")
+            parser.error(f"update interval must lie in 1..{MAX_N}")
         changed = update_records(args.repo, args.update_min_n, args.update_max_n)
         print(f"updated reported lower fields: {changed}")
     result = audit(args.repo, args.base_ref, args.extension_ref, args.max_n)

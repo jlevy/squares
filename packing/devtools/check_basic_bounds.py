@@ -38,7 +38,7 @@ from concurrent.futures import ProcessPoolExecutor
 from fractions import Fraction
 from pathlib import Path
 
-from sqpack.known_best import GRID_SAMPLE_STRIDE, sampled_sequence
+from sqpack.known_best import GRID_SAMPLE_STRIDE, sampled_sequence, sorted_case_paths
 from sqpack.verify import Report, verify_packing
 from sqpack.workers import worker_count
 from sqpack.yamlio import safe_load
@@ -271,7 +271,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.jobs is not None and args.jobs < 1:
         raise SystemExit("--jobs must be positive")
 
-    paths = sorted(FRONTIER.glob("n-*.md"))
+    paths = sorted_case_paths(FRONTIER.glob("n-*.md"))
     cases = [(path, _load_case(path)) for path in paths]
     grid = [
         int(n)

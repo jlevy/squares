@@ -1,0 +1,135 @@
+# Object Storage Sync
+
+Bulk datasets that outgrow Git under
+[OR-18](../../../operating-rules.md#or-18-keep-bulk-data-out-of-git-and-never-bind-code-or-verdicts-to-a-git-commit-or-blob)
+— high-precision exact witnesses, strict regularized views, binary pose bundles, and
+large print posters above $n = 324$ — are stored in a pluggable durable object store
+rather than committed into Git history.
+Git retains compact case records (`packing/frontier/n-*.md`), registers, schemas, and
+this prefix registry; [`sqpack.storage`](../../../packing/src/sqpack/storage.py) and
+[`devtools.sync_storage`](../../../packing/devtools/sync_storage.py) synchronize and
+verify bulk partitions against local gitignored directories (`packing/storage/local/`).
+
+## Pluggable Backend and Account Migration
+
+Every sync operation targets the
+[`StorageBackend`](../../../packing/src/sqpack/storage.py) protocol through
+`backend_from_config(config)`, separating sync integrity rules from the underlying cloud
+provider or GCP account:
+
+| Backend | Configuration | Role |
+| --- | --- | --- |
+| `gcs` *(default)* | `SQUAREMATH_STORAGE_BACKEND=gcs`, `SQUAREMATH_GCS_BUCKET`, `SQUAREMATH_GCP_PROJECT`, `SQUAREMATH_GCP_REGION`, `SQUAREMATH_GCS_PREFIX` | Primary durable store via `gcloud storage` with parallel `rsync` transfers and isolated credential injection |
+| `local` | `SQUAREMATH_STORAGE_BACKEND=local`, `SQUAREMATH_LOCAL_BACKEND_ROOT` | Local directory mirror for offline CI tests and air-gapped verification |
+| Custom | `sqpack.storage.register_backend(name, factory)` | Drop-in adapter slot for future S3, Cloudflare R2, or alternate object stores |
+
+Configuration loads from the gitignored root `.env` file (copied from
+[`.env.example`](../../../.env.example)), with process environment variables taking
+precedence. Never commit `.env` or credential files.
+When `GCP_CREDENTIALS_BASE64` is set, `GcsBackend` decodes the JSON into an ephemeral
+`0600` temporary file and passes `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE` to each
+subprocess without modifying `~/.config/gcloud`.
+
+To migrate to another GCP account or bucket later:
+
+1. Create the destination bucket in the new project with uniform bucket-level access and
+   public access prevention enabled.
+2. Update `SQUAREMATH_GCS_BUCKET`, `SQUAREMATH_GCP_PROJECT`, `SQUAREMATH_GCP_REGION`,
+   and credentials in `.env`.
+3. Pull existing partitions from the old bucket (or copy bucket-to-bucket) and verify
+   every `_receipt.json` with
+   `python -m devtools.sync_storage verify <partition> --full`.
+4. Update the active bucket metadata and GCS Change Log in this guide.
+
+## Bucket Layout and Prefix Registry
+
+All remote partitions live under `<prefix>/<category>/<partition>/` (currently
+`gs://squaremath-org/squaremath/`). Every sealed partition contains a create-only
+`_claim.json`, its immutable payload files, and a create-only `_receipt.json`
+(`squaremath.storage:PartitionReceipt/v1`) listing every file’s relative path, byte
+size, SHA-256, and combined `tree_sha256`.
+
+| Prefix | Contents | Immutability rule |
+| --- | --- | --- |
+| `baselines/n-325-1024/v<N>` | Exact-verified Tier A/B analytical & local-donor `Witness/v2` baselines (`assemble_n1024_baselines`) | Immutable per version; bump `v<N>` on new exports |
+| `corpus/pose-bundles/n-1-324-v<N>` | Quantized `SQPB` v1 binary pose shard (`poses-1-324.bin`) and `meta.json` (`build_atlas_pose_bundle`) | Immutable per version |
+| `corpus/pose-bundles/n-1-1024-v<N>` | Split `SQPB` v1 binary pose shards (`1..324` and `325..1024`) and `meta.json` | Immutable per version |
+| `corpus/n-325-1024/witnesses/v<N>` | Exact-verified `Witness/v2` records for $n = 325\ldots1024$ | Immutable per version |
+| `corpus/n-325-1024/regularized/v<N>` | Strict regularized views (`.yaml.gz`), per-count receipts, and D4 flip poses for $n = 325\ldots1024$ | Immutable per version |
+| `corpus/n-325-1024/frontier-records/v<N>` | Schema-validated `SquarePackingCase/v2` Markdown records (`n-0325.md`–`n-1024.md`) | Immutable per version |
+| `imports/<source>/<batch>` | Staged primary upstream source packages and verification receipts | Immutable per batch |
+| `posters/n-1-1024/v<N>` | Phase 5 high-resolution vector PDF, SVG, and PNG posters | Immutable per version |
+| `_smoke/<run-id>` | Ephemeral end-to-end verification prefix; automatically removed after `smoke-test` | Ephemeral only |
+
+## Safety Contract
+
+- **No overwrites of sealed partitions:** `push` writes `_claim.json` and
+  `_receipt.json` with `--if-generation-match=0`. Re-pushing identical bytes is an
+  idempotent no-op (`already-synced`); pushing different bytes to an existing partition
+  is refused.
+- **No secrets uploaded:** `scan_local_tree` refuses `.env`, `.env.*` (except
+  `.env.example`), `.git`, private key suffixes (`.pem`, `.key`, `.p12`, `.pfx`,
+  `.jks`), credential JSON filenames, and symlinks.
+- **Byte-verified hydration:** `pull` downloads to a staging temporary directory, checks
+  every file’s byte size and SHA-256 against `_receipt.json`, and atomically installs it
+  into `packing/storage/local/<partition>/` (refusing to overwrite locally edited files
+  without `--force`).
+- **Non-destructive by default:** Routine `push`, `pull`, and `verify` never delete
+  remote objects. Only `smoke-test` cleans up its own ephemeral `_smoke/<run-id>` prefix.
+
+## Standard Commands
+
+Run from `packing/` using the project Python 3.14 environment:
+
+```bash
+# Inspect active backend and redacted auth mode
+uv run --frozen --all-extras --group dev python -m devtools.sync_storage status
+
+# Run full push / idempotency / conflict-refusal / verify / cat / pull / cleanup check
+uv run --frozen --all-extras --group dev python -m devtools.sync_storage smoke-test
+
+# Publish a verified local directory to an immutable partition
+uv run --frozen --all-extras --group dev python -m devtools.sync_storage push \
+  /path/to/staged-dir baselines/n-325-1024/v1 --description "Tier A/B baselines"
+
+# List sealed partitions and inspect a receipt without downloading payload files
+uv run --frozen --all-extras --group dev python -m devtools.sync_storage list
+uv run --frozen --all-extras --group dev python -m devtools.sync_storage cat \
+  baselines/n-325-1024/v1/_receipt.json
+
+# Verify remote integrity and hydrate locally with SHA-256 checks
+uv run --frozen --all-extras --group dev python -m devtools.sync_storage verify \
+  corpus/pose-bundles/n-1-324-v1 --full
+uv run --frozen --all-extras --group dev python -m devtools.sync_storage pull \
+  baselines/n-325-1024/v1
+```
+
+## GCS Change Log
+
+Every bucket creation and published partition change is recorded here so remote state
+stays auditable alongside the repository.
+
+| Date (UTC) | Action | Target | Scope & Verification |
+| --- | --- | --- | --- |
+| 2026-12-09 | Created bucket | `gs://squaremath-org` | Single new bucket in GCP project `aitradearena`, region `us-central1`, storage class `STANDARD`, `uniform_bucket_level_access: true`, `public_access_prevention: enforced` |
+| 2026-12-09 | Smoke test | `gs://squaremath-org/squaremath/_smoke/...` | End-to-end `push`, idempotency, conflict refusal (HTTP 412), full SHA-256 `verify`, `cat`, `pull`, and cleanup (`4` ephemeral objects removed) |
+| 2026-12-09 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/pose-bundles/n-1-324-v1` | 2 files (`446,842` B: `meta.json` + `poses-1-324.bin`), verified via `verify --full`, pulled to `packing/storage/local/`, and confirmed byte-identical by `build_atlas_pose_bundle --check` |
+| 2026-12-09 | Pushed & verified partition | `gs://squaremath-org/squaremath/baselines/n-325-1024/v1` | 66 files (`11,219,961` B: 65 exact-verified `Witness/v2` baselines + `index.json`), verified remotely, pulled to `packing/storage/local/`, and confirmed idempotent on second pull |
+| 2026-12-09 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/witnesses/v1` | 701 files (`75,574,807` B: 700 two-route exact-verified `Witness/v2` packings `n = 325..1024` + `manifest.json`; `tree_sha256=c1f5c787a1d4ab64...`), verified remotely (`0` problems) |
+| 2026-12-10 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/pose-bundles/n-1-1024-v1` | 3 files (`4,986,326` B: `meta.json` + `poses-1-324.bin` + `poses-325-1024.bin`; 466 grid, 558 non-grid, 507 regularized+original, `0` provisional; `tree_sha256=e88b6080f77d102d...`), verified via `verify --full` |
+| 2026-12-10 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/regularized/v1` | 1,078 files (`24,912,492` B: 376 strict regularized `.yaml.gz` views + 700 per-count receipts + `regularization-manifest.json` + `flip-poses-325-1024.json`; `0` pending; `tree_sha256=efe28cd0ef1e7031...`), verified remotely |
+| 2026-12-10 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/frontier-records/v1` | 700 files (`3,115,551` B: schema-validated `SquarePackingCase/v2` records `n-0325.md`–`n-1024.md`, `0` validation errors; `tree_sha256=dcba7f6ac5310375...`), verified remotely |
+| 2026-12-10 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v1` | 4 files (`21,619,908` B: `known-best-1-1024.{pdf,svg,png}` + `poster-receipt.json`; `137.30 × 97.70 in` vector PDF, grouped-path SVG, quantized `2400 × 1708` px PNG; `tree_sha256=cd6574339cc13571...`), verified via `verify --full` |
+| 2026-12-11 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/regularized/v2` | 1,087 files (`20,004,787` B: 385 strict regularized `.yaml.gz` views — 322 `regularize_grid_slack/3`, 62 `regularize_grid_blocks/1`, 1 `regularize_axis_components/2` — + 700 per-count receipts + `regularization-manifest.json` + `flip-poses-325-1024.json`; `0` pending; `light_axis` `64,047 -> 2,832` (`-95.6%`), `0` counts with `light_axis >= 25`; `tree_sha256=d0fea17f480c9b8a...`), verified remotely |
+| 2026-12-11 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/pose-bundles/n-1-1024-v2` | 3 files (`5,045,268` B: `meta.json` + `poses-1-324.bin` + `poses-325-1024.bin`; 466 grid, 558 non-grid, 514 regularized+original, `0` provisional; `tree_sha256=68965ae3eccfc098...`), verified via `verify --full` |
+| 2026-12-11 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/frontier-records/v2` | 700 files (`3,117,470` B: schema-validated `SquarePackingCase/v2` records `n-0325.md`–`n-1024.md` reflecting `v2` regularization, `385` regularized, `0` validation errors; `tree_sha256=4c22a4f7094e3713...`), verified remotely |
+| 2026-12-11 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v2` | 4 files (`21,458,821` B: `known-best-1-1024.{pdf,svg,png}` + `poster-receipt.json`; `137.30 × 97.70 in` vector PDF, `13,683` color-grouped `<path>` SVG, quantized `2400 × 1708` px PNG; `tree_sha256=f1e39f11a625b309...`), verified via `verify --full` |
+| 2026-12-12 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/pose-bundles/n-1-1024-v3` | 3 files (`5,045,534` B: `meta.json` + `poses-1-324.bin` + `poses-325-1024.bin`; includes `T-390` `n = 264, 298` from `main` + `v2` strict regularized corpus; 466 grid, 558 non-grid, 514 regularized+original, `0` provisional; `tree_sha256=b423d7233386f100...`), verified via `verify --full` |
+| 2026-12-12 | Pushed & verified partition | `gs://squaremath-org/squaremath/corpus/n-325-1024/frontier-records/v3` | 700 files (`3,178,130` B: schema-validated `SquarePackingCase/v2` records `n-0325.md`–`n-1024.md` with updated three-tier Squares Project regularization credits, `385` regularized, `0` validation errors; `tree_sha256=63fa05da43dee97b...`), verified remotely |
+| 2026-12-12 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v3` | 4 files (`18,329,243` B: publication-grade `known-best-1-1024.pdf` at `5,652,576` B — 41.7% smaller single-page vector PDF with 2-column 8-item legend, `138` proved optimal / `619` exact / `36` rigid, tapered dense strokes, Squares Project regularization credit — + `13,708`-path SVG + `2400 × 1708` px PNG + `poster-receipt.json`; `tree_sha256=75b6d2d6a6b475d5...`), verified via `verify --full` |
+| 2026-12-12 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v4` | 4 files (`18,922,333` B: `known-best-1-1024.pdf` at `5,688,484` B — `115.72 × 118.58 in` row-sized bottom-left packings with equal-width `#8e959e` gray $k \times k$ reference squares (`1.15` u), tightened horizontal `-36.5%` / vertical `-38.6%` spacing, linear per-row scaling `2.0×` row 1 to `0.9×` row 32 with fixed typography and widest row 29 right-aligned, `squaremath.org` credit, and `T-391` `n = 26` lower bound — + `13,708`-path SVG + `2400 × 2459` px PNG + `poster-receipt.json`; `tree_sha256=220b4da9c659967a...`), verified via `verify --full` |
+| 2026-12-12 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v5` | 4 files (`18,755,150` B: `known-best-1-1024.pdf` at `5,672,553` B — `114.40 × 116.10 in` strictly monotonic shifted power-law row scaling `2.8×` row 1 to `0.9×` row 32 (`shift = 4.0`, widest row 32, clean outward diagonal silhouette), fixed typography, equal-width `#8e959e` gray $k \times k$ reference squares (`1.15` u), tightened spacing, `squaremath.org` credit, and `T-391` `n = 26` lower bound — + `13,708`-path SVG + `2400 × 2436` px PNG + `poster-receipt.json`; `tree_sha256=b75c46068921b68b...`), verified via `verify --full` |
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->

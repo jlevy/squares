@@ -660,7 +660,7 @@ def test_ci_jobs_fetch_provenance_history_and_key_the_uv_cache_from_the_lock() -
             "slow behavioral tests",
             "single-square translation escape screen",
             "threshold dilation-limit record, 1440 steps",
-            "known-best n=1..324 atlas rebuild",
+            "known-best atlas rebuild",
             "finer-net dilation-limit record, 720 steps",
             "exact rational grid replay",
             "regularized atlas views re-derive exactly",

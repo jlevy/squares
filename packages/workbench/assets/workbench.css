@@ -313,11 +313,25 @@ body.capture #stage {
   display: block;
   touch-action: none;
 }
+#packing-canvas:not([hidden]) {
+  position: absolute;
+  left: 30px;
+  top: 12px;
+  width: 1056px;
+  height: 1056px;
+  display: block;
+  pointer-events: none;
+}
 #packing-svg #squares {
   cursor: grab;
 }
 body.dragging #packing-svg #squares {
   cursor: grabbing;
+}
+#stage.is-canvas-stage #squares,
+#stage.is-canvas-stage #pack-squares,
+#stage.is-canvas-stage #animation-squares {
+  display: none;
 }
 #links line {
   stroke: var(--scene-paper);
@@ -1592,7 +1606,8 @@ body.pack-independent #transport-row,
 body.pack-independent #panel > .panel-row {
   display: none;
 }
-body.pack-independent #packing-svg {
+body.pack-independent #packing-svg,
+body.pack-independent #packing-canvas:not([hidden]) {
   left: 460px;
 }
 /* The legend explains the catalogue's picture, and Pack and the studio draw their own, centered,
@@ -1643,7 +1658,8 @@ body.trace-active #panel > .panel-row,
 body.trace-active #controls > .panel-row {
   display: none;
 }
-body.trace-active #packing-svg {
+body.trace-active #packing-svg,
+body.trace-active #packing-canvas:not([hidden]) {
   left: 50%;
   transform: translateX(-50%);
 }

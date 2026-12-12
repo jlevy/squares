@@ -180,7 +180,7 @@ $defs:
       view:
         description: The view's repository path, as the index names it.
         type: string
-        pattern: ^packing/atlas/known-best/regularized/n-[0-9]{3}-regularized\.yaml\.gz$
+        pattern: ^packing/atlas/known-best/regularized/n-[0-9]{3,}-regularized\.yaml\.gz$
       exact_routes:
         description: Whether both maintained exact routes accepted the view, as the index records.
         type: boolean

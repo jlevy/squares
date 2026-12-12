@@ -854,6 +854,9 @@ case or experiment separately.
 
 | Document or collection | Role | Authority | Lifecycle | Current replacement |
 | --- | --- | --- | --- | --- |
+| [Feature: Expand Squares Coverage, Records, and Visuals to `n = 1024`](docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md) | implementation plan | current | transient | — |
+| [Source Inventory and Frontier Audit for Unit-Square Packings Across $n = 1\ldots1024$](docs/project/research/research-2026-12-08-n1024-source-inventory.md) | research synthesis | supporting | retained | — |
+| [Universal Lower Bounds for $n = 325\ldots1024$ and Exact-Form Parity Audit Against `evand/square-packing`](docs/project/research/research-2026-12-08-evand-exact-form-parity.md) | research synthesis | supporting | retained | — |
 | [wand125’s Fine-Net Certificates for $s(28) \ge 2297/400$ and $s(30) \ge 2357/400$: Mathematical Review](docs/project/reviews/review-2026-11-11-wand125-fine-net-n28-n30.md) | dated review record | record | retained | — |
 | [Mathematical Review: wand125’s Fine-Net Lower Bounds at n = 28 and n = 30](docs/project/reviews/review-2026-11-04-wand125-fine-net-n28-n30.md) | dated review record | record | retained | — |
 | [Mathematical Review: wand125’s Fine-Net Lower Bound at n = 29](docs/project/reviews/review-2026-11-04-wand125-fine-net-n29.md) | dated review record | record | retained | — |
@@ -886,6 +889,7 @@ case or experiment separately.
 | [Attribution Policy](attribution.md) | artifact and naming conventions | definitive | maintained | — |
 | [Person Profiles](packing/contributors/README.md) | component scope and use | current | maintained | — |
 | [Site Deployment](docs/project/guides/site-deployment.md) | component scope and use | current | maintained | — |
+| [Object Storage Sync](docs/project/guides/object-storage.md) | component scope and use | current | maintained | — |
 | [Feature: Square Math Domain and Deployment](docs/project/specs/active/plan-2026-10-22-squaremath-domain.md) | implementation plan | current | transient | — |
 | [Feature: Contributor Profiles and Linked Result Credits](docs/project/specs/active/plan-2026-10-10-contributor-profiles.md) | implementation plan | current | transient | — |
 | [Review: Evan Daniel’s Certificate at 303 from Issue #728](docs/project/reviews/review-2026-10-22-daniel-728.md) | dated review record | record | retained | — |

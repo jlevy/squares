@@ -2261,6 +2261,9 @@ body:has([data-atlas-preview]) {
      scale makes Small two thirds as wide and Large half as wide again. */
   --site-atlas-cell-min: 6.4rem;
   --site-atlas-reference-gap: 0.5rem;
+  /* Fallback widest row count for Triangle layout; `.site-atlas-cells` sets the exact
+     count (`2 * max_row - 1`) in its inline style (`overview_sections._atlas_rows`). */
+  --site-atlas-widest: 35;
   /* The Row reference square's ink: the muted gray 69% of the way from the page, one shade
      in every tile and lighter than both the black container and the muted text. 69% is
      the lightest mix that keeps a graphic's 3:1 against the page in both themes (WCAG
@@ -2357,11 +2360,23 @@ html[data-site-atlas-follow]
 .site-atlas-grid .site-atlas-scales {
   margin: 0;
 }
+.site-atlas-grid .site-atlas-ranges {
+  align-items: center;
+  margin: 0;
+}
+.site-atlas-grid .site-atlas-control-label {
+  color: var(--kpress-doc-muted);
+  font-weight: var(--site-font-weight-sans-medium, 500);
+  margin-inline-end: 0.4rem;
+}
 .site-atlas-grid .site-atlas-views[hidden],
 .site-atlas-grid .site-atlas-sizes[hidden],
 .site-atlas-grid .site-atlas-drawings[hidden],
 .site-atlas-grid .site-atlas-scales[hidden],
 .site-atlas-grid .site-atlas-legend[hidden] {
+  display: none;
+}
+.site-atlas-grid .site-atlas-ranges[hidden] {
   display: none;
 }
 /* The web atlas key shows angle colors and contact shades, centered as a group
@@ -2562,7 +2577,9 @@ html[data-site-atlas-scale="global"] .site-atlas-grid:where([data-atlas-grid]) .
   width: calc(var(--site-atlas-tile) - 2 * var(--site-atlas-cell-padding));
 }
 .site-atlas-reference rect {
-  stroke-width: calc(var(--site-atlas-reference-stroke) * var(--site-atlas-drawing-ratio));
+  fill: none;
+  stroke: currentColor;
+  stroke-width: calc(var(--site-atlas-reference-stroke, 4.8px) * var(--site-atlas-drawing-ratio));
 }
 html:not([data-site-atlas-scale])
   .site-atlas-grid:where([data-atlas-grid]):where([data-atlas-scale="row"])
@@ -2632,15 +2649,16 @@ html[data-site-atlas-scale="row"]
   display: contents;
 }
 /* Triangle keeps complete rows at Grid's readable drawing scale. Every row shares the
-   canvas of the widest, the last: row 18, of 35 tiles. The canvas is centered when it
-   fits. Wide rows retain the right-origin scroll frame and left-to-right reading order
-   within it. Whether that row keeps the extra gap before its grid suffix is the box's
-   own style (`--site-atlas-extra`, `overview_sections._atlas_rows`). */
+   canvas of the widest, the last (`--site-atlas-widest`, set on `.site-atlas-cells` by
+   `overview_sections._atlas_rows`, falling back to `.site-atlas-grid`). The canvas is
+   centered when it fits. Wide rows retain the right-origin scroll frame and
+   left-to-right reading order within it. Whether that row keeps the extra gap before
+   its grid suffix is the box's own style (`--site-atlas-extra`,
+   `overview_sections._atlas_rows`). */
 html:not([data-site-atlas-view="grid"])
   .site-atlas-grid:where([data-atlas-grid]):where([data-atlas-view="triangle"])
   .site-atlas-cells,
 html[data-site-atlas-view="triangle"] .site-atlas-grid:where([data-atlas-grid]) .site-atlas-cells {
-  --site-atlas-widest: 35;
   --site-atlas-number-ink-size: var(--site-atlas-number-size);
   --site-atlas-number-leading: 1.15;
   direction: rtl;
@@ -2705,7 +2723,7 @@ html:has(.site-atlas-grid[data-atlas-zoom]) {
 /* kpress clips a narrow document with `overflow-x: hidden`, which makes it the scroller a
    sticky stage would pin to. Clipping it instead pins the stage to the window. */
 @container kpress-doc (max-width: 47.99rem) {
-  .kpress-doc:has(.site-atlas-grid[data-atlas-zoom]) {
+  .kpress-doc:has(.site-atlas-grid:is([data-atlas-zoom], [data-atlas-canvas-active])) {
     overflow-x: clip;
   }
 }
@@ -2797,6 +2815,45 @@ html[data-site-atlas-view="triangle"] .site-atlas-grid:where([data-atlas-grid]) 
   font-size: var(--site-atlas-number-size);
   line-height: 1.15;
   margin-block-start: calc(var(--site-atlas-tile) * 0.04);
+}
+/* Viewport-sized Canvas 2D atlas stage when progressively enhanced with a pose bundle.
+   When scripting is active (`data-site-nav-enhanced="true"` set by pre-paint `embed.js`)
+   and a pose bundle is declared, keep static fallback SVG rows out of layout before
+   `atlas-grid.js` runs so the browser never fetches fallback SVGs or pays a 324-tile
+   initial style/layout pass. If Canvas initialization fails (`data-atlas-canvas-failed`),
+   the static fallback rows immediately reappear. */
+html .site-page .site-atlas-grid[data-atlas-canvas-active] .site-atlas-cells {
+  direction: ltr;
+  display: block;
+  overflow: visible;
+}
+html .site-page .site-atlas-grid[data-atlas-canvas-active] .site-atlas-row,
+html[data-site-nav-enhanced="true"]
+  .site-page
+  .site-atlas-grid:not([data-atlas-canvas-failed]):has(.site-atlas-cells[data-atlas-pose-bundle])
+  .site-atlas-row {
+  display: none;
+}
+.site-atlas-canvas-host {
+  position: relative;
+  width: 100%;
+}
+.site-atlas-canvas-stage {
+  overflow: hidden;
+  overscroll-behavior-x: none;
+  position: sticky;
+  top: 0;
+  touch-action: pan-y;
+  width: 100%;
+}
+.site-atlas-canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+.site-atlas-canvas:focus-visible {
+  outline: 2px solid var(--kpress-doc-accent);
+  outline-offset: -2px;
 }
 /* The film's panel for a case, which opens every case record as its visual summary
    (`.site-case-summary`, below) and a result's overview as its case (site-result.css):

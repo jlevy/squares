@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { decodeCorpus } from "../src/data/corpus.ts";
-import { loadCorpus } from "../src/published.ts";
+import { attachCorpusHandoff, type CorpusGlobal, loadCorpus } from "../src/published.ts";
 
 const origin = "https://example.test";
 const url = new URL("/workbench/data/corpus.json", origin);
@@ -35,4 +35,29 @@ test("startup refuses data from a different origin before making a request", asy
     /served by this site/,
   );
   assert.equal(fetch.mock.callCount(), 0);
+});
+
+test("attachCorpusHandoff hands off decoded data in memory without eager JSON.stringify", (context) => {
+  const raw: unknown = JSON.parse(
+    readFileSync(new URL("fixtures/corpus.json", import.meta.url), "utf8"),
+  );
+  const decoded = decodeCorpus(raw);
+  const stringify = context.mock.method(JSON, "stringify");
+  const island: { textContent: string | null } = { textContent: "null" };
+  const host: CorpusGlobal = {};
+
+  attachCorpusHandoff(island, decoded, host);
+
+  assert.strictEqual(host.__SQUARES_CORPUS__, decoded);
+  assert.equal(stringify.mock.callCount(), 0);
+
+  // Reading #atlas-data.textContent lazily serializes once for diagnostic probes.
+  const firstRead = island.textContent;
+  assert.equal(stringify.mock.callCount(), 1);
+  assert.equal(typeof firstRead, "string");
+  assert.deepEqual(decodeCorpus(JSON.parse(firstRead ?? "null")), decoded);
+
+  const secondRead = island.textContent;
+  assert.equal(secondRead, firstRead);
+  assert.equal(stringify.mock.callCount(), 1);
 });

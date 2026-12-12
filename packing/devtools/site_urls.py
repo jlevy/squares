@@ -40,15 +40,14 @@ HARD_HTML_LIMIT = 2_000_000
 # Measured exceptions retain the global two-megabyte ceiling.
 PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
     "synopsis/the-program-at-a-glance.html": (
-        750_000,
+        850_000,
         (
             "Main measures 649,931 bytes on 20 November 2026 (hosted run 44800220668), "
-            "69 under the earlier ceiling of 650,000, and the s(18) review's two rows "
-            "measure 652,743 (hosted run 44802841166): 2,812 bytes for one review, "
-            "since a review's SYNOPSIS row is longer than a result row. The ceiling "
-            "moves to 750,000 as a measured choice, room for about 35 more reviews of "
-            "that size or about 300 result rows, well inside the hard limit. Its timing "
-            "was not re-measured. How the page scales is think-3d9e."
+            "and 750,840 bytes on 12 December 2026 (hosted run 48909062265) after "
+            "subsequent intakes and the four n = 1024 document-map rows, 840 over "
+            "the earlier 750,000 ceiling. The ceiling moves to 850,000 as a measured "
+            "choice, well inside the hard limit. Its timing was not re-measured. How "
+            "the page scales is think-3d9e."
         ),
     ),
     "index.html": (

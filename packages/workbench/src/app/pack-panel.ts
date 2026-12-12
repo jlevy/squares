@@ -8,12 +8,17 @@ import {
 import { packKeyCommand } from "../view/accessibility.ts";
 import type { ColourSystem } from "../view/colour.ts";
 import { paintPack } from "../view/pack-scene.ts";
-import { renderStage, type StageTargets } from "../view/stage-renderer.ts";
+import {
+  CanvasStageRenderer,
+  renderStage,
+  resolveStageRenderMode,
+  type StageTargets,
+} from "../view/stage-renderer.ts";
 import { PackController } from "./pack-controller.ts";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const MIN_COUNT = 1;
-const MAX_COUNT = 400;
+export const MAX_COUNT = 1024;
 const MAX_STEPS_PER_FRAME = 8;
 const RESOLVE_ITERATIONS = 100;
 
@@ -143,6 +148,10 @@ export function mountPackPanel(options: PackPanelOptions): PackPanel {
   const json = element(document, "pack-json", HTMLTextAreaElement);
   const stage = element(document, "stage", HTMLElement);
   const svg = element(document, "packing-svg", SVGSVGElement);
+  const maybeCanvas = document.getElementById("packing-canvas");
+  const canvas = maybeCanvas instanceof HTMLCanvasElement ? maybeCanvas : null;
+  const canvasRenderer =
+    canvas === null ? null : new CanvasStageRenderer(canvas, { cssWidth: 1056, cssHeight: 1056 });
   const world = element(document, "world", SVGGElement);
   const catalogueSquares = element(document, "squares", SVGGElement);
   const packSquares = document.createElementNS(SVG_NS, "g");
@@ -210,24 +219,43 @@ export function mountPackPanel(options: PackPanelOptions): PackPanel {
     }
     const current = controller.state();
     const snapshot = preview ?? current.snapshot;
-    for (const [identity, { node }] of squareNodes) {
-      if (identity > snapshot.poses.length) {
-        node.remove();
-        squareNodes.delete(identity);
+    const painted = paintPack(snapshot, colours);
+    const useCanvas =
+      canvasRenderer !== null &&
+      resolveStageRenderMode("auto", painted.scene.squares.length) === "canvas";
+    if (canvas !== null) {
+      canvas.hidden = !useCanvas;
+    }
+    stage.classList.toggle("is-canvas-stage", useCanvas);
+    if (useCanvas && canvasRenderer !== null) {
+      const view = painted.scene.viewBox;
+      svg.setAttribute("viewBox", `${view.x} ${view.y} ${view.size} ${view.size}`);
+      targets.containerRect.setAttribute("width", String(painted.scene.containerSide));
+      targets.containerRect.setAttribute("height", String(painted.scene.containerSide));
+      targets.mark.setAttribute("opacity", "0");
+      targets.links.setAttribute("opacity", "0");
+      targets.ghost.setAttribute("opacity", "0");
+      canvasRenderer.render(painted, { containerStroke: null });
+    } else {
+      for (const [identity, { node }] of squareNodes) {
+        if (identity > snapshot.poses.length) {
+          node.remove();
+          squareNodes.delete(identity);
+        }
       }
-    }
-    for (let index = 0; index < snapshot.poses.length; index += 1) {
-      nodeFor(index);
-    }
-    renderStage(targets, paintPack(snapshot, colours));
-    focusedIndex = Math.min(focusedIndex, snapshot.poses.length - 1);
-    for (const [identity, { node }] of squareNodes) {
-      const index = identity - 1;
-      node.setAttribute("tabindex", index === focusedIndex ? "0" : "-1");
-      node.setAttribute(
-        "aria-label",
-        `Square ${identity} of ${snapshot.poses.length}; Page Up and Page Down select squares, arrow keys move, Q and E rotate`,
-      );
+      for (let index = 0; index < snapshot.poses.length; index += 1) {
+        nodeFor(index);
+      }
+      renderStage(targets, painted);
+      focusedIndex = Math.min(focusedIndex, snapshot.poses.length - 1);
+      for (const [identity, { node }] of squareNodes) {
+        const index = identity - 1;
+        node.setAttribute("tabindex", index === focusedIndex ? "0" : "-1");
+        node.setAttribute(
+          "aria-label",
+          `Square ${identity} of ${snapshot.poses.length}; Page Up and Page Down select squares, arrow keys move, Q and E rotate`,
+        );
+      }
     }
     const assessment =
       preview === null ? current.assessment : assessPackingSnapshot(preview, preview.poses.length);
@@ -372,6 +400,10 @@ export function mountPackPanel(options: PackPanelOptions): PackPanel {
         stop();
         preview = null;
         drag = null;
+        if (canvas !== null) {
+          canvas.hidden = true;
+        }
+        stage.classList.remove("is-canvas-stage");
       }
       active = visible;
       root.hidden = !visible;

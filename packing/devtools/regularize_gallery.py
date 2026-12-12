@@ -96,6 +96,7 @@ from devtools import render_regularized_atlas as layer
 from devtools.build_known_best_atlas import frame_from_witness
 from devtools.regularize_axis_components import ALGORITHM, HOUSE_RULE, STAGE_RULE, histogram
 from devtools.upper_bound_packets import RATIONAL_DIGITS
+from sqpack.known_best import case_number_from_path, sorted_case_paths
 from sqpack.render import render_packing_svg
 from sqpack.render.color import DIAGONAL_HUE, RIGHT_ANGLE_HUE, square_fill_palette
 from sqpack.render.model import PackingFrame, RenderSpec
@@ -1485,9 +1486,12 @@ def run_cases(
     workers: int | None = 1,
 ) -> list[CountCase]:
     directories = {
-        int(path.name.removeprefix("n-")): path
-        for path in sorted(run_dir.glob("n-[0-9][0-9][0-9]"))
-        if path.is_dir()
+        case_number_from_path(path): path
+        for path in sorted_case_paths(
+            path
+            for path in run_dir.glob("n-*")
+            if path.is_dir() and path.name.removeprefix("n-").isdigit()
+        )
     }
     wanted = sorted(set(numbers)) if numbers else sorted(directories)
     missing = [n for n in wanted if n not in directories]

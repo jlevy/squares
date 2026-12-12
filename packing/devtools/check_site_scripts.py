@@ -85,6 +85,10 @@ FAMILIES = {
         "Resolve known legacy case-index query/fragment aliases to canonical records.",
     ),
     "film": ("non-layout", "Play within a poster's reserved media rectangle."),
+    "atlas-canvas": (
+        "input-response",
+        "Progressive Canvas 2D tiled/LOD atlas renderer over static fallback markup.",
+    ),
     "atlas-grid": ("non-layout", "Enhance existing tiles inside a reserved grid."),
     "atlas-view": ("input-response", "Apply requested atlas layout to existing static tiles."),
     "kpress-behaviors": (

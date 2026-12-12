@@ -21,6 +21,12 @@ import {
   type PackReceipt,
   type PackStationarityConfiguration,
 } from "../simulation/pack.ts";
+import {
+  createSparseRelationFromDense,
+  createSparseRelationFromEdges,
+  createSparseRelationFromGroups,
+  type RelationMask,
+} from "../simulation/relation.ts";
 import { resolvePacking } from "../simulation/resolve.ts";
 import {
   appendPackStartCandidateCount,
@@ -55,6 +61,11 @@ export interface PackSearchObjective {
   requireStationary: boolean;
 }
 
+export type PackSearchRelatedMask =
+  | readonly number[]
+  | { kind: "edges"; edges: readonly number[] }
+  | { kind: "groups"; groupOf: readonly number[] };
+
 export interface PackSearchConfiguration {
   contract: typeof PACK_SEARCH_CONFIGURATION_CONTRACT;
   seedBase: number;
@@ -63,7 +74,7 @@ export interface PackSearchConfiguration {
   targets: "none" | "record";
   pairLaw: AtlasLaw;
   wallLaw: AtlasLaw;
-  relatedMask: readonly number[] | null;
+  relatedMask: PackSearchRelatedMask | null;
   physics: PackPhysicsConfiguration;
   anneal: PackAnnealConfiguration;
   growth: PackGrowthConfiguration;
@@ -179,14 +190,82 @@ function targets(value: unknown): "none" | "record" {
   throw new TypeError("targets must be none or record");
 }
 
-function relatedMask(value: unknown): readonly number[] | null {
+function relatedMask(value: unknown): PackSearchRelatedMask | null {
   if (value === null) {
     return null;
   }
-  if (!Array.isArray(value) || value.some((item) => item !== 0 && item !== 1)) {
-    throw new TypeError("related mask must be null or an array of zeros and ones");
+  if (Array.isArray(value)) {
+    if (value.some((item) => item !== 0 && item !== 1)) {
+      throw new TypeError("related mask must be null or an array of zeros and ones");
+    }
+    return value as number[];
   }
-  return value as number[];
+  const declared = row(value, ["kind", "edges", "group_of"], "related mask");
+  if (declared.kind === "edges") {
+    row(value, ["kind", "edges"], "sparse edge related mask");
+    if (!Array.isArray(declared.edges)) {
+      throw new TypeError("sparse related mask edges must be an array");
+    }
+    const flat: number[] = [];
+    for (const item of declared.edges) {
+      if (Array.isArray(item)) {
+        if (
+          item.length !== 2 ||
+          !Number.isSafeInteger(item[0]) ||
+          !Number.isSafeInteger(item[1]) ||
+          (item[0] as number) < 0 ||
+          (item[1] as number) < 0
+        ) {
+          throw new TypeError("sparse related mask edge pairs must contain nonnegative integers");
+        }
+        flat.push(item[0] as number, item[1] as number);
+      } else if (Number.isSafeInteger(item) && (item as number) >= 0) {
+        flat.push(item as number);
+      } else {
+        throw new TypeError("sparse related mask edges must contain nonnegative integers");
+      }
+    }
+    if (flat.length % 2 !== 0) {
+      throw new RangeError("sparse related mask flat edge list must have even length");
+    }
+    return { kind: "edges", edges: flat };
+  }
+  if (declared.kind === "groups") {
+    row(value, ["kind", "group_of"], "group related mask");
+    if (
+      !Array.isArray(declared.group_of) ||
+      declared.group_of.some((item) => !Number.isSafeInteger(item) || (item as number) < -1)
+    ) {
+      throw new TypeError("group related mask group_of must be an array of integers >= -1");
+    }
+    return { kind: "groups", groupOf: declared.group_of as number[] };
+  }
+  throw new TypeError("related mask must be null, a 0/1 array, or a sparse edges/groups object");
+}
+
+function buildSearchRelationMask(
+  declared: PackSearchRelatedMask | null,
+  n: number,
+): RelationMask | null {
+  if (declared === null) {
+    return null;
+  }
+  if (!("kind" in declared)) {
+    if (declared.length !== n ** 2) {
+      throw new RangeError("related mask does not match the slot count");
+    }
+    return createSparseRelationFromDense(n, declared);
+  }
+  if (declared.kind === "edges") {
+    if (declared.edges.some((index) => index >= n)) {
+      throw new RangeError("related mask edge index is outside the slot count");
+    }
+    return createSparseRelationFromEdges(n, declared.edges);
+  }
+  if (declared.groupOf.length !== n) {
+    throw new RangeError("related mask does not match the slot count");
+  }
+  return createSparseRelationFromGroups(n, declared.groupOf);
 }
 
 function physics(value: unknown): PackPhysicsConfiguration {
@@ -494,9 +573,7 @@ function prepareTrial(
       `proposal needs ${proposalAttempts} attempts but the slot permits ${slot.workBudget.proposalAttempts}`,
     );
   }
-  if (decoded.relatedMask !== null && decoded.relatedMask.length !== slot.n ** 2) {
-    throw new RangeError("related mask does not match the slot count");
-  }
+  const preparedRelation = buildSearchRelationMask(decoded.relatedMask, slot.n);
   if (decoded.repair.kind === "resolve" && slot.workBudget.repairIterations < 1) {
     throw new RangeError("resolve repair requires a positive repair iteration budget");
   }
@@ -521,7 +598,7 @@ function prepareTrial(
       reference: pairIndex === null || recordSide === null ? null : { pairIndex, recordSide },
       pairLaw: { ...decoded.pairLaw },
       wallLaw: { ...decoded.wallLaw },
-      relatedMask: decoded.relatedMask === null ? null : Uint8Array.from(decoded.relatedMask),
+      relatedMask: preparedRelation,
       physics: { ...decoded.physics, jiggleHz: [...decoded.physics.jiggleHz] },
       anneal: { ...decoded.anneal },
       growth: { ...decoded.growth },
