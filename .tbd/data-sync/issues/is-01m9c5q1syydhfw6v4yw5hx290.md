@@ -5,7 +5,7 @@ title: "Spec: Expand Squares coverage, records, and visuals to n = 1024"
 kind: epic
 status: in_progress
 priority: 1
-version: 27
+version: 31
 spec_path: docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md
 delegate: gemini-coord-n1024-agid01m9
 labels: []
@@ -35,10 +35,14 @@ child_order_hints:
   - is-01m9c68501jg2jb85nk16b8p2x
   - is-01m9c68g380yrk6t98zdbdmpkx
   - is-01m9c696amrppsrnkc2fc27mpe
+  - is-01m9ksqrr2n8xv930fp7tb1915
+  - is-01m9ksqsb43h639kzv02sy3fpz
+  - is-01m9ksqswyrxy678djar3zps3z
+  - is-01m9ksqtdfyhtpzsyg25y23vhg
 hold: null
 hold_until: null
 created_at: 2026-12-09T01:12:03.132Z
-updated_at: 2026-12-09T03:27:17.396Z
+updated_at: 2026-12-12T00:16:40.878Z
 started_at: 2026-12-09T01:23:41.262Z
 ---
 Top-level epic for expanding the Squares Project case corpus, records, interactive homepage/atlas/workbench visuals, and print PDF poster from n = 1..324 to n = 1..1024 across five phases (spec: docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md). Covers Phase 1 scale prerequisites & source audit tool, Phase 2 systematic external source review & Evan Daniel / Kaggle / GeiserX / classical record assembly, Phase 3 corpus widening with OR-18 hosted shards & CI gates, Phase 4 Canvas 2D tiled/LOD homepage visuals with per-page max-n toggle & workbench scaling, and Phase 5 n=1..1024 vector PDF poster.
