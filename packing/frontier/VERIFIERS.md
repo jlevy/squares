@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **362** programs: **65** external and **297** first-party; **261** decide claims and **101** check premises.
-- **889** of **1169** evidence entries name the programs that verified them: 460 independently re-implemented, 345 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **363** programs: **65** external and **298** first-party; **261** decide claims and **102** check premises.
+- **892** of **1172** evidence entries name the programs that verified them: 461 independently re-implemented, 347 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -364,7 +364,7 @@ second implementation agrees.
 | [`V-wlo2-1112-review-premises`](#v-wlo2-1112-review-premises) | r1112_premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-wlo2-1112-review-clean-coverage`](#v-wlo2-1112-review-clean-coverage) | r1112_clean_coverage.py | Squares Project (Levy) | first-party | decides | 1 | 0 |
 | [`V-wlo2-1112-review-replay`](#v-wlo2-1112-review-replay) | r1112_replay_and_audit.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
-| [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 3 | 2 |
+| [`V-li-e1check`](#v-li-e1check) | e1check (e1check.cpp, GMP exact exclusion checker) | Michael Lingzhi Li | external | decides | 5 | 3 |
 | [`V-wlo2-s27-check`](#v-wlo2-s27-check) | s27_verify_all.py + patched check (e1check.cpp + s27_opposite.patch) + s27_opposite.py + s27_cover_check.py + data/recount.py | wlo2 | external | decides | 2 | 1 |
 | [`V-n228-algebraic-reader`](#v-n228-algebraic-reader) | devtools.n228_algebraic_report | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-n228-independent-review`](#v-n228-independent-review) | checker.py.txt (frozen degree-seven full-corpus successor) | Squares Project (Levy) | first-party | decides | 1 | 1 |
@@ -390,10 +390,11 @@ second implementation agrees.
 | [`V-de-winter-1055-review-restricted`](#v-de-winter-1055-review-restricted) | verify_common_cleanroom.py.txt + verify_one_axis_full_cleanroom.py.txt + verify_small_equal_tilt_cleanroom.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-wlo2-1132-review-audit`](#v-wlo2-1132-review-audit) | r1132_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-mira-cult-1050-review-audit`](#v-mira-cult-1050-review-audit) | r1050_construction.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-li-1114-review-audit`](#v-li-1114-review-audit) | r1114_packing.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-li-1114-review-audit`](#v-li-1114-review-audit) | r1114_packing.py | Squares Project (Levy) | first-party | decides | 2 | 1 |
 | [`V-evand-1194-review-exact`](#v-evand-1194-review-exact) | r1194_check.py and r1194_exact.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-evand-1194-review-post`](#v-evand-1194-review-post) | r1194_identity_v2.py and r1194_post.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-de-winter-1198-review-exact`](#v-de-winter-1198-review-exact) | r1198_exact.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-li-1114-response-review`](#v-li-1114-response-review) | r1114_marks.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
 
 ## By Program
 
@@ -6645,13 +6646,15 @@ Post-freeze comparison and audit harness for issue #1112: verifies bit-for-bit a
 Decides unavoidable-mark exclusion certificate trees (cut reasons 0, 1, 2, 4, branch splits, and empty-tile E leaves) in exact GMP integer arithmetic.
 
 - Source: [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/docs/REPLAY.md`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/s27-exact-proof/docs/REPLAY.md), [`packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/build_receipt.json`](../../packing/resources/web/wlo2-s27-exact-proof-2026-12-02/receipts/build_receipt.json)
-- Versions run: SHA-256 `9078389d7c1a…`, revision `62c2534d6787` (Stock e1check.cpp from MichaelLLi/packing-26-unit-squares (MIT), compiled here with Apple clang 21.0.0 and GMP (binary SHA-256 1310c7070f42871bfc8e9bc06fc0b640d773b88b53bdea7f0beb0a6abca1a3a3) for the T-367 complete replay of all 7,479 exclusion certificates (E-n027-wlo2-1130-replay).)
+- Versions run: SHA-256 `9078389d7c1a…`, revision `62c2534d6787` (Stock e1check.cpp from MichaelLLi/packing-26-unit-squares (MIT), compiled here with Apple clang 21.0.0 and GMP (binary SHA-256 1310c7070f42871bfc8e9bc06fc0b640d773b88b53bdea7f0beb0a6abca1a3a3) for the T-367 complete replay of all 7,479 exclusion certificates (E-n027-wlo2-1130-replay).); SHA-256 `9078389d7c1a…`, revision `249c2d997b76` (Byte-identical e1check.cpp at tag h1-trees-2026-12-11, compiled with g++ -O2 -std=c++17 (13.3.0) and GMP (binary SHA-256 prefix 305c30d4 in out/source-binaries.sha256) for the T-391 complete replay of all 13,755 half-turn orbits on board 1113/200 (E-n026-li-1114-1113-200-replay, 8.7 CPU-h).)
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n027-wlo2-1130-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-367 |
 | `E-n027-wlo2-1130-replay` | replayed here | reproduced with the producer’s code | full, 50,449 of 50,449: canonical five-mark vacancy classes of the 32-mark rack on [0, 71339/12500]^2 (201,376 labelled sets under 4 rack symmetries: 50,357 excluded by 7,479 exclusion certificates + 8 projection-infeasible + 78 projection-bound + 6 attained) | T-367 |
 | `E-n026-li-1114-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-384 |
+| `E-n026-li-1114-1113-200-report` | the source’s own run | reproduced with the producer’s code | not recorded | T-391 |
+| `E-n026-li-1114-1113-200-replay` | replayed here | reproduced with the producer’s code | full, 13,755 of 13,755: half-turn orbits of four unowned marks among the 30 marks on [0, 1113/200]^2 (27,405 four-mark sets partitioned into 13,755 orbits: 13,750 counted from the first pass plus 5 from the second pass under committed amendment 3) | T-391 |
 
 ### `V-wlo2-s27-check`
 
@@ -7070,6 +7073,7 @@ Exact Stage 4 review checkers for jlevy/squares#1114 (MichaelLLi/packing-26-unit
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n026-li-1114-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 9 of 9: Stage 4 finite-premise, sample, and Lean-core checks for jlevy/squares#1114: 4 Q(sqrt 2) packings, 30-mark cover on all 4 boards, 13,755 orbits and tables, 15-square lemma, 73/76 regenerated production certificates, 1/51 side cases end-to-end, 1,764 + 2,591 leaf checks, 51-case restriction cover, and local Lean 4.36.0 core build on 3 standard axioms (not a bulk replay of the 4 boards) | T-384 |
+| `E-n026-li-1114-response-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 7 of 7: response-finding checks of the 11 December Stage 4 re-review on jlevy/squares#1114 at 249c2d99: F1 publication digests (177/177 h1 tree files = 8.49 GB), F2 problem files (83/83) and grid rules (7/7), F3 Lean log and axiom audit (14,116 axiom names read, no Lean build), F4 fact-certificate table (13,704 rows, 92 differing), F5 split count (408 rows, 893 splits), F6 all leaves (3,666/3,666 verified, 3,102 on the 51 side cases), and F7 distinct-marks test and specification | T-384 |
 
 ### `V-evand-1194-review-exact`
 
@@ -7118,6 +7122,23 @@ Blind Stage 4 clean-room exact rational verifier for jlevy/squares#1198 (Joostde
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1198-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 2 of 2: Both certificates (n = 264 and n = 298) in both JSON and YAML forms, every square, wall and pair by both clean-room methods. | T-390 |
+
+### `V-li-1114-response-review`
+
+**r1114_marks.py, r1114_cases.py, r1114_check.py, r1114_leaf.py, r1114b_order.py, r1114b_tally.py, r1114b_tables.py, r1114b_grids.py, r1114b_lean_log.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Stage 4 re-review checkers and premise/audit verifiers for jlevy/squares#1114 (MichaelLLi/packing-26-unit-squares@249c2d99, tag h1-trees-2026-12-11): decide the 30-mark cover on board 1113/200 by clean-room exact branch-and-bound (1,161,848 capture cells, 2,664 infeasible, depth 39) and exact case-table completeness (27,405 sets -> 13,755 half-turn orbits, TABLES_COMPLETE), independently tally all 13,755 board-1113/200 replay lines (BOARD_COMPLETE with 13,750 first-pass + 5 second-pass under amendment 3), run the 756/13,755 clean-room certificate sample (all ACCEPT with matching cut counts) and controls K1-K5 and K7, and verify findings F1/F2/F4/F5/F6/F7 (177/177 h1 tree digests, 83 problem files, 7/7 grid rules, 3,666/3,666 leaves) plus the F3 Lean build log and 14,116 axiom names.
+
+- Source: [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_marks.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_marks.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cases.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_cases.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_check.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_check.py), [`packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_leaf.py`](../../packing/resources/web/li-n26-1114-review-2026-12-02/programs/r1114_leaf.py), [`packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_order.py`](../../packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_order.py), [`packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_tally.py`](../../packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_tally.py), [`packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_tables.py`](../../packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_tables.py), [`packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_grids.py`](../../packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_grids.py), [`packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_lean_log.py`](../../packing/resources/web/li-1114-response-review-2026-12-11/programs/r1114b_lean_log.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-11-li-1114-response.md`](../../docs/project/reviews/review-2026-12-11-li-1114-response.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format, producer-code, producer-output; it shares none of the producer’s code; written by Claude (Anthropic) (Stage 4 re-review lane r1114b (think-qc5k), reusing seven frozen clean-room checkers from lane r1114 (think-i6g0) plus frozen r1114b_order.py and r1114b_tally.py and post-freeze table/log/grid readers), with its own prompt and code; authorship in common with the producer’s: system-family, Source, first review (r1114), and re-review (r1114b) are all Claude (Anthropic) models (finding F8). The deciding checkers and tally were frozen clean-room before opening the source; post-freeze table/log/grid readers ran after reading source files, so clean_room is false for the combined suite.
+- Note: Receipts and frozen digests in packing/resources/web/li-1114-response-review-2026-12-11/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n026-li-1114-1113-200-replay` | replayed here | reproduced with the producer’s code | full, 13,755 of 13,755: half-turn orbits of four unowned marks among the 30 marks on [0, 1113/200]^2 (27,405 four-mark sets partitioned into 13,755 orbits: 13,750 counted from the first pass plus 5 from the second pass under committed amendment 3) | T-391 |
+| `E-n026-li-1114-response-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 7 of 7: response-finding checks of the 11 December Stage 4 re-review on jlevy/squares#1114 at 249c2d99: F1 publication digests (177/177 h1 tree files = 8.49 GB), F2 problem files (83/83) and grid rules (7/7), F3 Lean log and axiom audit (14,116 axiom names read, no Lean build), F4 fact-certificate table (13,704 rows, 92 differing), F5 split count (408 rows, 893 splits), F6 all leaves (3,666/3,666 verified, 3,102 on the 51 side cases), and F7 distinct-marks test and specification | T-384 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

@@ -1129,7 +1129,7 @@
       "family": null,
       "n": 26,
       "nagamochi": {"basis":"nagamochi-theorem-2","decimal":"5.123105625617","exact":"1 + sqrt(17)","exact_case":false},
-      "operative_lower_bound": {"cites_t007":false,"evidence":["E-de-winter-1060-lower-replay"],"exact_form":"555540001/100000000","results":["T-375"],"t007_scope_covers_n":true,"value":"5.55540001"},
+      "operative_lower_bound": {"cites_t007":false,"evidence":["E-n026-li-1114-1113-200-replay"],"exact_form":"1113/200","results":["T-391"],"t007_scope_covers_n":true,"value":"5.565"},
       "reported_lower_bound": {"cites_t007":false,"evidence":["E-n026-li-1114-report"],"value":"5.62132034355964"},
       "reported_status": "proved",
       "status": "open",
@@ -1152,10 +1152,11 @@
           {"confirmation":"C3","id":"T-233","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-372","kind":"lower-bound","verification":"V3"},
           {"confirmation":"C3","id":"T-375","kind":"lower-bound","verification":"V3"},
-          {"confirmation":"C1","id":"T-384","kind":"optimality","verification":"V0"}
+          {"confirmation":"C1","id":"T-384","kind":"optimality","verification":"V0"},
+          {"confirmation":"C3","id":"T-391","kind":"lower-bound","verification":"V3"}
         ],
         "registered_reported": {"basis":"exact-form","decimal":"5.621320343559","exact":"7/2 + (3/2)*sqrt(2)","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.498214717942","sources":[{"evidence":["E-n026-li-1114-report"],"n":26,"proved_by":["Michael Lingzhi Li"],"results":["T-384"],"via":"direct"}]},
-        "registered_verified": {"basis":"exact-form","decimal":"5.555400010000","exact":"555540001/100000000","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.432294384383","sources":[{"evidence":["E-de-winter-1060-lower-replay"],"n":26,"results":["T-375"],"via":"direct"}]}
+        "registered_verified": {"basis":"exact-form","decimal":"5.565000000000","exact":"1113/200","reaches_nagamochi":true,"shortfall_below_nagamochi":"-0.441894374383","sources":[{"evidence":["E-n026-li-1114-1113-200-replay"],"n":26,"results":["T-391"],"via":"direct"}]}
       },
       "weakened_to": null,
       "weakened_to_without_karakus": null

@@ -2272,11 +2272,20 @@ review.
 - **[Li n26 exact proof 2026-11-27]** pins Michael Lingzhi Li’s reported optimality
   proof of $s(26) = (7 + 3\sqrt{2})/2$ and strict lower bounds $28/5$, $279/50$, and
   $1113/200$, [jlevy/squares#1114](https://github.com/jlevy/squares/issues/1114)
-  (`MichaelLLi/packing-26-unit-squares@62c2534d` and `00d2fe1a`, MIT; bulk `h1` tree
-  certificates and side-case problem files unpublished), supporting
-  [T-384](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with Stage 4 review
-  checkers and receipts in
+  (`MichaelLLi/packing-26-unit-squares@62c2534d` and `00d2fe1a`, MIT), supporting
+  [T-384](../frontier/RESULTS.md) (`optimality`, `V0/C1`, `S5`), with initial Stage 4
+  review checkers and receipts in
   [web/li-n26-1114-review-2026-12-02/](web/li-n26-1114-review-2026-12-02/README.md).
+
+- **[Li n26 response 2026-12-11]** pins Michael Lingzhi Li’s 11 December 2026 response
+  on [jlevy/squares#1114](https://github.com/jlevy/squares/issues/1114)
+  (`MichaelLLi/packing-26-unit-squares@249c2d99`, tag `h1-trees-2026-12-11`, MIT;
+  release assets and regenerated certificates pinned by SHA-256 under OR-18), closing
+  findings F1/F2/F4/F5/F6/F7, supplying the two-stage Lean build log and 14,116 axiom
+  names (F3), and backing the complete 13,755-orbit replay of board $1113/200$ as
+  [T-391](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S3`), with Stage 4 re-review
+  programs and receipts in
+  [web/li-1114-response-review-2026-12-11/](web/li-1114-response-review-2026-12-11/README.md).
 
 - **[Lee HOL Light square packing 2026-12-03]** pins Juneyoung Lee’s pure-kernel HOL
   Light formalizations of $s(12) = 4$, $s(10) = 3 + \sqrt{2}/2$ (repairing Stromquist

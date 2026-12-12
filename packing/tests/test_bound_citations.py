@@ -1003,8 +1003,10 @@ def test_the_recorded_register_gives_these_lines(n: int) -> None:
         # sqverify-fast, raised both again (T-105, T-108), and both rose once more when
         # their fine-net certificates' census replays of 4 November were mapped (T-233 at
         # n = 26 on 4 November, T-132 at n = 29 in the pass of 17 November).
-        # Both rose again on 7 December 2026 under Joost de Winter's issue-1060 suite (T-375).
-        (26, "de Winter after Hosono et al.", "GitHub", "T-375"),
+        # Both rose again on 7 December 2026 under Joost de Winter's issue-1060 suite (T-375),
+        # and n = 26 rose on 12 December 2026 under Michael Lingzhi Li's board 1113/200
+        # replay (T-391).
+        (26, "Michael Lingzhi Li", "GitHub", "T-391"),
         (29, "de Winter after Hosono et al.", "GitHub", "T-375"),
     ],
 )
@@ -1030,7 +1032,7 @@ def test_promoted_external_bounds_keep_the_sources_credit(
     assert lower["result"] is None
     assert lower["confirmed_by"] == [entry]
     source = _register().sources[lower["source_key"]]
-    if n == 11:
+    if n in (11, 26):
         assert author == source.credited
     else:
         assert author == source.short_credit

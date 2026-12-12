@@ -1,0 +1,40 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Registers Michael Lingzhi Li's strict lower bound s(26) > 1113/200 = 5.565 from issue
+  #1114 (MichaelLLi/packing-26-unit-squares@249c2d99, tag h1-trees-2026-12-11, MIT
+  licence) as T-391 (lower-bound, V3/C3, S3, same-implementation, bead think-qc5k) after
+  the complete 13,755-orbit replay in
+  docs/project/reviews/review-2026-12-11-li-1114-response.md (8.7 CPU-h), raises
+  packing/frontier/n-026.md's verified_lower_bound from 555540001/100000000 (T-375) to
+  1113/200 = 5.565, updates T-384 (V0/C1) with the 11 December response audit, clears
+  four settled watch-bead pointers in intake-watch.yaml, and raises the measured byte
+  ceilings of result/t-068.html (400,000) and result/t-074.html (350,000) in
+  devtools/site_urls.py. Touches no n = 11 content and changes no novelty count. Via
+  devtools.compare_paper_renders against origin/main (fd3acec19f),
+  paper:n11-optimality-review, paper:n11-threshold-bound-review, and
+  paper:square-packing-methods-survey are byte-identical across all 43 rendered files
+  each, and paper:n11-lower-bounds-explainer is deterministic across all 55 rendered
+  files and differs from the baseline only in papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md (the routine register-total count "390 results"
+  to "391 results"). No PDF is reprinted and no paper version changes.
