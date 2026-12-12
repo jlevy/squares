@@ -36,6 +36,22 @@
   const LAUNCH = 0.6;
   const TOOLBAR = 0.2;
 
+  // Shared outer container & row-reference stroke proportion matching the SVG renderer (4.8 / 408).
+  const FRAME_STROKE_RATIO = 4.8 / 408;
+  const FRAME_STROKE_MIN = 0.75;
+  const FRAME_STROKE_MAX = 1.5;
+
+  // Extended-horizon (`maxRow > 18`, e.g. n = 1..1024) narrow/mobile follow zoom arc:
+  // adds one geometric `2/3` step (`XS`) below `Small` on <= 768px displays, smoothly
+  // tapering back to the desktop baseline by 1200px while keeping `maxRow <= 18` unchanged.
+  const FOLLOW_EXTENDED_MIN_ROW = 18;
+  const FOLLOW_NARROW_FULL_WIDTH = 768;
+  const FOLLOW_NARROW_TAPER_WIDTH = 1200;
+  const FOLLOW_EXTRA_STEP = 2 / 3;
+  const FOLLOW_NARROW_ZOOM_END_SHARE = 0.82;
+  const CAPTION_MIN_LEGIBLE_PX = 8;
+  const CAPTION_MAX_WIDTH_RATIO = 0.24;
+
   /** @type {readonly AtlasSize[]} */
   const SIZES = ["small", "medium", "large", "xlarge"];
 
@@ -1303,6 +1319,38 @@
   }
 
   /**
+   * Shared CSS-pixel stroke width for both the outer row-reference square and the
+   * enclosing packing container square, matching the SVG renderer's `4.8 / 408` ratio.
+   * @param {number} drawSize
+   * @returns {number}
+   */
+  function frameStrokeWidth(drawSize) {
+    if (!Number.isFinite(drawSize) || !(drawSize > 0)) {
+      return FRAME_STROKE_MIN;
+    }
+    return Math.max(FRAME_STROKE_MIN, Math.min(FRAME_STROKE_MAX, drawSize * FRAME_STROKE_RATIO));
+  }
+
+  /**
+   * Effective CSS font size for a tile's case-number caption.
+   * Preserves scaled `numberSize` whenever it is already >= 8px (0.5rem), and gently
+   * holds a legible ~8px floor (capped at 24% of `tileWidth` so 4-digit numbers never
+   * overlap adjacent tiles) when mobile extended-horizon zoom reaches the extra XS tier.
+   * @param {number} numberSize
+   * @param {number} tileWidth
+   * @returns {number}
+   */
+  function captionFontSize(numberSize, tileWidth) {
+    if (!Number.isFinite(numberSize) || !(numberSize > 0) || !(tileWidth > 0)) {
+      return 0;
+    }
+    return Math.max(
+      numberSize,
+      Math.min(CAPTION_MIN_LEGIBLE_PX, tileWidth * CAPTION_MAX_WIDTH_RATIO),
+    );
+  }
+
+  /**
    * Draw one packing case directly onto `ctx` filling `size x size` pixels.
    * Scales per-square stroke thickness smoothly with `pxPerUnit` so dense `n = 1024`
    * packings stay crisp rather than turning into black mud.
@@ -1315,6 +1363,7 @@
    * @param {string} background
    * @param {string} strokeColor
    * @param {string} containerStrokeColor
+   * @param {boolean} [drawContainerOutline]
    * @returns {boolean}
    */
   function drawPackingCore(
@@ -1327,6 +1376,7 @@
     background,
     strokeColor,
     containerStrokeColor,
+    drawContainerOutline = true,
   ) {
     const useOriginal = mode === "orig" && caseMeta.has_original;
     const isGrid = useOriginal ? caseMeta.orig_grid === true : caseMeta.grid;
@@ -1339,7 +1389,7 @@
       return false;
     }
 
-    const pad = Math.max(1, Math.round(size * 0.015));
+    const pad = drawContainerOutline ? Math.max(1, Math.round(size * 0.015)) : 0;
     const inner = Math.max(2, size - 2 * pad);
     const pxPerUnit = inner / side;
     const halfUnit = pxPerUnit * 0.5;
@@ -1451,11 +1501,13 @@
       }
     }
 
-    // Pass 3: crisp enclosing container outline.
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.strokeStyle = containerStrokeColor;
-    ctx.lineWidth = Math.max(1, Math.min(2, size * 0.008));
-    ctx.strokeRect(pad, pad, inner, inner);
+    if (drawContainerOutline) {
+      // Pass 3: crisp enclosing container outline.
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.strokeStyle = containerStrokeColor;
+      ctx.lineWidth = Math.max(1, Math.min(2, size * 0.008));
+      ctx.strokeRect(pad, pad, inner, inner);
+    }
     return true;
   }
 
@@ -1475,6 +1527,7 @@
     const background = options?.background ?? "#ffffff";
     const strokeColor = options?.strokeColor ?? "#000000";
     const containerStrokeColor = options?.containerStrokeColor ?? "#000000";
+    const drawContainerOutline = options?.drawContainerOutline !== false;
     const useSupersample =
       options?.supersample !== false && lod <= 128 && (caseMeta.n < 256 || lod > 64);
 
@@ -1506,6 +1559,7 @@
           background,
           strokeColor,
           containerStrokeColor,
+          drawContainerOutline,
         );
         if (!ok) {
           return false;
@@ -1529,6 +1583,7 @@
       background,
       strokeColor,
       containerStrokeColor,
+      drawContainerOutline,
     );
   }
 
@@ -1576,7 +1631,17 @@
     const baseRight = canvas >= stageWidth ? stageWidth : (stageWidth + canvas) / 2;
     const focus = stageHeight * FOCUS;
     const smallOverXlarge = tiles.xlarge > 0 ? tiles.small / tiles.xlarge : 1;
-    const least = Math.min(1, Math.max(smallOverXlarge, legibleNumberPx / followNumberPx || 0));
+    const baseLeast = Math.min(1, Math.max(smallOverXlarge, legibleNumberPx / followNumberPx || 0));
+    const extendedHorizon = layout.maxRow > FOLLOW_EXTENDED_MIN_ROW;
+    const narrowWeight = extendedHorizon
+      ? 1 -
+        smootherstepOf(
+          (stageWidth - FOLLOW_NARROW_FULL_WIDTH) /
+            (FOLLOW_NARROW_TAPER_WIDTH - FOLLOW_NARROW_FULL_WIDTH),
+        )
+      : 0;
+    const least =
+      narrowWeight > 0 ? baseLeast * betweenOf(1, FOLLOW_EXTRA_STEP, narrowWeight) : baseLeast;
     const settled = tops[Math.min(3, tops.length - 1)] ?? 0;
 
     /** @param {number} point */
@@ -1609,7 +1674,8 @@
     const zoomFrom = Math.max(from - focus, top);
     const launchFrom = Math.max(tops[0] ?? 0, focus + Math.min(top, 0));
     const rate = least < 1 ? (1 - least) / Math.log(1 / least) : 1;
-    let zoomLength = Math.max((to - from) * rate, stageHeight * 1.5);
+    const naturalZoomLength = Math.max((to - from) * rate, stageHeight * 1.5);
+    let zoomLength = naturalZoomLength;
 
     /** @type {number[]} */
     let ys = [0];
@@ -1617,8 +1683,10 @@
     let us = [focus];
     let scrolled = 0;
     const maxSteps = Math.max(2000, Math.ceil((height / Math.max(0.05, least)) * 2));
+    const maxTries = narrowWeight > 0 ? 8 : 4;
+    let naturalEnd = 0;
 
-    for (let tries = 0; tries < 4; tries += 1) {
+    for (let tries = 0; tries < maxTries; tries += 1) {
       ys = [0];
       us = [focus];
       let point = focus;
@@ -1636,6 +1704,19 @@
         ys.push(scrolled);
         us.push(point);
         steps += 1;
+      }
+      if (tries === 0) {
+        naturalEnd = scrolled;
+      }
+      if (narrowWeight > 0 && tries < 5) {
+        const naturalShare =
+          naturalEnd > 0 ? Math.min(1, (zoomFrom + naturalZoomLength) / naturalEnd) : 0;
+        const desiredShare = betweenOf(naturalShare, FOLLOW_NARROW_ZOOM_END_SHARE, narrowWeight);
+        const targetLength = scrolled * desiredShare - zoomFrom;
+        if (targetLength > zoomLength + 2) {
+          zoomLength = targetLength;
+          continue;
+        }
       }
       if (zoomFrom + zoomLength <= scrolled + 1) {
         break;
@@ -2800,11 +2881,25 @@
         drawCtx.fillRect(x, y, width, height);
       }
 
+      const frameLineWidth = frameStrokeWidth(drawSize);
+
       // Row-scale outer reference square (side < row(n)).
+      // In Row scale, stroke only the exposed upper/right L-perimeter so the shared
+      // bottom-left edges never accumulate double-stroked alpha beneath the container ink.
       if (showReferenceFrame && slotSize >= 4) {
         drawCtx.strokeStyle = tokens.colors.referenceInk;
-        drawCtx.lineWidth = Math.max(1, Math.min(1.5, slotSize * 0.015));
-        drawCtx.strokeRect(slotX, slotY, slotSize, slotSize);
+        drawCtx.lineWidth = frameLineWidth;
+        if (scaleMode === "row") {
+          drawCtx.beginPath();
+          drawCtx.moveTo(slotX, drawY);
+          drawCtx.lineTo(slotX, slotY);
+          drawCtx.lineTo(slotX + slotSize, slotY);
+          drawCtx.lineTo(slotX + slotSize, slotY + slotSize);
+          drawCtx.lineTo(drawX + drawSize, slotY + slotSize);
+          drawCtx.stroke();
+        } else {
+          drawCtx.strokeRect(slotX, slotY, slotSize, slotSize);
+        }
       }
 
       const mode = cacheMode();
@@ -2821,22 +2916,26 @@
           const entry = meta?.cases[n - 1];
           drawCtx.fillStyle = entry?.grid ? (meta?.grid_fill ?? DEFAULT_GRID_FILL) : "#dbe6e2";
           drawCtx.fillRect(drawX, drawY, drawSize, drawSize);
-          drawCtx.strokeStyle = tokens.colors.text;
-          drawCtx.lineWidth = 1;
-          drawCtx.strokeRect(drawX, drawY, drawSize, drawSize);
         }
         const dx = x + width * 0.5 - centerX;
         const dy = y + height * 0.5 - centerY;
         misses.push({ n, mode, lod, distSq: dx * dx + dy * dy });
       }
 
+      // Enclosing packing container outline in the exact same CSS-pixel space and stroke
+      // width as the outer reference frame, flush along the shared bottom-left edges.
+      drawCtx.strokeStyle = tokens.colors.text;
+      drawCtx.lineWidth = frameLineWidth;
+      drawCtx.strokeRect(drawX, drawY, drawSize, drawSize);
+
       // Case number caption centered below square slot.
-      if (numberSize >= 6 && width >= 14) {
+      const effectiveNumberSize = captionFontSize(numberSize, width);
+      if (effectiveNumberSize >= 6 && width >= 14) {
         drawCtx.fillStyle = tokens.colors.muted;
-        drawCtx.font = `500 ${numberSize}px ${tokens.colors.fontSans}`;
+        drawCtx.font = `500 ${effectiveNumberSize}px ${tokens.colors.fontSans}`;
         drawCtx.textAlign = "center";
         drawCtx.textBaseline = "top";
-        drawCtx.fillText(String(n), x + width * 0.5, slotY + slotSize + Math.max(2, pad * 0.5));
+        drawCtx.fillText(String(n), x + width * 0.5, slotY + slotSize + Math.max(1.5, pad * 0.5));
       }
 
       if (keyboardFocusVisible && focusedN === n) {
@@ -2892,6 +2991,7 @@
           background: tokens.colors.bg,
           strokeColor: tokens.colors.text,
           containerStrokeColor: tokens.colors.text,
+          drawContainerOutline: false,
           scratchCanvas,
           supersample: true,
         });
@@ -3845,6 +3945,8 @@
     visibleRange,
     quantizeLod,
     createTileCache,
+    frameStrokeWidth,
+    captionFontSize,
     drawCaseToCanvas,
     computeFollowPlan,
     computeFollowCamera,

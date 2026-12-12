@@ -45,8 +45,10 @@ INSPECT = probe(PROBES, "atlas_canvas_renderer/inspect")
 ACTION = probe(PROBES, "atlas_canvas_renderer/action")
 BENCHMARK_FOLLOW = probe(PROBES, "atlas_canvas_renderer/benchmark_follow")
 BENCHMARK_FLIP = probe(PROBES, "atlas_canvas_renderer/benchmark_flip")
+FRAME_AUDIT = probe(PROBES, "atlas_canvas_renderer/frame_audit")
 
 DESKTOP = {"width": 1280, "height": 900}
+MOBILE = {"width": 390, "height": 844}
 POPOVER_CASES = (11, 324, 1024)
 
 HARNESS_HTML = """<!doctype html>
@@ -332,9 +334,13 @@ def _open_harness(
     mount_options: dict[str, Any],
     *,
     viewport: dict[str, int] | None = None,
+    device_scale_factor: float = 1.0,
 ) -> tuple[Any, list[str], list[str]]:
     """Open a harness page, attach error/request listeners, and mount the canvas."""
-    page = browser.new_page(viewport=viewport or DESKTOP)
+    page = browser.new_page(
+        viewport=viewport or DESKTOP,
+        device_scale_factor=device_scale_factor,
+    )
     errors: list[str] = []
     shard_requests: list[str] = []
 
@@ -617,3 +623,92 @@ def test_live_chromium_60fps_benchmark_n324_and_n1024(
             f"| frames={fl['frames']} vis={fl['avgVisibleTiles']:.1f} "
             f"| canvas={fl['canvasWidth']}x{fl['canvasHeight']} ({flip_mb:.2f}MB)"
         )
+
+
+def test_row_reference_and_container_frames_share_stroke_width_and_flush_edges(
+    canvas_browser: Any,
+    harness_site: dict[str, Any],
+) -> None:
+    """Outer gray reference frame and outer container frame render at equal CSS stroke
+    width on Retina (DPR 2) and sit flush along the shared bottom-left corner."""
+    side_5 = 2.0 + math.sqrt(0.5)
+    for size_name in ("medium", "xlarge"):
+        page, errors, _ = _open_harness(
+            canvas_browser,
+            harness_site["url"],
+            {
+                "initialMaxN": 324,
+                "initialView": "triangle",
+                "initialSize": size_name,
+                "initialScale": "row",
+                "follow": False,
+                "moveDurationMs": 0,
+            },
+            device_scale_factor=2.0,
+        )
+        try:
+            page.evaluate(ACTION, {"kind": "scrollToCase", "n": 5})
+            audit = page.evaluate(FRAME_AUDIT, {"n": 5, "side": side_5})
+            assert audit is not None
+            assert audit["dpr"] == pytest.approx(2.0, abs=0.05)
+            expected = audit["expectedStrokeCss"]
+            for edge_name in ("top", "left", "right", "bottom"):
+                gray_w = audit["gray"][edge_name]["widthCss"]
+                black_w = audit["black"][edge_name]["widthCss"]
+                assert gray_w == pytest.approx(expected, abs=0.18), (
+                    f"{size_name} gray {edge_name}: {audit}"
+                )
+                assert black_w == pytest.approx(expected, abs=0.18), (
+                    f"{size_name} black {edge_name}: {audit}"
+                )
+            assert audit["topWidthDiffCss"] < 0.18, audit
+            assert audit["leftWidthDiffCss"] < 0.18, audit
+            assert audit["bottomWidthDiffCss"] < 0.18, audit
+            assert audit["leftEdgeAlignDiffCss"] < 0.25, audit
+            assert audit["bottomEdgeAlignDiffCss"] < 0.25, audit
+            # Colors differ (muted gray vs dark ink) while line widths match.
+            gray_luma = sum(audit["gray"]["top"]["peakRgb"]) / 3.0
+            black_luma = sum(audit["black"]["top"]["peakRgb"]) / 3.0
+            assert gray_luma - black_luma > 40.0, audit
+        finally:
+            page.close()
+        assert errors == []
+
+
+def test_mobile_follow_zooms_to_extra_xs_tier_at_n1024_while_n324_unchanged(
+    canvas_browser: Any,
+    harness_site: dict[str, Any],
+) -> None:
+    """At mobile 390x844, `n = 1024` scroll-follow adds one extra 2/3 zoom-out tier toward
+    the bottom while `n = 324` retains its exact baseline floor."""
+    min_zooms: dict[int, float] = {}
+    for max_n in (324, 1024):
+        page, errors, _ = _open_harness(
+            canvas_browser,
+            harness_site["url"],
+            {
+                "initialMaxN": max_n,
+                "initialView": "triangle",
+                "initialSize": "xlarge",
+                "follow": True,
+                "moveDurationMs": 0,
+            },
+            viewport=MOBILE,
+        )
+        try:
+            bench = page.evaluate(BENCHMARK_FOLLOW, {"steps": 36})
+            snap = page.evaluate(INSPECT)
+            assert bench["canvasWidth"] <= MOBILE["width"] * 2 + 4
+            assert bench["canvasHeight"] <= MOBILE["height"] * 2 + 4
+            assert bench["minZoom"] < bench["maxZoom"]
+            assert snap is not None
+            assert snap["nonBlankPixels"] > 60
+            assert snap["coloredPixels"] > 20
+            min_zooms[max_n] = bench["minZoom"]
+        finally:
+            page.close()
+        assert errors == []
+
+    assert min_zooms[324] >= 0.265, min_zooms
+    assert min_zooms[1024] < 0.22, min_zooms
+    assert min_zooms[1024] < min_zooms[324] * 0.72, min_zooms

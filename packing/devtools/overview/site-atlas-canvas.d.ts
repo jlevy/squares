@@ -258,6 +258,7 @@ interface AtlasDrawCaseOptions {
   background?: string | undefined;
   strokeColor?: string | undefined;
   containerStrokeColor?: string | undefined;
+  drawContainerOutline?: boolean | undefined;
   scratchCanvas?: HTMLCanvasElement | undefined;
   supersample?: boolean | undefined;
 }
@@ -382,6 +383,8 @@ interface SiteAtlasCanvasApi {
   createTileCache<TSurface = unknown>(
     options?: AtlasTileCacheOptions<TSurface> | undefined,
   ): AtlasTileCache<TSurface>;
+  frameStrokeWidth(drawSize: number): number;
+  captionFontSize(numberSize: number, tileWidth: number): number;
   drawCaseToCanvas(
     canvas: HTMLCanvasElement,
     caseMeta: AtlasPoseCaseMeta,

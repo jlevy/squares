@@ -67,6 +67,8 @@ interface AtlasCanvasProbeController {
 }
 
 interface AtlasCanvasGlobal {
+  frameStrokeWidth(drawSize: number): number;
+  captionFontSize(numberSize: number, tileWidth: number): number;
   mount(options: {
     block: HTMLElement;
     bundleUrl?: string | undefined;

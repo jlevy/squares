@@ -8,6 +8,7 @@ import importlib
 import json
 import math
 import zlib
+from decimal import Decimal
 from io import BytesIO
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -15,7 +16,7 @@ from xml.etree import ElementTree as ET
 import pytest
 from PIL import Image
 
-from devtools import overview_sections, render_overview
+from devtools import atlas_print_font, overview_sections, render_overview
 from devtools.build_atlas_pose_bundle import (
     CaseGeometry,
     SquarePoseFill,
@@ -27,13 +28,35 @@ from devtools.build_atlas_pose_bundle import (
     write_pose_bundle,
 )
 from devtools.render_poster_n1024 import (
+    BORDER_HEX,
+    DEFAULT_ROW_SCALE_END,
+    DEFAULT_ROW_SCALE_START,
     PDF_MAX_DIMENSION_PT,
     PDF_SIGNATURE,
     PNG_SIGNATURE,
+    POSTER_BODY_LINE_PITCH,
+    POSTER_BODY_SIZE,
+    POSTER_BOUND_DEGREE_GAP,
+    POSTER_EXPLAINER_LINES,
     POSTER_OUTER_MARGIN,
+    POSTER_PROBLEM_LINE_PITCH,
+    POSTER_PROBLEM_SIZE,
     POSTER_REGULARIZATION_LINE,
+    POSTER_REGULARIZATION_LINES,
+    POSTER_TITLE,
+    POSTER_TITLE_SIZE,
+    POSTER_TITLE_TRACKING,
+    POSTER_WEBSITE,
     RECEIPT_CONTRACT,
-    SUMMARY_CARD_WIDTH,
+    REFERENCE_FRAME_HEX,
+    SUMMARY_BADGE_GAP,
+    SUMMARY_BADGE_SIZE,
+    SUMMARY_CARD_RIGHT_INSET,
+    SUMMARY_CONTAINER_STROKE,
+    SUMMARY_LABEL_SIZE,
+    SUMMARY_OUTLINE_GAP,
+    SUMMARY_PACKING_SIZE,
+    SUMMARY_SMALL_SIZE,
     SUMMARY_SQUARE_STROKE,
     CairoUnavailableError,
     cairo_available,
@@ -52,6 +75,7 @@ from devtools.render_poster_n1024 import (
     render_pdf,
     render_png,
     render_poster,
+    row_scale_factor,
     square_stroke_width,
 )
 
@@ -123,35 +147,75 @@ def _build_fixture_bundle(
 
 
 def test_layout_math_at_n1024_and_n324() -> None:
-    """Verify exact house dimensions and PDF 1.7 compliance at n=1024 and n=324."""
+    """Verify linear per-row scaling, tightened spacing, max-row alignment, and PDF 1.7 fit."""
     layout_1024 = compute_poster_layout(1024)
     assert layout_1024.rows == 32
     assert layout_1024.columns == 63
     assert layout_1024.stem == "known-best-1-1024"
-    assert layout_1024.width_units == 13181
-    assert layout_1024.height_units == 9379
-    assert layout_1024.width_in == pytest.approx(137.30, abs=0.01)
-    assert layout_1024.height_in == pytest.approx(97.70, abs=0.01)
-    assert layout_1024.width_pt == pytest.approx(9885.75, abs=0.01)
-    assert layout_1024.height_pt == pytest.approx(7034.25, abs=0.01)
+    assert layout_1024.row_scale_start == DEFAULT_ROW_SCALE_START == 2.0
+    assert layout_1024.row_scale_end == DEFAULT_ROW_SCALE_END == 0.9
+    assert layout_1024.widest_row == 29
+    assert layout_1024.width_units == 11109
+    assert layout_1024.height_units == 11384
+    assert layout_1024.width_in == pytest.approx(115.72, abs=0.01)
+    assert layout_1024.height_in == pytest.approx(118.58, abs=0.01)
+    assert layout_1024.width_pt == pytest.approx(8331.75, abs=0.01)
+    assert layout_1024.height_pt == pytest.approx(8538.00, abs=0.01)
     assert layout_1024.width_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.height_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.fits_pdf_17_limit is True
     assert layout_1024.info_scale == pytest.approx(1.75, abs=1e-6)
     assert len(layout_1024.tiles) == 1024
     assert len(layout_1024.grid_markers) == 32
+    assert len(layout_1024.row_layouts) == 32
 
-    # Every complete row k ends on the exact common right edge.
+    # Verify linear per-row scale progression from 2.0x (row 1) to 0.9x (row 32).
+    assert layout_1024.row_layouts[0].scale == pytest.approx(2.0, abs=1e-9)
+    assert layout_1024.row_layouts[0].packing_size == pytest.approx(316.0, abs=1e-9)
+    assert layout_1024.row_layouts[17].scale == pytest.approx(
+        2.0 + (0.9 - 2.0) * 17 / 31, abs=1e-9
+    )
+    assert layout_1024.row_layouts[28].row == 29
+    assert layout_1024.row_layouts[28].width == pytest.approx(
+        layout_1024.max_row_width, abs=1e-9
+    )
+    assert layout_1024.row_layouts[31].scale == pytest.approx(0.9, abs=1e-9)
+    assert layout_1024.row_layouts[31].packing_size == pytest.approx(142.2, abs=1e-9)
+    assert layout_1024.row_layouts[28].width > layout_1024.row_layouts[31].width
+
+    # Every complete row k ends on the exact common right edge (both card and packing box).
     expected_right = layout_1024.width_units - POSTER_OUTER_MARGIN
+    expected_packing_right = expected_right - SUMMARY_CARD_RIGHT_INSET
     for k in range(1, 33):
         last_tile = layout_1024.tiles[k * k - 1]
         assert last_tile.row == k
-        assert last_tile.card_x + SUMMARY_CARD_WIDTH == pytest.approx(expected_right, abs=1e-9)
+        assert last_tile.card_x + last_tile.card_width == pytest.approx(
+            expected_right, abs=1e-9
+        )
+        assert last_tile.packing_x + last_tile.packing_size == pytest.approx(
+            expected_packing_right, abs=1e-9
+        )
 
-    # Verify parity with existing known-best-1-324 house composite canvas (7497 x 5361).
+    # Single-row poster uses scale 1.0 cleanly.
+    layout_1 = compute_poster_layout(1)
+    assert row_scale_factor(1, 1) == 1.0
+    assert layout_1.row_layouts[0].scale == 1.0
+    assert layout_1.tiles[0].packing_size == pytest.approx(SUMMARY_PACKING_SIZE)
+
+    # Uniform row scale (1.0 -> 1.0) preserves tightened ~36% smaller horizontal gap (27.85 u).
+    assert math.isclose(SUMMARY_OUTLINE_GAP, 27.85, abs_tol=1e-6)
+    uniform_1024 = compute_poster_layout(1024, row_scale_start=1.0, row_scale_end=1.0)
+    assert (uniform_1024.width_units, uniform_1024.height_units) == (12162, 8601)
+    assert uniform_1024.widest_row == 32
+    assert all(
+        row.packing_size == pytest.approx(SUMMARY_PACKING_SIZE)
+        for row in uniform_1024.row_layouts
+    )
+
+    # Verify 18-row layout keeps 1.0 information scale.
     layout_324 = compute_poster_layout(324)
     assert (layout_324.rows, layout_324.columns) == (18, 35)
-    assert (layout_324.width_units, layout_324.height_units) == (7497, 5361)
+    assert (layout_324.width_units, layout_324.height_units) == (6350, 6500)
     assert layout_324.info_scale == 1.0
 
 
@@ -472,10 +536,268 @@ def test_polished_poster_typography_badges_and_stroke_tapering(tmp_path: Path) -
     assert "only known numerically" in svg_text
     assert "rigid (" in svg_text
     assert 'font-style="italic"' in svg_text
+    assert POSTER_WEBSITE == "squaremath.org"
+    assert 'data-feature="website"' in svg_text
+    assert POSTER_WEBSITE in svg_text
     # Case 16 is a perfect 4x4 square tiling: O, =, and R badges.
     assert bundle.cases[15].badges == (("O", True), ("=", True), ("R", True))
     # Case 5 in the synthetic non-grid fixture has only_numerical badge `≈`.
     assert bundle.cases[4].badges == (("≈", False),)
+
+
+def test_row_reference_frames_stroke_parity_fixed_opt_out_and_fixed_typography(
+    tmp_path: Path,
+) -> None:
+    """Verify outer k x k reference frames, stroke parity, bottom-left flush, and CLI."""
+    bundle_dir = _build_fixture_bundle(tmp_path / "bundle", max_n=36, primary_shard_max_n=16)
+    bundle = load_pose_bundle(bundle_dir, max_n=36)
+    layout = compute_poster_layout(bundle.max_n, grid_flags=[c.grid for c in bundle.cases])
+
+    row_svg = tmp_path / "row-sized.svg"
+    render_grouped_svg(bundle, layout, row_svg, row_sizing=True)
+    root = ET.fromstring(row_svg.read_text(encoding="utf-8"))
+
+    assert root.attrib["data-packing-sizing"] == "row"
+    assert root.attrib["data-row-scale"] == "2:0.9"
+    assert root.find(f".//{SVG_NS}g[@data-feature='row-reference-legend']") is not None
+    website_node = root.find(f".//{SVG_NS}text[@data-feature='website']")
+    assert website_node is not None
+    assert website_node.text == "squaremath.org"
+
+    expected_stroke = f"{SUMMARY_CONTAINER_STROKE:g}"
+    grid_ns = {1, 4, 9, 16, 25, 36}
+    non_grid_ns = {5, 10, 11, 17, 18, 19, 26, 27, 28, 29, 30}
+
+    for case, tile in zip(bundle.cases, layout.tiles, strict=True):
+        card = root.find(f".//{SVG_NS}g[@data-n='{case.n}']")
+        assert card is not None
+        ref = card.find(f"{SVG_NS}rect[@data-feature='row-reference-frame']")
+        box = card.find(f"{SVG_NS}rect[@data-feature='container-outline']")
+        assert box is not None
+        assert box.attrib["stroke"] == BORDER_HEX
+        assert box.attrib["stroke-width"] == expected_stroke
+
+        # Typography stays fixed across all rows despite 2.0x -> 0.9x square scaling.
+        label = card.find(f"{SVG_NS}text[@data-feature='packing-label']")
+        bound = card.find(f"{SVG_NS}text[@data-feature='side-bound']")
+        assert label is not None
+        assert label.attrib["font-size"] == f"{SUMMARY_LABEL_SIZE:g}"
+        assert bound is not None
+        assert bound.attrib["font-size"] == f"{SUMMARY_SMALL_SIZE:g}"
+
+        if case.n in grid_ns:
+            assert ref is None
+            assert float(box.attrib["width"]) == pytest.approx(tile.packing_size, abs=0.02)
+        elif case.n in non_grid_ns:
+            assert ref is not None
+            # Outer gray frame precedes black container, with distinct color and equal width.
+            children = list(card)
+            assert children.index(ref) < children.index(box)
+            assert ref.attrib["stroke"] == REFERENCE_FRAME_HEX
+            assert ref.attrib["stroke"] != box.attrib["stroke"]
+            assert ref.attrib["stroke-width"] == box.attrib["stroke-width"] == expected_stroke
+            # Flush bottom-left alignment: draw_x == ref_x and draw_y + draw_h == ref_y + ref_h.
+            ref_x, ref_y = float(ref.attrib["x"]), float(ref.attrib["y"])
+            ref_w, ref_h = float(ref.attrib["width"]), float(ref.attrib["height"])
+            box_x, box_y = float(box.attrib["x"]), float(box.attrib["y"])
+            box_w, box_h = float(box.attrib["width"]), float(box.attrib["height"])
+            assert ref_w == pytest.approx(tile.packing_size, abs=0.02)
+            assert box_x == pytest.approx(ref_x, abs=1e-9)
+            assert box_y + box_h == pytest.approx(ref_y + ref_h, abs=1e-9)
+            assert box_w == pytest.approx(ref_w * (case.side / case.k), abs=0.02)
+
+    # --fixed-sizing opt-out omits all reference frames and passes --check --fixed-sizing.
+    fixed_out = tmp_path / "fixed-out"
+    assert (
+        main(
+            [
+                "--bundle-dir",
+                str(bundle_dir),
+                "--output-dir",
+                str(fixed_out),
+                "--max-n",
+                "36",
+                "--formats",
+                "svg",
+                "--fixed-sizing",
+            ]
+        )
+        == 0
+    )
+    fixed_root = ET.fromstring((fixed_out / "known-best-1-36.svg").read_text(encoding="utf-8"))
+    assert fixed_root.attrib["data-packing-sizing"] == "fixed"
+    assert fixed_root.findall(f".//{SVG_NS}rect[@data-feature='row-reference-frame']") == []
+    assert fixed_root.find(f".//{SVG_NS}g[@data-feature='row-reference-legend']") is None
+    assert (
+        main(
+            [
+                "--bundle-dir",
+                str(bundle_dir),
+                "--output-dir",
+                str(fixed_out),
+                "--max-n",
+                "36",
+                "--formats",
+                "svg",
+                "--fixed-sizing",
+                "--check",
+            ]
+        )
+        == 0
+    )
+    # Checking without --fixed-sizing detects sizing mismatch.
+    assert (
+        main(
+            [
+                "--bundle-dir",
+                str(bundle_dir),
+                "--output-dir",
+                str(fixed_out),
+                "--max-n",
+                "36",
+                "--formats",
+                "svg",
+                "--check",
+            ]
+        )
+        == 1
+    )
+
+    # --uniform-row-scale CLI roundtrip works cleanly and detects scale drift.
+    uniform_out = tmp_path / "uniform-out"
+    assert (
+        main(
+            [
+                "--bundle-dir",
+                str(bundle_dir),
+                "--output-dir",
+                str(uniform_out),
+                "--max-n",
+                "36",
+                "--formats",
+                "svg",
+                "--uniform-row-scale",
+            ]
+        )
+        == 0
+    )
+    assert (
+        main(
+            [
+                "--bundle-dir",
+                str(bundle_dir),
+                "--output-dir",
+                str(uniform_out),
+                "--max-n",
+                "36",
+                "--formats",
+                "svg",
+                "--uniform-row-scale",
+                "--check",
+            ]
+        )
+        == 0
+    )
+    assert (
+        main(
+            [
+                "--bundle-dir",
+                str(bundle_dir),
+                "--output-dir",
+                str(uniform_out),
+                "--max-n",
+                "36",
+                "--formats",
+                "svg",
+                "--check",
+            ]
+        )
+        == 1
+    )
+
+
+def test_per_row_scaling_no_caption_or_info_block_collisions() -> None:
+    """Verify row 32 captions/badges fit inside 0.9x width and info block clears all rows."""
+
+    def text_width(text: str, size: float) -> float:
+        return float(atlas_print_font.text_width(text, Decimal(str(round(size, 4)))))
+
+    layout = compute_poster_layout(1024)
+    row32_size = layout.row_layouts[31].packing_size
+    assert row32_size == pytest.approx(142.2, abs=1e-6)
+
+    # Row 32 worst-case n=1024 with all 3 badges [O][=][R] fits strictly inside 142.2 u.
+    n1024_width = text_width("1024", SUMMARY_LABEL_SIZE)
+    three_badges_width = 3 * SUMMARY_BADGE_SIZE + 2 * SUMMARY_BADGE_GAP
+    assert n1024_width + three_badges_width < row32_size - 8.0
+
+    # Long high-degree caption on a 0.9x row shortens cleanly without weakening the upper bound.
+    caption_tight = format_side_caption(
+        999,
+        32,
+        31.825043,
+        is_grid=False,
+        proved_optimal=False,
+        degree=42,
+        max_width=row32_size,
+    )
+    assert caption_tight == "s(999) ≤ 31.83"
+    cap_width = text_width(caption_tight, SUMMARY_SMALL_SIZE)
+    deg_width = text_width("deg 42", SUMMARY_SMALL_SIZE)
+    assert cap_width + POSTER_BOUND_DEGREE_GAP + deg_width <= row32_size
+
+    # Moderate deg 2 on row 32 keeps 3 decimals and clears POSTER_BOUND_DEGREE_GAP.
+    caption_deg2 = format_side_caption(
+        999,
+        32,
+        31.825043,
+        is_grid=False,
+        proved_optimal=False,
+        degree=2,
+        max_width=row32_size,
+    )
+    assert caption_deg2 == "s(999) ≤ 31.826"
+    assert (
+        text_width(caption_deg2, SUMMARY_SMALL_SIZE)
+        + POSTER_BOUND_DEGREE_GAP
+        + text_width("deg 2", SUMMARY_SMALL_SIZE)
+        <= row32_size
+    )
+
+    # Corner info block (including row-reference legend + squaremath.org) clears every row.
+    s = layout.info_scale
+    left = layout.info_left
+    top = layout.info_top
+    title_y = top + POSTER_TITLE_SIZE * s
+    body_size = POSTER_BODY_SIZE * s
+    body_pitch = POSTER_BODY_LINE_PITCH * s
+    section_gap = body_size * 2.2
+    subtitle_y = title_y + body_pitch * 1.25
+    exp_y0 = subtitle_y + section_gap
+    legend_top_y = exp_y0 + 2 * POSTER_PROBLEM_LINE_PITCH * s + section_gap * 0.85
+    para_start = legend_top_y + 5 * body_pitch + section_gap * 0.9
+    y_bottom = para_start + 3 * (section_gap * 0.72) + 9 * body_pitch
+
+    title_right = (
+        left
+        + text_width(POSTER_TITLE, POSTER_TITLE_SIZE * s)
+        + len(POSTER_TITLE) * POSTER_TITLE_TRACKING * s
+    )
+    exp_right = max(
+        left + text_width("".join(t for t, _ in line), POSTER_PROBLEM_SIZE * s)
+        for line in POSTER_EXPLAINER_LINES
+    )
+    para_right = left + text_width(POSTER_REGULARIZATION_LINES[0], body_size)
+    info_max_right = max(title_right, exp_right)
+
+    for row in layout.row_layouts:
+        row_top = row.top_packing_y - 12.0
+        row_bot = row.top_packing_y + row.packing_size + 69.0
+        if row_bot >= top and row_top <= y_bottom:
+            band_right = info_max_right if row_top < para_start else para_right
+            assert row.left_packing_x - band_right > 1000.0, (
+                f"info block too close to row {row.row}"
+            )
 
 
 def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -> None:

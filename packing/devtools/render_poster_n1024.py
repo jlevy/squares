@@ -109,10 +109,15 @@ DEFAULT_MAX_N = 1024
 DEFAULT_PNG_WIDTH = 2400
 DEFAULT_PNG_MAX_COLORS = 256
 DEFAULT_SVG_DECIMALS = 2
+DEFAULT_ROW_SCALE_START = 2.0
+DEFAULT_ROW_SCALE_END = 0.9
 DEFAULT_FORMATS: tuple[str, ...] = ("pdf", "svg", "png")
 VALID_FORMATS: frozenset[str] = frozenset(DEFAULT_FORMATS)
 
-# Exact house composite geometry from `devtools/build_known_best_atlas.py`.
+# Tightened `n = 1..1024` triangular poster geometry (derived from house card anatomy in
+# `devtools/build_known_best_atlas.py`, with ~36% tighter horizontal outline gaps and ~38%
+# tighter inter-row vertical whitespace, plus linear per-row scaling from `2.0x` at row 1
+# down to `0.9x` at the final row while keeping typography fixed).
 CSS_PIXELS_PER_INCH = 96.0
 POINTS_PER_INCH = 72.0
 POINTS_PER_UNIT = POINTS_PER_INCH / CSS_PIXELS_PER_INCH
@@ -122,22 +127,29 @@ PDF_TIME = "12:00:00Z"
 POSTER_OUTER_MARGIN = 120.0
 SUMMARY_SIDE_MARGIN = 60.0
 POSTER_GRID_LEFT = POSTER_OUTER_MARGIN + SUMMARY_SIDE_MARGIN
-SUMMARY_COLUMN_PITCH = 203.0
-SUMMARY_ROW_PITCH = 287.0
-SUMMARY_CARD_WIDTH = 216.0
-SUMMARY_CARD_HEIGHT = 242.0
 SUMMARY_PACKING_SIZE = 158.0
 SUMMARY_PACKING_INSET_X = 24.0
 SUMMARY_PACKING_INSET_Y = 12.0
+SUMMARY_HORIZONTAL_GAP = 29.0
+SUMMARY_COLUMN_PITCH = SUMMARY_PACKING_SIZE + SUMMARY_HORIZONTAL_GAP
+SUMMARY_LABEL_OFFSET = 30.0
+SUMMARY_BOUND_OFFSET = 47.0
+SUMMARY_LOWER_OFFSET = 64.0
+SUMMARY_CAPTION_HEIGHT = 69.0
+SUMMARY_VERTICAL_GAP = 35.0
+SUMMARY_ROW_PITCH = SUMMARY_PACKING_SIZE + SUMMARY_CAPTION_HEIGHT + SUMMARY_VERTICAL_GAP
+SUMMARY_CARD_WIDTH = 216.0
+SUMMARY_CARD_RIGHT_INSET = SUMMARY_CARD_WIDTH - SUMMARY_PACKING_INSET_X - SUMMARY_PACKING_SIZE
+SUMMARY_CARD_HEIGHT = SUMMARY_PACKING_INSET_Y + SUMMARY_PACKING_SIZE + SUMMARY_CAPTION_HEIGHT
 SUMMARY_CONTAINER_STROKE = 1.15
 SUMMARY_SQUARE_STROKE = 0.42
 SUMMARY_OUTLINE_GAP = SUMMARY_COLUMN_PITCH - SUMMARY_PACKING_SIZE - SUMMARY_CONTAINER_STROKE
-POSTER_GRID_GAP = SUMMARY_PACKING_SIZE / 2.0
+POSTER_GRID_GAP = 52.0
 POSTER_GRID_MARKER_SIZE = 15.0
 POSTER_GRID_MARKER_CLEARANCE_RATIO = 0.90
-SUMMARY_LABEL_BASELINE = 203.0
-SUMMARY_BOUND_BASELINE = 220.0
-SUMMARY_LOWER_BASELINE = 237.0
+SUMMARY_LABEL_BASELINE = SUMMARY_PACKING_INSET_Y + SUMMARY_PACKING_SIZE + SUMMARY_LABEL_OFFSET
+SUMMARY_BOUND_BASELINE = SUMMARY_PACKING_INSET_Y + SUMMARY_PACKING_SIZE + SUMMARY_BOUND_OFFSET
+SUMMARY_LOWER_BASELINE = SUMMARY_PACKING_INSET_Y + SUMMARY_PACKING_SIZE + SUMMARY_LOWER_OFFSET
 SUMMARY_BADGE_SIZE = 19.0
 SUMMARY_BADGE_GAP = 4.0
 SUMMARY_BADGE_FONT_SIZE = 15.0
@@ -180,6 +192,14 @@ POSTER_EXPLAINER_LINES: tuple[tuple[tuple[str, bool], ...], ...] = (
 POSTER_DIAGRAM_CREDIT = "Diagram by Joshua Levy"
 POSTER_PROJECT_NAME = "The Squares Project"
 POSTER_REPOSITORY = "github.com/jlevy/squares"
+POSTER_WEBSITE = "squaremath.org"
+POSTER_ROW_REFERENCE_LEGEND_RUNS: tuple[tuple[str, bool], ...] = (
+    ("gray outline shows the ", False),
+    ("k", True),
+    (" \u00d7 ", False),
+    ("k", True),
+    (" grid square; each row shares one unit scale", False),
+)
 POSTER_REGULARIZATION_LINES: tuple[str, ...] = (
     "Drawn packings use Squares Project regularized views for cleaner display,",
     "based on Daniel\u2019s regularizer.",
@@ -189,6 +209,11 @@ DEFAULT_FIGURE_RECORD = ROOT / "atlas/known-best/composite-figure.json"
 
 BACKGROUND_HEX = PAPER_THEME.background
 BORDER_HEX = PAPER_THEME.container
+#: Outer `k x k` row-reference square ink on white paper, matching the web atlas token
+#: `--site-atlas-reference-ink` (`color-mix(in srgb, #5c6673 69%, #ffffff)` in light mode,
+#: ~3.03:1 WCAG 1.4.11 graphic contrast on white, visibly distinct from both `#000000`
+#: container outlines and `#47525f` muted labels).
+REFERENCE_FRAME_HEX = "#8e959e"
 INK_HEX = "#000000"
 ACCENT_HEX = FIRST_PARTY_ACCENT_COLOR
 LABEL_MUTED_HEX = LABEL_MUTED_COLOR
@@ -282,15 +307,20 @@ def _hex_to_rgb(color: str) -> tuple[float, float, float]:
 
 _BACKGROUND_RGB = _hex_to_rgb(BACKGROUND_HEX)
 _BORDER_RGB = _hex_to_rgb(BORDER_HEX)
+_REFERENCE_FRAME_RGB = _hex_to_rgb(REFERENCE_FRAME_HEX)
 _INK_RGB = _hex_to_rgb(INK_HEX)
 _ACCENT_RGB = _hex_to_rgb(ACCENT_HEX)
 _LABEL_MUTED_RGB = _hex_to_rgb(LABEL_MUTED_HEX)
 _BADGE_MUTED_RGB = _hex_to_rgb(BADGE_MUTED_HEX)
 
 
-def square_stroke_width(side: float) -> float:
-    """Keep house 0.42 stroke through k=18 (n<=324) and taper proportionally for dense tiles."""
-    unit = SUMMARY_PACKING_SIZE / side
+def square_stroke_width(
+    side: float,
+    *,
+    packing_size: float = SUMMARY_PACKING_SIZE,
+) -> float:
+    """Keep house 0.42 stroke on spacious tiles and taper proportionally for dense tiles."""
+    unit = packing_size / side
     return min(SUMMARY_SQUARE_STROKE, unit * DENSE_SQUARE_STROKE_RATIO)
 
 
@@ -328,11 +358,13 @@ def format_side_caption(
     proved_optimal: bool,
     degree: int | None = None,
     explicit_display: str | None = None,
+    max_width: float = SUMMARY_PACKING_SIZE,
 ) -> str:
     """Format the compact `s(n) = ...` or `s(n) <= ...` card caption.
 
-    Shortens to 4 decimals when a long `deg ...` label on the same line needs room to keep
-    at least `POSTER_BOUND_DEGREE_GAP` units of clearance (matching `build_known_best_atlas`).
+    Shortens to 4 or 3 decimals when a long `deg ...` label on the same line needs room to
+    keep at least `POSTER_BOUND_DEGREE_GAP` units of clearance inside `max_width`
+    (matching `build_known_best_atlas`).
     """
     if explicit_display:
         return explicit_display
@@ -353,11 +385,11 @@ def format_side_caption(
     deg_width = _measure_print_text_width(f"deg {degree}", SUMMARY_SMALL_SIZE)
     italic_kern = SUMMARY_SMALL_SIZE * SUMMARY_ITALIC_KERN
     caption = ""
-    for decimals in (POSTER_BOUND_DECIMAL_PLACES, POSTER_BOUND_DECIMAL_PLACES - 1, 3):
+    for decimals in (POSTER_BOUND_DECIMAL_PLACES, POSTER_BOUND_DECIMAL_PLACES - 1, 3, 2):
         value = display_bound_value(raw_side, decimal_places=decimals, direction=direction)
         caption = f"s({n}) {relation} {value}"
         extent = _measure_print_text_width(caption, SUMMARY_SMALL_SIZE) + italic_kern
-        if extent + POSTER_BOUND_DEGREE_GAP + deg_width <= SUMMARY_PACKING_SIZE:
+        if extent + POSTER_BOUND_DEGREE_GAP + deg_width <= max_width:
             return caption
     return caption
 
@@ -448,6 +480,7 @@ class BundleCase:
     lower_display: str | None = None
     recent_upper: bool = False
     recent_lower: bool = False
+    explicit_side_display: str | None = None
 
     @property
     def badges(self) -> tuple[tuple[str, bool], ...]:
@@ -787,6 +820,7 @@ def load_pose_bundle(
                 lower_display=lower_display,
                 recent_upper=recent_upper,
                 recent_lower=recent_lower,
+                explicit_side_display=explicit_text,
             )
         )
 
@@ -874,6 +908,25 @@ class TilePlacement:
     packing_x: float
     packing_y: float
     packing_size: float
+    row_scale: float = 1.0
+    card_width: float = SUMMARY_CARD_WIDTH
+    card_height: float = SUMMARY_CARD_HEIGHT
+
+
+@dataclass(frozen=True, slots=True)
+class RowLayout:
+    """Per-row geometry summary for row `k` under linear per-row scaling."""
+
+    row: int
+    scale: float
+    packing_size: float
+    horizontal_gap: float
+    grid_gap: float
+    vertical_gap: float
+    width: float
+    left_packing_x: float
+    top_packing_y: float
+    card_count: int
 
 
 @dataclass(frozen=True, slots=True)
@@ -910,6 +963,11 @@ class PosterLayout:
     info_scale: float
     tiles: tuple[TilePlacement, ...]
     grid_markers: tuple[GridMarkerPlacement, ...]
+    row_scale_start: float = DEFAULT_ROW_SCALE_START
+    row_scale_end: float = DEFAULT_ROW_SCALE_END
+    row_layouts: tuple[RowLayout, ...] = ()
+    max_row_width: float = 0.0
+    widest_row: int = 1
 
     @property
     def fits_pdf_17_limit(self) -> bool:
@@ -934,47 +992,115 @@ def _marker_font_metrics(label: str, size: float) -> tuple[float, float, float, 
         return local_x, local_x + left, local_x + right, bottom
 
 
+@dataclass(frozen=True, slots=True)
+class TilePackingGeometry:
+    """Bottom-left anchored packing geometry inside one card's packing slot."""
+
+    reference_side: float
+    ratio: float
+    drawing_size: float
+    offset_y: float
+    show_reference: bool
+
+
+def row_scale_factor(
+    row: int,
+    rows: int,
+    *,
+    scale_start: float = DEFAULT_ROW_SCALE_START,
+    scale_end: float = DEFAULT_ROW_SCALE_END,
+) -> float:
+    """Return the linear per-row scaling factor `s_k` for row `k` in `1..rows`."""
+    if rows < 1 or not 1 <= row <= rows:
+        raise ValueError(f"row={row} must be in 1..rows={rows}")
+    if scale_start <= 0.0 or not math.isfinite(scale_start):
+        raise ValueError(f"row_scale_start must be positive and finite, got {scale_start!r}")
+    if scale_end <= 0.0 or not math.isfinite(scale_end):
+        raise ValueError(f"row_scale_end must be positive and finite, got {scale_end!r}")
+    if rows == 1:
+        return 1.0
+    return scale_start + (scale_end - scale_start) * (row - 1) / (rows - 1)
+
+
+def tile_packing_geometry(
+    case: BundleCase,
+    *,
+    packing_size: float = SUMMARY_PACKING_SIZE,
+    row_sizing: bool = True,
+) -> TilePackingGeometry:
+    """Compute row-sized (`k x k` reference) or fixed slot geometry for one case card."""
+    reference_side = float(case.k) if row_sizing else case.side
+    ratio = min(1.0, case.side / reference_side)
+    drawing_size = packing_size * ratio
+    offset_y = packing_size - drawing_size
+    show_reference = row_sizing and case.side < float(case.k) - 1e-9
+    return TilePackingGeometry(
+        reference_side=reference_side,
+        ratio=ratio,
+        drawing_size=drawing_size,
+        offset_y=offset_y,
+        show_reference=show_reference,
+    )
+
+
+def _side_display_for_tile(case: BundleCase, packing_size: float) -> str:
+    """Ensure `s(n)` + `deg d` fits cleanly inside `packing_size` on narrowed rows."""
+    if (
+        case.explicit_side_display is not None
+        or case.degree is None
+        or case.degree < 2
+        or packing_size >= SUMMARY_PACKING_SIZE - 1e-9
+    ):
+        return case.side_display
+    return format_side_caption(
+        case.n,
+        case.k,
+        case.side,
+        is_grid=case.grid,
+        proved_optimal=case.proved_optimal,
+        degree=case.degree,
+        max_width=packing_size,
+    )
+
+
 def compute_poster_layout(
     max_n: int,
     *,
     grid_flags: Sequence[bool] | None = None,
+    row_scale_start: float = DEFAULT_ROW_SCALE_START,
+    row_scale_end: float = DEFAULT_ROW_SCALE_END,
 ) -> PosterLayout:
-    """Compute exact right-aligned triangular poster coordinates matching house proportions.
+    """Compute right-aligned poster coordinates with tightened gaps and linear per-row scaling.
 
-    At `max_n = 1024`:
-    - `rows = 32`, `columns = 63`
-    - `width_units = 13,181`, `height_units = 9,379`
-    - `137.30 x 97.70 in` (`9,885.75 x 7,034.25 pt`, inside PDF 1.7's `14,400 pt` limit).
+    Each row `k` in `1..rows` scales its packing slots and proportional horizontal/vertical
+    gaps by `s_k = row_scale_start + (row_scale_end - row_scale_start) * (k - 1) / (rows - 1)`
+    (with `s_1 = 1.0` for single-row posters) while keeping all card typography, badges, and
+    caption vertical offsets fixed. Every row is right-aligned against `max_row_width` (which
+    peaks near row 29 when `2.0 -> 0.9` at `max_n = 1024`).
+
+    At `max_n = 1024` (`2.0 -> 0.9`):
+    - `rows = 32`, `columns = 63`, widest row = 29
+    - `width_units = 11,109`, `height_units = 11,384`
+    - `115.72 x 118.58 in` (`8,331.75 x 8,538.00 pt`, inside PDF 1.7's `14,400 pt` limit).
     """
     if max_n < 1:
         raise ValueError(f"max_n must be positive, got {max_n}")
     if grid_flags is not None and len(grid_flags) < max_n:
         raise ValueError(f"grid_flags length {len(grid_flags)} is smaller than max_n={max_n}")
+    if row_scale_start <= 0.0 or not math.isfinite(row_scale_start):
+        raise ValueError(
+            f"row_scale_start must be positive and finite, got {row_scale_start!r}"
+        )
+    if row_scale_end <= 0.0 or not math.isfinite(row_scale_end):
+        raise ValueError(f"row_scale_end must be positive and finite, got {row_scale_end!r}")
 
     rows = math.isqrt(max_n - 1) + 1
     columns = 2 * rows - 1
-    width_units = round(
-        POSTER_GRID_LEFT
-        + SUMMARY_COLUMN_PITCH * (columns - 1)
-        + POSTER_GRID_GAP
-        + SUMMARY_CARD_WIDTH
-        + POSTER_OUTER_MARGIN
-    )
-    height_units = round(
-        POSTER_OUTER_MARGIN
-        + SUMMARY_ROW_PITCH * (rows - 1)
-        + SUMMARY_CARD_HEIGHT
-        + POSTER_OUTER_MARGIN
-    )
-    width_in = width_units / CSS_PIXELS_PER_INCH
-    height_in = height_units / CSS_PIXELS_PER_INCH
-    width_pt = width_units * POINTS_PER_UNIT
-    height_pt = height_units * POINTS_PER_UNIT
-
     info_left = POSTER_GRID_LEFT + SUMMARY_PACKING_INSET_X
     info_top = POSTER_OUTER_MARGIN
+
     # Exact 1.0 house information scale for 15..18 rows (matching known-best-1-324),
-    # scaling proportionally up to POSTER_INFO_MAX_SCALE on larger 32-row triangles so
+    # scaling proportionally up to POSTER_INFO_MAX_SCALE on larger 32-row posters so
     # the upper-left header balances the full sheet, and scaling down on small fixtures.
     if rows < 15:
         info_scale = max(0.12, (rows - 1) / 14.0)
@@ -983,10 +1109,12 @@ def compute_poster_layout(
     else:
         info_scale = round(min(POSTER_INFO_MAX_SCALE, rows / 18.0), 4)
 
-    tiles: list[TilePlacement] = []
-    markers: list[GridMarkerPlacement] = []
-    clearance = SUMMARY_OUTLINE_GAP * POSTER_GRID_MARKER_CLEARANCE_RATIO
-
+    # First pass: compute exact per-row scales, widths, and cumulative vertical positions so
+    # every row can be right-aligned against the true widest row (not necessarily the last row).
+    row_specs: list[
+        tuple[int, int, int, int | None, float, float, float, float, float, float, float]
+    ] = []
+    y_cursor = POSTER_OUTER_MARGIN + SUMMARY_PACKING_INSET_Y
     for k in range(1, rows + 1):
         row_first = (k - 1) ** 2 + 1
         row_last = min(max_n, k * k)
@@ -1010,21 +1138,92 @@ def compute_poster_layout(
             non_grid_count = grid_first - row_first
             grid_count = row_last - grid_first + 1
 
-        extra_gap = POSTER_GRID_GAP if (non_grid_count > 0 and grid_count > 0) else 0.0
-        row_left = (
-            float(width_units)
-            - POSTER_OUTER_MARGIN
-            - SUMMARY_CARD_WIDTH
-            - SUMMARY_COLUMN_PITCH * (row_count - 1)
-            - extra_gap
+        sk = row_scale_factor(k, rows, scale_start=row_scale_start, scale_end=row_scale_end)
+        packing_size_k = SUMMARY_PACKING_SIZE * sk
+        hgap_k = SUMMARY_HORIZONTAL_GAP * sk
+        grid_gap_k = POSTER_GRID_GAP * sk
+        vgap_k = SUMMARY_VERTICAL_GAP * sk
+        extra_gap = grid_gap_k if (non_grid_count > 0 and grid_count > 0) else 0.0
+        row_width = row_count * packing_size_k + (row_count - 1) * hgap_k + extra_gap
+        row_specs.append(
+            (
+                k,
+                row_first,
+                row_last,
+                grid_first,
+                sk,
+                packing_size_k,
+                hgap_k,
+                grid_gap_k,
+                vgap_k,
+                extra_gap,
+                y_cursor,
+            )
         )
-        row_top = POSTER_OUTER_MARGIN + SUMMARY_ROW_PITCH * (k - 1)
+        y_cursor += packing_size_k + SUMMARY_CAPTION_HEIGHT + (vgap_k if k < rows else 0.0)
+
+    row_widths = [
+        (spec[0], (spec[2] - spec[1] + 1) * spec[5] + (spec[2] - spec[1]) * spec[6] + spec[9])
+        for spec in row_specs
+    ]
+    widest_row, max_row_width = max(row_widths, key=lambda pair: pair[1])
+
+    grid_right_packing = info_left + max_row_width
+    width_units = math.ceil(grid_right_packing + SUMMARY_CARD_RIGHT_INSET + POSTER_OUTER_MARGIN)
+    height_units = math.ceil(y_cursor + POSTER_OUTER_MARGIN)
+    common_right_packing = float(width_units) - POSTER_OUTER_MARGIN - SUMMARY_CARD_RIGHT_INSET
+
+    width_in = width_units / CSS_PIXELS_PER_INCH
+    height_in = height_units / CSS_PIXELS_PER_INCH
+    width_pt = width_units * POINTS_PER_UNIT
+    height_pt = height_units * POINTS_PER_UNIT
+
+    tiles: list[TilePlacement] = []
+    markers: list[GridMarkerPlacement] = []
+    row_layouts: list[RowLayout] = []
+
+    for (
+        k,
+        row_first,
+        row_last,
+        grid_first,
+        sk,
+        packing_size_k,
+        hgap_k,
+        grid_gap_k,
+        vgap_k,
+        extra_gap,
+        row_packing_y,
+    ) in row_specs:
+        row_count = row_last - row_first + 1
+        col_pitch_k = packing_size_k + hgap_k
+        row_width = row_count * packing_size_k + (row_count - 1) * hgap_k + extra_gap
+        row_left_packing = common_right_packing - row_width
+        row_top = row_packing_y - SUMMARY_PACKING_INSET_Y
+        card_width_k = SUMMARY_PACKING_INSET_X + packing_size_k + SUMMARY_CARD_RIGHT_INSET
+        card_height_k = SUMMARY_PACKING_INSET_Y + packing_size_k + SUMMARY_CAPTION_HEIGHT
+
+        row_layouts.append(
+            RowLayout(
+                row=k,
+                scale=sk,
+                packing_size=packing_size_k,
+                horizontal_gap=hgap_k,
+                grid_gap=grid_gap_k,
+                vertical_gap=vgap_k,
+                width=row_width,
+                left_packing_x=row_left_packing,
+                top_packing_y=row_packing_y,
+                card_count=row_count,
+            )
+        )
 
         for n in range(row_first, row_last + 1):
             col = n - row_first
             is_grid_segment = grid_first is not None and n >= grid_first
             gap_offset = extra_gap if is_grid_segment else 0.0
-            card_x = row_left + SUMMARY_COLUMN_PITCH * col + gap_offset
+            packing_x = row_left_packing + col_pitch_k * col + gap_offset
+            card_x = packing_x - SUMMARY_PACKING_INSET_X
             tiles.append(
                 TilePlacement(
                     n=n,
@@ -1033,9 +1232,12 @@ def compute_poster_layout(
                     segment="grid" if is_grid_segment else "non-grid",
                     card_x=card_x,
                     card_y=row_top,
-                    packing_x=card_x + SUMMARY_PACKING_INSET_X,
-                    packing_y=row_top + SUMMARY_PACKING_INSET_Y,
-                    packing_size=SUMMARY_PACKING_SIZE,
+                    packing_x=packing_x,
+                    packing_y=row_packing_y,
+                    packing_size=packing_size_k,
+                    row_scale=sk,
+                    card_width=card_width_k,
+                    card_height=card_height_k,
                 )
             )
 
@@ -1045,16 +1247,16 @@ def compute_poster_layout(
             local_x, ink_left, ink_right, ink_bottom = _marker_font_metrics(
                 label, POSTER_GRID_MARKER_SIZE
             )
+            outline_gap_k = max(0.0, hgap_k - SUMMARY_CONTAINER_STROKE)
+            clearance_k = outline_gap_k * POSTER_GRID_MARKER_CLEARANCE_RATIO
             center_x = (
                 first_grid_tile.packing_x
                 - SUMMARY_CONTAINER_STROKE / 2.0
-                - clearance
+                - clearance_k
                 - ink_bottom
             )
             center_y = (
-                first_grid_tile.packing_y
-                + SUMMARY_PACKING_SIZE / 2.0
-                + (ink_left + ink_right) / 2.0
+                first_grid_tile.packing_y + packing_size_k / 2.0 + (ink_left + ink_right) / 2.0
             )
             markers.append(
                 GridMarkerPlacement(
@@ -1065,7 +1267,7 @@ def compute_poster_layout(
                     center_y=center_y,
                     local_x=local_x,
                     font_size=POSTER_GRID_MARKER_SIZE,
-                    has_irregular_prefix=non_grid_count > 0,
+                    has_irregular_prefix=grid_first > row_first,
                 )
             )
 
@@ -1086,6 +1288,11 @@ def compute_poster_layout(
         info_scale=info_scale,
         tiles=tuple(tiles),
         grid_markers=tuple(markers),
+        row_scale_start=row_scale_start,
+        row_scale_end=row_scale_end,
+        row_layouts=tuple(row_layouts),
+        max_row_width=max_row_width,
+        widest_row=widest_row,
     )
 
 
@@ -1398,7 +1605,12 @@ def _provenance_lines(bundle: PoseBundle) -> tuple[str, ...]:
     return ("Bounds, proofs, and constructions from the Squares Project audited frontier.",)
 
 
-def _svg_information_block(bundle: PoseBundle, layout: PosterLayout) -> str:
+def _svg_information_block(
+    bundle: PoseBundle,
+    layout: PosterLayout,
+    *,
+    row_sizing: bool = True,
+) -> str:
     """Render the upper-left title, explainer, two-column legend, credits, and stamp in SVG."""
     s = layout.info_scale
     left = layout.info_left
@@ -1457,7 +1669,7 @@ def _svg_information_block(bundle: PoseBundle, layout: PosterLayout) -> str:
         )
         y += problem_pitch
 
-    # Two-column 8-item legend matching known-best-1-324.
+    # Two-column 8-item legend matching known-best-1-324 (plus row-reference key when enabled).
     y += section_gap * 0.85
     legend_top_y = y
     badge_size = body_size * 0.96
@@ -1535,10 +1747,46 @@ def _svg_information_block(bundle: PoseBundle, layout: PosterLayout) -> str:
                 f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
                 f'font-weight="700" fill="{INK_HEX}">{xml_escape(label_text)}</text>'
             )
+
+    legend_rows = len(left_rows)
+    if row_sizing:
+        ref_row_y = legend_top_y + legend_rows * body_pitch
+        ref_top = ref_row_y - badge_size * 0.82
+        ref_inner = badge_size * 0.72
+        ref_stroke = _fmt(1.6 * s)
+        chunks.append(
+            f'<g data-feature="row-reference-legend">'
+            f'<rect x="{_fmt(left)}" y="{_fmt(ref_top)}" width="{_fmt(badge_size)}" '
+            f'height="{_fmt(badge_size)}" fill="none" stroke="{REFERENCE_FRAME_HEX}" '
+            f'stroke-width="{ref_stroke}"/>'
+            f'<rect x="{_fmt(left)}" y="{_fmt(ref_top + badge_size - ref_inner)}" '
+            f'width="{_fmt(ref_inner)}" height="{_fmt(ref_inner)}" fill="{BACKGROUND_HEX}" '
+            f'stroke="{BORDER_HEX}" stroke-width="{ref_stroke}"/>'
+        )
+        body_kern = _fmt(body_size * SUMMARY_ITALIC_KERN)
+        ref_spans: list[str] = []
+        prev_italic = False
+        for text, italic in POSTER_ROW_REFERENCE_LEGEND_RUNS:
+            attrs = []
+            if italic:
+                attrs.append('font-style="italic"')
+                attrs.append(f'font-family="{SVG_ITALIC_FONT_STACK}"')
+            elif prev_italic:
+                attrs.append(f'dx="{body_kern}"')
+            attr_text = f" {' '.join(attrs)}" if attrs else ""
+            ref_spans.append(f"<tspan{attr_text}>{xml_escape(text)}</tspan>")
+            prev_italic = italic
+        chunks.append(
+            f'<text data-feature="legend-label" x="{_fmt(left + badge_size + mark_gap)}" '
+            f'y="{_fmt(ref_row_y)}" font-family="{SVG_FONT_STACK}" '
+            f'font-size="{_fmt(body_size)}" font-weight="700" fill="{INK_HEX}">'
+            f"{''.join(ref_spans)}</text></g>"
+        )
+        legend_rows += 1
     chunks.append("</g>")
 
     # Editorial footer paragraphs matching known-best-1-324 cadence.
-    y = legend_top_y + len(left_rows) * body_pitch + section_gap * 0.9
+    y = legend_top_y + legend_rows * body_pitch + section_gap * 0.9
     stamp_text = (
         f"{_format_human_date(bundle.data_date)} \u00b7 "
         f"{layout.width_in:.2f} \u00d7 {layout.height_in:.2f} in"
@@ -1547,7 +1795,7 @@ def _svg_information_block(bundle: PoseBundle, layout: PosterLayout) -> str:
         ("regularization-credit-line", POSTER_REGULARIZATION_LINES),
         ("provenance-line", _provenance_lines(bundle)),
         ("credit", (POSTER_DIAGRAM_CREDIT, stamp_text)),
-        ("citations", (POSTER_PROJECT_NAME, POSTER_REPOSITORY)),
+        ("citations", (POSTER_PROJECT_NAME, POSTER_REPOSITORY, POSTER_WEBSITE)),
     )
     for para_idx, (feature, lines) in enumerate(paragraphs):
         if para_idx > 0:
@@ -1558,6 +1806,8 @@ def _svg_information_block(bundle: PoseBundle, layout: PosterLayout) -> str:
                 if feature == "credit" and line_idx == 1
                 else "repository"
                 if feature == "citations" and line_idx == 1
+                else "website"
+                if feature == "citations" and line_idx == 2
                 else feature
             )
             chunks.append(
@@ -1577,6 +1827,7 @@ def render_grouped_svg(
     output_path: Path,
     *,
     decimals: int = DEFAULT_SVG_DECIMALS,
+    row_sizing: bool = True,
 ) -> SvgRenderStats:
     """Stream a compact color-grouped `<path>` SVG directly to `output_path`.
 
@@ -1591,6 +1842,7 @@ def render_grouped_svg(
     hasher = hashlib.sha256()
     byte_count = 0
     path_elements = 0
+    sizing_mode = "row" if row_sizing else "fixed"
 
     with (
         atomic_output_file(output_path, make_parents=True) as temporary,
@@ -1605,6 +1857,7 @@ def render_grouped_svg(
             byte_count += len(encoded)
 
         emit('<?xml version="1.0" encoding="UTF-8"?>\n')
+        row_scale_attr = f"{_fmt(layout.row_scale_start, 3)}:{_fmt(layout.row_scale_end, 3)}"
         emit(
             f'<svg xmlns="http://www.w3.org/2000/svg" '
             f'width="{layout.width_units}" height="{layout.height_units}" '
@@ -1612,18 +1865,25 @@ def render_grouped_svg(
             f'data-date="{xml_escape(bundle.data_date)}" '
             f'data-max-n="{bundle.max_n}" '
             f'data-bundle-sha256="{bundle.bundle_sha256}" '
+            f'data-packing-sizing="{sizing_mode}" '
+            f'data-row-scale="{row_scale_attr}" '
             f'role="img" aria-labelledby="figure-title figure-description">'
         )
         emit(f'<title id="figure-title">{xml_escape(layout.title)}</title>')
+        sizing_desc = (
+            "In row k, each packing is scaled to the k-by-k reference square and anchored "
+            "bottom-left, leaving a gray outer reference frame wherever s(n) < k."
+            if row_sizing
+            else "Each packing is scaled independently to fill its tile slot."
+        )
         emit(
             '<desc id="figure-description">'
             f"Right-aligned triangular poster of the best known unit-square packings "
             f"for n = 1 through {bundle.max_n} ({layout.rows} rows by {layout.columns} "
-            f"columns, {bundle.total_squares:,} unit squares), rendered directly from "
-            f"a compiled SQPB pose bundle using color-grouped SVG paths."
+            f"columns, {bundle.total_squares:,} unit squares). {xml_escape(sizing_desc)}"
             "</desc>"
         )
-        metadata_items = (
+        metadata_items: list[tuple[str, str]] = [
             ("bundle-sha256", bundle.bundle_sha256),
             ("columns", str(layout.columns)),
             ("data-date", bundle.data_date),
@@ -1635,11 +1895,22 @@ def render_grouped_svg(
             ("height-units", str(layout.height_units)),
             ("max-n", str(bundle.max_n)),
             ("non-grid-cases", str(bundle.non_grid_cases)),
-            ("rows", str(layout.rows)),
-            ("square-count", str(bundle.total_squares)),
-            ("width-inches", f"{layout.width_in:.2f}"),
-            ("width-points", f"{layout.width_pt:.2f}"),
-            ("width-units", str(layout.width_units)),
+            ("packing-alignment", "bottom-left" if row_sizing else "fill"),
+            ("packing-sizing", sizing_mode),
+        ]
+        if row_sizing:
+            metadata_items.append(("reference-frame-color", REFERENCE_FRAME_HEX))
+        metadata_items.extend(
+            (
+                ("row-scale-end", _fmt(layout.row_scale_end, 4)),
+                ("row-scale-start", _fmt(layout.row_scale_start, 4)),
+                ("rows", str(layout.rows)),
+                ("square-count", str(bundle.total_squares)),
+                ("widest-row", str(layout.widest_row)),
+                ("width-inches", f"{layout.width_in:.2f}"),
+                ("width-points", f"{layout.width_pt:.2f}"),
+                ("width-units", str(layout.width_units)),
+            )
         )
         meta_xml = "".join(
             f'<sqpack:value name="{name}">{xml_escape(value)}</sqpack:value>'
@@ -1653,22 +1924,40 @@ def render_grouped_svg(
             f'<rect width="{layout.width_units}" height="{layout.height_units}" '
             f'fill="{BACKGROUND_HEX}"/>'
         )
-        emit(_svg_information_block(bundle, layout))
+        emit(_svg_information_block(bundle, layout, row_sizing=row_sizing))
         emit('<g data-feature="packing-tiles">')
 
         px_local = _fmt(SUMMARY_PACKING_INSET_X, decimals)
         py_local = _fmt(SUMMARY_PACKING_INSET_Y, decimals)
-        size_local = _fmt(SUMMARY_PACKING_SIZE, decimals)
         stroke_box = _fmt(SUMMARY_CONTAINER_STROKE, decimals)
-        label_y = _fmt(SUMMARY_LABEL_BASELINE, decimals)
-        bound_y = _fmt(SUMMARY_BOUND_BASELINE, decimals)
-        lower_y = _fmt(SUMMARY_LOWER_BASELINE, decimals)
-        badge_top = SUMMARY_LABEL_BASELINE - SUMMARY_LABEL_SIZE * SUMMARY_LABEL_CAP_RATIO
-        badge_right = SUMMARY_PACKING_INSET_X + SUMMARY_PACKING_SIZE
-        right_local = _fmt(badge_right, decimals)
 
         for case, tile in zip(bundle.cases, layout.tiles, strict=True):
-            stroke_sq = _fmt(square_stroke_width(case.side), decimals)
+            slot_size_svg = round(tile.packing_size, decimals)
+            size_local = _fmt(slot_size_svg, decimals)
+            geom = tile_packing_geometry(
+                case,
+                packing_size=tile.packing_size,
+                row_sizing=row_sizing,
+            )
+            draw_size_svg = min(slot_size_svg, round(geom.drawing_size, decimals))
+            draw_y_svg = SUMMARY_PACKING_INSET_Y + slot_size_svg - draw_size_svg
+            draw_y_local = _fmt(draw_y_svg, decimals)
+            draw_size_local = _fmt(draw_size_svg, decimals)
+            stroke_sq = _fmt(
+                square_stroke_width(geom.reference_side, packing_size=tile.packing_size),
+                decimals,
+            )
+            packing_bottom_svg = SUMMARY_PACKING_INSET_Y + slot_size_svg
+            label_y_val = packing_bottom_svg + SUMMARY_LABEL_OFFSET
+            bound_y_val = packing_bottom_svg + SUMMARY_BOUND_OFFSET
+            lower_y_val = packing_bottom_svg + SUMMARY_LOWER_OFFSET
+            label_y = _fmt(label_y_val, decimals)
+            bound_y = _fmt(bound_y_val, decimals)
+            lower_y = _fmt(lower_y_val, decimals)
+            badge_top = label_y_val - SUMMARY_LABEL_SIZE * SUMMARY_LABEL_CAP_RATIO
+            badge_right = SUMMARY_PACKING_INSET_X + slot_size_svg
+            right_local = _fmt(badge_right, decimals)
+            side_caption = _side_display_for_tile(case, tile.packing_size)
             emit(
                 f'<g data-feature="packing-card" data-n="{case.n}" data-row="{tile.row}" '
                 f'data-segment="{tile.segment}" '
@@ -1676,18 +1965,22 @@ def render_grouped_svg(
                 f'{_fmt(tile.card_y, decimals)})">'
             )
             emit(
-                f'<rect x="{px_local}" y="{py_local}" width="{size_local}" '
-                f'height="{size_local}" fill="{BACKGROUND_HEX}"/>'
+                f'<rect x="{px_local}" y="{draw_y_local}" width="{draw_size_local}" '
+                f'height="{draw_size_local}" fill="{BACKGROUND_HEX}"/>'
             )
+            if geom.show_reference:
+                emit(
+                    f'<rect data-feature="row-reference-frame" x="{px_local}" y="{py_local}" '
+                    f'width="{size_local}" height="{size_local}" fill="none" '
+                    f'stroke="{REFERENCE_FRAME_HEX}" stroke-width="{stroke_box}"/>'
+                )
 
             if case.grid:
                 emit(
                     f'<g data-feature="square-fills" '
-                    f'transform="translate({px_local},{py_local})">'
+                    f'transform="translate({px_local},{draw_y_local})">'
                 )
-                rects_by_shade = canonical_grid_shade_rects(
-                    case.n, case.k, SUMMARY_PACKING_SIZE
-                )
+                rects_by_shade = canonical_grid_shade_rects(case.n, case.k, draw_size_svg)
                 for shade_idx in sorted(rects_by_shade):
                     fill_hex = bundle.grid_shades[shade_idx]
                     d_parts = [
@@ -1699,7 +1992,7 @@ def render_grouped_svg(
                     path_elements += 1
 
                 horizontals, verticals = canonical_grid_stroke_segments(
-                    case.n, case.k, SUMMARY_PACKING_SIZE
+                    case.n, case.k, draw_size_svg
                 )
                 if horizontals or verticals:
                     seg_parts = [
@@ -1723,12 +2016,12 @@ def render_grouped_svg(
                 grouped = _encode_non_grid_color_paths(
                     case,
                     shard,
-                    packing_size=SUMMARY_PACKING_SIZE,
+                    packing_size=draw_size_svg,
                     decimals=decimals,
                 )
                 emit(
                     f'<g data-feature="square-fills" '
-                    f'transform="translate({px_local},{py_local})" '
+                    f'transform="translate({px_local},{draw_y_local})" '
                     f'stroke="{BORDER_HEX}" stroke-width="{stroke_sq}" '
                     f'stroke-linejoin="round">'
                 )
@@ -1743,8 +2036,8 @@ def render_grouped_svg(
                 emit("</g>")
 
             emit(
-                f'<rect data-feature="container-outline" x="{px_local}" y="{py_local}" '
-                f'width="{size_local}" height="{size_local}" fill="none" '
+                f'<rect data-feature="container-outline" x="{px_local}" y="{draw_y_local}" '
+                f'width="{draw_size_local}" height="{draw_size_local}" fill="none" '
                 f'stroke="{BORDER_HEX}" stroke-width="{stroke_box}"/>'
             )
             emit(
@@ -1769,7 +2062,7 @@ def render_grouped_svg(
             emit(
                 _svg_function_text(
                     "side-bound",
-                    case.side_display,
+                    side_caption,
                     x=px_local,
                     y=bound_y,
                     font_size=SUMMARY_SMALL_SIZE,
@@ -1951,6 +2244,7 @@ def _cairo_draw_information_block(
     layout: PosterLayout,
     *,
     use_retained_font: bool,
+    row_sizing: bool = True,
 ) -> None:
     s = layout.info_scale
     left = layout.info_left
@@ -2009,7 +2303,7 @@ def _cairo_draw_information_block(
             prev_italic = italic
         y += problem_pitch
 
-    # Two-column 8-item legend matching known-best-1-324.
+    # Two-column 8-item legend matching known-best-1-324 (plus row-reference key when enabled).
     y += section_gap * 0.85
     legend_top_y = y
     badge_size = body_size * 0.96
@@ -2042,6 +2336,7 @@ def _cairo_draw_information_block(
         ctx.move_to(left + badge_size + mark_gap, row_y)
         ctx.show_text(label_text)
 
+    ctx.set_line_join(cairo.LINE_JOIN_MITER)
     for idx, (kind, label_text) in enumerate(right_rows):
         row_y = legend_top_y + idx * body_pitch
         if kind in {"angles", "shades"}:
@@ -2090,8 +2385,44 @@ def _cairo_draw_information_block(
             ctx.move_to(right_col_x, row_y)
             ctx.show_text(label_text)
 
+    legend_rows = len(left_rows)
+    if row_sizing:
+        ref_row_y = legend_top_y + legend_rows * body_pitch
+        ref_top = ref_row_y - badge_size * 0.82
+        ref_inner = badge_size * 0.72
+        ctx.set_line_width(1.6 * s)
+        ctx.set_line_join(cairo.LINE_JOIN_MITER)
+        ctx.set_source_rgb(*_REFERENCE_FRAME_RGB)
+        ctx.rectangle(left, ref_top, badge_size, badge_size)
+        ctx.stroke()
+        ctx.set_source_rgb(*_BACKGROUND_RGB)
+        ctx.rectangle(left, ref_top + badge_size - ref_inner, ref_inner, ref_inner)
+        ctx.fill_preserve()
+        ctx.set_source_rgb(*_BORDER_RGB)
+        ctx.stroke()
+
+        body_kern = body_size * SUMMARY_ITALIC_KERN
+        cursor_x = left + badge_size + mark_gap
+        prev_italic = False
+        ctx.set_source_rgb(*_INK_RGB)
+        for text, italic in POSTER_ROW_REFERENCE_LEGEND_RUNS:
+            if prev_italic and not italic:
+                cursor_x += body_kern
+            _select_cairo_font(
+                ctx,
+                cairo,
+                size=body_size,
+                italic=italic,
+                use_retained_font=use_retained_font,
+            )
+            ctx.move_to(cursor_x, ref_row_y)
+            ctx.show_text(text)
+            cursor_x += ctx.text_extents(text)[4]
+            prev_italic = italic
+        legend_rows += 1
+
     # Editorial footer paragraphs matching known-best-1-324 cadence.
-    y = legend_top_y + len(left_rows) * body_pitch + section_gap * 0.9
+    y = legend_top_y + legend_rows * body_pitch + section_gap * 0.9
     stamp_text = (
         f"{_format_human_date(bundle.data_date)} \u00b7 "
         f"{layout.width_in:.2f} \u00d7 {layout.height_in:.2f} in"
@@ -2100,7 +2431,7 @@ def _cairo_draw_information_block(
         POSTER_REGULARIZATION_LINES,
         _provenance_lines(bundle),
         (POSTER_DIAGRAM_CREDIT, stamp_text),
-        (POSTER_PROJECT_NAME, POSTER_REPOSITORY),
+        (POSTER_PROJECT_NAME, POSTER_REPOSITORY, POSTER_WEBSITE),
     )
     _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
     ctx.set_source_rgb(*_INK_RGB)
@@ -2121,6 +2452,7 @@ def _draw_poster_cairo(
     *,
     scale_px_per_unit: float,
     is_vector: bool,
+    row_sizing: bool = True,
 ) -> None:
     """Stream the entire poster directly onto a Cairo context in drawing units."""
     use_retained_font = False
@@ -2142,7 +2474,12 @@ def _draw_poster_cairo(
 
     # Upper-left information block.
     _cairo_draw_information_block(
-        ctx, cairo, bundle, layout, use_retained_font=use_retained_font
+        ctx,
+        cairo,
+        bundle,
+        layout,
+        use_retained_font=use_retained_font,
+        row_sizing=row_sizing,
     )
 
     container_stroke = (
@@ -2153,15 +2490,19 @@ def _draw_poster_cairo(
     draw_card_n_label = is_vector or (SUMMARY_LABEL_SIZE * scale_px_per_unit >= 3.0)
     draw_card_bound = is_vector or (SUMMARY_SMALL_SIZE * scale_px_per_unit >= 3.0)
     draw_markers = is_vector or (POSTER_GRID_MARKER_SIZE * scale_px_per_unit >= 3.0)
-    inv_coord_base = SUMMARY_PACKING_SIZE / COORD_MAX
     angle_scale = QUARTER_TURN / ANGLE_STEPS
-    badge_offset_y = SUMMARY_LABEL_BASELINE - SUMMARY_LABEL_SIZE * SUMMARY_LABEL_CAP_RATIO
+    badge_cap_offset = SUMMARY_LABEL_SIZE * SUMMARY_LABEL_CAP_RATIO
 
     # Stream tiles one by one with color-batched fills and single-pass strokes.
     for case, tile in zip(bundle.cases, layout.tiles, strict=True):
         px = tile.packing_x
         py = tile.packing_y
-        unit = SUMMARY_PACKING_SIZE / case.side
+        slot_size = tile.packing_size
+        geom = tile_packing_geometry(case, packing_size=slot_size, row_sizing=row_sizing)
+        drawing_size = geom.drawing_size
+        draw_x = px
+        draw_y = py + geom.offset_y
+        unit = drawing_size / case.side
         px_per_unit = unit * scale_px_per_unit
 
         if is_vector or px_per_unit >= 10.0:
@@ -2174,24 +2515,32 @@ def _draw_poster_cairo(
             draw_square_stroke = False
             stroke_alpha = 0.0
 
-        # Tile white container background.
+        # Tile white container background inside the actual packing container.
         ctx.set_source_rgb(*_BACKGROUND_RGB)
-        ctx.rectangle(px, py, SUMMARY_PACKING_SIZE, SUMMARY_PACKING_SIZE)
+        ctx.rectangle(draw_x, draw_y, drawing_size, drawing_size)
         ctx.fill()
 
-        sq_stroke = square_stroke_width(case.side)
+        # Outer gray k x k row-reference frame at the exact same line width as container_stroke.
+        if geom.show_reference:
+            ctx.set_source_rgb(*_REFERENCE_FRAME_RGB)
+            ctx.set_line_width(container_stroke)
+            ctx.set_line_join(cairo.LINE_JOIN_MITER)
+            ctx.rectangle(px, py, slot_size, slot_size)
+            ctx.stroke()
+
+        sq_stroke = square_stroke_width(geom.reference_side, packing_size=slot_size)
 
         if case.grid:
-            rects_by_shade = canonical_grid_shade_rects(case.n, case.k, SUMMARY_PACKING_SIZE)
+            rects_by_shade = canonical_grid_shade_rects(case.n, case.k, drawing_size)
             for shade_idx in sorted(rects_by_shade):
                 ctx.set_source_rgb(*bundle.grid_shades_rgb[shade_idx])
                 for rx, ry, rw, rh in rects_by_shade[shade_idx]:
-                    ctx.rectangle(px + rx, py + ry, rw, rh)
+                    ctx.rectangle(draw_x + rx, draw_y + ry, rw, rh)
                 ctx.fill()
 
             if draw_square_stroke and stroke_alpha > 0.02:
                 horizontals, verticals = canonical_grid_stroke_segments(
-                    case.n, case.k, SUMMARY_PACKING_SIZE
+                    case.n, case.k, drawing_size
                 )
                 if horizontals or verticals:
                     if stroke_alpha >= 0.999:
@@ -2200,17 +2549,18 @@ def _draw_poster_cairo(
                         ctx.set_source_rgba(*_BORDER_RGB, stroke_alpha)
                     ctx.set_line_width(sq_stroke)
                     for y, x0, length in horizontals:
-                        ctx.move_to(px + x0, py + y)
-                        ctx.line_to(px + x0 + length, py + y)
+                        ctx.move_to(draw_x + x0, draw_y + y)
+                        ctx.line_to(draw_x + x0 + length, draw_y + y)
                     for x, y0, length in verticals:
-                        ctx.move_to(px + x, py + y0)
-                        ctx.line_to(px + x, py + y0 + length)
+                        ctx.move_to(draw_x + x, draw_y + y0)
+                        ctx.line_to(draw_x + x, draw_y + y0 + length)
                     ctx.stroke()
         else:
             assert case.shard is not None
             shard = bundle.shards[case.shard]
             assert shard is not None
             half = 0.5 * unit
+            inv_coord = drawing_size / COORD_MAX
 
             # Collect geometry per color for one tile only (<= 1024 squares in flight).
             rects_by_color: dict[int, list[tuple[float, float]]] = {}
@@ -2221,8 +2571,8 @@ def _draw_poster_cairo(
             for cx_q, cy_q, theta_q, color_idx, sq_flags in shard.iter_case_records(
                 case.offset or 0, case.n
             ):
-                tx = px + cx_q * inv_coord_base
-                ty = py + SUMMARY_PACKING_SIZE - cy_q * inv_coord_base
+                tx = draw_x + cx_q * inv_coord
+                ty = draw_y + drawing_size - cy_q * inv_coord
                 if (sq_flags & SQ_FLAG_AXIS_ALIGNED) != 0 or theta_q == 0:
                     rects_by_color.setdefault(color_idx, []).append((tx - half, ty - half))
                 else:
@@ -2268,28 +2618,33 @@ def _draw_poster_cairo(
                 else:
                     ctx.fill()
 
-        # Crisp container outline.
+        # Crisp black container outline (drawn after gray reference frame at identical width).
         ctx.set_source_rgb(*_BORDER_RGB)
         ctx.set_line_width(container_stroke)
         ctx.set_line_join(cairo.LINE_JOIN_MITER)
-        ctx.rectangle(px, py, SUMMARY_PACKING_SIZE, SUMMARY_PACKING_SIZE)
+        ctx.rectangle(draw_x, draw_y, drawing_size, drawing_size)
         ctx.stroke()
+
+        packing_bottom = py + slot_size
+        label_y = packing_bottom + SUMMARY_LABEL_OFFSET
+        bound_y = packing_bottom + SUMMARY_BOUND_OFFSET
+        lower_y = packing_bottom + SUMMARY_LOWER_OFFSET
 
         if draw_card_n_label:
             _select_cairo_font(
                 ctx, cairo, size=SUMMARY_LABEL_SIZE, use_retained_font=use_retained_font
             )
             ctx.set_source_rgb(*_LABEL_MUTED_RGB)
-            ctx.move_to(px, tile.card_y + SUMMARY_LABEL_BASELINE)
+            ctx.move_to(px, label_y)
             ctx.show_text(str(case.n))
-            badge_x = px + SUMMARY_PACKING_SIZE - SUMMARY_BADGE_SIZE
+            badge_x = px + slot_size - SUMMARY_BADGE_SIZE
             for glyph, solid in reversed(case.badges):
                 _cairo_draw_badge(
                     ctx,
                     cairo,
                     glyph,
                     x=badge_x,
-                    top=tile.card_y + badge_offset_y,
+                    top=label_y - badge_cap_offset,
                     size=SUMMARY_BADGE_SIZE,
                     solid=solid,
                     use_retained_font=use_retained_font,
@@ -2300,9 +2655,9 @@ def _draw_poster_cairo(
             _cairo_show_function_text(
                 ctx,
                 cairo,
-                case.side_display,
+                _side_display_for_tile(case, slot_size),
                 x=px,
-                y=tile.card_y + SUMMARY_BOUND_BASELINE,
+                y=bound_y,
                 size=SUMMARY_SMALL_SIZE,
                 accent=case.recent_upper,
                 use_retained_font=use_retained_font,
@@ -2314,10 +2669,7 @@ def _draw_poster_cairo(
                 )
                 ctx.set_source_rgb(*_INK_RGB)
                 deg_advance = ctx.text_extents(deg_text)[4]
-                ctx.move_to(
-                    px + SUMMARY_PACKING_SIZE - deg_advance,
-                    tile.card_y + SUMMARY_BOUND_BASELINE,
-                )
+                ctx.move_to(px + slot_size - deg_advance, bound_y)
                 ctx.show_text(deg_text)
             if case.lower_display is not None:
                 _cairo_show_function_text(
@@ -2325,7 +2677,7 @@ def _draw_poster_cairo(
                     cairo,
                     case.lower_display,
                     x=px,
-                    y=tile.card_y + SUMMARY_LOWER_BASELINE,
+                    y=lower_y,
                     size=SUMMARY_SMALL_SIZE,
                     accent=case.recent_lower,
                     use_retained_font=use_retained_font,
@@ -2367,6 +2719,8 @@ def render_pdf(
     bundle: PoseBundle,
     layout: PosterLayout,
     output_path: Path,
+    *,
+    row_sizing: bool = True,
 ) -> PdfRenderStats:
     """Stream vector poster geometry directly onto `cairocffi.PDFSurface`."""
     if not layout.fits_pdf_17_limit:
@@ -2398,6 +2752,7 @@ def render_pdf(
                 layout,
                 scale_px_per_unit=POINTS_PER_UNIT,
                 is_vector=True,
+                row_sizing=row_sizing,
             )
             surface.show_page()
         finally:
@@ -2424,6 +2779,7 @@ def render_png(
     *,
     width_px: int = DEFAULT_PNG_WIDTH,
     max_colors: int = DEFAULT_PNG_MAX_COLORS,
+    row_sizing: bool = True,
 ) -> PngRenderStats:
     """Render a direct `cairocffi.ImageSurface` preview PNG and quantize it via Pillow."""
     if width_px < 16:
@@ -2447,6 +2803,7 @@ def render_png(
             layout,
             scale_px_per_unit=scale,
             is_vector=False,
+            row_sizing=row_sizing,
         )
         surface.flush()
         stride = surface.get_stride()
@@ -2591,6 +2948,9 @@ def render_poster(
     receipt_path: Path | None = None,
     svg_decimals: int = DEFAULT_SVG_DECIMALS,
     frontier_dir: Path | None = None,
+    row_sizing: bool = True,
+    row_scale_start: float = DEFAULT_ROW_SCALE_START,
+    row_scale_end: float = DEFAULT_ROW_SCALE_END,
 ) -> dict[str, Any]:
     """Render requested poster formats from `bundle_dir` into `output_dir` and write receipt."""
     selected = tuple(dict.fromkeys(fmt.lower() for fmt in formats))
@@ -2607,12 +2967,16 @@ def render_poster(
     layout = compute_poster_layout(
         bundle.max_n,
         grid_flags=[case.grid for case in bundle.cases],
+        row_scale_start=row_scale_start,
+        row_scale_end=row_scale_end,
     )
     output_dir.mkdir(parents=True, exist_ok=True)
 
     outputs: dict[str, Any] = {}
     if "pdf" in selected:
-        pdf_stats = render_pdf(bundle, layout, output_dir / f"{layout.stem}.pdf")
+        pdf_stats = render_pdf(
+            bundle, layout, output_dir / f"{layout.stem}.pdf", row_sizing=row_sizing
+        )
         outputs["pdf"] = {
             "file": pdf_stats.path.name,
             "bytes": pdf_stats.bytes,
@@ -2622,7 +2986,11 @@ def render_poster(
         }
     if "svg" in selected:
         svg_stats = render_grouped_svg(
-            bundle, layout, output_dir / f"{layout.stem}.svg", decimals=svg_decimals
+            bundle,
+            layout,
+            output_dir / f"{layout.stem}.svg",
+            decimals=svg_decimals,
+            row_sizing=row_sizing,
         )
         outputs["svg"] = {
             "file": svg_stats.path.name,
@@ -2633,7 +3001,11 @@ def render_poster(
         }
     if "png" in selected:
         png_stats = render_png(
-            bundle, layout, output_dir / f"{layout.stem}.png", width_px=png_width
+            bundle,
+            layout,
+            output_dir / f"{layout.stem}.png",
+            width_px=png_width,
+            row_sizing=row_sizing,
         )
         outputs["png"] = {
             "file": png_stats.path.name,
@@ -2644,6 +3016,13 @@ def render_poster(
             "colors": png_stats.colors,
         }
 
+    reference_frame_cases = sum(
+        1
+        for case, tile in zip(bundle.cases, layout.tiles, strict=True)
+        if tile_packing_geometry(
+            case, packing_size=tile.packing_size, row_sizing=row_sizing
+        ).show_reference
+    )
     receipt: dict[str, Any] = {
         "contract": RECEIPT_CONTRACT,
         "generator": GENERATOR,
@@ -2654,6 +3033,14 @@ def render_poster(
         "total_squares": bundle.total_squares,
         "grid_cases": bundle.grid_cases,
         "non_grid_cases": bundle.non_grid_cases,
+        "packing_sizing": "row" if row_sizing else "fixed",
+        "packing_alignment": "bottom-left" if row_sizing else "fill",
+        "reference_frame_cases": reference_frame_cases,
+        "reference_frame_color": REFERENCE_FRAME_HEX if row_sizing else None,
+        "row_scale_start": layout.row_scale_start,
+        "row_scale_end": layout.row_scale_end,
+        "widest_row": layout.widest_row,
+        "max_row_width": round(layout.max_row_width, 4),
         "proved_optimal_cases": bundle.proved_optimal_cases,
         "exact_value_cases": bundle.exact_value_cases,
         "only_numerical_cases": bundle.only_numerical_cases,
@@ -2690,9 +3077,13 @@ def check_poster(
     png_width: int = DEFAULT_PNG_WIDTH,
     receipt_path: Path | None = None,
     frontier_dir: Path | None = None,
+    row_sizing: bool = True,
+    row_scale_start: float = DEFAULT_ROW_SCALE_START,
+    row_scale_end: float = DEFAULT_ROW_SCALE_END,
 ) -> list[str]:
     """Verify existing poster outputs and `poster-receipt.json` against `bundle_dir`."""
     problems: list[str] = []
+    expected_sizing = "row" if row_sizing else "fixed"
     bundle = load_pose_bundle(
         bundle_dir,
         max_n=max_n,
@@ -2702,6 +3093,8 @@ def check_poster(
     layout = compute_poster_layout(
         bundle.max_n,
         grid_flags=[case.grid for case in bundle.cases],
+        row_scale_start=row_scale_start,
+        row_scale_end=row_scale_end,
     )
     target_receipt = receipt_path or (output_dir / "poster-receipt.json")
     if not target_receipt.is_file():
@@ -2728,6 +3121,21 @@ def check_poster(
         )
     if receipt.get("bundle_sha256") != bundle.bundle_sha256:
         problems.append("receipt bundle_sha256 does not match current pose bundle")
+    if receipt.get("packing_sizing") != expected_sizing:
+        problems.append(
+            f"receipt packing_sizing mismatch: expected {expected_sizing!r}, "
+            f"got {receipt.get('packing_sizing')!r}"
+        )
+    if receipt.get("row_scale_start") != layout.row_scale_start:
+        problems.append(
+            f"receipt row_scale_start mismatch: expected {layout.row_scale_start!r}, "
+            f"got {receipt.get('row_scale_start')!r}"
+        )
+    if receipt.get("row_scale_end") != layout.row_scale_end:
+        problems.append(
+            f"receipt row_scale_end mismatch: expected {layout.row_scale_end!r}, "
+            f"got {receipt.get('row_scale_end')!r}"
+        )
 
     dims = receipt.get("dimensions")
     if not isinstance(dims, Mapping) or (
@@ -2793,6 +3201,8 @@ def check_poster(
                         )
                     if root_attrib.get("data-date") != bundle.data_date:
                         problems.append(f"{file_name}: data-date mismatch")
+                    if root_attrib.get("data-packing-sizing") != expected_sizing:
+                        problems.append(f"{file_name}: data-packing-sizing mismatch")
             except (ET.ParseError, UnicodeDecodeError) as error:
                 problems.append(f"{file_name}: invalid SVG XML: {error}")
         elif fmt == "png":
@@ -2867,6 +3277,37 @@ def parser() -> argparse.ArgumentParser:
         help="optional explicit JSON receipt path (default <output-dir>/poster-receipt.json)",
     )
     command.add_argument(
+        "--fixed-sizing",
+        action="store_true",
+        help=(
+            "scale each packing independently to fill its slot "
+            "(omit k x k gray reference frame)"
+        ),
+    )
+    command.add_argument(
+        "--row-scale-start",
+        type=float,
+        default=DEFAULT_ROW_SCALE_START,
+        help=(
+            f"square & gap scaling factor for row 1 (default {DEFAULT_ROW_SCALE_START}, "
+            "linearly interpolated to --row-scale-end)"
+        ),
+    )
+    command.add_argument(
+        "--row-scale-end",
+        type=float,
+        default=DEFAULT_ROW_SCALE_END,
+        help=(
+            f"square & gap scaling factor for the final row (default {DEFAULT_ROW_SCALE_END}, "
+            "linearly interpolated from --row-scale-start)"
+        ),
+    )
+    command.add_argument(
+        "--uniform-row-scale",
+        action="store_true",
+        help="keep every row at uniform 1.0x packing scale (overrides --row-scale-start/end)",
+    )
+    command.add_argument(
         "--check",
         action="store_true",
         help="verify existing poster outputs and receipt against bundle without writing",
@@ -2877,6 +3318,9 @@ def parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point for direct poster rendering and receipt verification."""
     args = parser().parse_args(argv)
+    row_sizing = not args.fixed_sizing
+    row_scale_start = 1.0 if args.uniform_row_scale else args.row_scale_start
+    row_scale_end = 1.0 if args.uniform_row_scale else args.row_scale_end
     try:
         formats = parse_formats(args.formats)
         if args.check:
@@ -2889,6 +3333,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 png_width=args.png_width,
                 receipt_path=args.receipt,
                 frontier_dir=args.frontier_dir,
+                row_sizing=row_sizing,
+                row_scale_start=row_scale_start,
+                row_scale_end=row_scale_end,
             )
             if problems:
                 for item in problems:
@@ -2909,6 +3356,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             png_width=args.png_width,
             receipt_path=args.receipt,
             frontier_dir=args.frontier_dir,
+            row_sizing=row_sizing,
+            row_scale_start=row_scale_start,
+            row_scale_end=row_scale_end,
         )
         dims = receipt["dimensions"]
         print(

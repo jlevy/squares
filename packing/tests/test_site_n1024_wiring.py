@@ -18,6 +18,7 @@ Verifies:
 from __future__ import annotations
 
 import json
+import math
 import re
 import urllib.request
 from collections.abc import Iterator
@@ -40,7 +41,11 @@ from tests import site_browser
 
 PROBES = Path(__file__).resolve().parent / "probes"
 INSPECT = probe(PROBES, "atlas_canvas_renderer/inspect")
+ACTION = probe(PROBES, "atlas_canvas_renderer/action")
+BENCHMARK_FOLLOW = probe(PROBES, "atlas_canvas_renderer/benchmark_follow")
+FRAME_AUDIT = probe(PROBES, "atlas_canvas_renderer/frame_audit")
 DESKTOP = {"width": 1280, "height": 900}
+MOBILE = {"width": 390, "height": 844}
 
 
 def _synthetic_extension_cases(first_n: int, max_n: int) -> list[bundle_builder.CaseGeometry]:
@@ -515,6 +520,89 @@ def test_homepage_n1024_progressive_two_stage_load_and_sticky_scroll(
             assert errors == [], f"homepage n=1024 browser errors: {errors}"
         finally:
             page.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+def test_mobile_n1024_follow_arc_and_light_dark_frame_parity(
+    rendered_n1024_site: dict[str, Any],
+    wiring_browser: Any,
+) -> None:
+    """Rendered `atlas.html?max-n=1024` renders equal gray/container outer frame stroke
+    widths flush at bottom-left in both Light and Dark themes (DPR 2), and mobile 390x844
+    scroll-follow reaches the extra XS zoom-out tier cleanly."""
+    site_dir: Path = rendered_n1024_site["site_dir"]
+    server = preview_site.serve(site_dir, 0)
+    side_5 = 2.0 + math.sqrt(0.5)
+    try:
+        base = f"http://127.0.0.1:{server.server_port}"
+
+        # 1. Verify equal frame stroke width & flush bottom-left alignment in Light & Dark.
+        for scheme in ("light", "dark"):
+            ctx = wiring_browser.new_context(
+                viewport=DESKTOP,
+                color_scheme=scheme,
+                device_scale_factor=2.0,
+            )
+            try:
+                page = ctx.new_page()
+                errors: list[str] = []
+
+                def on_pageerror(err: Any, bucket: list[str] = errors) -> None:
+                    bucket.append(f"pageerror: {err}")
+
+                def on_console(msg: Any, bucket: list[str] = errors) -> None:
+                    if msg.type == "error":
+                        bucket.append(f"console.error: {msg.text}")
+
+                page.on("pageerror", on_pageerror)
+                page.on("console", on_console)
+                page.goto(
+                    f"{base}/atlas.html?max-n=1024&size=large&scale=row",
+                    wait_until="load",
+                )
+                page.locator('[data-atlas-grid][data-atlas-canvas-ready="true"]').wait_for(
+                    state="attached", timeout=15_000
+                )
+                page.evaluate(ACTION, {"kind": "scrollToCase", "n": 5})
+                audit = page.evaluate(FRAME_AUDIT, {"n": 5, "side": side_5})
+                assert audit is not None
+                assert audit["topWidthDiffCss"] < 0.2, (scheme, audit)
+                assert audit["leftWidthDiffCss"] < 0.2, (scheme, audit)
+                assert audit["bottomWidthDiffCss"] < 0.2, (scheme, audit)
+                assert audit["leftEdgeAlignDiffCss"] < 0.25, (scheme, audit)
+                assert audit["bottomEdgeAlignDiffCss"] < 0.25, (scheme, audit)
+                assert errors == [], (scheme, errors)
+            finally:
+                ctx.close()
+
+        # 2. Verify real rendered mobile 390x844 follow arc zooms to extra XS tier at n=1024.
+        mobile_page = wiring_browser.new_page(viewport=MOBILE)
+        mobile_errors: list[str] = []
+
+        def on_mobile_pageerror(err: Any) -> None:
+            mobile_errors.append(f"pageerror: {err}")
+
+        def on_mobile_console(msg: Any) -> None:
+            if msg.type == "error":
+                mobile_errors.append(f"console.error: {msg.text}")
+
+        mobile_page.on("pageerror", on_mobile_pageerror)
+        mobile_page.on("console", on_mobile_console)
+        try:
+            mobile_page.goto(f"{base}/atlas.html?max-n=1024", wait_until="load")
+            mobile_page.locator('[data-atlas-grid][data-atlas-canvas-ready="true"]').wait_for(
+                state="attached", timeout=15_000
+            )
+            bench = mobile_page.evaluate(BENCHMARK_FOLLOW, {"steps": 36})
+            assert bench["minZoom"] < 0.22, bench
+            assert bench["maxZoom"] > 0.85, bench
+            assert bench["canvasWidth"] <= MOBILE["width"] * 2 + 4
+            assert bench["canvasHeight"] <= MOBILE["height"] * 2 + 4
+            assert mobile_errors == [], mobile_errors
+        finally:
+            mobile_page.close()
     finally:
         server.shutdown()
         server.server_close()

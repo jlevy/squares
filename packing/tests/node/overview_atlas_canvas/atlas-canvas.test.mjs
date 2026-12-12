@@ -132,6 +132,8 @@ const CANVAS_SOURCE = readFileSync(
  *   stageHeight: number,
  *   focus: number,
  *   least: number,
+ *   zoomFrom: number,
+ *   zoomLength: number,
  *   end: number,
  *   stop: number,
  *   runway: number,
@@ -189,6 +191,23 @@ const CANVAS_SOURCE = readFileSync(
  *   visibleRange(layout: Layout, viewRect: Rect, margin?: number): number[],
  *   quantizeLod(devicePx: number): number,
  *   createTileCache(options?: { maxBytes?: number, onEvict?: (entry: CacheEntry) => void }): TileCache,
+ *   frameStrokeWidth(drawSize: number): number,
+ *   captionFontSize(numberSize: number, tileWidth: number): number,
+ *   drawCaseToCanvas(
+ *     canvas: unknown,
+ *     caseMeta: CaseMeta & { shard?: number, offset?: number },
+ *     mode: "reg" | "orig",
+ *     lod: number,
+ *     meta: { palette: readonly string[], grid_fill: string, grid_shades: readonly string[] },
+ *     shard: ParsedShard | null,
+ *     options?: {
+ *       background?: string,
+ *       strokeColor?: string,
+ *       containerStrokeColor?: string,
+ *       drawContainerOutline?: boolean,
+ *       supersample?: boolean,
+ *     },
+ *   ): boolean,
  *   computeFollowPlan(options: Record<string, unknown>): FollowPlan,
  *   computeFollowCamera(
  *     plan: FollowPlan,
@@ -793,4 +812,318 @@ void test("easeFlip and interpolateTiles interpolate mid-flight and handle 324 <
   const standalone = load(false).canvas;
   assert.equal(standalone.quantizeLod(100), atlasCanvas.quantizeLod(100));
   assert.equal(standalone.synthesizeGridSquares(9).length, 9);
+});
+
+// ---------------------------------------------------------------------------
+// 7. Shared frame stroke width, flush interior mode, and caption legibility
+// ---------------------------------------------------------------------------
+
+void test("frameStrokeWidth matches SVG 4.8/408 ratio clamped to [0.75, 1.5] and drawContainerOutline controls flush interior", () => {
+  const ratio = 4.8 / 408;
+  assert.equal(atlasCanvas.frameStrokeWidth(0), 0.75);
+  assert.equal(atlasCanvas.frameStrokeWidth(-10), 0.75);
+  assert.equal(atlasCanvas.frameStrokeWidth(Number.NaN), 0.75);
+  assert.equal(atlasCanvas.frameStrokeWidth(34), 0.75);
+  assert.ok(Math.abs(atlasCanvas.frameStrokeWidth(100) - 100 * ratio) < 1e-12);
+  assert.equal(atlasCanvas.frameStrokeWidth(240), 1.5);
+
+  // Mock 2D canvas surface that records fillRect / strokeRect geometry.
+  const makeMockCanvas = () => {
+    /** @type {{ x: number, y: number, w: number, h: number, fillStyle: string }[]} */
+    const fills = [];
+    /** @type {{ x: number, y: number, w: number, h: number, strokeStyle: string, lineWidth: number }[]} */
+    const strokes = [];
+    const ctx = {
+      fillStyle: "",
+      strokeStyle: "",
+      lineWidth: 1,
+      globalAlpha: 1,
+      lineJoin: "miter",
+      imageSmoothingEnabled: true,
+      imageSmoothingQuality: "high",
+      setTransform() {},
+      clearRect() {},
+      save() {},
+      restore() {},
+      beginPath() {},
+      rect() {},
+      stroke() {},
+      /**
+       * @param {number} x
+       * @param {number} y
+       * @param {number} w
+       * @param {number} h
+       */
+      fillRect(x, y, w, h) {
+        fills.push({ x, y, w, h, fillStyle: this.fillStyle });
+      },
+      /**
+       * @param {number} x
+       * @param {number} y
+       * @param {number} w
+       * @param {number} h
+       */
+      strokeRect(x, y, w, h) {
+        strokes.push({
+          x,
+          y,
+          w,
+          h,
+          strokeStyle: this.strokeStyle,
+          lineWidth: this.lineWidth,
+        });
+      },
+    };
+    return {
+      width: 0,
+      height: 0,
+      fills,
+      strokes,
+      getContext(/** @type {string} */ kind) {
+        return kind === "2d" ? ctx : null;
+      },
+    };
+  };
+
+  const bundleMeta = {
+    palette: ["#257260", "#dd87b8"],
+    grid_fill: "#257260",
+    grid_shades: ["#257260", "#36816e", "#4b9582", "#5fa995", "#75beaa"],
+  };
+  const gridCase = {
+    n: 4,
+    k: 2,
+    side: 2,
+    grid: true,
+    has_original: false,
+    credit: "test",
+  };
+
+  // Default (drawContainerOutline omitted -> true): pads interior and strokes outer container.
+  const withOutline = makeMockCanvas();
+  assert.equal(
+    atlasCanvas.drawCaseToCanvas(withOutline, gridCase, "reg", 128, bundleMeta, null, {
+      background: "#ffffff",
+      strokeColor: "#17202a",
+      containerStrokeColor: "#17202a",
+      supersample: false,
+    }),
+    true,
+  );
+  assert.ok((withOutline.fills[0]?.x ?? 0) >= 1);
+  assert.equal(withOutline.strokes.length, 1);
+  assert.equal(withOutline.strokes[0]?.strokeStyle, "#17202a");
+
+  // Flush interior mode (drawContainerOutline: false): fills full (0, 0, lod, lod) with zero container strokeRect.
+  const flushInterior = makeMockCanvas();
+  assert.equal(
+    atlasCanvas.drawCaseToCanvas(flushInterior, gridCase, "reg", 128, bundleMeta, null, {
+      background: "#ffffff",
+      strokeColor: "#17202a",
+      containerStrokeColor: "#17202a",
+      drawContainerOutline: false,
+      supersample: false,
+    }),
+    true,
+  );
+  assert.equal(flushInterior.fills[0]?.x, 0);
+  assert.equal(flushInterior.fills[0]?.y, 0);
+  assert.equal(flushInterior.fills[0]?.w, 128);
+  assert.equal(flushInterior.fills[0]?.h, 128);
+  assert.equal(flushInterior.strokes.length, 0);
+
+  // Caption legibility preserves >= 8px unchanged and keeps XS captions >= 7.5px within tileWidth.
+  assert.equal(atlasCanvas.captionFontSize(10.4, 52), 10.4);
+  assert.equal(atlasCanvas.captionFontSize(12, 72), 12);
+  assert.equal(atlasCanvas.captionFontSize(6.93, 35), 8);
+  assert.ok(atlasCanvas.captionFontSize(6.93, 35) * 2.32 < 35);
+  assert.ok(Math.abs(atlasCanvas.captionFontSize(5.0, 24) - 24 * 0.24) < 1e-9);
+});
+
+// ---------------------------------------------------------------------------
+// 8. Mobile vs desktop preview arc zoom path at n = 1024 and invariance at n = 324
+// ---------------------------------------------------------------------------
+
+void test("computeFollowPlan gives mobile an extra XS zoom-out tier at n = 1024 while keeping n = 324 and desktop unchanged", () => {
+  assert.ok(atlasView !== undefined);
+  const cases1024 = syntheticCases(1024);
+
+  /**
+   * @param {number} maxN
+   * @param {number} stageWidth
+   * @param {number} stageHeight
+   */
+  const planFor = (maxN, stageWidth, stageHeight) => {
+    assert.ok(atlasView !== undefined);
+    const cellMin = stageWidth <= 640 ? 4.6 * 16 : 6.4 * 16;
+    const gap = stageWidth <= 640 ? 0.35 * 16 : 0.5 * 16;
+    const layout = atlasCanvas.computeLayout({
+      maxN,
+      view: "triangle",
+      size: "xlarge",
+      scale: "row",
+      viewportWidth: stageWidth,
+      cellMin,
+      gap,
+      followNumberPx: 38.4,
+      cases: cases1024.slice(0, maxN),
+    });
+    const tiles = {
+      small: atlasView.tileAt(stageWidth, cellMin, 0.667, gap),
+      medium: atlasView.tileAt(stageWidth, cellMin, 1, gap),
+      large: atlasView.tileAt(stageWidth, cellMin, 1.5, gap),
+      xlarge: atlasView.tileAt(stageWidth, cellMin, 2.25, gap),
+    };
+    const baseLeast = Math.min(1, Math.max(tiles.small / tiles.xlarge, 10.4 / 38.4));
+    const plan = atlasCanvas.computeFollowPlan({
+      layout,
+      stageWidth,
+      stageHeight,
+      offset: 120,
+      blockTopDoc: 400,
+      tiles,
+      across: 0.333,
+      followNumberPx: 38.4,
+      legibleNumberPx: 10.4,
+    });
+    return { layout, tiles, baseLeast, plan };
+  };
+
+  /** @type {readonly [number, number][]} */
+  const mobileAndTablet = [
+    [390, 844],
+    [430, 932],
+    [600, 900],
+    [768, 1024],
+  ];
+  /** @type {readonly [number, number][]} */
+  const desktop = [
+    [1280, 900],
+    [1440, 900],
+  ];
+
+  // 1. Invariance at maxN = 324 (maxRow = 18): every viewport keeps exact baseline `baseLeast`.
+  for (const [w, h] of [...mobileAndTablet, [1024, 900], ...desktop]) {
+    const { baseLeast, plan } = planFor(324, w ?? 1280, h ?? 900);
+    assert.ok(
+      Math.abs(plan.least - baseLeast) < 1e-12,
+      `maxN=324 least drifted at ${w}x${h}: ${plan.least} vs ${baseLeast}`,
+    );
+  }
+
+  // 2. Desktop (>= 1200px) at maxN = 1024 keeps exact baseline `baseLeast`.
+  for (const [w, h] of desktop) {
+    const { baseLeast, plan } = planFor(1024, w ?? 1280, h ?? 900);
+    assert.ok(
+      Math.abs(plan.least - baseLeast) < 1e-12,
+      `desktop ${w}x${h} least drifted at maxN=1024: ${plan.least} vs ${baseLeast}`,
+    );
+  }
+
+  // 3. Intermediate 1024x900 blends smoothly between XS and Small.
+  const mid1024 = planFor(1024, 1024, 900);
+  assert.ok(mid1024.plan.least < mid1024.baseLeast);
+  assert.ok(mid1024.plan.least > mid1024.baseLeast * (2 / 3));
+
+  // 4. Mobile & tablet (<= 768px) at maxN = 1024 reach one full 2/3 geometric step below Small,
+  //    unfold zoom cleanly toward the bottom (~75%..88% of `end`), keep legible captions,
+  //    stay bounded/monotonic down and reversible going back up.
+  for (const [w, h] of mobileAndTablet) {
+    const stageWidth = w ?? 390;
+    const stageHeight = h ?? 844;
+    const { layout, baseLeast, plan } = planFor(1024, stageWidth, stageHeight);
+
+    assert.ok(
+      Math.abs(plan.least - baseLeast * (2 / 3)) < 1e-9,
+      `expected exact 2/3 extra step at ${stageWidth}x${stageHeight}: ${plan.least} vs ${baseLeast * (2 / 3)}`,
+    );
+
+    const zoomEndShare = (plan.zoomFrom + plan.zoomLength) / plan.end;
+    assert.ok(
+      zoomEndShare >= 0.75 && zoomEndShare <= 0.9,
+      `expected mobile zoom completion in [0.75, 0.90] at ${stageWidth}x${stageHeight}, got ${zoomEndShare.toFixed(3)}`,
+    );
+
+    const bottomTileWidth = layout.tileWidth * plan.least;
+    const bottomStride = (layout.tileWidth + layout.colGap) * plan.least;
+    const tilesAcross = stageWidth / bottomStride;
+    assert.ok(
+      tilesAcross >= 10.5 && tilesAcross <= 17,
+      `expected 11..16 tiles across at ${stageWidth}x${stageHeight}, got ${tilesAcross.toFixed(2)}`,
+    );
+
+    const drawnCaptionPx = atlasCanvas.captionFontSize(38.4 * plan.least, bottomTileWidth);
+    assert.ok(drawnCaptionPx >= 7.5, `caption too small (${drawnCaptionPx}px) at ${stageWidth}px`);
+    assert.ok(
+      drawnCaptionPx * 2.4 < bottomTileWidth,
+      `4-digit caption (${(drawnCaptionPx * 2.4).toFixed(1)}px) risks overlapping tile (${bottomTileWidth.toFixed(1)}px)`,
+    );
+
+    // Top row starts centered cleanly when entering at scrolled = -focus.
+    const topFrame = atlasCanvas.computeFollowCamera(plan, -plan.focus, -plan.focus, 0, 100);
+    const r1Right = topFrame.camera.translateX + plan.right * topFrame.camera.zoom;
+    const r1Left = r1Right - (plan.spans[0] ?? 0) * topFrame.camera.zoom;
+    assert.ok(
+      Math.abs((r1Left + r1Right) / 2 - stageWidth / 2) < 1,
+      `row 1 not centered at ${stageWidth}x${stageHeight}`,
+    );
+
+    // Sweep down and back up: monotone zoom, bounded shift <= range, reversible, flush left end.
+    const totalScroll = plan.end + plan.runway;
+    const steps = 80;
+    /** @type {FollowCameraResult[]} */
+    const downFrames = [];
+    let prevZoom = 1.0001;
+    let prevScrolled = 0;
+    for (let i = 0; i <= steps; i += 1) {
+      const scrolled = (totalScroll * i) / steps;
+      const frame = atlasCanvas.computeFollowCamera(
+        plan,
+        scrolled,
+        prevScrolled,
+        0,
+        scrolled + 520,
+      );
+      downFrames.push(frame);
+      assert.ok(Number.isFinite(frame.camera.translateX));
+      assert.ok(Number.isFinite(frame.camera.translateY));
+      assert.ok(frame.reading.zoom <= prevZoom + 1e-9);
+      assert.ok(frame.reading.zoom >= plan.least - 1e-9);
+      const range = Math.max(0, (plan.spans.at(-1) ?? 0) * frame.camera.zoom - stageWidth);
+      const shift = -frame.reading.pan;
+      assert.ok(shift <= range + 1e-6, `shift ${shift} exceeded range ${range}`);
+      assert.ok(shift >= -stageWidth / 2 - 1e-6, `shift ${shift} below lower bound`);
+      prevZoom = frame.reading.zoom;
+      prevScrolled = scrolled;
+    }
+
+    // Reversibility going back up from bottom to top.
+    for (let i = steps; i >= 0; i -= 1) {
+      const scrolled = (totalScroll * i) / steps;
+      const upFrame = atlasCanvas.computeFollowCamera(
+        plan,
+        scrolled,
+        prevScrolled,
+        0,
+        scrolled + 520,
+      );
+      const downFrame = downFrames[i];
+      assert.ok(downFrame !== undefined);
+      assert.ok(Math.abs(upFrame.camera.zoom - downFrame.camera.zoom) < 1e-12);
+      assert.ok(Math.abs(upFrame.camera.translateX - downFrame.camera.translateX) < 1e-9);
+      assert.ok(Math.abs(upFrame.camera.translateY - downFrame.camera.translateY) < 1e-9);
+      prevScrolled = scrolled;
+    }
+
+    // Widest bottom row lands flush at x = 0 at the end of the runway.
+    const lastFrame = downFrames[steps];
+    assert.ok(lastFrame !== undefined);
+    const widestSpan = plan.spans.at(-1) ?? 0;
+    const leftEdgeEnd =
+      lastFrame.camera.translateX + (plan.right - widestSpan) * lastFrame.camera.zoom;
+    assert.ok(
+      Math.abs(leftEdgeEnd) < 1,
+      `bottom row left edge ${leftEdgeEnd} at ${stageWidth}x${stageHeight}`,
+    );
+  }
 });
