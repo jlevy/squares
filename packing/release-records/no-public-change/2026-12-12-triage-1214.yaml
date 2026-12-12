@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The triage of 12 December 2026 changes packing/campaign/result-requests.yaml alone
+  among this paper's inputs: issue #1214 enters with triage pending and one result key,
+  a rational certificate for an upper bound at n = 210.
+  packing/campaign/intake-watch.yaml gains two reads. Registers no result and changes no
+  rung. Against origin/main 336d831e91, devtools.compare_paper_renders
+  rendered paper:square-packing-methods-survey twice with this branch's ledger and once
+  with origin/main's bytes swapped in: 43 files, byte-identical across the three
+  renders. The paper keeps its current version.

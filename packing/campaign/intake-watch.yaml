@@ -3171,3 +3171,32 @@ repositories:
       on issue #1114 in result-requests.yaml, cites the merged re-review there, reads
       main at e27a1b0 and adds a no-public-change record. It registers no result and
       changes no rung, and main retains it. Nothing to import.
+  # The triage of issue 1214 on 12 December 2026, lane t1212b (think-jxps).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 4336db053ee766f2c1e9a74cd157ffd6086234d4
+    read_on: '2026-12-12'
+    bead: think-ujbp
+    note: >-
+      One commit of 12 December (03:02:07Z) past the 4993a09 read, "Add n = 210
+      packing", on 26 files. It adds the folder n210, 25 files: an exact rational packing
+      (rational/n210.cert), the same packing as a Witness/v2 file (witnesses/n-210.yaml),
+      an algebraic system with an isolating box (algebraic/n210.json), nine programs and
+      a shell script, four replay texts, four comparison inputs (main's house witness at
+      210, a private earlier certificate, a copy of the witness schema and a comparison
+      file), README.md, PROOF.md, ISSUE.md, an MIT notice for Evan Daniel's verifiers and
+      SHA256SUMS. It is the certificate jlevy/squares#1214 (03:04:10Z) reports for
+      s(210) <= 14.971210632446. The root README.md gains a table row for 210 and a
+      sentence naming GPT-6.3 Astra (OpenAI). think-ujbp owns the folder until a packet
+      pins it. No other file changes, and the pins on main of earlier files are
+      unaffected.
+  - url: https://github.com/jlevy/squares
+    read_through: 336d831e9180ad8daed89ef3907e22fd1cf5cf3a
+    read_on: '2026-12-12'
+    note: >-
+      Main through #1213: the seven commits of 12 December past the fd3acec read, the
+      merged pull requests #1211, #1212 and #1213 with their branches. #1211 records the
+      watch reads of Hakkush-07/square-packing at 79e7a2e and of main at fd3acec. #1212
+      registers T-391 (s(26) > 1113/200, V3/C3) from issue #1114's response, updates
+      T-384 and moves the release pin. #1213 records the live registration reply on
+      #1114. Main retains all of it, and nothing in it touches the case at 210. Nothing
+      to import.
