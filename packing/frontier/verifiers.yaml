@@ -12788,3 +12788,53 @@ verifiers:
     note: >-
       Receipts in packing/resources/web/evand-1194-review-2026-12-11/out/identity.json and
       out/post.json (with out/contraction-n209-T347.json from devtools.contraction_margin).
+  - id: V-de-winter-1198-review-exact
+    program: r1198_exact.py, r1198_check.py, r1198_controls.py, r1198_selftest.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Blind Stage 4 clean-room exact rational verifier for jlevy/squares#1198
+      (JoostdeWinter/square-packing@62fed1f, n = 298 and n = 264), written and frozen
+      using only the Python 3.14 standard library before any source script or README was
+      read. Decides every unit-square norm, every wall inequality and all 44,253 pairs at
+      n = 298 and 34,716 pairs at n = 264 over fractions.Fraction by two independent
+      methods sharing only corners (separating edge normals without distance filter and
+      exact Sutherland-Hodgman convex polygon clipping), confirms exact equality between
+      the JSON centre-direction and YAML corner forms, passes 62/62 synthetic self-tests
+      and 90 pre-declared controls per count (66 expected verdicts and 24 probes, zero
+      unexpected).
+    source:
+    - packing/resources/web/de-winter-1198-review-2026-12-11/programs/r1198_exact.py
+    - packing/resources/web/de-winter-1198-review-2026-12-11/programs/r1198_check.py
+    - packing/resources/web/de-winter-1198-review-2026-12-11/programs/r1198_controls.py
+    - packing/resources/web/de-winter-1198-review-2026-12-11/programs/r1198_selftest.py
+    independence_record: docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      - producer-output
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: >-
+          blind Stage 4 mathematical review lane r1198 (think-79k7), model tier "fable";
+          reasoning setting unrecorded
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Issue #1198 discloses Claude Opus 5.5 (Anthropic) assistance; reviewer lane
+          r1198 is also a Claude (Anthropic) agent (finding F8), with separate prompts
+          and separate code frozen clean-room before any source script or README was
+          opened.
+    note: Receipts and frozen digests in packing/resources/web/de-winter-1198-review-2026-12-11/.

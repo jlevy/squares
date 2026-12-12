@@ -60005,6 +60005,155 @@ results:
       distinct reviewer (including cross-family diversity, given review F5) and a retained
       human oversight record.
 
+  - id: T-390
+    kind: upper-bound
+    registered: '2026-12-11'
+    landed: '2026-12-11'
+    headline: de Winter lowers upper bounds for n = 298 to 17.776880389306 and n = 264 to 16.770288527716
+    claim: >-
+      Joost de Winter’s exact rational certificates (#1198, filed by GitHub account
+      JoostdeWinter641 per review finding F7, published in JoostdeWinter/square-packing on
+      11 December 2026 under MIT licence) prove two lowered upper bounds:
+
+      At n = 298, s(298) <=
+      88884401946526105835859311191476457534534332630668167275071790170965979526105835859311191476457534534332630668167275071706286564033/5000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      terminating at 130 decimal places as
+      17.776880389305221167171862238295291506906866526133633455014358..., which rounds up
+      to 17.7768803893052212 at 16 places and to 17.776880389306 at 12 places. This lowers
+      the verified bound by 1.294204e-3 below T-101 (Kingbird catalogue 10 + (11/2)sqrt(2),
+      verified ceiling 17.77817459305203, 7.3e15 times T-101’s contraction margin
+      1.778e-19, within_margin: false). Its own contraction margin is 1.678e-59 (binding
+      pair 112 and 168).
+
+      At n = 264, s(264) <=
+      41925721319287932840597853897229423100629330284234605631086979943174782287932840597853897229423100629330284234605631086940517453463/2500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      terminating at 130 decimal places as
+      16.770288527715173136239141558891769240251732113693842252434791..., which rounds up
+      to 16.7702885277151732 at 16 places and to 16.770288527716 at 12 places. This lowers
+      the verified bound by 1.879775e-3 below T-355 (16.7721683022601861, 1.1e54 times
+      T-355’s contraction margin 1.677e-57, within_margin: false). Its own contraction
+      margin is 1.577e-59 (binding pair 12 and 44).
+
+      At both counts, the centre-direction JSON (n298_exact.json, n264_exact.json) and
+      Witness/v2 corner YAML (n298_witness.yaml, n264_witness.yaml) encode the exact same
+      packing in the same order, with 58 and 52 exact wall contacts and no touching pairs
+      (least margins just below 1e-60). Measured by devtools.measure_identity and by the
+      Stage 4 review, both are new arrangements against the register at 298 (202 squares
+      move beyond 0.1 against T-101) and at 264 (95 squares move beyond 0.1 against T-355,
+      and likewise against T-346, T-343, T-308 and T-370), while descending from T-333
+      (n = 299, itself after Asterios Panoras’s Kaggle compilation and notebooks by
+      prvsiyan, areebbb, jazivxt and alexchilton) via diagonal mirroring, local search, LP
+      refinement and 340-digit contact-equation solves.
+
+      Both maintained exact routes and packing-witness verify --rational-backend gmp accept
+      both certificates with gross controls refused, and the accepted blind Stage 4 review
+      of 11 December 2026 (lane r1198, PR #1200) independently decided all 298 and 264 unit
+      norms, all wall inequalities and all 44,253 and 34,716 pairs in exact
+      fractions.Fraction arithmetic by both separating edge normals and exact
+      Sutherland–Hodgman polygon clipping with a frozen standard-library clean-room checker,
+      passing 62/62 synthetic self-tests and 90 pre-declared controls per count, confirming
+      both bounds at V3/C3.
+
+      Issue #1198 discloses Claude Opus 5.5 (Anthropic) assistance under Joost de Winter’s
+      direction for the search, optimization, high-precision solution, rational
+      certificates, repository files, checks and figures. Side-only Kaggle leaderboard
+      entries without coordinates are noted as context (Cats and boxes 17.776880389376 at
+      298 and 16.770288527750 at 264; bbarclay6 16.768613161386 at 264). No global
+      optimality, local optimality or rigidity is claimed.
+    scope:
+      n_values:
+      - 264
+      - 298
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Lowers two open upper bounds by more than 1e-3 each with new arrangements
+        descending from T-333: s(298) drops by 1.294e-3 below Kingbird/T-101’s exact
+        10 + (11/2)sqrt(2) ceiling (17.77817459305203 -> 17.776880389306), and s(264) drops
+        by 1.880e-3 below T-355 (16.7721683022601861 -> 16.770288527716), both backed by
+        130-decimal exact rational certificates confirmed at V3/C3 by maintained replays
+        and a clean-room Stage 4 review.
+      scored: '2026-12-11'
+      by: think-79k7 import lane, following the Stage 4 review of 11 December 2026 (PR #1200)
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+      published: '2026-12-11'
+    evidence:
+    - E-de-winter-1198-upper-report
+    - E-de-winter-1198-exact-feasibility
+    - E-de-winter-1198-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/README.md
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/acquisition/claims.json
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n298/n298_exact.json.gz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n298/n298_witness.yaml.gz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n264/n264_exact.json.gz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n264/n264_witness.yaml.gz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/sharp-controls-n264.json
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/sharp-controls-n298.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md
+    - packing/resources/web/de-winter-1198-review-2026-12-11/README.md
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/check-n298.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/check-n264.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/controls-n298.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/controls-n264.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/contraction-n298-T101-vs-issue1198.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/contraction-n264-T355-vs-issue1198.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/identity-n298.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/identity-n264.json
+    controls:
+    - packing/tests/test_upper_bound_reports.py
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/sharp-controls-n264.json
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/sharp-controls-n298.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/selftest.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/controls-n298.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/controls-n264.json
+    notes: >-
+      V3/C3: both maintained exact routes accepted both certificates with gross and sharp
+      controls matching expectations, and the blind Stage 4 clean-room review (PR #1200,
+      lane r1198) independently decided all four data files by two geometric methods in
+      exact fractions.Fraction arithmetic with 62/62 synthetic self-tests and 90
+      pre-declared controls per count.
+
+      Filing account JoostdeWinter641 (distinct from JoostdeWinter, which owns the source
+      repository and commits) is recorded factually per finding F7; credit is attributed to
+      Joost de Winter with T-333 lineage noted. Producer (Claude Opus 5.5) and Stage 4
+      reviewer (lane r1198) share the Claude (Anthropic) system family (finding F8),
+      separated by clean-room code frozen before any source script was read. Adopted as
+      the houses at n = 298 (replacing T-101) and n = 264 (replacing T-355) on 11 December
+      2026.
+    next_rung: >-
+      V4 and C4 require a second adversarial review from a distinct model family and
+      documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md
+      kind: adversarial
+      reviewer: >-
+        Claude AI agent (model tier "fable", reasoning setting unrecorded), the blind
+        Stage 4 mathematical review lane r1198 (think-79k7), finished before the import
+        began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-11'
+      scope: >-
+        Complete finite feasibility of n298_exact.json, n298_witness.yaml, n264_exact.json
+        and n264_witness.yaml at n = 298 and n = 264: every unit-square norm, every wall
+        inequality and all 44,253 and 34,716 pairs by a clean-room standard-library exact
+        checker’s two geometric methods (separating edge normals without distance filter
+        and exact Sutherland–Hodgman clipping), exact JSON/YAML equality, 62/62 synthetic
+        self-tests, 90 pre-declared controls per count, source-checker isolated replays,
+        custody, MIT licence, identity against T-101, T-355, T-346, T-343, T-308, T-370
+        and T-333, and contraction margins / Option D against T-101 and T-355.
+      verdict: accepted
+      covers:
+      - T-390
+
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
 regularized_drawings:
@@ -61091,18 +61240,18 @@ regularized_drawings:
         max_turn_deg: 0.372208
       view: packing/atlas/known-best/regularized/n-263-regularized.yaml.gz
     - n: 264
-      of: T-355
+      of: T-390
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 69
-        max_move: 0.364489
-        max_turn_deg: 1.53444
+        moved: 49
+        max_move: 0.3285099
+        max_turn_deg: 0.232991
       view: packing/atlas/known-best/regularized/n-264-regularized.yaml.gz
     - n: 266
       of: T-119
@@ -61272,6 +61421,20 @@ regularized_drawings:
         max_move: 0.05798928
         max_turn_deg: 0.0431143
       view: packing/atlas/known-best/regularized/n-297-regularized.yaml.gz
+    - n: 298
+      of: T-390
+      by: project
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      side: same
+      identity:
+        basis: measured
+        measured_in: packing/atlas/known-best/regularized/index.json
+        one_to_one: true
+        moved: 28
+        max_move: 0.3718502
+        max_turn_deg: 0.00645792
+      view: packing/atlas/known-best/regularized/n-298-regularized.yaml.gz
     - n: 299
       of: T-369
       by: project

@@ -1268,9 +1268,11 @@ def _sources() -> dict[str, Source]:
         # T-343, Özden's refinement of the packing by Kodaj and JoeGun, housed 264 from 23
         # November until 7 December 2026, when T-346 (Kaelan Yim's compaction) and then
         # T-355 (Joost de Winter's issue 1127 Part 2 rational refinement, 2.775e-9 below
-        # T-346 and 633.09x T-343's contraction margin) moved it on. 264 was T-343's and
-        # T-346's only count, so neither is a source here now.
-        packet_source("T-355", "de-winter-s264-upper-bound-2026-12-02"),
+        # T-346 and 633.09x T-343's contraction margin) housed 264 from 7 December until
+        # 11 December 2026, when T-390 (Joost de Winter's issue 1198 new arrangements at
+        # 298 and 264, descending from T-333) replaced T-101 at 298 and T-355 at 264.
+        # 264 was T-343's, T-346's and T-355's only count, so none is a source here now.
+        packet_source("T-390", "de-winter-1198-n298-n264-2026-12-11"),
         # The pass of 7 December 2026 (think-kfx0) moved 209, 229, 234, 240, 261, 271, 273
         # and 308 to Evan Daniel's eight certificates of issue 1135, T-347 to T-354: seven
         # new arrangements under [Daniel issue 1135 2026-12-05] (refuting 234's conjectured
@@ -1520,7 +1522,7 @@ ADOPTED: dict[int, str] = {
     261: "T-351",
     262: "T-319",
     263: "T-344",
-    264: "T-355",
+    264: "T-390",
     267: "T-134",
     268: "T-331",
     269: "T-297",
@@ -1532,6 +1534,7 @@ ADOPTED: dict[int, str] = {
     293: "T-271",
     295: "T-370",
     297: "T-370",
+    298: "T-390",
     299: "T-369",
     302: "T-193",
     303: "T-278",
@@ -1824,6 +1827,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
             308,
         }
     ),
+    "2026-12-11": frozenset({264, 298}),
 }
 
 

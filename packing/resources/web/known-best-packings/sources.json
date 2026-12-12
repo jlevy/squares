@@ -1795,19 +1795,19 @@
       "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/algebraic/n263.minpoly.json"
     },
     {
-      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/f077f8770257bf3c6e0a313f656aefa1449df6e9/attachments/n264-rational.zip at f077f8770257bf3c6e0a313f656aefa1449df6e9",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7/n264/n264_exact.json at 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7",
       "kind": "packet-derived-facts",
-      "license_status": "CC-BY-SA-4.0",
+      "license_status": "MIT",
       "listed_n": [
         264
       ],
       "n": 264,
-      "path": "resources/web/de-winter-s264-upper-bound-2026-12-02/source/attachments/n264-rational.zip",
+      "path": "resources/web/de-winter-1198-n298-n264-2026-12-11/source/n264/n264_exact.json.gz",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-12-07",
+      "retrieved": "2026-12-11",
       "source_n": 264,
-      "url": "https://github.com/JoostdeWinter/square-packing/blob/f077f8770257bf3c6e0a313f656aefa1449df6e9/attachments/n264-rational.zip"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7/n264/n264_exact.json"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -2064,18 +2064,19 @@
       "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n297.cert"
     },
     {
-      "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
-      "kind": "kingbird-derived-facts",
-      "license_status": "no-express-reuse-terms-found",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7/n298/n298_exact.json at 62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7",
+      "kind": "packet-derived-facts",
+      "license_status": "MIT",
       "listed_n": [
         298
       ],
       "n": 298,
-      "raw_asset_retained": false,
-      "retention_policy": "metadata-and-derived-numerical-facts-only",
-      "retrieved": "2026-08-26",
+      "path": "resources/web/de-winter-1198-n298-n264-2026-12-11/source/n298/n298_exact.json.gz",
+      "raw_asset_retained": true,
+      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retrieved": "2026-12-11",
       "source_n": 298,
-      "url": "https://kingbird.myphotos.cc/packing/square-298.svg"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7/n298/n298_exact.json"
     },
     {
       "attribution": "Joost de Winter, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#299/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",

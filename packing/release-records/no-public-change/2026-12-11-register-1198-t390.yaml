@@ -1,0 +1,41 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/build_known_best_atlas.py
+  - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
+  - packing/devtools/upper_bound_houses.py
+  - packing/devtools/upper_bound_reports.py
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Registers Joost de Winter's issue #1198 exact rational upper-bound packings at n = 298
+  (s(298) <= 17.776880389306, 1.294204e-3 below T-101) and n = 264 (s(264) <=
+  16.770288527716, 1.879775e-3 below T-355) as T-390 (upper-bound, V3/C3, S3, bead
+  think-79k7), retaining the MIT-licensed certificates compressed in
+  packing/resources/web/de-winter-1198-n298-n264-2026-12-11/, adopting both as the
+  standing houses, and admitting exact same-side regularized default views for both.
+  Touches no n = 11 content and changes no novelty count (34 new-by-this-project). Via
+  devtools.compare_paper_renders against origin/main (9ba97bbb7a),
+  paper:n11-optimality-review, paper:n11-threshold-bound-review, and
+  paper:square-packing-methods-survey are byte-identical across all 43 rendered files
+  each, and paper:n11-lower-bounds-explainer updates only the routine register-total
+  count ("389 results" to "390 results"). No PDF is reprinted and no paper version
+  changes.

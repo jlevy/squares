@@ -607,6 +607,9 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         # superseding T-387 at n = 279).
         "T-192",
         "T-387",
+        # T-390 (11 December 2026, #1198, think-79k7) supersedes T-355 at its only count,
+        # n = 264 (1.880e-3 below T-355).
+        "T-355",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets

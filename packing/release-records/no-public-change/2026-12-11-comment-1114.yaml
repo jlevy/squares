@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The record of the author's comment of 11 December 2026 on #1114 changes
+  packing/campaign/result-requests.yaml alone among this paper's inputs: the comment is
+  read into that issue's entry as a not-registered result queued on think-qc5k, with
+  its two asks, read_through, summary and notes. Registers no result and changes no
+  rung. Against origin/main 58d0e57703, devtools.compare_paper_renders rendered
+  paper:square-packing-methods-survey twice with this branch's ledger and once with
+  origin/main's bytes swapped in: 43 files, byte-identical across the three renders.
+  The paper keeps v0.2.7.

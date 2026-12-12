@@ -1,0 +1,65 @@
+[
+ {
+  "name": "c10_13_16_19_h1A_n6_sel0_1_pA.cert",
+  "pos": 9,
+  "cls": "(10,13,16,19)",
+  "cert": "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114b-h1/h1_certs/c10_13_16_19_h1A_n6_sel0_1_pA.cert",
+  "unowned": "10,13,16,19",
+  "expected_sha256": "ea090b021f8edc74103a404d7f1b33c65d1316d11aa06d5cad23016056138289",
+  "recorded_e1check2_s": "53.1"
+ },
+ {
+  "name": "c5_13_14_22_h1A_n6_sel1_2_qHHH.cert",
+  "pos": 14,
+  "cls": "(5,13,14,22)",
+  "cert": "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114b-h1/h1_certs/c5_13_14_22_h1A_n6_sel1_2_qHHH.cert",
+  "unowned": "5,13,14,22",
+  "expected_sha256": "c2a221af96eddd515c1637678f7a43754b7894b9a305aa145c02874e191844d6",
+  "recorded_e1check2_s": "67.6"
+ },
+ {
+  "name": "c7_15_16_19_h1A_n6_sel3_1.cert",
+  "pos": 22,
+  "cls": "(7,15,16,19)",
+  "cert": "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114b-h1/h1_certs/c7_15_16_19_h1A_n6_sel3_1.cert",
+  "unowned": "7,15,16,19",
+  "expected_sha256": "6a7d8f5561e1dfa24d7310d8a168e7ef3dc5743eb68650eb04a17ea4ca3af953",
+  "recorded_e1check2_s": "107.5"
+ },
+ {
+  "name": "c13_14_15_16_h1B_n6_sel0_1_pB2.cert",
+  "pos": 25,
+  "cls": "(13,14,15,16)",
+  "cert": "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114b-h1/h1_certs/c13_14_15_16_h1B_n6_sel0_1_pB2.cert",
+  "unowned": "13,14,15,16",
+  "expected_sha256": "4b4895e84e11ebb0f3a7f264e5cde27f2b81568b4d19bf1e3050d2f5a7fed597",
+  "recorded_e1check2_s": "57.7"
+ },
+ {
+  "name": "c7_10_16_19_h1A_n6_sel2_2_qLL.cert",
+  "pos": 47,
+  "cls": "(7,10,16,19)",
+  "cert": "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114b-h1/h1_certs/c7_10_16_19_h1A_n6_sel2_2_qLL.cert",
+  "unowned": "7,10,16,19",
+  "expected_sha256": "ec009b1ecb75ef95e9f5f901d21669a32fab1cc69e406da71113919c82b960e2",
+  "recorded_e1check2_s": "130.5"
+ },
+ {
+  "name": "c10_13_14_16_h1B_n6_sel0_1_pB2.cert",
+  "pos": 49,
+  "cls": "(10,13,14,16)",
+  "cert": "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114b-h1/h1_certs/c10_13_14_16_h1B_n6_sel0_1_pB2.cert",
+  "unowned": "10,13,14,16",
+  "expected_sha256": "c1088666d8d669c079b04a018c34cd8e7ca9c7bd64f4daf864dcc8b37ff820f4",
+  "recorded_e1check2_s": "58.3"
+ },
+ {
+  "name": "z3_108_113.cert",
+  "pos": 74,
+  "cls": "(10,12,13,19)",
+  "cert": "/tmp/claude-0/-home-user-squares/0a01ddbe-91e2-5d1d-98f8-365093a10337/scratchpad/r1114b-h1/h1_certs/z3_108_113.cert",
+  "unowned": "10,12,13,19",
+  "expected_sha256": "b6b098cbf26e812b08fc69acb61d7245f735b24d9f376ea33d8e2b03e341dcfd",
+  "recorded_e1check2_s": "81.1"
+ }
+]

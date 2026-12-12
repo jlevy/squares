@@ -1962,7 +1962,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         228: "T-368",
         90: "T-338",
         127: "T-341",
-        264: "T-355",
+        264: "T-390",
         305: "T-342",
         210: "T-370",
         272: "T-369",
@@ -1973,6 +1973,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         240: "T-350",
         261: "T-351",
         273: "T-353",
+        298: "T-390",
     }
     before = {
         **houses.ADOPTED,
@@ -2025,8 +2026,9 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
     # 199 was first adopted on 9 November 2026 (T-284), 157 on 11 November 2026 (T-293) and
     # 147 and 90 on 15 November 2026 (T-302, T-303) and 262 on 18 November 2026 (T-319),
     # after this receipt was retained, as was 109 on 21 November 2026 (T-335),
-    # 202 on 22 November 2026 (T-344), and 234 on 7 December 2026 (T-349).
-    for n in (90, 109, 147, 157, 183, 199, 202, 227, 229, 234, 260, 262, 293, 299):
+    # 202 on 22 November 2026 (T-344), 234 on 7 December 2026 (T-349), and 298 on
+    # 11 December 2026 (T-390).
+    for n in (90, 109, 147, 157, 183, 199, 202, 227, 229, 234, 260, 262, 293, 298, 299):
         del before[n]
     assert "183" not in historical["houses"]
     assert "260" not in historical["houses"]
@@ -4656,6 +4658,14 @@ def test_where_the_replaced_lanes_differ_the_margin_is_read_from_the_verified_ce
             "T-101, T-155",
             "[Kingbird]",
             "lies `8.99e-03` above the new side",
+        ),
+        298: (
+            Fraction("4444543648263005692146767432271/250000000000000000000000000000"),
+            "17.77817459305202",
+            "17.77817459305203",
+            "T-101, T-155",
+            "[Kingbird]",
+            "lies `1.29e-03` above the new side",
         ),
     }
     for n, (expected, printed, verified_display, result, source, relation) in differing.items():

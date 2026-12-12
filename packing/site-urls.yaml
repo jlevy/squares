@@ -6763,7 +6763,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-11'
   status: live
 - path: cases/265.html
   canonical: cases/265.html
@@ -7059,7 +7059,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-11'
   status: live
 - path: cases/299.html
   canonical: cases/299.html
@@ -28669,6 +28669,51 @@ urls:
     - packing/resources/web/evand-1194-review-2026-12-11/out/identity.json
     - packing/resources/web/evand-1194-review-2026-12-11/out/post.json
     - docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md
+- path: result/t-390.html
+  canonical: result/t-390.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-11'
+  lastmod: '2026-12-11'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 264
+      - 298
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+      published: '2026-12-11'
+    builds_on: null
+    evidence:
+    - E-de-winter-1198-upper-report
+    - E-de-winter-1198-exact-feasibility
+    - E-de-winter-1198-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/README.md
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/acquisition/claims.json
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n298/n298_exact.json.gz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n298/n298_witness.yaml.gz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n264/n264_exact.json.gz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/source/n264/n264_witness.yaml.gz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/sharp-controls-n264.json
+    - packing/resources/web/de-winter-1198-n298-n264-2026-12-11/receipts/sharp-controls-n298.json
+    - packing/devtools/upper_bound_reports.py
+    - docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md
+    - packing/resources/web/de-winter-1198-review-2026-12-11/README.md
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/check-n298.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/check-n264.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/controls-n298.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/controls-n264.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/contraction-n298-T101-vs-issue1198.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/contraction-n264-T355-vs-issue1198.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/identity-n298.json
+    - packing/resources/web/de-winter-1198-review-2026-12-11/out/identity-n264.json
 - path: results.html
   canonical: results.html
   kind: page

@@ -15480,6 +15480,33 @@ sources:
     source checkers (verify_exact.py, verify_sym.py) were replayed separately. MIT-licensed
     s209_1204_sym.minpoly.json (100,544 bytes) is retained compressed in
     resources/web/evand-1194-n209-exact-2026-12-11/.
+- id: de-winter-1198-n298-n264-2026-12-11
+  title: Joost de Winter’s packings of 298 and 264 unit squares, issue 1198
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/62fed1f2ab4a624ecc4fc4f0db9eb818a98643c7
+  local: resources/web/de-winter-1198-n298-n264-2026-12-11/
+  source_key: '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
+  scope:
+    n_values:
+    - 264
+    - 298
+  reviewed: '2026-12-11'
+  source_date: '2026-12-11'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-1198-n298-n264-2026-12-11/acquisition/claims.json
+  evidence:
+  - E-de-winter-1198-upper-report
+  - E-de-winter-1198-exact-feasibility
+  - E-de-winter-1198-review-exact-feasibility
+  notes: >-
+    T-390 records both exact finite upper bounds (n = 298 and n = 264) with a complete
+    maintained replay, sharp controls and an accepted blind clean-room Stage 4 review
+    (PR #1200). Both packings descend from T-333 (n = 299) and are new arrangements
+    against the register at 298 (1.294e-3 below T-101) and 264 (1.880e-3 below T-355),
+    MIT licensed at pin 62fed1f. Filing account JoostdeWinter641 noted per finding F7.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15
@@ -15871,11 +15898,11 @@ selected_overrides:
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-11-22 (T-344).
 - n: 264
-  source_id: de-winter-s264-upper-bound-2026-12-02
-  value: '16.7721683022601861'
-  evidence: E-de-winter-1127-n264-certificate-report
+  source_id: de-winter-1198-n298-n264-2026-12-11
+  value: '16.7702885277151732'
+  evidence: E-de-winter-1198-upper-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
-    a replay here and an accepted review, adopted on 2026-12-07 (T-355).
+    a replay here and an accepted review, adopted on 2026-12-11 (T-390).
 - n: 266
   source_id: evand-new-arrangements-2026-10-07
   value: '16.823028750756475970708783711254'
@@ -15948,6 +15975,12 @@ selected_overrides:
   evidence: E-geiserx-1037-original-report
   reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
     a replay here and an accepted review, adopted on 2026-12-07 (T-370).
+- n: 298
+  source_id: de-winter-1198-n298-n264-2026-12-11
+  value: '17.7768803893052212'
+  evidence: E-de-winter-1198-upper-report
+  reason: The smallest validated exact side the register holds at this count, confirmed at V3/C3 by
+    a replay here and an accepted review, adopted on 2026-12-11 (T-390).
 - n: 299
   source_id: de-winter-1063-enclosures-2026-11-21
   value: '17.79363699174304059'
@@ -16923,7 +16956,7 @@ superseded_reports:
 - n: 264
   source_id: evand-square-packing-2026-10-05
   value: '16.778174593052022768577069729084'
-  superseded_by: de-winter-s264-upper-bound-2026-12-02
+  superseded_by: de-winter-1198-n298-n264-2026-12-11
   reason: Certifies the catalogue's packing at a side 2.8e-15 above the one it prints, which stays
     the report; since 2026-10-06 it is the verified upper bound, rounded up at the printed precision
     (T-101).
@@ -17097,7 +17130,7 @@ superseded_reports:
 - n: 298
   source_id: evand-square-packing-2026-10-05
   value: '17.778174593052022768587069729084'
-  superseded_by: kingbird-current
+  superseded_by: de-winter-1198-n298-n264-2026-12-11
   reason: Certifies the catalogue's packing at a side 2.8e-15 above the one it prints, which stays
     the report; since 2026-10-06 it is the verified upper bound, rounded up at the printed precision
     (T-101).
@@ -17983,8 +18016,8 @@ superseded_reports:
   source_id: dostashev-records-2026-10-12
   value: '16.7747351323878329'
   reason: The house from 2026-10-12 until 2026-10-16; its certificate stays retained and verified,
-    and T-355's exact side is smaller.
-  superseded_by: de-winter-s264-upper-bound-2026-12-02
+    and T-390's exact side is smaller.
+  superseded_by: de-winter-1198-n298-n264-2026-12-11
 - n: 271
   source_id: couzo-certificates-2026-10-12-in-corpus
   value: '16.9489923564512057'
@@ -18667,8 +18700,8 @@ superseded_reports:
   source_id: mishapolk-kkt-refinements-2026-10-14
   value: '16.77473513238783285'
   reason: The house from 2026-10-16 until 2026-11-16; its certificate stays retained and verified,
-    and T-355's exact side is smaller.
-  superseded_by: de-winter-s264-upper-bound-2026-12-02
+    and T-390's exact side is smaller.
+  superseded_by: de-winter-1198-n298-n264-2026-12-11
 - n: 305
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '17.95046648213771228'
@@ -18835,8 +18868,8 @@ superseded_reports:
   source_id: joegun-upper-bounds-2026-11-16
   value: '16.7738075980019989'
   reason: The house from 2026-11-16 until 2026-11-23; its certificate stays retained and verified,
-    and T-355's exact side is smaller.
-  superseded_by: de-winter-s264-upper-bound-2026-12-02
+    and T-390's exact side is smaller.
+  superseded_by: de-winter-1198-n298-n264-2026-12-11
 - n: 263
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '16.73316600789937898'
@@ -18847,8 +18880,8 @@ superseded_reports:
   source_id: ozden-s264-upper-bound-2026-11-23
   value: '16.7721683050405464'
   reason: The house from 2026-11-23 until 2026-12-07; its certificate stays retained and verified,
-    and T-355's exact side is smaller.
-  superseded_by: de-winter-s264-upper-bound-2026-12-02
+    and T-390's exact side is smaller.
+  superseded_by: de-winter-1198-n298-n264-2026-12-11
 - n: 209
   source_id: pingyou-pr574-certificates-2026-10-13
   value: '14.94622322644645106'
@@ -18895,8 +18928,8 @@ superseded_reports:
   source_id: yim-s264-upper-bound-2026-12-01
   value: '16.7721683050355246'
   reason: Adopted on 2026-12-07 and superseded the same day by T-355; its certificate stays retained
-    and verified, and T-355's exact side is smaller.
-  superseded_by: de-winter-s264-upper-bound-2026-12-02
+    and verified, and T-390's exact side is smaller.
+  superseded_by: de-winter-1198-n298-n264-2026-12-11
 - n: 228
   source_id: ozden-s228-upper-bound-2026-11-18
   value: '15.5960431166317666'
@@ -18993,6 +19026,12 @@ superseded_reports:
   reason: The house from 2026-11-18 until 2026-12-07; its certificate stays retained and verified,
     and T-369's exact side is smaller.
   superseded_by: de-winter-1063-enclosures-2026-11-21
+- n: 264
+  source_id: de-winter-s264-upper-bound-2026-12-02
+  value: '16.7721683022601861'
+  reason: The house from 2026-12-07 until 2026-12-11; its certificate stays retained and verified,
+    and T-390's exact side is smaller.
+  superseded_by: de-winter-1198-n298-n264-2026-12-11
 beyond_horizon_claims:
 - n: 327
   source_id: couzo-extended-range-reports-2026-10-08

@@ -1,0 +1,54 @@
+{
+ "b1": {
+  "board_file_equals_boards_json_and_marks_distinct": true,
+  "bytes_max": 10806412,
+  "bytes_total": 50043756363,
+  "cases": 13755,
+  "clean_room": {
+   "cases": 0,
+   "counts_equal_e1check": 0,
+   "cpu_own_max_s": 0,
+   "interpreters": {},
+   "positions_min_max": null,
+   "used_disjoint": 0,
+   "verdict": {},
+   "verdict_equals_e1check": 0
+  },
+  "cpu_driver_s": 258.8,
+  "cpu_e1check_max_s": 10.85,
+  "cpu_e1check_s": 24250.6,
+  "cpu_engine_max_s": 12.45,
+  "cpu_engine_s": 6974.3,
+  "cpu_own_s": 0,
+  "cuts_total": 1229685242,
+  "digest_equal": 13755,
+  "distinct_unowned": 13755,
+  "e1check_names_unowned": 13755,
+  "e1check_used_disjoint": 13755,
+  "e1check_verdict": {
+   "ACCEPT": 13755
+  },
+  "engine_result": {
+   "EXCLUDED": 13755
+  },
+  "files": [
+   "b1-first-pass-kept.jsonl",
+   "second-pass.jsonl"
+  ],
+  "first_start": "2026-12-11T17:06:27Z",
+  "last_end": "2026-12-11T20:16:18Z",
+  "levels": {
+   "0": 13709,
+   "1": 40,
+   "2": 6
+  },
+  "positions_min_max": [
+   0,
+   13754
+  ],
+  "regenerated": 13755,
+  "runs_ended": 8,
+  "runs_started": 11,
+  "with_split": 6
+ }
+}

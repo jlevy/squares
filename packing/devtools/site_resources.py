@@ -499,7 +499,9 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "Kodaj and JoeGun\u2019s arrangement is replayed and reviewed as T-336 "
             "and now supplies the house at 305. A rational refinement at 264 (#1127 "
             "Part 2, CC BY-SA 4.0 packing data), 2.78e-9 below T-343 and 2.775e-9 "
-            "below T-346, is replayed, reviewed and adopted as T-355."
+            "below T-346, is replayed, reviewed and adopted as T-355. New arrangements "
+            "at 298 and 264 descending from T-333 (#1198, MIT), 1.294e-3 below T-101 "
+            "and 1.880e-3 below T-355, are replayed, reviewed and adopted as T-390."
         ),
     ),
     (

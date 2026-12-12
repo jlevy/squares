@@ -1,0 +1,47 @@
+{
+ "board": "1113_200",
+ "side": "1113/200",
+ "marks": 30,
+ "sets": 27405,
+ "orbits": 13755,
+ "table_rows_mapped": 13755,
+ "table_defects": [],
+ "result_lines": 13760,
+ "counted_orbits": 13755,
+ "digest_equal": 13755,
+ "digest_differs": [],
+ "digest_differs_count": 0,
+ "rejects": [
+  "3,9,20,26",
+  "0,3,22,28",
+  "4,6,12,13",
+  "2,11,12,27",
+  "2,6,20,26"
+ ],
+ "rejects_count": 5,
+ "counted_twice": [],
+ "counted_twice_count": 0,
+ "not_counted_lines": [],
+ "not_counted_lines_count": 0,
+ "foreign_lines": [],
+ "foreign_lines_count": 0,
+ "missing_count": 0,
+ "missing_first_in_order": [],
+ "longest_complete_prefix_of_order": 13755,
+ "clean_room": {
+  "ACCEPT": 0,
+  "REJECT": 0,
+  "other": 0,
+  "counts_compared": 0,
+  "counts_equal": 0,
+  "by_interpreter": {}
+ },
+ "clean_room_disagreements": [],
+ "cpu_seconds": {
+  "cpu_engine_s": 6976.6,
+  "cpu_e1check_s": 24251.1,
+  "cpu_own_s": 0.0
+ },
+ "cpu_hours_total": 8.674,
+ "verdict": "BOARD_INCOMPLETE"
+}

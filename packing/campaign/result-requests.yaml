@@ -40708,8 +40708,12 @@ issues:
       each in strict form and independent of the first. The certificates are per-case
       proof trees over thirty marks, replayed in exact arithmetic, with a Lean 4
       formalization. His comment of 27 November reports every Lean fact compiled and
-      the replay command passed for all 13,755 cases.
-    read_through: '2026-11-27T19:39:50Z'
+      the replay command passed for all 13,755 cases. His comment of 11 December
+      answers the stage 4 review of 2 December finding by finding at a later commit,
+      and asks that the verification rung of the exact value be reconsidered and that
+      board 1113/200 be replayed. The stage 4 re-review of 11 December reads the response
+      and replays that board with the author's code; T-384 is unchanged at V0/C1.
+    read_through: '2026-12-11T22:48:37Z'
     results:
     - key: n26-exact-value
       claim: >-
@@ -40737,7 +40741,79 @@ issues:
       register:
       - T-384
       bead: think-ie0h
-    beads: [think-ie0h, think-i6g0]
+    - key: review-response-2026-12-11
+      claim: >-
+        The author's answer to the stage 4 review of 2 December 2026, at
+        MichaelLLi/packing-26-unit-squares 249c2d997b7611b0a71c18b5749911c8e713a864, tag
+        h1-trees-2026-12-11, whose docs/RESPONSE_TRACKER_REVIEW_2026-12-02.md answers
+        findings F1 to F8 and questions 1 to 8. The comment reports: the 177 stored tree
+        certificates of agent h1 that the side argument uses published as assets of the
+        release of that tag (two archives of 1.37 GB unpacking to 8.49 GB, with a digest
+        list equal to recheck/trees_e1check2.csv); the 83 problem files and their grid
+        scripts; a fresh-clone replay of 34 trees (16 regenerated, 18 read) with the
+        recorded digests and 82 containment leaves verified; the build log of
+        Final/S26.lean with the output of #print axioms s26 (propext, Classical.choice,
+        Quot.sound and 14,113 native_decide axioms, no sorryAx) and a build receipt; a
+        script that rebuilds exclusion facts, two rebuilt on a Windows PC with the
+        recorded .olean digests; a table of the certificate each Lean fact was compiled
+        from, differing from the case table in 92 cases; 408 cases with a split (893
+        splits) where the earlier figure was 404; the 381 leaf-domain files of f1 and 3,102
+        leaves over the 51 side cases; a test of the 30 board marks; and replay costs of
+        15.1, 14.9 and 39.1 CPU-hours for boards 1113/200, 279/50 and 28/5, counting one
+        accepted record per case, with about 82 CPU-hours for the exact value. It knows of
+        no replay by a third party, and that all authors and the reviewer are models of
+        one family stands as a limit.
+      source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
+      not_registered: >-
+        No new bound, packing or value: an answer to the review of the four claims this
+        entry maps to T-384, supplying inputs and records. The stage 4 re-review of 11
+        December (docs/project/reviews/review-2026-12-11-li-1114-response.md, receipts in
+        packing/resources/web/li-1114-response-review-2026-12-11/) read it at this commit:
+        findings F1, F2, F4, F5, F6 and F7 closed, F1 as to publication and F7 for the
+        files; F3 answered by records read and counted with no Lean fact built here; F8,
+        one model family, stands. It replayed board 1113/200 with the author's code. The
+        review registers nothing and sets no rung: T-384 stays V0/C1, and what the
+        evidence supports under the record's rules is the owner's to decide, on the seven
+        questions the review puts to the owner. think-qc5k owns the import: the watch
+        read of 11 December 2026 found the repository at this commit with both cited
+        commits as ancestors and the one file the record pins by digest unchanged.
+      queued: true
+      bead: think-qc5k
+    asks:
+    - what: >-
+        Reconsider the verification rung of the exact value under the rule for producer
+        builds, now that the trees of h1 are published and the build log and receipt are
+        in the release.
+      state: queued
+      source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
+      note: >-
+        From the comment of 2026-12-11T16:45:40Z. Nothing is decided by recording it:
+        T-384 stays at V0/C1, and whether a rung moves is the owner's decision after the
+        response is reviewed. The re-review of 11 December has reported
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md) and the follow-up of
+        22:48:37Z says the rung is unchanged for now and the maintainer's decision; the
+        ask stays queued for the owner.
+      bead: think-qc5k
+    - what: >-
+        Replay board 1113/200, which by the author's records takes 15.1 CPU-hours and so
+        fits within the project's compute policy.
+      state: done
+      source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
+      note: >-
+        From the comment of 2026-12-11T16:45:40Z. The re-review of 11 December
+        (docs/project/reviews/review-2026-12-11-li-1114-response.md, section B1; receipts
+        in packing/resources/web/li-1114-response-review-2026-12-11/) ran the replay with
+        the author's code: all 13,755 certificates regenerated with his engine, each with
+        the SHA-256 of his case table and accepted by his e1check, in 8.7 CPU-hours here.
+        Five cases are counted from a second pass, after a fault of the reviewer's own
+        driver spoiled five lines of the first, under a rerun rule committed before the
+        reruns. A separately written checker accepted a sample of 756 cases with equal
+        cut counts. The follow-up of 22:48:37Z reported it to the author. The ask was for
+        a replay and is done as that; it is a replay with the producer's code and sets no
+        rung. Whether it stands as complete with five cases from a second pass, and what
+        it is recorded as, are the owner's (the review's questions 1 to 3).
+      bead: think-qc5k
+    beads: [think-ie0h, think-i6g0, think-qc5k]
     answer_bead: think-ie0h
     replies:
     - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7336235906
@@ -40779,6 +40855,19 @@ issues:
         confirmation: C1
         status: reviewed
         position: current
+    - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7628709604
+      date: '2026-12-11'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: review-response-2026-12-11
+      beads: [think-qc5k]
+    - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7637596014
+      date: '2026-12-11'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: review-response-2026-12-11
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin by the issue: MichaelLLi/packing-26-unit-squares at
@@ -40793,6 +40882,67 @@ issues:
       nine cases' tree certificates and about 84 GB of compiled Lean facts are not in
       the repository. The issue's own limits: no human check, native_decide facts, one
       model family for all programs. The record holds T-233, s(26) >= 1111/200.
+
+      The author's comment of 2026-12-11T16:45:40Z
+      (https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359), the fourth
+      on the issue, was read into the entry on 11 December 2026 (think-81ir). It thanks
+      the project for the review of 2 December and the registration as T-384, and points
+      at commit 249c2d9, tag h1-trees-2026-12-11 (an annotated tag whose target is
+      249c2d997b7611b0a71c18b5749911c8e713a864, the repository's head, by git ls-remote
+      on 11 December). The watch read of that day had already found the commit, before
+      the comment was posted, and opened think-qc5k for its import; think-ie0h, the
+      original import under another session, is unchanged and stays the answer bead.
+      The response is the result review-response-2026-12-11, not registered and queued
+      on think-qc5k, and the comment's two asks are queued there. The comment restates
+      the earlier release's costs for the lower boards as 28.0, 29.7 and 69.1 CPU-hours,
+      where the issue body gives 69.6, and says they counted cases that ran twice.
+      Recording it decides nothing: no rung, register entry, frontier row or claim
+      changes, and no reply is recorded here, the acknowledgement being drafted for the
+      coordinator to post.
+
+      Two replies of 11 December followed and are recorded under replies (think-6jkr).
+      The acknowledgement (issuecomment-7628709604, 17:21:49Z) states what the comment
+      reports at 249c2d9, tag h1-trees-2026-12-11: the 177 tree certificates of h1 as
+      release assets with their digest list, the 83 problem files and grid scripts, the
+      fresh-clone replay of 34 trees, the build log and receipt for Final/S26.lean, the
+      fact-rebuild script, the corrected count of 408 cases with a split, and the replay
+      costs of 15.1, 14.9 and 39.1 CPU-hours for the three lower boards. It says the two
+      commits the record cites are ancestors of the new head and that
+      independent_check/e1check.cpp is unchanged there, records the two requests as
+      open, and names think-qc5k. It says nothing of the response had been checked,
+      that T-384 stood at V0/C1, that a re-review was starting and would attempt the
+      replay of board 1113/200 within the cap of 40 CPU-hours per item, and that any
+      change of rung is the maintainer's decision, with no outcome or date promised.
+      The follow-up (issuecomment-7637596014, 22:48:37Z) links the re-review,
+      docs/project/reviews/review-2026-12-11-li-1114-response.md, and gives its cost as
+      about 20 CPU-hours, the item standing at about 29 of 40 with the first review. On
+      board 1113/200 it reports the replay complete with the author's code: all 13,755
+      certificates regenerated with his engine, each with the SHA-256 of his case table
+      and accepted by his e1check, in 8.7 CPU-hours, with five cases counted from a
+      second pass after a fault in the reviewer's own driver spoiled five lines of the
+      first, the rerun rule committed before the reruns; and a separately written
+      checker accepting a sample of 756 cases (5.5 percent) with cut counts equal to
+      e1check's. On the findings of 2 December it reports F1 closed as to publication
+      (both archives and all 177 files match the published digests; e1check2 accepts 33
+      files and the separate checker four; the other 144 read for digests only), F2
+      closed (83 files; six trees regenerate with the recorded digests; all seven grid
+      rules reproduce their grids), F3 partly closed and read only (14,116 axioms and no
+      sorryAx in the log; no Lean fact built here; the receipt says the build was not a
+      clean single-machine build), F4 closed (13,704 facts counted; six of the 92
+      regenerated and accepted by both checkers), F5 closed (408 cases with splits, 893
+      splits), F6 closed (3,666 of 3,666 leaves verified), F7 closed for the files, and
+      F8 standing: source, response and both reviews are by models of one family. It
+      says T-384 is unchanged for now and that whether the verification rung moves, for
+      the 1113/200 bound or for the exact value, is the maintainer's decision. Open with
+      the author: the follow-up asks four questions, from which commit the Lean facts and
+      the final file were built, whether one recorded run can compile the whole closure
+      on one machine with its log, whether any h1 tree has been regenerated since the
+      response, and whether the 15.1 CPU-hour figure is CPU time or summed wall time; no
+      answer is on the issue at this read. None is recorded under awaiting_author: they
+      bear on the owner's decision about the rung and change no credit, lineage or
+      pinned file of the record. The replay ask is done as a replay; the rung ask stays
+      queued for the owner. No rung, register entry, frontier row, claim, witness or
+      result changes.
   - number: 1115
     title: 'n=18 case exclusion with 16 axis-parallel squares and two tilts of at least 36°'
     author: zengxiaohan66-ui
@@ -42390,7 +42540,8 @@ issues:
     title: 's(209): exact algebraic side (degree 8) and an exactly four-fold symmetric configuration for T-347: registration request'
     author: evand
     opened: '2026-12-11'
-    state: open
+    state: closed
+    closed: '2026-12-11'
     kind: result-report
     triage: done
     summary: >-
@@ -42403,7 +42554,7 @@ issues:
       arrangement nor global optimality is claimed, and T-347 remains the standing
       rational house at n = 209. Claude (Claude Code / Claude Fable 5.2) assistance is
       disclosed by CREDITS.md and the commit trailer.
-    read_through: '2026-12-11T04:47:05Z'
+    read_through: '2026-12-11T11:30:45Z'
     results:
     - key: n209-t347-degree-8-exact-side
       claim: >-
@@ -42438,6 +42589,16 @@ issues:
       reported:
       - result: n209-t347-degree-8-exact-side
       beads: [think-9u52]
+    - url: https://github.com/jlevy/squares/issues/1194#issuecomment-7618986417
+      date: '2026-12-11'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n209-t347-degree-8-exact-side
+        id: T-389
+        verification: V3
+        confirmation: C3
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: evand/square-packing at 412e53061de276471314532b26aeb777939f2f20
@@ -42494,23 +42655,43 @@ issues:
       s209_1204_sym.minpoly.json (100,544 bytes) was retained compressed in
       packing/resources/web/evand-1194-n209-exact-2026-12-11/ and registered as T-389
       (exact-side, V3/C3, S3, think-9u52), leaving T-347 as the standing rational house.
-      The Stage 7 final reply will be posted after merge and live deployment.
+      The final comment of 11 December (issuecomment-7618986417, 11:30:45Z) states T-389
+      at V3/C3, exact-side, confirmed, independent-implementation, S3, as registered in
+      pull request #1203 and live at squaremath.org/result/t-389.html and
+      squaremath.org/cases/209.html, and lists what the stage 4 review of pull request
+      #1196 verified: the irreducible degree-8 polynomials, all 836 wall conditions and
+      21,736 pairs in Q[t]/(f_8), the exact quarter turn with 52 orbits of four and the
+      centre square, and the relation to T-347's regularized view, with T-347 the
+      standing house and the upper bounds unchanged. It names no bead and no evidence
+      entry and states no position, and GitHub shows the issue closed at 11:30:46Z.
+      Read against the register, the comment as posted differs in three places. It
+      reads "($ Galois group)" where the register gives the Galois group S_8, and
+      "(.4941 \times 10^{-19}$ below T-347's rational side" where the register gives
+      1.494132244130133609e-19: the symbol and the leading digit are missing from the
+      posted text. It says "exact match with T-347's regularized view", where the
+      register says the exact form realizes that view, within 5.12e-19 of the project's
+      and 2.05e-19 of the source's, with the same 576 pair contacts and 56 wall
+      contacts. The comment is recorded as posted; nothing was posted or edited by this
+      read.
   - number: 1198
     title: Lowered upper bounds for n = 298 and n = 264
     author: JoostdeWinter641
     opened: '2026-12-11'
-    state: open
+    state: closed
+    closed: '2026-12-11'
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
-      The issue, with credit name Joost de Winter (Delft University of Technology),
-      reports two upper bounds from exact rational packings: s(298) <= 17.776880389306,
-      about 0.001294 below the register's value from the Kingbird catalogue, and
-      s(264) <= 16.770288527716, about 0.00188 below T-355. It describes both as new
-      arrangements, the 298 one descending from T-333's 299-square packing and the 264
-      one built from an earlier stage of it, with no optimality proved. Claude Opus 5.5
-      (Anthropic) is credited with AI assistance.
-    read_through: '2026-12-11T07:41:12Z'
+      Joost de Winter's (Delft University of Technology) two exact rational packings
+      lowering the upper bounds at n = 298 (s(298) <= 17.776880389306, 0.001294204
+      below T-101) and n = 264 (s(264) <= 16.770288527716, 0.001879775 below T-355)
+      are confirmed clean-room at V3/C3 (S3) by the blind Stage 4 review of 11
+      December 2026, independently re-certified through sqpack exact routes, adopted
+      as the new standing houses with regularized default views at the exact same
+      sides, and registered as T-390 (upper-bound). Both are new arrangements
+      descending from T-333 with no optimality proved. Claude Opus 5.5 (Anthropic) is
+      credited with AI assistance.
+    read_through: '2026-12-11T12:58:32Z'
     results:
     - key: n298-rational-certificate
       claim: >-
@@ -42518,34 +42699,24 @@ issues:
         n298/n298_exact.json, which the issue puts 0.001294 below the register's
         17.77817459305202.
       source: body
-      not_registered: >-
-        Triage is pending and the folder is pinned, not retained. The stage 4 review of
-        11 December
-        (docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md,
-        receipts in packing/resources/web/de-winter-1198-review-2026-12-11/) accepts the
-        bound, its findings all notes: it decided the 298 squares, the walls and all
-        44,253 pairs in exact rational arithmetic with a clean-room checker, and replayed
-        the source's verify_exact.py and check_area.py. The import waits on the owner's
-        decisions on credit and scoring (think-79k7).
-      queued: true
-      bead: think-79k7
+      register:
+      - T-390
+      evidence:
+      - E-de-winter-1198-upper-report
+      - E-de-winter-1198-exact-feasibility
+      - E-de-winter-1198-review-exact-feasibility
     - key: n264-rational-certificate
       claim: >-
         s(264) <= 16.770288527716, rounded upward at 12 places from the rational side of
         n264/n264_exact.json, which the issue puts 0.00188 below the register's
         16.7721683022601861.
       source: body
-      not_registered: >-
-        Triage is pending and the folder is pinned, not retained. The stage 4 review of
-        11 December
-        (docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md,
-        receipts in packing/resources/web/de-winter-1198-review-2026-12-11/) accepts the
-        bound, its findings all notes: it decided the 264 squares, the walls and all
-        34,716 pairs in exact rational arithmetic with a clean-room checker, and replayed
-        the source's verify_exact.py and check_area.py. The import waits on the owner's
-        decisions on credit and scoring (think-79k7).
-      queued: true
-      bead: think-79k7
+      register:
+      - T-390
+      evidence:
+      - E-de-winter-1198-upper-report
+      - E-de-winter-1198-exact-feasibility
+      - E-de-winter-1198-review-exact-feasibility
     beads: [think-79k7, think-mc26]
     answer_bead: think-79k7
     replies:
@@ -42565,6 +42736,23 @@ issues:
       - result: n298-rational-certificate
       - result: n264-rational-certificate
       beads: [think-79k7]
+    - url: https://github.com/jlevy/squares/issues/1198#issuecomment-7621221726
+      date: '2026-12-11'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n298-rational-certificate
+        id: T-390
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n264-rational-certificate
+        id: T-390
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Filing account: this issue was opened by the GitHub account JoostdeWinter641. Every
@@ -42647,4 +42835,29 @@ issues:
       think-79k7, waits on the maintainer's decisions about credit and scoring. Open
       with the author: the follow-up asks for a short confirmation from the account
       JoostdeWinter that JoostdeWinter641 is also theirs; no answer is on the issue at
-      this read, and the question of credit stays the owner's.
+      this read, and the question of credit stays the owner's. Later on 11 December the
+      MIT-licensed source certificates were retained compressed in
+      packing/resources/web/de-winter-1198-n298-n264-2026-12-11/, re-certified through
+      sqpack exact routes with sharp controls, adopted as the new standing houses at
+      n = 264 and n = 298 with same-side regularized default views, and registered as
+      T-390 (upper-bound, V3/C3, S3, think-79k7). The final comment of 11 December
+      (issuecomment-7621221726, 12:58:32Z) states T-390 at V3/C3, upper-bound, confirmed,
+      independent-implementation, S3, as registered in pull request #1205, adopted as the
+      new houses at 264 and 298 with regularization at the same sides, and live at
+      squaremath.org/result/t-390.html, squaremath.org/cases/264.html and
+      squaremath.org/cases/298.html. It gives s(264) <= 16.770288527716 as 1.88e-3 below
+      T-355 and s(298) <= 17.776880389306 as 1.29e-3 below "Kingbird T-101", and says
+      both certificates passed the clean-room exact rational verification of pull request
+      #1200 and the maintained exact verification with sharp controls. It names no bead
+      and no evidence entry, and GitHub shows the issue closed at 12:58:34Z. Read against
+      the register, two things differ. Its counts of "4-contact axis-aligned squares",
+      18 to 123 at 264 and 67 to 146 at 298, are stated nowhere on main in those words:
+      they equal the green count less the light count of the house shades in
+      packing/atlas/known-best/regularized/index.json before and after the
+      regularization (164 - 146 and 166 - 43 at 264; 194 - 127 and 195 - 49 at 298).
+      And where it measures 298 from "Kingbird T-101", the register measures from
+      T-101's verified ceiling 17.77817459305203 of the catalogue's 10 + (11/2)sqrt(2).
+      It does not return to the follow-up's question whether the account
+      JoostdeWinter641 is the author's, which no comment on the issue has answered; all
+      three comments on the issue are the maintainer's. The comment is recorded as
+      posted; nothing was posted or edited by this read.

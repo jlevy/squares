@@ -1,0 +1,42 @@
+{
+ "verdict": "TALLY_CONTROLS_AS_EXPECTED",
+ "case_changed": "5,14,15,21",
+ "rows": [
+  {
+   "variant": "as_they_are",
+   "verdict": "BOARD_COMPLETE",
+   "counted_orbits": 13755,
+   "missing_count": 0,
+   "rejects_count": 0,
+   "counted_twice_count": 0,
+   "as_expected": true
+  },
+  {
+   "variant": "removed",
+   "verdict": "BOARD_INCOMPLETE",
+   "counted_orbits": 13754,
+   "missing_count": 1,
+   "rejects_count": 0,
+   "counted_twice_count": 0,
+   "as_expected": true
+  },
+  {
+   "variant": "reject",
+   "verdict": "BOARD_INCOMPLETE",
+   "counted_orbits": 13754,
+   "missing_count": 1,
+   "rejects_count": 1,
+   "counted_twice_count": 0,
+   "as_expected": true
+  },
+  {
+   "variant": "twice",
+   "verdict": "BOARD_INCOMPLETE",
+   "counted_orbits": 13755,
+   "missing_count": 0,
+   "rejects_count": 0,
+   "counted_twice_count": 1,
+   "as_expected": true
+  }
+ ]
+}

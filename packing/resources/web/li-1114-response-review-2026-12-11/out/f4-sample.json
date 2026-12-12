@@ -1,0 +1,50 @@
+[
+ {
+  "unowned": "0,22,24,28",
+  "lean_certificate_sha256": "ad62e5a3fb3106f103def0669831877b890d2787fc20aa9441285e232905f14c",
+  "case_table_certificate_sha256": "aff07a402d4d43565044fb6d96fa8e2607bb451cdfec0958a7607491f2a8c2a2",
+  "lean_certificate_source": "c5 manifest class_id 3445 (engine_c5v3, u128 n60)",
+  "e1check_on_lean_certificate": "ACCEPT, records/independent_checker_L0.zip:e2/L0/out/c5s_p10.jsonl class_id=3445",
+  "e1check_on_case_table_certificate": "ACCEPT, records/independent_checker_L0.zip:e1/out/c4L0135055_p25.jsonl idx=3445"
+ },
+ {
+  "unowned": "1,6,22,24",
+  "lean_certificate_sha256": "2e689d7579fb840c74765a64e171215e53dec9616970627a2481232f73b6eaad",
+  "case_table_certificate_sha256": "66f50d6687e9d5ff97b4585274d5ca14c8afbf96ebb31f1fd40ad237f935a455",
+  "lean_certificate_source": "c5 manifest class_id 4831 (engine_c5v3, u128 n60)",
+  "e1check_on_lean_certificate": "ACCEPT, records/independent_checker_L0.zip:e2/L0/out/c5s_p4.jsonl class_id=4831",
+  "e1check_on_case_table_certificate": "ACCEPT, records/independent_checker_L0.zip:e1/out/c4L0135055_p26.jsonl idx=4831"
+ },
+ {
+  "unowned": "1,11,22,24",
+  "lean_certificate_sha256": "c7a377ff16dbe99b0cfd26929f7ec99bc7d9e2187ee008cd515d232b2ca6d168",
+  "case_table_certificate_sha256": "875f1c98e642f33e1ec05adbcefe452569fb688b114f1f522c0c4d7b1378cade",
+  "lean_certificate_source": "c5 manifest class_id 5658 (engine_c5v3, u128 n60)",
+  "e1check_on_lean_certificate": "ACCEPT, records/independent_checker_L0.zip:e2/L0/out/c5s_p28.jsonl class_id=5658",
+  "e1check_on_case_table_certificate": "ACCEPT, records/independent_checker_L0.zip:e1/out/c4L0135055_p28.jsonl idx=5658"
+ },
+ {
+  "unowned": "1,12,17,23",
+  "lean_certificate_sha256": "1a7db1ecac481bcd4129186f5ba808fc14070159d004fad682d8be834976ea85",
+  "case_table_certificate_sha256": "22292722bfc4c971c08f6d8510495d8f1d728982fc395cf6f34ec743ed327de6",
+  "lean_certificate_source": "c5 manifest class_id 5731 (engine_c5v3, u128 n60)",
+  "e1check_on_lean_certificate": "ACCEPT, records/independent_checker_L0.zip:e2/L0/out/c5s_p28.jsonl class_id=5731",
+  "e1check_on_case_table_certificate": "ACCEPT, records/independent_checker_L0.zip:e1/out/c4L0135055_p9.jsonl idx=5731"
+ },
+ {
+  "unowned": "2,9,15,23",
+  "lean_certificate_sha256": "33cbbe4913ed6e2086176a93208ff43fe64f885ed6addbfa2cc211b6052fd80b",
+  "case_table_certificate_sha256": "7e57deaf7d4d7835432d4fac11c97b5abc20753a4361715106d0745a644ffb1e",
+  "lean_certificate_source": "c5 manifest class_id 7639 (engine_c5v3, u128 n60)",
+  "e1check_on_lean_certificate": "ACCEPT, records/independent_checker_L0.zip:e2/L0/out/c5s_p22.jsonl class_id=7639",
+  "e1check_on_case_table_certificate": "ACCEPT, records/independent_checker_L0.zip:e1/out/c4L0135055_p18.jsonl idx=7639"
+ },
+ {
+  "unowned": "7,12,17,22",
+  "lean_certificate_sha256": "b49ca8e3c7005076a676c7057826394d1c83935b1558aebd4e76e0138e54b4df",
+  "case_table_certificate_sha256": "57a094452ae33d9aa223c288293b93bd7b7adee26ca6265943aff51665957c18",
+  "lean_certificate_source": "c5 manifest class_id 13149 (engine_c5v3, u128 n60)",
+  "e1check_on_lean_certificate": "ACCEPT, records/independent_checker_L0.zip:e2/L0/out/c5s_p6.jsonl class_id=13149",
+  "e1check_on_case_table_certificate": "ACCEPT, records/independent_checker_L0.zip:e1/out/c4L0135055_p16.jsonl idx=13149"
+ }
+]
