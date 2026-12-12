@@ -1,0 +1,13 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Records the Stage 7 import reply posted on #1114 on 12 December 2026
+  (#issuecomment-7641510164) reporting T-391 (V3/C3, confirmed) and updated T-384
+  (V0/C1, reviewed) after PR #1212 deployed live on squaremath.org. Only
+  packing/campaign/result-requests.yaml changes; no rendered paper output changes.
+  The paper keeps its current version.
