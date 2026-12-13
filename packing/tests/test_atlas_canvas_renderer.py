@@ -469,6 +469,23 @@ def test_hit_test_click_opens_exact_case_popover_and_keyboard_navigation(
         },
     )
     try:
+        # Verify merged top row in live Chromium Canvas: n = 1 joins n = 2, 3, 4 across the
+        # half-tile grid separator, right-aligned with row 3's square n = 9 below it.
+        page.evaluate(ACTION, {"kind": "scrollToCase", "n": 4})
+        rects = {
+            n: page.evaluate(ACTION, {"kind": "screenRectForCase", "n": n})["rect"]
+            for n in (1, 2, 3, 4, 5, 9)
+        }
+        for n in (1, 2, 3, 4, 5, 9):
+            assert rects[n] is not None, n
+        for n in (2, 3, 4):
+            assert rects[n]["top"] == pytest.approx(rects[1]["top"], abs=0.5), rects
+        assert rects[4]["right"] == pytest.approx(rects[9]["right"], abs=0.5), rects
+        assert rects[5]["top"] > rects[1]["bottom"], rects
+        gap_1_2 = rects[2]["left"] - rects[1]["right"]
+        gap_2_3 = rects[3]["left"] - rects[2]["right"]
+        assert gap_1_2 - gap_2_3 > rects[1]["width"] * 0.4, (gap_1_2, gap_2_3, rects[1])
+
         for target_n in (11, 324):
             page.evaluate(ACTION, {"kind": "scrollToCase", "n": target_n})
             info = page.evaluate(ACTION, {"kind": "screenRectForCase", "n": target_n})

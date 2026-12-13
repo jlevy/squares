@@ -104,13 +104,17 @@
   }
 
   /**
-   * Longest triangle row length when cases 1..last show: 2 * row(last) - 1.
+   * Longest visual triangle row length when cases 1..last show:
+   * max(2 * row(last) - 1, min(4, last)) since n = 1 joins n = 2..4 on the top row.
    * @param {number} last
    * @returns {number}
    */
   function widestOf(last) {
     const api = viewApi();
-    return api !== undefined ? api.widest(last) : 2 * rowOf(last) - 1;
+    if (api !== undefined) {
+      return api.widest(last);
+    }
+    return Math.max(2 * rowOf(last) - 1, Math.min(4, last));
   }
 
   /**
@@ -353,24 +357,37 @@
   }
 
   /**
+   * @param {number} a
+   * @param {number} b
+   * @param {number} bend
+   * @returns {number}
+   */
+  function smoothMaxOf(a, b, bend) {
+    const api = viewApi();
+    if (api !== undefined) {
+      return api.smoothMax(a, b, bend);
+    }
+    if (!(bend > 0)) {
+      return Math.max(a, b);
+    }
+    const near = Math.max(bend - Math.abs(a - b), 0) / bend;
+    return Math.max(a, b) + (near * near * bend) / 4;
+  }
+
+  /**
    * @param {number} room
    * @param {number} width
    * @param {number} across
    * @param {number} bend
-   * @param {number} behind
+   * @param {number} [behind]
    * @returns {number}
    */
-  function followLeftOf(room, width, across, bend, behind) {
+  function followLeftOf(room, width, across, bend, behind = 0) {
     const api = viewApi();
     if (api !== undefined) {
       return api.followLeft(room, width, across, bend, behind);
     }
-    const target = room / 2 - across * width - behind;
-    if (!(bend > 0)) {
-      return Math.max(0, target);
-    }
-    const near = Math.max(bend - Math.abs(target), 0) / bend;
-    return Math.max(0, target) + (near * near * bend) / 4;
+    return smoothMaxOf(0, room / 2 - across * width - behind, bend);
   }
 
   /**
@@ -722,14 +739,16 @@
       options.gridStarts ??
       (options.cases !== undefined ? deriveGridStarts(options.cases, maxN) : {});
 
-    let hasAnySeparator = false;
-    for (let k = 1; k <= maxRow; k += 1) {
-      const first = (k - 1) * (k - 1) + 1;
-      const last = Math.min(maxN, k * k);
-      const boundary = gridStarts[k];
-      if (boundary !== undefined && boundary > first && boundary <= last) {
-        hasAnySeparator = true;
-        break;
+    let hasAnySeparator = maxN >= 2;
+    if (!hasAnySeparator) {
+      for (let k = 1; k <= maxRow; k += 1) {
+        const first = (k - 1) * (k - 1) + 1;
+        const last = Math.min(maxN, k * k);
+        const boundary = gridStarts[k];
+        if (boundary !== undefined && boundary > first && boundary <= last) {
+          hasAnySeparator = true;
+          break;
+        }
       }
     }
 
@@ -747,6 +766,7 @@
     }
 
     if (view === "triangle") {
+      const numRows = maxN >= 2 ? maxRow - 1 : 1;
       const canvasWidth =
         widest * tileWidth +
         Math.max(0, widest - 1) * colGap +
@@ -754,7 +774,7 @@
       const canvasLeft = canvasWidth < viewportWidth ? (viewportWidth - canvasWidth) / 2 : 0;
       const canvasRight = canvasLeft + canvasWidth;
       const contentWidth = Math.max(viewportWidth, canvasWidth);
-      const totalHeight = maxRow * tileHeight + Math.max(0, maxRow - 1) * rowGap;
+      const totalHeight = numRows * tileHeight + Math.max(0, numRows - 1) * rowGap;
       return {
         maxN,
         maxRow,
@@ -765,7 +785,7 @@
         viewportWidth,
         perLine,
         cols: widest,
-        numRows: maxRow,
+        numRows,
         tileWidth,
         tileHeight,
         drawingSlot,
@@ -825,11 +845,42 @@
   }
 
   /**
-   * Compute geometry of Triangle row `k` in O(1).
-   * @param {AtlasLayout} layout
+   * Map mathematical triangle row `k` to its 1-based visual row index `p`.
+   * When `maxN >= 2`, `n = 1` (`k = 1`) joins `n = 2..min(4, maxN)` (`k = 2`) on visual row 1,
+   * and `k >= 3` maps to visual row `k - 1`.
+   * @param {number} maxN
    * @param {number} k
+   * @returns {number}
    */
-  function triangleRowMetrics(layout, k) {
+  function triangleVisualRowOf(maxN, k) {
+    return maxN >= 2 && k >= 2 ? k - 1 : 1;
+  }
+
+  /**
+   * Compute geometry of 1-based visual Triangle row `visualRow` in O(1).
+   * Visual row 1 holds `n = 1` alone when `maxN === 1`, or `n = 1` plus `n = 2..min(4, maxN)`
+   * separated by `gridSeparator` when `maxN >= 2`. Visual row `p >= 2` corresponds to
+   * mathematical row `k = p + 1` (`n = (k - 1)^2 + 1 .. min(maxN, k^2)`).
+   * @param {AtlasLayout} layout
+   * @param {number} visualRow
+   */
+  function triangleVisualRowMetrics(layout, visualRow) {
+    const top = (visualRow - 1) * (layout.tileHeight + layout.rowGap);
+    if (visualRow === 1) {
+      const first = 1;
+      const last = Math.min(layout.maxN, 4);
+      const count = last - first + 1;
+      const mixed = last >= 2;
+      const boundary = mixed ? 2 : -1;
+      const prefixCount = 1;
+      const span =
+        count * layout.tileWidth +
+        Math.max(0, count - 1) * layout.colGap +
+        (mixed ? layout.gridSeparator : 0);
+      const left = layout.canvasRight - span;
+      return { first, last, count, boundary, mixed, prefixCount, span, left, top };
+    }
+    const k = visualRow + 1;
     const first = (k - 1) * (k - 1) + 1;
     const last = Math.min(layout.maxN, k * k);
     const count = last - first + 1;
@@ -841,7 +892,6 @@
       Math.max(0, count - 1) * layout.colGap +
       (mixed ? layout.gridSeparator : 0);
     const left = layout.canvasRight - span;
-    const top = (k - 1) * (layout.tileHeight + layout.rowGap);
     return { first, last, count, boundary: boundary ?? -1, mixed, prefixCount, span, left, top };
   }
 
@@ -869,7 +919,7 @@
       };
     }
     const k = rowOf(n);
-    const info = triangleRowMetrics(layout, k);
+    const info = triangleVisualRowMetrics(layout, triangleVisualRowOf(layout.maxN, k));
     const idxInRow = n - info.first;
     const inGrid = info.mixed && n >= info.boundary;
     return {
@@ -978,11 +1028,11 @@
       return n >= 1 && n <= layout.maxN ? n : null;
     }
 
-    const k = rowIdx + 1;
-    if (k < 1 || k > layout.maxRow) {
+    const visualRow = rowIdx + 1;
+    if (visualRow < 1 || visualRow > layout.numRows) {
       return null;
     }
-    const info = triangleRowMetrics(layout, k);
+    const info = triangleVisualRowMetrics(layout, visualRow);
     if (worldX < info.left || worldX > layout.canvasRight) {
       return null;
     }
@@ -1075,9 +1125,9 @@
     }
 
     const firstRow = Math.max(1, Math.floor(top / strideY) + 1);
-    const lastRow = Math.min(layout.maxRow, Math.floor(bottom / strideY) + 1);
-    for (let k = firstRow; k <= lastRow; k += 1) {
-      const info = triangleRowMetrics(layout, k);
+    const lastRow = Math.min(layout.numRows, Math.floor(bottom / strideY) + 1);
+    for (let visualRow = firstRow; visualRow <= lastRow; visualRow += 1) {
+      const info = triangleVisualRowMetrics(layout, visualRow);
       if (info.top + layout.tileHeight < top || info.top > bottom) {
         continue;
       }
@@ -1593,7 +1643,7 @@
 
   /**
    * Build the analytical scroll-follow journey plan directly from `computeLayout`
-   * (zero DOM row measurement — scales cleanly to 18 rows at `n=324` and 32 rows at `n=1024`).
+   * (zero DOM row measurement — scales cleanly to 17 visual rows at `n=324` and 31 visual rows at `n=1024`).
    * @param {AtlasFollowPlanOptions} options
    * @returns {AtlasFollowPlan}
    */
@@ -1616,13 +1666,13 @@
         : DEFAULT_LEGIBLE_NUMBER;
 
     /** @type {number[]} */
-    const tops = new Array(layout.maxRow);
+    const tops = new Array(layout.numRows);
     /** @type {number[]} */
-    const spans = new Array(layout.maxRow);
-    for (let k = 1; k <= layout.maxRow; k += 1) {
-      const info = triangleRowMetrics(layout, k);
-      tops[k - 1] = info.top;
-      spans[k - 1] = info.span;
+    const spans = new Array(layout.numRows);
+    for (let p = 1; p <= layout.numRows; p += 1) {
+      const info = triangleVisualRowMetrics(layout, p);
+      tops[p - 1] = info.top;
+      spans[p - 1] = info.span;
     }
 
     const height = layout.totalHeight;
@@ -1791,9 +1841,9 @@
     const width = spanAt(point) * zoom;
     const framedWidth = spanAt(framing) * zoom;
     const range = Math.max(0, (plan.spans.at(-1) ?? 0) * zoom - room);
-    const framed =
-      followLeftOf(room, framedWidth, shareAt(framing), room * PAN_BEND, width - framedWidth) -
-      (room - width);
+    const behind = Math.max(0, width - framedWidth);
+    const f0 = followLeftOf(room, framedWidth, shareAt(framing), room * PAN_BEND);
+    const framed = smoothMaxOf(behind, f0, Math.min(f0, room * PAN_BEND)) - (room - framedWidth);
 
     let nudge =
       prevNudge * Math.exp(-Math.abs(scrolled - prevScrolled) / Math.max(1, plan.stageHeight));
@@ -3605,12 +3655,15 @@
           if (layout.view === "grid") {
             next = Math.max(1, Math.min(layout.maxN, focusedN + dir * layout.cols));
           } else {
-            const k = rowOf(focusedN);
-            const targetK = Math.max(1, Math.min(layout.maxRow, k + dir));
-            const fromRight = k * k - focusedN;
-            const targetFirst = (targetK - 1) * (targetK - 1) + 1;
-            const targetLast = Math.min(layout.maxN, targetK * targetK);
-            next = Math.max(targetFirst, Math.min(targetLast, targetK * targetK - fromRight));
+            const visualRow = triangleVisualRowOf(layout.maxN, rowOf(focusedN));
+            const targetVisualRow = Math.max(1, Math.min(layout.numRows, visualRow + dir));
+            const currentInfo = triangleVisualRowMetrics(layout, visualRow);
+            const targetInfo = triangleVisualRowMetrics(layout, targetVisualRow);
+            const fromRight = currentInfo.last - focusedN;
+            next = Math.max(
+              targetInfo.first,
+              Math.min(targetInfo.last, targetInfo.last - fromRight),
+            );
           }
         } else if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();

@@ -250,11 +250,15 @@ def layout_problems(report: dict[str, Any]) -> list[str]:
     starts = {row_of(tile["n"]): tile["n"] for tile in tiles if tile.get("grid_from")}
     by_row: dict[int, list[list[int]]] = {}
     for line in lines:
-        k = row_of(line[0]["n"])
-        by_row.setdefault(k, []).append([tile["n"] for tile in line])
-        if len({row_of(tile["n"]) for tile in line}) > 1:
+        rows_on_line = {row_of(tile["n"]) for tile in line}
+        if len(rows_on_line) > 1 and rows_on_line != {1, 2}:
             problems.append(f"the line of n = {line[0]['n']} holds two rows")
+        for k in sorted(rows_on_line):
+            by_row.setdefault(k, []).append(
+                [tile["n"] for tile in line if row_of(tile["n"]) == k]
+            )
         if abs(line[-1]["right"] - cells["right"]) > EDGE:
+            k = row_of(line[-1]["n"])
             problems.append(f"row {k}'s line of n = {line[0]['n']} misses the right edge")
     for k, found in sorted(by_row.items()):
         if k * k > last:
@@ -355,7 +359,8 @@ def summary(report: dict[str, Any]) -> dict[str, Any]:
     lines = _lines(tiles)
     rows: dict[int, int] = {}
     for line in lines:
-        rows[row_of(line[0]["n"])] = rows.get(row_of(line[0]["n"]), 0) + 1
+        for k in {row_of(tile["n"]) for tile in line}:
+            rows[k] = rows.get(k, 0) + 1
     wrapped = [k for k, count in sorted(rows.items()) if count > 1]
     widths = sorted({round(tile["width"], 1) for tile in tiles})
     drawings = sorted({round(tile["drawing"]["width"], 1) for tile in tiles if tile["drawing"]})

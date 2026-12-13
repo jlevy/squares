@@ -113,11 +113,12 @@ async (options) => {
       const n = Number(link.dataset.atlasN);
       // Both surfaces retain a complete logical row with separate non-grid/grid segments.
       const k = Math.ceil(Math.sqrt(n));
+      const visualRow = Math.max(1, k - 1);
       const segment = link.closest("[data-atlas-segment]");
       const first = Number(segment?.getAttribute("data-first-n"));
       return Number(link.style.getPropertyValue("--site-atlas-line")) === 1 &&
         Number(link.style.getPropertyValue("--site-atlas-column")) === n - first + 1 &&
-        Number(link.closest("[data-atlas-row]")?.getAttribute("data-atlas-row")) === k
+        Number(link.closest("[data-atlas-row]")?.getAttribute("data-atlas-row")) === visualRow
         ? []
         : [n];
     }),

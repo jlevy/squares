@@ -3807,12 +3807,54 @@ def _atlas_rows() -> tuple[list[str], str, int]:
         untracked = sorted(set(regularized) - tracked)
         raise SystemExit(f"regularized views of untracked cases: {untracked}")
     manifest = json.loads((REPO / "packing/atlas/known-best/manifest.json").read_text())
-    transitions = grid_transitions(manifest["atlas"]["entries"])
+    transitions = list(grid_transitions(manifest["atlas"]["entries"]))
     sides = atlas_enclosing_sides()
     by_n = {case["n"]: case for case in cases}
     recent = recent_contributions_by_case()
     rows: list[str] = []
-    for transition in transitions:
+    if not transitions:
+        raise SystemExit("no atlas grid transitions found")
+    merged_top = (
+        (transitions[0], transitions[1])
+        if (
+            len(transitions) >= 2
+            and transitions[0].row == 1
+            and transitions[1].row == 2
+            and transitions[0].non_grid.empty
+            and transitions[1].non_grid.empty
+        )
+        else None
+    )
+    if merged_top is not None:
+        first_t, second_t = merged_top
+        top_groups: list[str] = []
+        for transition in (first_t, second_t):
+            segment = transition.grid
+            cells = "".join(
+                _atlas_cell(
+                    n,
+                    by_n[n]["status"],
+                    regularized=n in regularized,
+                    recent=recent[n].any,
+                    side=sides[n],
+                    grid_from=segment.first_n,
+                    segment=segment,
+                )
+                for n in segment.numbers
+            )
+            top_groups.append(
+                f'<div class="site-atlas-segment" data-atlas-segment="grid" '
+                f'data-first-n="{segment.first_n}" data-stop-n="{segment.stop_n}" '
+                f'style="--site-atlas-segment-count:{segment.count}">{cells}</div>'
+            )
+        rows.append(
+            f'<div class="site-atlas-row" data-atlas-row="1" '
+            f'style="--site-atlas-prefix-count:{first_t.grid.count};'
+            f'--site-atlas-row-count:{first_t.grid.count + second_t.grid.count}">'
+            f"{''.join(top_groups)}</div>"
+        )
+    remaining = transitions[2:] if merged_top is not None else transitions
+    for transition in remaining:
         groups: list[str] = []
         for kind, segment in (("non-grid", transition.non_grid), ("grid", transition.grid)):
             cells = "".join(
@@ -3833,18 +3875,22 @@ def _atlas_rows() -> tuple[list[str], str, int]:
                 f'data-first-n="{segment.first_n}" data-stop-n="{segment.stop_n}"{empty} '
                 f'style="--site-atlas-segment-count:{segment.count}">{cells}</div>'
             )
+        visual_row = transition.row - 1 if merged_top is not None else transition.row
         rows.append(
-            f'<div class="site-atlas-row" data-atlas-row="{transition.row}" '
+            f'<div class="site-atlas-row" data-atlas-row="{visual_row}" '
             f'style="--site-atlas-prefix-count:{transition.non_grid.count};'
             f'--site-atlas-row-count:{transition.non_grid.count + transition.grid.count}">'
             f"{''.join(groups)}</div>"
         )
     frame_inset, frame_span = atlas_frame_fractions()
     max_row = transitions[-1].row
-    widest = 2 * max_row - 1
     max_n = max(tracked)
+    widest = max(2 * max_row - 1, min(4, max_n))
+    has_extra = transitions[-1].has_irregular_prefix or (
+        merged_top is not None and max_row <= 2
+    )
     positions = (
-        f"--site-atlas-extra:{int(transitions[-1].has_irregular_prefix)};"
+        f"--site-atlas-extra:{int(has_extra)};"
         f"--site-atlas-global-side:{max(sides[n] for n in tracked)};"
         f"--site-atlas-widest:{widest};"
         f"--site-atlas-reference-stroke:{atlas_reference_stroke()}px;"

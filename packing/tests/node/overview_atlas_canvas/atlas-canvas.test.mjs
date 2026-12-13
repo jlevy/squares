@@ -538,16 +538,59 @@ void test("Triangle layout at n = 324 and n = 1024 aligns right edges and keeps 
       cases,
     });
     assert.equal(layout.maxRow, expectedRow);
+    assert.equal(layout.numRows, (expectedRow ?? 18) - 1);
     assert.equal(layout.widest, expectedWidest);
     assert.equal(layout.hasAnySeparator, true);
 
-    // Every perfect square k^2 ends at the exact same right edge `canvasRight`.
-    for (let k = 1; k <= layout.maxRow; k += 1) {
+    // Visual row 1 merges n = 1 (1x1) alongside n = 2, 3, 4 (2x2) with the half-tile separator.
+    const r1 = atlasCanvas.tileRect(layout, 1);
+    const r2 = atlasCanvas.tileRect(layout, 2);
+    const r3 = atlasCanvas.tileRect(layout, 3);
+    const r4 = atlasCanvas.tileRect(layout, 4);
+    assert.equal(r1.y, 0);
+    assert.equal(r2.y, 0);
+    assert.equal(r3.y, 0);
+    assert.equal(r4.y, 0);
+    assert.ok(Math.abs(r4.x + r4.width - layout.canvasRight) < 1e-9, "row 1 square 4 misaligned");
+    const row1Gap = r2.x - (r1.x + r1.width);
+    assert.ok(
+      Math.abs(row1Gap - (layout.colGap + layout.gridSeparator)) < 1e-9,
+      `row 1 separator mismatch: ${row1Gap}`,
+    );
+    assert.ok(Math.abs(r3.x - (r2.x + r2.width) - layout.colGap) < 1e-9);
+    assert.ok(Math.abs(r4.x - (r3.x + r3.width) - layout.colGap) < 1e-9);
+    assert.equal(
+      atlasCanvas.hitTest(layout, r1.x + r1.width + row1Gap * 0.5, r1.y + r1.height * 0.5),
+      null,
+    );
+    // Row-scale ratio keeps mathematical rows (k = 1 for n = 1, k = 2 for n = 2..4): full 1.0, no ref frame.
+    for (const [n, side] of [
+      [1, 1],
+      [2, 2],
+      [3, 2],
+      [4, 2],
+    ]) {
+      const box = atlasCanvas.drawingRect(
+        atlasCanvas.tileRect(layout, n ?? 1),
+        layout.cellPadding,
+        n ?? 1,
+        side ?? 1,
+        "row",
+        layout.largestSide,
+      );
+      assert.equal(box.ratio, 1, `n=${n} ratio`);
+      assert.equal(box.showReferenceFrame, false, `n=${n} reference frame`);
+    }
+
+    // Every perfect square k^2 for k >= 2 ends at the exact same right edge `canvasRight`.
+    for (let k = 2; k <= layout.maxRow; k += 1) {
       const sqRect = atlasCanvas.tileRect(layout, k * k);
       assert.ok(
         Math.abs(sqRect.x + sqRect.width - layout.canvasRight) < 1e-9,
         `row ${k} square ${k * k} misaligned`,
       );
+      const expectedY = (k - 2) * (layout.tileHeight + layout.rowGap);
+      assert.ok(Math.abs(sqRect.y - expectedY) < 1e-9, `row ${k} y mismatch`);
       // Mixed rows keep exact `gridSeparator = drawingSlot / 2` between prefix and grid suffix.
       const boundary = layout.gridStarts[k];
       const first = (k - 1) * (k - 1) + 1;
@@ -564,6 +607,36 @@ void test("Triangle layout at n = 324 and n = 1024 aligns right edges and keeps 
         assert.equal(atlasCanvas.hitTest(layout, sepMidX, before.y + before.height * 0.5), null);
       }
     }
+  }
+
+  // Edge cases maxN = 1..5 preserve valid numRows, widest, separator, hitTest, and visibleRange.
+  for (const maxN of [1, 2, 3, 4, 5]) {
+    const cases = syntheticCases(maxN);
+    const layout = atlasCanvas.computeLayout({
+      maxN,
+      view: "triangle",
+      size: "medium",
+      scale: "row",
+      viewportWidth: 1280,
+      cases,
+    });
+    assert.equal(layout.numRows, maxN >= 5 ? 2 : 1, `maxN=${maxN}`);
+    assert.equal(layout.hasAnySeparator, maxN >= 2, `maxN=${maxN}`);
+    assert.equal(layout.widest, Math.max(2 * layout.maxRow - 1, Math.min(4, maxN)), `maxN=${maxN}`);
+    for (let n = 1; n <= maxN; n += 1) {
+      const r = atlasCanvas.tileRect(layout, n);
+      assert.equal(atlasCanvas.hitTest(layout, r.x + r.width * 0.5, r.y + r.height * 0.5), n);
+    }
+    const allVisible = atlasCanvas.visibleRange(
+      layout,
+      { x: 0, y: 0, width: layout.contentWidth, height: layout.totalHeight },
+      0,
+    );
+    assert.deepEqual(
+      [...allVisible],
+      Array.from({ length: maxN }, (_, i) => i + 1),
+      `maxN=${maxN}`,
+    );
   }
 });
 
@@ -700,7 +773,8 @@ void test("computeFollowPlan and computeFollowCamera stay bounded and smooth at 
       legibleNumberPx: 10.4,
     });
 
-    assert.equal(plan.tops.length, atlasView.row(maxN));
+    assert.equal(plan.tops.length, layout.numRows);
+    assert.equal(plan.spans.length, layout.numRows);
     assert.ok(Number.isFinite(plan.end) && plan.end > 0);
     assert.ok(Number.isFinite(plan.runway) && plan.runway > 0);
     assert.ok(plan.least > 0 && plan.least < 1);
@@ -1059,14 +1133,25 @@ void test("computeFollowPlan gives mobile an extra XS zoom-out tier at n = 1024 
       `4-digit caption (${(drawnCaptionPx * 2.4).toFixed(1)}px) risks overlapping tile (${bottomTileWidth.toFixed(1)}px)`,
     );
 
-    // Top row starts centered cleanly when entering at scrolled = -focus.
+    // Top row (n = 1, 2, 3, 4) starts cleanly at x = 0 on mobile/tablet where 4 XL tiles exceed stageWidth.
     const topFrame = atlasCanvas.computeFollowCamera(plan, -plan.focus, -plan.focus, 0, 100);
     const r1Right = topFrame.camera.translateX + plan.right * topFrame.camera.zoom;
     const r1Left = r1Right - (plan.spans[0] ?? 0) * topFrame.camera.zoom;
     assert.ok(
-      Math.abs((r1Left + r1Right) / 2 - stageWidth / 2) < 1,
-      `row 1 not centered at ${stageWidth}x${stageHeight}`,
+      r1Left >= -1 && r1Left < stageWidth / 2,
+      `row 1 left edge ${r1Left} out of bounds at ${stageWidth}x${stageHeight}`,
     );
+    if ((plan.spans[0] ?? 0) * topFrame.camera.zoom > stageWidth) {
+      assert.ok(
+        Math.abs(r1Left) < 1,
+        `wide row 1 not anchored at left edge (${r1Left}) at ${stageWidth}x${stageHeight}`,
+      );
+    } else {
+      assert.ok(
+        Math.abs((r1Left + r1Right) / 2 - stageWidth / 2) < 1,
+        `row 1 not centered at ${stageWidth}x${stageHeight}`,
+      );
+    }
 
     // Sweep down and back up: monotone zoom, bounded shift <= range, reversible, flush left end.
     const totalScroll = plan.end + plan.runway;

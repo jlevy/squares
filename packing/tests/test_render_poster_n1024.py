@@ -38,6 +38,7 @@ from devtools.render_poster_n1024 import (
     POSTER_BODY_SIZE,
     POSTER_BOUND_DEGREE_GAP,
     POSTER_EXPLAINER_LINES,
+    POSTER_GRID_MARKER_SIZE,
     POSTER_OUTER_MARGIN,
     POSTER_PROBLEM_LINE_PITCH,
     POSTER_PROBLEM_SIZE,
@@ -147,49 +148,60 @@ def _build_fixture_bundle(
 
 
 def test_layout_math_at_n1024_and_n324() -> None:
-    """Verify monotonic power-law per-row scaling, tightened gaps, and PDF 1.7 fit."""
+    """Verify monotonic power-law per-row scaling, merged top row, and PDF 1.7 fit."""
     layout_1024 = compute_poster_layout(1024)
     assert layout_1024.rows == 32
+    assert layout_1024.physical_rows == 31
     assert layout_1024.columns == 63
     assert layout_1024.stem == "known-best-1-1024"
     assert layout_1024.row_scale_start == DEFAULT_ROW_SCALE_START == 2.8
     assert layout_1024.row_scale_end == DEFAULT_ROW_SCALE_END == 0.9
     assert layout_1024.widest_row == 32
     assert layout_1024.width_units == 10982
-    assert layout_1024.height_units == 11146
+    assert layout_1024.height_units == 10827
     assert layout_1024.width_in == pytest.approx(114.40, abs=0.01)
-    assert layout_1024.height_in == pytest.approx(116.10, abs=0.01)
+    assert layout_1024.height_in == pytest.approx(112.78, abs=0.01)
     assert layout_1024.width_pt == pytest.approx(8236.50, abs=0.01)
-    assert layout_1024.height_pt == pytest.approx(8359.50, abs=0.01)
+    assert layout_1024.height_pt == pytest.approx(8120.25, abs=0.01)
     assert layout_1024.width_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.height_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.fits_pdf_17_limit is True
     assert layout_1024.info_scale == pytest.approx(1.75, abs=1e-6)
     assert len(layout_1024.tiles) == 1024
     assert len(layout_1024.grid_markers) == 32
-    assert len(layout_1024.row_layouts) == 32
+    assert len(layout_1024.row_layouts) == 31
 
-    # Verify strictly monotonic shifted power-law scaling from 2.8x (row 1) to 0.9x (row 32).
+    # Strictly monotonic shifted power-law scaling from 2.8x (physical row 1) to 0.9x (row 31).
+    assert layout_1024.row_layouts[0].physical_row == 1
+    assert layout_1024.row_layouts[0].mathematical_rows == (1, 2)
+    assert layout_1024.row_layouts[0].card_count == 4
     assert layout_1024.row_layouts[0].scale == pytest.approx(2.8, abs=1e-9)
     assert layout_1024.row_layouts[0].packing_size == pytest.approx(158.0 * 2.8, abs=1e-9)
-    assert layout_1024.row_layouts[17].scale == pytest.approx(
-        row_scale_factor(18, 32), abs=1e-9
+    assert layout_1024.row_layouts[0].width == pytest.approx(2158.8, abs=1e-6)
+    assert layout_1024.row_layouts[1].physical_row == 2
+    assert layout_1024.row_layouts[1].row == 3
+    assert layout_1024.row_layouts[1].width == pytest.approx(2411.79, abs=0.02)
+    assert layout_1024.row_layouts[16].scale == pytest.approx(
+        row_scale_factor(17, 31), abs=1e-9
     )
-    assert layout_1024.row_layouts[31].row == 32
-    assert layout_1024.row_layouts[31].scale == pytest.approx(0.9, abs=1e-9)
-    assert layout_1024.row_layouts[31].packing_size == pytest.approx(142.2, abs=1e-9)
-    assert layout_1024.row_layouts[31].width == pytest.approx(
+    assert layout_1024.row_layouts[30].physical_row == 31
+    assert layout_1024.row_layouts[30].row == 32
+    assert layout_1024.row_layouts[30].scale == pytest.approx(0.9, abs=1e-9)
+    assert layout_1024.row_layouts[30].packing_size == pytest.approx(142.2, abs=1e-9)
+    assert layout_1024.row_layouts[30].width == pytest.approx(
         layout_1024.max_row_width, abs=1e-9
     )
     row_widths = [row.width for row in layout_1024.row_layouts]
     assert all(row_widths[idx] > row_widths[idx - 1] for idx in range(1, len(row_widths)))
 
-    # Every complete row k ends on the exact common right edge (both card and packing box).
+    # Every complete physical row ends on the exact common right edge (n = 4, 9, 16, ..., 1024).
     expected_right = layout_1024.width_units - POSTER_OUTER_MARGIN
     expected_packing_right = expected_right - SUMMARY_CARD_RIGHT_INSET
-    for k in range(1, 33):
+    for p in range(1, layout_1024.physical_rows + 1):
+        k = p + 1
         last_tile = layout_1024.tiles[k * k - 1]
         assert last_tile.row == k
+        assert last_tile.physical_row == p
         assert last_tile.card_x + last_tile.card_width == pytest.approx(
             expected_right, abs=1e-9
         )
@@ -197,27 +209,143 @@ def test_layout_math_at_n1024_and_n324() -> None:
             expected_packing_right, abs=1e-9
         )
 
-    # Single-row poster uses scale 1.0 cleanly.
+    # Single-case max_n=1 stays a single physical row at scale 1.0 with 1x1 GRID marker.
     layout_1 = compute_poster_layout(1)
     assert row_scale_factor(1, 1) == 1.0
+    assert layout_1.rows == 1
+    assert layout_1.physical_rows == 1
+    assert len(layout_1.row_layouts) == 1
     assert layout_1.row_layouts[0].scale == 1.0
+    assert layout_1.row_layouts[0].physical_row == 1
+    assert layout_1.row_layouts[0].mathematical_rows == (1,)
+    assert layout_1.tiles[0].row == 1
+    assert layout_1.tiles[0].physical_row == 1
+    assert layout_1.tiles[0].segment == "grid"
     assert layout_1.tiles[0].packing_size == pytest.approx(SUMMARY_PACKING_SIZE)
+    assert len(layout_1.grid_markers) == 1
+    assert layout_1.grid_markers[0].label == "1\u00d71 GRID"
 
     # Uniform row scale (1.0 -> 1.0) preserves tightened ~36% smaller horizontal gap (27.85 u).
     assert math.isclose(SUMMARY_OUTLINE_GAP, 27.85, abs_tol=1e-6)
     uniform_1024 = compute_poster_layout(1024, row_scale_start=1.0, row_scale_end=1.0)
-    assert (uniform_1024.width_units, uniform_1024.height_units) == (12162, 8601)
+    assert uniform_1024.physical_rows == 31
+    assert (uniform_1024.width_units, uniform_1024.height_units) == (12162, 8339)
     assert uniform_1024.widest_row == 32
     assert all(
         row.packing_size == pytest.approx(SUMMARY_PACKING_SIZE)
         for row in uniform_1024.row_layouts
     )
 
-    # Verify 18-row layout keeps 1.0 information scale.
+    # Verify 18-row (17 physical rows) layout keeps 1.0 information scale.
     layout_324 = compute_poster_layout(324)
-    assert (layout_324.rows, layout_324.columns) == (18, 35)
-    assert (layout_324.width_units, layout_324.height_units) == (6270, 6611)
+    assert (layout_324.rows, layout_324.physical_rows, layout_324.columns) == (18, 17, 35)
+    assert (layout_324.width_units, layout_324.height_units) == (6270, 6280)
     assert layout_324.info_scale == 1.0
+
+
+def test_merged_physical_row_one_geometry_markers_and_svg(tmp_path: Path) -> None:
+    """n=1 joins n=2..4 on physical row 1 with clear 1x1 GRID and 2x2 GRID labels."""
+    layout = compute_poster_layout(1024)
+    row1 = layout.row_layouts[0]
+    t1, t2, t3, t4, t5 = layout.tiles[:5]
+
+    # n=1..4 share physical row 1 and identical packing_y / packing_size, preserving math row k.
+    assert [t.physical_row for t in (t1, t2, t3, t4)] == [1, 1, 1, 1]
+    assert [t.row for t in (t1, t2, t3, t4)] == [1, 2, 2, 2]
+    assert [t.segment for t in (t1, t2, t3, t4)] == ["grid", "grid", "grid", "grid"]
+    assert t1.packing_y == pytest.approx(t2.packing_y, abs=1e-9)
+    assert t2.packing_y == pytest.approx(t3.packing_y, abs=1e-9)
+    assert t3.packing_y == pytest.approx(t4.packing_y, abs=1e-9)
+    assert all(
+        t.packing_size == pytest.approx(row1.packing_size, abs=1e-9) for t in (t1, t2, t3, t4)
+    )
+    assert (t5.row, t5.physical_row) == (3, 2)
+    assert t5.packing_y > t1.packing_y + row1.packing_size
+
+    # Gap between n=1 and n=2 equals hgap_1 + grid_gap_1; gaps within 2..4 equal hgap_1.
+    gap_1_2 = t2.packing_x - (t1.packing_x + t1.packing_size)
+    assert gap_1_2 == pytest.approx(row1.horizontal_gap + row1.grid_gap, abs=1e-9)
+    assert t3.packing_x - (t2.packing_x + t2.packing_size) == pytest.approx(
+        row1.horizontal_gap, abs=1e-9
+    )
+    assert t4.packing_x - (t3.packing_x + t3.packing_size) == pytest.approx(
+        row1.horizontal_gap, abs=1e-9
+    )
+
+    # Both 1x1 GRID and 2x2 GRID markers sit on physical row 1 with generous clearance.
+    row1_markers = [m for m in layout.grid_markers if m.physical_row == 1]
+    assert [(m.row, m.first_grid_n, m.label) for m in row1_markers] == [
+        (1, 1, "1\u00d71 GRID"),
+        (2, 2, "2\u00d72 GRID"),
+    ]
+    m1, m2 = row1_markers
+    dec_size = Decimal(str(POSTER_GRID_MARKER_SIZE))
+    _l1, top1, _r1, bot1 = (float(v) for v in atlas_print_font.ink_bounds(m1.label, dec_size))
+    _l2, top2, _r2, bot2 = (float(v) for v in atlas_print_font.ink_bounds(m2.label, dec_size))
+
+    # For rotate(-90) in y-down coords, ink x-span is [center_x + ink_top, center_x + bottom].
+    m1_left_x, m1_right_x = m1.center_x + top1, m1.center_x + bot1
+    m2_left_x, m2_right_x = m2.center_x + top2, m2.center_x + bot2
+    n1_left_stroke = t1.packing_x - SUMMARY_CONTAINER_STROKE / 2.0
+    n1_right_stroke = t1.packing_x + t1.packing_size + SUMMARY_CONTAINER_STROKE / 2.0
+    n2_left_stroke = t2.packing_x - SUMMARY_CONTAINER_STROKE / 2.0
+
+    assert m1_left_x > 0.0
+    assert n1_left_stroke - m1_right_x > 50.0
+    assert m2_left_x - n1_right_stroke > 100.0
+    assert n2_left_stroke - m2_right_x > 50.0
+
+    # Small max_n=2 and max_n=4 merge onto 1 physical row at scale 1.0 with clear markers.
+    for small_n in (2, 4):
+        small = compute_poster_layout(small_n)
+        assert (small.rows, small.physical_rows) == (2, 1)
+        assert small.row_layouts[0].scale == 1.0
+        assert len(small.grid_markers) == 2
+        sm1, sm2 = small.grid_markers
+        st1, st2 = small.tiles[0], small.tiles[1]
+        st1_right_stroke = st1.packing_x + st1.packing_size + SUMMARY_CONTAINER_STROKE / 2.0
+        st2_left_stroke = st2.packing_x - SUMMARY_CONTAINER_STROKE / 2.0
+        assert sm1.center_x + top1 > 0.0
+        assert (sm2.center_x + top2) - st1_right_stroke > 20.0
+        assert st2_left_stroke - (sm2.center_x + bot2) > 20.0
+
+    # SVG output emits both data-row and data-physical-row on cards and grid-transition markers.
+    bundle_dir = _build_fixture_bundle(tmp_path / "bundle", max_n=36, primary_shard_max_n=16)
+    bundle = load_pose_bundle(bundle_dir, max_n=36)
+    fx_layout = compute_poster_layout(bundle.max_n, grid_flags=[c.grid for c in bundle.cases])
+    svg_path = tmp_path / "merged-row1.svg"
+    render_grouped_svg(bundle, fx_layout, svg_path)
+    root = ET.fromstring(svg_path.read_text(encoding="utf-8"))
+
+    for n_val, expected_row, expected_phys in (
+        (1, "1", "1"),
+        (2, "2", "1"),
+        (3, "2", "1"),
+        (4, "2", "1"),
+        (5, "3", "2"),
+        (6, "3", "2"),
+    ):
+        card = root.find(f".//{SVG_NS}g[@data-n='{n_val}']")
+        assert card is not None
+        assert card.attrib["data-row"] == expected_row
+        assert card.attrib["data-physical-row"] == expected_phys
+        if n_val <= 4:
+            assert card.attrib["data-segment"] == "grid"
+
+    svg_row1_markers = root.findall(
+        f".//{SVG_NS}g[@data-feature='grid-transition'][@data-physical-row='1']"
+    )
+    assert len(svg_row1_markers) == 2
+    marker_labels: list[tuple[str, str | None]] = []
+    for node in svg_row1_markers:
+        text_node = node.find(f"{SVG_NS}text")
+        assert text_node is not None
+        marker_labels.append((node.attrib["data-first-grid-n"], text_node.text))
+    assert marker_labels == [("1", "1\u00d71 GRID"), ("2", "2\u00d72 GRID")]
+    sq_ns = "{https://squaremath.org/ns/sqpack}"
+    meta_map = {node.attrib["name"]: node.text for node in root.findall(f".//{sq_ns}value")}
+    assert meta_map["rows"] == "6"
+    assert meta_map["physical-rows"] == "5"
 
 
 def test_canonical_grid_shade_decomposition_matches_per_cell_rule() -> None:
@@ -401,6 +529,8 @@ def test_cli_render_receipt_and_check_roundtrip(tmp_path: Path) -> None:
     receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
     assert receipt["contract"] == RECEIPT_CONTRACT
     assert receipt["max_n"] == 16
+    assert receipt["rows"] == 4
+    assert receipt["physical_rows"] == 3
     assert receipt["data_date"] == "2026-12-09"
     assert set(receipt["outputs"]) == {"pdf", "svg", "png"}
 
@@ -724,7 +854,8 @@ def test_per_row_scaling_no_caption_or_info_block_collisions() -> None:
         return float(atlas_print_font.text_width(text, Decimal(str(round(size, 4)))))
 
     layout = compute_poster_layout(1024)
-    row32_size = layout.row_layouts[31].packing_size
+    row32_size = layout.row_layouts[30].packing_size
+    assert layout.row_layouts[30].row == 32
     assert row32_size == pytest.approx(142.2, abs=1e-6)
 
     # Row 32 worst-case n=1024 with all 3 badges [O][=][R] fits strictly inside 142.2 u.
@@ -791,13 +922,24 @@ def test_per_row_scaling_no_caption_or_info_block_collisions() -> None:
     para_right = left + text_width(POSTER_REGULARIZATION_LINES[0], body_size)
     info_max_right = max(title_right, exp_right)
 
+    dec_marker = Decimal(str(POSTER_GRID_MARKER_SIZE))
+    _ml, marker1_top, _mr, _mb = (
+        float(v) for v in atlas_print_font.ink_bounds(layout.grid_markers[0].label, dec_marker)
+    )
+    marker1_left_x = layout.grid_markers[0].center_x + marker1_top
+
     for row in layout.row_layouts:
         row_top = row.top_packing_y - 12.0
         row_bot = row.top_packing_y + row.packing_size + 69.0
         if row_bot >= top and row_top <= y_bottom:
             band_right = info_max_right if row_top < para_start else para_right
-            assert row.left_packing_x - band_right > 1000.0, (
-                f"info block too close to row {row.row}"
+            row_left_extent = (
+                min(row.left_packing_x, marker1_left_x)
+                if row.physical_row == 1
+                else row.left_packing_x
+            )
+            assert row_left_extent - band_right > 1000.0, (
+                f"info block too close to row {row.row} (physical row {row.physical_row})"
             )
 
 

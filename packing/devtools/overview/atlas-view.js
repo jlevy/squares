@@ -159,12 +159,13 @@
   }
 
   /**
-   * How many tiles the longest row has when cases 1 to `last` show: row k has 2k - 1.
+   * How many tiles the longest visual row has when cases 1 to `last` show:
+   * max(2k - 1, min(4, last)) since n = 1 joins n = 2..4 on the top row.
    * @param {number} last
    * @returns {number}
    */
   function widest(last) {
-    return 2 * row(last) - 1;
+    return Math.max(2 * row(last) - 1, Math.min(4, last));
   }
 
   /**
@@ -526,8 +527,10 @@
   /**
    * Where case `n` stands in a complete Triangle row, right aligned in `per`
    * canvas columns. Viewport capacity controls drawing scale separately. A smaller
-   * canvas request still holds the entire row. Segments keep their local columns,
-   * and mixed rows retain the extra horizontal separator before the grid suffix.
+   * canvas request still holds the entire row. Case `n = 1` joins `n = 2..4` on physical
+   * line 1 with the half-drawing grid separator between `1x1` and `2x2`, while `k >= 3`
+   * occupies physical line `k - 1`. Segments keep their local columns, and mixed rows
+   * retain the extra horizontal separator before the grid suffix.
    * @param {number} n
    * @param {number} per
    * @param {AtlasGridStarts} starts first retained grid count by one-based row k
@@ -535,6 +538,33 @@
    */
   function place(n, per, starts = {}) {
     const k = row(n);
+    if (k <= 2) {
+      const count = 4;
+      const columns = Math.max(count, Math.floor(per));
+      if (k === 1) {
+        return {
+          row: 1,
+          line: 1,
+          column: columns - count + 1,
+          opens: false,
+          gap: false,
+          segmentLine: 1,
+          segmentColumn: 1,
+        };
+      }
+      const prefix = starts[2] === undefined ? 3 : starts[2] - 2;
+      const at = n - 1;
+      const inGrid = at > prefix;
+      return {
+        row: 2,
+        line: 1,
+        column: columns - count + n,
+        opens: false,
+        gap: true,
+        segmentLine: 1,
+        segmentColumn: inGrid ? at - prefix : at,
+      };
+    }
     const count = 2 * k - 1;
     const columns = Math.max(count, Math.floor(per));
     const prefix = starts[k] === undefined ? count : starts[k] - (k - 1) ** 2 - 1;
@@ -542,9 +572,9 @@
     const inGrid = at > prefix;
     return {
       row: k,
-      line: k,
+      line: k - 1,
       column: columns - count + at,
-      opens: k > 1,
+      opens: true,
       gap: inGrid && prefix > 0,
       segmentLine: 1,
       segmentColumn: inGrid ? at - prefix : at,
@@ -1755,9 +1785,9 @@
       // along the row at the framing's point, the reader's own row's left end in view,
       // and at the end to the left edge.
       const range = Math.max(0, (laid.spans.at(-1) ?? 0) * zoom - room);
-      const framed =
-        followLeft(room, framedWidth, shareAt(framing), room * PAN_BEND, width - framedWidth) -
-        (room - width);
+      const behind = Math.max(0, width - framedWidth);
+      const f0 = followLeft(room, framedWidth, shareAt(framing), room * PAN_BEND);
+      const framed = smoothMax(behind, f0, Math.min(f0, room * PAN_BEND)) - (room - framedWidth);
       // The reader's own pan holds while they pause and eases back onto the path as they
       // scroll on, by a factor of e a window of scroll, so drift cannot build up.
       nudge *= Math.exp(-Math.abs(scrolled - reading.scrolled) / laid.stage);

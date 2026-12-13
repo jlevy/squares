@@ -117,8 +117,9 @@ VALID_FORMATS: frozenset[str] = frozenset(DEFAULT_FORMATS)
 
 # Tightened `n = 1..1024` triangular poster geometry (derived from house card anatomy in
 # `devtools/build_known_best_atlas.py`, with ~36% tighter horizontal outline gaps and ~38%
-# tighter inter-row vertical whitespace, plus strictly monotonic shifted power-law per-row
-# scaling from `2.8x` at row 1 down to `0.9x` at the final row while keeping typography fixed).
+# tighter inter-row vertical whitespace, merging `n = 1` onto physical row 1 alongside
+# `n = 2..4` for `max_n >= 2`, plus strictly monotonic shifted power-law per-row scaling
+# from `2.8x` at physical row 1 down to `0.9x` at the final row while keeping typography fixed).
 CSS_PIXELS_PER_INCH = 96.0
 POINTS_PER_INCH = 72.0
 POINTS_PER_UNIT = POINTS_PER_INCH / CSS_PIXELS_PER_INCH
@@ -909,6 +910,7 @@ class TilePlacement:
     packing_x: float
     packing_y: float
     packing_size: float
+    physical_row: int = 1
     row_scale: float = 1.0
     card_width: float = SUMMARY_CARD_WIDTH
     card_height: float = SUMMARY_CARD_HEIGHT
@@ -916,7 +918,7 @@ class TilePlacement:
 
 @dataclass(frozen=True, slots=True)
 class RowLayout:
-    """Per-row geometry summary for row `k` under monotonic power-law per-row scaling."""
+    """Per-physical-row geometry summary under monotonic power-law per-row scaling."""
 
     row: int
     scale: float
@@ -928,6 +930,8 @@ class RowLayout:
     left_packing_x: float
     top_packing_y: float
     card_count: int
+    physical_row: int = 1
+    mathematical_rows: tuple[int, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
@@ -942,6 +946,7 @@ class GridMarkerPlacement:
     local_x: float
     font_size: float
     has_irregular_prefix: bool
+    physical_row: int = 1
 
 
 @dataclass(frozen=True, slots=True)
@@ -964,6 +969,7 @@ class PosterLayout:
     info_scale: float
     tiles: tuple[TilePlacement, ...]
     grid_markers: tuple[GridMarkerPlacement, ...]
+    physical_rows: int = 1
     row_scale_start: float = DEFAULT_ROW_SCALE_START
     row_scale_end: float = DEFAULT_ROW_SCALE_END
     row_layouts: tuple[RowLayout, ...] = ()
@@ -1018,7 +1024,7 @@ def row_scale_factor(
     `alpha = ln(scale_start / scale_end) / ln((rows + shift) / (1 + shift))` so row widths
     `W_k ~ (2k - 1) * s_k` increase strictly monotonically all the way to the final row
     (avoiding the parabolic bottom tuck-in of linear decay) while keeping a clean outward
-    diagonal silhouette across 32 rows.
+    diagonal silhouette across all physical visual rows (31 at `n = 1024`).
     """
     if rows < 1 or not 1 <= row <= rows:
         raise ValueError(f"row={row} must be in 1..rows={rows}")
@@ -1077,6 +1083,27 @@ def _side_display_for_tile(case: BundleCase, packing_size: float) -> str:
     )
 
 
+@dataclass(frozen=True, slots=True)
+class _PhysicalRowSpec:
+    """Intermediate specification for one physical visual row prior to right-alignment."""
+
+    physical_row: int
+    row: int
+    mathematical_rows: tuple[int, ...]
+    row_first: int
+    row_last: int
+    scale: float
+    packing_size: float
+    horizontal_gap: float
+    grid_gap: float
+    vertical_gap: float
+    gap_before_ns: tuple[int, ...]
+    grid_ns: frozenset[int]
+    marker_specs: tuple[tuple[int, int, bool], ...]
+    width: float
+    packing_y: float
+
+
 def compute_poster_layout(
     max_n: int,
     *,
@@ -1086,11 +1113,18 @@ def compute_poster_layout(
 ) -> PosterLayout:
     """Compute right-aligned poster coordinates with tightened gaps and monotonic row scaling.
 
-    Each row `k` in `1..rows` scales its packing slots and proportional horizontal/vertical
-    gaps by the shifted power-law factor `row_scale_factor(k, rows)` (`2.8x` at row 1 down
-    to `0.9x` at row 32, with `s_1 = 1.0` for single-row posters) while keeping all card
-    typography, badges, and caption vertical offsets fixed. Row widths increase strictly
-    monotonically through the final row (`widest_row == rows`), and every row is
+    For `max_n >= 2`, mathematical row 1 (`n = 1`, `1 x 1 GRID`) merges onto physical row 1
+    alongside mathematical row 2 (`n = 2..min(4, max_n)`, `2 x 2 GRID`), separated by
+    `hgap_1 + grid_gap_1` so both vertical grid labels sit cleanly beside their segments;
+    each subsequent physical row `p >= 2` carries mathematical row `k = p + 1` (`31` visual
+    rows for `max_n = 1024`). For `max_n == 1`, a single physical row renders `n = 1` at
+    scale `1.0`.
+
+    Each physical row `p` in `1..physical_rows` scales its packing slots and proportional
+    horizontal/vertical gaps by `row_scale_factor(p, physical_rows)` (`2.8x` at physical
+    row 1 down to `0.9x` at the final row) while keeping all card typography, badges, and
+    caption vertical offsets fixed. Row widths increase strictly monotonically through the
+    final row (`widest_row == rows` at `n = 324` and `n = 1024`), and every physical row is
     right-aligned against `max_row_width`.
     """
     if max_n < 1:
@@ -1105,7 +1139,7 @@ def compute_poster_layout(
         raise ValueError(f"row_scale_end must be positive and finite, got {row_scale_end!r}")
 
     rows = math.isqrt(max_n - 1) + 1
-    columns = 2 * rows - 1
+    physical_rows = 1 if rows == 1 else rows - 1
     info_left = POSTER_GRID_LEFT + SUMMARY_PACKING_INSET_X
     info_top = POSTER_OUTER_MARGIN
 
@@ -1119,64 +1153,122 @@ def compute_poster_layout(
     else:
         info_scale = round(min(POSTER_INFO_MAX_SCALE, rows / 18.0), 4)
 
-    # First pass: compute exact per-row scales, widths, and cumulative vertical positions so
-    # every row can be right-aligned against the true widest row (not necessarily the last row).
-    row_specs: list[
-        tuple[int, int, int, int | None, float, float, float, float, float, float, float]
-    ] = []
+    # First pass: compute exact per-physical-row scales, widths, and cumulative vertical
+    # positions so every visual row can be right-aligned against the true widest row.
+    row_specs: list[_PhysicalRowSpec] = []
     y_cursor = POSTER_OUTER_MARGIN + SUMMARY_PACKING_INSET_Y
-    for k in range(1, rows + 1):
-        row_first = (k - 1) ** 2 + 1
-        row_last = min(max_n, k * k)
+    for p in range(1, physical_rows + 1):
+        sp = row_scale_factor(
+            p, physical_rows, scale_start=row_scale_start, scale_end=row_scale_end
+        )
+        packing_size_p = SUMMARY_PACKING_SIZE * sp
+        hgap_p = SUMMARY_HORIZONTAL_GAP * sp
+        grid_gap_p = POSTER_GRID_GAP * sp
+        vgap_p = SUMMARY_VERTICAL_GAP * sp
+
+        if max_n == 1:
+            math_row = 1
+            mathematical_rows: tuple[int, ...] = (1,)
+            row_first, row_last = 1, 1
+            row1_is_grid = True if grid_flags is None else bool(grid_flags[0])
+            grid_ns = frozenset((1,)) if row1_is_grid else frozenset()
+            gap_before_ns: tuple[int, ...] = ()
+            marker_specs: tuple[tuple[int, int, bool], ...] = (
+                ((1, 1, False),) if row1_is_grid else ()
+            )
+        elif p == 1:
+            math_row = 2
+            mathematical_rows = (1, 2)
+            row_first = 1
+            row_last = min(max_n, 4)
+            row1_is_grid = True if grid_flags is None else bool(grid_flags[0])
+            row2_grid_first: int | None = None
+            if grid_flags is None:
+                row2_grid_first = 2
+            else:
+                cursor = row_last
+                while cursor >= 2 and grid_flags[cursor - 1]:
+                    row2_grid_first = cursor
+                    cursor -= 1
+
+            grid_set: set[int] = set()
+            if row1_is_grid:
+                grid_set.add(1)
+            if row2_grid_first is not None:
+                grid_set.update(range(row2_grid_first, row_last + 1))
+            grid_ns = frozenset(grid_set)
+
+            gap_list: list[int] = [2]
+            if row2_grid_first is not None and row2_grid_first > 2:
+                gap_list.append(row2_grid_first)
+            gap_before_ns = tuple(gap_list)
+
+            m_specs: list[tuple[int, int, bool]] = []
+            if row1_is_grid:
+                m_specs.append((1, 1, False))
+            if row2_grid_first is not None:
+                m_specs.append((2, row2_grid_first, row2_grid_first > 2))
+            marker_specs = tuple(m_specs)
+        else:
+            k = p + 1
+            math_row = k
+            mathematical_rows = (k,)
+            row_first = (k - 1) ** 2 + 1
+            row_last = min(max_n, k * k)
+
+            # Only the unbroken trailing canonical-grid suffix gets the inline separator gap.
+            grid_first: int | None = None
+            if grid_flags is None:
+                if row_last == k * k:
+                    grid_first = k * k
+            else:
+                cursor = row_last
+                while cursor >= row_first and grid_flags[cursor - 1]:
+                    grid_first = cursor
+                    cursor -= 1
+
+            grid_ns = (
+                frozenset(range(grid_first, row_last + 1))
+                if grid_first is not None
+                else frozenset()
+            )
+            gap_before_ns = (
+                (grid_first,) if (grid_first is not None and grid_first > row_first) else ()
+            )
+            marker_specs = (
+                ((k, grid_first, grid_first > row_first),) if grid_first is not None else ()
+            )
+
         row_count = row_last - row_first + 1
-
-        # Only the unbroken trailing canonical-grid suffix receives the inline separator gap.
-        grid_first: int | None = None
-        if grid_flags is None:
-            if row_last == k * k:
-                grid_first = k * k
-        else:
-            cursor = row_last
-            while cursor >= row_first and grid_flags[cursor - 1]:
-                grid_first = cursor
-                cursor -= 1
-
-        if grid_first is None:
-            non_grid_count = row_count
-            grid_count = 0
-        else:
-            non_grid_count = grid_first - row_first
-            grid_count = row_last - grid_first + 1
-
-        sk = row_scale_factor(k, rows, scale_start=row_scale_start, scale_end=row_scale_end)
-        packing_size_k = SUMMARY_PACKING_SIZE * sk
-        hgap_k = SUMMARY_HORIZONTAL_GAP * sk
-        grid_gap_k = POSTER_GRID_GAP * sk
-        vgap_k = SUMMARY_VERTICAL_GAP * sk
-        extra_gap = grid_gap_k if (non_grid_count > 0 and grid_count > 0) else 0.0
-        row_width = row_count * packing_size_k + (row_count - 1) * hgap_k + extra_gap
+        extra_gap = grid_gap_p * len(gap_before_ns)
+        row_width = row_count * packing_size_p + (row_count - 1) * hgap_p + extra_gap
         row_specs.append(
-            (
-                k,
-                row_first,
-                row_last,
-                grid_first,
-                sk,
-                packing_size_k,
-                hgap_k,
-                grid_gap_k,
-                vgap_k,
-                extra_gap,
-                y_cursor,
+            _PhysicalRowSpec(
+                physical_row=p,
+                row=math_row,
+                mathematical_rows=mathematical_rows,
+                row_first=row_first,
+                row_last=row_last,
+                scale=sp,
+                packing_size=packing_size_p,
+                horizontal_gap=hgap_p,
+                grid_gap=grid_gap_p,
+                vertical_gap=vgap_p,
+                gap_before_ns=gap_before_ns,
+                grid_ns=grid_ns,
+                marker_specs=marker_specs,
+                width=row_width,
+                packing_y=y_cursor,
             )
         )
-        y_cursor += packing_size_k + SUMMARY_CAPTION_HEIGHT + (vgap_k if k < rows else 0.0)
+        y_cursor += (
+            packing_size_p + SUMMARY_CAPTION_HEIGHT + (vgap_p if p < physical_rows else 0.0)
+        )
 
-    row_widths = [
-        (spec[0], (spec[2] - spec[1] + 1) * spec[5] + (spec[2] - spec[1]) * spec[6] + spec[9])
-        for spec in row_specs
-    ]
-    widest_row, max_row_width = max(row_widths, key=lambda pair: pair[1])
+    widest_spec = max(row_specs, key=lambda spec: spec.width)
+    widest_row = widest_spec.row
+    max_row_width = widest_spec.width
+    columns = max(2 * rows - 1, *(spec.row_last - spec.row_first + 1 for spec in row_specs))
 
     grid_right_packing = info_left + max_row_width
     width_units = math.ceil(grid_right_packing + SUMMARY_CARD_RIGHT_INSET + POSTER_OUTER_MARGIN)
@@ -1192,92 +1284,88 @@ def compute_poster_layout(
     markers: list[GridMarkerPlacement] = []
     row_layouts: list[RowLayout] = []
 
-    for (
-        k,
-        row_first,
-        row_last,
-        grid_first,
-        sk,
-        packing_size_k,
-        hgap_k,
-        grid_gap_k,
-        vgap_k,
-        extra_gap,
-        row_packing_y,
-    ) in row_specs:
-        row_count = row_last - row_first + 1
-        col_pitch_k = packing_size_k + hgap_k
-        row_width = row_count * packing_size_k + (row_count - 1) * hgap_k + extra_gap
-        row_left_packing = common_right_packing - row_width
-        row_top = row_packing_y - SUMMARY_PACKING_INSET_Y
-        card_width_k = SUMMARY_PACKING_INSET_X + packing_size_k + SUMMARY_CARD_RIGHT_INSET
-        card_height_k = SUMMARY_PACKING_INSET_Y + packing_size_k + SUMMARY_CAPTION_HEIGHT
+    for spec in row_specs:
+        row_count = spec.row_last - spec.row_first + 1
+        col_pitch_p = spec.packing_size + spec.horizontal_gap
+        row_left_packing = common_right_packing - spec.width
+        row_top = spec.packing_y - SUMMARY_PACKING_INSET_Y
+        card_width_p = SUMMARY_PACKING_INSET_X + spec.packing_size + SUMMARY_CARD_RIGHT_INSET
+        card_height_p = SUMMARY_PACKING_INSET_Y + spec.packing_size + SUMMARY_CAPTION_HEIGHT
 
         row_layouts.append(
             RowLayout(
-                row=k,
-                scale=sk,
-                packing_size=packing_size_k,
-                horizontal_gap=hgap_k,
-                grid_gap=grid_gap_k,
-                vertical_gap=vgap_k,
-                width=row_width,
+                row=spec.row,
+                scale=spec.scale,
+                packing_size=spec.packing_size,
+                horizontal_gap=spec.horizontal_gap,
+                grid_gap=spec.grid_gap,
+                vertical_gap=spec.vertical_gap,
+                width=spec.width,
                 left_packing_x=row_left_packing,
-                top_packing_y=row_packing_y,
+                top_packing_y=spec.packing_y,
                 card_count=row_count,
+                physical_row=spec.physical_row,
+                mathematical_rows=spec.mathematical_rows,
             )
         )
 
-        for n in range(row_first, row_last + 1):
-            col = n - row_first
-            is_grid_segment = grid_first is not None and n >= grid_first
-            gap_offset = extra_gap if is_grid_segment else 0.0
-            packing_x = row_left_packing + col_pitch_k * col + gap_offset
+        for n in range(spec.row_first, spec.row_last + 1):
+            col = n - spec.row_first
+            tile_math_row = _grid_side_for_n(n)
+            is_grid_segment = n in spec.grid_ns
+            gap_offset = spec.grid_gap * sum(
+                1 for boundary_n in spec.gap_before_ns if n >= boundary_n
+            )
+            packing_x = row_left_packing + col_pitch_p * col + gap_offset
             card_x = packing_x - SUMMARY_PACKING_INSET_X
             tiles.append(
                 TilePlacement(
                     n=n,
-                    row=k,
+                    row=tile_math_row,
                     column=col,
                     segment="grid" if is_grid_segment else "non-grid",
                     card_x=card_x,
                     card_y=row_top,
                     packing_x=packing_x,
-                    packing_y=row_packing_y,
-                    packing_size=packing_size_k,
-                    row_scale=sk,
-                    card_width=card_width_k,
-                    card_height=card_height_k,
+                    packing_y=spec.packing_y,
+                    packing_size=spec.packing_size,
+                    physical_row=spec.physical_row,
+                    row_scale=spec.scale,
+                    card_width=card_width_p,
+                    card_height=card_height_p,
                 )
             )
 
-        if grid_first is not None:
-            first_grid_tile = tiles[grid_first - 1]
-            label = f"{k}\u00d7{k} GRID"
+        outline_gap_p = max(0.0, spec.horizontal_gap - SUMMARY_CONTAINER_STROKE)
+        clearance_p = outline_gap_p * POSTER_GRID_MARKER_CLEARANCE_RATIO
+        for marker_row, first_grid_n, has_irregular_prefix in spec.marker_specs:
+            first_grid_tile = tiles[first_grid_n - 1]
+            label = f"{marker_row}\u00d7{marker_row} GRID"
             local_x, ink_left, ink_right, ink_bottom = _marker_font_metrics(
                 label, POSTER_GRID_MARKER_SIZE
             )
-            outline_gap_k = max(0.0, hgap_k - SUMMARY_CONTAINER_STROKE)
-            clearance_k = outline_gap_k * POSTER_GRID_MARKER_CLEARANCE_RATIO
             center_x = (
                 first_grid_tile.packing_x
                 - SUMMARY_CONTAINER_STROKE / 2.0
-                - clearance_k
+                - clearance_p
                 - ink_bottom
             )
             center_y = (
-                first_grid_tile.packing_y + packing_size_k / 2.0 + (ink_left + ink_right) / 2.0
+                first_grid_tile.packing_y
+                + spec.packing_size / 2.0
+                + (ink_left + ink_right) / 2.0
             )
             markers.append(
                 GridMarkerPlacement(
-                    row=k,
-                    first_grid_n=grid_first,
+                    row=marker_row,
+                    first_grid_n=first_grid_n,
                     label=label,
                     center_x=center_x,
                     center_y=center_y,
                     local_x=local_x,
                     font_size=POSTER_GRID_MARKER_SIZE,
-                    has_irregular_prefix=grid_first > row_first,
+                    has_irregular_prefix=has_irregular_prefix,
+                    physical_row=spec.physical_row,
                 )
             )
 
@@ -1298,6 +1386,7 @@ def compute_poster_layout(
         info_scale=info_scale,
         tiles=tuple(tiles),
         grid_markers=tuple(markers),
+        physical_rows=physical_rows,
         row_scale_start=row_scale_start,
         row_scale_end=row_scale_end,
         row_layouts=tuple(row_layouts),
@@ -1886,11 +1975,17 @@ def render_grouped_svg(
             if row_sizing
             else "Each packing is scaled independently to fill its tile slot."
         )
+        row_summary = (
+            f"{layout.physical_rows} visual rows covering k = 1..{layout.rows}, "
+            f"up to {layout.columns} columns"
+            if layout.physical_rows != layout.rows
+            else f"{layout.rows} row by {layout.columns} column"
+        )
         emit(
             '<desc id="figure-description">'
             f"Right-aligned triangular poster of the best known unit-square packings "
-            f"for n = 1 through {bundle.max_n} ({layout.rows} rows by {layout.columns} "
-            f"columns, {bundle.total_squares:,} unit squares). {xml_escape(sizing_desc)}"
+            f"for n = 1 through {bundle.max_n} ({row_summary}, "
+            f"{bundle.total_squares:,} unit squares). {xml_escape(sizing_desc)}"
             "</desc>"
         )
         metadata_items: list[tuple[str, str]] = [
@@ -1907,6 +2002,7 @@ def render_grouped_svg(
             ("non-grid-cases", str(bundle.non_grid_cases)),
             ("packing-alignment", "bottom-left" if row_sizing else "fill"),
             ("packing-sizing", sizing_mode),
+            ("physical-rows", str(layout.physical_rows)),
         ]
         if row_sizing:
             metadata_items.append(("reference-frame-color", REFERENCE_FRAME_HEX))
@@ -1970,6 +2066,7 @@ def render_grouped_svg(
             side_caption = _side_display_for_tile(case, tile.packing_size)
             emit(
                 f'<g data-feature="packing-card" data-n="{case.n}" data-row="{tile.row}" '
+                f'data-physical-row="{tile.physical_row}" '
                 f'data-segment="{tile.segment}" '
                 f'transform="translate({_fmt(tile.card_x, decimals)},'
                 f'{_fmt(tile.card_y, decimals)})">'
@@ -2106,6 +2203,7 @@ def render_grouped_svg(
             for marker in layout.grid_markers:
                 emit(
                     f'<g data-feature="grid-transition" data-row="{marker.row - 1}" '
+                    f'data-physical-row="{marker.physical_row}" '
                     f'data-first-grid-n="{marker.first_grid_n}" '
                     f'transform="translate({_fmt(marker.center_x, decimals)} '
                     f'{_fmt(marker.center_y, decimals)}) rotate(-90)">'
@@ -3039,6 +3137,7 @@ def render_poster(
         "stem": layout.stem,
         "max_n": bundle.max_n,
         "rows": layout.rows,
+        "physical_rows": layout.physical_rows,
         "columns": layout.columns,
         "total_squares": bundle.total_squares,
         "grid_cases": bundle.grid_cases,
@@ -3145,6 +3244,11 @@ def check_poster(
         problems.append(
             f"receipt row_scale_end mismatch: expected {layout.row_scale_end!r}, "
             f"got {receipt.get('row_scale_end')!r}"
+        )
+    if receipt.get("physical_rows") != layout.physical_rows:
+        problems.append(
+            f"receipt physical_rows mismatch: expected {layout.physical_rows!r}, "
+            f"got {receipt.get('physical_rows')!r}"
         )
 
     dims = receipt.get("dimensions")
@@ -3372,7 +3476,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         dims = receipt["dimensions"]
         print(
-            f"rendered {receipt['stem']} ({receipt['rows']}x{receipt['columns']}, "
+            f"rendered {receipt['stem']} ({receipt['physical_rows']} visual rows / "
+            f"{receipt['rows']}x{receipt['columns']}, "
             f"{dims['width_units']}x{dims['height_units']} units = "
             f"{dims['width_in']:.2f}x{dims['height_in']:.2f} in = "
             f"{dims['width_pt']:.2f}x{dims['height_pt']:.2f} pt, "

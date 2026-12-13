@@ -428,13 +428,17 @@ def test_atlas_canvas_sticky_scroll_and_dark_to_light_repaint(
 
             # Scroll deep into the 1..1024 triangle runway; sticky stage must stay pinned.
             for scroll_y in (1500, 3000):
+                # Trigger scroll & give the 6ms/frame raster pump a moment to finish
+                # rasterizing newly visible tiles before sampling white vs dark pixels.
+                page.evaluate(theme_scroll, scroll_y)
+                page.wait_for_timeout(200)
                 mid = page.evaluate(theme_scroll, scroll_y)
                 assert mid is not None
                 assert mid["stageTop"] == 0, f"sticky stage unpinned at scrollY={scroll_y}"
                 assert mid["canvasBottom"] >= 850
                 assert mid["visibleCount"] > 10
                 assert mid["whitePx"] > 500
-                assert mid["darkPx"] < mid["whitePx"] * 0.2
+                assert mid["darkPx"] < mid["whitePx"] * 0.2, (scroll_y, mid)
 
             assert errors == [], f"browser errors during scroll/theme check: {errors}"
         finally:
