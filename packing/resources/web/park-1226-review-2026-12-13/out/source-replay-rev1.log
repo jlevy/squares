@@ -1,0 +1,14 @@
+Angle cover and mass verified. 3423 intervals.
+Zero-mass control rejected.
+400 passed
+800 passed
+1200 passed
+1600 passed
+2000 passed
+2400 passed
+2800 passed
+3200 passed
+PASS 3423 intervals 34620199 nodes. s(30) > 5.8945.
+real 75.35
+user 521.28
+sys 9.76

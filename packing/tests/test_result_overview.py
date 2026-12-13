@@ -1138,7 +1138,9 @@ def test_the_stylesheet_is_its_own_file_on_the_sites_tokens() -> None:
     # The panel's height has one limit. `max-height` is the same property as
     # `max-block-size` here, and the later of the two in a rule is the one that holds.
     opened = rules.split(
-        ".site-popover:has(.site-result, [data-row-pop-src]):popover-open {", 1
+        ".site-popover:has(.site-result, [data-row-pop-src]):popover-open,\n"
+        ".site-popover[data-result-popover]:popover-open {",
+        1,
     )[1]
     opened = opened.split("}", 1)[0]
     assert "max-block-size: var(--site-popover-max-block);" in opened

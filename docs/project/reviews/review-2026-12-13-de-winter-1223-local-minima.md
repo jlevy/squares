@@ -153,7 +153,7 @@ printed what the source says.
 `result-import.md`; the review records, run-code and significance sections of
 `epistemics.md`; the [review of #1214](review-2026-12-12-de-winter-1214-n210-upper.md)
 with its packet README and the heads of its plan and findings, as the precedent; the
-triage entry of #1223 on the triage commit `e7d74dc3e6`; the notes of `think-1jzh`, the
+triage entry of #1223 on the triage commit `9bd88aa7cd`; the notes of `think-1jzh`, the
 descriptions of `think-guq9` and `think-lgv0`; the draft acknowledgement of lane t1213d;
 the body of #1223. Of the archive, as mathematics and data: `README.md`, `PROOF.md`,
 `PROOF175.md`, `n206/UNRESTRICTED206.md`, `results.csv`, `records/local.txt`, the 22
@@ -825,6 +825,103 @@ result.
 - **Work left for H7, for the eleven counts and for 304:** a clean-room interval check
   of the box at 206, a second-order checker over a model with independent motion, and a
   reader for 304’s polynomial relations; none is a replay held for compute.
+
+## Validation Addendum (2026-12-13)
+
+A follow-up validation pass resolved beads `think-k9ui` (H7 explicit neighbourhood at
+206\) and `think-usu0` (polynomial relations, configuration, packing and first-order
+local minimality at 304) against the pinned archive
+`JoostdeWinter/square-packing@97eaa74bf7f18730136682ca3f39b1ca7aecb27d`
+(`attachments/local-minima-22.zip`, SHA-256
+`f27e99f8bcb9a23663fbc1c10ce1cd89a052edeb238549129e9973a60af23860`, 128 of 128
+`SHA256SUMS` matching).
+New programs and receipts live under
+[`packing/resources/web/de-winter-1223-review-2026-12-13/`](../../../packing/resources/web/de-winter-1223-review-2026-12-13/README.md)
+in `programs-validation-2026-12-13/` and `out-validation-2026-12-13/`; the frozen files
+and digests of the initial review are untouched.
+
+### Explicit neighbourhood at 206 (`think-k9ui`, H7)
+
+`programs-validation-2026-12-13/val_n206_h7.py` verifies Sections 1–4 of
+`n206/UNRESTRICTED206.md` directly from `n206/model206.json` as data (reading no code
+from `n206/unrestricted206.py`), using 640-bit outward-rounded interval arithmetic
+(`r1223_model.Iv`, `Poly`, `r1223_root`, `r1223_geometry`; SciPy/HiGHS is used only as
+an untrusted proposer for the active square basis and preconditioner).
+
+- **Claim certified:** every packing of 206 unit squares in $[0, L]^2$ whose centres lie
+  within $\mathrm{DC} = 10^{-9}$ and half-angle tangents within $\mathrm{DT} = 10^{-11}$
+  of the reference packing satisfies $L \ge L_0$.
+- **Active system:** 65 inequalities in 65 variables (side $L$, 28 independent tilts, 36
+  independent projected coordinates; 13 original contacts and 52 Section 3 affine bounds
+  on parallel tilted pairs).
+- **Section 1 (separating-axis persistence):** evaluated directly on the full
+  $(\mathrm{DC}, \mathrm{DT})$ box; every alternative separating axis of all 12 active
+  pair contacts is strictly negative across the box (worst upper bound
+  $-4.60 \times 10^{-3}$), and all contact and trig signs persist.
+- **Section 2 (upright chains):** all 10 upright chains (5 Case 1, 5 Case 2) verified in
+  outward-rounded intervals; every line strictly cuts both opposite faces of every
+  square in its chain, chain order persists, and in every Case 2 contact the replacement
+  gain exceeds the half-width restoration cost by at least `0.1300`.
+- **Section 3 (parallel tilted pairs):** exact reference identity $u_j^0 - u_i^0 = 1$
+  and parametric trig/mean-value validity margin certified strictly positive across all
+  52 affine bounds (minimum lower bound `1.794e-4`).
+- **Section 4 (positive multiplier):** exact affinity in the non-tilt variables verified
+  symbolically on all 65 polynomials; rational preconditioner $B$ has first row
+  $\ell > 0$ ($\min \ell = 1.572 \times 10^{-3}$, $\max \ell = 0.1417$); outward-rounded
+  interval residual $R = I - A_{\mathrm{iv}} B$ satisfies weighted contraction
+  $\gamma = \max_j \sum_i \ell_i \lvert R_{ij} \rvert / \ell_j = 6.579 \times 10^{-7} < 1/2$,
+  implying $\mu_j \ge 0.99999934\,\ell_j > 0$ for every matrix in the mean-value
+  enclosure and hence $L - L_0 = \mu G(x) \ge 0$.
+- **Negative controls (5 of 5 refused):** enlarged tilt box $\mathrm{DT} = 10^{-4}$
+  (`K206-1`, Section 3 margin fails), enlarged centre box $\mathrm{DC} = 10^{-2}$
+  (`K206-2`, Section 1 axis exclusion and Section 3 fail), reversed objective $-e_L$
+  (`K206-3`), dropped wall row 0 (`K206-4`), and root perturbed by $10^{-20}$ (`K206-5`,
+  Krawczyk fails).
+- **Receipt and cost:** `out-validation-2026-12-13/n206-h7-validation.json`, 3.27 s user
+  CPU including all five controls.
+
+### Configuration, packing and first-order local minimality at 304 (`think-usu0`)
+
+`programs-validation-2026-12-13/val_n304.py` decides the two polynomial relations at 304
+and then runs the review’s H1, H2 and H4–H6 deciders on `main/algebraic/n304.json`:
+
+- **Polynomial relations (exact in $\mathbb{Q}[x_0, \ldots, x_{46}]$):** with
+  $A_{12} = (x_1 x_2 - x_1 + x_2 + 1)(x_1 x_2 + x_1 - x_2 + 1)$ and
+  $A_{13} = (x_1 x_3 - x_1 + x_3 + 1)(x_1 x_3 + x_1 - x_3 + 1)$, two exact polynomial
+  syzygies express $A_{12} A_{13}\, g_{19}$ (over 11 rows) and $2 x_2 A_{13}\, g_{14}$
+  (over 13 rows) purely in terms of the 47 independent rows; both identities vanish
+  identically as `Poly` objects over $\mathbb{Q}$.
+- **H1 (configuration and printed sides):** 47×47 Krawczyk passes at radius $10^{-100}$
+  (worst ratio $3.808 \times 10^{-13}$). On the enclosed box,
+  $A_{12} A_{13} \approx 1.1461 > 0$ and $2 x_2 A_{13} \approx -0.4844 < 0$ are strictly
+  nonzero, so $g_{14}$ and $g_{19}$—and by `Span` all 10 linearly dependent rows, hence
+  all 59 rows—vanish identically at the unique exact solution.
+  The 24-place ceiling `17.920944093340242061018813` matches `results.csv`, and the
+  12-place ceiling `17.920944093341` matches `README.md`.
+- **H2 (packing):** `r1223_geometry` certifies `verdict: "packing"` with 0 refusals at
+  radius $10^{-100}$ (53 wall contacts, 48 corner-on-edge contacts, 493 face contacts).
+  At radius $10^{-60}$, 16 close non-contact pairs were undecided; at $10^{-100}$ all 16
+  are certified strictly separated, with gaps from $1.24 \times 10^{-94}$ to
+  $1.35 \times 10^{-61}$ (same phenomenon as F5 at 130 and 306).
+- **H3–H6 (first-order local minimality):** `r1223_foc.certify` certifies local
+  minimality at section offset $1/1000$: support 1,115 constraints, 744 stressed
+  coordinates (282 stressed squares, full column rank 744), contraction norm
+  $6.77 \times 10^{-13}$, solve radius $7.41 \times 10^{-16}$, least basic weight
+  $8.864 \times 10^{-8}$ and least non-basic weight $8.864 \times 10^{-8}$ (matching the
+  archive’s `mu_lower` of $8.864 \times 10^{-8}$), with exact freeness on all unstressed
+  coordinates.
+- **Negative controls (6 of 6 refused):** root perturbed by $10^{-20}$ (`K304-1`), pair
+  direction negated (`K304-2`), corrupted polynomial identity multiplier (`K304-3`),
+  face-contact square shifted $10^{-3}$ into overlap (`K304-4`), balance against $-e_L$
+  (`K304-5`), and all wall constraints dropped (`K304-6`).
+- **Receipt and cost:** `out-validation-2026-12-13/n304-validation.json` and
+  `n304-hint.json`, 39.83 s user CPU including all six controls.
+
+With `think-k9ui` and `think-usu0` complete, configuration, packing and printed sides
+are independently decided at **all 22 of 22 counts**, local minimality is independently
+decided at **11 of 22 counts** (adding 304 to the ten above), and H7 (the explicit box
+at 206) is independently certified.
+Only the eleven second-order counts remain replayed-only.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

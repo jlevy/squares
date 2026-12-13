@@ -1,0 +1,31 @@
+{
+  "measure": {
+    "side_exact": "11789/2000",
+    "side_decimal": "5.8945000000",
+    "n": 30,
+    "input_rows": 477,
+    "coalesced_rects": 3816,
+    "quadrant_rects_3quarter_cut": 1830,
+    "quadrant_rects_circumradius": 1748,
+    "total_mass_exact": "29999999999/1000000000",
+    "total_mass_deficit_exact": "1/1000000000",
+    "max_area_rho_bits": 92,
+    "int128_area_product_safe": true,
+    "ok": true
+  },
+  "angles": {
+    "interval_count": 3423,
+    "start_exact": "0",
+    "end_exact": "339387/819200",
+    "end_plus_one_sq_exact": "1342323836569/671088640000",
+    "covers_sqrt2_minus_1": true,
+    "min_k": 2048,
+    "max_k": 32768,
+    "max_direction_den": 200287395265361,
+    "max_eps_num": 201940,
+    "max_plane_eval_bits": 113,
+    "int128_plane_eval_safe": true,
+    "ok": true
+  },
+  "ok": true
+}

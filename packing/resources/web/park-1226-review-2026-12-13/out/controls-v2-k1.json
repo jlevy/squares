@@ -1,0 +1,26 @@
+{
+  "rev1": {
+    "scale_99_100": "FAIL",
+    "scale_99_100_nodes": 2164,
+    "tight_factor": "998779/1000000",
+    "tight_status": "FAIL",
+    "tight_nodes": 2802,
+    "ok": true
+  },
+  "rev2": {
+    "scale_99_100": "FAIL",
+    "scale_99_100_nodes": 1915,
+    "tight_factor": "249833/250000",
+    "tight_status": "FAIL",
+    "tight_nodes": 1820,
+    "ok": true
+  },
+  "zip2_obstruction_interleaved_check": {
+    "nonzero_count": 481,
+    "zero_count": 142,
+    "weights_match_measure_in_order": true,
+    "min_shift_units": 0,
+    "max_shift_units": 8000000,
+    "all_shifts_in_0_to_0p0008": true
+  }
+}

@@ -22,9 +22,9 @@ stood then; Git history holds the rest.
 
 | Freeze | Commit, UTC | What was frozen | What had not been read |
 | --- | --- | --- | --- |
-| `frozen/plan-frozen-digests.txt` | `17b5c1a876`, 2026-12-13 04:39 | `programs/plan.md`, `programs/controls-plan.json`, `programs/issue-1224.json` | every program of the package except the four r1185 files; `r1185_common.py`, `r1185_cover.py` and most of `r1185_decide.py` |
-| `frozen/checker-frozen-digests.txt` | `edb5de8ee2`, 2026-12-13 04:45 | the six clean-room programs and `out/selftest.json` | the same; the programs had run only on synthetic fields and on the structure of the field files |
-| `frozen/findings-frozen-digests.txt` | `dba06250e8`, 2026-12-13 05:33 | the receipts, the three later programs and the runner scripts by digest; both review documents as drafted, by the commit | every program of the package except the four r1185 files, and any earlier review of these results |
+| `frozen/plan-frozen-digests.txt` | `a73be93caf`, 2026-12-13 04:39 | `programs/plan.md`, `programs/controls-plan.json`, `programs/issue-1224.json` | every program of the package except the four r1185 files; `r1185_common.py`, `r1185_cover.py` and most of `r1185_decide.py` |
+| `frozen/checker-frozen-digests.txt` | `e9b9e93dd0`, 2026-12-13 04:45 | the six clean-room programs and `out/selftest.json` | the same; the programs had run only on synthetic fields and on the structure of the field files |
+| `frozen/findings-frozen-digests.txt` | `1930f5fe6b`, 2026-12-13 05:33 | the receipts, the three later programs and the runner scripts by digest; both review documents as drafted, by the commit | every program of the package except the four r1185 files, and any earlier review of these results |
 
 Every replay, check and control ran between the second freeze and the third.
 After the third, the lane read the package’s programs and ran its quick checks once
@@ -121,6 +121,31 @@ pose the SHA-256 of its exact value, and a rerun regenerates both.
 Total cost: about 1,075 CPU-seconds (0.30 CPU-hours): 705 for the five replays, about
 320 for this review’s checks and controls, and 52 for the package’s quick checks after
 the freeze. With #1225’s, the lane spent about 0.8 CPU-hours.
+
+## Validation Addendum (2026-12-13)
+
+Follow-up validation for beads `think-35wp` (217) and `think-u5ps` (161 and 188) ran the
+three held whole-board `r1185_decide.py` checks (`--sigma none --levels 8 --lowest 40
+--workers 6`) on Apple Silicon (`arm64-apple-darwin25.5.0`, CPython 3.14.7 with `-I`,
+Apple clang 21.0.0 `-O2 -std=c11 -ffp-contract=off -fno-fast-math`), followed by this
+packet’s unchanged `r1224_receipts.py`, `r1224_cover.py`, `r1224_sample.py` and
+`r1224_controls.py` checks. Nothing in `frozen/`, `programs/` or `out/` was modified;
+all new compacted receipts and logs sit under `out-validation-2026-12-13/`.
+
+| File in `out-validation-2026-12-13/` | Result |
+| --- | --- |
+| `decide-N.json.gz`, `decide-N.log` | Whole-board `DECIDED` at 161 (576/576 cells, 174,852 leaves, 1,452.4 CPU-s), 188 (676/676 cells, 211,398 leaves, 1,870.0 CPU-s) and 217 (784/784 cells, 255,192 leaves, 2,236.6 CPU-s) |
+| `compare-217.json` | 217 replay equals the author’s `checks/direct-217.json.gz` in every cell and field except CPU (161 and 188 have no author whole-board receipt) |
+| `leaves-N.json` | All leaf digests recomputed (0 mismatches); all 864 (161), 1,128 (188) and 1,901 (217) distinct bins pass the exact bin rule ($z \le 7/10000$) |
+| `cover-N.json`, `cover-drop-N-*.json` | Exact rational cover with 0 gaps on all three counts; removing one leaf yields 65,536 gaps on each (3 of 3) |
+| `exact-N.json.gz`, `check-N.json` | K5 (120/120 exact unit squares equal per count) and K6 (1,728, 2,028 and 2,352 core poses, exact always above estimate by $+1.46 \times 10^{-11}$ to $+2.49 \times 10^{-11}$) |
+| `plan-N.json`, `k1-*`, `k2-*`, `k3-*` | Negative controls K1 (`REFUTED` at 161 and 188, `NOT_DECIDED` at 217), K2 (`REFUTED` at all three) and K3 (`PREMISES_FAIL` / `ok=false` at all three) |
+| `summary.json` | Consolidated validation summary across 161, 188 and 217 |
+
+Validation branch-and-bound cost: 5,559.0 CPU-seconds (1.54 CPU-hours) across the three
+whole-board runs, plus about 10 CPU-minutes for the exact K5/K6 samples, cover checks
+and negative controls. Full details are in the review’s
+[Validation Addendum (2026-12-13)](../../../../docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md#validation-addendum-2026-12-13).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

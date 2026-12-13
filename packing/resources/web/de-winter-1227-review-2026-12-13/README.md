@@ -15,9 +15,9 @@ Each freeze is a commit on the lane’s branch; its digests can be checked with
 
 | Step | When (UTC) | Commit | Record |
 | --- | --- | --- | --- |
-| Plan, controls and issue copy frozen, before any program of the source was read | 04:39:17 | `5f3946a3c5` | `frozen/plan-frozen-digests.txt` |
-| Clean-room programs and their receipts frozen, before any program of the source was read | 05:00:39 | `ff75ff98ce` | `frozen/checker-frozen-digests.txt` |
-| Findings frozen, before any program, audit note or log of the source was read | 05:01:36 | `7c2b240ace` | `frozen/findings.txt`, `frozen/findings-frozen-digests.txt` |
+| Plan, controls and issue copy frozen, before any program of the source was read | 04:39:17 | `b7b74bf6df` | `frozen/plan-frozen-digests.txt` |
+| Clean-room programs and their receipts frozen, before any program of the source was read | 05:00:39 | `1d094ec9d6` | `frozen/checker-frozen-digests.txt` |
+| Findings frozen, before any program, audit note or log of the source was read | 05:01:36 | `cbd8b749cb` | `frozen/findings.txt`, `frozen/findings-frozen-digests.txt` |
 | Source programs read; the source’s replay run at two workers | 05:02:13 to 05:18:52, then the quick checks | | `replay/` |
 | Review written | | | the review document |
 

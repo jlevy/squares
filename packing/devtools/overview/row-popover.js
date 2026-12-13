@@ -219,6 +219,172 @@
     });
   }
 
+  /**
+   * Wire one shared result popover (`[data-result-popover]`) for every result table row
+   * (`tr[data-result-row][data-result-href]`), mirroring `case-popover.js`.
+   */
+  function wireSharedResultPopover() {
+    const popover = document.querySelector("[data-result-popover]");
+    const body = popover?.querySelector("[data-result-body]");
+    if (
+      !(popover instanceof HTMLElement) ||
+      !(body instanceof HTMLElement) ||
+      typeof popover.showPopover !== "function"
+    ) {
+      return;
+    }
+    const action = popover.querySelector("[data-result-open]");
+    const expand = popover.querySelector(".site-popover-expand");
+    const close = popover.querySelector(".site-popover-close");
+
+    /** @param {MouseEvent} event */
+    const modified = (event) =>
+      event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+
+    /** @type {HTMLElement | null} */
+    let origin = null;
+    /** @type {HTMLElement | null} */
+    let expanded = null;
+    /** @type {HTMLElement | null} */
+    let asking = null;
+    let askingRequest = 0;
+    let latest = 0;
+
+    /**
+     * @param {HTMLElement} row
+     * @param {string} href
+     */
+    const open = (row, href) => {
+      if (location.protocol === "file:") {
+        location.href = href;
+        return;
+      }
+      if (row === asking && articles.isCurrent(askingRequest)) {
+        return;
+      }
+      const url = new URL(href, document.baseURI);
+      url.hash = "";
+      latest += 1;
+      const request = latest;
+      const sharedRequest = articles.beginRequest();
+      askingRequest = sharedRequest;
+      asking = row;
+      const current = () => {
+        if (request !== latest || !articles.isCurrent(sharedRequest)) {
+          return false;
+        }
+        asking = null;
+        return true;
+      };
+      void articles.loadArticle(url.href, "article.site-result[data-result-overview]").then(
+        ({ article, responseUrl }) => {
+          if (!current()) {
+            return;
+          }
+          const heading = Array.from(article.children).find((child) => child.matches("h1"));
+          body.replaceChildren(article);
+          if (heading instanceof HTMLElement) {
+            if (!heading.id) {
+              heading.id = `${popover.id}-record-title`;
+            }
+            popover.setAttribute("aria-labelledby", heading.id);
+          } else {
+            popover.removeAttribute("aria-labelledby");
+          }
+          action?.setAttribute("href", responseUrl);
+          expand?.setAttribute("href", responseUrl);
+          origin = row;
+          articles.setReturnFocus(popover, row);
+          if (expanded !== row) {
+            expanded?.setAttribute("aria-expanded", "false");
+            expanded = row;
+          }
+          expanded.setAttribute("aria-expanded", "true");
+          if (!popover.matches(":popover-open")) {
+            popover.showPopover();
+            if (close instanceof HTMLElement) {
+              close.focus();
+            }
+          }
+          popover.scrollTo({ top: 0, behavior: "instant" });
+          body.scrollTo({ top: 0, behavior: "instant" });
+        },
+        () => {
+          if (current()) {
+            location.href = href;
+          }
+        },
+      );
+    };
+
+    popover.addEventListener("beforetoggle", (event) => {
+      if (!(event instanceof ToggleEvent) || event.newState !== "closed") {
+        return;
+      }
+      latest += 1;
+      asking = null;
+      expanded?.setAttribute("aria-expanded", "false");
+      expanded = null;
+    });
+
+    popover.addEventListener("toggle", (event) => {
+      if (!(event instanceof ToggleEvent) || event.newState !== "closed" || origin === null) {
+        return;
+      }
+      const focus = document.activeElement;
+      if (
+        origin.isConnected &&
+        (focus === null ||
+          focus === document.body ||
+          popover.contains(focus) ||
+          (origin.contains(focus) && focus !== origin))
+      ) {
+        origin.focus();
+      }
+    });
+
+    for (const row of document.querySelectorAll("tr[data-result-row][data-result-href]")) {
+      const href = row.getAttribute("data-result-href");
+      if (!(row instanceof HTMLElement) || !href || row.hasAttribute("data-row-ready")) {
+        continue;
+      }
+      row.setAttribute("data-row-ready", "");
+      row.tabIndex = 0;
+      row.setAttribute("aria-expanded", "false");
+      if (popover.id) {
+        row.setAttribute("aria-controls", popover.id);
+      }
+      row.addEventListener("click", (event) => {
+        if (event.defaultPrevented || modified(event)) {
+          return;
+        }
+        const target = articles.clickTarget(event);
+        if (target === null || selecting(row)) {
+          return;
+        }
+        const control = target.closest(CONTROLS);
+        if (control !== null && row.contains(control)) {
+          return;
+        }
+        event.preventDefault();
+        open(row, href);
+      });
+      row.addEventListener("keydown", (event) => {
+        if (
+          event.target !== row ||
+          (event.key !== "Enter" && event.key !== " ") ||
+          event.altKey ||
+          event.ctrlKey ||
+          event.metaKey
+        ) {
+          return;
+        }
+        event.preventDefault();
+        open(row, href);
+      });
+    }
+  }
+
   /** Wire every row with detail on the page. */
   function init() {
     for (const row of document.querySelectorAll("tr[data-row-popover]")) {
@@ -226,6 +392,7 @@
         wire(row);
       }
     }
+    wireSharedResultPopover();
   }
 
   if (document.readyState === "loading") {

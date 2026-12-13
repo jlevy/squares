@@ -1,0 +1,131 @@
+# Frozen Findings Record — Issue #1226 (Blind Stage 4 Review Lane r1226)
+# Frozen 2026-12-13 UTC before drafting the review document, verdict prose, or rung discussion.
+# Plan freeze commit:    f8e9510f15
+# Checker freeze commit: b11c593f37
+
+## 1. Custody and Downloads
+- Thirty-Squares-Public.zip (issue #1226 body): HTTP 200, 528,621 bytes,
+  SHA-256 fd80ed4ba1dc24e2024cdb5dc07bf12cc14a929d41e58da1ab8584511ecb8d7b
+  (exact match to stated digest; 32 files, all internal SHA256SUMS entries OK).
+- Frontier-30-58952.zip (issue #1226 comment 7664692116): HTTP 200, 235,112 bytes,
+  SHA-256 7864ad7a0a9b37a3ed670387b8bed65f879f3082610e670c2f1d9edbbdac6f38
+  (no digest stated in comment; 24 files, all internal SHA256SUMS entries OK).
+- Safe-extraction checks: zero absolute paths, zero '..' segments, zero symlinks.
+- Licences: both archives include upstream notices (MIT for Joost de Winter, MIT for
+  wand125/Hiroaki Hosono, Squares Project license text) and NO explicit licence file
+  for David Park's own newly authored files.
+- AI disclosure in source: David Park initiated and directed the investigation;
+  ChatGPT developed the methods, mathematical arguments, verification code, and drafts.
+
+## 2. Clean-Room Exact Premises (r1226_premises.py, frozen in b11c593f37)
+- Revision 1 (zip1/bound/): PASS
+  - side = 11789/2000 = 5.8945; 477 input rows -> 3,816 coalesced D4 rectangles
+    (1,830 within 3/4-cut quadrant filter; 1,748 within strict circumradius);
+    exact total mass = 29999999999/1000000000 = 30 - 10^-9 < 30; D4 invariance verified.
+  - angles.json: 3,423 contiguous intervals from 0 to 339387/819200, zero gaps,
+    zero overlaps, (1 + b_last)^2 = 1342323836569/671088640000 > 2;
+    max direction denominator = 200,287,395,265,361; max area*density bits = 92;
+    max plane-eval bits = 113 (signed __int128 safe).
+- Revision 2 (zip2/): PASS
+  - side = 7369/1250 = 5.8952; 481 input rows -> 3,848 coalesced D4 rectangles
+    (1,854 within 3/4-cut quadrant filter; 1,772 within strict circumradius);
+    exact total mass = 29999999999/1000000000 = 30 - 10^-9 < 30; D4 invariance verified.
+  - angles.json: 4,473 contiguous intervals from 0 to 339387/819200, zero gaps,
+    zero overlaps, (1 + b_last)^2 = 1342323836569/671088640000 > 2;
+    max direction denominator = 687,690,508,679,921; max area*density bits = 92;
+    max plane-eval bits = 114 (signed __int128 safe).
+
+## 3. Clean-Room Independent Whole-Domain Verification (Written Blind Before Reading Source Code)
+- v1 (r1226_decide.c, frozen in b11c593f37): float Sutherland-Hodgman vertex proposal
+  lost grazing vertices on thin rectangles (Rev 1: 2,815/3,423 PASS, 608 FAIL; diagnostic
+  on interval 5 confirmed exact octagon capture = 1.010549 at failing box).
+- v2 (r1226_decide_v2.c, written after b11c593f37 while still blind to all submission code):
+  replaced float vertex proposal with exact __int128 edge-line intersections + precomputed
+  inward-shrunk octagon vertices + MAX_DEPTH=72; self-tested on K0e (PASS/FAIL) and K0f
+  (200/200 sound, max gap 8.27e-8); K1 negative controls refused both Rev 1 and Rev 2 at
+  99/100 and tight scaling.
+  - Note: first run of v2 on Rev 2 (decide-v2-rev2.json) passed 4,305/4,473 (all 0..3771)
+    and failed 168 high-angle intervals (3772..4472) due to a 45-degree inward-nudge bug
+    on the octagon vertex near (0.08, 0.70); fixing inward vertex shrinkage to radial
+    shrinking immediately passed all 701/701 tail intervals (decide-v2-rev2-tail.json).
+  - Final uninterrupted single-pass v2 receipts:
+    - Revision 1 (5.8945, out/decide-v2-rev1.json): PASS, 3,423/3,423 intervals,
+      34,620,111 nodes, 17,311,767 leaves, 375.2s wall, 2,971.3s worker-wall (0.83 CPU-hr).
+    - Revision 2 (5.8952, out/decide-v2-rev2-full.json): PASS, 4,473/4,473 intervals,
+      47,144,521 nodes, 23,574,497 leaves, 459.5s wall, 3,627.4s worker-wall (1.01 CPU-hr).
+
+## 4. Clean-Room Controls (out/controls.json, out/controls-v2-k1.json)
+- K1 (sharpness scaling, v1 and v2): REFUSED on both Rev 1 (99/100 and 998779/1000000,
+  exact capture 0.999388 < 1) and Rev 2 (99/100 and 249833/250000, exact capture
+  0.999666 < 1).
+- K2 (+10^-9 mass bump -> total = 30): REFUSED (TOTAL_MASS_GE_N) on both Rev 1 and Rev 2.
+- K3 (rect outside, mass negated, angle gap, angle truncated): all 4 REFUSED on both.
+- K4 (exact rational evaluation of 118 poses per field, including corner/wall/45-deg,
+  100 random, and float-search minima): 0 below 1 on both.
+  - Rev 1 least exact unit-square capture found: 1.000610005600 (+6.100e-4, axis-parallel corner).
+  - Rev 2 least exact unit-square capture found: 1.000333979200 (+3.340e-4, axis-parallel corner).
+- K5 (precision stress 1 - 10^-7 on 20 intervals of Rev 2 under v1): 14/20 PASS, 6/20 FAIL/ABORT.
+- K6 (supp Theorem 1 zero final row & dropped round 0): both REFUSED.
+- K7 (supp Theorem 2 extra overlapping tile): exact max depth rose from 6 to 7.
+- K8 (supp Zip 2 obstruction increase cap raised 0.7396 -> 1.0): bound rose to 1.000078 >= 1.
+
+## 5. Clean-Room Supplementary Claims (out/supplementary.json, out/controls-v2-k1.json)
+- Theorem 1 (zip1/fast/charges.json, restricted optimum = 6 for {0} U [arccos(5/7), pi/4]):
+  PASS. 2,500 straight + 4,324 diamond = 6,824 cells; 9 rounds remove 1,188 cells
+  (160, 236, 184, 72, 16, 32, 48, 368, 72) with explicit pairwise conflict checks;
+  round 10 gives 30 * 100,000,002 = 3,000,000,060 > 2,996,333,192.
+- Theorem 2 (single-measure barrier B = 5 + 2*sqrt(2)/3):
+  PASS in exact Q(sqrt(2)). 100 distinct centers, 132 straight + 48 diagonal = 180 copies,
+  all contained in [-5/2 - 2t, 5/2 + 2t]^2, exact max open-interior depth = 6.
+- Projection-Note.md 30-square invalid layout:
+  PASS in exact Fraction. D = 863/625, fits in 579/100, 435/435 pairs pass corrected
+  4-direction test and distance > 1 (min d^2 = 2009/2000), 61 true overlapping pairs.
+- Zip 2 limit/obstruction.json (5.896 fixed-orbit reweighting obstruction):
+  Exact Fraction upper bound = 0.999999976973 < 1 (margin 2.303e-8) over 623 orbits and
+  170 legal test poses. Note: the 142 zero-weight orbits are interleaved among the 481
+  nonzero orbits (not appended after them); the 481 nonzero subsequence matches
+  zip2/measure.json masses in order with endpoint shifts in [0, 0.0008] (0 to 8,000,000
+  in 10^-10 units).
+
+## 6. Post-Clean-Room Source Audit and Isolated Offline Source Replays
+- Source code audit: zip1/bound/check.cpp == zip2/check.cpp byte-for-byte;
+  zip1/bound/controls.py == zip2/controls.py byte-for-byte;
+  reference/gram.cpp in both zips has SHA-256
+  97ba749fb59c0fb967244c6969c7e30fd1746d409a193ce1b8231aff1d37022a (exact match to
+  Joost de Winter's archived proof/gram.cpp in this repository);
+  zip2/reference/batch.cpp wraps gram.cpp main() in a stdin loop resetting all counters
+  and clearing the cache between directions. No soundness bugs or overflow hazards found
+  in verify.py, check.cpp, audit.py, fast/*.py, projection_test.py, or limit/*.py.
+- Isolated offline replays (env -i, -EB, fresh copies outside source tree):
+  - zip1/bound/verify.py 8: PASS 3423 intervals 34620199 nodes (exact match; 75.4s wall, 531.0s CPU).
+  - zip2/verify.py 8: PASS 4473 intervals 47144767 nodes (exact match; 99.9s wall, 714.7s CPU).
+  - zip2/audit.py: PASS 4484 intervals 47248746 accepted nodes 11 splits (exact match; 159.5s wall, 903.2s CPU).
+  - zip1/bound/controls.py, zip2/controls.py, zip2/audit.py --inputs,
+    zip1/fast/run_all.py, zip1/projection_test.py, zip2/limit/check_limit.py,
+    zip2/limit/reverse.py: all PASS identically to bundled logs.
+
+## 7. Graded Findings (Zero Blocking, Zero Major, Zero Minor; Eight Notes)
+- F1 (note): Both main unrestricted lower bounds (5.8945 and 7369/1250 = 5.8952) are
+  sound and independently re-implemented clean-room; Rev 2 supersedes Rev 1 by 7/10000.
+- F2 (note): Neither zip includes a licence for David Park's own newly authored files
+  (only upstream MIT/project notices); Frontier-30-58952.zip had no SHA-256 stated in
+  the issue comment (measured here as 7864ad7a...); attachments are GitHub user-attachments
+  rather than a pinned public Git commit.
+- F3 (note): Interleaved zero-weight orbits in zip2/limit/obstruction.json vs PDF page 4
+  wording ("copies the 481 masses from the certificate in order, with zeros for 142
+  additional orbits").
+- F4 (note): Minor command discrepancy in Frontier-30-58952.pdf page 3 ("verify.py 8") vs
+  README.md and issue comment ("verify.py 5"); worker count only, mathematically inert.
+- F5 (note): Python isolated mode (-I) fails on scripts importing sibling modules
+  (controls.py, audit.py, run_all.py); standard invocation or -EB succeeds.
+- F6 (note): Source's two checkers (check.cpp and reference/batch.cpp) share the same
+  octagon/Brunn-Minkowski mathematical framework and grid/interval inputs; this review's
+  r1226_decide_v2.c is an independent clean-room implementation of the same octagon/
+  Brunn-Minkowski theorem (independent code, shared theorem).
+- F7 (note): Supplementary claims in zip1/fast/ (Theorem 1 restricted optimum = 6,
+  Theorem 2 single-measure barrier B = 5 + 2*sqrt(2)/3), Projection-Note.md, and
+  zip2/limit/ (5.896 reweighting obstruction) are all mathematically sound and verified
+  by clean-room exact code, and do not affect the unrestricted s(30) lower bound.
+- F8 (note): Model-family relation — source declares ChatGPT (OpenAI family) developed
+  the methods, arguments, code, and drafts under David Park's direction; this review
+  was conducted by a different system family (Gemini).

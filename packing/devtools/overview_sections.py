@@ -713,29 +713,75 @@ def new_result_label(result: Result, overview: Overview) -> str:
     )
 
 
-def result_row(result: Result, *, trigger: str, starred: bool = False) -> RowDetail:
-    """A result's row popover, the same on both tables of results: its id as the caps
-    label, its summary as the headline, then a short pointer to the complete record.
-    The script replaces that short body with the record's article, fetched from
-    `result_fragment` when the popover first opens. Its Open Result Record action
-    always reaches the complete page; the result ID is an ordinary link too.
-    A recent row's name ends ", new result", its accessible recency label."""
+#: The id of the one shared popover a results table opens every result record in,
+#: mirroring `render_case_pages.CASE_POPOVER_ID` (`think-v1qe`).
+RESULT_POPOVER_ID = "pop-result"
+
+
+def result_popover() -> str:
+    """The one popover a results table opens every result record in, mirroring
+    `render_case_pages.case_popover`. `overview/row-popover.js` fetches the clicked row's
+    canonical page (`result/t-nnn.html`), places its prepared article in the body, and
+    points the expand and Open Result Record actions at it."""
+    controls = popover_controls(
+        RESULT_POPOVER_ID, destination=(RESULTS_PAGE, "Open Result Record"), sprite=True
+    )
+    return (
+        f'<div class="site-popover site-row-pop" id="{RESULT_POPOVER_ID}" popover '
+        'data-result-popover role="dialog" aria-label="Result record">'
+        f"{controls}"
+        '<div class="site-row-pop-body" data-result-body></div>'
+        '<p class="site-popover-actions"><a class="site-popover-action" '
+        f'href="{RESULTS_PAGE}" data-go="page" data-result-open>Open Result Record</a></p>'
+        "</div>"
+    )
+
+
+def result_row(
+    result: Result,
+    *,
+    trigger: str,
+    starred: bool = False,
+    shared_popover: bool = False,
+) -> RowDetail:
+    """A result's row wiring and popover.
+
+    On `results.html` (`shared_popover=True`, `think-v1qe`), every row names its
+    canonical result page (`data-result-row`, `data-result-href`) and opens in the
+    table's one shared result popover (`result_popover`), while its ID cell and
+    headline remain ordinary links to `result/t-nnn.html` without JavaScript. On the
+    homepage recent preview (`shared_popover=False`), the small slice of rows keeps its
+    per-row static fallback popover (`pop-result-t-nnn`), replaced on first opening by
+    the fetched `result_fragment`. A recent row's accessible name ends ", new result"."""
     name = f"{result.id}: {plain_text(result.summary)}"
+    label = f"{name}, {NEW_RESULT}" if starred else name
+    href = result_fragment(result.id)
+    if shared_popover:
+        attributes = (
+            f'data-result-row="{_esc(result.id.lower())}" '
+            f'data-result-href="{_esc(href)}" '
+            f'aria-label="{_esc(label)}"'
+        )
+        return RowDetail(
+            attributes,
+            f'<a class="site-row-open" href="{_esc(href)}">{trigger}</a>',
+            "",
+        )
     # The persistent action also serves the short body's native fallback, including
     # after a failed fetch. A second identical link adds bytes to every table row.
     detail = row_detail(
         f"pop-result-{result.id.lower()}",
-        name=f"{name}, {NEW_RESULT}" if starred else name,
+        name=label,
         trigger=trigger,
         label=result.id,
         title=link_prose(tex_bounds(result.summary)),
         body="<p>Full record</p>",
-        source=result_fragment(result.id),
-        action=(result_fragment(result.id), "Open Result Record"),
+        source=href,
+        action=(href, "Open Result Record"),
     )
     return RowDetail(
         detail.attributes,
-        f'<a class="site-row-open" href="{result_fragment(result.id)}">{trigger}</a>',
+        f'<a class="site-row-open" href="{_esc(href)}">{trigger}</a>',
         detail.popover,
     )
 
@@ -1045,8 +1091,8 @@ def case_list(result: Result) -> str:
 
 def result_text(result: Result) -> str:
     """A result's summary as its Result cell sets it, in both tables of results: the
-    register's headline, its math typeset. It links nowhere: the row is the result's
-    own in either table, and opens its popover."""
+    register's headline, its math typeset. It links to the canonical result page
+    (`result/t-nnn.html`)."""
     return f'<a href="{result_fragment(result.id)}">{tex_bounds(result.summary)}</a>'
 
 
@@ -1123,17 +1169,20 @@ def result_table_row(
     shown: bool,
     replacement_dates: Mapping[str, str] | None = None,
     arrival_date: date | None = None,
+    shared_popover: bool = False,
 ) -> tuple[str, str]:
-    """One result's row in a table of results, and the popover the row opens: the one
-    row both tables write, the same cells and the same popover. On the results page
-    (`here`) the row is the result's own address, `id="t-018"`; anywhere else it names
-    the result as `data-result`, since that address is the results page's. A row that is
-    not `shown`, one outside its table's defaults, is `hidden` in the HTML. Those two
-    attributes are all a row differs in between the tables."""
+    """One result's row in a table of results, and its popover, if any. On the results
+    page (`here`) the row is the result's own address, `id="t-018"`; anywhere else it
+    names the result as `data-result`, since that address is the results page's. A row
+    that is not `shown`, one outside its table's defaults, is `hidden` in the HTML. When
+    `shared_popover` is true (`results.html`), the row opens in the table's one shared
+    popover (`result_popover`) instead of carrying a per-row fallback panel."""
     if replacement_dates is None:
         replacement_dates = {other.id: first_day(other.dated[1]) for other in overview.results}
     starred = bool(new_result_label(result, overview))
-    detail = result_row(result, trigger=_esc(result.id), starred=starred)
+    detail = result_row(
+        result, trigger=_esc(result.id), starred=starred, shared_popover=shared_popover
+    )
     key = "id" if here else "data-result"
     cells = result_cells(
         result,
@@ -1215,9 +1264,12 @@ def table_of_results(overview: Overview, defaults: FilterDefaults, *, here: bool
             here=here,
             shown=shown_by_default(result, defaults, reference),
             replacement_dates=replacement_dates,
+            shared_popover=here,
         )
         body.append(row)
-        popovers.append(popover)
+        if popover:
+            popovers.append(popover)
+    panels = result_popover() if here and results else "".join(popovers)
     return (
         '<div class="site-wide">'
         + (result_filters(overview, results, defaults) if here else "")
@@ -1225,7 +1277,7 @@ def table_of_results(overview: Overview, defaults: FilterDefaults, *, here: bool
         '<table class="kpress-table site-table site-results" data-site-table>'
         f"{result_head()}"
         f"<tbody>{''.join(body)}</tbody></table></div>"
-        f"{notices}{''.join(popovers)}</div>"
+        f"{notices}{panels}</div>"
     )
 
 

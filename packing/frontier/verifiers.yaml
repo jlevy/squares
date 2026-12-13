@@ -12528,7 +12528,7 @@ verifiers:
       written_by:
       - kind: ai
         system: Gemini (Google)
-        setting: Stage 4 verification lane for #1055 pure-Python restricted sub-claims (think-guls)
+        setting: "Stage 4 verification lane for #1055 pure-Python restricted sub-claims (think-guls)"
       overlaps_producer:
         extent: none
         separate_prompt: true

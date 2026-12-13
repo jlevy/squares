@@ -550,7 +550,7 @@ freeze: PROOF.md section 4 answers it.
 
 ## After the Freeze
 
-Written after the findings freeze (`dba06250e8`), from the reading listed under
+Written after the findings freeze (`1930f5fe6b`), from the reading listed under
 [Scope](#scope) and one run of the package.
 The last paragraph lists every change made above since that commit.
 
@@ -751,6 +751,103 @@ result.
 - **Held.** 217, and 161 and 188 by either route, stay undecided here until the blocks
   above run.
 - **r1185’s range (F3)** concerns this project’s verifier, not these bounds.
+
+## Validation Addendum (2026-12-13)
+
+**Beads:** `think-35wp` (217 whole-board replay) and `think-u5ps` (161 and 188
+whole-board `--direct` runs).
+**Host:** Apple Silicon (`arm64-apple-darwin25.5.0`), 10 physical cores (shared with
+sibling intake lanes), CPython 3.14.7 with `-I`, Apple clang 21.0.0
+(`/usr/bin/gcc -O2 -std=c11 -ffp-contract=off -fno-fast-math`). **Source:**
+`attachments/eight-lower-bounds.zip` (SHA-256 `93120484…9cfdb`) extracted fresh from
+commit `97eaa74bf7f18730136682ca3f39b1ca7aecb27d` via `git clone --no-checkout` and
+`git show`, with all 52 lines of `SHA256SUMS` verified.
+All three frozen digest lists in
+`packing/resources/web/de-winter-1224-review-2026-12-13/frozen/` remain untouched and
+pass `shasum -a 256 -c`. Receipts live in
+[`packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/`](../../../packing/resources/web/de-winter-1224-review-2026-12-13/README.md#validation-addendum-2026-12-13).
+
+### Whole-Board Decisions
+
+Each field ran with this project’s unchanged
+[`r1185_decide.py`](../../../packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_decide.py)
+(`--sigma none --levels 8 --lowest 40 --workers 6`). All three board sides
+($12.8655784261$ at 161, $13.86560228$ at 188, and $14.86518$ at 217) sit below 15 and
+well below the $L < 22.5$ rounding-allowance limit of F2 and F3.
+
+| $n$ | Side $T$ | Cells | Status | Leaves | Boxes | Least accepted bound | CPU, bnb (s) | Wall (s) |
+| ---: | --- | ---: | --- | ---: | ---: | --- | ---: | ---: |
+| 161 | $128655784261/10^{10}$ | 576 | `DECIDED` (576/576) | 174,852 | 11,331,818 | 1.0000000019422104 | 1,452.4 | 597.0 |
+| 188 | $346640057/25000000$ | 676 | `DECIDED` (676/676) | 211,398 | 14,116,961 | 1.0000000035236642 | 1,870.0 | 796.5 |
+| 217 | $743259/50000$ | 784 | `DECIDED` (784/784) | 255,192 | 16,931,800 | 1.0000000006371967 | 2,236.6 | 697.7 |
+
+- **217 matches the author’s receipt leaf for leaf across architectures.**
+  `r1224_receipts.py compare` against `checks/direct-217.json.gz` reports
+  `identical_except_cpu=true` with zero differing parameters and zero differing cells
+  across all 784 cells (every cell’s verdict, leaf count, `leaves_by_level`,
+  `leaves_sha256`, box count, job counts, gaps, least accepted bound and lowest
+  estimates match between the author’s x86-64 Linux run and this arm64 macOS run; the
+  author ran `--lowest 0`, so `lowest_same` is `null`). The author’s run took 4,712.6
+  CPU-seconds (4,612.0 branch-and-bound); this replay took 2,236.6 branch-and-bound
+  CPU-seconds (0.62 CPU-hours).
+- **161 and 188 decide cleanly by the whole-board `--direct` route.** Neither run needed
+  any premise from T-380 or the author’s integer kernel, and neither left a single cell
+  undecided. Both finished by tree level 3 (`leaves_by_level` `[171874, 2853, 121, 4,
+  0, …]` at 161 and `[203764, 7412, 158, 64, 0, …]` at 188), spending 1,452.4 and
+  1,870.0 branch-and-bound CPU-seconds (0.92 CPU-hours combined; 1.54 CPU-hours across
+  all three counts). As noted on `think-u5ps`, the author had not completed the
+  whole-board `--direct` run end to end; these are the first complete whole-board
+  receipts for 161 and 188, so the default integer-kernel route is no longer needed to
+  establish them.
+
+### Independent Exact Checks and Negative Controls
+
+Every count then passed the same clean-room exact checks (`r1224_receipts.py`,
+`r1224_cover.py`, `r1224_sample.py`, `r1224_controls.py`) used on 53 and 55 to 58:
+
+| $n$ | Distinct bins (`leaves`) | Exact cover (`cover`) | Drop control (`--drop`) | K5 (120 unit squares) | K6 (core poses) | Least exact minus estimate | Least core capture |
+| ---: | ---: | --- | --- | --- | ---: | --- | --- |
+| 161 | 864, all ok ($z \le 7/10000$) | 576 cells, 0 gaps (4.3 s) | `0,0,0` → 65,536 gaps | 120/120 equal | 1,728, holds | $+1.46 \times 10^{-11}$ | 1.00005248 |
+| 188 | 1,128, all ok ($z \le 7/10000$) | 676 cells, 0 gaps (5.0 s) | `0,0,0` → 65,536 gaps | 120/120 equal | 2,028, holds | $+1.74 \times 10^{-11}$ | 1.00002074 |
+| 217 | 1,901, all ok ($z \le 7/10000$) | 784 cells, 0 gaps (6.0 s) | `8,27,0` → 65,536 gaps | 120/120 equal | 2,352, holds | $+2.02 \times 10^{-11}$ | 1.00000950 |
+
+At all 6,108 lowest-estimate core poses, r1185’s float estimate lies below the exact
+core capture, by $+1.46 \times 10^{-11}$ to $+2.49 \times 10^{-11}$, tracking the
+deflation term $(N + n_{\text{act}} + 64)\,2^{-52}$ for $N = 64{,}944$ to $90{,}164$
+rectangles. At 188, r1185’s `--lowest 40` list also located a lower exact unit-square
+capture than the earlier dense float search: $1.0008758991$ at $t = 91/80000$
+($0.13^\circ$), centre $(9.3711, 9.3712)$, cell `9,9`, compared with $1.0011169586$ on
+the top wall.
+
+Negative controls K1, K2 and K3 ran on all three counts:
+
+- **K1 (every mass times $\varphi = 1 - 2(c_{\min} - 1)$ on the cell of the least unit
+  square found).** At 161 (cell `8,23`, 8 levels), r1185 returned `REFUTED` (105,028
+  boxes, 1.9 CPU-s; scaled exact capture $0.998402$). At 188 (cell `9,9`) and 217 (cell
+  `8,27`), 8 levels stalled past 180 s and 300 s respectively on the tilted interior/top
+  minimum (the same behavior recorded on `38main` in #1225), and were rerun at 2 levels:
+  188 returned `REFUTED` (200,570 boxes, 27.9 CPU-s; scaled exact capture $0.999123$),
+  and 217 returned `NOT_DECIDED` (26,496 boxes, 1.3 CPU-s; scaled exact capture
+  $0.999882$). None was accepted.
+- **K2 (empty $1/1000$ border pad on the padded cell of the least wall square, 2
+  levels).** All three returned `REFUTED`: 161 at cell `23,8` (11,834 boxes, 0.6 CPU-s;
+  exact padded capture $0.981010$), 188 at cell `25,25` (2,936 boxes, 0.0 CPU-s; exact
+  padded capture $0.919405$), and 217 at cell `4,27` (28,700 boxes, 1.3 CPU-s; exact
+  padded capture $0.998509$).
+- **K3 (total mass scaled to $n$).** All three returned `PREMISES_FAIL` (exit 2) from
+  `r1185_decide.py` and `ok=false` (exit 1) from `r1224_sample.py premises`.
+
+### Updated Verdict for 161, 188 and 217
+
+All three previously held bounds ($s(161) > 128655784261/10^{10}$,
+$s(188) > 346640057/25000000$, and $s(217) > 743259/50000$) now stand on the same
+evidential footing as 53 and 55 to 58: whole-board `DECIDED` by this project’s
+`r1185_decide.py` (`V-de-winter-1185-review-slit-bnb`) at eight levels, with premises,
+leaf digests, exact bin rules, exact cover of the reduced pose space, K5/K6 exact
+cross-checks and K1–K3 negative controls all verified, and with 217’s 784 cells matching
+the author’s `checks/direct-217.json.gz` leaf for leaf.
+All eight claims of #1224 are now decided on their own explicit fields without relying
+on T-380 or the integer kernel.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

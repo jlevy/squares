@@ -795,6 +795,65 @@ result.
 - **The entries’ rules.** Thirteen measures; the theorem at 151, 177, 205 and 235;
   Theorem 6 at 267 and 301; borders at 180, 207 and 236; deletion for the other 17.
 
+## Validation Addendum (2026-12-13)
+
+A follow-up validation pass (`think-tjm1`; also checking `think-iie2`) ran on the pinned
+source `Hakkush-07/square-packing@f87a04859c27c63857464c8253254f3d59316ed0`, verified
+against the fifteen measure SHA-256 digests in `out/data-1228.json`.
+
+### Thirteen remaining finite measures (`think-tjm1`)
+
+The frozen clean-room checker (`programs/r1185_decide.py`, `programs/r1185_bnb.c`,
+`programs/r1228_r1185_adapt.py`) ran unchanged across all thirteen remaining finite
+measures (`42, 50, 51, 65, 66, 74, 83, 84, 85, 93, 104, 105, 127`), with exact
+`--pad (L - F)/2` at 42, 65, 83 and 105 (`--levels 6`, 4 workers on the pilot counts 42
+and 51, 6 workers on the other eleven).
+Every cell of every measure is `DECIDED`, with zero gaps and exact premises passing.
+Combined with 37 and 67 from the review above, all fifteen finite measures of issue
+#1228 are now decided independently of `coverage.cpp`.
+
+| $n$ | Side $L$ | Pad $(L - F)/2$ | Cells | Leaves | Least accepted bound less 1 | BnB CPU (s) | Wall (s) |
+| ---: | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 42 | $68729/10000$ | $1/5000$ | 144 / 144 | 114,297 | $1.18 \times 10^{-10}$ | 585.7 | 243.2 |
+| 50 | $119/16$ | $0$ | 169 / 169 | 105,686 | $1.89 \times 10^{-11}$ | 392.4 | 138.0 |
+| 51 | $15/2$ | $0$ | 169 / 169 | 50,024 | $6.07 \times 10^{-9}$ | 75.6 | 24.1 |
+| 65 | $4183301/500000$ | $422263/500000000$ | 225 / 225 | 76,902 | $1.23 \times 10^{-9}$ | 104.4 | 35.9 |
+| 66 | $1689/200$ | $0$ | 225 / 225 | 77,605 | $3.04 \times 10^{-10}$ | 133.6 | 38.6 |
+| 74 | $44441/5000$ | $0$ | 256 / 256 | 84,286 | $4.57 \times 10^{-10}$ | 150.7 | 43.3 |
+| 83 | $9383/1000$ | $19/16000$ | 289 / 289 | 87,928 | $3.61 \times 10^{-9}$ | 99.8 | 33.0 |
+| 84 | $189/20$ | $0$ | 289 / 289 | 122,500 | $1.92 \times 10^{-10}$ | 222.0 | 69.9 |
+| 85 | $19/2$ | $0$ | 289 / 289 | 103,205 | $5.04 \times 10^{-9}$ | 196.1 | 70.2 |
+| 93 | $99/10$ | $0$ | 324 / 324 | 99,032 | $1.42 \times 10^{-9}$ | 111.5 | 37.1 |
+| 104 | $209/20$ | $0$ | 361 / 361 | 192,909 | $5.46 \times 10^{-10}$ | 229.6 | 71.7 |
+| 105 | $21/2$ | $3/20000$ | 361 / 361 | 109,500 | $5.14 \times 10^{-10}$ | 135.3 | 71.0 |
+| 127 | $23/2$ | $0$ | 441 / 441 | 140,735 | $3.26 \times 10^{-10}$ | 327.1 | 178.0 |
+
+Total compute across the thirteen measures: 2,763.8 s branch-and-bound CPU (2,996.8 s
+total invocation CPU, 0.83 CPU-hours; 1,054.0 s wall).
+
+**Negative controls.** Four controls ran on 42 and 127 and all returned `REFUTED` with
+exact unit-square counterexamples below 1:
+
+- `control-K1-42.json`: mass factor $40/42$ on cell `(0, 0)` $\to$ `REFUTED`, exact
+  capture `0.955027`.
+- `control-K2-42.json`: `--pad 1/200` (beyond $1/5000$) on cell `(11, 1)` $\to$
+  `REFUTED`, exact capture `0.711698`.
+- `control-K1-127.json`: mass factor $125/127$ on tightest cell `(9, 16)` $\to$
+  `REFUTED`, exact capture `0.989093`.
+- `control-K2-127.json`: `--pad 1/200` on boundary cell `(21, 1)` $\to$ `REFUTED`, exact
+  capture `0.765298`.
+
+All compressed receipts and the summary live under
+[`packing/resources/web/karakus-1228-review-2026-12-13/out-validation-2026-12-13/`](../../../packing/resources/web/karakus-1228-review-2026-12-13/README.md).
+The earlier `frozen/*-digests.txt` files are untouched and still pass `sha256sum -c`.
+
+### Lean 4.36.0 build check (`think-iie2`)
+
+`elan`, `lake` and `lean` are not installed on this workstation (neither on `PATH` nor
+under `~/.elan/bin`). No Lean toolchain was installed; `think-iie2` remains open for a
+host with `elan` and Mathlib cache access (or an upstream `verify.yml` CI run at
+`f87a048`).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

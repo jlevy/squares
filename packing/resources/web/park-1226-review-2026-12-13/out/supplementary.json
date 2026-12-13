@@ -1,0 +1,146 @@
+{
+  "theorem1_restricted_optimum": {
+    "ok": true,
+    "marks": 545,
+    "straight_cells": 2500,
+    "diamond_cells": 4324,
+    "total_cells": 6824,
+    "total_eliminated": 1188,
+    "remaining_cells": 5636,
+    "rounds": [
+      {
+        "round": 0,
+        "total_weight": 2870060792,
+        "active_before": 6824,
+        "low_cells": 479,
+        "anchors": 36,
+        "eliminated_with_symmetry": 160,
+        "min_score": 1
+      },
+      {
+        "round": 1,
+        "total_weight": 2874542382,
+        "active_before": 6664,
+        "low_cells": 382,
+        "anchors": 30,
+        "eliminated_with_symmetry": 236,
+        "min_score": 0
+      },
+      {
+        "round": 2,
+        "total_weight": 2899816340,
+        "active_before": 6428,
+        "low_cells": 277,
+        "anchors": 23,
+        "eliminated_with_symmetry": 184,
+        "min_score": 0
+      },
+      {
+        "round": 3,
+        "total_weight": 2849101288,
+        "active_before": 6244,
+        "low_cells": 710,
+        "anchors": 15,
+        "eliminated_with_symmetry": 72,
+        "min_score": 0
+      },
+      {
+        "round": 4,
+        "total_weight": 2896105027,
+        "active_before": 6172,
+        "low_cells": 737,
+        "anchors": 2,
+        "eliminated_with_symmetry": 16,
+        "min_score": 0
+      },
+      {
+        "round": 5,
+        "total_weight": 2888174247,
+        "active_before": 6156,
+        "low_cells": 701,
+        "anchors": 4,
+        "eliminated_with_symmetry": 32,
+        "min_score": 0
+      },
+      {
+        "round": 6,
+        "total_weight": 2865523649,
+        "active_before": 6124,
+        "low_cells": 407,
+        "anchors": 6,
+        "eliminated_with_symmetry": 48,
+        "min_score": 0
+      },
+      {
+        "round": 7,
+        "total_weight": 2878541776,
+        "active_before": 6076,
+        "low_cells": 400,
+        "anchors": 46,
+        "eliminated_with_symmetry": 368,
+        "min_score": 0
+      },
+      {
+        "round": 8,
+        "total_weight": 2880642205,
+        "active_before": 5708,
+        "low_cells": 471,
+        "anchors": 9,
+        "eliminated_with_symmetry": 72,
+        "min_score": 0
+      },
+      {
+        "round": 9,
+        "total_weight": 2996333192,
+        "active_remaining": 5636,
+        "min_score": 100000002,
+        "lhs_30_times_min": 3000000060,
+        "contradiction": true
+      }
+    ]
+  },
+  "theorem2_measure_barrier": {
+    "ok": true,
+    "positions": 100,
+    "straight_copies": 132,
+    "diamond_copies": 48,
+    "total_copies": 180,
+    "slabs_tested": 220,
+    "max_interior_depth": 6,
+    "max_depth_witness": [
+      "-9/4+-1/2*sqrt(2)",
+      "-2+-1/3*sqrt(2)"
+    ]
+  },
+  "projection_note_layout": {
+    "ok": true,
+    "tiles": 30,
+    "D_exact": "863/625",
+    "max_x_exact": "579/100",
+    "max_y_exact": "57/10",
+    "fits_579": true,
+    "total_pairs": 435,
+    "pass_corrected_4dir": 435,
+    "pass_dist_gt_1": 435,
+    "min_dist_sq_exact": "2009/2000",
+    "true_overlapping_pairs": 61
+  },
+  "zip2_obstruction_5896": {
+    "ok": false,
+    "orbits": 623,
+    "poses": 170,
+    "baseline_match_zip2": false,
+    "extra_orbits_zero": false,
+    "min_endpoint_shift": "-19823371733/10000000000",
+    "max_endpoint_shift": "2351294243/1000000000",
+    "shift_in_0_to_0p0008": false,
+    "baseline_mass_sum": "29999999999/1000000000",
+    "tau": "664398309/20000000000",
+    "increase_cap": "1849/2500",
+    "B_max_float": "0.033519917061318",
+    "rhs_exact_float": "0.999999976973",
+    "rhs_lt_1": true,
+    "margin_below_1": "2.303e-08"
+  },
+  "all_ok": false
+}

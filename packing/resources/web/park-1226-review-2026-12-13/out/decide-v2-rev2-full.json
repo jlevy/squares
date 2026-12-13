@@ -1,0 +1,53 @@
+{
+  "premises": {
+    "measure": {
+      "side_exact": "7369/1250",
+      "side_decimal": "5.8952000000",
+      "n": 30,
+      "input_rows": 481,
+      "coalesced_rects": 3848,
+      "quadrant_rects_3quarter_cut": 1854,
+      "quadrant_rects_circumradius": 1772,
+      "total_mass_exact": "29999999999/1000000000",
+      "total_mass_deficit_exact": "1/1000000000",
+      "max_area_rho_bits": 92,
+      "int128_area_product_safe": true,
+      "ok": true
+    },
+    "angles": {
+      "interval_count": 4473,
+      "start_exact": "0",
+      "end_exact": "339387/819200",
+      "end_plus_one_sq_exact": "1342323836569/671088640000",
+      "covers_sqrt2_minus_1": true,
+      "min_k": 2048,
+      "max_k": 65536,
+      "max_direction_den": 687690508679921,
+      "max_eps_num": 201940,
+      "max_plane_eval_bits": 114,
+      "int128_plane_eval_safe": true,
+      "ok": true
+    },
+    "ok": true
+  },
+  "decision": {
+    "status": "PASS",
+    "intervals_checked": 4473,
+    "intervals_passed": 4473,
+    "intervals_failed": 0,
+    "failed_sample": [],
+    "total_nodes": 47144521,
+    "total_leaves": 23574497,
+    "max_nodes_interval": {
+      "index": 0,
+      "status": "PASS",
+      "nodes": 202189,
+      "leaves": 101095,
+      "chunk_wall_s": 458.9098822080996
+    },
+    "mass_factor": "1",
+    "workers": 8,
+    "wall_seconds": 459.52,
+    "worker_wall_sum_seconds": 3627.398
+  }
+}

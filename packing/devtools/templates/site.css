@@ -1898,14 +1898,23 @@ body {
 .kpress
   .site-table
   tbody
-  tr:is([data-row-popover], [data-case-row]):is(:focus-visible, [aria-expanded="true"]) {
+  tr:is([data-row-popover], [data-case-row], [data-result-row]):is(
+    :focus-visible,
+    [aria-expanded="true"]
+  ) {
   background: var(--site-wash);
 }
-.kpress .site-table tbody tr:is([data-row-popover], [data-case-row]):focus-visible {
+.kpress
+  .site-table
+  tbody
+  tr:is([data-row-popover], [data-case-row], [data-result-row]):focus-visible {
   outline: 2px solid var(--kpress-doc-accent);
   outline-offset: -2px;
 }
-.kpress .site-table tbody tr:is([data-row-ready], [data-case-row][aria-controls]) {
+.kpress
+  .site-table
+  tbody
+  tr:is([data-row-ready], [data-case-row][aria-controls], [data-result-row][aria-controls]) {
   cursor: pointer;
 }
 .kpress .site-table .site-row-open {
@@ -4199,7 +4208,8 @@ html[data-site-nav-enhanced="true"]
 /* Prose panels use the reading measure plus their insets. Case visualizations retain
    their wider stage, and every panel remains inside the viewport gutters. */
 .site-popover.site-contributor-popover,
-.site-popover.site-row-pop:has(.site-result, [data-row-pop-src]) {
+.site-popover.site-row-pop:has(.site-result, [data-row-pop-src]),
+.site-popover.site-row-pop[data-result-popover] {
   inline-size: min(var(--site-popover-text-width), calc(100vw - 2rem));
   max-inline-size: calc(100vw - 2rem);
 }

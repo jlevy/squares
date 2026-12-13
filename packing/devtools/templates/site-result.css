@@ -19,7 +19,8 @@
    A row's popover holds the result's short detail until its overview is fetched
    (`data-row-pop-src`, `overview/row-popover.js`); it is this size from the start, so
    the panel does not change width when the overview lands. */
-.site-popover:has(.site-result, [data-row-pop-src]) {
+.site-popover:has(.site-result, [data-row-pop-src]),
+.site-popover[data-result-popover] {
   inline-size: min(62rem, 100vw - 2rem);
   max-inline-size: none;
 }
@@ -27,24 +28,28 @@
    above and below. It is the logical property alone: a `max-height` beside it in the
    same rule would be the same property declared later, and `none` there let the panel
    run the whole height of the window. */
-.site-popover:has(.site-result, [data-row-pop-src]):popover-open {
+.site-popover:has(.site-result, [data-row-pop-src]):popover-open,
+.site-popover[data-result-popover]:popover-open {
   block-size: auto;
   display: block;
   max-block-size: var(--site-popover-max-block);
   overflow: auto;
 }
 @media (max-width: 40rem) {
-  .site-popover:has(.site-result, [data-row-pop-src]) {
+  .site-popover:has(.site-result, [data-row-pop-src]),
+  .site-popover[data-result-popover] {
     inline-size: calc(100vw - 1rem);
   }
-  .site-popover:has(.site-result, [data-row-pop-src]):popover-open {
+  .site-popover:has(.site-result, [data-row-pop-src]):popover-open,
+  .site-popover[data-result-popover]:popover-open {
     max-block-size: calc(100dvh - 1rem);
   }
 }
 /* A formula cannot break across lines, and some results' are longer than a phone is
    wide: a line that holds one (the popover's headline, the claim, a step's summary)
    scrolls sideways rather than widening the panel. */
-.site-popover:has(.site-result, [data-row-pop-src]) > .site-popover-value {
+.site-popover:has(.site-result, [data-row-pop-src]) > .site-popover-value,
+.site-popover[data-result-popover] > .site-popover-value {
   overflow: auto hidden;
 }
 

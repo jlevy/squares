@@ -451,17 +451,57 @@ function page(protocol = "https:", scripts = []) {
   const orphan = row("t-003");
   // A row whose popover holds a short body and names the fuller one beside the page.
   const fetched = row("t-004", {}, false, "result/t-004.html");
+  const sharedText = new StandInElement("td");
+  const sharedLink = new StandInElement("a", {
+    class: "site-row-open",
+    href: "result/t-005.html",
+  });
+  const sharedRow = new StandInElement(
+    "tr",
+    {
+      id: "t-005",
+      "data-result-row": "t-005",
+      "data-result-href": "result/t-005.html",
+    },
+    [sharedText, new StandInElement("td", {}, [sharedLink])],
+  );
+  const sharedBody = new StandInElement("div", {
+    class: "site-row-pop-body",
+    "data-result-body": "",
+  });
+  const sharedAction = new StandInElement("a", {
+    class: "site-popover-action",
+    "data-result-open": "",
+    href: "results.html",
+  });
+  const sharedExpand = new StandInElement("a", {
+    class: "site-popover-expand",
+    href: "results.html",
+  });
+  const sharedClose = new StandInElement("button", { class: "site-popover-close" });
+  const sharedPopover = new StandInElement(
+    "div",
+    {
+      id: "pop-result",
+      "data-result-popover": "",
+      class: "site-popover site-row-pop",
+      popover: "auto",
+    },
+    [sharedExpand, sharedClose, sharedBody, sharedAction],
+  );
   const tbody = new StandInElement("tbody", {}, [
     first.element,
     second.element,
     orphan.element,
     fetched.element,
+    sharedRow,
   ]);
   body.append(
     new StandInElement("table", {}, [tbody]),
     first.popover,
     second.popover,
     fetched.popover,
+    sharedPopover,
   );
 
   const caseBody = new StandInElement("div", { "data-case-body": "" });
@@ -590,6 +630,14 @@ function page(protocol = "https:", scripts = []) {
     second,
     orphan,
     fetched,
+    sharedRow,
+    sharedText,
+    sharedLink,
+    sharedPopover,
+    sharedBody,
+    sharedAction,
+    sharedExpand,
+    sharedClose,
     tbody,
     served,
     responseURLs,
@@ -687,7 +735,7 @@ void test("a row moved by a sort still opens its own popover", () => {
   tbody.append(first.element);
   assert.deepEqual(
     tbody.children.map((element) => element.id),
-    ["t-002", "t-003", "t-004", "t-001"],
+    ["t-002", "t-003", "t-004", "t-005", "t-001"],
   );
   fire(second.text, "click");
   assert.ok(second.popover.open);
@@ -1134,4 +1182,45 @@ void test("person links preserve native navigation within result rows", () => {
     assert.ok(!fire(row.name, "click"));
     assert.ok(!row.popover.open);
   }
+});
+
+void test("shared result popover fetches canonical article, updates actions, and returns focus", async () => {
+  const {
+    document,
+    fire,
+    sharedRow,
+    sharedText,
+    sharedLink,
+    sharedPopover,
+    sharedBody,
+    sharedAction,
+    sharedExpand,
+    sharedClose,
+    served,
+    settled,
+  } = page("https:", [POPOVER_SOURCE]);
+  assert.equal(sharedRow.tabIndex, 0);
+  assert.equal(sharedRow.getAttribute("aria-expanded"), "false");
+  assert.equal(sharedRow.getAttribute("aria-controls"), "pop-result");
+  // Clicking the ordinary ID link leaves native navigation untouched.
+  assert.ok(!fire(sharedLink, "click"));
+  assert.ok(!sharedPopover.open);
+
+  served.set(
+    "https://example.test/squares/result/t-005.html",
+    '<article class="site-result" data-result-overview="t-005"><h1 id="t-005">T-005: Bound</h1><p>Body</p></article>',
+  );
+  assert.ok(fire(sharedText, "click"));
+  await settled();
+  assert.ok(sharedPopover.open);
+  assert.equal(sharedRow.getAttribute("aria-expanded"), "true");
+  assert.equal(document.activeElement, sharedClose);
+  assert.equal(sharedAction.getAttribute("href"), "https://example.test/squares/result/t-005.html");
+  assert.equal(sharedExpand.getAttribute("href"), "https://example.test/squares/result/t-005.html");
+  const heading = sharedBody.querySelector("h1");
+  assert.ok(heading);
+  assert.equal(sharedPopover.getAttribute("aria-labelledby"), heading.id);
+  sharedPopover.hidePopover();
+  assert.equal(sharedRow.getAttribute("aria-expanded"), "false");
+  assert.equal(document.activeElement, sharedRow);
 });
