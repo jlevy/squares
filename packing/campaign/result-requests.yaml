@@ -43050,3 +43050,1918 @@ issues:
       recorded under awaiting_author; the questions of the account, of credit and of
       the lineage stay the owner's. No register entry, frontier row, claim, witness or
       result changes.
+  - number: 1218
+    title: 'registration requests(199) ≤ 14.613209875632 — smaller certified upper bound than T-285'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter, who names GPT-6.3 Astra (OpenAI) for the optimization and
+      verification, reports an upper bound from an exact rational packing:
+      s(199) <= 14.613209875632, 0.00147998 below T-285, the register's reported and
+      verified bound and the house at 199. He describes changed staircase boundaries and
+      rows of tilted squares refined by linearized separating-axis steps, an algebraic
+      packing slightly below the rational side whose side has degree 88, and a side
+      2.79e-12 below the archived Kaggle per-puzzle figure for team OigaZhDn, which he
+      calls consistent with a refinement of the same arrangement. He claims neither
+      optimality nor a leaderboard rank, and asks that T-285's credits (Evan Daniel, Doğa
+      Özden and Joost de Winter) be retained.
+    read_through: '2026-12-12T07:14:07Z'
+    results:
+    - key: n199-rational-certificate
+      claim: >-
+        s(199) <= 14.613209875632, rounded upward at 12 places from the rational side of
+        upper-199/rational/n199.cert (14.613209875631443615196639 at 24 places), which
+        the issue puts 0.00147998 below T-285's 14.614689853284, and the source's README
+        1.479977652137E-3 below T-285 and below T-285 contracted to first contact.
+      source: body
+      not_registered: >-
+        Triage is pending. The attachment is pinned and not yet retained, and neither the
+        packing nor any of the source's checkers has been reviewed or run here.
+      queued: true
+      bead: think-8u9i
+    - key: n199-algebraic-degree-88
+      claim: >-
+        An algebraic packing of 199 squares slightly below the rational side, whose side
+        has degree 88: the source's README gives it as 17 polynomial equations of degree
+        at most five with an isolating box (upper-199/algebraic/n199.json), its side the
+        unique root in (14.61320987563144361, 14.61320987563144362) of a primitive
+        irreducible integer polynomial of degree 88 (upper-199/side-polynomial.json).
+      source: body
+      not_registered: >-
+        Triage is pending. The issue claims no separate bound from this packing, and
+        neither the system, the polynomial nor the source's programs for them has been
+        reviewed or run here.
+      queued: true
+      bead: think-8u9i
+    beads: [think-8u9i]
+    answer_bead: think-8u9i
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Filing account: JoostdeWinter, which owns the source repository and opened #1042,
+      #1060, #1127, #1163, #1177 and #1185 among others, not JoostdeWinter641, which
+      opened #1198 and #1214. The issue links attachments/upper-199.zip of
+      JoostdeWinter/square-packing at blob/main and has no comment at this read (13
+      December, about 04:00Z). Source pin: 97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the
+      head of main at this read. The attachment was first committed by
+      6cf4004fd0134c38809ec2080f0bc08d8da4ddbc (2026-12-12T07:10:52Z, "Add certificates
+      for s(199), s(53), s(217), s(161) and s(188)"), 3 minutes 15 seconds before the
+      issue (07:14:07Z), and is unchanged through the head. That commit carries the author
+      and committer address 31475448+JoostdeWinter@users.noreply.github.com, a
+      Co-Authored-By trailer naming Claude Opus 5.5 and an SSH signature whose public key
+      block opens as that of the earlier commits does; the signature was read, not
+      verified, and GitHub's activity log was not read, so no push time is recorded.
+      attachments/upper-199.zip: Git blob 1ef4daa975f0605018375393972e4ab94cae79a9,
+      103,028 bytes, SHA-256
+      0b33180f6f05cd8bd71261af43420074743bdf9199e91792da7957ee933f93e8, the digest
+      attachments/SHA256SUMS lists. It extracts to upper-199/, 30 files and a SHA256SUMS
+      whose 30 lines all match. upper-199/rational/n199.cert: 73,957 bytes, SHA-256
+      5907f8c6b2a086ddafe7961e67e834c9586885ecba37e26ce42e0ecf7bd63293.
+      upper-199/witnesses/n-199.yaml (Witness/v2, id W-de-winter-n199-diagonal): 107,619
+      bytes, SHA-256 0addbdd5707545c6eb18b7692e43aa14cff2ac932329a1a85c9c58c861c864db.
+      upper-199/algebraic/n199.json: 18,547 bytes, SHA-256
+      78c5a6f029da8d1976fcfb716dc37388fa35227c94574eca8371ece7acf6cf45.
+      upper-199/side-polynomial.json (89 coefficients): 7,475 bytes, SHA-256
+      e08d3a6431cc4401e56f07a9cc47a2e7b63d3294da03d3e29d2dac10fe3126f2.
+      upper-199/compare.py: 3,582 bytes, SHA-256
+      b8bba19dd02916dba495a2c4d559db6de881f16b2cd7e6081c86358be68e7e7c.
+      upper-199/minimal.py: 3,775 bytes, SHA-256
+      a4395db6cac2b34893bce594b9fcb5a85c2b05a320d423bf5a27ee754cc472e7. verify_cert.py
+      (3299ca0c...), verify_cert2.py (55140a35...), check.py (461008f9...),
+      freecheck.py (4743c15f...) and system261.py (89d84ed2...) are byte-identical to
+      #1214's n210 copies at 4336db05, whose full digests that entry records; compare.py
+      is not. The comparison inputs: upper-199/inputs/n199.yaml (160,081 bytes, SHA-256
+      918eaf95e4d57e5f1bef3f61328d171efd0e0d7cb7e5f047d9535a754bbd891a) is main's
+      packing/witnesses/known-best/n-199.yaml byte for byte (Git blob
+      863843639c932c4a60d78f891b1effa416850f85), and inputs/witness.schema.yaml (9,013
+      bytes) is main's packing/witnesses/witness.schema.yaml byte for byte;
+      inputs/comparison.json (665 bytes, SHA-256
+      6b087d6157db54305e8a7e0fd7ba104b3ea7666397e416297426f41fd227bae4) gives T-285's
+      side with first-contact factor 1; inputs/kaggle199.json (329 bytes, SHA-256
+      5036aa50fa07387d5262bb1c83517c81e8fd71b483245c0cded808c3fdabc986) and
+      inputs/donors.json (56,665 bytes, SHA-256
+      84c66817340776ba94f5f98309f64b59088332016eff611beb711f3e6c6fdaed) are described
+      below. The repository's LICENSE is MIT (Joost de Winter);
+      upper-199/LICENSE-Evan-Daniel.txt is an MIT notice for Evan Daniel's two rational
+      verifiers. Compared with the register, arithmetic on stated numbers only. At 199
+      both lanes hold T-285's exact side, a rational with denominator 10^110 printed
+      14.6146898532835806 at 16 places and 14.614689853284 at 12, Evan Daniel's packing
+      as Doğa Özden improved it (T-282) and extended it by an L step (T-284) and Joost de
+      Winter re-solved it (T-285), the house since 21 November 2026; no smaller register
+      bound is pending there. The side stated in n199.cert and in n-199.yaml, one
+      rational with denominator 10^84 that begins 14.61320987563144361519663821900708, is
+      1.47997765213696e-3 below T-285's exact side and rounds upward to the issue's
+      14.613209875632 at 12 places and 14.613209875631443615196639 at 24; the T-285
+      values the issue quotes match main. The 12-place prints differ, so the restatement
+      ruling (think-fwa9) does not reach it. Under option D (think-b0w5) T-285's margin
+      through any construction the record has measured is 0 at 199 (its own certificate,
+      packing/resources/web/de-winter-s199-upper-bound-2026-11-09/measure/contraction-n199-own.json)
+      and 1.361469e-99 through its L step (contraction-n172-base-own.json), and the gain
+      is more than 10^96 times the larger, so the comparison of sides decides it whatever
+      the identity. Whether the packing re-certifies T-285's arrangement at all
+      is devtools.measure_identity's question and was not measured; a tally of the two
+      witness files' bases, which decides nothing, finds the house with 143 axis-parallel
+      squares and 56 turned (orientation classes of 32 and 8 and 16 single squares) and
+      this packing with 144 and 55 (a class of 39, which the README names, one of 2 and
+      14 single squares). The algebraic packing's isolating interval, as the source's
+      replay text prints it, ends 1.5613e-73 below the rational side. Report order at
+      199: no other open request states an upper bound there (#375's 199 is T-098,
+      registered; #811 tracks polynomials). #1223 (09:53:36Z, think-1jzh) claims local
+      minimality of 22 algebraic configurations, 199 among them, and asks no change of a
+      frontier value; its input at 199, main/algebraic/n199.json in
+      attachments/local-minima-22.zip, is this issue's algebraic/n199.json byte for
+      byte, and its n199-206/n199.json holds the same 89 coefficients as
+      side-polynomial.json, so its claim at 199 concerns this issue's algebraic
+      configuration, not T-285's quintic one, and waits on this import. The Kaggle
+      figure: #938's comment issuecomment-6751180855 (kenaznia-doga,
+      2026-11-09T20:53:05Z) prints the side-only entry of team OigaZhDn (31 October) as
+      14.6132098756 with no packing, and the record holds it in that form as information
+      (#938's notes, T-284, the 9 November ledger's sources.yaml). The 14.613209875634229
+      the issue quotes is the 50-place figure of the author's inputs/kaggle199.json,
+      which it says comes from dec10-baselines.json of an earlier search; its first 20
+      decimals agree with the copy of the Kaggle per-puzzle table (notebook version 28,
+      retrieved 11 November, submitted 2026-10-31 15:51:55 UTC) kept in Roberto Ono's
+      #984 evidence, packing/resources/web/ono-issue984-2026-11-14/. The claim is
+      2.7858540347e-12 below the 50-place figure and 3.144e-11 above the 10-place print,
+      which cannot order them. A side with no packing is no report, as the ledgers of
+      #938, #1005 and #1015 to #1020 read such entries, so no report-order question
+      arises at this read and a ledger would record this claim against T-285 alone.
+      Lineage: the README says the search used a donor bank of the record's T-285
+      witness, public Kaggle outputs and GeiserX layouts; inputs/donors.json lists at 199
+      the record's witness at 65d677ee and five public packings (alexchilton,
+      busyaprime, GeiserX, malyshevdanil, kirilltym), the least 14.614689853283608, and
+      the issue does not say which seeded this packing. Whose arrangement it is, and so
+      whether T-285's credits carry, as the issue asks, is for the review and the import;
+      the README claims no priority for the arrangement. AI assistance as the issue states
+      it: GPT-6.3 Astra (OpenAI); the commit's trailer names Claude Opus 5.5. The files
+      were read from Git objects of a clone made without a checkout and the attachment
+      unzipped into a scratch directory; nothing in them was executed or reviewed at
+      triage.
+  - number: 1219
+    title: 'Raised lower bound for 53 unit squares to s(53) > 7.6394514997'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter, after Hiroaki Hosono, reports s(53) > 76394514997/10000000000 =
+      7.6394514997, 0.001454 above T-362, from T-362's first cut of Hosono's rectangle
+      density followed by a new second cut that opens four gaps on each axis at 13/8 and
+      899/400 from either wall, widths in the ratio 2000 to 2457, total mass
+      52.9999999999, its last step covering 3,640 angular intervals. GPT-6.3 Astra
+      (OpenAI) is named as AI assistance. The same author's #1224, eight hours later,
+      states a higher bound at 53.
+    read_through: '2026-12-12T07:15:09Z'
+    results:
+    - key: n53-lower-76394514997-over-10000000000
+      claim: >-
+        Fifty-three unit squares with disjoint interiors do not fit in a square of side
+        76394514997/10000000000, so s(53) > 7.6394514997, which is 727/500000 = 0.001454
+        above T-362's 76379974997/10000000000.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The same author's #1224 states s(53) > 7.6414514997
+        from a field built through this claim's cut.
+      queued: true
+      bead: think-4zxf
+    beads: [think-4zxf]
+    answer_bead: think-4zxf
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: JoostdeWinter/square-packing at
+      97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the head of main at this read
+      (2026-12-13T03:58Z, the issue holding no comment). attachments/lower-53.zip: Git
+      blob db71b1da019c51f6ae37f9f2b284516b46fd5cca, 192,773 bytes, SHA-256
+      1df1fcd04ef329f3211f21018a0b153810a5d6a2bec275878a252a0a8206007c, matching its
+      line in attachments/SHA256SUMS. Commit 6cf4004fd0134c38809ec2080f0bc08d8da4ddbc
+      (2026-12-12T07:10:52Z) added it, 4 minutes 17 seconds before the issue, with
+      lower-217.zip (#1220), lower-161-188-slits.zip (#1221) and upper-199.zip (#1218);
+      no later commit changes it. Its folder lower-53/ holds 53 files, and all 52 lines
+      of its SHA256SUMS match. The certificate is candidate.json (38,240 bytes, SHA-256
+      8a4a8ce8766d48813ca8dbe5b6898a04082c419c5b5c7e6c10234a78b9166c52), the new cut's
+      specification with its 3,640 tangent intervals; the replay is verify.py (6,433
+      bytes, 8dea8ca623b38610353e2ddd84c7f99c100e70b0dc32432a718ce3d1ab9beda3) with
+      four_weighted_cuts.py (10,552 bytes,
+      2198082926fb42bb6a78e3fa05f7058bf0b853f79aa072df1c9174ce15958d2d) and the integer
+      octagon-Gram kernel gram.cpp (8,987 bytes, SHA-256
+      97ba749fb59c0fb967244c6969c7e30fd1746d409a193ce1b8231aff1d37022a) and kernel.py
+      (5,569 bytes, 375c51df6c4ff914d00c73cffcfc19711bf3ca93e7bb454594435e8b58074987),
+      with INTEGER_CHECKER.md, byte for byte the copies in cut-lower-bounds.zip at
+      8f47273, T-362's archive, whose gram.cpp and kernel.py the review of #1134
+      audited. The base density
+      geometry/prior/previous_168/previous_164/previous_142/edges/proofs/c8b2d5e487ba68bc/measure.gz
+      (26,869 bytes, SHA-256
+      c8b2d5e487ba68bc05a96fb6f9874668d7c4108d631e95b246545b479bb2bf11) is this
+      repository's
+      packing/resources/web/wand125-mixed-bounds-evening-2026-10-04/square-packing-bounds/certificates/mixed_n53_L76275/candidate.json.gz
+      byte for byte, the measure of T-091. As the README says, 42 files match
+      cut-lower-bounds.zip byte for byte; ISSUE.md, README.md, manifest.json and
+      verify.py differ, and seven are new. The repository's LICENSE is MIT (Joost de
+      Winter), and the archive's LICENSE is that file byte for byte. Credit as the issue
+      and README give it: Joost de Winter after Hiroaki Hosono, with GPT-6.3 Astra
+      (OpenAI) assisting the search and verification; the commit carries a Claude Opus
+      5.5 co-author trailer, as #1185's did. ISSUE.md names the archive
+      SquareMath-53-certificate.zip; the issue links lower-53.zip. The release makes one
+      claim; the README also names an unpublished endpoint, 7.6394274997, which nothing
+      claims. Compared with the register, exact arithmetic on stated values: at 53 both
+      lower lanes hold T-362 (#1134, V3/C3), 76379974997/10000000000, and the claim is
+      727/500000 = 0.001454 above it, as the issue says; the upper bound is Cantrell's
+      7.82287565553229. Order at 53: T-362, registered 7 December; then this issue
+      (2026-12-12T07:15:09Z, 7.6394514997); then the same author's #1224 (15:53:39Z,
+      76414514997/10000000000, 1/500 above this), each stronger than the last. No other
+      open request states a bound at 53. #1224's field at 53 is built by its
+      construct.py from the same first-cut density at 7.6360124997, through this issue's
+      cut (13/8 and 899/400, widths 2000 to 2457) and then a central gap of 0.002, and
+      is decided there as a whole board. The record has handled an author's own
+      superseded lower bounds in two ways, and which applies here is the import's
+      question, not decided at triage: #1039, #1041 and #1042 (19 November, Joost de
+      Winter, in order, each raising the last at overlapping counts) were each
+      registered, as T-372, T-373 and T-374, the case records deciding which is current;
+      wand125's #446 n27 2261/400 and n29 1163/200 stayed unregistered once the author's
+      own follow-ups passed them, and T-375 left out #1060's rows at 27, 53, 55-58, 93,
+      132 and 133, which T-362 and T-367 had already passed. What decides this claim:
+      the source's verify.py, whose --base-only part replays T-362's chain through the
+      first cut at 41/40 to 7.6360124997 and whose --new-only part rebuilds that field
+      by digest and checks the 3,640 intervals with the integer kernel, assuming the
+      first cut. Nothing in this repository decides it without the source's code: the
+      archive ships no final density file, and the slit transform of the r1185 checker
+      (V-de-winter-1185-review-slit-bnb) takes one seam and one width, not two weighted
+      seams. #1224's whole-board field at 53, decided with the r1185 checker as #1224
+      states, would imply it. The source states no CPU cost; its replay/*.log files
+      record PASS for the base and the new step and its controls (12 incomplete covers
+      rejected; four bins certified at the stated side and not at a side 0.001 larger).
+      geometry/registered_transfer.py, byte for byte the file the review of #1185 noted
+      (F3), can fetch inputs from wand125/square-packing or raw.githubusercontent.com
+      when its local copies are absent; the archive carries them. Draft significance S2:
+      one count raised by a second cut of T-362's method, superseded the same day by the
+      author's #1224. The files were read from Git objects of a clone made without a
+      checkout and the archive unzipped into a scratch directory; nothing in it was
+      executed or reviewed at triage.
+  - number: 1220
+    title: 'Raised lower bound for 217 unit squares to s(217) > 14.86409'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter, after Hiroaki Hosono, reports s(217) > 1486409/100000 = 14.86409,
+      0.00148 above T-375, from a density that starts from the 12.86 field of T-375's
+      lineage, extends its middle periodic region, transfers a local corner correction
+      and adds 12 rectangle records with symmetry averaging; total mass
+      216.9998681444622635, shipped as measure.json.gz, with a final boundary test over
+      1,394 angular intervals. GPT-6.3 Astra (OpenAI) is named as AI assistance. The
+      same author's #1224, eight hours later, states a higher bound at 217.
+    read_through: '2026-12-12T07:15:32Z'
+    results:
+    - key: n217-lower-1486409-over-100000
+      claim: >-
+        Two hundred seventeen unit squares with disjoint interiors do not fit in a
+        square of side 1486409/100000, so s(217) > 14.86409, which is 37/25000 = 0.00148
+        above T-375's 1486261/100000.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The same author's #1224 states s(217) > 14.86518 from
+        a field built from this claim's measure.json.gz.
+      queued: true
+      bead: think-7ds5
+    beads: [think-7ds5]
+    answer_bead: think-7ds5
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: JoostdeWinter/square-packing at
+      97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the head of main at this read
+      (2026-12-13T03:58Z, the issue holding no comment). attachments/lower-217.zip: Git
+      blob c62e2347439429e77bb247dae6c5ff1bc0915e02, 790,073 bytes, SHA-256
+      b9f6abbac4b14b22a74a3cc436f76ddb94da604af28e76d0c233fefdefc5fbe6, matching its
+      line in attachments/SHA256SUMS, added by 6cf4004 (2026-12-12T07:10:52Z), 4 minutes
+      40 seconds before the issue, and unchanged since. Its folder lower-217/ holds 39
+      files, and all 38 lines of its SHA256SUMS match. The certificate is
+      measure.json.gz (296,985 bytes, SHA-256
+      4c071328a8d2acafe64b1966b7f30ffa530d284abc96e935a4e0b11e3f5deabe), the complete
+      final density on the board of side 1486409/100000: 11,570 rectangle rows, each
+      row's mass spread over the eight symmetry images, read here in exact arithmetic as
+      all inside the board with positive mass, no points, and total exactly
+      433999736288924527/2000000000000000, which is n less
+      263711075473/2000000000000000. The construction's inputs are boundary.json (25,096
+      bytes, 93b3b133313c153121007ccef65bdedbab623de646a79ac56650b6b933fc6369), the
+      twelve added records and the boundary intervals; geometry/source/k100.json.gz
+      (139,595 bytes, 856446f775e1f844d079a399abee4d6af03b98523eeb0b8c5fbb66e3d912c492),
+      the 161 density on side 643/50 whose digest T-375's 161 certificate names; and
+      geometry/repair/parameters.json (7,062 bytes,
+      5ba4776a486ddbd157d6333f3ed969ea86898f7023dc64ba57c4be20dfefadfc), the corner
+      repair. The replay is verify.py (4,970 bytes,
+      5f2a93b803c6c556a5a7a4c20066b5778125e562464bb62f312d6c85df4500ad) with the integer
+      octagon-Gram kernel gram.cpp (8,987 bytes, SHA-256
+      97ba749fb59c0fb967244c6969c7e30fd1746d409a193ce1b8231aff1d37022a) and kernel.py
+      (5,569 bytes, 375c51df6c4ff914d00c73cffcfc19711bf3ca93e7bb454594435e8b58074987),
+      with INTEGER_CHECKER.md, byte for byte the copies in cut-lower-bounds.zip at
+      8f47273, T-362's archive, whose gram.cpp and kernel.py the review of #1134
+      audited. The archive's LICENSE is the repository's MIT LICENSE byte for byte.
+      Credit as the issue and README give it: Joost de Winter after Hiroaki Hosono, with
+      GPT-6.3 Astra (OpenAI) assisting the search and verification; the commit carries a
+      Claude Opus 5.5 co-author trailer, as #1185's did. ISSUE.md names the archive
+      SquareMath-217-certificate.zip; the issue links lower-217.zip. The release makes
+      one claim; the README also names an unpublished endpoint, 14.8640805, which
+      nothing claims. Compared with the register, exact arithmetic on stated values: at
+      217 both lower lanes hold T-375 (#1060, V3/C3), 1486261/100000, and the claim is
+      37/25000 = 0.00148 above it, as the issue says; the upper bound is the grid's 15.
+      Order at 217: T-375; then this issue (2026-12-12T07:15:32Z, 14.86409); then the
+      same author's #1224 (15:53:39Z, 743259/50000 = 14.86518, 109/100000 above this),
+      each stronger than the last. No other open request states a bound at 217. #1224's
+      source/217.json.gz is this measure.json.gz byte for byte: its construct.py removes
+      the 0.002045 margins, opens four gaps of 0.0003 on each axis at 3.95 and 4.25 in
+      the 14.86 inner field, rescales the twelve boundary records to mass 0.220000999
+      and centres the result with 0.00199 margins. The record has handled an author's
+      own superseded lower bounds in two ways, and which applies here is the import's
+      question, not decided at triage: #1039, #1041 and #1042 (19 November, Joost de
+      Winter, in order, each raising the last at overlapping counts) were each
+      registered, as T-372, T-373 and T-374, the case records deciding which is current;
+      wand125's #446 n27 2261/400 and n29 1163/200 stayed unregistered once the author's
+      own follow-ups passed them, and T-375 left out #1060's rows at 27, 53, 55-58, 93,
+      132 and 133, which T-362 and T-367 had already passed. What decides this claim:
+      the source's verify.py replays three parts with the integer kernel (base, 315
+      intervals of the 12.86 field; corners, 322; boundary, 653 right-wall and 741
+      upper-wall intervals) and checks that the field it builds equals measure.json.gz.
+      measure.json.gz is in the format the r1185 checker
+      (V-de-winter-1185-review-slit-bnb) reads, the keys n, L, total_mass, rectangles
+      and points, so that checker could decide it directly as a whole board with --sigma
+      none, without the source's code; no such run is in the source. r1185_bnb.c's
+      rounding argument is written for coordinates in [0, 14], with an inward allowance
+      of 1e-14, and this board's side is 14.86409; #1224's PROOF.md argues the allowance
+      still covers coordinates up to 15 (4 * 15 * 2^-53 < 6.67e-15), which a review
+      should check. Cost as stated: the README says the original centre checks 'can take
+      tens of minutes or longer, depending on the machine'; replay/*.txt records PASS
+      for each part and the controls (six incomplete covers rejected; six boundary
+      intervals undecided at a quarter of the mass). For scale, #1224 states its r1185
+      run at 217 (784 cells, side 14.86518) at 4,712.6 CPU-seconds. Draft significance
+      S2: one count raised by refitted boundary records on T-375's 217 construction,
+      superseded the same day by the author's #1224. The files were read from Git
+      objects of a clone made without a checkout and the archive unzipped into a scratch
+      directory; nothing in it was executed or reviewed at triage.
+  - number: 1221
+    title: 'Stronger lower bounds at n = 161 and 188 using weighted slits<claim>: registration request'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter, after Hiroaki Hosono, reports s(161) > 128647584261/10000000000 =
+      12.8647584261 and s(188) > 346615807/25000000 = 13.86463228, each exactly 0.00013
+      above T-380, by inserting four weighted gaps on each axis into the two lifted
+      fields of #1185, which the T-380 review decided directly; total mass n - 1/10^9.
+      GPT-6.3 Astra (OpenAI) is named as AI assistance. The same author's #1224, eight
+      hours later, states higher bounds at both counts.
+    read_through: '2026-12-12T07:15:54Z'
+    results:
+    - key: n161-lower-128647584261-over-10000000000
+      claim: >-
+        One hundred sixty-one unit squares with disjoint interiors do not fit in a
+        square of side 128647584261/10000000000, so s(161) > 12.8647584261, which is
+        13/100000 = 0.00013 above T-380's 128646284261/10000000000.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The same author's #1224 states s(161) > 12.8655784261
+        from T-380's lifted field by other gaps.
+      queued: true
+      bead: think-ahhk
+    - key: n188-lower-346615807-over-25000000
+      claim: >-
+        One hundred eighty-eight unit squares with disjoint interiors do not fit in a
+        square of side 346615807/25000000, so s(188) > 13.86463228, which is 13/100000 =
+        0.00013 above T-380's 346612557/25000000.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The same author's #1224 states s(188) > 13.86560228
+        from T-380's lifted field by other gaps.
+      queued: true
+      bead: think-ahhk
+    beads: [think-ahhk]
+    answer_bead: think-ahhk
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: JoostdeWinter/square-packing at
+      97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the head of main at this read
+      (2026-12-13T03:58Z, the issue holding no comment).
+      attachments/lower-161-188-slits.zip: Git blob
+      3c1691ab6fad4d9901989dc7aebb2c31f3db40ca, 569,727 bytes, SHA-256
+      586213d22963b63a49acf1b1998af7f3de2f220cf5f88bdd53eccd8e844bfaea, matching its
+      line in attachments/SHA256SUMS, added by 6cf4004 (2026-12-12T07:10:52Z), 5 minutes
+      2 seconds before the issue, and unchanged since. Its folder lower-161-188-slits/
+      holds 29 files, and all 28 lines of its SHA256SUMS match; it carries no licence
+      file, as #1185's archive did not (that review's F1). The certificates are
+      state/dec10-lower-proofs/n161-3.json (10,818 bytes, SHA-256
+      5aa6ae4851d6331bafaf7b6e9338c93747ef1cb4870e9b38572b42df99c1ea63) and n188-3.json
+      (10,796 bytes, 5d338524d2175d4afd7107f53ff4a1391eda0045575bcb75400f21909a755ae3):
+      each gives cuts at 17/4 and 65/16 from either wall with gap shares 1 and 1/3 (161)
+      or 1 and 2/3 (188), 1,096 tangent intervals over four gap classes, and an opening
+      side equal to T-380's. The two lifted fields
+      lower/dec09-parent/state/inset-lift-fields/a4cbe5181f0445b6c645.json (1,566,968
+      bytes, SHA-256 a4cbe5181f0445b6c6452603435b274de8f77e1619e640123ffc292a908c11e1)
+      and 5277a2783e54aa9be088.json (1,679,583 bytes,
+      5277a2783e54aa9be088e4a930c2068dcb9050a82081dbcaf39de88eb80a4389), with their two
+      proof files, are byte for byte those of lower-161-188.zip at 90dbab5. The replay
+      is replay.sh (201 bytes,
+      458b95dbfe005dadccea00f0fcc1fe324d3dbfa0ee7e15182ebad6da4025a367) running
+      lower/dec10_frontier.py (12,793 bytes,
+      4ff9fa5e3d2571c0940d74cf9e2a17b0f6fea401e5aeb1c5b8ca37da872577d1) on
+      lower/n58/gram.cpp and kernel.py, the integer octagon-Gram kernel of T-362's
+      archive byte for byte. Credit as the issue and README give it: Joost de Winter
+      after Hiroaki Hosono, with GPT-6.3 Astra (OpenAI) assisting the search and
+      verification; the commit carries a Claude Opus 5.5 co-author trailer, as #1185's
+      did. The title carries a template remnant, 'slits<claim>:'; ISSUE.md names the
+      archive SquareMath-161-188-weighted-slits.zip. The 90dbab5 entry:
+      intake-watch.yaml's read of JoostdeWinter/square-packing at
+      90dbab52f0b01a1b2755e321c5c380f7a94368ec on 10 December (lane t1210d, think-wcnv)
+      records lower-161-188.zip, the certificates #1185 reports for s(161) >
+      128646284261/10000000000 and s(188) > 346612557/25000000, which the register holds
+      as T-380 (V3/C3, S3); #1185 closed on 11 December. This issue is a later, separate
+      archive that extends T-380 rather than restating it: it ships T-380's two lifted
+      pre-slit fields unchanged, scales each to total n - 1/10^9 and, where T-380 cut
+      once at 17/4 from each wall, cuts at 17/4 and at 65/16 with weighted gaps,
+      63/100000 in all at 161 and 43/100000 at 188 above the lifted sides
+      128641284261/10000000000 and 346605057/25000000. The 90dbab5 read stays as it is.
+      Compared with the register, exact arithmetic on stated values: both lower lanes
+      hold T-380, 128646284261/10000000000 at 161 and 346612557/25000000 at 188, and
+      each claim is 13/100000 above, as the issue says; the upper bounds are the grid's
+      13 and 14. Order at both counts: T-380; then this issue (2026-12-12T07:15:54Z);
+      then the same author's #1224 (15:53:39Z, 128655784261/10000000000 and
+      346640057/25000000, 41/50000 and 97/100000 above this), each stronger than the
+      last. No other open request states a bound at 161 or 188. #1224's 161 and 188 do
+      not build on this issue's gaps: they start again from T-380's lifted fields, with
+      four equal gaps of 0.0003 at 3.95 and 4.25 and a central gap (0.00025 at 161,
+      0.0002 at 188), and take this issue's values only as their comparison. The record
+      has handled an author's own superseded lower bounds in two ways, and which applies
+      here is the import's question, not decided at triage: #1039, #1041 and #1042 (19
+      November, Joost de Winter, in order, each raising the last at overlapping counts)
+      were each registered, as T-372, T-373 and T-374, the case records deciding which
+      is current; wand125's #446 n27 2261/400 and n29 1163/200 stayed unregistered once
+      the author's own follow-ups passed them, and T-375 left out #1060's rows at 27,
+      53, 55-58, 93, 132 and 133, which T-362 and T-367 had already passed. What decides
+      these claims: replay.sh checks the 28 checksums and runs dec10_frontier.py
+      --verify-step for each count, which rebuilds the gapped density from the pinned
+      lifted field and checks every square meeting a gap with the integer kernel on one
+      worker. It does not rerun the lifted fields' own proofs; that premise is the T-380
+      review's K5 decision, in which the review of #1185 decided both lifted fields on
+      their whole boards with the r1185 checker (576 and 676 cells, 177,414 and 211,286
+      leaves; receipts out/lift-161.json.gz and out/lift-188.json.gz of
+      packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/). So the new
+      step rests on the source's kernel alone. Nothing in this repository decides it
+      without the source's code: no final density file is shipped, and the r1185
+      checker's slit transform takes one seam and one width. #1224's 161 and 188 fields,
+      decided, would imply both bounds. Cost: the source states none in prose; its
+      archived replay selection times the two --verify-step runs at 1,196 and 931
+      seconds of wall time on one worker (2026-12-11, 07:06Z to 07:28Z), and its README
+      says the full extension was not rerun in the shipped layout. Draft significance
+      S2: 0.00013 at two counts by a second weighted seam on T-380's fields, superseded
+      the same day by the author's #1224. The files were read from Git objects of a
+      clone made without a checkout and the archive unzipped into a scratch directory;
+      nothing in it was executed or reviewed at triage.
+  - number: 1222
+    title: 'Close the verified lower-bound table under deletion and integer borders'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports 21 lower bounds at counts 18 to 320 derived from bounds
+      the register verifies, as a table update and not as 21 new proofs: 13 by deleting
+      squares from T-375's bound at a smaller count, seven by adding a border of width
+      one to reach a count where T-375 holds a bound, and s(18) >= 4 + sqrt(2)/2 by the
+      same border from T-367's s(27) = 5 + sqrt(2)/2. A strict sign is kept where
+      T-375's premise is strict. The issue says the table assumes no bound recorded only
+      as reported and does not supersede a stronger reported one, and asks that the
+      original certificates' credits be kept. GPT-6.3 Astra (OpenAI) is named as having
+      done the work.
+    read_through: '2026-12-12T07:17:35Z'
+    results:
+    - key: n18-border-from-t367
+      claim: >-
+        s(18) >= 4 + sqrt(2)/2, from T-367's s(27) = 5 + sqrt(2)/2 by a border of width
+        one: k = floor(sqrt(18)) = 4 and 18 + 2k + 1 = 27, so s(18) >= s(27) - 1. The
+        issue gives the gain over the verified bound as 0.001774.
+      source: body
+      not_registered: >-
+        Triage is pending. The attachment is pinned, not retained, and neither the
+        derivation nor the source's checker has been reviewed or run here; only the
+        arithmetic against the case records was checked.
+      queued: true
+      bead: think-5rod
+    - key: deletion-from-t375
+      claim: >-
+        Thirteen bounds by deletion (width 0) from T-375's bound at a smaller count:
+        s(116) >= 1375175/125616 (from 115); s(126), s(127) >= 112847/10000 (125);
+        s(139) >= 1200326/100405 (138); s(149), s(150) >= 122673/10000 (148); s(164) >
+        6478971774234513/500000000000000 (163); s(191) >
+        3490709361539797/250000000000000 (190); s(220) >= 2275/152 (219); s(251) >
+        15968490987757593/1000000000000000 (250); s(284) >
+        2121559554799727/125000000000000 (283); s(319), s(320) >
+        1797459518711171/100000000000000 (318).
+      source: body
+      not_registered: >-
+        Triage is pending. The attachment is pinned, not retained, and neither the
+        derivation nor the source's checker has been reviewed or run here; only the
+        arithmetic against the case records was checked.
+      queued: true
+      bead: think-5rod
+    - key: border-from-t375
+      claim: >-
+        Seven bounds by a border of width one from T-375, each the bound at n + 2k + 1
+        (k = floor(sqrt(n))) less one: s(117) >= 1099921/100405 (from 138); s(140) >
+        5978971774234513/500000000000000 (163); s(165) >
+        3240709361539797/250000000000000 (190); s(192) >= 2123/152 (219); s(221) >
+        14968490987757593/1000000000000000 (250); s(252) >
+        1996559554799727/125000000000000 (283); s(285) >
+        1697459518711171/100000000000000 (318).
+      source: body
+      not_registered: >-
+        Triage is pending. The attachment is pinned, not retained, and neither the
+        derivation nor the source's checker has been reviewed or run here; only the
+        arithmetic against the case records was checked.
+      queued: true
+      bead: think-5rod
+    beads: [think-5rod]
+    answer_bead: think-5rod
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: JoostdeWinter/square-packing at
+      97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the head at this read.
+      attachments/lower-derived-21.zip was added by
+      15ea4eb7a8f8710349c2e4abd0cec3681eb8315a ("Add derived lower bounds at 21 counts",
+      2026-12-12T06:37:30Z, author and committer
+      31475448+JoostdeWinter@users.noreply.github.com, SSH-signed, the signature read
+      and not verified), 40 minutes 5 seconds before the issue, and is unchanged at the
+      head: Git blob 1e1fbf5c1d08d3ab9d779c31a8696d66e8cacd1a, 5,082 bytes, SHA-256
+      355b90ded1069c289e2e56e657eed79543cc53b2748005cb2587d90f7e2f5df0, which matches
+      its line in attachments/SHA256SUMS. Its three members, read as data:
+      lower-derived-21/README.md (1,334 bytes, SHA-256
+      d3aa4e2300901cfe572426a8fb9756d8760b0793e5e7935edafddddb73edbd0a),
+      derived-lower-bounds.csv (4,130 bytes, SHA-256
+      faad635b7e9af35fd12a9f1a5e9e6db83705d77eac621aa1c8ceeaf3289166dd) and
+      verify_derived.py (6,713 bytes, SHA-256
+      3de935bf8a62f7d04dd641f97c912a031e0208998cd9b913bec69cca09ead019), a
+      standard-library exact checker with five negative controls. The archive carries no
+      checksum list or licence file of its own; the repository's LICENSE is MIT (Joost
+      de Winter). The issue was opened by the account JoostdeWinter, which owns the
+      repository; the API reported it updated at 07:18:30Z, 55 seconds after opening,
+      and the edit history was not read. The README cites the two rules the review of
+      #1116 proved
+      (docs/project/reviews/review-2026-12-07-grotex-1116-derived-lower.md), deletion
+      monotonicity and the one-layer L-extension contrapositive, and the CSV gives each
+      row its rule, premise entry and current verified bound. The issue states the
+      general border of width t, which adds (k + t)^2 - k^2 squares, but every row uses
+      t = 0 or t = 1. The CSV and verify_derived.py write every row as >=; the issue
+      keeps the strict sign at the rows from 163, 190, 250, 283 and 318, and T-375's
+      claims-final.csv has '>' at exactly those five premises and '>=' at 115, 125, 138,
+      148 and 219, while T-367's lower half is non-strict, so the issue's signs are the
+      premises'. Compared with the register by exact arithmetic on this checkout: each
+      premise is the verified lower bound of its count's case record (T-375 at 115, 125,
+      138, 148, 163, 190, 219, 250, 283 and 318; T-367's 5 + sqrt(2)/2 at 27); each
+      border row's source count is exactly n + 2k + 1; each stated bound is its premise
+      less the width, exactly; and each exceeds the target's verified lower bound by the
+      issue's gain to its six places: by 0.0017737 at 18 over T-374's
+      117633327/25000000, by 0.0447 at 126 over T-365's 281/25, by 0.0273 at 149 over
+      T-179's 306/25, and at the other 18 counts by 0.0027707 (127) to 0.1396869 (116)
+      over Karakus's strip bound (T-083 and T-084). The register holds no equal or
+      stronger verified bound at any of the 21 targets, and each row stays below its
+      verified upper bound. Every row is below the target's reported lower bound:
+      T-383's (7 + sqrt(7))/2 at 18; s = k from T-298 at the counts k^2 - 5 (116, 139,
+      164, 191, 220, 251, 284, 319) and from T-081 at k^2 - 4 (117, 140, 165, 192, 221,
+      252, 285, 320); T-180's closed form at 126, 127, 149 and 150; all four entries
+      V0/C1, as the issue says. So the rows raise the verified lane alone, and
+      devtools.lower_bound_claims, which calls a claim new only above both lanes, would
+      read each as not-an-improvement. The claim of the zip's README that a closure over
+      1 to 324 under deletion, borders of any width and q-fold tilings moves exactly
+      these 21 counts was not checked here. How the record treats derived bounds: the
+      stage 1 table says a consequence such as monotonicity gets its own entry only when
+      it settles a case, and otherwise the parent's scope covers it; none of the 21
+      settles a case. The record's practice for a reported table of derivations is
+      nonetheless an entry of its own: T-365 registered Jiahao He's eight derived bounds
+      of #1116 (T-327 by monotonicity at 110 to 112, T-179 by the L-extension at 122 to
+      126) at V3/C3 and S3, three of them (111, 112 and 126) raising the verified lane
+      alone, after the monotonicity entries T-002, T-016 and T-063. Here 20 rows descend
+      from T-375, de Winter's own entry, whose scope could cover them, and the row at 18
+      from T-367, wlo2's, whose scope could not without crediting wlo2 with de Winter's
+      step; whether the import is one derived entry as T-365 was, or T-375's scope with
+      a route of its own for 18, is for stage 3 and the owner. Overlaps and order: #1228
+      (Hakan Karakus, 21:58:30Z, after this issue's 07:17:35Z) states s(127) > 23/2,
+      above this issue's 112847/10000 at 127 and above T-180, so in report order both
+      stand and #1228 supersedes this row at 127 once verified; #1228 also uses this
+      issue's border argument for its rows at 180, 207, 208 and 236 to 238. No other
+      open report states a bound at these 21 counts, and the bounds of #1219 to #1221
+      and #1224 (53, 55 to 58, 161, 188, 217) give no further deletion or border row
+      here. Validation priced: no certificate to replay; the premises are registered at
+      V3/C3 and both rules were proved in T-365's review. verify_derived.py is the
+      source's checker (standard library, under a second by its README). Deciding the
+      table without it needs only exact arithmetic on the case records, which this
+      triage did; the closure claim needs a scan, and the review of #1116 retains one
+      (packing/resources/web/grotex-1116-review-2026-12-07/programs/verify_1116.py,
+      scan_corpus_closure) that reads printed values in Decimal, not exact forms, so a
+      maintained exact closure tool would be a W7 slice. Draft significance S2: a
+      closure of the verified table at 21 counts, gains 0.0018 to 0.1397, by rules the
+      record already uses; T-365 was scored S3 as the first use of the L-extension. The
+      files were read from Git objects of a clone made without a checkout and from a
+      copy of the archive; nothing in them was executed at triage.
+  - number: 1223
+    title: 'Local minimality certificates for 22 algebraic square packings below 325'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports computer-assisted proofs that 22 specified algebraic
+      packings, at 127, 130, 147, 154, 175, 183, 199, 206, 210, 211, 236, 241, 260, 261,
+      262, 267, 270, 298, 303, 304, 306 and 307, are local minima of the container side
+      when every square translates and rotates independently, contacts may open and
+      motions at the same side are allowed, with an explicit neighbourhood at 206. The
+      results are local, no frontier change is requested, and the existing arrangement
+      credits are to be kept. GPT-6.3 Astra is named as the AI assistance.
+    read_through: '2026-12-12T09:53:36Z'
+    results:
+    - key: local-minima-22
+      claim: >-
+        For each of the 22 configurations given by main/algebraic/nN.json of
+        attachments/local-minima-22.zip, with side L*, every sufficiently close feasible
+        placement of the N unit squares, each moving and rotating independently, has
+        side at least L*. results.csv states each side rounded up at 24 places, from
+        11.800793726614962238505096 at 127 to 17.979230960383883266825440 at 307.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and neither the proofs
+        nor any of the source's checkers has been reviewed or run here.
+      queued: true
+      bead: think-1jzh
+    - key: n206-explicit-neighbourhood
+      claim: >-
+        At 206 a second proof (n206/UNRESTRICTED206.md, n206/unrestricted206.py) gives
+        an explicit neighbourhood: changing each centre coordinate of the algebraic
+        configuration by at most 1e-9 and each half-angle tangent by at most 1e-11
+        cannot decrease the side 14.860158663391903236691650 (rounded up).
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and neither the proofs
+        nor any of the source's checkers has been reviewed or run here.
+      queued: true
+      bead: think-1jzh
+    - key: n55-n71-n304-side-polynomials
+      claim: >-
+        Nonzero univariate integer polynomials vanishing at the construction sides at 55
+        and 71 (those of #1127) and at 304 (the archive's algebraic refinement of Evan
+        Daniel's T-273 arrangement), of degree at most 318,176, 41,984 and 121,776, by a
+        deformed multihomogeneous resultant, a characteristic polynomial on a finite
+        quotient algebra and nested Sylvester determinants (n55/README.md,
+        n71/PROOF71.md, n304/PROOF304.md); coefficients not expanded, minimal degrees
+        left open.
+      source: source
+      not_registered: >-
+        Triage is pending. A claim of the archive that the issue does not make; the
+        archive is pinned, not retained, and nothing in it has been reviewed or run
+        here. Whether it is imported with this issue or on its own is for the import.
+      queued: true
+      bead: think-1jzh
+    - key: n55-six-function-minimax
+      claim: >-
+        At 55 the maximum of the six rational side functions of the archive's angular
+        model is at least S* + |z - z*|_2^2/40 throughout |z - z*|_inf <= 9e-5
+        (n55/README.md); a statement about that model, which leaves the unrestricted
+        local question at 55 open.
+      source: source
+      not_registered: >-
+        Triage is pending. A claim of the archive that the issue does not make; the
+        archive is pinned, not retained, and nothing in it has been reviewed or run
+        here. Whether it is imported with this issue or on its own is for the import.
+      queued: true
+      bead: think-1jzh
+    - key: five-minimal-polynomials-rederived
+      claim: >-
+        Rederivations from the exact contact models of five minimal polynomials the
+        archive calls previously known: 175 (degree 9) and 262 (degree 7), citing #1061;
+        199 (degree 88), citing #1218; 206 (degree 56), citing #1127; and 267 (degree
+        41), citing #639. The archive claims no priority for them.
+      source: source
+      not_registered: >-
+        Triage is pending. A claim of the archive that the issue does not make; the
+        archive is pinned, not retained, and nothing in it has been reviewed or run
+        here. Whether it is imported with this issue or on its own is for the import.
+      queued: true
+      bead: think-1jzh
+    beads: [think-1jzh, think-guq9, think-lgv0]
+    answer_bead: think-1jzh
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
+      issue has no comments and carries the intake label. Source pin:
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the head
+      of main at this read. The issue links attachments/local-minima-22.zip on main; at
+      the pin it is Git blob bd6483e49b84b8f1348ae7bcb7f5de605566b60e, 781,744 bytes,
+      SHA-256 f27e99f8bcb9a23663fbc1c10ce1cd89a052edeb238549129e9973a60af23860, added by
+      commit b09cd76 (2026-12-12T09:50:34Z, 3 minutes 2 seconds before the issue) and
+      unchanged since, and line 30 of attachments/SHA256SUMS states that digest. The
+      archive holds 129 files (2,550,519 bytes extracted); its SHA256SUMS (11,131 bytes,
+      SHA-256 cd18bda53c375e91661672a032875083ba091089b3d43f538fd02c8c5fae8781) lists
+      the other 128, and all 128 match. Files a replay needs: verify.py (2,946 bytes,
+      SHA-256 1b81ac7f8090f6919c77f78e50b662ceb23ec9f749fd6e27e320e181188053e2);
+      results.csv (2,240 bytes,
+      73f3208acc20f4b4fa0b54ce79fc57264da7342cad1689ddb8ea86b46f856a8c); main/lift.py
+      (10,694 bytes, 53040ca22beb8da4868d57e92f31fd1ec0c39c3c30bfa6417500b7daff4d01c4);
+      main/check.py (6,100 bytes,
+      5c06203dd7d033cecdba3ba47efadce567917967a8c48f80e9d8b0450586bac6); main/optimum.py
+      (7,649 bytes, c0ce384cd85e43792971430684a579368c448eebb6adc20ec8b014cae8b48b28);
+      main/freecheck.py (9,512 bytes,
+      b065520ba9c909f52f8bf5c538628ffb5f0095d267dfc3e20898e6205b229954); the 22 inputs
+      main/algebraic/nN.json (734,280 bytes together) with main/seeds and main/normal;
+      n206/unrestricted206.py (8,614 bytes,
+      fe18e714f1fb123a877c822c2eefce2e0040c40e2f32346ab54199513bc6a26a) with
+      n206/model206.json, which is main/algebraic/n206.json byte for byte; and the
+      proofs PROOF.md (17,238 bytes,
+      da124a12401668718eb36f93125b8f70e8a6b7e6ed0eb0e83d7ec83fb4a0d86e), PROOF175.md
+      (6,013 bytes, f4f9147007c3d665b1f101f8558c95f22a094e38614c4589ac0c04ac94a93d13)
+      and n206/UNRESTRICTED206.md (10,492 bytes,
+      b26833b143137d8916b623c1023b4dadbf0df208a421b66354a16d4b13a6e6c5). The archive has
+      no licence member; the repository's LICENSE is MIT (Joost de Winter, 2026). Claims
+      the issue does not make are entered as their own results above (source: the
+      archive); ISSUE-local.md is a draft of this issue and ISSUE-polynomials.md a draft
+      of an issue for the 55, 71 and 304 polynomials that no issue has filed at this
+      read. Compared with the register, arithmetic on stated numbers only: each side as
+      results.csv prints it, rounded up at 24 places, against the exact rational house
+      side on main. At 18 counts the side is the house's: at 127 (T-341), 154 (T-222),
+      175 (T-267), 183 (T-220), 211 (T-188), 236 (T-218), 241 (T-182) and 267 (T-134)
+      the house's exact side exceeds the print by 1.18e-19 to 1.68e-19, about 1e-20 of
+      the side; at 298 (T-390) by 8.29e-19; at 260 (T-369) by about 2.16e-21; and at
+      130, 270, 304 and 307 (T-369), 147 (T-314), 262 (T-319), 206 and 306 (T-174) the
+      two agree within 1e-24, the print's last place. That is identity of sides, not of
+      arrangements: the inputs are polynomial contact models without coordinates, and
+      none of these 18 inputs is a blob of either repository or a member of the source's
+      other attachments. At four counts the configuration is not the house. 199's input
+      is byte for byte upper-199/algebraic/n199.json of attachments/upper-199.zip
+      (commit 6cf4004), the packing #1218 reports at 14.613209875632, at least 1.4800e-3
+      below the house T-285. 210's is byte for byte n210/algebraic/n210.json at 4336db05
+      (Git blob 72e42abdb22b13b1f1da9907a6b639d572a579bb), #1214's algebraic packing,
+      2.9771e-8 below T-370 and pending on think-ujbp. 261's side is at least 1.8127e-11
+      below the house T-351 (Evan Daniel, #1135, 16.6710252128082223), a configuration
+      the README calls a refinement in the lineage of #1135. 303's is at least
+      3.4816e-12 below the house T-278 (Doğa Özden, #930, 17.9017892731564904), which
+      the README does not remark on. No issue reports a bound at 261 or 303, while the
+      archive's own geometry replay (records/geometry-independent.txt) reports both
+      configurations feasible; whether either is an upper bound of its own, a
+      restatement under the rule for re-certifications (devtools.contraction_margin
+      against T-351's and T-278's certificates shrunk to first contact) or neither is
+      for the import and the owner, and the issue requests no frontier change. How the
+      record holds such results: as restricted-optimality entries, which move no
+      frontier value. T-364 (V3/C3, S2) holds de Winter's finite-neighbourhood proof
+      (n261.zip in attachments/exact-sides-11.zip at f077f87, read 6 December) that Ryan
+      Xu's 261 at (15 + sqrt 337)/2 is locally optimal, a different configuration from
+      this 261 and above the present house; T-261 (V3/C1, S2) holds Evan Daniel's 233
+      configurations under the matched-index convention, its scope including 127, 147,
+      175, 183, 260, 261, 267 and 298; T-124 (V0/C0, S2) includes 183. Whether T-261's
+      configurations at those counts are these was not compared. The register action
+      proposed: one new restricted-optimality entry whose scope lists the counts it
+      certifies (one kind at several counts in one release), with 206's explicit
+      neighbourhood stated in it; 199 and 210 wait on the imports of #1218 and #1214,
+      and 261 and 303 on the question above. At 55 and 71 T-363 holds exact multivariate
+      realizations and no univariate polynomial, and at 304 the house (T-369) has none
+      in the record, so the polynomials are an evidence update on T-363 or exact-side
+      entries of their own; the five rederived minimal polynomials were not compared
+      with the record's. Validation: verify.py needs Python 3.11 or later with
+      assertions and the standard library only, as does n206/unrestricted206.py; the
+      source states no run time, so it is priced by a timed run of verify.py 175 206 261
+      at stage 4, expected to be minutes. The optional verify.py --all adds SymPy, NumPy
+      and Node.js 18 or later (for root_check.js) and is unpriced. Nothing in this
+      repository decides the certificates without the source's code: V-evand-gradec-py
+      takes number fields of degree at most 4 under the matched-index convention, and
+      T-364's review checker is specific to Xu's 261. A clean-room check is a W7 slice:
+      an exact or interval second-order sufficiency checker that lets contacts open and
+      squares rotate independently, and an interval check of 206's box. Draft
+      significance S2, as T-364 and T-261; S3 is arguable for 22 counts. AI assistance
+      as the issue states it: GPT-6.3 Astra. The issue asks that the existing
+      arrangement credits be kept; the archive names the Schadt–Ellsworth construction
+      at 55, Schadt's at 71 and Evan Daniel's T-273 arrangement at 304. The files were
+      read from a clone made without a checkout and the archive extracted outside the
+      repository; nothing in them was executed or reviewed at triage.
+  - number: 1224
+    title: 'Raised lower bounds for 53, 55–58, 161, 188 and 217 unit squares'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter, after Hiroaki Hosono, reports eight strict lower bounds: s(53) >
+      7.6414514997, s(55) > 7.746855803, s(56) > 7.8210940767, s(57) > 7.8878343113,
+      s(58) > 7.951799, s(161) > 12.8655784261, s(188) > 13.86560228 and s(217) >
+      14.86518, each a rational density of mass below n with a central gap or further
+      slits added to T-362's, T-380's or the author's #1219 and #1220 fields. They raise
+      T-362 at 53 and 55-58, T-380 at 161 and 188 and T-375 at 217, and the author's
+      pending #1219, #1220 and #1221 at the four counts they share. Six are stated
+      decided as whole boards by this repository's r1185 checker; 161 and 188 by the
+      T-380 review's K5 decision and the author's integer kernel, with a whole-board
+      route offered. The issue names GPT-6.3 Astra for the search, proofs and
+      verification.
+    read_through: '2026-12-12T15:53:39Z'
+    results:
+    - key: n53-lower-76414514997-over-10000000000
+      claim: >-
+        Fifty-three unit squares with disjoint interiors do not fit in a square of side
+        76414514997/10000000000, so s(53) > 7.6414514997, which is 1727/500000 =
+        0.003454 above T-362's 76379974997/10000000000 and 1/500 above #1219's
+        7.6394514997.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The source states it decided by the r1185 checker on
+        the whole board, a run not yet made here.
+      queued: true
+      bead: think-n0x7
+    - key: n55-lower-7746855803-over-1000000000
+      claim: >-
+        Fifty-five unit squares with disjoint interiors do not fit in a square of side
+        7746855803/1000000000, so s(55) > 7.746855803, which is 17/100000 = 0.00017
+        above T-362's 7746685803/1000000000.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The source states it decided by the r1185 checker on
+        the whole board, a run not yet made here.
+      queued: true
+      bead: think-n0x7
+    - key: n56-lower-78210940767-over-10000000000
+      claim: >-
+        Fifty-six unit squares with disjoint interiors do not fit in a square of side
+        78210940767/10000000000, so s(56) > 7.8210940767, which is 9/200000 = 0.000045
+        above T-362's 78210490767/10000000000.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The source states it decided by the r1185 checker on
+        the whole board, a run not yet made here.
+      queued: true
+      bead: think-n0x7
+    - key: n57-lower-78878343113-over-10000000000
+      claim: >-
+        Fifty-seven unit squares with disjoint interiors do not fit in a square of side
+        78878343113/10000000000, so s(57) > 7.8878343113, which is 1/2000 = 0.0005 above
+        T-362's 78873343113/10000000000.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The source states it decided by the r1185 checker on
+        the whole board, a run not yet made here.
+      queued: true
+      bead: think-n0x7
+    - key: n58-lower-7951799-over-1000000
+      claim: >-
+        Fifty-eight unit squares with disjoint interiors do not fit in a square of side
+        7951799/1000000, so s(58) > 7.951799, which is 1/25000 = 0.00004 above T-362's
+        7951759/1000000.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The source states it decided by the r1185 checker on
+        the whole board, a run not yet made here.
+      queued: true
+      bead: think-n0x7
+    - key: n161-lower-128655784261-over-10000000000
+      claim: >-
+        One hundred sixty-one unit squares with disjoint interiors do not fit in a
+        square of side 128655784261/10000000000, so s(161) > 12.8655784261, which is
+        19/20000 = 0.00095 above T-380's 128646284261/10000000000 and 41/50000 above
+        #1221's 12.8647584261.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. By default the source decides it from the T-380
+        review's K5 decision and its own integer kernel on the new gaps; its --direct
+        route runs the r1185 checker on the whole board, a run the source did not make.
+      queued: true
+      bead: think-n0x7
+    - key: n188-lower-346640057-over-25000000
+      claim: >-
+        One hundred eighty-eight unit squares with disjoint interiors do not fit in a
+        square of side 346640057/25000000, so s(188) > 13.86560228, which is 11/10000 =
+        0.0011 above T-380's 346612557/25000000 and 97/100000 above #1221's 13.86463228.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. By default the source decides it from the T-380
+        review's K5 decision and its own integer kernel on the new gaps; its --direct
+        route runs the r1185 checker on the whole board, a run the source did not make.
+      queued: true
+      bead: think-n0x7
+    - key: n217-lower-743259-over-50000
+      claim: >-
+        Two hundred seventeen unit squares with disjoint interiors do not fit in a
+        square of side 743259/50000, so s(217) > 14.86518, which is 257/100000 = 0.00257
+        above T-375's 1486261/100000 and 109/100000 above #1220's 14.86409.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is pinned, not retained, and nothing in it has
+        been reviewed or run here. The source states it decided by the r1185 checker on
+        the whole board, a run not yet made here.
+      queued: true
+      bead: think-n0x7
+    beads: [think-n0x7]
+    answer_bead: think-n0x7
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: JoostdeWinter/square-packing at
+      97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the head of main at this read
+      (2026-12-13T03:58Z, the issue holding no comment).
+      attachments/eight-lower-bounds.zip: Git blob
+      2ca0c06985a2cb7c5bf2020e61050dd91c6bda40, 2,874,872 bytes, SHA-256
+      93120484bd110a91fc5e7d7829970f88caa0d0cac57e169b577da1730289cfdb, matching its
+      line in attachments/SHA256SUMS. Commit 290d24c01d89d05a0043e52daafe27071eec100f
+      (2026-12-12T15:52:21Z) added it, 1 minute 18 seconds before the issue; no later
+      commit changes it. Its folder SquareMath-eight-lower-bounds/ holds 53 files, and
+      all 52 lines of its SHA256SUMS match. The certificates are fields/N.json.gz, each
+      the final density on its claimed side, read here in exact arithmetic as all rows
+      inside the board with positive mass, no points, and total n less 1/10^10 (53, 55,
+      56), 1/10^7 (57), 1/10^8 (58) or 1/10^9 (161, 188, 217): fields/53.json.gz (648
+      rows, 51,104 bytes, SHA-256
+      9e513c07ce724e8b1b18de5dddc15faaf97a2bf4e806a5a1ea7aeee3e631282b), 55 (433 rows,
+      32,478 bytes, 0553d35a6b60d6b8b848bec1acc0eeb5f13b69af1fc2b79727dc6720c796409d),
+      56 (597 rows, 44,632 bytes,
+      24024009382f85b9bb56e7db73bd2d4c31e427013a832cdded60a953e4031c7d), 57 (621 rows,
+      37,939 bytes, ae864667efb398b3cbcb8baf5fa6061d90bf08d6803d052a47e34eede5bf2c99),
+      58 (1,006 rows, 48,073 bytes,
+      f900b9a4f4fa81e536347fd5011eddcea47f35eb898398727ad85fd544c44ee0), 161 (9,288
+      rows, 385,959 bytes,
+      dc12a8fea3671c792555ad458a92f7216b6498b9e6d5c70ea590d7dff4780039), 188 (11,060
+      rows, 433,306 bytes,
+      84c8219ae6fcb2985db33abca8fc823d3954c429bbc92b0cb9ea8238862ecdd9) and 217 (12,980
+      rows, 347,938 bytes,
+      74664c46d94026ebbd348e00f06868f0e54debd06a513fd841d07abd1ae0d32e), the digests
+      results.csv gives. The checkers: r1185/r1185_common.py, r1185_decide.py,
+      r1185_cover.py and r1185_bnb.c are this repository's
+      packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/ files
+      byte for byte (Git blobs fa47db8d6019b037eabaa6d29de23b80abd32fd2,
+      e898157b60588b7bd776596c3b9f264767c7ba63,
+      840438d25b2189c2e5200ba8e15301fbe7c03edc,
+      3fd4c080dd89c03134c9154236d83c64679d77f6), r1185/LICENSE is this repository's
+      LICENSE (blob 3aa0c8538da29c6702dfde1336f3c995304395a6), and
+      source/lift-161.json.gz and lift-188.json.gz are that packet's
+      out/lift-161.json.gz and out/lift-188.json.gz (blobs
+      40b5cfd13c4f68dd37c3746a7aa7762c5eb89109,
+      ddb5caecb5271958009580df72201e9f07a0488e), the K5 receipts; integer/gram.cpp,
+      kernel.py and INTEGER_CHECKER.md are the integer kernel of T-362's archive byte
+      for byte, and integer/LICENSE is the author's MIT LICENSE. The wrappers are
+      verify.py (2,443 bytes,
+      f6eadcf140db001f2cf80ab5cbf2aa150652f04fa872232967402f73a0a72c34), construct.py
+      (7,143 bytes, 7ebfe03a6b40c980186a0235514f53a5f95107abcd0f5d9c8a0d9e44398ed4c3),
+      direct.py (3,404 bytes,
+      754c4382d970417ae80e75c8f447e587921962f486dedf769807ababadf0c60a), slits.py (5,916
+      bytes, 1324fed8d8feecc3d68b7013d843e33f883b8fb9a6f80d38d54e33bc287dcad6) and
+      upstream.py (1,735 bytes,
+      77e418b401e53c873e7bff1d06e8c82fc53f75c5b87fdf914e33c88bb352c351). The receipts
+      checks/direct-N.json.gz record the six whole-board runs, and checks/slits-161,
+      center-161, slits-188 and center-188 the four gap stages, 520 and 492 tangent
+      intervals at 161 and 540 and 588 at 188. source/217.json.gz is #1220's
+      measure.json.gz byte for byte, and source/161.json.gz and 188.json.gz decompress
+      to T-380's lifted fields (a4cbe518..., 5277a278...). Summary.pdf (73,545 bytes)
+      was not opened. Credit: Joost de Winter after Hiroaki Hosono; SOURCES.md adds that
+      the record credits Tokoharu and Levy in T-362's lineage. AI assistance is named
+      three ways: the issue says the search, the proofs and the verification were done
+      by GPT-6.3 Astra; the package's ISSUE.md and SOURCES.md say OpenAI Codex (GPT-6)
+      assisted; the commit carries a Claude Opus 5.5 co-author trailer. The README says
+      no external issue was filed by this calculation, and this issue, from the account
+      that owns the repository, files it. The release makes eight claims;
+      checks/limiting-polynomials.json and the controls' two exact counterexamples to
+      wider central gaps at 56 and 58 bound only the given densities, as PROOF.md
+      section 4 says, and claim nothing about s(n). Compared with the register, exact
+      arithmetic on stated values: both lower lanes hold T-362 (#1134) at 53 and 55-58,
+      T-380 (#1185) at 161 and 188 and T-375 (#1060) at 217, all V3/C3, and the gains
+      over them are 1727/500000, 17/100000, 9/200000, 1/2000, 1/25000, 19/20000,
+      11/10000 and 257/100000; over the pending #1219, #1221 and #1220 they are 1/500 at
+      53, 41/50000 at 161, 97/100000 at 188 and 109/100000 at 217, as the issue's table
+      says, and results.csv's confirmed column matches main. The upper bounds are
+      7.82287565553229 (53), 7.94577100750391 (55), 8 (56-58), 13, 14 and 15. Order: at
+      53, 161, 188 and 217 this is the third report, after the register entry and the
+      author's #1219, #1221 and #1220 (07:15Z the same day), each stronger than the
+      last; at 55-58 it follows T-362 alone. No other open request states a bound at
+      these counts, and none of this pass's other issues does. Consequences by
+      monotonicity or an added integer border (at 117, 139, 164, 191 and 220) exceed
+      main's verified lane there but stay below #1222's pending derived rows at those
+      counts and T-180's reported lane, so they add nothing. The record has handled an
+      author's own superseded lower bounds in two ways, and which applies here is the
+      import's question, not decided at triage: #1039, #1041 and #1042 (19 November,
+      Joost de Winter, in order, each raising the last at overlapping counts) were each
+      registered, as T-372, T-373 and T-374, the case records deciding which is current;
+      wand125's #446 n27 2261/400 and n29 1163/200 stayed unregistered once the author's
+      own follow-ups passed them, and T-375 left out #1060's rows at 27, 53, 55-58, 93,
+      132 and 133, which T-362 and T-367 had already passed. What decides each claim: at
+      53, 55, 56, 57, 58 and 217, the r1185 checker (V-de-winter-1185-review-slit-bnb)
+      unchanged, on fields/N.json.gz as a whole board with --sigma none and --levels 8;
+      the source's receipts say DECIDED, with 406.4, 260.2, 373.9, 329.7, 711.0 and
+      4,712.6 CPU-seconds (6,793.8 in all, about 1.9 CPU-hours). That decides each from
+      the field file alone; how the field was built (construct.py, from T-362's fields,
+      #1219's cut and #1220's measure) is provenance. At 161 and 188 the default route
+      takes the T-380 review's K5 decision of the lifted fields at
+      128641284261/10000000000 and 346605057/25000000 as premise, checked by upstream.py
+      against the shipped K5 receipts, and decides the new gaps (1,012 and 1,128 tangent
+      intervals) with the source's integer kernel, so they rest on the author's kernel;
+      the README gives no cost beyond 'substantial CPU time'. With --direct the r1185
+      checker decides fields/161.json.gz and 188.json.gz as whole boards without the K5
+      premise; the source made no such run and ships no receipt. The review of #1185
+      decided boards of about this size from the same lifted fields in 1,128.5 and
+      1,477.4 CPU-seconds of branch and bound at six levels, so about 0.75 CPU-hours for
+      both is an estimate, not a stated cost. An independent whole-board decision of all
+      eight is therefore about 2.6 CPU-hours, priced in hours, not minutes. For the
+      review: the source's whole-board route runs this project's own checker, so
+      replaying it here repeats the implementation the source ran, and how that counts
+      toward confirmation is the owner's question; r1185_bnb.c's rounding argument is
+      written for coordinates in [0, 14], and the 217 board is 14.86518, where PROOF.md
+      argues the 1e-14 allowance holds to 15; the source ran eight levels where the
+      review of #1185 ran six. Draft significance S3: eight counts raised by 0.00004 to
+      0.00257 over the register by central gaps and further slits on fields of T-362's,
+      T-375's and T-380's lineage, each decidable as a whole board by the project's own
+      checker. The files were read from Git objects of a clone made without a checkout
+      and the archive unzipped into a scratch directory; nothing in it was executed or
+      reviewed at triage.
+  - number: 1225
+    title: 'Lower bound for n = 38, s(38) > 329/50 = 6.58'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports a computer-assisted lower bound for 38 unit squares with
+      unrestricted rotations, s(38) > 329/50 = 6.58: a rational rectangle field of total
+      mass 37.999999999, derived from an n = 38 field that the issue attributes to his
+      work after Hiroaki Hosono in #1060 by a piecewise linear change of coordinates and
+      a linear program on the masses, in which every unit square inside the board
+      captures mass at least 1. It says the unmodified r1185 verifier decided all 144
+      centre cells with no gaps, and that the package also holds a separate certificate
+      at 6.57885 with the original masses and an optional faster area calculation.
+      GPT-6.3 Astra is named as having done the search and the verification.
+    read_through: '2026-12-12T20:09:10Z'
+    results:
+    - key: n38-lower-329-50
+      claim: >-
+        s(38) > 329/50 = 6.58 with unrestricted rotations: the field s38/field.json.gz
+        (664 rational rows, total mass 37999999999/1000000000, expanded under the eight
+        symmetries of the board) captures at least 1 in every unit square inside [0,
+        329/50]^2, which the issue says the r1185 programs decided over 144 centre cells
+        at 8 levels (79,577,305 boxes, 125,102 leaves, least accepted box bound
+        1.0000000000024585), with compactness for the strict sign. It is 21/10000 above
+        T-375's 65779/10000; the issue's 0.0019223 is measured from a 6.5780777
+        certificate the record does not hold.
+      source: body
+      not_registered: >-
+        Triage is pending. The zip is pinned, not retained, and neither the field nor
+        any program of the package has been reviewed or run here.
+      queued: true
+      bead: think-hret
+    - key: n38-lower-131577-20000
+      claim: >-
+        s(38) > 131577/20000 = 6.57885 by the separate field s38/baseline/field.json.gz:
+        the 701 masses of the predecessor field unchanged, every rectangle endpoint
+        moved by a stated piecewise linear change of coordinates, which the package says
+        the same r1185 programs decided over 144 cells (59,562,151 boxes, 112,105
+        leaves, least accepted box bound 1.0000000000261888). It is 19/20000 above T-375
+        and 23/20000 below this issue's 329/50, which supersedes it if both stand.
+      source: body
+      not_registered: >-
+        Triage is pending. The zip is pinned, not retained, and neither the field nor
+        any program of the package has been reviewed or run here.
+      queued: true
+      bead: think-hret
+    beads: [think-hret]
+    answer_bead: think-hret
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: JoostdeWinter/square-packing at
+      97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the head of main at this read.
+      attachments/SquareMath-s38-6.58.zip (Git blob
+      d0e86adaa960811856c742a02128b02d41aa44ad, 1,259,238 bytes, SHA-256
+      c29fa4b54c77ddd6ef582d5da0db40a2cba9858efceec24b1d2cddef5b604547) was added by the
+      one commit f64ace07b675fbc87002afc855fa177bb4d727c4 (2026-12-12T20:07:41Z), 1
+      minute 29 seconds before the issue (20:09:10Z), with the author and committer
+      address 31475448+JoostdeWinter@users.noreply.github.com and an SSH signature, read
+      and not verified; it is unchanged at the head, whose two later commits add the
+      s20_proof folder of #1227 and edit the root README. The commit adds the zip alone:
+      attachments/SHA256SUMS and the table of attachments/README.md do not list it, and
+      the issue links it at blob/main, not at a commit. The zip holds 27 files under
+      s38/, and all 26 lines of its MANIFEST.sha256 match. The certificate and its
+      record: s38/field.json.gz (25,532 bytes, SHA-256
+      6ab4be37f823968fa40ef4f5b4e3d085ece64e5aea3d8629af24662c6a84ffd3), s38/record.json
+      (146,005 bytes, SHA-256
+      b67a415620656f5d1b0fc53b46b878e195eebc5e5e7dfda861450ccc3b5e1508) and
+      s38/leaves.jsonl.xz (466,364 bytes, SHA-256
+      9b1c5f8200887d09d6f397d8680b5c3e3029053eec6b197b9961956a32c055af). The separate
+      certificate: s38/baseline/field.json.gz (112,331 bytes, SHA-256
+      8f4cecc0896de57b1d443939a5d8ed177b8c8289b469d37cad687af959caa3b3),
+      s38/baseline/record.json (151,848 bytes, SHA-256
+      779e66899eb923d355b8f32319072539b7043e24c5e7d64d7ff67c5a0467242b) and
+      s38/baseline/leaves.jsonl.xz (399,116 bytes, SHA-256
+      be2538d2d0df4729580a5cbd0ceb7e0595bc0a9642fcf80acc88756c2c73ee42). What rebuilds
+      both fields: s38/predecessor.json.gz (108,853 bytes, SHA-256
+      3f6c67a6b1b5e2a7e7bbc188d4bb65b57563c2d4422233b59ebd20ff293f96b2),
+      s38/weights.json (8,617 bytes, SHA-256
+      d86d24be6563922eab7d21d26888c96d74f834c4ade5596f47ee3d7621819af1), s38/rebuild.py
+      (1,222 bytes, SHA-256
+      7eb9d1d2a627ac71880f12b584fd963b5ec3332f3b8deb0b0d7ed515b9ba2b67) and
+      s38/baseline/rebuild.py (783 bytes, SHA-256
+      f1f6b7e952e128d47da46a27de7579c66868f18b6acc2c70a403e89775d9c754). The wrapper
+      s38/verify.py (4,946 bytes, SHA-256
+      29469143ed7d0a530f9f8e9e971d666be6745083aedeba2b3fd726f8b01f3399), with
+      spot_check.py and test_area.py. The checker: s38/r1185/r1185_decide.py,
+      r1185_common.py, r1185_cover.py and r1185_bnb.c are byte-identical, by SHA-256, to
+      the four programs of those names in
+      packing/resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/, the
+      clean-room checker of this project's stage 4 review of #1185 (lane r1185,
+      think-kv87), registered as V-de-winter-1185-review-slit-bnb; s38/r1185/LICENSE is
+      this repository's LICENSE byte for byte. The "unmodified r1185 verifier" the issue
+      names is this repository's own program, which the author ran. The README says the
+      #1060 archive supplied the r1185 code, but #1060's four attachments do not hold
+      it; the same four programs and LICENSE are in attachments/eight-lower-bounds.zip
+      of #1224 (commit 290d24c), which the sentence may mean. s38/fast/ adds a
+      single-half-plane area shortcut to r1185_bnb.c (23,135 bytes, SHA-256
+      f999d4d084c5029065963a92ecbc875128ae02cd495d352b7d29491f6db77308), keeping 1e-12
+      in reserve, and compiles at -O3 rather than -O2 in its r1185_decide.py; its other
+      two files equal r1185/'s, and the README says the proof uses r1185/ only. The
+      repository's LICENSE is MIT (Joost de Winter); the zip carries no licence of its
+      own for the author's files. Read here as data, in exact fractions, with no program
+      of the package run: field.json.gz states n 38, side 329/50, no points and 664 rows
+      whose masses sum exactly to the declared 37999999999/1000000000, every coordinate
+      a multiple of 10^-12; baseline/field.json.gz states side 131577/20000 = 6.57885
+      exactly and 701 rows with the same total; predecessor.json.gz states side
+      65780777/10000000 and 701 rows with the same total. The author's records, as
+      recorded and not re-run: record.json is r1185_decide.py on field.json.gz with
+      sigma none, pad 0, mass factor 1, 8 levels and 4 cells a unit, 12 by 12 cells,
+      DECIDED on all 144, 79,577,305 boxes and 125,102 leaves, all at levels 0 to 5,
+      least accepted box bound 1.0000000000024585, 686.9 CPU-seconds and 352.3 s wall,
+      with --lowest 0, so the program evaluated no exact unit square;
+      baseline/record.json is DECIDED on 144 cells, 59,562,151 boxes, 112,105 leaves
+      (115 at levels 6 to 8), least accepted bound 1.0000000000261888, 1,311.1
+      CPU-seconds; fast-record.json has the same leaves as record.json, 79,577,321
+      boxes, least accepted bound 1.0000000000170983, 471.8 CPU-seconds. The README
+      reports a least sampled exact core mass of about 1.0000000573201762, one core a
+      cell (spot_check.py). Compared with the register, arithmetic on stated numbers
+      only. At 38 the reported and verified lower bound is T-375's 65779/10000 = 6.5779,
+      strict, Joost de Winter's wall-family bound from #1060 attachment D, credited de
+      Winter after Hosono, Khalili, Gharabaghi, Ozden, Tokoharu, Levy; the upper bound
+      is Göbel's 6 + sqrt(2)/2. 329/50 is 21/10000 above T-375 and 131577/20000 is
+      19/20000 above it; 329/50 is 23/20000 above 131577/20000, and both are stated in
+      the one report, so 329/50 supersedes 131577/20000 if both stand. The issue's gain
+      of 0.0019223 is measured from 65780777/10000000, predecessor.json.gz's side, which
+      is 1777/10000000 above T-375: no file of the record holds that value, and it
+      appears in no other file of the author's repository at the head, in no member of
+      its 32 attachment zips and in no commit of its history (git log -S); #1060
+      attachment A's wall/results.csv states 65779/10000 at 38 with a previous private
+      657787/100000. The package holds no decision record for it and claims no bound
+      from it, so it is not a result key. Other reports at 38: T-200 (wand125, 2631/400,
+      V0/C0, #446) lies below T-375; no other open issue states a bound at 38, and
+      #1228's s(37) > 13/2 gives s(38) > 13/2 only. What decides the certificate here
+      without the author's code: the r1185 programs of the review packet read the field
+      as data, check its premises exactly (the declared mass below n, every row inside
+      the board, the expansion symmetric under the board's eight symmetries), decide
+      each cell by the branch and bound in outward-rounded binary64 and check each
+      cell's cover in exact rationals, as r1185_decide.py FIELD --cells all --levels 8
+      --workers 4 --lowest 40: the command the author's verify.py runs, with exact unit
+      squares at the lowest estimates added. No step of verify.py, rebuild.py,
+      spot_check.py or fast/ is needed. The author's recorded cost is 0.19 CPU-hours for
+      329/50 and 0.36 for 131577/20000. That decision is not independent of the author's
+      own: the field was searched until this program accepted it, and its least accepted
+      box bound, 2.5e-12 above 1, is far thinner than the least exact captures the 1185
+      review found (1.0018 at 161, 1.0025 at 188), so the outward rounding of
+      r1185_bnb.c carries the result. The record has no second whole-pose checker for a
+      rectangle field that shares no kernel with r1185: V-de-winter-1177-review-wall-bnb
+      decides a wall strip and is r1185's ancestor, and the net-direction checkers do
+      not cover every pose. Draft significance S3, a raise of the verified lower bound
+      at one count, as T-380 and T-391 were scored. AI assistance as the issue states
+      it: GPT-6.3 Astra did the search and the verification. The files were read from
+      the Git objects of a clone made without a checkout and from the zip extracted into
+      a scratch directory; nothing in them was executed or reviewed at triage.
+  - number: 1226
+    title: 'Proposed improved lower bound for s(30) > 5.8945 — Request for independent verification'
+    author: davidpark7500-code
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      David Park, a first-time submitter, reports an AI-assisted computational lower
+      bound for 30 unit squares with unrestricted rotations, s(30) > 5.8945, 0.00110999
+      above T-375's 5.89339001, from a certificate of 477 input rectangles and 3,423
+      orientation intervals in an attached archive that also holds supplementary
+      restricted-rotation results; his comment of 13 December revises it to s(30) >
+      7369/1250 = 5.8952 in a second archive. He asks for independent verification of
+      the certificate and of the mathematical argument, names ChatGPT as having
+      developed the methods, arguments, verification code and drafts, and offers a
+      pinned repository if one is needed.
+    read_through: '2026-12-13T02:52:11Z'
+    results:
+    - key: n30-lower-5.8945
+      claim: >-
+        s(30) > 5.8945 with unrestricted rotations, by a primary certificate of 477
+        input rectangles and 3,423 orientation intervals in Thirty-Squares-Public.zip,
+        whose local run the issue says checked 34,620,199 search nodes (python3
+        controls.py and python3 verify.py 8 in the bound folder). It is 110999/100000000
+        above T-375's 589339001/100000000, the issue's 0.00110999.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive could not be downloaded at this read (HTTP 403
+        from the session's network proxy), so it is neither pinned by a measured digest
+        nor read, and nothing in it has been reviewed or run.
+      queued: true
+      bead: think-kk7y
+    - key: n30-lower-7369-1250-revision-2
+      claim: >-
+        s(30) > 7369/1250 = 5.8952, the author's revision 2, by the certificate in
+        Frontier-30-58952.zip: a primary verifier passing 4,473 angular intervals and
+        47,144,767 nodes and an alternate geometric verifier passing 4,484 intervals and
+        47,248,746 nodes, with positive and negative controls (python3 -B verify.py 5).
+        It is 7/10000 above the body's 5.8945 and 180999/100000000 above T-375.
+      source: https://github.com/jlevy/squares/issues/1226#issuecomment-7664692116
+      not_registered: >-
+        Triage is pending. The archive could not be downloaded at this read (HTTP 403
+        from the session's network proxy), so it is neither pinned by a measured digest
+        nor read, and nothing in it has been reviewed or run.
+      queued: true
+      bead: think-kk7y
+    - key: n30-restricted-rotation-supplement
+      claim: >-
+        Supplementary restricted-rotation results in Thirty-Squares-Public.zip, checked
+        from its fast folder with python3 -B run_all.py. The issue does not say what
+        they state or at which counts.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive could not be downloaded at this read, so what the
+        results state is not known here; whether any is a result of its own is decided
+        once it is read.
+      queued: true
+      bead: think-kk7y
+    beads: [think-kk7y]
+    answer_bead: think-kk7y
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Not checked at this read: the two attachments. The body's
+      https://github.com/user-attachments/files/36268721/Thirty-Squares-Public.zip, with
+      the stated SHA-256
+      fd80ed4ba1dc24e2024cdb5dc07bf12cc14a929d41e58da1ab8584511ecb8d7b, and the
+      comment's
+      https://github.com/user-attachments/files/36274550/Frontier-30-58952.zip, with no
+      digest stated, were requested with curl -L at 2026-12-13T03:54:43Z and 03:54:44Z
+      and refused by this session's network proxy with HTTP 403 ("This GitHub API path
+      is not available: sessions are bound to their configured repositories"), as #804's
+      attachment was on 25 October and #847's on 4 November, while #1116's fetched at
+      HTTP 200 on 7 December. Neither archive is pinned by size or measured digest, the
+      stated digest is unchecked, and nothing in either was read: the certificates,
+      verifiers, argument, checksums, logs and restricted-rotation results are known
+      only as the issue describes them. The record pins a user attachment by its URL,
+      byte size, measured SHA-256 and download time (#804's squares-exact-forms.zip),
+      with the server's Content-MD5 where it gives one and digest-only custody where no
+      licence is stated (#1116's sm_lower_improvements.csv, in the
+      grotex-1116-derived-lower-2026-11-28 packet's acquisition/sources.json); where a
+      session could not fetch one, the acknowledgement asked for a public commit and a
+      SHA-256 (#847), and this body offers a separate pinned repository. The issue texts
+      as read: the body, 1,944 bytes of LF UTF-8, SHA-256
+      e236cab4a9e4516c9f1765ad26c99738a0beec273c230d59c61deecf94c2a8b0; the comment
+      issuecomment-7664692116, created at 02:51:48Z and edited at 02:52:11Z, 1,177
+      bytes, SHA-256 590376e12e14bb92e9259583b8a6131699539945c9d6093fbcfa624cdf3f923e;
+      read_through is the edit, so that the text read is the edited one. The claims as
+      stated: the body (20:18:12Z on 12 December) states s(30) > 5.8945 for unrestricted
+      rotations, a primary certificate of 477 input rectangles and 3,423 orientation
+      intervals, a local run checking 34,620,199 search nodes, a replay of python3
+      controls.py and python3 verify.py 8 in the bound folder with Python 3.10+ and a
+      C++17 compiler with signed 128-bit integers, and supplementary restricted-rotation
+      results checked from the fast folder with python3 -B run_all.py; it says the
+      checks were developed in the same investigation and share mathematical
+      assumptions. The comment (02:51:48Z on 13 December), revision 2, states s(30) >
+      7369/1250 = 5.8952, a primary verifier passing 4,473 angular intervals and
+      47,144,767 nodes, an alternate geometric verifier passing 4,484 intervals and
+      47,248,746 nodes, positive and negative controls passed, and the archive's
+      mathematical argument, exact certificate, code, instructions, checksums and logs,
+      replayed with python3 -B verify.py 5. Compared with the register, arithmetic on
+      stated numbers only. At 30 the reported and verified lower bound is T-375's
+      589339001/100000000 = 5.89339001, strict, Joost de Winter's small-search bound
+      from #1060 attachment D, credited de Winter after Hosono, Khalili, Gharabaghi,
+      Ozden, Tokoharu, Levy, as the body says; the upper bound is the grid's 6. 5.8945
+      is 110999/100000000 above T-375, the body's 0.00110999; 7369/1250 is
+      180999/100000000 above T-375 and 7/10000 above 5.8945, the comment's 0.0007. No
+      other open issue states a bound at 30. In report order, 5.8945 at 20:18:12Z on 12
+      December and then 7369/1250 at 02:51:48Z on 13 December, each above the one
+      before: the revision supersedes 5.8945 if both stand. Two result keys and not one,
+      because the record keys each claim where its author made it: a later comment that
+      raises the author's own bound at a count is a key of its own with that comment as
+      its source, and the earlier key keeps its claim, as #1042's 161 follow-up was
+      keyed before that issue's triage of 20 November, and as #366's 588/125 above
+      47/10, #485's raises at 40 and #799's row-2459-v2 were; the runbook's triage table
+      says the same of a later release that raises an earlier one. The comment withdraws
+      nothing, saying it improves the previous submission; the two bounds rest on
+      different certificates in different archives, 3,423 orientation intervals against
+      4,473, and only the first archive is said to hold the restricted-rotation results.
+      Which bound is current is the case records' to decide at stage 3. Credit as filed:
+      the body names David Park, "@davidwilliamp on X", and links
+      https://x.com/davidwilliamp; it was filed from the GitHub account
+      davidpark7500-code, and no file of the record names him before this issue; the
+      comment signs David Park, The Frontier Project, @davidwilliamp. By attribution.md
+      the credit is his name, Park in compact credits; the X handle and the GitHub login
+      are identifiers, not further authors, and The Frontier Project is a project name,
+      not a person. devtools.render_announcement tags a credited name with an X handle
+      only from evidence: a contributor profile whose links include one of kind twitter,
+      the twitter_username the GitHub account declares (read with --github and tied to
+      the credited name), or a RECORD_HANDLES entry quoting a record file. None exists
+      for Park, and the account's profile was not read; a profile in
+      packing/contributors/people/ citing this body is what would let the announcement
+      use @davidwilliamp, which is for stage 3 and the owner. The body credits Joost de
+      Winter, Hiroaki Hosono and the Squares Project contributors as the work it builds
+      on. AI assistance as stated: Park initiated and directed the investigation, and
+      ChatGPT developed the computational methods, mathematical arguments, verification
+      code and research drafts. The comment opens "Following Joshua's recommendation";
+      the issue holds no comment but the author's, so whatever recommendation it means
+      is not on the issue. Validation is priced only from what the issue states: node
+      counts and no CPU time; T-375's replay at 30 took 446 CPU-seconds. What here could
+      decide the certificate without the author's code is unknown until its format is
+      read: the r1185 programs (V-de-winter-1185-review-slit-bnb) decide a rectangle
+      measure of total below n over the whole pose space from the measure alone, after a
+      conversion to their field format, while the orientation intervals the issue counts
+      suggest a certificate checked interval by interval. Draft significance S3 for each
+      bound, a raise of the verified lower bound at one count; the restricted-rotation
+      results are not scored until they are read. Nothing was executed or reviewed at
+      triage.
+  - number: 1227
+    title: 's(20) = 5: candidate computer-assisted proof (registration request)'
+    author: JoostdeWinter
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports a candidate computer-assisted proof that s(20) = 5: twenty
+      unit squares, each free to rotate, do not fit in any square of side less than
+      five, and five rows of four attain five. It extends his s(20) > 99/20 of #1055 and
+      would close the case. The issue asks for independent review of the C++ geometric
+      reductions and names GPT-6.3 Astra (OpenAI) for the proof and software and Claude
+      (Anthropic) for the replay and audit.
+    read_through: '2026-12-12T20:19:15Z'
+    results:
+    - key: n20-optimality
+      claim: >-
+        s(20) = 5 for unrestricted unit-square packing: no packing of 20 unit squares
+        with independent rotations and disjoint interiors fits in a square of side below
+        5. A packing below 5, scaled to side five and shrunk back to unit tiles with
+        positive clearance, is excluded through two 22-mark covers (Bentz's marks and
+        their quarter-turn), 53,361 ordered mask pairs in 6,787 classes, 8,400
+        compatible bijections, geometric screens leaving 594 and then 88 assignments,
+        and 62 branches over 47 assignments, all closed. The upper half is the grid of
+        five rows of four.
+      source: body
+      not_registered: >-
+        Triage is pending. The folder is pinned, not retained, and neither the proof nor
+        any of the source's programs has been reviewed or run here.
+      queued: true
+      bead: think-uu1r
+    beads: [think-uu1r]
+    answer_bead: think-uu1r
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
+      issue has no comments and carries the intake and n-20 labels. Source pin:
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d, the head
+      of main at this read and the commit the issue links, folder s20_proof (Git tree
+      0bc54a39f56fb08a91be34ed982533b8af37cec4, 149 files, 5,380,521 bytes). Commit
+      c0fa786 (2026-12-12T20:17:17Z, Co-Authored-By Claude Opus 5.5) added the folder
+      and a root README paragraph naming GPT-6.2 Astra; 97eaa74 (20:18:00Z) changes only
+      that word to GPT-6.3, 1 minute 15 seconds before the issue (20:19:15Z).
+      s20_proof/SHA256SUMS (16,042 bytes, SHA-256
+      11903e8c9eaa7df99b0697b9eebc5383a9049c11e05243340d8db798a285e4f1) lists the other
+      148 files, and all 148 match the pinned blobs. Files a replay needs:
+      SquareMath-s20-proof.pdf (Git blob 7d2a2932ae30e0377ac5aae549600d297c157c72,
+      320,154 bytes, SHA-256
+      fd5b8101b7dcabbcf554bfebd3d3d244a83ab465f322b9c78ae6e553bbe7f24f); README.md
+      (ee233a24e200e8dfe1dea83abc5eb0be17da95c5, 9,063 bytes,
+      f7c946f67895123ca4081d5ad2f9a12a799308340150b0a08bd07e28e179e52e); reproduce.py
+      (19b1278580f253f3485d6f840db3ccd58b5e938f, 7,882 bytes,
+      23ba49426166c0025f87497c3bc1f07706f709114dfd022edfc8f69557975b34); quick.py
+      (8aaca992e9cc3bf674bfe6ccb4907674b9cb4bfd, 3,847 bytes,
+      6690e115d93a63215a1dcce0dc87c0343392d61e8d51ad59cb0ce2b8d701a405);
+      results/decisions.json (ea6c6c5316c11482496fb3e51c9254f664e1d049, 65,120 bytes,
+      769bbb0080466e4bcb38eb4fb25a713c016e182ccf9d0d9cabd0f1b2a5c5351b), the 62 recorded
+      branch closures; the native sources src/ (tree
+      6a948ff705bd31f67cfe76b02754f392e1c1046b, 25 files) with tests/changes.cpp,
+      136,574 bytes and 3,038 lines in all, among them src/refinement.inc
+      (c3be224955be5d0321fd137b8a3c299c1bfd5123, 41,607 bytes,
+      d3acaafa6bd6d82e5646ee523b29130bd9d24426874588ba7ee16e6f5ba03d9e) and
+      src/matching.inc (a8a2c2b7316adc761c98f8e0c67e2c2f48534ca8, 24,571 bytes,
+      12af99f4415a6de0f493f204a66a3c30d6b824273ad385a484ffd4624355afe0); about 2,300
+      lines of Python drivers and analytic checkers (paths.py, grid/, corner/check.py,
+      finish.py); the point data data/racks*.txt and data/moves.txt; and enclosures/
+      (tree 09af516c17a1eb739f36eb758b74f2dc6184dc06, 65 files, 4,378,643 bytes), which
+      the full replay never reads. The repository's LICENSE is MIT (Joost de Winter,
+      2026) and the root README puts all files under it; the folder has no notice of its
+      own and the PDF names no author. The release claims one result, the one above;
+      Version 2.1 of the README corrects two passages of the PDF (the slope bound of the
+      path lemma and a virtual wall term of the corner case) and says no computation
+      depends on them. Compared with the register, arithmetic on stated numbers only. At
+      20 the reported and verified upper bound is 5 (the grid, E-basic-grid-upper) and
+      the reported and verified lower bound is T-374, 491274373/100000000 = 4.91274373
+      (Joost de Winter, #1042, V3/C3); the claim raises the lower lanes by
+      8725627/100000000 = 0.08725627 to meet the upper and would close the case, the k =
+      5 member of s(k^2 - 5) = k, which T-298 (k >= 7) and T-382 (k = 6) report at
+      V0/C1. Other open reports at 20 are lower bounds of #1055, unregistered: 99/20
+      (issue body, 2026-11-20T19:58:09Z, think-6ul3) and 99951/20000 (comment
+      7058955337, 2026-11-21T06:59:02Z, think-guls). In report order 99/20, then
+      99951/20000, then 5 (2026-12-12T20:19:15Z), each stronger than the last, so this
+      claim, if it holds, supersedes both. Both rest on Mira Cult's pose-exclusion code
+      (Mira-Cult/math at 78bec6a), whose missing licence blocks them. The README says
+      s20_proof has no dependency on Mira-Cult/math code, executables, exclusions or
+      enclosures, and that earlier work informed the approach. Checked at triage: none
+      of the 149 blobs is one of the 20 Mira-Cult blobs the #1055 preparation packet
+      pins (acquisition/upstream-blobs.json), and the only lines of 30 or more non-space
+      characters the s20 code shares with those 20 files are seven of boilerplate
+      (imports and a main signature); seven files are byte for byte members of #1055's
+      n20-proof-499755.zip that are not Mira-Cult files (src/endpoint_chords.inc,
+      src/depth.cpp, data/racks6.txt, racks14.txt, racks50.txt, racks500.txt and
+      moves.txt), and the 53,361 mask pairs in 6,787 classes are the partition #1055's
+      comment reported for its side-five screen. Whether the C++ derives from Mira
+      Cult's kernel in its structure is for the review. The register's
+      restricted-orientation exclusions at 20, T-381 (V3/C3, S2, from dad9c3f, read 10
+      December): its one-axis and small-equal-tilt theorems (no packing below 5) would
+      follow from this claim, while its common-orientation theorem also excludes the
+      closed board at 5 and would not. Validation: the full replay is python3 -Bu
+      reproduce.py OUT --jobs N with Python 3.10 or later and GNU C++17, no network; the
+      issue prices it at 13.5 minutes on 2 cores (about 27 CPU-minutes) and the README
+      at 292.6 seconds with 8 workers on 9 logical CPUs (results/optimization-v2.txt, at
+      most 39 CPU-minutes); quick.py --dense, controls.py and grid_digest.py take
+      seconds. That is about 0.5 CPU-hour, a replay priced at minutes, which reproduces
+      with the producer's code and cannot catch a mistake the code shares with itself. A
+      clean-room check needs four parts: the two 22-mark covers and the 141 auxiliary
+      cover uses, which the first-party sqpack.cover certifier may decide once its
+      closed-tile, positive-clearance hypothesis is checked against side 5; the orbit
+      census, a few lines; the enumeration of 8,400 bijections, the two screens, the
+      endpoint reductions and the 16 closures by geometric contradiction (tighten 5,
+      fine-path 4, coordinate 2, partition 2, cap 2, squeeze 1), which only the C++
+      decides and nothing here re-implements, a large W7 slice; and the 41 path, 4 grid
+      (290 integer certificates) and 1 corner closures, which exact rationals can
+      re-derive cheaply. The r1185 checker decides slit densities and does not apply.
+      Precedents for an optimality claim: T-382 (s(31) = 6) and T-383 (s(18)) were
+      registered at V0/C1 and S5 after one accepted blind stage 4 review, T-384 (s(26))
+      at V0/C1 and S5 with two, and T-367 (s(27)) at V3/C3 and S5 with one review and a
+      replay reproduced with the producer's code; T-367, T-382 and T-383 name, for
+      V4/C4, a second accepted adversarial review by a distinct reviewer and a human
+      oversight record. Draft significance S5, as those; S4 is the conservative
+      alternative for an integer optimum, as T-052 (s(21) = 5) was scored. An S5
+      registration owes a News item. The source's replay and audit used Claude, so a
+      review by another system family would be independent of both producer and audit,
+      as T-367's was. AI assistance as the issue states it: GPT-6.3 Astra (OpenAI) for
+      the proof and software under Joost de Winter's direction, Claude (Anthropic) for
+      the replay and audit. The files were read from Git objects of a clone made without
+      a checkout; nothing in them was executed or reviewed at triage.
+  - number: 1228
+    title: 'improved lower bound s(37) > 6.5 and a general result'
+    author: Hakkush-07
+    opened: '2026-12-12'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Hakan Karakus reports a computer-assisted proof that s(37) > 13/2, raising T-375's
+      324893/50000 = 6.49786, and the theorem s(k^2 + k - 5) > k + 1/2 for every integer
+      k >= 6, equivalently W(k + 1/2) >= 25/4, attained by the 6 x 6 grid at side 6.5.
+      Six finite rectangle measures, built from Hiroaki Hosono's and Joost de Winter's,
+      cover 6 <= k <= 11 and one periodic corner-and-wall density covers k >= 12.
+      Against the frontier of 12 December the issue counts 39 improved entries: 13
+      single bounds from local measures and 26 from the theorem, its strengthening to L
+      + 1/(84L) for k >= 16, deletion and #1222's border argument. Lean proves the
+      deductions from the coverage estimates, which are checked externally. Credit is
+      asked for Hakan Karakus, building on Hosono and de Winter; ChatGPT and Codex
+      assisted.
+    read_through: '2026-12-12T21:58:30Z'
+    results:
+    - key: n37-strict
+      claim: >-
+        s(37) > 13/2: no 37 unit squares fit in the closed square of side 6.5, from a
+        density of 613 rectangle orbits on that square (data/finite/37.txt) with total
+        mass 3699998999997/100000000000 = 36.99998999997 < 37, every unit square in the
+        board capturing mass at least one. The issue gives the gain over 6.49786 as
+        0.00214.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is pinned at f87a048, not retained, and neither
+        the measures, the checkers nor the Lean modules have been reviewed or run here.
+      queued: true
+      bead: think-rm6v
+    - key: finite-strict-bounds
+      claim: >-
+        Fourteen further strict bounds s(n) > L from local rectangle measures
+        (data/finite/<n>.txt): s(42) > 6.8729, s(50) > 7.4375, s(51) > 7.5, s(65) >
+        8.366602, s(66) > 8.445, s(67) > 8.5, s(74) > 8.8882, s(83) > 9.383, s(84) >
+        9.45, s(85) > 9.5, s(93) > 9.9, s(104) > 10.45, s(105) > 10.5 and s(127) > 11.5.
+        The issue lists twelve of them with 37 as its 13 individual improvements and
+        says 51 and 105 complete the small half-integer cases where stronger bounds were
+        known.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is pinned at f87a048, not retained, and neither
+        the measures, the checkers nor the Lean modules have been reviewed or run here.
+      queued: true
+      bead: think-rm6v
+    - key: half-integer-theorem
+      claim: >-
+        For every integer k >= 6, s(k^2 + k - 5) > k + 1/2; equivalently P(k + 1/2) <=
+        k^2 + k - 6 and W(k + 1/2) >= 25/4, with the constant and the start sharp: the 6
+        x 6 grid gives W(6.5) = 25/4, and the grid wastes k + 1/4 < 25/4 for k < 6. The
+        boards 37, 51, 67, 85, 105 and 127 give 6 <= k <= 11; for k >= 12 one periodic
+        corner-and-wall density (data/field8.txt) saves 5.2518716919 > 21/4 of mass at
+        every size. The cases this record holds are k = 6 to 17: n = 37, 51, 67, 85,
+        105, 127, 151, 177, 205, 235, 267 and 301.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is pinned at f87a048, not retained, and neither
+        the measures, the checkers nor the Lean modules have been reviewed or run here.
+      queued: true
+      bead: think-rm6v
+    - key: half-integer-gain
+      claim: >-
+        For L = k + 1/2 and k >= 16, s(k^2 + k - 5) > L + 1/(84L), from the finer field
+        (data/field16.txt, saving 5.7503345627171875) with each tile clamped into the
+        smaller board and a wall envelope of at most 649050539567/32000000000 < 20.3 per
+        interval of length 23/16; within 324, s(267) > 16.5 + 1/1386 and s(301) > 17.5 +
+        1/1470.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is pinned at f87a048, not retained, and neither
+        the measures, the checkers nor the Lean modules have been reviewed or run here.
+      queued: true
+      bead: think-rm6v
+    - key: deletion-entries
+      claim: >-
+        Fourteen bounds by deleting squares: s(128), s(129) > 11.5 (from 127); s(152) to
+        s(154) > 12.5 (151); s(178), s(179) > 13.5 (177); s(206) > 14.5 (205); s(268) to
+        s(270) > 16.5 + 1/1386 (267); s(302) to s(304) > 17.5 + 1/1470 (301).
+      source: body
+      not_registered: >-
+        Triage is pending. The source is pinned at f87a048, not retained, and neither
+        the measures, the checkers nor the Lean modules have been reviewed or run here.
+      queued: true
+      bead: think-rm6v
+    - key: border-entries
+      claim: >-
+        Six bounds the issue credits to Joost de Winter's integer-border argument of
+        #1222: if j^2 + 11 squares fitted at side j + 1/2 + 1/1386 for j = 13, 14, 15, a
+        border of width t = 16 - j (a t x 16 grid above, a j x t grid beside) would add
+        16^2 - j^2 and fit 267 at side 16.5 + 1/1386. So s(180) > 13.5 + 1/1386, s(207),
+        s(208) > 14.5 + 1/1386 and s(236) to s(238) > 15.5 + 1/1386; the counts j^2 + 12
+        and j^2 + 13 follow by deletion or from 268 and 269.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is pinned at f87a048, not retained, and neither
+        the measures, the checkers nor the Lean modules have been reviewed or run here.
+      queued: true
+      bead: think-rm6v
+    - key: half-integer-rectangles
+      claim: >-
+        In a rectangle of sides k + 1/2 and l + 1/2, at most kl + ceil((k + l)/2) - 6
+        unit squares fit for k, l >= 12, and at most kl + floor((k + l)/2) - 6 for k, l
+        >= 16: waste at least 25/4 for equal parity and 23/4 for opposite parity,
+        improving to 27/4 for k, l >= 16.
+      source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/how-little-can-half-a-unit-cost.tex
+      not_registered: >-
+        Not in the issue; stated in the release the issue links. Triage is pending; the
+        source is pinned at f87a048, not retained, and nothing has been reviewed or run
+        here. think-rm6v holds it until the owner decides whether it is an import of its
+        own.
+      queued: true
+      bead: think-rm6v
+    - key: seven-sixteenths-and-w9.9
+      claim: >-
+        s(k^2 + k - 6) > k + 7/16 for 7 <= k <= 10, from the measures at 50, 66, 84 and
+        104, and W(9.9) >= 6.01, from s(93) > 9.9.
+      source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/how-little-can-half-a-unit-cost.tex
+      not_registered: >-
+        Not in the issue; stated in the release the issue links. Triage is pending; the
+        source is pinned at f87a048, not retained, and nothing has been reviewed or run
+        here. think-rm6v holds it until the owner decides whether it is an import of its
+        own.
+      queued: true
+      bead: think-rm6v
+    - key: grid-threshold
+      claim: >-
+        For 6 <= x < 10 and k = floor(x), every packing of more than k^2 unit squares in
+        a square of side x wastes more than 5, so W(x) <= 5 exactly when x <= sqrt(k^2 +
+        5), where the grid is optimal; from twelve of the local measures and 32 lower
+        bounds cited from this record (data/survey.csv), the least margin 8.366602^2 -
+        65 = 5.000029026404.
+      source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/how-little-can-half-a-unit-cost.tex
+      not_registered: >-
+        Not in the issue; stated in the release the issue links. Triage is pending; the
+        source is pinned at f87a048, not retained, and nothing has been reviewed or run
+        here. think-rm6v holds it until the owner decides whether it is an import of its
+        own.
+      queued: true
+      bead: think-rm6v
+    - key: slicing-estimate
+      claim: >-
+        A paper proof without computation: with waste E in a square of side L, L||L|| <=
+        E + 400E^2/sqrt(3), where ||L|| is the distance to the nearest integer, which
+        gives the 25/4 bound once k >= 12750.
+      source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/how-little-can-half-a-unit-cost.tex
+      not_registered: >-
+        Not in the issue; stated in the release the issue links. Triage is pending; the
+        source is pinned at f87a048, not retained, and nothing has been reviewed or run
+        here. think-rm6v holds it until the owner decides whether it is an import of its
+        own.
+      queued: true
+      bead: think-rm6v
+    - key: goebel-thirteen-tiles
+      claim: >-
+        In Goebel's packing of 65 squares at side 5 + 5/sqrt(2), thirteen specified
+        tiles alone prevent any local decrease of the side, each retained centre free to
+        move by up to 1/25 and each orientation by up to 2 degrees; more generally 2a +
+        b tiles for the staircase packings of N = 2a(a + 1) + b^2 squares at side a + 1
+        + b/sqrt(2) with a - 1 < b/sqrt(2) < a + 1, except (a, b) = (1, 2), and 2a + b +
+        2j tiles after j added layers, fifteen for the 82-square arrangement. Lean
+        (SquarePacking/Finite/Goebel.lean), with no external computation; it decides
+        neither s(65) nor s(82).
+      source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/thirteen-squares-that-prevent-compression.tex
+      not_registered: >-
+        Not in the issue; stated in the release the issue links. Triage is pending; the
+        source is pinned at f87a048, not retained, and nothing has been reviewed or run
+        here. think-rm6v holds it until the owner decides whether it is an import of its
+        own.
+      queued: true
+      bead: think-rm6v
+    beads: [think-rm6v]
+    answer_bead: think-rm6v
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Source pin: Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0
+      ("refactor and some new results", 2026-12-12T21:05:34Z, author and committer
+      Hakkush-07), the head at this read and the commit the issue links, 52 minutes 56
+      seconds before the issue (21:58:30Z); the push time was not read. The source ships
+      no checksum list, so each file is pinned here. The paper:
+      papers/how-little-can-half-a-unit-cost.pdf: Git blob
+      f74b56c6c0588a8ab587f0aed770657bed457a2e, 285,522 bytes, SHA-256
+      00d209b4bbd05809812bcdaf362befb2eda7cc17901cf77f783561d36a573a00.
+      papers/how-little-can-half-a-unit-cost.tex: Git blob
+      fb29ddf1bbafd27cf8e90fcbb47fbf62b109ef45, 29,674 bytes, SHA-256
+      7f73f9a8ace32913addae5c5c0b33b0da25caa08bda5c84361be85fc64605cee. The fifteen
+      measures: verification/external/square-packing/data/finite/104.txt: Git blob
+      043962e9939f67fbceb54c6ae68f8569709fe85a, 83,421 bytes, SHA-256
+      4371d6480298c5eb5f8ecd6780adaf583fa45ffb8da1fdc2d869d8ae76b4d84b.
+      verification/external/square-packing/data/finite/105.txt: Git blob
+      72e5a9be3daebd10ff4158a004fa23ee704d907a, 154,765 bytes, SHA-256
+      ff284b0729ae3774309d30ed2e6eaf260dd4b1d5464fb9ffa038b1d8ba0377bb.
+      verification/external/square-packing/data/finite/127.txt: Git blob
+      de6f32e692ebf8631784f6967e8b7561b426fb01, 115,327 bytes, SHA-256
+      c37cbbb35e68e6ce659a054a7fb41ca340e5c43fa395d8b888d71d099e69f174.
+      verification/external/square-packing/data/finite/37.txt: Git blob
+      52559c666f27a733de92727afaa80372edaaed17, 73,955 bytes, SHA-256
+      55943c6c3b647e4f4023ce6bf2a0174766f2c8efff7a78357efbb30e6ebcbf15.
+      verification/external/square-packing/data/finite/42.txt: Git blob
+      de6c7d0527b362c83209c2fdfa1569173e710937, 173,307 bytes, SHA-256
+      26e8d267aad1eae06b383f97ca95b599398e7d1971e45934d392e63a0c931794.
+      verification/external/square-packing/data/finite/50.txt: Git blob
+      78de917d07fb683a9e77b7ce9f15af50c7f4931d, 62,495 bytes, SHA-256
+      1c096b8b428e7bfb591ad8795be17465c68d6e286776982eaa4d6e2cc7ce1ea8.
+      verification/external/square-packing/data/finite/51.txt: Git blob
+      743bc3f5de3acf53a68c76fc582ceaea926096d2, 161,672 bytes, SHA-256
+      acfd86352d1650b4bbea6bbd85e4b4bd34ab5f905f7d1e29f71bc9e889649bcb.
+      verification/external/square-packing/data/finite/65.txt: Git blob
+      084f9bfae7385e43578dc88ddc202d533e3ffec2, 237,609 bytes, SHA-256
+      66c236ce16ad19b5c506f3494cd2bb0d155022420054e1de5e6e233b096da897.
+      verification/external/square-packing/data/finite/66.txt: Git blob
+      8b152791628bfa431e945a79de01250ef7e57e56, 80,898 bytes, SHA-256
+      03331436e5c2603a37554adfaa3be407feb991d46fba6b3ca196acb44447232f.
+      verification/external/square-packing/data/finite/67.txt: Git blob
+      b7ee3491cd523caa72156df352e0854c45e54491, 139,670 bytes, SHA-256
+      ff20c9a826d71ff93f400eab76d0505664d70b7413f3a59a25da8075287e5983.
+      verification/external/square-packing/data/finite/74.txt: Git blob
+      787341a1ad1f05c1381e628988da203fde0d4cf3, 107,109 bytes, SHA-256
+      61f66255514f7d7190114b5bccfaa8092ca642bc17d5a134f89e45f0639995cc.
+      verification/external/square-packing/data/finite/83.txt: Git blob
+      dba8242c81faf42454716eb6a19bfab7b657b284, 151,825 bytes, SHA-256
+      4c768be59e490b0afac396f2752369a58aef9c26a2f8e794a70375e28fc8928d.
+      verification/external/square-packing/data/finite/84.txt: Git blob
+      512336913573951041fb4978832c3f23cc03c255, 92,536 bytes, SHA-256
+      aa16638cf2bf067aba78ecfad73e8ecfd76581929217c4f13082183e1eac386b.
+      verification/external/square-packing/data/finite/85.txt: Git blob
+      74296252af15f446667fe9741c197a7895612683, 93,927 bytes, SHA-256
+      1b8486496fd1ca5f84667bb333f970aa58525ac6337d87785c41007e67ac52b6.
+      verification/external/square-packing/data/finite/93.txt: Git blob
+      ce5acbab32bfd5dd076d06b0144a6bc64abe22b3, 52,268 bytes, SHA-256
+      029799c87d670f326d03e23ed2c8c76634bc5586ed7f1b375e029ba7cd7a66b4. The periodic
+      fields, checkers and inputs: verification/external/square-packing/Export.lean: Git
+      blob 6ebb29a5cec016632ff62282c6ecb7d5a64b6d43, 257 bytes, SHA-256
+      95514ced53c6e08687a3b2a97f656a9646b8ada89d129142f3378226c8ce131d.
+      verification/external/square-packing/PROVENANCE.md: Git blob
+      b0d8214d7cb63353a001ab72af28e96618705846, 5,498 bytes, SHA-256
+      95100fda6dc8236556c33a128b722a30ba253b6b701d97062c25342a04ee9f64.
+      verification/external/square-packing/README.md: Git blob
+      61d4abf0918a42ba3e21e1cd5b15bf638060b095, 8,455 bytes, SHA-256
+      58b573dd9add4bc9476fe9304692b89fd5740418c8820c3b2b972c49b12eac61.
+      verification/external/square-packing/coverage.cpp: Git blob
+      3cddb706609e901a74b77b33e2aeff6bfb314acd, 14,361 bytes, SHA-256
+      d85431b61ec571cdd184acb0949b6fde2c1b874dbfb60a8984d44e20b5b138aa.
+      verification/external/square-packing/data/field16.txt: Git blob
+      4151aa4503937acd7e79e876de6db39fc98e2f5b, 160,490 bytes, SHA-256
+      0d51d5ce17a7559b904197557af0a518a72f648fd5c7bb664f47959f46229ed7.
+      verification/external/square-packing/data/field8.txt: Git blob
+      e6d3957ec556fd962fe20c5f4d38f0bdb7fa812e, 13,477 bytes, SHA-256
+      94e261d43be41abe0e0b2a4c9ee910a6a0574380460f940d651fb60de27248f9.
+      verification/external/square-packing/data/survey.csv: Git blob
+      de3f5f421ccc784a7fd5e8cfcde05510d2db4251, 1,905 bytes, SHA-256
+      8f3427d44e65e020bbd33aee2140875f4876df439933e31f5814e0945ab4ba89.
+      verification/external/square-packing/finite.py: Git blob
+      52860af3565d5b83088f15e7925563b800480365, 3,030 bytes, SHA-256
+      a6c2bd3d8a24b80a5fc23e41e608fcdaaab8ba6ab583c6b389c2bf0f1bc777e3.
+      verification/external/square-packing/geometry.py: Git blob
+      75090489796f3c231a581252f71ff09df17f07ba, 3,526 bytes, SHA-256
+      2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e.
+      verification/external/square-packing/inputs.txt: Git blob
+      a0419d963b5cceeb2ce9e0cf9fadc82b90998629, 712 bytes, SHA-256
+      c04426812458474294a264650db247b5a305903f630f6aef51a193df0ee5f111.
+      verification/external/square-packing/periodic.py: Git blob
+      e41dec2c4a66a283f720949e4b0b734a65c418e8, 4,815 bytes, SHA-256
+      d227eb0ad5d01ebdc97e34a1cc83d818d219784733ae6f3e6f54e890bbdcadf3.
+      verification/external/square-packing/verify.py: Git blob
+      c7232bb12ecb0ff03dc9d64d3bd63c8083ad83c4, 1,830 bytes, SHA-256
+      b7e8e26c1842001cf713f304ec81ae11f98df96d21f71afcdc7f1b0a52bedb6a.
+      verification/external/square-packing/verify.sh: Git blob
+      9f72ca909896465e3ef38aa2c72b72d31af02e24, 90 bytes, SHA-256
+      a075d1c85611fcd7f4babf436d619f36f4c42e2f4f92b056dcd3eb39cac2f6d6.
+      verification/external/square-packing/wall.cpp: Git blob
+      d49db84c9378d79e3f6614efc917e7b9334a52d3, 4,347 bytes, SHA-256
+      9c503803063067c622c56dca2f4df4c4fadfb150e791957a738c4f40f0e514a5. The Lean modules
+      and build files: SquarePacking/Finite.lean: Git blob
+      c55f2cfacc81a482a5d742f38dfc5febf8e981f2, 310 bytes, SHA-256
+      6ec3519bd23043a1066e7375224c1d3794258140fc58ed08448dbe41dbbc9ced.
+      SquarePacking/Finite/Clamping.lean: Git blob
+      05e73d86aebae7e66a1d1e1a07065344fd32a1b7, 5,427 bytes, SHA-256
+      99314ce87ed8bef8fd9ad6ca104669b2a672c41040f72533fe6e0d50a51cc19f.
+      SquarePacking/Finite/Endpoints.lean: Git blob
+      f11014394eecac8a809625d46d9acf45421a5ebd, 4,810 bytes, SHA-256
+      08686dbcbe522165f5835616fe3ee87b013207674fc8cb683abb85d197eb9200.
+      SquarePacking/Finite/Envelope.lean: Git blob
+      f6a30488cf4b2ac1fa710aff97b176e1047acd9e, 2,699 bytes, SHA-256
+      b4190ac433f9832fe988e8b3b64f834fd56d57e6966284d3a0afb332d0e073aa.
+      SquarePacking/Finite/Goebel.lean: Git blob
+      7c4eca6ae8434917c56c49d4d50b85bf2ba00d6a, 8,134 bytes, SHA-256
+      c7be87898e4e585dc43cad6af0f1953c976d198e0d6defc36aae35760b8acb94.
+      SquarePacking/Finite/Goebel/Bounds.lean: Git blob
+      d9e196471b3ca59b99fc081320b31a47cd6348ee, 4,017 bytes, SHA-256
+      7094766f2c12ee93ba9b55b986724651ed78e7a74a465ce2348645f71bc87eb6.
+      SquarePacking/Finite/Goebel/Elbow.lean: Git blob
+      d52dba154266ea1071c41b1714be363a9484fb5a, 9,076 bytes, SHA-256
+      fa3fdaf3e9671fb4aefb6f8eec14d1e6847a24ff189754d51a364acbcfb99f6b.
+      SquarePacking/Finite/Goebel/Frame.lean: Git blob
+      5894e19f8b5e057bf96dd596cc24a583234f0075, 5,317 bytes, SHA-256
+      efd1f9a197b539e47f977a46a2cc26ffc11c2ad5fc1f89ab72f5813183fb3be2.
+      SquarePacking/Finite/Goebel/Segment.lean: Git blob
+      7d784553d655fd2407bfb50758f0df73134c2cf9, 8,420 bytes, SHA-256
+      830f9e6ad9ece0f9daaa90b794e87958b3393a859783bba52144cd3846b051a2.
+      SquarePacking/Finite/Grid.lean: Git blob 37a5d02bc9c3949d36de2c3bd664a177db8bed85,
+      4,593 bytes, SHA-256
+      5a1f00f98c098b847f49b8de681f7b2f73512f6a9427ca3c572e4d1ea2a08c38.
+      SquarePacking/Finite/HalfIntegers.lean: Git blob
+      4a8380e258bbc0cd1c83ccc42e2b4c538e3ab052, 3,190 bytes, SHA-256
+      85c70cd8d989edd4c47646bc0a756e3254c1790c31ac628f2fa937f1df30e886.
+      SquarePacking/Finite/Measure.lean: Git blob
+      cd052c0778d721eee5053bdcd120b7bad2b814ee, 3,519 bytes, SHA-256
+      82253698a2137731be5d2163a7f5f11cdd553823ab8afcbe703c741200b39324.
+      SquarePacking/Finite/Periodic.lean: Git blob
+      d29a93af9a43072fac4a3ce8d788ca3d7460d336, 5,134 bytes, SHA-256
+      f4e44c6490da4f5ae9e7ab2ce34a19bff4e033b909f7d9fd24af58c1b88c14fa.
+      SquarePacking/Finite/Rectangles.lean: Git blob
+      b88f559c2d969a0f8cca3a20376a10ff194ff5f3, 2,802 bytes, SHA-256
+      cbbf3c36da9faaba06e0d96f75438aae0c1a1bf602576776d55984138b81472f.
+      SquarePacking/Finite/TileBounds.lean: Git blob
+      dd4052a5c17d542b2496ab17b4580d447335ac8d, 3,744 bytes, SHA-256
+      3e048b39891b1ea4da8f248268b16a6d7f9c5ec0e1a5047d2976cb6ddc2c8794.
+      SquarePacking/Finite/WallSpacing.lean: Git blob
+      e304d4bf4aa1c7dd5fff7d4a59fa093f1bc53ffd, 3,924 bytes, SHA-256
+      89ea2159ad0279416729c2a06c49ba9986862e2b004ac10731a1a67c033d38b9.
+      lake-manifest.json: Git blob 370e16f2939dbb4d273815bb7b3dd18f0990c92d, 3,152
+      bytes, SHA-256 5a74e8b8e20dce2b7734918a13289e4921529a2d69b82526806786818d4c5fcb.
+      lakefile.toml: Git blob 457e8a57f29e4b6c3e4b191be154eb609dc28a32, 954 bytes,
+      SHA-256 7ff6da90ed36ec0957f22f89ddef5e49767e9bdd48ae386679b791a7d039ed26.
+      lean-toolchain: Git blob 00f848359b1cdaf7c12cd6b7acc5b4364752e154, 25 bytes,
+      SHA-256 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a.
+      verification/Axioms.lean: Git blob 5ec85629dd456fe48503698530983b1e29f65206,
+      116,836 bytes, SHA-256
+      2ef7752d682ebf2f54daaacd2bfe1ebfd06b494d2e3744d009f4eaf7ea0f4a49.
+      verification/Imports.lean: Git blob 22474caf4ff6f9dc8c5d63f652b4df8304a3e724,
+      3,106 bytes, SHA-256
+      bf137bb5a6694853f123586a3b0d72a7d7446280aeee542b1d03a883e6ce1a27.
+      verification/Signatures.lean: Git blob 49041041051e9839fffb141c2e69c86628a004bb,
+      13,889 bytes, SHA-256
+      2fe43f372a2ed443bd080102159a6d4e812d64a4e0561bf0d6bb64698c5c265b. Read as data
+      with this lane's own program, run with -I on copies: each measure's header names
+      its count, the frame side of the paper's table and a total mass equal exactly to
+      the sum of its rows' masses, below n by 1e-7 to 1.0009e-5; the row counts are the
+      paper's orbit counts, 613 at 37 to 1,131 at 127; the frame differs from the
+      excluded side at 42 (6.8725 inside 6.8729), 65 (8.364912948 inside 8.366602), 67
+      (8.50008201 around 8.5), 83 (9.380625 inside 9.383) and 105 (10.4997 inside 10.5),
+      where the checker centres the board in the frame. Coverage, that every unit square
+      in the board captures mass at least one, was not checked. Compared with the
+      register by exact arithmetic on stated values: all 39 entries the issue counts lie
+      above both lower lanes of their case records and below their verified upper
+      bounds. The single bounds raise T-375's value (verified and reported) at 37, 50,
+      65, 66, 67, 74, 83, 84, 85 and 104 and T-362's 49468504101/5000000000 at 93 by the
+      gains the issue states, 0.001598 (67) to 0.02045 (50); at 42 they raise T-090's
+      verified 2739/400 by 0.0254 and T-388's reported 274907/40000 by 0.000225; at 127
+      Karakus's strip bound (T-083 and T-084) by 0.2180707 and T-180's reported closed
+      form by 0.1283334. At 51 and 105 the measures give 15/2 and 21/2, below T-375's
+      752779/100000 and 2626043/250000, as the issue says. The 26 further entries raise
+      the verified lane (T-083 and T-084, or T-375's 11477/1000 and 229937/20000 at 128
+      and 129) by 0.00315 to 0.1996 and the reported lane (T-180 at 151, 177, 178, 205
+      and 206, T-375 at 128 and 129, T-388 elsewhere) by 0.00315 to 0.1147. 1/1386 and
+      1/1470 are 1/(84L) at L = 16.5 and 17.5, and j^2 + 11 + (16 - j)(16 + j) = 267 for
+      j = 13, 14, 15. Not counted by the issue: deletion from the same bounds also
+      raises the verified lane alone at 155 (12.5), 181, 209, 239 and 271 (j + 1/2 +
+      1/1386) and 305 (17.5 + 1/1470), below T-388's reported values there. The 32
+      bounds the grid theorem cites (data/survey.csv) are each at or below this
+      checkout's verified lower bound, equal at 28 counts and rounded down from T-362 at
+      53, 55, 56 and 57, all from V3/C3 entries (T-375, T-362, T-252, T-066, T-184,
+      T-191), so it rests on no reported-only value. Overlaps and order: #1222 (Joost de
+      Winter, 07:17:35Z, earlier) states s(127) >= 112847/10000 by deletion from T-375;
+      this issue's s(127) > 23/2 is later and stronger, so in report order both stand
+      and this supersedes it at 127. The border entries use #1222's argument and credit
+      it. #1223 (local minimality of de Winter's algebraic packings, 09:53:36Z) names
+      127, 154, 206, 236, 267, 270, 303 and 304, statements about upper-bound packings,
+      not lower bounds, so nothing there competes. No other open report states a lower
+      bound at these counts; #1219 to #1221, #1224 and #1225 are at 38, 53, 55 to 58,
+      161, 188 and 217. The Karakus beads: think-nxp7 (7390ca3, a revised proof of the
+      3/5 rows) and think-s786 (79e7a2e, the below-integer 3/8 statements) hold earlier
+      commits of this repository and wait on the owner's choice between import and read.
+      This issue is a separate subject with an issue of its own and does not wait on
+      them; f87a048 also refactors their modules (Fourier, Transport,
+      Deficiency/Compression, WastedSpace/BelowInteger) and both planar asymptotic
+      manuscripts, and one packet at f87a048 could retain the paths all three need. The
+      results page's asymptotic rows are theirs, and its bound limsup D(k)/k^(3/8) <=
+      (32/3) 2^(5/8) 6^(1/4) < 25.75 is labelled a working proposal; neither is a result
+      key here. Credits and licences: PROVENANCE.md credits Hosono and de Winter,
+      building on Tokoharu and Joshua Levy, and names each measure's starting field and
+      the changes made to it: thirteen from de Winter's attachments at b09cd76
+      (lower-bounds-56.zip, the attachment of issues 1039 and 1041 the
+      de-winter-lower-bounds-2026-11-19 packet retains by digest; baseline.zip inside
+      lower-bounds-A.zip and lower-bounds-B.zip; lower-bounds-C.zip;
+      SquareMath-57-93-132-133-standalone.zip), the one at 50 from de Winter's follow-up
+      of 19 November, and 127's from the field for 105 with a unit strip repeated in
+      each axis. coverage.cpp adapts de Winter's gram.cpp (SHA-256 97ba749f...), the
+      kernel of V-de-winter-1060-lower-suite. The code is Apache-2.0 and the papers and
+      Markdown CC BY 4.0; licenses/ holds Hosono's MIT notice (wand125), de Winter's MIT
+      licence, byte-identical to his repository's, and this repository's LICENSE,
+      byte-identical (SHA-256 37e843e6...), for the survey extract. Validation priced:
+      the source's replay is bash verification/external/square-packing/verify.sh, by
+      group (finite, finite --n 37, half, rectangles) or in full, under Python 3.10+
+      with assertions and a C++17 compiler with signed __int128 and the
+      undefined-behaviour sanitizer (g++ 13.3 is on this machine), with no network,
+      solver or Lean. Its README says to allow several minutes for the full traversal on
+      two workers, its workflow runs the three groups as separate hosted jobs, and the
+      issue gives 2,655,341 nodes and 1,436,874 accepted leaves for 37 alone and no
+      time: estimated well under one CPU-hour, to be timed on 37 first. The Lean part:
+      Lean 4.36.0 with Mathlib's cache, lake build SquarePacking.Finite, Export.lean
+      against inputs.txt, then Axioms.lean and Signatures.lean, which import the whole
+      library (the repository tracks 706 files); the review of #1117 timed its replay of
+      94 modules at about 15 CPU-minutes on two CPUs, so one to two CPU-hours here, with
+      network to releases.lean-lang.org and cache.mathlib.org. Lean checks the
+      deductions only: BoardCertificate, SmallBoards, HalfIntegerField, FineField,
+      WallEnvelope, Certificates and CitedBounds are hypotheses the external checks
+      supply. What decides it without the source's code: the fifteen measures are
+      rectangle densities spread over the eight symmetries of a square frame, the family
+      V-de-winter-1185-review-slit-bnb (r1185, clean-room, 0.72 CPU-hours for 161 and
+      188) decides, given an adapter for a board concentric with a frame of another side
+      and no slit step; estimated one to three CPU-hours for all fifteen. The periodic
+      part (k >= 12 from field8; k >= 16 and the envelope from field16; the central,
+      corner and one-wall reduction; wall.cpp's first-moment argument for tilts to 0.01)
+      has no checker here: a W7 slice for a clean-room periodic-wall checker, or a
+      review of wall.cpp, periodic.py and Periodic.lean with a replay on the source's
+      code. The deletion and border entries are arithmetic, checked here. Register
+      action by the stage 1 table: the theorem with an unbounded parameter is one entry
+      stating it, its scope the twelve cases held to 324, and the deletion and border
+      entries are its consequences, which its scope covers; the other finite bounds are
+      bounds of one kind at several counts in one release, one entry or the same one; 51
+      and 105 lie below the standing bounds. The rectangle, grid-threshold and W(9.9)
+      statements are about W, which results.yaml holds for no count;
+      asymptotic-waste-bounds.yaml holds the W rows of #1117, and where finite W
+      statements go is the owner's question, as is whether the Goebel obstruction (case
+      65's rigidity, and 82) is an import of its own. Draft significance S4: a theorem
+      over an infinite family with a sharp constant, raising both lower lanes at 39
+      counts, by up to 0.218 over the verified lane at 127, as T-362 (eight counts) and
+      T-375 were scored. AI assistance as the issue states it: ChatGPT and Codex with
+      the mathematics, implementation, verification and writing. The files were read
+      from Git objects of a clone made without a checkout; nothing in them was executed
+      at triage.

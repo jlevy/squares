@@ -2617,16 +2617,6 @@ repositories:
       511,926 bytes) in packing/resources/web/arabese-five-ninths-lean-2026-11-29/ and
       recorded at V3/C1 (S3) in packing/frontier/asymptotic-waste-bounds.yaml; local Lean
       4.35.0 replay pending for C3.
-  - url: https://github.com/ArabesE/unit-square-packing-review
-    read_through: 026b89d7a63d4fbf202de13a9eff4ee2aa292a98
-    read_on: '2026-12-07'
-    bead: think-8n5b
-    note: >-
-      Companion review repository for issue #1143 (Huilong Bian / ArabesE; tag
-      v1.0-review at 480092bf, original Lean 4.24 proof, manuscript, and audits). No root
-      licence declared; pinned by URL, commit, and Git tree digest only in
-      packing/resources/web/arabese-five-ninths-lean-2026-11-29/README.md (zero files
-      copied).
   - url: https://github.com/Hakkush-07/square-packing
     read_through: 56e7e0f37158f4ea6fb0d35c1437c653e3aaf4e7
     read_on: '2026-12-07'
@@ -3210,3 +3200,114 @@ repositories:
       pending with two watch reads. #1216 adds the stage 4 review of #1214's packing of
       210 unit squares, with its packet, document-map and SYNOPSIS rows, and touches no
       record. Neither registers a result, and main retains all of it. Nothing to import.
+  # The triage of issue 1218 and the watch reads of 13 December 2026, lane t1213e
+  # (think-gvta).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+    read_on: '2026-12-13'
+    bead: think-gvta
+    note: >-
+      Seven commits of 12 December (06:37:30Z to 20:18:00Z) past the 4336db0 read, each
+      the source of an issue this pass imports. 15ea4eb (06:37:30Z) adds
+      attachments/lower-derived-21.zip, #1222's derived lower bounds at 21 counts
+      (think-5rod). 6cf4004 (07:10:52Z) adds upper-199.zip, lower-53.zip, lower-217.zip
+      and lower-161-188-slits.zip, the sources of #1218 (think-8u9i), #1219 (think-4zxf),
+      #1220 (think-7ds5) and #1221 (think-ahhk). b09cd76 (09:50:34Z) adds
+      local-minima-22.zip, #1223's local minimality certificates (think-1jzh). 290d24c
+      (15:52:21Z) adds eight-lower-bounds.zip, #1224's (think-n0x7). f64ace0 (20:07:41Z)
+      adds SquareMath-s38-6.58.zip, #1225's (think-hret), the one attachment that
+      attachments/README.md and attachments/SHA256SUMS do not list. c0fa786 (20:17:17Z)
+      adds s20_proof/ (149 files), #1227's candidate proof that s(20) = 5 (think-uu1r),
+      with a paragraph in the root README.md and a sentence in lower_n20/README.md
+      pointing to it, and 97eaa74 (20:18:00Z) corrects the model that paragraph names,
+      from GPT-6.2 Astra to GPT-6.3 Astra.
+      attachments/README.md gains a row for each of the other seven zips and
+      attachments/SHA256SUMS a line for each, all seven matching the committed bytes.
+      Nothing in the seven commits lacks an issue, and no earlier file changes but the
+      three READMEs and the checksum list. Each import bead owns its files until a packet
+      pins them; this read names the pass's epic, which owns them all.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 3f9a6e1f16c3b0572b8fba50a822c473fe9bff05
+    read_on: '2026-12-13'
+    bead: think-8x11
+    note: >-
+      Thirty commits of 12 December (08:17:52Z to 03:04:47Z on 13 December) past the
+      6e6f637 read, 1,549 files: fifteen papers and research notes with four Lean
+      developments and reader guides (e0f9cb2) and their revisions, in logic,
+      combinatorics, analysis, set theory, geometry (Borel two-point sets), the finite
+      simple Bol loops (claim 0145) and nonassociative algebra, the Z2 graph-clock beepers
+      under turing-machines/, and the README index. None concerns square packing, and no
+      file under notes/geometry/unit-square-packing-18/ changes. One commit bears on the
+      record: f2954b0 (14:35:14Z) adds LICENSE.md and LICENSES/, licensing original Lean
+      source under MIT and original writing and figures under CC BY 4.0, and leaving
+      other software and machine tables unlicensed unless a file or directory carries
+      terms of its own. The 18-square folder carries none, so at this head its README.md,
+      proof.md, verification.md and packing.svg fall under CC BY 4.0, while its replay/
+      programs and tables (Python, C++ and JSON) stay without a licence, and with them
+      the pose-exclusion software #1055 (think-6ul3) and wlo2's kernel (T-382) depend on.
+      The record says Mira-Cult/math carries no open-source licence (T-383's
+      source-coverage note); think-8x11, which owns T-383's retention, can now retain the
+      proof text and figure. No new square-packing result.
+  - url: https://github.com/hol-light-family/SquarePacking
+    read_through: 3f2174f00ccaf956b36b88bb992909a8c83ab5f3
+    read_on: '2026-12-13'
+    bead: think-8n5b
+    note: >-
+      One commit of 12 December past the d5187e7 read, 3f2174f (authored 23:35:14Z,
+      committed 23:54:22Z), "n12: close slow arithmetic and MESON steps with SMT", by
+      Juneyoung Lee with a trailer naming Claude Opus 5.5, on 16 files under n12/ alone.
+      It replaces MESON_TAC or REAL_ARITH_TAC by HOL Light's SMT tactics (SMT_TAC,
+      ASM_SMT_TAC and a new RASM_SMT_TAC in n12/geometry/p2_base.ml) where they were
+      measured faster, and moves the build to HOL Light 709290c (10 December), since SMT
+      needs 3007bcf. n12/README.md now records a checked build of 1 h 17 min on 96 cores,
+      about 16.5 CPU-hours, peaking at 17.1 GB, with check_axioms still listing only
+      INFINITY_AX, SELECT_AX and ETA_AX; statement.ml changes only the HOL Light line
+      numbers it cites, and the statement square_packing_side 12 = &4 is unchanged.
+      Nothing under n5/, n10/ or shared/ changes. Proof engineering, no new result; a
+      replay of the n12 proof at this head needs HOL Light 709290c. The root still has no
+      licence file. think-8n5b still holds the three formalizations of 5507e1c (issue
+      #1142, T-385 at V0/C1), which no packet pins.
+  - url: https://github.com/jlevy/squares
+    read_through: 0c7c3430637d8e99f20bca5b3966766901eb2f3d
+    read_on: '2026-12-13'
+    note: >-
+      Main through #1217: the two commits of 12 December past the bf12695 read, 4299f76
+      (05:22:47Z) and its merge 0c7c343 (05:37:10Z). #1217 records the acknowledgement
+      and the review follow-up posted on #1214 under that issue's replies, cites the
+      merged stage 4 review in its one queued result, reads main at bf126955f7 and adds a
+      no-public-change record. It registers no result and changes no rung, and main
+      retains it. Nothing to import.
+  # The triage of issues 1222 and 1228 on 13 December 2026, lane t1213b (think-gvta).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: f87a04859c27c63857464c8253254f3d59316ed0
+    read_on: '2026-12-13'
+    bead: think-rm6v
+    note: >-
+      Two commits of 12 December (13:48:48Z and 21:05:34Z) past the 79e7a2e read.
+      c62510e ("s_3(17)=3 and other things", 135 files) is cube and hypercube work: Lean
+      proves s_3(19) = 3, hence s_3(n) = 3 for 19 <= n <= 27, and s_3(18) = 3 and
+      s_3(17) = 3 under a moving-point lemma it leaves as a hypothesis (17 also under
+      six local statements); CubicWaste/ proves W_3(L) = O(L^(3/2));
+      HypercubePacking/CommonBall/ and seven verification scripts are added, and the
+      README changes only its cube lines. f87a048 ("refactor and some new results", 533
+      files: 322 added, 97 modified, 93 renamed, 21 deleted) restructures the repository
+      into results/ pages, docs/lean.md, docs/verification.md, a CI workflow and
+      verification/Signatures.lean and Imports.lean, and adds the planar material
+      jlevy/squares#1228 (21:58:30Z) reports: papers/how-little-can-half-a-unit-cost
+      (tex and pdf), SquarePacking/Finite/ (15 modules) and
+      verification/external/square-packing/ (32 files: fifteen rational measures, two
+      periodic fields, coverage.cpp adapted from de Winter's gram.cpp, wall.cpp, five
+      Python programs, a shell runner, inputs, a 32-row survey extract of this record's
+      lower bounds and three licence notices). It also adds
+      papers/thirteen-squares-that-prevent-compression with Finite/Goebel (a local
+      obstruction in Goebel's 65- and 82-square packings, which the issue does not
+      mention), papers/on-the-optimal-piercing-density-of-unit-squares with
+      SquarePacking/Piercing/ (128 files; rho_2 = 2/sqrt(3) for unit squares in every
+      orientation), seven further external checkers for cubes and hypercubes with
+      results/finite-cube-packing.md stating s_3(n) = 3 for 17 <= n <= 27 as
+      computer-assisted, and it refactors the Fourier, Transport, Deficiency/Compression
+      and WastedSpace/BelowInteger modules and both planar asymptotic manuscripts, whose
+      statements think-nxp7 (7390ca3) and think-s786 (79e7a2e) hold. think-rm6v owns the
+      commit's square-packing material until a packet pins it; the cube, hypercube and
+      piercing material concerns no count of unit squares in a square and is described
+      here for the owner. Apache-2.0 code, CC BY 4.0 papers and Markdown.
