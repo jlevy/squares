@@ -39,7 +39,10 @@ def test_the_lanes_it_raises_and_the_ones_it_leaves() -> None:
     # T-180-dependent family_cut counts (152-159, 179-186, 207-215, 235-240, 242-246,
     # 267-272, 274-278, 301-313) above T-180 on the reported lane, bringing the remaining
     # T-180 closed-form lanes from 97 to 37.
-    assert len(raised) == 37
+    # 2026-12-13: Karakuş's half-integer family (#1228, T-395) lifts six more counts
+    # (127, 151, 177, 178, 205, 206) above T-180 on both lanes, bringing the remaining
+    # T-180 closed-form lanes from 37 to 31.
+    assert len(raised) == 31
     t375_lifted = {
         *range(104, 108),
         *range(111, 116),
@@ -62,7 +65,9 @@ def test_the_lanes_it_raises_and_the_ones_it_leaves() -> None:
         *range(274, 279),
         *range(301, 314),
     }
+    t395_lifted = {127, 151, 177, 178, 205, 206}
     assert not t375_lifted & raised
+    assert not t395_lifted & raised
     assert not t388_lifted & raised
     assert not {110, 116, 132, 133, 139, 164, 191, 220, 251, 284, 319} & raised
     # The later fine-net adoption now holds a stronger lane at 108.
@@ -197,7 +202,7 @@ def test_the_generator_redrafts_a_raised_record_as_held_and_a_fresh_one_without_
     knows nothing of it, leaves the lane to this tool."""
     from devtools import generate_frontier_case as generator  # noqa: PLC0415
 
-    n = 127
+    n = 173
     held = (tool.FRONTIER / f"n-{n:03d}.md").read_text(encoding="utf-8")
     assert tool.carried(held)
     availability = generator.load_availability()

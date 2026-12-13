@@ -251,7 +251,9 @@ def test_a_fraction_shows_its_decimal_and_a_name_stays_whole(
     # November 2026. Since then it is n = 104, 257/25 by monotonicity from n = 101's
     # replayed linear certificate (T-073, T-080), beside its own reported bound of about
     # 10.2885.
-    assert rows["n-149"]["cells"][column("Verified lower")]["approx"] == ["= 12.24"]
+    # Since 13 December 2026 T-396 raises n = 149's verified lower bound from 306/25 = 12.24
+    # (T-179) to 122673/10000 = 12.2673 beside T-180's reported closed form.
+    assert rows["n-149"]["cells"][column("Verified lower")]["approx"] == ["= 12.2673"]
     assert rows["n-88"]["cells"][column("Reported lower")]["approx"] == ["= 9.649803"]
     assert all(cell["approx"] == [] for cell in rows["n-1"]["cells"])
     assert rows["n-11"]["cells"][column("Reported lower")]["broken"] == []

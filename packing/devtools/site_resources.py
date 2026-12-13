@@ -509,15 +509,6 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         ),
     ),
     (
-        "https://github.com/jlevy/squares/issues/1226",
-        "David Park",
-        (
-            "Exact rational rectangle-density certificate for s(30) > 7369/1250 = 5.8952 "
-            "(#1226, T-394, confirmed clean-room at V3/C3), together with four verified "
-            "supplementary notes on n = 30."
-        ),
-    ),
-    (
         "https://github.com/JoostdeWinter/joostdewinter.github.io",
         "Joost de Winter",
         (
@@ -926,6 +917,12 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Derived Rational Lower Bounds (n = 110\u2013112, 122\u2013126)",
         "Jiahao He",
         "Eight derived lower bounds from T-327 and T-179 (T-365).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1226",
+        "Lower Bound for 30 Squares (s(30) > 7369/1250)",
+        "David Park",
+        "Exact rational certificate for s(30) > 5.8952, verified clean-room (T-394).",
     ),
     (
         "https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/",

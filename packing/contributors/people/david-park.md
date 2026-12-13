@@ -21,10 +21,10 @@ contributor:
     url: https://x.com/davidwilliamp
     handle: davidwilliamp
   sources:
-  - id: review-1226
-    archive_path: docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md
+  - id: issue-1226
+    archive_path: packing/resources/web/park-1226-review-2026-12-13/programs/issue-1226.json
     url: https://github.com/jlevy/squares/issues/1226
-    locator: 'Rungs, Significance, Novelty, and Credit: names David Park (davidpark7500-code, @davidwilliamp) as initiating and directing the issue #1226 investigation with ChatGPT assistance.'
+    locator: 'author.login is davidpark7500-code; body signs as David Park with https://x.com/davidwilliamp (@davidwilliamp on X) and states he initiated and directed the investigation with ChatGPT assistance.'
   - id: review-packet
     archive_path: packing/resources/web/park-1226-review-2026-12-13/README.md
     locator: 'Heading and Subjects: attributes the #1226 lower-bound archives for s(30) to David Park.'
@@ -34,30 +34,30 @@ contributor:
   provenance:
   - field: /display_name
     sources:
-    - review-1226
+    - issue-1226
     - bibliography
   - field: /real_name
     sources:
-    - review-1226
+    - issue-1226
   - field: /surname
     sources:
-    - review-1226
+    - issue-1226
     - bibliography
   - field: /aliases/0
     sources:
     - bibliography
   - field: /aliases/1
     sources:
-    - review-1226
+    - issue-1226
   - field: /aliases/2
     sources:
-    - review-1226
+    - issue-1226
   - field: /links/0
     sources:
-    - review-1226
+    - issue-1226
   - field: /links/1
     sources:
-    - review-1226
+    - issue-1226
 ---
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

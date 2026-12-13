@@ -191,23 +191,27 @@ def test_a_wrong_value_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
 #: Karakuş's (6.1) at `n = 150` is 12.25797601630484..., recorded to ten places as
 #: 12.2579760163. Rounded up in its last place, 12.2579760164 is within the two-sided
 #: tolerance that held until 2026-10-04 and passed every gate but the generator's drift
-#: check, though it claims more than the source proves.
+#: check, though it claims more than the source proves. `n = 150` moved to de Winter's
+#: derived bound T-396 on 2026-12-13, so the live-register mutation below uses `n = 155`,
+#: where Karakuş's (6.1) is 12.46870920353821..., recorded as 12.4687092035.
 N150_FLOOR = "12.2579760163"
 N150_ROUNDED_UP = "12.2579760164"
+N155_FLOOR = "12.4687092035"
+N155_ROUNDED_UP = "12.4687092036"
 
 
 def test_a_floor_rounded_up_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The review's mutation: n = 150's verified floor rounded up in its last place."""
+    """The review's mutation: a Karakuş verified floor rounded up in its last place."""
     real = nagamochi.cases
 
     def rounded_up() -> dict[int, dict]:
         found = real()
-        lower = found[150]["verified_lower_bound"]
-        # The control has to be about the record it names; if `n = 150` ever leaves
+        lower = found[155]["verified_lower_bound"]
+        # The control has to be about the record it names; if `n = 155` ever leaves
         # Karakuş's lane, this says so instead of passing on another case.
         assert lower["evidence"] == [KARAKUS, KARAKUS_MACHINE]
-        assert lower["value"] == N150_FLOOR
-        lower["value"] = N150_ROUNDED_UP
+        assert lower["value"] == N155_FLOOR
+        lower["value"] = N155_ROUNDED_UP
         return found
 
     monkeypatch.setattr(nagamochi, "cases", rounded_up)

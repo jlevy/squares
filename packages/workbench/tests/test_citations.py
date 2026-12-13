@@ -313,15 +313,15 @@ def test_a_lower_bound_names_the_published_work_it_corrects(tmp_path: Path) -> N
     `corrects Nagamochi 2005` on its line, measured with the reference and the note; an
     upper bound never does, and the tag names outside work, never this register's own."""
     entries = load_citations(CITATIONS)["entries"]
-    assert entries["150"]["lower"]["corrects"] == "corrects Nagamochi 2005"
-    assert entries["150"]["upper"]["corrects"] is None
+    assert entries["155"]["lower"]["corrects"] == "corrects Nagamochi 2005"
+    assert entries["155"]["upper"]["corrects"] is None
     document = json.loads(CITATIONS.read_text(encoding="utf-8"))
     rows = {row["n"]: row for row in document["citations"]["entries"]}
-    assert cited_lines(rows[150])["lower"][1] == "corrects Nagamochi 2005"
+    assert cited_lines(rows[155])["lower"][1] == "corrects Nagamochi 2005"
 
     def refused(change: dict[str, Any], match: str) -> None:
         broken = json.loads(json.dumps(document))
-        target = next(row for row in broken["citations"]["entries"] if row["n"] == 150)
+        target = next(row for row in broken["citations"]["entries"] if row["n"] == 155)
         for bound, value in change.items():
             target[bound] = {**target[bound], **value}
         path = tmp_path / "citations.json"
@@ -329,9 +329,9 @@ def test_a_lower_bound_names_the_published_work_it_corrects(tmp_path: Path) -> N
         with pytest.raises((ValueError, TypeError), match=match):
             load_citations(path)
 
-    refused({"upper": {"corrects": rows[150]["lower"]["corrects"]}}, "only a lower bound")
+    refused({"upper": {"corrects": rows[155]["lower"]["corrects"]}}, "only a lower bound")
     refused(
-        {"lower": {"corrects": {**rows[150]["lower"]["corrects"], "result": "Nagamochi"}}},
+        {"lower": {"corrects": {**rows[155]["lower"]["corrects"], "result": "Nagamochi"}}},
         "T-NNN",
     )
 
@@ -349,9 +349,9 @@ def test_the_fold_is_made_as_the_page_loads_not_in_the_file() -> None:
     # Review A3 on jlevy/squares#305: the file keeps Karakuş's spelling for the case pages;
     # the page carries the folded line, and the animate check expects the folded line.
     document = json.loads(CITATIONS.read_text(encoding="utf-8"))
-    row = next(row for row in document["citations"]["entries"] if row["n"] == 150)
+    row = next(row for row in document["citations"]["entries"] if row["n"] == 155)
     assert row["lower"]["text"].startswith("Karakuş 2026")
-    assert load_citations(CITATIONS)["entries"]["150"]["lower"]["text"].startswith(
+    assert load_citations(CITATIONS)["entries"]["155"]["lower"]["text"].startswith(
         "Karakus 2026"
     )
     assert cited_lines(row)["lower"][0].startswith("Karakus 2026")

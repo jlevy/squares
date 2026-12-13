@@ -63,11 +63,12 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # 2026-11-14: Khalili and Gharabaghi's reported s(k^2 - 5) = k (T-298) closes n = 116,
 # 139, 164, 191, 220, 251, 284 and 319 in this lane only. 2026-12-07: T-367 closes n = 27
 # in both lanes, so this one too. 2026-12-10: T-382 (n = 31), T-383 (n = 18) and T-384
-# (n = 26) at V0/C1 close those three counts in this lane only.
+# (n = 26) at V0/C1 close those three counts in this lane only. 2026-12-13: T-397 (n = 20)
+# at V0/C1 closes n = 20 in this lane only pending W1-W4.
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (55, 45),
-    "n=1..200": (79, 121),
-    "n=1..324": (103, 221),
+    "n=1..100": (56, 44),
+    "n=1..200": (80, 120),
+    "n=1..324": (104, 220),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"
