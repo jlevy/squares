@@ -1,0 +1,4 @@
+status 0 least l1 residual 2.0846018254172193e-06
+max weight 0.11228248608458033 weights > 1e-8: 627
+  residual -2.085e-06 at coord 639 square 212 t
+square 212 constraints [('C212:1-:210', 'corner', 0.005521), ('S211:212:0', 'section', 0.0), ('S211:212:1', 'section', 0.0), ('S212:215:0', 'section', 0.005521), ('S212:215:1', 'section', 0.0)]

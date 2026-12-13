@@ -1,0 +1,749 @@
+{
+ "n": 206,
+ "verdict": "packing",
+ "refusals": [],
+ "refusal_count": 0,
+ "far_pairs": 20560,
+ "strictly_separated_close_pairs": 211,
+ "exact_zero_by_identity": 446,
+ "exact_zero_by_rows": 15,
+ "wall_contacts": 38,
+ "wall_corner_contacts": 75,
+ "corner_on_edge_contacts": 14,
+ "face_contacts": 251,
+ "degenerate_contacts_not_used": [
+  {
+   "pair": [
+    0,
+    14
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    1,
+    14
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    1,
+    16
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    2,
+    4
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    2,
+    15
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    3,
+    13
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    3,
+    15
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    4,
+    5
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    4,
+    26
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    13,
+    34
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    14,
+    23
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    14,
+    25
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    15,
+    26
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    15,
+    34
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    16,
+    25
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    16,
+    28
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    16,
+    38
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    17,
+    37
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    17,
+    54
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    18,
+    28
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    18,
+    38
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    23,
+    43
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    25,
+    36
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    25,
+    43
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    26,
+    35
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    26,
+    37
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    31,
+    96
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    31,
+    128
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    33,
+    34
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    33,
+    51
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    34,
+    35
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    35,
+    45
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    35,
+    51
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    36,
+    38
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    36,
+    44
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    36,
+    46
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    37,
+    45
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    38,
+    47
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    42,
+    43
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    42,
+    58
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    43,
+    44
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    44,
+    53
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    44,
+    58
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    45,
+    52
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    45,
+    54
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    46,
+    47
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    46,
+    53
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    46,
+    55
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    50,
+    51
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    51,
+    52
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    80,
+    95
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    81,
+    94
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    81,
+    96
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    82,
+    95
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    82,
+    97
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    83,
+    96
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    86,
+    101
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    87,
+    100
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    90,
+    93
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    94,
+    106
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    95,
+    105
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    95,
+    107
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    96,
+    106
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    97,
+    107
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    100,
+    112
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    101,
+    111
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    105,
+    117
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    106,
+    116
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    106,
+    128
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    107,
+    117
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    107,
+    119
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    111,
+    123
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    112,
+    122
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    116,
+    127
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    117,
+    126
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    117,
+    137
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    119,
+    137
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    127,
+    128
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    128,
+    129
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  }
+ ],
+ "rows": {
+  "0": "wall contact",
+  "1": "corner on edge; signs agree",
+  "2": "corner on edge; signs agree",
+  "3": "corner on edge; signs agree",
+  "4": "corner on edge; signs agree",
+  "5": "corner on edge; signs agree",
+  "6": "corner on edge; signs agree",
+  "7": "corner on edge; signs agree",
+  "8": "corner on edge; signs agree",
+  "9": "corner on edge; signs agree",
+  "10": "corner on edge; signs agree",
+  "11": "corner on edge; signs agree",
+  "12": "corner on edge; signs agree",
+  "13": "corner on edge; signs agree",
+  "14": "corner on edge; signs agree"
+ },
+ "span_rank": 13,
+ "input": "n206.json",
+ "control": null,
+ "moved": null,
+ "cpu_seconds": 0.24
+}

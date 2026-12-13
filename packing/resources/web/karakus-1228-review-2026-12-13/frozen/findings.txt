@@ -1,0 +1,107 @@
+Lane r1228 (issue 1228): findings, frozen before any program of the source was read
+(coverage.cpp, wall.cpp, periodic.py, finite.py, geometry.py, verify.py, verify.sh,
+the workflow, and the Lean files not listed in programs/plan.md) and before any earlier
+review was read. Written 2026-12-13 UTC from the receipts in out/.
+
+Subject: Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0. The 53
+files the triage pinned match its blob ids, sizes and SHA-256 digests
+(out/custody-pins-1228.json); among them the paper (.tex 7f73f9a8..., .pdf 00d209b4...),
+the fifteen measures, field8.txt (94e261d4...), field16.txt (0d51d5ce...), inputs.txt
+and survey.csv.
+
+1. Measures, exact (r1228_data.py). All fifteen parse strictly; row counts are the
+   paper's orbit counts; the row masses sum to the header, which is the paper's total;
+   n minus the total is 1e-7 at 65, 67 and 83, about 1e-6 at 74, 85, 93 and 105, and
+   about 1e-5 at the other eight (largest 1.000018e-5 at 84); every row lies in its
+   frame with positive mass; frame and side agree with the paper and with inputs.txt,
+   whose 15 rows flagged 1 are exactly these counts. F = L at ten counts; F < L at 42,
+   65, 83 and 105 (half differences 1/5000, 422263/500000000, 19/16000, 3/20000);
+   F > L at 67 (8201/200000000 a side), where no rectangle meets the margin, so the
+   whole 66.9999999 lies in the 8.5 board.
+2. Arrays, exact. Shapes 42x42 + 42x8 and 116x116 + 116x16 of nonnegative integers;
+   both corners symmetric; every wall row invariant under reversal; corner sums as
+   tabulated; one wall period has mass exactly T (21/4, 29/4); sigma8 =
+   52518716919/10000000000 and sigma16 = 3680214120139/640000000000 exactly as
+   tabulated, sigma8 - 21/4 = 0.0018716919 and sigma16 - 23/4 = 0.0003345627.
+   E_i >= 0 at every row of both arrays, with equality exactly at the rows i = 0 mod K:
+   each unit of depth that starts at an integer depth carries mass exactly 1 per unit of
+   wall, so an upright tile at integer depth has mass exactly 1 in the wall pattern.
+   The wall test is tight at q = 0. Rows at least 1 throughout: field8 only its last
+   row (41); field16 rows 15, 63 and its last three (113 to 115), as y* needs. Largest
+   densities 55.75 and 77.85.
+3. Envelope, exact, from the paper's definition: B = 649050539567/32000000000
+   (20.2828...), the same for 2 to 6 periods, below 20.3.
+4. Arithmetic, exact. Integrality gives kl + ceil((k+l)/2) - 6 for 12 <= k, l <= 39
+   from sigma8, kl + floor((k+l)/2) - 6 for 16 <= k, l <= 39 from sigma16, and
+   k^2 + k - 6 for 12 <= k <= 399; with sigma8 = 21/4 or sigma16 = 23/4 these fail
+   (control). a - 2T = 2 exactly at k = 12 (T = 21/4) and k = 16 (T = 29/4), 1 at
+   k = 11 and 15. Theorem 6: d = 1/(84L) is 1/1386 at k = 16 and 1/1470 at k = 17;
+   (sqrt2 - 1 + d)/2 < 0.21; sqrt(1 - 0.21^2) > 0.977; 1 + (L + d - 1)/0.977 < 1.025L
+   for every L > 0 when d < 0.023; gain 4(1.025L)(20.3 d/2) = 1189/2400 = 0.49542 and
+   sigma16 - 1189/2400 - 21/4 = 0.0049179 > 0 (paper); with B in place of 20.3 the gain
+   is 0.4950 < 1/2, and sigma16 - 1/2 - 21/4 = 0.0003346 > 0 (Lean's route).
+5. Entries: all 39 reproduced from their rules (13 measures; theorem counts 151, 177,
+   205, 235, 267, 301; 14 deletions; borders 180, 207, 236 with t = 16 - j and 208,
+   237, 238 by deletion after them). A wrong row, s(181) from j = 13 with t = 2
+   (reaching 237, not 267), is refused.
+6. Register on main at 0c7c343063 (r1228_register.py): all 39 entries lie above both
+   the verified and the reported lower bound and below the verified upper bound; the
+   gains over the reported lane are the issue's (37 +0.00214, 42 +0.000225, ...,
+   127 +0.128333). Six further consequences by deletion, 155, 181, 209, 239, 271 and
+   305, lie above the verified lower bound (by 0.0228 to 0.0313) and below the reported
+   one (by 0.0275 to 0.0424); the issue does not list them. The measures at 51 and 105
+   lie below the standing bounds (-0.02779, -0.00417), as the issue says.
+7. Section 7 (not among the entries; r1228_survey.py, measured): all 32 cited bounds of
+   survey.csv are at or below the verified lower bound on main; the least margin
+   L^2 - n over the inner rows is 5.000029026404, at 65, as the paper says.
+8. Clean-room route for the finite measures (the r1185 programs unchanged, with
+   r1228_r1185_adapt.py):
+   - 37 at side 13/2: premises true (4,904 rectangles, symmetric, total
+     36.99998999997); 121 of 121 cells DECIDED; least accepted bound 1.0000000000068;
+     276.2 CPU-s in the branch and bound, 196.6 s wall on two workers.
+   - 67 at side 17/2, cropped from the 8.50008201 frame (the adapter's one new code
+     path): premises true (4,288 rectangles, symmetric, total 66.9999999); 225 of 225
+     cells DECIDED; least accepted bound 1.0000000008; 96.2 CPU-s, 134.7 s wall.
+   - 42 with r1185's own --pad 1/5000: stopped after 9 of 144 cells (all DECIDED,
+     0.5 to 17.8 CPU-s each) to stay within the cap. Not decided.
+   - The other twelve measures were not run here.
+9. Controls: K0 premises true for the three runs. K1 (37, masses x 35/37, cell (10,1),
+   levels 0-1): REFUTED, an exact unit square of capture 0.9462. K2 (37 on the board
+   enlarged by 1/100, cell (11,1), levels 0-2): REFUTED, an exact unit square of capture
+   0.6650 at the padded wall. K3 and K4: as stated, in the 85-check self-test. K5 (field8
+   at 12.5 with a zero corner): an exact tile of mass 0.0007 found. K6 (field8 at 12.5,
+   beta = 0, frozen probe): least exact mass found 1.0000243. K7: as stated.
+10. Assembled densities, exact (r1228_assemble.py): on field8 at 12.5^2, 13.5^2 and
+    12.5 x 13.5 and field16 at 16.5^2 and 16.5 x 17.5 the cells tile the board, the
+    total is ab - sigma exactly and the central density is at least 1.
+    Probes, which decide nothing: the frozen probe's least exact masses 1.000724708
+    (field8, all three boards), 1.001437 and 1.001333 (field16); its float quadrature
+    reads 0.02 to 0.03 below the exact masses. The descent probe on clipped masses
+    (r1228_probe_descent.py, written after the checker freeze): least 1.000697948 on
+    field8 at 12.5^2, a tile meeting two adjacent bands, inside one supplement square,
+    whose base mass is therefore 0.999998 (the supplement is needed there, which K6's
+    weaker probe missed); least 1.000617632 on field16 at 16.5^2; in the wall band away
+    from corners, lowest point below y* and tilt at least 0.015 rad (q >= 0.0075, the
+    branch-and-bound range), least 1.000301 (field8) and 1.000358 (field16), each at the
+    tilt bound, falling toward q = 0 where Section 5 applies; beyond the band, tiles of
+    mass exactly 1 (density one). No tile below 1 was found.
+11. Mathematics, re-derived by hand: the density argument with attainment; the reduction
+    to no band, one band, or two adjacent bands (opposite bands need p >= 2 > sqrt 2,
+    true exactly from k = 12 and from k = 16); T + sqrt 2 < R and the corner box
+    [H(u), T + 3/4]^2; the wall box [H(u), y* + H(v)] x [1, 2] with the last row(s);
+    the octagon and the Brunn-Minkowski triangle bound of Section 4 as mathematics;
+    Section 5's first-moment inequality for 0 < q <= 1/100 from E_i >= 0; Theorem 6's
+    clamping, shift count and envelope; the integrality step; the border step for the
+    six border entries. No gap found. The corner and wall traversals and Section 5's
+    traversal are decided only by the source's coverage.cpp and wall.cpp; this lane
+    decided none of them.
+12. Did not go to plan. (a) plan.md says "about 04:45 UTC"; its freeze commit is 04:41.
+    (b) The first run of the descent probe (pattern search without a budget) ran ten
+    minutes on two processes and was stopped, about 0.3 CPU-hours lost; it was rerun
+    with 400 evaluations a descent. (c) r1228_probe_descent.py and r1228_survey.py were
+    written after the checker freeze, before this freeze; they decide nothing. (d) The
+    run at 42 was stopped to stay within the cap. (e) The bead says the triage pinned 56
+    files; its enumeration in result-requests.yaml lists 53, the number checked here.
+
+Compute for this lane's own checks: about 0.65 CPU-hours, of which about 0.3 was the
+stopped probe.

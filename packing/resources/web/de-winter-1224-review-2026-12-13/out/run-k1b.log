@@ -1,0 +1,4 @@
+=== K1b 38main 2026-12-13T05:31:19Z
+k1b-38main real 4.965 user 4.731 sys 0.054
+K1b r1185 38main exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[5, 2]], "leaves": 1585, "leaves_by_level": [409, 458, 718], "jobs_by_level": [296, 208, 784], "boxes": 659992, "cpu_seconds_branch_and_bound": 3.0, "least_accepted_bound": 1.0000000008675525}
+=== K1b done 2026-12-13T05:31:23Z

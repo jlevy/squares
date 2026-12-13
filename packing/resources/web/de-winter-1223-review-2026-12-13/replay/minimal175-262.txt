@@ -1,0 +1,17 @@
+start minimal175-262 2026-12-13T06:22:46Z
+ARCHIVE/main/algebraic/n175.json
+  15 equations, degree <= 5, residual after preconditioning 4.95e-101, Lipschitz bound 3.52e-13
+  checked 15225 pairs and 700 wall inequalities
+  wall equalities 31 exact pair separations via contacts or shared coordinates 487
+  PASS 175 squares. The exact construction side is in
+  [13.76405005154317514378230066623465344294959078173824066662941093886180946687125975555313739082, 13.76405005154317514378230066623465344294959078173824066662941093886180946687125975555313739085]
+PASS 175 degree 9 prime 7 samples 21
+ARCHIVE/main/algebraic/n262.json
+  7 equations, degree <= 3, residual after preconditioning 4.92e-101, Lipschitz bound 2.51e-14
+  checked 34191 pairs and 1048 wall inequalities
+  wall equalities 41 exact pair separations via contacts or shared coordinates 968
+  PASS 262 squares. The exact construction side is in
+  [16.69811501869939442808508568776375802764153623436209768275068212570815311041143001030970656930, 16.69811501869939442808508568776375802764153623436209768275068212570815311041143001030970656933]
+PASS 262 degree 7 prime 19 samples 11
+real 0.578 user 0.280 sys 0.008
+exit minimal175-262 0 end 2026-12-13T06:22:46Z

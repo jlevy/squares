@@ -116,6 +116,7 @@
     "packing/tests/test_check_angle_near45_triangle_control.py": 0.288,
     "packing/tests/test_check_angle_near_axis_control.py": 0.465,
     "packing/tests/test_check_archive_annotations.py": 15.162,
+    "packing/tests/test_check_bootstrap.py": 0.491,
     "packing/tests/test_check_checkout_imports.py": 0.313,
     "packing/tests/test_check_class_record_claims.py": 0.842,
     "packing/tests/test_check_closed_polygon_cover.py": 0.098,
@@ -1309,6 +1310,20 @@
           "report": "packing/devtools/suite-file-cost-admissions/homepage-n1024-2026-12-12.json",
           "provenance": {},
           "tests": 3
+        }
+      ]
+    },
+    {
+      "method": "successful-unsharded-unfiltered-whole-module-local-reports",
+      "aggregation": "per-file-geometric-mean",
+      "files": [
+        "packing/tests/test_check_bootstrap.py"
+      ],
+      "reports": [
+        {
+          "report": "packing/devtools/suite-file-cost-admissions/check-bootstrap-2026-12-13.json",
+          "provenance": {},
+          "tests": 24
         }
       ]
     }

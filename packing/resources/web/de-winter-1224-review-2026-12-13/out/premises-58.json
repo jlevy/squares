@@ -1,0 +1,35 @@
+{
+ "program": "r1224_sample.py premises",
+ "field": {
+  "name": "58.json.gz",
+  "sha256": "f900b9a4f4fa81e536347fd5011eddcea47f35eb898398727ad85fd544c44ee0",
+  "raw_sha256": "d34dadb2490bbf81bd198b1fd38b63c23bf02e6c9bc97c1e147072c9745124f9"
+ },
+ "premises": {
+  "n": 58,
+  "side": "7951799/1000000",
+  "rows": 1006,
+  "rows_outside_board": 0,
+  "rows_without_positive_area": 0,
+  "rows_without_positive_mass": 0,
+  "sum_of_row_masses": "5799999999/100000000",
+  "declared_total": "5799999999/100000000",
+  "sum_equals_declared": true,
+  "n_minus_total": "1/100000000",
+  "total_below_n": true,
+  "n_as_claimed": true,
+  "side_as_claimed": true,
+  "ok": true
+ },
+ "measure": {
+  "distinct_rectangles": 7632,
+  "inside_board": true,
+  "densities_positive": true,
+  "total": "5799999999/100000000",
+  "total_equals_declared": true,
+  "symmetric_under_eight_maps": true,
+  "ok": true
+ },
+ "ok": true,
+ "cpu": 0.33
+}

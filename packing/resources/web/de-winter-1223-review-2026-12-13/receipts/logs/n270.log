@@ -1,0 +1,10 @@
+root exit 0
+geometry exit 0
+constraints 1067 coords used 751 LP feasible True 10.1 s
+max-min weight on the support 1.563614874027511e-05
+support 1048 LPs 137 min weight 1.563614874026953e-05 22.8 s
+stressed coordinates 739 rank 738 smallest singular values [3.11046731e-02 1.52065600e-02 1.41855294e-15]
+  kernel [(714, 237, 't', -0.254), (204, 67, 't', -0.2114), (177, 58, 't', -0.2114), (174, 57, 't', -0.2114), (304, 101, 'a', 0.1925), (211, 70, 'a', -0.1878), (154, 51, 'a', 0.174), (283, 94, 'a', 0.1588)]
+propose exit 0
+foc exit 1
+wall seconds 168

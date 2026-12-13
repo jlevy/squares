@@ -1,0 +1,16 @@
+root exit 0
+geometry exit 0
+constraints 896 coords used 687 LP feasible False 7.4 s
+propose exit 0
+Traceback (most recent call last):
+  File "/home/user/squares/.claude/worktrees/agent-a34ec724f39c0d18b/packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_foc.py", line 414, in <module>
+    main()
+    ~~~~^^
+  File "/home/user/squares/.claude/worktrees/agent-a34ec724f39c0d18b/packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_foc.py", line 401, in main
+    out = certify(ctx, hint, sign, drop)
+  File "/home/user/squares/.claude/worktrees/agent-a34ec724f39c0d18b/packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_foc.py", line 252, in certify
+    support = [s for s in hint["support"] if s in by_id]
+                          ~~~~^^^^^^^^^^^
+KeyError: 'support'
+foc exit 1
+wall seconds 25

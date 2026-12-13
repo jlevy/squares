@@ -1,0 +1,6 @@
+start polynomial304 2026-12-13T06:22:53Z
+Nonconstant factors excluded on the certified box 44
+Terms in G,H,T,R,S,U,V 201 286 86 88 74 149 868
+Reduced equations verified
+real 2.948 user 2.253 sys 0.050
+exit polynomial304 0 end 2026-12-13T06:22:56Z

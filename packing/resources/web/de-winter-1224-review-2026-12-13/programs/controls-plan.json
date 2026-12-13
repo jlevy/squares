@@ -1,0 +1,21 @@
+{
+  "lane": "r1224",
+  "written": "2026-12-13T04:40Z, before any program of either package was opened and before this lane's programs were written",
+  "self_tests_before_checker_freeze": [
+    {"id": "K0a", "what": "uniform field: one row covering [0,L]^2 with mass m; every contained unit square, at random rational poses and at t = 0, captures exactly m / L^2", "expected": "exact equality"},
+    {"id": "K0b", "what": "a small rectangle wholly inside a unit square captures its full mass; a rectangle disjoint from it captures 0; partial overlaps: exact value equals an independent float clipping within 1e-12", "expected": "as stated"},
+    {"id": "K0c", "what": "the same square given by the tangent t and by (1 + t)/(1 - t) (a quarter turn) has the same exact corners as a set and the same capture", "expected": "identical"},
+    {"id": "K0d", "what": "capture of a pose equals the capture of each of its seven images under the symmetries of the board, for an 8-fold expanded field", "expected": "identical rationals"},
+    {"id": "K0e", "what": "the strict reader refuses: unknown or missing keys, non-empty points, a row with zero or negative mass, zero width, an endpoint outside [0,L], a declared total off by 10^-30, a total not below n, a malformed number", "expected": "refused, each by name"},
+    {"id": "K0f", "what": "the float evaluator against the exact one on 300 random poses of a synthetic banded field with many thin rows", "expected": "max abs difference below 1e-9"},
+    {"id": "K0g", "what": "the bin rule: for bins of the r1185 tree at levels 0 to 8 (sampled indices), z and B = 1 - 2z satisfy 0 < B < 1 and B(1 + 2z - z^2) < 1 + z^2; a bin whose core is 1 - z is refused by the same test", "expected": "as stated"}
+  ],
+  "controls_on_the_subjects": [
+    {"id": "K1", "kind": "control", "what": "sharpness: for each replayed field, every mass multiplied by phi = 1 - 2 (c_min - 1), c_min the least exact unit-square capture this lane finds; r1185_decide.py --mass-factor phi on the one cell holding that pose, --levels 8", "expected": "the cell is not DECIDED, and this lane's exact evaluator gives a capture below 1 at that pose of the scaled field (an exact refutation of the mutated field)", "cap": "10 CPU-minutes per field; stopped and reported if exceeded"},
+    {"id": "K2", "kind": "probe", "what": "an empty margin p = 1/1000 around the board (r1185 --pad) on the cell holding the least wall square found", "expected": "reported; an exact unit square below 1 against the enlarged wall is expected"},
+    {"id": "K3", "kind": "control", "what": "a mass factor taking the total to n or above", "expected": "refused by r1185's premises and by this lane's premises"},
+    {"id": "K4", "kind": "control", "what": "this lane's reader on a copy of each subject field with one row moved outside the board, one mass negated, the declared total raised by 10^-30", "expected": "refused each time"},
+    {"id": "K5", "kind": "cross-check", "what": "this lane's exact capture at each pose of r1185's --lowest 40 list", "expected": "equal to r1185's exact value as rationals"},
+    {"id": "K6", "kind": "cross-check", "what": "exact core capture at each of r1185's lowest-estimate poses, at the bin's midpoint tangent and core side 1 - 2z", "expected": "not below r1185's float estimate by more than 1e-9; a larger excess of the estimate is a soundness defect and stops the lane"}
+  ]
+}

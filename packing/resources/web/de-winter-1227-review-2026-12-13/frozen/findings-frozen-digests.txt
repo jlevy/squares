@@ -1,0 +1,2 @@
+414a757a249802139a62a8fa4ade47c4437802582ded4abc834e8ff4c934a498  frozen/findings.txt
+60e1b1f55e7b407daac10012e9b6c5b704951f704db3aafe6ccf0278d87b78f8  frozen/checker-frozen-digests.txt

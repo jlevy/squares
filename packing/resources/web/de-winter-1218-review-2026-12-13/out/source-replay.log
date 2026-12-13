@@ -1,0 +1,97 @@
+Lane r1218: the source's programs, replayed only. CPython 3.14.7 (packing/.venv/bin/python3), 2026-12-13 UTC.
+Each program ran from a copy of the folder upper-199, unpacked from the pinned attachment (blob 1ef4daa9, SHA-256
+0b33180f...93e8) into a directory of its own outside the clone, as
+  env -i PATH=/usr/bin:/bin HOME=<scratch> TMPDIR=<scratch> OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+    python3 -I -B -c 'import sys,runpy; sys.path.append(<copy>); sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0], run_name="__main__")' PROGRAM ARGS
+with the copy as working directory, since the programs open inputs/, rational/ and algebraic/ by relative path and import
+each other. compare.py starts verify_cert2.py as a child process itself; the child's line is printed first here because the
+parent's output is buffered. minimal.py ran last, alone, under a 900-second cap it did not approach.
+
+### compare compare.py
+VALID: 199 closed unit squares pairwise disjoint inside the open box of side 14.613209875631444135 (478 close pairs checked)
+T-285 side 14.61468985328358057514628890087947061618972730200175769881498026931092424681356737007190165664341823168492765447
+First-contact side 14.61468985328358057514628890087947061618972730200175769881498026931092424681356737007190165664341823168492765447
+New exact rational side 14613209875631443615196638219007088000104479563566299897363871803273392007292884948507/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+New upper bound rounded upward to 28 places 14.6132098756314436151966382191
+12-place ceilings 14.614689853284 to 14.613209875632
+Decrease over T-285 1.47997765213696E-3
+Decrease after first contact 1.47997765213696E-3
+Archived Kaggle score minus new side 2.78585403468347E-12
+algebraic/n199.json
+  17 equations, degree <= 5, residual after preconditioning 1.53e-100, Lipschitz bound 4.60e-13
+  checked 19701 pairs and 796 wall inequalities
+  wall equalities 46 exact pair separations via contacts or shared coordinates 1041
+  PASS 199 squares. The exact construction side is in
+  [14.6132098756314436151966382190070880001044795635662998973638718032733920071367518, 14.6132098756314436151966382190070880001044795635662998973638718032733920071367539]
+PASS strictly smaller after first contact and both exact geometry tests
+
+real	0m2.936s
+user	0m1.472s
+sys	0m0.015s
+### exit 0
+### verify_cert verify_cert.py rational/n199.cert
+n = 199, S = 14613209875631443615196638219007088000104479563566299897363871803273392007292884948507/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000 (~14.613209875631444135)
+  min wall clearance  = 1.000e-74  (square #48)
+  min pair separation = 1.000e-74  (squares #13, #15; 478 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+
+real	0m0.734s
+user	0m0.325s
+sys	0m0.004s
+### exit 0
+### verify_cert2 verify_cert2.py rational/n199.cert
+VALID: 199 closed unit squares pairwise disjoint inside the open box of side 14.613209875631444135 (478 close pairs checked)
+
+real	0m1.669s
+user	0m0.822s
+sys	0m0.004s
+### exit 0
+### freecheck freecheck.py algebraic/n199.json
+algebraic/n199.json
+Contraction check 17 7.565354270856781e-13 1.530461331090344e-100
+PASS geometry 199 near pairs 1357 independent interval inequalities 316
+
+real	0m1.135s
+user	0m0.477s
+sys	0m0.061s
+### exit 0
+### verify_export verify_export.py inputs/witness.schema.yaml
+PASS 199 schema and exact equality of all centres, bases and container side
+
+real	0m0.356s
+user	0m0.159s
+sys	0m0.016s
+### exit 0
+### export export.py
+
+real	0m0.067s
+user	0m0.023s
+sys	0m0.009s
+### exit 0
+### minimal minimal.py
+algebraic/n199.json
+  17 equations, degree <= 5, residual after preconditioning 1.53e-100, Lipschitz bound 4.60e-13
+  checked 19701 pairs and 796 wall inequalities
+  wall equalities 46 exact pair separations via contacts or shared coordinates 1041
+  PASS 199 squares. The exact construction side is in
+  [14.6132098756314436151966382190070880001044795635662998973638718032733920071367518, 14.6132098756314436151966382190070880001044795635662998973638718032733920071367539]
+Side in terms of the first half-angle tangent (9*a**2 + 26*a - 15)/(a**2 + 2*a - 1)
+Factor degrees for a [(2, 8), (88, 1)] kept 88
+Factor degrees for L [(88, 1)] kept 88
+PASS degree 88 and one root in (14.61320987563144361, 14.61320987563144362)
+
+real	0m4.844s
+user	0m2.994s
+sys	0m0.043s
+### exit 0
+### regenerated witnesses/n-199.yaml against the pinned file
+byte-identical
+0addbdd5707545c6eb18b7692e43aa14cff2ac932329a1a85c9c58c861c864db  witnesses/n-199.yaml
+e08d3a6431cc4401e56f07a9cc47a2e7b63d3294da03d3e29d2dac10fe3126f2  side-polynomial.json  (minimal.py compared it and left it unchanged)
+
+### against the replay/ logs of the pinned commit
+replay/clearance.txt, replay/algebraic.txt, replay/schema.txt, replay/verified-degree.txt: byte-identical to the output above
+replay/comparison.txt: the same 16 lines; the line of verify_cert2.py is last there and first here
+
+### the copy after the replay
+every file byte-identical to the unpacked attachment (export.py and minimal.py rewrote or compared files in place)

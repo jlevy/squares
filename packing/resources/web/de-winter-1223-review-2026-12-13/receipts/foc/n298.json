@@ -1,0 +1,31 @@
+{
+ "input": "n298.json",
+ "hint": "n298.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "control": null,
+ "notes": [
+  "face 222 282: no rational offsets strictly inside the overlap; not used",
+  "face 226 228: no rational offsets strictly inside the overlap; not used",
+  "face 239 290: no rational offsets strictly inside the overlap; not used",
+  "face 241 291: no rational offsets strictly inside the overlap; not used",
+  "face 280 281: no rational offsets strictly inside the overlap; not used",
+  "face 292 295: no rational offsets strictly inside the overlap; not used",
+  "face 293 294: no rational offsets strictly inside the overlap; not used"
+ ],
+ "model_constraints": {
+  "wall": 116,
+  "corner": 93,
+  "section": 894,
+  "eliminated": 0
+ },
+ "refusals": [
+  "basis matrix singular in binary64"
+ ],
+ "support": 1097,
+ "stressed_coordinates": 802,
+ "stressed_squares": 290,
+ "basis": 802,
+ "certified": false,
+ "total_cpu_seconds": 21.47
+}

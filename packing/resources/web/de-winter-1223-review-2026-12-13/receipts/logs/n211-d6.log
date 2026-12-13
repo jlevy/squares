@@ -1,0 +1,8 @@
+offset denominator 1000000; extra arguments: 
+constraints 699 coords used 523 LP feasible True 5.7 s
+max-min weight on the support 5.330478157230658e-07
+support 659 LPs 124 min weight 5.33042877356187e-07 14.4 s
+stressed coordinates 499 rank 499 smallest singular values [0.06693364 0.04849015 0.02492831]
+propose exit 0
+foc exit 0
+wall seconds 52

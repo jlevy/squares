@@ -1,0 +1,2 @@
+# Amended after the checker freeze, before the findings freeze: the premise relation at 27 (see README).
+342c81dccba2d3c5f7e91ba135699f562dee2c5a33cb2a0522ed149e3a887e6b  programs/r1222_derive.py

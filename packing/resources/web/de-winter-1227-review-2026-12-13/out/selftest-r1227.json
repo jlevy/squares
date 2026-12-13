@@ -1,0 +1,506 @@
+{
+ "all_as_planned": false,
+ "cpu_seconds": 45.1,
+ "not_as_planned": [
+  "K-P1"
+ ],
+ "path_runs": {
+  "None": {
+   "path_branches": 41,
+   "path_branches_decided": 41,
+   "steps": 58,
+   "steps_decided": 58
+  },
+  "diag": {
+   "path_branches": 41,
+   "path_branches_decided": 0,
+   "steps": 58,
+   "steps_decided": 0
+  },
+  "drop": {
+   "path_branches": 41,
+   "path_branches_decided": 0,
+   "steps": 58,
+   "steps_decided": 0
+  },
+  "m": {
+   "path_branches": 41,
+   "path_branches_decided": 0,
+   "steps": 58,
+   "steps_decided": 0
+  },
+  "shift": {
+   "path_branches": 41,
+   "path_branches_decided": 33,
+   "steps": 58,
+   "steps_decided": 47
+  },
+  "stretch": {
+   "path_branches": 41,
+   "path_branches_decided": 0,
+   "steps": 58,
+   "steps_decided": 0
+  },
+  "swap": {
+   "path_branches": 41,
+   "path_branches_decided": 0,
+   "steps": 58,
+   "steps_decided": 0
+  }
+ },
+ "rows": [
+  {
+   "as_planned": true,
+   "expect": "53361 pairs, 6787 orbits, sizes {1: 3, 2: 11, 4: 212, 8: 6561}",
+   "got": "53361 pairs, 6787 orbits, sizes {'1': 3, '2': 11, '4': 212, '8': 6561}",
+   "id": "K-O0"
+  },
+  {
+   "as_planned": true,
+   "expect": "Burnside equals explicit enumeration",
+   "got": "burnside 6787",
+   "id": "K-O1"
+  },
+  {
+   "as_planned": true,
+   "expect": "orbit count differs from 6787",
+   "got": "13453 orbits",
+   "id": "K-O2"
+  },
+  {
+   "as_planned": true,
+   "expect": "not every isometry maps the 44 points onto themselves; only those that do are used",
+   "got": "usable 2 (['anti', 'id']), 26796 orbits",
+   "id": "K-O3",
+   "usable": [
+    "anti",
+    "id"
+   ]
+  },
+  {
+   "as_planned": true,
+   "expect": "covered, decided",
+   "got": "covered=True leaves=64",
+   "id": "K-C0"
+  },
+  {
+   "as_planned": true,
+   "expect": "blue is the exact quarter-turn of red",
+   "got": "inverse map recovers red: True",
+   "id": "K-C0b"
+  },
+  {
+   "as_planned": true,
+   "detail": [
+    {
+     "certified": false,
+     "mark": [
+      "1/2",
+      "17/10"
+     ],
+     "witness": {
+      "centre": [
+       "3/4",
+       "17/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "1/2",
+      "33/10"
+     ],
+     "witness": {
+      "centre": [
+       "3/4",
+       "33/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "1",
+      "9/10"
+     ],
+     "witness": {
+      "centre": [
+       "3/4",
+       "1/2"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "1",
+      "5/2"
+     ],
+     "witness": {
+      "centre": [
+       "3/4",
+       "5/2"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "1",
+      "41/10"
+     ],
+     "witness": {
+      "centre": [
+       "3/4",
+       "83/20"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "3/2",
+      "17/10"
+     ],
+     "witness": {
+      "centre": [
+       "5/4",
+       "17/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "3/2",
+      "33/10"
+     ],
+     "witness": {
+      "centre": [
+       "5/4",
+       "33/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "2",
+      "9/10"
+     ],
+     "witness": {
+      "centre": [
+       "7/4",
+       "1/2"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "2",
+      "5/2"
+     ],
+     "witness": {
+      "centre": [
+       "7/4",
+       "5/2"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "2",
+      "41/10"
+     ],
+     "witness": {
+      "centre": [
+       "7/4",
+       "83/20"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "5/2",
+      "17/10"
+     ],
+     "witness": {
+      "centre": [
+       "9/4",
+       "17/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "5/2",
+      "33/10"
+     ],
+     "witness": {
+      "centre": [
+       "9/4",
+       "33/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "3",
+      "9/10"
+     ],
+     "witness": {
+      "centre": [
+       "11/4",
+       "1/2"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "3",
+      "5/2"
+     ],
+     "witness": {
+      "centre": [
+       "11/4",
+       "5/2"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "3",
+      "41/10"
+     ],
+     "witness": {
+      "centre": [
+       "11/4",
+       "83/20"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "7/2",
+      "17/10"
+     ],
+     "witness": {
+      "centre": [
+       "13/4",
+       "17/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "7/2",
+      "33/10"
+     ],
+     "witness": {
+      "centre": [
+       "13/4",
+       "33/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "4",
+      "9/10"
+     ],
+     "witness": {
+      "centre": [
+       "15/4",
+       "1/2"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "4",
+      "5/2"
+     ],
+     "witness": {
+      "centre": [
+       "15/4",
+       "5/2"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "4",
+      "41/10"
+     ],
+     "witness": {
+      "centre": [
+       "15/4",
+       "83/20"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "9/2",
+      "17/10"
+     ],
+     "witness": {
+      "centre": [
+       "17/4",
+       "17/10"
+      ],
+      "t": "0"
+     }
+    },
+    {
+     "certified": false,
+     "mark": [
+      "9/2",
+      "33/10"
+     ],
+     "witness": {
+      "centre": [
+       "17/4",
+       "33/10"
+      ],
+      "t": "0"
+     }
+    }
+   ],
+   "expect": "refused 22 of 22, each with an exact uncovered witness square",
+   "got": "refused with witness 22 of 22",
+   "id": "K-C1"
+  },
+  {
+   "as_planned": true,
+   "expect": "tile side 999/1000 refused with an exact witness at theta = 0",
+   "got": "covered_at_0=False witness=['1/2', '999/2000'] valid=True",
+   "id": "K-C2"
+  },
+  {
+   "as_planned": true,
+   "expect": "board side 5001/1000 refused with an exact witness",
+   "got": "certified=False witness={'t': '0', 'centre': ['9001/2000', '1/2']}",
+   "id": "K-C3"
+  },
+  {
+   "as_planned": true,
+   "expect": "mark (2, 0.9) moved to (2.2, 0.9) refused with an exact witness",
+   "got": "certified=False witness={'t': '0', 'centre': ['8/5', '1/2']}",
+   "id": "K-C4"
+  },
+  {
+   "as_planned": true,
+   "expect": "41 decided",
+   "got": "41/41 path branches, 58/58 path steps",
+   "id": "K-P0"
+  },
+  {
+   "as_planned": false,
+   "expect": "one non-switch tile of arm 1 shifted 0.3 across the path in every bin: refused",
+   "got": "47/58 steps still decided",
+   "id": "K-P1",
+   "note": "not a sharp control: a shifted tile can still satisfy every hypothesis of the lemma; see K-P1s"
+  },
+  {
+   "as_planned": true,
+   "expect": "(added after K-P1, before any source program was read) one arm-1 tile's centre polygons extended 1/2 each way across the path in every live bin: refused",
+   "got": "0/58 steps decided",
+   "id": "K-P1s"
+  },
+  {
+   "as_planned": true,
+   "expect": "one tile dropped from each path: refused",
+   "got": "0/58 steps decided",
+   "id": "K-P2"
+  },
+  {
+   "as_planned": true,
+   "expect": "M raised by one: refused",
+   "got": "0/58 steps decided",
+   "id": "K-P3"
+  },
+  {
+   "as_planned": true,
+   "expect": "one path tile given a live bin straddling theta = pi/4 (bin 26 of 64): refused",
+   "got": "0/58 steps decided",
+   "id": "K-P4"
+  },
+  {
+   "as_planned": true,
+   "expect": "the two arms exchanged: refused",
+   "got": "0/58 steps decided",
+   "id": "K-P5"
+  },
+  {
+   "as_planned": true,
+   "expect": "chord >= 1 at distance r for t = k/64, 1 <= k <= 63; < 1 just beyond",
+   "got": "failures=[] tight=63/63",
+   "id": "U-chord"
+  },
+  {
+   "as_planned": true,
+   "expect": "r = (w - (w^2 - 1))/2 with w = c + s",
+   "got": "identity holds at 65 points: True",
+   "id": "U-chord-w"
+  },
+  {
+   "as_planned": true,
+   "expect": "shrunken midpoint-frame square inside every tile of the interval",
+   "got": "180/180 corners inside",
+   "id": "U-midpoint"
+  },
+  {
+   "as_planned": true,
+   "expect": "covered / gap found with witness inside the gap / touching boxes cover",
+   "got": "True / True witness (Fraction(1, 1), Fraction(0, 1)) / True",
+   "id": "U-strips"
+  },
+  {
+   "as_planned": true,
+   "expect": "closed intervals touching cover; a gap does not",
+   "got": "True",
+   "id": "U-intervals"
+  },
+  {
+   "as_planned": true,
+   "expect": "G(0.44) > 0",
+   "got": "G(0.44) = 0.170705",
+   "id": "U-G"
+  }
+ ]
+}

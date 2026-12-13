@@ -1,0 +1,15 @@
+{
+ "number": 1222,
+ "title": "Close the verified lower-bound table under deletion and integer borders",
+ "html_url": "https://github.com/jlevy/squares/issues/1222",
+ "created_at": "2026-12-12T07:17:35Z",
+ "updated_at": "2026-12-12T07:18:30Z",
+ "author_association": "NONE",
+ "body": "I noticed 21 case rows where a bound already confirmed on another case implies a stronger endpoint than the one currently shown as verified. This is a table update, not a claim of 21 new independent proofs, and it does not supersede stronger bounds shown only as reported.\n\nLet k = floor(sqrt(n)). A packing of n unit squares has side L ≥ k by area. Keep it in [0,L]² and increase the side to L+t for a nonnegative integer t. A t-by-(k+t) grid fits above the original box and a t-by-k grid fits to its right, without overlap. This adds (k+t)²−k² squares. Deleting any excess gives the source count m whenever m is at most that total. Thus a confirmed s(m) ≥ B transfers as s(n) ≥ B−t, preserving a strict sign when present. For t = 0 only deletion is used.\n\nFor example, at 117, add 11 tiles along the top and 10 down the right. The confirmed 138-square bound then gives s(117) ≥ 1200326/100405 − 1 = 1099921/100405. At 116, remove one square and apply the confirmed 115-square bound.\n\n| Target n | Confirmed source m | Width added | Implied lower bound | Gain, approx. |\n|---:|---:|---:|---:|---:|\n| 18 | 27 | 1 | ≥ 4+1/√2 | 0.001774 |\n| 116 | 115 | 0 | ≥ 1375175/125616 | 0.139687 |\n| 117 | 138 | 1 | ≥ 1099921/100405 | 0.098685 |\n| 126 | 125 | 0 | ≥ 112847/10000 | 0.044700 |\n| 127 | 125 | 0 | ≥ 112847/10000 | 0.002771 |\n| 139 | 138 | 0 | ≥ 1200326/100405 | 0.130091 |\n| 140 | 163 | 1 | > 5978971774234513/500000000000000 | 0.089127 |\n| 149 | 148 | 0 | ≥ 122673/10000 | 0.027300 |\n| 150 | 148 | 0 | ≥ 122673/10000 | 0.009324 |\n| 164 | 163 | 0 | > 6478971774234513/500000000000000 | 0.118981 |\n| 165 | 190 | 1 | > 3240709361539797/250000000000000 | 0.083419 |\n| 191 | 190 | 0 | > 3490709361539797/250000000000000 | 0.111808 |\n| 192 | 219 | 1 | ≥ 2123/152 | 0.078677 |\n| 220 | 219 | 0 | ≥ 2275/152 | 0.105699 |\n| 221 | 250 | 1 | > 14968490987757593/1000000000000000 | 0.072311 |\n| 251 | 250 | 0 | > 15968490987757593/1000000000000000 | 0.098065 |\n| 252 | 283 | 1 | > 1996559554799727/125000000000000 | 0.069555 |\n| 284 | 283 | 0 | > 2121559554799727/125000000000000 | 0.094137 |\n| 285 | 318 | 1 | > 1697459518711171/100000000000000 | 0.065756 |\n| 319 | 318 | 0 | > 1797459518711171/100000000000000 | 0.089257 |\n| 320 | 318 | 0 | > 1797459518711171/100000000000000 | 0.060520 |\n\nPlease retain the original certificates' credits. Most source bounds are in T-375, and the exact 27-square endpoint is T-367. This update does not assume any unverified reported lower bound.\n\nTable and checker: https://github.com/JoostdeWinter/square-packing/blob/main/attachments/lower-derived-21.zip\nRun python3 verify_derived.py.\n\nGPT-6.3 Astra (OpenAI) did the work.",
+ "state": "open",
+ "user": {
+  "login": "JoostdeWinter",
+  "id": 31475448
+ },
+ "comments_at_read": 0
+}

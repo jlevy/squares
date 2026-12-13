@@ -42,12 +42,13 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
     "synopsis/the-program-at-a-glance.html": (
         850_000,
         (
-            "Main measures 649,931 bytes on 20 November 2026 (hosted run 44800220668), "
-            "and 750,840 bytes on 12 December 2026 (hosted run 48909062265) after "
-            "subsequent intakes and the four n = 1024 document-map rows, 840 over "
-            "the earlier 750,000 ceiling. The ceiling moves to 850,000 as a measured "
-            "choice, well inside the hard limit. Its timing was not re-measured. How "
-            "the page scales is think-3d9e."
+            "Main measures 749,619 bytes on 13 December 2026 with the reviews of #1218 "
+            "and #1227, 381 under the earlier ceiling of 750,000, and the two reviews "
+            "of #1224 and #1225 bring it to 750,294: about 340 bytes for one review "
+            "row. The page grew about 100,000 bytes from 649,931 on 20 November, so "
+            "the ceiling moves to 850,000 as a measured choice, about three more weeks "
+            "at that rate, well inside the hard limit. Its timing was not re-measured. "
+            "How the page scales is think-3d9e."
         ),
     ),
     "index.html": (

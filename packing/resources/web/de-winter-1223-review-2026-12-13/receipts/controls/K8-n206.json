@@ -1,0 +1,20 @@
+{
+ "input": "n206.json",
+ "hint": "K8-n206-hint.json",
+ "eliminate": [],
+ "offset_den": 32,
+ "radius_exp": 60,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 75,
+  "corner": 14,
+  "section": 502,
+  "eliminated": 0
+ },
+ "refusals": [
+  "the proposer found no positive stress (its LP is infeasible)"
+ ],
+ "certified": false,
+ "total_cpu_seconds": 0.26
+}

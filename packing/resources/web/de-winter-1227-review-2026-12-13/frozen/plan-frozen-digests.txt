@@ -1,0 +1,3 @@
+27912fa7277d35ec85d22f76982ecf6d371152602a8025b7faf14309f28baa6a  programs/plan.md
+6eeaf93493807fc6b8eb9843d2a52532c940ca7f9d97404bda66478a519e75e7  programs/controls-plan.json
+5e1ffd0c7e3373ec31d3c682bd5ee85aa9fe54538c01e6c20b99f1b195f0ecb3  programs/issue-1227.json

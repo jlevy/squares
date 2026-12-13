@@ -1,0 +1,13 @@
+start verify199 2026-12-13T06:22:46Z
+ARCHIVE/main/algebraic/n199.json
+  17 equations, degree <= 5, residual after preconditioning 1.53e-100, Lipschitz bound 4.60e-13
+  checked 19701 pairs and 796 wall inequalities
+  wall equalities 46 exact pair separations via contacts or shared coordinates 1041
+  PASS 199 squares. The exact construction side is in
+  [14.61320987563144361519663821900708800010447956356629989736387180327339200713675284975106914890, 14.61320987563144361519663821900708800010447956356629989736387180327339200713675284975106914893]
+Side in terms of the first half-angle tangent (9*a**2 + 26*a - 15)/(a**2 + 2*a - 1)
+Factor degrees for a [(2, 8), (88, 1)] kept 88
+Factor degrees for L [(88, 1)] kept 88
+PASS degree 88 and one root in (14.61320987563144361, 14.61320987563144362)
+real 4.151 user 2.821 sys 0.034
+exit verify199 0 end 2026-12-13T06:22:50Z

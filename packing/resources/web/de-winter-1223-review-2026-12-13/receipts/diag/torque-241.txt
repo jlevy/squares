@@ -1,0 +1,4 @@
+square 212 frame 15 centre [3.3472514072183683, 7.661222754757161] u [0.9113348657952538, 0.4116658382547024]
+face 211 212 axis 0 sigma 1 df -4.1867842812862047e-119 overlap in frame of 211 [-0.5, 0.5]
+face 212 215 axis 1 sigma 1 df 0.49966902754056003 overlap in frame of 212 [-0.0003309724594399627, 0.5]
+corner of 210 on edge of 212 axis 1 sigma -1 corner (Fraction(-1, 2), Fraction(1, 2)) position in 212 frame (u, v): 0.000208234926 -0.5

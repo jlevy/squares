@@ -1,0 +1,1 @@
+REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 541, "leaves_by_level": [314, 89, 138], "jobs_by_level": [296, 96, 268], "boxes": 3652, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.0000009436711266}

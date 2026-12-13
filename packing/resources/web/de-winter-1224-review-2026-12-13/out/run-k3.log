@@ -1,0 +1,43 @@
+=== K3 53 factor 530000000000/529999999999 2026-12-13T05:04:08Z
+PREMISES_FAIL {"rows": 648, "mass_is_declared": true, "mass_below_n": true, "total_mass": "53", "n_minus_mass": "1/10000000000", "no_points": true, "rows_inside_with_positive_mass": true, "ok": false, "rectangles": 5024, "side": "76414514997/10000000000", "inside_board": true, "densities_positive": true, "n_minus_total": "0", "total_below_n": false, "total_is_wanted": true, "strips": [], "strips_empty": true, "symmetric": true}
+r1185 exit 2
+SCALE 53.json.gz x 530000000000/529999999999 -> k3-scaled-53.json.gz total 53
+PREMISES k3-scaled-53.json.gz n=53 side=76414514997/10000000000 ok=False rows=648 rects=5024 n-total=0 cpu=0.26
+premises exit 1
+=== K3 55 factor 550000000000/549999999999 2026-12-13T05:04:08Z
+PREMISES_FAIL {"rows": 433, "mass_is_declared": true, "mass_below_n": true, "total_mass": "55", "n_minus_mass": "1/10000000000", "no_points": true, "rows_inside_with_positive_mass": true, "ok": false, "rectangles": 3288, "side": "7746855803/1000000000", "inside_board": true, "densities_positive": true, "n_minus_total": "0", "total_below_n": false, "total_is_wanted": true, "strips": [], "strips_empty": true, "symmetric": true}
+r1185 exit 2
+SCALE 55.json.gz x 550000000000/549999999999 -> k3-scaled-55.json.gz total 55
+PREMISES k3-scaled-55.json.gz n=55 side=7746855803/1000000000 ok=False rows=433 rects=3288 n-total=0 cpu=0.24
+premises exit 1
+=== K3 56 factor 560000000000/559999999999 2026-12-13T05:04:09Z
+PREMISES_FAIL {"rows": 597, "mass_is_declared": true, "mass_below_n": true, "total_mass": "56", "n_minus_mass": "1/10000000000", "no_points": true, "rows_inside_with_positive_mass": true, "ok": false, "rectangles": 4560, "side": "78210940767/10000000000", "inside_board": true, "densities_positive": true, "n_minus_total": "0", "total_below_n": false, "total_is_wanted": true, "strips": [], "strips_empty": true, "symmetric": true}
+r1185 exit 2
+SCALE 56.json.gz x 560000000000/559999999999 -> k3-scaled-56.json.gz total 56
+PREMISES k3-scaled-56.json.gz n=56 side=78210940767/10000000000 ok=False rows=597 rects=4560 n-total=0 cpu=0.23
+premises exit 1
+=== K3 57 factor 570000000/569999999 2026-12-13T05:04:09Z
+PREMISES_FAIL {"rows": 621, "mass_is_declared": true, "mass_below_n": true, "total_mass": "57", "n_minus_mass": "1/10000000", "no_points": true, "rows_inside_with_positive_mass": true, "ok": false, "rectangles": 4888, "side": "78878343113/10000000000", "inside_board": true, "densities_positive": true, "n_minus_total": "0", "total_below_n": false, "total_is_wanted": true, "strips": [], "strips_empty": true, "symmetric": true}
+r1185 exit 2
+SCALE 57.json.gz x 570000000/569999999 -> k3-scaled-57.json.gz total 57
+PREMISES k3-scaled-57.json.gz n=57 side=78878343113/10000000000 ok=False rows=621 rects=4888 n-total=0 cpu=0.26
+premises exit 1
+=== K3 58 factor 5800000000/5799999999 2026-12-13T05:04:10Z
+PREMISES_FAIL {"rows": 1006, "mass_is_declared": true, "mass_below_n": true, "total_mass": "58", "n_minus_mass": "1/100000000", "no_points": true, "rows_inside_with_positive_mass": true, "ok": false, "rectangles": 7632, "side": "7951799/1000000", "inside_board": true, "densities_positive": true, "n_minus_total": "0", "total_below_n": false, "total_is_wanted": true, "strips": [], "strips_empty": true, "symmetric": true}
+r1185 exit 2
+SCALE 58.json.gz x 5800000000/5799999999 -> k3-scaled-58.json.gz total 58
+PREMISES k3-scaled-58.json.gz n=58 side=7951799/1000000 ok=False rows=1006 rects=7632 n-total=0 cpu=0.37
+premises exit 1
+=== K3 38main factor 38000000000/37999999999 2026-12-13T05:04:11Z
+PREMISES_FAIL {"rows": 664, "mass_is_declared": true, "mass_below_n": true, "total_mass": "38", "n_minus_mass": "1/1000000000", "no_points": true, "rows_inside_with_positive_mass": true, "ok": false, "rectangles": 5288, "side": "329/50", "inside_board": true, "densities_positive": true, "n_minus_total": "0", "total_below_n": false, "total_is_wanted": true, "strips": [], "strips_empty": true, "symmetric": true}
+r1185 exit 2
+SCALE field.json.gz x 38000000000/37999999999 -> k3-scaled-38main.json.gz total 38
+PREMISES k3-scaled-38main.json.gz n=38 side=329/50 ok=False rows=664 rects=5288 n-total=0 cpu=0.37
+premises exit 1
+=== K3 38base factor 38000000000/37999999999 2026-12-13T05:04:11Z
+PREMISES_FAIL {"rows": 701, "mass_is_declared": true, "mass_below_n": true, "total_mass": "38", "n_minus_mass": "1/1000000000", "no_points": true, "rows_inside_with_positive_mass": true, "ok": false, "rectangles": 5576, "side": "131577/20000", "inside_board": true, "densities_positive": true, "n_minus_total": "0", "total_below_n": false, "total_is_wanted": true, "strips": [], "strips_empty": true, "symmetric": true}
+r1185 exit 2
+SCALE field.json.gz x 38000000000/37999999999 -> k3-scaled-38base.json.gz total 38
+PREMISES k3-scaled-38base.json.gz n=38 side=131577/20000 ok=False rows=701 rects=5576 n-total=0 cpu=0.46
+premises exit 1
+=== K3 done 2026-12-13T05:04:12Z

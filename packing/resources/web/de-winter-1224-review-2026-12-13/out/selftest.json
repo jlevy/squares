@@ -1,0 +1,73 @@
+{
+ "program": "r1224_selftest.py",
+ "passed": 9,
+ "total": 9,
+ "results": [
+  {
+   "test": "K0a uniform field: every contained unit square captures 7/18",
+   "pass": true,
+   "values": [
+    "7/18"
+   ]
+  },
+  {
+   "test": "K0b whole rectangle: full mass; disjoint: zero",
+   "pass": true,
+   "whole": "1/8",
+   "disjoint": "0"
+  },
+  {
+   "test": "K0b partial overlaps: exact equals float within 1e-12",
+   "pass": true,
+   "max_abs_difference": 1.942890293094024e-15,
+   "partial": 19
+  },
+  {
+   "test": "K0c tangent t and (1 + t)/(1 - t): same corners, same capture",
+   "pass": true
+  },
+  {
+   "test": "K0d capture invariant under the eight symmetries; expansion symmetric",
+   "pass": true,
+   "mismatches": []
+  },
+  {
+   "test": "K0e reader and premises refuse each malformed field",
+   "pass": true,
+   "cases": {
+    "unmodified": "",
+    "unknown key": "parse: keys ['L', 'extra', 'n', 'points', 'rectangles', 'total_mass'] != ['L', 'n', 'points', 'rectangles', 'total_mass']",
+    "missing key": "parse: keys ['L', 'n', 'rectangles', 'total_mass'] != ['L', 'n', 'points', 'rectangles', 'total_mass']",
+    "points": "parse: points: not empty",
+    "zero mass": "premises: rows_without_positive_mass",
+    "negative mass": "premises: rows_without_positive_mass",
+    "zero width": "premises: rows_without_positive_area",
+    "outside board by 1e-30": "premises: rows_outside_board",
+    "total off by 1e-30": "premises:  sum",
+    "total not below n": "premises:  total",
+    "decimal number": "parse: row 0 mass: malformed number '0.5'",
+    "zero denominator": "parse: row 0 mass: malformed number '1/0'",
+    "JSON float": "parse: row 0 mass: not a string",
+    "duplicate key": "parse: duplicate key 'n'"
+   }
+  },
+  {
+   "test": "K0f float evaluator within 1e-9 of exact on 300 poses",
+   "pass": true,
+   "max_abs_difference": 3.401168235939167e-13,
+   "mean_capture": 0.08535759605963558
+  },
+  {
+   "test": "K0g bin rule holds, a core of 1 - z is refused, every core lies in every unit square of its bin, 296 bins reach past sqrt(2) - 1",
+   "pass": true,
+   "bins": 54,
+   "tmax": "259/625"
+  },
+  {
+   "test": "K0h rebuild: total n - 1e-9, side T1 + 0.0012 + central gap, pieces inside and outside the gaps",
+   "pass": true,
+   "rows": 56,
+   "side": "50011/5000"
+  }
+ ]
+}

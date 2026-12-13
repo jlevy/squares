@@ -1,0 +1,14 @@
+start verify206 2026-12-13T06:22:50Z
+ARCHIVE/main/algebraic/n206.json
+  13 equations, degree <= 5, residual after preconditioning 4.88e-151, Lipschitz bound 3.81e-14
+  checked 21115 pairs and 824 wall inequalities
+  wall equalities 38 exact pair separations via contacts or shared coordinates 878
+  PASS 206 squares. The exact construction side is in
+  [14.8601586633919032366916490431899589677431732976139794684398733651401036447269842166261435347897185020685146725772234651559321829145264590731587, 14.8601586633919032366916490431899589677431732976139794684398733651401036447269842166261435347897185020685146725772234651559321829145264590731590]
+eliminate a degrees (4, 4, 2, 1) (1, 4, 2, 4) (8, 4, 9)
+eliminate b degrees (8, 4, 9) (1, 4, 14) (8, 29)
+eliminate c degrees (8, 29) (3, 32) (124,)
+cofactor -(S - 15)**8*(S - 12)**28*(S - 11)**32
+PASS degree 56, irreducible modulo 29, one real root in ['14.86015866339190323', '14.86015866339190324']
+real 1.639 user 1.106 sys 0.040
+exit verify206 0 end 2026-12-13T06:22:52Z

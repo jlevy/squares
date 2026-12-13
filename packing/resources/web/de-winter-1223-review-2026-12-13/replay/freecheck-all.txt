@@ -1,0 +1,133 @@
+start 127 2026-12-13T06:19:38Z
+ARCHIVE/main/algebraic/n127.json
+Contraction check 109 1.3796577800111607e-10 2.921435539233457e-98
+PASS geometry 127 near pairs 794 independent interval inequalities 330
+real 0.900 user 0.751 sys 0.059
+exit 127 0 end 2026-12-13T06:19:39Z
+start 130 2026-12-13T06:19:39Z
+ARCHIVE/main/algebraic/n130.json
+Contraction check 76 8.35844019010899e-12 4.876411204312251e-151
+PASS geometry 130 near pairs 950 independent interval inequalities 207
+real 0.743 user 0.686 sys 0.032
+exit 130 0 end 2026-12-13T06:19:40Z
+start 147 2026-12-13T06:19:40Z
+ARCHIVE/main/algebraic/n147.json
+Contraction check 32 1.8666575410979867e-12 4.9727670620820055e-101
+PASS geometry 147 near pairs 879 independent interval inequalities 354
+real 0.502 user 0.445 sys 0.036
+exit 147 0 end 2026-12-13T06:19:40Z
+start 154 2026-12-13T06:19:40Z
+ARCHIVE/main/algebraic/n154.json
+Contraction check 44 4.6765678892968085e-12 4.920539011375319e-101
+PASS geometry 154 near pairs 1048 independent interval inequalities 285
+real 0.533 user 0.471 sys 0.060
+exit 154 0 end 2026-12-13T06:19:41Z
+start 175 2026-12-13T06:19:41Z
+ARCHIVE/main/algebraic/n175.json
+Contraction check 15 1.0260557892829973e-12 4.9487380772715496e-101
+PASS geometry 175 near pairs 1047 independent interval inequalities 560
+real 0.459 user 0.415 sys 0.044
+exit 175 0 end 2026-12-13T06:19:41Z
+start 183 2026-12-13T06:19:41Z
+ARCHIVE/main/algebraic/n183.json
+Contraction check 84 1.6183458968849082e-11 4.9349918674389305e-101
+PASS geometry 183 near pairs 1352 independent interval inequalities 355
+real 0.830 user 0.714 sys 0.094
+exit 183 0 end 2026-12-13T06:19:42Z
+start 199 2026-12-13T06:19:42Z
+ARCHIVE/main/algebraic/n199.json
+Contraction check 17 7.565354270856781e-13 1.530461331090344e-100
+PASS geometry 199 near pairs 1357 independent interval inequalities 316
+real 0.748 user 0.575 sys 0.159
+exit 199 0 end 2026-12-13T06:19:43Z
+start 206 2026-12-13T06:19:43Z
+ARCHIVE/main/algebraic/n206.json
+Contraction check 13 6.025360730187197e-14 4.881628355971423e-151
+PASS geometry 206 near pairs 1349 independent interval inequalities 471
+real 0.663 user 0.515 sys 0.113
+exit 206 0 end 2026-12-13T06:19:43Z
+start 210 2026-12-13T06:19:43Z
+ARCHIVE/main/algebraic/n210.json
+Contraction check 201 1.7928024304462564e-09 3.520032203284482e-96
+PASS geometry 210 near pairs 1563 independent interval inequalities 435
+real 1.639 user 1.446 sys 0.077
+exit 210 0 end 2026-12-13T06:19:45Z
+start 211 2026-12-13T06:19:45Z
+ARCHIVE/main/algebraic/n211.json
+Contraction check 62 6.954177201283289e-12 4.992125140320564e-101
+PASS geometry 211 near pairs 1474 independent interval inequalities 433
+real 0.752 user 0.666 sys 0.064
+exit 211 0 end 2026-12-13T06:19:46Z
+start 236 2026-12-13T06:19:46Z
+ARCHIVE/main/algebraic/n236.json
+Contraction check 47 9.12624603524966e-12 5.0874857841231657e-101
+PASS geometry 236 near pairs 1733 independent interval inequalities 382
+real 0.542 user 0.470 sys 0.064
+exit 236 0 end 2026-12-13T06:19:46Z
+start 241 2026-12-13T06:19:46Z
+ARCHIVE/main/algebraic/n241.json
+Contraction check 109 2.5895236177998087e-11 4.9879978096496494e-101
+PASS geometry 241 near pairs 1878 independent interval inequalities 462
+real 1.135 user 1.033 sys 0.052
+exit 241 0 end 2026-12-13T06:19:47Z
+start 260 2026-12-13T06:19:47Z
+ARCHIVE/main/algebraic/n260.json
+Contraction check 178 1.0908126020673546e-09 4.978128245638997e-101
+PASS geometry 260 near pairs 1777 independent interval inequalities 628
+real 1.461 user 1.382 sys 0.063
+exit 260 0 end 2026-12-13T06:19:49Z
+start 261 2026-12-13T06:19:49Z
+ARCHIVE/main/algebraic/n261.json
+Contraction check 149 1.3390759243790333e-10 1.2827951569814561e-95
+PASS geometry 261 near pairs 1743 independent interval inequalities 529
+real 1.205 user 1.124 sys 0.060
+exit 261 0 end 2026-12-13T06:19:50Z
+start 262 2026-12-13T06:19:50Z
+ARCHIVE/main/algebraic/n262.json
+Contraction check 7 4.3065779246056176e-14 4.918146860064941e-101
+PASS geometry 262 near pairs 1679 independent interval inequalities 711
+real 0.559 user 0.498 sys 0.040
+exit 262 0 end 2026-12-13T06:19:51Z
+start 267 2026-12-13T06:19:51Z
+ARCHIVE/main/algebraic/n267.json
+Contraction check 23 2.655874939178713e-11 1.1502849454763537e-95
+PASS geometry 267 near pairs 1522 independent interval inequalities 947
+real 0.546 user 0.496 sys 0.040
+exit 267 0 end 2026-12-13T06:19:51Z
+start 270 2026-12-13T06:19:51Z
+ARCHIVE/main/algebraic/n270.json
+Contraction check 135 1.9458509646369562e-10 4.985e-321
+PASS geometry 270 near pairs 2115 independent interval inequalities 421
+real 1.103 user 1.004 sys 0.072
+exit 270 0 end 2026-12-13T06:19:52Z
+start 298 2026-12-13T06:19:52Z
+ARCHIVE/main/algebraic/n298.json
+Contraction check 195 4.894312457709031e-10 4.9911391651896955e-101
+PASS geometry 298 near pairs 2206 independent interval inequalities 600
+real 1.241 user 1.180 sys 0.052
+exit 298 0 end 2026-12-13T06:19:54Z
+start 303 2026-12-13T06:19:54Z
+ARCHIVE/main/algebraic/n303.json
+Contraction check 128 2.4774009920110773e-09 3.06265799357772e-100
+PASS geometry 303 near pairs 1871 independent interval inequalities 916
+real 0.983 user 0.912 sys 0.060
+exit 303 0 end 2026-12-13T06:19:55Z
+start 304 2026-12-13T06:19:55Z
+ARCHIVE/main/algebraic/n304.json
+PASS both additional contact identities
+Contraction check 47 3.210014555122158e-12 4.8803531624398054e-151
+PASS geometry 304 near pairs 2274 independent interval inequalities 555
+real 4.960 user 4.766 sys 0.075
+exit 304 0 end 2026-12-13T06:20:00Z
+start 306 2026-12-13T06:20:00Z
+ARCHIVE/main/algebraic/n306.json
+Contraction check 143 3.700450205388068e-10 4.957626891611711e-151
+PASS geometry 306 near pairs 2570 independent interval inequalities 559
+real 1.464 user 1.375 sys 0.076
+exit 306 0 end 2026-12-13T06:20:01Z
+start 307 2026-12-13T06:20:01Z
+ARCHIVE/main/algebraic/n307.json
+Contraction check 254 1.1029947732511075e-09 4.990971594183415e-151
+PASS geometry 307 near pairs 2480 independent interval inequalities 649
+real 2.358 user 2.241 sys 0.080
+exit 307 0 end 2026-12-13T06:20:03Z

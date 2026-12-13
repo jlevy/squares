@@ -1,0 +1,79 @@
+{
+ "n": 267,
+ "verdict": "packing",
+ "refusals": [],
+ "refusal_count": 0,
+ "far_pairs": 34852,
+ "strictly_separated_close_pairs": 464,
+ "exact_zero_by_identity": 209,
+ "exact_zero_by_rows": 11,
+ "wall_contacts": 20,
+ "wall_corner_contacts": 39,
+ "corner_on_edge_contacts": 10,
+ "face_contacts": 180,
+ "degenerate_contacts_not_used": [
+  {
+   "pair": [
+    205,
+    210
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    219,
+    223
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    220,
+    222
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    221,
+    223
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    223,
+    224
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  }
+ ],
+ "rows": {
+  "0": "wall contact",
+  "1": "corner on edge; signs agree",
+  "2": "corner on edge; signs agree",
+  "3": "corner on edge; signs agree",
+  "4": "corner on edge; signs agree",
+  "5": "corner on edge; signs agree",
+  "6": "corner on edge; signs agree",
+  "7": "corner on edge; signs agree",
+  "8": "corner on edge; signs agree",
+  "9": "corner on edge; signs agree",
+  "10": "corner on edge; signs agree"
+ },
+ "span_rank": 11,
+ "input": "n267.json",
+ "control": null,
+ "moved": null,
+ "cpu_seconds": 0.48
+}

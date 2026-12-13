@@ -1653,6 +1653,34 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    role: review
+    authority: record
+    lifecycle: retained
 
   - {path: packing/cases/register_candidates/think-4z8z-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}
   - {path: packing/cases/register_candidates/think-huum-2026-11-23/README.md, role: source-index, authority: record, lifecycle: retained}

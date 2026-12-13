@@ -1,0 +1,22 @@
+127 intersect archive width 3.0e-92 lane width 2.0e-60
+130 intersect archive width 3.0e-142 lane width 2.0e-60
+147 intersect archive width 3.0e-92 lane width 2.0e-60
+154 intersect archive width 3.0e-92 lane width 2.0e-60
+175 intersect archive width 3.0e-92 lane width 2.0e-60
+183 intersect archive width 3.0e-92 lane width 2.0e-60
+199 intersect archive width 3.0e-92 lane width 2.0e-60
+206 intersect archive width 3.0e-142 lane width 2.0e-60
+210 intersect archive width 3.0e-92 lane width 2.0e-60
+211 intersect archive width 3.0e-92 lane width 2.0e-60
+236 intersect archive width 3.0e-92 lane width 2.0e-60
+241 intersect archive width 3.0e-92 lane width 2.0e-60
+260 intersect archive width 3.0e-92 lane width 2.0e-60
+261 intersect archive width 3.0e-92 lane width 2.0e-60
+262 intersect archive width 3.0e-92 lane width 2.0e-60
+267 intersect archive width 3.0e-92 lane width 2.0e-60
+270 intersect archive width 3.0e-312 lane width 2.0e-60
+298 intersect archive width 3.0e-92 lane width 2.0e-60
+303 intersect archive width 3.0e-92 lane width 2.0e-60
+304 no lane receipt
+306 intersect archive width 3.0e-142 lane width 2.0e-60
+307 intersect archive width 3.0e-142 lane width 2.0e-60

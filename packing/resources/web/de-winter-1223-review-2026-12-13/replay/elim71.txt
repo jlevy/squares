@@ -1,0 +1,9 @@
+start elim71 2026-12-13T06:22:50Z
+common bidegrees [(7, 8), (8, 7), (8, 8), (6, 7), (8, 8), (6, 7), (6, 6), (6, 7)]
+modular test 1787 2 3 [1320, 1595, 868, 946, 341, 714, 358] 12 40 Poly(1, z, modulus=1787)
+q2 has denominator H and numerator degrees at most (8,8)
+nonzero bounds 0.5421191659343999 0.5421191659343999
+nonzero bounds 0.3493559777792018 0.3493559777792018
+degree bound 41984
+real 3.253 user 2.152 sys 0.064
+exit elim71 0 end 2026-12-13T06:22:53Z

@@ -1,0 +1,51 @@
+=== C2 55 2026-12-13T05:05:37Z
+CORNER 55.json.gz: centre 7246855803/1000000000
+EXACT 55.json.gz poses=1 inside=1 below1=0 least=1.0000137947611143
+SEARCH 55.json.gz starts=420 distinct=86 exact=140 below1=0 least=1.0000137950394894 at min:unit:0 wall=5.0
+search2-55 real 5.078 user 5.240 sys 0.046
+=== C2 57 2026-12-13T05:05:43Z
+CORNER 57.json.gz: centre 73878343113/10000000000
+EXACT 57.json.gz poses=1 inside=1 below1=0 least=1.0000215607965244
+SEARCH 57.json.gz starts=420 distinct=104 exact=140 below1=0 least=1.000021561238233 at min:unit:0 wall=6.7
+search2-57 real 6.754 user 6.717 sys 0.042
+=== C2 56 2026-12-13T05:05:50Z
+CORNER 56.json.gz: centre 73210940767/10000000000
+EXACT 56.json.gz poses=1 inside=1 below1=0 least=1.0000298570812334
+SEARCH 56.json.gz starts=420 distinct=116 exact=140 below1=0 least=1.0000298579006452 at min:unit:0 wall=7.7
+search2-56 real 7.843 user 8.155 sys 0.060
+=== C2 53 2026-12-13T05:05:58Z
+CORNER 53.json.gz: centre 71414514997/10000000000
+EXACT 53.json.gz poses=1 inside=1 below1=0 least=1.000012015387931
+SEARCH 53.json.gz starts=420 distinct=93 exact=140 below1=0 least=1.0000120156154269 at min:unit:0 wall=6.9
+search2-53 real 6.969 user 7.140 sys 0.065
+=== C2 38main 2026-12-13T05:06:05Z
+CORNER field.json.gz: centre 152/25
+EXACT field.json.gz poses=1 inside=1 below1=0 least=1.00079999999975
+SEARCH field.json.gz starts=420 distinct=210 exact=140 below1=0 least=1.0007663341831379 at min:unit:9 wall=9.5
+search2-38main real 9.625 user 9.986 sys 0.086
+=== C2 58 2026-12-13T05:06:15Z
+CORNER 58.json.gz: centre 7451799/1000000
+EXACT 58.json.gz poses=1 inside=1 below1=0 least=1.0060486196402152
+SEARCH 58.json.gz starts=420 distinct=171 exact=140 below1=0 least=1.000024688716025 at min:unit:10 wall=14.8
+search2-58 real 14.960 user 15.500 sys 0.071
+=== C2 38base 2026-12-13T05:06:30Z
+CORNER field.json.gz: centre 121577/20000
+EXACT field.json.gz poses=1 inside=1 below1=0 least=1.0000413922898033
+SEARCH field.json.gz starts=420 distinct=100 exact=140 below1=0 least=1.0000413922898033 at min:grid0 wall=11.4
+search2-38base real 11.543 user 12.166 sys 0.070
+=== C2 161 2026-12-13T05:06:42Z
+CORNER 161.json.gz: centre 123655784261/10000000000
+EXACT 161.json.gz poses=1 inside=1 below1=0 least=1.0018944771678542
+SEARCH 161.json.gz starts=300 distinct=24 exact=124 below1=0 least=1.0015932155248417 at min:grid168 wall=22.1
+search2-161 real 22.191 user 23.433 sys 0.279
+=== C2 188 2026-12-13T05:07:05Z
+CORNER 188.json.gz: centre 334140057/25000000
+EXACT 188.json.gz poses=1 inside=1 below1=0 least=1.0015813311763733
+SEARCH 188.json.gz starts=300 distinct=40 exact=140 below1=0 least=1.0011169586143054 at min:grid0 wall=23.2
+search2-188 real 23.319 user 24.346 sys 0.314
+=== C2 217 2026-12-13T05:07:30Z
+CORNER 217.json.gz: centre 718259/50000
+EXACT 217.json.gz poses=1 inside=1 below1=0 least=1.0022763217218138
+SEARCH 217.json.gz starts=300 distinct=19 exact=119 below1=0 least=1.0001184463198076 at min:grid36 wall=23.7
+search2-217 real 23.831 user 24.176 sys 0.310
+=== C2 done 2026-12-13T05:07:55Z

@@ -1,0 +1,1136 @@
+{
+ "cpu_seconds": 164.3,
+ "rows": [
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "base",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:4243/8000,13357/8000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:4243/8000,13843/8000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:2243/4000,6557/4000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:2243/4000,7043/4000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:4791/8000,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:1243/2000,3157/2000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:1243/2000,3643/2000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:2791/4000,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:1791/2000,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:9/10,8/5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:9/10,9/5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:37/40,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:19/20,33/20",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:19/20,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:19/20,7/4",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:39/40,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:0:1,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:4243/8000,26157/8000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:4243/8000,26643/8000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:2243/4000,12957/4000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:2243/4000,13443/4000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:4791/8000,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:1243/2000,6357/2000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:1243/2000,6843/2000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:2791/4000,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:1791/2000,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:9/10,16/5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:9/10,17/5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:37/40,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:19/20,13/4",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:19/20,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:19/20,67/20",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:39/40,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:1:1,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:4,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:161/40,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:81/20,33/20",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:81/20,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:81/20,7/4",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:163/40,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:41/10,8/5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:41/10,9/5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:8209/2000,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:17209/4000,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:8757/2000,3157/2000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:8757/2000,3643/2000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:35209/8000,17/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:17757/4000,6557/4000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:17757/4000,7043/4000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:35757/8000,13357/8000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:20:35757/8000,13843/8000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:4,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:161/40,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:81/20,13/4",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:81/20,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:81/20,67/20",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:163/40,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:41/10,16/5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:41/10,17/5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:8209/2000,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:17209/4000,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:8757/2000,6357/2000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:8757/2000,6843/2000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:35209/8000,33/10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:17757/4000,12957/4000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:17757/4000,13443/4000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:35757/8000,26157/8000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "move:21:35757/8000,26643/8000",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks6.txt:0",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks6.txt:1",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks6.txt:2",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks6.txt:3",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks6.txt:4",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks6.txt:5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:0",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:1",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:2",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:3",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:4",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:6",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:7",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:8",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:9",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:11",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:12",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks14.txt:13",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:0",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:1",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:2",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:3",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:4",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:5",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:6",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:7",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:8",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:9",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:10",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:11",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:12",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:13",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:14",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:15",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:16",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:17",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:18",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:19",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:20",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:21",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:22",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:23",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:24",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:25",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:26",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:27",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:28",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:29",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:30",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:31",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:32",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:33",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:34",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:35",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:36",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:37",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:38",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:39",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:40",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:41",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:42",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:43",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:44",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 22,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:45",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:46",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:47",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:48",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks50.txt:49",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks500.txt:0",
+   "uncovered_angles": 0
+  },
+  {
+   "angles": 257,
+   "first_failures": [],
+   "points": 23,
+   "quarter_turn_uncovered_angles": 0,
+   "set": "rack:racks500.txt:1",
+   "uncovered_angles": 0
+  }
+ ],
+ "sample": "t = k/256, k = 0..256",
+ "sets": 141,
+ "sets_with_failures": []
+}
