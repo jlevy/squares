@@ -524,6 +524,14 @@ ruling below, and it compares sides, not prints.
   standing and credit until the owner says (think-7k8p): T-259 at 130 is 0.9193 of
   T-254’s margin, and T-155’s solved views, T-170 and T-195 are not measured.
 
+**Same-author pre-Stage-4 supersession.** When an author supersedes an earlier
+unreviewed submission with a stronger submission on the same count or counts before
+[stage 4](#stage-4-validate) runs — as `#1219`–`#1221` were superseded eight hours later
+by `#1224` on 12 December 2026 — fold and close the earlier unreviewed filings without
+running duplicate replay compute.
+Record the supersession in [`result-requests.yaml`](result-requests.yaml) on each folded
+issue and in the superseding result’s provenance and `notes`.
+
 **One report registered as two entries is credited in both.** A tie stays with the
 earlier report, but two register entries can carry one report: T-073 and T-080 register
 one certificate of wand125’s 2 October release, and T-083 and T-084 one paper of
@@ -830,6 +838,21 @@ The nine record rules are:
 - **The `T-NNN` is taken last.** An id is its row’s position and cannot be reserved
   across branches, so take it in the commit that registers the result, merge that day,
   and quote it to no author until it is on `main`.
+- **Prominent reported claims register at `V0/C1` while major Stage 4 findings stay
+  open.** When a prominent public optimality claim — such as `#1227`’s $s(20) = 5$ held
+  on finding F7 — carries an open major Stage 4 finding that blocks independent or
+  complete replay, register it immediately at `V0/C1` (`reported_status: proved`,
+  `status: open`) rather than holding registration silent.
+  Document the open Stage 4 findings and their validation beads explicitly on the case
+  page and in `next_rung`, while keeping `C2` and `C3` strictly reserved for independent
+  or complete verification.
+- **Credit omits institutional affiliations.** Structured credits and new prose name the
+  contributor without institutional affiliation (for example, `Joost de Winter`,
+  matching
+  [`packing/contributors/people/joost-de-winter.md`](../contributors/people/joost-de-winter.md)
+  and `JoostdeWinter/square-packing@554700e`), while historical dated records keep their
+  original source citations
+  ([Attribution Policy](../../attribution.md#people-projects-and-assistance)).
 
 The record checks pass without a packet, and the reviewer of the pull request looks for
 one. `devtools.check_source_coverage` refuses a source dated from 22 August 2026 that a
@@ -974,6 +997,10 @@ where the claim, the case record, the review or the reply says the result is
 re-implemented sharing named components, or independently re-implemented.
 The checker holds the register’s `claim`, `composition` and `next_rung` to it; the case
 record, the review and the reply are held to it here.
+Under [epistemics.md](../../epistemics.md#the-independence-ladder), `C3` already allows
+a confirming review from the same AI model family as the producer provided the
+authoring-diversity overlap is disclosed explicitly after the independence level, while
+`C4` requires distinct reviewers and a retained human oversight record.
 
 ### The Compute Cap and the Validation Backlog
 

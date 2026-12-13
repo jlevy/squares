@@ -702,6 +702,29 @@ def lower_origin(
     if len(keys) == 1:
         source = _source(keys.pop(), register, f"n={n} {label}")
         return LowerOrigin(own=tuple(own), novel=(), source=source)
+    authored = {
+        register.evidence[item].get("source_key")
+        for item in own
+        if register.evidence[item].get("performed_by") != FIRST_PARTY
+    }
+    if not authored:
+        own_set = set(own)
+        compound_sources = {
+            key
+            for result in register.results
+            if own_set <= set(result.get("evidence") or ())
+            for key in (result.get("attribution") or {}).get("source_keys") or ()
+            if key in keys
+        }
+        if len(compound_sources) == 1:
+            source = _source(compound_sources.pop(), register, f"n={n} {label}")
+            # Keep only the compound bound's own evidence so prerequisite results
+            # (such as T-366 under T-379 at n = 31) remain superseded rather than
+            # reading as holders or second confirmations of the stronger bound.
+            owning = tuple(
+                item for item in own if register.evidence[item].get("source_key") == source.key
+            )
+            return LowerOrigin(own=owning, novel=(), source=source)
     return LowerOrigin(own=tuple(own), novel=(), source=first_source(n, own, register, label))
 
 

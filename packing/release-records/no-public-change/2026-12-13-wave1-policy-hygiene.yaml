@@ -1,0 +1,32 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/build_bound_citations.py
+  - packing/devtools/overview_sections.py
+  - packing/devtools/site_urls.py
+  - packing/frontier/n-209.md
+  - packing/frontier/results.yaml
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Wave 1 Lane A (policy and record hygiene, results.html shared popover lightening under
+  think-v1qe, check_requests think-3lgp fix, and T-379/T-387 to T-391 metadata fixes)
+  registers no new result, changes no n = 11 bound or proof, and touches no paper CSS or
+  math preparation. Against origin/main 0d33cc5b21, devtools.compare_paper_renders
+  rendered all four papers (paper:n11-lower-bounds-explainer,
+  paper:n11-optimality-review, paper:n11-threshold-bound-review, and
+  paper:square-packing-methods-survey) twice from this tree and once with origin/main's
+  bytes swapped in: byte-identical across all three renders for every paper. All four
+  papers keep their current versions (v0.4.35, v0.1.11, v0.1.4, and v0.2.7).

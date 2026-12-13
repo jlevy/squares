@@ -550,7 +550,7 @@ freeze: PROOF.md section 4 answers it.
 
 ## After the Freeze
 
-Written after the findings freeze (`dba06250e8`), from the reading listed under
+Written after the findings freeze (`1930f5fe6b`), from the reading listed under
 [Scope](#scope) and one run of the package.
 The last paragraph lists every change made above since that commit.
 

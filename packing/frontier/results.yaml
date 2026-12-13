@@ -58666,7 +58666,7 @@ results:
   - id: T-376
     kind: exact-side
     registered: '2026-12-08'
-    landed: '2026-12-08'
+    landed: '2026-12-09'
     headline: Exact degree-2,128 side polynomial, S_2128 Galois group, and contact obstruction at n = 146
     claim: |
       Joost de Winter's exact algebraic characterization of 8 December 2026 (issue 1163) shows that the exact algebraic side of Evan Daniel's registered 146-square packing T-187 (W-known-best-n146) is root #35 of 56 real roots of a primitive irreducible degree-2,128 integer polynomial P_146(W) (height 2,489 digits) with full symmetric Galois group S_2128, about 12.583782190151860342166670775175... (1.25837821901707e-19 below T-187's rational house side), so the side cannot be written with radicals.
@@ -58745,7 +58745,7 @@ results:
   - id: T-377
     kind: exact-side
     registered: '2026-12-08'
-    landed: '2026-12-08'
+    landed: '2026-12-09'
     headline: Exact degree-2,717 side polynomial, S_2717 Galois group, and fold obstruction at n = 293
     claim: |
       Joost de Winter's exact algebraic characterization of 8 December 2026 (issue 1163) shows that the exact algebraic side of Evan Daniel's registered 293-square packing T-271 (W-known-best-n293, built after Chris Deotte's multi-gadget method) is a real root of a primitive irreducible degree-2,717 integer polynomial P_293(S) (height 3,901 digits) with full symmetric Galois group S_2717, about 17.623065212060701770457333594948... (1.76230652121027e-19 below T-271's rational house side), so the side cannot be written with radicals.
@@ -58834,7 +58834,7 @@ results:
   - id: T-378
     kind: exact-side
     registered: '2026-12-08'
-    landed: '2026-12-08'
+    landed: '2026-12-09'
     headline: Exact degree-480 minimal side polynomial and S_480 Galois group at n = 227
     claim: |
       Joost de Winter's follow-up of 8 December 2026 on issue 1127 resolves the univariate minimal polynomial left open by T-363 for the registered 227-square packing T-225 (W-known-best-n227, found by de Winter, refined by Francisco Couzo in issue 672, and regularized by Evan Daniel), showing that its exact algebraic side is the 33rd of 50 real roots of a primitive irreducible degree-480 integer polynomial P_227(W) (height 616 digits) in (249/16, 997/64) with full symmetric Galois group S_480, about 15.563625652325149084636807467178..., so the side cannot be written with radicals.
@@ -58993,9 +58993,31 @@ results:
       verdict: accepted
       covers:
       - T-379
+    - path: docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google DeepMind), strongest tier with medium reasoning, the blind stage 4
+        mathematical review lane r1112-1207 (think-cmzb), prompted separately from the
+        import lane and finished before the import began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-07'
+      scope: >-
+        Custody, licences, exact premises, D4 expansion, row-by-row T-232 dilation, Lemma N0
+        declared-net inequalities, full clean-room direction r = 0 coverage, exact rational
+        polygon clipping on 10 tightest and 12 sampled rotated directions, 30-direction
+        stratified pinned rustc 1.98.0 sqverify-fast replay, negative controls (99/100 mass,
+        9986/10000 near-threshold mass, broken core 99994/100000), full replay pricing,
+        wall-effect decomposition, credit, and significance (covering the inner-board T-366
+        certificate cited by T-379).
+      verdict: accepted
+      covers:
+      - T-366
+      - T-379
     evidence:
     - E-n031-de-winter-1177-report
     - E-n031-de-winter-1177-review-wall-replay
+    - E-n031-wlo2-1112-5978-sqverify-fast-replay
     artifacts:
     - packing/resources/web/de-winter-n31-1177-review-2026-12-09/README.md
     - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/assemble.json
@@ -59236,7 +59258,7 @@ results:
   - id: T-382
     kind: optimality
     registered: '2026-12-10'
-    landed: '2026-12-10'
+    landed: '2026-12-11'
     headline: "wlo2 reports a computer-assisted optimality proof for 31 squares (side 6)"
     claim: |-
       `wlo2` reports a computer-assisted proof that `s(31) = 6` for unrestricted rotations and pairwise disjoint interiors, meeting the trivial 6 x 6 grid upper bound and settling the `k = 6` case of `s(k^2 - 5) = k` (3 December 2026, issue 1132).
@@ -59322,7 +59344,7 @@ results:
   - id: T-383
     kind: optimality
     registered: '2026-12-10'
-    landed: '2026-12-10'
+    landed: '2026-12-11'
     headline: "Mira Cult reports a computer-assisted optimality proof for 18 squares (side (7 + √7)/2)"
     claim: |-
       Mira Cult reports a computer-assisted proof that `s(18) = (7 + √7)/2 = 4.82287565553229…` for unrestricted rotations and pairwise disjoint interiors, matching Hämäläinen's 1980 eight-tilt packing and a new six-tilt exact packing over `Q(√7)` (20 November 2026, issue 1050).
@@ -59400,7 +59422,7 @@ results:
   - id: T-384
     kind: optimality
     registered: '2026-12-10'
-    landed: '2026-12-10'
+    landed: '2026-12-11'
     headline: "Li reports a computer-assisted optimality proof for 26 squares (side (7 + 3√2)/2)"
     claim: |-
       Michael Lingzhi Li reports a computer-assisted proof that `s(26) = (7 + 3√2)/2 = 5.62132034355964…` for unrestricted rotations and pairwise disjoint interiors, meeting Friedman's 1997 packing, together with three nested strict lower bounds `s(26) > 28/5`, `s(26) > 279/50`, and `s(26) > 1113/200` (27 November 2026, updated 11 December 2026, issue 1114).
@@ -59521,7 +59543,7 @@ results:
     kind: formalization
     proves_kind: optimality
     registered: '2026-12-10'
-    landed: '2026-12-10'
+    landed: '2026-12-11'
     headline: "Lee reports HOL Light optimality proofs for 12 (T-245), 5 (T-237), and 10 squares"
     claim: |-
       Juneyoung Lee reports pure-kernel, zero-`native_decide` HOL Light formalizations of `T-245` (`SQUARE_PACKING_SIDE_12` and `PACKS_12`, `s(12) = 4`, porting Jatloe and coauthors plus an independent `7943/2000 <= s(12) <= 4` check) and `T-237` at `n = 5` (`SQUARE_PACKING_SIDE_5` and `PACKS_5`, `s(5) = 2 + √2/2`), together with `SQUARE_PACKING_SIDE_10` and `PACKS_10` (`s(10) = 3 + √2/2`, following Stromquist 1984/2003 and repairing a gap in Steps 3 and 4 of Stromquist 2003), all for unrestricted unit-square packing (3 December 2026, issue 1142).
@@ -59600,7 +59622,7 @@ results:
     kind: formalization
     proves_kind: optimality
     registered: '2026-12-10'
-    landed: '2026-12-10'
+    landed: '2026-12-11'
     headline: "Karakuş reports a Lean 4.36.0 proof of s(k² − 1) = k (T-084, k ≥ 2) and T-083"
     claim: |-
       Hakan Karakuş reports a Lean 4.36.0 / Mathlib formalization of `T-084` (`SquarePacking.StripMeasure.minimumSide_sq_sub_one`, proving `s(k^2 - 1) = k` for every integer `k >= 2`, covering `T-237`'s `s(3) = 2` and `T-084`'s `s(8) = 3, s(15) = 4, s(24) = 5, s(35) = 6, s(48) = 7, s(63) = 8, s(80) = 9, s(99) = 10, s(120) = 11, s(143) = 12, s(168) = 13, s(195) = 14, s(224) = 15, s(255) = 16, s(288) = 17, and s(323) = 18`) together with `T-083` (`minimumSide_lower`, proving `s(N) >= 1/2 + sqrt(N - floor(sqrt(N)) + 1/4) > sqrt(N)` for every nonsquare `N >= 8`), via `rectangle_bound` (29 November 2026, issue 1144).
@@ -59677,9 +59699,9 @@ results:
   - id: T-387
     kind: lower-bound
     registered: '2026-12-10'
-    landed: '2026-12-10'
+    landed: '2026-12-11'
     headline: "61 T-180-conditional lower bounds (n = 152 to 313), reported (#1042)"
-    claim: |
+    claim: >-
       Joost de Winter's issue #1042 public-replay comment (20 November 2026 revision,
       after Hiroaki Hosono, disclosing GPT6.2 Astra) reports 61 rational lower bounds
       s(n) >= L_n by the family_cut corner-modification method across n = 152 to 159,
@@ -59768,20 +59790,20 @@ results:
     confirmation: C1
     significance:
       score: 2
-      rationale: |
+      rationale: >-
         Records the 61 T-180-conditional family_cut lower bounds of issue #1042 in
         report order at V0/C1. Every row improves on T-180's reported floor, though 60
         are strictly superseded one day later by T-388 (#1060 Attachment D) and n = 279
         is strictly superseded on both lanes by V3/C3 T-375, so S2 fits a superseded
         conditional report layer.
       scored: '2026-12-10'
-      by: status reconciliation pass of 10 December 2026, recording held #1042 T-180-conditional claims at V0/C1
+      by: "status reconciliation pass of 10 December 2026, recording held #1042 T-180-conditional claims at V0/C1"
     novelty: previously-published
     attribution:
       source_keys:
       - '[de Winter issue 1042 public replay 2026-11-20]'
       published: '2026-11-20'
-    composition: |
+    composition: >-
       Conditional on V0/C1 T-180 on the unchanged region of every count, combined with
       un-replayed reflected corner modifications. Exact scalar triage and archive
       custody are audited in E-de-winter-1042-t180-conditional-report without replaying
@@ -59793,7 +59815,7 @@ results:
     - packing/resources/web/de-winter-1042-public-replay-2026-11-20/receipts/claim-dispositions.tsv
     - packing/resources/web/de-winter-1042-public-replay-2026-11-20/receipts/scalar-triage.json.gz
     - docs/project/reviews/review-2026-12-07-de-winter-1039-1041-1042-lower.md
-    notes: |
+    notes: >-
       V0 because the cited entry is the source's public claim (assurance reported,
       replay not attempted). C1 because the intake triage (think-4iec) and Wave B1
       review (think-fv42) audited archive custody, exact Fraction endpoints, and T-180
@@ -59803,16 +59825,16 @@ results:
       T-374. Here n = 279 stays in scope for report-order completeness while n-279.md
       remains on V3/C3 T-375 (3400000/202389), which strictly beats #1042's held row
       (335897908932520351/20000000000000000).
-    next_rung: |
+    next_rung: >-
       C3 would require either a complete replay of T-180 (about 5,000 CPU-hours, held
       over compute policy) plus full corner-modification replay and mathematical review,
       or standalone non-T-180 proofs replacing each count as T-375 did at n = 279.
   - id: T-388
     kind: lower-bound
     registered: '2026-12-10'
-    landed: '2026-12-10'
+    landed: '2026-12-11'
     headline: "62 V0-conditional lower bounds (n = 28, 42, and 60 T-180 counts), reported (#1060)"
-    claim: |
+    claim: >-
       Joost de Winter's issue #1060 Attachment D final table (21 November 2026,
       claims-final.csv, MIT licence, after Hiroaki Hosono, disclosing GPT-6.2 Astra and
       Codex) reports 62 rational lower bounds that were held back from V3/C3 T-375
@@ -59904,7 +59926,7 @@ results:
     confirmation: C1
     significance:
       score: 3
-      rationale: |
+      rationale: >-
         Raises the reported lower bound across 62 open counts (n = 28, 42, and 60
         T-180-conditional counts from 152 to 313), strictly beating T-387 (#1042) and
         T-180 on all 60 shared counts and lifting the reported floors at n = 28 (+0.00284)
@@ -59912,13 +59934,13 @@ results:
         verified lower lane. Matches S3 for a broad multi-count reported advance held
         below S4 because its base certificates are un-replayed.
       scored: '2026-12-10'
-      by: status reconciliation pass of 10 December 2026, recording held #1060 V0-conditional claims at V0/C1
+      by: "status reconciliation pass of 10 December 2026, recording held #1060 V0-conditional claims at V0/C1"
     novelty: previously-published
     attribution:
       source_keys:
       - '[de Winter issue 1060 lower bounds 2026-11-21]'
       published: '2026-11-21'
-    composition: |
+    composition: >-
       Sixty baseline family_cut corner-modification bounds conditional on V0/C1 T-180
       away from changed corners, plus two strict wall/boundary extensions conditional on
       un-replayed wand125 base certificates (V0/C1 T-192 at n = 28; mixed_n42_L68725 at
@@ -59933,7 +59955,7 @@ results:
     - packing/resources/web/de-winter-1060-1063-2026-11-21/lower/D/claims-final.csv.gz
     - packing/resources/web/de-winter-1060-1063-2026-11-21/lower/review-dependencies/README.md
     - docs/project/reviews/review-2026-12-07-de-winter-1060-lower.md
-    notes: |
+    notes: >-
       V0 because the cited entry is the source's public claim (assurance reported,
       replay not attempted). C1 because the dependency audit and Stage 4 blind review
       (think-uz7g) audited archive custody, exact endpoints, and the T-180 / V0-base
@@ -59943,7 +59965,7 @@ results:
       Attachment D). Together with the 9 counts already strictly beaten on main by V3/C3
       T-367 (n = 27) and T-362 (n = 53, 55 to 58, 93, 132, 133), this accounts for all
       166 rows of claims-final.csv while keeping every verified lower bound untouched.
-    next_rung: |
+    next_rung: >-
       C3 for the 60 family_cut counts would require either replaying T-180 (about 5,000
       CPU-hours, held over compute policy) plus full corner-modification replay and
       review, or replacing each with a standalone non-T-180 proof as T-375 did at
@@ -59962,7 +59984,7 @@ results:
 
       The exact form realizes T-347's regularized view (within 5.12e-19 of the project's regularized view and 2.05e-19 of the source's, sharing all 576 pair contacts and 56 wall contacts; 56 of 209 squares differ from T-347's rational certificate by up to 0.0794 as loose squares moved into contact). Its exact side lies 1.494132244130133609e-19 below T-347's rational house side (1.829758927768e-34 below T-347 contracted to first contact at pair (12, 60)). Neither a new arrangement nor global optimality is claimed, and T-347 remains the standing rational house at n = 209.
 
-      The blind Stage 4 mathematical review of 11 December 2026 independently decided every exact claim in clean-room Python 3.14.7 using standard-library integer and rational arithmetic frozen before opening any source checker: irreducibility of f and p modulo 3, Galois group S_8, all 836 walls and 21,736 pairs by separating axes, exact quarter-turn permutation, full rank 419 of 419 for the 464 contact equalities, identity against T-347 and both regularized views, 68/68 self-tests, and 26/26 controls, and separately replayed the source's verify_exact.py and verify_sym.py.
+      The blind Stage 4 mathematical review of 11 December 2026 independently decided every exact claim in clean-room Python 3.14.7 using standard-library integer and rational arithmetic frozen before opening any source checker: irreducibility of f and p modulo 3, Galois group S_8, all 836 walls and 21,736 pairs by separating axes, exact quarter-turn permutation, full rank 419 of 419 for the 464 contact equalities, identity against T-347 and both regularized views, 68/68 self-tests, and 26/26 controls, and separately replayed the source's verify_exact.py and verify_sym.py. Both the source (CREDITS.md and commit trailer naming Claude) and the Stage 4 reviewer belong to the Claude (Anthropic) system family (review finding F5), separated by clean-room code frozen before reading any source checker.
     scope:
       n_values:
       - 209
@@ -59994,7 +60016,9 @@ results:
       before opening any source checker by the blind Stage 4 review of 11 December 2026
       (using separating axes on signs in K and irreducibility modulo 3 rather than the
       source's corner-vs-sideline interval test), together with post-freeze identity and
-      contraction audits against T-347 and both regularized views.
+      contraction audits against T-347 and both regularized views. Producer and reviewer
+      share the Claude (Anthropic) system family (review finding F5), separated by frozen
+      clean-room code and separate prompts.
     reviews:
     - path: docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md
       kind: adversarial
@@ -60112,12 +60136,21 @@ results:
         130-decimal exact rational certificates confirmed at V3/C3 by maintained replays
         and a clean-room Stage 4 review.
       scored: '2026-12-11'
-      by: think-79k7 import lane, following the Stage 4 review of 11 December 2026 (PR #1200)
+      by: "think-79k7 integration lane (scored at integration; PR #1200 proposed no significance score)"
     novelty: previously-published
     attribution:
       source_keys:
       - '[de Winter n298 n264 upper bounds 1198 2026-12-11]'
       published: '2026-12-11'
+    composition: >-
+      Not compound. V3/C3 is earned by E-de-winter-1198-review-exact-feasibility
+      (independent clean-room Python 3.14.7 standard-library verifier frozen before opening
+      any source script, deciding both counts in both JSON and YAML forms by separating
+      edge normals and exact Sutherland–Hodgman clipping, with 62/62 self-tests and 90
+      controls per count), supported alongside E-de-winter-1198-exact-feasibility (both
+      maintained exact routes, sharing V-sqpack-verify with the source's packing-witness
+      verify run). Producer (Claude Opus 5.5) and Stage 4 reviewer (lane r1198) share the
+      Claude (Anthropic) system family (finding F8), separated by frozen clean-room code.
     evidence:
     - E-de-winter-1198-upper-report
     - E-de-winter-1198-exact-feasibility
@@ -60307,6 +60340,7 @@ results:
         second accepting adversarial review from a distinct model family (closing F8) and a
         retained human oversight record
       rung: C4
+      link: https://github.com/jlevy/squares/issues/1114
     notes: >-
       Registered on 12 December 2026 under think-qc5k for Claim 4 of jlevy/squares#1114
       (s(26) > 1113/200 = 5.565), superseding T-375 at n = 26 (leaving T-375 active at its

@@ -22,9 +22,9 @@ stood then; Git history holds the rest.
 
 | Freeze | Commit, UTC | What was frozen | What had not been read |
 | --- | --- | --- | --- |
-| `frozen/plan-frozen-digests.txt` | `17b5c1a876`, 2026-12-13 04:39 | `programs/plan.md`, `programs/controls-plan.json`, `programs/issue-1224.json` | every program of the package except the four r1185 files; `r1185_common.py`, `r1185_cover.py` and most of `r1185_decide.py` |
-| `frozen/checker-frozen-digests.txt` | `edb5de8ee2`, 2026-12-13 04:45 | the six clean-room programs and `out/selftest.json` | the same; the programs had run only on synthetic fields and on the structure of the field files |
-| `frozen/findings-frozen-digests.txt` | `dba06250e8`, 2026-12-13 05:33 | the receipts, the three later programs and the runner scripts by digest; both review documents as drafted, by the commit | every program of the package except the four r1185 files, and any earlier review of these results |
+| `frozen/plan-frozen-digests.txt` | `a73be93caf`, 2026-12-13 04:39 | `programs/plan.md`, `programs/controls-plan.json`, `programs/issue-1224.json` | every program of the package except the four r1185 files; `r1185_common.py`, `r1185_cover.py` and most of `r1185_decide.py` |
+| `frozen/checker-frozen-digests.txt` | `e9b9e93dd0`, 2026-12-13 04:45 | the six clean-room programs and `out/selftest.json` | the same; the programs had run only on synthetic fields and on the structure of the field files |
+| `frozen/findings-frozen-digests.txt` | `1930f5fe6b`, 2026-12-13 05:33 | the receipts, the three later programs and the runner scripts by digest; both review documents as drafted, by the commit | every program of the package except the four r1185 files, and any earlier review of these results |
 
 Every replay, check and control ran between the second freeze and the third.
 After the third, the lane read the package’s programs and ran its quick checks once

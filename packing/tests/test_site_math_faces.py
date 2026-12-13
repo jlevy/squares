@@ -256,20 +256,18 @@ def test_the_walk_catches_serif_math_in_a_sans_headline(browser: Any, root: Path
     """The control changes one prepared formula in a worded sans headline to the
     serif profile. The clean baseline passes and the same walk names the wrong face,
     from its actual semantic MathML, after its real row trigger opens it."""
-    results = site_renders.html(render_overview.RESULTS_PAGE)
+    overview_html = site_renders.html("index.html")
     target, headline, semantic = next(
         (target, headline, FORMULA.findall(headline)[0])
-        for target, headline in ROW_HEADLINE.findall(results)
+        for target, headline in ROW_HEADLINE.findall(overview_html)
         if len(FORMULA.findall(headline)) == 1 and re.match(r"\s*\w", headline)
     )
     plain = f'<p class="site-popover-value" id="{target}-title">{headline}</p>'
-    assert results.count(plain) == 1
+    assert overview_html.count(plain) == 1
     assert 'data-site-math="sans"' in headline
     # Change the prepared profile, preserving the real visual tree and MathML.
     damaged = plain.replace('data-site-math="sans"', 'data-site-math="serif"', 1)
-    baseline = site_renders.write(root, render_overview.RESULTS_PAGE)[
-        render_overview.RESULTS_PAGE
-    ]
+    baseline = site_renders.write(root, "index.html")["index.html"]
     trigger = f'tr[aria-controls="{target}"] td.site-col-date'
     clean, _ = walk(
         browser,
@@ -280,7 +278,7 @@ def test_the_walk_catches_serif_math_in_a_sans_headline(browser: Any, root: Path
     )
     assert clean == []
     marked = root / "marked.html"
-    marked.write_text(results.replace(plain, damaged, 1), encoding="utf-8")
+    marked.write_text(overview_html.replace(plain, damaged, 1), encoding="utf-8")
     wrong, _ = walk(
         browser,
         marked.as_uri(),

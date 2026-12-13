@@ -802,7 +802,7 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"6","minimal_polynomial":"s - 6 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(31) ≥ 5.978240","evidence":["E-n031-de-winter-1177-review-wall-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"5.9782405"},
+        "lower": {"correction":false,"display":"s(31) ≥ 5.978240","evidence":["E-n031-de-winter-1177-review-wall-replay","E-n031-wlo2-1112-5978-sqverify-fast-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"5.9782405"},
         "n": 31,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
