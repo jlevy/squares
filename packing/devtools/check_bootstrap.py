@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report the five setup facts a fresh clone needs before any gate can run.
+"""Report the setup facts a fresh clone needs before any gate or tracker can run.
 
 A remote-session clone of this repository could not run `packing-validate --edit` at
 all on 2026-09-22, and none of the five reasons was a bug in the gate. Each was a fact
@@ -16,6 +16,18 @@ confusing failure somewhere downstream:
 4. `vendor/kpress` was an empty directory, so `uv sync` reported that a declared
    workspace member "does not appear to be a Python project";
 5. `npm ci` had never run, so the browser floor had no pinned Biome, ESLint or `tsc`.
+
+A remote-session clone on 2026-12-13 added two more, neither about the gate and both
+silent where they bite:
+
+6. `refs/remotes/origin/HEAD` was unset, so `tbd policy show` could not resolve the
+   default branch and treated every policy grant as unanswered: the project's
+   standing consent for GitHub work, merges and sub-agents read as refused;
+7. `tbd` was not on PATH. The session hook primes through `npx get-tbd@<pin>`, so its
+   output reads "tbd installed" while every `tbd` command an agent then runs fails.
+
+The same clone found `astral.sh` denied by the session's network policy, so the uv
+remedy names a second route through GitHub's release downloads.
 
 None of those is slow to ask and none of them changes while a session runs, which is
 why they are a check a session runs once rather than a tier step. `OR-14` keeps the
@@ -38,6 +50,7 @@ to 3.14 on the machine that produced it. From `packing/`, either of these works:
 
 from __future__ import annotations
 
+import platform
 import re
 import shutil
 import subprocess
@@ -65,6 +78,33 @@ hits already rate-limited; it failed that way on the clone that produced this ch
 while the install script succeeded. A remedy that does not work on the machine the
 check runs on is worse than no remedy.
 """
+
+
+def _uv_release_target() -> str:
+    """The uv release archive name for this machine, as GitHub's release assets spell it."""
+    machine = platform.machine().lower()
+    arch = {"amd64": "x86_64", "arm64": "aarch64"}.get(machine, machine)
+    if sys.platform == "darwin":
+        return f"uv-{arch}-apple-darwin"
+    return f"uv-{arch}-unknown-linux-gnu"
+
+
+UV_FROM_GITHUB = (
+    f"curl -LsSf https://github.com/astral-sh/uv/releases/latest/download/"
+    f"{_uv_release_target()}.tar.gz | tar xz -C /tmp && "
+    f'cp /tmp/{_uv_release_target()}/uv /tmp/{_uv_release_target()}/uvx "$HOME/.local/bin/"'
+)
+"""The same uv from GitHub's release downloads, for a session whose proxy denies astral.sh.
+
+A release download is a `github.com` redirect, not the rate-limited releases API that
+`uv self update` asks, and agent sessions reach GitHub where they reach nothing else
+(the intake runbook records that on 2026-10-05; on 2026-12-13 `astral.sh` was refused
+and this route worked).
+"""
+
+UV_REMEDY = f"{UV_INSTALL}  (where astral.sh is denied: {UV_FROM_GITHUB})"
+
+TBD_CONFIG = REPO / ".tbd" / "config.yml"
 
 UNAVAILABLE: tuple[type[BaseException], ...] = (OSError, subprocess.SubprocessError)
 """The two ways a subprocess tells this check nothing: it did not start, or it hung.
@@ -170,14 +210,14 @@ def uv_resolves_the_pin(pin: str) -> Fact:
     too old to install it, whatever version string the binary reports.
     """
     if shutil.which("uv") is None:
-        return Fact("uv is installed", "not on PATH", UV_INSTALL)
+        return Fact("uv is installed", "not on PATH", UV_REMEDY)
     reported = (_output("uv", "--version") or "unknown").strip()
     known = listed_versions()
     if known is None:
         return Fact(
             "uv resolves the pinned interpreter",
             f"{reported} could not list its interpreter index",
-            f"reinstall uv and rerun: {UV_INSTALL}",
+            f"reinstall uv and rerun: {UV_REMEDY}",
         )
     if pin in known:
         return Fact("uv resolves the pinned interpreter", f"{reported} knows {pin}", None)
@@ -185,7 +225,7 @@ def uv_resolves_the_pin(pin: str) -> Fact:
     return Fact(
         "uv resolves the pinned interpreter",
         f"{reported} does not know CPython {pin}; its index stops at {newest}",
-        f"install a current uv, which is not `uv self update` here: {UV_INSTALL}",
+        f"install a current uv, which is not `uv self update` here: {UV_REMEDY}",
     )
 
 
@@ -286,6 +326,63 @@ def node_modules_are_installed() -> Fact:
     )
 
 
+def default_branch_resolves() -> Fact:
+    """Does `origin/HEAD` name the default branch, so the policy grants can be read?
+
+    `tbd policy show` reads the grants from AGENTS.md on the default branch, and with
+    `refs/remotes/origin/HEAD` unset it cannot say which branch that is: it then treats
+    every grant as unanswered, which reads as the owner having refused what the project
+    granted. A clone with no `origin` remote has nothing to resolve and is not failed.
+    """
+    if _output("git", "remote", "get-url", "origin") is None:
+        return Fact("the default branch resolves", "no origin remote", None)
+    head = _output("git", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD")
+    if head is not None and head.strip():
+        return Fact("the default branch resolves", head.strip(), None)
+    return Fact(
+        "the default branch resolves",
+        "refs/remotes/origin/HEAD is unset: tbd reads every policy grant as unanswered",
+        "git fetch origin +refs/heads/main:refs/remotes/origin/main && "
+        "git remote set-head origin --auto",
+    )
+
+
+def tbd_pin() -> str:
+    """The exact tbd version `.tbd/config.yml` pins for a launcher with no local CLI."""
+    if not TBD_CONFIG.is_file():
+        return ""
+    for line in TBD_CONFIG.read_text(encoding="utf-8").splitlines():
+        found = re.match(r"^tbd_fallback_version:\s*(\S+)\s*$", line)
+        if found:
+            return found[1]
+    return ""
+
+
+def tbd_is_installed() -> Fact:
+    """Is a `tbd` on PATH that can read this repository's bead store?
+
+    The SessionStart hook falls back to `npx get-tbd@<pin> prime` when no CLI is on
+    PATH, so its briefing arrives and says "tbd installed" while each `tbd` an agent
+    then runs is "command not found". The question is the hook's own: can the CLI on
+    PATH read this repository's `tbd_format`.
+    """
+    pin = tbd_pin()
+    install = f"npm install -g get-tbd@{pin}" if pin else "npm install -g get-tbd"
+    if not TBD_CONFIG.is_file():
+        return Fact("tbd is installed", "this checkout has no .tbd/config.yml", None)
+    if shutil.which("tbd") is None:
+        return Fact("tbd is installed", "not on PATH (the session hook used npx)", install)
+    if _output("tbd", "config", "get", "tbd_format") is None:
+        reported = (_output("tbd", "--version") or "unknown").strip()
+        return Fact(
+            "tbd is installed",
+            f"tbd {reported} cannot read this repository's bead format",
+            install,
+        )
+    reported = (_output("tbd", "--version") or "unknown").strip()
+    return Fact("tbd is installed", f"tbd {reported} reads this repository", None)
+
+
 def facts() -> list[Fact]:
     """Every bootstrap fact, asked in the order a fresh clone has to satisfy them.
 
@@ -308,6 +405,8 @@ def facts() -> list[Fact]:
         history_is_complete(),
         submodules_are_present(),
         node_modules_are_installed(),
+        default_branch_resolves(),
+        tbd_is_installed(),
     ]
 
 
@@ -324,7 +423,7 @@ def main() -> int:
     if broken:
         print(
             f"{len(broken)} of {len(checked)} bootstrap facts do not hold; "
-            "the gate cannot run until they do",
+            "fix them before running the gate or the tracker",
             file=sys.stderr,
         )
         return 1
