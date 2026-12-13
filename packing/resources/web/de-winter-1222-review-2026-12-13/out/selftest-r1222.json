@@ -1,0 +1,23 @@
+{
+ "program": "r1222_selftest.py",
+ "checks": [
+  "perfect-square radicand folds",
+  "rational radicand square folds",
+  "4 + sqrt(2)/2 above 4.70710678",
+  "4 + sqrt(2)/2 below 4.70710679",
+  "4 + sqrt(2)/2 equals itself written apart",
+  "minus t",
+  "different radicands",
+  "opposite signs",
+  "parse rational",
+  "parse surd",
+  "parse surd without parentheses on a",
+  "parse strip form",
+  "parse refuses an unknown form",
+  "issue table has 21 rows",
+  "issue table has 11 strict rows",
+  "issue table has 8 border rows",
+  "first row is 4 + 1/sqrt 2"
+ ],
+ "count": 17
+}
