@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-13: new reports #1218-#1228 (de Winter lower bounds 
 kind: epic
 status: open
 priority: 1
-version: 16
+version: 20
 labels:
   - intake
 dependencies: []
@@ -25,7 +25,11 @@ child_order_hints:
   - is-01m9psmaxnxaf7rgbbdbws17x0
   - is-01m9ptj75gvy58cj67cp9wtenq
   - is-01m9ptj7ns4zd4mp883c76d68f
+  - is-01m9q12sx9592d66059mbfbh3e
+  - is-01m9q12v0s0ecq29fnjetfv3m2
+  - is-01m9q12vypy3hqn0wrc74rge0q
+  - is-01m9q12wwqyz7km87b0dcqj1dj
 created_at: 2026-12-13T03:46:52.892Z
-updated_at: 2026-12-13T04:28:49.721Z
+updated_at: 2026-12-13T06:22:47.191Z
 ---
 Owner request of 2026-12-13: resume the full intake including all recent GitHub issues. Sweep of 2026-12-13 at main 0c7c343063. Compute cap: none set by the owner for this pass; replays run only where the source prices them at minutes, others get validation beads (runbook stage 4). Kingbird not checked: kingbird.myphotos.cc denied by this session's network policy. Session branch claude/beautiful-cori-g8xpf8.
