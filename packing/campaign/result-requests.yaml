@@ -43068,7 +43068,7 @@ issues:
       calls consistent with a refinement of the same arrangement. He claims neither
       optimality nor a leaderboard rank, and asks that T-285's credits (Evan Daniel, Doğa
       Özden and Joost de Winter) be retained.
-    read_through: '2026-12-13T05:16:22Z'
+    read_through: '2026-12-13T06:15:01Z'
     results:
     - key: n199-rational-certificate
       claim: >-
@@ -43078,8 +43078,16 @@ issues:
         1.479977652137E-3 below T-285 and below T-285 contracted to first contact.
       source: body
       not_registered: >-
-        Triage is pending. The attachment is pinned and not yet retained, and neither the
-        packing nor any of the source's checkers has been reviewed or run here.
+        Triage is pending and the attachment is pinned, not retained. The stage 4 review
+        of 13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md, receipts
+        in packing/resources/web/de-winter-1218-review-2026-12-13/) accepts the bound,
+        its ten findings all notes: a clean-room checker decided both data forms in
+        exact rational arithmetic, all 19,701 pairs apart by two methods and every wall
+        slack positive, and devtools.measure_identity finds a new arrangement, not T-285
+        refined, so option D does not arise. The source's programs were replayed. The
+        import waits on the owner's decisions on credit, rungs and the algebraic side
+        (think-8u9i).
       queued: true
       bead: think-8u9i
     - key: n199-algebraic-degree-88
@@ -43091,9 +43099,14 @@ issues:
         irreducible integer polynomial of degree 88 (upper-199/side-polynomial.json).
       source: body
       not_registered: >-
-        Triage is pending. The issue claims no separate bound from this packing, and
-        neither the system, the polynomial nor the source's programs for them has been
-        reviewed or run here.
+        Triage is pending. The stage 4 review of 13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md, receipts
+        in packing/resources/web/de-winter-1218-review-2026-12-13/) replayed the
+        source's check.py and freecheck.py, which pass, without examining their
+        argument, and measured the side polynomial: irreducible of degree 88, with one
+        root in the stated interval, 1.5613e-73 below the rational side. The issue
+        claims no separate bound from this packing; whether the algebraic side is
+        recorded is the owner's (think-8u9i).
       queued: true
       bead: think-8u9i
     beads: [think-8u9i]
@@ -43107,6 +43120,13 @@ issues:
       - result: n199-rational-certificate
       - result: n199-algebraic-degree-88
       beads: [think-8u9i]
+    - url: https://github.com/jlevy/squares/issues/1218#issuecomment-7667287064
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n199-rational-certificate
+      - result: n199-algebraic-degree-88
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Filing account: JoostdeWinter, which owns the source repository and opened #1042,
@@ -43591,7 +43611,7 @@ issues:
       as reported and does not supersede a stronger reported one, and asks that the
       original certificates' credits be kept. GPT-6.3 Astra (OpenAI) is named as having
       done the work.
-    read_through: '2026-12-13T05:16:15Z'
+    read_through: '2026-12-13T07:26:56Z'
     results:
     - key: n18-border-from-t367
       claim: >-
@@ -43600,9 +43620,14 @@ issues:
         issue gives the gain over the verified bound as 0.001774.
       source: body
       not_registered: >-
-        Triage is pending. The attachment is pinned, not retained, and neither the
-        derivation nor the source's checker has been reviewed or run here; only the
-        arithmetic against the case records was checked.
+        Triage is pending and the attachment is pinned, not retained. The stage 4 review
+        of 13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md,
+        receipts in packing/resources/web/de-winter-1222-review-2026-12-13/) accepts the
+        rows, all findings notes: each was derived again in exact arithmetic from main's
+        register with its strict or non-strict relation kept, both rules are sound, and
+        the source's verify_derived.py passes. Row 127 is superseded if #1228 is
+        imported (think-5rod).
       queued: true
       bead: think-5rod
     - key: deletion-from-t375
@@ -43617,9 +43642,14 @@ issues:
         1797459518711171/100000000000000 (318).
       source: body
       not_registered: >-
-        Triage is pending. The attachment is pinned, not retained, and neither the
-        derivation nor the source's checker has been reviewed or run here; only the
-        arithmetic against the case records was checked.
+        Triage is pending and the attachment is pinned, not retained. The stage 4 review
+        of 13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md,
+        receipts in packing/resources/web/de-winter-1222-review-2026-12-13/) accepts the
+        rows, all findings notes: each was derived again in exact arithmetic from main's
+        register with its strict or non-strict relation kept, both rules are sound, and
+        the source's verify_derived.py passes. Row 127 is superseded if #1228 is
+        imported (think-5rod).
       queued: true
       bead: think-5rod
     - key: border-from-t375
@@ -43633,9 +43663,14 @@ issues:
         1697459518711171/100000000000000 (318).
       source: body
       not_registered: >-
-        Triage is pending. The attachment is pinned, not retained, and neither the
-        derivation nor the source's checker has been reviewed or run here; only the
-        arithmetic against the case records was checked.
+        Triage is pending and the attachment is pinned, not retained. The stage 4 review
+        of 13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md,
+        receipts in packing/resources/web/de-winter-1222-review-2026-12-13/) accepts the
+        rows, all findings notes: each was derived again in exact arithmetic from main's
+        register with its strict or non-strict relation kept, both rules are sound, and
+        the source's verify_derived.py passes. Row 127 is superseded if #1228 is
+        imported (think-5rod).
       queued: true
       bead: think-5rod
     beads: [think-5rod]
@@ -43650,6 +43685,14 @@ issues:
       - result: deletion-from-t375
       - result: border-from-t375
       beads: [think-5rod]
+    - url: https://github.com/jlevy/squares/issues/1222#issuecomment-7668180556
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n18-border-from-t367
+      - result: deletion-from-t375
+      - result: border-from-t375
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43745,7 +43788,7 @@ issues:
       motions at the same side are allowed, with an explicit neighbourhood at 206. The
       results are local, no frontier change is requested, and the existing arrangement
       credits are to be kept. GPT-6.3 Astra is named as the AI assistance.
-    read_through: '2026-12-13T05:16:20Z'
+    read_through: '2026-12-13T07:46:04Z'
     results:
     - key: local-minima-22
       claim: >-
@@ -43756,8 +43799,17 @@ issues:
         11.800793726614962238505096 at 127 to 17.979230960383883266825440 at 307.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and neither the proofs
-        nor any of the source's checkers has been reviewed or run here.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
+        in packing/resources/web/de-winter-1223-review-2026-12-13/) finds nothing
+        against the argument, all findings notes: its own exact and interval programs
+        decide the configurations, packings and printed sides at 21 counts (304 replayed
+        only, think-usu0) and local minimality under independent motion at 147, 154,
+        175, 183, 199, 206, 211, 241, 262 and 306; the other eleven counts rest on
+        PROOF.md's second-order argument, read and replayed (think-3yut). At 261 and 303
+        the configurations lie below T-351 and T-278, which the issue does not claim;
+        whether they are recorded, and with which credit, is the owner's (think-1jzh).
       queued: true
       bead: think-1jzh
     - key: n206-explicit-neighbourhood
@@ -43768,8 +43820,14 @@ issues:
         cannot decrease the side 14.860158663391903236691650 (rounded up).
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and neither the proofs
-        nor any of the source's checkers has been reviewed or run here.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
+        in packing/resources/web/de-winter-1223-review-2026-12-13/) read
+        UNRESTRICTED206.md and replayed unrestricted206.py, which passes, and found the
+        radius it uses correct; no independent program decides the box yet (think-k9ui).
+        Local minimality at 206 itself is decided by the review's first-order route
+        (think-1jzh).
       queued: true
       bead: think-1jzh
     - key: n55-n71-n304-side-polynomials
@@ -43783,9 +43841,13 @@ issues:
         left open.
       source: source
       not_registered: >-
-        Triage is pending. A claim of the archive that the issue does not make; the
-        archive is pinned, not retained, and nothing in it has been reviewed or run
-        here. Whether it is imported with this issue or on its own is for the import.
+        Triage is pending and the archive is pinned, not retained. A claim of the
+        archive that the issue does not make: the stage 4 review of 13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
+        in packing/resources/web/de-winter-1223-review-2026-12-13/) replayed its
+        programs, each of which printed its record, without reviewing them, and
+        recommends a separate import on the author's ISSUE-polynomials.md, which is the
+        owner's (think-1jzh).
       queued: true
       bead: think-1jzh
     - key: n55-six-function-minimax
@@ -43796,9 +43858,13 @@ issues:
         local question at 55 open.
       source: source
       not_registered: >-
-        Triage is pending. A claim of the archive that the issue does not make; the
-        archive is pinned, not retained, and nothing in it has been reviewed or run
-        here. Whether it is imported with this issue or on its own is for the import.
+        Triage is pending and the archive is pinned, not retained. A claim of the
+        archive that the issue does not make: the stage 4 review of 13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
+        in packing/resources/web/de-winter-1223-review-2026-12-13/) replayed its
+        programs, each of which printed its record, without reviewing them, and
+        recommends a separate import on the author's ISSUE-polynomials.md, which is the
+        owner's (think-1jzh).
       queued: true
       bead: think-1jzh
     - key: five-minimal-polynomials-rederived
@@ -43809,9 +43875,13 @@ issues:
         41), citing #639. The archive claims no priority for them.
       source: source
       not_registered: >-
-        Triage is pending. A claim of the archive that the issue does not make; the
-        archive is pinned, not retained, and nothing in it has been reviewed or run
-        here. Whether it is imported with this issue or on its own is for the import.
+        Triage is pending and the archive is pinned, not retained. A claim of the
+        archive that the issue does not make: the stage 4 review of 13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
+        in packing/resources/web/de-winter-1223-review-2026-12-13/) replayed its
+        programs, each of which printed its record, without reviewing them, and
+        recommends a separate import on the author's ISSUE-polynomials.md, which is the
+        owner's (think-1jzh).
       queued: true
       bead: think-1jzh
     beads: [think-1jzh, think-guq9, think-lgv0]
@@ -43828,6 +43898,16 @@ issues:
       - result: n55-six-function-minimax
       - result: five-minimal-polynomials-rederived
       beads: [think-1jzh]
+    - url: https://github.com/jlevy/squares/issues/1223#issuecomment-7668421197
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: local-minima-22
+      - result: n206-explicit-neighbourhood
+      - result: n55-n71-n304-side-polynomials
+      - result: n55-six-function-minimax
+      - result: five-minimal-polynomials-rederived
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
@@ -43942,7 +44022,7 @@ issues:
       T-380 review's K5 decision and the author's integer kernel, with a whole-board
       route offered. The issue names GPT-6.3 Astra for the search, proofs and
       verification.
-    read_through: '2026-12-13T05:16:14Z'
+    read_through: '2026-12-13T07:08:50Z'
     results:
     - key: n53-lower-76414514997-over-10000000000
       claim: >-
@@ -43952,9 +44032,15 @@ issues:
         7.6394514997.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The source states it decided by the r1185 checker on
-        the whole board, a run not yet made here.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
+        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
+        project's r1185, replayed at eight levels with --lowest 40, decides every cell
+        with receipts equal to the author's except CPU, and the review's own exact
+        programs decide the premises, the bin rule and the cover. The confirmation is
+        the same implementation the field was tuned against, and its rung is the owner's
+        (think-n0x7).
       queued: true
       bead: think-n0x7
     - key: n55-lower-7746855803-over-1000000000
@@ -43964,9 +44050,15 @@ issues:
         above T-362's 7746685803/1000000000.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The source states it decided by the r1185 checker on
-        the whole board, a run not yet made here.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
+        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
+        project's r1185, replayed at eight levels with --lowest 40, decides every cell
+        with receipts equal to the author's except CPU, and the review's own exact
+        programs decide the premises, the bin rule and the cover. The confirmation is
+        the same implementation the field was tuned against, and its rung is the owner's
+        (think-n0x7).
       queued: true
       bead: think-n0x7
     - key: n56-lower-78210940767-over-10000000000
@@ -43976,9 +44068,15 @@ issues:
         above T-362's 78210490767/10000000000.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The source states it decided by the r1185 checker on
-        the whole board, a run not yet made here.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
+        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
+        project's r1185, replayed at eight levels with --lowest 40, decides every cell
+        with receipts equal to the author's except CPU, and the review's own exact
+        programs decide the premises, the bin rule and the cover. The confirmation is
+        the same implementation the field was tuned against, and its rung is the owner's
+        (think-n0x7).
       queued: true
       bead: think-n0x7
     - key: n57-lower-78878343113-over-10000000000
@@ -43988,9 +44086,15 @@ issues:
         T-362's 78873343113/10000000000.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The source states it decided by the r1185 checker on
-        the whole board, a run not yet made here.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
+        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
+        project's r1185, replayed at eight levels with --lowest 40, decides every cell
+        with receipts equal to the author's except CPU, and the review's own exact
+        programs decide the premises, the bin rule and the cover. The confirmation is
+        the same implementation the field was tuned against, and its rung is the owner's
+        (think-n0x7).
       queued: true
       bead: think-n0x7
     - key: n58-lower-7951799-over-1000000
@@ -44000,9 +44104,15 @@ issues:
         7951759/1000000.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The source states it decided by the r1185 checker on
-        the whole board, a run not yet made here.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
+        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
+        project's r1185, replayed at eight levels with --lowest 40, decides every cell
+        with receipts equal to the author's except CPU, and the review's own exact
+        programs decide the premises, the bin rule and the cover. The confirmation is
+        the same implementation the field was tuned against, and its rung is the owner's
+        (think-n0x7).
       queued: true
       bead: think-n0x7
     - key: n161-lower-128655784261-over-10000000000
@@ -44013,10 +44123,12 @@ issues:
         #1221's 12.8647584261.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. By default the source decides it from the T-380
-        review's K5 decision and its own integer kernel on the new gaps; its --direct
-        route runs the r1185 checker on the whole board, a run the source did not make.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
+        in packing/resources/web/de-winter-1224-review-2026-12-13/) decides the premises
+        and finds no gap, but nothing decides this bound yet: the whole-board run is
+        held on think-u5ps, and which route at 161 and 188 is the owner's (think-n0x7).
       queued: true
       bead: think-n0x7
     - key: n188-lower-346640057-over-25000000
@@ -44026,10 +44138,12 @@ issues:
         0.0011 above T-380's 346612557/25000000 and 97/100000 above #1221's 13.86463228.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. By default the source decides it from the T-380
-        review's K5 decision and its own integer kernel on the new gaps; its --direct
-        route runs the r1185 checker on the whole board, a run the source did not make.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
+        in packing/resources/web/de-winter-1224-review-2026-12-13/) decides the premises
+        and finds no gap, but nothing decides this bound yet: the whole-board run is
+        held on think-u5ps, and which route at 161 and 188 is the owner's (think-n0x7).
       queued: true
       bead: think-n0x7
     - key: n217-lower-743259-over-50000
@@ -44039,9 +44153,13 @@ issues:
         above T-375's 1486261/100000 and 109/100000 above #1220's 14.86409.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The source states it decided by the r1185 checker on
-        the whole board, a run not yet made here.
+        Triage is pending and the archive is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
+        in packing/resources/web/de-winter-1224-review-2026-12-13/) decides the premises
+        and finds no gap, but nothing decides this bound yet: the whole-board run is
+        held on think-35wp; PROOF.md's rounding argument for this board was found
+        correct with room (think-n0x7).
       queued: true
       bead: think-n0x7
     beads: [think-n0x7, think-35wp, think-u5ps]
@@ -44061,6 +44179,19 @@ issues:
       - result: n188-lower-346640057-over-25000000
       - result: n217-lower-743259-over-50000
       beads: [think-n0x7]
+    - url: https://github.com/jlevy/squares/issues/1224#issuecomment-7667956926
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n53-lower-76414514997-over-10000000000
+      - result: n55-lower-7746855803-over-1000000000
+      - result: n56-lower-78210940767-over-10000000000
+      - result: n57-lower-78878343113-over-10000000000
+      - result: n58-lower-7951799-over-1000000
+      - result: n161-lower-128655784261-over-10000000000
+      - result: n188-lower-346640057-over-25000000
+      - result: n217-lower-743259-over-50000
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -44196,7 +44327,7 @@ issues:
       centre cells with no gaps, and that the package also holds a separate certificate
       at 6.57885 with the original masses and an optional faster area calculation.
       GPT-6.3 Astra is named as having done the search and the verification.
-    read_through: '2026-12-13T05:16:17Z'
+    read_through: '2026-12-13T07:08:51Z'
     results:
     - key: n38-lower-329-50
       claim: >-
@@ -44210,8 +44341,14 @@ issues:
         certificate the record does not hold.
       source: body
       not_registered: >-
-        Triage is pending. The zip is pinned, not retained, and neither the field nor
-        any program of the package has been reviewed or run here.
+        Triage is pending and the zip is pinned, not retained. The stage 4 review of 13
+        December (docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md,
+        receipts in packing/resources/web/de-winter-1225-review-2026-12-13/) finds no
+        gap: this project's r1185 at eight levels with --lowest 40 decides all 144 cells
+        with receipts equal to the author's except CPU, the least core value is
+        reproduced exactly, and the thin accepted bound is the stopping rule, not the
+        margin. The confirmation is the same implementation the field was tuned against,
+        and its rung is the owner's (think-hret).
       queued: true
       bead: think-hret
     - key: n38-lower-131577-20000
@@ -44224,8 +44361,14 @@ issues:
         and 23/20000 below this issue's 329/50, which supersedes it if both stand.
       source: body
       not_registered: >-
-        Triage is pending. The zip is pinned, not retained, and neither the field nor
-        any program of the package has been reviewed or run here.
+        Triage is pending and the zip is pinned, not retained. The stage 4 review of 13
+        December (docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md,
+        receipts in packing/resources/web/de-winter-1225-review-2026-12-13/) finds no
+        gap: this project's r1185 at eight levels with --lowest 40 decides all 144 cells
+        with receipts equal to the author's except CPU, the least core value is
+        reproduced exactly, and the thin accepted bound is the stopping rule, not the
+        margin. The confirmation is the same implementation the field was tuned against,
+        and its rung is the owner's (think-hret).
       queued: true
       bead: think-hret
     beads: [think-hret]
@@ -44239,6 +44382,13 @@ issues:
       - result: n38-lower-329-50
       - result: n38-lower-131577-20000
       beads: [think-hret]
+    - url: https://github.com/jlevy/squares/issues/1225#issuecomment-7667957103
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n38-lower-329-50
+      - result: n38-lower-131577-20000
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -44517,7 +44667,7 @@ issues:
       would close the case. The issue asks for independent review of the C++ geometric
       reductions and names GPT-6.3 Astra (OpenAI) for the proof and software and Claude
       (Anthropic) for the replay and audit.
-    read_through: '2026-12-13T05:16:21Z'
+    read_through: '2026-12-13T06:47:26Z'
     results:
     - key: n20-optimality
       claim: >-
@@ -44531,8 +44681,17 @@ issues:
         five rows of four.
       source: body
       not_registered: >-
-        Triage is pending. The folder is pinned, not retained, and neither the proof nor
-        any of the source's programs has been reviewed or run here.
+        Triage is pending and the folder is pinned, not retained. The stage 4 review of
+        13 December
+        (docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md,
+        receipts in packing/resources/web/de-winter-1227-review-2026-12-13/) does not
+        decide s(20) = 5 and holds it, with no blocking finding: it decided the base
+        cover, the orbit census, the 58 path steps on the supplied enclosures and the
+        corner inequalities with its own programs, and the source's full replay passes,
+        but the reductions from 8,400 bijections to 62 branches, the enclosures and the
+        16 geometric closures rest on the producer's C++ alone (F7, major). Validation
+        is held on think-ck36, think-65z0, think-4wb2 and think-xja2; whether
+        registration waits for think-ck36 is the owner's (think-uu1r).
       queued: true
       bead: think-uu1r
     beads: [think-uu1r]
@@ -44545,6 +44704,12 @@ issues:
       reported:
       - result: n20-optimality
       beads: [think-uu1r]
+    - url: https://github.com/jlevy/squares/issues/1227#issuecomment-7667691021
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n20-optimality
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
@@ -44658,7 +44823,7 @@ issues:
       deductions from the coverage estimates, which are checked externally. Credit is
       asked for Hakan Karakus, building on Hosono and de Winter; ChatGPT and Codex
       assisted.
-    read_through: '2026-12-13T05:16:16Z'
+    read_through: '2026-12-13T07:26:55Z'
     results:
     - key: n37-strict
       claim: >-
@@ -44669,8 +44834,13 @@ issues:
         0.00214.
       source: body
       not_registered: >-
-        Triage is pending. The source is pinned at f87a048, not retained, and neither
-        the measures, the checkers nor the Lean modules have been reviewed or run here.
+        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
+        review of 13 December
+        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
+        in packing/resources/web/karakus-1228-review-2026-12-13/) finds the argument
+        sound, all findings notes, and decided s(37) > 13/2 with this project's
+        clean-room r1185 checker (121 of 121 cells); the source's verify.sh also passes
+        (think-rm6v).
       queued: true
       bead: think-rm6v
     - key: finite-strict-bounds
@@ -44684,8 +44854,13 @@ issues:
         known.
       source: body
       not_registered: >-
-        Triage is pending. The source is pinned at f87a048, not retained, and neither
-        the measures, the checkers nor the Lean modules have been reviewed or run here.
+        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
+        review of 13 December
+        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
+        in packing/resources/web/karakus-1228-review-2026-12-13/) decided 67 with this
+        project's clean-room r1185 checker and the premises of the other thirteen
+        measures exactly; their capture is replayed with the source's checker only, and
+        the clean-room runs are held on think-tjm1 (think-rm6v).
       queued: true
       bead: think-rm6v
     - key: half-integer-theorem
@@ -44699,8 +44874,15 @@ issues:
         105, 127, 151, 177, 205, 235, 267 and 301.
       source: body
       not_registered: >-
-        Triage is pending. The source is pinned at f87a048, not retained, and neither
-        the measures, the checkers nor the Lean modules have been reviewed or run here.
+        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
+        review of 13 December
+        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
+        in packing/resources/web/karakus-1228-review-2026-12-13/) finds the argument
+        sound, with no blocking, major or minor finding: k = 6 and 8 are decided, the
+        array facts, savings, totals and integrality step for k >= 12 are checked
+        exactly, and the argument was worked through by hand, while the corner and wall
+        tests rest on the source's replay (held on think-t4at) and the Lean statements
+        were read only (think-iie2) (think-rm6v).
       queued: true
       bead: think-rm6v
     - key: half-integer-gain
@@ -44712,8 +44894,13 @@ issues:
         1/1470.
       source: body
       not_registered: >-
-        Triage is pending. The source is pinned at f87a048, not retained, and neither
-        the measures, the checkers nor the Lean modules have been reviewed or run here.
+        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
+        review of 13 December
+        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
+        in packing/resources/web/karakus-1228-review-2026-12-13/) decides the arithmetic
+        and the envelope of Theorem 6 and worked the shift bound WallGains through by
+        hand, finding it sound; no program checks it (F5), and the fine-array tile tests
+        are replayed only (think-rm6v).
       queued: true
       bead: think-rm6v
     - key: deletion-entries
@@ -44723,8 +44910,13 @@ issues:
         s(270) > 16.5 + 1/1386 (267); s(302) to s(304) > 17.5 + 1/1470 (301).
       source: body
       not_registered: >-
-        Triage is pending. The source is pinned at f87a048, not retained, and neither
-        the measures, the checkers nor the Lean modules have been reviewed or run here.
+        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
+        review of 13 December
+        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
+        in packing/resources/web/karakus-1228-review-2026-12-13/) decides these entries
+        given the theorem's values, and all lie above both lower bounds on main. Six
+        further consequences (155, 181, 209, 239, 271, 305) are not in the issue, and
+        whether they are recorded is the owner's (think-rm6v).
       queued: true
       bead: think-rm6v
     - key: border-entries
@@ -44737,8 +44929,13 @@ issues:
         and j^2 + 13 follow by deletion or from 268 and 269.
       source: body
       not_registered: >-
-        Triage is pending. The source is pinned at f87a048, not retained, and neither
-        the measures, the checkers nor the Lean modules have been reviewed or run here.
+        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
+        review of 13 December
+        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
+        in packing/resources/web/karakus-1228-review-2026-12-13/) decides these entries
+        given the theorem's values, and all lie above both lower bounds on main. Six
+        further consequences (155, 181, 209, 239, 271, 305) are not in the issue, and
+        whether they are recorded is the owner's (think-rm6v).
       queued: true
       bead: think-rm6v
     - key: half-integer-rectangles
@@ -44833,6 +45030,17 @@ issues:
       - result: slicing-estimate
       - result: goebel-thirteen-tiles
       beads: [think-rm6v]
+    - url: https://github.com/jlevy/squares/issues/1228#issuecomment-7668180393
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n37-strict
+      - result: finite-strict-bounds
+      - result: half-integer-theorem
+      - result: half-integer-gain
+      - result: deletion-entries
+      - result: border-entries
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0
