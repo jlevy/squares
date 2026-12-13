@@ -1,0 +1,298 @@
+{
+  "zip1": {
+    "archive": "Thirty-Squares-Public.zip",
+    "size": 528621,
+    "sha256": "fd80ed4ba1dc24e2024cdb5dc07bf12cc14a929d41e58da1ab8584511ecb8d7b",
+    "file_count": 32,
+    "files": [
+      {
+        "path": "bound/notices/SQUARES_PROJECT_LICENSE.txt",
+        "size": 22045,
+        "sha256": "37e843e6f72de34505f3d361b4c74f2556dcf634610672ec270b0cff77ebeb21"
+      },
+      {
+        "path": "bound/notices/DE_WINTER_LICENSE.txt",
+        "size": 1072,
+        "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+      },
+      {
+        "path": "bound/notices/HOSONO_LICENSE.txt",
+        "size": 1064,
+        "sha256": "c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904"
+      },
+      {
+        "path": "bound/check.cpp",
+        "size": 6911,
+        "sha256": "b378ed1bddeeb7b5663d06e3af4bccdb29ae490f5050e0ed427dbe001cc007a1"
+      },
+      {
+        "path": "bound/README.md",
+        "size": 6264,
+        "sha256": "251c92efd2044cab406e910e7cdefae922045ffaeea6cff3bc653dbb383c8522"
+      },
+      {
+        "path": "bound/angles.json",
+        "size": 47058,
+        "sha256": "855a34762f7158cdfaaedd1cd92d3e751cb4bd3866894ff479357763d6f1975e"
+      },
+      {
+        "path": "bound/measure.json",
+        "size": 30597,
+        "sha256": "1d4a33fa7950bfc566210c7ccd5cc16e0b35ae17d52ef518ab570c3039a0deb7"
+      },
+      {
+        "path": "bound/reference/replay.py",
+        "size": 1589,
+        "sha256": "72a63aad1be88ad61b505527aba469c449cb9b29143766ed4fbf6584029bcbef"
+      },
+      {
+        "path": "bound/reference/gram.cpp",
+        "size": 8987,
+        "sha256": "97ba749fb59c0fb967244c6969c7e30fd1746d409a193ce1b8231aff1d37022a"
+      },
+      {
+        "path": "bound/verify.py",
+        "size": 3212,
+        "sha256": "3c6e189ebc645e5934ec7097675917034f8daa21e4f6533bd21e3b34db7808b7"
+      },
+      {
+        "path": "bound/Thirty-Squares-Note.pdf",
+        "size": 144121,
+        "sha256": "468a789ff5b29a390b1086c758076856b3c8225865efec377c1183dac271486f"
+      },
+      {
+        "path": "bound/standalone.log",
+        "size": 221,
+        "sha256": "888760a70c9ad14d28b7f516201cccfedb360cf8ff08d5aab37e9b80e2341ea1"
+      },
+      {
+        "path": "bound/controls.log",
+        "size": 118,
+        "sha256": "09953555fe7db30fc3516e650972790590873ad5392431914249c488a8179de7"
+      },
+      {
+        "path": "bound/controls.py",
+        "size": 1482,
+        "sha256": "120cad16273daf2dae9e364c704314ec4b313aa8a0eb4ff9d9259f492aa551e6"
+      },
+      {
+        "path": "bound/audit.csv",
+        "size": 182349,
+        "sha256": "e3c6ec9003b7e7ea7d08555bb26437a35429d65a5aeb564e374449e569b996c3"
+      },
+      {
+        "path": "bound/SHA256SUMS",
+        "size": 1251,
+        "sha256": "4d43762f866069dca40010574d6c473f35d276df7a1b47028e3d95227bebcd09"
+      },
+      {
+        "path": "README.md",
+        "size": 2823,
+        "sha256": "8d9b041341d74578967c29180eb5afc5e6c9f1dd33c5515793e8ff2819432f96"
+      },
+      {
+        "path": "fast/README.md",
+        "size": 3976,
+        "sha256": "3d44f54370c68dff6ba72a4a5f04308ebf8971de1d567963d4948c60afb72373"
+      },
+      {
+        "path": "fast/Thirty-Squares-Two-Results.pdf",
+        "size": 96709,
+        "sha256": "863cdd1236f989f1f37704db95005b154183315fc753e0ef655cb6f2c381b961"
+      },
+      {
+        "path": "fast/run_all.py",
+        "size": 679,
+        "sha256": "927c3c33d8c104b34d5375452b9c230b78763a1e28374e8a461ae6eb9ea5c433"
+      },
+      {
+        "path": "fast/replay.log",
+        "size": 779,
+        "sha256": "e17d8dcc20f059feae0f9873ce27a8e236c4be90174aa9b17d4407cc4e113d3d"
+      },
+      {
+        "path": "fast/barrier.py",
+        "size": 2688,
+        "sha256": "7fb0db75390a586d7fc1729e9243e19890a063b1b614488c0ce3c27dbdf13955"
+      },
+      {
+        "path": "fast/check.py",
+        "size": 2274,
+        "sha256": "ac4006ad36c5a70ec441ea77cca12a364b7627c170850438252a419229286ae2"
+      },
+      {
+        "path": "fast/recheck.py",
+        "size": 2722,
+        "sha256": "8bfbf9bf024c181d4cd2c0fd041ca1cba2c242f881a0a6f6038d6ad4d7a04814"
+      },
+      {
+        "path": "fast/charges.json",
+        "size": 45348,
+        "sha256": "7573ae98899d3c7ed57693e040a7817ea6e550b4694bd1aca3e9fe601984b267"
+      },
+      {
+        "path": "fast/family.py",
+        "size": 2692,
+        "sha256": "967e0286c1d5b749c35777c9e0f1555b3fe49395c858ca67a81a51d9684967c1"
+      },
+      {
+        "path": "fast/SHA256SUMS",
+        "size": 711,
+        "sha256": "fb240be605c97d43565213d59126296a401eabdfec780e556acadd3181bd01c4"
+      },
+      {
+        "path": "Projection-Note.md",
+        "size": 6091,
+        "sha256": "1fc25c1120f7d731afba2ce77c4c1a99cc33545f3d4c1fe0697bade94cf0dae5"
+      },
+      {
+        "path": "projection_test.py",
+        "size": 1397,
+        "sha256": "caf2fd30ab171abb7161e653c8799b7a4074d5be00b82c7e9bdce7ec10edd1d0"
+      },
+      {
+        "path": "public/01-Puzzle.png",
+        "size": 87283,
+        "sha256": "bd536de01e60f2c55ffb4b8f94c7603db40a93e1a582385fb7310d56fa02dc68"
+      },
+      {
+        "path": "public/02-Overlap.png",
+        "size": 113340,
+        "sha256": "d020b50163ee567c5a51421f7e41ff32b90b6d4ad90c861e6a63bc79f4bd2d68"
+      },
+      {
+        "path": "public/Explainer.md",
+        "size": 2563,
+        "sha256": "fbe79a550890fae98621448cb92cf3c32e9ecce317b2f1353697d46b8114c433"
+      }
+    ]
+  },
+  "zip2": {
+    "archive": "Frontier-30-58952.zip",
+    "size": 235112,
+    "sha256": "7864ad7a0a9b37a3ed670387b8bed65f879f3082610e670c2f1d9edbbdac6f38",
+    "file_count": 24,
+    "files": [
+      {
+        "path": "alternate.log",
+        "size": 271,
+        "sha256": "25761f073c218e796b93ef76aba49bd7b40c99792c9fbe83c1a89b3cddd4a952"
+      },
+      {
+        "path": "notices/SQUARES_PROJECT_LICENSE.txt",
+        "size": 22045,
+        "sha256": "37e843e6f72de34505f3d361b4c74f2556dcf634610672ec270b0cff77ebeb21"
+      },
+      {
+        "path": "notices/DE_WINTER_LICENSE.txt",
+        "size": 1072,
+        "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+      },
+      {
+        "path": "notices/HOSONO_LICENSE.txt",
+        "size": 1064,
+        "sha256": "c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904"
+      },
+      {
+        "path": "limit/check.log",
+        "size": 228,
+        "sha256": "f9db6ed0b56737cd59bb1a2c91c89c4db9d9cceb72764b4aeefb29f6e9b86b2d"
+      },
+      {
+        "path": "limit/reverse.py",
+        "size": 2236,
+        "sha256": "25c8ebf910718a8895264ecfc73565592682f726bc1204576c8346bfbeb9ff37"
+      },
+      {
+        "path": "limit/obstruction.json",
+        "size": 47592,
+        "sha256": "c775a10d60aba19660b6e071a54c142fcf8d91f9d8c18e9018c9b90ee51d3978"
+      },
+      {
+        "path": "limit/reverse.log",
+        "size": 186,
+        "sha256": "75e87eedb51289b67e6462ee4a515c3c4091745f8aaf55809e0b3380380cff6e"
+      },
+      {
+        "path": "limit/check_limit.py",
+        "size": 2921,
+        "sha256": "5144675fbf36e5c5212868a879c688ec24721ceac46689f55dce5ec233a46ecd"
+      },
+      {
+        "path": "check.cpp",
+        "size": 6911,
+        "sha256": "b378ed1bddeeb7b5663d06e3af4bccdb29ae490f5050e0ed427dbe001cc007a1"
+      },
+      {
+        "path": "README.md",
+        "size": 5960,
+        "sha256": "6334a74dadf8373d99a9f792e94558442f6c154118d7e5e6c5a9e7077f084040"
+      },
+      {
+        "path": "angles.json",
+        "size": 62022,
+        "sha256": "7906db1881a453839c9742f2e19b4f49bdd0e59bd95e4818a09c9b9efc104944"
+      },
+      {
+        "path": "measure.json",
+        "size": 30842,
+        "sha256": "81b8345448623ada76bdb235efaec39008b4482b673be0eb9bacaaac17d04437"
+      },
+      {
+        "path": "reference/gram.cpp",
+        "size": 8987,
+        "sha256": "97ba749fb59c0fb967244c6969c7e30fd1746d409a193ce1b8231aff1d37022a"
+      },
+      {
+        "path": "reference/batch.cpp",
+        "size": 9158,
+        "sha256": "7cde1a1fae4953eda5c08cacc7c8426f4afb47801341413e148054f1a6bafef1"
+      },
+      {
+        "path": "replay.log",
+        "size": 257,
+        "sha256": "3545bbdc7dd5ed7af8499cb4ac67c89fa47843b131fb18c73780b5934aca3c99"
+      },
+      {
+        "path": "verify.py",
+        "size": 3210,
+        "sha256": "5065a5450395ad00060a865e990996a34e5dcc8c18972af893d28543cd313dba"
+      },
+      {
+        "path": "audit.py",
+        "size": 4598,
+        "sha256": "64f1f0289196f0b28778d55327af015500dbfbe294c979987851d9e038d8af76"
+      },
+      {
+        "path": "Frontier-30-58952.pdf",
+        "size": 147446,
+        "sha256": "74fba86743a124e89c6172eb4e8c5fb21898b769c1eef3c734294969b52705b6"
+      },
+      {
+        "path": "controls.log",
+        "size": 118,
+        "sha256": "09953555fe7db30fc3516e650972790590873ad5392431914249c488a8179de7"
+      },
+      {
+        "path": "controls.py",
+        "size": 1482,
+        "sha256": "120cad16273daf2dae9e364c704314ec4b313aa8a0eb4ff9d9259f492aa551e6"
+      },
+      {
+        "path": "audit.csv",
+        "size": 94065,
+        "sha256": "d00ee8c9b018164821eef70eef981ea0d6abe7e7bfaa4bf141273e768931899d"
+      },
+      {
+        "path": "trace.log",
+        "size": 843,
+        "sha256": "a7e6df141e14f39a1603de30871d70416ef269dfcc0cd510374e5d8f98fb302d"
+      },
+      {
+        "path": "SHA256SUMS",
+        "size": 1947,
+        "sha256": "f6818075e2bd6e6ccf50509224dfc5947ebc6eed816330926fd1f98a1fba1f13"
+      }
+    ]
+  }
+}
