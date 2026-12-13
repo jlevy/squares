@@ -5,8 +5,8 @@ title: "Import Joost de Winter: s(199) <= 14.613209875632, 1.48e-3 below T-285, 
 kind: task
 status: in_progress
 priority: 2
-version: 4
-delegate: lane-t1213e
+version: 5
+delegate: lane-r1218
 labels:
   - result-import
 dependencies: []
@@ -14,7 +14,7 @@ parent_id: is-01m9pr5dtw637pszqr5yva7z0k
 hold: null
 hold_until: null
 created_at: 2026-12-13T03:47:37.043Z
-updated_at: 2026-12-13T04:14:23.882Z
+updated_at: 2026-12-13T04:27:44.053Z
 started_at: 2026-12-13T03:49:10.217Z
 ---
 Issue 1218 (account JoostdeWinter, 2026-12-12T07:14Z). attachments/upper-199.zip. Source JoostdeWinter/square-packing, head 97eaa74bf7f18730136682ca3f39b1ca7aecb27d at the 2026-12-13 sweep. Triage pending (stage 1), epic think-gvta.
