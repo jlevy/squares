@@ -173,7 +173,9 @@ T-261, T-124, T-363 and T-364 and the data retained for T-261 (F10).
 
 **Not read.** The reviews of T-261 (23 October), T-363 and T-364 (6 December), and
 `attachments/exact-sides-11.zip`, which the archive cites for the earlier receipts at 55
-and 71.
+and 71. The construction histories that the archive’s README links on squaremath.org
+were not opened: this session’s network reaches GitHub and PyPI only, and no claim
+reviewed here rests on them.
 
 The polynomial claims at 55, 71 and 304, the minimax at 55 and the five minimal
 polynomials are claims of the archive that the issue does not make.
