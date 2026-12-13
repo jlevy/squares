@@ -1,0 +1,378 @@
+{
+ "repo": "hk-clone/repo",
+ "commit": "f87a04859c27c63857464c8253254f3d59316ed0",
+ "files": [
+  {
+   "path": "papers/how-little-can-half-a-unit-cost.pdf",
+   "blob": "f74b56c6c0588a8ab587f0aed770657bed457a2e",
+   "bytes": 285522,
+   "sha256": "00d209b4bbd05809812bcdaf362befb2eda7cc17901cf77f783561d36a573a00",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "papers/how-little-can-half-a-unit-cost.tex",
+   "blob": "fb29ddf1bbafd27cf8e90fcbb47fbf62b109ef45",
+   "bytes": 29674,
+   "sha256": "7f73f9a8ace32913addae5c5c0b33b0da25caa08bda5c84361be85fc64605cee",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/104.txt",
+   "blob": "043962e9939f67fbceb54c6ae68f8569709fe85a",
+   "bytes": 83421,
+   "sha256": "4371d6480298c5eb5f8ecd6780adaf583fa45ffb8da1fdc2d869d8ae76b4d84b",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/105.txt",
+   "blob": "72e5a9be3daebd10ff4158a004fa23ee704d907a",
+   "bytes": 154765,
+   "sha256": "ff284b0729ae3774309d30ed2e6eaf260dd4b1d5464fb9ffa038b1d8ba0377bb",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/127.txt",
+   "blob": "de6f32e692ebf8631784f6967e8b7561b426fb01",
+   "bytes": 115327,
+   "sha256": "c37cbbb35e68e6ce659a054a7fb41ca340e5c43fa395d8b888d71d099e69f174",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/37.txt",
+   "blob": "52559c666f27a733de92727afaa80372edaaed17",
+   "bytes": 73955,
+   "sha256": "55943c6c3b647e4f4023ce6bf2a0174766f2c8efff7a78357efbb30e6ebcbf15",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/42.txt",
+   "blob": "de6c7d0527b362c83209c2fdfa1569173e710937",
+   "bytes": 173307,
+   "sha256": "26e8d267aad1eae06b383f97ca95b599398e7d1971e45934d392e63a0c931794",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/50.txt",
+   "blob": "78de917d07fb683a9e77b7ce9f15af50c7f4931d",
+   "bytes": 62495,
+   "sha256": "1c096b8b428e7bfb591ad8795be17465c68d6e286776982eaa4d6e2cc7ce1ea8",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/51.txt",
+   "blob": "743bc3f5de3acf53a68c76fc582ceaea926096d2",
+   "bytes": 161672,
+   "sha256": "acfd86352d1650b4bbea6bbd85e4b4bd34ab5f905f7d1e29f71bc9e889649bcb",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/65.txt",
+   "blob": "084f9bfae7385e43578dc88ddc202d533e3ffec2",
+   "bytes": 237609,
+   "sha256": "66c236ce16ad19b5c506f3494cd2bb0d155022420054e1de5e6e233b096da897",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/66.txt",
+   "blob": "8b152791628bfa431e945a79de01250ef7e57e56",
+   "bytes": 80898,
+   "sha256": "03331436e5c2603a37554adfaa3be407feb991d46fba6b3ca196acb44447232f",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/67.txt",
+   "blob": "b7ee3491cd523caa72156df352e0854c45e54491",
+   "bytes": 139670,
+   "sha256": "ff20c9a826d71ff93f400eab76d0505664d70b7413f3a59a25da8075287e5983",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/74.txt",
+   "blob": "787341a1ad1f05c1381e628988da203fde0d4cf3",
+   "bytes": 107109,
+   "sha256": "61f66255514f7d7190114b5bccfaa8092ca642bc17d5a134f89e45f0639995cc",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/83.txt",
+   "blob": "dba8242c81faf42454716eb6a19bfab7b657b284",
+   "bytes": 151825,
+   "sha256": "4c768be59e490b0afac396f2752369a58aef9c26a2f8e794a70375e28fc8928d",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/84.txt",
+   "blob": "512336913573951041fb4978832c3f23cc03c255",
+   "bytes": 92536,
+   "sha256": "aa16638cf2bf067aba78ecfad73e8ecfd76581929217c4f13082183e1eac386b",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/85.txt",
+   "blob": "74296252af15f446667fe9741c197a7895612683",
+   "bytes": 93927,
+   "sha256": "1b8486496fd1ca5f84667bb333f970aa58525ac6337d87785c41007e67ac52b6",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/finite/93.txt",
+   "blob": "ce5acbab32bfd5dd076d06b0144a6bc64abe22b3",
+   "bytes": 52268,
+   "sha256": "029799c87d670f326d03e23ed2c8c76634bc5586ed7f1b375e029ba7cd7a66b4",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/Export.lean",
+   "blob": "6ebb29a5cec016632ff62282c6ecb7d5a64b6d43",
+   "bytes": 257,
+   "sha256": "95514ced53c6e08687a3b2a97f656a9646b8ada89d129142f3378226c8ce131d",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/PROVENANCE.md",
+   "blob": "b0d8214d7cb63353a001ab72af28e96618705846",
+   "bytes": 5498,
+   "sha256": "95100fda6dc8236556c33a128b722a30ba253b6b701d97062c25342a04ee9f64",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/README.md",
+   "blob": "61d4abf0918a42ba3e21e1cd5b15bf638060b095",
+   "bytes": 8455,
+   "sha256": "58b573dd9add4bc9476fe9304692b89fd5740418c8820c3b2b972c49b12eac61",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/coverage.cpp",
+   "blob": "3cddb706609e901a74b77b33e2aeff6bfb314acd",
+   "bytes": 14361,
+   "sha256": "d85431b61ec571cdd184acb0949b6fde2c1b874dbfb60a8984d44e20b5b138aa",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/field16.txt",
+   "blob": "4151aa4503937acd7e79e876de6db39fc98e2f5b",
+   "bytes": 160490,
+   "sha256": "0d51d5ce17a7559b904197557af0a518a72f648fd5c7bb664f47959f46229ed7",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/field8.txt",
+   "blob": "e6d3957ec556fd962fe20c5f4d38f0bdb7fa812e",
+   "bytes": 13477,
+   "sha256": "94e261d43be41abe0e0b2a4c9ee910a6a0574380460f940d651fb60de27248f9",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/data/survey.csv",
+   "blob": "de3f5f421ccc784a7fd5e8cfcde05510d2db4251",
+   "bytes": 1905,
+   "sha256": "8f3427d44e65e020bbd33aee2140875f4876df439933e31f5814e0945ab4ba89",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/finite.py",
+   "blob": "52860af3565d5b83088f15e7925563b800480365",
+   "bytes": 3030,
+   "sha256": "a6c2bd3d8a24b80a5fc23e41e608fcdaaab8ba6ab583c6b389c2bf0f1bc777e3",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/geometry.py",
+   "blob": "75090489796f3c231a581252f71ff09df17f07ba",
+   "bytes": 3526,
+   "sha256": "2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/inputs.txt",
+   "blob": "a0419d963b5cceeb2ce9e0cf9fadc82b90998629",
+   "bytes": 712,
+   "sha256": "c04426812458474294a264650db247b5a305903f630f6aef51a193df0ee5f111",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/periodic.py",
+   "blob": "e41dec2c4a66a283f720949e4b0b734a65c418e8",
+   "bytes": 4815,
+   "sha256": "d227eb0ad5d01ebdc97e34a1cc83d818d219784733ae6f3e6f54e890bbdcadf3",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/verify.py",
+   "blob": "c7232bb12ecb0ff03dc9d64d3bd63c8083ad83c4",
+   "bytes": 1830,
+   "sha256": "b7e8e26c1842001cf713f304ec81ae11f98df96d21f71afcdc7f1b0a52bedb6a",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/verify.sh",
+   "blob": "9f72ca909896465e3ef38aa2c72b72d31af02e24",
+   "bytes": 90,
+   "sha256": "a075d1c85611fcd7f4babf436d619f36f4c42e2f4f92b056dcd3eb39cac2f6d6",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/external/square-packing/wall.cpp",
+   "blob": "d49db84c9378d79e3f6614efc917e7b9334a52d3",
+   "bytes": 4347,
+   "sha256": "9c503803063067c622c56dca2f4df4c4fadfb150e791957a738c4f40f0e514a5",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite.lean",
+   "blob": "c55f2cfacc81a482a5d742f38dfc5febf8e981f2",
+   "bytes": 310,
+   "sha256": "6ec3519bd23043a1066e7375224c1d3794258140fc58ed08448dbe41dbbc9ced",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Clamping.lean",
+   "blob": "05e73d86aebae7e66a1d1e1a07065344fd32a1b7",
+   "bytes": 5427,
+   "sha256": "99314ce87ed8bef8fd9ad6ca104669b2a672c41040f72533fe6e0d50a51cc19f",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Endpoints.lean",
+   "blob": "f11014394eecac8a809625d46d9acf45421a5ebd",
+   "bytes": 4810,
+   "sha256": "08686dbcbe522165f5835616fe3ee87b013207674fc8cb683abb85d197eb9200",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Envelope.lean",
+   "blob": "f6a30488cf4b2ac1fa710aff97b176e1047acd9e",
+   "bytes": 2699,
+   "sha256": "b4190ac433f9832fe988e8b3b64f834fd56d57e6966284d3a0afb332d0e073aa",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Goebel.lean",
+   "blob": "7c4eca6ae8434917c56c49d4d50b85bf2ba00d6a",
+   "bytes": 8134,
+   "sha256": "c7be87898e4e585dc43cad6af0f1953c976d198e0d6defc36aae35760b8acb94",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Goebel/Bounds.lean",
+   "blob": "d9e196471b3ca59b99fc081320b31a47cd6348ee",
+   "bytes": 4017,
+   "sha256": "7094766f2c12ee93ba9b55b986724651ed78e7a74a465ce2348645f71bc87eb6",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Goebel/Elbow.lean",
+   "blob": "d52dba154266ea1071c41b1714be363a9484fb5a",
+   "bytes": 9076,
+   "sha256": "fa3fdaf3e9671fb4aefb6f8eec14d1e6847a24ff189754d51a364acbcfb99f6b",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Goebel/Frame.lean",
+   "blob": "5894e19f8b5e057bf96dd596cc24a583234f0075",
+   "bytes": 5317,
+   "sha256": "efd1f9a197b539e47f977a46a2cc26ffc11c2ad5fc1f89ab72f5813183fb3be2",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Goebel/Segment.lean",
+   "blob": "7d784553d655fd2407bfb50758f0df73134c2cf9",
+   "bytes": 8420,
+   "sha256": "830f9e6ad9ece0f9daaa90b794e87958b3393a859783bba52144cd3846b051a2",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Grid.lean",
+   "blob": "37a5d02bc9c3949d36de2c3bd664a177db8bed85",
+   "bytes": 4593,
+   "sha256": "5a1f00f98c098b847f49b8de681f7b2f73512f6a9427ca3c572e4d1ea2a08c38",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/HalfIntegers.lean",
+   "blob": "4a8380e258bbc0cd1c83ccc42e2b4c538e3ab052",
+   "bytes": 3190,
+   "sha256": "85c70cd8d989edd4c47646bc0a756e3254c1790c31ac628f2fa937f1df30e886",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Measure.lean",
+   "blob": "cd052c0778d721eee5053bdcd120b7bad2b814ee",
+   "bytes": 3519,
+   "sha256": "82253698a2137731be5d2163a7f5f11cdd553823ab8afcbe703c741200b39324",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Periodic.lean",
+   "blob": "d29a93af9a43072fac4a3ce8d788ca3d7460d336",
+   "bytes": 5134,
+   "sha256": "f4e44c6490da4f5ae9e7ab2ce34a19bff4e033b909f7d9fd24af58c1b88c14fa",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/Rectangles.lean",
+   "blob": "b88f559c2d969a0f8cca3a20376a10ff194ff5f3",
+   "bytes": 2802,
+   "sha256": "cbbf3c36da9faaba06e0d96f75438aae0c1a1bf602576776d55984138b81472f",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/TileBounds.lean",
+   "blob": "dd4052a5c17d542b2496ab17b4580d447335ac8d",
+   "bytes": 3744,
+   "sha256": "3e048b39891b1ea4da8f248268b16a6d7f9c5ec0e1a5047d2976cb6ddc2c8794",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "SquarePacking/Finite/WallSpacing.lean",
+   "blob": "e304d4bf4aa1c7dd5fff7d4a59fa093f1bc53ffd",
+   "bytes": 3924,
+   "sha256": "89ea2159ad0279416729c2a06c49ba9986862e2b004ac10731a1a67c033d38b9",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "lake-manifest.json",
+   "blob": "370e16f2939dbb4d273815bb7b3dd18f0990c92d",
+   "bytes": 3152,
+   "sha256": "5a74e8b8e20dce2b7734918a13289e4921529a2d69b82526806786818d4c5fcb",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "lakefile.toml",
+   "blob": "457e8a57f29e4b6c3e4b191be154eb609dc28a32",
+   "bytes": 954,
+   "sha256": "7ff6da90ed36ec0957f22f89ddef5e49767e9bdd48ae386679b791a7d039ed26",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "lean-toolchain",
+   "blob": "00f848359b1cdaf7c12cd6b7acc5b4364752e154",
+   "bytes": 25,
+   "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/Axioms.lean",
+   "blob": "5ec85629dd456fe48503698530983b1e29f65206",
+   "bytes": 116836,
+   "sha256": "2ef7752d682ebf2f54daaacd2bfe1ebfd06b494d2e3744d009f4eaf7ea0f4a49",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/Imports.lean",
+   "blob": "22474caf4ff6f9dc8c5d63f652b4df8304a3e724",
+   "bytes": 3106,
+   "sha256": "bf137bb5a6694853f123586a3b0d72a7d7446280aeee542b1d03a883e6ce1a27",
+   "matches_triage_pin": true
+  },
+  {
+   "path": "verification/Signatures.lean",
+   "blob": "49041041051e9839fffb141c2e69c86628a004bb",
+   "bytes": 13889,
+   "sha256": "2fe43f372a2ed443bd080102159a6d4e812d64a4e0561bf0d6bb64698c5c265b",
+   "matches_triage_pin": true
+  }
+ ],
+ "all_match": true
+}

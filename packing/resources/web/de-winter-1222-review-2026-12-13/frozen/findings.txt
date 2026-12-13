@@ -1,0 +1,49 @@
+Lane r1228 (issue 1222): findings, frozen before the archive's README.md,
+derived-lower-bounds.csv and verify_derived.py were opened, and before any earlier review
+of issue 1222 or of the two rules was read. Written 2026-12-13 UTC from out/derive-1222.json.
+
+Subject: issue 1222's table of 21 rows (body retained as programs/issue-1222.json). The
+archive JoostdeWinter/square-packing@97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+attachments/lower-derived-21.zip is not yet opened.
+
+1. All 21 rows reproduced exactly by r1222_derive.py against main at 0c7c343063.
+   Count rule: 13 deletion rows (t = 0) with m <= n; 8 border rows (t = 1) with
+   m = n + 2k + 1 exactly, k = floor(sqrt n) (18, 117, 140, 165, 192, 221, 252, 285).
+   Every premise is the source count's verified lower bound on main, and every stated
+   bound equals that premise minus t exactly (rationals; 4 + (1/2)sqrt 2 at 18 by
+   exact surd arithmetic).
+2. Relations kept: 11 strict rows (140, 164, 165, 191, 221, 251, 252, 284, 285, 319,
+   320), each from a '>' row of T-375's claims-final.csv (163, 190, 250, 283, 318) whose
+   endpoint is the case record's; 9 non-strict rows from '>=' rows of the same file
+   (115, 125, 138, 148, 219); the row at 18 from 27, a closed count on main (verified
+   lower = verified upper = 5 + (1/2)sqrt 2, evidence E-n027-wlo2-1130-replay), so
+   s(27) >= 5 + sqrt(2)/2 holds as an equality and the non-strict sign is right.
+3. Against the register on main: every bound is above its target's verified lower
+   bound and below its verified upper bound; every bound is below its target's
+   reported lower bound, so the table raises the verified lane only, as the issue says.
+   Gains over the verified lower bound run from 0.001774 (18) to 0.139687 (116), and
+   each matches the issue's gain column to its six places.
+4. Supersession: issue 1228 claims s(127) > 23/2 (reviewed in this lane), which would
+   supersede row 127 (s(127) >= 112847/10000) if imported. No other count is shared
+   by the two issues.
+5. The two rules re-derived: deletion needs only that s is nondecreasing; the border
+   needs L >= k (true by area, L >= sqrt n >= k), so the t by (k + t) grid above and the
+   k by t grid to the right fit in [0, L + t]^2, are disjoint from each other and from
+   [0, L]^2, and add (k + t)^2 - k^2 squares; a strict premise stays strict because the
+   minimum side is attained. Sound as stated in the issue.
+6. Controls (programs/plan.md): 117 from 139 at t = 1 refused by the count rule; 116
+   from 115 with the sign made strict refused by the relation; 116 from 115 with the
+   bound raised by 1e-12 refused by the exact comparison. 3 of 3 as stated.
+7. Did not go to plan. (a) The self-test, before the checker freeze, found that the
+   surd comparison could not decide two equal values written with different radicands;
+   radicands are now normalized to squarefree integers. (b) After the freeze, on the
+   subject, the frozen checker took the relation at 27 from T-375's own claims-final row
+   ('>' at 565532001/100000000), which T-367's exact value supersedes on main, and
+   refused row 18 on that ground. The relation now comes from claims-final.csv only when
+   its endpoint is the case record's verified lower bound, and is '>=' for a closed
+   count; the amendment is marked in the program and its digest is in
+   frozen/checker-amended-digests.txt. The frozen checker's run is kept as
+   out/derive-1222-frozen-checker.json (20 rows accepted, row 18 refused for that
+   reason only).
+
+Compute: under 2 CPU-seconds.

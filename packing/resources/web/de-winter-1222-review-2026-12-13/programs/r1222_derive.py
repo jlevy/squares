@@ -204,16 +204,24 @@ def check_row(row: dict[str, object], root: Path, finals: dict[int, tuple[str, Q
     assert isinstance(prem, Surd)
     out["premise_exact_form"] = src["verified_lower_bound"]["exact_form"]  # type: ignore[index]
     out["premise_evidence"] = src["verified_lower_bound"]["evidence"]  # type: ignore[index]
-    if m in finals:
-        rel, end = finals[m]
-        out["premise_relation"] = rel
-        out["claims_final_is_case_record"] = compare(Surd(end), prem) == 0
-    elif m == 27:
-        out["premise_relation"] = ">="  # T-367: s(27) = 5 + sqrt(2)/2, an equality
-        out["claims_final_is_case_record"] = None
+    # Amended after the checker freeze (see the packet README): the frozen version took
+    # the relation from claims-final.csv whenever the source count had a row there, and at
+    # 27 that row is T-375's own '>' bound, superseded on main by T-367's exact value. The
+    # relation now comes from claims-final.csv only when its endpoint is the case record's
+    # verified lower bound, and is '>=' when the count is closed (its verified lower bound
+    # equals its verified upper bound, so s(m) is that value).
+    src_vu = src["verified_upper_bound_surd"]
+    out["claims_final_row"] = [finals[m][0], tok(finals[m][1])] if m in finals else None
+    out["claims_final_is_case_record"] = compare(Surd(finals[m][1]), prem) == 0 if m in finals else None
+    if m in finals and out["claims_final_is_case_record"] is True:
+        out["premise_relation"] = finals[m][0]
+        out["premise_relation_from"] = "claims-final.csv, endpoint equal to the case record"
+    elif isinstance(src_vu, Surd) and compare(prem, src_vu) == 0:
+        out["premise_relation"] = ">="
+        out["premise_relation_from"] = "closed count: verified lower bound equals verified upper bound"
     else:
         out["premise_relation"] = None
-        out["claims_final_is_case_record"] = None
+        out["premise_relation_from"] = None
     out["bound_is_premise_minus_t"] = compare(prem - Q(t), bound) == 0
     out["relation_kept"] = out["premise_relation"] == row["relation"]
     tgt = case(root, n)
@@ -237,7 +245,7 @@ def check_row(row: dict[str, object], root: Path, finals: dict[int, tuple[str, Q
     keys = ["count_rule", "bound_is_premise_minus_t", "relation_kept", "above_verified_lower", "below_verified_upper", "gain_matches_issue"]
     if t >= 1:
         keys.append("source_is_n_plus_2k_plus_1")
-    out["ok"] = all(out[key] is True for key in keys) and out["claims_final_is_case_record"] in (True, None)
+    out["ok"] = all(out[key] is True for key in keys)
     return out
 
 
