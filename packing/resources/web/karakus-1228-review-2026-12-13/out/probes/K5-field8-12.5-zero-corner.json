@@ -1,0 +1,177 @@
+{
+ "program": "r1228_assemble.py",
+ "field": "field8.txt",
+ "field_sha256": "94e261d43be41abe0e0b2a4c9ee910a6a0574380460f940d651fb60de27248f9",
+ "K": 8,
+ "a": "25/2",
+ "b": "25/2",
+ "beta": "7/10000",
+ "zero_corner": true,
+ "beta_zero": false,
+ "periods": [
+  2,
+  2
+ ],
+ "tiling_ok": true,
+ "total": "1845103/40000",
+ "ab_minus_sigma": "1509981283081/10000000000",
+ "total_is_ab_minus_sigma": false,
+ "central_at_least_one": true,
+ "probe": {
+  "poses": 40000,
+  "near_walls": 6.25,
+  "least_sampled_estimate": 0.0007,
+  "descents": 40,
+  "least_descended_estimate": 0.0007,
+  "exact": [
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "45933301/48806677",
+     "156779527/69210395"
+    ],
+    "tangent": "696575/802973",
+    "degrees": 81.8829447109122,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "63283313/61036472",
+     "504190623/49969858"
+    ],
+    "tangent": "115033/263901",
+    "degrees": 47.10424666069979,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "71800660/65275397",
+     "124243981/62046681"
+    ],
+    "tangent": "221629/457773",
+    "degrees": 51.66752521435664,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "16114323/14460112",
+     "245368686/98448233"
+    ],
+    "tangent": "528076/767453",
+    "degrees": 69.06286844621093,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "65853995/52175787",
+     "89223266/25040225"
+    ],
+    "tangent": "51984/350369",
+    "degrees": 16.878734075454155,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "60713719/39907414",
+     "109912631/24709287"
+    ],
+    "tangent": "391222/647607",
+    "degrees": 62.27268664282307,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "142165575/91522166",
+     "33570835/3357787"
+    ],
+    "tangent": "80957/636427",
+    "degrees": 14.498805668122042,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "120382123/73544722",
+     "46482541/50192201"
+    ],
+    "tangent": "229919/621164",
+    "degrees": 40.623277976097036,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "159561671/67340737",
+     "900791761/83931928"
+    ],
+    "tangent": "251268/613247",
+    "degrees": 44.56113765956069,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "55395531/22714340",
+     "80805775/43155032"
+    ],
+    "tangent": "15740/52433",
+    "degrees": 33.418738222761405,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "111110289/42378892",
+     "232291111/60408665"
+    ],
+    "tangent": "282479/909106",
+    "degrees": 34.522311349981784,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   },
+   {
+    "estimate": 0.0007,
+    "centre": [
+     "83307121/31003050",
+     "608160889/73642238"
+    ],
+    "tangent": "153985/721957",
+    "degrees": 24.08021728824266,
+    "exact": "7/10000",
+    "exact_float": 0.0007,
+    "below_one": true
+   }
+  ],
+  "least_exact": 0.0007,
+  "any_exact_below_one": true,
+  "seconds": 16.0
+ },
+ "seed": 1228
+}

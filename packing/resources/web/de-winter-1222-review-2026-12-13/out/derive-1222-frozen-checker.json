@@ -1,0 +1,721 @@
+{
+ "program": "r1222_derive.py",
+ "rows": 21,
+ "all_ok": false,
+ "strict_rows": [
+  140,
+  164,
+  165,
+  191,
+  221,
+  251,
+  252,
+  284,
+  285,
+  319,
+  320
+ ],
+ "deletion_rows": [
+  116,
+  126,
+  127,
+  139,
+  149,
+  150,
+  164,
+  191,
+  220,
+  251,
+  284,
+  319,
+  320
+ ],
+ "border_rows": [
+  18,
+  117,
+  140,
+  165,
+  192,
+  221,
+  252,
+  285
+ ],
+ "above_reported": [],
+ "least_gain": 0.0017737011865475243,
+ "greatest_gain": 0.13968689761678355,
+ "checked": [
+  {
+   "n": 18,
+   "m": 27,
+   "t": 1,
+   "k": 4,
+   "relation": ">=",
+   "bound": "4 + 1/2*sqrt(2)",
+   "border_capacity": 27,
+   "count_rule": true,
+   "source_is_n_plus_2k_plus_1": true,
+   "premise_exact_form": "5 + (1/2)sqrt(2)",
+   "premise_evidence": [
+    "E-n027-wlo2-1130-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": false,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": false,
+   "target_verified_lower": "117633327/25000000",
+   "target_verified_lower_evidence": [
+    "E-de-winter-1042-lower-replay"
+   ],
+   "target_reported_lower": "(7/2) + (1/2)sqrt(7)",
+   "target_verified_upper": "(7/2) + (1/2)sqrt(7)",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.0017737011865475243,
+   "gain_matches_issue": true,
+   "ok": false
+  },
+  {
+   "n": 116,
+   "m": 115,
+   "t": 0,
+   "k": 10,
+   "relation": ">=",
+   "bound": "1375175/125616",
+   "count_rule": true,
+   "premise_exact_form": "1375175/125616",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(116 - floor(sqrt(116)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "11",
+   "target_verified_upper": "11",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.13968689761678355,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 117,
+   "m": 138,
+   "t": 1,
+   "k": 10,
+   "relation": ">=",
+   "bound": "1099921/100405",
+   "border_capacity": 138,
+   "count_rule": true,
+   "source_is_n_plus_2k_plus_1": true,
+   "premise_exact_form": "1200326/100405",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(117 - floor(sqrt(117)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "11",
+   "target_verified_upper": "11",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.09868529770645314,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 126,
+   "m": 125,
+   "t": 0,
+   "k": 11,
+   "relation": ">=",
+   "bound": "112847/10000",
+   "count_rule": true,
+   "premise_exact_form": "112847/10000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "281/25",
+   "target_verified_lower_evidence": [
+    "E-grotex-1116-derived-lower-exact-verify"
+   ],
+   "target_reported_lower": "11313323850997974097849202861841/1000000000000000000000000000000",
+   "target_verified_upper": "11742640687119285146522492579501/1000000000000000000000000000000",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.0447,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 127,
+   "m": 125,
+   "t": 0,
+   "k": 11,
+   "relation": ">=",
+   "bound": "112847/10000",
+   "count_rule": true,
+   "premise_exact_form": "112847/10000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(127 - floor(sqrt(127)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "11371666575347155125075549070184/1000000000000000000000000000000",
+   "target_verified_upper": "11800793726614962238623103308879/1000000000000000000000000000000",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.002770673576087663,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 139,
+   "m": 138,
+   "t": 0,
+   "k": 11,
+   "relation": ">=",
+   "bound": "1200326/100405",
+   "count_rule": true,
+   "premise_exact_form": "1200326/100405",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(139 - floor(sqrt(139)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "12",
+   "target_verified_upper": "12",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.13009123340431816,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 140,
+   "m": 163,
+   "t": 1,
+   "k": 11,
+   "relation": ">",
+   "bound": "5978971774234513/500000000000000",
+   "border_capacity": 163,
+   "count_rule": true,
+   "source_is_n_plus_2k_plus_1": true,
+   "premise_exact_form": "6478971774234513/500000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(140 - floor(sqrt(140)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "12",
+   "target_verified_upper": "12",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.08912654756695325,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 149,
+   "m": 148,
+   "t": 0,
+   "k": 12,
+   "relation": ">=",
+   "bound": "122673/10000",
+   "count_rule": true,
+   "premise_exact_form": "122673/10000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "306/25",
+   "target_verified_lower_evidence": [
+    "E-wand125-linear-n145-1224-source-replay"
+   ],
+   "target_reported_lower": "12280426986747428503769608647693/1000000000000000000000000000000",
+   "target_verified_upper": "12707106781186547524527915429917/1000000000000000000000000000000",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.0273,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 150,
+   "m": 148,
+   "t": 0,
+   "k": 12,
+   "relation": ">=",
+   "bound": "122673/10000",
+   "count_rule": true,
+   "premise_exact_form": "122673/10000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(150 - floor(sqrt(150)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "12332869760395431422005289390505/1000000000000000000000000000000",
+   "target_verified_upper": "1277817459305203/100000000000000",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.009323983695152986,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 164,
+   "m": 163,
+   "t": 0,
+   "k": 12,
+   "relation": ">",
+   "bound": "6478971774234513/500000000000000",
+   "count_rule": true,
+   "premise_exact_form": "6478971774234513/500000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(164 - floor(sqrt(164)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "13",
+   "target_verified_upper": "13",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.11898086921596003,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 165,
+   "m": 190,
+   "t": 1,
+   "k": 12,
+   "relation": ">",
+   "bound": "3240709361539797/250000000000000",
+   "border_capacity": 190,
+   "count_rule": true,
+   "source_is_n_plus_2k_plus_1": true,
+   "premise_exact_form": "3490709361539797/250000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(165 - floor(sqrt(165)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "13",
+   "target_verified_upper": "13",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.08341904301924082,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 191,
+   "m": 190,
+   "t": 0,
+   "k": 13,
+   "relation": ">",
+   "bound": "3490709361539797/250000000000000",
+   "count_rule": true,
+   "premise_exact_form": "3490709361539797/250000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(191 - floor(sqrt(191)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "14",
+   "target_verified_upper": "14",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.11180752334049933,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 192,
+   "m": 219,
+   "t": 1,
+   "k": 13,
+   "relation": ">=",
+   "bound": "2123/152",
+   "border_capacity": 219,
+   "count_rule": true,
+   "source_is_n_plus_2k_plus_1": true,
+   "premise_exact_form": "2275/152",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(192 - floor(sqrt(192)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "14",
+   "target_verified_upper": "14",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.0786774241620106,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 220,
+   "m": 219,
+   "t": 0,
+   "k": 14,
+   "relation": ">=",
+   "bound": "2275/152",
+   "count_rule": true,
+   "premise_exact_form": "2275/152",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">=",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(220 - floor(sqrt(220)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "15",
+   "target_verified_upper": "15",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.1056986468128231,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 221,
+   "m": 250,
+   "t": 1,
+   "k": 14,
+   "relation": ">",
+   "bound": "14968490987757593/1000000000000000",
+   "border_capacity": 250,
+   "count_rule": true,
+   "source_is_n_plus_2k_plus_1": true,
+   "premise_exact_form": "15968490987757593/1000000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(221 - floor(sqrt(221)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "15",
+   "target_verified_upper": "15",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.0723109388696242,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 251,
+   "m": 250,
+   "t": 0,
+   "k": 15,
+   "relation": ">",
+   "bound": "15968490987757593/1000000000000000",
+   "count_rule": true,
+   "premise_exact_form": "15968490987757593/1000000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(251 - floor(sqrt(251)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "16",
+   "target_verified_upper": "16",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.09806483881819543,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 252,
+   "m": 283,
+   "t": 1,
+   "k": 15,
+   "relation": ">",
+   "bound": "1996559554799727/125000000000000",
+   "border_capacity": 283,
+   "count_rule": true,
+   "source_is_n_plus_2k_plus_1": true,
+   "premise_exact_form": "2121559554799727/125000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(252 - floor(sqrt(252)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "16",
+   "target_verified_upper": "16",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.06955463764845297,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 284,
+   "m": 283,
+   "t": 0,
+   "k": 16,
+   "relation": ">",
+   "bound": "2121559554799727/125000000000000",
+   "count_rule": true,
+   "premise_exact_form": "2121559554799727/125000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(284 - floor(sqrt(284)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "17",
+   "target_verified_upper": "17",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.09413708423861601,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 285,
+   "m": 318,
+   "t": 1,
+   "k": 16,
+   "relation": ">",
+   "bound": "1697459518711171/100000000000000",
+   "border_capacity": 318,
+   "count_rule": true,
+   "source_is_n_plus_2k_plus_1": true,
+   "premise_exact_form": "1797459518711171/100000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(285 - floor(sqrt(285)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "17",
+   "target_verified_upper": "17",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.06575610568977047,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 319,
+   "m": 318,
+   "t": 0,
+   "k": 17,
+   "relation": ">",
+   "bound": "1797459518711171/100000000000000",
+   "count_rule": true,
+   "premise_exact_form": "1797459518711171/100000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(319 - floor(sqrt(319)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "18",
+   "target_verified_upper": "18",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.08925653639800007,
+   "gain_matches_issue": true,
+   "ok": true
+  },
+  {
+   "n": 320,
+   "m": 318,
+   "t": 0,
+   "k": 17,
+   "relation": ">",
+   "bound": "1797459518711171/100000000000000",
+   "count_rule": true,
+   "premise_exact_form": "1797459518711171/100000000000000",
+   "premise_evidence": [
+    "E-de-winter-1060-lower-replay"
+   ],
+   "premise_relation": ">",
+   "claims_final_is_case_record": true,
+   "bound_is_premise_minus_t": true,
+   "relation_kept": true,
+   "target_verified_lower": "1/2 + sqrt(320 - floor(sqrt(320)) + 1/4)",
+   "target_verified_lower_evidence": [
+    "E-karakus-strip-lower",
+    "E-karakus-strip-measure-interval"
+   ],
+   "target_reported_lower": "18",
+   "target_verified_upper": "18",
+   "above_verified_lower": true,
+   "vs_reported_lower": "below",
+   "below_verified_upper": true,
+   "gain": 0.06052041984371139,
+   "gain_matches_issue": true,
+   "ok": true
+  }
+ ],
+ "controls": [
+  {
+   "control": "117 from 139 at t = 1",
+   "targeted_check": "count_rule",
+   "refused": true,
+   "failed_checks": [
+    "count_rule",
+    "source_is_n_plus_2k_plus_1",
+    "bound_is_premise_minus_t",
+    "relation_kept"
+   ]
+  },
+  {
+   "control": "116 from 115, sign made strict",
+   "targeted_check": "relation_kept",
+   "refused": true,
+   "failed_checks": [
+    "relation_kept"
+   ]
+  },
+  {
+   "control": "116 from 115, bound raised by 1e-12",
+   "targeted_check": "bound_is_premise_minus_t",
+   "refused": true,
+   "failed_checks": [
+    "bound_is_premise_minus_t"
+   ]
+  }
+ ],
+ "controls_all_refused": true
+}

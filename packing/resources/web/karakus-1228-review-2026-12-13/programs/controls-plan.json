@@ -1,0 +1,53 @@
+{
+ "lane": "r1228",
+ "written": "2026-12-13 about 04:45 UTC, before any program of the source was read",
+ "controls": [
+  {
+   "id": "K0",
+   "what": "Each measure converted to an r1185 field: its expanded total equals the header total exactly, and r1185's field and measure premises hold (inside the board, positive densities, symmetric, total below n).",
+   "expected": "premises true for all fifteen; a measure padded or cropped keeps symmetry"
+  },
+  {
+   "id": "K1",
+   "what": "n = 37: every mass times 35/37, so the total is about 35.0, below the 36 tiles of the 6 x 6 grid that fit at side 6.5; r1185 on the cell of the lowest estimate of the main run, levels 0 to 1, box budget 4000 a job.",
+   "expected": "not DECIDED (NOT_DECIDED or REFUTED): a sound checker cannot decide a false statement",
+   "kind": "must refuse"
+  },
+  {
+   "id": "K2",
+   "what": "n = 37: the board enlarged by 1/100 with the measure concentric (r1185 --pad 1/200), on the cell of the lowest estimate of the main run that touches a wall, levels 0 to 2.",
+   "expected": "not DECIDED; if decided, reported as a probe result, since a larger board is not certain to fail",
+   "kind": "probe"
+  },
+  {
+   "id": "K3",
+   "what": "Adapter self-tests: a synthetic measure padded (F < L) and cropped (F > L) keeps its rectangles concentric, symmetric and inside the board; a crop removes exactly the mass outside the board.",
+   "expected": "all pass",
+   "kind": "must pass"
+  },
+  {
+   "id": "K4",
+   "what": "Field facts on mutated synthetic arrays: one corner entry changed (symmetry), one wall entry changed (reversal), one unit added to the corner (saving), a wall row lowered below 1 (last row), one wall entry lowered (period mass and E_i).",
+   "expected": "each mutation refused by the check it targets",
+   "kind": "must refuse"
+  },
+  {
+   "id": "K5",
+   "what": "Probe liveness: field8 assembled at side 12.5 with the corner array set to zero.",
+   "expected": "a tile of exact mass below 1 found at a corner",
+   "kind": "must refuse"
+  },
+  {
+   "id": "K6",
+   "what": "field8 assembled at side 12.5 without the supplement (beta = 0), probed near the corners.",
+   "expected": "reported: the least exact mass found; no expectation stated",
+   "kind": "probe"
+  },
+  {
+   "id": "K7",
+   "what": "Arithmetic: the issue's 39 entries and the paper's six-case and twelve-case lists recomputed from their rules; a deliberately wrong row (s(181) from j = 13 with t = 2) refused by the border rule's count.",
+   "expected": "every stated entry reproduced; the wrong row refused",
+   "kind": "must pass and must refuse"
+  }
+ ]
+}

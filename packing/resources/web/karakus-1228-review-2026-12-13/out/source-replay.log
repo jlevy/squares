@@ -1,0 +1,63 @@
+# Lane r1228: the source's verify.sh, replayed after the findings freeze (2026-12-13 UTC)
+# Source: Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0, a git archive export in a directory of its own
+# Environment: env -i PATH=<one-link shim to CPython 3.14.7 as python3>:/usr/bin:/bin HOME=<scratch> TMPDIR=<scratch>;
+#   g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; 4 cores shared with other lanes, load average 7 to 19
+# Each run starts and ends with a UTC time; 'real' and 'user' are bash's time.
+
+## Run 1: bash verification/external/square-packing/verify.sh finite --n 37 --workers 2
+05:36:01Z
+PASS input arithmetic (15 local targets, 32 cited lower bounds)
+PASS n=37 L=6.5 roots 84 nodes 2655341 leaves 1436874 least 281474976964653 angular splits 223938
+
+real	3m15.960s
+user	2m34.192s
+sys	0m1.043s
+05:39:17Z
+
+## Run 2: bash verification/external/square-packing/verify.sh --workers 2
+## Stopped by the session's 30-minute limit on a background command at about 06:09:25Z,
+## during the corner traversal of field8.txt; it printed no timing. Every line it printed:
+05:39:25Z
+PASS input arithmetic (15 local targets, 32 cited lower bounds)
+PASS n=37 L=6.5 roots 84 nodes 2655341 leaves 1436874 least 281474976964653 angular splits 223938
+PASS n=42 L=6.8729 roots 84 nodes 2711411 leaves 1495092 least 281474976730978 angular splits 288762
+PASS n=50 L=7.4375 roots 84 nodes 2058845 leaves 1098135 least 281474977148897 angular splits 144997
+PASS n=51 L=7.5 roots 84 nodes 664684 leaves 336517 least 281474982749354 angular splits 8899
+PASS n=65 L=8.366602 roots 84 nodes 1088897 leaves 563468 least 281474976869517 angular splits 41346
+PASS n=66 L=8.445 roots 84 nodes 1204082 leaves 623799 least 281474979355353 angular splits 46305
+PASS n=67 L=8.5 roots 84 nodes 1130075 leaves 587208 least 281474977375242 angular splits 47586
+PASS n=74 L=8.8882 roots 84 nodes 907863 leaves 467853 least 281474977902787 angular splits 31133
+PASS n=83 L=9.383 roots 84 nodes 1105088 leaves 563325 least 281474977958728 angular splits 24012
+PASS n=84 L=9.45 roots 84 nodes 1951164 leaves 1030765 least 281474976844126 angular splits 117205
+PASS n=85 L=9.5 roots 84 nodes 1491282 leaves 775254 least 281474978716717 angular splits 63595
+PASS n=93 L=9.9 roots 84 nodes 1020040 leaves 525070 least 281474977862171 angular splits 31790
+PASS n=104 L=10.45 roots 84 nodes 2471745 leaves 1350558 least 281474976750284 angular splits 244292
+PASS n=105 L=10.5 roots 84 nodes 1263491 leaves 644907 least 281474977025873 angular splits 27714
+PASS n=127 L=11.5 roots 84 nodes 1865874 leaves 962798 least 281474976801784 angular splits 63413
+PASS 8 symmetry, strip mass and saving 52518716919/10000000000
+PASS low wall 42 levels 92422 boxes
+
+## Run 3: verify.sh half --workers 2, then verify.sh rectangles --workers 2
+== half start 06:09:52Z
+PASS input arithmetic (15 local targets, 32 cited lower bounds)
+PASS 8 symmetry, strip mass and saving 52518716919/10000000000
+PASS low wall 42 levels 92422 boxes
+PASS corner roots 84 nodes 10493121 leaves 5979631 least 281474976719282 angular splits 1513640
+PASS wall roots 82 nodes 2687703 leaves 1538642 least 281474976788604 angular splits 394193
+
+real	5m58.421s
+user	8m34.042s
+sys	0m2.059s
+== half end 06:15:50Z exit 0
+== rectangles start 06:15:50Z
+PASS input arithmetic (15 local targets, 32 cited lower bounds)
+PASS 16 symmetry, strip mass and saving 3680214120139/640000000000
+PASS wall envelope 649050539567/32000000000
+PASS low wall 116 levels 66234 boxes
+PASS corner roots 84 nodes 34653309 leaves 19201958 least 281474976710664 angular splits 3903919
+PASS wall roots 82 nodes 3218275 leaves 1793397 least 281474976778081 angular splits 373293
+
+real	12m8.196s
+user	16m6.414s
+sys	0m6.277s
+== rectangles end 06:27:58Z exit 0
