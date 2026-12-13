@@ -1,0 +1,12 @@
+start 175 2026-12-13T06:19:32Z
+ARCHIVE/main/algebraic/n175.json
+Contraction check 15 1.0260557892829973e-12 4.9487380772715496e-101
+PASS geometry 175 near pairs 1047 independent interval inequalities 560
+real 0.990 user 0.546 sys 0.103
+exit 175 0 end 2026-12-13T06:19:33Z
+start 206 2026-12-13T06:19:33Z
+ARCHIVE/main/algebraic/n206.json
+Contraction check 13 6.025360730187197e-14 4.881628355971423e-151
+PASS geometry 206 near pairs 1349 independent interval inequalities 471
+real 0.567 user 0.487 sys 0.056
+exit 206 0 end 2026-12-13T06:19:33Z

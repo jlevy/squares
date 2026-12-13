@@ -1,0 +1,11 @@
+start 2026-12-13T06:19:24Z
+  13 equations, degree <= 5, residual after preconditioning 4.88e-151, Lipschitz bound 3.81e-14
+  checked 21115 pairs and 824 wall inequalities
+  wall equalities 38 exact pair separations via contacts or shared coordinates 878
+  Wall chains 15
+  Independent angle model, rows 61 tilts 26
+  Minimum seed multiplier 0.0027498270594212663 weighted error bound 1.0137757868928581e-07
+  PASS. Local minimum with independent rotations for 206 squares
+  Half-angle tangent radius 1/100000000000 centre coordinate radius 1/1000000000
+real 4.637 user 0.960 sys 1.570
+exit 0 end 2026-12-13T06:19:29Z
