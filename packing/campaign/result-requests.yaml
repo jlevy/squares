@@ -43068,7 +43068,7 @@ issues:
       calls consistent with a refinement of the same arrangement. He claims neither
       optimality nor a leaderboard rank, and asks that T-285's credits (Evan Daniel, Doğa
       Özden and Joost de Winter) be retained.
-    read_through: '2026-12-12T07:14:07Z'
+    read_through: '2026-12-13T05:16:22Z'
     results:
     - key: n199-rational-certificate
       claim: >-
@@ -43098,7 +43098,15 @@ issues:
       bead: think-8u9i
     beads: [think-8u9i]
     answer_bead: think-8u9i
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1218#issuecomment-7666576146
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n199-rational-certificate
+      - result: n199-algebraic-degree-88
+      beads: [think-8u9i]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Filing account: JoostdeWinter, which owns the source repository and opened #1042,
@@ -43230,7 +43238,7 @@ issues:
       52.9999999999, its last step covering 3,640 angular intervals. GPT-6.3 Astra
       (OpenAI) is named as AI assistance. The same author's #1224, eight hours later,
       states a higher bound at 53.
-    read_through: '2026-12-12T07:15:09Z'
+    read_through: '2026-12-13T05:16:11Z'
     results:
     - key: n53-lower-76394514997-over-10000000000
       claim: >-
@@ -43246,7 +43254,14 @@ issues:
       bead: think-4zxf
     beads: [think-4zxf]
     answer_bead: think-4zxf
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1219#issuecomment-7666573960
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n53-lower-76394514997-over-10000000000
+      beads: [think-4zxf]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43333,7 +43348,7 @@ issues:
       216.9998681444622635, shipped as measure.json.gz, with a final boundary test over
       1,394 angular intervals. GPT-6.3 Astra (OpenAI) is named as AI assistance. The
       same author's #1224, eight hours later, states a higher bound at 217.
-    read_through: '2026-12-12T07:15:32Z'
+    read_through: '2026-12-13T05:16:12Z'
     results:
     - key: n217-lower-1486409-over-100000
       claim: >-
@@ -43349,7 +43364,14 @@ issues:
       bead: think-7ds5
     beads: [think-7ds5]
     answer_bead: think-7ds5
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1220#issuecomment-7666574143
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n217-lower-1486409-over-100000
+      beads: [think-7ds5]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43436,7 +43458,7 @@ issues:
       fields of #1185, which the T-380 review decided directly; total mass n - 1/10^9.
       GPT-6.3 Astra (OpenAI) is named as AI assistance. The same author's #1224, eight
       hours later, states higher bounds at both counts.
-    read_through: '2026-12-12T07:15:54Z'
+    read_through: '2026-12-13T05:16:13Z'
     results:
     - key: n161-lower-128647584261-over-10000000000
       claim: >-
@@ -43464,7 +43486,15 @@ issues:
       bead: think-ahhk
     beads: [think-ahhk]
     answer_bead: think-ahhk
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1221#issuecomment-7666574370
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n161-lower-128647584261-over-10000000000
+      - result: n188-lower-346615807-over-25000000
+      beads: [think-ahhk]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43561,7 +43591,7 @@ issues:
       as reported and does not supersede a stronger reported one, and asks that the
       original certificates' credits be kept. GPT-6.3 Astra (OpenAI) is named as having
       done the work.
-    read_through: '2026-12-12T07:17:35Z'
+    read_through: '2026-12-13T05:16:15Z'
     results:
     - key: n18-border-from-t367
       claim: >-
@@ -43610,7 +43640,16 @@ issues:
       bead: think-5rod
     beads: [think-5rod]
     answer_bead: think-5rod
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1222#issuecomment-7666574837
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n18-border-from-t367
+      - result: deletion-from-t375
+      - result: border-from-t375
+      beads: [think-5rod]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43706,7 +43745,7 @@ issues:
       motions at the same side are allowed, with an explicit neighbourhood at 206. The
       results are local, no frontier change is requested, and the existing arrangement
       credits are to be kept. GPT-6.3 Astra is named as the AI assistance.
-    read_through: '2026-12-12T09:53:36Z'
+    read_through: '2026-12-13T05:16:20Z'
     results:
     - key: local-minima-22
       claim: >-
@@ -43777,7 +43816,18 @@ issues:
       bead: think-1jzh
     beads: [think-1jzh, think-guq9, think-lgv0]
     answer_bead: think-1jzh
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1223#issuecomment-7666575681
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: local-minima-22
+      - result: n206-explicit-neighbourhood
+      - result: n55-n71-n304-side-polynomials
+      - result: n55-six-function-minimax
+      - result: five-minimal-polynomials-rederived
+      beads: [think-1jzh]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
@@ -43892,7 +43942,7 @@ issues:
       T-380 review's K5 decision and the author's integer kernel, with a whole-board
       route offered. The issue names GPT-6.3 Astra for the search, proofs and
       verification.
-    read_through: '2026-12-12T15:53:39Z'
+    read_through: '2026-12-13T05:16:14Z'
     results:
     - key: n53-lower-76414514997-over-10000000000
       claim: >-
@@ -43996,7 +44046,21 @@ issues:
       bead: think-n0x7
     beads: [think-n0x7, think-35wp, think-u5ps]
     answer_bead: think-n0x7
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1224#issuecomment-7666574632
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n53-lower-76414514997-over-10000000000
+      - result: n55-lower-7746855803-over-1000000000
+      - result: n56-lower-78210940767-over-10000000000
+      - result: n57-lower-78878343113-over-10000000000
+      - result: n58-lower-7951799-over-1000000
+      - result: n161-lower-128655784261-over-10000000000
+      - result: n188-lower-346640057-over-25000000
+      - result: n217-lower-743259-over-50000
+      beads: [think-n0x7]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -44132,7 +44196,7 @@ issues:
       centre cells with no gaps, and that the package also holds a separate certificate
       at 6.57885 with the original masses and an optional faster area calculation.
       GPT-6.3 Astra is named as having done the search and the verification.
-    read_through: '2026-12-12T20:09:10Z'
+    read_through: '2026-12-13T05:16:17Z'
     results:
     - key: n38-lower-329-50
       claim: >-
@@ -44166,7 +44230,15 @@ issues:
       bead: think-hret
     beads: [think-hret]
     answer_bead: think-hret
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1225#issuecomment-7666575233
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n38-lower-329-50
+      - result: n38-lower-131577-20000
+      beads: [think-hret]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -44290,7 +44362,7 @@ issues:
       the certificate and of the mathematical argument, names ChatGPT as having
       developed the methods, arguments, verification code and drafts, and offers a
       pinned repository if one is needed.
-    read_through: '2026-12-13T02:52:11Z'
+    read_through: '2026-12-13T05:16:19Z'
     results:
     - key: n30-lower-5.8945
       claim: >-
@@ -44334,7 +44406,16 @@ issues:
       bead: think-kk7y
     beads: [think-kk7y]
     answer_bead: think-kk7y
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1226#issuecomment-7666575484
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n30-lower-5.8945
+      - result: n30-lower-7369-1250-revision-2
+      - result: n30-restricted-rotation-supplement
+      beads: [think-kk7y]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Not checked at this read: the two attachments. The body's
@@ -44436,7 +44517,7 @@ issues:
       would close the case. The issue asks for independent review of the C++ geometric
       reductions and names GPT-6.3 Astra (OpenAI) for the proof and software and Claude
       (Anthropic) for the replay and audit.
-    read_through: '2026-12-12T20:19:15Z'
+    read_through: '2026-12-13T05:16:21Z'
     results:
     - key: n20-optimality
       claim: >-
@@ -44456,7 +44537,14 @@ issues:
       bead: think-uu1r
     beads: [think-uu1r]
     answer_bead: think-uu1r
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1227#issuecomment-7666575921
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n20-optimality
+      beads: [think-uu1r]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
@@ -44570,7 +44658,7 @@ issues:
       deductions from the coverage estimates, which are checked externally. Credit is
       asked for Hakan Karakus, building on Hosono and de Winter; ChatGPT and Codex
       assisted.
-    read_through: '2026-12-12T21:58:30Z'
+    read_through: '2026-12-13T05:16:16Z'
     results:
     - key: n37-strict
       claim: >-
@@ -44727,7 +44815,24 @@ issues:
       bead: think-rm6v
     beads: [think-rm6v]
     answer_bead: think-rm6v
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1228#issuecomment-7666575038
+      date: '2026-12-13'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n37-strict
+      - result: finite-strict-bounds
+      - result: half-integer-theorem
+      - result: half-integer-gain
+      - result: deletion-entries
+      - result: border-entries
+      - result: half-integer-rectangles
+      - result: seven-sixteenths-and-w9.9
+      - result: grid-threshold
+      - result: slicing-estimate
+      - result: goebel-thirteen-tiles
+      beads: [think-rm6v]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0

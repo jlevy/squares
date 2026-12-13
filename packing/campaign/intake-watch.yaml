@@ -3311,3 +3311,14 @@ repositories:
       commit's square-packing material until a packet pins it; the cube, hypercube and
       piercing material concerns no count of unit squares in a square and is described
       here for the owner. Apache-2.0 code, CC BY 4.0 papers and Markdown.
+  # The reply pass of the intake of 13 December 2026, after #1229 and #1230 merged.
+  - url: https://github.com/jlevy/squares
+    read_through: f0526b84829d394d6b8400a371d299b8fb103c1e
+    read_on: '2026-12-13'
+    note: >-
+      Main through #1230: the seven commits of 13 December past the 0c7c343 read. #1229
+      adds two facts to devtools.check_bootstrap (the default branch resolves; tbd is on
+      PATH) and a GitHub release route for uv, with tests and AGENTS.md's fresh-clone
+      section; it touches no record. #1230 enters issues #1218 to #1228 pending with
+      their watch reads and five no-public-change records. Neither registers a result,
+      and main retains all of it. Nothing to import.
