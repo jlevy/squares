@@ -39,11 +39,11 @@ from devtools.render_poster_n1024 import (
     POSTER_BOUND_DEGREE_GAP,
     POSTER_EXPLAINER_LINES,
     POSTER_GRID_MARKER_SIZE,
+    POSTER_INFO_MAX_SCALE,
     POSTER_OUTER_MARGIN,
     POSTER_PROBLEM_LINE_PITCH,
     POSTER_PROBLEM_SIZE,
     POSTER_REGULARIZATION_LINE,
-    POSTER_REGULARIZATION_LINES,
     POSTER_TITLE,
     POSTER_TITLE_SIZE,
     POSTER_TITLE_TRACKING,
@@ -60,6 +60,8 @@ from devtools.render_poster_n1024 import (
     SUMMARY_SMALL_SIZE,
     SUMMARY_SQUARE_STROKE,
     CairoUnavailableError,
+    PoseBundle,
+    build_info_block_plan,
     cairo_available,
     canonical_grid_shade_rects,
     canonical_grid_stroke_segments,
@@ -166,7 +168,7 @@ def test_layout_math_at_n1024_and_n324() -> None:
     assert layout_1024.width_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.height_pt < PDF_MAX_DIMENSION_PT
     assert layout_1024.fits_pdf_17_limit is True
-    assert layout_1024.info_scale == pytest.approx(1.75, abs=1e-6)
+    assert layout_1024.info_scale == pytest.approx(POSTER_INFO_MAX_SCALE, abs=1e-6)
     assert len(layout_1024.tiles) == 1024
     assert len(layout_1024.grid_markers) == 32
     assert len(layout_1024.row_layouts) == 31
@@ -659,17 +661,31 @@ def test_polished_poster_typography_badges_and_stroke_tapering(tmp_path: Path) -
     svg_path = tmp_path / "polished.svg"
     render_grouped_svg(bundle, layout, svg_path)
     svg_text = svg_path.read_text(encoding="utf-8")
+    svg_root = ET.fromstring(svg_text)
+    flat_text = " ".join("".join(el.itertext()) for el in svg_root.findall(f".//{SVG_NS}text"))
 
-    assert "Squares Project regularized views" in svg_text
+    assert "Squares Project regularized views" in flat_text
     assert "SQPB bundle" not in svg_text
-    assert "proved optimal" in svg_text
-    assert "exact value known" in svg_text
-    assert "only known numerically" in svg_text
-    assert "rigid (" in svg_text
+    assert "proved optimal" in flat_text
+    assert "exact value known" in flat_text
+    assert "only known numerically" in flat_text
+    assert "rigid (" in flat_text
     assert 'font-style="italic"' in svg_text
     assert POSTER_WEBSITE == "squaremath.org"
     assert 'data-feature="website"' in svg_text
-    assert POSTER_WEBSITE in svg_text
+    assert POSTER_WEBSITE in flat_text
+    assert 'data-feature="poster-subtitle"' not in svg_text
+    assert "= 1 to " not in flat_text
+    assert 'data-feature="credit-packings"' in svg_text
+    assert 'data-feature="credit-lower-bounds"' in svg_text
+    assert 'data-feature="credit-optimality"' in svg_text
+    assert 'data-feature="credit-formalizations"' in svg_text
+    assert "Best packings due to" in flat_text
+    assert "Lower bounds due to" in flat_text
+    assert "Optimality proofs due to" in flat_text
+    assert "Formalizations (" in flat_text
+    assert "Vlasenko" in flat_text
+    assert "chelokot" not in flat_text
     # Case 16 is a perfect 4x4 square tiling: O, =, and R badges.
     assert bundle.cases[15].badges == (("O", True), ("=", True), ("R", True))
     # Case 5 in the synthetic non-grid fixture has only_numerical badge `≈`.
@@ -694,6 +710,50 @@ def test_row_reference_frames_stroke_parity_fixed_opt_out_and_fixed_typography(
     website_node = root.find(f".//{SVG_NS}text[@data-feature='website']")
     assert website_node is not None
     assert website_node.text == "squaremath.org"
+    assert root.find(f".//{SVG_NS}text[@data-feature='poster-subtitle']") is None
+    stamp_node = root.find(f".//{SVG_NS}text[@data-feature='release-stamp']")
+    assert stamp_node is not None
+    assert stamp_node.text is not None
+    assert " in" not in stamp_node.text
+    assert "\u00d7" not in stamp_node.text
+    assert "\u00b7" not in stamp_node.text
+
+    # Swapped legend columns: visual/color/notation on the left, status badges on the right.
+    legend_group = root.find(f".//{SVG_NS}g[@data-feature='evidence-legend']")
+    assert legend_group is not None
+    legend_x_by_text: dict[str, float] = {}
+    for node in legend_group.findall(f"{SVG_NS}text[@data-feature='legend-label']"):
+        full_text = "".join(node.itertext())
+        legend_x_by_text[full_text] = float(node.attrib["x"])
+    left_visual_labels = [
+        x
+        for text, x in legend_x_by_text.items()
+        if any(
+            marker in text
+            for marker in (
+                "distinct tilt angles",
+                "full-side contacts",
+                "algebraic degree",
+                "recent result",
+            )
+        )
+    ]
+    right_status_labels = [
+        x
+        for text, x in legend_x_by_text.items()
+        if any(
+            marker in text
+            for marker in (
+                "proved optimal",
+                "exact value known",
+                "only known numerically",
+                "rigid (",
+            )
+        )
+    ]
+    assert len(left_visual_labels) == 4
+    assert len(right_status_labels) == 4
+    assert max(left_visual_labels) < min(right_status_labels)
 
     expected_stroke = f"{SUMMARY_CONTAINER_STROKE:g}"
     grid_ns = {1, 4, 9, 16, 25, 36}
@@ -896,19 +956,34 @@ def test_per_row_scaling_no_caption_or_info_block_collisions() -> None:
         <= row32_size
     )
 
-    # Corner info block (including row-reference legend + squaremath.org) clears every row.
+    # Corner info block (swapped legend + categorized credits + colophon) mirrors the
+    # triangle diagonal cleanly and clears every row by > 1,500 units.
+    stub_bundle = PoseBundle(
+        bundle_dir=Path(),
+        max_n=1024,
+        meta={},
+        cases=(),
+        shards=(),
+        palette=(),
+        palette_rgb=(),
+        grid_shades=(),
+        grid_shades_rgb=(),
+        grid_fill="#26735d",
+        data_date="2026-12-12",
+        bundle_sha256="0" * 64,
+        grid_cases=466,
+        non_grid_cases=558,
+        proved_optimal_cases=138,
+        total_squares=524_800,
+        exact_value_cases=621,
+        only_numerical_cases=403,
+        known_rigid_cases=36,
+    )
+    plan = build_info_block_plan(stub_bundle, layout, row_sizing=True)
     s = layout.info_scale
     left = layout.info_left
     top = layout.info_top
-    title_y = top + POSTER_TITLE_SIZE * s
     body_size = POSTER_BODY_SIZE * s
-    body_pitch = POSTER_BODY_LINE_PITCH * s
-    section_gap = body_size * 2.2
-    subtitle_y = title_y + body_pitch * 1.25
-    exp_y0 = subtitle_y + section_gap
-    legend_top_y = exp_y0 + 2 * POSTER_PROBLEM_LINE_PITCH * s + section_gap * 0.85
-    para_start = legend_top_y + 5 * body_pitch + section_gap * 0.9
-    y_bottom = para_start + 3 * (section_gap * 0.72) + 9 * body_pitch
 
     title_right = (
         left
@@ -919,28 +994,64 @@ def test_per_row_scaling_no_caption_or_info_block_collisions() -> None:
         left + text_width("".join(t for t, _ in line), POSTER_PROBLEM_SIZE * s)
         for line in POSTER_EXPLAINER_LINES
     )
-    para_right = left + text_width(POSTER_REGULARIZATION_LINES[0], body_size)
-    info_max_right = max(title_right, exp_right)
-
     dec_marker = Decimal(str(POSTER_GRID_MARKER_SIZE))
     _ml, marker1_top, _mr, _mb = (
         float(v) for v in atlas_print_font.ink_bounds(layout.grid_markers[0].label, dec_marker)
     )
     marker1_left_x = layout.grid_markers[0].center_x + marker1_top
 
-    for row in layout.row_layouts:
-        row_top = row.top_packing_y - 12.0
-        row_bot = row.top_packing_y + row.packing_size + 69.0
-        if row_bot >= top and row_top <= y_bottom:
-            band_right = info_max_right if row_top < para_start else para_right
-            row_left_extent = (
-                min(row.left_packing_x, marker1_left_x)
-                if row.physical_row == 1
-                else row.left_packing_x
-            )
-            assert row_left_extent - band_right > 1000.0, (
-                f"info block too close to row {row.row} (physical row {row.physical_row})"
-            )
+    spans: list[tuple[float, float, float, str]] = [
+        (top, plan.title_y + 20.0, title_right, "title"),
+        (
+            plan.explainer_y - POSTER_PROBLEM_SIZE * s,
+            plan.explainer_y + POSTER_PROBLEM_LINE_PITCH * s + 20.0,
+            exp_right,
+            "explainer",
+        ),
+        (
+            plan.legend_top_y - body_size,
+            plan.legend_top_y + plan.legend_rows * POSTER_BODY_LINE_PITCH * s,
+            plan.legend_right,
+            "legend",
+        ),
+    ]
+    spans.extend(
+        (
+            line.y - body_size,
+            line.y + 16.0,
+            left + text_width(line.text, body_size),
+            f"{line.feature}:{line.text[:24]}",
+        )
+        for line in plan.paragraph_lines
+    )
+
+    for span_top, span_bot, span_right, desc in spans:
+        for row in layout.row_layouts:
+            row_top = row.top_packing_y - 12.0
+            row_bot = row.top_packing_y + row.packing_size + 69.0
+            if row_bot >= span_top and row_top <= span_bot:
+                row_left_extent = (
+                    min(row.left_packing_x, marker1_left_x)
+                    if row.physical_row == 1
+                    else row.left_packing_x
+                )
+                assert row_left_extent - span_right > 1500.0, (
+                    f"{desc} too close to row {row.row} (physical {row.physical_row}): "
+                    f"clearance={row_left_extent - span_right:.1f}"
+                )
+
+    def _group_max_right(feat: str) -> float:
+        return max(
+            left + text_width(line.text, body_size)
+            for line in plan.paragraph_lines
+            if line.feature == feat
+        )
+
+    assert title_right > _group_max_right("credit-packings")
+    assert _group_max_right("credit-packings") > _group_max_right("credit-lower-bounds")
+    assert _group_max_right("credit-lower-bounds") > _group_max_right("credit-optimality")
+    assert _group_max_right("credit-optimality") > _group_max_right("credit-formalizations")
+    assert _group_max_right("credit-formalizations") > _group_max_right("repository")
 
 
 def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -> None:

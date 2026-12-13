@@ -58,6 +58,8 @@ DOCUMENT_MAP = FRONTIER.parent.parent / "docs" / "project" / "document-map.yaml"
 SITE_CHANGELOG = FRONTIER.parent / "site-changelog.yaml"
 COMPOSITE_FIGURE = FRONTIER.parent / "atlas" / "known-best" / "composite-figure.json"
 BOUND_CITATIONS = FRONTIER.parent / "atlas" / "known-best" / "bound-citations.json"
+#: Categorized print credits for atlas posters (`devtools.poster_credits`).
+POSTER_CREDITS = FRONTIER.parent / "atlas" / "known-best" / "poster-credits.yaml"
 #: The citation fields behind `BOUND_CITATIONS`, kept beside the archive index they mirror.
 BIBLIOGRAPHY = FRONTIER.parent / "resources" / "bibliography.yaml"
 TRANSLATION_ESCAPE_SCREEN = (
@@ -200,6 +202,13 @@ def check(path: pathlib.Path) -> list[str]:
     for e in sorted(v.iter_errors(payload), key=lambda e: list(e.instance_path)):
         loc = "/".join(str(x) for x in e.instance_path) or "<root>"
         errs.append(f"{loc}: {e.message}")
+    if not errs and path.resolve() == POSTER_CREDITS.resolve():
+        from devtools import poster_credits  # noqa: PLC0415
+
+        try:
+            poster_credits.load_poster_credits(path, repo=REPO)
+        except (poster_credits.PosterCreditsError, OSError, yaml.YAMLError) as error:
+            errs.append(str(error))
     return errs
 
 
@@ -397,6 +406,7 @@ def corpus_paths() -> tuple[list[pathlib.Path], list[pathlib.Path]]:
     datasets.append(KNOWN_BEST_MANIFEST)
     datasets.append(COMPOSITE_FIGURE)
     datasets.append(BOUND_CITATIONS)
+    datasets.append(POSTER_CREDITS)
     datasets.append(BIBLIOGRAPHY)
     datasets.append(TRANSLATION_ESCAPE_SCREEN)
     datasets.append(CHUNK_PARTITION_ATLAS)

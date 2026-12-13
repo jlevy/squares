@@ -24,6 +24,7 @@ Usage, from `packing/`:
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import importlib
 import json
@@ -44,7 +45,7 @@ from xml.etree import ElementTree as ET
 
 from strif import atomic_output_file
 
-from devtools import atlas_legend, atlas_print_font
+from devtools import atlas_legend, atlas_print_font, poster_credits
 from sqpack import release
 from sqpack.known_best import RETRIEVED_DATE, display_bound_value
 from sqpack.render.color import hex_oklch, square_fill_palette
@@ -173,8 +174,9 @@ POSTER_BODY_LINE_PITCH = 72.0
 POSTER_PROBLEM_LINE_PITCH = 99.0
 POSTER_INFORMATION_WIDTH = 2600.0
 POSTER_LEGEND_SWATCH_GAP = 20.0
-POSTER_LEGEND_COLUMN_GAP = 180.0
-POSTER_INFO_MAX_SCALE = 1.75
+POSTER_LEGEND_COLUMN_GAP = 130.0
+POSTER_INFO_MAX_SCALE = 1.92
+POSTER_INFO_CHANNEL_RATIO = 0.164
 
 POSTER_TITLE = "BEST KNOWN SQUARE PACKINGS"
 POSTER_EXPLAINER_LINES: tuple[tuple[tuple[str, bool], ...], ...] = (
@@ -1151,7 +1153,7 @@ def compute_poster_layout(
     elif rows <= 18:
         info_scale = 1.0
     else:
-        info_scale = round(min(POSTER_INFO_MAX_SCALE, rows / 18.0), 4)
+        info_scale = round(min(POSTER_INFO_MAX_SCALE, rows / 16.5), 4)
 
     # First pass: compute exact per-physical-row scales, widths, and cumulative vertical
     # positions so every visual row can be right-aligned against the true widest row.
@@ -1671,11 +1673,48 @@ def _measure_print_text_width(text: str, size: float) -> float:
         return len(text) * size * 0.56
 
 
+@functools.cache
+def _load_default_poster_credits() -> poster_credits.PosterCreditsRegistry:
+    return poster_credits.load_poster_credits()
+
+
+@dataclass(frozen=True, slots=True)
+class InfoTextLine:
+    """One wrapped editorial or credit line inside the upper-left poster information block."""
+
+    feature: str
+    y: float
+    text: str
+
+
+@dataclass(frozen=True, slots=True)
+class InfoBlockPlan:
+    """Shared geometry for the upper-left title, swapped legend, credits, and colophon."""
+
+    title_y: float
+    explainer_y: float
+    legend_top_y: float
+    right_col_x: float
+    legend_right: float
+    legend_rows: int
+    visual_rows: tuple[tuple[str, str], ...]
+    status_rows: tuple[tuple[str, bool, str], ...]
+    paragraph_lines: tuple[InfoTextLine, ...]
+    bottom_y: float
+
+
 def _legend_columns(
     bundle: PoseBundle,
-) -> tuple[tuple[tuple[str, bool, str], ...], tuple[tuple[str, str], ...]]:
-    """Return left status-badge rows and right color/notation rows matching `atlas_legend`."""
-    left_rows = (
+) -> tuple[tuple[tuple[str, str], ...], tuple[tuple[str, bool, str], ...]]:
+    """Return left visual/notation rows and right status-badge rows (swapped order)."""
+    recent_suffix = atlas_legend.recent_label().removeprefix("recent result, ")
+    visual_rows = (
+        ("angles", "colors indicate distinct tilt angles"),
+        ("shades", "shade indicates number of full-side contacts"),
+        ("degree", "deg is the algebraic degree of that side length"),
+        ("recent", f" ({recent_suffix})"),
+    )
+    status_rows = (
         ("O", True, f"proved optimal ({bundle.proved_optimal_cases:,} of {bundle.max_n:,})"),
         ("=", True, f"exact value known ({bundle.exact_value_cases:,} of {bundle.max_n:,})"),
         (
@@ -1685,23 +1724,291 @@ def _legend_columns(
         ),
         ("R", True, f"rigid ({bundle.known_rigid_cases:,} of {bundle.max_n:,})"),
     )
-    recent_suffix = atlas_legend.recent_label().removeprefix("recent result, ")
-    right_rows = (
-        ("angles", "colors indicate distinct tilt angles"),
-        ("shades", "shade indicates number of full-side contacts"),
-        ("degree", "deg is the algebraic degree of that side length"),
-        ("recent", f" ({recent_suffix})"),
-    )
-    return left_rows, right_rows
+    return visual_rows, status_rows
 
 
-def _provenance_lines(bundle: PoseBundle) -> tuple[str, ...]:
+def _provenance_sentence(bundle: PoseBundle) -> str:
     if bundle.max_n > 324:
         return (
-            "Packings and bounds for 1\u2013324 from the Squares Project audited frontier;",
-            f"cases 325\u2013{bundle.max_n:,} compiled from verified community packings.",
+            "Packings and bounds for 1\u2013324 from the Squares Project audited frontier; "
+            f"cases 325\u2013{bundle.max_n:,} compiled from verified community packings."
         )
-    return ("Bounds, proofs, and constructions from the Squares Project audited frontier.",)
+    return "Bounds, proofs, and constructions from the Squares Project audited frontier."
+
+
+def _triangle_frontier_x(layout: PosterLayout, y: float) -> float:
+    """Piecewise-linear left diagonal frontier `x(y)` of the right-aligned packing triangle."""
+    if not layout.row_layouts:
+        return layout.width_units
+    marker_margin = 110.0 if layout.grid_markers else 0.0
+    tops: list[tuple[float, float]] = [
+        (
+            row.top_packing_y,
+            row.left_packing_x - (marker_margin if row.physical_row == 1 else 0.0),
+        )
+        for row in layout.row_layouts
+    ]
+    if y <= tops[0][0]:
+        return tops[0][1]
+    for idx in range(1, len(tops)):
+        y0, x0 = tops[idx - 1]
+        y1, x1 = tops[idx]
+        if y <= y1 and y1 > y0:
+            t = (y - y0) / (y1 - y0)
+            return x0 + t * (x1 - x0)
+    return tops[-1][1]
+
+
+def _wrap_diagonal_balanced(
+    tokens: Sequence[str],
+    *,
+    size: float,
+    left: float,
+    y_start: float,
+    pitch: float,
+    layout: PosterLayout,
+    channel: float,
+    cap_right: float,
+    min_width: float,
+) -> tuple[list[tuple[float, str]], float]:
+    """Wrap `tokens` so every line hugs `_triangle_frontier_x(y) - channel`.
+
+    Uses a greedy pass to establish the minimal line count `k`, then dynamic programming over
+    `k` lines so each line stays inside the shrinking diagonal measure without leaving an
+    orphan last line.
+    """
+    if not tokens:
+        return [], y_start
+
+    def avail_at(line_idx: int) -> float:
+        y = y_start + line_idx * pitch
+        target = min(_triangle_frontier_x(layout, y) - channel, cap_right)
+        return max(min_width, target - left)
+
+    n = len(tokens)
+    joined_w: dict[tuple[int, int], float] = {}
+    for a in range(n):
+        cur = ""
+        for b in range(a + 1, n + 1):
+            cur = tokens[a] if b == a + 1 else f"{cur} {tokens[b - 1]}"
+            joined_w[(a, b)] = _measure_print_text_width(cur, size)
+
+    line_count = 0
+    pos = 0
+    while pos < n:
+        avail = avail_at(line_count)
+        nxt = pos + 1
+        while nxt < n and joined_w[(pos, nxt + 1)] <= avail:
+            nxt += 1
+        pos = nxt
+        line_count += 1
+
+    if line_count == 1:
+        return [(y_start, " ".join(tokens))], y_start + pitch
+
+    inf = 1e18
+    dp: list[list[float]] = [[inf] * (n + 1) for _ in range(line_count + 1)]
+    parent: list[list[int]] = [[-1] * (n + 1) for _ in range(line_count + 1)]
+    dp[0][0] = 0.0
+    for i in range(line_count):
+        avail = avail_at(i)
+        is_last = i == line_count - 1
+        for a in range(i, n):
+            base_cost = dp[i][a]
+            if base_cost >= inf:
+                continue
+            max_b = n - (line_count - 1 - i)
+            for b in range(a + 1, max_b + 1):
+                width = joined_w[(a, b)]
+                if width > avail and b > a + 1:
+                    break
+                fill = width / avail
+                target_fill = 0.86 if is_last else 0.96
+                shortfall = max(0.0, target_fill - fill)
+                orphan_pen = 3.0 * max(0.0, 0.45 - fill) ** 2 if is_last else 0.0
+                overflow_pen = 100.0 * max(0.0, fill - 1.0) ** 2
+                cost = base_cost + shortfall * shortfall + orphan_pen + overflow_pen
+                if cost < dp[i + 1][b]:
+                    dp[i + 1][b] = cost
+                    parent[i + 1][b] = a
+
+    lines: list[tuple[float, str]] = []
+    idx = n
+    for i in range(line_count, 0, -1):
+        a = parent[i][idx]
+        if a < 0:
+            # Fallback to single greedy pass if extreme narrow fixture prevents k-way DP.
+            break
+        lines.append((y_start + (i - 1) * pitch, " ".join(tokens[a:idx])))
+        idx = a
+    else:
+        lines.reverse()
+        return lines, y_start + line_count * pitch
+
+    fallback_lines: list[tuple[float, str]] = []
+    pos = 0
+    li = 0
+    while pos < n:
+        avail = avail_at(li)
+        nxt = pos + 1
+        while nxt < n and joined_w[(pos, nxt + 1)] <= avail:
+            nxt += 1
+        fallback_lines.append((y_start + li * pitch, " ".join(tokens[pos:nxt])))
+        pos = nxt
+        li += 1
+    return fallback_lines, y_start + li * pitch
+
+
+def _credit_group_tokens(group: poster_credits.CreditGroup) -> list[str]:
+    """Tokenize a credit group keeping each multi-word contributor name intact."""
+    tokens = group.prefix.split()
+    last_idx = len(group.names) - 1
+    for idx, name in enumerate(group.names):
+        tokens.append(f"{name}," if idx < last_idx else name)
+    return tokens
+
+
+def build_info_block_plan(
+    bundle: PoseBundle,
+    layout: PosterLayout,
+    *,
+    row_sizing: bool = True,
+) -> InfoBlockPlan:
+    """Compute exact shared SVG/Cairo layout for the upper-left editorial and credits block."""
+    s = layout.info_scale
+    left = layout.info_left
+    top = layout.info_top
+    title_size = POSTER_TITLE_SIZE * s
+    problem_size = POSTER_PROBLEM_SIZE * s
+    body_size = POSTER_BODY_SIZE * s
+    body_pitch = POSTER_BODY_LINE_PITCH * s
+    problem_pitch = POSTER_PROBLEM_LINE_PITCH * s
+    section_gap = body_size * 1.85
+
+    title_y = top + title_size
+    explainer_y = title_y + section_gap + problem_size * 0.75
+    legend_top_y = (
+        explainer_y + len(POSTER_EXPLAINER_LINES) * problem_pitch + section_gap * 0.85
+    )
+
+    badge_size = body_size * 0.96
+    swatch_size = body_size
+    mark_gap = POSTER_LEGEND_SWATCH_GAP * s
+    angles, shades = _legend_palette_swatches()
+    visual_rows, status_rows = _legend_columns(bundle)
+
+    def _visual_width(kind: str, label_text: str) -> float:
+        if kind == "angles":
+            return (
+                len(angles) * swatch_size
+                + mark_gap
+                + _measure_print_text_width(label_text, body_size)
+            )
+        if kind == "shades":
+            return (
+                len(shades) * swatch_size
+                + mark_gap
+                + _measure_print_text_width(label_text, body_size)
+            )
+        if kind == "recent":
+            return _measure_print_text_width(f"recent result{label_text}", body_size)
+        return _measure_print_text_width(label_text, body_size)
+
+    left_col_width = max(_visual_width(kind, text) for kind, text in visual_rows)
+    right_col_x = left + left_col_width + POSTER_LEGEND_COLUMN_GAP * s
+    right_col_width = max(
+        badge_size + mark_gap + _measure_print_text_width(text, body_size)
+        for _glyph, _solid, text in status_rows
+    )
+    legend_right = right_col_x + right_col_width
+    legend_rows = len(visual_rows) + (1 if row_sizing else 0)
+
+    # Categorized credits and editorial notes wrapped along the triangle's left diagonal.
+    y = legend_top_y + legend_rows * body_pitch + section_gap * 0.85
+    para_gap = section_gap * 0.62
+    channel = layout.width_units * POSTER_INFO_CHANNEL_RATIO
+    cap_right = legend_right + 120.0 * (s / POSTER_INFO_MAX_SCALE)
+    min_width = max(420.0 * s, layout.width_units * 0.08)
+
+    paragraph_lines: list[InfoTextLine] = []
+    registry = _load_default_poster_credits()
+    credit_groups = poster_credits.credits_for_horizon(registry, bundle.max_n)
+    feature_by_key = {
+        "packings": "credit-packings",
+        "lower_bounds": "credit-lower-bounds",
+        "optimality": "credit-optimality",
+        "formalizations": "credit-formalizations",
+    }
+    first_para = True
+    for group in credit_groups:
+        if not first_para:
+            y += para_gap
+        first_para = False
+        wrapped, y = _wrap_diagonal_balanced(
+            _credit_group_tokens(group),
+            size=body_size,
+            left=left,
+            y_start=y,
+            pitch=body_pitch,
+            layout=layout,
+            channel=channel,
+            cap_right=cap_right,
+            min_width=min_width,
+        )
+        feat = feature_by_key.get(group.key, f"credit-{group.key}")
+        for ly, text in wrapped:
+            paragraph_lines.append(InfoTextLine(feature=feat, y=ly, text=text))
+
+    for feature, prose in (
+        ("regularization-credit-line", POSTER_REGULARIZATION_LINE),
+        ("provenance-line", _provenance_sentence(bundle)),
+    ):
+        if not first_para:
+            y += para_gap
+        first_para = False
+        wrapped, y = _wrap_diagonal_balanced(
+            prose.split(),
+            size=body_size,
+            left=left,
+            y_start=y,
+            pitch=body_pitch,
+            layout=layout,
+            channel=channel,
+            cap_right=cap_right,
+            min_width=min_width,
+        )
+        for ly, text in wrapped:
+            paragraph_lines.append(InfoTextLine(feature=feature, y=ly, text=text))
+
+    stamp_text = _format_human_date(bundle.data_date)
+    fixed_paragraphs: tuple[tuple[tuple[str, str], ...], ...] = (
+        (("credit", POSTER_DIAGRAM_CREDIT), ("release-stamp", stamp_text)),
+        (
+            ("citations", POSTER_PROJECT_NAME),
+            ("repository", POSTER_REPOSITORY),
+            ("website", POSTER_WEBSITE),
+        ),
+    )
+    for fixed in fixed_paragraphs:
+        if not first_para:
+            y += para_gap
+        first_para = False
+        for feat, text in fixed:
+            paragraph_lines.append(InfoTextLine(feature=feat, y=y, text=text))
+            y += body_pitch
+
+    return InfoBlockPlan(
+        title_y=title_y,
+        explainer_y=explainer_y,
+        legend_top_y=legend_top_y,
+        right_col_x=right_col_x,
+        legend_right=legend_right,
+        legend_rows=legend_rows,
+        visual_rows=visual_rows,
+        status_rows=status_rows,
+        paragraph_lines=tuple(paragraph_lines),
+        bottom_y=y,
+    )
 
 
 def _svg_information_block(
@@ -1710,42 +2017,28 @@ def _svg_information_block(
     *,
     row_sizing: bool = True,
 ) -> str:
-    """Render the upper-left title, explainer, two-column legend, credits, and stamp in SVG."""
+    """Render the upper-left title, explainer, swapped legend, credits, and stamp in SVG."""
     s = layout.info_scale
     left = layout.info_left
-    top = layout.info_top
     title_size = POSTER_TITLE_SIZE * s
-    subtitle_size = POSTER_BODY_SIZE * 1.12 * s
     problem_size = POSTER_PROBLEM_SIZE * s
     body_size = POSTER_BODY_SIZE * s
     body_pitch = POSTER_BODY_LINE_PITCH * s
     problem_pitch = POSTER_PROBLEM_LINE_PITCH * s
-    section_gap = body_size * 2.2
+    plan = build_info_block_plan(bundle, layout, row_sizing=row_sizing)
 
     chunks: list[str] = [f'<g data-feature="poster-information" data-scale="{_fmt(s, 4)}">']
 
     # Monumental title matching known-best-1-324.
-    title_y = top + title_size
     chunks.append(
-        f'<text data-feature="poster-title" x="{_fmt(left)}" y="{_fmt(title_y)}" '
+        f'<text data-feature="poster-title" x="{_fmt(left)}" y="{_fmt(plan.title_y)}" '
         f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(title_size)}" '
         f'font-weight="700" letter-spacing="{_fmt(POSTER_TITLE_TRACKING * s)}" '
         f'fill="{INK_HEX}">{xml_escape(POSTER_TITLE)}</text>'
     )
 
-    # Clean range subtitle (italic n, muted slate).
-    subtitle_y = title_y + body_pitch * 1.25
-    sub_kern = _fmt(subtitle_size * SUMMARY_ITALIC_KERN)
-    chunks.append(
-        f'<text data-feature="poster-subtitle" x="{_fmt(left)}" y="{_fmt(subtitle_y)}" '
-        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(subtitle_size)}" '
-        f'font-weight="700" fill="{LABEL_MUTED_HEX}">'
-        f'<tspan font-style="italic" font-family="{SVG_ITALIC_FONT_STACK}">n</tspan>'
-        f'<tspan dx="{sub_kern}"> = 1 to {bundle.max_n:,}</tspan></text>'
-    )
-
     # Two-line problem explainer with italic s and n.
-    y = subtitle_y + section_gap
+    y = plan.explainer_y
     kern_dx = _fmt(problem_size * SUMMARY_ITALIC_KERN)
     for line_idx, runs in enumerate(POSTER_EXPLAINER_LINES):
         feature = "explainer" if line_idx == 0 else "problem-explainer"
@@ -1768,45 +2061,21 @@ def _svg_information_block(
         )
         y += problem_pitch
 
-    # Two-column 8-item legend matching known-best-1-324 (plus row-reference key when enabled).
-    y += section_gap * 0.85
-    legend_top_y = y
+    # Swapped two-column 8-item legend: colors/angles/contacts/deg/recent on left,
+    # O/=/approx/R status badges on right, plus row-reference key below when enabled.
+    legend_top_y = plan.legend_top_y
     badge_size = body_size * 0.96
     swatch_size = body_size
     mark_gap = POSTER_LEGEND_SWATCH_GAP * s
     angles, shades = _legend_palette_swatches()
-    left_rows, right_rows = _legend_columns(bundle)
-
-    left_col_width = max(
-        badge_size + mark_gap + _measure_print_text_width(text, body_size)
-        for _glyph, _solid, text in left_rows
-    )
-    right_col_x = left + left_col_width + POSTER_LEGEND_COLUMN_GAP * s
 
     chunks.append('<g data-feature="evidence-legend">')
-    for idx, (glyph, solid, label_text) in enumerate(left_rows):
-        row_y = legend_top_y + idx * body_pitch
-        chunks.append(
-            _svg_badge_markup(
-                glyph,
-                x=left,
-                top=row_y - badge_size * 0.82,
-                size=badge_size,
-                solid=solid,
-            )
-        )
-        chunks.append(
-            f'<text data-feature="legend-label" x="{_fmt(left + badge_size + mark_gap)}" '
-            f'y="{_fmt(row_y)}" font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
-            f'font-weight="700" fill="{INK_HEX}">{xml_escape(label_text)}</text>'
-        )
-
-    for idx, (kind, label_text) in enumerate(right_rows):
+    for idx, (kind, label_text) in enumerate(plan.visual_rows):
         row_y = legend_top_y + idx * body_pitch
         if kind in {"angles", "shades"}:
             swatch_list = angles if kind == "angles" else shades
             swatch_top = row_y - swatch_size * 0.78
-            cursor = right_col_x
+            cursor = left
             label_ratio = 0.50 if kind == "angles" else 0.56
             for fill, swatch_label in swatch_list:
                 chunks.append(
@@ -1834,7 +2103,7 @@ def _svg_information_block(
             )
         elif kind == "recent":
             chunks.append(
-                f'<text data-feature="legend-label" x="{_fmt(right_col_x)}" y="{_fmt(row_y)}" '
+                f'<text data-feature="legend-label" x="{_fmt(left)}" y="{_fmt(row_y)}" '
                 f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
                 f'font-weight="700" fill="{INK_HEX}">'
                 f'<tspan fill="{ACCENT_HEX}">recent result</tspan>'
@@ -1842,14 +2111,31 @@ def _svg_information_block(
             )
         else:
             chunks.append(
-                f'<text data-feature="legend-label" x="{_fmt(right_col_x)}" y="{_fmt(row_y)}" '
+                f'<text data-feature="legend-label" x="{_fmt(left)}" y="{_fmt(row_y)}" '
                 f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
                 f'font-weight="700" fill="{INK_HEX}">{xml_escape(label_text)}</text>'
             )
 
-    legend_rows = len(left_rows)
+    for idx, (glyph, solid, label_text) in enumerate(plan.status_rows):
+        row_y = legend_top_y + idx * body_pitch
+        chunks.append(
+            _svg_badge_markup(
+                glyph,
+                x=plan.right_col_x,
+                top=row_y - badge_size * 0.82,
+                size=badge_size,
+                solid=solid,
+            )
+        )
+        label_x = _fmt(plan.right_col_x + badge_size + mark_gap)
+        chunks.append(
+            f'<text data-feature="legend-label" x="{label_x}" '
+            f'y="{_fmt(row_y)}" font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
+            f'font-weight="700" fill="{INK_HEX}">{xml_escape(label_text)}</text>'
+        )
+
     if row_sizing:
-        ref_row_y = legend_top_y + legend_rows * body_pitch
+        ref_row_y = legend_top_y + len(plan.visual_rows) * body_pitch
         ref_top = ref_row_y - badge_size * 0.82
         ref_inner = badge_size * 0.72
         ref_stroke = _fmt(1.6 * s)
@@ -1881,40 +2167,15 @@ def _svg_information_block(
             f'font-size="{_fmt(body_size)}" font-weight="700" fill="{INK_HEX}">'
             f"{''.join(ref_spans)}</text></g>"
         )
-        legend_rows += 1
     chunks.append("</g>")
 
-    # Editorial footer paragraphs matching known-best-1-324 cadence.
-    y = legend_top_y + legend_rows * body_pitch + section_gap * 0.9
-    stamp_text = (
-        f"{_format_human_date(bundle.data_date)} \u00b7 "
-        f"{layout.width_in:.2f} \u00d7 {layout.height_in:.2f} in"
+    # Diagonal-contour categorized credits, editorial notes, and colophon.
+    chunks.extend(
+        f'<text data-feature="{line.feature}" x="{_fmt(left)}" y="{_fmt(line.y)}" '
+        f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
+        f'font-weight="700" fill="{INK_HEX}">{xml_escape(line.text)}</text>'
+        for line in plan.paragraph_lines
     )
-    paragraphs: tuple[tuple[str, tuple[str, ...]], ...] = (
-        ("regularization-credit-line", POSTER_REGULARIZATION_LINES),
-        ("provenance-line", _provenance_lines(bundle)),
-        ("credit", (POSTER_DIAGRAM_CREDIT, stamp_text)),
-        ("citations", (POSTER_PROJECT_NAME, POSTER_REPOSITORY, POSTER_WEBSITE)),
-    )
-    for para_idx, (feature, lines) in enumerate(paragraphs):
-        if para_idx > 0:
-            y += section_gap * 0.72
-        for line_idx, content in enumerate(lines):
-            line_feature = (
-                "release-stamp"
-                if feature == "credit" and line_idx == 1
-                else "repository"
-                if feature == "citations" and line_idx == 1
-                else "website"
-                if feature == "citations" and line_idx == 2
-                else feature
-            )
-            chunks.append(
-                f'<text data-feature="{line_feature}" x="{_fmt(left)}" y="{_fmt(y)}" '
-                f'font-family="{SVG_FONT_STACK}" font-size="{_fmt(body_size)}" '
-                f'font-weight="700" fill="{INK_HEX}">{xml_escape(content)}</text>'
-            )
-            y += body_pitch
 
     chunks.append("</g>")
     return "".join(chunks)
@@ -2356,40 +2617,22 @@ def _cairo_draw_information_block(
 ) -> None:
     s = layout.info_scale
     left = layout.info_left
-    top = layout.info_top
     title_size = POSTER_TITLE_SIZE * s
-    subtitle_size = POSTER_BODY_SIZE * 1.12 * s
     problem_size = POSTER_PROBLEM_SIZE * s
     body_size = POSTER_BODY_SIZE * s
     body_pitch = POSTER_BODY_LINE_PITCH * s
     problem_pitch = POSTER_PROBLEM_LINE_PITCH * s
-    section_gap = body_size * 2.2
+    plan = build_info_block_plan(bundle, layout, row_sizing=row_sizing)
 
     # Monumental tracked title matching known-best-1-324.
-    title_y = top + title_size
     _select_cairo_font(ctx, cairo, size=title_size, use_retained_font=use_retained_font)
     ctx.set_source_rgb(*_INK_RGB)
     _cairo_show_tracked_text(
-        ctx, POSTER_TITLE, x=left, y=title_y, tracking=POSTER_TITLE_TRACKING * s
+        ctx, POSTER_TITLE, x=left, y=plan.title_y, tracking=POSTER_TITLE_TRACKING * s
     )
-
-    # Clean range subtitle (italic n, muted slate).
-    subtitle_y = title_y + body_pitch * 1.25
-    ctx.set_source_rgb(*_LABEL_MUTED_RGB)
-    _select_cairo_font(
-        ctx, cairo, size=subtitle_size, italic=True, use_retained_font=use_retained_font
-    )
-    ctx.move_to(left, subtitle_y)
-    ctx.show_text("n")
-    sub_cursor = left + ctx.text_extents("n")[4] + subtitle_size * SUMMARY_ITALIC_KERN
-    _select_cairo_font(
-        ctx, cairo, size=subtitle_size, italic=False, use_retained_font=use_retained_font
-    )
-    ctx.move_to(sub_cursor, subtitle_y)
-    ctx.show_text(f" = 1 to {bundle.max_n:,}")
 
     # Problem explainer with italic s and n.
-    y = subtitle_y + section_gap
+    y = plan.explainer_y
     kern = problem_size * SUMMARY_ITALIC_KERN
     ctx.set_source_rgb(*_INK_RGB)
     for runs in POSTER_EXPLAINER_LINES:
@@ -2411,46 +2654,20 @@ def _cairo_draw_information_block(
             prev_italic = italic
         y += problem_pitch
 
-    # Two-column 8-item legend matching known-best-1-324 (plus row-reference key when enabled).
-    y += section_gap * 0.85
-    legend_top_y = y
+    # Swapped two-column 8-item legend: visual/notation on left, status badges on right.
+    legend_top_y = plan.legend_top_y
     badge_size = body_size * 0.96
     swatch_size = body_size
     mark_gap = POSTER_LEGEND_SWATCH_GAP * s
     angles, shades = _legend_palette_swatches()
-    left_rows, right_rows = _legend_columns(bundle)
-
-    _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
-    left_col_width = max(
-        badge_size + mark_gap + ctx.text_extents(label_text)[4]
-        for _glyph, _solid, label_text in left_rows
-    )
-    right_col_x = left + left_col_width + POSTER_LEGEND_COLUMN_GAP * s
-
-    for idx, (glyph, solid, label_text) in enumerate(left_rows):
-        row_y = legend_top_y + idx * body_pitch
-        _cairo_draw_badge(
-            ctx,
-            cairo,
-            glyph,
-            x=left,
-            top=row_y - badge_size * 0.82,
-            size=badge_size,
-            solid=solid,
-            use_retained_font=use_retained_font,
-        )
-        _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
-        ctx.set_source_rgb(*_INK_RGB)
-        ctx.move_to(left + badge_size + mark_gap, row_y)
-        ctx.show_text(label_text)
 
     ctx.set_line_join(cairo.LINE_JOIN_MITER)
-    for idx, (kind, label_text) in enumerate(right_rows):
+    for idx, (kind, label_text) in enumerate(plan.visual_rows):
         row_y = legend_top_y + idx * body_pitch
         if kind in {"angles", "shades"}:
             swatch_list = angles if kind == "angles" else shades
             swatch_top = row_y - swatch_size * 0.78
-            cursor = right_col_x
+            cursor = left
             label_ratio = 0.50 if kind == "angles" else 0.56
             for fill_hex, swatch_label in swatch_list:
                 ctx.set_source_rgb(*_hex_to_rgb(fill_hex))
@@ -2481,21 +2698,37 @@ def _cairo_draw_information_block(
         elif kind == "recent":
             _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
             ctx.set_source_rgb(*_ACCENT_RGB)
-            ctx.move_to(right_col_x, row_y)
+            ctx.move_to(left, row_y)
             ctx.show_text("recent result")
             recent_advance = ctx.text_extents("recent result")[4]
             ctx.set_source_rgb(*_INK_RGB)
-            ctx.move_to(right_col_x + recent_advance, row_y)
+            ctx.move_to(left + recent_advance, row_y)
             ctx.show_text(label_text)
         else:
             _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
             ctx.set_source_rgb(*_INK_RGB)
-            ctx.move_to(right_col_x, row_y)
+            ctx.move_to(left, row_y)
             ctx.show_text(label_text)
 
-    legend_rows = len(left_rows)
+    for idx, (glyph, solid, label_text) in enumerate(plan.status_rows):
+        row_y = legend_top_y + idx * body_pitch
+        _cairo_draw_badge(
+            ctx,
+            cairo,
+            glyph,
+            x=plan.right_col_x,
+            top=row_y - badge_size * 0.82,
+            size=badge_size,
+            solid=solid,
+            use_retained_font=use_retained_font,
+        )
+        _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
+        ctx.set_source_rgb(*_INK_RGB)
+        ctx.move_to(plan.right_col_x + badge_size + mark_gap, row_y)
+        ctx.show_text(label_text)
+
     if row_sizing:
-        ref_row_y = legend_top_y + legend_rows * body_pitch
+        ref_row_y = legend_top_y + len(plan.visual_rows) * body_pitch
         ref_top = ref_row_y - badge_size * 0.82
         ref_inner = badge_size * 0.72
         ctx.set_line_width(1.6 * s)
@@ -2527,29 +2760,13 @@ def _cairo_draw_information_block(
             ctx.show_text(text)
             cursor_x += ctx.text_extents(text)[4]
             prev_italic = italic
-        legend_rows += 1
 
-    # Editorial footer paragraphs matching known-best-1-324 cadence.
-    y = legend_top_y + legend_rows * body_pitch + section_gap * 0.9
-    stamp_text = (
-        f"{_format_human_date(bundle.data_date)} \u00b7 "
-        f"{layout.width_in:.2f} \u00d7 {layout.height_in:.2f} in"
-    )
-    paragraphs: tuple[tuple[str, ...], ...] = (
-        POSTER_REGULARIZATION_LINES,
-        _provenance_lines(bundle),
-        (POSTER_DIAGRAM_CREDIT, stamp_text),
-        (POSTER_PROJECT_NAME, POSTER_REPOSITORY, POSTER_WEBSITE),
-    )
+    # Diagonal-contour categorized credits, editorial notes, and colophon.
     _select_cairo_font(ctx, cairo, size=body_size, use_retained_font=use_retained_font)
     ctx.set_source_rgb(*_INK_RGB)
-    for para_idx, lines in enumerate(paragraphs):
-        if para_idx > 0:
-            y += section_gap * 0.72
-        for text in lines:
-            ctx.move_to(left, y)
-            ctx.show_text(text)
-            y += body_pitch
+    for line in plan.paragraph_lines:
+        ctx.move_to(left, line.y)
+        ctx.show_text(line.text)
 
 
 def _draw_poster_cairo(

@@ -20,6 +20,7 @@ paths:
   - packing/devtools/intake_ledger.py
   - packing/devtools/overview/embed.js
   - packing/devtools/overview_sections.py
+  - packing/devtools/poster_credits.py
   - packing/devtools/probes/measure_homepage_n1024/case_target.js
   - packing/devtools/probes/measure_homepage_n1024/instrument.js
   - packing/devtools/probes/measure_homepage_n1024/load_report.js

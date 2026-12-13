@@ -1,0 +1,156 @@
+$schema: https://json-schema.org/draft/2020-12/schema
+$id: packing.squares:PosterCredits/v1
+title: Poster print credits registry
+description: >-
+  Structured, softschema-enforced registry of categorized print credits for
+  square-packing atlas posters across any horizon up to credit_scope[1].
+  Each entry owns one canonical printable label, optional foreign key into
+  packing/contributors/people/<id>.md, explicit upstream aliases, and per-role
+  chronological credit records.
+type: object
+additionalProperties: false
+required:
+  - credit_scope
+  - chronology_policy
+  - categories
+  - entries
+properties:
+  credit_scope:
+    type: array
+    minItems: 2
+    maxItems: 2
+    items:
+      type: integer
+      minimum: 1
+    description: Inclusive case-count horizon [first_n, last_n] covered by this registry.
+  chronology_policy:
+    $ref: '#/$defs/text'
+    description: >-
+      Ordering policy applied within each category (earliest evidenced date preserving
+      year/day/timestamp precision via atlas_credit_attributions.chronological_names).
+  categories:
+    type: array
+    minItems: 4
+    maxItems: 4
+    uniqueItems: true
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - key
+        - prefix
+        - description
+      properties:
+        key:
+          $ref: '#/$defs/categoryKey'
+        prefix:
+          $ref: '#/$defs/text'
+        description:
+          $ref: '#/$defs/text'
+  entries:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - label
+        - entity_kind
+        - credits
+      properties:
+        label:
+          $ref: '#/$defs/text'
+          description: >-
+            Printed credit name: canonical surname for persons with an evidenced surname,
+            or canonical display_name/handle/organization name otherwise; printable in
+            SquaresAtlasPrint-Bold.ttf.
+        contributor_id:
+          $ref: '#/$defs/contributorId'
+          description: >-
+            Optional foreign key into packing/contributors/people/<id>.md when an exact
+            identity-verified contributor profile exists.
+        entity_kind:
+          enum:
+            - person
+            - organization
+            - handle
+        aliases:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            $ref: '#/$defs/text'
+          description: >-
+            Raw upstream, frontier, or bibliography spellings resolved unambiguously to
+            this canonical entry.
+        credits:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required:
+              - category
+              - first_date
+              - horizon_min_n
+              - sources
+            properties:
+              category:
+                $ref: '#/$defs/categoryKey'
+              first_date:
+                type:
+                  - string
+                  - 'null'
+                pattern: '^\d{4}(?:-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))?)?$'
+                description: >-
+                  Earliest evidenced ISO date/timestamp preserving precision, or null when
+                  undated.
+              horizon_min_n:
+                type: integer
+                minimum: 1
+                description: Minimum case count n at which this role credit applies.
+              provers:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  enum:
+                    - Lean
+                    - HOL Light
+                description: Proof assistants used; required iff category is formalizations.
+              sources:
+                type: array
+                minItems: 1
+                uniqueItems: true
+                items:
+                  $ref: '#/$defs/text'
+                description: Concise citation keys or result identifiers backing this credit.
+              note:
+                $ref: '#/$defs/text'
+            if:
+              properties:
+                category:
+                  const: formalizations
+              required:
+                - category
+            then:
+              required:
+                - provers
+            else:
+              not:
+                required:
+                  - provers
+$defs:
+  categoryKey:
+    enum:
+      - packings
+      - lower_bounds
+      - optimality
+      - formalizations
+  contributorId:
+    type: string
+    pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+  text:
+    type: string
+    minLength: 1
+    pattern: '\S'

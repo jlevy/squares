@@ -538,6 +538,7 @@
     "packing/tests/test_plateau_reader.py": 3.627,
     "packing/tests/test_polish_ceiling_family.py": 0.001,
     "packing/tests/test_post_merge_wall_contract.py": 0.222,
+    "packing/tests/test_poster_credits.py": 2.873,
     "packing/tests/test_pr_description.py": 0.005,
     "packing/tests/test_pr_rollup_results_section.py": 0.792,
     "packing/tests/test_pr_wall.py": 0.229,
@@ -1324,6 +1325,20 @@
           "report": "packing/devtools/suite-file-cost-admissions/check-bootstrap-2026-12-13.json",
           "provenance": {},
           "tests": 24
+        }
+      ]
+    },
+    {
+      "method": "successful-unsharded-unfiltered-whole-module-local-reports",
+      "aggregation": "per-file-geometric-mean",
+      "files": [
+        "packing/tests/test_poster_credits.py"
+      ],
+      "reports": [
+        {
+          "report": "packing/devtools/suite-file-cost-admissions/poster-credits-2026-12-13.json",
+          "provenance": {},
+          "tests": 17
         }
       ]
     }
