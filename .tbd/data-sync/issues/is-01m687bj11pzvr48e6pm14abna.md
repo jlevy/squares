@@ -5,7 +5,7 @@ title: "Review Polkovskyi's 23 October and #846 refinements (stage 4): adopt 130
 kind: task
 status: closed
 priority: 1
-version: 12
+version: 13
 delegate: codex-intake-1119-01a1fb
 labels:
   - validation
@@ -13,13 +13,11 @@ labels:
 dependencies:
   - type: blocks
     target: is-01m692s0e5n34n064hq32vb0fs
-  - type: blocks
-    target: is-01m5tv6pzmhzj7t4pgtwgdk8m9
 parent_id: is-01m685njhfc113wb8prbg15npb
 hold: null
 hold_until: null
 created_at: 2026-10-31T05:36:40.481Z
-updated_at: 2026-11-21T00:59:03.194Z
+updated_at: 2026-12-13T03:57:27.405Z
 started_at: 2026-10-31T08:37:28.980Z
 closed_at: 2026-11-21T00:59:03.193Z
 close_reason: "The #1030 Option D integration classified T-253 and T-260 and kept the existing T-259 standing. The remaining retroactivity decision belongs to think-7k8p."
