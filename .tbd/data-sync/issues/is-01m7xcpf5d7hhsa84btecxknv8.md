@@ -3,20 +3,20 @@ type: is
 id: is-01m7xcpf5d7hhsa84btecxknv8
 title: "Import JoostdeWinter: s(20) > 99/20 = 4.95, a raised lower bound by Bentz's 22 marks and Mira Cult's pose exclusion (lower_n20/ at 3a51303) (#1055)"
 kind: task
-status: in_progress
+status: open
 priority: 1
-version: 6
-delegate: codex-intake-1119-01a1fb
+version: 9
+delegate: null
 labels:
   - result-import
 dependencies: []
 parent_id: is-01m7khxdfnc5tynb8cjr4z7862
 child_order_hints:
   - is-01m7z5m4xj6exqr4bayhmw0tbp
-hold: null
+hold: blocked
 hold_until: null
 created_at: 2026-11-20T21:09:45.773Z
-updated_at: 2026-11-21T13:44:38.577Z
+updated_at: 2026-12-13T04:12:27.582Z
 started_at: 2026-11-20T22:43:14.476Z
 ---
 Issue jlevy/squares#1055 (Joost de Winter, 2026-11-20T19:58:09Z): s(20) > 99/20 = 4.95, against the case page's 393/80 = 4.9125 (Hosono) and the 4.912808 of his own #1039 and #1042, which the issue says this supersedes at 20.
@@ -42,3 +42,6 @@ The source is pinned and the issue already carries intake. Retention and the val
 21 November UTC triage: the #1055 source at 3a5130340b0882e72e9d04ad2419b0437cae99aa reports an improvement from the two lower lanes' 393/80 to a strict endpoint of 99/20, a gain of 3/80. Verified all eight listed SHA-256 entries in the nine-file lower_n20 packet. No producer or independent replay ran in this continuation. The proof uses Bentz's 22 marks and 20 Mira Cult replay files pinned at 78bec6aacebf304d942a9225e16c2f18165778ff. The pinned project tree lists no licence for that code, consistent with the independent #1050 review, whose own results are partial and do not decide the 20-square terminals. Record the separate basis for any public retention of the kernel. The producer driver accepts an offline --upstream directory. Before verified admission, review the covering reduction and closed cuts, predeclare controls, and replay all 75 terminals plus the feasible 16-square control. The pinned proof names 4.912808 as a private comparison, not the posted #1042 endpoint 4.91274373.
 
 21 November scoped independent reduction review: direct arbitrary-rotation mark coverage at side 99/100 of the submitted square, injective nearest-mark ownership, 67 two-mark vacancy orbits (3 size 1, 14 size 2 and 50 size 4), and strictness by compactness conditional on terminal exclusions. Inspected only the submitted proof exposition and archived Bentz text. No producer code, terminal replay or controls run. Exact private draft: /Volumes/spud-ext2/agent-scratch/codex-intake-01a1fb-20261121/n20-reduction-review/n20-reduction-review.md. Its independent certificate audit and control plan still needs execution, including all 75 terminal exclusions.
+
+2026-12-13 intake pass (epic think-gvta), coordinator: the blockers the sweep read are resolved (jlevy/squares#1039 closed 2026-12-09; think-fv42 closed; T-374 registered). Issue #1227 (2026-12-12, import bead think-uu1r) reports s(20) = 5 from the same author and the same Bentz-mark method, superseding 99/20 and 99951/20000 (think-guls) if it holds. The remaining blocker for this import is the Mira-Cult licence that T-383 assigns to think-8x11. Held until #1227 is decided: if it is accepted, the owner decides whether 99/20 and 99951/20000 are registered as history or closed; if it fails, this bead resumes on the licence path. The previous delegate (codex-intake-1119-01a1fb) is released.
+blocked_on: think-uu1r, think-8x11

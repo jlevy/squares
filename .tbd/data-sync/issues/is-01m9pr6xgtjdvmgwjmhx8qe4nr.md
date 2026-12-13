@@ -5,7 +5,7 @@ title: "Import Joost de Winter: s(20) = 5, candidate computer-assisted optimalit
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-t1213d
 labels:
   - result-import
@@ -14,7 +14,26 @@ parent_id: is-01m9pr5dtw637pszqr5yva7z0k
 hold: null
 hold_until: null
 created_at: 2026-12-13T03:47:41.722Z
-updated_at: 2026-12-13T03:49:09.503Z
+updated_at: 2026-12-13T04:12:07.923Z
 started_at: 2026-12-13T03:49:09.502Z
 ---
 Issue 1227 (2026-12-12T20:19Z). JoostdeWinter/square-packing tree 97eaa74 s20_proof. Extends the s(20) > 99/20 of think-6ul3 (#1055). Optimality claim: significance S4/S5 candidate; case label n-20 added. Source JoostdeWinter/square-packing, head 97eaa74bf7f18730136682ca3f39b1ca7aecb27d at the 2026-12-13 sweep. Triage pending (stage 1), epic think-gvta.
+
+## Notes
+
+2026-12-13T04:00Z, lane t1213d (stage 1 triage of #1227). Entered pending in result-requests.yaml at b336103975 on worktree-agent-a8dd02a077fc26044; nothing executed or reviewed.
+
+Pin: JoostdeWinter/square-packing 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (head of main at the read, the commit the issue links), folder s20_proof, Git tree 0bc54a39f56fb08a91be34ed982533b8af37cec4, 149 files, 5,380,521 bytes. c0fa786 (20:17:17Z, Co-Authored-By Claude Opus 5.5) added it; 97eaa74 (20:18:00Z) only renames GPT-6.2 Astra to GPT-6.3 in the root README; issue 20:19:15Z. SHA256SUMS (blob 71855d6c, 16,042 bytes, SHA-256 11903e8c...e4f1): 148 lines, all match the pinned blobs (re-hashed from Git objects; all 149 extracted files equal their blobs). Key files: SquareMath-s20-proof.pdf 7d2a2932 / 320,154 / fd5b8101...f24f; README.md ee233a24 / 9,063 / f7c946f6...e52e; reproduce.py 19b12785 / 7,882 / 23ba4942...5b34; quick.py 8aaca992 / 3,847 / 6690e115...a405; results/decisions.json ea6c6c53 / 65,120 / 769bbb00...351b; src/ tree 6a948ff7 (25 files) + tests/changes.cpp = 136,574 bytes, 3,038 lines of C++; enclosures/ tree 09af516c, 65 files, 4,378,643 bytes (never read by the full replay; size matters for OR-18 at retention). Licence: repository MIT (Joost de Winter 2026); no notice in the folder; PDF names no author.
+
+Claim map: one claim, s(20) = 5 (lower half: no packing of 20 unit squares, independent rotations, in side < 5; upper half: grid). Register at main 0c7c343063: upper 5 (E-basic-grid-upper), lower T-374 = 491274373/100000000 (de Winter #1042, V3/C3). Gain 8725627/100000000 = 0.08725627; closes n = 20, the k = 5 member of s(k^2-5) = k (T-298 k >= 7, T-382 k = 6, both V0/C1). Open lower reports at 20, unregistered: #1055 99/20 (2026-11-20T19:58:09Z, think-6ul3), 99951/20000 (comment 7058955337, 2026-11-21T06:59:02Z, think-guls). Order 99/20 < 99951/20000 < 5, each stronger than the last; #1227 supersedes both if it holds. T-381 (restricted, V3/C3, S2, dad9c3f): one-axis and small-equal-tilt parts follow from s(20) >= 5; common-orientation part excludes the closed board at 5 and does not.
+
+Mira-Cult: README says no dependency on Mira-Cult/math. Checked: no s20 blob equals any of the 20 Mira-Cult blobs pinned in packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/acquisition/upstream-blobs.json; lines of >= 30 non-space chars shared with those 20 files: 7, all boilerplate. 7 s20 files are byte-identical to non-Mira members of #1055's n20-proof-499755.zip (src/endpoint_chords.inc, src/depth.cpp, data/racks{6,14,50,500}.txt, data/moves.txt). The 53,361 / 6,787 partition is #1055's side-five screen's. Structural derivation from Mira's kernel: for the review.
+
+Validation plan (no cap set for this pass; the source prices the replay at minutes, so it can run in the pass at stage 4):
+- Producer replay: `python3 -Bu reproduce.py OUT --jobs 4` (Python >= 3.10 with assertions, GNU C++17, no network), then `quick.py --dense`, `controls.py`, `grid_digest.py`, the UBSan tests (src/test.cpp, tests/changes.cpp), optional `compare.py`. Cost: issue 13.5 min on 2 cores (~27 CPU-min); README 292.6 s at 8 workers on 9 logical CPUs (<= 39 CPU-min). ~0.5 CPU-h; here (4 cores, g++ 13.3.0, CPython 3.14.7) an estimated 7-10 min wall. Reproduced with the producer's code only.
+- Blind stage 4 review (tbd-strong-max, own worktree, own code): PDF, Geometry.md, Paths.md, grid/Proof.md, corner/Proof.md; trust point the C++ geometric reductions (screens at 32/64 bins, refinement, stripe, combine, turns, cap, squeeze, tighten). Reviewer family: the source used GPT-6.3 Astra (proof) and Claude (replay/audit); a third family (as T-367's Gemini review) is independent of both.
+- Clean-room parts: (a) the two 22-mark covers and 141 auxiliary cover uses: candidate first-party sqpack.cover (Bentz-lemma cell certifier), after checking its closed-tile/positive-clearance hypothesis at side 5 (W7 slice if it needs extending); (b) orbit census 53,361 -> 6,787 {1:3, 2:11, 4:212, 8:6561}: trivial; (c) 8,400 bijections, screens to 594 and 88, endpoint to 47/62, and the 16 geometric closures (tighten 5, fine-path 4, coordinate 2, partition 2, cap 2, squeeze 1): C++ only, no checker here, large W7 slice (cf. T-382/T-383, whose kernels were never re-implemented; T-383's clean-room refuter decided 0/6 sampled cases); (d) 41 path, 4 grid (290 integer certificates), 1 corner closures: cheap exact-rational re-derivation. r1185 (slit densities) does not apply.
+- Rungs by precedent: one accepted blind review -> V0/C1 S5 as T-382/T-383; plus replay reproduced with the producer's code -> V3/C3 as T-367; V4/C4 needs a second accepted adversarial review by a distinct reviewer and a human oversight record. S5 registration owes a News item; stage 6 paper once confirmed.
+Draft significance: S5 (T-382, T-383, T-384, T-367); S4 alternative (T-052 s(21) = 5 was S4).
+
+think-6ul3 (proposal, bead not edited): the sweep reads its description sentence on "the relation to the #1039/#1042 rows at 20 (think-fv42)" as a wait; #1039 closed 2026-12-09 and think-fv42 closed (T-374 registered), so that wait is over. Its real blocker, recorded on the #1055 entry, is the Mira-Cult/math@78bec6a licence, which T-383's unfinished confirmation assigns to think-8x11. The bead is also stalled (delegate codex-intake-1119-01a1fb, last update 2026-11-21). Proposed: do not resume the 99/20 replay now; give it a new owner, `hold: blocked` and a notes line `blocked_on: think-uu1r, think-8x11`, so it waits on #1227's review and the licence; if #1227 is accepted, 99/20 and 99951/20000 become superseded earlier reports and the owner decides whether they are registered as history or closed as superseded; if it is not, think-6ul3 resumes on the licence path as before.
