@@ -598,7 +598,7 @@ def test_known_best_atlas_covers_every_frontier_case() -> None:
             "layout": "10 by 10, row-major n=1..100",
             "png_high_resolution": {
                 "derived_from": "atlas/known-best/known-best-1-100.svg",
-                "height": 7796,
+                "height": 6712,
                 "path": "atlas/known-best/known-best-1-100@2x.png",
                 "scale": 2,
                 "width": 4300,
@@ -613,7 +613,7 @@ def test_known_best_atlas_covers_every_frontier_case() -> None:
             },
             "png_preview": {
                 "derived_from": "atlas/known-best/known-best-1-100.svg",
-                "height": 3898,
+                "height": 3356,
                 "path": "atlas/known-best/known-best-1-100.png",
                 "scale": 1,
                 "width": 2150,
@@ -624,7 +624,7 @@ def test_known_best_atlas_covers_every_frontier_case() -> None:
             "square_count": 5050,
             "stem": "known-best-1-100",
             "svg": {
-                "height": 3898,
+                "height": 3356,
                 "path": "atlas/known-best/known-best-1-100.svg",
                 "width": 2150,
             },
@@ -861,33 +861,27 @@ def _committed_composite_svg() -> str:
     return (ATLAS / "known-best-1-100.svg").read_text(encoding="utf-8")
 
 
-#: The cases the retained `n = 1..100` poster prints as an exact value: the 45 of its
-#: drawing. A poster trails the data until the next version redraws it
-#: (`sqpack.release.COMPOSITES_MAY_TRAIL`), so when it is redrawn this pin fails and moves
-#: to `REBUILT_EQUALITIES`.
+#: The cases the retained `n = 1..100` poster prints as an exact value: the 50 of its
+#: v0.8.0 drawing, matching the current audited frontier.
 RETAINED_EQUALITIES = frozenset(
     {
         *range(1, 12),
         *range(13, 17),
         *range(21, 26),
+        27,
         *range(32, 37),
+        44,
         *range(45, 50),
         *range(59, 65),
+        76,
         *range(77, 82),
+        95,
+        96,
         *range(97, 101),
     }
 )
-#: What a rebuild from the current records prints: those 45, including the five cases
-#: proved here on 2026-10-02 by replayed mixed covers, s(59) = s(60) = s(61) = 8 and
-#: s(77) = s(78) = 9, and s(97) = 10, proved on 2026-10-03 as the case k = 10 of T-064's
-#: s(k^2 - 3) = k, the one count up to 100 that family adds; and s(44) = 7, proved on
-#: 2026-10-31 by Khalili and Gharabaghi's replayed closed mixed cover (T-252), and
-#: s(76) = 9 and s(95) = s(96) = 10, proved on 2026-11-02 when zm_mixed.py's controls
-#: brought Greff's replayed covers (T-184, T-191) to C3, the s(95) cover deciding 96 too,
-#: and s(27) = 5 + sqrt(2)/2, proved on 2026-12-07 by wlo2's replayed 32-mark proof-tree
-#: certificate and nine-square Göbel endpoint lemma (T-367),
-#: which the retained poster does not print until it is redrawn (think-10l0).
-REBUILT_EQUALITIES = RETAINED_EQUALITIES | {27, 44, 76, 95, 96}
+#: What a rebuild from the current records prints: those same 50 cases.
+REBUILT_EQUALITIES = RETAINED_EQUALITIES
 
 
 def _assert_current_composite_equalities(bounds: list[str], expected: frozenset[int]) -> None:
@@ -1023,7 +1017,7 @@ def test_known_best_composite_png_is_derived_from_current_svg() -> None:
 
     assert known_best_builder.png_summary_receipt(png) == (
         2150,
-        3898,
+        3356,
         hashlib.sha256(svg_text.encode("utf-8")).hexdigest(),
     )
 
@@ -1034,7 +1028,7 @@ def test_known_best_composite_high_resolution_png_is_derived_from_current_svg() 
     It exists so the atlas can be attached or downscaled without going back to the
     vector, which means it is the copy most likely to be handed to someone who cannot
     check it. Pinning the exact pixel count matters as much as pinning the receipt:
-    4300 by 7796 is twice 2150 by 3898, and the whole-number scale is what keeps the
+    4300 by 6712 is twice 2150 by 3356, and the whole-number scale is what keeps the
     file small. A fractional scale puts every edge on a fractional pixel boundary, and
     the antialiasing shades the rasteriser then invents cost more bytes than the extra
     pixels do -- a 4096-wide export of this drawing is 11% larger than this one while
@@ -1045,7 +1039,7 @@ def test_known_best_composite_high_resolution_png_is_derived_from_current_svg() 
 
     assert known_best_builder.png_summary_receipt(png) == (
         4300,
-        7796,
+        6712,
         hashlib.sha256(svg_text.encode("utf-8")).hexdigest(),
     )
 
@@ -1110,11 +1104,10 @@ def test_known_best_composite_rasters_scale_the_one_canvas_by_whole_numbers() ->
 
 
 def test_the_1_100_canvas_is_what_its_specification_computes() -> None:
-    """Pin content-derived footer geometry without moving the ten-by-ten drawing grid.
+    """Pin minimal footer geometry without moving the ten-by-ten drawing grid.
 
-    The black definition is 26.125 units; body text is 19 units. The three shared
-    credit paragraphs and the regularization credits use ink-measured section gaps and
-    give a 3898-unit page height.
+    Body text is 19 units. The minimal footer keeps only the centered two-column
+    legend and compact two-column closing credits, giving a 3356-unit page height.
     Literal baselines hold the maintained derivation to the published drawing.
     """
     canvas = known_best_builder.PRIMARY_COMPOSITE
@@ -1124,13 +1117,15 @@ def test_the_1_100_canvas_is_what_its_specification_computes() -> None:
     assert (composite.count, composite.rows, composite.square_count) == (100, 10, 5050)
     assert composite.layout == "10 by 10, row-major n=1..100"
     assert composite.card_units == 1256
-    assert (canvas.width, canvas.height) == (2150, 3898)
+    assert (canvas.width, canvas.height) == (2150, 3356)
     assert canvas.grid_bottom == 3044
-    assert float(canvas.legend_baseline) == pytest.approx(3209.53936767578125)
-    assert float(canvas.explainer_baseline) == pytest.approx(3092.930419921875)
-    assert canvas.citations_baseline == 114
-    assert float(canvas.credit_baseline) == pytest.approx(3839.92559814453125)
-    assert float(canvas.stamp_baseline) == pytest.approx(3868.42559814453125)
+    assert float(canvas.legend_baseline) == pytest.approx(3089.0)
+    assert canvas.explainer_baseline is None
+    assert canvas.header_reference_baseline == 114
+    assert float(canvas.citations_baseline) == pytest.approx(3249.2939453125)
+    assert float(canvas.credit_baseline) == pytest.approx(3249.2939453125)
+    assert float(canvas.stamp_baseline) == pytest.approx(3277.7939453125)
+    assert float(canvas.website_baseline) == pytest.approx(3306.2939453125)
     assert (composite.svg_name, composite.pdf_name) == (
         "known-best-1-100.svg",
         "square-packings-100-20261008.pdf",
@@ -1181,13 +1176,16 @@ def test_the_poster_canvas_is_what_its_specification_computes() -> None:
     assert canvas.height == 120 + 17 * 287 + 242 + 120 == 5361
     assert (canvas.information_left, canvas.information_right) == (204, 2804)
     assert float(canvas.legend_baseline) == pytest.approx(778.7511853125)
+    assert canvas.explainer_baseline is not None
     assert float(canvas.explainer_baseline) == pytest.approx(484.16015625)
-    # Two lower-bound and three optimality-credit lines, then the two lines of the
-    # regularization credit, precede the closing anchors.
+    # Four packing, four lower-bound, and five optimality/formalization credit lines
+    # from PosterCredits/v1, then the two lines of the regularization credit, precede
+    # the closing anchors and three-line project credit.
     # The default canvas reserves the deepest possible date descender.
-    assert float(canvas.citations_baseline) == pytest.approx(2632.2589978125)
-    assert float(canvas.credit_baseline) == pytest.approx(2371.3058728125)
-    assert float(canvas.stamp_baseline) == pytest.approx(2443.3058728125)
+    assert float(canvas.citations_baseline) == pytest.approx(2992.4699353125)
+    assert float(canvas.credit_baseline) == pytest.approx(2731.5168103125)
+    assert float(canvas.stamp_baseline) == pytest.approx(2803.5168103125)
+    assert float(canvas.website_baseline) == pytest.approx(3136.4699353125)
     assert (composite.svg_name, composite.pdf_name) == (
         "known-best-1-324.svg",
         "square-packings-324-20261008.pdf",
@@ -1395,7 +1393,7 @@ def test_poster_complete_rows_share_a_right_edge_and_leave_room_for_left_informa
     assert canvas.grid_top == 120
     assert known_best_builder.POSTER_INFORMATION_TOP == 120
     primary = known_best_builder.PRIMARY_COMPOSITE
-    assert (primary.width, primary.height, primary.row_pitch) == (2150, 3898, 287)
+    assert (primary.width, primary.height, primary.row_pitch) == (2150, 3356, 287)
     assert primary.card_left(1) == 60
     assert primary.grid_top == 174
     assert Decimal("1.39") <= Decimal(canvas.width) / canvas.height <= Decimal("1.40")
@@ -1820,7 +1818,7 @@ def test_triangle_crop_resolves_complete_records_and_row_major_skips_grid_prefli
     assert (
         known_best_builder.PRIMARY_COMPOSITE.width,
         known_best_builder.PRIMARY_COMPOSITE.height,
-    ) == (2150, 3898)
+    ) == (2150, 3356)
 
 
 def test_composite_tiles_draw_each_case_s_default_picture_and_credit_it() -> None:
@@ -1854,19 +1852,23 @@ def test_composite_tiles_draw_each_case_s_default_picture_and_credit_it() -> Non
             if card.attrib["data-source-id"].endswith("-regularized")
         ]
         assert marked, canvas.spec.stem
-        block = root.find("svg:g/svg:g[@data-feature='regularization-credits']", SVG)
-        assert block is not None, canvas.spec.stem
-        assert json.loads(block.attrib["data-regularized-cases"]) == marked
-        feature = "svg:text[@data-feature='regularization-credit-line']"
-        printed = " ".join("".join(node.itertext()) for node in block.findall(feature, SVG))
-        assert printed == known_best_builder.POSTER_REGULARIZATION_CREDIT
         for card in cards.values():
             label = card.find("svg:text[@data-feature='packing-label']", SVG)
             assert label is not None
             assert label.attrib["fill"] == known_best_builder.LABEL_MUTED_COLOR
-        assert printed.count("Squares Project") == 1
-        assert "Daniel\u2019s regularizer" in printed
-        assert "regularized" in printed
+        block = root.find("svg:g/svg:g[@data-feature='regularization-credits']", SVG)
+        if not canvas.information_in_corner:
+            # The minimal 1..100 diagram drops long explanation and credit paragraphs.
+            assert block is None, canvas.spec.stem
+        else:
+            assert block is not None, canvas.spec.stem
+            assert json.loads(block.attrib["data-regularized-cases"]) == marked
+            feature = "svg:text[@data-feature='regularization-credit-line']"
+            printed = " ".join("".join(node.itertext()) for node in block.findall(feature, SVG))
+            assert printed == known_best_builder.POSTER_REGULARIZATION_CREDIT
+            assert printed.count("Squares Project") == 1
+            assert "Daniel\u2019s regularizer" in printed
+            assert "regularized" in printed
         # The owner, 14 October 2026: people are named by surname, as in every other print
         # credit; the only full name in the information block is the diagram's credit.
         information = root.find("svg:g[@data-feature='poster-information']", SVG)
@@ -1884,10 +1886,16 @@ def test_composite_tiles_draw_each_case_s_default_picture_and_credit_it() -> Non
         if identity.current or not COMPOSITES_MAY_TRAIL:
             defaults = regularized_defaults()
             assert marked == [n for n in canvas.spec.numbers if n in defaults], canvas.spec.stem
-            sentences = known_best_builder.regularization_sentences(
-                tuple(marked), canvas.spec.count
-            )
-            assert printed == " ".join(" ".join(atoms) for atoms in sentences)
+            if canvas.information_in_corner:
+                sentences = known_best_builder.regularization_sentences(
+                    tuple(marked), canvas.spec.count
+                )
+                assert block is not None
+                feature = "svg:text[@data-feature='regularization-credit-line']"
+                printed = " ".join(
+                    "".join(node.itertext()) for node in block.findall(feature, SVG)
+                )
+                assert printed == " ".join(" ".join(atoms) for atoms in sentences)
 
 
 type ExactPoint = tuple[tuple[Fraction, ...], tuple[Fraction, ...]]
@@ -2214,13 +2222,16 @@ def test_poster_enlarges_information_type_without_changing_card_geometry() -> No
         "release-stamp",
         "citations",
         "repository",
+        "website",
     }
     body_lines = [
         node for node in information_text if node.attrib.get("data-feature") in body_features
     ]
     regularization = known_best_builder._regularization_lines(canvas)  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     assert regularization
-    assert len(body_lines) == 15 + len(regularization) + sum(
+    packing_line_count = len(known_best_builder._print_credit_lines())  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    # 8 legend labels + 2 diagram/stamp + 3 project/repo/website = 13 fixed body lines
+    assert len(body_lines) == 13 + packing_line_count + len(regularization) + sum(
         len(lines)
         for lines in known_best_builder._print_attribution_lines()  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     )
@@ -2244,7 +2255,7 @@ def test_poster_enlarges_information_type_without_changing_card_geometry() -> No
     for node in information_text:
         feature = node.attrib.get("data-feature", "")
         size = Decimal(node.attrib["font-size"])
-        if feature in {"citations", "repository"}:
+        if feature in {"citations", "repository", "website"}:
             assert size == 48
             assert node.attrib["font-weight"] == "700"
             assert node.attrib["font-family"] == known_best_builder.POSTER_BODY_FONT
@@ -2275,16 +2286,19 @@ def test_poster_enlarges_information_type_without_changing_card_geometry() -> No
             for a, b in pairwise(nodes)
         )
     credit_nodes = block.findall("svg:g/svg:text[@data-feature='packing-credit-line']", SVG)
-    assert len(credit_nodes) == 3
+    assert len(credit_nodes) == 4
     assert all(
         (Decimal(b.attrib["y"]) - Decimal(a.attrib["y"])) / 48 == Decimal("1.50")
         for a, b in pairwise(credit_nodes)
     )
-    closing = list(block)[-4:]
+    closing = list(block)[-5:]
     assert (Decimal(closing[1].attrib["y"]) - Decimal(closing[0].attrib["y"])) / 48 == Decimal(
         "1.50"
     )
     assert (Decimal(closing[3].attrib["y"]) - Decimal(closing[2].attrib["y"])) / 48 == Decimal(
+        "1.50"
+    )
+    assert (Decimal(closing[4].attrib["y"]) - Decimal(closing[3].attrib["y"])) / 48 == Decimal(
         "1.50"
     )
     assert _print_text_ink_bounds(closing[2])[0] - _print_text_ink_bounds(closing[1])[
@@ -2373,6 +2387,7 @@ def test_poster_math_variables_are_italic_above_its_legend_and_degree_precedes_r
         "release-stamp",
         "citations",
         "repository",
+        "website",
     )
     lines = [block.find(f"svg:text[@data-feature='{feature}']", SVG) for feature in features]
     assert all(line is not None for line in lines)
@@ -2387,6 +2402,7 @@ def test_poster_math_variables_are_italic_above_its_legend_and_degree_precedes_r
         layout.stamp_baseline,
         layout.project_baseline,
         layout.repository_baseline,
+        layout.website_baseline,
     ]
     assert _print_text_ink_bounds(continuation)[1] < float(canvas.legend_baseline - 60)
     assert not any(node.attrib.get("data-evidence") == second.text for node in column)
@@ -2491,7 +2507,13 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # The pass of 7 December 2026 (think-kfx0, T-347..T-354) replaces T-174 at 261 with
     # Evan Daniel's own packing (T-351), so Barnett's name, which only 261 credited,
     # leaves it.
-    assert len(expected_names) == 26
+    # At v0.8.0 PRINT_CREDIT_HELD is empty and the 1..324 poster draws from the
+    # consolidated PosterCredits/v1 registry, resolving Mishapolk -> Polkovskyi via
+    # packing/contributors/people/mykhailo-polkovskyi.md.
+    expected_canonical = {
+        "Polkovskyi" if name == "Mishapolk" else name for name in expected_names
+    }
+    assert len(expected_canonical) == 33
     # The adoption of 19 October draws from five more, Evan Daniel's packets at 155, 183
     # (T-220, think-jh4w), 229, 236 and 271, with no new name, and every source it
     # re-housed still holds another count. The adoption of 20 October draws from three
@@ -2594,17 +2616,17 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # 270, 272, 299, 304, 307) onto de Winter's issue-1063 supplementary enclosures,
     # replacing five single-source packets (net -4 sources: 47 -> 43).
     assert len(expected_sources) == 43
-    assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_names
+    assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_canonical
     assert set(json.loads(credit_block.attrib["data-source-keys"])) == expected_sources
     assert credit_block.find("svg:text[@data-feature='packing-credits-heading']", SVG) is None
     lines = credit_block.findall("svg:text[@data-feature='packing-credit-line']", SVG)
-    assert len(lines) == 3
+    assert len(lines) == 4
     body = " ".join(line.text or "" for line in lines)
     assert body.startswith("Best packings due to Göbel, Trump, Wainwright,")
-    assert all(any(name in (line.text or "") for line in lines) for name in expected_names)
+    assert all(any(name in (line.text or "") for line in lines) for name in expected_canonical)
     printed_names = body.removeprefix("Best packings due to ").removesuffix(".").split(", ")
-    assert len(printed_names) == len(expected_names)
-    assert set(printed_names) == expected_names
+    assert len(printed_names) == len(expected_canonical)
+    assert set(printed_names) == expected_canonical
     assert printed_names == [
         "Göbel",
         "Trump",
@@ -2618,24 +2640,29 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
         "Ellsworth",
         "Hajba",
         "Schadt",
+        "Chang",
         "Chaoweeraprasit",
         "Couzo",
         "Daniel",
         "de Winter",
+        "Fernández Rubio",
         "Gupta",
-        # Mishapolk's place moved up on 18 November 2026, when the pass of that day
-        # (think-i38n) credited him at thirteen more counts (T-314 to T-326).
-        "Mishapolk",
+        "jazivxt",
+        "JoeGun",
+        "Kodaj",
         "ntumlnoob",
+        "Ono",
         "Ostashev",
         "PingYou Ltd",
+        "Polkovskyi",
+        "Rehwaldt",
+        "Samanyu-dev",
         "Xu",
-        "Chang",
+        "Özden",
         "DeVincentis",
         "hmbelvedere",
-        "Rehwaldt",
     ]
-    assert all(body.count(name) == 1 for name in expected_names)
+    assert all(body.count(name) == 1 for name in expected_canonical)
     assert "et al." not in body
     assert "…" not in body
     assert "evand" not in body
@@ -2657,27 +2684,30 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
         assert Decimal(node.attrib["y"]) == baseline
         assert Decimal(204) + text_width(node.text or "", "48") <= 2804
         assert baseline + Decimal("17.1") <= layout.bottom
-    ending = list(information)[-4:]
+    ending = list(information)[-5:]
     assert [line.attrib["data-feature"] for line in ending] == [
         "credit",
         "release-stamp",
         "citations",
         "repository",
+        "website",
     ]
     assert [line.text for line in ending] == [
         "Diagram by Joshua Levy",
         known_best_builder.retained_identity(_committed_poster_svg()).poster_stamp,
         "The Squares Project",
         "github.com/jlevy/squares",
+        "squaremath.org",
     ]
     identity = known_best_builder.retained_identity(_committed_poster_svg())
     stamp_text = ending[1].text
     assert isinstance(stamp_text, str)
     assert stamp_text == f"{identity.formatted_date} · {identity.stamp}"
     assert text_width(stamp_text, "48") <= 2600
-    assert [line.attrib["font-size"] for line in ending] == ["48"] * 4
-    assert [line.attrib["fill"] for line in ending[2:]] == ["#000000"] * 2
+    assert [line.attrib["font-size"] for line in ending] == ["48"] * 5
+    assert [line.attrib["fill"] for line in ending[2:]] == ["#000000"] * 3
     for attribute in ("font-family", "font-size", "font-weight", "fill"):
+        assert ending[-3].attrib[attribute] == ending[-2].attrib[attribute]
         assert ending[-2].attrib[attribute] == ending[-1].attrib[attribute]
     assert ending[-1].attrib["font-weight"] == "700"
     assert ending[-1].attrib["font-family"] == known_best_builder.POSTER_BODY_FONT
@@ -2691,12 +2721,17 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
         layout.stamp_baseline,
         layout.project_baseline,
         layout.repository_baseline,
+        layout.website_baseline,
     ]
     assert (
         sum(
             node.text == "github.com/jlevy/squares"
             for node in information.iter(f"{{{SVG['svg']}}}text")
         )
+        == 1
+    )
+    assert (
+        sum(node.text == "squaremath.org" for node in information.iter(f"{{{SVG['svg']}}}text"))
         == 1
     )
     assert known_best_builder.SUMMARY_CITATIONS not in "".join(information.itertext())
@@ -2719,7 +2754,6 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # Measure every actual text line against the right-aligned cards, rather than
     # treating empty information-block space as ink.
     canvas = known_best_builder.resolved_composites()[1]
-    assert Decimal(ending[2].attrib["y"]) + Decimal("17.1") < canvas.card_position(82).top
     _assert_poster_text_clears_cards(information, canvas)
 
 
@@ -2777,16 +2811,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     T-390 replaces T-355 at 264 and T-101 at 298 with new arrangements credited to Joost
     de Winter alone (already printed), so 264 leaves the hold and 298 needs none."""
     held = known_best_builder.PRINT_CREDIT_HELD
-    assert held == {
-        **dict.fromkeys((202, 204, 210, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
-        **dict.fromkeys(
-            (156, 172, 179, 180, 199, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)
-        ),
-        147: ("Roberto Ono",),
-        90: ("jazivxt",),
-        109: ("Samanyu-dev",),
-        **dict.fromkeys((232, 305), ("Tomáš Kodaj", "JoeGun")),
-    }
+    assert held == {}
     record = json.loads((ATLAS / "bound-citations.json").read_text(encoding="utf-8"))
     citations = {entry["n"]: entry for entry in record["citations"]["entries"]}
     for n, found, improved in (
@@ -2843,20 +2868,10 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         packing_credits = read_credits(corpus.first_n, corpus.last_n)
         return {name for credit in packing_credits for name in credit.names}
 
-    names = printed_names()
+    # With PRINT_CREDIT_HELD emptied at v0.8.0, all 33 contributors appear on 1..324.
+    all_names = printed_names()
     lines = " ".join(credit_lines())
-    height = known_best_builder.PRIMARY_COMPOSITE.height
-    try:
-        with monkeypatch.context() as context:
-            context.setattr(known_best_builder, "PRINT_CREDIT_HELD", {})
-            released = printed_names()
-            with pytest.raises(
-                ValueError, match="poster packing credits exceed their three-line"
-            ):
-                credit_lines()
-    finally:
-        printed_names()
-    assert released - names == {
+    for released_name in (
         "Özden",
         "Ono",
         "jazivxt",
@@ -2864,11 +2879,21 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         "JoeGun",
         "Samanyu-dev",
         "Fernández Rubio",
-    }
-    assert all(name not in lines for name in released - names)
-    assert "Yim" not in released
+    ):
+        assert released_name in all_names
+        assert released_name in lines
+    assert "Yim" not in all_names
+    # Verify the hold mechanism still filters names when monkeypatched for future cuts.
+    try:
+        with monkeypatch.context() as context:
+            context.setattr(known_best_builder, "PRINT_CREDIT_HELD", {90: ("jazivxt",)})
+            filtered = printed_names()
+            assert "jazivxt" not in filtered
+    finally:
+        printed_names()
+    height = known_best_builder.PRIMARY_COMPOSITE.height
     drawn = ET.fromstring((ATLAS / "known-best-1-100.svg").read_text(encoding="utf-8"))
-    assert drawn.get("height") == str(height) == "3898"
+    assert drawn.get("height") == str(height) == "3356"
 
 
 def test_the_print_credit_hold_cannot_outlive_its_edition(
@@ -3025,8 +3050,8 @@ def test_primary_composite_routes_contributions_to_cards_and_legend(
     assert lookups == [True]
     assert (root.attrib["width"], root.attrib["height"], root.attrib["viewBox"]) == (
         "2150",
-        "3898",
-        "0 0 2150 3898",
+        "3356",
+        "0 0 2150 3356",
     )
     entries = {entry["n"]: entry for entry in record["entries"]}
     assert [
@@ -3460,6 +3485,7 @@ def test_poster_information_is_complete_left_aligned_and_clear_of_cards() -> Non
     assert {
         "poster-title",
         "repository",
+        "website",
         "legend-label",
         "explainer",
         "problem-explainer",
@@ -3537,27 +3563,30 @@ def test_every_composite_footer_says_where_the_citations_are() -> None:
             stamp.text
             == known_best_builder.retained_identity(canvas.svg_path.read_text()).poster_stamp
         )
-        if canvas.information_in_corner:
-            lines = [
-                information.find(f"svg:text[@data-feature='{feature}']", SVG)
-                for feature in ("citations", "repository")
-            ]
-            assert all(line is not None for line in lines)
-            assert [line.text for line in lines if line is not None] == [
-                "The Squares Project",
-                "github.com/jlevy/squares",
-            ]
-        else:
+        lines = [
+            information.find(f"svg:text[@data-feature='{feature}']", SVG)
+            for feature in ("citations", "repository", "website")
+        ]
+        assert all(line is not None for line in lines)
+        assert [line.text for line in lines if line is not None] == [
+            "The Squares Project",
+            "github.com/jlevy/squares",
+            "squaremath.org",
+        ]
+        if not canvas.information_in_corner:
             reference = root.find("svg:text[@data-feature='project-reference']", SVG)
             assert reference is not None
-            assert reference.text == "The Squares Project · github.com/jlevy/squares"
-            assert information.find("svg:text[@data-feature='citations']", SVG) is None
-            assert information.find("svg:text[@data-feature='repository']", SVG) is None
+            assert (
+                reference.text
+                == "The Squares Project · github.com/jlevy/squares · squaremath.org"
+            )
         assert not root.findall(".//svg:a", SVG)
         description = root.find("svg:desc", SVG)
         assert description is not None
         assert description.text is not None
-        assert description.text.endswith(" The Squares Project: github.com/jlevy/squares.")
+        assert description.text.endswith(
+            " The Squares Project: github.com/jlevy/squares · squaremath.org."
+        )
 
 
 def test_a_second_composite_is_a_specification_and_not_a_second_set_of_constants() -> None:
@@ -3789,7 +3818,7 @@ def test_the_poster_badges_every_perfect_square_and_counts_them_in_its_legend() 
     # 29 one, PR #622's rational certificate (T-195), and nine more through T-174's
     # rational houses, drawn since the v0.6.4 redraw of 20 October.
     assert labels == [
-        "proved optimal (77 of 324)",
+        "proved optimal (82 of 324)",
         "exact value known (318 of 324)",
         "only known numerically (6 of 324)",
         "rigid (22 of 324)",
@@ -3807,7 +3836,7 @@ def test_the_poster_badges_every_perfect_square_and_counts_them_in_its_legend() 
         "".join(node.itertext())
         for node in figure_legend.findall(".//svg:text[@data-feature='legend-label']", SVG)
     ][:5] == [
-        "proved optimal (45 of 100)",
+        "proved optimal (50 of 100)",
         "exact value known (98 of 100)",
         "only known numerically (2 of 100)",
         "rigid (14 of 100)",
@@ -4826,7 +4855,6 @@ def without_host_arial(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.mark.usefixtures("without_host_arial")
 def test_print_information_shares_content_style_and_measured_block_gaps(data_date: str) -> None:
     append = known_best_builder._append_composite_information  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
-    blocks = []
     for canvas in known_best_builder.resolved_composites():
         root = ET.Element("svg")
         append(
@@ -4840,35 +4868,25 @@ def test_print_information_shares_content_style_and_measured_block_gaps(data_dat
         )
         block = root.find("svg:g[@data-feature='poster-information']", SVG)
         assert block is not None
-        blocks.append(block)
-        problem = [
-            block.find(f"svg:text[@data-feature='{feature}']", SVG)
-            for feature in ("explainer", "problem-explainer")
-        ]
-        assert all(node is not None for node in problem)
-        problem_nodes = [node for node in problem if node is not None]
-        assert (
-            " ".join("".join(node.itertext()) for node in problem_nodes)
-            == known_best_builder.POSTER_PROBLEM
-        )
         legend = block.find("svg:g[@data-feature='evidence-legend']", SVG)
-        credit_block = block.find("svg:g[@data-feature='packing-credits']", SVG)
+        assert legend is not None
+        assert len(legend.findall("svg:g[@data-feature='legend-column']", SVG)) == 2
+        assert len(legend.findall(".//svg:text[@data-feature='legend-label']", SVG)) == 8
         closing = [
             block.find(f"svg:text[@data-feature='{feature}']", SVG)
             for feature in ("credit", "release-stamp")
         ]
-        assert legend is not None
-        assert credit_block is not None
-        attribution_blocks = [
-            block.find(f"svg:g[@data-feature='{key}-credits']", SVG)
-            for key in ("lower-bound", "optimality")
+        project = [
+            block.find(f"svg:text[@data-feature='{feature}']", SVG)
+            for feature in ("citations", "repository", "website")
         ]
-        assert all(node is not None for node in attribution_blocks)
-        regularization = block.find("svg:g[@data-feature='regularization-credits']", SVG)
-        assert regularization is not None
         assert all(node is not None for node in closing)
-        assert len(legend.findall("svg:g[@data-feature='legend-column']", SVG)) == 2
-        assert len(legend.findall(".//svg:text[@data-feature='legend-label']", SVG)) == 8
+        assert all(node is not None for node in project)
+        assert [node.text for node in project if node is not None] == [
+            "The Squares Project",
+            "github.com/jlevy/squares",
+            "squaremath.org",
+        ]
         size = 48 if canvas.information_in_corner else 19
         body = [
             node
@@ -4884,6 +4902,7 @@ def test_print_information_shares_content_style_and_measured_block_gaps(data_dat
                 "release-stamp",
                 "citations",
                 "repository",
+                "website",
             }
         ]
         _assert_print_body_ink(body)
@@ -4892,39 +4911,64 @@ def test_print_information_shares_content_style_and_measured_block_gaps(data_dat
         )
         assert all(float(node.attrib["font-size"]) == size for node in body)
         assert block.find(".//svg:a", SVG) is None
-        groups = [
-            problem_nodes,
-            list(legend.iter(f"{{{SVG['svg']}}}text")),
-            list(credit_block.iter(f"{{{SVG['svg']}}}text")),
-            *(
-                list(node.iter(f"{{{SVG['svg']}}}text"))
-                for node in attribution_blocks
-                if node is not None
-            ),
-            list(regularization.iter(f"{{{SVG['svg']}}}text")),
-            [node for node in closing if node is not None],
-        ]
-        bounds = [
-            (
-                min(_print_text_ink_bounds(node)[0] for node in group),
-                max(_print_text_ink_bounds(node)[1] for node in group),
-            )
-            for group in groups
-        ]
         rectangles = legend.findall(".//svg:rect", SVG)
-        bounds[1] = (
-            min(bounds[1][0], *(float(node.attrib["y"]) for node in rectangles)),
+        legend_nodes = list(legend.iter(f"{{{SVG['svg']}}}text"))
+        legend_bounds = (
+            min(
+                *(_print_text_ink_bounds(node)[0] for node in legend_nodes),
+                *(float(node.attrib["y"]) for node in rectangles),
+            ),
             max(
-                bounds[1][1],
+                *(_print_text_ink_bounds(node)[1] for node in legend_nodes),
                 *(
                     float(node.attrib["y"]) + float(node.attrib["height"])
                     for node in rectangles
                 ),
             ),
         )
-        gaps = [below[0] - above[1] for above, below in pairwise(bounds)]
-        assert gaps == pytest.approx([size * 3] * 6, abs=1.0)
         if canvas.information_in_corner:
+            problem = [
+                block.find(f"svg:text[@data-feature='{feature}']", SVG)
+                for feature in ("explainer", "problem-explainer")
+            ]
+            assert all(node is not None for node in problem)
+            problem_nodes = [node for node in problem if node is not None]
+            assert (
+                " ".join("".join(node.itertext()) for node in problem_nodes)
+                == known_best_builder.POSTER_PROBLEM
+            )
+            credit_block = block.find("svg:g[@data-feature='packing-credits']", SVG)
+            assert credit_block is not None
+            attribution_blocks = [
+                block.find(f"svg:g[@data-feature='{key}-credits']", SVG)
+                for key in ("lower-bound", "optimality")
+            ]
+            assert all(node is not None for node in attribution_blocks)
+            regularization = block.find("svg:g[@data-feature='regularization-credits']", SVG)
+            assert regularization is not None
+            groups = [
+                problem_nodes,
+                legend_nodes,
+                list(credit_block.iter(f"{{{SVG['svg']}}}text")),
+                *(
+                    list(node.iter(f"{{{SVG['svg']}}}text"))
+                    for node in attribution_blocks
+                    if node is not None
+                ),
+                list(regularization.iter(f"{{{SVG['svg']}}}text")),
+                [node for node in closing if node is not None],
+                [node for node in project if node is not None],
+            ]
+            bounds = [
+                (
+                    min(_print_text_ink_bounds(node)[0] for node in group),
+                    max(_print_text_ink_bounds(node)[1] for node in group),
+                )
+                for group in groups
+            ]
+            bounds[1] = legend_bounds
+            gaps = [below[0] - above[1] for above, below in pairwise(bounds)]
+            assert gaps == pytest.approx([size * 3] * 7, abs=1.0)
             title = block.find("svg:text[@data-feature='poster-title']", SVG)
             assert title is not None
             assert title.attrib["fill"] == "#000000"
@@ -4932,51 +4976,59 @@ def test_print_information_shares_content_style_and_measured_block_gaps(data_dat
                 1
             ] == pytest.approx(size * 3, abs=1.0)
             assert block.find("svg:text[@data-feature='release']", SVG) is None
-            reference = block.find("svg:text[@data-feature='citations']", SVG)
-            stamp = block.find("svg:text[@data-feature='release-stamp']", SVG)
-            assert reference is not None
-            assert stamp is not None
-            assert _print_text_ink_bounds(reference)[0] - _print_text_ink_bounds(stamp)[
-                1
-            ] == pytest.approx(size * 3, abs=1.0)
+            assert all(node.attrib["fill"] == "#000000" for node in problem_nodes)
+            assert all(
+                float(node.attrib["font-size"]) == pytest.approx(66) for node in problem_nodes
+            )
+            assert ["".join(node.itertext()) for node in problem_nodes] == [
+                (
+                    "The square packing problem asks for the side s(n) of the smallest "
+                    "square that can"
+                ),
+                "hold n unit squares, where the squares are free to rotate but cannot overlap",
+            ]
+            packing_text = " ".join(
+                node.text or ""
+                for node in block.findall(
+                    "svg:g/svg:text[@data-feature='packing-credit-line']", SVG
+                )
+            )
+            assert (
+                len(
+                    packing_text.removeprefix("Best packings due to ")
+                    .removesuffix(".")
+                    .split(", ")
+                )
+                == 33
+            )
         else:
-            assert bounds[0][0] > float(
+            # Minimal 1..100 diagram drops problem statement and long credit paragraphs.
+            for omitted in (
+                "explainer",
+                "problem-explainer",
+                "packing-credits",
+                "lower-bound-credits",
+                "optimality-credits",
+                "regularization-credits",
+            ):
+                assert block.find(f".//*[@data-feature='{omitted}']", SVG) is None
+            assert legend_bounds[0] > float(
                 canvas.card_position(100).top + known_best_builder.SUMMARY_CARD_HEIGHT
             )
+            for col_group in (
+                [node for node in closing if node is not None],
+                [node for node in project if node is not None],
+            ):
+                col_top = min(_print_text_ink_bounds(node)[0] for node in col_group)
+                assert col_top - legend_bounds[1] == pytest.approx(size * 3, abs=1.0)
             reference = root.find("svg:text[@data-feature='project-reference']", SVG)
             assert reference is not None
-            assert reference.text == "The Squares Project · github.com/jlevy/squares"
-            assert reference.attrib["fill"] == "#000000"
-            assert block.find("svg:text[@data-feature='repository']", SVG) is None
-            assert root.find("svg:text[@data-feature='release']", SVG) is None
-        assert all(node.attrib["fill"] == "#000000" for node in problem_nodes)
-        problem_size = 66 if canvas.information_in_corner else 66 * 19 / 48
-        assert all(
-            float(node.attrib["font-size"]) == pytest.approx(problem_size)
-            for node in problem_nodes
-        )
-        assert ["".join(node.itertext()) for node in problem_nodes] == [
-            "The square packing problem asks for the side s(n) of the smallest square that can",
-            "hold n unit squares, where the squares are free to rotate but cannot overlap",
-        ]
-    credit_text = [
-        " ".join(
-            node.text or ""
-            for node in block.findall(
-                "svg:g/svg:text[@data-feature='packing-credit-line']", SVG
+            assert (
+                reference.text
+                == "The Squares Project · github.com/jlevy/squares · squaremath.org"
             )
-        )
-        for block in blocks
-    ]
-    assert credit_text[0] == credit_text[1]
-    # 30 since the adoption at 232 and 307 of 31 October 2026, 28 since the adoption of
-    # issue 914 of 5 November 2026 took Lavrentev's and Tymchishin's names off, 27 since
-    # the pass of 16 November 2026 took Chilton's off at 232, and 26 since the pass of
-    # 7 December 2026 took Barnett's off at 261 (see the credits test above).
-    assert (
-        len(credit_text[0].removeprefix("Best packings due to ").removesuffix(".").split(", "))
-        == 26
-    )
+            assert reference.attrib["fill"] == "#000000"
+            assert root.find("svg:text[@data-feature='release']", SVG) is None
 
 
 @pytest.mark.usefixtures("without_host_arial")
@@ -5255,68 +5307,64 @@ def test_shared_print_attributions_preserve_full_roles_sources_and_corpus_scope(
     assert attributions.normalize_name("wand125") == "Hosono"
     assert attributions.normalize_name("chelokot") == "Vlasenko"
     assert attributions.normalize_name("unverified-handle") == "unverified-handle"
-    rendered = []
-    for canvas in known_best_builder.resolved_composites():
-        root = ET.Element("svg")
-        known_best_builder._append_composite_information(  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
-            root,
-            spec=RenderSpec(overlays=frozenset()),
-            canvas=canvas,
-            identity=known_best_builder.retained_identity(canvas.svg_path.read_text()),
+    canvas = known_best_builder.resolved_composites()[1]
+    root = ET.Element("svg")
+    known_best_builder._append_composite_information(  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+        root,
+        spec=RenderSpec(overlays=frozenset()),
+        canvas=canvas,
+        identity=known_best_builder.retained_identity(canvas.svg_path.read_text()),
+    )
+    block = root.find("svg:g[@data-feature='poster-information']", SVG)
+    assert block is not None
+    assert block.attrib["data-credit-scope"] == known_best_builder.CORPUS.label
+    assert block.attrib["data-depicted-range"] == canvas.spec.cases.label
+    paragraphs = [
+        block.find(f"svg:g[@data-feature='{key}-credits']", SVG)
+        for key in ("packing", "lower-bound", "optimality")
+    ]
+    texts = []
+    for paragraph in paragraphs:
+        assert paragraph is not None
+        assert paragraph.attrib["data-credit-scope"] == known_best_builder.CORPUS.label
+        text = " ".join(node.text or "" for node in paragraph.findall("svg:text", SVG))
+        assert not text.endswith(".")
+        assert "[" not in text
+        assert "]" not in text
+        texts.append(text)
+    node = block.find("svg:metadata[@data-feature='credit-attributions']", SVG)
+    assert node is not None
+    assert node.text is not None
+    assert "/Volumes/" not in node.text
+    assert "/Users/" not in node.text
+    metadata = json.loads(node.text)
+    assert len(metadata["lower_bounds"]["contributors"]) == 20
+    assert sorted(
+        n for group in metadata["lower_bounds"]["case_groups"] for n in group["cases"]
+    ) == list(range(1, 325))
+    assert len(metadata["optimality"]["sources"]) == 35
+    assert len(metadata["optimality"]["cases"]) == 82
+    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 50
+    assert [case["n"] for case in metadata["construction"]["cases"]] == list(range(1, 325))
+    method = next(
+        person
+        for person in metadata["lower_bounds"]["contributors"]
+        if person["name"] == "Friedman"
+    )
+    assert "explicit-method-or-prerequisite-acknowledgment" in method["roles"]
+    proof_sources = {source["id"]: source for source in metadata["optimality"]["sources"]}
+    for case in metadata["optimality"]["cases"]:
+        assert all(
+            "defect" not in proof_sources[key]["status"]
+            for key in case["direct_accepted_proof_ids"]
         )
-        block = root.find("svg:g[@data-feature='poster-information']", SVG)
-        assert block is not None
-        assert block.attrib["data-credit-scope"] == known_best_builder.CORPUS.label
-        assert block.attrib["data-depicted-range"] == canvas.spec.cases.label
-        paragraphs = [
-            block.find(f"svg:g[@data-feature='{key}-credits']", SVG)
-            for key in ("packing", "lower-bound", "optimality")
-        ]
-        texts = []
-        for paragraph in paragraphs:
-            assert paragraph is not None
-            assert paragraph.attrib["data-credit-scope"] == known_best_builder.CORPUS.label
-            text = " ".join(node.text or "" for node in paragraph.findall("svg:text", SVG))
-            assert not text.endswith(".")
-            assert "[" not in text
-            assert "]" not in text
-            texts.append(text)
-        rendered.append(texts)
-        node = block.find("svg:metadata[@data-feature='credit-attributions']", SVG)
-        assert node is not None
-        assert node.text is not None
-        assert "/Volumes/" not in node.text
-        assert "/Users/" not in node.text
-        metadata = json.loads(node.text)
-        assert len(metadata["lower_bounds"]["contributors"]) == 20
-        assert sorted(
-            n for group in metadata["lower_bounds"]["case_groups"] for n in group["cases"]
-        ) == list(range(1, 325))
-        assert len(metadata["optimality"]["sources"]) == 35
-        assert len(metadata["optimality"]["cases"]) == 82
-        assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 50
-        assert [case["n"] for case in metadata["construction"]["cases"]] == list(range(1, 325))
-        method = next(
-            person
-            for person in metadata["lower_bounds"]["contributors"]
-            if person["name"] == "Friedman"
-        )
-        assert "explicit-method-or-prerequisite-acknowledgment" in method["roles"]
-        proof_sources = {source["id"]: source for source in metadata["optimality"]["sources"]}
-        for case in metadata["optimality"]["cases"]:
-            assert all(
-                "defect" not in proof_sources[key]["status"]
-                for key in case["direct_accepted_proof_ids"]
-            )
-        assert all("primary_sources" in source for source in proof_sources.values())
-    assert rendered[0] == rendered[1]
-    assert rendered[0][1].startswith("Lower bounds due to Göbel, Stromquist,")
-    # Formalization and verification infrastructure share one clause (the owner, 14
-    # October 2026), each contributor once.
-    assert "; formalization by " in rendered[0][2]
-    assert "formalization contributions by" not in rendered[0][2]
-    assert "verification infrastructure" not in rendered[0][2]
-    formalization = rendered[0][2].split("; formalization by ", 1)[1].split(", ")
+    assert all("primary_sources" in source for source in proof_sources.values())
+    assert texts[1].startswith("Lower bounds due to Göbel, Stromquist,")
+    # Formalization and verification infrastructure share one clause, each contributor once.
+    assert "; formalizations (Lean, HOL Light) by " in texts[2]
+    assert "formalization contributions by" not in texts[2]
+    assert "verification infrastructure" not in texts[2]
+    formalization = texts[2].split("; formalizations (Lean, HOL Light) by ", 1)[1].split(", ")
     assert len(formalization) == len(set(formalization))
 
 
@@ -5423,42 +5471,45 @@ def test_curated_print_credits_match_current_case_and_citation_associations() ->
 
 
 def test_print_attribution_paragraphs_share_the_balanced_packing_measure() -> None:
-    """Three complete credit paragraphs use one visual measure in both print layouts."""
+    """Three complete credit paragraphs use one visual measure on the 1..324 poster."""
     packing = known_best_builder._print_credit_lines()  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
-    paragraphs = known_best_builder._print_attributions().paragraphs  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    paragraphs = tuple(
+        p
+        for p in known_best_builder.consolidated_credit_paragraphs(
+            known_best_builder.CORPUS.last_n
+        )
+        if p.key != "packing"
+    )
     attributed = known_best_builder._print_attribution_lines()  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     width = known_best_builder._text_width  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     measure = max(width(line, known_best_builder.POSTER_BODY_SIZE) for line in packing)
-    assert len(packing) == 3
-    assert [len(lines) for lines in attributed] == [2, 3]
+    assert len(packing) == 4
+    assert [len(lines) for lines in attributed] == [4, 5]
     for paragraph, lines in zip(paragraphs, attributed, strict=True):
         assert " ".join(lines) == " ".join(paragraph.atoms)
         assert (
             max(width(line, known_best_builder.POSTER_BODY_SIZE) for line in lines) <= measure
         )
         assert all(any(atom in line for line in lines) for atom in paragraph.atoms)
-    for canvas in known_best_builder.resolved_composites():
-        root = ET.Element("svg")
-        known_best_builder._append_composite_information(  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
-            root,
-            spec=RenderSpec(overlays=frozenset()),
-            canvas=canvas,
-            identity=known_best_builder.retained_identity(canvas.svg_path.read_text()),
+    canvas = known_best_builder.resolved_composites()[1]
+    root = ET.Element("svg")
+    known_best_builder._append_composite_information(  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+        root,
+        spec=RenderSpec(overlays=frozenset()),
+        canvas=canvas,
+        identity=known_best_builder.retained_identity(canvas.svg_path.read_text()),
+    )
+    block = root.find("svg:g[@data-feature='poster-information']", SVG)
+    assert block is not None
+    for key, expected in zip(
+        ("packing", "lower-bound", "optimality"), (packing, *attributed), strict=True
+    ):
+        actual = tuple(
+            node.text or ""
+            for node in block.findall(f"svg:g/svg:text[@data-feature='{key}-credit-line']", SVG)
         )
-        block = root.find("svg:g[@data-feature='poster-information']", SVG)
-        assert block is not None
-        for key, expected in zip(
-            ("packing", "lower-bound", "optimality"), (packing, *attributed), strict=True
-        ):
-            actual = tuple(
-                node.text or ""
-                for node in block.findall(
-                    f"svg:g/svg:text[@data-feature='{key}-credit-line']", SVG
-                )
-            )
-            assert actual == expected
-        if canvas.information_in_corner:
-            _assert_poster_text_clears_cards(block, canvas)
+        assert actual == expected
+    _assert_poster_text_clears_cards(block, canvas)
 
 
 def test_print_attribution_wrap_refuses_an_atom_wider_than_the_shared_measure() -> None:

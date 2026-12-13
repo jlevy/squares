@@ -694,6 +694,15 @@ PUBLICATION_STATUS = ""
 #: Both retained 1-100 and 1-324 graphics, their PDFs and PNGs share this history.
 INFOGRAPHIC_HISTORY = (
     PublicationHistoryEntry(
+        version="v0.8.0",
+        first_published="December 13, 2026",
+        result_scope=(
+            "Make the 1-100 diagram minimal with legend and compact credits, consolidate "
+            "1-324 credits onto PosterCredits/v1, add squaremath.org across project "
+            "credits, and refresh all tiles to current audited results."
+        ),
+    ),
+    PublicationHistoryEntry(
         version="v0.7.0",
         first_published="October 23, 2026",
         result_scope=(
@@ -1537,6 +1546,17 @@ class ReleaseImpactDecision(NamedTuple):
 # New component cuts append decisions here, newest first, alongside their own histories.
 # No impact is invented retrospectively for the published baseline editions.
 RELEASE_IMPACTS: tuple[ReleaseImpactDecision, ...] = (
+    ReleaseImpactDecision(
+        component="infographics",
+        previous_version="v0.7.0",
+        version="v0.8.0",
+        impact="minor",
+        reason=(
+            "Make the 1-100 diagram minimal with legend and compact credits, consolidate "
+            "1-324 credits onto PosterCredits/v1, add squaremath.org across project "
+            "credits, and refresh all tiles to current audited results."
+        ),
+    ),
     ReleaseImpactDecision(
         component="paper:n11-lower-bounds-explainer",
         previous_version="v0.4.34",
