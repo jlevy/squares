@@ -1,0 +1,26 @@
+{
+  "lane": "r1227",
+  "written": "2026-12-13T04:40Z, before any program of the source was read",
+  "orbits": [
+    {"id": "K-O0", "what": "the census of the stated marks", "expect": "53361 pairs, 6787 orbits, sizes {1: 3, 2: 11, 4: 212, 8: 6561}"},
+    {"id": "K-O1", "what": "Burnside count against explicit orbit enumeration", "expect": "equal"},
+    {"id": "K-O2", "what": "the group cut to the four colour-preserving isometries", "expect": "orbit count differs from 6787"},
+    {"id": "K-O3", "what": "red row ordinates changed to 0.9, 1.7, 2.5, 3.3, 4.2 (no reflection symmetry) with blue its quarter-turn", "expect": "the 44 points are not mapped onto themselves by every isometry; the program says so and counts only under the isometries that do"}
+  ],
+  "cover": [
+    {"id": "K-C0", "what": "the base red set, theta in [0, pi/2]", "expect": "covered, decided"},
+    {"id": "K-C0b", "what": "blue is the exact quarter-turn of red", "expect": "true"},
+    {"id": "K-C1", "what": "each of the 22 red marks removed in turn", "expect": "refused 22 of 22, each with an exact uncovered witness square"},
+    {"id": "K-C2", "what": "tile side 999/1000", "expect": "refused with an exact witness at theta = 0"},
+    {"id": "K-C3", "what": "board side 5001/1000", "expect": "refused with an exact witness"},
+    {"id": "K-C4", "what": "mark (2, 0.9) moved to (2.2, 0.9)", "expect": "refused with an exact witness"}
+  ],
+  "paths": [
+    {"id": "K-P0", "what": "the 41 path closures as recorded, on the supplied enclosures", "expect": "41 decided"},
+    {"id": "K-P1", "what": "one non-switch tile of arm 1 shifted 0.3 across the path in every bin", "expect": "refused"},
+    {"id": "K-P2", "what": "one tile dropped from each path", "expect": "refused"},
+    {"id": "K-P3", "what": "M raised by one", "expect": "refused"},
+    {"id": "K-P4", "what": "one path tile given a live bin straddling theta = pi/4 (bin 26 of 64), copied from its widest live bin", "expect": "refused"},
+    {"id": "K-P5", "what": "the two arms exchanged", "expect": "refused"}
+  ]
+}
