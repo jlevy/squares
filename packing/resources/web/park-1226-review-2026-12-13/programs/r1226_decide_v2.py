@@ -1,0 +1,154 @@
+"""Clean-room driver for r1226_decide_v2.c (exact-integer edge intersection variant).
+
+Added after Commit 2 (Checker Freeze) while still blind to all submission executable
+code, after v1's float polygon-vertex proposal dropped grazing vertices on thin
+rectangles.
+"""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import json
+import os
+import subprocess
+import tempfile
+import time
+from fractions import Fraction
+from pathlib import Path
+from typing import Any, Sequence
+
+from r1226_decide import serialize_rects
+from r1226_premises import AngleInterval, Rect, load_and_check
+
+C_SRC_V2 = Path(__file__).resolve().parent / "r1226_decide_v2.c"
+
+
+def compile_decider_v2(work_dir: Path) -> Path:
+    bin_path = work_dir / "r1226_decide_v2"
+    cmd = ["cc", "-O3", "-std=c11", "-Wall", "-Wextra", str(C_SRC_V2), "-o", str(bin_path), "-lm"]
+    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    if proc.returncode != 0:
+        raise RuntimeError(f"Compile failed ({proc.returncode}): {proc.stderr}")
+    return bin_path
+
+
+def _run_chunk(
+    bin_path: str, rect_header: str, intervals: Sequence[AngleInterval]
+) -> list[dict[str, Any]]:
+    payload_lines = [rect_header]
+    for iv in intervals:
+        payload_lines.append(
+            f"INTERVAL {iv.index} {iv.c_num} {iv.s_num} {iv.d_den} {iv.eps_num} {iv.bx0} {iv.bx1}\n"
+        )
+    payload_lines.append("END\n")
+    t0 = time.perf_counter()
+    proc = subprocess.run(
+        [bin_path], input="".join(payload_lines), capture_output=True, text=True, check=False
+    )
+    dt = time.perf_counter() - t0
+    if proc.returncode != 0:
+        raise RuntimeError(f"Decider v2 exited {proc.returncode}: {proc.stderr}")
+    results: list[dict[str, Any]] = []
+    for line in proc.stdout.splitlines():
+        parts = line.split()
+        if len(parts) == 5 and parts[0] == "RES":
+            results.append(
+                {
+                    "index": int(parts[1]),
+                    "status": parts[2],
+                    "nodes": int(parts[3]),
+                    "leaves": int(parts[4]),
+                    "chunk_wall_s": dt,
+                }
+            )
+    if len(results) != len(intervals):
+        raise RuntimeError(f"Expected {len(intervals)} results, got {len(results)}")
+    return results
+
+
+def decide_certificate_v2(
+    rects: Sequence[Rect],
+    intervals: Sequence[AngleInterval],
+    *,
+    workers: int = 6,
+    mass_factor: Fraction = Fraction(1),
+    max_nodes_per_interval: int = 0,
+    indices: Sequence[int] | None = None,
+) -> dict[str, Any]:
+    target_ivs = [intervals[i] for i in indices] if indices is not None else list(intervals)
+    rect_body = serialize_rects(rects, mass_factor=mass_factor)
+    rect_header = f"RECTS {len(rects)} {max_nodes_per_interval}\n{rect_body}"
+
+    t_wall_start = time.perf_counter()
+    with tempfile.TemporaryDirectory(prefix="r1226_v2_") as td:
+        bin_path = str(compile_decider_v2(Path(td)))
+        n_workers = max(1, min(workers, len(target_ivs)))
+        chunks: list[list[AngleInterval]] = [[] for _ in range(n_workers)]
+        for pos, iv in enumerate(target_ivs):
+            chunks[pos % n_workers].append(iv)
+
+        all_res: list[dict[str, Any]] = []
+        if n_workers == 1:
+            all_res.extend(_run_chunk(bin_path, rect_header, chunks[0]))
+        else:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=n_workers) as pool:
+                futs = [pool.submit(_run_chunk, bin_path, rect_header, ch) for ch in chunks if ch]
+                for fut in concurrent.futures.as_completed(futs):
+                    all_res.extend(fut.result())
+
+    wall_s = time.perf_counter() - t_wall_start
+    all_res.sort(key=lambda r: r["index"])
+    passed = sum(1 for r in all_res if r["status"] == "PASS")
+    failed = [r for r in all_res if r["status"] != "PASS"]
+    total_nodes = sum(r["nodes"] for r in all_res)
+    total_leaves = sum(r["leaves"] for r in all_res)
+    max_node_iv = max(all_res, key=lambda r: r["nodes"]) if all_res else None
+    chunk_cpu_approx = sum({r["chunk_wall_s"] for r in all_res})
+
+    return {
+        "status": "PASS" if len(failed) == 0 else "FAIL",
+        "intervals_checked": len(all_res),
+        "intervals_passed": passed,
+        "intervals_failed": len(failed),
+        "failed_sample": failed[:10],
+        "total_nodes": total_nodes,
+        "total_leaves": total_leaves,
+        "max_nodes_interval": max_node_iv,
+        "mass_factor": str(mass_factor),
+        "workers": n_workers,
+        "wall_seconds": round(wall_s, 3),
+        "worker_wall_sum_seconds": round(chunk_cpu_approx, 3),
+    }
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Clean-room exact-integer decider v2 for #1226.")
+    ap.add_argument("measure_json", type=Path)
+    ap.add_argument("angles_json", type=Path)
+    ap.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 4))
+    ap.add_argument("--mass-factor", type=str, default="1")
+    ap.add_argument("--max-nodes", type=int, default=0)
+    ap.add_argument("--indices", type=str, default="")
+    ap.add_argument("--out", type=Path, default=None)
+    args = ap.parse_args()
+
+    _, _, quad_rects, intervals, prem = load_and_check(args.measure_json, args.angles_json)
+    idx_list = [int(x) for x in args.indices.split(",") if x.strip()] if args.indices else None
+    res = decide_certificate_v2(
+        quad_rects,
+        intervals,
+        workers=args.workers,
+        mass_factor=Fraction(args.mass_factor),
+        max_nodes_per_interval=args.max_nodes,
+        indices=idx_list,
+    )
+    out_obj = {"premises": prem, "decision": res}
+    text = json.dumps(out_obj, indent=2) + "\n"
+    if args.out is not None:
+        args.out.write_text(text, encoding="utf-8")
+    print(text, end="")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,124 @@
+{
+  "premises": {
+    "measure": {
+      "side_exact": "7369/1250",
+      "side_decimal": "5.8952000000",
+      "n": 30,
+      "input_rows": 481,
+      "coalesced_rects": 3848,
+      "quadrant_rects_3quarter_cut": 1854,
+      "quadrant_rects_circumradius": 1772,
+      "total_mass_exact": "29999999999/1000000000",
+      "total_mass_deficit_exact": "1/1000000000",
+      "max_area_rho_bits": 92,
+      "int128_area_product_safe": true,
+      "ok": true
+    },
+    "angles": {
+      "interval_count": 4473,
+      "start_exact": "0",
+      "end_exact": "339387/819200",
+      "end_plus_one_sq_exact": "1342323836569/671088640000",
+      "covers_sqrt2_minus_1": true,
+      "min_k": 2048,
+      "max_k": 65536,
+      "max_direction_den": 687690508679921,
+      "max_eps_num": 201940,
+      "max_plane_eval_bits": 114,
+      "int128_plane_eval_safe": true,
+      "ok": true
+    },
+    "ok": true
+  },
+  "decision": {
+    "status": "FAIL",
+    "intervals_checked": 4473,
+    "intervals_passed": 4305,
+    "intervals_failed": 168,
+    "failed_sample": [
+      {
+        "index": 3772,
+        "status": "FAIL",
+        "nodes": 1853,
+        "leaves": 919,
+        "chunk_wall_s": 868.3840779169695
+      },
+      {
+        "index": 3787,
+        "status": "FAIL",
+        "nodes": 1950,
+        "leaves": 961,
+        "chunk_wall_s": 872.6288173749344
+      },
+      {
+        "index": 3791,
+        "status": "FAIL",
+        "nodes": 1912,
+        "leaves": 940,
+        "chunk_wall_s": 863.6015044160886
+      },
+      {
+        "index": 3798,
+        "status": "FAIL",
+        "nodes": 1746,
+        "leaves": 859,
+        "chunk_wall_s": 864.3934391249204
+      },
+      {
+        "index": 3804,
+        "status": "FAIL",
+        "nodes": 1795,
+        "leaves": 885,
+        "chunk_wall_s": 868.3840779169695
+      },
+      {
+        "index": 3810,
+        "status": "FAIL",
+        "nodes": 1786,
+        "leaves": 879,
+        "chunk_wall_s": 867.6897884999635
+      },
+      {
+        "index": 3811,
+        "status": "FAIL",
+        "nodes": 1785,
+        "leaves": 878,
+        "chunk_wall_s": 872.6288173749344
+      },
+      {
+        "index": 3814,
+        "status": "FAIL",
+        "nodes": 1807,
+        "leaves": 892,
+        "chunk_wall_s": 864.3934391249204
+      },
+      {
+        "index": 3829,
+        "status": "FAIL",
+        "nodes": 1882,
+        "leaves": 925,
+        "chunk_wall_s": 867.9153505420545
+      },
+      {
+        "index": 3830,
+        "status": "FAIL",
+        "nodes": 1878,
+        "leaves": 925,
+        "chunk_wall_s": 864.3934391249204
+      }
+    ],
+    "total_nodes": 46632580,
+    "total_leaves": 23316236,
+    "max_nodes_interval": {
+      "index": 0,
+      "status": "PASS",
+      "nodes": 202189,
+      "leaves": 101095,
+      "chunk_wall_s": 876.6023738749791
+    },
+    "mass_factor": "1",
+    "workers": 8,
+    "wall_seconds": 877.783,
+    "worker_wall_sum_seconds": 6954.507
+  }
+}

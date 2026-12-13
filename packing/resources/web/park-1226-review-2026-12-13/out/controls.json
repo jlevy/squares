@@ -1,0 +1,229 @@
+{
+  "all_ok": true,
+  "rev1": {
+    "K1": {
+      "id": "K1_rev1",
+      "interval_index": 0,
+      "scale_99_100_status": "FAIL",
+      "scale_99_100_detail": [
+        {
+          "index": 0,
+          "status": "FAIL",
+          "nodes": 2145,
+          "leaves": 1057,
+          "chunk_wall_s": 0.5256778750335798
+        }
+      ],
+      "tight_factor": "998779/1000000",
+      "tight_status": "FAIL",
+      "tight_detail": [
+        {
+          "index": 0,
+          "status": "FAIL",
+          "nodes": 2779,
+          "leaves": 1378,
+          "chunk_wall_s": 0.42077691690064967
+        }
+      ],
+      "tight_exact_capture_at_pose": "0.9993882608",
+      "ok": true
+    },
+    "K2": {
+      "id": "K2_rev1",
+      "refused_code": "TOTAL_MASS_GE_N",
+      "ok": true
+    },
+    "K3": {
+      "id": "K3_rev1",
+      "refusals": {
+        "rect_outside": "RECT_OUTSIDE_BOARD",
+        "mass_negated": "MASS_NONPOSITIVE",
+        "angle_gap": "ANGLE_GAP",
+        "angle_truncated": "ANGLE_SHORT_COVER"
+      },
+      "ok": true
+    },
+    "K4": {
+      "id": "K4_rev1",
+      "poses_evaluated": 118,
+      "below_one_count": 0,
+      "min_unit_square_capture_float": "1.000610005600",
+      "min_margin_above_1": "6.100e-04",
+      "min_pose": {
+        "name": "axis_0_corner",
+        "cx": "10789/2000",
+        "cy": "10789/2000",
+        "t": "0",
+        "interval_index": 0
+      },
+      "weak_pose_octagon_exact_float": "1.000609941945",
+      "ok": true
+    }
+  },
+  "rev2": {
+    "K1": {
+      "id": "K1_rev2",
+      "interval_index": 0,
+      "scale_99_100_status": "FAIL",
+      "scale_99_100_detail": [
+        {
+          "index": 0,
+          "status": "FAIL",
+          "nodes": 1912,
+          "leaves": 941,
+          "chunk_wall_s": 0.3228143329033628
+        }
+      ],
+      "tight_factor": "249833/250000",
+      "tight_status": "FAIL",
+      "tight_detail": [
+        {
+          "index": 0,
+          "status": "FAIL",
+          "nodes": 1816,
+          "leaves": 896,
+          "chunk_wall_s": 0.32144533400423825
+        }
+      ],
+      "tight_exact_capture_at_pose": "0.9996657561",
+      "ok": true
+    },
+    "K2": {
+      "id": "K2_rev2",
+      "refused_code": "TOTAL_MASS_GE_N",
+      "ok": true
+    },
+    "K3": {
+      "id": "K3_rev2",
+      "refusals": {
+        "rect_outside": "RECT_OUTSIDE_BOARD",
+        "mass_negated": "MASS_NONPOSITIVE",
+        "angle_gap": "ANGLE_GAP",
+        "angle_truncated": "ANGLE_SHORT_COVER"
+      },
+      "ok": true
+    },
+    "K4": {
+      "id": "K4_rev2",
+      "poses_evaluated": 118,
+      "below_one_count": 0,
+      "min_unit_square_capture_float": "1.000333979200",
+      "min_margin_above_1": "3.340e-04",
+      "min_pose": {
+        "name": "axis_0_corner",
+        "cx": "3372/625",
+        "cy": "3372/625",
+        "t": "0",
+        "interval_index": 0
+      },
+      "weak_pose_octagon_exact_float": "1.000333906620",
+      "ok": true
+    }
+  },
+  "K5": {
+    "id": "K5_rev2_stress_1e-7",
+    "sample_indices": [
+      0,
+      223,
+      446,
+      669,
+      892,
+      1115,
+      1338,
+      1561,
+      1784,
+      2007,
+      2230,
+      2453,
+      2676,
+      2899,
+      3122,
+      3345,
+      3568,
+      3791,
+      4014,
+      4237
+    ],
+    "result": {
+      "status": "FAIL",
+      "intervals_checked": 20,
+      "intervals_passed": 14,
+      "intervals_failed": 6,
+      "failed_sample": [
+        {
+          "index": 0,
+          "status": "ABORT",
+          "nodes": 200001,
+          "leaves": 99994,
+          "chunk_wall_s": 28.085831540985964
+        },
+        {
+          "index": 223,
+          "status": "FAIL",
+          "nodes": 18253,
+          "leaves": 9113,
+          "chunk_wall_s": 6.6261485000140965
+        },
+        {
+          "index": 669,
+          "status": "FAIL",
+          "nodes": 9904,
+          "leaves": 4942,
+          "chunk_wall_s": 5.563609500066377
+        },
+        {
+          "index": 1561,
+          "status": "FAIL",
+          "nodes": 3509,
+          "leaves": 1737,
+          "chunk_wall_s": 5.563609500066377
+        },
+        {
+          "index": 1784,
+          "status": "FAIL",
+          "nodes": 3022,
+          "leaves": 1496,
+          "chunk_wall_s": 28.085831540985964
+        },
+        {
+          "index": 2676,
+          "status": "FAIL",
+          "nodes": 3453,
+          "leaves": 1716,
+          "chunk_wall_s": 28.085831540985964
+        }
+      ],
+      "total_nodes": 340614,
+      "total_leaves": 170241,
+      "max_nodes_interval": {
+        "index": 0,
+        "status": "ABORT",
+        "nodes": 200001,
+        "leaves": 99994,
+        "chunk_wall_s": 28.085831540985964
+      },
+      "mass_factor": "9999999/10000000",
+      "workers": 4,
+      "wall_seconds": 28.329,
+      "worker_wall_sum_seconds": 46.041
+    },
+    "ok": true
+  },
+  "K6": {
+    "id": "K6_supp1",
+    "zero_final_refused": true,
+    "drop_round0_refused": true,
+    "ok": true
+  },
+  "K7": {
+    "id": "K7_supp2",
+    "max_depth_with_extra": 7,
+    "ok": true
+  },
+  "K8": {
+    "id": "K8_supp4",
+    "rhs_at_cap_1": "1.000078097393",
+    "refused_lt_1": true,
+    "ok": true
+  }
+}
