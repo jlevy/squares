@@ -1,0 +1,39 @@
+{
+ "input": "n307.json",
+ "hint": "n307-d6.json",
+ "eliminate": [],
+ "offset_den": 1000000,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 115,
+  "corner": 114,
+  "section": 890,
+  "eliminated": 0
+ },
+ "refusals": [
+  "preconditioned basis not contractive: ||I - Y G|| = 304"
+ ],
+ "support": 1093,
+ "stressed_coordinates": 859,
+ "stressed_squares": 304,
+ "basis": 859,
+ "contraction_norm": 303.50575190173413,
+ "solve_radius": null,
+ "min_basic_weight": -0.9373164764649707,
+ "min_nonbasic_weight": 3.7506447927668676e-06,
+ "kinds_in_support": {
+  "wall": 111,
+  "corner": 114,
+  "section": 868,
+  "eliminated": 0
+ },
+ "unstressed_squares": [
+  11,
+  255,
+  283
+ ],
+ "cpu_seconds": 9.24,
+ "certified": false,
+ "total_cpu_seconds": 37.4
+}

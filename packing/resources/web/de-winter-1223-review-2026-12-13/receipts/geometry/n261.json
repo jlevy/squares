@@ -1,0 +1,745 @@
+{
+ "n": 261,
+ "verdict": "packing",
+ "refusals": [],
+ "refusal_count": 0,
+ "far_pairs": 33253,
+ "strictly_separated_close_pairs": 200,
+ "exact_zero_by_identity": 520,
+ "exact_zero_by_rows": 74,
+ "wall_contacts": 45,
+ "wall_corner_contacts": 90,
+ "corner_on_edge_contacts": 74,
+ "face_contacts": 331,
+ "degenerate_contacts_not_used": [
+  {
+   "pair": [
+    0,
+    157
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    0,
+    186
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    1,
+    154
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    1,
+    185
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    3,
+    10
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    3,
+    188
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    4,
+    9
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    4,
+    11
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    4,
+    189
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    4,
+    209
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    5,
+    10
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    5,
+    12
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    5,
+    188
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    5,
+    190
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    6,
+    11
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    6,
+    189
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    6,
+    243
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    6,
+    260
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    9,
+    161
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    10,
+    160
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    10,
+    162
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    11,
+    16
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    11,
+    161
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    12,
+    162
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    12,
+    242
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    12,
+    259
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    15,
+    19
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    15,
+    157
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    16,
+    156
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    16,
+    243
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    16,
+    257
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    21,
+    161
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    22,
+    160
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    22,
+    162
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    32,
+    38
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    33,
+    37
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    33,
+    39
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    34,
+    38
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    38,
+    47
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    44,
+    53
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    44,
+    55
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    45,
+    54
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    45,
+    56
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    52,
+    63
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    52,
+    141
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    53,
+    62
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    53,
+    64
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    53,
+    135
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    54,
+    63
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    54,
+    65
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    54,
+    141
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    55,
+    64
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    55,
+    66
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    56,
+    65
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    62,
+    73
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    63,
+    72
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    63,
+    74
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    64,
+    73
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    64,
+    75
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    65,
+    74
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    65,
+    76
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    66,
+    75
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    79,
+    252
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    79,
+    258
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    129,
+    182
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    134,
+    149
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    154,
+    158
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    155,
+    162
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    155,
+    259
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    156,
+    161
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    190,
+    242
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  },
+  {
+   "pair": [
+    247,
+    255
+   ],
+   "kind": "parallel",
+   "zero_axes": 2,
+   "undecided": 0
+  }
+ ],
+ "rows": {
+  "0": "corner on edge; signs agree",
+  "1": "corner on edge; signs agree",
+  "2": "corner on edge; signs agree",
+  "3": "corner on edge; signs agree",
+  "4": "corner on edge; signs agree",
+  "5": "corner on edge; signs agree",
+  "6": "corner on edge; signs agree",
+  "7": "corner on edge; signs agree",
+  "8": "corner on edge; signs agree",
+  "9": "corner on edge; signs agree",
+  "10": "corner on edge; signs agree",
+  "11": "corner on edge; signs agree",
+  "12": "corner on edge; signs agree",
+  "13": "corner on edge; signs agree",
+  "14": "corner on edge; signs agree",
+  "15": "corner on edge; signs agree",
+  "16": "corner on edge; signs agree",
+  "17": "corner on edge; signs agree",
+  "18": "corner on edge; signs agree",
+  "19": "corner on edge; signs agree",
+  "20": "corner on edge; signs agree",
+  "21": "corner on edge; signs agree",
+  "22": "corner on edge; signs agree",
+  "23": "corner on edge; signs agree",
+  "24": "corner on edge; signs agree",
+  "25": "corner on edge; signs agree",
+  "26": "corner on edge; signs agree",
+  "27": "corner on edge; signs agree",
+  "28": "corner on edge; signs agree",
+  "29": "corner on edge; signs agree",
+  "30": "corner on edge; signs agree",
+  "31": "corner on edge; signs agree",
+  "32": "corner on edge; signs agree",
+  "33": "corner on edge; signs agree",
+  "34": "corner on edge; signs agree",
+  "35": "corner on edge; signs agree",
+  "36": "corner on edge; signs agree",
+  "37": "corner on edge; signs agree",
+  "38": "corner on edge; signs agree",
+  "39": "corner on edge; signs agree",
+  "40": "corner on edge; signs agree",
+  "41": "corner on edge; signs agree",
+  "42": "corner on edge; signs agree",
+  "43": "corner on edge; signs agree",
+  "44": "corner on edge; signs agree",
+  "45": "corner on edge; signs agree",
+  "46": "corner on edge; signs agree",
+  "47": "corner on edge; signs agree",
+  "48": "corner on edge; signs agree",
+  "49": "corner on edge; signs agree",
+  "50": "corner on edge; signs agree",
+  "51": "corner on edge; signs agree",
+  "52": "corner on edge; signs agree",
+  "53": "corner on edge; signs agree",
+  "54": "corner on edge; signs agree",
+  "55": "corner on edge; signs agree",
+  "56": "corner on edge; signs agree",
+  "57": "corner on edge; signs agree",
+  "58": "corner on edge; signs agree",
+  "59": "corner on edge; signs agree",
+  "60": "corner on edge; signs agree",
+  "61": "corner on edge; signs agree",
+  "62": "corner on edge; signs agree",
+  "63": "corner on edge; signs agree",
+  "64": "corner on edge; signs agree",
+  "65": "corner on edge; signs agree",
+  "66": "corner on edge; signs agree",
+  "67": "corner on edge; signs agree",
+  "68": "corner on edge; signs agree",
+  "69": "corner on edge; signs agree",
+  "70": "corner on edge; signs agree",
+  "71": "corner on edge; signs agree",
+  "72": "corner on edge; signs agree",
+  "73": "corner on edge; signs agree"
+ },
+ "span_rank": 74,
+ "input": "n261.json",
+ "control": null,
+ "moved": null,
+ "cpu_seconds": 10.23
+}

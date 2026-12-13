@@ -1,0 +1,52 @@
+{
+ "input": "n260.json",
+ "hint": "n260.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "control": null,
+ "notes": [
+  "face 77 154: no rational offsets strictly inside the overlap; not used",
+  "face 100 175: no rational offsets strictly inside the overlap; not used"
+ ],
+ "model_constraints": {
+  "wall": 96,
+  "corner": 88,
+  "section": 742,
+  "eliminated": 0
+ },
+ "refusals": [
+  "preconditioned basis not contractive: ||I - Y G|| = 8.11e+17"
+ ],
+ "support": 924,
+ "stressed_coordinates": 657,
+ "stressed_squares": 247,
+ "basis": 657,
+ "contraction_norm": 8.113517239011411e+17,
+ "solve_radius": null,
+ "min_basic_weight": -8691562815189014.0,
+ "min_nonbasic_weight": 4.831067905819419e-08,
+ "kinds_in_support": {
+  "wall": 94,
+  "corner": 88,
+  "section": 742,
+  "eliminated": 0
+ },
+ "unstressed_squares": [
+  14,
+  46,
+  54,
+  60,
+  76,
+  79,
+  81,
+  136,
+  158,
+  183,
+  187,
+  202,
+  251
+ ],
+ "cpu_seconds": 5.71,
+ "certified": false,
+ "total_cpu_seconds": 20.02
+}

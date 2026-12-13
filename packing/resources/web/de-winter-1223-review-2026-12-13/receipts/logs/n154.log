@@ -1,0 +1,9 @@
+root exit 0
+geometry exit 0
+constraints 544 coords used 385 LP feasible True 7.4 s
+max-min weight on the support 2.1875273505397505e-05
+support 536 LPs 84 min weight 2.18751954850187e-05 12.7 s
+stressed coordinates 380 rank 380 smallest singular values [0.0726005  0.04445029 0.01419054]
+propose exit 0
+foc exit 0
+wall seconds 40

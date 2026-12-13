@@ -1,0 +1,55 @@
+{
+ "input": "n199.json",
+ "hint": "n199.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "control": null,
+ "notes": [
+  "face 116 131: no rational offsets strictly inside the overlap; not used",
+  "face 146 155: no rational offsets strictly inside the overlap; not used",
+  "face 146 157: no rational offsets strictly inside the overlap; not used",
+  "face 178 183: no rational offsets strictly inside the overlap; not used",
+  "face 178 185: no rational offsets strictly inside the overlap; not used"
+ ],
+ "model_constraints": {
+  "wall": 92,
+  "corner": 21,
+  "section": 618,
+  "eliminated": 0
+ },
+ "refusals": [],
+ "support": 693,
+ "stressed_coordinates": 456,
+ "stressed_squares": 184,
+ "basis": 456,
+ "contraction_norm": 1.153256927184455e-13,
+ "solve_radius": 7.522008981340567e-16,
+ "min_basic_weight": 1.3916741071169218e-06,
+ "min_nonbasic_weight": 1.3916741071688596e-06,
+ "kinds_in_support": {
+  "wall": 86,
+  "corner": 21,
+  "section": 586,
+  "eliminated": 0
+ },
+ "unstressed_squares": [
+  0,
+  2,
+  3,
+  10,
+  39,
+  47,
+  84,
+  104,
+  112,
+  115,
+  126,
+  167,
+  186,
+  195,
+  198
+ ],
+ "cpu_seconds": 2.41,
+ "certified": true,
+ "total_cpu_seconds": 2.74
+}

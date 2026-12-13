@@ -1,0 +1,3 @@
+square 207 frame 10 centre [12.238995473078962, 1.557434955711497] u [0.9259944279691705, -0.3775371761430238]
+face 206 207 axis 1 sigma 1 df -0.05383648445278121 overlap in frame of 206 [-0.5, 0.4461635155472188]
+corner of 134 on edge of 207 axis 1 sigma 1 corner (Fraction(1, 2), Fraction(-1, 2)) position in 207 frame (u, v): 0.446097808374 0.5

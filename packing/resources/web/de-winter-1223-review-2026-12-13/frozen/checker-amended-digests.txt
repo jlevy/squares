@@ -1,0 +1,18 @@
+# Lane r1223: digests of the programs after the amendment of 2026-12-13T06:09Z, made after the batch of 20 counts
+# Amended: r1223_geometry.py, r1223_foc.py and r1223_propose.py gain --radius-exp (the root box radius 10^-E; the default 60 is the frozen behaviour),
+# and r1223_foc refuses cleanly when the proposer found no stress instead of raising KeyError.
+# Added: r1223_tally.py (tabulates receipts; decides nothing) and r1223_sides.py (decides the printed 24-place ceilings and the house comparisons from root receipts).
+1221311ed08282a508214ab35efd884343d7bb48c3d122107e9f3371815849cd  programs/r1223_foc.py
+dd32214d53e27dc8ae02b6c65fd73aee61136d173013b14767bd9fd39214e502  programs/r1223_geometry.py
+d26dd70b68b472e726ba7d487a63e94d0ebe54ff17e32af8dd298409e34339e7  programs/r1223_inner.py
+a767616636de8c5443e031c336e62e2d39ad5f194012882e4b7287da8b7760e7  programs/r1223_model.py
+f6f8ca5b2ae4d153f8759f53f61d62327ff781e8e0c9e1a6af64c22fc3eba380  programs/r1223_propose.py
+b19db06c38da08519096a8ed21cc32e503a8a797b082ec05c72cc182c3e29a0e  programs/r1223_qalpha.py
+bc44cdfde6ec6e6383ddea7aed93666e4526bfba07bdb8482b26fb6d5a9276fa  programs/r1223_root.py
+67f7b5a06516018b71c91a8eadafbb42292e22bbdb8bc8c4bb0c57ad79524489  programs/r1223_selftest.py
+726dadbdb3413094a24274b985952323b3e243972c5016738824e3d4825ad32b  programs/r1223_sides.py
+b81711c71518c644362a08f0f3f5b58bfb64c966a4645f51fcf0d0dc14029fd3  programs/r1223_tally.py
+cd452d30853616fe79bc26556f33ee29ec117350e801fb145f07184b282f004e  programs/data/house-sides.json
+734bf8ea88d92cd9d7d847678e33a948cf98bb2a8deff5271b258dc3e3db2288  programs/data/q175.json
+964ffaa7b7aa5cf3971c49f0dd640a3f9656c0ced279aebdbe2c7a6c73fadc79  programs/data/selftest-grid4-hint.json
+2fd92a70a34a481aea5ce6e4fb2ee81e4c86ddbf744367f555a5356604b09bc5  frozen/selftest-receipt-amended.txt

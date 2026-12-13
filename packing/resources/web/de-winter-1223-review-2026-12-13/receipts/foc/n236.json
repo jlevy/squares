@@ -1,0 +1,23 @@
+{
+ "input": "n236.json",
+ "hint": "n236.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 102,
+  "corner": 29,
+  "section": 712,
+  "eliminated": 0
+ },
+ "refusals": [
+  "basis matrix singular in binary64"
+ ],
+ "support": 833,
+ "stressed_coordinates": 561,
+ "stressed_squares": 217,
+ "basis": 561,
+ "certified": false,
+ "total_cpu_seconds": 2.27
+}

@@ -1,0 +1,8 @@
+127 T-261 side degree 2 field degree 2 T-261 11.822875655532295 archive 11.800793726614963 archive below T-261's by at least 2.2082e-02
+147 T-261 side degree 2 field degree 2 T-261 12.656854249492380 archive 12.651043553172633 archive below T-261's by at least 5.8107e-03
+175 T-261 side degree 2 field degree 2 T-261 13.778174593052023 archive 13.764050051543174 archive below T-261's by at least 1.4125e-02
+183 T-261 side degree 1 field degree 1 T-261 14.000000000000000 archive 13.999580178736252 archive below T-261's by at least 4.1982e-04
+260 T-261 side degree 2 field degree 2 T-261 16.656854249492380 archive 16.633520939839752 archive below T-261's by at least 2.3333e-02
+261 T-261 side degree 1 field degree 1 T-261 16.682926829268293 archive 16.671025212790095 archive below T-261's by at least 1.1902e-02
+267 T-261 side degree 4 field degree 4 T-261 16.846667192843491 archive 16.838815269948263 archive below T-261's by at least 7.8519e-03
+298 T-261 side degree 2 field degree 2 T-261 17.778174593052022 archive 17.776880389305219 archive below T-261's by at least 1.2942e-03

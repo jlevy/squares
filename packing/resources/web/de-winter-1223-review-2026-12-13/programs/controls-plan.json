@@ -1,0 +1,16 @@
+{
+  "lane": "r1223",
+  "written": "2026-12-13T05:00Z, before any program of the archive was read",
+  "controls": [
+    {"id": "K1", "subject": "root", "change": "one stored root coordinate moved by 1e-20", "expected": "refused: the Krawczyk test fails"},
+    {"id": "K2", "subject": "rows", "change": "one pair row's direction w negated", "expected": "refused: the row does not vanish in the box"},
+    {"id": "K3", "subject": "geometry", "change": "a fixed coordinate of a square moved until it overlaps its neighbour", "expected": "refused: that pair overlaps"},
+    {"id": "K4", "subject": "Q(alpha) at 175", "change": "one coefficient of one stored polynomial changed by 1e-12", "expected": "refused: a row is no identity modulo the defining polynomial"},
+    {"id": "K5", "subject": "first order", "change": "every high-wall constraint in x removed", "expected": "refused: no positive balancing stress"},
+    {"id": "K6", "subject": "first order", "change": "balance demanded against -e_L", "expected": "refused"},
+    {"id": "K7", "subject": "first order at 175", "change": "the middle squares 97 and 142 kept, not eliminated", "expected": "refused as not first-order rigid: a two-dimensional kernel on squares 97 and 142"},
+    {"id": "K8", "subject": "first order at 206", "change": "section offsets 1/32 of the overlap from its ends", "expected": "probe: no positive stress expected"},
+    {"id": "K9", "subject": "rational packing at 261 and 303", "change": "side lowered 1e-25 below the algebraic side", "expected": "refused"},
+    {"id": "K10", "subject": "rational packing at 261 and 303", "change": "one square moved 1e-30 past contact", "expected": "refused"}
+  ]
+}

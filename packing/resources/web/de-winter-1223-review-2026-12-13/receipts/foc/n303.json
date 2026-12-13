@@ -1,0 +1,23 @@
+{
+ "input": "n303.json",
+ "hint": "n303.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 65,
+  "corner": 60,
+  "section": 580,
+  "eliminated": 0
+ },
+ "refusals": [
+  "basis matrix singular in binary64"
+ ],
+ "support": 677,
+ "stressed_coordinates": 526,
+ "stressed_squares": 228,
+ "basis": 526,
+ "certified": false,
+ "total_cpu_seconds": 8.74
+}

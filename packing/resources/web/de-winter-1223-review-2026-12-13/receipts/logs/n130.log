@@ -1,0 +1,7 @@
+root exit 0
+geometry exit 1
+geometry refused: ['pair 93 96: no axis strictly positive or exactly zero', 'pair 117 120: no axis strictly positive or exactly zero']
+propose exit 1
+geometry refused: ['pair 93 96: no axis strictly positive or exactly zero', 'pair 117 120: no axis strictly positive or exactly zero']
+foc exit 1
+wall seconds 50

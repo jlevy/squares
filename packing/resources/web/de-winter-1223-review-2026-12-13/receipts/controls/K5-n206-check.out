@@ -1,0 +1,25 @@
+{
+ "input": "n206.json",
+ "hint": "n206.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "radius_exp": 60,
+ "control": "K5",
+ "notes": [],
+ "model_constraints": {
+  "wall": 75,
+  "corner": 14,
+  "section": 502,
+  "eliminated": 0
+ },
+ "refusals": [
+  "18 support constraints absent from the model",
+  "basis of 362 constraints for 374 stressed coordinates"
+ ],
+ "support": 491,
+ "stressed_coordinates": 374,
+ "stressed_squares": 163,
+ "basis": 362,
+ "certified": false,
+ "total_cpu_seconds": 0.26
+}

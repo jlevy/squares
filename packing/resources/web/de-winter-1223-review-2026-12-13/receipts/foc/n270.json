@@ -1,0 +1,43 @@
+{
+ "input": "n270.json",
+ "hint": "n270.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 105,
+  "corner": 62,
+  "section": 900,
+  "eliminated": 0
+ },
+ "refusals": [
+  "preconditioned basis not contractive: ||I - Y G|| = 91.3"
+ ],
+ "support": 1048,
+ "stressed_coordinates": 739,
+ "stressed_squares": 263,
+ "basis": 739,
+ "contraction_norm": 91.30157604026383,
+ "solve_radius": null,
+ "min_basic_weight": -0.011819601867283272,
+ "min_nonbasic_weight": 1.5636148740272998e-05,
+ "kinds_in_support": {
+  "wall": 105,
+  "corner": 57,
+  "section": 886,
+  "eliminated": 0
+ },
+ "unstressed_squares": [
+  20,
+  37,
+  49,
+  59,
+  73,
+  100,
+  107
+ ],
+ "cpu_seconds": 8.52,
+ "certified": false,
+ "total_cpu_seconds": 17.85
+}

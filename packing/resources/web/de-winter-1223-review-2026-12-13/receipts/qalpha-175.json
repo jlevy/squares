@@ -1,0 +1,43 @@
+{
+ "input": "n175.json",
+ "control": null,
+ "degree": 9,
+ "sign_change_in_side_box": true,
+ "square_system_equations": 15,
+ "equations_not_identically_zero": [],
+ "rows_not_identically_zero": [],
+ "coordinates_outside_box": [],
+ "held_97": {
+  "axis": 0,
+  "A": 92,
+  "B": 115,
+  "corner_A": [
+   "-1/2",
+   "-1/2"
+  ],
+  "corner_B": [
+   "1/2",
+   "1/2"
+  ]
+ },
+ "held_142": {
+  "axis": 1,
+  "A": 137,
+  "B": 160,
+  "corner_A": [
+   "1/2",
+   "-1/2"
+  ],
+  "corner_B": [
+   "-1/2",
+   "1/2"
+  ]
+ },
+ "unit_distance": {
+  "97": true,
+  "142": true
+ },
+ "d1_equals_d2": true,
+ "decided": true,
+ "cpu_seconds": 0.43
+}

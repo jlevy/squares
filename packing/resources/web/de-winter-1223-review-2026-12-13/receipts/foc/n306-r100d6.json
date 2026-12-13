@@ -1,0 +1,38 @@
+{
+ "input": "n306.json",
+ "hint": "n306-r100d6.json",
+ "eliminate": [],
+ "offset_den": 1000000,
+ "radius_exp": 100,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 126,
+  "corner": 133,
+  "section": 878,
+  "eliminated": 0
+ },
+ "refusals": [],
+ "support": 1037,
+ "stressed_coordinates": 861,
+ "stressed_squares": 303,
+ "basis": 861,
+ "contraction_norm": 1.1422846870325997e-12,
+ "solve_radius": 7.799579855910294e-16,
+ "min_basic_weight": 1.5138081903417453e-07,
+ "min_nonbasic_weight": 1.5138081982390972e-07,
+ "kinds_in_support": {
+  "wall": 106,
+  "corner": 133,
+  "section": 798,
+  "eliminated": 0
+ },
+ "unstressed_squares": [
+  29,
+  55,
+  64
+ ],
+ "cpu_seconds": 9.83,
+ "certified": true,
+ "total_cpu_seconds": 17.66
+}
