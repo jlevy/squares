@@ -1,0 +1,74 @@
+=== D 55 2026-12-13T05:10:57Z
+PLAN 55.json.gz: least=1.0000137947611143 at unit:0 cell 13,13 phi=999972410477771/1000000000000000 wall=1.0000137947611143 at unit:0 padded cell 13,13
+k1-55 real 0.787 user 0.558 sys 0.034
+K1 r1185 55 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 458, "leaves_by_level": [307, 59, 56, 20, 3, 3, 3, 2, 5], "jobs_by_level": [296, 56, 52, 20, 4, 4, 4, 4, 8], "boxes": 1006, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.0000000157086335}
+SCALE 55.json.gz x 999972410477771/1000000000000000 -> k1-scaled-55.json.gz total 549984825761774077589522229/10000000000000000000000000
+EXACT k1-scaled-55.json.gz poses=1 inside=1 below1=1 least=0.9999862048582944
+k2-55 real 0.669 user 0.605 sys 0.042
+K2 r1185 55 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 536, "leaves_by_level": [313, 81, 142], "jobs_by_level": [296, 88, 228], "boxes": 3182, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.000001591003662}
+PAD 55.json.gz by 1/1000 -> k2-padded-55.json.gz side 7748855803/1000000000
+EXACT k2-padded-55.json.gz poses=1 inside=1 below1=1 least=0.7008105215341169
+=== D 57 2026-12-13T05:10:59Z
+PLAN 57.json.gz: least=1.0000215607965244 at unit:0 cell 13,13 phi=999956878406951/1000000000000000 wall=1.0000215607965244 at unit:0 padded cell 13,13
+k1-57 real 0.803 user 0.673 sys 0.047
+K1 r1185 57 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 648, "leaves_by_level": [312, 78, 136, 105, 4, 3, 3, 2, 5], "jobs_by_level": [296, 76, 132, 104, 4, 4, 4, 4, 8], "boxes": 1508, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.0000000943555867}
+SCALE 57.json.gz x 999956878406951/1000000000000000 -> k1-scaled-57.json.gz total 569975419692005191593049/10000000000000000000000
+EXACT k1-scaled-57.json.gz poses=1 inside=1 below1=1 least=0.9999784382737393
+k2-57 real 0.731 user 0.656 sys 0.031
+K2 r1185 57 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 539, "leaves_by_level": [314, 92, 133], "jobs_by_level": [296, 100, 296], "boxes": 4164, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.000000458157515}
+PAD 57.json.gz by 1/1000 -> k2-padded-57.json.gz side 78898343113/10000000000
+EXACT k2-padded-57.json.gz poses=1 inside=1 below1=1 least=0.5325327812903772
+=== D 56 2026-12-13T05:11:01Z
+PLAN 56.json.gz: least=1.0000298570812334 at unit:0 cell 13,13 phi=999940285837533/1000000000000000 wall=1.0000298570812334 at unit:0 padded cell 13,13
+k1-56 real 0.728 user 0.636 sys 0.016
+K1 r1185 56 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 476, "leaves_by_level": [308, 62, 67, 25, 4, 3, 3, 3, 1], "jobs_by_level": [296, 60, 64, 24, 4, 4, 4, 4, 4], "boxes": 1046, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.0000007402817217}
+SCALE 56.json.gz x 999940285837533/1000000000000000 -> k1-scaled-56.json.gz total 559966560068018539714162467/10000000000000000000000000
+EXACT k1-scaled-56.json.gz poses=1 inside=1 below1=1 least=0.9999701411358759
+k2-56 real 0.853 user 0.668 sys 0.035
+K2 r1185 56 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 537, "leaves_by_level": [311, 84, 142], "jobs_by_level": [296, 88, 240], "boxes": 3618, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.0000012378501801}
+PAD 56.json.gz by 1/1000 -> k2-padded-56.json.gz side 78230940767/10000000000
+EXACT k2-padded-56.json.gz poses=1 inside=1 below1=1 least=0.1863191339336888
+=== D 53 2026-12-13T05:11:03Z
+PLAN 53.json.gz: least=1.000012015387931 at unit:0 cell 13,13 phi=999975969224137/1000000000000000 wall=1.000012015387931 at unit:0 padded cell 13,13
+k1-53 real 0.952 user 0.694 sys 0.039
+K1 r1185 53 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 580, "leaves_by_level": [310, 69, 100, 84, 3, 3, 3, 2, 6], "jobs_by_level": [296, 68, 96, 84, 4, 4, 4, 4, 8], "boxes": 1380, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.000000055535597}
+SCALE 53.json.gz x 999975969224137/1000000000000000 -> k1-scaled-53.json.gz total 529987263687792634030775863/10000000000000000000000000
+EXACT k1-scaled-53.json.gz poses=1 inside=1 below1=1 least=0.999987984323329
+k2-53 real 1.048 user 0.765 sys 0.044
+K2 r1185 53 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 541, "leaves_by_level": [314, 89, 138], "jobs_by_level": [296, 96, 268], "boxes": 3652, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.0000009436711266}
+PAD 53.json.gz by 1/1000 -> k2-padded-53.json.gz side 76434514997/10000000000
+EXACT k2-padded-53.json.gz poses=1 inside=1 below1=1 least=0.6161444269482569
+=== D 38main 2026-12-13T05:11:06Z
+PLAN field.json.gz: least=1.0007663341831379 at min:unit:9 cell 5,2 phi=249616832908431/250000000000000 wall=1.00079999999975 at unit:0 padded cell 11,11
+k1-38main real 300.111 user 103.910 sys 0.875
+K1 r1185 38main exit 124 
+SCALE field.json.gz x 249616832908431/250000000000000 -> k1-scaled-38main.json.gz total 9485439650270761167091569/250000000000000000000000
+EXACT k1-scaled-38main.json.gz poses=1 inside=1 below1=1 least=0.9992324912807015
+k2-38main real 1.554 user 0.748 sys 0.029
+K2 r1185 38main exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[11, 11]], "leaves": 538, "leaves_by_level": [316, 93, 129], "jobs_by_level": [296, 104, 308], "boxes": 3948, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.000015702613176}
+PAD field.json.gz by 1/1000 -> k2-padded-38main.json.gz side 3291/500
+EXACT k2-padded-38main.json.gz poses=1 inside=1 below1=1 least=0.56706937252034
+=== D 58 2026-12-13T05:16:09Z
+PLAN 58.json.gz: least=1.000024688716025 at min:unit:10 cell 6,11 phi=19999012451359/20000000000000 wall=1.0060486196402152 at corner:t=0 padded cell 13,13
+k1-58 real 102.077 user 59.450 sys 1.767
+K1 r1185 58 exit 1 NOT_DECIDED {"cells": 1, "verdicts": {"NOT_DECIDED": 1}, "not_decided": [[6, 11]], "leaves": 17097, "leaves_by_level": [392, 293, 358, 946, 1241, 1738, 3644, 3182, 5303], "jobs_by_level": [296, 160, 236, 376, 816, 2268, 7792, 29792, 117736], "boxes": 1753416, "cpu_seconds_branch_and_bound": 12.8, "l
+SCALE 58.json.gz x 19999012451359/20000000000000 -> k1-scaled-58.json.gz total 115994272197883187548641/2000000000000000000000
+EXACT k1-scaled-58.json.gz poses=1 inside=1 below1=1 least=0.9999753100649095
+k2-58 real 1.054 user 0.854 sys 0.039
+K2 r1185 58 exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[13, 13]], "leaves": 529, "leaves_by_level": [315, 84, 130], "jobs_by_level": [296, 96, 280], "boxes": 3138, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.0000014426151433}
+PAD 58.json.gz by 1/1000 -> k2-padded-58.json.gz side 7953799/1000000
+EXACT k2-padded-58.json.gz poses=1 inside=1 below1=1 least=0.865586388157092
+=== D 38base 2026-12-13T05:17:53Z
+PLAN field.json.gz: least=1.0000413922898033 at min:grid0 cell 11,11 phi=999917215420393/1000000000000000 wall=1.0000413922898033 at corner:t=0 padded cell 11,11
+k1-38base real 1.104 user 0.966 sys 0.052
+K1 r1185 38base exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[11, 11]], "leaves": 1431, "leaves_by_level": [312, 77, 143, 228, 471, 176, 5, 5, 14], "jobs_by_level": [296, 76, 148, 280, 468, 176, 32, 108, 428], "boxes": 4072, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.00000056
+SCALE field.json.gz x 999917215420393/1000000000000000 -> k1-scaled-38base.json.gz total 37996854184975016784579607/1000000000000000000000000
+EXACT k1-scaled-38base.json.gz poses=1 inside=1 below1=1 least=0.9999586042835529
+k2-38base real 1.113 user 0.854 sys 0.052
+K2 r1185 38base exit 1 REFUTED {"cells": 1, "verdicts": {"REFUTED": 1}, "not_decided": [[11, 11]], "leaves": 532, "leaves_by_level": [316, 89, 127], "jobs_by_level": [296, 104, 308], "boxes": 3904, "cpu_seconds_branch_and_bound": 0.0, "least_accepted_bound": 1.0001592337559695}
+PAD field.json.gz by 1/1000 -> k2-padded-38base.json.gz side 131617/20000
+EXACT k2-padded-38base.json.gz poses=1 inside=1 below1=1 least=0.2176233984148355
+=== K7 38main 2026-12-13T05:17:56Z
+k7-38main real 799.188 user 0.703 sys 0.068
+K7 r1185 38main exit 0 DECIDED {"cells": 144, "verdicts": {"DECIDED": 144}, "not_decided": [], "leaves": 125102, "leaves_by_level": [54321, 35090, 24631, 8346, 2250, 464, 0, 0, 0], "jobs_by_level": [42624, 24571, 21447, 7223, 2298, 464, 0, 0, 0], "boxes": 79577431, "cpu_seconds_branch_and_bound": 492.0, "least_accepted_bound": 1.0000000000202933}
+=== D done 2026-12-13T05:31:15Z

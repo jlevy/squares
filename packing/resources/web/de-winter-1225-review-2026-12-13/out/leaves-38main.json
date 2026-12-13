@@ -1,0 +1,24 @@
+{
+ "program": "r1224_receipts.py leaves",
+ "replay": "decide-38main.json",
+ "cells": 144,
+ "leaf_files_missing": [],
+ "digest_or_count_differs": [],
+ "distinct_bins": 10382,
+ "bins_by_level": {
+  "0": 296,
+  "1": 1184,
+  "2": 4686,
+  "3": 2520,
+  "4": 1240,
+  "5": 456,
+  "6": 0,
+  "7": 0,
+  "8": 0
+ },
+ "bins_out_of_range": [],
+ "bins_failing_rule": [],
+ "largest_z": "7/10000",
+ "largest_z_float": 0.0007,
+ "ok": true
+}

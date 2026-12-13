@@ -1,0 +1,90 @@
+[
+ {
+  "name": "38main",
+  "premises_ok": true,
+  "rows": 664,
+  "rectangles": 5288,
+  "n_minus_total": "1/1000000000",
+  "field_sha256": "6ab4be37f823968fa40ef4f5b4e3d085ece64e5aea3d8629af24662c6a84ffd3",
+  "replay_identical_to_author": true,
+  "cells": 144,
+  "verdicts": {
+   "DECIDED": 144
+  },
+  "leaves": 125102,
+  "boxes": 79577305,
+  "least_accepted_bound": 1.0000000000024585,
+  "cpu_bnb_here": 500.6,
+  "cpu_author": 686.9,
+  "wall_here": 322.4,
+  "leaf_digests_ok": true,
+  "distinct_bins": 10382,
+  "cover_exact": true,
+  "cover_gaps": 0,
+  "K5": true,
+  "K5_rows": 120,
+  "K6": true,
+  "K6_poses": 432,
+  "K6_least_exact_minus_estimate": 1.1919709878600162e-12,
+  "least_core_exact": 1.0000000573201762,
+  "least_unit_capture": 1.0007663341831379,
+  "least_unit_capture_minus_1": 0.0007663341831379429,
+  "least_found_by": "search",
+  "least_pose": {
+   "label": "min:unit:9",
+   "x": "17576034842059/3906250000000",
+   "y": "1947429931273801/500000000000000",
+   "t": "1745198964325927/1250000000000000000"
+  },
+  "least_by_source": {
+   "r1185 list": 1.00079999999975,
+   "search": 1.0007663341831379,
+   "dense search": 1.0007663341831379,
+   "corner": 1.00079999999975
+  }
+ },
+ {
+  "name": "38base",
+  "premises_ok": true,
+  "rows": 701,
+  "rectangles": 5576,
+  "n_minus_total": "1/1000000000",
+  "field_sha256": "8f4cecc0896de57b1d443939a5d8ed177b8c8289b469d37cad687af959caa3b3",
+  "replay_identical_to_author": true,
+  "cells": 144,
+  "verdicts": {
+   "DECIDED": 144
+  },
+  "leaves": 112105,
+  "boxes": 59562151,
+  "least_accepted_bound": 1.0000000000261888,
+  "cpu_bnb_here": 455.8,
+  "cpu_author": 1311.1,
+  "wall_here": 299.8,
+  "leaf_digests_ok": true,
+  "distinct_bins": 7301,
+  "cover_exact": true,
+  "cover_gaps": 0,
+  "K5": true,
+  "K5_rows": 120,
+  "K6": true,
+  "K6_poses": 432,
+  "K6_least_exact_minus_estimate": 1.2564859551705268e-12,
+  "least_core_exact": 1.0000004426453375,
+  "least_unit_capture": 1.0000413922898033,
+  "least_unit_capture_minus_1": 4.139228980321099e-05,
+  "least_found_by": "search",
+  "least_pose": {
+   "label": "min:grid0",
+   "x": "6078849999999/1000000000000",
+   "y": "6078849999999/1000000000000",
+   "t": "0"
+  },
+  "least_by_source": {
+   "r1185 list": 1.000625218337219,
+   "search": 1.0000413922898033,
+   "dense search": 1.0000413922898033,
+   "corner": 1.0000413922898033
+  }
+ }
+]

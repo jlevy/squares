@@ -1,0 +1,34 @@
+{
+ "program": "r1224_sample.py exact",
+ "field": "k2-padded-57.json.gz",
+ "poses": 1,
+ "inside_board": 1,
+ "below_1_inside_board": 1,
+ "least_inside_board": {
+  "label": "K2:unit:0",
+  "x": "73898343113/10000000000",
+  "y": "73898343113/10000000000",
+  "t": "0",
+  "side": "1",
+  "inside_board": true,
+  "capture": "10215321946230818599232206993072230124684991267852491532348963718218761873/19182522288070473252185046727474248247735086990080911864876529930245640000",
+  "capture_float": 0.5325327812903772,
+  "capture_minus_1": -0.4674672187096228,
+  "cpu": 0.0
+ },
+ "wall_seconds": 0.1,
+ "results": [
+  {
+   "label": "K2:unit:0",
+   "x": "73898343113/10000000000",
+   "y": "73898343113/10000000000",
+   "t": "0",
+   "side": "1",
+   "inside_board": true,
+   "capture_sha256": "cc5580e77acb542d8dc4279d4515715da1ae5394a3606318b435630f4bafacba",
+   "capture_float": 0.5325327812903772,
+   "capture_minus_1": -0.4674672187096228,
+   "cpu": 0.0
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+=== A 55 2026-12-13T05:02:44Z
+COMPARE decide-55.json vs direct-55.json.gz: identical_except_cpu=True params_bad=[] cells_differ={} lowest_same=None
+LEAVES decide-55.json: ok=True bins=3778 digests_bad=0 rule_fail=0 zmax=0.0007
+POSES decide-55.json: core=588 unit=120
+EXACT 55.json.gz poses=708 inside=708 below1=0 least=1.0000012715246283
+exact-55 real 4.901 user 6.479 sys 0.035
+CHECK 55.json.gz: K5 holds=True (120 rows) K6 holds=True (588 poses, least exact-est=8.930191981691104e-13) least unit=1.0000137947611143
+COVER decide-55.json: covered=True cells=196 leaves=69560 gaps=0 cpu=1.2
+cover-55 real 1.262 user 1.238 sys 0.024
+=== A 57 2026-12-13T05:02:50Z
+COMPARE decide-57.json vs direct-57.json.gz: identical_except_cpu=True params_bad=[] cells_differ={} lowest_same=None
+LEAVES decide-57.json: ok=True bins=1454 digests_bad=0 rule_fail=0 zmax=0.0007
+POSES decide-57.json: core=588 unit=120
+EXACT 57.json.gz poses=708 inside=708 below1=0 least=1.000002688959047
+exact-57 real 5.660 user 8.443 sys 0.091
+CHECK 57.json.gz: K5 holds=True (120 rows) K6 holds=True (588 poses, least exact-est=1.206928988929034e-12) least unit=1.0000215607965244
+COVER decide-57.json: covered=True cells=196 leaves=65699 gaps=0 cpu=1.2
+cover-57 real 1.229 user 1.191 sys 0.024
+=== A 56 2026-12-13T05:02:58Z
+COMPARE decide-56.json vs direct-56.json.gz: identical_except_cpu=True params_bad=[] cells_differ={} lowest_same=None
+LEAVES decide-56.json: ok=True bins=8125 digests_bad=0 rule_fail=0 zmax=0.0007
+POSES decide-56.json: core=588 unit=120
+EXACT 56.json.gz poses=708 inside=707 below1=0 least=1.0000006811513487
+exact-56 real 4.518 user 8.608 sys 0.140
+CHECK 56.json.gz: K5 holds=True (120 rows) K6 holds=True (588 poses, least exact-est=1.1534185689855e-12) least unit=1.0000298570812334
+COVER decide-56.json: covered=True cells=196 leaves=82121 gaps=0 cpu=1.5
+cover-56 real 1.586 user 1.528 sys 0.027
+=== A 53 2026-12-13T05:03:04Z
+COMPARE decide-53.json vs direct-53.json.gz: identical_except_cpu=True params_bad=[] cells_differ={} lowest_same=None
+LEAVES decide-53.json: ok=True bins=4217 digests_bad=0 rule_fail=0 zmax=0.0007
+POSES decide-53.json: core=588 unit=120
+EXACT 53.json.gz poses=708 inside=708 below1=0 least=1.0000006742063294
+exact-53 real 6.898 user 8.480 sys 0.119
+CHECK 53.json.gz: K5 holds=True (120 rows) K6 holds=True (588 poses, least exact-est=1.1773013049420588e-12) least unit=1.000012015387931
+COVER decide-53.json: covered=True cells=196 leaves=72306 gaps=0 cpu=1.3
+cover-53 real 1.341 user 1.294 sys 0.016
+=== A 38main 2026-12-13T05:03:13Z
+COMPARE decide-38main.json vs record.json: identical_except_cpu=True params_bad=[] cells_differ={} lowest_same=None
+LEAVES decide-38main.json: ok=True bins=10382 digests_bad=0 rule_fail=0 zmax=0.0007
+POSES decide-38main.json: core=432 unit=120
+EXACT field.json.gz poses=552 inside=552 below1=0 least=1.0000000573201762
+exact-38main real 5.869 user 6.098 sys 0.067
+CHECK field.json.gz: K5 holds=True (120 rows) K6 holds=True (432 poses, least exact-est=1.1919709878600162e-12) least unit=1.00079999999975
+COVER decide-38main.json: covered=True cells=144 leaves=125102 gaps=0 cpu=2.2
+cover-38main real 2.248 user 2.189 sys 0.024
+=== A 58 2026-12-13T05:03:22Z
+COMPARE decide-58.json vs direct-58.json.gz: identical_except_cpu=True params_bad=[] cells_differ={} lowest_same=None
+LEAVES decide-58.json: ok=True bins=10323 digests_bad=0 rule_fail=0 zmax=0.0007
+POSES decide-58.json: core=588 unit=120
+EXACT 58.json.gz poses=708 inside=708 below1=0 least=1.000000741307982
+exact-58 real 12.131 user 14.673 sys 0.118
+CHECK 58.json.gz: K5 holds=True (120 rows) K6 holds=True (588 poses, least exact-est=1.8441293287674e-12) least unit=1.0000493819683922
+COVER decide-58.json: covered=True cells=196 leaves=102014 gaps=0 cpu=1.7
+cover-58 real 1.789 user 1.723 sys 0.032
+=== A 38base 2026-12-13T05:03:36Z
+COMPARE decide-38base.json vs record.json: identical_except_cpu=True params_bad=[] cells_differ={} lowest_same=None
+LEAVES decide-38base.json: ok=True bins=7301 digests_bad=0 rule_fail=0 zmax=0.0007
+POSES decide-38base.json: core=432 unit=120
+EXACT field.json.gz poses=552 inside=552 below1=0 least=1.0000004426453375
+exact-38base real 9.336 user 10.497 sys 0.109
+CHECK field.json.gz: K5 holds=True (120 rows) K6 holds=True (432 poses, least exact-est=1.2564859551705268e-12) least unit=1.000625218337219
+COVER decide-38base.json: covered=True cells=144 leaves=112105 gaps=0 cpu=1.9
+cover-38base real 1.968 user 1.917 sys 0.016
+=== A done 2026-12-13T05:03:48Z

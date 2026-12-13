@@ -1,0 +1,49 @@
+{
+ "program": "r1185_decide.py",
+ "field": {
+  "path": "field.json.gz",
+  "sha256": "8f4cecc0896de57b1d443939a5d8ed177b8c8289b469d37cad687af959caa3b3"
+ },
+ "n": 38,
+ "field_side": "131577/20000",
+ "sigma": "none",
+ "width": "0",
+ "pad": "0",
+ "board_side": "131577/20000",
+ "mass_factor_applied": "38000000000/37999999999",
+ "field_premises": {
+  "rows": 701,
+  "mass_is_declared": true,
+  "mass_below_n": true,
+  "total_mass": "37999999999/1000000000",
+  "n_minus_mass": "1/1000000000",
+  "no_points": true,
+  "rows_inside_with_positive_mass": true,
+  "ok": true
+ },
+ "measure_premises": {
+  "rectangles": 5576,
+  "side": "131577/20000",
+  "inside_board": true,
+  "densities_positive": true,
+  "total_mass": "38",
+  "n_minus_total": "0",
+  "total_below_n": false,
+  "total_is_wanted": true,
+  "strips": [],
+  "strips_empty": true,
+  "symmetric": true,
+  "ok": false
+ },
+ "tree": {
+  "tmax": "259/625",
+  "tmax_above_fold": true,
+  "level0_bins": 296,
+  "level0_width": "7/5000"
+ },
+ "workdir_name": "wk3-38base",
+ "levels": 8,
+ "per_unit": 4,
+ "maxboxes": 400000,
+ "status": "PREMISES_FAIL"
+}
