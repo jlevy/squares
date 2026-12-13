@@ -274,7 +274,7 @@ SUMMARY_FOOTER_LINE_PITCH = Decimal(27)
 #: canvas: the canvas size is pinned in `manifest.json` and its schema, which are data
 #: under `sqpack.release.DATA_PATHS`, so a taller canvas would have been a data commit
 #: and moved the version every artifact prints.
-SUMMARY_BOTTOM_MARGIN = Decimal(25)
+SUMMARY_BOTTOM_MARGIN = Decimal(45)
 #: The footer gloss, as runs of (text, italic). The variables are set in italic like
 #: the ones on the cards; the shared legend defines `deg` separately.
 SUMMARY_EXPLAINER_RUNS = (
@@ -332,6 +332,7 @@ SUMMARY_BADGE_FONT_SIZE = Decimal(15)
 SUMMARY_MATH_GLYPH_BASELINE = Decimal(14)
 SUMMARY_CREDIT = "Diagram by Joshua Levy with assistance from Claude and Codex"
 SUMMARY_REPOSITORY = "github.com/jlevy/squares"
+SUMMARY_WEBSITE = "squaremath.org"
 #: Where the bounds on the cards are cited, under the explainer and above the credit.
 #: The cards print numbers and no sources, so the footer says where the sources are
 #: (the owner, 2026-09-28).
@@ -340,6 +341,10 @@ SUMMARY_CITATIONS = (
 )
 POSTER_CITATIONS = "The Squares Project"
 POSTER_DIAGRAM_CREDIT = "Diagram by Joshua Levy"
+#: Inline single-line project reference for the minimal 1-100 header and social card.
+SUMMARY_PROJECT_REFERENCE = f"{POSTER_CITATIONS} · {SUMMARY_REPOSITORY} · {SUMMARY_WEBSITE}"
+#: Centered measure of the minimal 1-100 two-column footer (legend + compact credits).
+SUMMARY_FOOTER_WIDTH = Decimal(910)
 # Set a step above the other small labels so the URL reads as part of the
 # heading block rather than as another footnote.
 #: One size for the two lines under the title: the release line and the repository.
@@ -782,8 +787,13 @@ class CompositeCanvas:
         return _information_layout(self).legend_baseline
 
     @property
-    def explainer_baseline(self) -> Decimal:
-        return _information_layout(self).problem_baselines[0]
+    def explainer_baseline(self) -> Decimal | None:
+        baselines = _information_layout(self).problem_baselines
+        return baselines[0] if baselines else None
+
+    @property
+    def header_reference_baseline(self) -> Decimal | None:
+        return _information_layout(self).header_reference_baseline
 
     @property
     def citations_baseline(self) -> Decimal:
@@ -796,6 +806,10 @@ class CompositeCanvas:
     @property
     def stamp_baseline(self) -> Decimal:
         return _information_layout(self).stamp_baseline
+
+    @property
+    def website_baseline(self) -> Decimal:
+        return _information_layout(self).website_baseline
 
     @property
     def height(self) -> int:
@@ -881,13 +895,12 @@ SUMMARY_PROSE: dict[str, tuple[str, str]] = {
             "which side lengths are proved optimal, and whether a side length is pinned "
             "exactly by a radical or a minimal polynomial rather than only by a decimal. "
             "The black title and inline project reference sit above the grid. "
-            "The black two-line definition, shared eight-item legend and unique "
-            "corpus-wide construction, lower-bound and optimality credits sit below it, "
-            "followed by the regularization credits, the diagram credit and "
-            "dated edition. Every counted legend item includes the depicted total. "
+            "The shared eight-item legend sits below it, followed by the diagram credit, "
+            "dated edition, and project reference with repository and website addresses. "
+            "Every counted legend item includes the depicted total. "
             "Case numbers are gray; ordinary bounds, relation signs and annotations are "
             "black. Optimality badges keep their usual styling. "
-            f"{POSTER_CITATIONS}: {SUMMARY_REPOSITORY}."
+            f"{POSTER_CITATIONS}: {SUMMARY_REPOSITORY} · {SUMMARY_WEBSITE}."
         ),
     ),
     "known-best-1-324": (
@@ -926,8 +939,9 @@ SUMMARY_PROSE: dict[str, tuple[str, str]] = {
             "in metadata. "
             "Full source and per-case attribution is retained in the SVG metadata. "
             "The diagram credit and dated edition follow. "
-            "A blank line precedes the plain project reference and address. "
-            f"{POSTER_CITATIONS}: {SUMMARY_REPOSITORY}."
+            "A blank line precedes the plain project reference, repository and "
+            "website addresses. "
+            f"{POSTER_CITATIONS}: {SUMMARY_REPOSITORY} · {SUMMARY_WEBSITE}."
         ),
     ),
 }
@@ -2589,8 +2603,11 @@ def _append_summary_legend(
     spec: RenderSpec,
     canvas: CompositeCanvas,
     contributions: Mapping[int, RecentContributions] | None = None,
-) -> None:
-    """The eight print meanings, with renderer-specific marks and positioning."""
+) -> tuple[Decimal, Decimal]:
+    """The eight print meanings, with renderer-specific marks and positioning.
+
+    Returns the left x-coordinates of the two rendered legend columns.
+    """
     record = load_figure_record()
     totals = next(
         composite["totals"]
@@ -2676,7 +2693,9 @@ def _append_summary_legend(
         raise ValueError("the poster legend columns exceed their information block")
     legend = sub(root, "g", {"data-feature": "evidence-legend"})
     cursor = layout.left
+    column_lefts: list[Decimal] = []
     for name, items, width in zip(("left", "right"), columns, widths, strict=True):
+        column_lefts.append(cursor)
         column = sub(
             legend,
             "g",
@@ -2708,6 +2727,7 @@ def _append_summary_legend(
                     len(recent.text) :
                 ]
         cursor += width + gap
+    return (column_lefts[0], column_lefts[1])
 
 
 def _append_summary_explainer(
@@ -2854,23 +2874,13 @@ def _credit_date_key(value: date | int | None) -> tuple[int, int, int, int]:
 #: the hold and 298 needs none.
 #: T-341 and T-342 credit Levy for the certificates in case prose, outside the poster
 #: construction credit block.
-PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {
-    **dict.fromkeys(
-        (156, 172, 179, 180, 199, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)
-    ),
-    147: ("Roberto Ono",),
-    90: ("jazivxt",),
-    109: ("Samanyu-dev",),
-    **dict.fromkeys((202, 204, 210, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
-    **dict.fromkeys((232, 305), ("Tomáš Kodaj", "JoeGun")),
-}
-#: The infographic edition the hold was set under. While the hold is not empty, a version
-#: bump or a poster drawn for any other edition fails the pull-request suite
-#: (`print_credit_hold_problems`, held by test_known_best_atlas), so the cut that redraws
-#: the posters must also empty the hold (review F2 of #897). The cut machinery's own
-#: validation does not read it, so its synthetic cuts stay hold-free. A version, not a
-#: commit (OR-18).
-PRINT_CREDIT_HELD_FOR = "v0.7.0"
+PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {}
+#: The infographic edition a non-empty print-credit hold was set under. Emptied at v0.8.0
+#: when the posters moved onto the consolidated `PosterCredits/v1` registry (think-pl2h).
+#: While a hold is non-empty, a version bump or a poster drawn for any other edition fails
+#: (`print_credit_hold_problems`, held by test_known_best_atlas). A version, not a commit
+#: (OR-18).
+PRINT_CREDIT_HELD_FOR = "v0.8.0"
 
 
 def print_credit_hold_problems(versions: Sequence[str]) -> list[str]:
@@ -3071,6 +3081,8 @@ class InformationLayout:
     stamp_baseline: Decimal
     project_baseline: Decimal
     repository_baseline: Decimal
+    website_baseline: Decimal
+    header_reference_baseline: Decimal | None
     bottom: Decimal
 
 
@@ -3089,11 +3101,8 @@ def consolidated_credit_paragraphs(
 
 
 def _use_consolidated_poster_credits() -> bool:
-    """Keep frozen v0.7.0 bytes while using `poster-credits.yaml` for successor cuts."""
-    return (
-        release.component_version("infographics") != PRINT_CREDIT_HELD_FOR
-        and (ATLAS_ROOT / "poster-credits.yaml").is_file()
-    )
+    """Use the shared `PosterCredits/v1` registry whenever no print hold is active."""
+    return not PRINT_CREDIT_HELD and (ATLAS_ROOT / "poster-credits.yaml").is_file()
 
 
 @cache
@@ -3101,7 +3110,7 @@ def _print_credit_lines() -> tuple[str, ...]:
     if _use_consolidated_poster_credits():
         paragraphs = consolidated_credit_paragraphs(CORPUS.last_n)
         packing = next(p for p in paragraphs if p.key == "packing")
-        return _balanced_credit_lines(packing, line_count=POSTER_PACKING_CREDITS_LINE_COUNT)
+        return _balanced_credit_lines(packing)
     return _poster_credit_lines(_poster_packing_credits(CORPUS.first_n, CORPUS.last_n))
 
 
@@ -3222,26 +3231,71 @@ def _information_layout(
     problem_size = format_svg_number(Decimal(POSTER_PROBLEM_SIZE) * scale)
     pitch = POSTER_BODY_LINE_PITCH * scale
     gap = Decimal(body_size) * 3
-    width = POSTER_INFORMATION_WIDTH * scale
+    width = (
+        POSTER_INFORMATION_WIDTH
+        if corner
+        else min(SUMMARY_FOOTER_WIDTH, Decimal(canvas.width) - SUMMARY_SIDE_MARGIN * 2)
+    )
     left = canvas.information_left if corner else (Decimal(canvas.width) - width) / 2
     title_baseline = POSTER_TITLE_BASELINE if corner else Decimal(76)
+    legend_scale = POSTER_LEGEND_TYPE_SCALE if corner else Decimal(1)
+    legend_top = -Decimal(15) * legend_scale
+    legend_bottom = max(Decimal(4) * legend_scale, _print_ink_bounds("gjpqy", body_size)[1])
+    # Page geometry reserves the deepest possible date descender. A drawn edition
+    # supplies its actual text so the project's visible gap is exact for every month.
+    stamp_descent = (
+        _print_ink_bounds(identity.poster_stamp, body_size)[1]
+        if identity is not None
+        else _print_ink_bounds("gjpqy", body_size)[1]
+    )
+    if not corner:
+        # Row-major 1..100 diagram stays minimal: centered legend and compact two-column
+        # closing credits directly below the grid, without long explanation paragraphs.
+        legend_baseline = canvas.grid_bottom + SUMMARY_LEGEND_GAP - legend_top
+        legend_block_bottom = legend_baseline + pitch * 3 + legend_bottom
+        diagram_baseline = (
+            legend_block_bottom + gap - _print_ink_bounds(POSTER_DIAGRAM_CREDIT, body_size)[0]
+        )
+        stamp_baseline = diagram_baseline + pitch
+        stamp_bottom = stamp_baseline + stamp_descent
+        project_baseline = (
+            legend_block_bottom + gap - _print_ink_bounds(POSTER_CITATIONS, body_size)[0]
+        )
+        repository_baseline = project_baseline + pitch
+        website_baseline = repository_baseline + pitch
+        website_bottom = website_baseline + _print_ink_bounds(SUMMARY_WEBSITE, body_size)[1]
+        return InformationLayout(
+            scale,
+            left,
+            left + width,
+            pitch,
+            title_baseline,
+            (),
+            legend_baseline,
+            (),
+            (),
+            (),
+            diagram_baseline,
+            stamp_baseline,
+            project_baseline,
+            repository_baseline,
+            website_baseline,
+            Decimal(114),
+            max(stamp_bottom, website_bottom),
+        )
+
     first_problem = "".join(text for text, _italic in POSTER_EXPLAINER_LINES[0])
     top, _bottom = _print_ink_bounds(first_problem, problem_size)
     title_bottom = (
         title_baseline + _print_ink_bounds("BEST KNOWN SQUARE PACKINGS", POSTER_TITLE_SIZE)[1]
     )
-    first_baseline = (
-        title_bottom + gap if corner else canvas.grid_bottom + SUMMARY_LEGEND_GAP
-    ) - top
+    first_baseline = title_bottom + gap - top
     problem_baselines = tuple(
         first_baseline + POSTER_PROBLEM_LINE_PITCH * scale * index
         for index in range(len(POSTER_EXPLAINER_LINES))
     )
     last_problem = "".join(text for text, _italic in POSTER_EXPLAINER_LINES[-1])
     problem_bottom = problem_baselines[-1] + _print_ink_bounds(last_problem, problem_size)[1]
-    legend_scale = POSTER_LEGEND_TYPE_SCALE if corner else Decimal(1)
-    legend_top = -Decimal(15) * legend_scale
-    legend_bottom = max(Decimal(4) * legend_scale, _print_ink_bounds("gjpqy", body_size)[1])
     legend_baseline = problem_bottom + gap - legend_top
     credit_lines = _print_credit_lines()
     credit_first = (
@@ -3273,25 +3327,11 @@ def _information_layout(
         credit_bottom + gap - _print_ink_bounds(POSTER_DIAGRAM_CREDIT, body_size)[0]
     )
     stamp_baseline = diagram_baseline + pitch
-    # Page geometry reserves the deepest possible date descender. A drawn edition
-    # supplies its actual text so the project's visible gap is exact for every month.
-    stamp_descent = (
-        _print_ink_bounds(identity.poster_stamp, body_size)[1]
-        if identity is not None
-        else _print_ink_bounds("gjpqy", body_size)[1]
-    )
     stamp_bottom = stamp_baseline + stamp_descent
-    project_baseline = (
-        stamp_bottom + gap - _print_ink_bounds(POSTER_CITATIONS, body_size)[0]
-        if corner
-        else Decimal(114)
-    )
+    project_baseline = stamp_bottom + gap - _print_ink_bounds(POSTER_CITATIONS, body_size)[0]
     repository_baseline = project_baseline + pitch
-    bottom = (
-        repository_baseline + _print_ink_bounds(SUMMARY_REPOSITORY, body_size)[1]
-        if corner
-        else stamp_bottom
-    )
+    website_baseline = repository_baseline + pitch
+    bottom = website_baseline + _print_ink_bounds(SUMMARY_WEBSITE, body_size)[1]
     return InformationLayout(
         scale,
         left,
@@ -3307,6 +3347,8 @@ def _information_layout(
         stamp_baseline,
         project_baseline,
         repository_baseline,
+        website_baseline,
+        None,
         bottom,
     )
 
@@ -3348,6 +3390,7 @@ def _append_composite_information(
         *,
         parent: ET.Element | None = None,
         centered: bool = False,
+        x_origin: Decimal | None = None,
     ) -> ET.Element:
         spacing = Decimal("4.5") if feature == "poster-title" and corner else Decimal(0)
         extent = _text_width(content, font_size) + spacing * max(len(content) - 1, 0)
@@ -3359,7 +3402,8 @@ def _append_composite_information(
         if extent > room:
             raise ValueError(f"the poster {feature} line exceeds its information block")
         top, bottom = _print_ink_bounds(content, font_size)
-        text_left = (Decimal(canvas.width) - extent) / 2 if centered else layout.left
+        anchor_x = layout.left if x_origin is None else x_origin
+        text_left = (Decimal(canvas.width) - extent) / 2 if centered else anchor_x
         text_right = text_left + extent
         if any(
             text_left < position.left + SUMMARY_CARD_WIDTH
@@ -3378,7 +3422,7 @@ def _append_composite_information(
             "text",
             {
                 "data-feature": feature,
-                "x": format_svg_number(Decimal(canvas.width) / 2 if centered else layout.left),
+                "x": format_svg_number(Decimal(canvas.width) / 2 if centered else anchor_x),
                 "y": format_svg_number(baseline),
                 "text-anchor": "middle" if centered else "start",
                 **_information_text_style(font_size),
@@ -3402,15 +3446,15 @@ def _append_composite_information(
         parent=block if corner else root,
         centered=not corner,
     )
-    if not corner:
+    if not corner and layout.header_reference_baseline is not None:
         text_line(
             "project-reference",
-            f"{POSTER_CITATIONS} · {SUMMARY_REPOSITORY}",
-            layout.project_baseline,
+            SUMMARY_PROJECT_REFERENCE,
+            layout.header_reference_baseline,
             parent=root,
             centered=True,
         )
-    for index, runs in enumerate(POSTER_EXPLAINER_LINES):
+    for index, runs in enumerate(POSTER_EXPLAINER_LINES[: len(layout.problem_baselines)]):
         _append_summary_explainer(
             block,
             baseline=layout.problem_baselines[index],
@@ -3421,85 +3465,121 @@ def _append_composite_information(
             feature=("explainer", "problem-explainer")[index],
             italic_font_family=POSTER_ITALIC_FONT,
         )
-    _append_summary_legend(block, spec=spec, canvas=canvas, contributions=contributions)
-    packing_credits = _poster_packing_credits(CORPUS.first_n, CORPUS.last_n)
-    credit_block = sub(
-        block,
-        "g",
-        {
-            "data-feature": "packing-credits",
-            "data-credit-scope": CORPUS.label,
-            "data-credited-names": json.dumps(
-                list(
-                    dict.fromkeys(name for credit in packing_credits for name in credit.names)
-                ),
-                ensure_ascii=False,
-            ),
-            "data-source-keys": json.dumps(
-                list(
-                    dict.fromkeys(
-                        key for credit in packing_credits for key in credit.source_keys
-                    )
-                ),
-                ensure_ascii=False,
-            ),
-        },
+    legend_left_x, legend_right_x = _append_summary_legend(
+        block, spec=spec, canvas=canvas, contributions=contributions
     )
-    for content, baseline in zip(_print_credit_lines(), layout.credit_baselines, strict=True):
-        text_line("packing-credit-line", content, baseline, parent=credit_block)
-    attribution_blocks = []
-    attributions = _print_attributions()
-    sub(
-        block, "metadata", {"data-feature": "credit-attributions"}
-    ).text = _print_credit_metadata()
-    for paragraph, lines, baselines in zip(
-        attributions.paragraphs,
-        _print_attribution_lines(),
-        layout.attribution_baselines,
-        strict=True,
-    ):
-        attribution_block = sub(
-            block,
-            "g",
-            {
-                "data-feature": f"{paragraph.key}-credits",
-                "data-credit-scope": CORPUS.label,
-                "data-credited-names": json.dumps(paragraph.names, ensure_ascii=False),
-            },
-        )
-        attribution_blocks.append(attribution_block)
-        for content, baseline in zip(lines, baselines, strict=True):
-            text_line(
-                f"{paragraph.key}-credit-line", content, baseline, parent=attribution_block
-            )
+    credit_block: ET.Element | None = None
+    attribution_blocks: list[ET.Element] = []
     regularization_lines: list[ET.Element] = []
-    if layout.regularization_baselines:
-        regularization_block = sub(
+    if corner:
+        packing_credits = _poster_packing_credits(CORPUS.first_n, CORPUS.last_n)
+        if _use_consolidated_poster_credits():
+            consolidated = consolidated_credit_paragraphs(CORPUS.last_n)
+            packing_paragraph = next(p for p in consolidated if p.key == "packing")
+            credited_packing_names = list(packing_paragraph.names)
+            attribution_paragraphs = tuple(p for p in consolidated if p.key != "packing")
+        else:
+            credited_packing_names = list(
+                dict.fromkeys(name for credit in packing_credits for name in credit.names)
+            )
+            attribution_paragraphs = _print_attributions().paragraphs
+        credit_block = sub(
             block,
             "g",
             {
-                "data-feature": "regularization-credits",
-                "data-depicted-range": canvas.spec.cases.label,
-                "data-regularized-cases": json.dumps(list(_regularized_numbers(canvas))),
-                "data-generator-credits": json.dumps(
-                    _regularization_generator_credits(_regularized_numbers(canvas)),
+                "data-feature": "packing-credits",
+                "data-credit-scope": CORPUS.label,
+                "data-credited-names": json.dumps(credited_packing_names, ensure_ascii=False),
+                "data-source-keys": json.dumps(
+                    list(
+                        dict.fromkeys(
+                            key for credit in packing_credits for key in credit.source_keys
+                        )
+                    ),
                     ensure_ascii=False,
                 ),
             },
         )
-        regularization_lines = [
-            text_line(
-                "regularization-credit-line", content, baseline, parent=regularization_block
+        for content, baseline in zip(
+            _print_credit_lines(), layout.credit_baselines, strict=True
+        ):
+            text_line("packing-credit-line", content, baseline, parent=credit_block)
+        sub(
+            block, "metadata", {"data-feature": "credit-attributions"}
+        ).text = _print_credit_metadata()
+        for paragraph, lines, baselines in zip(
+            attribution_paragraphs,
+            _print_attribution_lines(),
+            layout.attribution_baselines,
+            strict=True,
+        ):
+            attribution_block = sub(
+                block,
+                "g",
+                {
+                    "data-feature": f"{paragraph.key}-credits",
+                    "data-credit-scope": CORPUS.label,
+                    "data-credited-names": json.dumps(
+                        list(paragraph.names), ensure_ascii=False
+                    ),
+                },
             )
-            for content, baseline in zip(
-                _regularization_lines(canvas), layout.regularization_baselines, strict=True
+            attribution_blocks.append(attribution_block)
+            for content, baseline in zip(lines, baselines, strict=True):
+                text_line(
+                    f"{paragraph.key}-credit-line", content, baseline, parent=attribution_block
+                )
+        if layout.regularization_baselines:
+            regularization_block = sub(
+                block,
+                "g",
+                {
+                    "data-feature": "regularization-credits",
+                    "data-depicted-range": canvas.spec.cases.label,
+                    "data-regularized-cases": json.dumps(list(_regularized_numbers(canvas))),
+                    "data-generator-credits": json.dumps(
+                        _regularization_generator_credits(_regularized_numbers(canvas)),
+                        ensure_ascii=False,
+                    ),
+                },
             )
-        ]
-    text_line("credit", POSTER_DIAGRAM_CREDIT, layout.diagram_baseline)
-    text_line("release-stamp", identity.poster_stamp, layout.stamp_baseline)
-    if corner:
+            regularization_lines = [
+                text_line(
+                    "regularization-credit-line", content, baseline, parent=regularization_block
+                )
+                for content, baseline in zip(
+                    _regularization_lines(canvas), layout.regularization_baselines, strict=True
+                )
+            ]
+        text_line("credit", POSTER_DIAGRAM_CREDIT, layout.diagram_baseline)
+        text_line("release-stamp", identity.poster_stamp, layout.stamp_baseline)
         text_line("citations", POSTER_CITATIONS, layout.project_baseline)
         text_line("repository", SUMMARY_REPOSITORY, layout.repository_baseline)
+        text_line("website", SUMMARY_WEBSITE, layout.website_baseline)
+    else:
+        diagram_line = text_line(
+            "credit", POSTER_DIAGRAM_CREDIT, layout.diagram_baseline, x_origin=legend_left_x
+        )
+        stamp_line = text_line(
+            "release-stamp",
+            identity.poster_stamp,
+            layout.stamp_baseline,
+            x_origin=legend_left_x,
+        )
+        for left_node in (diagram_line, stamp_line):
+            left_right = legend_left_x + _text_width(left_node.text or "", size)
+            if left_right >= legend_right_x:
+                raise ValueError("the poster closing columns overlap horizontally")
+        text_line(
+            "citations", POSTER_CITATIONS, layout.project_baseline, x_origin=legend_right_x
+        )
+        text_line(
+            "repository",
+            SUMMARY_REPOSITORY,
+            layout.repository_baseline,
+            x_origin=legend_right_x,
+        )
+        text_line("website", SUMMARY_WEBSITE, layout.website_baseline, x_origin=legend_right_x)
 
     groups = [
         [
@@ -3517,13 +3597,18 @@ def _append_composite_information(
             for column in block.iter(svg_tag("g"))
             if column.attrib.get("data-feature") == "legend-column"
         ],
-        list(credit_block.findall(svg_tag("text"))),
+        list(credit_block.findall(svg_tag("text"))) if credit_block is not None else [],
         *(list(paragraph.findall(svg_tag("text"))) for paragraph in attribution_blocks),
         regularization_lines,
         [
             node
             for node in block.findall(svg_tag("text"))
             if node.attrib.get("data-feature") in {"credit", "release-stamp"}
+        ],
+        [
+            node
+            for node in block.findall(svg_tag("text"))
+            if node.attrib.get("data-feature") in {"citations", "repository", "website"}
         ],
     ]
     for lines in groups:
