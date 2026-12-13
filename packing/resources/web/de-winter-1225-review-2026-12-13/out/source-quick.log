@@ -1,0 +1,28 @@
+### rebuild.py
+PASS reconstructed the exact field at 329/50
+exit 0
+### rebuild.py real 0.239 user 0.096 sys 0.008
+### baseline/rebuild.py
+PASS reconstructed 6.57885 with unchanged masses
+exit 0
+### baseline/rebuild.py real 0.099 user 0.068 sys 0.012
+### verify.py --saved
+PASS 329/50 144 cells, 125102 leaves, 79577305 boxes, 664 density rows
+PASS 144 intentionally damaged covers rejected
+Stored result only. Run without --saved to regenerate the geometric mass checks.
+exit 0
+### verify.py --saved real 6.140 user 4.201 sys 0.059
+### verify.py --baseline --saved
+PASS 131577/20000 144 cells, 112105 leaves, 59562151 boxes, 701 density rows
+PASS 144 intentionally damaged covers rejected
+Stored result only. Run without --saved to regenerate the geometric mass checks.
+exit 0
+### verify.py --baseline --saved real 5.261 user 3.630 sys 0.045
+### spot_check.py
+PASS exact core spot checks in 144 cells. Least sampled core mass 1.0000000573201762
+exit 0
+### spot_check.py real 5.827 user 3.856 sys 0.004
+### test_area.py
+PASS 5000 area lower bounds against rational clipping
+exit 0
+### test_area.py real 1.997 user 1.245 sys 0.054

@@ -1,0 +1,131 @@
+{
+ "program": "r1224_receipts.py compare",
+ "replay": "decide-58.json",
+ "author": "direct-58.json.gz",
+ "field_sha256": "f900b9a4f4fa81e536347fd5011eddcea47f35eb898398727ad85fd544c44ee0",
+ "parameters_equal": {
+  "program": true,
+  "n": true,
+  "field_side": true,
+  "sigma": true,
+  "width": true,
+  "pad": true,
+  "board_side": true,
+  "mass_factor_applied": true,
+  "levels": true,
+  "per_unit": true,
+  "maxboxes": true,
+  "cells_per_axis": true,
+  "requested": true,
+  "tree": true,
+  "field_premises": true,
+  "measure_premises": true,
+  "status": true,
+  "field_sha256": true
+ },
+ "cells": {
+  "replay": 196,
+  "author": 196
+ },
+ "cells_differing": {
+  "verdict": [],
+  "leaves": [],
+  "leaves_by_level": [],
+  "leaves_sha256": [],
+  "boxes": [],
+  "jobs": [],
+  "partial": [],
+  "gaps": [],
+  "left_count": [],
+  "least_accepted_bound": [],
+  "lowest_estimates": []
+ },
+ "summary_equal": {
+  "cells": true,
+  "verdicts": true,
+  "not_decided": true,
+  "leaves": true,
+  "leaves_by_level": true,
+  "jobs_by_level": true,
+  "boxes": true,
+  "least_accepted_bound": true
+ },
+ "summary_replay": {
+  "cells": 196,
+  "verdicts": {
+   "DECIDED": 196
+  },
+  "not_decided": [],
+  "leaves": 102014,
+  "leaves_by_level": [
+   66963,
+   19636,
+   7918,
+   5021,
+   2476,
+   0,
+   0,
+   0,
+   0
+  ],
+  "jobs_by_level": [
+   58016,
+   16506,
+   5992,
+   3476,
+   2476,
+   0,
+   0,
+   0,
+   0
+  ],
+  "boxes": 8215664,
+  "cpu_seconds_branch_and_bound": 251.1,
+  "least_accepted_bound": 1.000000000179543
+ },
+ "summary_author": {
+  "boxes": 8215664,
+  "cells": 196,
+  "cpu_seconds_branch_and_bound": 682.1,
+  "jobs_by_level": [
+   58016,
+   16506,
+   5992,
+   3476,
+   2476,
+   0,
+   0,
+   0,
+   0
+  ],
+  "least_accepted_bound": 1.000000000179543,
+  "leaves": 102014,
+  "leaves_by_level": [
+   66963,
+   19636,
+   7918,
+   5021,
+   2476,
+   0,
+   0,
+   0,
+   0
+  ],
+  "not_decided": [],
+  "verdicts": {
+   "DECIDED": 196
+  }
+ },
+ "lowest_exact_unit_squares": {
+  "replay": 120,
+  "author": 0,
+  "same_rows_in_order": null
+ },
+ "cpu": {
+  "replay_branch_and_bound": 251.1,
+  "author_branch_and_bound": 682.1,
+  "author_this_invocation": 711.0,
+  "replay_wall": 137.8
+ },
+ "identical_except_cpu": true
+}

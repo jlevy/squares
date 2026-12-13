@@ -1,0 +1,46 @@
+=== B 53 2026-12-13T05:03:48Z
+PREMISES 53.json.gz n=53 side=76414514997/10000000000 ok=True rows=648 rects=5024 n-total=1/10000000000 cpu=0.26
+premises-53 real 0.341 user 0.326 sys 0.012
+K4 53.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 55 2026-12-13T05:03:49Z
+PREMISES 55.json.gz n=55 side=7746855803/1000000000 ok=True rows=433 rects=3288 n-total=1/10000000000 cpu=0.16
+premises-55 real 0.238 user 0.210 sys 0.023
+K4 55.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 56 2026-12-13T05:03:49Z
+PREMISES 56.json.gz n=56 side=78210940767/10000000000 ok=True rows=597 rects=4560 n-total=1/10000000000 cpu=0.25
+premises-56 real 0.329 user 0.297 sys 0.028
+K4 56.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 57 2026-12-13T05:03:50Z
+PREMISES 57.json.gz n=57 side=78878343113/10000000000 ok=True rows=621 rects=4888 n-total=1/10000000 cpu=0.24
+premises-57 real 0.313 user 0.303 sys 0.008
+K4 57.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 58 2026-12-13T05:03:50Z
+PREMISES 58.json.gz n=58 side=7951799/1000000 ok=True rows=1006 rects=7632 n-total=1/100000000 cpu=0.33
+premises-58 real 0.395 user 0.385 sys 0.008
+K4 58.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 161 2026-12-13T05:03:50Z
+PREMISES 161.json.gz n=161 side=128655784261/10000000000 ok=True rows=9288 rects=64944 n-total=1/1000000000 cpu=3.61
+premises-161 real 3.745 user 3.626 sys 0.070
+K4 161.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 188 2026-12-13T05:03:55Z
+PREMISES 188.json.gz n=188 side=346640057/25000000 ok=True rows=11060 rects=77248 n-total=1/1000000000 cpu=3.89
+premises-188 real 3.991 user 3.925 sys 0.052
+K4 188.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 217 2026-12-13T05:04:00Z
+PREMISES 217.json.gz n=217 side=743259/50000 ok=True rows=12980 rects=90164 n-total=1/1000000000 cpu=4.49
+premises-217 real 4.598 user 4.541 sys 0.044
+K4 217.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 38main 2026-12-13T05:04:05Z
+PREMISES field.json.gz n=38 side=329/50 ok=True rows=664 rects=5288 n-total=1/1000000000 cpu=0.23
+premises-38main real 0.302 user 0.282 sys 0.020
+K4 field.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B 38base 2026-12-13T05:04:06Z
+PREMISES field.json.gz n=38 side=131577/20000 ok=True rows=701 rects=5576 n-total=1/1000000000 cpu=0.33
+premises-38base real 0.416 user 0.387 sys 0.028
+K4 field.json.gz: holds=True row_outside_board={'refused': True, 'by': 'premises', 'failed': ['rows_outside_board']} mass_negated={'refused': True, 'by': 'premises', 'failed': ['rows_without_positive_mass']} declared_total_plus_1e-30={'refused': True, 'by': 'premises', 'failed': ['sum_equals_declared']}
+=== B rebuild 2026-12-13T05:04:06Z
+REBUILD 161.json.gz side_equal=True same_rows=True in_order=True identical=True kappa=1.0007936042122496 cpu=0.6
+rebuild-161 real 0.696 user 0.666 sys 0.028
+REBUILD 188.json.gz side_equal=True same_rows=True in_order=True identical=True kappa=1.0002310193090231 cpu=0.7
+rebuild-188 real 0.765 user 0.741 sys 0.012
+=== B done 2026-12-13T05:04:08Z

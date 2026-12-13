@@ -1,0 +1,16 @@
+{
+ "program": "r1224_cover.py",
+ "replay": "decide-53.json",
+ "board_side": "76414514997/10000000000",
+ "cells_per_axis": 14,
+ "cells_tile_the_centre_square": true,
+ "every_cell_present": true,
+ "cells": 196,
+ "dropped": null,
+ "leaves": 72306,
+ "cells_with_gaps": [],
+ "gaps": 0,
+ "covered": true,
+ "cpu": 1.3,
+ "gap_detail": {}
+}

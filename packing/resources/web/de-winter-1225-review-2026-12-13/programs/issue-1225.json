@@ -1,0 +1,15 @@
+{
+ "number": 1225,
+ "title": "Lower bound for n = 38, s(38) > 329/50 = 6.58",
+ "user": {
+  "login": "JoostdeWinter",
+  "id": 31475448
+ },
+ "created_at": "2026-12-12T20:09:10Z",
+ "updated_at": "2026-12-12T20:09:10Z",
+ "state": "open",
+ "comments": 0,
+ "html_url": "https://github.com/jlevy/squares/issues/1225",
+ "body": "I would like to submit a computer-assisted lower bound for 38 unit squares with arbitrary rotations. The proposed bound is 329/50. This raises the 6.5780777 certificate by 0.0019223.\n\nThe construction starts from the n = 38 rectangle field in #1060 by Joost de Winter after Hiroaki Hosono. A piecewise linear coordinate change moves the rectangle endpoints, and a linear program reoptimizes the masses. The new field has 664 rational rectangle rows before expansion and total mass 37.999999999.\n\nEvery contained unit square captures mass at least 1. Boundaries have zero mass, so 38 packed squares would carry mass at least 38, which exceeds the total. Compactness gives the strict inequality.\n\nThe unmodified r1185 verifier decided all 144 center cells with no gaps. It examined 79,577,305 boxes and recorded 125,102 covering leaves. The smallest accepted box bound was 1.0000000000024585. This conservative box estimate does not identify the minimum actual mass of a square. METHOD.md in the package gives the argument and the rounding assumptions.\n\nFiles: https://github.com/JoostdeWinter/square-packing/blob/main/attachments/SquareMath-s38-6.58.zip\n\nIn the extracted s38 directory, using Linux, Python 3.10+ and GCC:\n\n```sh\npython3 -IBu rebuild.py\npython3 -IBu verify.py --workers 4\n```\n\nThe package also contains a separate certificate at 6.57885 with the original masses, and an optional faster area calculation that produces identical leaves. The search and verification were done by GPT-6.3 Astra.",
+ "read_at": "2026-12-13T04:35Z, from the pass cache of 2026-12-13 (no comments)"
+}

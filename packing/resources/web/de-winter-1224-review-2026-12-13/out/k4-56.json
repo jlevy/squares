@@ -1,0 +1,31 @@
+{
+ "program": "r1224_controls.py k4",
+ "field": "56.json.gz",
+ "unmutated": {
+  "refused": false,
+  "by": "premises",
+  "failed": []
+ },
+ "row_outside_board": {
+  "refused": true,
+  "by": "premises",
+  "failed": [
+   "rows_outside_board"
+  ]
+ },
+ "mass_negated": {
+  "refused": true,
+  "by": "premises",
+  "failed": [
+   "rows_without_positive_mass"
+  ]
+ },
+ "declared_total_plus_1e-30": {
+  "refused": true,
+  "by": "premises",
+  "failed": [
+   "sum_equals_declared"
+  ]
+ },
+ "holds": true
+}

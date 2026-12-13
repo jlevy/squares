@@ -1,0 +1,38 @@
+=== C 55 2026-12-13T05:04:12Z
+POSES decide-55.json: core=0 unit=120
+SEARCH 55.json.gz starts=270 distinct=98 exact=65 below1=0 least=1.0000137950394894 at min:unit:0 wall=3.5
+search-55 real 3.616 user 3.986 sys 0.043
+=== C 57 2026-12-13T05:04:16Z
+POSES decide-57.json: core=0 unit=120
+SEARCH 57.json.gz starts=270 distinct=119 exact=65 below1=0 least=1.000021561238233 at min:unit:0 wall=3.0
+search-57 real 3.074 user 3.451 sys 0.072
+=== C 56 2026-12-13T05:04:19Z
+POSES decide-56.json: core=0 unit=120
+SEARCH 56.json.gz starts=270 distinct=127 exact=65 below1=0 least=1.0000298579006452 at min:unit:0 wall=3.7
+search-56 real 3.761 user 4.157 sys 0.077
+=== C 53 2026-12-13T05:04:23Z
+POSES decide-53.json: core=0 unit=120
+SEARCH 53.json.gz starts=270 distinct=103 exact=65 below1=0 least=1.0000120156154269 at min:unit:0 wall=3.0
+search-53 real 3.071 user 3.510 sys 0.048
+=== C 38main 2026-12-13T05:04:26Z
+POSES decide-38main.json: core=0 unit=120
+SEARCH field.json.gz starts=270 distinct=164 exact=65 below1=0 least=1.0007663341831379 at min:unit:9 wall=4.3
+search-38main real 4.364 user 4.715 sys 0.081
+=== C 58 2026-12-13T05:04:30Z
+POSES decide-58.json: core=0 unit=120
+SEARCH 58.json.gz starts=270 distinct=114 exact=65 below1=0 least=1.000024688716025 at min:unit:10 wall=5.8
+search-58 real 5.911 user 6.507 sys 0.098
+=== C 38base 2026-12-13T05:04:36Z
+POSES decide-38base.json: core=0 unit=120
+SEARCH field.json.gz starts=270 distinct=108 exact=65 below1=0 least=1.0000413922898033 at min:grid0 wall=5.7
+search-38base real 5.744 user 5.921 sys 0.045
+=== C 161 2026-12-13T05:04:42Z
+SEARCH 161.json.gz starts=150 distinct=39 exact=65 below1=0 least=1.0015932155252163 at min:grid25 wall=9.6
+search-161 real 9.770 user 10.314 sys 0.269
+=== C 188 2026-12-13T05:04:52Z
+SEARCH 188.json.gz starts=150 distinct=31 exact=65 below1=0 least=1.0012846798244752 at min:grid5 wall=8.4
+search-188 real 8.590 user 8.908 sys 0.256
+=== C 217 2026-12-13T05:05:01Z
+SEARCH 217.json.gz starts=150 distinct=49 exact=65 below1=0 least=1.0001184463198816 at min:grid41 wall=10.8
+search-217 real 11.022 user 11.716 sys 0.289
+=== C done 2026-12-13T05:05:12Z

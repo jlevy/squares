@@ -1,0 +1,15 @@
+{
+ "number": 1224,
+ "title": "Raised lower bounds for 53, 55–58, 161, 188 and 217 unit squares",
+ "user": {
+  "login": "JoostdeWinter",
+  "id": 31475448
+ },
+ "created_at": "2026-12-12T15:53:39Z",
+ "updated_at": "2026-12-12T15:53:39Z",
+ "state": "open",
+ "comments": 0,
+ "html_url": "https://github.com/jlevy/squares/issues/1224",
+ "body": "I request review of eight strict lower bounds for unit squares with disjoint interiors and unrestricted rotations. Please credit Joost de Winter after Hiroaki Hosono. The search, the proofs and the verification were done by GPT-6.3 Astra.\n\n| n | New strict lower bound | Decimal | Best prior endpoint | Gain |\n|---:|---:|---:|---:|---:|\n| 53 | > 76414514997/10000000000 | 7.6414514997 | 7.6394514997 | +0.002 |\n| 55 | > 7746855803/1000000000 | 7.746855803 | 7.746685803 | +0.00017 |\n| 56 | > 78210940767/10000000000 | 7.8210940767 | 7.8210490767 | +0.000045 |\n| 57 | > 78878343113/10000000000 | 7.8878343113 | 7.8873343113 | +0.0005 |\n| 58 | > 7951799/1000000 | 7.951799 | 7.951759 | +0.00004 |\n| 161 | > 128655784261/10000000000 | 12.8655784261 | 12.8647584261 | +0.00082 |\n| 188 | > 346640057/25000000 | 13.86560228 | 13.86463228 | +0.00097 |\n| 217 | > 743259/50000 | 14.86518 | 14.86409 | +0.00109 |\n\nThe comparisons use #1219 at 53, #1221 at 161 and 188, #1220 at 217, and T-362 at 55–58. These results strengthen the pending claims at the four overlapping counts.\n\nFor 53, 55–58 and 217 the package checks each final rational density directly with the unmodified r1185 checker from the review of #1185. Each unit tile captures mass at least 1 and the total mass is strictly below n. For 161 and 188 the proof starts with the exact uncut fields independently decided at K5 in the T-380 review. An integer checker verifies both rounds of new gaps over the whole affected pose space. The final densities are also included for direct review.\n\nPackage: https://github.com/JoostdeWinter/square-packing/blob/main/attachments/eight-lower-bounds.zip\n\nOn Linux, unpack the package and run `python3 -IBu verify.py --workers 4`. For a fully standalone check of the two larger slit fields, use `python3 -IBu verify.py --direct --workers 4 161 188`. The archive contains the proof, source links, exact inputs, per-count reports and negative controls.",
+ "read_at": "2026-12-13T04:35Z, from the pass cache of 2026-12-13 (no comments)"
+}

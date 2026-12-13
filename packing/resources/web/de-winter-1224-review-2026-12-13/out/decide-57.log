@@ -1,0 +1,1 @@
+DECIDED {"cells": 196, "verdicts": {"DECIDED": 196}, "not_decided": [], "leaves": 65699, "leaves_by_level": [59945, 4668, 856, 216, 4, 3, 3, 4, 0], "jobs_by_level": [58016, 4451, 808, 215, 4, 4, 4, 4, 0], "boxes": 6963646, "cpu_seconds_branch_and_bound": 110.0, "least_accepted_bound": 1.0000000009664378}

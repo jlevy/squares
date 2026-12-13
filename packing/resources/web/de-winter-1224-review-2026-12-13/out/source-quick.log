@@ -1,0 +1,46 @@
+PASS 52 file checksums
+56 test at t=1273/2000000, x=108059/25000, y=292818437913742630205743/40000016205290000000000, gap=9/200000, exact comparison gives capture > 1 (approximately 1.0006983078189)
+56 test at t=1273/2000000, x=108059/25000, y=292819037913985709555743/40000016205290000000000, gap=3/50000, exact comparison gives capture < 1 (approximately 0.9998954484269)
+58 test at t=1144/4435, x=221953/50000, y=490879/100000, gap=1/25000, exact comparison gives capture > 1 (approximately 1.0000417684134)
+58 test at t=1144/4435, x=221953/50000, y=490879/100000, gap=1/4000, exact comparison gives capture < 1 (approximately 0.9999058877806)
+PASS missing-bin control for r1185
+n=53 w=0.0020000000 obstruction root in [20992389962/10000000000000, 20992389963/10000000000000)
+n=55 w=0.0001700000 obstruction root in [2225064883/10000000000000, 2225064884/10000000000000)
+n=56 w=0.0000450000 obstruction root in [896688010/10000000000000, 896688011/10000000000000)
+n=57 w=0.0005000000 obstruction root in [6320252142/10000000000000, 6320252143/10000000000000)
+n=58 w=0.0000400000 obstruction root in [4002387782/10000000000000, 4002387783/10000000000000)
+REBUILT n=53 side=76414514997/10000000000 mass=529999999999/10000000000 rows=648
+n=53 cells=196 leaves=72306 boxes=9459500 gaps=0 unresolved=0
+REBUILT n=55 side=7746855803/1000000000 mass=549999999999/10000000000 rows=433
+n=55 cells=196 leaves=69560 boxes=6694854 gaps=0 unresolved=0
+REBUILT n=56 side=78210940767/10000000000 mass=559999999999/10000000000 rows=597
+n=56 cells=196 leaves=82121 boxes=11575268 gaps=0 unresolved=0
+REBUILT n=57 side=78878343113/10000000000 mass=569999999/10000000 rows=621
+n=57 cells=196 leaves=65699 boxes=6963646 gaps=0 unresolved=0
+REBUILT n=58 side=7951799/1000000 mass=5799999999/100000000 rows=1006
+n=58 cells=196 leaves=102014 boxes=8215664 gaps=0 unresolved=0
+MATCH n=161 published T-380 pre-cut field and 576 decided cells
+slits-161 axis=0 intervals=261 grid=676dfab134781b456d10204b618ecc4ef6af8ec03f60c06695d19236252eeb7c headers=ff3cadfd652974f6d405a346779c8919a2fbbb19eee6e034ff44bb9446fb359f
+slits-161 axis=1 intervals=259 grid=84e6bd1d529a9f84805e6089890d04d31ca1b95ad96635cbd6ec03dc80df0d1a headers=1362fe6eb747c7dc4ebe1631864ece2e7eef82c1b71017d987457728f4ac6597
+PASS two missing-angle tests, one reduced-mass test and two positive intervals
+PASS two missing-angle tests, one reduced-mass test and two positive intervals
+center-161 axis=0 intervals=252 grid=939ee83eb4db7fa945e029f5ebf39c3b6220741ea0d780cc4940fe0b5dde018f headers=7c53d9310edefa5536bb7272de137c1fad2bd1374e193864e1146a054665ee02
+center-161 axis=1 intervals=240 grid=319d8bb3b14998a7b362d246a0cd3b5040b87a1f3036a5fb7e420a478df18f74 headers=76549ece284ef8955f4ff0a11e6143b325ff2526ac83c8e493c02e84b64a1618
+PASS two missing-angle tests, one reduced-mass test and two positive intervals
+PASS two missing-angle tests, one reduced-mass test and two positive intervals
+Only controls and representative checks completed for n=161.
+MATCH n=188 published T-380 pre-cut field and 676 decided cells
+slits-188 axis=0 intervals=280 grid=d7825c76045197ab5f624e6b166e2721af72f993afebcf0f3012121e7a0a3537 headers=3121f64d2ec950ce234e9b80625470ec19a16cf249812c1dd91263cd4c8c0e48
+slits-188 axis=1 intervals=260 grid=3384b08569a75756cf44e7ac7a05fbed9d0e8509e89e564cbf73b77b6460b407 headers=1ba0c71d210d100b4faa85e2e293613d8b31d1fef04622085491a26839d31eaa
+PASS two missing-angle tests, one reduced-mass test and two positive intervals
+PASS two missing-angle tests, one reduced-mass test and two positive intervals
+center-188 axis=0 intervals=288 grid=534da8e36b665b37d3c4fe816330a24b7fe5da59b1be01b9f50666607fc24fd5 headers=ea882fd41bf64a8526d4ba70f4104323dab53dbd414bc27936fa6b0f02523319
+center-188 axis=1 intervals=300 grid=a56a62e7e9f96e9b51727f83a5fe0166a257ef822b4da898ddc84d8d947bc230 headers=e4b6da163e452598512e6849c762ba5a52377281a1ff691e80f5c25e1f67c67c
+PASS two missing-angle tests, one reduced-mass test and two positive intervals
+PASS two missing-angle tests, one reduced-mass test and two positive intervals
+Only controls and representative checks completed for n=188.
+REBUILT n=217 side=743259/50000 mass=216999999999/1000000000 rows=12980
+n=217 cells=784 leaves=255192 boxes=16931800 gaps=0 unresolved=0
+Quick checks passed. These checks do not replay all centre and orientation covers.
+verify-quick-1224 real 90.221 user 51.067 sys 0.597
+exit 0
