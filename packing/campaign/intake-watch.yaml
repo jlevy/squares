@@ -3322,3 +3322,23 @@ repositories:
       section; it touches no record. #1230 enters issues #1218 to #1228 pending with
       their watch reads and five no-public-change records. Neither registers a result,
       and main retains all of it. Nothing to import.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 22bdf0b44966c78633b0e9eba1abb84df9b50828
+    read_on: '2026-12-13'
+    note: >-
+      Seven commits of 12 December (04:00:00Z to 07:03:13Z on 13 December) past the
+      3f9a6e1 read, 273 files, all under turing-machines/: z2 graph-clock beepers with
+      82 to 100 arms (ordinary-9x10, 10x9, 10x10, 12x8, 14x7 and 15x7, each with a
+      palette, a logical reference, proof notes and SHA256SUMS), the lean-9x10 Lean
+      development, the atlas, and the removal of ordinary-97-10x10. The square-packing
+      files and the root README are unchanged. Nothing to import.
+  # The second sweep of the intake of 13 December 2026, after #1236 merged.
+  - url: https://github.com/jlevy/squares
+    read_through: c2fab6f5b714ffb57598e84aa332594775617271
+    read_on: '2026-12-13'
+    note: >-
+      Main through #1236: the commits of 13 December past the f0526b8 read. #1231
+      records the eleven acknowledgements of #1218 to #1228; #1232 to #1236 add the
+      stage 4 reviews of #1218, #1227, #1224 and #1225, #1228 and #1222, and #1223,
+      each with its packet, and #1234 raises the synopsis page's byte budget to
+      850,000. None registers a result, and main retains all of it. Nothing to import.
