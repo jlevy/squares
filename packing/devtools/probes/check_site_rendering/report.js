@@ -35,8 +35,10 @@
     return !held || visible(held);
   });
   const unreadable = shown.filter((element) => {
-    if (element.getAttribute("data-site-native-math") === "frontier") {
-      if (!visible(element) || !element.closest(".site-frontier td")) {
+    const nativeScope = element.getAttribute("data-site-native-math");
+    if (nativeScope === "frontier" || nativeScope === "results") {
+      const container = nativeScope === "frontier" ? ".site-frontier td" : ".site-results td";
+      if (!visible(element) || !element.closest(container)) {
         return true;
       }
       const namespace = "http://www.w3.org/1998/Math/MathML";

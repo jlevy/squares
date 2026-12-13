@@ -116,11 +116,12 @@ GAP_DIGITS = 8
 VALUE_SHOWN = 56
 
 
-def math_html(tex: str, *, native: bool = False) -> str:
-    """Prepared KaTeX math, or the frontier table's explicit native semantic tree.
+def math_html(tex: str, *, native: bool = False, native_scope: str = "frontier") -> str:
+    """Prepared KaTeX math, or an explicit native semantic MathML tree for heavy tables.
 
     Shared paper, case and result callers retain kpress's default output. Only table
-    cells opt into byte-exact semantic MathML; invalid native output fails the build.
+    cells opt into byte-exact semantic MathML (`frontier` or `results`); invalid native
+    output fails the build.
     """
     from kpress.format.markdown import (  # noqa: PLC0415
         _render_math,  # pyright: ignore[reportPrivateUsage]
@@ -131,11 +132,13 @@ def math_html(tex: str, *, native: bool = False) -> str:
         return rendered
     roots = re.findall(r"<math\b[^>]*>.*?</math>", rendered, re.DOTALL)
     if 'data-kpress-math-error="true"' in rendered or len(roots) != 1:
-        raise ValueError("frontier table mathematics has missing, ambiguous or errored MathML")
+        raise ValueError(
+            f"{native_scope} table mathematics has missing, ambiguous or errored MathML"
+        )
     try:
         semantic = ET.fromstring(roots[0])
     except ET.ParseError as error:
-        raise ValueError("frontier table mathematics has malformed MathML") from error
+        raise ValueError(f"{native_scope} table mathematics has malformed MathML") from error
     namespace = "{http://www.w3.org/1998/Math/MathML}"
     tokens = {namespace + name for name in ("mi", "mn", "mo", "mtext", "ms")}
     if (
@@ -145,9 +148,11 @@ def math_html(tex: str, *, native: bool = False) -> str:
             node.tag in tokens and "".join(node.itertext()).strip() for node in semantic.iter()
         )
     ):
-        raise ValueError("frontier table mathematics has invalid or empty semantic MathML")
+        raise ValueError(
+            f"{native_scope} table mathematics has invalid or empty semantic MathML"
+        )
     return (
-        '<span class="kpress-math kpress-math-inline" data-site-native-math="frontier">'
+        f'<span class="kpress-math kpress-math-inline" data-site-native-math="{native_scope}">'
         + roots[0]
         + "</span>"
     )

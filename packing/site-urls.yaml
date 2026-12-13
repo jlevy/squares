@@ -6275,7 +6275,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-11'
+  lastmod: '2026-12-13'
   status: live
 - path: cases/21.html
   canonical: cases/21.html
@@ -28228,7 +28228,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-10'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-13'
   status: live
   identity:
     kind: lower-bound
@@ -28244,6 +28244,7 @@ urls:
     evidence:
     - E-n031-de-winter-1177-report
     - E-n031-de-winter-1177-review-wall-replay
+    - E-n031-wlo2-1112-5978-sqverify-fast-replay
     artifacts:
     - packing/resources/web/de-winter-n31-1177-review-2026-12-09/README.md
     - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/assemble.json
@@ -28252,6 +28253,34 @@ urls:
     - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-boxes.json
     - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-replay.json
     - docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
+  amendments:
+  - date: '2026-12-13'
+    reason: Cite T-366's inner-board replay E-n031-wlo2-1112-5978-sqverify-fast-replay explicitly
+      beside the clean-room wall-crossing replay E-n031-de-winter-1177-review-wall-replay so the compound
+      result derives its same-implementation floor without mislabelling the clean-room wall verifier
+      as producer's code.
+    previous:
+      kind: lower-bound
+      scope:
+        n_values:
+        - 31
+      established: null
+      attribution:
+        source_keys:
+        - '[de Winter n31 wall extension 1177 2026-12-09]'
+        published: '2026-12-09'
+      builds_on: null
+      evidence:
+      - E-n031-de-winter-1177-report
+      - E-n031-de-winter-1177-review-wall-replay
+      artifacts:
+      - packing/resources/web/de-winter-n31-1177-review-2026-12-09/README.md
+      - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/assemble.json
+      - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/decide-default.json.gz
+      - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/refine.json.gz
+      - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-boxes.json
+      - packing/resources/web/de-winter-n31-1177-review-2026-12-09/out/source-replay.json
+      - docs/project/reviews/review-2026-12-09-de-winter-1177-n31-lower.md
 - path: result/t-380.html
   canonical: result/t-380.html
   kind: result

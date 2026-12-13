@@ -472,9 +472,40 @@ def test_each_entry_is_held_to_the_last_reply_that_named_it() -> None:
     )
 
     never = issue(results=[mapped], replies=[final])
+    # A report entry beside its register entry is stated by the register entry's word
+    # (`_shown`, think-3lgp), so only the unmentioned confirming replay stays due.
     assert due(never) == [
-        "bound: E-report (reported, external): open, and no reply has named it",
         "bound: E-replay (verified, replayed-here): confirmed, and no reply has named it",
+    ]
+
+    # Regression for think-3lgp (#1194, #1198): once a reply names the register entry
+    # and confirming replay (everything `--draft` emits), an open reported evidence entry
+    # beside the register entry does not keep a reply perpetually due.
+    draft_covered = issue(
+        results=[mapped],
+        replies=[
+            reply(
+                2,
+                "2026-10-03",
+                kind="final",
+                reported=[
+                    register_entry,
+                    {"result": "bound", "id": "E-replay", "status": "confirmed"},
+                ],
+            )
+        ],
+    )
+    assert due(draft_covered) == []
+    # Without a register entry, an open reported evidence entry is still shown and due.
+    evidence_only = {"key": "bound", "claim": "s(9) >= 3", "evidence": ["E-report"]}
+    unregistered = issue(
+        results=[evidence_only],
+        replies=[
+            reply(1, "2026-10-02", kind="acknowledgement", reported=[{"result": "bound"}])
+        ],
+    )
+    assert due(unregistered) == [
+        "bound: E-report (reported, external): open, and no reply has named it",
     ]
 
     # The last naming holds, not the first: an entry named at an older state and later

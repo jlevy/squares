@@ -5072,10 +5072,13 @@ def test_both_tables_of_results_have_the_same_columns(
         assert classes.findall(here) == classes.findall(there)
         assert placed.sub(r'<tr key="\1"\2>', here) == placed.sub(r'<tr key="\1"\2>', there)
         assert f'href="result/{result.id.lower()}.html"' in here
-        target = f"pop-result-{result.id.lower()}"
-        assert _row_popover(table, target) == _row_popover(recent, target)
-        assert "data-row-pop-src=" in _row_popover(table, target)
-        assert "<dt>" not in _row_popover(table, target)
+        assert f'data-result-row="{result.id.lower()}"' in here
+        assert f'data-result-href="result/{result.id.lower()}.html"' in here
+        assert "<dt>" not in here
+    assert table.count("data-result-popover") == recent.count("data-result-popover") == 1
+    assert _row_popover(table, overview_sections.RESULT_POPOVER_ID) == _row_popover(
+        recent, overview_sections.RESULT_POPOVER_ID
+    )
     assert re.findall(
         r"<th[^>]*>([^<]+)</th>", _recent_table(page).split("</thead>", 1)[0]
     ) == re.findall(r"<th[^>]*>([^<]+)</th>", results.split("</thead>", 1)[0])
@@ -5280,17 +5283,21 @@ def test_grouping_agrees_with_readmes_relation(
 def test_each_row_detail_names_its_novelty_label(
     results: str, overview: overview_data.Overview, result_bodies: dict[str, str]
 ) -> None:
-    """The complete result page carries the novelty; the table's panel links to it.
+    """The complete result page carries the novelty; each row links to it and opens it
+    in the one shared result popover.
 
     The bodies are the module's `result_bodies`, rendered in setup: rendering them in
     this call, as the first test of the module to ask, took 12.08 s on run 37877186650."""
+    panel = _row_popover(results, overview_sections.RESULT_POPOVER_ID)
+    assert "data-result-popover" in panel
+    assert "<dt>" not in panel
     for result in overview.results:
         body = result_bodies[result.id]
         assert f'data-novelty="{result.novelty}"' in body
-        panel = _row_popover(results, f"pop-result-{result.id.lower()}")
-        assert f'href="result/{result.id.lower()}.html"' in panel
-        assert "<dt>" not in panel
-        assert "<dt>" not in _row(results, result.id)
+        row_html = _row(results, result.id)
+        assert f'href="result/{result.id.lower()}.html"' in row_html
+        assert f'data-result-href="result/{result.id.lower()}.html"' in row_html
+        assert "<dt>" not in row_html
 
 
 def test_the_page_title_style_is_upright() -> None:
@@ -5840,7 +5847,9 @@ def test_a_popover_is_as_tall_as_the_window_allows() -> None:
     assert "max-block-size: none;" in framed
     result = render_overview.SITE_RESULT_CSS.read_text(encoding="utf-8")
     assert limit in _rule(
-        result, ".site-popover:has(.site-result, [data-row-pop-src]):popover-open"
+        result,
+        ".site-popover:has(.site-result, [data-row-pop-src]):popover-open,\n"
+        ".site-popover[data-result-popover]:popover-open",
     )
     for sheet in (css, result):
         popovers = [
@@ -5934,7 +5943,9 @@ def test_a_label_column_is_as_wide_as_its_labels() -> None:
     assert "max-inline-size: 100%;" in link
 
 
-def test_a_headline_that_is_all_math_sets_it_serif(page: str) -> None:
+def test_a_headline_that_is_all_math_sets_it_serif(
+    page: str, rendered: Callable[[str], str]
+) -> None:
     """A headline that is mathematics standing alone, such as `n = 11`, is marked for
     serif mathematics, on a card and in its popover; a headline with words in it carries
     no mark, so its math follows the words into the sans. No popover forces sans
@@ -5961,9 +5972,11 @@ def test_a_headline_that_is_all_math_sets_it_serif(page: str) -> None:
         "atlas.html", "Case", f"{formula} to 100", "A note."
     )
 
+    card_pages = page + rendered("documentation.html")
     headlines = re.findall(
-        r'<span class="site-card-value"([^>]*)>(.*?)</span><span class="site-card-note">', page
-    ) + re.findall(r'<p class="site-popover-value"([^>]*)>(.*?)</p>', page)
+        r'<span class="site-card-value"([^>]*)>(.*?)</span><span class="site-card-note">',
+        card_pages,
+    ) + re.findall(r'<p class="site-popover-value"([^>]*)>(.*?)</p>', card_pages)
     assert len(headlines) > len(overview_sections.DOCUMENTS)
     for attributes, value in headlines:
         marked = overview_sections.SERIF_MATH in attributes
@@ -6140,8 +6153,7 @@ class _RowWiring(HTMLParser):
                 self._row = []
                 self.rows.append((found, self._row))
         elif tag == "a" and "site-row-open" in classes and self._row is not None:
-            path = (found.get("href") or "").rsplit("/", 1)[-1].removesuffix(".html")
-            self._row.append(f"pop-result-{path}")
+            self._row.append(found.get("href"))
         elif tag == "button" and "site-popover-close" in classes:
             hides = found.get("popovertargetaction") == "hide"
             self.closers[str(found.get("popovertarget"))] += int(hides)
@@ -6189,46 +6201,49 @@ def test_no_table_cell_expands_on_its_own(
 def test_every_row_with_detail_is_wired_to_one_popover(
     name: str, row_wiring: Callable[[str], _RowWiring]
 ) -> None:
-    """Every body row of every site table names one popover, has an accessible name, and
-    carries exactly one native trigger for that popover, so it opens without scripts.
-    The popover is on the page once, outside every table, a dialog labelled by its own
-    headline, with a close cross of its own; no popover is left without a row.
-    A row carries no `tabindex`: `row-popover.js` makes it focusable when it takes the
-    trigger out of the tab order, so without scripts the trigger is the one stop."""
+    """Every body row of every result table names its canonical result page and opens in
+    the table's one shared result popover (`data-result-popover`, mirroring `frontier.html`'s
+    `data-case-popover`, `think-v1qe`), while keeping its ordinary `<a class="site-row-open">`
+    link for no-JS readers. The shared popover sits once outside every table, with one close
+    control; rows carry no static `tabindex` until `row-popover.js` wires them."""
     wiring = row_wiring(name)
-    targets = []
+    seen_rows: list[str] = []
     for attributes, triggers in wiring.rows:
-        target = attributes.get("data-row-popover")
-        assert target, attributes
-        assert attributes.get("aria-label"), target
-        assert "tabindex" not in attributes, target
-        assert triggers == [target], target
-        targets.append(target)
-    assert len(targets) == len(set(targets)), name
-    assert set(targets) == set(wiring.popovers), name
+        row_id = attributes.get("data-result-row")
+        href = attributes.get("data-result-href")
+        assert row_id, attributes
+        assert href == f"result/{row_id}.html", attributes
+        assert attributes.get("aria-label"), row_id
+        assert "tabindex" not in attributes, row_id
+        assert triggers == [href], row_id
+        seen_rows.append(row_id)
+    assert len(seen_rows) == len(set(seen_rows)), name
+    assert set(wiring.popovers) == {overview_sections.RESULT_POPOVER_ID}, name
     assert not wiring.inside_tables, name
     for target, popover in wiring.popovers.items():
         assert wiring.ids[target] == 1, target
         assert "popover" in popover, target
+        assert "data-result-popover" in popover, target
         assert (popover.get("class") or "").split()[0] == "site-popover", target
         assert popover.get("role") == "dialog", target
-        assert popover.get("aria-labelledby") == f"{target}-title", target
-        assert wiring.ids[f"{target}-title"] == 1, target
+        assert popover.get("aria-label") == "Result record", target
         assert wiring.closers[target] == 1, target
 
 
 def test_the_tables_with_row_detail_are_the_ones_named(
     overview: overview_data.Overview, row_wiring: Callable[[str], _RowWiring]
 ) -> None:
-    """The recent table on the overview and the results table on its page: each row's
-    popover is its own, by its key. The frontier table's rows open their case's record
-    in the one case popover instead (think-necq)."""
-    recent = {f"pop-result-{r.id.lower()}" for r in _recent_entries(overview)}
+    """The recent table on the overview and the results table on its page each carry one
+    shared result popover (`pop-result`, `think-v1qe`), with every row naming its canonical
+    result page; the frontier table's rows open the case popover instead (`think-necq`)."""
+    recent = {r.id.lower() for r in _recent_entries(overview)}
     assert recent
-    assert set(row_wiring("index.html").popovers) == recent
-    assert set(row_wiring("results.html").popovers) == {
-        f"pop-result-{r.id.lower()}" for r in overview.results
+    assert {attrs["data-result-row"] for attrs, _ in row_wiring("index.html").rows} == recent
+    assert {attrs["data-result-row"] for attrs, _ in row_wiring("results.html").rows} == {
+        r.id.lower() for r in overview.results
     }
+    assert set(row_wiring("index.html").popovers) == {overview_sections.RESULT_POPOVER_ID}
+    assert set(row_wiring("results.html").popovers) == {overview_sections.RESULT_POPOVER_ID}
     assert not row_wiring("atlas.html").popovers
 
 
@@ -6297,41 +6312,27 @@ def test_a_result_rows_popover_body_comes_from_one_function(
         (overview_sections.recent_table(overview), _recent_entries(overview)),
     ):
         assert "BODY OF" not in table
+        panel = _row_popover(table, overview_sections.RESULT_POPOVER_ID)
+        assert "data-result-popover" in panel
+        assert "data-result-body" in panel
+        assert ">Open Result Record</a>" in panel
+        assert "<dl" not in panel
         for row in listed:
-            panel = _row_popover(table, f"pop-result-{row.id.lower()}")
-            assert f'data-row-pop-src="result/{row.id.lower()}.html"' in panel
-            assert "<p>Full record</p>" in panel
-            links = [attrs for tag, attrs in _Tags(panel).tags if tag == "a"]
-            for class_name in ("site-popover-expand", "site-popover-action"):
-                action = [
-                    attrs for attrs in links if class_name in (attrs.get("class") or "").split()
-                ]
-                assert action
-                assert all(attrs["href"] == f"result/{row.id.lower()}.html" for attrs in action)
-            assert ">Open Result Record</a>" in panel
-            assert "<dl" not in panel
+            assert f'data-result-href="result/{row.id.lower()}.html"' in table
+            assert f'href="result/{row.id.lower()}.html"' in table
 
 
 def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragment(
     overview: overview_data.Overview, result_bodies: dict[str, str]
 ) -> None:
-    """Table previews link to complete records retaining each claim and its context."""
+    """Table rows link to complete records retaining each claim and its context."""
     for result in overview.results:
-        preview = overview_sections.result_row(result, trigger="row").popover
+        detail = overview_sections.result_row(result, trigger="row")
         full = result_bodies[result.id]
-        assert f'href="{overview_sections.result_fragment(result.id)}"' in preview, result.id
-        assert "<p>Full record</p>" in preview, result.id
-        links = [attrs for tag, attrs in _Tags(preview).tags if tag == "a"]
-        for class_name in ("site-popover-expand", "site-popover-action"):
-            action = [
-                attrs for attrs in links if class_name in (attrs.get("class") or "").split()
-            ]
-            assert action, result.id
-            assert all(
-                attrs["href"] == overview_sections.result_fragment(result.id)
-                for attrs in action
-            ), result.id
-        assert ">Open Result Record</a>" in preview, result.id
+        href = overview_sections.result_fragment(result.id)
+        assert f'data-result-href="{href}"' in detail.attributes, result.id
+        assert f'href="{href}"' in detail.trigger, result.id
+        assert detail.popover == "", result.id
         assert (
             link_prose(
                 overview_sections.prose_html(
@@ -6360,7 +6361,6 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
         ), result.id
         assert f'data-novelty="{result.novelty}"' in full, result.id
         for key, label in (("composition", "Composition"), ("next_rung", "Next rung")):
-            assert f"<dt>{label}</dt>" not in preview, result.id
             if result.record.get(key):
                 assert f"<dt>{label}</dt>" in full, result.id
                 assert link_prose(overview_sections.prose_html(result.record[key])) in full, (
@@ -6435,7 +6435,14 @@ def test_result_preview_keeps_claim_scope_and_links_with_full_context_in_fragmen
 #: The ceiling moves to 1,900,000, the 100,000-byte step think-k8vt sets for intake: room
 #: for 40 more rows, so the imports of the following days fit without another raise; the
 #: 2,000,000-byte hard limit is then about 62 rows away (think-v1qe).
-PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_000}
+#: On 13 December 2026 (`think-v1qe`) replacing the 391 per-row result popovers with one
+#: shared result popover (`pop-result`, mirroring `frontier.html`'s `case_popover`) and
+#: rendering result-table headline math as byte-exact native semantic MathML reduces
+#: `results.html` from 1,999,898 to 1,122,621 source bytes at 391 results (P90 row 3,260
+#: bytes, down from 4,478). The measured ceiling tightens to 1,500,000 bytes (500,000 below
+#: `HARD_HTML_LIMIT`), leaving 377,379 bytes (115 more rows with 2,479 to spare, room
+#: through 506 results; 269 rows through 660 to the 2,000,000 hard limit).
+PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 1_500_000}
 #: How many results the results page's ceiling was set to hold, each result past the
 #: register's count at what the table's 90th-percentile row costs now and an average
 #: entry of the seven days: 160 on 14 October and 40 more, then, at 1,250,000 bytes, 217
@@ -6454,8 +6461,10 @@ PAGE_CEILINGS = {"index.html": 1_300_000, render_overview.RESULTS_PAGE: 2_000_00
 #: spare), timing not re-measured; at 1,900,000 bytes, 327 on 20 November and 40 more
 #: (4,512 bytes each, in the 183,510 bytes left, 3,030 to spare), timing not re-measured;
 #: at 2,000,000 bytes, 375 on 7 December and 16 more (4,495 bytes each, in the 75,845 bytes
-#: left, 3,925 to spare), timing not re-measured.
-RESULTS_ROOM_THROUGH = 391
+#: left, 3,925 to spare), timing not re-measured; after the 13 December lightening
+#: (`think-v1qe`), at 1,500,000 bytes, 391 results (1,122,621 bytes) and 115 more (3,260
+#: bytes each, in the 377,379 bytes left, 2,479 to spare), timing not re-measured.
+RESULTS_ROOM_THROUGH = 506
 
 
 def test_no_page_carries_a_result_overview(
@@ -6471,14 +6480,16 @@ def test_no_page_carries_a_result_overview(
         size = len(html_text.encode("utf-8"))
         print(f"{name}: {size:,} source bytes / {PAGE_CEILINGS[name]:,} ceiling")
         assert size < PAGE_CEILINGS[name], f"{name} is {size:,} bytes"
-    sources = re.findall(r'data-row-pop-src="([^"]+)"', results)
+    sources = re.findall(r'data-result-href="([^"]+)"', results)
     assert sources == [
         overview_sections.result_fragment(result.id)
         for result in overview_sections.recent_results(overview)
     ]
-    assert set(re.findall(r'data-row-pop-src="([^"]+)"', page)) == {
+    assert set(re.findall(r'data-result-href="([^"]+)"', page)) == {
         overview_sections.result_fragment(result.id) for result in _recent_entries(overview)
     }
+    assert results.count("data-result-popover") == 1
+    assert page.count("data-result-popover") == 1
     directory = overview_sections.RESULT_FRAGMENTS
     assert directory == "result"
     served = {
@@ -6486,7 +6497,7 @@ def test_no_page_carries_a_result_overview(
     }
     assert directory not in served
     assert render_overview.ROW_POPOVER_SCRIPT.read_text(encoding="utf-8").count(
-        "data-row-pop-src"
+        "data-result-popover"
     )
 
 
@@ -6618,28 +6629,22 @@ def test_check_finds_a_record_file_or_overview_left_from_another_build(
 def test_a_result_row_popover_is_the_same_panel_in_both_tables(
     overview: overview_data.Overview,
 ) -> None:
-    """A result's popover is the same panel on both pages, a card's: the id as its caps
-    label and the summary as its headline. Every statically selected recent row opens
-    the same complete-record link, close control and panel in both tables."""
+    """Both result tables carry the same single shared result popover (`pop-result`,
+    `think-v1qe`) with its expand control, close control and Open Result Record action."""
     entries = _recent_entries(overview)
     assert entries
     recent_table = overview_sections.recent_table(overview)
     results_table = overview_sections.results_table(overview)
-    for result in entries:
-        target = f"pop-result-{result.id.lower()}"
-        away = _row_popover(recent_table, target)
-        here = _row_popover(results_table, target)
-        face = overview_sections.headline_math_face(
-            overview_sections.tex_bounds(result.summary)
-        )
-        for panel in (away, here):
-            assert f'<span class="site-card-label">{result.id}</span>' in panel
-            assert f'<p class="site-popover-value"{face} id="{target}-title">' in panel
-            assert 'popovertargetaction="hide" aria-label="Close">' in panel
-        assert ACTION.findall(away)
-        assert ACTION.findall(here)
-        assert "in the results table" not in away
-        assert away == here
+    away = _row_popover(recent_table, overview_sections.RESULT_POPOVER_ID)
+    here = _row_popover(results_table, overview_sections.RESULT_POPOVER_ID)
+    for panel in (away, here):
+        assert "data-result-popover" in panel
+        assert "data-result-body" in panel
+        assert 'popovertargetaction="hide" aria-label="Close">' in panel
+    assert ACTION.findall(away)
+    assert ACTION.findall(here)
+    assert "in the results table" not in away
+    assert away == here
 
 
 def test_a_row_detail_escapes_its_words_and_keeps_its_html() -> None:
@@ -6736,8 +6741,10 @@ def test_a_deferred_row_body_waits_in_a_template_with_a_fallback_for_no_scripts(
         overview_sections.recent_table(overview),
     ):
         assert "<template" not in table
-        assert table.count("data-row-pop-src=") == table.count(
-            '<div class="site-popover site-row-pop"'
+        assert (
+            table.count("data-result-popover")
+            == table.count('<div class="site-popover site-row-pop"')
+            == 1
         )
 
 
@@ -6751,17 +6758,24 @@ def test_a_row_with_detail_takes_the_shared_wash_and_no_disclosure_style() -> No
     assert "background: var(--site-wash);" in hover[: hover.index("}")]
     held = _rule(
         css,
-        ".kpress\n  .site-table\n  tbody\n  tr:is([data-row-popover], [data-case-row])"
-        ':is(:focus-visible, [aria-expanded="true"])',
+        ".kpress\n  .site-table\n  tbody\n"
+        "  tr:is([data-row-popover], [data-case-row], [data-result-row]):is(\n"
+        "    :focus-visible,\n"
+        '    [aria-expanded="true"]\n'
+        "  )",
     )
     assert "background: var(--site-wash);" in held
     ring = _rule(
         css,
-        ".kpress .site-table tbody tr:is([data-row-popover], [data-case-row]):focus-visible",
+        ".kpress\n  .site-table\n  tbody\n"
+        "  tr:is([data-row-popover], [data-case-row], [data-result-row]):focus-visible",
     )
     assert "outline: 2px solid var(--kpress-doc-accent);" in ring
     ready = _rule(
-        css, ".kpress .site-table tbody tr:is([data-row-ready], [data-case-row][aria-controls])"
+        css,
+        ".kpress\n  .site-table\n  tbody\n"
+        "  tr:is([data-row-ready], [data-case-row][aria-controls], "
+        "[data-result-row][aria-controls])",
     )
     assert "cursor: pointer;" in ready
     trigger = css[css.index(".kpress .site-table .site-row-open {") :]
@@ -6927,9 +6941,13 @@ def test_the_filter_bar_is_one_helpers_and_reads_the_whole_register(
 
 
 def _facets(tag: str) -> dict[str, str]:
-    """A row's `data-*` attributes but for the two that name it and its popover."""
+    """A row's `data-*` attributes but for the ones that name it and its popover."""
     found = dict(re.findall(r'\sdata-([a-z-]+)="([^"]*)"', tag))
-    return {key: value for key, value in found.items() if key not in {"result", "row-popover"}}
+    return {
+        key: value
+        for key, value in found.items()
+        if key not in {"result", "row-popover", "result-row", "result-href"}
+    }
 
 
 def test_every_facet_a_result_row_carries_has_a_filter_and_every_filter_a_facet(

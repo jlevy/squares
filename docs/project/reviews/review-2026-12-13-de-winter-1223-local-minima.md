@@ -153,7 +153,7 @@ printed what the source says.
 `result-import.md`; the review records, run-code and significance sections of
 `epistemics.md`; the [review of #1214](review-2026-12-12-de-winter-1214-n210-upper.md)
 with its packet README and the heads of its plan and findings, as the precedent; the
-triage entry of #1223 on the triage commit `e7d74dc3e6`; the notes of `think-1jzh`, the
+triage entry of #1223 on the triage commit `9bd88aa7cd`; the notes of `think-1jzh`, the
 descriptions of `think-guq9` and `think-lgv0`; the draft acknowledgement of lane t1213d;
 the body of #1223. Of the archive, as mathematics and data: `README.md`, `PROOF.md`,
 `PROOF175.md`, `n206/UNRESTRICTED206.md`, `results.csv`, `records/local.txt`, the 22

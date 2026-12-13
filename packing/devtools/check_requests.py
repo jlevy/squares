@@ -846,6 +846,7 @@ def replies_due(issue: Mapped, states: Sequence[ResultState]) -> list[str]:
                     f"{state.key}: no reply has named {' and '.join(unnamed)}, which "
                     f"{owns} what remains of its validation"
                 )
+    reported = {str(result["key"]): result for result in issue.get("results", ())}
     for state in states:
         if not _mentioned(replies, state.key):
             if state.entries:
@@ -855,9 +856,12 @@ def replies_due(issue: Mapped, states: Sequence[ResultState]) -> list[str]:
             else:
                 due.append(f"{state.key}: say why it is not registered ({state.reason})")
             continue
+        shown = {entry.id for entry in _shown(state, reported.get(state.key, {}))}
         for entry in state.entries:
             named = _last_named(replies, state.key, entry.id)
             if named is None:
+                if entry.id not in shown:
+                    continue
                 due.append(
                     f"{state.key}: {_entry(entry)}: {entry.state}, and no reply has named it"
                 )

@@ -26,7 +26,7 @@ second implementation agrees.
 ## The Short Version
 
 - **363** programs: **65** external and **298** first-party; **261** decide claims and **102** check premises.
-- **892** of **1172** evidence entries name the programs that verified them: 461 independently re-implemented, 347 reproduced with the producer’s code, 59 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **892** of **1172** evidence entries name the programs that verified them: 461 independently re-implemented, 346 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -182,7 +182,7 @@ second implementation agrees.
 | [`V-audit-wand125-point-and-mixed`](#v-audit-wand125-point-and-mixed) | devtools.audit_wand125_point_and_mixed | Squares Project (Levy) | first-party | premises | 17 | 7 |
 | [`V-audit-wand125-declared-net`](#v-audit-wand125-declared-net) | devtools.audit_wand125_declared_net | Squares Project (Levy) | first-party | premises | 2 | 2 |
 | [`V-audit-wand125-linear`](#v-audit-wand125-linear) | devtools.audit_wand125_linear | Squares Project (Levy) | first-party | premises | 4 | 4 |
-| [`V-sqverify-fast`](#v-sqverify-fast) | sqverify-fast | Squares Project (Levy) | first-party | decides | 175 | 39 |
+| [`V-sqverify-fast`](#v-sqverify-fast) | sqverify-fast | Squares Project (Levy) | first-party | decides | 175 | 40 |
 | [`V-replay-chelokot-lean`](#v-replay-chelokot-lean) | devtools.replay_chelokot_lean | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-replay-evand-zmx2`](#v-replay-evand-zmx2) | devtools.replay_evand_zmx2 | Squares Project (Levy) | first-party | premises | 8 | 8 |
 | [`V-replay-k2m5-family`](#v-replay-k2m5-family) | devtools.replay_k2m5_family | Squares Project (Levy) | first-party | premises | 1 | 1 |
@@ -1743,7 +1743,7 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-de-winter-1038-algebraic-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The original n228 degree-seven certificate and both full-n228 gross mutations through the maintained exact field route. | T-368 |
 | `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
 | `E-de-winter-1063-exact-feasibility` | replayed here | independently re-implemented | full, 13 of 13: All 13 enclosures (every square, wall inequality, and unordered pair on both maintained GMP routes). | T-369 |
-| `E-de-winter-1198-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates (n = 264 and n = 298), every square, wall and pair on both maintained routes. | T-390 |
+| `E-de-winter-1198-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 2 of 2: Both certificates (n = 264 and n = 298), every square, wall and pair on both maintained routes. | T-390 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1915,7 +1915,7 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-de-winter-1127-n264-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The certificate at 264, every square, wall and pair on both maintained routes. | T-355 |
 | `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
 | `E-de-winter-1063-exact-feasibility` | replayed here | independently re-implemented | full, 13 of 13: All 13 enclosures (every square, wall inequality, and unordered pair on both maintained GMP routes). | T-369 |
-| `E-de-winter-1198-exact-feasibility` | replayed here | independently re-implemented | full, 2 of 2: Both certificates (n = 264 and n = 298), every square, wall and pair on both maintained routes. | T-390 |
+| `E-de-winter-1198-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 2 of 2: Both certificates (n = 264 and n = 298), every square, wall and pair on both maintained routes. | T-390 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -3589,7 +3589,7 @@ Decides a measure-capture lower-bound certificate of format T, M or L on the 201
 | `E-ozden-890-n94-9965-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 600 of 600: complete legal core-centre domains at every declared-net direction | T-262 |
 | `E-ozden-910-n94-9972-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 4,972 of 4,972: complete legal core-centre domains at every declared-net direction | T-266 |
 | `E-de-winter-1018-n108-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 401 of 401: complete legal core-centre domains at every declared-net direction | T-327 |
-| `E-n031-wlo2-1112-5978-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 5,925 of 5,925: complete legal core-centre domains at every declared-net direction | T-366 |
+| `E-n031-wlo2-1112-5978-sqverify-fast-replay` | replayed here | reproduced with the producer’s code | full, 5,925 of 5,925: complete legal core-centre domains at every declared-net direction | T-366, T-379 |
 
 ### `V-replay-chelokot-lean`
 
@@ -6992,7 +6992,7 @@ Clean-room Python 3.14 and C branch-and-bound verifier deciding capture >= 1 ove
 
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
-| `E-n031-de-winter-1177-review-wall-replay` | replayed here | reproduced with the producer’s code | full: all wall-crossing unit squares over [0, tan(pi/8)] via 12,785 gapless angle intervals and 6,612,068 centre boxes (least accepted bound 1.00000000017), exact rational premises of all 4,988 source jobs, unraised kappa = 1 wall decision, 31/31 self-tests, and K0-K6 controls | T-379 |
+| `E-n031-de-winter-1177-review-wall-replay` | replayed here | independently re-implemented, clean-room | full: all wall-crossing unit squares over [0, tan(pi/8)] via 12,785 gapless angle intervals and 6,612,068 centre boxes (least accepted bound 1.00000000017), exact rational premises of all 4,988 source jobs, unraised kappa = 1 wall decision, 31/31 self-tests, and K0-K6 controls | T-379 |
 
 ### `V-de-winter-1185-review-slit-bnb`
 
@@ -7019,7 +7019,7 @@ Pure Python 3.14 standard-library exact rational and integer verifiers independe
 - Source: [`packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_common_cleanroom.py.txt`](../../packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_common_cleanroom.py.txt), [`packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_one_axis_full_cleanroom.py.txt`](../../packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_one_axis_full_cleanroom.py.txt), [`packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_small_equal_tilt_cleanroom.py.txt`](../../packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/verify_small_equal_tilt_cleanroom.py.txt)
 - Versions run: this repository's commits, which Git holds
 - What its authors read and used: [`docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md`](../../docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md)
-- Independence: its authors read mathematics, proof-text, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (Stage 4 verification lane for), with its own prompt and code; authorship in common with the producer’s: none, Reimplemented from scratch in Python 3.14 standard library by Gemini (Google) after reading MIT-licensed proof notes and Python sources; imports no contributor module and touches zero Mira-Cult/math files; submitter identifies GPT6.2 Astra under Joost de Winter's direction.
+- Independence: its authors read mathematics, proof-text, certificate-format, producer-code; it shares none of the producer’s code; written by Gemini (Google) (Stage 4 verification lane for #1055 pure-Python restricted sub-claims (think-guls)), with its own prompt and code; authorship in common with the producer’s: none, Reimplemented from scratch in Python 3.14 standard library by Gemini (Google) after reading MIT-licensed proof notes and Python sources; imports no contributor module and touches zero Mira-Cult/math files; submitter identifies GPT6.2 Astra under Joost de Winter's direction.
 - Note: Receipts in packing/resources/web/de-winter-n20-1055-preparation-2026-11-21/review-2026-12-07/ (cleanroom_common_receipt.json, cleanroom_one_axis_full_receipt.json, cleanroom_small_equal_tilt_receipt.json).
 
 | evidence | run | code | coverage | results |

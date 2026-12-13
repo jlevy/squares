@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-11'
+last_reviewed: '2026-12-13'
 issues:
   - number: 420
     title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -44766,7 +44766,7 @@ issues:
       would close the case. The issue asks for independent review of the C++ geometric
       reductions and names GPT-6.3 Astra (OpenAI) for the proof and software and Claude
       (Anthropic) for the replay and audit.
-    read_through: '2026-12-13T08:14:20Z'
+    read_through: '2026-12-13T12:17:38Z'
     results:
     - key: n20-optimality
       claim: >-
@@ -44921,6 +44921,17 @@ issues:
       with GPT-6.3 Astra, and leaves W1 open for the independent implementation. The
       supplement is pinned, not retained, and nothing in it was run or reviewed here
       (think-ck36, think-uu1r).
+
+      Read on 13 December: two further author comments on #1227. Comment
+      #issuecomment-7670875689 (2026-12-13T10:52:19Z,
+      https://github.com/jlevy/squares/issues/1227#issuecomment-7670875689) pins
+      JoostdeWinter/square-packing@a01a436750ce728bb87e968eb0d0ee1996b48a68/s20_w1_review,
+      gives a W1–W4 update, and asks a W1 clarification question. Comment
+      #issuecomment-7672038491 (2026-12-13T12:17:38Z,
+      https://github.com/jlevy/squares/issues/1227#issuecomment-7672038491) pins
+      JoostdeWinter/square-packing@6fa79e03f995007d9d2aeb22895b0d23514a2b66/s20_w3_replay,
+      a JavaScript/BigInt replay for W3. Both folders are pinned, not retained, and
+      nothing in either was executed or reviewed here (think-ck36, think-uu1r).
   - number: 1228
     title: 'improved lower bound s(37) > 6.5 and a general result'
     author: Hakkush-07

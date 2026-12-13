@@ -16,8 +16,8 @@ that packet’s README; the freezes of this packet are the same commits.
 
 | Freeze | Commit, UTC | Files of this packet |
 | --- | --- | --- |
-| `frozen/plan-frozen-digests.txt` | `17b5c1a876`, 2026-12-13 04:39 | `programs/plan.md`, `programs/issue-1225.json` |
-| `frozen/findings-frozen-digests.txt` | `dba06250e8`, 2026-12-13 05:33 | the receipts below, except `out/source-quick.log` and `programs/run-source-quick.sh`, which came after it |
+| `frozen/plan-frozen-digests.txt` | `a73be93caf`, 2026-12-13 04:39 | `programs/plan.md`, `programs/issue-1225.json` |
+| `frozen/findings-frozen-digests.txt` | `1930f5fe6b`, 2026-12-13 05:33 | the receipts below, except `out/source-quick.log` and `programs/run-source-quick.sh`, which came after it |
 
 The packet retains none of the source’s files and nothing derived from them beyond the
 receipts of the programs run here.

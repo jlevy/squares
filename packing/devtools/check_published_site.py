@@ -1208,22 +1208,37 @@ def _bound_row_records(
         for element in markup.find(tag="tr")
         if row in (element.attrs.get("id"), element.attrs.get("data-result"))
     ]
+    if len(rows) != 1:
+        return "", "requires one row and its own popover"
+    table_row = rows[0]
+    identities = {
+        table_row.attrs[key] for key in ("id", "data-result") if key in table_row.attrs
+    }
+    if identities != {row}:
+        return "", "row opens the wrong popover"
+    # Shared result popover (`think-v1qe`, mirroring `data-case-popover`).
+    if "data-result-row" in table_row.attrs or "data-result-href" in table_row.attrs:
+        return _shared_row_records(markup, row, table_row, articles)
+    return _legacy_row_records(markup, row, table_row, articles)
+
+
+def _legacy_row_records(
+    markup: _RecordMarkup,
+    row: str,
+    table_row: _RecordElement,
+    articles: Mapping[str, Sequence[_RecordElement]],
+) -> tuple[str, str]:
     target = f"pop-result-{row}"
     popovers = [
         element
         for element in markup.find(class_name="site-row-pop")
         if element.attrs.get("id") == target
     ]
-    if len(rows) != 1 or len(popovers) != 1 or markup.ids.get(target, 0) != 1:
+    if len(popovers) != 1 or markup.ids.get(target, 0) != 1:
         return "", "requires one row and its own popover"
-    table_row, popover = rows[0], popovers[0]
-    identities = {
-        table_row.attrs[key] for key in ("id", "data-result") if key in table_row.attrs
-    }
-    if (
-        identities != {row}
-        or table_row.attrs.get("data-row-popover", target) != target
-        or markup.find(class_name="site-row-pop", within=popover)
+    popover = popovers[0]
+    if table_row.attrs.get("data-row-popover", target) != target or markup.find(
+        class_name="site-row-pop", within=popover
     ):
         return "", "row opens the wrong popover"
     sources = [
@@ -1237,6 +1252,55 @@ def _bound_row_records(
     if table_row.attrs.get("data-row-popover") != target:
         return "", "missing row-to-popover binding"
     return _lazy_row_records(markup, row, table_row, popover, articles)
+
+
+def _shared_row_records(
+    markup: _RecordMarkup,
+    row: str,
+    table_row: _RecordElement,
+    articles: Mapping[str, Sequence[_RecordElement]],
+) -> tuple[str, str]:
+    address = result_fragment(row)
+    shared = [
+        element
+        for element in markup.find(class_name="site-row-pop")
+        if "data-result-popover" in element.attrs
+    ]
+    if len(shared) != 1:
+        return "", "requires one shared result popover"
+    popover = shared[0]
+    bodies = [
+        element
+        for element in markup.find(class_name="site-row-pop-body", within=popover)
+        if "data-result-body" in element.attrs
+    ]
+    row_links = markup.find(tag="a", class_name="site-row-open", within=table_row)
+    actions = [
+        link
+        for link in markup.find(tag="a", class_name="site-popover-action", within=popover)
+        if "data-result-open" in link.attrs
+    ]
+    error = (
+        "requires one shared result popover body"
+        if len(bodies) != 1
+        else "row opens the wrong popover"
+        if table_row.attrs.get("data-result-row") != row
+        else f"record source must be {address}"
+        if table_row.attrs.get("data-result-href") != address
+        else f"static record link must be {address}"
+        if not row_links
+        or not actions
+        or any(link.attrs.get("href") != address for link in row_links)
+        else ""
+    )
+    if error:
+        return "", error
+    if address not in articles:
+        return "", f"record page {address} not served"
+    found = articles[address]
+    if len(found) != 1 or found[0].attrs.get("data-result-overview") != row:
+        return "", f"record page {address} holds the wrong result"
+    return found[0].content, ""
 
 
 def _lazy_row_records(
@@ -1980,10 +2044,18 @@ def check(
 
     overviews = sorted(
         {
-            element.attrs["data-row-pop-src"] or ""
-            for text in tables.values()
-            for element in _RecordMarkup(text).find(class_name="site-row-pop-body")
-            if "data-row-pop-src" in element.attrs
+            *(
+                element.attrs["data-row-pop-src"] or ""
+                for text in tables.values()
+                for element in _RecordMarkup(text).find(class_name="site-row-pop-body")
+                if "data-row-pop-src" in element.attrs
+            ),
+            *(
+                element.attrs["data-result-href"] or ""
+                for text in tables.values()
+                for element in _RecordMarkup(text).find(tag="tr")
+                if "data-result-href" in element.attrs
+            ),
         }
     )
     unsafe = [address for address in overviews if not _RESULT_SOURCE.fullmatch(address)]

@@ -371,8 +371,19 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "results.html": (
-        2_000_000,
+        1_500_000,
         (
+            "On 13 December 2026 (think-v1qe) replacing the 391 per-row result popovers "
+            "with one shared result popover (`pop-result`, mirroring `frontier.html`'s "
+            "case popover) and rendering inline headline math in result table cells as "
+            'byte-exact native semantic MathML (`data-site-native-math="results"`) '
+            "reduces the 391-result page from 1,999,898 to 1,122,621 source bytes "
+            "(-877,277 bytes, -43.9%) and cuts the 90th-percentile row from 4,478 to "
+            "3,260 bytes. The measured ceiling tightens from 2,000,000 to 1,500,000 "
+            "bytes (500,000 below HARD_HTML_LIMIT), leaving 377,379 bytes of headroom "
+            "(115 rows at 3,260 bytes with 2,479 bytes to spare, room through 506 "
+            "results) and 877,379 bytes (269 rows, through 660 results) to the global "
+            "hard limit; timing was not re-measured. "
             "On 7 December 2026 Wave B registers T-372 to T-375, bringing the register to "
             "375 results at 1,924,155 source bytes, past the 1,900,000 ceiling (and past "
             "the 20 November room count of 367). At a 90th-percentile row of 4,495 bytes "

@@ -321,7 +321,7 @@ Confirmation: reproduced with the producer’s code, with named components re-im
 
 ## After the Freeze
 
-Written after the findings freeze (`dba06250e8`), from the reading and runs listed under
+Written after the findings freeze (`1930f5fe6b`), from the reading and runs listed under
 [Scope](#scope).
 
 **No earlier review to compare.** `main` at `f0526b8482` holds no review of #1225. Its

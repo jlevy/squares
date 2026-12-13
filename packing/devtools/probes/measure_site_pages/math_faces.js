@@ -38,13 +38,14 @@
   /** @type {Map<string, {surface: string, text: string, math: string, backend: string, count: number, alone: number, example: string}>} */
   const rows = new Map();
   for (const math of document.querySelectorAll(
-    '.kpress-math[data-kpress-math-rendered], .kpress-math[data-site-native-math="frontier"]',
+    '.kpress-math[data-kpress-math-rendered], .kpress-math[data-site-native-math="frontier"], .kpress-math[data-site-native-math="results"]',
   )) {
     const host = math.parentElement;
     if (!host) {
       continue;
     }
-    const native = math.getAttribute("data-site-native-math") === "frontier";
+    const nativeScope = math.getAttribute("data-site-native-math");
+    const native = nativeScope === "frontier" || nativeScope === "results";
     const root = native ? math.querySelector(":scope > math") : null;
     const visual = native
       ? [...(root?.querySelectorAll("mi, mn, mtext, ms") ?? [])].find((node) => {

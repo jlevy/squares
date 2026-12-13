@@ -230,15 +230,23 @@ class _FrontierMath(HTMLParser):
         ):
             self.total += 1
         in_frontier = any(item.get("id") == "frontier-table" for _, item in self.stack)
+        in_results = any(
+            "site-results" in (item.get("class") or "").split() for _, item in self.stack
+        )
         if tag == "tr" and in_frontier and any(name == "tbody" for name, _ in self.stack):
             self.rows.append(values.get("id") or "")
-        if values.get("data-site-native-math") == "frontier":
+        native_scope = values.get("data-site-native-math")
+        if native_scope in {"frontier", "results"}:
             assert self.native_depth is None
-            assert in_frontier
+            if native_scope == "frontier":
+                assert in_frontier
+                assert any(
+                    name == "tr" and item.get("id") == self.rows[-1]
+                    for name, item in self.stack
+                )
+            else:
+                assert in_results
             assert {"tbody", "td"} <= {name for name, _ in self.stack}
-            assert any(
-                name == "tr" and item.get("id") == self.rows[-1] for name, item in self.stack
-            )
             assert classes & self.MATH_CLASSES
             self.native_depth = len(self.stack) + 1
             self.roots, self.token = 0, False

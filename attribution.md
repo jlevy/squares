@@ -43,6 +43,11 @@ line records assistance, not authorship.
 Credit software, repositories and infrastructure in the appropriate method or source
 role; do not count a person’s project or organization as a second person merely because
 both names occur in an acknowledgment.
+Structured credits and new prose omit institutional affiliations (for example,
+`Joost de Winter`, matching
+[`packing/contributors/people/joost-de-winter.md`](packing/contributors/people/joost-de-winter.md)
+and `JoostdeWinter/square-packing@554700e`); historical dated records preserve their
+original source citations.
 
 ## One Identity, Several Public Labels
 
@@ -239,6 +244,11 @@ been established. | The retained PingYou source packet requests corporate credit
 agentic offering. Keep corporate spans non-person and the account’s personal identity
 unresolved; do not infer an employee or founder.
 | `think-eigy` |
+| Institutional affiliations (e.g. Joost de Winter) | Recorded 2026-12-13. Structured
+credits and new prose omit institutional affiliations (e.g. `Joost de Winter`), while
+historical dated records preserve their original source citations.
+| Owner ruling of 2026-12-13; [profile](packing/contributors/people/joost-de-winter.md)
+and `JoostdeWinter/square-packing@554700e`. | Policy rule (no open migration bead) |
 
 An exception needs a named scope, reason, supporting evidence, owner and review
 condition in this section.

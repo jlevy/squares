@@ -184,3 +184,13 @@
     display: none;
   }
 }
+
+/* Results table headline cells paint their semantic MathML tree directly, mirroring
+   frontier.html's native math in site-math.css (`think-v1qe`). */
+.site-results [data-site-native-math="results"] > math {
+  font-family: math;
+  font-size: 1em;
+}
+.site-results [data-site-native-math="results"] :is(mn, mi, mtext, ms) {
+  font-family: var(--kpress-font-sans);
+}

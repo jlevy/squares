@@ -177,55 +177,75 @@ def math_html(tex: str, *, display: bool = False) -> str:
 _CODE_SPAN = re.compile(r"`([^`\n]+)`")
 
 
-def _prose_html(text: str) -> str:
+def _prose_html(text: str, *, native_scope: str | None = None) -> str:
     """Escape plain register prose, setting each ASCII mathematical run as inline math
     and each Markdown link to a web address (`register_prose.LINK`) as a link."""
     parts: list[str] = []
     last = 0
     for link in LINK.finditer(text):
-        parts.append(_math_html(text[last : link.start()]))
+        parts.append(_math_html(text[last : link.start()], native_scope=native_scope))
         href = html.escape(link.group(2), quote=True)
-        parts.append(f'<a href="{href}">{_math_html(link.group(1))}</a>')
+        parts.append(
+            f'<a href="{href}">{_math_html(link.group(1), native_scope=native_scope)}</a>'
+        )
         last = link.end()
-    parts.append(_math_html(text[last:]))
+    parts.append(_math_html(text[last:], native_scope=native_scope))
     return "".join(parts)
 
 
-def _math_html(text: str) -> str:
+def _native_math_html(tex: str, *, native_scope: str) -> str:
+    from devtools.render_frontier_page import math_html as table_math_html  # noqa: PLC0415
+
+    return table_math_html(tex, native=True, native_scope=native_scope)
+
+
+def _math_html(text: str, *, native_scope: str | None = None) -> str:
     """Escape a run of register prose, setting each ASCII mathematical run as math."""
     parts: list[str] = []
     last = 0
     for match in MATH.finditer(text):
         parts.append(html.escape(text[last : match.start()], quote=False))
-        parts.append(math_html(breakable_quotients(prose_tex(match.group(0)))))
+        tex = breakable_quotients(prose_tex(match.group(0)))
+        parts.append(
+            math_html(tex)
+            if native_scope is None
+            else _native_math_html(tex, native_scope=native_scope)
+        )
         last = match.end()
     parts.append(html.escape(text[last:], quote=False))
     return "".join(parts)
 
 
-def _code_span_html(content: str) -> str:
+def _code_span_html(content: str, *, native_scope: str | None = None) -> str:
     """A code span as math when `migrate_math` reads it as mathematics, else as code."""
     classified = classify(content)
     if classified.kind == "math" and classified.latex:
-        return math_html(breakable_quotients(classified.latex))
+        tex = breakable_quotients(classified.latex)
+        return (
+            math_html(tex)
+            if native_scope is None
+            else _native_math_html(tex, native_scope=native_scope)
+        )
     return f"<code>{html.escape(content, quote=False)}</code>"
 
 
-def tex_bounds(text: str) -> str:
+def tex_bounds(text: str, *, native_scope: str | None = None) -> str:
     """Escape register prose for HTML and set each mathematical run in it as inline math.
 
     A code span is judged by `devtools.migrate_math.classify`, the rule the reader
     documents were migrated by, so a headline's `` `s(11) ≥ 31/8` `` is set as math and
     an identifier stays code; prose outside code spans is read as before. A long
     quotient in either may end a line after its solidus (`breakable_quotients`).
+    When `native_scope` is given (such as `"results"`), emit byte-exact native MathML
+    spans matching the frontier table's pattern.
     """
     parts: list[str] = []
     last = 0
     for match in _CODE_SPAN.finditer(text):
-        parts.append(_prose_html(text[last : match.start()]))
-        parts.append(_code_span_html(match.group(1)))
+        parts.append(_prose_html(text[last : match.start()], native_scope=native_scope))
+        parts.append(_code_span_html(match.group(1), native_scope=native_scope))
         last = match.end()
-    parts.append(_prose_html(text[last:]))
+    parts.append(_prose_html(text[last:], native_scope=native_scope))
     return "".join(parts)
 
 

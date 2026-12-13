@@ -297,10 +297,10 @@ def test_a_generated_result_overlay_keeps_one_visible_headline(
     try:
         page = context.new_page()
         page.goto(f"{amended_result_pages}/index.html", wait_until="load")
-        row = page.locator('tr[data-row-popover="pop-result-t-116"]')
+        row = page.locator('tr[data-result-row="t-116"]')
         row.focus()
         page.keyboard.press("Enter")
-        popover = page.locator("#pop-result-t-116")
+        popover = page.locator("#pop-result")
         article = popover.locator("article.site-result")
         article.wait_for()
         canonical_title = article.locator(":scope > h1")
@@ -338,7 +338,7 @@ def test_former_result_notice_survives_complete_page_and_article_fetch(
         page.goto(f"{amended_result_pages}/{start}", wait_until="load")
         if javascript:
             assert page.locator(".site-result-compatibility").count() == 0
-            page.locator("tr[data-row-popover]").focus()
+            page.locator("tr[data-result-row]").focus()
             page.keyboard.press("Enter")
         notice = page.locator("article.site-result .site-result-compatibility")
         notice.wait_for(state="visible")
