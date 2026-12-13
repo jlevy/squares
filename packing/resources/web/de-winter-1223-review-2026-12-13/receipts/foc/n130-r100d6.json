@@ -1,0 +1,24 @@
+{
+ "input": "n130.json",
+ "hint": "n130-r100d6.json",
+ "eliminate": [],
+ "offset_den": 1000000,
+ "radius_exp": 100,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 74,
+  "corner": 37,
+  "section": 364,
+  "eliminated": 0
+ },
+ "refusals": [
+  "basis matrix singular in binary64"
+ ],
+ "support": 439,
+ "stressed_coordinates": 339,
+ "stressed_squares": 123,
+ "basis": 339,
+ "certified": false,
+ "total_cpu_seconds": 2.8
+}

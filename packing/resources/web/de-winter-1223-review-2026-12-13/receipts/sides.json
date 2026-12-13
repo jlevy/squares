@@ -1,0 +1,149 @@
+[
+ {
+  "n": 127,
+  "printed": "11.800793726614962238505096",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 130,
+  "printed": "11.902430645982015739679323",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 147,
+  "printed": "12.651043553172632772258401",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 154,
+  "printed": "12.921100940761680549727372",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 175,
+  "printed": "13.764050051543175143782301",
+  "box_width": 2e-60,
+  "is_ceiling_24": true,
+  "below_house": true,
+  "above_house": false,
+  "house_minus_side_lo": 1.3764050051634655e-19,
+  "house_minus_side_hi": 1.3764050051634655e-19
+ },
+ {
+  "n": 183,
+  "printed": "13.999580178736252501941476",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 199,
+  "printed": "14.613209875631443615196639",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 206,
+  "printed": "14.860158663391903236691650",
+  "box_width": 2e-60,
+  "is_ceiling_24": true,
+  "below_house": false,
+  "above_house": false,
+  "house_minus_side_lo": -9.998841789751638e-61,
+  "house_minus_side_hi": 1.0001158210248363e-60
+ },
+ {
+  "n": 210,
+  "printed": "14.971210632445025053223527",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 211,
+  "printed": "14.993549626299421038785595",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 236,
+  "printed": "15.861934390607358617085180",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 241,
+  "printed": "15.987117095150238758161887",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 260,
+  "printed": "16.633520939839750616275671",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 261,
+  "printed": "16.671025212790095095141791",
+  "box_width": 2e-60,
+  "is_ceiling_24": true,
+  "below_house": true,
+  "above_house": false,
+  "house_minus_side_lo": 1.8127148283007207e-11,
+  "house_minus_side_hi": 1.8127148283007207e-11
+ },
+ {
+  "n": 262,
+  "printed": "16.698115018699394428085086",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 267,
+  "printed": "16.838815269948262260266094",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 270,
+  "printed": "16.927314216351701359370381",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 298,
+  "printed": "17.776880389305221166342819",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 303,
+  "printed": "17.901789273153008696718229",
+  "box_width": 2e-60,
+  "is_ceiling_24": true,
+  "below_house": true,
+  "above_house": false,
+  "house_minus_side_lo": 3.4816346385883437e-12,
+  "house_minus_side_hi": 3.4816346385883437e-12
+ },
+ {
+  "n": 304,
+  "printed": "17.920944093340242061018813",
+  "verdict": "no root receipt"
+ },
+ {
+  "n": 306,
+  "printed": "17.963433717491425739414206",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ },
+ {
+  "n": 307,
+  "printed": "17.979230960383883266825440",
+  "box_width": 2e-60,
+  "is_ceiling_24": true
+ }
+]

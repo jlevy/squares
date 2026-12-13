@@ -1,0 +1,12 @@
+root radius 10^-100, section offsets 1/1000000
+root exit 0
+geometry exit 0
+constraints 475 coords used 359 LP feasible True 3.6 s
+max-min weight on the support 0.00015404315565177825
+support 439 LPs 95 min weight 0.00015404310942299093 4.7 s
+stressed coordinates 339 rank 337 smallest singular values [2.04401324e-02 8.72119833e-16 5.79526721e-16]
+  kernel [(318, 105, 't', -0.6605), (111, 36, 't', 0.6259), (316, 105, 'a', -0.301), (109, 36, 'a', 0.2852), (351, 116, 't', 0.0), (357, 118, 't', 0.0), (354, 117, 't', 0.0), (349, 116, 'a', -0.0)]
+  kernel [(111, 36, 't', -0.6605), (318, 105, 't', -0.6259), (109, 36, 'a', -0.301), (316, 105, 'a', -0.2853), (291, 96, 't', 0.0), (294, 97, 't', 0.0), (307, 102, 'a', -0.0), (286, 95, 'a', -0.0)]
+propose exit 0
+foc exit 1
+wall seconds 22

@@ -1,0 +1,35 @@
+{
+ "input": "n183.json",
+ "hint": "n183.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 86,
+  "corner": 73,
+  "section": 534,
+  "eliminated": 0
+ },
+ "refusals": [],
+ "support": 691,
+ "stressed_coordinates": 520,
+ "stressed_squares": 182,
+ "basis": 520,
+ "contraction_norm": 3.7341024537557945e-13,
+ "solve_radius": 5.390162271083126e-16,
+ "min_basic_weight": 4.301732809993085e-06,
+ "min_nonbasic_weight": 4.301732810595122e-06,
+ "kinds_in_support": {
+  "wall": 84,
+  "corner": 73,
+  "section": 534,
+  "eliminated": 0
+ },
+ "unstressed_squares": [
+  11
+ ],
+ "cpu_seconds": 3.06,
+ "certified": true,
+ "total_cpu_seconds": 6.03
+}

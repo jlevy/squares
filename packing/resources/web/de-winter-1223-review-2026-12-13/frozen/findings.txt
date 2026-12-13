@@ -1,0 +1,86 @@
+Lane r1223: findings frozen before any program of the archive was read
+=====================================================================
+
+Frozen 2026-12-13 at about 06:20 UTC. Programs: frozen/checker-frozen-digests.txt (05:44Z),
+amended as frozen/checker-amended-digests.txt (06:09Z). Receipts: receipts/. Nothing of the
+archive was executed and no program of it was opened; its data (the JSON inputs,
+results.csv, records/local.txt, records/geometry-independent.txt, records/explicit206.txt,
+n175-262/coefficients.json) and its notes were read as data.
+
+F-a. The configuration (H1), decided at 21 of the 22 counts.
+  My Krawczyk test, on square systems rebuilt from the JSON encoding (rows as twice the
+  clearance times the half-angle denominators, stationarity equations where the input is
+  stationary), proves a unique solution in a box of radius 1e-60 at 21 counts (1e-100 at
+  130 and 306 as well, 1e-150 at 206). The 24-place figures of results.csv are the exact
+  ceilings of the enclosed sides at all 21 (receipts/sides.json, r1223_sides).
+  304 is not decided: its input declares rows 14 and 19 redundant, polynomial rather than
+  linear consequences of the others; my reader finds 49 independent rows for 47 unknowns
+  and stops (receipts/logs/n304.log).
+
+F-b. The packing (H2), decided at the same 21.
+  Every corner in the box and every pair separated or an exact contact, exact zeros only
+  from identities of the parametrization or from the Q-span of the rows. At 130 and 306 a
+  box of radius 1e-60 cannot separate pairs held open by 1e-74 to 2e-74 (130: (93, 96) and
+  (117, 120); 306: (202, 204), (279, 284) and (284, 289)); at radius 1e-100 both are
+  packings and those pairs are not contacts. At every count each row of the input is a
+  certified contact with the row's own signs. The only contacts my model drops are
+  corner-to-corner contacts of parallel squares.
+
+F-c. First order (H4, with H5 by exact freeness), decided at ten counts.
+  Certified: 147, 154, 175, 183, 199, 206, 211, 241, 262 and 306. With the theorem stated in
+  programs/plan.md and proved in the review, this decides local minimality of the side at
+  these ten with every square free to move and turn, contacts free to open, and unstressed
+  coordinates free at the same side. No size of neighbourhood follows.
+  At 175 only after eliminating the middle squares 97 and 142 by |P - Q| >= 1, with
+  |P* - Q*| = 1 decided exactly in Q(alpha) (receipts/qalpha-175.json), alpha the root of
+  the degree-9 p of programs/data/q175.json; p is irreducible over Q (SymPy 1.14.0
+  factor_list, a third-party check) and equals n175-262/coefficients.json of the archive.
+  At 211 and 241 a section had to lie within 6e-5 and 1.2e-4 of a face overlap's end (a
+  corner of a third square presses on the face that close to the end): at offsets 1/1000
+  of the overlap from its ends the LP has no positive stress (the least l1 residual of the
+  balance, 2.4e-5 at 211 and 2.1e-6 at 241, sits on one square's torque: 207 and 212). They
+  and 306 ran at 1/10^6; 307's LP also became feasible there, and is refused for its
+  kernel (F-d). The least certified weights at 211, 241 and 306, 5.33e-7, 1.349e-6 and
+  1.514e-7, are close to the archive's auxiliary multiplier lower bounds (5.348e-7,
+  1.354e-6, 1.514e-7).
+
+F-d. Not first-order rigid in my model at the other eleven counts.
+  127 (kernel dimension 1), 130 (2), 210 (4), 236 (1), 260 (2), 261 (4), 267 (1),
+  270 (1), 298 (1), 303 (2) and 307 (2). The archive's nullity column is the same at
+  nine; at 210 and 261 the archive's least multipliers (4.4e-12 and 2.1e-9) lie below my
+  proposer's support threshold (1e-8), so my dimension is an upper bound there. Kernels
+  made of one square's turn and slide, as 97 and 142 at 175: 130 (36 and 105), 236 (44),
+  298 (253), 303 (227 and 265). Local minimality at these eleven is not decided by this
+  lane; it rests on the archive's second-order argument (PROOF.md sections 2 and 4).
+
+F-e. 261 and 303 against the register.
+  The enclosed algebraic sides are strictly below the house's exact sides, by
+  1.8127148283e-11 (T-351) and 3.4816346386e-12 (T-278), decided exactly. Rational
+  packings built from the configurations (centres dilated by 1 + 1e-30 about the corner,
+  rounded to 60 places) are decided exactly in Fraction, with sides 1.8127e-11 and
+  3.4816e-12 below the house (certs/r1223-n261.cert, certs/r1223-n303.cert); least
+  clearances 5e-31 at the walls and 1e-30 between squares.
+  devtools.measure_identity pairs each one to one with the house under the identity: at 261
+  largest move 3.25e-5 and turn 0.0009 degrees; at 303 largest move 2.95e-3 and turn
+  0.083 degrees, four squares beyond 1e-3.
+  devtools.contraction_margin: T-351's margin 1.667e-19, gain over margin 1.09e8,
+  within_margin false; T-278's margin 3.402e-12 (binding pair (269, 286)), gain over margin
+  1.0234, within_margin false: 7.96e-14 below T-278 contracted to first contact.
+  By the rule for re-certifications each is therefore a new upper bound in the house's own
+  arrangement, refined; the issue claims neither.
+
+F-f. Against the house at 175 and 206.
+  The house witness at 206 is 1.158e-64 above the algebraic side (box radius 1e-150), and
+  at 175 1.376e-19 above: both consistent with local minimality.
+
+F-g. Controls. K1 to K10 came out as stated (receipts/controls); K8, a probe, found no
+  stress at offsets 1/32 at 206.
+
+F-h. Not decided here: H7 (the explicit neighbourhood at 206), local minimality at the
+  eleven counts of F-d, anything at 304, and the polynomial claims at 55, 71 and 304.
+
+F-i. Deviations: the batch's first-order checker raised KeyError on an infeasible hint
+  (amended to refuse); the root radius at 130 and 306 (amended option); the offsets at
+  211, 241 and 306; the inner packings dilate about the corner (0, 0), not the box centre
+  the plan named; the plan's "H1 exactly at 175" also covers the stationarity equations,
+  which q175 checks as identities (receipts/qalpha-175.json).

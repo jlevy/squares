@@ -1,0 +1,7 @@
+root exit 0
+geometry exit 1
+geometry refused: ['pair 202 204: no axis strictly positive or exactly zero', 'pair 279 284: no axis strictly positive or exactly zero', 'pair 284 289: no axis strictly positive or exactly zero']
+propose exit 1
+geometry refused: ['pair 202 204: no axis strictly positive or exactly zero', 'pair 279 284: no axis strictly positive or exactly zero', 'pair 284 289: no axis strictly positive or exactly zero']
+foc exit 1
+wall seconds 68

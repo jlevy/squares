@@ -1,0 +1,10 @@
+offset denominator 1000000; extra arguments: 
+constraints 1119 coords used 873 LP feasible True 42.0 s
+max-min weight on the support 3.750644792766946e-06
+support 1093 LPs 133 min weight 3.7506447350612908e-06 51.0 s
+stressed coordinates 859 rank 857 smallest singular values [1.34089103e-02 1.28203823e-15 1.15611497e-15]
+  kernel [(15, 4, 't', 0.3326), (666, 221, 't', 0.3326), (30, 9, 't', 0.3326), (489, 162, 't', 0.3326), (891, 296, 't', 0.3326), (42, 13, 't', 0.3326), (13, 4, 'a', 0.1583), (28, 9, 'a', 0.1416)]
+  kernel [(666, 221, 't', 0.1788), (15, 4, 't', 0.1788), (30, 9, 't', 0.1788), (489, 162, 't', 0.1788), (891, 296, 't', 0.1788), (42, 13, 't', 0.1788), (637, 212, 'a', 0.1674), (301, 100, 'a', 0.1519)]
+propose exit 0
+foc exit 1
+wall seconds 199

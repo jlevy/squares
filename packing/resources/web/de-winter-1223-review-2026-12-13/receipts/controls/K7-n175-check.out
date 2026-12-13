@@ -1,0 +1,24 @@
+{
+ "input": "n175.json",
+ "hint": "K7-n175-hint.json",
+ "eliminate": [],
+ "offset_den": 1000,
+ "radius_exp": 60,
+ "control": null,
+ "notes": [],
+ "model_constraints": {
+  "wall": 60,
+  "corner": 12,
+  "section": 342,
+  "eliminated": 0
+ },
+ "refusals": [
+  "basis matrix singular in binary64"
+ ],
+ "support": 380,
+ "stressed_coordinates": 279,
+ "stressed_squares": 121,
+ "basis": 279,
+ "certified": false,
+ "total_cpu_seconds": 0.38
+}

@@ -1,0 +1,10 @@
+root radius 10^-100, section offsets 1/1000000
+root exit 0
+geometry exit 0
+constraints 1137 coords used 912 LP feasible True 7.8 s
+max-min weight on the support 1.5138081983017763e-07
+support 1037 LPs 204 min weight 1.5138081982390972e-07 15.8 s
+stressed coordinates 861 rank 861 smallest singular values [0.01122143 0.01099187 0.00567875]
+propose exit 0
+foc exit 0
+wall seconds 69
