@@ -1,0 +1,7 @@
+verified 0
+verified 1
+PASS 290 integer certificates, 58 paths and both corner orientations
+Recorded branch conclusions {'path': 41, 'grid': 4, 'coordinate': 2, 'partition': 2, 'tighten': 5, 'fine-path': 4, 'cap': 2, 'squeeze': 1, 'corner': 1}
+Geometry and coverage require the full replay.
+REAL 2.236 USER 0.116 SYS 0.023
+EXIT 0

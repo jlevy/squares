@@ -1,0 +1,252 @@
+{
+ "numeric_all_ok": true,
+ "numeric_claims": [
+  {
+   "claim": "f(.23) > .09",
+   "ok": true,
+   "value": 0.09935143976816323
+  },
+  {
+   "claim": "F(.23)/2 > .012",
+   "ok": true,
+   "value": 0.013054577993413875
+  },
+  {
+   "claim": "F'(.23)/2 > .11",
+   "ok": true,
+   "value": 0.11207384646071344
+  },
+  {
+   "claim": "1/(2 sqrt 2) > .35",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "max u^2(1-u)/2 on [0,1] = 2/27 < .075",
+   "ok": true,
+   "value": 0.07407407407407407
+  },
+  {
+   "claim": "B(+-.23) > .04 from the stated bounds",
+   "ok": true,
+   "value": 0.057054814878202825
+  },
+  {
+   "claim": "arctan(.23) < .227",
+   "ok": true,
+   "value": 0.22607306019333334
+  },
+  {
+   "claim": "secant of phi on [.063, .454] > .705",
+   "ok": true,
+   "value": 0.7066223465800844
+  },
+  {
+   "claim": "f(a) >= .482 a at a = .063 (c >= 1 - a^2/2)",
+   "ok": true,
+   "value": 0.48325775
+  },
+  {
+   "claim": "(.482 - .433) a >= a^2/2 for a <= .063",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": ".482 - .702 >= -.25",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "H <= .54a for a <= .16 (a/2 + a^2/4)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": ".54 * .16 < .19",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "f(.16) <= .08",
+   "ok": true,
+   "value": 0.0727155665116891
+  },
+  {
+   "claim": ".701 + .08 + .19 < c(.16)",
+   "ok": true,
+   "value": 0.9874406319167054
+  },
+  {
+   "claim": "1 - .54*.16 - .701 - .19 > 0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "F(a) >= .496 a^2 for a <= .16",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": ".0636 - .294 * .16 >= 0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "2f(r) + F(r) >= r/sqrt2 >= .70r: 1/(2 sqrt 2) >= .35",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "q <= 0 case: .35 + (.5 - .52) >= .19",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "s >= 3(1 - c) at a = .75 (equality)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": ".964a - .79a >= 0",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "2f >= .964a at a = .063",
+   "ok": true,
+   "value": 0.966614846451206
+  },
+  {
+   "claim": ".35 - .075 + (1 - .16)/(2 sqrt(1 + .16^2)) - .522 > 0",
+   "ok": true,
+   "value": 0.16772506540501625
+  },
+  {
+   "claim": "p = -1: f(1) + F(1)/2 + (.5 - .52) > .19",
+   "ok": true,
+   "value": 0.39421356237309507
+  },
+  {
+   "claim": "p = 1: sqrt2 - 3/2 - .016 > -.102",
+   "ok": true,
+   "value": -0.10178643762690495
+  },
+  {
+   "claim": "1 - .087 - .092 > .8",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": ".8 (1 - .16) >= .102",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "H(.16) <= .087 (H <= .54a)",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "(sqrt(1 + .75^2) + 1)/.75 = 3",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "bin 26 straddles sqrt2 - 1",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "bin 26 slope > .9 on both charts",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "B increasing on [.23, 1] with z_next <= 0.23, |D| <= 0.433",
+   "ok": true,
+   "value": 0.05220374684673633
+  },
+  {
+   "claim": "B increasing beyond 1 with z_next <= 0.23, |D| <= 0.433",
+   "ok": true,
+   "value": 0.21720374684673632
+  },
+  {
+   "claim": "B increasing on [.23, 1] with z_next <= 0.063, |D| <= 0.522",
+   "ok": true,
+   "value": 0.05557302022618116
+  },
+  {
+   "claim": "B increasing beyond 1 with z_next <= 0.063, |D| <= 0.522",
+   "ok": true,
+   "value": 0.22057302022618117
+  },
+  {
+   "claim": "f(.23) > .522 * .063",
+   "ok": true,
+   "value": null
+  },
+  {
+   "claim": "K(a) <= a^2/2 at a = .063 (1 - c <= a^2/2, 1 + a - 1/c <= a)",
+   "ok": true,
+   "value": null
+  }
+ ],
+ "table_untransposed": {
+  "Y2_gt_-.016": true,
+  "Y2_min": -6.3e-05,
+  "all_ok": true,
+  "rows": [
+   {
+    "Y_bound": 0.52,
+    "Y_max": 0.414281,
+    "Y_ok": true,
+    "a_bound": 1.0,
+    "a_max": 0.75,
+    "a_ok": true,
+    "tile": 2
+   },
+   {
+    "Y_bound": 0.092,
+    "Y_max": 0.087357,
+    "Y_ok": true,
+    "a_bound": 0.16,
+    "a_max": 0.09395644727183754,
+    "a_ok": true,
+    "tile": 7
+   },
+   {
+    "Y_bound": 0.701,
+    "Y_max": 0.432713,
+    "Y_ok": true,
+    "a_bound": 0.16,
+    "a_max": 0.12549019607843137,
+    "a_ok": true,
+    "tile": 9
+   },
+   {
+    "Y_bound": 0.092,
+    "Y_max": 0.088365,
+    "Y_ok": true,
+    "a_bound": 0.13,
+    "a_max": 0.12549019607843137,
+    "a_ok": true,
+    "tile": 14
+   },
+   {
+    "Y_bound": 0.432,
+    "Y_max": 0.42059,
+    "Y_ok": true,
+    "a_bound": 0.23,
+    "a_max": 0.1891625615763547,
+    "a_ok": true,
+    "tile": 19
+   }
+  ],
+  "tile2_a_le_.75_when_Y_lt_.15": true,
+  "tile2_a_when_Y_lt_.15": 0.4594871794871795,
+  "x6_below_2.070_implies_a6_gt_.23": true,
+  "x6_bins_below_2.070": [],
+  "x6_min": 2.087136
+ }
+}
