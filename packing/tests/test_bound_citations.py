@@ -961,11 +961,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # A certified ceiling that trailed its report by two units of the printed place was
     # cited as reported until 2026-10-05, when the exact optimum of the same packing put
     # both lanes on one side (T-098), and PingYou Ltd's tighter certificate of it since the
-    # adoption of 17 October 2026 (T-174).
+    # adoption of 17 October 2026 (T-174). Its verified lower bound moved from Karakuş's
+    # strip bound (T-083) to Karakuş's half-integer family (T-395) on 13 December 2026.
     206: (
         ("Couzo et al., GitHub (confirmed T-174)", "external", "verified"),
         (
-            "Karakuş 2026, arXiv corrects Nagamochi 2005 (confirmed T-083)",
+            "Karakus after Hosono, de Winter 2026, GitHub (confirmed T-395)",
             "external",
             "verified",
         ),
@@ -1091,9 +1092,10 @@ RECORDED_LINKS: dict[tuple[int, str], tuple[list[str], list[str]]] = {
     # that shape); then Hosono's rectangle bound, which T-045 replays, until 2026-10-05;
     # then its mixed bound on a declared net, which T-096 replays, until 2026-10-06; then
     # its bound on a finer declared net, which sqverify-fast decides (T-099), then later
-    # that day its check2 bound on the finest net yet (T-102), and since 7 December 2026
-    # Joost de Winter's issue-1042 lower bound (T-374).
-    (18, "lower"): (["T-374"], ["T-374"]),
+    # that day its check2 bound on the finest net yet (T-102), since 7 December 2026
+    # Joost de Winter's issue-1042 lower bound (T-374), and since 13 December 2026 his
+    # issue-1222 border derivation from T-367 at n = 27 (T-396).
+    (18, "lower"): (["T-396"], ["T-396"]),
 }
 
 
@@ -1281,7 +1283,7 @@ def test_the_star_marks_recent_results_whoever_proved_them() -> None:
     # (T-079); the credit names the lineage the source names.
     assert lines[12]["text"] == "unnir after Daniel, Ryu, Levy 2026, GitHub"
     assert lines[18]["recent"]
-    assert lines[18]["text"] == "de Winter after Hosono, Levy 2026, GitHub"
+    assert lines[18]["text"] == "de Winter after wlo2, Li et al. 2026, GitHub"
     assert all(line["recent"] for line in lines.values() if line and line["basis"] == "project")
     assert not lines[6]["recent"]  # Kearney and Shiu 2002
 
@@ -1334,8 +1336,10 @@ def test_the_corrections_on_record_are_recent_and_name_nagamochi_2005() -> None:
     # and n = 133 off Karakuş's strip bound; 202 since 7 December, when Jiahao He's
     # derived lower bounds (#1116, T-365) took n = 110 to 112 and 122 to 126 off
     # Karakuş's strip bound; 162 since 7 December, when de Winter's replayed #1060
-    # non-T-180 bounds (T-375) lifted 40 more counts off Karakuş's strip bound.
-    assert len(corrected) == 162
+    # non-T-180 bounds (T-375) lifted 40 more counts off Karakuş's strip bound; 120 since
+    # 13 December, when Karakuş's half-integer family (#1228, T-395) and de Winter's
+    # verified-lane closure (#1222, T-396) lifted 42 more counts off T-083.
+    assert len(corrected) == 120
     t375_karakus_lifted = {
         106,
         107,

@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-12'
+last_reviewed: '2026-12-13'
 results:
   - id: T-001
     kind: lower-bound
@@ -60350,6 +60350,855 @@ results:
       Licensed MIT; source states Claude models wrote the source and response under Michael
       Lingzhi Li's direction with no human proof audit, and both Stage 4 reviews are Claude
       models (finding F8).
+
+  - id: T-392
+    kind: lower-bound
+    registered: '2026-12-13'
+    landed: '2026-12-13'
+    headline: "de Winter raises lower bound at n = 38 to s(38) > 329/50 = 6.58"
+    claim: >-
+      Joost de Winter's issue #1225 reweighted rectangle field (12 December 2026,
+      JoostdeWinter/square-packing, attachments/SquareMath-s38-6.58.zip, MIT
+      licence) proves the strict lower bound s(38) > 329/50 = 6.58 for unrestricted
+      unit-square packing with independent rotations and pairwise disjoint interiors,
+      raising both lower lanes at n = 38 by 21/10000 = 0.0021 above T-375's 65779/10000 =
+      6.5779 and narrowing the verified gap below Göbel's 6 + sqrt(2)/2 to 0.12711.
+
+      The field s38/field.json.gz places 664 rational rows (5,288 distinct rectangles under
+      D4 symmetry) inside [0, 329/50]^2 with exact total mass 38 - 10^-9 < 38 and no atoms,
+      superseding the bundled 131577/20000 = 6.57885 baseline (701 rows, 5,576 distinct
+      rectangles) in the same filing.
+
+      The blind Stage 4 review of 13 December 2026 accepted both bounds with zero blocking,
+      major, or minor findings: this project's r1185 checker
+      (V-de-winter-1185-review-slit-bnb, --sigma none --levels 8 --lowest 40) decided all
+      144/144 cells of s38/field.json.gz (125,102 leaves, 79,577,305 boxes, least accepted
+      bound 1.0000000000024585), matching record.json leaf for leaf, while clean-room exact
+      Python programs independently decided the rational premises, all 10,382 distinct bin
+      rules, every leaf digest, the zero-gap cover of the reduced pose space, K5/K6
+      exact captures (least unit square found 1.000766; rounding allowance 1.19e-12
+      verified conservative at all 432 core poses), and controls K1-K4 and K7 (lowering
+      every mass by 10^-9 still decides all 144/144 cells).
+
+      Confirmed at V3/C3, reproduced with the producer's code (same-implementation, F1),
+      because the author ran r1185 and tuned the field against it, with premises, bin
+      rules, digests, and cover independently re-implemented. Issue #1225 states GPT-6.3
+      Astra (OpenAI Codex) did the search and verification while Claude prepared the
+      commits; r1185 was written by a Claude review lane of this project and this Stage 4
+      reviewer is Claude (F8).
+    scope:
+      n_values:
+      - 38
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises both verified and reported lower bounds at the open case n = 38 from
+        65779/10000 = 6.5779 (T-375) to 329/50 = 6.58 (+0.0021) via an explicit reweighted
+        rectangle density with full 144-cell replay and exact premise/cover verification,
+        matching single-count S3 lower-bound advances (T-380, T-391).
+      scored: '2026-12-13'
+      by: >-
+        think-hret import lane, confirming S3 from
+        docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter n38 lower 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Not compound. V3/C3 is earned directly by E-n038-de-winter-1225-replay
+      (same-implementation / reproduced with the producer's code on
+      V-de-winter-1185-review-slit-bnb, with exact premises, 10,382 bin rules, leaf
+      digests, and zero-gap cover independently decided by V-de-winter-1224-review-exact
+      and K7 confirming the margin does not rest on rounding). Independent of T-375 and
+      every other registered result. GPT-6.3 Astra (OpenAI Codex) produced the search and
+      verification; r1185 and this Stage 4 reviewer belong to the Claude family (F8).
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1224 (think-hret), prompted separately
+        from the import lane
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Full 144-cell replay of s38/field.json.gz (329/50) and s38/baseline/field.json.gz
+        (131577/20000) on r1185 at 8 levels matching author receipts leaf for leaf,
+        clean-room exact rational verification of premises, 10,382 bin rules, leaf digests,
+        and zero-gap covers, K5/K6 exact clipping (120 unit squares, 432 cores), K1-K4 and
+        K7 (1 - 10^-9 mass scaling) controls, and post-freeze offline quick checks.
+      verdict: accepted
+      covers:
+      - T-392
+    evidence:
+    - E-n038-de-winter-1225-report
+    - E-n038-de-winter-1225-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md
+    - packing/resources/web/de-winter-1225-review-2026-12-13/README.md
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/decide-38main.json.gz
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/compare-38main.json
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/leaves-38main.json
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/cover-38main.json
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/summary-38.json
+    controls:
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/k7-r1185-38main.json.gz
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/k1b-r1185-38main.json.gz
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/k2-r1185-38main.json.gz
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/k3-r1185-38main.json
+    - packing/resources/web/de-winter-1225-review-2026-12-13/out/k4-38main.json
+    notes: >-
+      Registered on 13 December 2026 under think-hret for jlevy/squares#1225. The bundled
+      baseline s(38) > 131577/20000 = 6.57885 was also verified in the same review and is
+      superseded by 329/50 = 6.58 within the same filing (finding F9). Archive
+      SquareMath-s38-6.58.zip is kept external under OR-18 and listed in
+      attachments/SHA256SUMS under the repository's MIT licence as of 13 December 2026.
+      Author clarified (comment 7668851611) that 6.5780777 was an unpublished intermediate
+      (F4) and that r1185 came from this project's #1185 review (F5).
+    next_rung: >-
+      An independent whole-board verifier sharing no box-bound kernel with r1185 would
+      raise confirmation independence beyond same-implementation; V4 and C4 additionally
+      require a second accepting adversarial review from a distinct model family and a
+      retained human oversight record.
+
+  - id: T-393
+    kind: lower-bound
+    registered: '2026-12-13'
+    landed: '2026-12-13'
+    headline: "de Winter raises eight strict lower bounds at n = 53, 55–58, 161, 188, and 217"
+    claim: >-
+      Joost de Winter's issue #1224 package (12 December 2026, JoostdeWinter/square-packing,
+      attachments/eight-lower-bounds.zip, MIT licence, superseding and folding
+      the same author's earlier unreviewed filings #1219, #1220, and #1221) proves eight
+      strict lower bounds for unrestricted unit-square packing with independent rotations
+      and pairwise disjoint interiors: s(53) > 76414514997/10000000000 = 7.6414514997
+      (+0.003454 over T-362), s(55) > 7746855803/1000000000 = 7.746855803 (+0.00017 over
+      T-362), s(56) > 78210940767/10000000000 = 7.8210940767 (+0.000045 over T-362),
+      s(57) > 78878343113/10000000000 = 7.8878343113 (+0.0005 over T-362), s(58) >
+      7951799/1000000 = 7.951799 (+0.00004 over T-362), s(161) > 128655784261/10000000000
+      = 12.8655784261 (+0.00095 over T-380), s(188) > 346640057/25000000 = 13.86560228
+      (+0.0011 over T-380), and s(217) > 743259/50000 = 14.86518 (+0.00257 over T-375).
+
+      Each bound rests on a single explicit D4-symmetric rational rectangle density
+      (fields/N.json.gz, 433 to 12,980 rows, 3,288 to 90,164 distinct rectangles, total
+      mass below n by 10^-10 to 10^-7, no atoms), adding central gaps or further slits to
+      fields in the T-362, T-375, and T-380 lineages.
+
+      All eight counts are whole-board DECIDED on this project's r1185 checker
+      (V-de-winter-1185-review-slit-bnb, --sigma none --levels 8 --lowest 40): 53 and 55-58
+      in the blind Stage 4 review of 13 December 2026 (196/196 cells each, matching
+      checks/direct-N.json.gz leaf for leaf), and 161 (576/576 cells, 174,852 leaves,
+      1,452.4 BnB CPU-s), 188 (676/676 cells, 211,398 leaves, 1,870.0 BnB CPU-s), and 217
+      (784/784 cells, 255,192 leaves, 2,236.6 BnB CPU-s, matching checks/direct-217.json.gz
+      leaf for leaf across architectures) in the 13 December validation addendum
+      (think-35wp, think-u5ps), establishing 161 and 188 directly without T-380 or the
+      integer kernel.
+
+      Clean-room exact Python programs independently verified all eight
+      fields' rational premises, every bin rule (z <= 7/10000), every leaf digest, exact
+      zero-gap covers on all 3,016 cells, K5/K6 exact cross-checks, and K1-K4 and --drop
+      controls; A1 established that r1185's 10^-14 direction allowance holds up to L < 22.5.
+
+      Confirmed at V3/C3, reproduced with the producer's code (same-implementation, F1),
+      because the author ran r1185 and tuned the fields against it, with premises, bin
+      rules, leaf digests, and covers independently re-implemented. Author clarifies
+      GPT-6.3 Astra (OpenAI Codex) assisted the search, proofs, and programs while Claude
+      prepared the package commit; r1185 and the Stage 4 reviewer belong to the Claude family
+      (F9).
+    scope:
+      n_values:
+      - 53
+      - 55
+      - 56
+      - 57
+      - 58
+      - 161
+      - 188
+      - 217
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises both verified and reported lower bounds at eight open counts (53, 55-58,
+        161, 188, and 217) by 0.00004 to 0.003454 over T-362, T-380, and T-375 via explicit
+        whole-board rectangle densities decided across all 3,016 cells without relying on
+        T-380 or the integer kernel, matching S3 multi-count slit advances (T-380).
+      scored: '2026-12-13'
+      by: >-
+        think-n0x7 import lane, confirming S3 from
+        docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter eight lower 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Not compound. V3/C3 across all eight counts is earned directly by
+      E-de-winter-1224-eight-replay (same-implementation / reproduced with the producer's
+      code on V-de-winter-1185-review-slit-bnb across all 3,016 cells in Stage 4 and
+      validation addendum think-35wp/think-u5ps, with exact premises, bin rules, leaf
+      digests, and zero-gap covers independently decided by V-de-winter-1224-review-exact).
+      Each count is decided directly from its own explicit field with zero dependency on
+      T-380, T-362, or the integer kernel. System-family overlap (F9): GPT-6.3 Astra
+      (OpenAI Codex) assisted the search and proofs, while Claude prepared the package
+      commit, wrote r1185, and performed the Stage 4 review.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1224 (think-n0x7) plus 13 December
+        validation addendum (think-35wp, think-u5ps)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Full 8-level whole-board r1185 replays across all 8 counts (3,016 cells: 53, 55-58
+        in Stage 4; 161, 188, 217 in the validation addendum), leaf-for-leaf comparison on
+        all 6 author whole-board receipts, exact rational premises, bin rules, leaf
+        digests, zero-gap covers, A1 rounding audit up to L < 22.5, K5/K6 exact clipping,
+        and K1-K4/--drop controls.
+      verdict: accepted
+      covers:
+      - T-393
+    evidence:
+    - E-de-winter-1224-eight-report
+    - E-de-winter-1224-eight-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md
+    - packing/resources/web/de-winter-1224-review-2026-12-13/README.md
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out/summary.json
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out/decide-53.json.gz
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out/decide-55.json.gz
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out/decide-56.json.gz
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out/decide-57.json.gz
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out/decide-58.json.gz
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/summary.json
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/decide-161.json.gz
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/decide-188.json.gz
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/decide-217.json.gz
+    controls:
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out/selftest.json
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out/cover-drop-55-0-0-0.json
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/cover-drop-161-0-0-0.json
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/cover-drop-188-0-0-0.json
+    - packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/cover-drop-217-8-27-0.json
+    notes: >-
+      Registered on 13 December 2026 under think-n0x7 (with validation addendum beads
+      think-35wp and think-u5ps closed by full whole-board replays at 161, 188, and 217)
+      for jlevy/squares#1224. Under the 13 December 2026 same-author pre-Stage-4
+      supersession rule (result-import.md), this entry folds the same author's earlier
+      unreviewed same-day filings #1219 (s(53) > 7.6394514997, think-4zxf), #1220
+      (s(217) > 14.86409, think-7ds5), and #1221 (s(161) > 12.8647584261 and s(188) >
+      13.86463228, think-ahhk) without separate register entries or duplicate replay
+      compute; #1224's fields at 53 and 217 build directly on #1219's cut and #1220's
+      measure. Archive eight-lower-bounds.zip is kept external under OR-18 (MIT licence).
+    next_rung: >-
+      An independent whole-board verifier sharing no box-bound kernel with r1185 would
+      raise confirmation independence beyond same-implementation; V4 and C4 additionally
+      require a second accepting adversarial review from a distinct model family and a
+      retained human oversight record.
+
+  - id: T-394
+    kind: lower-bound
+    registered: '2026-12-13'
+    landed: '2026-12-13'
+    headline: "Park raises lower bound at n = 30 to s(30) > 7369/1250 = 5.8952"
+    claim: >-
+      David Park's issue #1226 Revision 2 certificate (13 December 2026, comment
+      7664692116, Frontier-30-58952.zip, superseding Revision 1 Thirty-Squares-Public.zip
+      at 11789/2000 = 5.8945 from 12 December) proves the strict lower bound s(30) >
+      7369/1250 = 5.8952 for unrestricted unit-square packing with independent rotations
+      and pairwise disjoint interiors, raising both lower lanes at n = 30 by
+      180999/100000000 = 0.00180999 above T-375's 589339001/100000000 = 5.89339001 and
+      closing 1.70% of the gap to 6.
+
+      The Revision 2 density consists of 481 input rational rectangles (3,848 coalesced D4
+      rectangles) in [0, 7369/1250]^2 with exact total mass 30 - 10^-9 < 30, covered across
+      4,473 half-angle tangent intervals spanning [0, sqrt(2) - 1] via common-octagon inner
+      cores and exact integer 2D Brunn-Minkowski triangle PSD bounds.
+
+      The blind Stage 4 review of 13 December 2026 (Gemini, distinct AI system family from
+      ChatGPT, F8) accepted both Revision 1 and Revision 2 with zero blocking, major, or
+      minor findings. Before opening any submission .py or .cpp file, the lane wrote a
+      clean-room exact-__int128 C11 and Python 3.14 verifier (V-park-1226-review-decide,
+      zero floating-point polygon clipping), deciding all 4,473/4,473 intervals of Revision
+      2 (47,144,521 nodes, 23,574,497 leaves, 0 failures) and all 3,423/3,423 intervals of
+      Revision 1 (34,620,111 nodes), passing exact rational premises, 118 exact pose
+      samples (least 1.000334 at the axis corner), and all K0-K8 controls, plus isolated
+      offline replays of both producer checkers (47,144,767 and 47,248,746 nodes matching
+      logs identically).
+
+      Four supplementary results in the archives (restricted optimum
+      s_restricted(30) = 6, single-measure barrier B = 5 + 2*sqrt(2)/3 in exact Q(sqrt 2),
+      the 30-square Projection-Note counterexample, and the L = 5.896 fixed-orbit
+      reweighting obstruction <= 0.999999976973 < 1) were likewise verified independently.
+
+      Confirmed at V3/C3, independently re-implemented, clean-room (cross-family: Gemini vs
+      ChatGPT). The issue declares that David Park initiated and directed the investigation
+      while ChatGPT developed the computational methods, mathematical arguments,
+      verification code, and drafts.
+    scope:
+      n_values:
+      - 30
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        Raises both verified and reported lower bounds at the open case n = 30 from
+        589339001/100000000 = 5.89339001 (T-375) to 7369/1250 = 5.8952 (+0.00180999,
+        closing 1.70% of the gap to 6), confirmed by a blind cross-family clean-room
+        exact-__int128 re-implementation alongside four independently verified
+        supplementary notes, matching S3 single-count lower-bound advances.
+      scored: '2026-12-13'
+      by: >-
+        think-kk7y import lane, confirming S3 from
+        docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Park n30 lower 2026-12-13]'
+      published: '2026-12-13'
+    composition: >-
+      Not compound. V3/C3 is earned directly by E-n030-park-1226-review-replay, the blind
+      clean-room exact-__int128 C11 and Python 3.14 verifier V-park-1226-review-decide
+      written by Gemini (distinct system family from the submission's ChatGPT, F8) before
+      opening any submission source code, deciding all 4,473/4,473 intervals of Revision 2
+      with zero dependency on T-375 or any other registered result, corroborated by
+      node-for-node offline replays of both producer checkers.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google DeepMind), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1226 (think-kk7y), prompted separately
+        from the import lane; distinct AI system family from submission (ChatGPT/OpenAI)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Blind clean-room exact-__int128 C11 and Python 3.14 verification of Revision 1
+        (11789/2000, 3,423 intervals) and Revision 2 (7369/1250, 4,473 intervals), exact
+        rational premises and 118 pose samples per field, independent exact verification of
+        all four supplementary results, controls K0-K8, line-by-line source audit, and
+        isolated offline producer replays.
+      verdict: accepted
+      covers:
+      - T-394
+    evidence:
+    - E-n030-park-1226-report
+    - E-n030-park-1226-review-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md
+    - packing/resources/web/park-1226-review-2026-12-13/README.md
+    - packing/resources/web/park-1226-review-2026-12-13/out/decide-v2-rev2-full.json
+    - packing/resources/web/park-1226-review-2026-12-13/out/decide-v2-rev1.json
+    - packing/resources/web/park-1226-review-2026-12-13/out/premises-rev2.json
+    - packing/resources/web/park-1226-review-2026-12-13/out/supplementary.json
+    - packing/resources/web/park-1226-review-2026-12-13/out/source-replay-rev2.log
+    - packing/resources/web/park-1226-review-2026-12-13/out/source-replay-rev2-audit.log
+    controls:
+    - packing/resources/web/park-1226-review-2026-12-13/out/selftest.json
+    - packing/resources/web/park-1226-review-2026-12-13/out/selftest-v2.json
+    - packing/resources/web/park-1226-review-2026-12-13/out/controls.json
+    - packing/resources/web/park-1226-review-2026-12-13/out/controls-v2-k1.json
+    notes: >-
+      Registered on 13 December 2026 under think-kk7y for jlevy/squares#1226 (Revision 2,
+      7369/1250 = 5.8952, superseding Revision 1, 11789/2000 = 5.8945, verified in the same
+      review). Credit: David Park (davidpark7500-code, @davidwilliamp) after Hiroaki Hosono
+      and Joost de Winter; ChatGPT assistance disclosed. Custody note (finding F2): both
+      GitHub user-attachment zips are pinned by digest in the intake record with zero
+      submission files copied into this repository; Stage 7 asks the author for an explicit
+      licence covering his newly authored files and a pinned public Git repository.
+    next_rung: >-
+      A method-distinct verifier (such as sqverify-fast, avoiding common-octagon
+      Brunn-Minkowski triangles) would add method diversity; V4 and C4 require a second
+      accepting adversarial review by a distinct reviewer and a retained human oversight
+      record.
+
+  - id: T-395
+    kind: lower-bound
+    registered: '2026-12-13'
+    landed: '2026-12-13'
+    headline: "Karakuş proves s(k² + k − 5) > k + 1/2 for all k ≥ 6, s(37) > 13/2, and 39 improved lower bounds"
+    claim: >-
+      Hakan Karakuş's half-integer lower-bound theorem and finite-measure suite (12
+      December 2026, Hakkush-07/square-packing, Apache-2.0 code and Lean, CC BY
+      4.0 paper, jlevy/squares#1228) proves that for every integer k >= 6, s(k^2 + k - 5) >
+      k + 1/2 — equivalently every packing in a square of side k + 1/2 wastes at least 25/4
+      of its area, sharp at k = 6 via the 6 x 6 grid with s(37) > 13/2 — and for every
+      k >= 16 strengthens this to s(k^2 + k - 5) > L + 1/(84L) with L = k + 1/2.
+
+      For 6 <= k <= 11 the theorem uses six finite rectangle measures (37, 51, 67, 85, 105,
+      127), joined by nine more local measures (42, 50, 65, 66, 74, 83, 84, 93, 104). For
+      k >= 12 a single periodic corner-and-wall density (field8.txt, saving sigma_8 =
+      52518716919/10^10 > 21/4) covers every half-integer side, and for k >= 16 a finer
+      array (field16.txt, saving sigma_16 = 3680214120139/640000000000 > 23/4, wall
+      envelope B = 649050539567/32000000000 < 20.3) yields the 1/(84L) gain by clamping.
+
+      Within 1 <= n <= 324, the release raises both verified and reported lower bounds at
+      39 open counts: 13 finite measures — s(37) > 13/2, s(42) > 68729/10000, s(50) >
+      119/16, s(65) > 4183301/500000, s(66) > 1689/200, s(67) > 17/2, s(74) > 44441/5000,
+      s(83) > 9383/1000, s(84) > 189/20, s(85) > 19/2, s(93) > 99/10, s(104) > 209/20, and
+      s(127) > 23/2 (with 51 at 15/2 and 105 at 21/2 below standing T-375) — plus 26
+      derived counts via the theorem, deletion, and 1..3-layer integer borders: 128-129
+      (> 23/2), 151-154 (> 25/2), 177-179 (> 27/2), 180 (> 9356/693), 205-206 (> 29/2),
+      207-208 (> 10049/693), 235 (> 31/2), 236-238 (> 10742/693), 267-270 (> 11435/693),
+      and 301-304 (> 12863/735), superseding #1222's row at n = 127.
+
+      In the blind Stage 4 review (Claude, distinct system family from ChatGPT/Codex, F13)
+      and the 13 December validation pass (think-tjm1), all 15/15 finite measures were
+      independently decided clean-room on V-de-winter-1185-review-slit-bnb (3,878/3,878
+      cells DECIDED, zero gaps, 6/6 K1/K2 controls refuted), every array premise, saving,
+      envelope, assembled board total, integrality step, and derived entry was decided in
+      exact rational arithmetic (85/85 self-tests), the full proof including Theorem 6's
+      WallGains chord bound was re-derived by hand, and producer verify.sh passed in full
+      offline.
+
+      Overall confirmation stands at V3/C3, reproduced with the producer's code
+      (same-implementation) on the k >= 12 periodic corner/wall and small-tilt checks
+      (pending independent checker think-t4at) while all 15 finite measures are
+      independently re-implemented clean-room; the Lean 4.36.0 files were audited cleanly
+      (zero sorry/admit/custom axioms) without local compilation (pending think-iie2).
+    scope:
+      n_values:
+      - 37
+      - 42
+      - 50
+      - 51
+      - 65
+      - 66
+      - 67
+      - 74
+      - 83
+      - 84
+      - 85
+      - 93
+      - 104
+      - 105
+      - 127
+      - 128
+      - 129
+      - 151
+      - 152
+      - 153
+      - 154
+      - 177
+      - 178
+      - 179
+      - 180
+      - 205
+      - 206
+      - 207
+      - 208
+      - 235
+      - 236
+      - 237
+      - 238
+      - 267
+      - 268
+      - 269
+      - 270
+      - 301
+      - 302
+      - 303
+      - 304
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 4
+      rationale: >-
+        Establishes a sharp infinite lower-bound family s(k^2 + k - 5) > k + 1/2 for every
+        integer k >= 6 (with W(6.5) = 25/4 attained by the 6 x 6 grid at s(37) > 13/2) plus
+        the k >= 16 strengthening L + 1/(84L), by a reusable periodic corner-and-wall
+        density construction whose saving survives integrality, raising both verified and
+        reported lower bounds across 39 open counts in 1..324 (lifting 24 counts cleanly
+        above unverified T-180 / T-388). Matches the S4 anchor "a reusable technique, bound
+        family, or resolved disputed value" (aligned with T-180 and T-375).
+      scored: '2026-12-13'
+      by: >-
+        think-rm6v import lane, confirming S4 from
+        docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[Karakuş half-integer lower 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Compound across two verified parts: (1) all 15 finite measures (37, 42, 50, 51, 65,
+      66, 67, 74, 83, 84, 85, 93, 104, 105, 127) are independently decided clean-room by
+      E-karakus-1228-finite-r1185-replay (V-de-winter-1185-review-slit-bnb +
+      V-karakus-1228-review-data, 3,878/3,878 cells DECIDED, cross-family Claude vs
+      ChatGPT/Codex); (2) the k >= 12 and k >= 16 periodic corner/wall and Section 5
+      small-tilt tile tests are decided by E-karakus-1228-half-integer-replay
+      (same-implementation offline replay of producer verify.sh / coverage.cpp / wall.cpp,
+      backed by exact clean-room array/saving/envelope/integrality verification and hand
+      re-derivation including WallGains).
+
+      Following epistemics.md, the whole entry takes the weakest confirmation level
+      (reproduced with the producer's code on the periodic part) at V3/C3; independent
+      periodic verification (think-t4at) and local Lean 4.36.0 compilation (think-iie2)
+      remain tracked.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1228 (think-rm6v) plus 13 December
+        validation pass (think-tjm1); distinct AI system family from producer
+        (ChatGPT/Codex, F13)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Clean-room exact verification of all 15 finite measures' M2-M5 premises and both
+        periodic arrays (P1/P2/P6/P7, sigma_8, sigma_16, envelope B, integrality, 39
+        derived rows, 85/85 self-tests), complete independent r1185 decision of all 15/15
+        finite measures (37 and 67 in Stage 4; remaining 13 in think-tjm1 with 6/6 K1/K2
+        controls refuted), hand re-derivation of the full proof including WallGains (F5),
+        full offline replay of producer verify.sh (all 15 measures plus coarse/fine corner
+        and wall tests), and static audit of Lean 4.36.0 modules (F6).
+      verdict: accepted
+      covers:
+      - T-395
+    evidence:
+    - E-karakus-1228-half-integer-report
+    - E-karakus-1228-finite-r1185-replay
+    - E-karakus-1228-half-integer-replay
+    artifacts:
+    - docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md
+    - packing/resources/web/karakus-1228-review-2026-12-13/README.md
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/data-1228.json
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/register-1228.json
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/decide-37.json.gz
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/decide-67.json.gz
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/source-replay.log
+    - packing/resources/web/karakus-1228-review-2026-12-13/out-validation-2026-12-13/summary-13-measures.json
+    controls:
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/selftest-r1228.json
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/control-K1-37.json
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/control-K2-37.json
+    - packing/resources/web/karakus-1228-review-2026-12-13/out-validation-2026-12-13/control-K1-42.json
+    - packing/resources/web/karakus-1228-review-2026-12-13/out-validation-2026-12-13/control-K2-42.json
+    - packing/resources/web/karakus-1228-review-2026-12-13/out-validation-2026-12-13/control-K1-127.json
+    - packing/resources/web/karakus-1228-review-2026-12-13/out-validation-2026-12-13/control-K2-127.json
+    unfinished_confirmations:
+    - what: >-
+        clean-room independent implementation of the k >= 12 and k >= 16 periodic corner,
+        wall, and Section 5 small-tilt tile checks (field8.txt and field16.txt)
+      rung: C4
+      link: think-t4at
+    - what: >-
+        local Lean 4.36.0 / Mathlib build and axiom-guard check of
+        SquarePacking/Finite/ and verification/Signatures.lean
+      rung: C4
+      link: think-iie2
+    notes: >-
+      Registered on 13 December 2026 under think-rm6v (with think-tjm1 closing clean-room
+      r1185 verification of all 15 finite measures) for jlevy/squares#1228. Scope lists the
+      41 corpus counts of the theorem and finite measures (39 improved counts plus 51 and
+      105, which lie below standing T-375 and leave n-051.md and n-105.md unchanged). Six
+      additional verified-lane-only consequences noted in review F8 (155, 181, 209, 239,
+      271, 305, all below T-388 on the reported lane) were not claimed by the issue and are
+      left unapplied pending owner preference.
+
+      Supersedes #1222's row at n = 127. Source declares ChatGPT and Codex assistance under
+      Hakan Karakuş's direction, building on Hiroaki Hosono and Joost de Winter (Apache-2.0
+      code/Lean, CC BY 4.0 paper). Stage 7 owes an S4 News item in
+      packing/site-changelog.yaml in the first change after merge.
+    next_rung: >-
+      An independent clean-room checker for the k >= 12 periodic corner/wall and Section 5
+      small-tilt tests (think-t4at) would raise the infinite family's confirmation level
+      from same-implementation to independent-implementation alongside the 15 already
+      independently decided finite measures; local Lean 4.36.0 compilation (think-iie2)
+      would add proof-assistant confirmation; V4/C4 additionally requires a second
+      accepting adversarial review by a distinct reviewer and a human oversight record.
+
+  - id: T-396
+    kind: lower-bound
+    registered: '2026-12-13'
+    landed: '2026-12-13'
+    headline: "de Winter closes verified lower-bound lane across 20 counts by deletion and integer borders"
+    claim: >-
+      Joost de Winter's issue #1222 verified-lane closure (12 December 2026,
+      JoostdeWinter/square-packing, attachments/lower-derived-21.zip, MIT
+      licence) derives 20 active verified lower bounds from registered V3/C3 premises T-367
+      and T-375 by deletion monotonicity (t = 0) and the unconditional one-layer
+      integer-border contrapositive (t = 1, m = n + 2k + 1 with k = floor(sqrt(n))),
+      keeping strict inequalities by attainment: s(18) >= 4 + sqrt(2)/2 (from T-367 at 27,
+      +0.001774), s(116) >= 1375175/125616 (115), s(117) >= 1099921/100405 (138), s(126) >=
+      112847/10000 (125), s(139) >= 1200326/100405 (138), s(140) >
+      5978971774234513/500000000000000 (163), s(149), s(150) >= 122673/10000 (148),
+      s(164) > 6478971774234513/500000000000000 (163), s(165) >
+      3240709361539797/250000000000000 (190), s(191) > 3490709361539797/250000000000000
+      (190), s(192) >= 2123/152 (219), s(220) >= 2275/152 (219), s(221) >
+      14968490987757593/1000000000000000 (250), s(251) > 15968490987757593/1000000000000000
+      (250), s(252) > 1996559554799727/125000000000000 (283), s(284) >
+      2121559554799727/125000000000000 (283), s(285) > 1697459518711171/100000000000000
+      (318), and s(319), s(320) > 1797459518711171/100000000000000 (318).
+
+      A 21st row in the issue (s(127) >= 112847/10000 by deletion from 125) was verified
+      sound and is superseded here by T-395's s(127) > 23/2. Every one of the 20 active
+      bounds raises its count's verified lower bound (by 0.001774 to 0.139687) while lying
+      below its standing unverified reported lower bound, so the reported lane does not move.
+
+      The blind Stage 4 review of 13 December 2026 (Claude, distinct system family from
+      GPT-6.3 Astra, F8) accepted all 21 rows with zero blocking, major, or minor findings
+      via a clean-room exact rational and surd verifier (V-de-winter-1222-review-derive,
+      17/17 self-tests, 3/3 negative controls refused), reproduced the full 1..324 closure,
+      and replayed the author's verify_derived.py (21/21 pass, 5/5 controls refused).
+    scope:
+      n_values:
+      - 18
+      - 116
+      - 117
+      - 126
+      - 139
+      - 140
+      - 149
+      - 150
+      - 164
+      - 165
+      - 191
+      - 192
+      - 220
+      - 221
+      - 251
+      - 252
+      - 284
+      - 285
+      - 319
+      - 320
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 1
+      rationale: >-
+        Routine consequence closing the verified lower-bound lane across 20 active counts
+        by two rules already in the register (deletion monotonicity and T-365's one-layer
+        integer border) from V3/C3 premises T-367 and T-375, moving no reported lower bound
+        and introducing no new proof technique; confirms the S1 proposal of the Stage 4
+        review (noting S2 as the alternative if the 20 verified-lane moves are weighed as
+        standalone citable updates).
+      scored: '2026-12-13'
+      by: >-
+        think-5rod import lane, adopting the S1 proposal of
+        docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter derived lower 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Derived: takes the minimum verification rung and confirmation level closest to the
+      producer's code across its premises and derivation steps. The derivation step itself
+      is independently re-implemented, clean-room (E-de-winter-1222-derived-verify,
+      V-de-winter-1222-review-derive, cross-family Claude vs GPT-6.3 Astra, 17/17
+      self-tests, 3/3 controls refused), while its V3/C3 premises T-367
+      (E-n027-wlo2-1130-replay) and T-375 (E-de-winter-1060-lower-replay) are confirmed,
+      reproduced with the producer's code. Therefore T-396 stands at V3/C3, reproduced with
+      the producer's code.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical review lane r1228 (think-5rod), prompted separately from the import
+        lane; distinct AI system family from producer (GPT-6.3 Astra / OpenAI, F8)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        First-principles re-derivation of deletion monotonicity and the unconditional
+        one-layer integer border with strictness by attainment, clean-room exact rational
+        and surd check of all 21 rows against main's case records and T-375/T-367 premises,
+        17/17 self-tests, 3/3 controls, 1..324 verified-lane closure check, and offline
+        replay of verify_derived.py.
+      verdict: accepted
+      covers:
+      - T-396
+    evidence:
+    - E-de-winter-1222-derived-report
+    - E-de-winter-1222-derived-verify
+    artifacts:
+    - docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md
+    - packing/resources/web/de-winter-1222-review-2026-12-13/README.md
+    - packing/resources/web/de-winter-1222-review-2026-12-13/out/derive-1222.json
+    - packing/resources/web/de-winter-1222-review-2026-12-13/out/post-1222.json
+    - packing/resources/web/de-winter-1222-review-2026-12-13/out/source-replay-1222.txt
+    controls:
+    - packing/resources/web/de-winter-1222-review-2026-12-13/out/selftest-r1222.json
+    - packing/resources/web/de-winter-1222-review-2026-12-13/out/derive-1222.json
+    notes: >-
+      Registered on 13 December 2026 under think-5rod for jlevy/squares#1222. Row 127
+      (>= 112847/10000) was verified sound and dropped from active scope because T-395
+      supersedes it at s(127) > 23/2. Preserves premise lineage credits (wlo2 and Li for
+      T-367 at n = 27; Hosono, Khalili, Gharabaghi, Özden, Tokoharu, and Levy for T-375).
+      Issue states GPT-6.3 Astra (OpenAI) performed the derivation and verification under
+      Joost de Winter's direction (MIT licence).
+    next_rung: >-
+      Independent re-implementation of the underlying premise certificates (T-367 and
+      T-375) would raise confirmation independence above reproduction with the producer's
+      code; V4 and C4 additionally require a second accepting adversarial review and a
+      retained human oversight record.
+
+  - id: T-397
+    kind: optimality
+    registered: '2026-12-13'
+    landed: '2026-12-13'
+    headline: "de Winter reports a computer-assisted optimality proof for 20 squares (side 5)"
+    claim: >-
+      Joost de Winter reports a candidate computer-assisted proof that s(20) = 5 for
+      unrestricted unit-square packing with independent rotations and pairwise disjoint
+      interiors, meeting the trivial 5 x 5 minus 5 grid packing and closing the k = 5 case
+      of s(k^2 - 5) = k (12 December 2026, JoostdeWinter/square-packing,
+      s20_proof/, 149 files, MIT licence, jlevy/squares#1227).
+
+      Scaling any hypothetical packing below side 5 to [0, 5]^2 and shrinking tiles back to
+      unit side with positive clearance, the argument applies two 22-mark covers (Bentz's
+      red marks and their quarter-turn blue marks) to partition 53,361 ordered mask pairs
+      into 6,787 D4 symmetry classes, screens 8,400 compatible bijections in native C++17
+      integer arithmetic to 594, 88, and finally 47 assignments across 62 branches (65
+      enclosures), and closes them via 41 five-tile path proofs, 4 coupled-path grid proofs
+      (290 integer certificates), 1 corner argument (assignment 26), and 16 native
+      geometric closures (8 purely native, 8 mixed with 17 path steps).
+
+      The blind Stage 4 review of 13 December 2026 found zero blocking defects and
+      independently decided in clean-room exact Python the base 22-mark Bentz cover over
+      all rotations, the 53,361-pair / 6,787-orbit census (with Burnside check and 76/76
+      least keys), all 58 path steps (41 path branches and 17 mixed steps) on the 65
+      supplied enclosures, and all 38 numeric inequalities and untransposed table of
+      corner/Proof.md, while the source's full offline replay (reproduce.py --jobs 2)
+      passed in 999 s wall / 1,377 CPU-s regenerating decisions.json and all 65 enclosures
+      byte for byte.
+
+      Under the 13 December 2026 policy for prominent claims with open Stage 4 findings,
+      T-397 is registered immediately at V0/C1 on the reported lane while verified status
+      at n = 20 stays open (verified lower bound 491274373/100000000 = 4.91274373, T-374)
+      because of major finding F7: the ~3,000 lines of producer C++ reducing 8,400
+      bijections to 62 branches/65 enclosures and closing the 16 geometric branches have no
+      independent check yet (open validation beads think-ck36 W1, think-65z0 W2, think-4wb2
+      W3, think-xja2 W4). Three later author review supplements (pinned in the intake
+      record) await W1-W4 review. Source discloses GPT-6.3 Astra (OpenAI) for the proof and
+      software and Claude (Anthropic) for the producer's replay and audit, sharing a system
+      family with the Stage 4 reviewer (F8).
+    scope:
+      n_values:
+      - 20
+    verification: V0
+    confirmation: C1
+    significance:
+      score: 5
+      rationale: >-
+        Scored S5 as a claim settling the central open case n = 20 (closing the 0.08726
+        verified gap above T-374's 4.91274373 to meet the trivial grid side 5, and
+        completing the k = 5 member of s(k^2 - 5) = k alongside V0/C1 T-382 at k = 6 and
+        T-298 for k >= 7). Significance scores the claim independent of its V0/C1 rung and
+        open Stage 4 finding F7.
+      scored: '2026-12-13'
+      by: >-
+        think-uu1r import lane, confirming S5 from
+        docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter s20 claim 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      One reported optimality claim (E-n020-de-winter-1227-exact-report), carrying the
+      blind Stage 4 review of 13 December 2026 as its external_review (informally-verified)
+      and setting V0/C1. The upper half is the trivial 5 x 5 grid (E-basic-grid-upper),
+      omitted here so this reported entry does not displace the verified upper-bound
+      citation. E-n020-de-winter-1227-review-audit (claim: derived-structure) records the
+      four components independently decided in clean-room exact Python (22-mark base cover,
+      6,787-orbit census, 58 path steps conditional on the 65 supplied enclosures, and 38
+      corner numeric inequalities + untransposed table).
+
+      Because major finding F7 holds open on the ~3,000-line C++ enclosure propagation,
+      screens, and 16 geometric closures (W1-W4: think-ck36, think-65z0, think-4wb2,
+      think-xja2), T-397 remains at V0/C1.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1227 (think-uu1r), prompted separately
+        from the import lane; shares system family with producer's auditor though not with
+        producer software (GPT-6.3 Astra, F8)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Blind clean-room exact Python verification of base 22-mark Bentz cover (D2),
+        53,361-pair / 6,787-orbit D4 census (D1), all 58 five-tile path steps / 41 path
+        branches on supplied enclosures (D3), 38 corner inequalities and untransposed table
+        (D4), 23-row self-test, custody check against #1055 and Mira-Cult/math (0/149
+        Mira-Cult blobs), and full offline source replay (reproduce.py --jobs 2, 1,377
+        CPU-s, byte-identical decisions.json and 65 enclosures). Held on major finding F7
+        pending independent W1-W4 validation.
+      verdict: defect-open
+      covers:
+      - T-397
+    evidence:
+    - E-n020-de-winter-1227-exact-report
+    - E-n020-de-winter-1227-review-audit
+    artifacts:
+    - docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+    - packing/resources/web/de-winter-1227-review-2026-12-13/README.md
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/orbits-r1227.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/cover-base-r1227.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/paths-r1227.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/corner-r1227.json
+    controls:
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/selftest-r1227.json
+    unfinished_confirmations:
+    - what: >-
+        W1: independent re-implementation of nearest-mark regions, seeds, contacts::forbid
+        obstacles, and enclosure propagation from a written specification across all 88
+        assignments, 62 branches, and 65 enclosures (resolving major finding F7)
+      rung: C3
+      link: think-ck36
+    - what: >-
+        W2: independent regeneration of the 76,814 grid LP rows from grid/Proof.md and
+        enclosures without grid/localLP.py and verification of all 290 integer certificates
+      rung: C3
+      link: think-65z0
+    - what: >-
+        W3: independent all-angle covering proof for all 41 classes (141 uses) of auxiliary
+        point sets (data/moves.txt and data/racks*.txt)
+      rung: C3
+      link: think-4wb2
+    - what: >-
+        W4: independent exact check of the transposed corner table and remaining
+        enclosure-derived bounds in corner/Proof.md
+      rung: C3
+      link: think-xja2
+    notes: >-
+      Registered on 13 December 2026 under think-uu1r for jlevy/squares#1227 at V0/C1 per
+      the 13 December 2026 visibility policy (result-import.md) so the prominent s(20) = 5
+      claim appears on the reported lane (n-020.md reported_status: proved,
+      reported_lower_bound: 5) while verified status stays open at 491274373/100000000
+      (T-374) with major finding F7 and open W1-W4 validation beads (think-ck36, think-65z0,
+      think-4wb2, think-xja2) disclosed upfront.
+
+      Zero of 149 s20_proof files match a pinned Mira-Cult/math blob (F10; 7 match the
+      author's own #1055 files). Three later author review supplements
+      (SquareMath-s20-1227-supplement.zip, s20_w1_review, and s20_w3_replay, pinned in
+      result-requests.yaml) await W1-W4 review. Stage 7 owes an S5 News item in
+      packing/site-changelog.yaml in the first change after merge.
+    next_rung: >-
+      V3 and C3 require resolving major finding F7 via independent re-implementation of
+      enclosure propagation, screens, and geometric closures (W1, think-ck36), independent
+      grid-row regeneration (W2, think-65z0), all-angle auxiliary covers (W3, think-4wb2),
+      and transposed corner premises (W4, think-xja2). V4 and C4 additionally require a
+      second accepting adversarial review from a distinct AI system family (closing F8) and
+      a retained human oversight record.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

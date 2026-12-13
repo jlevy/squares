@@ -3989,6 +3989,155 @@ def _t388_lower_body_projection(n: int, body: str) -> str:
     return _flat(body)
 
 
+T395_RESOURCE = {
+    "key": "[Karakuş half-integer lower 2026-12-12]",
+    "local": "web/karakus-1228-review-2026-12-13",
+    "url": "https://github.com/Hakkush-07/square-packing/tree/f87a04859c27c63857464c8253254f3d59316ed0",
+    "role": "lower-bound-proof",
+    "retrieved": True,
+}
+T396_RESOURCE = {
+    "key": "[de Winter derived lower 2026-12-12]",
+    "local": "web/de-winter-1222-review-2026-12-13",
+    "url": "https://github.com/jlevy/squares/issues/1222",
+    "role": "lower-bound-proof",
+    "retrieved": True,
+}
+WAVE2A_T395_FINITE = frozenset({84, 127})
+# Pre-Wave-2A (origin/main) source_reviewed for the 21 adopted houses updated by T-395 / T-396.
+WAVE2A_PRIOR_SR: dict[int, str] = {
+    84: "2026-12-07",
+    126: "2026-12-07",
+    127: "2026-11-23",
+    129: "2026-12-07",
+    153: "2026-10-23",
+    154: "2026-10-20",
+    179: "2026-11-21",
+    180: "2026-12-07",
+    206: "2026-10-17",
+    207: "2026-10-23",
+    208: "2026-10-17",
+    236: "2026-10-19",
+    237: "2026-11-12",
+    238: "2026-10-17",
+    267: "2026-10-14",
+    268: "2026-11-20",
+    269: "2026-11-13",
+    270: "2026-12-07",
+    302: "2026-10-23",
+    303: "2026-11-09",
+    304: "2026-12-07",
+}
+WAVE2A_T395_PARAGRAPH_RE = re.compile(
+    r"\*\*External intake and Stage 4 review, 13 December 2026 "
+    r"\(T-395, `V3/C3`, `S4`\)\.\*\*.*?"
+    r"under Hakan Karakuş’s direction\."
+)
+WAVE2A_T396_PARAGRAPH_RE = re.compile(
+    r"\*\*External intake and Stage 4 review, 13 December 2026 \(T-396, `V3/C3`\)\.\*\*.*?"
+    r"under Joost de Winter’s direction\."
+)
+
+
+def _wave2a_lower_front_projection(n: int, held: dict[str, Any], wrote: dict[str, Any]) -> None:
+    """Check Wave 2A's (13 Dec 2026, T-395 / T-396) lower adoption and project it back."""
+    assert held["source_reviewed"] == "2026-12-13", n
+    held["source_reviewed"] = WAVE2A_PRIOR_SR[n]
+    if n == 126:
+        assert held["verified_lower_bound"]["evidence"] == ["E-de-winter-1222-derived-verify"]
+        held["verified_lower_bound"] = {
+            "value": "11.24",
+            "exact_form": "281/25",
+            "evidence": ["E-grotex-1116-derived-lower-exact-verify"],
+        }
+        held["evidence"] = [
+            e
+            for e in held["evidence"]
+            if e not in ("E-de-winter-1222-derived-report", "E-de-winter-1222-derived-verify")
+        ]
+        held["resources"] = [r for r in held["resources"] if r != T396_RESOURCE]
+        return
+    # T-395 updated both lower lanes on the remaining 20 adopted counts.
+    expected_ev = (
+        "E-karakus-1228-finite-r1185-replay"
+        if n in WAVE2A_T395_FINITE
+        else "E-karakus-1228-half-integer-replay"
+    )
+    assert held["verified_lower_bound"]["evidence"] == [expected_ev], n
+    assert held["reported_lower_bound"]["source_key"] == T395_RESOURCE["key"], n
+    assert held["reported_lower_bound"]["evidence"] == ["E-karakus-1228-half-integer-report"], n
+    t395_evs = (
+        "E-karakus-1228-half-integer-report",
+        "E-karakus-1228-finite-r1185-replay",
+        "E-karakus-1228-half-integer-replay",
+    )
+    held["evidence"] = [e for e in held["evidence"] if e not in t395_evs]
+    held["resources"] = [r for r in held["resources"] if r != T395_RESOURCE]
+    if n in T375_LOWER_BY_N:
+        value, exact, _prior_sr, _prior_vlb, _prior_rlb_exact, _history = T375_LOWER_BY_N[n]
+        held["verified_lower_bound"] = {
+            "value": value,
+            "exact_form": exact,
+            "evidence": ["E-de-winter-1060-lower-replay"],
+        }
+        held["reported_lower_bound"] = {
+            **held["reported_lower_bound"],
+            "exact_form": exact,
+            "source_key": T375_RESOURCE["key"],
+            "evidence": ["E-de-winter-1060-lower-report"],
+        }
+    elif n in T388_LOWER_ADOPTED:
+        held["verified_lower_bound"] = wrote["verified_lower_bound"]
+        held["reported_lower_bound"] = {
+            **held["reported_lower_bound"],
+            "source_key": T375_RESOURCE["key"],
+            "evidence": ["E-de-winter-1060-v0-conditional-report"],
+        }
+    else:
+        # n = 127, 206: previously on Karakuş strip (verified) and T-180 (reported).
+        held["verified_lower_bound"] = wrote["verified_lower_bound"]
+        held["reported_lower_bound"] = wrote["reported_lower_bound"]
+
+
+def _wave2a_lower_body_projection(n: int, body: str) -> str:
+    """Strip Wave 2A's added paragraph and historical tense rewrites from the body."""
+    if n == 126:
+        assert len(WAVE2A_T396_PARAGRAPH_RE.findall(body)) == 1, n
+        body = WAVE2A_T396_PARAGRAPH_RE.sub("", body, count=1)
+        body = body.replace(
+            "which previously raised the reported lower bound here to $s(126)",
+            "so the reported lower bound here is now $s(126)",
+        )
+        body = body.replace(
+            "28 November 2026) previously derived $s(126)",
+            "28 November 2026) derives $s(126)",
+        )
+        body = body.replace(
+            "The verified lower bound was previously $s(126) \\ge 281/25 = 11.24$",
+            "The verified lower bound is $s(126) \\ge 281/25 = 11.24$",
+        )
+        return _flat(body)
+    assert len(WAVE2A_T395_PARAGRAPH_RE.findall(body)) == 1, n
+    body = WAVE2A_T395_PARAGRAPH_RE.sub("", body, count=1)
+    body = body.replace(
+        "previously reported $s(84) \\ge 9411/1000 = 9.411$",
+        "reports $s(84) \\ge 9411/1000 = 9.411$",
+    )
+    body = body.replace(
+        "(issue #1060, `T-375`, `V3/C3`, `S4`) previously raised both lower lanes to",
+        "(issue #1060, `T-375`, `V3/C3`, `S4`) raises both lower lanes to",
+    )
+    body = body.replace(
+        f"which previously raised the reported lower bound here to $s({n})",
+        f"so the reported lower bound here is now $s({n})",
+    )
+    body = body.replace(
+        "independently verified here was previously $",
+        "independently verified here is $",
+    )
+    return _flat(body)
+
+
 def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
     replayed: list[adopt.Move],
 ) -> None:
@@ -4021,6 +4170,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         for old, new in LATER_FINDERS:
             written = written.replace(old, new)
         held, wrote = _front(committed), _front(written)
+        if move.n in WAVE2A_PRIOR_SR:
+            _wave2a_lower_front_projection(move.n, held, wrote)
         if move.n in T375_LOWER_BY_N:
             _t375_lower_front_projection(move.n, held)
         if move.n in T388_LOWER_ADOPTED:
@@ -4030,6 +4181,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         if (move.n, move.house.result) in LATER_CITATIONS:
             _later_citation_projection((move.n, move.house.result), held)
         historical_body = _body(committed)
+        if move.n in WAVE2A_PRIOR_SR:
+            historical_body = _wave2a_lower_body_projection(move.n, historical_body)
         if (move.n, move.house.result) in LATER_HISTORY_REWRITES:
             historical_body = _later_rewrite_projection(
                 (move.n, move.house.result), historical_body

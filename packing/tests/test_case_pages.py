@@ -182,7 +182,8 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
     exceptions = {
         "cases/11.html": 500_000,
         "cases/17.html": 550_000,
-        "cases/18.html": 400_000,
+        "cases/18.html": 450_000,
+        "cases/20.html": 350_000,
         "cases/204.html": 475_000,
         "cases/237.html": 340_000,
         "cases/260.html": 405_000,
@@ -191,6 +192,7 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
         "cases/270.html": 355_000,
         "cases/299.html": 340_000,
         "cases/303.html": 360_000,
+        "cases/304.html": 350_000,
     }
     for name, size in sizes.items():
         assert size < exceptions.get(name, RECORD_CEILING_BYTES), (name, size)

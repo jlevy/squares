@@ -430,15 +430,16 @@ def test_one_rung_partition_decides_the_lane_and_the_word(records: view.Records)
 
 
 def test_an_entry_that_holds_one_case_of_several_stands(records: view.Records) -> None:
-    """T-179 is beaten at n = 145-148 by T-375 and still holds n = 149. It still holds a
-    case bound, so it is not superseded, and the summary names both. The example was
-    T-069 until 2026-12-07, when Wave B (T-375) superseded n = 65."""
-    record = records.results["T-179"]
+    """T-374 is beaten at n = 18 by T-396 and still holds n = 20. It still holds a case
+    bound, so it is not superseded, and the summary names both. The example was T-179
+    until 2026-12-13, when Wave 2A (T-396) superseded n = 149, and T-069 before
+    2026-12-07."""
+    record = records.results["T-374"]
     assert view.standing(record, records) == view.HOLDS
     assert check_standing.problems(record, view.HOLDS, records) == []
     line = check_standing.summary(record, view.HOLDS, records)
-    assert "equals the verified bound at n = 149 " in line
-    assert "beaten at n = 145\u2013148" in line
+    assert "equals the verified bound at n = 20 " in line
+    assert "beaten at n = 18" in line
     assert check_standing.problems(record, view.SUPERSEDED, records)
 
 

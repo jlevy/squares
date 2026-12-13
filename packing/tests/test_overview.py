@@ -1697,10 +1697,10 @@ def test_a_cases_visual_summary_carries_what_the_film_shows() -> None:
     assert seventeen["open"] == ["optimality"]
     assert seventeen["cite"]["lower"]["note"] == "(confirmed T-093)"
     # A floor that stands in for Nagamochi 2005's withdrawn bound names the work it corrects.
-    assert facts[150]["cite"]["lower"]["corrects"] == "corrects Nagamochi 2005"
-    assert facts[150]["cite"]["upper"]["corrects"] is None
+    assert facts[155]["cite"]["lower"]["corrects"] == "corrects Nagamochi 2005"
+    assert facts[155]["cite"]["upper"]["corrects"] is None
     # The summary draws it between the reference and the note, as the frontier does.
-    summary = result_overview.film_facts_html(facts[150])
+    summary = result_overview.film_facts_html(facts[155])
     tag = '<span class="site-corrects">corrects Nagamochi 2005</span>'
     assert summary.count(tag) == 1
     assert "site-corrects" not in result_overview.film_facts_html(eleven)
