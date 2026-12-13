@@ -17,7 +17,7 @@ that packet’s README; the freezes of this packet are the same commits.
 | Freeze | Commit, UTC | Files of this packet |
 | --- | --- | --- |
 | `frozen/plan-frozen-digests.txt` | `17b5c1a876`, 2026-12-13 04:39 | `programs/plan.md`, `programs/issue-1225.json` |
-| `frozen/findings-frozen-digests.txt` | ⟪freeze⟫ | the receipts below |
+| `frozen/findings-frozen-digests.txt` | `dba06250e8`, 2026-12-13 05:33 | the receipts below, except `out/source-quick.log` and `programs/run-source-quick.sh`, which came after it |
 
 The packet retains none of the source’s files and nothing derived from them beyond the
 receipts of the programs run here.
@@ -33,6 +33,9 @@ Control K7, added after the checker freeze:
 $PY $R/r1185_decide.py PKG/s38/field.json.gz --sigma none --levels 8 --mass-factor 999999999/1000000000 --lowest 0 --workers 2 --workdir $W/wk7 --out $W/k7.json
 ```
 
+After the findings freeze, `programs/run-source-quick.sh` ran the package’s six quick
+checks once each, from a copy of the package with an empty environment.
+
 ## Receipts
 
 | File in `out/` | Result |
@@ -43,15 +46,18 @@ $PY $R/r1185_decide.py PKG/s38/field.json.gz --sigma none --levels 8 --mass-fact
 | `exact-*.json.gz`, `check-*.json` | K5 (120 of 120 equal) and K6 (432 cores, never below the estimate) |
 | `premises-*.json` | Premises of both fields, true |
 | `search-*.json.gz`, `search2-*.json.gz`, `corner-exact-*.json` | The two float searches and the corner square, every minimum evaluated exactly; none below 1 |
-| `plan-*.json`, `k1-*`, `k2-*` | K1 and K2: r1185’s verdict and the exact square under the mutated field |
+| `plan-*.json`, `k1-*`, `k1b-r1185-38main.*`, `k2-*` | K1 and K2: r1185’s verdict and the exact square under the mutated field; K1b, K1 rerun at two levels on the main field |
 | `k3-*.json`, `k4-*.json` | K3 and K4: refused |
-| `k7-r1185-38main.json.gz`, `k7-r1185-38main.log` | K7 ⟪k7⟫ |
+| `k7-r1185-38main.json.gz`, `k7-r1185-38main.log` | K7: `DECIDED`, 144 of 144 cells, 79,577,431 boxes, least accepted bound $1 + 2.0 \times 10^{-11}$ |
+| `source-quick.log` | The package’s six quick checks, after the findings freeze: all pass |
 | `summary-38.json` | One row per field, from the receipts above |
 
 `*` stands for `38main` (the field at `329/50`) and `38base` (the baseline at
 `131577/20000`). The logs of the runs of both issues are in the #1224 packet’s `out/`.
 
-Total cost: ⟪cost⟫.
+Total cost: about 1,820 CPU-seconds (0.51 CPU-hours): 965 for the two replays, 492 for
+K7, about 300 for K1, K1b and K2, about 55 for the exact checks and searches, and 13 for
+the package’s quick checks after the freeze.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

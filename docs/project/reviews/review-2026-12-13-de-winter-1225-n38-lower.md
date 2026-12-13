@@ -95,10 +95,16 @@ The reading before each freeze is that of the
 [review of #1224](review-2026-12-13-de-winter-1224-eight-lower.md#scope), with, for this
 issue, the package’s `README.md`, `METHOD.md` and `ISSUE.md`, `MANIFEST.sha256`, and the
 structure of `record.json`, `baseline/record.json` and the field files, all before the
-plan freeze. ⟪post⟫
+plan freeze. After the findings freeze it read the package’s `verify.py`, `rebuild.py`,
+`baseline/rebuild.py`, `spot_check.py` and `test_area.py` as programs (none opens a
+network connection; the only subprocesses are `r1185_decide.py` and `gcc`), compared
+`fast/` with `r1185/`, and read the triage entry for #1225 on `main` at `f0526b8482` and
+the reviews on `main`, which hold no earlier review of #1225.
 
-**Never run.** `verify.py`, `rebuild.py`, `baseline/rebuild.py`, `spot_check.py`,
-`test_area.py` and `fast/`.
+**Run after the findings freeze.** `rebuild.py`, `baseline/rebuild.py`,
+`verify.py --saved`, `verify.py --baseline --saved`, `spot_check.py` and `test_area.py`,
+once each, offline, in a copy ([After the Freeze](#after-the-freeze)). `verify.py`
+without `--saved` was never run, nor `fast/r1185_decide.py`.
 
 ## Custody and Licences
 
@@ -256,6 +262,8 @@ repository’s root licence is MIT.
 **F7 (note): `fast/` was not examined.** METHOD.md lines 33 to 45 describe a single-cut
 area shortcut and a $10^{-12}$ reserve, with coordinates in $[0, 7]$. Neither bound uses
 it, and nothing of it was run here.
+*After the freeze:* `test_area.py` ran its shortcut
+([After the Freeze](#after-the-freeze)).
 
 **F8 (note): one system family with this review.** The issue and README.md line 46 say
 GPT-6.3 Astra did the search and the verification; the checker was written by a Claude
@@ -311,23 +319,107 @@ cover decided independently in exact arithmetic; no exact square below 1; the th
 accepted bound explained and shown not to rest on the rounding allowance (K7).
 Confirmation: reproduced with the producer’s code, with named components re-implemented.
 
+## After the Freeze
+
+Written after the findings freeze (`dba06250e8`), from the reading and runs listed under
+[Scope](#scope).
+
+**No earlier review to compare.** `main` at `f0526b8482` holds no review of #1225. Its
+triage entry read the least accepted bound, $2.5 \times 10^{-12}$ above 1, as meaning
+that “the outward rounding of r1185_bnb.c carries the result”.
+K7 measured the opposite: with every mass lowered by $10^{-9}$ the field still decides
+([above](#the-thin-margin-and-r1185s-rounding)). The same entry notes that the record
+has no second whole-pose checker sharing no kernel with r1185, and this review does not
+supply one: each leaf’s box bound is r1185’s.
+
+**The package’s quick checks pass here.** Each was run once in a copy with the project’s
+interpreter, `-IBu` and an empty environment, offline; about 13 CPU-seconds in all.
+
+| Program | Output |
+| --- | --- |
+| `rebuild.py` | `PASS reconstructed the exact field at 329/50` |
+| `baseline/rebuild.py` | `PASS reconstructed 6.57885 with unchanged masses` |
+| `verify.py --saved` | 144 cells, 125,102 leaves, 79,577,305 boxes, 664 rows; 144 damaged covers rejected |
+| `verify.py --baseline --saved` | 144 cells, 112,105 leaves, 59,562,151 boxes, 701 rows; 144 damaged covers rejected |
+| `spot_check.py` | least sampled core mass $1.0000000573201762$ |
+| `test_area.py` | 5,000 area lower bounds of `fast/` against rational clipping |
+
+The two `--saved` audits run `r1185_cover.py` on the stored leaves and trust their
+bounds, as their output says; with `spot_check.py` they repeat checks this review made
+with its own programs.
+The two rebuilds are the author’s construction from `predecessor.json.gz` and
+`weights.json`, which this review did not attempt.
+
+**`fast/`.** `fast/r1185_decide.py` differs from r1185’s only in compiling with `-O3`
+for `-O2`; `fast/r1185_bnb.c` adds one function, a shortcut for a rectangle that one
+side of the core may cut, called in place of `area_lo`. Neither bound uses it, and F7
+stands.
+
+**Changed above after the freeze:** the Scope paragraphs on reading and running, and a
+pointer at the end of F7. No verdict or grade changed.
+
 ## Rungs, Significance, Novelty, and Credit
 
 Written after the findings freeze.
-This section recommends and decides nothing.
+This section recommends and decides nothing; the choices are the owner’s.
 
-⟪rungs⟫
+**Kind:** `lower-bound`, one count, two certificates.
+As the source presents them, the main field reweights the author’s #1060 field at 38
+after a change of coordinates, and the baseline moves that field’s rectangles with its
+masses unchanged (README.md lines 46 to 56). As this review decided them, each is a
+statement about one explicit density and depends on no registered result.
+
+- **Verification (`V`):** each bound has a machine certificate that replays, the
+  predicate of `V3`.
+- **Confirmation (`C`):** one complete replay of each, reproduced with the producer’s
+  code, which is this project’s registered verifier `V-de-winter-1185-review-slit-bnb`,
+  with the premises, bin rule, leaf digests and cover re-decided by this review’s own
+  programs and the box bound shared (F1).
+  [result-import.md](../../../packing/campaign/result-import.md) asks for one complete
+  replay for `C3`; the relation to record is the owner’s.
+
+**Significance:** `S3`, confirmed: a raise of $21/10000$ over T-375 (`S4`) at one count,
+of the kind T-380 (`S3`, two counts) and T-391 (`S3`, one count) were scored.
+The baseline adds nothing of its own once the main bound stands (F9).
+
+**Novelty:** both values are new against the register; the main bound supersedes the
+baseline.
+
+**Credit as the source states it:** the issue names no credit in words; it starts from
+“the n = 38 rectangle field in #1060 by Joost de Winter after Hiroaki Hosono”, as
+README.md line 46 does.
+AI assistance as stated: GPT-6.3 Astra did the search and the verification.
 
 ## What I Ran
 
-⟪ran⟫
+The host, interpreter and accounting are as in the
+[review of #1224](review-2026-12-13-de-winter-1224-eight-lower.md#what-i-ran).
+
+| Run | Result | CPU (s) |
+| --- | --- | ---: |
+| `r1185_decide.py`, both fields, all 144 cells, eight levels, two workers | `DECIDED`, identical to the author’s records | 956, and 9 outside the branch and bound |
+| `r1224_receipts.py`, `r1224_sample.py exact`, `r1224_cover.py`: digests, bins, K5, K6, cover | as above | 21 |
+| `r1224_sample.py premises`, `r1224_controls.py k4`, and K3 | as above | 1 |
+| `r1224_sample.py search`, twice, and the corner squares | none below 1 | 33 |
+| K1, K1b and K2 | as in the controls | about 300, nearly all K1 on the main field, which ran to its cap |
+| K7: `r1185_decide.py`, all cells, every mass times $1 - 10^{-9}$ | `DECIDED`, 144 of 144 | 492 |
+| The package’s six quick checks, after the freeze | all pass | 13 |
+
+About 1,820 CPU-seconds, 0.51 CPU-hours; the lane’s total is in the review of #1224.
 
 ## Relation to the Import
 
 This review registers nothing and touches no register, frontier page, claim, witness or
 result.
 
-⟪relation⟫
+- **For the import lane.** The subject is the zip at the pin, with the digests above; it
+  is not in `attachments/SHA256SUMS` (F6). The deciding program is the retained
+  `r1185_decide.py` (`V-de-winter-1185-review-slit-bnb`), unchanged.
+  The receipts are `out/decide-38main.json.gz` and `out/decide-38base.json.gz` in this
+  review’s packet, with their `compare-`, `leaves-`, `cover-` and `check-` files, and
+  K7’s `out/k7-r1185-38main.json.gz`.
+- **The baseline** is $23/20000$ below the main bound; whether to record it is the
+  owner’s (F9).
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

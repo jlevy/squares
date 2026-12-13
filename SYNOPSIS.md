@@ -2030,6 +2030,8 @@ case or experiment separately.
 | [Joost de Winter’s Refinement of the 210-Square Packing T-370 (#1214): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md) | dated review record | record | retained | — |
 | [Joost de Winter’s 199-Square Packing Below T-285 (#1218): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Candidate Proof That Twenty Unit Squares Need Side Five (#1227): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md) | dated review record | record | retained | — |
+| [Joost de Winter’s Eight Strict Lower Bounds at 53, 55 to 58, 161, 188 and 217 (#1224): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md) | dated review record | record | retained | — |
+| [Joost de Winter’s Lower Bound for 38 Squares by a Reweighted Rectangle Field (#1225): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Exact Regularization at 305 Squares](packing/cases/register_candidates/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Drawing Runs for the Exact 127 and 305 Houses](packing/cases/regularized_drawings/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |

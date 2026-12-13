@@ -24,9 +24,11 @@ stood then; Git history holds the rest.
 | --- | --- | --- | --- |
 | `frozen/plan-frozen-digests.txt` | `17b5c1a876`, 2026-12-13 04:39 | `programs/plan.md`, `programs/controls-plan.json`, `programs/issue-1224.json` | every program of the package except the four r1185 files; `r1185_common.py`, `r1185_cover.py` and most of `r1185_decide.py` |
 | `frozen/checker-frozen-digests.txt` | `edb5de8ee2`, 2026-12-13 04:45 | the six clean-room programs and `out/selftest.json` | the same; the programs had run only on synthetic fields and on the structure of the field files |
-| `frozen/findings-frozen-digests.txt` | ⟪freeze⟫ | both review documents as drafted, the receipts, the three later programs and the runner scripts | every program of the package except the four r1185 files, and any earlier review of these results |
+| `frozen/findings-frozen-digests.txt` | `dba06250e8`, 2026-12-13 05:33 | the receipts, the three later programs and the runner scripts by digest; both review documents as drafted, by the commit | every program of the package except the four r1185 files, and any earlier review of these results |
 
 Every replay, check and control ran between the second freeze and the third.
+After the third, the lane read the package’s programs and ran its quick checks once
+(`out/source-quick.log`).
 
 ## Programs
 
@@ -44,7 +46,7 @@ unchanged.
 | `r1224_fcap.c` | yes | Float capture of a rotated square, for the search only |
 | `r1224_sample.py` | yes | `premises`, `exact` at listed poses, and `search`: float local minima from grids, from given starts and at random, each minimum evaluated exactly |
 | `r1224_rebuild.py` | yes | The 161 and 188 fields rebuilt from the lifted fields of the #1185 review and compared row for row |
-| `r1224_selftest.py` | yes | Nine self-tests on synthetic fields, K0a to K0g |
+| `r1224_selftest.py` | yes | Nine self-tests on synthetic fields, K0a to K0h |
 | `r1224_receipts.py` | no | `compare` with the author’s receipts; `leaves`, the leaf digests and the bin rule from the leaf lists; `poses` and `check` for K5 and K6; `summary`; `compact`, which shrinks a receipt for this packet and decides nothing |
 | `r1224_controls.py` | no | The mutated fields of K1 (`scale`), K2 (`pad`), K3 and K4, the choice of K1’s and K2’s squares (`plan`), and the corner square |
 | `r1224_cover.py` | no | The cover of each cell by the replay’s leaves, exactly, by a walk down the tree; `--drop` removes one leaf, as a control |
@@ -81,6 +83,14 @@ searches and the corner square (`run-c.sh`, `run-c2.sh`), and K1 and K2 (`run-d.
 `r1185_decide.py` compiles `r1185_bnb.c` with
 `gcc -O2 -std=c11 -ffp-contract=off -fno-fast-math` into its work directory.
 
+The package’s own quick checks ran after the findings freeze, with an empty environment
+and a 900-second cap, from `COPY`, a copy of `PKG`, with `REPO` this repository:
+
+```bash
+cd COPY && env -i PATH=/usr/bin:/bin HOME=$W/home TMPDIR=$W/tmp timeout 900 \
+  REPO/packing/.venv/bin/python3 -IBu verify.py --quick
+```
+
 These programs are review-packet checks retained under `epistemics.md` (“Every Run’s
 Code Is Kept”) and are not registered in `verifiers.yaml`.
 
@@ -102,12 +112,15 @@ Code Is Kept”) and are not registered in `verifiers.yaml`.
 | `k3-r1185-N.json`, `k3-premises-N.json`, `k4-N.json` | K3 and K4: refused |
 | `summary.json` | One row per count, from the receipts above |
 | `run-*.log`, `replay-run.log` | The logs of the runs |
+| `source-quick.log` | The package’s `verify.py --quick`, after the findings freeze: exit 0, 51 CPU-seconds |
 
 The per-cell leaf lists (8 to 14 MB a count with the work files) and the exact rationals
 of every pose are not retained; each cell’s record carries the SHA-256 of its list, each
 pose the SHA-256 of its exact value, and a rerun regenerates both.
 
-Total cost: ⟪cost⟫.
+Total cost: about 1,075 CPU-seconds (0.30 CPU-hours): 705 for the five replays, about
+320 for this review’s checks and controls, and 52 for the package’s quick checks after
+the freeze. With #1225’s, the lane spent about 0.8 CPU-hours.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

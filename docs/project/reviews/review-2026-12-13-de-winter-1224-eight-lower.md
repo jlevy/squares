@@ -78,8 +78,9 @@ this pass’s rule and are written up as validation blocks.**
   above 1, are where the branch and bound stopped splitting, not the densities’ margins.
   The least exact unit-square captures this review found are $1.2$ to
   $3.0 \times 10^{-5}$ above 1, at the corner square for 53, 55, 56 and 57 and at a
-  square turned by $42^\circ$ for 58. Your central gaps sit close to the limits of the
-  densities, as your `checks/limiting-polynomials.json` says.
+  square turned by $42^\circ$ for 58. The axis-parallel squares of your
+  `checks/limiting-polynomials.json` would capture exactly 1 at central gaps 1.05 to 10
+  times the widths you chose (read after the freeze).
 - **Your rounding argument at 217 is right.** PROOF.md’s $4 \cdot 15 \cdot 2^{-53}$
   bound holds; at $2^{-53}$ a component the $10^{-14}$ allowance covers coordinates up
   to 22.5, and the cosine and sine are in fact correctly rounded, so the error is half
@@ -90,7 +91,7 @@ this pass’s rule and are written up as validation blocks.**
   held (F6).
 
 Ten findings, all notes; one of them (F3) concerns this project’s checker, not your
-work. There are four [questions](#questions-for-the-author).
+work. There are three [questions](#questions-for-the-author).
 
 ## Claims by Status
 
@@ -115,7 +116,7 @@ block is written below.
 | The r1185 rounding allowance covers coordinates up to 15 | decided, by reading | true; up to 22.5 at the stated error (F2) |
 | The fields at 161 and 188 are the lifted fields of the #1185 review scaled, cut at 3.95 and 4.25, and split at the centre | decided | identical row for row |
 | `source/lift-161.json.gz` and `lift-188.json.gz` are the #1185 review’s receipts | decided | byte for byte |
-| The central gaps are near the limits of the densities (section 4) | read only | statements about the densities only, as PROOF.md says |
+| The central gaps are near the limits of the densities (section 4) | read only; recomputed by the package after the freeze | each limit is one axis-parallel square’s, at 1.05 to 10 times the chosen width; statements about the densities only, as PROOF.md says |
 | How the fields were built (`construct.py`) | not needed | each field decides on its own |
 | Gains over the register | arithmetic | $1727/500000$, $17/100000$, $9/200000$, $1/2000$, $1/25000$, $19/20000$, $11/10000$, $257/100000$ |
 | Credit Joost de Winter after Hiroaki Hosono | read only |  |
@@ -142,11 +143,18 @@ triage entry for #1224 in the requests record of the triage lane; the entry
 [review of #1134](review-2026-12-06-de-winter-1134-eight-lower.md) that records the
 kernel’s digests, for F6; and `checks/limiting-polynomials.json` as data, for F5.
 
-**Read after the findings freeze.** ⟪post⟫
+**Read after the findings freeze.** The package’s `verify.py`, `direct.py`, `limits.py`,
+`controls.py`, `construct.py`, `slits.py` and `upstream.py`, as programs: none opens a
+network connection, and their only subprocesses are `r1185_decide.py`, the C++ compiler
+and the kernel’s batch program.
+Then the triage entries for #1224 and #1225 in the requests record on `main` at
+`f0526b8482`, and the reviews on `main`, which hold no earlier review of either issue.
+What these changed is under [After the Freeze](#after-the-freeze).
 
-**Never run.** The package’s `verify.py` and every other program of the package; the
-r1185 copies inside the zip (byte-identical to this project’s). `Summary.pdf` was not
-opened.
+**Run after the findings freeze.** The package’s `verify.py --quick`, once, offline, in
+a copy. It imports the zip’s r1185 Python files and compiles the integer kernel and runs
+its controls. No other program or mode of the package was run, nor the zip’s
+`r1185_bnb.c`. `Summary.pdf` was not opened.
 
 ## Custody and Licences
 
@@ -345,7 +353,7 @@ times that.
 
 | Control | Expected | Outcome |
 | --- | --- | --- |
-| K0a to K0h: this review’s programs on synthetic fields | as stated in `controls-plan.json` | 9 of 9 self-tests, before the checker freeze |
+| K0a to K0h: this review’s programs on synthetic fields | as stated in `controls-plan.json` (K0a to K0g), and K0h for the rebuild | 9 of 9 self-tests, before the checker freeze |
 | K1: every mass times $\varphi = 1 - 2(c_{\min} - 1)$, $c_{\min}$ the least capture found, on the cell of that square, eight levels | not decided; an exact square below 1 | not decided at any of the five: `REFUTED` at 53, 55, 56 and 57 (1,006 to 1,508 boxes), `NOT_DECIDED` at 58 (1,753,416 boxes); that square of the scaled field captures $0.999988$, $0.999986$, $0.999970$, $0.999978$ and $0.999975$ exactly |
 | K2: an empty margin of $1/1000$ around the board, on the cell of the least wall square, two levels | reported; an exact square below 1 expected | `REFUTED` at all five; the square moved to the new corner captures $0.616$, $0.701$, $0.186$, $0.533$ and $0.866$ exactly |
 | K3: every mass times $n$ over the total | refused by r1185’s premises and by this review’s | `PREMISES_FAIL` (exit 2) and refused, all five fields |
@@ -425,6 +433,8 @@ $1.0048$, $1.0017$, $1.0134$ and $1.0014$ exactly (53, 55, 56, 57, 58), far abov
 corners, so this review could not tie that file to any square it measured.
 What its entries describe is asked below; PROOF.md section 4 was read as statements
 about the densities only.
+*After the freeze:* the five squares are the file’s, at the chosen widths
+([After the Freeze](#after-the-freeze)).
 
 **F6 (note): 161 and 188 are not decided here, by either route.** The default route
 rests on the #1185 review’s six-level r1185 decision of the lifted fields, a decision of
@@ -517,11 +527,12 @@ This review decides none of these.
 2. Which AI assistance should the record carry: GPT-6.3 Astra, as the issue says; OpenAI
    Codex (GPT-6), as `ISSUE.md` and `SOURCES.md` say; and is the Claude Opus 5.5 trailer
    on commit `290d24c` an assistance to record?
-3. Did you run the `--direct` route at 161 or 188, and what did the four integer-kernel
-   stages cost (README.md line 24 says only “substantial CPU time”)?
-4. At 53, 55, 56 and 57 the corner square is the least capture found (F5). Which square,
-   or core, does each entry of `checks/limiting-polynomials.json` describe, and in which
-   coordinates are its `x` and `y`?
+3. README.md line 26 says the original runs at 161 and 188 used the gap proof.
+   Have you run the `--direct` route since, and what did the four integer-kernel stages
+   cost (line 24 says only “substantial CPU time”)?
+
+A fourth question, on `checks/limiting-polynomials.json`, was withdrawn after the
+freeze: PROOF.md section 4 answers it.
 
 ## Verdict
 
@@ -537,27 +548,209 @@ This review decides none of these.
 - **PROOF.md:** sound as far as it was checked: sections 1 to 3 re-derived, section 4
   read as statements about the densities only.
 
+## After the Freeze
+
+Written after the findings freeze (`dba06250e8`), from the reading listed under
+[Scope](#scope) and one run of the package.
+The last paragraph lists every change made above since that commit.
+
+**No earlier review to compare.** `main` at `f0526b8482` holds no review of #1224 or
+#1225. Its triage entry for #1224 opened `think-35wp` for the replay at 217 and
+`think-u5ps` for `--direct` at 161 and 188, which the blocks below match, and raised the
+two points F1 and A1 answer: the replay repeats the implementation the source ran, and
+`r1185_bnb.c`’s rounding argument is written for $[0, 14]$.
+
+**The package’s quick checks pass here.** `verify.py --quick`, run once in a copy with
+the project’s interpreter, `-IBu` and an empty environment, offline, exited 0 after 51
+CPU-seconds. It checked the 52 digests; ran its two controls, squares at 56 and 58 on
+either side of 1 at two gap widths by exact clipping, and a missing level-0 bin that
+`r1185_cover.py` reports; recomputed `checks/limiting-polynomials.json` exactly; rebuilt
+all eight fields from `source/`; audited the summaries in `checks/direct-N.json.gz`,
+which hold no leaves; matched 161 and 188 to the #1185 review’s fields and receipts; and
+ran the integer kernel on its controls only, as its output says.
+It decides none of the bounds.
+It adds the author’s rebuild of the six fields this review did not rebuild, 53, 55 to 58
+and 217, and it agrees with every number this review took from the receipts.
+
+**F5’s question is answered by PROOF.md section 4 and `limits.py`.** Each entry is an
+axis-parallel unit square with lower-left corner $(x, y)$ on the board before the
+central gap, below and left of its centre, so the same square on the final board.
+Its polynomial is that square’s capture minus 1 as a function of the gap’s width $w$, on
+a bracket of $10^{-13}$ around the root, and the root is the width at which the capture
+falls to 1. The final fields are those boards with the central gap inserted
+(`construct.py`), so the captures F5 measured, $1.0040$ to $1.0134$, are these squares
+at the chosen widths; the roots are 1.05 (53), 1.31 (55), 1.99 (56), 1.26 (57) and 10.0
+(58) times the widths.
+Section 4 also names tilted squares that fail sooner, at 1.33 times the width at 56 and
+6.25 times at 58, and the package’s controls confirm both.
+This review read section 4 before the freeze and did not connect it to the file.
+
+**F3 stands for r1185 itself.** The author’s wrappers check the range: `direct.py` line
+29 refuses a receipt unless the board’s side is below 15, and the #1225 package’s
+`verify.py` line 52 refuses a leaf box with a coordinate of 15 or more.
+This review’s replays ran r1185 without either.
+
+**F6 is unchanged.** `upstream.py` matches `source/lift-161.json.gz` and
+`lift-188.json.gz` to the #1185 review’s fields and receipts, and `slits.py` runs the
+integer kernel over the tangent intervals of the squares that meet the new gaps: 261,
+259, 252 and 240 at 161, and 280, 260, 288 and 300 at 188, as the quick run counted
+them.
+
+**Changed above after the freeze:** the Scope paragraphs on reading and running; the
+last sentence of the summary’s fourth bullet and its count of questions; the
+Claims-by-Status row on the limits; the K0 row of the controls; a pointer at the end of
+F5; the third question for the author, reworded to cite README.md line 26; and the
+fourth, withdrawn. No verdict or grade changed.
+
 ## Rungs, Significance, Novelty, and Credit
 
 Written after the findings freeze.
-This section recommends and decides nothing.
+This section recommends and decides nothing; the choices are the owner’s.
 
-⟪rungs⟫
+**Kind:** `lower-bound`, eight counts.
+As the source presents them, each field adds a central gap or further slits to an
+earlier field (`construct.py`). As this review decided them, each is a statement about
+one explicit density.
+At 53, 55 to 58 and 217 it depends on no registered result; at 161 and 188 the default
+route depends on the #1185 review’s decision behind T-380, and `--direct` would depend
+on none.
+
+- **Verification (`V`):** each bound has a machine certificate that replays, the
+  predicate of `V3`; five of the eight were replayed here.
+- **Confirmation (`C`):** at 53 and 55 to 58, one complete replay, reproduced with the
+  producer’s code, which is also this project’s registered verifier
+  `V-de-winter-1185-review-slit-bnb`, with the premises, bin rule, leaf digests and
+  cover re-decided by this review’s own programs (F1).
+  [result-import.md](../../../packing/campaign/result-import.md) asks for one complete
+  replay for `C3`. Whether the relation is `same-implementation`, and what the shared
+  box bound means for the rung, are the owner’s. At 161, 188 and 217 nothing was
+  replayed; their rungs wait on the blocks below.
+
+**Significance:** `S3`, confirmed for the issue.
+The raises run from $0.00004$ (58) to $0.003454$ (53) over T-362 (`S4`, eight counts
+with 53 and 55 to 58), T-380 (`S3`, 161 and 188) and T-375 (`S4`, a family with 217).
+Each is a substantive case result by the method of T-362 and T-380, with gaps and slits
+added and no new technique, and T-380 was scored `S3` for raises of this kind at two
+counts.
+
+**Novelty:** all eight values are new against the register.
+At 53, 161, 188 and 217 they also pass the same author’s pending #1219 to #1221 (F10).
+
+**Credit as the source states it:** Joost de Winter, after Hiroaki Hosono (the issue,
+`ISSUE.md` line 3); `SOURCES.md` line 3 adds that the project credits Tokoharu and Levy
+in the T-362 lineage.
+AI assistance as stated: GPT-6.3 Astra (the issue), OpenAI Codex (GPT-6) (`ISSUE.md`,
+`SOURCES.md`), and a co-author trailer on commit `290d24c` (F9).
 
 ## Validation Blocks
 
-⟪validation⟫
+Three runs decide what this review left undecided.
+None was run; the first two are the beads the triage opened.
+`PKG` is the zip at the pin unpacked into a directory of its own, `W` a scratch
+directory, and the commands run from `packing/` with `PY` set to `.venv/bin/python3 -I`.
+
+### 217, Whole Board
+
+- Claim: $s(217) > 743259/50000$, by `fields/217.json.gz` (SHA-256 `74664c46…d32e`), all
+  784 cells decided by r1185 at eight levels.
+- Run:
+  `$PY resources/web/de-winter-n161-n188-1185-review-2026-12-10/programs/r1185_decide.py PKG/fields/217.json.gz --sigma none --levels 8 --lowest 40 --workers 2 --workdir W/w217 --out W/decide-217.json`,
+  then this review’s `r1224_receipts.py compare` against
+  `PKG/checks/direct-217.json.gz`, `r1224_receipts.py leaves` and `r1224_cover.py`, as
+  for 53 in the packet’s
+  [README](../../../packing/resources/web/de-winter-1224-review-2026-12-13/README.md#how-to-run).
+- Cost: 4,712.6 CPU-seconds at the source; about 0.35 to 0.5 CPU-hours here, since the
+  replays at 53 and 55 to 58 took 0.27 to 0.37 of the source’s CPU on this host; the
+  checks after it take about a minute.
+- Budget status: held by this pass’s brief; bead `think-35wp`.
+- Possible subset under the cap: any band of cells, such as the cell of the least square
+  found, `--cells "8,27"`; none decides the bound.
+- Depends on: nothing registered.
+- Done when: 784 of 784 cells are `DECIDED`, the receipt equals the author’s in every
+  field but CPU, every leaf digest and bin is recomputed, and the cover has no gap.
+- Machine note: two workers on a shared four-core host; the leaf lists come to about 40
+  MB.
+
+### 161 and 188, `--direct`
+
+- Claim: $s(161) > 128655784261/10^{10}$ and $s(188) > 346640057/25000000$, by
+  `fields/161.json.gz` and `fields/188.json.gz` decided as whole boards, with no premise
+  from T-380 and no integer kernel.
+- Run: the command above on each field, then the same checks; the source made no such
+  run and ships no receipt to compare.
+- Cost: the triage’s estimate is about 0.75 CPU-hours for both, from the #1185 review’s
+  1,128.5 and 1,477.4 CPU-seconds for boards of about this size at six levels.
+  The five new gaps on each axis lower the margins of the squares that straddle them, so
+  it may take longer, or leave cells `NOT_DECIDED`.
+- Budget status: held by this pass’s brief and gated on the owner’s choice of route;
+  bead `think-u5ps`.
+- Possible subset under the cap: the cell at the board’s centre, `--cells "0,0"`, whose
+  squares meet the central gap on both axes, shows in minutes whether r1185 decides
+  there at eight levels.
+- Depends on: nothing registered.
+- Done when: 576 of 576 cells (161) and 676 of 676 (188) are `DECIDED`, with the leaf
+  digests, bins and cover checked; a cell left `NOT_DECIDED` sends that count back to
+  the default route.
+- Machine note: as for 217.
+
+### 161 and 188, the Default Route
+
+- Claim: the same two bounds, by the #1185 review’s decision of the lifted fields and
+  the author’s integer kernel on the 1,012 (161) and 1,128 (188) tangent intervals of
+  the squares that meet the new gaps.
+- Run: the package’s `verify.py 161 188`, in a copy of `PKG`, offline, with `-IBu`; it
+  compiles `integer/gram.cpp` with `c++`.
+- Cost: not stated; README.md line 24 says “substantial CPU time”, and the quick run’s
+  kernel controls took seconds.
+- Budget status: gated on the owner’s decision whether this route is acceptable
+  ([question 2](#questions-for-the-owner)).
+- Possible subset under the cap: none that the package offers.
+- Depends on: T-380’s decision of the lifted fields, and the kernel whose sources have
+  the digests the #1134 review audited for T-362.
+- Done when: both counts print `PASS` with every interval counted.
+- Machine note: needs a C++17 compiler with signed 128-bit integers.
 
 ## What I Ran
 
-⟪ran⟫
+Linux x86-64, four cores shared with other lanes, CPython 3.14.7 with `-I`, `gcc` and
+`c++` 13.3. The packet README gives the commands.
+CPU is user plus system time from the shell, except for the replays, whose branch and
+bound is summed from r1185’s per-cell fields because the shell does not count its pool
+workers.
+
+| Run | Result | CPU (s) |
+| --- | --- | ---: |
+| `r1224_selftest.py` | 9 of 9 | a few |
+| `r1185_decide.py`, 53, 55, 56, 57, 58, all cells, eight levels, two workers | `DECIDED`, identical to the author’s receipts | 688, and 17 outside the branch and bound |
+| `r1224_receipts.py`, `r1224_sample.py exact`, `r1224_cover.py`: digests, bins, K5, K6, cover | as above | 54 |
+| `r1224_sample.py premises`, `r1224_controls.py k4`, `r1224_rebuild.py`: D1, K4, S2 | as above | 15 |
+| `r1224_sample.py search`, twice, and the corner squares, eight fields | none below 1 | 170 |
+| K1, K2 and K3, five fields | as in the controls | 68 |
+| `r1224_cover.py --drop`, six runs | a gap each | 11 |
+| The package’s `verify.py --quick`, after the freeze | exit 0 | 52 |
+
+About 1,075 CPU-seconds, 0.30 CPU-hours.
+With #1225’s 0.51
+([its What I Ran](review-2026-12-13-de-winter-1225-n38-lower.md#what-i-ran)), the lane
+spent about 0.8 CPU-hours: 0.46 on the replays, which the source priced in minutes, 0.32
+on this review’s own checks and controls, and about a minute on the packages’ own quick
+checks. The owner set no cap for this pass.
 
 ## Relation to the Import
 
 This review registers nothing and touches no register, frontier page, claim, witness or
 result.
 
-⟪relation⟫
+- **For the import lane.** The subject is the zip at the pin, with the digests above.
+  At 53 and 55 to 58 the deciding program is the retained `r1185_decide.py`
+  (`V-de-winter-1185-review-slit-bnb`), unchanged, at eight levels where the #1185
+  review ran six. The receipts are `out/decide-N.json.gz` in this review’s packet, with
+  `compare-N.json`, `leaves-N.json`, `cover-N.json` and `check-N.json` beside them; the
+  identity of the 161 and 188 fields is `out/rebuild-161.json` and
+  `out/rebuild-188.json`.
+- **Held.** 217, and 161 and 188 by either route, stay undecided here until the blocks
+  above run.
+- **r1185’s range (F3)** concerns this project’s verifier, not these bounds.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
