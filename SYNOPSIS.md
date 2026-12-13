@@ -2028,6 +2028,7 @@ case or experiment separately.
 | [Evan Daniel’s Exact Degree-8 Form of the 209-Square Packing T-347 (#1194): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-11-evand-1194-n209-exact.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Packings of 298 and 264 Unit Squares, $s(298) \le 17.776880389306$ and $s(264) \le 16.770288527716$ (#1198): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-11-de-winter-1198-n298-n264-upper.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Refinement of the 210-Square Packing T-370 (#1214): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md) | dated review record | record | retained | — |
+| [Joost de Winter’s 199-Square Packing Below T-285 (#1218): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Exact Regularization at 305 Squares](packing/cases/register_candidates/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Drawing Runs for the Exact 127 and 305 Houses](packing/cases/regularized_drawings/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |

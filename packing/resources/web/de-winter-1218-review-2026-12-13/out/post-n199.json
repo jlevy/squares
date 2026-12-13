@@ -1,0 +1,81 @@
+{
+ "lane": "r1218",
+ "close_pairs": {
+  "pairs_with_centres_at_most_sqrt2_apart": 478,
+  "pairs_of_margin_below_1e-9": 425,
+  "of_those_with_centres_more_than_sqrt2_apart": 71
+ },
+ "near_contacts_opened": {
+  "pairs_of_margin_below_1e-50": 401,
+  "of_those_between_parallel_squares_h_1": 380,
+  "margin_minus_1e-74_h_within_1e-80": 401,
+  "largest_abs_margin_minus_1e-74_h": "1.57452e-84",
+  "at_pair": [
+   14,
+   16
+  ],
+  "least_h": "1.00000000e+0",
+  "largest_h": "1.20700676e+0"
+ },
+ "comparison_json_of_the_source": {
+  "side_equals_t285_own_receipt_side": true,
+  "factor_equals_lambda_star_of_the_receipt": true,
+  "contracted_equals_contracted_side_of_the_receipt": true,
+  "sha256": "918eaf95e4d57e5f1bef3f61328d171efd0e0d7cb7e5f047d9535a754bbd891a",
+  "git_blob": "863843639c932c4a60d78f891b1effa416850f85"
+ },
+ "kaggle199_json_of_the_source": {
+  "decimal_equals_fraction": true,
+  "places": 50,
+  "row_199_of_the_984_evidence": "14.61320987563422946923",
+  "first_places_equal_the_984_row": true,
+  "issue_figure_is_its_15_place_truncation": true,
+  "minus_side": "2.78585403468347e-12",
+  "minus_side_rounded_15": "2.78585403468347e-12"
+ },
+ "donor_bank_at_199": {
+  "entries": 6,
+  "kinds_credits_sides": [
+   [
+    "SquareMath atlas",
+    "SquareMath atlas credit",
+    14.6146898532836
+   ],
+   [
+    "public Kaggle output",
+    "alexchilton",
+    14.614689853283608
+   ],
+   [
+    "public Kaggle output",
+    "busyaprime",
+    14.614689853283782
+   ],
+   [
+    "GeiserX public layout",
+    "Sergio Fernández Rubio (GeiserX)",
+    14.614689853964517
+   ],
+   [
+    "public Kaggle output",
+    "malyshevdanil",
+    14.617572173729023
+   ],
+   [
+    "Shubin public notebook snapshot",
+    "kirilltym",
+    14.617572187223999
+   ]
+  ],
+  "least_side": 14.6146898532836,
+  "any_poses": false
+ },
+ "algebraic_side_interval_of_the_source_check": {
+  "lower": "14.6132098756314436151966382190070880001044795635662998973638718032733920071367518",
+  "upper": "14.6132098756314436151966382190070880001044795635662998973638718032733920071367539",
+  "width": "2.10000e-78",
+  "subject_side_minus_upper": "1.56131048507e-73",
+  "upper_below_subject_side": true,
+  "degree_88_root_bracket_inside_it": true
+ }
+}
