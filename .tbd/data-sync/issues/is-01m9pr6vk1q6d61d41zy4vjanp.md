@@ -5,8 +5,8 @@ title: "Import Joost de Winter: local minimality certificates for 22 algebraic p
 kind: task
 status: in_progress
 priority: 2
-version: 6
-delegate: lane-r1223
+version: 7
+delegate: intake-2026-12-13
 labels:
   - result-import
 dependencies: []
@@ -14,7 +14,7 @@ parent_id: is-01m9pr5dtw637pszqr5yva7z0k
 hold: null
 hold_until: null
 created_at: 2026-12-13T03:47:39.745Z
-updated_at: 2026-12-13T07:15:10.963Z
+updated_at: 2026-12-13T07:54:08.629Z
 started_at: 2026-12-13T03:49:09.867Z
 ---
 Issue 1223 (2026-12-12T09:53Z). attachments/local-minima-22.zip. Local statements; no frontier change requested. Source JoostdeWinter/square-packing, head 97eaa74bf7f18730136682ca3f39b1ca7aecb27d at the 2026-12-13 sweep. Triage pending (stage 1), epic think-gvta.

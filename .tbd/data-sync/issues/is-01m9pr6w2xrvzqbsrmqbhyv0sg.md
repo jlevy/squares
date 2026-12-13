@@ -5,8 +5,8 @@ title: "Import Joost de Winter: eight strict lower bounds at 53, 55-58, 161, 188
 kind: task
 status: in_progress
 priority: 2
-version: 7
-delegate: lane-r1224
+version: 8
+delegate: intake-2026-12-13
 labels:
   - result-import
 dependencies: []
@@ -14,7 +14,7 @@ parent_id: is-01m9pr5dtw637pszqr5yva7z0k
 hold: null
 hold_until: null
 created_at: 2026-12-13T03:47:40.253Z
-updated_at: 2026-12-13T06:33:46.974Z
+updated_at: 2026-12-13T07:54:07.107Z
 started_at: 2026-12-13T03:49:07.774Z
 ---
 Issue 1224 (2026-12-12T15:53Z). attachments/eight-lower-bounds.zip. Strengthens the same author's #1219, #1220, #1221 and T-362. Source JoostdeWinter/square-packing, head 97eaa74bf7f18730136682ca3f39b1ca7aecb27d at the 2026-12-13 sweep. Triage pending (stage 1), epic think-gvta.
