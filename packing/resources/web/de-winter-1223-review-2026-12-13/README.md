@@ -119,6 +119,23 @@ folders.
 
 ## What Is Not Here
 
-No program of the archive, no copy of its records, and no decision about 304, about
-the eleven counts that need second order, or about the box at 206: those are the
-archive’s, replayed only.
+No program of the archive, no copy of its records, and no independent decision about the
+eleven counts that need second order: those remain the archive’s, replayed only.
+
+## Validation Addendum (2026-12-13)
+
+`programs-validation-2026-12-13/` and `out-validation-2026-12-13/` hold the follow-up
+clean-room checks for beads `think-k9ui` (H7 explicit neighbourhood at 206) and
+`think-usu0` (polynomial relations, H1, H2 and H3–H6 first-order local minimality at
+304). All frozen files under `frozen/`, `programs/` and `receipts/` are untouched.
+
+| File | Result |
+| --- | --- |
+| `programs-validation-2026-12-13/val_n206_h7.py` | Clean-room 640-bit interval verifier of Sections 1–4 of `n206/UNRESTRICTED206.md` reading `n206/model206.json` only |
+| `out-validation-2026-12-13/n206-h7-validation.json` | H7 certified on $(\mathrm{DC} = 10^{-9}, \mathrm{DT} = 10^{-11})$ via a 65×65 system ($\min \ell = 1.572 \times 10^{-3}$, $\gamma = 6.579 \times 10^{-7} < 1/2$); 5 of 5 negative controls refused (3.27 s CPU) |
+| `programs-validation-2026-12-13/val_n304.py` | Exact polynomial syzygy checker for rows 14 and 19 at 304, then `r1223_root`, `r1223_geometry` and `r1223_foc` |
+| `out-validation-2026-12-13/n304-validation.json`, `n304-hint.json` | H1 (`10^{-100}` Krawczyk, both syzygies exact, printed 24- and 12-place ceilings exact), H2 (`packing`, 0 refusals, 16 close pairs separated by $1.24 \times 10^{-94}$ to $1.35 \times 10^{-61}$) and H3–H6 (`certified`, support 1,115, rank 744/744, least weight $8.864 \times 10^{-8}$) all decided; 6 of 6 negative controls refused (39.83 s CPU) |
+
+<!-- This document follows common-doc-guidelines.md.
+See github.com/jlevy/practical-prose and review guidelines before editing.
+-->

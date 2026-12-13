@@ -185,6 +185,25 @@ probe, and about 0.9 for the source’s replay: 154 CPU-seconds at 37, about 0.4
 CPU-hours estimated for the stopped run, then 514 and 966 CPU-seconds for `half` and
 `rectangles`.
 
+## Validation Addendum (2026-12-13)
+
+`out-validation-2026-12-13/` holds the follow-up validation receipts for bead
+`think-tjm1`: the frozen `programs/r1185_decide.py` and `programs/r1228_r1185_adapt.py`
+run unchanged on the thirteen finite measures left unrun in the initial pass (`42, 50,
+51, 65, 66, 74, 83, 84, 85, 93, 104, 105, 127`), with exact `--pad (L - F)/2` at 42
+(`1/5000`), 65 (`422263/500000000`), 83 (`19/16000`) and 105 (`3/20000`).
+
+| File in `out-validation-2026-12-13/` | Result |
+| --- | --- |
+| `summary-13-measures.json` | All 13 measures `DECIDED` on every cell (3,532 cells total), 2,763.8 s BnB CPU (2,996.8 s invocation CPU, 1,054.0 s wall); all 4 controls `REFUTED` |
+| `decide-42.json.gz` … `decide-127.json.gz` | Per-measure `r1185_decide.py` receipts for 42, 50, 51, 65, 66, 74, 83, 84, 85, 93, 104, 105 and 127; every cell `DECIDED` |
+| `control-K1-42.json`, `control-K2-42.json` | Negative controls at 42 (`--mass-factor 40/42`, `--pad 1/200`): both `REFUTED` (exact captures 0.9550 and 0.7117) |
+| `control-K1-127.json`, `control-K2-127.json` | Negative controls at 127 (`--mass-factor 125/127`, `--pad 1/200`): both `REFUTED` (exact captures 0.9891 and 0.7653) |
+
+All three `frozen/*-digests.txt` files remain untouched and pass `sha256sum -c`.
+For `think-iie2` (Lean 4.36.0 build), `elan`/`lake`/`lean` were not installed on the
+validation workstation, so `think-iie2` remains open.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
