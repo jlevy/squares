@@ -110,9 +110,11 @@ correct. A report that they do not parse is a report that the wrong interpreter 
 
 ### A fresh clone
 
-Five things have to be true before any gate can run, and the gate checks none of them.
-A remote-session clone on 2026-09-22 had all five false, and the edit tier came back
-three steps red with every message pointing somewhere other than the cause.
+Seven things have to be true before an agent can work here, and the gate checks none of
+them; the tracker reports two only as one line of a briefing.
+A remote-session clone on 2026-09-22 had the first five false, and the edit tier came
+back three steps red with every message pointing somewhere other than the cause; one on
+2026-12-13 had all seven false.
 
 ```bash
 curl -LsSf https://astral.sh/uv/install.sh | UV_INSTALL_DIR="$HOME/.local/bin" sh
@@ -120,12 +122,27 @@ uv python install 3.14.7                  # what packing/.python-version pins
 git fetch --unshallow                     # remote-session clones arrive shallow
 git submodule update --init --recursive
 make hooks-install                        # npm ci, then the git hooks
+git remote set-branches --add origin main  # so later fetches keep origin/main current
+git fetch origin +refs/heads/main:refs/remotes/origin/main && git remote set-head origin --auto
+v=$(sed -n 's/^tbd_fallback_version: *//p' .tbd/config.yml)
+[[ $v =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && npm install -g "get-tbd@$v"   # the pinned tbd
 ```
 
-Run `python3 -m devtools.check_bootstrap` from `packing/` to see which of the five are
+Where the session’s network denies `astral.sh` (it did on 2026-12-13), take uv from
+GitHub’s release downloads instead, which is not the rate-limited API `uv self update`
+uses. This is for Linux on x86_64 or aarch64; elsewhere `check_bootstrap` prints the
+asset to use:
+
+```bash
+d=$(mktemp -d) && mkdir -p "$HOME/.local/bin" && t="uv-$(uname -m)-unknown-linux-gnu"
+curl -LsSf "https://github.com/astral-sh/uv/releases/latest/download/$t.tar.gz" \
+  | tar xz -C "$d" && cp "$d/$t/uv" "$d/$t/uvx" "$HOME/.local/bin/"
+```
+
+Run `python3 -m devtools.check_bootstrap` from `packing/` to see which of the seven are
 already true; it prints the remedy for each one that is not, repairs nothing, and runs
 under whatever `python3` the machine has, because a missing project interpreter is one
-of the five things it reports.
+of the things it reports.
 
 Why each, since the failure it prevents never appears where it is caused:
 
@@ -145,6 +162,14 @@ Why each, since the failure it prevents never appears where it is caused:
   project”.
 - **`npm ci` before the browser floor**, which asks for pinned binaries under
   `node_modules/.bin` rather than for anything on `PATH`.
+- **`origin/HEAD` before any GitHub action.** `tbd policy show` reads the grants from
+  AGENTS.md on the default branch; with `refs/remotes/origin/HEAD` unset, or pointing at
+  a branch the clone never fetched, it cannot read that branch and reports every grant
+  as unanswered, so the project’s standing consent reads as refused.
+  `tbd prime` says so only in one line of its briefing.
+- **`tbd` on `PATH`, not only in the hook.** The SessionStart hook primes through
+  `npx get-tbd@<pin>` when no CLI is installed, and its briefing says “tbd installed”;
+  every `tbd` command an agent then runs is “command not found”.
 
 The repository is mostly prose.
 The only repo-wide tooling is Markdown formatting and the browser floor.
