@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 import yaml
 
-from devtools import atlas_print_font, poster_credits, validate_schemas
+from devtools import atlas_print_font, build_known_best_atlas, poster_credits, validate_schemas
 from sqpack.contributors import load_contributors
 from sqpack.yamlio import load_yaml
 
@@ -202,9 +202,23 @@ def test_credits_for_horizon_counts_chronology_and_dynamic_provers() -> None:
     assert len(g100["packings"].names) == 24
     assert len(g324["packings"].names) == 33
     assert len(g1024["packings"].names) == 43
-    assert len(g100["lower_bounds"].names) == 33
-    assert len(g324["lower_bounds"].names) == 35
-    assert len(g1024["lower_bounds"].names) == 35
+    # Printed lower_bounds exclude metadata-only method/historical acknowledgments
+    # (Burns, Mira, Massaccesi, Tokoharu, Levy), matching credit-attributions.json policy.
+    assert len(g100["lower_bounds"].names) == 28
+    assert len(g324["lower_bounds"].names) == 30
+    assert len(g1024["lower_bounds"].names) == 30
+    for ack_name in ("Burns", "Mira", "Massaccesi", "Tokoharu", "Levy"):
+        assert ack_name not in g1024["lower_bounds"].names
+    g1024_all = {
+        g.key: g
+        for g in poster_credits.credits_for_horizon(
+            registry, 1024, include_acknowledgments=True
+        )
+    }
+    assert len(g1024_all["lower_bounds"].names) == 35
+    for ack_name in ("Burns", "Mira", "Massaccesi", "Tokoharu", "Levy"):
+        assert ack_name in g1024_all["lower_bounds"].names
+    assert "Levy" in g1024["optimality"].names
     assert len(g100["optimality"].names) == 18
     assert len(g324["optimality"].names) == 18
     assert len(g1024["optimality"].names) == 18
@@ -372,6 +386,45 @@ def test_validate_schemas_check_enforces_poster_credits_semantics(
     problems = validate_schemas.check(path)
     assert len(problems) == 1
     assert "canonical label 'Vlasenko'" in problems[0]
+
+
+def test_consolidated_credit_paragraphs_shared_with_known_best_atlas() -> None:
+    """Both `build_known_best_atlas` and `render_poster_n1024` share `PosterCredits/v1`."""
+    paragraphs = build_known_best_atlas.consolidated_credit_paragraphs(324)
+    assert [p.key for p in paragraphs] == ["packing", "lower-bound", "optimality"]
+    assert paragraphs[0].clauses[0].prefix == "Best packings due to"
+    assert len(paragraphs[0].names) == 33
+    assert paragraphs[1].clauses[0].prefix == "Lower bounds due to"
+    assert len(paragraphs[1].names) == 30
+    assert len(paragraphs[2].clauses) == 2
+    assert paragraphs[2].clauses[0].prefix == "Optimality proofs due to"
+    assert paragraphs[2].clauses[1].prefix == "formalizations (Lean, HOL Light) by"
+
+    separate = build_known_best_atlas.consolidated_credit_paragraphs(
+        1024, combined_optimality_clause=False
+    )
+    assert [p.key for p in separate] == [
+        "packing",
+        "lower-bound",
+        "optimality",
+        "formalizations",
+    ]
+    assert len(separate[0].names) == 43
+
+
+def test_audit_coverage_rejects_active_author_marked_as_acknowledgment(tmp_path: Path) -> None:
+    raw = load_yaml(
+        (PACKING / "atlas/known-best/poster-credits.yaml").read_text(encoding="utf-8")
+    )
+    for entry in raw["poster_credits"]["entries"]:
+        if entry["label"] == "Stromquist":
+            for credit in entry["credits"]:
+                if credit["category"] == "lower_bounds":
+                    credit["standing"] = "acknowledgment"
+    path = _write_temp_registry(tmp_path, raw)
+    registry = poster_credits.load_poster_credits(path)
+    problems = poster_credits.audit_coverage(registry)
+    assert any("Stromquist" in err and "expected 'printed'" in err for err in problems)
 
 
 def test_cli_check_and_summary(capsys: pytest.CaptureFixture[str]) -> None:

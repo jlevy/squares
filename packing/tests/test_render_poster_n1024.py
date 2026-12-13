@@ -7,6 +7,7 @@ import hashlib
 import importlib
 import json
 import math
+import re
 import zlib
 from decimal import Decimal
 from io import BytesIO
@@ -706,6 +707,8 @@ def test_row_reference_frames_stroke_parity_fixed_opt_out_and_fixed_typography(
 
     assert root.attrib["data-packing-sizing"] == "row"
     assert root.attrib["data-row-scale"] == "2.8:0.9"
+    assert root.attrib["data-revision"] == bundle.data_revision
+    assert re.fullmatch(r"[0-9a-f]{6}", bundle.data_revision)
     assert root.find(f".//{SVG_NS}g[@data-feature='row-reference-legend']") is not None
     website_node = root.find(f".//{SVG_NS}text[@data-feature='website']")
     assert website_node is not None
@@ -716,7 +719,56 @@ def test_row_reference_frames_stroke_parity_fixed_opt_out_and_fixed_typography(
     assert stamp_node.text is not None
     assert " in" not in stamp_node.text
     assert "\u00d7" not in stamp_node.text
-    assert "\u00b7" not in stamp_node.text
+    assert stamp_node.text.endswith(f" \u00b7 {bundle.data_revision}")
+
+    # Explicit --revision CLI override normalizes to 6 lowercase hex chars in stamp & receipt.
+    rev_out = tmp_path / "rev_out"
+    assert (
+        main(
+            [
+                "--bundle-dir",
+                str(bundle_dir),
+                "--output-dir",
+                str(rev_out),
+                "--max-n",
+                "36",
+                "--data-date",
+                "2026-12-13",
+                "--revision",
+                "DEADBEEF1234",
+                "--formats",
+                "svg",
+            ]
+        )
+        == 0
+    )
+    rev_root = ET.fromstring((rev_out / "known-best-1-36.svg").read_text(encoding="utf-8"))
+    assert rev_root.attrib["data-revision"] == "deadbe"
+    rev_stamp = rev_root.find(f".//{SVG_NS}text[@data-feature='release-stamp']")
+    assert rev_stamp is not None
+    assert rev_stamp.text == "December 13, 2026 \u00b7 deadbe"
+    rev_receipt = json.loads((rev_out / "poster-receipt.json").read_text(encoding="utf-8"))
+    assert rev_receipt["data_revision"] == "deadbe"
+    assert (
+        main(
+            [
+                "--bundle-dir",
+                str(bundle_dir),
+                "--output-dir",
+                str(rev_out),
+                "--max-n",
+                "36",
+                "--data-date",
+                "2026-12-13",
+                "--revision",
+                "deadbe",
+                "--formats",
+                "svg",
+                "--check",
+            ]
+        )
+        == 0
+    )
 
     # Swapped legend columns: visual/color/notation on the left, status badges on the right.
     legend_group = root.find(f".//{SVG_NS}g[@data-feature='evidence-legend']")

@@ -164,6 +164,7 @@ poster_credits:
         - category: "lower_bounds"
           first_date: "2026-08-06"
           horizon_min_n: 17
+          standing: "acknowledgment"
           sources:
             - "[Burns–Massaccesi n17]"
           note: "Accepted historical certificate and explicit weighted-point method lineage."
@@ -853,6 +854,7 @@ poster_credits:
         - category: "lower_bounds"
           first_date: "2026-08-31"
           horizon_min_n: 17
+          standing: "acknowledgment"
           sources:
             - "T-001"
           note: "First-party lower-bound register and explicit method lineage."
@@ -921,6 +923,7 @@ poster_credits:
         - category: "lower_bounds"
           first_date: "2026-08-21"
           horizon_min_n: 17
+          standing: "acknowledgment"
           sources:
             - "[Burns–Massaccesi n17]"
             - "T-015"
@@ -935,6 +938,7 @@ poster_credits:
         - category: "lower_bounds"
           first_date: "2026-08-11"
           horizon_min_n: 17
+          standing: "acknowledgment"
           sources:
             - "E-n017-mira-point-certificate-replay"
           note: "Mira-acc/17squares (distinct from Mira Cult / Mira-Cult/math)."
@@ -1226,6 +1230,7 @@ poster_credits:
         - category: "lower_bounds"
           first_date: "2026-09-22"
           horizon_min_n: 11
+          standing: "acknowledgment"
           sources:
             - "[Tokoharu density 2026]"
             - "T-047"

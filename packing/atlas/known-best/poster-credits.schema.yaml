@@ -125,6 +125,15 @@ properties:
                 items:
                   $ref: '#/$defs/text'
                 description: Concise citation keys or result identifiers backing this credit.
+              standing:
+                enum:
+                  - printed
+                  - acknowledgment
+                default: printed
+                description: >-
+                  Whether this credit appears in printed poster credit lines (printed) or is
+                  retained in structured metadata only as a method/prerequisite/historical
+                  acknowledgment (acknowledgment), matching credit-attributions.json policy.
               note:
                 $ref: '#/$defs/text'
             if:

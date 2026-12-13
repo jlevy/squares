@@ -68,6 +68,7 @@ from devtools import (
     atlas_print_font,
     build_bound_citations,
     build_composite_figure_data,
+    poster_credits,
     render_composite_pdf,
 )
 from devtools import evand_arrangement_houses as evand_houses
@@ -3073,8 +3074,34 @@ class InformationLayout:
     bottom: Decimal
 
 
+def consolidated_credit_paragraphs(
+    max_n: int = CORPUS.last_n,
+    *,
+    combined_optimality_clause: bool = True,
+) -> tuple[atlas_credit_attributions.CreditParagraph, ...]:
+    """Assemble poster credit paragraphs from the shared `PosterCredits/v1` registry."""
+    registry = poster_credits.load_poster_credits(ATLAS_ROOT / "poster-credits.yaml")
+    return poster_credits.credit_paragraphs_for_atlas(
+        registry,
+        max_n,
+        combined_optimality_clause=combined_optimality_clause,
+    )
+
+
+def _use_consolidated_poster_credits() -> bool:
+    """Keep frozen v0.7.0 bytes while using `poster-credits.yaml` for successor cuts."""
+    return (
+        release.component_version("infographics") != PRINT_CREDIT_HELD_FOR
+        and (ATLAS_ROOT / "poster-credits.yaml").is_file()
+    )
+
+
 @cache
 def _print_credit_lines() -> tuple[str, ...]:
+    if _use_consolidated_poster_credits():
+        paragraphs = consolidated_credit_paragraphs(CORPUS.last_n)
+        packing = next(p for p in paragraphs if p.key == "packing")
+        return _balanced_credit_lines(packing, line_count=POSTER_PACKING_CREDITS_LINE_COUNT)
     return _poster_credit_lines(_poster_packing_credits(CORPUS.first_n, CORPUS.last_n))
 
 
@@ -3083,10 +3110,12 @@ def _print_attribution_lines() -> tuple[tuple[str, ...], ...]:
     # Construction credits retain three balanced lines. Their widest line sets the
     # shared measure for the following paragraphs without widening the print block.
     measure = max(_text_width(line, POSTER_BODY_SIZE) for line in _print_credit_lines())
-    return tuple(
-        _balanced_credit_lines(paragraph, measure=measure)
-        for paragraph in _print_attributions().paragraphs
+    paragraphs = (
+        tuple(p for p in consolidated_credit_paragraphs(CORPUS.last_n) if p.key != "packing")
+        if _use_consolidated_poster_credits()
+        else _print_attributions().paragraphs
     )
+    return tuple(_balanced_credit_lines(paragraph, measure=measure) for paragraph in paragraphs)
 
 
 #: The owner's compact print credit; detailed generator attribution stays in metadata.

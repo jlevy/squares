@@ -233,11 +233,14 @@ PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 PDF_BUNDLE_RECEIPT_KEY = b"sqpack-poster-bundle-sha256"
 PDF_MAX_N_KEY = b"sqpack-poster-max-n"
 PDF_DATA_DATE_KEY = b"sqpack-poster-data-date"
+PDF_DATA_REVISION_KEY = b"sqpack-poster-data-revision"
 PNG_BUNDLE_RECEIPT_KEY = "sqpack-poster-bundle-sha256"
 PNG_MAX_N_KEY = "sqpack-poster-max-n"
 PNG_DATA_DATE_KEY = "sqpack-poster-data-date"
+PNG_DATA_REVISION_KEY = "sqpack-poster-data-revision"
 
 _HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}$")
+_DATA_REVISION_RE = re.compile(r"^[0-9a-fA-F]{6,40}$")
 _PDF_MEDIABOX_RE = re.compile(
     rb"/MediaBox\s*\[\s*([-+]?\d+(?:\.\d+)?)\s+([-+]?\d+(?:\.\d+)?)\s+"
     rb"([-+]?\d+(?:\.\d+)?)\s+([-+]?\d+(?:\.\d+)?)\s*\]"
@@ -463,6 +466,22 @@ def _resolve_default_data_date(meta: Mapping[str, Any]) -> str:
         return commit_day
 
 
+def _normalize_data_revision(raw: str) -> str:
+    """Validate and normalize a short commit hash (`release.DATA_REVISION_LENGTH` hex chars)."""
+    cleaned = raw.strip()
+    if not _DATA_REVISION_RE.fullmatch(cleaned):
+        raise ValueError(f"invalid data_revision {raw!r}: expected 6-40 hex characters")
+    return cleaned[: release.DATA_REVISION_LENGTH].lower()
+
+
+def _resolve_default_data_revision(meta: Mapping[str, Any]) -> str:
+    """Resolve a deterministic short data revision from bundle metadata or `release.py`."""
+    candidate = meta.get("data_revision")
+    if isinstance(candidate, str) and candidate.strip():
+        return _normalize_data_revision(candidate)
+    return _normalize_data_revision(release.DATA_REVISION)
+
+
 @dataclass(frozen=True, slots=True)
 class BundleCase:
     """Per-case metadata and shard indexing decoded from `meta.json`."""
@@ -546,6 +565,7 @@ class PoseBundle:
     non_grid_cases: int
     proved_optimal_cases: int
     total_squares: int
+    data_revision: str = release.DATA_REVISION[: release.DATA_REVISION_LENGTH]
     exact_value_cases: int = 0
     only_numerical_cases: int = 0
     known_rigid_cases: int = 0
@@ -590,6 +610,7 @@ def load_pose_bundle(
     *,
     max_n: int = DEFAULT_MAX_N,
     data_date: str | None = None,
+    data_revision: str | None = None,
     figure_record_path: Path | None = DEFAULT_FIGURE_RECORD,
     frontier_dir: Path | None = None,
 ) -> PoseBundle:
@@ -639,6 +660,12 @@ def load_pose_bundle(
         resolved_date = data_date
     else:
         resolved_date = _resolve_default_data_date(meta)
+
+    resolved_revision = (
+        _normalize_data_revision(data_revision)
+        if data_revision is not None
+        else _resolve_default_data_revision(meta)
+    )
 
     shard_metas = meta.get("shards")
     if not isinstance(shard_metas, list):
@@ -887,6 +914,7 @@ def load_pose_bundle(
         grid_shades_rgb=grid_shades_rgb,
         grid_fill=grid_fill,
         data_date=resolved_date,
+        data_revision=resolved_revision,
         bundle_sha256=hasher.hexdigest(),
         grid_cases=grid_cases,
         non_grid_cases=non_grid_cases,
@@ -1980,7 +2008,7 @@ def build_info_block_plan(
         for ly, text in wrapped:
             paragraph_lines.append(InfoTextLine(feature=feature, y=ly, text=text))
 
-    stamp_text = _format_human_date(bundle.data_date)
+    stamp_text = f"{_format_human_date(bundle.data_date)} \u00b7 {bundle.data_revision}"
     fixed_paragraphs: tuple[tuple[tuple[str, str], ...], ...] = (
         (("credit", POSTER_DIAGRAM_CREDIT), ("release-stamp", stamp_text)),
         (
@@ -2223,6 +2251,7 @@ def render_grouped_svg(
             f'width="{layout.width_units}" height="{layout.height_units}" '
             f'viewBox="0 0 {layout.width_units} {layout.height_units}" '
             f'data-date="{xml_escape(bundle.data_date)}" '
+            f'data-revision="{xml_escape(bundle.data_revision)}" '
             f'data-max-n="{bundle.max_n}" '
             f'data-bundle-sha256="{bundle.bundle_sha256}" '
             f'data-packing-sizing="{sizing_mode}" '
@@ -2253,6 +2282,7 @@ def render_grouped_svg(
             ("bundle-sha256", bundle.bundle_sha256),
             ("columns", str(layout.columns)),
             ("data-date", bundle.data_date),
+            ("data-revision", bundle.data_revision),
             ("encoding", "color-grouped-paths"),
             ("generated-by", GENERATOR),
             ("grid-cases", str(bundle.grid_cases)),
@@ -3036,6 +3066,10 @@ def _pdf_receipt_trailer(bundle: PoseBundle) -> bytes:
         + PDF_DATA_DATE_KEY
         + b": "
         + bundle.data_date.encode("ascii")
+        + b"\n%"
+        + PDF_DATA_REVISION_KEY
+        + b": "
+        + bundle.data_revision.encode("ascii")
         + b"\n"
     )
 
@@ -3154,6 +3188,7 @@ def render_png(
     png_info.add_text(PNG_BUNDLE_RECEIPT_KEY, bundle.bundle_sha256)
     png_info.add_text(PNG_MAX_N_KEY, str(bundle.max_n))
     png_info.add_text(PNG_DATA_DATE_KEY, bundle.data_date)
+    png_info.add_text(PNG_DATA_REVISION_KEY, bundle.data_revision)
 
     with atomic_output_file(output_path, make_parents=True) as temporary:
         quantized.save(
@@ -3268,6 +3303,7 @@ def render_poster(
     *,
     max_n: int = DEFAULT_MAX_N,
     data_date: str | None = None,
+    data_revision: str | None = None,
     formats: Sequence[str] = DEFAULT_FORMATS,
     png_width: int = DEFAULT_PNG_WIDTH,
     receipt_path: Path | None = None,
@@ -3287,6 +3323,7 @@ def render_poster(
         bundle_dir,
         max_n=max_n,
         data_date=data_date,
+        data_revision=data_revision,
         frontier_dir=frontier_dir,
     )
     layout = compute_poster_layout(
@@ -3373,6 +3410,7 @@ def render_poster(
         "known_rigid_cases": bundle.known_rigid_cases,
         "recent_result_cases": bundle.recent_result_cases,
         "data_date": bundle.data_date,
+        "data_revision": bundle.data_revision,
         "bundle_sha256": bundle.bundle_sha256,
         "dimensions": {
             "width_units": layout.width_units,
@@ -3399,6 +3437,7 @@ def check_poster(
     *,
     max_n: int = DEFAULT_MAX_N,
     data_date: str | None = None,
+    data_revision: str | None = None,
     formats: Sequence[str] = DEFAULT_FORMATS,
     png_width: int = DEFAULT_PNG_WIDTH,
     receipt_path: Path | None = None,
@@ -3414,6 +3453,7 @@ def check_poster(
         bundle_dir,
         max_n=max_n,
         data_date=data_date,
+        data_revision=data_revision,
         frontier_dir=frontier_dir,
     )
     layout = compute_poster_layout(
@@ -3444,6 +3484,11 @@ def check_poster(
         problems.append(
             f"receipt data_date mismatch: expected {bundle.data_date!r}, "
             f"got {receipt.get('data_date')!r}"
+        )
+    if receipt.get("data_revision") != bundle.data_revision:
+        problems.append(
+            f"receipt data_revision mismatch: expected {bundle.data_revision!r}, "
+            f"got {receipt.get('data_revision')!r}"
         )
     if receipt.get("bundle_sha256") != bundle.bundle_sha256:
         problems.append("receipt bundle_sha256 does not match current pose bundle")
@@ -3532,6 +3577,8 @@ def check_poster(
                         )
                     if root_attrib.get("data-date") != bundle.data_date:
                         problems.append(f"{file_name}: data-date mismatch")
+                    if root_attrib.get("data-revision") != bundle.data_revision:
+                        problems.append(f"{file_name}: data-revision mismatch")
                     if root_attrib.get("data-packing-sizing") != expected_sizing:
                         problems.append(f"{file_name}: data-packing-sizing mismatch")
             except (ET.ParseError, UnicodeDecodeError) as error:
@@ -3582,6 +3629,15 @@ def parser() -> argparse.ArgumentParser:
         type=str,
         default=None,
         help="ISO data date YYYY-MM-DD (defaults to bundle metadata or release pin date)",
+    )
+    command.add_argument(
+        "--revision",
+        type=str,
+        default=None,
+        help=(
+            "short hex git data revision (6-40 hex chars, printed as 6 chars next to date; "
+            "defaults to bundle metadata or sqpack.release.DATA_REVISION)"
+        ),
     )
     command.add_argument(
         "--formats",
@@ -3660,6 +3716,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.output_dir,
                 max_n=args.max_n,
                 data_date=args.data_date,
+                data_revision=args.revision,
                 formats=formats,
                 png_width=args.png_width,
                 receipt_path=args.receipt,
@@ -3683,6 +3740,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             args.output_dir,
             max_n=args.max_n,
             data_date=args.data_date,
+            data_revision=args.revision,
             formats=formats,
             png_width=args.png_width,
             receipt_path=args.receipt,
@@ -3698,7 +3756,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"{dims['width_units']}x{dims['height_units']} units = "
             f"{dims['width_in']:.2f}x{dims['height_in']:.2f} in = "
             f"{dims['width_pt']:.2f}x{dims['height_pt']:.2f} pt, "
-            f"date={receipt['data_date']}):"
+            f"date={receipt['data_date']} rev={receipt['data_revision']}):"
         )
         for fmt, info in receipt["outputs"].items():
             extra = ""

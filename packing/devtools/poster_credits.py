@@ -67,6 +67,7 @@ class CreditRoleRecord:
     horizon_min_n: int
     sources: tuple[str, ...]
     provers: tuple[str, ...] = ()
+    standing: str = "printed"
     note: str | None = None
 
 
@@ -320,6 +321,11 @@ def _validate_semantics(
                 provers = ()
 
             sources = tuple(str(s) for s in raw_credit["sources"])
+            standing = str(raw_credit.get("standing", "printed"))
+            if standing not in {"printed", "acknowledgment"}:
+                raise PosterCreditsError(
+                    f"entry {label!r} ({category}): invalid standing {standing!r}"
+                )
             note = str(raw_credit["note"]) if "note" in raw_credit else None
             role_records.append(
                 CreditRoleRecord(
@@ -328,6 +334,7 @@ def _validate_semantics(
                     horizon_min_n=horizon_min_n,
                     sources=sources,
                     provers=provers,
+                    standing=standing,
                     note=note,
                 )
             )
@@ -376,8 +383,18 @@ def load_poster_credits(
     )
 
 
-def credits_for_horizon(registry: PosterCreditsRegistry, max_n: int) -> tuple[CreditGroup, ...]:
-    """Assemble chronologically ordered print-credit groups active in `1..max_n`."""
+def credits_for_horizon(
+    registry: PosterCreditsRegistry,
+    max_n: int,
+    *,
+    include_acknowledgments: bool = False,
+) -> tuple[CreditGroup, ...]:
+    """Assemble chronologically ordered print-credit groups active in `1..max_n`.
+
+    By default only `standing == "printed"` role records appear in poster text, matching
+    `credit-attributions.json`'s separation of current credited authors from metadata-only
+    method/historical acknowledgments.
+    """
     if max_n < 1:
         raise PosterCreditsError(f"max_n must be >= 1, got {max_n}")
     groups: list[CreditGroup] = []
@@ -386,9 +403,12 @@ def credits_for_horizon(registry: PosterCreditsRegistry, max_n: int) -> tuple[Cr
         active_provers: set[str] = set()
         for entry in registry.entries:
             for credit in entry.credits:
-                if credit.category == category.key and credit.horizon_min_n <= max_n:
-                    dates[entry.label] = credit.first_date
-                    active_provers.update(credit.provers)
+                if credit.category != category.key or credit.horizon_min_n > max_n:
+                    continue
+                if not include_acknowledgments and credit.standing != "printed":
+                    continue
+                dates[entry.label] = credit.first_date
+                active_provers.update(credit.provers)
         if not dates:
             continue
         names = atlas_credit_attributions.chronological_names(dates)
@@ -400,6 +420,65 @@ def credits_for_horizon(registry: PosterCreditsRegistry, max_n: int) -> tuple[Cr
             prefix = category.prefix
         groups.append(CreditGroup(key=category.key, prefix=prefix, names=names))
     return tuple(groups)
+
+
+def credit_paragraphs_for_atlas(
+    registry: PosterCreditsRegistry,
+    max_n: int = 324,
+    *,
+    combined_optimality_clause: bool = True,
+) -> tuple[atlas_credit_attributions.CreditParagraph, ...]:
+    """Assemble `CreditParagraph` blocks consumable by `build_known_best_atlas` and posters.
+
+    When `combined_optimality_clause` is true (matching the existing `1..100` / `1..324`
+    poster layout), optimality proofs and formalizations share one two-clause paragraph;
+    otherwise all four categories are returned as distinct paragraphs.
+    """
+    groups = {group.key: group for group in credits_for_horizon(registry, max_n)}
+    paragraphs: list[atlas_credit_attributions.CreditParagraph] = []
+    if "packings" in groups:
+        g = groups["packings"]
+        paragraphs.append(
+            atlas_credit_attributions.CreditParagraph(
+                "packing", (atlas_credit_attributions.CreditClause(g.prefix, g.names),)
+            )
+        )
+    if "lower_bounds" in groups:
+        g = groups["lower_bounds"]
+        paragraphs.append(
+            atlas_credit_attributions.CreditParagraph(
+                "lower-bound", (atlas_credit_attributions.CreditClause(g.prefix, g.names),)
+            )
+        )
+    opt = groups.get("optimality")
+    form = groups.get("formalizations")
+    if combined_optimality_clause:
+        clauses: list[atlas_credit_attributions.CreditClause] = []
+        if opt is not None:
+            clauses.append(atlas_credit_attributions.CreditClause(opt.prefix, opt.names))
+        if form is not None:
+            form_prefix = form.prefix[0].lower() + form.prefix[1:]
+            clauses.append(atlas_credit_attributions.CreditClause(form_prefix, form.names))
+        if clauses:
+            paragraphs.append(
+                atlas_credit_attributions.CreditParagraph("optimality", tuple(clauses))
+            )
+    else:
+        if opt is not None:
+            paragraphs.append(
+                atlas_credit_attributions.CreditParagraph(
+                    "optimality",
+                    (atlas_credit_attributions.CreditClause(opt.prefix, opt.names),),
+                )
+            )
+        if form is not None:
+            paragraphs.append(
+                atlas_credit_attributions.CreditParagraph(
+                    "formalizations",
+                    (atlas_credit_attributions.CreditClause(form.prefix, form.names),),
+                )
+            )
+    return tuple(paragraphs)
 
 
 def _resolution_index(
@@ -457,7 +536,12 @@ def audit_coverage(
     index, errors = _resolution_index(registry, repo=repo)
 
     def check_contributor(
-        raw_name: str, category: str, origin: str, *, case_n: int | None = None
+        raw_name: str,
+        category: str,
+        origin: str,
+        *,
+        case_n: int | None = None,
+        require_printed: bool = True,
     ) -> None:
         key = raw_name.strip().casefold()
         entry = index.get(key)
@@ -471,6 +555,11 @@ def audit_coverage(
                 f"lacks {category!r} credit"
             )
             return
+        if require_printed and credit.standing != "printed":
+            errors.append(
+                f"{origin}: active {category} contributor {entry.label!r} has "
+                f"standing={credit.standing!r}, expected 'printed'"
+            )
         if case_n is not None and credit.horizon_min_n > case_n:
             errors.append(
                 f"{origin}: contributor {entry.label!r} ({category}) has "
@@ -485,8 +574,12 @@ def audit_coverage(
     if attr_file.is_file():
         attributions = json.loads(attr_file.read_text(encoding="utf-8"))
         for item in attributions["lower_bounds"]["contributors"]:
+            roles = set(item.get("roles", ()))
             check_contributor(
-                str(item["name"]), "lower_bounds", f"{attr_file.name}:lower_bounds.contributors"
+                str(item["name"]),
+                "lower_bounds",
+                f"{attr_file.name}:lower_bounds.contributors",
+                require_printed="current-bound-source-author" in roles,
             )
         for group in attributions["lower_bounds"].get("case_groups", ()):
             cases = group.get("cases") or ()
