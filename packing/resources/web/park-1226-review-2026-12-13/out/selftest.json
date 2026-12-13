@@ -1,0 +1,49 @@
+{
+  "all_ok": true,
+  "tests": [
+    {
+      "id": "K0a",
+      "ok": true,
+      "poses_checked": 4
+    },
+    {
+      "id": "K0b",
+      "ok": true,
+      "vertex_checks": 120
+    },
+    {
+      "id": "K0c",
+      "ok": true,
+      "base_exact": "4537/6144"
+    },
+    {
+      "id": "K0d",
+      "ok": true,
+      "refusals_verified": 8
+    },
+    {
+      "id": "K0e",
+      "ok": true,
+      "pass_nodes": 16,
+      "fail_status": "FAIL"
+    },
+    {
+      "id": "K0f",
+      "ok": true,
+      "tested": 200,
+      "nonzero_overlaps": 200,
+      "max_gap": 8.271445162222335e-08
+    },
+    {
+      "id": "K0g",
+      "ok": true,
+      "reason": "final round failed: 30*0 = 0 <= 0"
+    },
+    {
+      "id": "K0h",
+      "ok": true,
+      "depth2": 2,
+      "depth3": 3
+    }
+  ]
+}

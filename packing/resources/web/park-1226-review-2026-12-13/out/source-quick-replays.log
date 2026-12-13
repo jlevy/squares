@@ -1,0 +1,41 @@
+=== zip1/fast/run_all.py ===
+Running check.py
+6824 initial cells
+1 479 low cells, removed 160 left 6664
+2 382 low cells, removed 236 left 6428
+3 277 low cells, removed 184 left 6244
+4 710 low cells, removed 72 left 6172
+5 737 low cells, removed 16 left 6156
+6 701 low cells, removed 32 left 6124
+7 407 low cells, removed 48 left 6076
+8 400 low cells, removed 368 left 5708
+9 471 low cells, removed 72 left 5636
+PASS at step 10 with 5636 cells. Bound 2996333192 / 100000002 < 30.
+Running recheck.py
+Independent enumeration 6824 cells
+PASS 10 steps, 5636 cells before last step
+Running barrier.py
+PASS 100 distinct squares, 180 copies, 276 slabs, maximum interior depth 6
+Running family.py
+PASS. Parameter interval 0 to 1/4 with 66097 subset tests.
+PASS. Both incomplete and zero-weight certificates rejected.
+=== zip1/projection_test.py ===
+PASS. Positive gap missed by all four uncorrected projections.
+PASS. All 435 pairs pass corrected projections and center distance.
+Side 579/100 minimum squared distance 2009/2000 true overlapping pairs 61
+=== zip1/bound/controls.py ===
+Positive and quarter-mass controls passed.
+Zero mass rejected.
+Altered mass, angle gap and missing endpoint rejected.
+=== zip2/controls.py ===
+Positive and quarter-mass controls passed.
+Zero mass rejected.
+Altered mass, angle gap and missing endpoint rejected.
+=== zip2/audit.py --inputs ===
+PASS. Integer reconstruction of 2150 grid rows and 4473 directions.
+=== zip2/limit/check_limit.py ===
+Test tiles 170 fixed orbits 623 average mass at most 39999999078911521751774674383029175351/39999999999992000000000000000000000000 0.999999976972988
+PASS. No repair by adding <= 0.7396 units with final mass <= 30 at side 5.896.
+=== zip2/limit/reverse.py ===
+Threshold for added weight, rounded for display 0.7396767611091348 at threshold 26575932363262184222093128627/799999999999840000000000000000
+PASS. Reverse clipping confirms obstruction.

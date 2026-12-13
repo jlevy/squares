@@ -1,0 +1,124 @@
+{
+  "premises": {
+    "measure": {
+      "side_exact": "11789/2000",
+      "side_decimal": "5.8945000000",
+      "n": 30,
+      "input_rows": 477,
+      "coalesced_rects": 3816,
+      "quadrant_rects_3quarter_cut": 1830,
+      "quadrant_rects_circumradius": 1748,
+      "total_mass_exact": "29999999999/1000000000",
+      "total_mass_deficit_exact": "1/1000000000",
+      "max_area_rho_bits": 92,
+      "int128_area_product_safe": true,
+      "ok": true
+    },
+    "angles": {
+      "interval_count": 3423,
+      "start_exact": "0",
+      "end_exact": "339387/819200",
+      "end_plus_one_sq_exact": "1342323836569/671088640000",
+      "covers_sqrt2_minus_1": true,
+      "min_k": 2048,
+      "max_k": 32768,
+      "max_direction_den": 200287395265361,
+      "max_eps_num": 201940,
+      "max_plane_eval_bits": 113,
+      "int128_plane_eval_safe": true,
+      "ok": true
+    },
+    "ok": true
+  },
+  "decision": {
+    "status": "FAIL",
+    "intervals_checked": 3423,
+    "intervals_passed": 2815,
+    "intervals_failed": 608,
+    "failed_sample": [
+      {
+        "index": 5,
+        "status": "FAIL",
+        "nodes": 46393,
+        "leaves": 23185,
+        "chunk_wall_s": 588.3630463330774
+      },
+      {
+        "index": 6,
+        "status": "FAIL",
+        "nodes": 44134,
+        "leaves": 22047,
+        "chunk_wall_s": 597.1348620409844
+      },
+      {
+        "index": 7,
+        "status": "FAIL",
+        "nodes": 38201,
+        "leaves": 19089,
+        "chunk_wall_s": 594.7847725410247
+      },
+      {
+        "index": 8,
+        "status": "FAIL",
+        "nodes": 36050,
+        "leaves": 18011,
+        "chunk_wall_s": 593.2627106669825
+      },
+      {
+        "index": 9,
+        "status": "FAIL",
+        "nodes": 35985,
+        "leaves": 17982,
+        "chunk_wall_s": 595.2352807499701
+      },
+      {
+        "index": 10,
+        "status": "FAIL",
+        "nodes": 35368,
+        "leaves": 17671,
+        "chunk_wall_s": 591.799674292095
+      },
+      {
+        "index": 11,
+        "status": "FAIL",
+        "nodes": 8477,
+        "leaves": 4227,
+        "chunk_wall_s": 588.3630463330774
+      },
+      {
+        "index": 12,
+        "status": "FAIL",
+        "nodes": 9283,
+        "leaves": 4631,
+        "chunk_wall_s": 597.1348620409844
+      },
+      {
+        "index": 13,
+        "status": "FAIL",
+        "nodes": 9202,
+        "leaves": 4592,
+        "chunk_wall_s": 594.7847725410247
+      },
+      {
+        "index": 14,
+        "status": "FAIL",
+        "nodes": 8891,
+        "leaves": 4431,
+        "chunk_wall_s": 593.2627106669825
+      }
+    ],
+    "total_nodes": 26331877,
+    "total_leaves": 13159859,
+    "max_nodes_interval": {
+      "index": 0,
+      "status": "PASS",
+      "nodes": 157989,
+      "leaves": 78995,
+      "chunk_wall_s": 597.1348620409844
+    },
+    "mass_factor": "1",
+    "workers": 6,
+    "wall_seconds": 597.902,
+    "worker_wall_sum_seconds": 3560.58
+  }
+}

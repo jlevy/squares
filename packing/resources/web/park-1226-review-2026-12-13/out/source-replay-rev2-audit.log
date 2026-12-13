@@ -1,0 +1,16 @@
+PASS. Integer reconstruction of 2150 grid rows and 4473 directions.
+400 passed
+800 passed
+1200 passed
+1600 passed
+2000 passed
+2400 passed
+2800 passed
+3200 passed
+3600 passed
+4000 passed
+4400 passed
+PASS. Alternate kernel 4484 intervals 47248746 accepted nodes 11 splits.
+real 159.52
+user 893.27
+sys 9.91
