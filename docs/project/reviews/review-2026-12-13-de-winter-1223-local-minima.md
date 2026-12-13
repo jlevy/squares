@@ -106,7 +106,10 @@ Squares are numbered from 0, as in your JSON files.
 - **Your programs reproduce.** Every program of the archive, `verify.py` for all 22,
   `n206/unrestricted206.py`, the four programs of `main/`, and the programs of the
   polynomial and minimal-polynomial folders, ran here in about two CPU-minutes in all.
-  Each prints what `records/` holds, byte for byte.
+  Each prints what your records hold, byte for byte.
+  `main/optimum.py` has no record of its own; its lines match `records/local.txt` except
+  the multiplier field at 175, 236 and 262, where it prints the seed weights’ bound and
+  `main/lift.py` the joint one.
 - **261 and 303.** Your configurations there are strictly below the registered best
   packings: by $1.8127 \times 10^{-11}$ against T-351 (Evan Daniel) and
   $3.4816 \times 10^{-12}$ against T-278 (Doğa Özden), decided exactly.
@@ -279,18 +282,24 @@ $\lVert y - y^* \rVert_\infty \le \delta$ has $L - L_* \ge c \lVert y_S - y_S^* 
 derivatives of every $h_k$ in the coordinates of $F$ vanish at $y^*$, so (B) puts the
 whole of $e_L$ on $S$; in particular $L \in S$ and $L - L_* = e_L \cdot d$. By Taylor’s
 theorem and (E), on a compact neighbourhood of $y^*$, $h_k(y) = (G_S d)_k + r_k(y)$ with
-$\lvert r_k(y) \rvert \le C(\lVert d \rVert^2 + \rho
-\lVert d \rVert)$, since $h_k(y^*) = 0$ and $\lvert c_{kf}(y_S) \rvert \le C' \lVert d
-\rVert$. Then (B) gives
+$$
+\lvert r_k(y) \rvert \le C(\lVert d \rVert^2 + \rho \lVert d \rVert),
+$$
+since $h_k(y^*) = 0$ and $\lvert c_{kf}(y_S) \rvert \le C' \lVert d \rVert$. Then (B)
+gives
 $$
 L - L_* = \sum_k \lambda_k (G_S d)_k = \sum_k \lambda_k h_k(y) - \sum_k \lambda_k r_k(y).
 $$
-For a packing in $U$ every $h_k(y) \ge 0$, so
-$\sum_k \lambda_k h_k(y) \ge \lambda_{\min} \lVert h(y) \rVert_2 \ge \lambda_{\min}
-(\sigma \lVert d \rVert - \lVert r(y) \rVert_2)$, with $\sigma > 0$ the least singular
-value of $G_S$ by (R). Hence
-$L - L_* \ge \lambda_{\min} \sigma \lVert d \rVert - C''(\lVert d \rVert^2 + \rho \lVert
-d \rVert)$, which is at least $\tfrac12 \lambda_{\min} \sigma \lVert d \rVert$ once
+For a packing in $U$ every $h_k(y) \ge 0$, so, with $\sigma > 0$ the least singular
+value of $G_S$ by (R),
+$$
+\sum_k \lambda_k h_k(y) \ge \lambda_{\min} \lVert h(y) \rVert_2 \ge \lambda_{\min} (\sigma \lVert d \rVert - \lVert r(y) \rVert_2).
+$$
+Hence
+$$
+L - L_* \ge \lambda_{\min} \sigma \lVert d \rVert - C''(\lVert d \rVert^2 + \rho \lVert d \rVert),
+$$
+which is at least $\tfrac12 \lambda_{\min} \sigma \lVert d \rVert$ once
 $\lVert d \rVert$ and $\rho$ are below $\lambda_{\min} \sigma / (4 C'')$. Take $\delta$
 so small that the box lies in $U$ and in the Taylor neighbourhood and makes
 $\lVert d \rVert$ and $\rho$ that small.
@@ -402,9 +411,10 @@ $u = d_1 / \lVert d_1 \rVert$, and adds to row 12 a correction that vanishes to 
 order on the reduced parametrization, since $d_1 = d_2$ there.
 I checked that on the virtual placement the corrected row equals
 $D_-(2 \lVert d_2 \rVert - 2) \ge 0$, from the identity
-$2u \cdot d_2 - 2 + \lVert d_2 \rVert \, \lVert u - d_2 / \lVert d_2 \rVert \rVert^2 =
-2 \lVert d_2 \rVert - 2$ for a unit $u$, and that the correction leaves the first-order
-certificate unchanged.
+$$
+2u \cdot d_2 - 2 + \lVert d_2 \rVert \, \lVert u - d_2 / \lVert d_2 \rVert \rVert^2 = 2 \lVert d_2 \rVert - 2
+$$
+for a unit $u$, and that the correction leaves the first-order certificate unchanged.
 The device is sound.
 My route uses the same inequality $\lVert d_j \rVert \ge 1$ directly, as one of the
 inequalities of the theorem, with no virtual placement (F1).
@@ -473,6 +483,9 @@ What the code does, as read:
   $10^{-7}$ of the overlap from its ends (line 136), assembles the joint system and
   certifies positive multipliers with an exact residual; it drops two auxiliary edges at
   127 and one at 175, and checks the premises of `PROOF175.md` at 175 (F6).
+- `main/system261.py` builds the rows for every program, and `main/relations304.py`
+  proves 304’s two redundant relations inside `check.py`; `n206/` carries byte-identical
+  copies of `check.py` and `system261.py`.
 - `n206/unrestricted206.py` follows `UNRESTRICTED206.md` section by section (F7).
 
 ## Against the Register
