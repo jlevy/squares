@@ -1,0 +1,109 @@
+Lane r1218: findings, frozen before any program, README, note or replay log of the
+source's folder upper-199 was opened. Written 2026-12-13 UTC from the receipts in out/.
+
+Subject: JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d,
+attachments/upper-199.zip (blob 1ef4daa9..., 103,028 bytes, 0b33180f...93e8), members
+upper-199/rational/n199.cert (73,957 bytes, 5907f8c6...3293) and
+upper-199/witnesses/n-199.yaml (107,619 bytes, 0addbdd5...64db). Squares are numbered from
+1 in file order.
+
+1. VALID, both forms, both methods. 199 squares declared, listed and expected; every
+   square exactly unit (every basis has c^2 + s^2 = 1 exactly); wall slacks 0 negative, 0
+   zero, 796 positive; method A: 19,701 pairs strict, 0 touching, 0 overlapping; method B:
+   19,572 separated by boxes, 129 clipped to area exactly 0, 0 positive; no disagreement.
+2. The two forms are one packing: same side, same squares, same order, and every basis
+   equals the direction its row's tangent gives (199 of 199).
+3. The side is 14613209875631443615196638219007088000104479563566299897363871803273392007292884948507
+   / 10^84 = 14.613209875631443615196638219007088000104479563566299897363871..., terminating
+   at 84 places. The issue's 14.613209875631443615196639 is its ceiling at 24 places
+   (7.810e-25 above) and 14.613209875632 its ceiling at 12 places (5.564e-13 above).
+4. The container is open in the certificate and no pair touches. No corner is on a wall;
+   46 wall slacks equal 1e-74 exactly (left 13, right 13, bottom 12, top 8) and they are
+   all the slacks below 1e-9; the side is 1e-74 above the largest corner coordinate and the
+   least corner coordinate is 1e-74. The least pair margin is 1e-74 - 1.5745e-84 (squares
+   14 and 16), the only pair at it; 401 pairs lie within a factor 2 of it (380 of them
+   within 1e-80 of 1e-74, the largest 1.207e-74); 24 lie between 1e-50 and 1e-9 and 73
+   between 1e-9 and 1e-3. 144 squares are axis-parallel and 55 turned, every tangent
+   negative, in 16 directions: one class of 39 at 45.964 degrees, one of 2 at 43.060, and
+   14 single squares, from 40.944 to 89.987 degrees modulo a quarter turn, 6 of them within
+   1 degree of upright. Largest corner denominator: 253 digits. Squares 1 and 199 can each
+   move 1e-6 in all four axis directions (K1b), and square 199 still fits when mirrored in
+   place (K5, both forms).
+5. Controls: 62 of 62 and 74 of 74 reused self-tests (receipts byte-identical to those of
+   12 December), 25 of 25 new ones; on the subject 108 control records: 81 as stated
+   beforehand, 26 probes, 1 unexpected. The unexpected one is K10's check of T-285's base
+   receipt (measure/contraction-n172-base-own.json): it expected the contracted side to be
+   lambda* times the side. devtools.contraction_margin moves the contracted packing into
+   the corner and boxes it (L' = max(Lx, Ly), its docstring and contract()), so the
+   contracted side is not lambda* times the side; the receipt's side is R - 1 and its
+   margin is its side less its contracted side, as the tool defines it. The expectation
+   was wrong, not the receipt. Nothing about the subject came out unexpected: every
+   must-refuse control on it was refused and every must-accept control on it accepted; the
+   one must-accept that failed is the expectation above, about T-285's receipt.
+6. Against the register (facts; nothing decided about the record). T-285's exact side R,
+   read equal from main's case record and house witness, less S is
+   1.47997765213695995e-3 (the exact rational is in out/controls-n199.json): the issue's
+   0.00147998 is it rounded at 8 places, the README's 1.479977652137E-3 (as the triage
+   quotes it) rounded at 13 digits, the triage's 1.47997765213696e-3 rounded at 15. R's
+   ceiling at 12 places is the issue's 14.614689853284. T-284 less S is 1.4799776548e-3.
+   T-285's own first-contact receipt has lambda* = 1 and margin 0, so its side at first
+   contact is R and the gain has no ratio; through its L step its base's margin is
+   1.361469e-99, the base so contracted with the L written on it lies at R less that
+   margin, and the gain is 1.087e96 of it. Since (7) pairs the packing with no packing of
+   T-285's, the plan ran no contraction.
+7. Arrangement. devtools.measure_identity: no symmetry of the box pairs the packing square
+   for square with T-285, T-284, T-285's regularized view, T-174, T-127, T-116, T-098 or
+   T-056. Against T-285, the optimal assignment (identity symmetry) moves all 199 squares
+   beyond 1e-3, 106 beyond 1e-2 and 66 beyond 0.1 (largest 0.857) and turns squares by up
+   to 44.47 degrees; of the tilted squares it pairs, 27 reverse their tilt, 12 meet an
+   upright square and 10 keep their sign, none of the 10 within 0.1 degree of its partner.
+   The packing lies nearer,
+   though not one to one, to the SQUISH and Gupta arrangement (T-116 and T-127: 34 squares
+   beyond 0.1, total squared displacement 5.21 against 19.61 for T-285) and to T-098 and
+   T-056 (36 beyond 0.1, 7.17). This lane's own tally: 144 and 55 here; T-285's house
+   witness 143 axis-parallel and 56 turned in 18 directions (32 at 44.218 degrees, 8 at
+   45.782, 16 single squares), 7 within 1 degree of upright. So a new arrangement relative
+   to every packing the record holds at 199 that this lane could measure, and not T-285's
+   packing re-certified. The optimal assignments share no tilt angle within 1e-4 degree
+   with any of them. Against T-285 the best symmetry's total squared displacement (19.61,
+   the identity) and the runner-up's (19.78) are within 1 percent: no symmetry is singled
+   out. Not
+   measured: T-193, whose packet retains at 199 a minimal polynomial and no poses (an
+   exact side of the packing the record listed best on 15 October 2026); and T-371, the
+   degree-5 algebraic realization of T-285's construction, 1.361468985e-99 below R, held
+   in a number field that measure_identity does not read and T-285's arrangement by its
+   own description.
+8. The algebraic side, a note (the bound does not rest on it). side-polynomial.json is 89
+   integers, leading coefficient first (450868486864896). devtools.check_exact_side_minpoly:
+   primitive (content 1), degree 88, irreducible over Q (degree-pattern certificate empty
+   after 4 primes); exactly one root in [14.61320987563144361, 14.61320987563144362]; p is
+   positive at the lower inner point and negative at S, so that root lies below S. This
+   lane's exact bisection: S - root lies in [1.561320987312e-73, 1.561320987805e-73], which
+   contains 1e-74 (root + 1). That the root is the side of a packing rests on
+   algebraic/n199.json, which this lane has not decided.
+9. packing-witness verify --rational-backend gmp on the witness file: verification_passed
+   true, 19,701 pairs, containment clearance 1e-74 equal to the least wall slack, and a
+   minimum_best_pair_gap equal as a rational to this lane's least margin. The project's own
+   program: not an independent check.
+10. The Kaggle figure. The issue's 14.613209875634229 (its digits stop there) less S is
+    2.785e-12, which rounds to the issue's 2.79E-12. The record's copy of the Kaggle
+    per-puzzle table (Roberto Ono's #984 evidence) gives 14.61320987563422946923 for team
+    OigaZhDn, 2026-10-31 15:51:55 UTC, 2.785854e-12 above S; its first 15 places are the
+    issue's figure. The record's transcription of #938's one comment (read 2026-11-09)
+    holds 14.6132098756, which is 3.144e-11 below S and cannot order them; this lane did
+    not read the comment itself. A side with no packing: that the new side refines the
+    same arrangement, as the issue says, cannot be checked against it.
+11. For the owner, not decided: the issue was filed by JoostdeWinter (id 31475448), the
+    account that owns the source repository. Commit 6cf4004f, which added the attachment,
+    names Joost de Winter <31475448+JoostdeWinter@users.noreply.github.com> as author and
+    committer at 2026-12-12T07:10:52Z, 3 minutes 15 seconds before the issue, with the
+    message "Add certificates for s(199), s(53), s(217), s(161) and s(188)" and the
+    trailers Co-Authored-By: Claude Opus 5.5 and Claude-Session. The issue names GPT-6.3
+    Astra (OpenAI) for the optimization and verification. This reviewer is Claude, so the
+    producer's tools and the reviewer share a system family at least in that commit. The
+    issue asks to keep T-285's credits (Evan Daniel, Doğa Özden and Joost de Winter);
+    (7) says the packing is not T-285's arrangement.
+
+Not yet read: every program and note of the folder (README.md, ISSUE.md, PROOF.md,
+SHA256SUMS, replay.sh, replay/), inputs/ and algebraic/ beyond their digests, and
+LICENSE-Evan-Daniel.txt. side-polynomial.json was read as data, for (8).

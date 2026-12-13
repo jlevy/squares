@@ -1,0 +1,157 @@
+{
+ "lane": "r1218",
+ "tests": 25,
+ "passed": 25,
+ "results": [
+  {
+   "id": "K0l",
+   "name": "case record: the verified exact_form is read, not the reported one above it",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "id": "K0l",
+   "name": "case record: a rational exact_form p/q is read exactly",
+   "ok": true,
+   "detail": "23/4"
+  },
+  {
+   "id": "K0l",
+   "name": "case record refused: a second verified_upper_bound block",
+   "ok": true,
+   "detail": "2 verified_upper_bound blocks, not one"
+  },
+  {
+   "id": "K0l",
+   "name": "case record refused: an exact_form that is not a rational (a surd)",
+   "ok": true,
+   "detail": "0 exact_form lines in verified_upper_bound, not one"
+  },
+  {
+   "id": "K0l",
+   "name": "case record refused: no exact_form in the block",
+   "ok": true,
+   "detail": "0 exact_form lines in verified_upper_bound, not one"
+  },
+  {
+   "id": "K0l",
+   "name": "case record refused: no verified_upper_bound block",
+   "ok": true,
+   "detail": "0 verified_upper_bound blocks, not one"
+  },
+  {
+   "id": "K0l",
+   "name": "witness: the side 13/2 is read exactly",
+   "ok": true,
+   "detail": "13/2"
+  },
+  {
+   "id": "K0l",
+   "name": "witness: the side '13/2' is read exactly",
+   "ok": true,
+   "detail": "13/2"
+  },
+  {
+   "id": "K0l",
+   "name": "witness: the side 6 is read exactly",
+   "ok": true,
+   "detail": "6"
+  },
+  {
+   "id": "K0l",
+   "name": "witness refused: two side lines",
+   "ok": true,
+   "detail": "not exactly one side line in the witness header"
+  },
+  {
+   "id": "K0l",
+   "name": "witness refused: no side line",
+   "ok": true,
+   "detail": "not exactly one side line in the witness header"
+  },
+  {
+   "id": "K0l",
+   "name": "witness refused: a side that is not a rational",
+   "ok": true,
+   "detail": "not exactly one side line in the witness header"
+  },
+  {
+   "id": "K0l",
+   "name": "half_up rounds 0.001479977652 to 0.00147998 at 8 places",
+   "ok": true,
+   "detail": "0.00147998"
+  },
+  {
+   "id": "K0l",
+   "name": "half_up rounds 0.0014799749 to 0.00147997 at 8 places",
+   "ok": true,
+   "detail": "0.00147997"
+  },
+  {
+   "id": "K0l",
+   "name": "controls program on synthetic files with matching figures: nothing unexpected",
+   "ok": true,
+   "detail": "rc=0 records=96 as_expected=70 probes=26 unexpected=0"
+  },
+  {
+   "id": "K0l",
+   "name": "every control K1 to K10 produced a record",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "K0l",
+   "name": "every must-refuse control on the synthetic files was refused",
+   "ok": true,
+   "detail": "must-refuse=31"
+  },
+  {
+   "id": "K0l",
+   "name": "K10: ten records, all reproduced or agreeing on the matching figures",
+   "ok": true,
+   "detail": "[True, True, True, True, True, True, True, True, True, True]"
+  },
+  {
+   "id": "K0l",
+   "name": "K10 subtracts the two sides exactly (6 - 5)",
+   "ok": true,
+   "detail": "{'exact': '1', 'truncated': '1.00000000', 'rounded': '1.00000000', 'sci_15': '1.00000000000000e+0', 'positive': True}"
+  },
+  {
+   "id": "K0l",
+   "name": "K10 through the L step: 99/20 + 1 - 5 = 19/20, 19 margins of 1/20, and R less the margin",
+   "ok": true,
+   "detail": "{'gain_exact_sci': '9.50000000000000e-1', 'gain_positive': True, 'margin_sci': '5.000000e-2', 'gain_over_margin': '1.90000e+1', 'through_equals_register_less_the_margin': True}"
+  },
+  {
+   "id": "K0l",
+   "name": "K10 at first contact: a margin of 0 gives no ratio",
+   "ok": true,
+   "detail": "{'gain_exact_sci': '1.00000000000000e+0', 'gain_positive': True, 'margin': '0', 'gain_over_margin': None}"
+  },
+  {
+   "id": "K0l",
+   "name": "K10 reports two figures written not to match as differences, not as failures",
+   "ok": true,
+   "detail": "probes=2 unexpected=0"
+  },
+  {
+   "id": "K0l",
+   "name": "K10: a case record that disagrees with the witness is unexpected, and the program exits 1",
+   "ok": true,
+   "detail": "rc=1 unexpected=3"
+  },
+  {
+   "id": "K0l",
+   "name": "K10: a base receipt whose side is not R - 1 is unexpected",
+   "ok": true,
+   "detail": "rc=1 unexpected=1"
+  },
+  {
+   "id": "K0l",
+   "name": "the module's own figures are restored after the synthetic runs",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "author_association": "NONE",
+ "body": "I request registration of this improvement for 199 squares.\n\nThe packing of 199 unit squares fits in a square of side 14.613209875631443615196639, rounding the exact rational side upward at 24 decimal places. The 12-place upper bound changes from 14.614689853284 (T-285) to 14.613209875632, a decrease of 0.00147998.\n\nThe search changed the staircase boundaries and the placement of rows of tilted squares. The configuration was refined by linearizing the separating-axis constraints and optimizing all angles and centres. The upper bound follows from the rational coordinates alone. No claim of global optimality is made.\n\nThe archived Kaggle per-puzzle figure for 199 is 14.613209875634229\u2026, reported for team OigaZhDn in https://github.com/jlevy/squares/issues/938#issuecomment-6751180855 without coordinates. The new side is smaller by 2.79E-12, which is consistent with a refinement of the same arrangement. No leaderboard rank is claimed.\n\nCertificate: https://github.com/JoostdeWinter/square-packing/blob/main/attachments/upper-199.zip\nIt contains rational/n199.cert (side, centres and half-angle tangents), the centre-basis witness witnesses/n-199.yaml, and an algebraic packing whose side has degree 88. Run python3 compare.py with Python 3.11 or newer.\n\nPlease retain the credits of T-285 (Evan Daniel, Do\u011fa \u00d6zden and Joost de Winter). Joost de Winter used GPT-6.3 Astra (OpenAI) for the optimization and verification.",
+ "comments": 0,
+ "created_at": "2026-12-12T07:14:07Z",
+ "html_url": "https://github.com/jlevy/squares/issues/1218",
+ "labels": [],
+ "number": 1218,
+ "state": "open",
+ "title": "registration requests(199) \u2264 14.613209875632 \u2014 smaller certified upper bound than T-285",
+ "updated_at": "2026-12-12T07:14:07Z",
+ "user": {
+  "id": 31475448,
+  "login": "JoostdeWinter"
+ }
+}

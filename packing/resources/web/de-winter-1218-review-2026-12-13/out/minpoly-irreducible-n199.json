@@ -1,0 +1,177 @@
+{
+  "method": "distinct-degree factorization modulo primes below 2^16 (gmpy2 Kronecker multiplication, numpy); degree-pattern certificate",
+  "degree": 88,
+  "content": 1,
+  "primes": [
+    {
+      "q": 40009,
+      "factor_count": 9,
+      "degrees": [
+        1,
+        5,
+        5,
+        8,
+        10,
+        10,
+        12,
+        13,
+        24
+      ],
+      "possible_left": 79,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40013,
+      "factor_count": 4,
+      "degrees": [
+        2,
+        2,
+        13,
+        71
+      ],
+      "possible_left": 6,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40031,
+      "factor_count": 6,
+      "degrees": [
+        2,
+        3,
+        11,
+        19,
+        20,
+        33
+      ],
+      "possible_left": 2,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40037,
+      "factor_count": 5,
+      "degrees": [
+        1,
+        5,
+        5,
+        9,
+        68
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40039,
+      "factor_count": 5,
+      "degrees": [
+        1,
+        1,
+        6,
+        10,
+        70
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40063,
+      "factor_count": 8,
+      "degrees": [
+        1,
+        1,
+        2,
+        4,
+        5,
+        11,
+        21,
+        43
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40087,
+      "factor_count": 6,
+      "degrees": [
+        1,
+        3,
+        9,
+        14,
+        23,
+        38
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40093,
+      "factor_count": 9,
+      "degrees": [
+        1,
+        1,
+        1,
+        1,
+        4,
+        10,
+        15,
+        18,
+        37
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40099,
+      "factor_count": 5,
+      "degrees": [
+        2,
+        4,
+        15,
+        33,
+        34
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40111,
+      "factor_count": 3,
+      "degrees": [
+        1,
+        12,
+        75
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40123,
+      "factor_count": 5,
+      "degrees": [
+        1,
+        1,
+        5,
+        7,
+        74
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    },
+    {
+      "q": 40127,
+      "factor_count": 4,
+      "degrees": [
+        1,
+        4,
+        11,
+        72
+      ],
+      "possible_left": 0,
+      "cpu_seconds": 0.0
+    }
+  ],
+  "skipped": [],
+  "possible_proper_factor_degrees": [],
+  "certificate_empty_after_primes": 4,
+  "irreducible_over_Q": true,
+  "cpu_seconds": 0.2
+}

@@ -1,0 +1,451 @@
+{
+ "lane": "r1214",
+ "tests": 74,
+ "passed": 74,
+ "results": [
+  {
+   "id": "K0h",
+   "name": "tangent form, grid 2 by 2 in side 2: six touching pairs, eight wall contacts",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0h",
+   "name": "centre-basis form, the same grid",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 6, 'overlap': 0} B={'bbox': 6, 'clip_zero': 0, 'clip_positive': 0} walls=0/8"
+  },
+  {
+   "id": "K0h",
+   "name": "the two forms of the grid are the same packing in the same order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "the half-angle tangent 1/2 gives the direction (3/5, 4/5)",
+   "ok": true,
+   "detail": "(Fraction(3, 5), Fraction(4, 5))"
+  },
+  {
+   "id": "K0h",
+   "name": "tangent form, 3-4-5 square corner on an edge, side 12/5: one touching pair, two wall contacts",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 1, 'overlap': 0} B={'bbox': 1, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0h",
+   "name": "centre-basis form, the same two squares",
+   "ok": true,
+   "detail": "VALID [] A={'strict': 0, 'touching': 1, 'overlap': 0} B={'bbox': 1, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0h",
+   "name": "the two forms of the 3-4-5 packing are the same packing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "tangent form, the 3-4-5 square moved 1e-40 into the edge: refused by A and B",
+   "ok": true,
+   "detail": "REFUSED ['overlap'] A={'strict': 0, 'touching': 0, 'overlap': 1} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 1} walls=0/1"
+  },
+  {
+   "id": "K0h",
+   "name": "t, -1/t, (1 + t)/(1 - t) and (t - 1)/(t + 1) give the same square exactly",
+   "ok": true,
+   "detail": "[True, True, True]"
+  },
+  {
+   "id": "K0h",
+   "name": "another tangent gives another square",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "the tangent -t gives the mirror image of the corners, another square",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "the basis (c, -s) gives the mirror image of the corners",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "the quarter-turned basis gives the same square",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "every tangent gives an exactly unit square",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "a tangent file with no comment line and with two is read alike",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "a gzipped tangent file is read as the plain one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "plain decimals are read as the rationals they denote",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0h",
+   "name": "sci_round rounds half away from zero where sci truncates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: zero denominator is refused by the reader",
+   "ok": true,
+   "detail": "zero denominator"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: nan is refused by the reader",
+   "ok": true,
+   "detail": "not a rational: 'nan'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: inf is refused by the reader",
+   "ok": true,
+   "detail": "not a rational: 'inf'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: exponent token is refused by the reader",
+   "ok": true,
+   "detail": "not a rational: '17e-1'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: row with two numbers is refused by the reader",
+   "ok": true,
+   "detail": "row 2: 2 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: row with four numbers is refused by the reader",
+   "ok": true,
+   "detail": "row 2: 4 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: header with one token is refused by the reader",
+   "ok": true,
+   "detail": "header with 1 tokens, not 'n S'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: header with three tokens is refused by the reader",
+   "ok": true,
+   "detail": "header with 3 tokens, not 'n S'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: header count not a natural number is refused by the reader",
+   "ok": true,
+   "detail": "the count in the header is not a natural number"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: header count a decimal is refused by the reader",
+   "ok": true,
+   "detail": "the count in the header is not a natural number"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: side zero is refused by the reader",
+   "ok": true,
+   "detail": "a side that is not positive"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: side negative is refused by the reader",
+   "ok": true,
+   "detail": "a side that is not positive"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: blank line after the header is refused by the reader",
+   "ok": true,
+   "detail": "row 2: 1 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: blank last line is refused by the reader",
+   "ok": true,
+   "detail": "row 3: 1 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: comment line after the header is refused by the reader",
+   "ok": true,
+   "detail": "row 2: 2 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: trailing text is refused by the reader",
+   "ok": true,
+   "detail": "row 3: 1 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: no final newline is refused by the reader",
+   "ok": true,
+   "detail": "the file does not end with a newline"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: two spaces between numbers is refused by the reader",
+   "ok": true,
+   "detail": "row 2: 4 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: a tab between numbers is refused by the reader",
+   "ok": true,
+   "detail": "row 2: 2 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: a leading space is refused by the reader",
+   "ok": true,
+   "detail": "row 2: 4 tokens, not 'x y t'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: carriage returns is refused by the reader",
+   "ok": true,
+   "detail": "not a rational: '12/5\\r'"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: no header at all is refused by the reader",
+   "ok": true,
+   "detail": "no header line"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: an empty file is refused by the reader",
+   "ok": true,
+   "detail": "the file does not end with a newline"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: zero denominator is refused by the reader",
+   "ok": true,
+   "detail": "zero denominator"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: NaN is refused by the reader",
+   "ok": true,
+   "detail": "not a rational: '.nan'"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: missing coordinate is refused by the reader",
+   "ok": true,
+   "detail": "line 27: expected the center of square 2"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: three coordinates is refused by the reader",
+   "ok": true,
+   "detail": "line 27: expected the center of square 2"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: missing basis is refused by the reader",
+   "ok": true,
+   "detail": "square 2: center or basis is missing"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: missing center is refused by the reader",
+   "ok": true,
+   "detail": "square 2: center or basis is missing"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: zero basis is refused by the reader",
+   "ok": true,
+   "detail": "a zero direction"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: unquoted coordinates is refused by the reader",
+   "ok": true,
+   "detail": "line 27: expected the center of square 2"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: second side is refused by the reader",
+   "ok": true,
+   "detail": "line 10: 'side' given twice"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: unexpected header line is refused by the reader",
+   "ok": true,
+   "detail": "line 9: unexpected header line '  tolerance: 1e-9'"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: another representation is refused by the reader",
+   "ok": true,
+   "detail": "header 'representation' is 'corners', not 'center-basis'"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: another origin is refused by the reader",
+   "ok": true,
+   "detail": "header 'origin' is 'container-center', not 'lower-left'"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: another scalar kind is refused by the reader",
+   "ok": true,
+   "detail": "header 'kind' is 'decimal', not 'rational'"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: square id out of sequence is refused by the reader",
+   "ok": true,
+   "detail": "line 26: expected the id of square 2"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: side zero is refused by the reader",
+   "ok": true,
+   "detail": "a side that is not positive"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: square_size not 1 is refused by the reader",
+   "ok": true,
+   "detail": "square_size is not 1"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: count not a natural number is refused by the reader",
+   "ok": true,
+   "detail": "n is not a natural number"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: trailing line is refused by the reader",
+   "ok": true,
+   "detail": "line 29: expected the id of square 3"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: no final newline is refused by the reader",
+   "ok": true,
+   "detail": "the file does not end with a newline"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: no squares block is refused by the reader",
+   "ok": true,
+   "detail": "no squares block"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: a declared count that differs from the number of squares is refused by the count",
+   "ok": true,
+   "detail": "REFUSED ['count'] A={'strict': 0, 'touching': 1, 'overlap': 0} B={'bbox': 1, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0i",
+   "name": "basis: a declared count that differs from the number of squares is refused by the count",
+   "ok": true,
+   "detail": "REFUSED ['count'] A={'strict': 0, 'touching': 1, 'overlap': 0} B={'bbox': 1, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0i",
+   "name": "tangent: an expected count that differs is refused by the count",
+   "ok": true,
+   "detail": "REFUSED ['count'] A={'strict': 0, 'touching': 1, 'overlap': 0} B={'bbox': 1, 'clip_zero': 0, 'clip_positive': 0} walls=0/2"
+  },
+  {
+   "id": "K0j",
+   "name": "centre-basis form, a basis scaled larger by 1e-40: NOT_UNIT",
+   "ok": true,
+   "detail": "REFUSED ['shape', 'wall', 'overlap'] A={'strict': 0, 'touching': 0, 'overlap': 1} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 1} walls=1/1"
+  },
+  {
+   "id": "K0j",
+   "name": "centre-basis form, a basis scaled smaller by 1e-40: NOT_UNIT",
+   "ok": true,
+   "detail": "REFUSED ['shape'] A={'strict': 1, 'touching': 0, 'overlap': 0} B={'bbox': 1, 'clip_zero': 0, 'clip_positive': 0} walls=0/1"
+  },
+  {
+   "id": "K0j",
+   "name": "centre-basis form, a basis (3/5, 4/5 + 1e-40): NOT_UNIT",
+   "ok": true,
+   "detail": "REFUSED ['shape', 'wall', 'overlap'] A={'strict': 0, 'touching': 0, 'overlap': 1} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 1} walls=1/1"
+  },
+  {
+   "id": "K0j",
+   "name": "centre-basis form, a lone square with basis (1 - 1e-40, 0): refused by shape alone",
+   "ok": true,
+   "detail": "REFUSED ['shape'] A={'strict': 0, 'touching': 0, 'overlap': 0} B={'bbox': 0, 'clip_zero': 0, 'clip_positive': 0} walls=0/0"
+  },
+  {
+   "id": "K0k",
+   "name": "check program on synthetic files: VALID, both forms the same packing, both decimals the ceiling",
+   "ok": true,
+   "detail": "rc=0"
+  },
+  {
+   "id": "K0k",
+   "name": "controls program on synthetic files: nothing unexpected",
+   "ok": true,
+   "detail": "rc=0 records=90 as_expected=60 probes=30 unexpected=0"
+  },
+  {
+   "id": "K0k",
+   "name": "every must-refuse control on the synthetic files was refused",
+   "ok": true,
+   "detail": "must-refuse=31"
+  },
+  {
+   "id": "K0k",
+   "name": "every control K1 to K10 produced a record",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "id": "K0k",
+   "name": "K9 restated the turned square twice and both were accepted",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "id": "K0k",
+   "name": "K10 subtracts the two sides exactly (6 - 5 on the synthetic files)",
+   "ok": true,
+   "detail": "1"
+  }
+ ]
+}
