@@ -1,0 +1,35 @@
+{
+ "program": "r1224_sample.py premises",
+ "field": {
+  "name": "k3-scaled-161.json.gz",
+  "sha256": "7f7313de2b90eb8098d429c426db08a52fc312217950382846c3725c2a22da50",
+  "raw_sha256": "191b99ce01df48cbc17e211d5c7c282c35a84395cd3be127747edb4ce7fce024"
+ },
+ "premises": {
+  "n": 161,
+  "side": "128655784261/10000000000",
+  "rows": 9288,
+  "rows_outside_board": 0,
+  "rows_without_positive_area": 0,
+  "rows_without_positive_mass": 0,
+  "sum_of_row_masses": "161",
+  "declared_total": "161",
+  "sum_equals_declared": true,
+  "n_minus_total": "0",
+  "total_below_n": false,
+  "n_as_claimed": true,
+  "side_as_claimed": true,
+  "ok": false
+ },
+ "measure": {
+  "distinct_rectangles": 64944,
+  "inside_board": true,
+  "densities_positive": true,
+  "total": "161",
+  "total_equals_declared": true,
+  "symmetric_under_eight_maps": true,
+  "ok": true
+ },
+ "ok": false,
+ "cpu": 4.05
+}

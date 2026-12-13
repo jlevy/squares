@@ -1,0 +1,245 @@
+[
+ {
+  "n": 161,
+  "board_side": "128655784261/10000000000",
+  "board_side_float": 12.8655784261,
+  "side_below_22_5": true,
+  "field_sha256": "dc12a8fea3671c792555ad458a92f7216b6498b9e6d5c70ea590d7dff4780039",
+  "status": "DECIDED",
+  "cells": 576,
+  "verdicts": {
+   "DECIDED": 576
+  },
+  "leaves": 174852,
+  "leaves_by_level": [
+   171874,
+   2853,
+   121,
+   4,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "boxes": 11331818,
+  "least_accepted_bound": 1.0000000019422104,
+  "cpu_bnb_s": 1452.4,
+  "wall_s": 597.0,
+  "compare_identical_except_cpu": null,
+  "leaves_ok": true,
+  "distinct_bins": 864,
+  "largest_z": "7/10000",
+  "cover_exact": true,
+  "cover_gaps": 0,
+  "cover_cpu_s": 4.3,
+  "cover_drop": {
+   "file": "cover-drop-161-0-0-0.json",
+   "dropped": "0,0,0",
+   "covered": false,
+   "gaps": 65536
+  },
+  "K5_holds": true,
+  "K5_rows": 120,
+  "K6_holds": true,
+  "K6_poses": 1728,
+  "K6_least_exact_minus_estimate": [
+   1.464772840913561e-11,
+   "core:15,8:0"
+  ],
+  "K6_largest_exact_minus_estimate": [
+   1.8189464612666745e-11,
+   "core:21,21:0"
+  ],
+  "least_core_exact": 1.0000524780829882,
+  "least_unit_r1185": {
+   "capture_float": 1.0017525331234973,
+   "x": "123655784261/10000000000",
+   "y": "2397754559168133/281474976710656",
+   "t": "0"
+  },
+  "K1": {
+   "levels": 8,
+   "cell": "8,23",
+   "phi": "249203392237579/250000000000000",
+   "status": "REFUTED",
+   "boxes": 105028,
+   "cpu_bnb_s": 1.9,
+   "exact_capture_float": 0.9984017078037406
+  },
+  "K2": {
+   "levels": 2,
+   "padded_cell": "23,8",
+   "status": "REFUTED",
+   "boxes": 11834,
+   "cpu_bnb_s": 0.6,
+   "exact_capture_float": 0.9810098577504626
+  },
+  "K3": {
+   "r1185_status": "PREMISES_FAIL",
+   "premises_ok": false
+  }
+ },
+ {
+  "n": 188,
+  "board_side": "346640057/25000000",
+  "board_side_float": 13.86560228,
+  "side_below_22_5": true,
+  "field_sha256": "84c8219ae6fcb2985db33abca8fc823d3954c429bbc92b0cb9ea8238862ecdd9",
+  "status": "DECIDED",
+  "cells": 676,
+  "verdicts": {
+   "DECIDED": 676
+  },
+  "leaves": 211398,
+  "leaves_by_level": [
+   203764,
+   7412,
+   158,
+   64,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "boxes": 14116961,
+  "least_accepted_bound": 1.0000000035236642,
+  "cpu_bnb_s": 1870.0,
+  "wall_s": 796.5,
+  "compare_identical_except_cpu": null,
+  "leaves_ok": true,
+  "distinct_bins": 1128,
+  "largest_z": "7/10000",
+  "cover_exact": true,
+  "cover_gaps": 0,
+  "cover_cpu_s": 5.0,
+  "cover_drop": {
+   "file": "cover-drop-188-0-0-0.json",
+   "dropped": "0,0,0",
+   "covered": false,
+   "gaps": 65536
+  },
+  "K5_holds": true,
+  "K5_rows": 120,
+  "K6_holds": true,
+  "K6_poses": 2028,
+  "K6_least_exact_minus_estimate": [
+   1.737258606671556e-11,
+   "core:21,17:0"
+  ],
+  "K6_largest_exact_minus_estimate": [
+   2.1373510002210488e-11,
+   "core:23,23:2"
+  ],
+  "least_core_exact": 1.0000207398181435,
+  "least_unit_r1185": {
+   "capture_float": 1.000875899140701,
+   "x": "5275462905630797/562949953421312",
+   "y": "5275495316186597/562949953421312",
+   "t": "91/80000"
+  },
+  "K1": {
+   "levels": 2,
+   "cell": "9,9",
+   "phi": "499124100859299/500000000000000",
+   "status": "REFUTED",
+   "boxes": 200570,
+   "cpu_bnb_s": 27.9,
+   "exact_capture_float": 0.9991225664606895
+  },
+  "K2": {
+   "levels": 2,
+   "padded_cell": "25,25",
+   "status": "REFUTED",
+   "boxes": 2936,
+   "cpu_bnb_s": 0.0,
+   "exact_capture_float": 0.9194050920491634
+  },
+  "K3": {
+   "r1185_status": "PREMISES_FAIL",
+   "premises_ok": false
+  }
+ },
+ {
+  "n": 217,
+  "board_side": "743259/50000",
+  "board_side_float": 14.86518,
+  "side_below_22_5": true,
+  "field_sha256": "74664c46d94026ebbd348e00f06868f0e54debd06a513fd841d07abd1ae0d32e",
+  "status": "DECIDED",
+  "cells": 784,
+  "verdicts": {
+   "DECIDED": 784
+  },
+  "leaves": 255192,
+  "leaves_by_level": [
+   238226,
+   12512,
+   2372,
+   2078,
+   4,
+   0,
+   0,
+   0,
+   0
+  ],
+  "boxes": 16931800,
+  "least_accepted_bound": 1.0000000006371967,
+  "cpu_bnb_s": 2236.6,
+  "wall_s": 697.7,
+  "compare_identical_except_cpu": true,
+  "leaves_ok": true,
+  "distinct_bins": 1901,
+  "largest_z": "7/10000",
+  "cover_exact": true,
+  "cover_gaps": 0,
+  "cover_cpu_s": 6.0,
+  "cover_drop": {
+   "file": "cover-drop-217-8-27-0.json",
+   "dropped": "8,27,0",
+   "covered": false,
+   "gaps": 65536
+  },
+  "K5_holds": true,
+  "K5_rows": 120,
+  "K6_holds": true,
+  "K6_poses": 2352,
+  "K6_least_exact_minus_estimate": [
+   2.0235428343472758e-11,
+   "core:19,15:1"
+  ],
+  "K6_largest_exact_minus_estimate": [
+   2.4874479838100458e-11,
+   "core:25,25:0"
+  ],
+  "least_core_exact": 1.0000095010021832,
+  "least_unit_r1185": {
+   "capture_float": 1.0001942859459818,
+   "x": "593257579124097/70368744177664",
+   "y": "5287410540608531/373454690450000",
+   "t": "32697/80000"
+  },
+  "K1": {
+   "levels": 2,
+   "cell": "8,27",
+   "phi": "7810649276253/7812500000000",
+   "status": "NOT_DECIDED",
+   "boxes": 26496,
+   "cpu_bnb_s": 1.3,
+   "exact_capture_float": 0.9998815256211302
+  },
+  "K2": {
+   "levels": 2,
+   "padded_cell": "4,27",
+   "status": "REFUTED",
+   "boxes": 28700,
+   "cpu_bnb_s": 1.3,
+   "exact_capture_float": 0.9985088908867044
+  },
+  "K3": {
+   "r1185_status": "PREMISES_FAIL",
+   "premises_ok": false
+  }
+ }
+]
