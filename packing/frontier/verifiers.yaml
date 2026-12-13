@@ -10,7 +10,7 @@ softschema:
 # the rendered view. `devtools.backfill_verifier_relation` fills `verifiers` from replay
 # commands, packets and digests, audits the relation, and prints what it cannot decide.
 
-last_reviewed: '2026-12-10'
+last_reviewed: '2026-12-13'
 verifiers:
   - id: V-evand-verify-exact
     program: verify_exact.py
@@ -12905,3 +12905,228 @@ verifiers:
           before opening the source; post-freeze table/log/grid readers ran after reading
           source files, so clean_room is false for the combined suite.
     note: Receipts and frozen digests in packing/resources/web/li-1114-response-review-2026-12-11/.
+  - id: V-de-winter-1224-review-exact
+    program: r1224_field.py, r1224_exact.py, r1224_sample.py, r1224_receipts.py, r1224_cover.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: premises
+    summary: >-
+      Exact rational Python 3.14 standard-library premise, leaf-digest, tangent-bin, cover,
+      and unit-square/core clipping programs for issues 1224 and 1225
+      (JoostdeWinter/square-packing at 97eaa74b). Independently decides exact density
+      premises (in-board, positive mass, exact total below n, D4 symmetry), recomputes
+      every cell's leaf SHA-256 and exact bin rule, decides the exact cover of the reduced
+      pose space with zero gaps, and checks K5/K6 exact captures and K1-K4 negative
+      controls alongside V-de-winter-1185-review-slit-bnb.
+    source:
+    - packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_field.py
+    - packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_exact.py
+    - packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_sample.py
+    - packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_receipts.py
+    - packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_cover.py
+    independence_record: docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md
+    note: >-
+      Receipts in packing/resources/web/de-winter-1224-review-2026-12-13/out/,
+      packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/,
+      and packing/resources/web/de-winter-1225-review-2026-12-13/out/. Shares no code with
+      the producer's wrappers; each leaf's box bound rests on V-de-winter-1185-review-slit-bnb.
+  - id: V-park-1226-review-decide
+    program: r1226_decide_v2.c + r1226_decide_v2.py + r1226_premises.py + r1226_exact.py + r1226_supp.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - C
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room exact-__int128 C11 and Python 3.14 verifier for David Park's issue 1226
+      lower bounds at n = 30 (Revision 1 side 11789/2000 and Revision 2 side 7369/1250),
+      written blind from the submission's PDF mathematical specifications before any
+      submission .py or .cpp file was read. Decides exact rational premises and D4
+      expansion, exact angular cover contiguity past sqrt(2) - 1, exact integer edge-line
+      intersections and Brunn-Minkowski triangle PSD certification across all 3,423 and
+      4,473 angular intervals (34,620,111 and 47,144,521 nodes, zero failures), all four
+      supplementary results, and controls K0-K8.
+    source:
+    - packing/resources/web/park-1226-review-2026-12-13/programs/r1226_premises.py
+    - packing/resources/web/park-1226-review-2026-12-13/programs/r1226_exact.py
+    - packing/resources/web/park-1226-review-2026-12-13/programs/r1226_decide_v2.c
+    - packing/resources/web/park-1226-review-2026-12-13/programs/r1226_decide_v2.py
+    - packing/resources/web/park-1226-review-2026-12-13/programs/r1226_supp.py
+    independence_record: docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google DeepMind)
+        setting: "blind Stage 4 mathematical and computational review lane r1226 (think-kk7y), tbd-strong-max, maximum reasoning"
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written and executed across both certificates before opening any .py or .cpp file
+          in either archive; distinct AI system family (Gemini vs ChatGPT/OpenAI disclosed
+          in issue 1226, finding F8). Shares only the mathematical reduction (common
+          octagon plus 2D Brunn-Minkowski triangle PSD bound) and certificate JSON files.
+    note: Receipts in packing/resources/web/park-1226-review-2026-12-13/out/.
+  - id: V-karakus-1228-source-verify
+    program: verify.sh + verify.py + finite.py + periodic.py + geometry.py + coverage.cpp + wall.cpp
+    author: Hakan Karakuş
+    provenance: external
+    language:
+    - C++
+    - Python
+    methods:
+    - exact-algebraic
+    - interval-certified
+    role: decides
+    summary: >-
+      External Apache-2.0 verification suite of Hakkush-07/square-packing (issue 1228):
+      rebuilds inputs.txt, verifies all 15 finite rectangle measures in coverage.cpp
+      (adapted from Joost de Winter's gram.cpp at coordinate scale 2^-30 and mass scale
+      2^-48), checks symmetry, strip mass, savings, and wall envelope of field8.txt and
+      field16.txt, runs wall.cpp on Section 5's first-moment inequality for small tilts
+      (0 <= q <= 1/100), and decides the periodic corner and wall tile tests for k >= 12
+      and k >= 16.
+    source:
+    - packing/resources/web/karakus-1228-review-2026-12-13/README.md
+    - packing/resources/web/karakus-1228-review-2026-12-13/out/custody-pins-1228.json
+    versions:
+    - sha256: d85431b61ec571cdd184acb0949b6fde2c1b874dbfb60a8984d44e20b5b138aa
+      revision: f87a04859c27c63857464c8253254f3d59316ed0
+      note: >-
+        coverage.cpp (14,361 bytes) alongside wall.cpp (SHA-256
+        9c503803063067c622c56dca2f4df4c4fadfb150e791957a738c4f40f0e514a5), periodic.py
+        (d227eb0ad5d01ebdc97e34a1cc83d818d219784733ae6f3e6f54e890bbdcadf3), finite.py
+        (a6c2bd3d8a24b80a5fc23e41e608fcdaaab8ba6ab583c6b389c2bf0f1bc777e3), geometry.py
+        (2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e), and verify.py
+        (b7e8e26c1842001cf713f304ec81ae11f98df96d21f71afcdc7f1b0a52bedb6a) at
+        Hakkush-07/square-packing@f87a04859c27c63857464c8253254f3d59316ed0 (Apache-2.0),
+        replayed offline in out/source-replay.log.
+  - id: V-karakus-1228-review-data
+    program: r1228_data.py, r1228_assemble.py, r1228_r1185_adapt.py, r1228_register.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: premises
+    summary: >-
+      Blind Stage 4 clean-room exact rational Python 3.14 programs for issue 1228: decide
+      M2-M5 premises of all 15 finite measures, adapt each measure (with exact padding or
+      cropping) for V-de-winter-1185-review-slit-bnb, decide P1/P2/P6/P7 exact array
+      symmetry, reversal, strip mass, savings sigma_8 and sigma_16, wall envelope B,
+      assembled board totals, integrality, and all 39 derived entries, with 85/85
+      self-tests.
+    source:
+    - packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_data.py
+    - packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_assemble.py
+    - packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_r1185_adapt.py
+    - packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_register.py
+    independence_record: docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md
+    note: >-
+      Receipts in packing/resources/web/karakus-1228-review-2026-12-13/out/ and
+      out-validation-2026-12-13/. Frozen before opening any program of the source; distinct
+      AI system family (Claude vs ChatGPT/Codex disclosed in issue 1228, finding F13).
+  - id: V-de-winter-1222-review-derive
+    program: r1222_derive.py + r1222_selftest.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Blind Stage 4 clean-room exact rational and quadratic-surd Python 3.14 derivation
+      verifier for issue 1222 (JoostdeWinter/square-packing at 97eaa74b). Decides every
+      deletion (t = 0) and one-layer integer-border (t = 1, m = n + 2k + 1) row directly
+      from the case records and T-375/T-367 premises on main, preserves strict and
+      non-strict signs, checks all bounds against both lower lanes and verified upper
+      bounds, passes 17/17 self-tests and 3/3 negative controls.
+    source:
+    - packing/resources/web/de-winter-1222-review-2026-12-13/programs/r1222_derive.py
+    - packing/resources/web/de-winter-1222-review-2026-12-13/programs/r1222_selftest.py
+    independence_record: docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: "blind Stage 4 mathematical review lane r1228 (think-5rod), tbd-strong-max, maximum reasoning"
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Frozen and executed before opening lower-derived-21.zip (amended before the
+          findings freeze for T-367's relation at n = 27 while still blind to the archive);
+          distinct AI system family (Claude vs GPT-6.3 Astra / OpenAI disclosed in issue
+          1222, finding F8).
+    note: Receipts in packing/resources/web/de-winter-1222-review-2026-12-13/out/.
+  - id: V-de-winter-1227-review-audit
+    program: r1227_orbits.py, r1227_cover.py, r1227_paths.py, r1227_corner.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Blind Stage 4 clean-room exact rational Python 3.14 checkers for the independently
+      decided components of issue 1227 (s(20) = 5): decide the base 22-mark Bentz cover
+      over all rotations on [0, 5]^2 (and quarter-turn blue cover), the 53,361-pair /
+      6,787-orbit D4 census with Burnside cross-check and 76 least-in-orbit keys, all 58
+      five-tile path steps (41 path branches and 17 steps inside 8 mixed branches) on the
+      65 supplied enclosures, and all 38 numeric inequalities and untransposed table of
+      corner/Proof.md. Does not re-implement the ~3,000-line C++ enclosure propagation,
+      grid certificates, or 16 geometric closures (finding F7).
+    source:
+    - packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_orbits.py
+    - packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_cover.py
+    - packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_paths.py
+    - packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_corner.py
+    independence_record: docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Claude (Anthropic)
+        setting: "blind Stage 4 mathematical and computational review lane r1227 (think-uu1r), tbd-strong-max, maximum reasoning"
+      overlaps_producer:
+        extent: system-family
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Frozen and executed before opening any source program, audit note, or log.
+          Issue 1227 states the proof and software were produced with GPT-6.3 Astra
+          (OpenAI) while the producer's replay and audit used Claude (Anthropic), so this
+          reviewer shares a system family with the producer's auditor though not with the
+          producer (finding F8).
+    note: Receipts in packing/resources/web/de-winter-1227-review-2026-12-13/out/.

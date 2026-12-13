@@ -83,13 +83,33 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/18.html": (
-        400_000,
+        450_000,
         (
             "Complete n=18 certificate record; prepared HTML measured 326,548 bytes before "
-            "T-356 and T-358 were registered, and 360,136 bytes in hosted run 47785501977 "
-            "on 7 December 2026 once both exclusions joined the case page, past 350,000. "
-            "The ceiling moves to 400,000 as a measured choice, leaving 39,864 bytes of "
+            "T-356 and T-358 were registered, 360,136 bytes in hosted run 47785501977 on 7 "
+            "December 2026 once both exclusions joined the case page, and 413,293 bytes "
+            "locally on 13 December 2026 once T-396 (#1222) joined the verified lower lane, "
+            "past 400,000. The ceiling moves to 450,000 as a measured choice, leaving "
+            "36,707 bytes of headroom; its timing was not re-measured."
+        ),
+    ),
+    "cases/20.html": (
+        350_000,
+        (
+            "Complete n=20 certificate and restricted-orientation history plus the T-397 "
+            "(#1227, V0/C1) reported optimality section; prepared HTML measures 308,474 "
+            "bytes locally on 13 December 2026, past the 300,000 record ceiling. The "
+            "ceiling moves to 350,000 as a measured choice, leaving 41,526 bytes of "
             "headroom; its timing was not re-measured."
+        ),
+    ),
+    "cases/304.html": (
+        350_000,
+        (
+            "Full house history plus the T-395 (#1228) half-integer lower-bound intake "
+            "section; prepared HTML measures 303,720 bytes locally on 13 December 2026, "
+            "past the 300,000 record ceiling. The ceiling moves to 350,000 as a measured "
+            "choice, leaving 46,280 bytes of headroom; its timing was not re-measured."
         ),
     ),
     "cases/237.html": (
@@ -477,7 +497,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-180.html": (
-        625_000,
+        675_000,
         (
             "The closed form's result, its scope of 264 counts and prepared math measure "
             "341,524 bytes, and 402,418 on 22 October 2026, when its register list on those "
@@ -508,8 +528,21 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "preserving the complete result chain. On 7 December 2026, hosted run "
             "47785501977 (overview job 146515132492) measures 579,127 bytes once T-355 "
             "through T-361 are listed, past 575,000, so the ceiling moves to 625,000 as a "
-            "measured choice, leaving 45,873 bytes of room. This is a byte measurement "
-            "only; the timing remains owed under think-v4me."
+            "measured choice, leaving 45,873 bytes of room. On 13 December 2026, once "
+            "T-392 through T-397 join the register, the page measures 630,213 bytes "
+            "locally, past 625,000, so the ceiling moves to 675,000 as a measured choice, "
+            "leaving 44,787 bytes of room. This is a byte measurement only; the timing "
+            "remains owed under think-v4me."
+        ),
+    ),
+    "result/t-395.html": (
+        350_000,
+        (
+            "Broad 41-count half-integer lower-bound scope history and prepared exact "
+            "bounds measure 304,804 bytes locally on 13 December 2026, past the 300,000 "
+            "default result ceiling; the ceiling moves to 350,000 as a measured choice, "
+            "leaving 45,196 bytes of headroom. Byte measurement only; timing is owed under "
+            "think-v4me."
         ),
     ),
     "result/t-068.html": (

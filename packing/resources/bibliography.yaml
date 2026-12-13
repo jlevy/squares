@@ -7094,6 +7094,176 @@ sources:
       5.565, T-391, V3/C3, same-implementation) in
       docs/project/reviews/review-2026-12-11-li-1114-response.md (receipts in
       web/li-1114-response-review-2026-12-11/).
+  - key: '[de Winter n38 lower 2026-12-12]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: independent
+    credit: de Winter after Hosono
+    ai_assistance:
+      sentence: >-
+        The issue and README state that GPT-6.3 Astra (OpenAI Codex) did the search and
+        verification under Joost de Winter’s direction, while Claude prepared the commits.
+      marker: GPT-6.3 Astra
+      anchor: T-392
+    note: >-
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (added in
+      f64ace07, 2026-12-12T20:07:41Z; listed in attachments/SHA256SUMS at 77fc824 under the
+      repository's MIT licence), attachments/SquareMath-s38-6.58.zip (1,259,238 bytes,
+      SHA-256 c29fa4b54c77ddd6ef582d5da0db40a2cba9858efceec24b1d2cddef5b604547), reported in
+      jlevy/squares#1225: proves s(38) > 329/50 = 6.58 via a reweighted D4-symmetric
+      rectangle density (664 rows, 5,288 distinct rectangles, total mass 38 - 10^-9),
+      superseding its bundled 131577/20000 = 6.57885 baseline in the same filing and
+      raising T-375's 65779/10000 by 21/10000. Confirmed at V3/C3 (T-392,
+      same-implementation replay on V-de-winter-1185-review-slit-bnb with independent exact
+      premises, bin rules, leaf digests, cover, and K7 mass-scaling control) in
+      docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md (receipts in
+      web/de-winter-1225-review-2026-12-13/).
+  - key: '[de Winter eight lower 2026-12-12]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: independent
+    credit: de Winter after Hosono
+    ai_assistance:
+      sentence: >-
+        The author states that GPT-6.3 Astra (OpenAI Codex) assisted the search, proofs,
+        and programs under Joost de Winter’s direction, while Claude prepared the commits.
+      marker: GPT-6.3 Astra
+      anchor: T-393
+    note: >-
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (added in
+      290d24c0, 2026-12-12T15:52:21Z, MIT licence), attachments/eight-lower-bounds.zip
+      (2,874,872 bytes, SHA-256
+      93120484bd110a91fc5e7d7829970f88caa0d0cac57e169b577da1730289cfdb), reported in
+      jlevy/squares#1224 (superseding and folding same-day unreviewed #1219, #1220, and
+      #1221): eight strict lower bounds via D4-symmetric rectangle densities — s(53) >
+      76414514997/10000000000, s(55) > 7746855803/1000000000, s(56) >
+      78210940767/10000000000, s(57) > 78878343113/10000000000, s(58) > 7951799/1000000,
+      s(161) > 128655784261/10000000000, s(188) > 346640057/25000000, and s(217) >
+      743259/50000. All 8/8 counts are whole-board DECIDED on
+      V-de-winter-1185-review-slit-bnb (53, 55-58 in Stage 4 review; 161, 188, 217 in
+      validation addendum think-35wp/think-u5ps) with independent exact premises, bin
+      rules, leaf digests, exact covers, and K1-K6 controls (T-393, V3/C3,
+      same-implementation), in
+      docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md (receipts in
+      web/de-winter-1224-review-2026-12-13/).
+  - key: '[Park n30 lower 2026-12-13]'
+    authors:
+    - Park
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-13'
+    lineage: independent
+    credit: Park after Hosono, de Winter
+    ai_assistance:
+      sentence: >-
+        The issue declares that David Park initiated and directed the investigation while
+        ChatGPT developed the computational methods, mathematical arguments, verification
+        code, and drafts.
+      marker: ChatGPT
+      anchor: T-394
+    note: >-
+      David Park (davidpark7500-code, @davidwilliamp), jlevy/squares#1226 (2026-12-12 body
+      with Thirty-Squares-Public.zip, 528,621 bytes, SHA-256
+      fd80ed4ba1dc24e2024cdb5dc07bf12cc14a929d41e58da1ab8584511ecb8d7b for Revision 1
+      s(30) > 11789/2000 = 5.8945; and 2026-12-13 comment 7664692116 with
+      Frontier-30-58952.zip, 235,112 bytes, SHA-256
+      7864ad7a0a9b37a3ed670387b8bed65f879f3082610e670c2f1d9edbbdac6f38 for Revision 2
+      s(30) > 7369/1250 = 5.8952, superseding Revision 1 and raising T-375 by +0.00180999;
+      plus four independently verified supplementary results). Both archives carry upstream
+      MIT notices and await an explicit licence covering Park's newly authored files
+      (finding F2; zero submission files copied). Confirmed at V3/C3 by blind cross-family
+      clean-room exact-__int128 re-implementation (V-park-1226-review-decide, Gemini vs
+      ChatGPT) and isolated offline producer replays (T-394) in
+      docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md (receipts in
+      web/park-1226-review-2026-12-13/).
+  - key: '[Karakuş half-integer lower 2026-12-12]'
+    authors:
+    - Karakuş
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: independent
+    credit: Karakus after Hosono, de Winter
+    ai_assistance:
+      sentence: >-
+        The issue states that ChatGPT and Codex assisted with the mathematics,
+        implementation, verification, and writing under Hakan Karakuş’s direction.
+      marker: ChatGPT and Codex
+      anchor: T-395
+    note: >-
+      Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0 (2026-12-12,
+      Apache-2.0 code and Lean source, CC BY 4.0 paper, MIT notices for Hosono and de
+      Winter), reported in jlevy/squares#1228: paper how-little-can-half-a-unit-cost, 15
+      finite rectangle measures (all 15/15 independently decided clean-room on
+      V-de-winter-1185-review-slit-bnb across Stage 4 and think-tjm1 validation), periodic
+      corner-and-wall densities field8.txt and field16.txt proving s(k^2 + k - 5) > k + 1/2
+      for all k >= 6 (sharp at k = 6 with s(37) > 13/2) and > L + 1/(84L) for k >= 16, and
+      39 improved register counts (13 measures plus 26 derived via theorem, deletion, and
+      integer borders). Confirmed at V3/C3 (T-395: 15/15 finite measures independently
+      re-implemented; k >= 12 periodic/wall checks replayed with producer's verify.sh
+      pending think-t4at; Lean 4.36.0 read only pending think-iie2) in
+      docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md (receipts in
+      web/karakus-1228-review-2026-12-13/).
+  - key: '[de Winter derived lower 2026-12-12]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: builds-on-project
+    credit: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu, Levy
+    short_credit: de Winter after wlo2, Li et al.
+    ai_assistance:
+      sentence: >-
+        The issue states that GPT-6.3 Astra (OpenAI) performed the derivation and
+        verification under Joost de Winter’s direction.
+      marker: GPT-6.3 Astra
+      anchor: T-396
+    note: >-
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (added in
+      15ea4eb7, 2026-12-12T06:37:30Z, MIT licence), attachments/lower-derived-21.zip (5,082
+      bytes, SHA-256 355b90ded1069c289e2e56e657eed79543cc53b2748005cb2587d90f7e2f5df0),
+      reported in jlevy/squares#1222: closes the verified lower-bound lane under deletion
+      monotonicity (t = 0) and one-layer integer borders (t = 1, m = n + 2k + 1) from V3/C3
+      premises T-375 and T-367 (21 rows verified; row 127 superseded by T-395, leaving 20
+      active counts raising the verified lower lane only). Independently verified in exact
+      rational and surd arithmetic (T-396, V3/C3) in
+      docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md (receipts in
+      web/de-winter-1222-review-2026-12-13/).
+  - key: '[de Winter s20 claim 2026-12-12]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: independent
+    credit: de Winter
+    ai_assistance:
+      sentence: >-
+        The issue states that the proof and software were produced with GPT-6.3 Astra
+        (OpenAI) under Joost de Winter’s direction, and that the producer’s replay and
+        audit used Claude (Anthropic).
+      marker: GPT-6.3 Astra
+      anchor: T-397
+    note: >-
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (2026-12-12,
+      MIT licence), folder s20_proof/ (Git tree 0bc54a39f56fb08a91be34ed982533b8af37cec4,
+      149 files), reported in jlevy/squares#1227 (with author review supplements pinned at
+      c55e2ef, a01a436, and 6fa79e0 on 2026-12-13, not yet reviewed): candidate
+      computer-assisted optimality proof s(20) = 5 via 22-mark Bentz cover and quarter
+      turn, 53,361 ordered mask pairs in 6,787 symmetry classes, C++ screens and enclosure
+      propagation from 8,400 bijections to 62 branches across 47 assignments, and 41 path,
+      4 grid (290 integer certificates), 1 corner, and 16 native geometric closures.
+      Recorded at V0/C1 (T-397, S5) on the reported lane pending independent W1-W4
+      validation (think-ck36, think-65z0, think-4wb2, think-xja2) for Stage 4 major finding
+      F7 in docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+      (receipts in web/de-winter-1227-review-2026-12-13/).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -7167,3 +7337,4 @@ credited_names:
   Mira Cult: Mira Cult
   Juneyoung Lee: Lee
   Hakan Karakuş: Karakuş
+  David Park: Park

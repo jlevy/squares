@@ -2314,6 +2314,60 @@ review.
   clean-room review programs and receipts in
   [web/evand-1194-review-2026-12-11/](web/evand-1194-review-2026-12-11/README.md).
 
+- **[de Winter n38 lower 2026-12-12]** pins Joost de Winter’s reweighted rectangle
+  density proving $s(38) > 329/50 = 6.58$ (with bundled baseline $131577/20000 =
+  6.57885$), [jlevy/squares#1225](https://github.com/jlevy/squares/issues/1225)
+  (`JoostdeWinter/square-packing@97eaa74b`, `attachments/SquareMath-s38-6.58.zip`, MIT),
+  supporting [T-392](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S3`), with Stage
+  4 review receipts in
+  [web/de-winter-1225-review-2026-12-13/](web/de-winter-1225-review-2026-12-13/README.md).
+
+- **[de Winter eight lower 2026-12-12]** pins Joost de Winter’s eight strict rectangle
+  density lower bounds at $n = 53, 55, 56, 57, 58, 161, 188, 217$ (superseding and
+  folding unreviewed #1219, #1220, and #1221),
+  [jlevy/squares#1224](https://github.com/jlevy/squares/issues/1224)
+  (`JoostdeWinter/square-packing@97eaa74b`, `attachments/eight-lower-bounds.zip`, MIT),
+  supporting [T-393](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S3`), with Stage
+  4 review programs and full 8/8 whole-board validation receipts in
+  [web/de-winter-1224-review-2026-12-13/](web/de-winter-1224-review-2026-12-13/README.md).
+
+- **[Park n30 lower 2026-12-13]** pins David Park’s Revision 2 certificate proving
+  $s(30) > 7369/1250 = 5.8952$ (superseding Revision 1 $11789/2000 = 5.8945$, plus four
+  verified supplementary results),
+  [jlevy/squares#1226](https://github.com/jlevy/squares/issues/1226)
+  (`Frontier-30-58952.zip` and `Thirty-Squares-Public.zip`, pinned by SHA-256 with zero
+  submission files copied pending explicit licence on Park’s new files), supporting
+  [T-394](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S3`), with blind clean-room
+  review checkers and receipts in
+  [web/park-1226-review-2026-12-13/](web/park-1226-review-2026-12-13/README.md).
+
+- **[Karakuş half-integer lower 2026-12-12]** pins Hakan Karakuş’s half-integer
+  lower-bound family $s(k^2 + k - 5) > k + 1/2$ for $k \ge 6$ (sharp at $k = 6$ with
+  $s(37) > 13/2$), $L + 1/(84L)$ for $k \ge 16$, 15 finite rectangle measures, and 39
+  improved register counts,
+  [jlevy/squares#1228](https://github.com/jlevy/squares/issues/1228)
+  (`Hakkush-07/square-packing@f87a0485`, Apache-2.0 code and Lean, CC BY 4.0 paper),
+  supporting [T-395](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S4`), with Stage
+  4 review programs and 15/15 clean-room measure receipts in
+  [web/karakus-1228-review-2026-12-13/](web/karakus-1228-review-2026-12-13/README.md).
+
+- **[de Winter derived lower 2026-12-12]** pins Joost de Winter’s verified-lane closure
+  under deletion monotonicity and one-layer integer borders from `T-375` and `T-367` (20
+  active counts after row 127 is superseded by `T-395`),
+  [jlevy/squares#1222](https://github.com/jlevy/squares/issues/1222)
+  (`JoostdeWinter/square-packing@97eaa74b`, `attachments/lower-derived-21.zip`, MIT),
+  supporting [T-396](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S1`), with frozen
+  clean-room exact derivation programs and receipts in
+  [web/de-winter-1222-review-2026-12-13/](web/de-winter-1222-review-2026-12-13/README.md).
+
+- **[de Winter s20 claim 2026-12-12]** pins Joost de Winter’s reported computer-assisted
+  optimality proof $s(20) = 5$,
+  [jlevy/squares#1227](https://github.com/jlevy/squares/issues/1227)
+  (`JoostdeWinter/square-packing@97eaa74b`, `s20_proof/`, MIT; review supplements pinned
+  at `c55e2ef`, `a01a436`, and `6fa79e0`), supporting [T-397](../frontier/RESULTS.md)
+  (`optimality`, `V0/C1`, `S5`), with Stage 4 review checkers and receipts in
+  [web/de-winter-1227-review-2026-12-13/](web/de-winter-1227-review-2026-12-13/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
