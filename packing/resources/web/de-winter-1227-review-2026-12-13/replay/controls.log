@@ -1,0 +1,9 @@
+Rejected two path tests on the same axis
+Rejected repeated tile in a path
+Rejected missing branch
+Rejected zero multiplier
+Rejected nonexistent row
+PASS same-size same-mtime change invalidates checkpoint and downstream key
+PASS negative controls
+REAL 0.297 USER 0.129 SYS 0.016
+EXIT 0

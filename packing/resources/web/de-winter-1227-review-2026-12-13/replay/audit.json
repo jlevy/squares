@@ -1,0 +1,32 @@
+{
+  "covers": {
+    "directory": "covers",
+    "inputs": "6e5000029bec2366c2ae77fbee77464fbecd0bd1ec1c5caf4686ff1e21e785eb",
+    "outputs": "991a52d06ca669382288e0b9914b954b4a9ac6ca2a0535ada1b5ce3f4153ff75",
+    "seconds": 3.096
+  },
+  "endpoint": {
+    "directory": "endpoint",
+    "inputs": "9195ba7b5ad4183239df60d2a3cd5a5971d24da76c3994ff73c8fe6fa5271be3",
+    "outputs": "df993d32599741889081434634430c0b1c833882dfd06ec26fb804722609cc95",
+    "seconds": 233.445
+  },
+  "final": {
+    "directory": "final",
+    "inputs": "c351d5d2cfa9e9cb71a808e9439f485ef71a8c6f9852fa44420ac036b4cdedbc",
+    "outputs": "2acb34deecb080d7eec393d3ecc8a5df5e9c8f7805914e122b50cf0de00916ae",
+    "seconds": 335.511
+  },
+  "stage1": {
+    "directory": "stage1",
+    "inputs": "234076bed8eb1884be32ed6550f6917fb663fe5b08f578050c4a7281f0ce8368",
+    "outputs": "6485487cbed37e1a867ccbe8ba31b873a3137eb0ebb03bf68dcc84d636f9fa1c",
+    "seconds": 290.6
+  },
+  "stage2": {
+    "directory": "stage2",
+    "inputs": "b9147ab2d0a4b7ec5634c48e3ee7b9acdd00968b32f7b7dbc0dbd2de76a2bc8b",
+    "outputs": "9547b763b52fca388198470137bbe5fb9bd08ab87afec77ee77846fdd07381da",
+    "seconds": 136.237
+  }
+}

@@ -1,0 +1,3 @@
+PASS 290 certificates, 76814 rows, 4410 used, SHA-256 1c786f5ef2c2de9b161b5c92ead2f8df56bcaa9d04d3967ca4a3b30526dd3ec2
+REAL 0.976 USER 0.600 SYS 0.014
+EXIT 0
