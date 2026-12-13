@@ -17,8 +17,8 @@ confusing failure somewhere downstream:
    workspace member "does not appear to be a Python project";
 5. `npm ci` had never run, so the browser floor had no pinned Biome, ESLint or `tsc`.
 
-A remote-session clone on 2026-12-13 added two more, neither about the gate and both
-silent where they bite:
+A remote-session clone on 2026-12-13 added two more, neither about the gate, and each
+reported, where it is at all, as one line of a briefing an agent reads past:
 
 6. `refs/remotes/origin/HEAD` was unset, so `tbd policy show` could not resolve the
    default branch and treated every policy grant as unanswered: the project's
@@ -31,7 +31,7 @@ remedy names a second route through GitHub's release downloads.
 
 None of those is slow to ask and none of them changes while a session runs, which is
 why they are a check a session runs once rather than a tier step. `OR-14` keeps the
-edit cycle quick, and adding six subprocess calls to every edit loop to re-establish
+edit cycle quick, and adding nine subprocess calls to every edit loop to re-establish
 facts that were settled at clone time is exactly the artificial slowness it names.
 
 This reports and never repairs. Installing a toolchain, fetching history, or running
@@ -63,7 +63,7 @@ REPO = ROOT.parent
 PIN = ROOT / ".python-version"
 
 TOOL_TIMEOUT_SECONDS = 120.0
-"""How long `uv`, `git` or a filesystem walk gets before its answer is unavailable.
+"""How long `uv`, `git`, `tbd` or a filesystem walk gets before its answer is unavailable.
 
 Generous: `uv python list` reads a compiled-in index and returns in milliseconds, and
 the ceiling exists only so a wedged subprocess cannot hang the bootstrap report that a
@@ -80,29 +80,54 @@ check runs on is worse than no remedy.
 """
 
 
-def _uv_release_target() -> str:
-    """The uv release archive name for this machine, as GitHub's release assets spell it."""
-    machine = platform.machine().lower()
-    arch = {"amd64": "x86_64", "arm64": "aarch64"}.get(machine, machine)
-    if sys.platform == "darwin":
-        return f"uv-{arch}-apple-darwin"
-    return f"uv-{arch}-unknown-linux-gnu"
+UV_TARGETS = {
+    ("linux", "x86_64"): "x86_64-unknown-linux-gnu",
+    ("linux", "amd64"): "x86_64-unknown-linux-gnu",
+    ("linux", "aarch64"): "aarch64-unknown-linux-gnu",
+    ("linux", "arm64"): "aarch64-unknown-linux-gnu",
+    ("linux", "armv7l"): "armv7-unknown-linux-gnueabihf",
+    ("linux", "ppc64le"): "powerpc64le-unknown-linux-gnu",
+    ("darwin", "x86_64"): "x86_64-apple-darwin",
+    ("darwin", "arm64"): "aarch64-apple-darwin",
+}
+"""uv's release asset names by (platform, machine), as GitHub's release downloads spell them.
 
-
-UV_FROM_GITHUB = (
-    f"curl -LsSf https://github.com/astral-sh/uv/releases/latest/download/"
-    f"{_uv_release_target()}.tar.gz | tar xz -C /tmp && "
-    f'cp /tmp/{_uv_release_target()}/uv /tmp/{_uv_release_target()}/uvx "$HOME/.local/bin/"'
-)
-"""The same uv from GitHub's release downloads, for a session whose proxy denies astral.sh.
-
-A release download is a `github.com` redirect, not the rate-limited releases API that
-`uv self update` asks, and agent sessions reach GitHub where they reach nothing else
-(the intake runbook records that on 2026-10-05; on 2026-12-13 `astral.sh` was refused
-and this route worked).
+Named rather than derived: `armv7l` and `ppc64le` are spelled differently in the assets,
+and a guessed name is a 404. A machine missing here gets no GitHub route at all.
 """
 
-UV_REMEDY = f"{UV_INSTALL}  (where astral.sh is denied: {UV_FROM_GITHUB})"
+
+def uv_release_target(system: str = sys.platform, machine: str | None = None) -> str | None:
+    """The uv release asset for this machine, or None where the record names none."""
+    found = machine if machine is not None else platform.machine()
+    return UV_TARGETS.get(("darwin" if system == "darwin" else system, found.lower()))
+
+
+def uv_from_github(target: str | None) -> str | None:
+    """The same uv from GitHub's release downloads, for a session that cannot reach astral.sh.
+
+    A release download is a `github.com` redirect, not the rate-limited releases API that
+    `uv self update` asks, and agent sessions reach GitHub where they reach nothing else
+    (the intake runbook records that on 2026-10-05; on 2026-12-13 `astral.sh` was refused
+    and this route worked). It creates `~/.local/bin`, which the install script does and
+    a machine with no uv may lack, and unpacks into a fresh temporary directory.
+    """
+    if target is None:
+        return None
+    return (
+        'd=$(mktemp -d) && mkdir -p "$HOME/.local/bin" && '
+        f"curl -LsSf https://github.com/astral-sh/uv/releases/latest/download/uv-{target}.tar.gz"
+        f' | tar xz -C "$d" && cp "$d/uv-{target}/uv" "$d/uv-{target}/uvx" "$HOME/.local/bin/"'
+    )
+
+
+def uv_remedy() -> str:
+    """The install script, and the GitHub route as a shell comment, so the line still pastes."""
+    route = uv_from_github(uv_release_target())
+    return (
+        UV_INSTALL if route is None else f"{UV_INSTALL}  # where astral.sh is denied: {route}"
+    )
+
 
 TBD_CONFIG = REPO / ".tbd" / "config.yml"
 
@@ -155,6 +180,21 @@ def _output(*command: str) -> str | None:
     except UNAVAILABLE:
         return None
     return finished.stdout if finished.returncode == 0 else None
+
+
+def _run(*command: str) -> subprocess.CompletedProcess[str] | None:
+    """A finished command, or None where it did not start or did not finish in time."""
+    try:
+        return subprocess.run(
+            command,
+            capture_output=True,
+            text=True,
+            check=False,
+            cwd=str(REPO),
+            timeout=TOOL_TIMEOUT_SECONDS,
+        )
+    except UNAVAILABLE:
+        return None
 
 
 def _version_key(version: str) -> tuple[int, ...]:
@@ -210,14 +250,14 @@ def uv_resolves_the_pin(pin: str) -> Fact:
     too old to install it, whatever version string the binary reports.
     """
     if shutil.which("uv") is None:
-        return Fact("uv is installed", "not on PATH", UV_REMEDY)
+        return Fact("uv is installed", "not on PATH", uv_remedy())
     reported = (_output("uv", "--version") or "unknown").strip()
     known = listed_versions()
     if known is None:
         return Fact(
             "uv resolves the pinned interpreter",
             f"{reported} could not list its interpreter index",
-            f"reinstall uv and rerun: {UV_REMEDY}",
+            f"reinstall uv and rerun: {uv_remedy()}",
         )
     if pin in known:
         return Fact("uv resolves the pinned interpreter", f"{reported} knows {pin}", None)
@@ -225,7 +265,7 @@ def uv_resolves_the_pin(pin: str) -> Fact:
     return Fact(
         "uv resolves the pinned interpreter",
         f"{reported} does not know CPython {pin}; its index stops at {newest}",
-        f"install a current uv, which is not `uv self update` here: {UV_REMEDY}",
+        f"install a current uv, which is not `uv self update` here: {uv_remedy()}",
     )
 
 
@@ -326,57 +366,127 @@ def node_modules_are_installed() -> Fact:
     )
 
 
-def default_branch_resolves() -> Fact:
-    """Does `origin/HEAD` name the default branch, so the policy grants can be read?
+DEFAULT_BRANCH_REMEDY = (
+    "git remote set-branches --add origin main && "
+    "git fetch origin +refs/heads/main:refs/remotes/origin/main && "
+    "git remote set-head origin --auto"
+)
+"""Repair `origin/HEAD`, and keep `origin/main` refreshed by later fetches of a
+single-branch clone, whose fetch refspec otherwise names only the branch it cloned."""
 
-    `tbd policy show` reads the grants from AGENTS.md on the default branch, and with
-    `refs/remotes/origin/HEAD` unset it cannot say which branch that is: it then treats
-    every grant as unanswered, which reads as the owner having refused what the project
-    granted. A clone with no `origin` remote has nothing to resolve and is not failed.
+
+def tracking_remote() -> tuple[str | None, str]:
+    """The remote tbd reads the default branch from: `origin`, else the only remote.
+
+    Returns the remote, or None with the reason no remote qualifies. Several remotes and
+    no `origin` is tbd's unresolved case, and so is git not answering.
     """
-    if _output("git", "remote", "get-url", "origin") is None:
-        return Fact("the default branch resolves", "no origin remote", None)
-    head = _output("git", "symbolic-ref", "--quiet", "refs/remotes/origin/HEAD")
-    if head is not None and head.strip():
-        return Fact("the default branch resolves", head.strip(), None)
-    return Fact(
-        "the default branch resolves",
-        "refs/remotes/origin/HEAD is unset: tbd reads every policy grant as unanswered",
-        "git fetch origin +refs/heads/main:refs/remotes/origin/main && "
-        "git remote set-head origin --auto",
-    )
+    listing = _output("git", "remote")
+    if listing is None:
+        return None, "git could not list the remotes"
+    remotes = listing.split()
+    if "origin" in remotes:
+        return "origin", ""
+    if len(remotes) == 1:
+        return remotes[0], ""
+    if not remotes:
+        return None, "no remote"
+    return None, f"{len(remotes)} remotes and none is origin: {', '.join(remotes)}"
 
 
-def tbd_pin() -> str:
-    """The exact tbd version `.tbd/config.yml` pins for a launcher with no local CLI."""
-    if not TBD_CONFIG.is_file():
-        return ""
-    for line in TBD_CONFIG.read_text(encoding="utf-8").splitlines():
-        found = re.match(r"^tbd_fallback_version:\s*(\S+)\s*$", line)
+def default_branch_resolves() -> Fact:
+    """Does the tracking remote's HEAD name a branch this clone has fetched?
+
+    `tbd policy show` reads the grants from AGENTS.md on the default branch. With
+    `refs/remotes/<remote>/HEAD` unset, or pointing at a tracking ref this clone never
+    fetched, it cannot read that branch and treats every grant as unanswered, which reads
+    as the owner having refused what the project granted. The ref is resolved through to
+    a commit, since a dangling symbolic ref is the second case. A clone with no remote
+    has nothing to resolve and is not failed.
+    """
+    remote, why = tracking_remote()
+    if remote is None:
+        if why == "no remote":
+            return Fact("the default branch resolves", "no remote", None)
+        return Fact(
+            "the default branch resolves",
+            f"{why}: tbd reads every policy grant as unanswered",
+            "git remote rename <the project's remote> origin, then: " + DEFAULT_BRANCH_REMEDY,
+        )
+    head = f"refs/remotes/{remote}/HEAD"
+    target = (_output("git", "symbolic-ref", "--quiet", head) or "").strip()
+    remedy = DEFAULT_BRANCH_REMEDY.replace("origin", remote)
+    if not target:
+        return Fact(
+            "the default branch resolves",
+            f"{head} is unset: tbd reads every policy grant as unanswered",
+            remedy,
+        )
+    if _output("git", "rev-parse", "--verify", "--quiet", f"{target}^{{commit}}") is None:
+        return Fact(
+            "the default branch resolves",
+            f"{head} points at {target}, which this clone has not fetched: "
+            "tbd reads every policy grant as unanswered",
+            remedy,
+        )
+    return Fact("the default branch resolves", target, None)
+
+
+TBD_VERSION = re.compile(
+    r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+    r"(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$"
+)
+"""An exact version, the pattern the SessionStart hook validates the pin against.
+
+The pin becomes part of an `npm install -g` line, so a value that is not an exact version
+(`0.10.0;touch x`, `npm:other@1`) is refused here as the hook refuses it, never printed
+as a command.
+"""
+
+
+def tbd_pin(config: Path | None = None) -> str | None:
+    """The exact `tbd_fallback_version` the config pins, or None if it names none valid."""
+    path = TBD_CONFIG if config is None else config
+    if not path.is_file():
+        return None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        found = re.match(r"^tbd_fallback_version:[ \t]*(\S+)[ \t]*$", line)
         if found:
-            return found[1]
-    return ""
+            return found[1] if TBD_VERSION.match(found[1]) else None
+    return None
 
 
 def tbd_is_installed() -> Fact:
     """Is a `tbd` on PATH that can read this repository's bead store?
 
     The SessionStart hook falls back to `npx get-tbd@<pin> prime` when no CLI is on
-    PATH, so its briefing arrives and says "tbd installed" while each `tbd` an agent
-    then runs is "command not found". The question is the hook's own: can the CLI on
+    PATH, and the briefing it prints says "tbd installed" while each `tbd` an agent then
+    runs is "command not found". The question asked is the hook's own: can the CLI on
     PATH read this repository's `tbd_format`.
     """
-    pin = tbd_pin()
-    install = f"npm install -g get-tbd@{pin}" if pin else "npm install -g get-tbd"
     if not TBD_CONFIG.is_file():
         return Fact("tbd is installed", "this checkout has no .tbd/config.yml", None)
-    if shutil.which("tbd") is None:
-        return Fact("tbd is installed", "not on PATH (the session hook used npx)", install)
-    if _output("tbd", "config", "get", "tbd_format") is None:
-        reported = (_output("tbd", "--version") or "unknown").strip()
+    pin = tbd_pin()
+    if pin is None:
         return Fact(
             "tbd is installed",
-            f"tbd {reported} cannot read this repository's bead format",
+            ".tbd/config.yml's tbd_fallback_version is missing or not an exact version",
+            "restore it: git checkout origin/HEAD -- .tbd/config.yml",
+        )
+    install = f"npm install -g get-tbd@{pin}"
+    if shutil.which("tbd") is None:
+        return Fact("tbd is installed", "not on PATH", install)
+    asked = _run("tbd", "config", "get", "tbd_format")
+    if asked is None:
+        return Fact("tbd is installed", "`tbd config get` did not finish", install)
+    if asked.returncode != 0:
+        version = _output("tbd", "--version")
+        reported = (version or "unknown").strip()
+        said = (asked.stderr.strip().splitlines() or ["no message"])[0]
+        cause = "not a version mismatch" if reported == pin else f"the pin is {pin}"
+        return Fact(
+            "tbd is installed",
+            f"tbd {reported} cannot read this repository ({said}); {cause}",
             install,
         )
     reported = (_output("tbd", "--version") or "unknown").strip()
@@ -427,7 +537,10 @@ def main() -> int:
             file=sys.stderr,
         )
         return 1
-    print(f"  all {len(checked)} bootstrap facts hold; this clone can run the gate")
+    print(
+        f"  all {len(checked)} bootstrap facts hold; "
+        "this clone can run the gate and the tracker"
+    )
     return 0
 
 
