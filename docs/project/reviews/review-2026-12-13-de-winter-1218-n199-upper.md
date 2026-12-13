@@ -63,9 +63,9 @@ blocking, major or minor.**
 Squares are numbered from 1 in the order of your files; your verifiers number them from
 0\.
 
-- **Clean-room exact decision.** The checker of this project’s review of your issue
-  #1198, frozen on 11 December, and the two readers written for #1214, frozen on 12
-  December, were reused byte for byte, with their digests checked.
+- **Clean-room exact decision.** The checker of this project’s review of issue #1198,
+  frozen on 11 December, and the two readers written for #1214, frozen on 12 December,
+  were reused byte for byte, with their digests checked.
   They decided both files in `fractions.Fraction`, each on its own: every square exactly
   unit, every corner in the box, and each of the 19,701 pairs by two methods that share
   only the corners, separating edge normals and exact clipping.
@@ -89,9 +89,10 @@ Squares are numbered from 1 in the order of your files; your verifiers number th
   duplicated or removed square and a square $10^{-30}$ too large or too small are all
   refused.
 - **Your programs reproduce.** `compare.py`, `verify_cert.py`, `verify_cert2.py`,
-  `freecheck.py`, `verify_export.py`, `export.py` and `minimal.py` print what `replay/`
-  holds. The project’s `packing-witness verify` passes the witness file with a least gap
-  equal, as a rational, to this review’s.
+  `freecheck.py`, `verify_export.py` and `minimal.py` print what `replay/` holds, and
+  `export.py` rebuilds the witness file byte for byte.
+  The project’s `packing-witness verify` passes the witness file with a least gap equal,
+  as a rational, to this review’s.
 - **Against the register.** The packing is a new arrangement: no symmetry of the square
   pairs it square for square with T-285, or with any other packing the record holds at
   199 that could be measured, and it lies nearer the SQUISH packing as Siddharth Gupta
