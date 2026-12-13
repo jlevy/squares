@@ -58993,6 +58993,27 @@ results:
       verdict: accepted
       covers:
       - T-379
+    - path: docs/project/reviews/review-2026-12-07-wlo2-1112-n31-lower.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google DeepMind), strongest tier with medium reasoning, the blind stage 4
+        mathematical review lane r1112-1207 (think-cmzb), prompted separately from the
+        import lane and finished before the import began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-07'
+      scope: >-
+        Custody, licences, exact premises, D4 expansion, row-by-row T-232 dilation, Lemma N0
+        declared-net inequalities, full clean-room direction r = 0 coverage, exact rational
+        polygon clipping on 10 tightest and 12 sampled rotated directions, 30-direction
+        stratified pinned rustc 1.98.0 sqverify-fast replay, negative controls (99/100 mass,
+        9986/10000 near-threshold mass, broken core 99994/100000), full replay pricing,
+        wall-effect decomposition, credit, and significance (covering the inner-board T-366
+        certificate cited by T-379).
+      verdict: accepted
+      covers:
+      - T-366
+      - T-379
     evidence:
     - E-n031-de-winter-1177-report
     - E-n031-de-winter-1177-review-wall-replay

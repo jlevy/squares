@@ -6275,7 +6275,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-11'
   status: live
 - path: cases/21.html
   canonical: cases/21.html

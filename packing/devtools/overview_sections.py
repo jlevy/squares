@@ -737,24 +737,52 @@ def result_popover() -> str:
     )
 
 
-def result_row(result: Result, *, trigger: str, starred: bool = False) -> RowDetail:
-    """A result's row wiring, the same on both tables of results (`think-v1qe`): the row
-    names its canonical result page (`data-result-row`, `data-result-href`) and opens in
-    the table's one shared result popover (`result_popover`), while its ID cell and
-    headline remain ordinary links to `result/t-nnn.html` without JavaScript.
-    A recent row's accessible name ends ", new result"."""
+def result_row(
+    result: Result,
+    *,
+    trigger: str,
+    starred: bool = False,
+    shared_popover: bool = False,
+) -> RowDetail:
+    """A result's row wiring and popover.
+
+    On `results.html` (`shared_popover=True`, `think-v1qe`), every row names its
+    canonical result page (`data-result-row`, `data-result-href`) and opens in the
+    table's one shared result popover (`result_popover`), while its ID cell and
+    headline remain ordinary links to `result/t-nnn.html` without JavaScript. On the
+    homepage recent preview (`shared_popover=False`), the small slice of rows keeps its
+    per-row static fallback popover (`pop-result-t-nnn`), replaced on first opening by
+    the fetched `result_fragment`. A recent row's accessible name ends ", new result"."""
     name = f"{result.id}: {plain_text(result.summary)}"
     label = f"{name}, {NEW_RESULT}" if starred else name
     href = result_fragment(result.id)
-    attributes = (
-        f'data-result-row="{_esc(result.id.lower())}" '
-        f'data-result-href="{_esc(href)}" '
-        f'aria-label="{_esc(label)}"'
+    if shared_popover:
+        attributes = (
+            f'data-result-row="{_esc(result.id.lower())}" '
+            f'data-result-href="{_esc(href)}" '
+            f'aria-label="{_esc(label)}"'
+        )
+        return RowDetail(
+            attributes,
+            f'<a class="site-row-open" href="{_esc(href)}">{trigger}</a>',
+            "",
+        )
+    # The persistent action also serves the short body's native fallback, including
+    # after a failed fetch. A second identical link adds bytes to every table row.
+    detail = row_detail(
+        f"pop-result-{result.id.lower()}",
+        name=label,
+        trigger=trigger,
+        label=result.id,
+        title=link_prose(tex_bounds(result.summary)),
+        body="<p>Full record</p>",
+        source=href,
+        action=(href, "Open Result Record"),
     )
     return RowDetail(
-        attributes,
+        detail.attributes,
         f'<a class="site-row-open" href="{_esc(href)}">{trigger}</a>',
-        "",
+        detail.popover,
     )
 
 
@@ -1063,12 +1091,9 @@ def case_list(result: Result) -> str:
 
 def result_text(result: Result) -> str:
     """A result's summary as its Result cell sets it, in both tables of results: the
-    register's headline, its math typeset as byte-exact native MathML (`think-v1qe`),
-    linking directly to the canonical result page (`result/t-nnn.html`)."""
-    return (
-        f'<a href="{result_fragment(result.id)}">'
-        f"{tex_bounds(result.summary, native_scope='results')}</a>"
-    )
+    register's headline, its math typeset. It links to the canonical result page
+    (`result/t-nnn.html`)."""
+    return f'<a href="{result_fragment(result.id)}">{tex_bounds(result.summary)}</a>'
 
 
 def credit_cell(credit: str, markup: str = "") -> str:
@@ -1144,17 +1169,20 @@ def result_table_row(
     shown: bool,
     replacement_dates: Mapping[str, str] | None = None,
     arrival_date: date | None = None,
+    shared_popover: bool = False,
 ) -> tuple[str, str]:
-    """One result's row in a table of results, and the popover the row opens: the one
-    row both tables write, the same cells and the same popover. On the results page
-    (`here`) the row is the result's own address, `id="t-018"`; anywhere else it names
-    the result as `data-result`, since that address is the results page's. A row that is
-    not `shown`, one outside its table's defaults, is `hidden` in the HTML. Those two
-    attributes are all a row differs in between the tables."""
+    """One result's row in a table of results, and its popover, if any. On the results
+    page (`here`) the row is the result's own address, `id="t-018"`; anywhere else it
+    names the result as `data-result`, since that address is the results page's. A row
+    that is not `shown`, one outside its table's defaults, is `hidden` in the HTML. When
+    `shared_popover` is true (`results.html`), the row opens in the table's one shared
+    popover (`result_popover`) instead of carrying a per-row fallback panel."""
     if replacement_dates is None:
         replacement_dates = {other.id: first_day(other.dated[1]) for other in overview.results}
     starred = bool(new_result_label(result, overview))
-    detail = result_row(result, trigger=_esc(result.id), starred=starred)
+    detail = result_row(
+        result, trigger=_esc(result.id), starred=starred, shared_popover=shared_popover
+    )
     key = "id" if here else "data-result"
     cells = result_cells(
         result,
@@ -1227,17 +1255,21 @@ def table_of_results(overview: Overview, defaults: FilterDefaults, *, here: bool
         else ""
     )
     body = []
+    popovers = []
     replacement_dates = {other.id: first_day(other.dated[1]) for other in overview.results}
     for result in results:
-        row, _ = result_table_row(
+        row, popover = result_table_row(
             result,
             overview,
             here=here,
             shown=shown_by_default(result, defaults, reference),
             replacement_dates=replacement_dates,
+            shared_popover=here,
         )
         body.append(row)
-    shared_popover = result_popover() if results else ""
+        if popover:
+            popovers.append(popover)
+    panels = result_popover() if here and results else "".join(popovers)
     return (
         '<div class="site-wide">'
         + (result_filters(overview, results, defaults) if here else "")
@@ -1245,7 +1277,7 @@ def table_of_results(overview: Overview, defaults: FilterDefaults, *, here: bool
         '<table class="kpress-table site-table site-results" data-site-table>'
         f"{result_head()}"
         f"<tbody>{''.join(body)}</tbody></table></div>"
-        f"{notices}{shared_popover}</div>"
+        f"{notices}{panels}</div>"
     )
 
 
