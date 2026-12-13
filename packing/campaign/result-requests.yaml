@@ -43199,7 +43199,22 @@ issues:
       it: GPT-6.3 Astra (OpenAI); the commit's trailer names Claude Opus 5.5. The files
       were read from Git objects of a clone made without a checkout and the attachment
       unzipped into a scratch directory; nothing in them was executed or reviewed at
-      triage.
+      triage. What decides the claim without the source's code: the frozen clean-room
+      checker of the review of #1214,
+      packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_check.py
+      (standard library only), which decided 210 in 18 CPU-seconds with its controls in
+      184, so about 4 CPU-minutes at 199; the maintained routes (packing-witness verify,
+      the rational witness verifier and the independent rational corner checker, with
+      their controls) replayed T-285 in 35.39 CPU-seconds, so about 1 to 2 CPU-minutes
+      here; the source's compare.py, verify_cert.py and verify_cert2.py are a replay of
+      the author's code, and its check.py and freecheck.py concern the algebraic
+      packing, on which the bound does not rest. devtools.contraction_margin is not
+      needed to decide option D (the receipts above), and devtools.measure_identity
+      settles the arrangement question in about a minute. A complete stage 4 replay is
+      under 10 CPU-minutes, priced in minutes, so no validation bead is needed. Draft
+      significance S3: a new best bound at 199, 1.48e-3 below the house, as T-284 (2.88e-3,
+      S3), T-317 (1.79e-3 at 210, S3) and T-390 (above 1e-3, S3) were scored; if
+      identity shows a new arrangement, whether that raises it is the owner's call.
   - number: 1219
     title: 'Raised lower bound for 53 unit squares to s(53) > 7.6394514997'
     author: JoostdeWinter
@@ -43800,7 +43815,9 @@ issues:
       of an issue for the 55, 71 and 304 polynomials that no issue has filed at this
       read. Compared with the register, arithmetic on stated numbers only: each side as
       results.csv prints it, rounded up at 24 places, against the exact rational house
-      side on main. At 18 counts the side is the house's: at 127 (T-341), 154 (T-222),
+      side on main. At 18 counts the side is the house's to within the print, the
+      ceiling at most 8.3e-19 below the house's exact side (contraction margin not
+      measured): at 127 (T-341), 154 (T-222),
       175 (T-267), 183 (T-220), 211 (T-188), 236 (T-218), 241 (T-182) and 267 (T-134)
       the house's exact side exceeds the print by 1.18e-19 to 1.68e-19, about 1e-20 of
       the side; at 298 (T-390) by 8.29e-19; at 260 (T-369) by about 2.16e-21; and at
@@ -43819,7 +43836,9 @@ issues:
       3.4816e-12 below the house T-278 (Doğa Özden, #930, 17.9017892731564904), which
       the README does not remark on. No issue reports a bound at 261 or 303, while the
       archive's own geometry replay (records/geometry-independent.txt) reports both
-      configurations feasible; whether either is an upper bound of its own, a
+      configurations feasible, which is the archive's statement, not checked here; the
+      two are tracked on think-guq9 (261) and think-lgv0 (303). Whether either is an
+      upper bound of its own, a
       restatement under the rule for re-certifications (devtools.contraction_margin
       against T-351's and T-278's certificates shrunk to first contact) or neither is
       for the import and the owner, and the issue requests no frontier change. How the
@@ -43975,7 +43994,7 @@ issues:
         the whole board, a run not yet made here.
       queued: true
       bead: think-n0x7
-    beads: [think-n0x7]
+    beads: [think-n0x7, think-35wp, think-u5ps]
     answer_bead: think-n0x7
     replies: []
     close_when: The intake record gives the disposition and a reply records it on GitHub.
@@ -44057,7 +44076,8 @@ issues:
       these counts, and none of this pass's other issues does. Consequences by
       monotonicity or an added integer border (at 117, 139, 164, 191 and 220) exceed
       main's verified lane there but stay below #1222's pending derived rows at those
-      counts and T-180's reported lane, so they add nothing. The record has handled an
+      counts and main's reported s = k there (T-081 at 117, T-298 at 139, 164, 191 and
+      220), so they add nothing. The record has handled an
       author's own superseded lower bounds in two ways, and which applies here is the
       import's question, not decided at triage: #1039, #1041 and #1042 (19 November,
       Joost de Winter, in order, each raising the last at overlapping counts) were each
@@ -44081,7 +44101,9 @@ issues:
       decided boards of about this size from the same lifted fields in 1,128.5 and
       1,477.4 CPU-seconds of branch and bound at six levels, so about 0.75 CPU-hours for
       both is an estimate, not a stated cost. An independent whole-board decision of all
-      eight is therefore about 2.6 CPU-hours, priced in hours, not minutes. For the
+      eight is therefore about 2.6 CPU-hours, priced in hours, not minutes: the 217
+      replay is held on think-35wp and the --direct route at 161 and 188 on think-u5ps,
+      while 53 and 55 to 58 are minutes each and run in the review. For the
       review: the source's whole-board route runs this project's own checker, so
       replaying it here repeats the implementation the source ran, and how that counts
       toward confirmation is the owner's question; r1185_bnb.c's rounding argument is
@@ -44189,7 +44211,8 @@ issues:
       clean-room checker of this project's stage 4 review of #1185 (lane r1185,
       think-kv87), registered as V-de-winter-1185-review-slit-bnb; s38/r1185/LICENSE is
       this repository's LICENSE byte for byte. The "unmodified r1185 verifier" the issue
-      names is this repository's own program, which the author ran. The README says the
+      names is this repository's own program, which the author's record.json says was
+      run. The README says the
       #1060 archive supplied the r1185 code, but #1060's four attachments do not hold
       it; the same four programs and LICENSE are in attachments/eight-lower-bounds.zip
       of #1224 (commit 290d24c), which the sentence may mean. s38/fast/ adds a
