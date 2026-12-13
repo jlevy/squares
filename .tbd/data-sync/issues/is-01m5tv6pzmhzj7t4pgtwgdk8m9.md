@@ -5,7 +5,7 @@ title: Decide T-247's route A configuration at 297 on exact_verify (held over th
 kind: task
 status: in_progress
 priority: 2
-version: 5
+version: 6
 delegate: w-exact-804-1026
 labels:
   - validation
@@ -15,7 +15,7 @@ parent_id: is-01m5khvjtdjf8q14f59bmd8c1k
 hold: null
 hold_until: null
 created_at: 2026-10-26T00:54:11.188Z
-updated_at: 2026-12-06T21:14:44.329Z
+updated_at: 2026-12-13T03:57:37.080Z
 started_at: 2026-10-26T10:51:39.267Z
 ---
 Decide route A's exact configuration of T-247 (issue 804's exact side at 297, Hyukdong Kim) on sqpack.witness.exact_verify, then the stage 4 review and the house adoption at 297 that the house rule takes once the review accepts. Route B (the author's attachment, s297-exact-configuration.zip, CC0, SHA-256 e08b5d0a...47a7) is a second route, recorded beside the rung when the file is reachable.
@@ -34,3 +34,5 @@ Decide route A's exact configuration of T-247 (issue 804's exact side at 297, Hy
 
 2026-12-06 intake sweep: prior blocker think-ikku closed. Still held over compute cap for Route A exact_verify (~71 CPU-h/job) and waiting on Route B attachment reachability or owner cap decision.
 blocked_on: none
+
+2026-12-13 intake sweep (epic think-gvta): the `blocks` dependency on think-ikku (closed) is removed, since the sweep read it as a wait on a resolved blocker. This bead now waits for the owner's word on compute: route A's exact_verify is priced at about 71 CPU-hours a job in the note of 2026-12-06, above the owner's 40 CPU-hour item cap, and route B needs the issue 804 attachment, which this session did not fetch. Listed for the owner in the pass's report.
