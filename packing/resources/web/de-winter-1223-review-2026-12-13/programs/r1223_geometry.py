@@ -2,11 +2,12 @@
 
 Standard library only; run with `-I` from outside the source directory:
 
-    python -I r1223_geometry.py INPUT.json [--stationary] [--out RECEIPT.json]
+    python -I r1223_geometry.py INPUT.json [--stationary] [--radius-exp 60] [--out RECEIPT.json]
 
 At the exact point that `r1223_root` encloses (a box of radius 1e-60 about the refined
-centre), every square's tangent, axes and centre are enclosed in outward-rounded
-intervals; a frame whose tangent is a fixed rational is exact. Then:
+centre, or 10^-E with `--radius-exp E`), every square's tangent, axes and centre are
+enclosed in outward-rounded intervals; a frame whose tangent is a fixed rational is
+exact. Then:
 
 - **Containment.** For each square and each of the four walls the clearance
   `dist - (|cos| + |sin|)/2` is either strictly positive on the box, or exactly zero: its
@@ -291,12 +292,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("input")
     ap.add_argument("--stationary", action="store_true")
+    ap.add_argument("--radius-exp", type=int, default=60, help="root box radius 10^-E (amendment of 13 December: 100 at 130 and 306)")
     ap.add_argument("--out")
     ap.add_argument("--control", default=None, help="K3: a fixed coordinate moved 1e-3 into a neighbour")
     a = ap.parse_args()
     t0 = time.process_time()
     model = Model(a.input)
-    r = root.decide(model, True if a.stationary else None)
+    r = root.decide(model, True if a.stationary else None, Fraction(1, 10**a.radius_exp))
     if not r["krawczyk_ok"]:
         print("root not certified")
         sys.exit(1)
@@ -319,6 +321,7 @@ def main() -> None:
     rec["input"] = Path(a.input).name
     rec["control"] = a.control
     rec["moved"] = moved
+    rec["radius_exp"] = a.radius_exp
     rec["cpu_seconds"] = round(time.process_time() - t0, 2)
     print(json.dumps(rec, indent=1))
     if a.out:

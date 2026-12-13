@@ -3,7 +3,7 @@
 Standard library only; run with `-I` from outside the source directory:
 
     python -I r1223_foc.py INPUT.json HINT.json [--eliminate M] [--qalpha Q.json]
-                           [--offset-den 1000] [--out RECEIPT.json]
+                           [--offset-den 1000] [--radius-exp 60] [--out RECEIPT.json]
                            [--control K5|K6|K7]
 
 **The model.** Coordinates are the side `L` and, for every square `i`, its centre
@@ -222,9 +222,9 @@ def build(model: Model, dec: geometry.Decider, eliminate: list[int], offset_den:
     return cons, notes
 
 
-def context(inp: str, eliminate: list, offset_den: int, root_hint: str | None = None) -> dict:
+def context(inp: str, eliminate: list, offset_den: int, root_hint: str | None = None, radius_exp: int = 60) -> dict:
     model = Model(inp)
-    r = root.decide(model)
+    r = root.decide(model, None, Fraction(1, 10**radius_exp))
     if not r["krawczyk_ok"]:
         raise SystemExit("root not certified")
     dec = geometry.decide(model, r["box"])
@@ -249,6 +249,11 @@ def certify(ctx: dict, hint: dict, target_sign: int = 1, drop: object = None) ->
     cons = [c for c in ctx["constraints"] if not (drop and drop(c))]
     by_id = {c["id"]: c for c in cons}
     out: dict = {"refusals": []}
+    if "support" not in hint:
+        # amendment of 13 December: the proposer found no positive stress; refuse cleanly
+        out["refusals"].append("the proposer found no positive stress (its LP is infeasible)")
+        out["certified"] = False
+        return out
     support = [s for s in hint["support"] if s in by_id]
     missing = [s for s in hint["support"] if s not in by_id]
     if missing:
@@ -373,13 +378,14 @@ def main() -> None:
     ap.add_argument("--eliminate", action="append", default=[])
     ap.add_argument("--qalpha", default=None)
     ap.add_argument("--offset-den", type=int, default=1000)
+    ap.add_argument("--radius-exp", type=int, default=60, help="root box radius 10^-E (amendment of 13 December)")
     ap.add_argument("--control", default=None)
     ap.add_argument("--out")
     a = ap.parse_args()
     t0 = time.process_time()
-    ctx = context(a.input, a.eliminate, a.offset_den)
+    ctx = context(a.input, a.eliminate, a.offset_den, None, a.radius_exp)
     hint = json.loads(Path(a.hint).read_text())
-    rec: dict = {"input": Path(a.input).name, "hint": Path(a.hint).name, "eliminate": a.eliminate, "offset_den": a.offset_den}
+    rec: dict = {"input": Path(a.input).name, "hint": Path(a.hint).name, "eliminate": a.eliminate, "offset_den": a.offset_den, "radius_exp": a.radius_exp}
     if a.eliminate:
         if not a.qalpha:
             raise SystemExit("an elimination needs the exact receipt of r1223_qalpha")

@@ -89,14 +89,14 @@ def qalpha(inp: str, out: str, dps: int) -> None:
     Path(out).write_text(json.dumps(data, indent=1) + "\n")
 
 
-def stress(inp: str, out: str, eliminate: list[str], offset_den: int, root_hint: str | None, control: str | None = None) -> None:
+def stress(inp: str, out: str, eliminate: list[str], offset_den: int, root_hint: str | None, control: str | None = None, radius_exp: int = 60) -> None:
     import numpy as np
     from scipy.optimize import linprog
 
     import r1223_foc as foc
 
     t0 = time.time()
-    ctx = foc.context(inp, eliminate, offset_den, root_hint)
+    ctx = foc.context(inp, eliminate, offset_den, root_hint, radius_exp)
     cons = ctx["constraints"]
     if control == "K5":
         cons = [c for c in cons if not (c["kind"] == "wall" and c["id"].split(":")[1] == "01")]
@@ -192,11 +192,12 @@ def main() -> None:
     s.add_argument("--offset-den", type=int, default=1000)
     s.add_argument("--root", default=None)
     s.add_argument("--control", default=None)
+    s.add_argument("--radius-exp", type=int, default=60)
     a = ap.parse_args()
     if a.cmd == "qalpha":
         qalpha(a.input, a.out, a.dps)
     else:
-        stress(a.input, a.out, a.eliminate, a.offset_den, a.root, a.control)
+        stress(a.input, a.out, a.eliminate, a.offset_den, a.root, a.control, a.radius_exp)
 
 
 if __name__ == "__main__":
