@@ -1,0 +1,186 @@
+{
+ "lane": "r1218",
+ "repository": "https://github.com/JoostdeWinter/square-packing",
+ "pin": "97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
+ "attachment": {
+  "path": "attachments/upper-199.zip",
+  "git_blob": "1ef4daa975f0605018375393972e4ab94cae79a9",
+  "bytes": 103028,
+  "sha256": "0b33180f6f05cd8bd71261af43420074743bdf9199e91792da7957ee933f93e8",
+  "zip_members": 37,
+  "files": 31
+ },
+ "added_by_commit": {
+  "commit": "6cf4004fd0134c38809ec2080f0bc08d8da4ddbc",
+  "author_and_committer": "Joost de Winter <31475448+JoostdeWinter@users.noreply.github.com>",
+  "date": "2026-12-12T07:10:52Z",
+  "subject": "Add certificates for s(199), s(53), s(217), s(161) and s(188)",
+  "trailers": [
+   "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>",
+   "Claude-Session: (a claude.ai session URL)"
+  ],
+  "signature": "an SSH signature block, read and not verified"
+ },
+ "unchanged_through_pin": true,
+ "root_LICENSE": {
+  "bytes": 1072,
+  "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+ },
+ "files": [
+  {
+   "path": "upper-199/ISSUE.md",
+   "bytes": 3320,
+   "sha256": "8023f453f1e757d6276b780cf704a187f650bc77b363eaaad2f7f4401175d7e0"
+  },
+  {
+   "path": "upper-199/LICENSE-Evan-Daniel.txt",
+   "bytes": 1068,
+   "sha256": "c51886c0f7e6724a7d89fc22cb237a1688ba1bbff04cb21a13b8e1a01fb15578"
+  },
+  {
+   "path": "upper-199/PROOF.md",
+   "bytes": 8335,
+   "sha256": "57ea5e6406d013538901a28d10d9d1dc235ec09833638782819c0ce355959b34"
+  },
+  {
+   "path": "upper-199/README.md",
+   "bytes": 4538,
+   "sha256": "98a91024757c74128efe27efb234b6b65580961f9a50f92313100d679ca6add8"
+  },
+  {
+   "path": "upper-199/SHA256SUMS",
+   "bytes": 2478,
+   "sha256": "43d670642a10b35d8781fd1cb351456b2e936207a2e5b7efdf5c6c276967a655"
+  },
+  {
+   "path": "upper-199/algebraic/n199.json",
+   "bytes": 18547,
+   "sha256": "78c5a6f029da8d1976fcfb716dc37388fa35227c94574eca8371ece7acf6cf45"
+  },
+  {
+   "path": "upper-199/check.py",
+   "bytes": 5888,
+   "sha256": "461008f966c2d222e84d5200be6e32eae8502ef8d08a195602d688d84d21b81a"
+  },
+  {
+   "path": "upper-199/compare.py",
+   "bytes": 3582,
+   "sha256": "b8bba19dd02916dba495a2c4d559db6de881f16b2cd7e6081c86358be68e7e7c"
+  },
+  {
+   "path": "upper-199/diagram.py",
+   "bytes": 2384,
+   "sha256": "67b710f69f467c90aae1f0a8b54da871319974e9ea893a55973b1fd264438786"
+  },
+  {
+   "path": "upper-199/export.py",
+   "bytes": 1008,
+   "sha256": "175a6ffd0119c462bfc32c86b139a2b35c6587b3865cd22bf219a641829bcba6"
+  },
+  {
+   "path": "upper-199/freecheck.py",
+   "bytes": 7907,
+   "sha256": "4743c15f85ae28c8f7c89499e7d23505e7b165c3b0ffafbb5a775d0c1364ae52"
+  },
+  {
+   "path": "upper-199/inputs/comparison.json",
+   "bytes": 665,
+   "sha256": "6b087d6157db54305e8a7e0fd7ba104b3ea7666397e416297426f41fd227bae4"
+  },
+  {
+   "path": "upper-199/inputs/donors.json",
+   "bytes": 56665,
+   "sha256": "84c66817340776ba94f5f98309f64b59088332016eff611beb711f3e6c6fdaed"
+  },
+  {
+   "path": "upper-199/inputs/kaggle199.json",
+   "bytes": 329,
+   "sha256": "5036aa50fa07387d5262bb1c83517c81e8fd71b483245c0cded808c3fdabc986"
+  },
+  {
+   "path": "upper-199/inputs/n199.yaml",
+   "bytes": 160081,
+   "sha256": "918eaf95e4d57e5f1bef3f61328d171efd0e0d7cb7e5f047d9535a754bbd891a"
+  },
+  {
+   "path": "upper-199/inputs/witness.schema.yaml",
+   "bytes": 9013,
+   "sha256": "754ddd6eea0558344c174302318ed1e7235d9665f37ef4f6fdea1f1e627664dc"
+  },
+  {
+   "path": "upper-199/minimal.py",
+   "bytes": 3775,
+   "sha256": "a4395db6cac2b34893bce594b9fcb5a85c2b05a320d423bf5a27ee754cc472e7"
+  },
+  {
+   "path": "upper-199/packing.svg",
+   "bytes": 41168,
+   "sha256": "3634a2689432e3d94b334ada1504b57339e3a021b4821a296edc865b2260768b"
+  },
+  {
+   "path": "upper-199/rational/n199.cert",
+   "bytes": 73957,
+   "sha256": "5907f8c6b2a086ddafe7961e67e834c9586885ecba37e26ce42e0ecf7bd63293"
+  },
+  {
+   "path": "upper-199/replay.sh",
+   "bytes": 459,
+   "sha256": "e3777ae6b8f80c4173d64b35a9f3827990bb291b1970c768453698f38fa85b44"
+  },
+  {
+   "path": "upper-199/replay/algebraic.txt",
+   "bytes": 158,
+   "sha256": "f16af888e707057bca0e5e047a90083ea427d281d8054eea03b5b69c96c685fe"
+  },
+  {
+   "path": "upper-199/replay/clearance.txt",
+   "bytes": 416,
+   "sha256": "f51e07afefdd1188ee54432e3f8f9df4e2712272d1794e2e7a033b9a8c5e7872"
+  },
+  {
+   "path": "upper-199/replay/comparison.txt",
+   "bytes": 1401,
+   "sha256": "0ae866f3c18d8d24076788ec1f52709cf270a62e55fc173fdc495c2e0fbbb543"
+  },
+  {
+   "path": "upper-199/replay/schema.txt",
+   "bytes": 76,
+   "sha256": "594a6b02bd451477d79826010d8b7276f5e9624a8404812b7bf48dfdf93e27b4"
+  },
+  {
+   "path": "upper-199/replay/verified-degree.txt",
+   "bytes": 719,
+   "sha256": "c07cdd6cd1f5118a819d56b5da88912ce1ade608aa7fa51e1140e499eff42de0"
+  },
+  {
+   "path": "upper-199/side-polynomial.json",
+   "bytes": 7475,
+   "sha256": "e08d3a6431cc4401e56f07a9cc47a2e7b63d3294da03d3e29d2dac10fe3126f2"
+  },
+  {
+   "path": "upper-199/system261.py",
+   "bytes": 3022,
+   "sha256": "89d84ed2a2930cdc08b430c489a352fccb1d6fdc3f522ab6f2af77e4823a2a9a"
+  },
+  {
+   "path": "upper-199/verify_cert.py",
+   "bytes": 3401,
+   "sha256": "3299ca0c0f02f7c221deeea69a9a85b5a90db6bc410b20727fdff211c92bed52"
+  },
+  {
+   "path": "upper-199/verify_cert2.py",
+   "bytes": 3101,
+   "sha256": "55140a35d95d9eaa64a14c3b044641efbcda94ebfc3b12b7dec9fa52692e31d3"
+  },
+  {
+   "path": "upper-199/verify_export.py",
+   "bytes": 722,
+   "sha256": "bddd220bca8972c298dca53cbc677401cadf06562bcf011089e48861b78e24a8"
+  },
+  {
+   "path": "upper-199/witnesses/n-199.yaml",
+   "bytes": 107619,
+   "sha256": "0addbdd5707545c6eb18b7692e43aa14cff2ac932329a1a85c9c58c861c864db"
+  }
+ ]
+}
