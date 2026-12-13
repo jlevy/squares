@@ -3342,3 +3342,21 @@ repositories:
       stage 4 reviews of #1218, #1227, #1224 and #1225, #1228 and #1222, and #1223,
       each with its packet, and #1234 raises the synopsis page's byte budget to
       850,000. None registers a result, and main retains all of it. Nothing to import.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 554700ef88056a92ddce496bbaf85b63cc14ce17
+    read_on: '2026-12-13'
+    bead: think-gvta
+    note: >-
+      Four commits of 13 December (08:12:25Z to 09:47:10Z) past the 97eaa74 read, 19
+      files. c55e2ef adds attachments/SquareMath-s20-1227-supplement.zip (Git blob
+      07e4664d, 50,266 bytes, SHA-256 1aba315c...e97b), the review supplement the
+      author's comment on #1227 describes; s20_proof/ is unchanged. 77fc824 lists
+      SquareMath-s38-6.58.zip (#1225) and the supplement in attachments/README.md and
+      attachments/SHA256SUMS, which now also lists local-minima-22.zip and
+      eight-lower-bounds.zip in sorted order, and states that all attachments are under
+      the repository's MIT licence. faec544 reorders the root README (the s(20) proof
+      first; folders for 264, 298 and lower_n20 listed). 554700e changes the credit name
+      in fourteen REGISTRATION.md files and above324_from_n297/README.md from "Joost de
+      Winter, Delft University of Technology" to "Joost de Winter"; the register's credits still carry the
+      affiliation, and whether they follow is the owner's. No new result. The supplement
+      is pinned in #1227's entry, not retained (think-uu1r).

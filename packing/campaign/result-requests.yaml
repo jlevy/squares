@@ -42615,6 +42615,19 @@ issues:
         verification: V3
         confirmation: C3
         status: confirmed
+    - url: https://github.com/jlevy/squares/issues/1194#issuecomment-7670608545
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n209-t347-degree-8-exact-side
+        id: T-389
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: n209-t347-degree-8-exact-side
+        id: E-n209-evand-1194-review-exact-replay
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: evand/square-packing at 412e53061de276471314532b26aeb777939f2f20
@@ -42769,6 +42782,33 @@ issues:
         confirmation: C3
         status: confirmed
         position: current
+    - url: https://github.com/jlevy/squares/issues/1198#issuecomment-7670608725
+      date: '2026-12-13'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n298-rational-certificate
+        id: T-390
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: n298-rational-certificate
+        id: E-de-winter-1198-exact-feasibility
+        status: confirmed
+      - result: n298-rational-certificate
+        id: E-de-winter-1198-review-exact-feasibility
+        status: confirmed
+      - result: n264-rational-certificate
+        id: T-390
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: n264-rational-certificate
+        id: E-de-winter-1198-exact-feasibility
+        status: confirmed
+      - result: n264-rational-certificate
+        id: E-de-winter-1198-review-exact-feasibility
+        status: confirmed
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Filing account: this issue was opened by the GitHub account JoostdeWinter641. Every
@@ -43068,7 +43108,7 @@ issues:
       calls consistent with a refinement of the same arrangement. He claims neither
       optimality nor a leaderboard rank, and asks that T-285's credits (Evan Daniel, Doğa
       Özden and Joost de Winter) be retained.
-    read_through: '2026-12-13T06:15:01Z'
+    read_through: '2026-12-13T08:29:31Z'
     results:
     - key: n199-rational-certificate
       claim: >-
@@ -43243,6 +43283,22 @@ issues:
       significance S3: a new best bound at 199, 1.48e-3 below the house, as T-284 (2.88e-3,
       S3), T-317 (1.79e-3 at 210, S3) and T-390 (above 1e-3, S3) were scored; if
       identity shows a new arrangement, whether that raises it is the owner's call.
+
+      Read on 13 December: the author's comment of 08:29:31Z
+      (https://github.com/jlevy/squares/issues/1218#issuecomment-7668974791) answers the
+      review. The search started from two layouts in inputs/donors.json, 199_0 (T-285) and
+      199_4 (malyshevdanil's public Kaggle notebook
+      squares-in-squares-neighbour-transfer-squeeze); archived trial 150905 is the
+      relattice step that found the final packing, and no unique donor can be named. The
+      author withdraws the request to keep T-285's credits automatically and leaves the
+      arrangement's classification to the record, with both starting points acknowledged.
+      The 50-place OigaZhDn figure (14.61320987563422946923132169163935433368544896605341,
+      31 October 2026 15:51:55 UTC) is from the 19 November Kaggle per-puzzle leaderboard
+      snapshot archived at ccjjllt/squares bcf08841
+      (data/references/leaderboards/perpuzzle_best_20261119.csv line 200, with its
+      provenance.json); it carries no coordinates. AI assistance: GPT-6.3 Astra (OpenAI
+      Codex) for optimization, certificate and verification; Claude prepared the commits.
+      Credit and classification remain the owner's (think-8u9i).
   - number: 1219
     title: 'Raised lower bound for 53 unit squares to s(53) > 7.6394514997'
     author: JoostdeWinter
@@ -43611,7 +43667,7 @@ issues:
       as reported and does not supersede a stronger reported one, and asks that the
       original certificates' credits be kept. GPT-6.3 Astra (OpenAI) is named as having
       done the work.
-    read_through: '2026-12-13T07:26:56Z'
+    read_through: '2026-12-13T08:30:49Z'
     results:
     - key: n18-border-from-t367
       claim: >-
@@ -43773,6 +43829,11 @@ issues:
       record already uses; T-365 was scored S3 as the first use of the L-extension. The
       files were read from Git objects of a clone made without a checkout and from a
       copy of the archive; nothing in them was executed at triage.
+
+      Read on 13 December: the author's comment of 08:29:49Z (edited 08:30:49Z)
+      (https://github.com/jlevy/squares/issues/1222#issuecomment-7668978714) says the
+      issue now links the archive at 97eaa74 and agrees that a checker reading the
+      premises from the case records would help (think-5rod).
   - number: 1223
     title: 'Local minimality certificates for 22 algebraic square packings below 325'
     author: JoostdeWinter
@@ -43788,7 +43849,7 @@ issues:
       motions at the same side are allowed, with an explicit neighbourhood at 206. The
       results are local, no frontier change is requested, and the existing arrangement
       credits are to be kept. GPT-6.3 Astra is named as the AI assistance.
-    read_through: '2026-12-13T07:46:04Z'
+    read_through: '2026-12-13T08:32:42Z'
     results:
     - key: local-minima-22
       claim: >-
@@ -44003,6 +44064,20 @@ issues:
       at 55, Schadt's at 71 and Evan Daniel's T-273 arrangement at 304. The files were
       read from a clone made without a checkout and the archive extracted outside the
       repository; nothing in them was executed or reviewed at triage.
+
+      Read on 13 December: the author's comment of 08:19:25Z (edited 08:32:42Z)
+      (https://github.com/jlevy/squares/issues/1223#issuecomment-7668847129) answers the
+      review. It asks that 261 and 303 be recorded as upper bounds, as refinements of the
+      registered arrangements: at 261 crediting Evan Daniel's arrangement (T-351) refined
+      by Joost de Winter, from the author's earlier refinement; at 303 keeping the credits
+      of T-278 (Evan Daniel, Doga Ozden) with the refinement credited to Joost de Winter,
+      the numerical start being Alex Chilton's public Kaggle notebook
+      fault-line-dp-basin-hopping-lb-22-2620. At 127, main/lift.py drops two auxiliary
+      contact edges that carry zero load; dropping a constraint only enlarges the motions
+      considered. Only 206 has an explicit neighbourhood. ISSUE-polynomials.md is not
+      filed and may come later as a separate issue. AI assistance: GPT-6.3 Astra (OpenAI
+      Codex) for search, proofs and programs; Claude prepared the commits. Recording 261
+      and 303, and their credit, is the owner's decision (think-guq9, think-lgv0).
   - number: 1224
     title: 'Raised lower bounds for 53, 55–58, 161, 188 and 217 unit squares'
     author: JoostdeWinter
@@ -44022,7 +44097,7 @@ issues:
       T-380 review's K5 decision and the author's integer kernel, with a whole-board
       route offered. The issue names GPT-6.3 Astra for the search, proofs and
       verification.
-    read_through: '2026-12-13T07:08:50Z'
+    read_through: '2026-12-13T08:31:58Z'
     results:
     - key: n53-lower-76414514997-over-10000000000
       claim: >-
@@ -44310,6 +44385,20 @@ issues:
       checker. The files were read from Git objects of a clone made without a checkout
       and the archive unzipped into a scratch directory; nothing in it was executed or
       reviewed at triage.
+
+      Read on 13 December: two comments by the author. At 08:20:28Z
+      (https://github.com/jlevy/squares/issues/1224#issuecomment-7668860369): #1224 is the
+      filing of these results and README.md line 3 predates it; the full native searches
+      for 161 and 188 ran before packaging, the new wrapper was tested on representative
+      intervals, and the complete --direct route has never run end to end, so think-u5ps
+      would be its first full run; AI assistance is GPT-6.3 Astra (OpenAI Codex) for
+      search, proofs and programs, the 'OpenAI Codex (GPT-6)' of ISSUE.md and SOURCES.md
+      being the same work, and Claude prepared the commits (the co-author trailer on
+      290d24c). At 08:31:58Z
+      (https://github.com/jlevy/squares/issues/1224#issuecomment-7669007160): the archived
+      integer-kernel reports hold 520 and 492 accepted angular intervals for the two
+      stages at 161 and 540 and 588 at 188, keep no CPU timings, and no archived complete
+      --direct report exists for either count (think-n0x7).
   - number: 1225
     title: 'Lower bound for n = 38, s(38) > 329/50 = 6.58'
     author: JoostdeWinter
@@ -44327,7 +44416,7 @@ issues:
       centre cells with no gaps, and that the package also holds a separate certificate
       at 6.57885 with the original masses and an optional faster area calculation.
       GPT-6.3 Astra is named as having done the search and the verification.
-    read_through: '2026-12-13T07:08:51Z'
+    read_through: '2026-12-13T08:19:47Z'
     results:
     - key: n38-lower-329-50
       claim: >-
@@ -44495,6 +44584,16 @@ issues:
       it: GPT-6.3 Astra did the search and the verification. The files were read from
       the Git objects of a clone made without a checkout and from the zip extracted into
       a scratch directory; nothing in them was executed or reviewed at triage.
+
+      Read on 13 December: the author's comment of 08:19:47Z
+      (https://github.com/jlevy/squares/issues/1225#issuecomment-7668851611) says the
+      6.5780777 field was an unpublished intermediate of the same search, filed nowhere,
+      and asks that the gain be measured from T-375's 6.5779 (21/10000 for 329/50,
+      19/20000 for 6.57885). The r1185 programs come from this project's review of #1185,
+      and the README's statement that the #1060 archive supplied them is wrong. The zip is
+      now listed in attachments/README.md and attachments/SHA256SUMS (c29fa4b5...4604547
+      at 77fc824), and all attachments are under the repository's MIT licence. AI
+      assistance: GPT-6.3 Astra (OpenAI Codex); Claude prepared the commits (think-hret).
   - number: 1226
     title: 'Proposed improved lower bound for s(30) > 5.8945 — Request for independent verification'
     author: davidpark7500-code
@@ -44667,7 +44766,7 @@ issues:
       would close the case. The issue asks for independent review of the C++ geometric
       reductions and names GPT-6.3 Astra (OpenAI) for the proof and software and Claude
       (Anthropic) for the replay and audit.
-    read_through: '2026-12-13T06:47:26Z'
+    read_through: '2026-12-13T08:14:20Z'
     results:
     - key: n20-optimality
       claim: >-
@@ -44804,6 +44903,24 @@ issues:
       the proof and software under Joost de Winter's direction, Claude (Anthropic) for
       the replay and audit. The files were read from Git objects of a clone made without
       a checkout; nothing in them was executed or reviewed at triage.
+
+      Read on 13 December: the author's comment of 08:14:20Z
+      (https://github.com/jlevy/squares/issues/1227#issuecomment-7668781684) answers A1 to
+      A4 with a review supplement, attachments/SquareMath-s20-1227-supplement.zip added by
+      c55e2ef (Git blob 07e4664dffb634912e92b2fc51ecce8ac9576af9, 50,266 bytes, SHA-256
+      1aba315cf6c88d02387dd089d8f67d965021ff36ed419a7fee00aeb429f7e97b, matching
+      attachments/SHA256SUMS; 25 entries, 105,981 bytes extracted), and says the submitted
+      proof and data are unchanged. A1: a new regression test for safe on a centre domain.
+      A2: Obstacles.md derives the three right-hand sides of contacts::forbid, with a
+      checker. A3: a common bound of 0.433 suffices for Y_9 in both orientations. A4:
+      Grid-rows.md and grid_rows.py regenerate the 76,814 rows with the same digest and
+      check the 290 integer contradictions, conditional on the enclosures. It adds a
+      second all-angle cover proof for the 141 mark sets and a replay with obstacle checks
+      reproducing the 62 branch histories and 65 enclosures. The author calls these
+      author-side checks that share the original propagation and branching logic, prepared
+      with GPT-6.3 Astra, and leaves W1 open for the independent implementation. The
+      supplement is pinned, not retained, and nothing in it was run or reviewed here
+      (think-ck36, think-uu1r).
   - number: 1228
     title: 'improved lower bound s(37) > 6.5 and a general result'
     author: Hakkush-07

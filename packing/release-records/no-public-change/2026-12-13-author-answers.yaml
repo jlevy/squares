@@ -1,0 +1,17 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  The third reply record of 13 December 2026 changes
+  packing/campaign/result-requests.yaml alone among this paper's inputs. Issues #1194 and
+  #1198 each gain a follow-up naming their replayed evidence entries. Issues #1218,
+  #1222, #1223, #1224, #1225 and #1227 read the author's answers to their stage 4 reviews
+  into their notes, and their read_through moves to those comments. It registers no
+  result and changes no rung. Against origin/main d7f246f447,
+  devtools.compare_paper_renders rendered paper:square-packing-methods-survey twice with
+  this branch's ledger and once with origin/main's bytes swapped in: 43 files,
+  byte-identical across the three renders. The paper keeps its current version.
