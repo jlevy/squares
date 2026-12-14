@@ -138,15 +138,18 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # (T-382), Mira Cult's s(18) = (7 + sqrt(7))/2 (T-383), and Li's s(26) = (7 + 3*sqrt(2))/2
     # (T-384) close n = 18, 26 and 31 in the reported lane only (V0/C1), leaving their
     # verified lanes open, so the reported-open count falls by three in every corpus.
-    "n=1..100": (50, 45, 0),
-    "n=1..200": (134, 121, 0),
-    "n=1..324": (242, 221, 0),
-    # Readiness tripwire for n = 1..1024: n = 1..324 (242, 221, 0) plus the 700
+    # 2026-12-13: de Winter's s(20) = 5 (T-397, V0/C1) closes n = 20 in the reported lane
+    # only, leaving its verified lane open, so the reported-open count falls by one in every
+    # corpus.
+    "n=1..100": (50, 44, 0),
+    "n=1..200": (134, 120, 0),
+    "n=1..324": (242, 220, 0),
+    # Readiness tripwire for n = 1..1024: n = 1..324 (242, 220, 0) plus the 700
     # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
     # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
     # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
     # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (886, 837, 0),
+    "n=1..1024": (886, 836, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the

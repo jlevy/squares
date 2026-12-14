@@ -791,23 +791,23 @@ def test_the_chain_on_eleven_squares_says_how_each_result_stands_there(
 def test_a_chain_step_says_both_standings_of_a_result_that_holds_elsewhere(
     overview: overview_data.Overview, bodies: dict[str, str]
 ) -> None:
-    """T-179 is the current best at n = 149 and superseded at n = 145-148 by T-375, and
-    its step in that chain says both. T-069 on T-075 was this test's case until
-    2026-12-07, when Wave B (T-375) superseded both T-069 and T-075."""
-    steps = dict(STEP.findall(bodies["T-375"]))
-    assert steps["t-375"] == overview_sections.standing_key(HOLDS)
-    wide = _result(overview, "T-179")
+    """T-362 is the current best at n = 132-133 and superseded at n = 53, 55-58 by T-393,
+    and its step in that chain says both. T-179 on T-375 was this test's case until
+    2026-12-13, when Wave 2A (T-396) superseded T-179's last count (n = 149)."""
+    steps = dict(STEP.findall(bodies["T-393"]))
+    assert steps["t-393"] == overview_sections.standing_key(HOLDS)
+    wide = _result(overview, "T-362")
     assert wide.standing == HOLDS
-    assert result_overview.standing_on(wide, [145]) == SUPERSEDED
-    step = bodies["T-375"].split('data-step="t-179"', 1)[1].split("</li>", 1)[0]
+    assert result_overview.standing_on(wide, [53]) == SUPERSEDED
+    step = bodies["T-393"].split('data-step="t-362"', 1)[1].split("</li>", 1)[0]
     # A result that still stands draws no chip, so the step has none for its standing
     # elsewhere and says in words how it stands on this case.
     assert not overview_sections.is_superseded(wide)
     assert ">current best<" not in step
     assert ">superseded<" not in step
-    # T-375's chain spans several cases, so the words are for all of them.
+    # T-393's chain spans several cases, so the words are for all of them.
     assert "on these cases, superseded by <a href=" in step
-    assert steps["t-179"] == overview_sections.standing_key(SUPERSEDED)
+    assert steps["t-362"] == overview_sections.standing_key(SUPERSEDED)
 
 
 def test_a_result_superseded_in_part_stays_current_in_its_chain(

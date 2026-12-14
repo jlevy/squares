@@ -15539,6 +15539,237 @@ sources:
     (PR #1200). Both packings descend from T-333 (n = 299) and are new arrangements
     against the register at 298 (1.294e-3 below T-101) and 264 (1.880e-3 below T-355),
     MIT licensed at pin 62fed1f. Filing account JoostdeWinter641 noted per finding F7.
+- id: de-winter-1225-n38-lower-2026-12-12
+  title: Joost de Winter’s reweighted rectangle density proving s(38) > 329/50 = 6.58 (issue 1225)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+  local: resources/web/de-winter-1225-review-2026-12-13/
+  source_key: '[de Winter n38 lower 2026-12-12]'
+  scope:
+    n_values:
+    - 38
+  reviewed: '2026-12-13'
+  source_date: '2026-12-12'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-038.md
+  - resources/web/de-winter-1225-review-2026-12-13/README.md
+  - docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md
+  evidence:
+  - E-n038-de-winter-1225-report
+  - E-n038-de-winter-1225-replay
+  notes: >-
+    T-392 (V3/C3, S3, same-implementation, issue #1225, think-hret) raises both lower lanes
+    at n = 38 to 329/50 = 6.58 (superseding bundled baseline 131577/20000 = 6.57885).
+    Archive SquareMath-s38-6.58.zip is kept external under OR-18 (MIT licence).
+- id: de-winter-1224-eight-lower-2026-12-12
+  title: Joost de Winter’s eight strict lower bounds at n = 53, 55–58, 161, 188, and 217 (issue 1224)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+  local: resources/web/de-winter-1224-review-2026-12-13/
+  source_key: '[de Winter eight lower 2026-12-12]'
+  scope:
+    n_values:
+    - 53
+    - 55
+    - 56
+    - 57
+    - 58
+    - 161
+    - 188
+    - 217
+  reviewed: '2026-12-13'
+  source_date: '2026-12-12'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-053.md
+  - frontier/n-055.md
+  - frontier/n-056.md
+  - frontier/n-057.md
+  - frontier/n-058.md
+  - frontier/n-161.md
+  - frontier/n-188.md
+  - frontier/n-217.md
+  - resources/web/de-winter-1224-review-2026-12-13/README.md
+  - docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md
+  evidence:
+  - E-de-winter-1224-eight-report
+  - E-de-winter-1224-eight-replay
+  notes: >-
+    T-393 (V3/C3, S3, same-implementation, issue #1224, think-n0x7 + think-35wp +
+    think-u5ps) raises both lower lanes at all 8 counts via full 8-level whole-board r1185
+    replays (3,016 cells, 0 gaps) and folds same-day unreviewed #1219, #1220, and #1221
+    under the 13 December pre-Stage-4 supersession rule. Archive eight-lower-bounds.zip is
+    kept external under OR-18 (MIT licence).
+- id: park-1226-n30-lower-2026-12-13
+  title: David Park’s Revision 2 lower bound s(30) > 7369/1250 = 5.8952 (issue 1226)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1226
+  local: resources/web/park-1226-review-2026-12-13/
+  source_key: '[Park n30 lower 2026-12-13]'
+  scope:
+    n_values:
+    - 30
+  reviewed: '2026-12-13'
+  source_date: '2026-12-13'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-030.md
+  - resources/web/park-1226-review-2026-12-13/README.md
+  - docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md
+  evidence:
+  - E-n030-park-1226-report
+  - E-n030-park-1226-review-replay
+  notes: >-
+    T-394 (V3/C3, S3, independent-implementation clean-room, issue #1226, think-kk7y)
+    raises both lower lanes at n = 30 to 7369/1250 = 5.8952 (Revision 2 superseding
+    Revision 1 11789/2000 = 5.8945; four supplementary notes also independently verified).
+    Archives pinned by SHA-256 with zero submission files copied pending explicit licence
+    covering Park's newly authored files (finding F2).
+- id: karakus-1228-half-integer-lower-2026-12-12
+  title: Hakan Karakuş’s half-integer lower-bound theorem s(k² + k − 5) > k + 1/2 (k ≥ 6) and 39 improved counts (issue 1228)
+  role: source-repository
+  url: https://github.com/Hakkush-07/square-packing/tree/f87a04859c27c63857464c8253254f3d59316ed0
+  local: resources/web/karakus-1228-review-2026-12-13/
+  source_key: '[Karakuş half-integer lower 2026-12-12]'
+  scope:
+    n_values:
+    - 37
+    - 42
+    - 50
+    - 51
+    - 65
+    - 66
+    - 67
+    - 74
+    - 83
+    - 84
+    - 85
+    - 93
+    - 104
+    - 105
+    - 127
+    - 128
+    - 129
+    - 151
+    - 152
+    - 153
+    - 154
+    - 177
+    - 178
+    - 179
+    - 180
+    - 205
+    - 206
+    - 207
+    - 208
+    - 235
+    - 236
+    - 237
+    - 238
+    - 267
+    - 268
+    - 269
+    - 270
+    - 301
+    - 302
+    - 303
+    - 304
+  reviewed: '2026-12-13'
+  source_date: '2026-12-12'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/karakus-1228-review-2026-12-13/README.md
+  - docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md
+  evidence:
+  - E-karakus-1228-half-integer-report
+  - E-karakus-1228-finite-r1185-replay
+  - E-karakus-1228-half-integer-replay
+  notes: >-
+    T-395 (V3/C3, S4, issue #1228, think-rm6v + think-tjm1) proves s(k^2 + k - 5) > k + 1/2
+    for all k >= 6 (sharp at k = 6 with s(37) > 13/2) and > L + 1/(84L) for k >= 16,
+    raising both lower lanes at 39 counts (13 finite measures + 26 derived; 51 and 105 lie
+    below standing T-375). All 15/15 finite measures are independently decided clean-room
+    on r1185; k >= 12 periodic corner/wall checks rest on producer verify.sh pending
+    think-t4at; Lean 4.36.0 build pending think-iie2. Apache-2.0 code/Lean, CC BY 4.0 paper.
+- id: de-winter-1222-derived-lower-2026-12-12
+  title: Joost de Winter’s verified lower-bound closure by deletion and integer borders (issue 1222)
+  role: first-party-release
+  url: https://github.com/JoostdeWinter/square-packing/tree/97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+  local: resources/web/de-winter-1222-review-2026-12-13/
+  source_key: '[de Winter derived lower 2026-12-12]'
+  scope:
+    n_values:
+    - 18
+    - 116
+    - 117
+    - 126
+    - 139
+    - 140
+    - 149
+    - 150
+    - 164
+    - 165
+    - 191
+    - 192
+    - 220
+    - 221
+    - 251
+    - 252
+    - 284
+    - 285
+    - 319
+    - 320
+  reviewed: '2026-12-13'
+  source_date: '2026-12-12'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - resources/web/de-winter-1222-review-2026-12-13/README.md
+  - docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md
+  evidence:
+  - E-de-winter-1222-derived-report
+  - E-de-winter-1222-derived-verify
+  notes: >-
+    T-396 (V3/C3, S1, issue #1222, think-5rod) raises the verified lower lane at 20 active
+    counts (row 127 superseded by T-395) via deletion and one-layer integer borders from
+    V3/C3 premises T-367 and T-375; no reported lower bound moves. MIT licence.
+- id: de-winter-1227-s20-optimality-2026-12-12
+  title: Joost de Winter’s reported computer-assisted optimality proof s(20) = 5 (issue 1227)
+  role: source-repository
+  url: https://github.com/JoostdeWinter/square-packing/tree/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/s20_proof
+  local: resources/web/de-winter-1227-review-2026-12-13/
+  source_key: '[de Winter s20 claim 2026-12-12]'
+  scope:
+    n_values:
+    - 20
+  reviewed: '2026-12-13'
+  source_date: '2026-12-12'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-020.md
+  - resources/web/de-winter-1227-review-2026-12-13/README.md
+  - docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+  evidence:
+  - E-n020-de-winter-1227-exact-report
+  - E-n020-de-winter-1227-review-audit
+  notes: >-
+    T-397 (optimality, V0/C1, S5, issue #1227, think-uu1r) records Joost de Winter’s
+    reported s(20) = 5 proof on the reported lane of n-020.md while keeping status open
+    and verified_lower_bound at 491274373/100000000 (T-374) due to Stage 4 major finding
+    F7 (independent W1-W4 validation tracked on think-ck36, think-65z0, think-4wb2,
+    think-xja2). MIT licence; author supplements pinned at c55e2ef, a01a436, and 6fa79e0.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

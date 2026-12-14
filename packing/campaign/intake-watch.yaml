@@ -3344,7 +3344,6 @@ repositories:
   - url: https://github.com/Hakkush-07/square-packing
     read_through: f87a04859c27c63857464c8253254f3d59316ed0
     read_on: '2026-12-13'
-    bead: think-rm6v
     note: >-
       Two commits of 12 December (13:48:48Z and 21:05:34Z) past the 79e7a2e read.
       c62510e ("s_3(17)=3 and other things", 135 files) is cube and hypercube work: Lean

@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **363** programs: **65** external and **298** first-party; **261** decide claims and **102** check premises.
-- **892** of **1172** evidence entries name the programs that verified them: 461 independently re-implemented, 346 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **369** programs: **66** external and **303** first-party; **265** decide claims and **104** check premises.
+- **899** of **1185** evidence entries name the programs that verified them: 465 independently re-implemented, 349 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -386,7 +386,7 @@ second implementation agrees.
 | [`V-de-winter-1127-n227-review-cleanroom`](#v-de-winter-1127-n227-review-cleanroom) | verify_1127_n227_cleanroom.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-1127-n227-review-comparison`](#v-de-winter-1127-n227-review-comparison) | compare_1127_n227_t225.py.txt | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-de-winter-1177-review-wall-bnb`](#v-de-winter-1177-review-wall-bnb) | r1177_decide.py + r1177_refine.py + r1177_assemble.py + r1177_bnb.c | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-de-winter-1185-review-slit-bnb`](#v-de-winter-1185-review-slit-bnb) | r1185_decide.py + r1185_bnb.c + r1185_common.py + r1185_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1185-review-slit-bnb`](#v-de-winter-1185-review-slit-bnb) | r1185_decide.py + r1185_bnb.c + r1185_common.py + r1185_cover.py | Squares Project (Levy) | first-party | decides | 4 | 4 |
 | [`V-de-winter-1055-review-restricted`](#v-de-winter-1055-review-restricted) | verify_common_cleanroom.py.txt + verify_one_axis_full_cleanroom.py.txt + verify_small_equal_tilt_cleanroom.py.txt | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-wlo2-1132-review-audit`](#v-wlo2-1132-review-audit) | r1132_cover.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-mira-cult-1050-review-audit`](#v-mira-cult-1050-review-audit) | r1050_construction.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
@@ -395,6 +395,12 @@ second implementation agrees.
 | [`V-evand-1194-review-post`](#v-evand-1194-review-post) | r1194_identity_v2.py and r1194_post.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
 | [`V-de-winter-1198-review-exact`](#v-de-winter-1198-review-exact) | r1198_exact.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-li-1114-response-review`](#v-li-1114-response-review) | r1114_marks.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-de-winter-1224-review-exact`](#v-de-winter-1224-review-exact) | r1224_field.py | Squares Project (Levy) | first-party | premises | 2 | 2 |
+| [`V-park-1226-review-decide`](#v-park-1226-review-decide) | r1226_decide_v2.c + r1226_decide_v2.py + r1226_premises.py + r1226_exact.py + r1226_supp.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-karakus-1228-source-verify`](#v-karakus-1228-source-verify) | verify.sh + verify.py + finite.py + periodic.py + geometry.py + coverage.cpp + wall.cpp | Hakan Karakuş | external | decides | 1 | 1 |
+| [`V-karakus-1228-review-data`](#v-karakus-1228-review-data) | r1228_data.py | Squares Project (Levy) | first-party | premises | 2 | 1 |
+| [`V-de-winter-1222-review-derive`](#v-de-winter-1222-review-derive) | r1222_derive.py + r1222_selftest.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1227-review-audit`](#v-de-winter-1227-review-audit) | r1227_orbits.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -7009,6 +7015,9 @@ Clean-room Python 3.14 and C branch-and-bound verifier deciding capture >= 1 ove
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n161-n188-de-winter-1185-review-replay` | replayed here | independently re-implemented, clean-room | full: entire closed-board pose space (every quadrant centre and tangent in [0, sqrt(2) - 1]) for both counts: 576/576 cells, 174,004 leaves, 10,729,804 boxes (least bound 1.0000000032) at n = 161 and 676/676 cells, 210,303 leaves, 13,433,085 boxes (least bound 1.0000000005) at n = 188, exact density identity with the source's order of construction, full lifted-field T1 verification, 40/40 self-tests, 6,000 exact unit-square checks, and K0-K6 controls | T-380 |
+| `E-n038-de-winter-1225-replay` | replayed here | reproduced with the producer’s code | full, 144 of 144: all 144 centre cells covering the reduced closed-board pose space of [0, 329/50]^2 at 8 tangent-tree levels (125,102 leaves, 79,577,305 boxes, least accepted bound 1.0000000000024585, matching record.json leaf for leaf; plus K7 all-mass 1 - 10^-9 scaling control deciding all 144/144 cells and independent exact premises, 10,382 distinct bins, leaf digests, and zero-gap cover) | T-392 |
+| `E-de-winter-1224-eight-replay` | replayed here | reproduced with the producer’s code | full, 8 of 8: all 8 whole-board counts (3,016 total centre cells: 196 each at 53, 55, 56, 57, 58; 576 at 161; 676 at 188; 784 at 217), all DECIDED at 8 levels with 0 cover gaps, exact leaf-for-leaf matches on all 6 author whole-board receipts (53, 55-58, 217), first complete whole-board receipts at 161 and 188 without T-380 or the integer kernel, 120/120 K5 exact squares per count, 100% conservative K6 core estimates, and all K1-K4 and --drop controls refused | T-393 |
+| `E-karakus-1228-finite-r1185-replay` | replayed here | independently re-implemented, clean-room | full, 15 of 15: all 15 finite rectangle measures of issue 1228 (37 and 67 in Stage 4 review, 346 cells; remaining 13 measures 42, 50, 51, 65, 66, 74, 83, 84, 85, 93, 104, 105, 127 in think-tjm1 validation addendum, 3,532 cells, 2,763.8 BnB CPU-s; 3,878/3,878 cells DECIDED with 0 cover gaps, exact M2-M5 premises, and 6/6 K1/K2 negative controls REFUTED) | T-395 |
 
 ### `V-de-winter-1055-review-restricted`
 
@@ -7139,6 +7148,99 @@ Stage 4 re-review checkers and premise/audit verifiers for jlevy/squares#1114 (M
 | --- | --- | --- | --- | --- |
 | `E-n026-li-1114-1113-200-replay` | replayed here | reproduced with the producer’s code | full, 13,755 of 13,755: half-turn orbits of four unowned marks among the 30 marks on [0, 1113/200]^2 (27,405 four-mark sets partitioned into 13,755 orbits: 13,750 counted from the first pass plus 5 from the second pass under committed amendment 3) | T-391 |
 | `E-n026-li-1114-response-review-audit` | replayed here | independently re-implemented after reading the producer’s code | full, 7 of 7: response-finding checks of the 11 December Stage 4 re-review on jlevy/squares#1114 at 249c2d99: F1 publication digests (177/177 h1 tree files = 8.49 GB), F2 problem files (83/83) and grid rules (7/7), F3 Lean log and axiom audit (14,116 axiom names read, no Lean build), F4 fact-certificate table (13,704 rows, 92 differing), F5 split count (408 rows, 893 splits), F6 all leaves (3,666/3,666 verified, 3,102 on the 51 side cases), and F7 distinct-marks test and specification | T-384 |
+
+### `V-de-winter-1224-review-exact`
+
+**r1224_field.py, r1224_exact.py, r1224_sample.py, r1224_receipts.py, r1224_cover.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Exact rational Python 3.14 standard-library premise, leaf-digest, tangent-bin, cover, and unit-square/core clipping programs for issues 1224 and 1225 (JoostdeWinter/square-packing at 97eaa74b). Independently decides exact density premises (in-board, positive mass, exact total below n, D4 symmetry), recomputes every cell's leaf SHA-256 and exact bin rule, decides the exact cover of the reduced pose space with zero gaps, and checks K5/K6 exact captures and K1-K4 negative controls alongside V-de-winter-1185-review-slit-bnb.
+
+- Source: [`packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_field.py`](../../packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_field.py), [`packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_exact.py`](../../packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_exact.py), [`packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_sample.py`](../../packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_sample.py), [`packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_receipts.py`](../../packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_receipts.py), [`packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_cover.py`](../../packing/resources/web/de-winter-1224-review-2026-12-13/programs/r1224_cover.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md`](../../docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md)
+- Note: Receipts in packing/resources/web/de-winter-1224-review-2026-12-13/out/, packing/resources/web/de-winter-1224-review-2026-12-13/out-validation-2026-12-13/, and packing/resources/web/de-winter-1225-review-2026-12-13/out/. Shares no code with the producer's wrappers; each leaf's box bound rests on V-de-winter-1185-review-slit-bnb.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n038-de-winter-1225-replay` | replayed here | reproduced with the producer’s code | full, 144 of 144: all 144 centre cells covering the reduced closed-board pose space of [0, 329/50]^2 at 8 tangent-tree levels (125,102 leaves, 79,577,305 boxes, least accepted bound 1.0000000000024585, matching record.json leaf for leaf; plus K7 all-mass 1 - 10^-9 scaling control deciding all 144/144 cells and independent exact premises, 10,382 distinct bins, leaf digests, and zero-gap cover) | T-392 |
+| `E-de-winter-1224-eight-replay` | replayed here | reproduced with the producer’s code | full, 8 of 8: all 8 whole-board counts (3,016 total centre cells: 196 each at 53, 55, 56, 57, 58; 576 at 161; 676 at 188; 784 at 217), all DECIDED at 8 levels with 0 cover gaps, exact leaf-for-leaf matches on all 6 author whole-board receipts (53, 55-58, 217), first complete whole-board receipts at 161 and 188 without T-380 or the integer kernel, 120/120 K5 exact squares per count, 100% conservative K6 core estimates, and all K1-K4 and --drop controls refused | T-393 |
+
+### `V-park-1226-review-decide`
+
+**r1226_decide_v2.c + r1226_decide_v2.py + r1226_premises.py + r1226_exact.py + r1226_supp.py** · Squares Project (Levy) · first-party · decides · C, Python · exact-algebraic
+
+Clean-room exact-__int128 C11 and Python 3.14 verifier for David Park's issue 1226 lower bounds at n = 30 (Revision 1 side 11789/2000 and Revision 2 side 7369/1250), written blind from the submission's PDF mathematical specifications before any submission .py or .cpp file was read. Decides exact rational premises and D4 expansion, exact angular cover contiguity past sqrt(2) - 1, exact integer edge-line intersections and Brunn-Minkowski triangle PSD certification across all 3,423 and 4,473 angular intervals (34,620,111 and 47,144,521 nodes, zero failures), all four supplementary results, and controls K0-K8.
+
+- Source: [`packing/resources/web/park-1226-review-2026-12-13/programs/r1226_premises.py`](../../packing/resources/web/park-1226-review-2026-12-13/programs/r1226_premises.py), [`packing/resources/web/park-1226-review-2026-12-13/programs/r1226_exact.py`](../../packing/resources/web/park-1226-review-2026-12-13/programs/r1226_exact.py), [`packing/resources/web/park-1226-review-2026-12-13/programs/r1226_decide_v2.c`](../../packing/resources/web/park-1226-review-2026-12-13/programs/r1226_decide_v2.c), [`packing/resources/web/park-1226-review-2026-12-13/programs/r1226_decide_v2.py`](../../packing/resources/web/park-1226-review-2026-12-13/programs/r1226_decide_v2.py), [`packing/resources/web/park-1226-review-2026-12-13/programs/r1226_supp.py`](../../packing/resources/web/park-1226-review-2026-12-13/programs/r1226_supp.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md`](../../docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (blind Stage 4 mathematical and computational review lane r1226 (think-kk7y), tbd-strong-max, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written and executed across both certificates before opening any .py or .cpp file in either archive; distinct AI system family (Gemini vs ChatGPT/OpenAI disclosed in issue 1226, finding F8). Shares only the mathematical reduction (common octagon plus 2D Brunn-Minkowski triangle PSD bound) and certificate JSON files.
+- Note: Receipts in packing/resources/web/park-1226-review-2026-12-13/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n030-park-1226-review-replay` | replayed here | independently re-implemented, clean-room | full, 4,473 of 4,473: all 4,473 half-angle tangent intervals covering [0, sqrt(2) - 1] for Revision 2 (s(30) > 7369/1250 = 5.8952; 47,144,521 clean-room nodes, 23,574,497 leaves, 0 failures, 3,627.4 CPU-s), plus all 3,423/3,423 intervals for Revision 1 (11789/2000), exact premises, 118 exact rational pose samples (least 1.000334), all 4 supplementary results, controls K0-K8, and isolated offline producer replays (47,144,767 and 47,248,746 nodes matching logs identically) | T-394 |
+
+### `V-karakus-1228-source-verify`
+
+**verify.sh + verify.py + finite.py + periodic.py + geometry.py + coverage.cpp + wall.cpp** · Hakan Karakuş · external · decides · C++, Python · exact-algebraic, interval-certified
+
+External Apache-2.0 verification suite of Hakkush-07/square-packing (issue 1228): rebuilds inputs.txt, verifies all 15 finite rectangle measures in coverage.cpp (adapted from Joost de Winter's gram.cpp at coordinate scale 2^-30 and mass scale 2^-48), checks symmetry, strip mass, savings, and wall envelope of field8.txt and field16.txt, runs wall.cpp on Section 5's first-moment inequality for small tilts (0 <= q <= 1/100), and decides the periodic corner and wall tile tests for k >= 12 and k >= 16.
+
+- Source: [`packing/resources/web/karakus-1228-review-2026-12-13/README.md`](../../packing/resources/web/karakus-1228-review-2026-12-13/README.md), [`packing/resources/web/karakus-1228-review-2026-12-13/out/custody-pins-1228.json`](../../packing/resources/web/karakus-1228-review-2026-12-13/out/custody-pins-1228.json)
+- Versions run: SHA-256 `d85431b61ec5…`, revision `f87a04859c27` (coverage.cpp (14,361 bytes) alongside wall.cpp (SHA-256 9c503803063067c622c56dca2f4df4c4fadfb150e791957a738c4f40f0e514a5), periodic.py (d227eb0ad5d01ebdc97e34a1cc83d818d219784733ae6f3e6f54e890bbdcadf3), finite.py (a6c2bd3d8a24b80a5fc23e41e608fcdaaab8ba6ab583c6b389c2bf0f1bc777e3), geometry.py (2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e), and verify.py (b7e8e26c1842001cf713f304ec81ae11f98df96d21f71afcdc7f1b0a52bedb6a) at Hakkush-07/square-packing@f87a04859c27c63857464c8253254f3d59316ed0 (Apache-2.0), replayed offline in out/source-replay.log.)
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karakus-1228-half-integer-replay` | replayed here | reproduced with the producer’s code | full, 41 of 41: all 15 finite measures, both periodic arrays (field8.txt coarse k >= 12 and field16.txt fine k >= 16: low-wall first-moment checks across 42 and 116 depth rows, corner and wall branch-and-bound across 84 and 82 angular roots), exact P1/P2/P6/P7 array/saving/envelope/integrality arithmetic, hand re-derivation of Theorem 6 clamping/WallGains and all 26 derived deletion and integer-border rows | T-395 |
+
+### `V-karakus-1228-review-data`
+
+**r1228_data.py, r1228_assemble.py, r1228_r1185_adapt.py, r1228_register.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Blind Stage 4 clean-room exact rational Python 3.14 programs for issue 1228: decide M2-M5 premises of all 15 finite measures, adapt each measure (with exact padding or cropping) for V-de-winter-1185-review-slit-bnb, decide P1/P2/P6/P7 exact array symmetry, reversal, strip mass, savings sigma_8 and sigma_16, wall envelope B, assembled board totals, integrality, and all 39 derived entries, with 85/85 self-tests.
+
+- Source: [`packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_data.py`](../../packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_data.py), [`packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_assemble.py`](../../packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_assemble.py), [`packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_r1185_adapt.py`](../../packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_r1185_adapt.py), [`packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_register.py`](../../packing/resources/web/karakus-1228-review-2026-12-13/programs/r1228_register.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md`](../../docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md)
+- Note: Receipts in packing/resources/web/karakus-1228-review-2026-12-13/out/ and out-validation-2026-12-13/. Frozen before opening any program of the source; distinct AI system family (Claude vs ChatGPT/Codex disclosed in issue 1228, finding F13).
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-karakus-1228-finite-r1185-replay` | replayed here | independently re-implemented, clean-room | full, 15 of 15: all 15 finite rectangle measures of issue 1228 (37 and 67 in Stage 4 review, 346 cells; remaining 13 measures 42, 50, 51, 65, 66, 74, 83, 84, 85, 93, 104, 105, 127 in think-tjm1 validation addendum, 3,532 cells, 2,763.8 BnB CPU-s; 3,878/3,878 cells DECIDED with 0 cover gaps, exact M2-M5 premises, and 6/6 K1/K2 negative controls REFUTED) | T-395 |
+| `E-karakus-1228-half-integer-replay` | replayed here | reproduced with the producer’s code | full, 41 of 41: all 15 finite measures, both periodic arrays (field8.txt coarse k >= 12 and field16.txt fine k >= 16: low-wall first-moment checks across 42 and 116 depth rows, corner and wall branch-and-bound across 84 and 82 angular roots), exact P1/P2/P6/P7 array/saving/envelope/integrality arithmetic, hand re-derivation of Theorem 6 clamping/WallGains and all 26 derived deletion and integer-border rows | T-395 |
+
+### `V-de-winter-1222-review-derive`
+
+**r1222_derive.py + r1222_selftest.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Blind Stage 4 clean-room exact rational and quadratic-surd Python 3.14 derivation verifier for issue 1222 (JoostdeWinter/square-packing at 97eaa74b). Decides every deletion (t = 0) and one-layer integer-border (t = 1, m = n + 2k + 1) row directly from the case records and T-375/T-367 premises on main, preserves strict and non-strict signs, checks all bounds against both lower lanes and verified upper bounds, passes 17/17 self-tests and 3/3 negative controls.
+
+- Source: [`packing/resources/web/de-winter-1222-review-2026-12-13/programs/r1222_derive.py`](../../packing/resources/web/de-winter-1222-review-2026-12-13/programs/r1222_derive.py), [`packing/resources/web/de-winter-1222-review-2026-12-13/programs/r1222_selftest.py`](../../packing/resources/web/de-winter-1222-review-2026-12-13/programs/r1222_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md`](../../docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md)
+- Independence: its authors read mathematics, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1228 (think-5rod), tbd-strong-max, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, Frozen and executed before opening lower-derived-21.zip (amended before the findings freeze for T-367's relation at n = 27 while still blind to the archive); distinct AI system family (Claude vs GPT-6.3 Astra / OpenAI disclosed in issue 1222, finding F8).
+- Note: Receipts in packing/resources/web/de-winter-1222-review-2026-12-13/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1222-derived-verify` | replayed here | independently re-implemented, clean-room | full, 20 of 20: all 20 active derived lower-bound rows (12 deletion rows and 8 one-layer integer-border rows with m = n + 2k + 1; plus superseded row 127, 21/21 total) verified in exact fractions.Fraction and squarefree-radicand surd arithmetic against main's T-375 and T-367 premises, with 17/17 self-tests and 3/3 controls refused | T-396 |
+
+### `V-de-winter-1227-review-audit`
+
+**r1227_orbits.py, r1227_cover.py, r1227_paths.py, r1227_corner.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Blind Stage 4 clean-room exact rational Python 3.14 checkers for the independently decided components of issue 1227 (s(20) = 5): decide the base 22-mark Bentz cover over all rotations on [0, 5]^2 (and quarter-turn blue cover), the 53,361-pair / 6,787-orbit D4 census with Burnside cross-check and 76 least-in-orbit keys, all 58 five-tile path steps (41 path branches and 17 steps inside 8 mixed branches) on the 65 supplied enclosures, and all 38 numeric inequalities and untransposed table of corner/Proof.md. Does not re-implement the ~3,000-line C++ enclosure propagation, grid certificates, or 16 geometric closures (finding F7).
+
+- Source: [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_orbits.py`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_orbits.py), [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_cover.py`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_cover.py), [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_paths.py`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_paths.py), [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_corner.py`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/r1227_corner.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md`](../../docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical and computational review lane r1227 (think-uu1r), tbd-strong-max, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: system-family, Frozen and executed before opening any source program, audit note, or log. Issue 1227 states the proof and software were produced with GPT-6.3 Astra (OpenAI) while the producer's replay and audit used Claude (Anthropic), so this reviewer shares a system family with the producer's auditor though not with the producer (finding F8).
+- Note: Receipts in packing/resources/web/de-winter-1227-review-2026-12-13/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n020-de-winter-1227-review-audit` | replayed here | independently re-implemented, clean-room | full, 4 of 4: Stage 4 independently decided components of jlevy/squares#1227: base 22-mark Bentz cover over all rotations (D2), 53,361-pair / 6,787-orbit D4 census with 76 least keys (D1), all 58 path steps / 41 path branches conditional on the 65 supplied enclosures (D3), and all 38 corner numeric inequalities + untransposed table (D4), plus 23-row self-test (does NOT decide the C++ screens, enclosures, grid rows, auxiliary covers, or 16 geometric closures) | T-397 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

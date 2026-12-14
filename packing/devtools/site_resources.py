@@ -501,7 +501,11 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "Part 2, CC BY-SA 4.0 packing data), 2.78e-9 below T-343 and 2.775e-9 "
             "below T-346, is replayed, reviewed and adopted as T-355. New arrangements "
             "at 298 and 264 descending from T-333 (#1198, MIT), 1.294e-3 below T-101 "
-            "and 1.880e-3 below T-355, are replayed, reviewed and adopted as T-390."
+            "and 1.880e-3 below T-355, are replayed, reviewed and adopted as T-390. "
+            "Reweighted and slit lower-bound densities at 38 (T-392, #1225), at 53, "
+            "55-58, 161, 188 and 217 (T-393, #1224), and a 20-count verified-lane "
+            "closure (T-396, #1222) are confirmed at V3/C3; a candidate s(20) = 5 "
+            "optimality proof (#1227) is recorded at V0/C1 pending W1-W4 (T-397)."
         ),
     ),
     (
@@ -728,7 +732,10 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
         (
             "Reported Apache-2.0 Lean 4.36.0 / Mathlib formalization of the strip-measure"
             " lower bound (T-083) and s(k\u00b2 \u2212 1) = k for k \u2265 2 (T-084);"
-            " audited line by line and recorded at V0/C1 pending local build (T-386)."
+            " audited line by line and recorded at V0/C1 pending local build (T-386). Also"
+            " proves the half-integer family s(k\u00b2 + k \u2212 5) > k + 1/2 (k \u2265 6,"
+            " sharp at s(37) > 13/2) and L + 1/(84L) (k \u2265 16), raising 39 lower bounds"
+            " at V3/C3 (T-395, #1228)."
         ),
     ),
 )
@@ -910,6 +917,12 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         "Derived Rational Lower Bounds (n = 110\u2013112, 122\u2013126)",
         "Jiahao He",
         "Eight derived lower bounds from T-327 and T-179 (T-365).",
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1226",
+        "Lower Bound for 30 Squares (s(30) > 7369/1250)",
+        "David Park",
+        "Exact rational certificate for s(30) > 5.8952, verified clean-room (T-394).",
     ),
     (
         "https://sam-burns.com/posts/proposing-better-lower-bound-for-n17-square-packing/",

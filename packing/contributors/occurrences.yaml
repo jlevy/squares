@@ -16987,10 +16987,10 @@ occurrences:
     path: packing/frontier/n-030.md
     record_key: '30'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Park
   start: 0
-  end: 9
-  label: de Winter
+  end: 4
+  label: Park
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17118,10 +17118,10 @@ occurrences:
     path: packing/frontier/n-037.md
     record_key: '37'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17242,10 +17242,10 @@ occurrences:
     path: packing/frontier/n-042.md
     record_key: '42'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17371,10 +17371,10 @@ occurrences:
     path: packing/frontier/n-050.md
     record_key: '50'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17705,10 +17705,10 @@ occurrences:
     path: packing/frontier/n-065.md
     record_key: '65'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17733,10 +17733,10 @@ occurrences:
     path: packing/frontier/n-066.md
     record_key: '66'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -17761,10 +17761,10 @@ occurrences:
     path: packing/frontier/n-067.md
     record_key: '67'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -18014,10 +18014,10 @@ occurrences:
     path: packing/frontier/n-074.md
     record_key: '74'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -18196,10 +18196,10 @@ occurrences:
     path: packing/frontier/n-083.md
     record_key: '83'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -18225,10 +18225,10 @@ occurrences:
     path: packing/frontier/n-084.md
     record_key: '84'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -18282,10 +18282,10 @@ occurrences:
     path: packing/frontier/n-085.md
     record_key: '85'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -18560,10 +18560,10 @@ occurrences:
     path: packing/frontier/n-093.md
     record_key: '93'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -18798,10 +18798,10 @@ occurrences:
     path: packing/frontier/n-104.md
     record_key: '104'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -19377,19 +19377,14 @@ occurrences:
     path: packing/frontier/n-127.md
     record_key: '127'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: Karakuş
   start: 0
-  end: 6
-  label: Hosono
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-127.md [127] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-128.md
     record_key: '128'
@@ -19438,10 +19433,10 @@ occurrences:
     path: packing/frontier/n-128.md
     record_key: '128'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -19466,10 +19461,10 @@ occurrences:
     path: packing/frontier/n-129.md
     record_key: '129'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -19938,19 +19933,14 @@ occurrences:
     path: packing/frontier/n-151.md
     record_key: '151'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: Karakuş
   start: 0
-  end: 6
-  label: Hosono
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-151.md [151] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-152.md
     record_key: '152'
@@ -19981,10 +19971,10 @@ occurrences:
     path: packing/frontier/n-152.md
     record_key: '152'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -20007,10 +19997,10 @@ occurrences:
     path: packing/frontier/n-153.md
     record_key: '153'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -20037,10 +20027,10 @@ occurrences:
     path: packing/frontier/n-154.md
     record_key: '154'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -20580,36 +20570,26 @@ occurrences:
     path: packing/frontier/n-177.md
     record_key: '177'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: Karakuş
   start: 0
-  end: 6
-  label: Hosono
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-177.md [177] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-178.md
     record_key: '178'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: Karakuş
   start: 0
-  end: 6
-  label: Hosono
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-178.md [178] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-179.md
     record_key: '179'
@@ -20626,10 +20606,10 @@ occurrences:
     path: packing/frontier/n-179.md
     record_key: '179'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -20650,10 +20630,10 @@ occurrences:
     path: packing/frontier/n-180.md
     record_key: '180'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -21203,19 +21183,14 @@ occurrences:
     path: packing/frontier/n-205.md
     record_key: '205'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: Karakuş
   start: 0
-  end: 6
-  label: Hosono
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-205.md [205] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-206.md
     record_key: '206'
@@ -21246,19 +21221,14 @@ occurrences:
     path: packing/frontier/n-206.md
     record_key: '206'
     field: /reported_lower_bound/proved_by/0
-  expected_text: Hosono
+  expected_text: Karakuş
   start: 0
-  end: 6
-  label: Hosono
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
-  disposition: resolved
-  evidence:
-  - commit-author
-  - owner-confirmation
-  contributor_id: hiroaki-hosono
-  note: Reviewed packing/frontier/n-206.md [206] /reported_lower_bound/proved_by/0
-    span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
-    metadata and owner confirmation bind wand125 to Hiroaki Hosono.
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
 - origin:
     path: packing/frontier/n-206.md
     record_key: '206'
@@ -21291,10 +21261,10 @@ occurrences:
     path: packing/frontier/n-207.md
     record_key: '207'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -21336,10 +21306,10 @@ occurrences:
     path: packing/frontier/n-208.md
     record_key: '208'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -21947,10 +21917,10 @@ occurrences:
     path: packing/frontier/n-235.md
     record_key: '235'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -21977,10 +21947,10 @@ occurrences:
     path: packing/frontier/n-236.md
     record_key: '236'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -22001,10 +21971,10 @@ occurrences:
     path: packing/frontier/n-237.md
     record_key: '237'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -22030,10 +22000,10 @@ occurrences:
     path: packing/frontier/n-238.md
     record_key: '238'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -22762,10 +22732,10 @@ occurrences:
     path: packing/frontier/n-267.md
     record_key: '267'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -22804,10 +22774,10 @@ occurrences:
     path: packing/frontier/n-268.md
     record_key: '268'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -22828,10 +22798,10 @@ occurrences:
     path: packing/frontier/n-269.md
     record_key: '269'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -22852,10 +22822,10 @@ occurrences:
     path: packing/frontier/n-270.md
     record_key: '270'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -23490,10 +23460,10 @@ occurrences:
     path: packing/frontier/n-301.md
     record_key: '301'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -23516,10 +23486,10 @@ occurrences:
     path: packing/frontier/n-302.md
     record_key: '302'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -23598,10 +23568,10 @@ occurrences:
     path: packing/frontier/n-303.md
     record_key: '303'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -23640,10 +23610,10 @@ occurrences:
     path: packing/frontier/n-304.md
     record_key: '304'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Karakuş
   start: 0
-  end: 9
-  label: de Winter
+  end: 7
+  label: Karakuş
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -36644,6 +36614,327 @@ occurrences:
   end: 18
   label: Michael Lingzhi Li
   role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n38 lower 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n38 lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Hosono
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter n38 lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Hosono
+  start: 16
+  end: 22
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter eight lower 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter eight lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Hosono
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter eight lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Hosono
+  start: 16
+  end: 22
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Park n30 lower 2026-12-13]'
+    field: /authors/0
+  expected_text: Park
+  start: 0
+  end: 4
+  label: Park
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Park n30 lower 2026-12-13]'
+    field: /credit
+  expected_text: Park after Hosono, de Winter
+  start: 0
+  end: 4
+  label: Park
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Park n30 lower 2026-12-13]'
+    field: /credit
+  expected_text: Park after Hosono, de Winter
+  start: 11
+  end: 17
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Park n30 lower 2026-12-13]'
+    field: /credit
+  expected_text: Park after Hosono, de Winter
+  start: 19
+  end: 28
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş half-integer lower 2026-12-12]'
+    field: /authors/0
+  expected_text: Karakuş
+  start: 0
+  end: 7
+  label: Karakuş
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş half-integer lower 2026-12-12]'
+    field: /credit
+  expected_text: Karakus after Hosono, de Winter
+  start: 0
+  end: 7
+  label: Karakus
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş half-integer lower 2026-12-12]'
+    field: /credit
+  expected_text: Karakus after Hosono, de Winter
+  start: 14
+  end: 20
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Karakuş half-integer lower 2026-12-12]'
+    field: /credit
+  expected_text: Karakus after Hosono, de Winter
+  start: 22
+  end: 31
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 16
+  end: 20
+  label: wlo2
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 22
+  end: 24
+  label: Li
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 26
+  end: 32
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 34
+  end: 41
+  label: Khalili
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 43
+  end: 53
+  label: Gharabaghi
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 55
+  end: 60
+  label: Ozden
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 62
+  end: 70
+  label: Tokoharu
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter derived lower 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after wlo2, Li, Hosono, Khalili, Gharabaghi, Ozden, Tokoharu,
+    Levy
+  start: 72
+  end: 76
+  label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s20 claim 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter s20 claim 2026-12-12]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
   disposition: unresolved
   evidence: []
   note: Identity review pending.

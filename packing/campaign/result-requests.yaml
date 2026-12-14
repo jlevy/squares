@@ -43305,7 +43305,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter, after Hiroaki Hosono, reports s(53) > 76394514997/10000000000 =
       7.6394514997, 0.001454 above T-362, from T-362's first cut of Hosono's rectangle
@@ -43323,11 +43323,12 @@ issues:
         above T-362's 76379974997/10000000000.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The same author's #1224 states s(53) > 7.6414514997
-        from a field built through this claim's cut.
-      queued: true
-      bead: think-4zxf
+        Folded into T-393 (#1224, s(53) > 76414514997/10000000000 = 7.6414514997, V3/C3)
+        under the 13 December 2026 same-author pre-Stage-4 supersession rule
+        (result-import.md): #1224 raised this same-day filing at n = 53 before Stage 4
+        review began, and T-393 records this cut in its provenance without a separate
+        register entry.
+      queued: false
     beads: [think-4zxf]
     answer_bead: think-4zxf
     replies:
@@ -43415,7 +43416,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter, after Hiroaki Hosono, reports s(217) > 1486409/100000 = 14.86409,
       0.00148 above T-375, from a density that starts from the 12.86 field of T-375's
@@ -43433,11 +43434,11 @@ issues:
         above T-375's 1486261/100000.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The same author's #1224 states s(217) > 14.86518 from
-        a field built from this claim's measure.json.gz.
-      queued: true
-      bead: think-7ds5
+        Folded into T-393 (#1224, s(217) > 743259/50000 = 14.86518, V3/C3) under the 13
+        December 2026 same-author pre-Stage-4 supersession rule (result-import.md):
+        #1224 raised this same-day filing at n = 217 before Stage 4 review began, and
+        T-393 records this measure in its provenance without a separate register entry.
+      queued: false
     beads: [think-7ds5]
     answer_bead: think-7ds5
     replies:
@@ -43526,7 +43527,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter, after Hiroaki Hosono, reports s(161) > 128647584261/10000000000 =
       12.8647584261 and s(188) > 346615807/25000000 = 13.86463228, each exactly 0.00013
@@ -43543,11 +43544,11 @@ issues:
         13/100000 = 0.00013 above T-380's 128646284261/10000000000.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The same author's #1224 states s(161) > 12.8655784261
-        from T-380's lifted field by other gaps.
-      queued: true
-      bead: think-ahhk
+        Folded into T-393 (#1224, s(161) > 128655784261/10000000000 = 12.8655784261,
+        V3/C3) under the 13 December 2026 same-author pre-Stage-4 supersession rule
+        (result-import.md): #1224 raised this same-day filing at n = 161 before Stage 4
+        review began, without a separate register entry.
+      queued: false
     - key: n188-lower-346615807-over-25000000
       claim: >-
         One hundred eighty-eight unit squares with disjoint interiors do not fit in a
@@ -43555,11 +43556,11 @@ issues:
         0.00013 above T-380's 346612557/25000000.
       source: body
       not_registered: >-
-        Triage is pending. The archive is pinned, not retained, and nothing in it has
-        been reviewed or run here. The same author's #1224 states s(188) > 13.86560228
-        from T-380's lifted field by other gaps.
-      queued: true
-      bead: think-ahhk
+        Folded into T-393 (#1224, s(188) > 346640057/25000000 = 13.86560228, V3/C3)
+        under the 13 December 2026 same-author pre-Stage-4 supersession rule
+        (result-import.md): #1224 raised this same-day filing at n = 188 before Stage 4
+        review began, without a separate register entry.
+      queued: false
     beads: [think-ahhk]
     answer_bead: think-ahhk
     replies:
@@ -43656,7 +43657,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports 21 lower bounds at counts 18 to 320 derived from bounds
       the register verifies, as a table update and not as 21 new proofs: 13 by deleting
@@ -43675,17 +43676,8 @@ issues:
         one: k = floor(sqrt(18)) = 4 and 18 + 2k + 1 = 27, so s(18) >= s(27) - 1. The
         issue gives the gain over the verified bound as 0.001774.
       source: body
-      not_registered: >-
-        Triage is pending and the attachment is pinned, not retained. The stage 4 review
-        of 13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md,
-        receipts in packing/resources/web/de-winter-1222-review-2026-12-13/) accepts the
-        rows, all findings notes: each was derived again in exact arithmetic from main's
-        register with its strict or non-strict relation kept, both rules are sound, and
-        the source's verify_derived.py passes. Row 127 is superseded if #1228 is
-        imported (think-5rod).
-      queued: true
-      bead: think-5rod
+      register:
+      - T-396
     - key: deletion-from-t375
       claim: >-
         Thirteen bounds by deletion (width 0) from T-375's bound at a smaller count:
@@ -43697,17 +43689,8 @@ issues:
         2121559554799727/125000000000000 (283); s(319), s(320) >
         1797459518711171/100000000000000 (318).
       source: body
-      not_registered: >-
-        Triage is pending and the attachment is pinned, not retained. The stage 4 review
-        of 13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md,
-        receipts in packing/resources/web/de-winter-1222-review-2026-12-13/) accepts the
-        rows, all findings notes: each was derived again in exact arithmetic from main's
-        register with its strict or non-strict relation kept, both rules are sound, and
-        the source's verify_derived.py passes. Row 127 is superseded if #1228 is
-        imported (think-5rod).
-      queued: true
-      bead: think-5rod
+      register:
+      - T-396
     - key: border-from-t375
       claim: >-
         Seven bounds by a border of width one from T-375, each the bound at n + 2k + 1
@@ -43718,17 +43701,8 @@ issues:
         1996559554799727/125000000000000 (283); s(285) >
         1697459518711171/100000000000000 (318).
       source: body
-      not_registered: >-
-        Triage is pending and the attachment is pinned, not retained. The stage 4 review
-        of 13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md,
-        receipts in packing/resources/web/de-winter-1222-review-2026-12-13/) accepts the
-        rows, all findings notes: each was derived again in exact arithmetic from main's
-        register with its strict or non-strict relation kept, both rules are sound, and
-        the source's verify_derived.py passes. Row 127 is superseded if #1228 is
-        imported (think-5rod).
-      queued: true
-      bead: think-5rod
+      register:
+      - T-396
     beads: [think-5rod]
     answer_bead: think-5rod
     replies:
@@ -44084,7 +44058,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter, after Hiroaki Hosono, reports eight strict lower bounds: s(53) >
       7.6414514997, s(55) > 7.746855803, s(56) > 7.8210940767, s(57) > 7.8878343113,
@@ -44106,90 +44080,40 @@ issues:
         0.003454 above T-362's 76379974997/10000000000 and 1/500 above #1219's
         7.6394514997.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
-        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
-        project's r1185, replayed at eight levels with --lowest 40, decides every cell
-        with receipts equal to the author's except CPU, and the review's own exact
-        programs decide the premises, the bin rule and the cover. The confirmation is
-        the same implementation the field was tuned against, and its rung is the owner's
-        (think-n0x7).
-      queued: true
-      bead: think-n0x7
+      register:
+      - T-393
     - key: n55-lower-7746855803-over-1000000000
       claim: >-
         Fifty-five unit squares with disjoint interiors do not fit in a square of side
         7746855803/1000000000, so s(55) > 7.746855803, which is 17/100000 = 0.00017
         above T-362's 7746685803/1000000000.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
-        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
-        project's r1185, replayed at eight levels with --lowest 40, decides every cell
-        with receipts equal to the author's except CPU, and the review's own exact
-        programs decide the premises, the bin rule and the cover. The confirmation is
-        the same implementation the field was tuned against, and its rung is the owner's
-        (think-n0x7).
-      queued: true
-      bead: think-n0x7
+      register:
+      - T-393
     - key: n56-lower-78210940767-over-10000000000
       claim: >-
         Fifty-six unit squares with disjoint interiors do not fit in a square of side
         78210940767/10000000000, so s(56) > 7.8210940767, which is 9/200000 = 0.000045
         above T-362's 78210490767/10000000000.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
-        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
-        project's r1185, replayed at eight levels with --lowest 40, decides every cell
-        with receipts equal to the author's except CPU, and the review's own exact
-        programs decide the premises, the bin rule and the cover. The confirmation is
-        the same implementation the field was tuned against, and its rung is the owner's
-        (think-n0x7).
-      queued: true
-      bead: think-n0x7
+      register:
+      - T-393
     - key: n57-lower-78878343113-over-10000000000
       claim: >-
         Fifty-seven unit squares with disjoint interiors do not fit in a square of side
         78878343113/10000000000, so s(57) > 7.8878343113, which is 1/2000 = 0.0005 above
         T-362's 78873343113/10000000000.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
-        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
-        project's r1185, replayed at eight levels with --lowest 40, decides every cell
-        with receipts equal to the author's except CPU, and the review's own exact
-        programs decide the premises, the bin rule and the cover. The confirmation is
-        the same implementation the field was tuned against, and its rung is the owner's
-        (think-n0x7).
-      queued: true
-      bead: think-n0x7
+      register:
+      - T-393
     - key: n58-lower-7951799-over-1000000
       claim: >-
         Fifty-eight unit squares with disjoint interiors do not fit in a square of side
         7951799/1000000, so s(58) > 7.951799, which is 1/25000 = 0.00004 above T-362's
         7951759/1000000.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
-        in packing/resources/web/de-winter-1224-review-2026-12-13/) finds no gap: this
-        project's r1185, replayed at eight levels with --lowest 40, decides every cell
-        with receipts equal to the author's except CPU, and the review's own exact
-        programs decide the premises, the bin rule and the cover. The confirmation is
-        the same implementation the field was tuned against, and its rung is the owner's
-        (think-n0x7).
-      queued: true
-      bead: think-n0x7
+      register:
+      - T-393
     - key: n161-lower-128655784261-over-10000000000
       claim: >-
         One hundred sixty-one unit squares with disjoint interiors do not fit in a
@@ -44197,46 +44121,24 @@ issues:
         19/20000 = 0.00095 above T-380's 128646284261/10000000000 and 41/50000 above
         #1221's 12.8647584261.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
-        in packing/resources/web/de-winter-1224-review-2026-12-13/) decides the premises
-        and finds no gap, but nothing decides this bound yet: the whole-board run is
-        held on think-u5ps, and which route at 161 and 188 is the owner's (think-n0x7).
-      queued: true
-      bead: think-n0x7
+      register:
+      - T-393
     - key: n188-lower-346640057-over-25000000
       claim: >-
         One hundred eighty-eight unit squares with disjoint interiors do not fit in a
         square of side 346640057/25000000, so s(188) > 13.86560228, which is 11/10000 =
         0.0011 above T-380's 346612557/25000000 and 97/100000 above #1221's 13.86463228.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
-        in packing/resources/web/de-winter-1224-review-2026-12-13/) decides the premises
-        and finds no gap, but nothing decides this bound yet: the whole-board run is
-        held on think-u5ps, and which route at 161 and 188 is the owner's (think-n0x7).
-      queued: true
-      bead: think-n0x7
+      register:
+      - T-393
     - key: n217-lower-743259-over-50000
       claim: >-
         Two hundred seventeen unit squares with disjoint interiors do not fit in a
         square of side 743259/50000, so s(217) > 14.86518, which is 257/100000 = 0.00257
         above T-375's 1486261/100000 and 109/100000 above #1220's 14.86409.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1224-eight-lower.md, receipts
-        in packing/resources/web/de-winter-1224-review-2026-12-13/) decides the premises
-        and finds no gap, but nothing decides this bound yet: the whole-board run is
-        held on think-35wp; PROOF.md's rounding argument for this board was found
-        correct with room (think-n0x7).
-      queued: true
-      bead: think-n0x7
+      register:
+      - T-393
     beads: [think-n0x7, think-35wp, think-u5ps]
     answer_bead: think-n0x7
     replies:
@@ -44405,7 +44307,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports a computer-assisted lower bound for 38 unit squares with
       unrestricted rotations, s(38) > 329/50 = 6.58: a rational rectangle field of total
@@ -44429,17 +44331,8 @@ issues:
         T-375's 65779/10000; the issue's 0.0019223 is measured from a 6.5780777
         certificate the record does not hold.
       source: body
-      not_registered: >-
-        Triage is pending and the zip is pinned, not retained. The stage 4 review of 13
-        December (docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md,
-        receipts in packing/resources/web/de-winter-1225-review-2026-12-13/) finds no
-        gap: this project's r1185 at eight levels with --lowest 40 decides all 144 cells
-        with receipts equal to the author's except CPU, the least core value is
-        reproduced exactly, and the thin accepted bound is the stopping rule, not the
-        margin. The confirmation is the same implementation the field was tuned against,
-        and its rung is the owner's (think-hret).
-      queued: true
-      bead: think-hret
+      register:
+      - T-392
     - key: n38-lower-131577-20000
       claim: >-
         s(38) > 131577/20000 = 6.57885 by the separate field s38/baseline/field.json.gz:
@@ -44450,16 +44343,11 @@ issues:
         and 23/20000 below this issue's 329/50, which supersedes it if both stand.
       source: body
       not_registered: >-
-        Triage is pending and the zip is pinned, not retained. The stage 4 review of 13
-        December (docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md,
-        receipts in packing/resources/web/de-winter-1225-review-2026-12-13/) finds no
-        gap: this project's r1185 at eight levels with --lowest 40 decides all 144 cells
-        with receipts equal to the author's except CPU, the least core value is
-        reproduced exactly, and the thin accepted bound is the stopping rule, not the
-        margin. The confirmation is the same implementation the field was tuned against,
-        and its rung is the owner's (think-hret).
-      queued: true
-      bead: think-hret
+        Verified in the blind Stage 4 review
+        (docs/project/reviews/review-2026-12-13-de-winter-1225-n38-lower.md) and
+        superseded within the same filing by T-392 (s(38) > 329/50 = 6.58, V3/C3;
+        finding F9), recorded in T-392's notes without a separate register entry.
+      queued: false
     beads: [think-hret]
     answer_bead: think-hret
     replies:
@@ -44600,7 +44488,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       David Park, a first-time submitter, reports an AI-assisted computational lower
       bound for 30 unit squares with unrestricted rotations, s(30) > 5.8945, 0.00110999
@@ -44622,11 +44510,12 @@ issues:
         above T-375's 589339001/100000000, the issue's 0.00110999.
       source: body
       not_registered: >-
-        Triage is pending. The archive could not be downloaded at this read (HTTP 403
-        from the session's network proxy), so it is neither pinned by a measured digest
-        nor read, and nothing in it has been reviewed or run.
-      queued: true
-      bead: think-kk7y
+        Verified clean-room in the blind Stage 4 review
+        (docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md, 3,423/3,423
+        intervals) and folded into T-394 (Revision 2, s(30) > 7369/1250 = 5.8952,
+        V3/C3) under the 13 December 2026 same-author pre-Stage-4 supersession rule
+        (result-import.md) without a separate register entry.
+      queued: false
     - key: n30-lower-7369-1250-revision-2
       claim: >-
         s(30) > 7369/1250 = 5.8952, the author's revision 2, by the certificate in
@@ -44635,12 +44524,8 @@ issues:
         47,248,746 nodes, with positive and negative controls (python3 -B verify.py 5).
         It is 7/10000 above the body's 5.8945 and 180999/100000000 above T-375.
       source: https://github.com/jlevy/squares/issues/1226#issuecomment-7664692116
-      not_registered: >-
-        Triage is pending. The archive could not be downloaded at this read (HTTP 403
-        from the session's network proxy), so it is neither pinned by a measured digest
-        nor read, and nothing in it has been reviewed or run.
-      queued: true
-      bead: think-kk7y
+      register:
+      - T-394
     - key: n30-restricted-rotation-supplement
       claim: >-
         Supplementary restricted-rotation results in Thirty-Squares-Public.zip, checked
@@ -44648,11 +44533,12 @@ issues:
         they state or at which counts.
       source: body
       not_registered: >-
-        Triage is pending. The archive could not be downloaded at this read, so what the
-        results state is not known here; whether any is a result of its own is decided
-        once it is read.
-      queued: true
-      bead: think-kk7y
+        All four supplementary notes (s_restricted(30) = 6, single-measure barrier
+        5 + 2*sqrt(2)/3, 30-square Projection-Note counterexample, and L = 5.896
+        fixed-orbit obstruction) were independently verified in exact arithmetic in
+        docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md and are documented
+        under T-394 rather than registered as separate entries.
+      queued: false
     beads: [think-kk7y]
     answer_bead: think-kk7y
     replies:
@@ -44758,7 +44644,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports a candidate computer-assisted proof that s(20) = 5: twenty
       unit squares, each free to rotate, do not fit in any square of side less than
@@ -44779,21 +44665,10 @@ issues:
         and 62 branches over 47 assignments, all closed. The upper half is the grid of
         five rows of four.
       source: body
-      not_registered: >-
-        Triage is pending and the folder is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md,
-        receipts in packing/resources/web/de-winter-1227-review-2026-12-13/) does not
-        decide s(20) = 5 and holds it, with no blocking finding: it decided the base
-        cover, the orbit census, the 58 path steps on the supplied enclosures and the
-        corner inequalities with its own programs, and the source's full replay passes,
-        but the reductions from 8,400 bijections to 62 branches, the enclosures and the
-        16 geometric closures rest on the producer's C++ alone (F7, major). Validation
-        is held on think-ck36, think-65z0, think-4wb2 and think-xja2; whether
-        registration waits for think-ck36 is the owner's (think-uu1r).
-      queued: true
-      bead: think-uu1r
-    beads: [think-uu1r]
+      register:
+      - T-397
+      bead: think-ck36
+    beads: [think-uu1r, think-ck36, think-65z0, think-4wb2, think-xja2]
     answer_bead: think-uu1r
     replies:
     - url: https://github.com/jlevy/squares/issues/1227#issuecomment-7666575921
@@ -44938,7 +44813,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Hakan Karakus reports a computer-assisted proof that s(37) > 13/2, raising T-375's
       324893/50000 = 6.49786, and the theorem s(k^2 + k - 5) > k + 1/2 for every integer
@@ -44961,16 +44836,8 @@ issues:
         board capturing mass at least one. The issue gives the gain over 6.49786 as
         0.00214.
       source: body
-      not_registered: >-
-        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
-        review of 13 December
-        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
-        in packing/resources/web/karakus-1228-review-2026-12-13/) finds the argument
-        sound, all findings notes, and decided s(37) > 13/2 with this project's
-        clean-room r1185 checker (121 of 121 cells); the source's verify.sh also passes
-        (think-rm6v).
-      queued: true
-      bead: think-rm6v
+      register:
+      - T-395
     - key: finite-strict-bounds
       claim: >-
         Fourteen further strict bounds s(n) > L from local rectangle measures
@@ -44981,16 +44848,8 @@ issues:
         says 51 and 105 complete the small half-integer cases where stronger bounds were
         known.
       source: body
-      not_registered: >-
-        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
-        review of 13 December
-        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
-        in packing/resources/web/karakus-1228-review-2026-12-13/) decided 67 with this
-        project's clean-room r1185 checker and the premises of the other thirteen
-        measures exactly; their capture is replayed with the source's checker only, and
-        the clean-room runs are held on think-tjm1 (think-rm6v).
-      queued: true
-      bead: think-rm6v
+      register:
+      - T-395
     - key: half-integer-theorem
       claim: >-
         For every integer k >= 6, s(k^2 + k - 5) > k + 1/2; equivalently P(k + 1/2) <=
@@ -45001,18 +44860,9 @@ issues:
         every size. The cases this record holds are k = 6 to 17: n = 37, 51, 67, 85,
         105, 127, 151, 177, 205, 235, 267 and 301.
       source: body
-      not_registered: >-
-        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
-        review of 13 December
-        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
-        in packing/resources/web/karakus-1228-review-2026-12-13/) finds the argument
-        sound, with no blocking, major or minor finding: k = 6 and 8 are decided, the
-        array facts, savings, totals and integrality step for k >= 12 are checked
-        exactly, and the argument was worked through by hand, while the corner and wall
-        tests rest on the source's replay (held on think-t4at) and the Lean statements
-        were read only (think-iie2) (think-rm6v).
-      queued: true
-      bead: think-rm6v
+      register:
+      - T-395
+      bead: think-t4at
     - key: half-integer-gain
       claim: >-
         For L = k + 1/2 and k >= 16, s(k^2 + k - 5) > L + 1/(84L), from the finer field
@@ -45021,32 +44871,17 @@ issues:
         interval of length 23/16; within 324, s(267) > 16.5 + 1/1386 and s(301) > 17.5 +
         1/1470.
       source: body
-      not_registered: >-
-        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
-        review of 13 December
-        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
-        in packing/resources/web/karakus-1228-review-2026-12-13/) decides the arithmetic
-        and the envelope of Theorem 6 and worked the shift bound WallGains through by
-        hand, finding it sound; no program checks it (F5), and the fine-array tile tests
-        are replayed only (think-rm6v).
-      queued: true
-      bead: think-rm6v
+      register:
+      - T-395
+      bead: think-t4at
     - key: deletion-entries
       claim: >-
         Fourteen bounds by deleting squares: s(128), s(129) > 11.5 (from 127); s(152) to
         s(154) > 12.5 (151); s(178), s(179) > 13.5 (177); s(206) > 14.5 (205); s(268) to
         s(270) > 16.5 + 1/1386 (267); s(302) to s(304) > 17.5 + 1/1470 (301).
       source: body
-      not_registered: >-
-        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
-        review of 13 December
-        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
-        in packing/resources/web/karakus-1228-review-2026-12-13/) decides these entries
-        given the theorem's values, and all lie above both lower bounds on main. Six
-        further consequences (155, 181, 209, 239, 271, 305) are not in the issue, and
-        whether they are recorded is the owner's (think-rm6v).
-      queued: true
-      bead: think-rm6v
+      register:
+      - T-395
     - key: border-entries
       claim: >-
         Six bounds the issue credits to Joost de Winter's integer-border argument of
@@ -45056,16 +44891,8 @@ issues:
         s(208) > 14.5 + 1/1386 and s(236) to s(238) > 15.5 + 1/1386; the counts j^2 + 12
         and j^2 + 13 follow by deletion or from 268 and 269.
       source: body
-      not_registered: >-
-        Triage is pending; the source is pinned at f87a048, not retained. The stage 4
-        review of 13 December
-        (docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md, receipts
-        in packing/resources/web/karakus-1228-review-2026-12-13/) decides these entries
-        given the theorem's values, and all lie above both lower bounds on main. Six
-        further consequences (155, 181, 209, 239, 271, 305) are not in the issue, and
-        whether they are recorded is the owner's (think-rm6v).
-      queued: true
-      bead: think-rm6v
+      register:
+      - T-395
     - key: half-integer-rectangles
       claim: >-
         In a rectangle of sides k + 1/2 and l + 1/2, at most kl + ceil((k + l)/2) - 6
@@ -45074,24 +44901,18 @@ issues:
         improving to 27/4 for k, l >= 16.
       source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/how-little-can-half-a-unit-cost.tex
       not_registered: >-
-        Not in the issue; stated in the release the issue links. Triage is pending; the
-        source is pinned at f87a048, not retained, and nothing has been reviewed or run
-        here. think-rm6v holds it until the owner decides whether it is an import of its
-        own.
-      queued: true
-      bead: think-rm6v
+        Not claimed in issue #1228; rectangular-container companion theorem in the
+        linked paper only, outside the square-in-square lower-bound scope of T-395.
+      queued: false
     - key: seven-sixteenths-and-w9.9
       claim: >-
         s(k^2 + k - 6) > k + 7/16 for 7 <= k <= 10, from the measures at 50, 66, 84 and
         104, and W(9.9) >= 6.01, from s(93) > 9.9.
       source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/how-little-can-half-a-unit-cost.tex
       not_registered: >-
-        Not in the issue; stated in the release the issue links. Triage is pending; the
-        source is pinned at f87a048, not retained, and nothing has been reviewed or run
-        here. think-rm6v holds it until the owner decides whether it is an import of its
-        own.
-      queued: true
-      bead: think-rm6v
+        Not claimed separately in issue #1228; summary corollary of the finite measures
+        at 50, 66, 84, 93, and 104 already registered under T-395.
+      queued: false
     - key: grid-threshold
       claim: >-
         For 6 <= x < 10 and k = floor(x), every packing of more than k^2 unit squares in
@@ -45101,12 +44922,9 @@ issues:
         65 = 5.000029026404.
       source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/how-little-can-half-a-unit-cost.tex
       not_registered: >-
-        Not in the issue; stated in the release the issue links. Triage is pending; the
-        source is pinned at f87a048, not retained, and nothing has been reviewed or run
-        here. think-rm6v holds it until the owner decides whether it is an import of its
-        own.
-      queued: true
-      bead: think-rm6v
+        Not claimed in issue #1228; survey-level corollary in the linked paper only, not
+        registered as a separate entry beyond the underlying measures in T-395.
+      queued: false
     - key: slicing-estimate
       claim: >-
         A paper proof without computation: with waste E in a square of side L, L||L|| <=
@@ -45114,12 +44932,9 @@ issues:
         gives the 25/4 bound once k >= 12750.
       source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/how-little-can-half-a-unit-cost.tex
       not_registered: >-
-        Not in the issue; stated in the release the issue links. Triage is pending; the
-        source is pinned at f87a048, not retained, and nothing has been reviewed or run
-        here. think-rm6v holds it until the owner decides whether it is an import of its
-        own.
-      queued: true
-      bead: think-rm6v
+        Not claimed in issue #1228; asymptotic paper estimate only, superseded at all
+        k >= 12 by T-395's periodic construction and not registered separately.
+      queued: false
     - key: goebel-thirteen-tiles
       claim: >-
         In Goebel's packing of 65 squares at side 5 + 5/sqrt(2), thirteen specified
@@ -45132,13 +44947,10 @@ issues:
         neither s(65) nor s(82).
       source: https://github.com/Hakkush-07/square-packing/blob/f87a04859c27c63857464c8253254f3d59316ed0/papers/thirteen-squares-that-prevent-compression.tex
       not_registered: >-
-        Not in the issue; stated in the release the issue links. Triage is pending; the
-        source is pinned at f87a048, not retained, and nothing has been reviewed or run
-        here. think-rm6v holds it until the owner decides whether it is an import of its
-        own.
-      queued: true
-      bead: think-rm6v
-    beads: [think-rm6v]
+        Not claimed in issue #1228; local-rigidity manuscript in the same repository
+        commit, deciding no s(n) bound and not registered separately.
+      queued: false
+    beads: [think-rm6v, think-t4at, think-iie2]
     answer_bead: think-rm6v
     replies:
     - url: https://github.com/jlevy/squares/issues/1228#issuecomment-7666575038
