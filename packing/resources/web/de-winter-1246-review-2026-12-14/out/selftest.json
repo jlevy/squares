@@ -1,0 +1,37 @@
+{
+  "K0a": {
+    "ok": true,
+    "rejected": 8
+  },
+  "K0b_K0c": {
+    "ok": true,
+    "refused": [
+      "TOTAL_MASS_GE_N",
+      "TOTAL_MASS_GE_N",
+      "NONPOSITIVE_MASS:0",
+      "DEGENERATE_RECT:0",
+      "RECT_OUT_OF_FRAME:0"
+    ]
+  },
+  "K0d": {
+    "ok": true
+  },
+  "K0e": {
+    "ok": true
+  },
+  "K0f_K0g": {
+    "ok": true,
+    "good_nodes": 884,
+    "good_least_float": 1.0069411624761102,
+    "bad1_status": "NOT_DECIDED",
+    "bad2_status": "NOT_DECIDED"
+  },
+  "K0h": {
+    "ok": true,
+    "checked": 200,
+    "max_conservative_gap": 0.035170055
+  },
+  "K0i": {
+    "ok": true
+  }
+}
