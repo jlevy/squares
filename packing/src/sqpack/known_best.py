@@ -8,6 +8,7 @@ import re
 from collections.abc import Iterable, Mapping, Sequence
 from copy import deepcopy
 from dataclasses import dataclass
+from datetime import date
 from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcontext
 from enum import StrEnum
 from fractions import Fraction
@@ -75,16 +76,38 @@ than revisiting it.
 """
 
 
-#: The published PDF edition's download date, fixed independently of its data stamp.
-COMPOSITE_PDF_EDITION_DATE = "20261008"
+#: The published PDF edition's data date (`YYYY-MM-DD`) and 6-character data revision hash,
+#: matching the data stamped inside the retained composites.
+COMPOSITE_PDF_EDITION_DATE = "2026-12-14"
+COMPOSITE_PDF_EDITION_REVISION = "7477d6"
+COMPOSITE_PDF_EDITION_STAMP = f"{COMPOSITE_PDF_EDITION_DATE}-{COMPOSITE_PDF_EDITION_REVISION}"
+_HEX_REVISION = re.compile(r"[0-9a-fA-F]{6,40}")
+
+
+def poster_pdf_name(
+    max_n: int,
+    *,
+    data_date: str = COMPOSITE_PDF_EDITION_DATE,
+    revision: str = COMPOSITE_PDF_EDITION_REVISION,
+) -> str:
+    """Canonical dated and revision-hashed PDF download filename for a poster."""
+    if max_n < 1:
+        raise ValueError(f"poster max_n must be positive, got {max_n}")
+    if len(data_date) != 10 or date.fromisoformat(data_date).isoformat() != data_date:
+        raise ValueError(f"poster data_date must be ISO YYYY-MM-DD, got {data_date!r}")
+    if not _HEX_REVISION.fullmatch(revision):
+        raise ValueError(f"poster revision must be 6-40 hex chars, got {revision!r}")
+    return f"square-packings-{max_n}-{data_date}-{revision[:6].lower()}.pdf"
+
+
 PUBLISHED_COMPOSITE_PDF_NAMES = {
-    "known-best-1-100": f"square-packings-100-{COMPOSITE_PDF_EDITION_DATE}.pdf",
-    "known-best-1-324": f"square-packings-324-{COMPOSITE_PDF_EDITION_DATE}.pdf",
+    "known-best-1-100": poster_pdf_name(100),
+    "known-best-1-324": poster_pdf_name(324),
 }
 
 
 def composite_pdf_name(stem: str) -> str:
-    """The dated published download name, or a generic composite's usual filename."""
+    """The dated+hashed published download name, or a generic composite's usual filename."""
     return PUBLISHED_COMPOSITE_PDF_NAMES.get(stem, f"{stem}.pdf")
 
 

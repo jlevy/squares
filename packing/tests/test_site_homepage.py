@@ -759,7 +759,7 @@ def test_homepage_order_chrome_and_single_card_rows_keep_the_shared_design(
     assert all(style == home["main_title_style"] for style in home["section_title_styles"])
     assert home["recent_title"] == "Results"
     assert home["media"] == {
-        "visuals": ["square-packings-324-20261008.pdf"],
+        "visuals": ["square-packings-324-2026-12-14-7477d6.pdf"],
     }
     assert home["legacy_pdf_anchor"]
     assert not home["scope_present"]

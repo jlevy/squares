@@ -933,10 +933,12 @@ PRUNE = frozenset(
         ROOT / "atlas/known-best/known-best-1-324.pdf",
         ROOT / "atlas/known-best/known-best-1-324.png",
         ROOT / "atlas/known-best/known-best-1-324.svg",
-        # Dated edition downloads replace the legacy PDF names above; both generations
+        # Dated edition downloads replace the legacy PDF names above; all generations
         # stay prunable when replaying historical snapshots.
         ROOT / "atlas/known-best/square-packings-100-20261008.pdf",
         ROOT / "atlas/known-best/square-packings-324-20261008.pdf",
+        ROOT / "atlas/known-best/square-packings-100-2026-12-14-7477d6.pdf",
+        ROOT / "atlas/known-best/square-packings-324-2026-12-14-7477d6.pdf",
         ROOT / "atlas/known-best/rendering",
         # Full generated update certificates remain readable through LINK_BACK.
         # Receipt/code mutations copy the inputs into their private temporary tree.

@@ -1060,15 +1060,15 @@ def test_known_best_composite_exports_all_carry_one_source_receipt() -> None:
         export.path.name: known_best_builder.png_summary_receipt(export.path.read_bytes())[2]
         for export in known_best_builder.PRIMARY_COMPOSITE.rasters
     }
-    receipts["square-packings-100-20261008.pdf"] = render_composite_pdf.pdf_receipt(
-        (ATLAS / "square-packings-100-20261008.pdf").read_bytes()
+    receipts["square-packings-100-2026-12-14-7477d6.pdf"] = render_composite_pdf.pdf_receipt(
+        (ATLAS / "square-packings-100-2026-12-14-7477d6.pdf").read_bytes()
     )
 
     assert set(receipts) == {
         "known-best-1-100.png",
         "known-best-1-100@2x.png",
         "known-best-1-100-card.png",
-        "square-packings-100-20261008.pdf",
+        "square-packings-100-2026-12-14-7477d6.pdf",
     }
     assert set(receipts.values()) == {expected}
 
@@ -1128,7 +1128,7 @@ def test_the_1_100_canvas_is_what_its_specification_computes() -> None:
     assert float(canvas.website_baseline) == pytest.approx(3306.2939453125)
     assert (composite.svg_name, composite.pdf_name) == (
         "known-best-1-100.svg",
-        "square-packings-100-20261008.pdf",
+        "square-packings-100-2026-12-14-7477d6.pdf",
     )
     assert composite.raster_name(1) == "known-best-1-100.png"
     assert composite.raster_name(2) == "known-best-1-100@2x.png"
@@ -1139,11 +1139,14 @@ def test_published_pdf_paths_use_fixed_edition_names_and_generic_stems_keep_thei
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    assert COMPOSITE_PDF_EDITION_DATE == "20261008"
+    assert COMPOSITE_PDF_EDITION_DATE == "2026-12-14"
     monkeypatch.setattr(render_composite_pdf, "ATLAS_ROOT", tmp_path)
     for canvas, expected in zip(
         known_best_builder.COMPOSITES,
-        ("square-packings-100-20261008.pdf", "square-packings-324-20261008.pdf"),
+        (
+            "square-packings-100-2026-12-14-7477d6.pdf",
+            "square-packings-324-2026-12-14-7477d6.pdf",
+        ),
         strict=True,
     ):
         assert composite_pdf_name(canvas.spec.stem) == canvas.spec.pdf_name == expected
@@ -1178,17 +1181,17 @@ def test_the_poster_canvas_is_what_its_specification_computes() -> None:
     assert float(canvas.legend_baseline) == pytest.approx(778.7511853125)
     assert canvas.explainer_baseline is not None
     assert float(canvas.explainer_baseline) == pytest.approx(484.16015625)
-    # Four packing, four lower-bound, and five optimality/formalization credit lines
-    # from PosterCredits/v1, then the two lines of the regularization credit, precede
-    # the closing anchors and three-line project credit.
-    # The default canvas reserves the deepest possible date descender.
-    assert float(canvas.citations_baseline) == pytest.approx(2992.4699353125)
-    assert float(canvas.credit_baseline) == pytest.approx(2731.5168103125)
-    assert float(canvas.stamp_baseline) == pytest.approx(2803.5168103125)
-    assert float(canvas.website_baseline) == pytest.approx(3136.4699353125)
+    # Four packing, four lower-bound, and seven optimality/formalization credit lines
+    # tapered along the triangle diagonal from PosterCredits/v1, then the four tapered
+    # lines of the regularization credit, precede the closing anchors and three-line
+    # project credit. The default canvas reserves the deepest possible date descender.
+    assert float(canvas.citations_baseline) == pytest.approx(3277.7277478125)
+    assert float(canvas.credit_baseline) == pytest.approx(3016.7746228125)
+    assert float(canvas.stamp_baseline) == pytest.approx(3088.7746228125)
+    assert float(canvas.website_baseline) == pytest.approx(3421.7277478125)
     assert (composite.svg_name, composite.pdf_name) == (
         "known-best-1-324.svg",
-        "square-packings-324-20261008.pdf",
+        "square-packings-324-2026-12-14-7477d6.pdf",
     )
     assert composite.raster_name(1) == "known-best-1-324.png"
     # One raster and no crop: the export set is part of the specification.
@@ -3778,7 +3781,7 @@ def test_the_poster_exports_carry_the_source_receipt() -> None:
     )
     assert (
         render_composite_pdf.pdf_receipt(
-            (ATLAS / "square-packings-324-20261008.pdf").read_bytes()
+            (ATLAS / "square-packings-324-2026-12-14-7477d6.pdf").read_bytes()
         )
         == expected
     )
@@ -4032,19 +4035,24 @@ def test_known_best_atlas_check_reports_the_pdf_export_too(
     canvas = known_best_builder.PRIMARY_COMPOSITE
     monkeypatch.setattr(render_composite_pdf, "ATLAS_ROOT", tmp_path)
     pdf = render_composite_pdf.composite_pdf(canvas.spec.stem)
-    assert pdf == tmp_path / "square-packings-100-20261008.pdf"
+    assert pdf == tmp_path / "square-packings-100-2026-12-14-7477d6.pdf"
     report = known_best_builder._composite_pdf_problems  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
 
     def problems(text: str) -> list[str]:
         return report(canvas, text)
 
-    assert problems(svg_text) == ["missing atlas/known-best/square-packings-100-20261008.pdf"]
+    assert problems(svg_text) == [
+        "missing atlas/known-best/square-packings-100-2026-12-14-7477d6.pdf"
+    ]
 
     pdf.write_bytes(
         b"%PDF-1.5\n%%EOF\n%" + render_composite_pdf.PDF_SOURCE_KEY + b": " + b"0" * 64 + b"\n"
     )
     assert problems(svg_text) == [
-        "missing or stale atlas/known-best/square-packings-100-20261008.pdf export receipt"
+        (
+            "missing or stale atlas/known-best/square-packings-100-2026-12-14-7477d6.pdf "
+            "export receipt"
+        )
     ]
 
     pdf.write_bytes(
@@ -5516,7 +5524,7 @@ def test_print_attribution_paragraphs_share_the_balanced_packing_measure() -> No
     width = known_best_builder._text_width  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     measure = max(width(line, known_best_builder.POSTER_BODY_SIZE) for line in packing)
     assert len(packing) == 4
-    assert [len(lines) for lines in attributed] == [4, 5]
+    assert [len(lines) for lines in attributed] == [4, 7]
     for paragraph, lines in zip(paragraphs, attributed, strict=True):
         assert " ".join(lines) == " ".join(paragraph.atoms)
         assert (

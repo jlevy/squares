@@ -534,9 +534,14 @@ OFF_SITE_TITLES: dict[str, str] = {
 #: machine. The first paper's had been linked since September, a dated review among the
 #: links; the optimality paper's PDF was linked from the README. Atlas PDFs keep their
 #: original addresses as copies of the dated October 8 edition too.
+#: Atlas PDFs moved from `known-best-1-{100,324}.pdf` to `square-packings-*-20261008.pdf`
+#: and now to dated+hashed `square-packings-*-YYYY-MM-DD-<hash>.pdf`; the retired addresses
+#: remain served as assembly-time copies of the active PDFs so existing links stay live.
 MOVED_FILES: tuple[tuple[str, str], ...] = (
-    ("known-best-1-100.pdf", "square-packings-100-20261008.pdf"),
-    ("known-best-1-324.pdf", "square-packings-324-20261008.pdf"),
+    ("known-best-1-100.pdf", "square-packings-100-2026-12-14-7477d6.pdf"),
+    ("known-best-1-324.pdf", "square-packings-324-2026-12-14-7477d6.pdf"),
+    ("square-packings-100-20261008.pdf", "square-packings-100-2026-12-14-7477d6.pdf"),
+    ("square-packings-324-20261008.pdf", "square-packings-324-2026-12-14-7477d6.pdf"),
     ("t-018-explainer.md", paper_path(N11_LOWER_BOUNDS_EXPLAINER, ".md")),
     ("t-018-explainer.pdf", paper_path(N11_LOWER_BOUNDS_EXPLAINER, ".pdf")),
     ("n11-optimality/t-060-explainer.md", paper_path(N11_OPTIMALITY_REVIEW, ".md")),
@@ -1548,7 +1553,7 @@ def overview_page(
         "ARROW_RIGHT": overview_sections.arrow_icon("right"),
         "ARROW_DOWNLOAD": overview_sections.arrow_icon("download"),
         "ATLAS_PDF": (
-            overview_sections.PDF_1024_CARD_SPEC[0]
+            overview_sections.poster_1024_pdf_name(poster_1024_dir)
             if include_1024
             else overview_sections.PDF_CARD_SPECS[1][0]
         ),
@@ -2712,18 +2717,25 @@ def resolve_pose_bundle(
     )
 
 
-#: Staged `n = 1..1024` poster artifacts copied to site root when `--poster-1024-dir` is given.
+#: Default staged `n = 1..1024` poster artifacts copied to site root with `--poster-1024-dir`.
 POSTER_1024_FILES: tuple[str, ...] = (
-    "known-best-1-1024.pdf",
+    "square-packings-1024-2026-12-14-7477d6.pdf",
     "known-best-1-1024.svg",
     "known-best-1-1024.png",
 )
 
 
 def load_poster_1024_files(poster_dir: Path) -> dict[str, bytes]:
-    """Read and validate `known-best-1-1024.{pdf,svg,png}` from a staged poster directory."""
+    """Read and validate staged `1..1024` poster PDF, SVG, and PNG from `poster_dir`."""
+    from devtools.overview_sections import poster_1024_pdf_name  # noqa: PLC0415
+
+    expected = (
+        poster_1024_pdf_name(poster_dir),
+        "known-best-1-1024.svg",
+        "known-best-1-1024.png",
+    )
     files: dict[str, bytes] = {}
-    for name in POSTER_1024_FILES:
+    for name in expected:
         source = poster_dir / name
         if not source.is_file():
             raise FileNotFoundError(f"staged 1..1024 poster file missing: {source}")

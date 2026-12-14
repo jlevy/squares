@@ -1054,7 +1054,7 @@ exports share infographic edition v0.6.1. The lower-bounds paper is published as
 - The lower-bounds paper includes the refreshed Atlas. The tutorial clarifies the scope
   of its counting-certificate limitations.
 
-Published artifacts: [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-20261008.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-20261008.pdf) · [Lower-bounds paper](https://squaremath.org/papers/n11-lower-bounds-explainer.html).
+Published artifacts: [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf) · [Lower-bounds paper](https://squaremath.org/papers/n11-lower-bounds-explainer.html).
 
 Component editions: Site v0.7.7; Infographics v0.6.1; New Lower Bounds for Square Packing for n = 11 v0.4.7.
 
@@ -1274,7 +1274,7 @@ identify which component changed.
   release dates. The audit also accounts for internal work omitted from the public
   changelog.
 
-Published artifacts: [Current About changelog](https://squaremath.org/about.html#changelog) · [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-20261008.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-20261008.pdf) · [Current lower-bounds explainer](https://squaremath.org/papers/n11-lower-bounds-explainer.html).
+Published artifacts: [Current About changelog](https://squaremath.org/about.html#changelog) · [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf) · [Current lower-bounds explainer](https://squaremath.org/papers/n11-lower-bounds-explainer.html).
 
 Component editions: Site v0.6.0; Infographics v0.6.0; New Lower Bounds for Square Packing for n = 11 v0.4.6.
 
@@ -1304,7 +1304,7 @@ source packing and modification.
 - Both posters use the selected drawings and compact attribution. The records retain
   generator, modification and construction credits.
 
-Published artifacts: [Current atlas with Regularized / Original comparison](https://squaremath.org/atlas.html) · [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-20261008.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-20261008.pdf) · [Current exact-side batch record](https://squaremath.org/result/t-155.html) · [Current 290-square exact certificate record](https://squaremath.org/result/t-156.html).
+Published artifacts: [Current atlas with Regularized / Original comparison](https://squaremath.org/atlas.html) · [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf) · [Current exact-side batch record](https://squaremath.org/result/t-155.html) · [Current 290-square exact certificate record](https://squaremath.org/result/t-156.html).
 
 First public: 2026-10-14 ([publication evidence](https://github.com/jlevy/squares/actions/runs/38527537367/job/115733950233)).
 
@@ -1780,7 +1780,7 @@ different views of the same packings on screen and in print.
 The published v0.5.0 edition remains available. The redesign establishes no mathematical
 result or proof.
 
-Published artifacts: [Current interactive atlas](https://squaremath.org/atlas.html) · [Current 100-packing infographic PDF](https://squaremath.org/square-packings-100-20261008.pdf) · [Current 324-packing infographic PDF](https://squaremath.org/square-packings-324-20261008.pdf) · [Current 100-packing SVG](https://squaremath.org/known-best-1-100.svg) · [Current 324-packing SVG](https://squaremath.org/known-best-1-324.svg).
+Published artifacts: [Current interactive atlas](https://squaremath.org/atlas.html) · [Current 100-packing infographic PDF](https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf) · [Current 324-packing infographic PDF](https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf) · [Current 100-packing SVG](https://squaremath.org/known-best-1-100.svg) · [Current 324-packing SVG](https://squaremath.org/known-best-1-324.svg).
 
 [Publication evidence](https://github.com/jlevy/squares/actions/runs/38475195836/job/115566109702).
 

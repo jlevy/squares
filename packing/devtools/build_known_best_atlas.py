@@ -3140,23 +3140,225 @@ def _print_credit_lines() -> tuple[str, ...]:
     return _poster_credit_lines(_poster_packing_credits(CORPUS.first_n, CORPUS.last_n))
 
 
+#: Diagonal clearance between the 1..324 triangle's left packing edge and the tapered
+#: right edge of attribution/regularization paragraphs below `Best packings`.
+POSTER_DIAGONAL_CHANNEL = Decimal(2650)
+POSTER_DIAGONAL_MIN_WIDTH = Decimal(500)
+
+
+def _poster_triangle_edges(canvas: CompositeCanvas) -> tuple[tuple[float, float], ...]:
+    """`(top_y, left_x)` of the first packing card on every triangle row."""
+    return tuple(
+        (
+            float(canvas.card_position((row - 1) ** 2 + 1).top),
+            float(canvas.card_position((row - 1) ** 2 + 1).left),
+        )
+        for row in range(1, canvas.spec.rows + 1)
+    )
+
+
+def _poster_triangle_left_x(edges: Sequence[tuple[float, float]], y: float) -> float:
+    """Piecewise-linear x-coordinate of the triangle's left edge at vertical position `y`."""
+    if not edges:
+        return float(POSTER_INFORMATION_WIDTH)
+    if y <= edges[0][0]:
+        return edges[0][1]
+    for (y0, x0), (y1, x1) in pairwise(edges):
+        if y <= y1 and y1 > y0:
+            return x0 + (y - y0) / (y1 - y0) * (x1 - x0)
+    return edges[-1][1]
+
+
+def _tapered_atoms(
+    atoms: Sequence[str],
+    *,
+    y_start: float,
+    left: float,
+    pitch: float,
+    edges: Sequence[tuple[float, float]],
+    channel: float,
+    max_measure: float,
+    failure: str,
+) -> tuple[str, ...]:
+    """Wrap indivisible `atoms` into minimal lines with a clean monotonic diagonal taper.
+
+    Keeps every line inside both `max_measure` and `_poster_triangle_left_x(y) - channel`,
+    and strongly prefers non-increasing line widths so paragraphs echo the triangle slope
+    without bulging back out between lines.
+    """
+    atom_widths = [float(_text_width(atom, POSTER_BODY_SIZE)) for atom in atoms]
+    if max(atom_widths) > max_measure:
+        raise ValueError(failure)
+    space = float(_text_width(" ", POSTER_BODY_SIZE))
+    prefix = [0.0]
+    for width in atom_widths:
+        prefix.append(prefix[-1] + width)
+
+    def span_width(first: int, last: int) -> float:
+        return prefix[last] - prefix[first] + space * (last - first - 1)
+
+    def avail(line_index: int) -> float:
+        y = y_start + line_index * pitch
+        diagonal = _poster_triangle_left_x(edges, y) - channel - left
+        return max(float(POSTER_DIAGONAL_MIN_WIDTH), min(max_measure, diagonal))
+
+    n = len(atoms)
+    line_count = 0
+    pos = 0
+    while pos < n:
+        limit = avail(line_count)
+        nxt = pos + 1
+        while nxt < n and span_width(pos, nxt + 1) <= limit:
+            nxt += 1
+        pos = nxt
+        line_count += 1
+    if line_count == 1:
+        return (" ".join(atoms),)
+
+    layers: list[dict[tuple[int, int], tuple[float, tuple[int, int] | None]]] = []
+    limit0 = avail(0)
+    layer0: dict[tuple[int, int], tuple[float, tuple[int, int] | None]] = {}
+    for end in range(1, n - (line_count - 1) + 1):
+        width = span_width(0, end)
+        if width > limit0 and end > 1:
+            break
+        fill = width / limit0
+        cost = (0.97 - fill) ** 2 + 200.0 * max(0.0, fill - 1.0) ** 2
+        layer0[(0, end)] = (cost, None)
+    layers.append(layer0)
+
+    for idx in range(1, line_count):
+        limit = avail(idx)
+        is_last = idx == line_count - 1
+        by_end: dict[int, list[tuple[int, float]]] = {}
+        for (prev_start, prev_end), (prev_cost, _prev) in layers[-1].items():
+            by_end.setdefault(prev_end, []).append((prev_start, prev_cost))
+        current: dict[tuple[int, int], tuple[float, tuple[int, int] | None]] = {}
+        for start, prevs in by_end.items():
+            ends = (n,) if is_last else range(start + 1, n - (line_count - 1 - idx) + 1)
+            for end in ends:
+                if end <= start:
+                    continue
+                width = span_width(start, end)
+                if width > limit and end > start + 1:
+                    break
+                fill = width / limit
+                target_fill = 0.85 if is_last else 0.96
+                base = (
+                    (max(0.0, target_fill - fill) ** 2)
+                    if is_last
+                    else (target_fill - fill) ** 2
+                )
+                orphan = 4.0 * max(0.0, 0.50 - fill) ** 2 if is_last else 0.0
+                overflow = 200.0 * max(0.0, fill - 1.0) ** 2
+                best_cost = float("inf")
+                best_prev: tuple[int, int] | None = None
+                for prev_start, prev_cost in prevs:
+                    prev_width = span_width(prev_start, start)
+                    jut = max(0.0, (width - (prev_width - 25.0)) / limit)
+                    total = prev_cost + base + orphan + overflow + 16.0 * jut * jut
+                    if total < best_cost:
+                        best_cost = total
+                        best_prev = (prev_start, start)
+                if best_prev is not None:
+                    current[(start, end)] = (best_cost, best_prev)
+        layers.append(current)
+
+    key = min(layers[-1].items(), key=lambda item: item[1][0])[0]
+    lines: list[str] = []
+    for idx in range(line_count - 1, -1, -1):
+        lines.append(" ".join(atoms[key[0] : key[1]]))
+        prev = layers[idx][key][1]
+        if prev is not None:
+            key = prev
+    lines.reverse()
+    return tuple(lines)
+
+
+def _corner_credit_bottom(credit_lines: Sequence[str]) -> Decimal:
+    """Exact ink bottom of the first credit paragraph on the 1..324 corner poster."""
+    body_size = POSTER_BODY_SIZE
+    problem_size = format_svg_number(Decimal(POSTER_PROBLEM_SIZE))
+    pitch = POSTER_BODY_LINE_PITCH
+    gap = Decimal(body_size) * 3
+    legend_top = -Decimal(15) * POSTER_LEGEND_TYPE_SCALE
+    legend_bottom = max(
+        Decimal(4) * POSTER_LEGEND_TYPE_SCALE, _print_ink_bounds("gjpqy", body_size)[1]
+    )
+    first_problem = "".join(text for text, _italic in POSTER_EXPLAINER_LINES[0])
+    top, _bottom = _print_ink_bounds(first_problem, problem_size)
+    title_bottom = (
+        POSTER_TITLE_BASELINE
+        + _print_ink_bounds("BEST KNOWN SQUARE PACKINGS", POSTER_TITLE_SIZE)[1]
+    )
+    first_baseline = title_bottom + gap - top
+    problem_baselines = tuple(
+        first_baseline + POSTER_PROBLEM_LINE_PITCH * index
+        for index in range(len(POSTER_EXPLAINER_LINES))
+    )
+    last_problem = "".join(text for text, _italic in POSTER_EXPLAINER_LINES[-1])
+    problem_bottom = problem_baselines[-1] + _print_ink_bounds(last_problem, problem_size)[1]
+    legend_baseline = problem_bottom + gap - legend_top
+    credit_first = (
+        legend_baseline
+        + pitch * 3
+        + legend_bottom
+        + gap
+        - _print_ink_bounds(credit_lines[0], body_size)[0]
+    )
+    credit_last = credit_first + pitch * (len(credit_lines) - 1)
+    return credit_last + _print_ink_bounds(credit_lines[-1], body_size)[1]
+
+
 @cache
 def _print_attribution_lines() -> tuple[tuple[str, ...], ...]:
-    # Construction credits retain three balanced lines. Their widest line sets the
-    # shared measure for the following paragraphs without widening the print block.
-    measure = max(_text_width(line, POSTER_BODY_SIZE) for line in _print_credit_lines())
+    # Construction credits retain their balanced lines; the following paragraphs taper
+    # smoothly along the 1..324 triangle's left frontier inside that measure.
+    credit_lines = _print_credit_lines()
+    measure = max(_text_width(line, POSTER_BODY_SIZE) for line in credit_lines)
     paragraphs = (
         tuple(p for p in consolidated_credit_paragraphs(CORPUS.last_n) if p.key != "packing")
         if _use_consolidated_poster_credits()
         else _print_attributions().paragraphs
     )
-    return tuple(_balanced_credit_lines(paragraph, measure=measure) for paragraph in paragraphs)
+    poster = COMPOSITES[1]
+    edges = _poster_triangle_edges(poster)
+    left = float(poster.information_left)
+    pitch = float(POSTER_BODY_LINE_PITCH)
+    gap = Decimal(POSTER_BODY_SIZE) * 3
+    credit_bottom = _corner_credit_bottom(credit_lines)
+    wrapped: list[tuple[str, ...]] = []
+    for paragraph in paragraphs:
+        atoms = paragraph.atoms
+        if not atoms:
+            lines: tuple[str, ...] = (paragraph.clauses[0].prefix,)
+        else:
+            first_y = float(
+                credit_bottom + gap - _print_ink_bounds(atoms[0], POSTER_BODY_SIZE)[0]
+            )
+            lines = _tapered_atoms(
+                atoms,
+                y_start=first_y,
+                left=left,
+                pitch=pitch,
+                edges=edges,
+                channel=float(POSTER_DIAGONAL_CHANNEL),
+                max_measure=float(measure),
+                failure="poster attribution credits exceed their information block",
+            )
+        wrapped.append(lines)
+        first_baseline = credit_bottom + gap - _print_ink_bounds(lines[0], POSTER_BODY_SIZE)[0]
+        last_baseline = first_baseline + POSTER_BODY_LINE_PITCH * (len(lines) - 1)
+        credit_bottom = last_baseline + _print_ink_bounds(lines[-1], POSTER_BODY_SIZE)[1]
+    return tuple(wrapped)
 
 
 #: The owner's compact print credit; detailed generator attribution stays in metadata.
 POSTER_REGULARIZATION_LINES = (
-    "Drawn packings are regularized for cleaner display using Squares Project rules,",
-    "based on Daniel\u2019s regularizer",
+    "Drawn packings are regularized for",
+    "cleaner display using Squares",
+    "Project rules, based on",
+    "Daniel\u2019s regularizer",
 )
 POSTER_REGULARIZATION_CREDIT = " ".join(POSTER_REGULARIZATION_LINES)
 

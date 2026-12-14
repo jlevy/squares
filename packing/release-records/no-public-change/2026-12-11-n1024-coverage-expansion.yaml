@@ -32,16 +32,20 @@ paths:
   - packing/devtools/regularize_axis_components.py
   - packing/devtools/regularize_grid_slack.py
   - packing/devtools/regularized_drawings.py
+  - packing/devtools/render_changelog.py
   - packing/devtools/render_frontier_page.py
   - packing/devtools/render_n1024_cases.py
+  - packing/devtools/render_n11_lower_bounds_explainer.py
   - packing/devtools/render_overview.py
   - packing/devtools/render_research_tables.py
+  - packing/devtools/run_negative_controls.py
   - packing/devtools/site_horizons.py
   - packing/devtools/upper_bound_reports.py
   - packing/devtools/validate_schemas.py
   - packing/frontier/square-packing-case.schema.yaml
   - packing/src/sqpack/cli/validate.py
   - packing/src/sqpack/known_best.py
+  - packing/src/sqpack/release.py
   - packing/src/sqpack/render/color.py
   - packing/src/sqpack/storage.py
 outputs:

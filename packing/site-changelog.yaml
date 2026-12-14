@@ -2078,10 +2078,10 @@ entries:
         target: https://squaremath.org/about.html#changelog
       - kind: pdf
         label: Current 1–100 packing infographic
-        target: https://squaremath.org/square-packings-100-20261008.pdf
+        target: https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf
       - kind: pdf
         label: Current 1–324 packing poster
-        target: https://squaremath.org/square-packings-324-20261008.pdf
+        target: https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf
       - kind: paper
         label: Current lower-bounds explainer
         target: https://squaremath.org/papers/n11-lower-bounds-explainer.html
@@ -2259,10 +2259,10 @@ entries:
         target: https://squaremath.org/atlas.html
       - kind: pdf
         label: Current 1–100 packing infographic
-        target: https://squaremath.org/square-packings-100-20261008.pdf
+        target: https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf
       - kind: pdf
         label: Current 1–324 packing poster
-        target: https://squaremath.org/square-packings-324-20261008.pdf
+        target: https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf
       - kind: result
         label: Current exact-side batch record
         target: https://squaremath.org/result/t-155.html
@@ -2885,10 +2885,10 @@ entries:
         target: https://squaremath.org/atlas.html
       - kind: pdf
         label: Current 100-packing infographic PDF
-        target: https://squaremath.org/square-packings-100-20261008.pdf
+        target: https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf
       - kind: pdf
         label: Current 324-packing infographic PDF
-        target: https://squaremath.org/square-packings-324-20261008.pdf
+        target: https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf
       - kind: graphic
         label: Current 100-packing SVG
         target: https://squaremath.org/known-best-1-100.svg
@@ -3372,10 +3372,10 @@ entries:
     artifacts:
       - kind: pdf
         label: Current 1–100 packing infographic
-        target: https://squaremath.org/square-packings-100-20261008.pdf
+        target: https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf
       - kind: pdf
         label: Current 1–324 packing poster
-        target: https://squaremath.org/square-packings-324-20261008.pdf
+        target: https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf
       - kind: paper
         label: Lower-bounds paper
         target: https://squaremath.org/papers/n11-lower-bounds-explainer.html

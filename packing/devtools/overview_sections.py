@@ -101,7 +101,12 @@ from devtools.site_tallies import (
 )
 from devtools.site_topics import topic_chip, topic_label
 from sqpack import release
-from sqpack.known_best import PackingSegment, grid_transitions
+from sqpack.known_best import (
+    PackingSegment,
+    composite_pdf_name,
+    grid_transitions,
+    poster_pdf_name,
+)
 from sqpack.yamlio import safe_load
 
 
@@ -3037,7 +3042,7 @@ VISUALIZE_PAGE = "visualize.html"
 #: note. PDF cards also belong to Papers; the film opens Visualize.
 ATLAS_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
     (
-        "square-packings-100-20261008.pdf",
+        composite_pdf_name("known-best-1-100"),
         "known-best-1-100-card.png",
         "PDF",
         "n = 1 to 100",
@@ -3047,7 +3052,7 @@ ATLAS_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
         ),
     ),
     (
-        "square-packings-324-20261008.pdf",
+        composite_pdf_name("known-best-1-324"),
         "known-best-1-324.png",
         "PDF",
         "n = 1 to 324",
@@ -3071,9 +3076,9 @@ PDF_CARD_SPECS = ATLAS_CARDS[:2]
 VIDEO_CARD_SPEC = ATLAS_CARDS[2]
 
 #: Optional third poster card covering n = 1 to 1,024, enabled only when a staged
-#: poster directory (`--poster-1024-dir`) supplies `known-best-1-1024.{pdf,svg,png}`.
+#: poster directory (`--poster-1024-dir`) supplies the dated+hashed PDF and SVG/PNG.
 PDF_1024_CARD_SPEC: tuple[str, str, str, str, str] = (
-    "known-best-1-1024.pdf",
+    poster_pdf_name(1024),
     "known-best-1-1024.png",
     "PDF",
     "n = 1 to 1,024",
@@ -3084,6 +3089,23 @@ PDF_1024_CARD_SPEC: tuple[str, str, str, str, str] = (
 )
 #: Default intrinsic preview dimensions for `known-best-1-1024.png` (2400 px wide).
 POSTER_1024_PREVIEW_DIMENSIONS: tuple[int, int] = (2400, 1708)
+
+
+def poster_1024_pdf_name(poster_1024_dir: Path | None = None) -> str:
+    """Resolve the dated+hashed PDF filename for a staged `1..1024` poster directory."""
+    if poster_1024_dir is not None:
+        receipt_path = poster_1024_dir / "poster-receipt.json"
+        if receipt_path.is_file():
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            outputs = receipt.get("outputs") if isinstance(receipt, Mapping) else None
+            pdf_meta = outputs.get("pdf") if isinstance(outputs, Mapping) else None
+            file_name = pdf_meta.get("file") if isinstance(pdf_meta, Mapping) else None
+            if isinstance(file_name, str) and file_name.endswith(".pdf"):
+                return file_name
+        matches = sorted(poster_1024_dir.glob("square-packings-1024-*.pdf"))
+        if len(matches) == 1:
+            return matches[0].name
+    return PDF_1024_CARD_SPEC[0]
 
 
 def _media_card_markup(spec: tuple[str, str, str, str, str], *, size: CardSize) -> str:
@@ -3105,7 +3127,8 @@ def poster_1024_card(
     """Direct PDF card for the optional staged `n = 1 to 1,024` vector poster."""
     from devtools.render_overview import image_dimensions  # noqa: PLC0415
 
-    href, hero, label, raw_value, raw_note = PDF_1024_CARD_SPEC
+    _default_href, hero, label, raw_value, raw_note = PDF_1024_CARD_SPEC
+    href = poster_1024_pdf_name(poster_1024_dir)
     value = tex_bounds(raw_value)
     note = tex_bounds(raw_note)
     width, height = POSTER_1024_PREVIEW_DIMENSIONS

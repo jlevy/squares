@@ -47,7 +47,7 @@ from strif import atomic_output_file
 
 from devtools import atlas_legend, atlas_print_font, poster_credits
 from sqpack import release
-from sqpack.known_best import RETRIEVED_DATE, display_bound_value
+from sqpack.known_best import RETRIEVED_DATE, display_bound_value, poster_pdf_name
 from sqpack.render.color import hex_oklch, square_fill_palette
 from sqpack.render.model import RenderSpec
 from sqpack.render.style import FIRST_PARTY_ACCENT_COLOR, LABEL_MUTED_COLOR, PAPER_THEME
@@ -1768,7 +1768,8 @@ def _provenance_sentence(bundle: PoseBundle) -> str:
     if bundle.max_n > 324:
         return (
             "Packings and bounds for 1\u2013324 from the Squares Project audited frontier; "
-            f"cases 325\u2013{bundle.max_n:,} compiled from verified community packings."
+            f"cases 325\u2013{bundle.max_n:,} compiled and verified from community packings, "
+            "including Kaggle notebooks via Daniel\u2019s catalog, GeiserX, and Couzo."
         )
     return "Bounds, proofs, and constructions from the Squares Project audited frontier."
 
@@ -3344,9 +3345,14 @@ def render_poster(
     output_dir.mkdir(parents=True, exist_ok=True)
 
     outputs: dict[str, Any] = {}
+    pdf_file_name = poster_pdf_name(
+        bundle.max_n,
+        data_date=bundle.data_date,
+        revision=bundle.data_revision,
+    )
     if "pdf" in selected:
         pdf_stats = render_pdf(
-            bundle, layout, output_dir / f"{layout.stem}.pdf", row_sizing=row_sizing
+            bundle, layout, output_dir / pdf_file_name, row_sizing=row_sizing
         )
         outputs["pdf"] = {
             "file": pdf_stats.path.name,
@@ -3555,6 +3561,16 @@ def check_poster(
             problems.append(f"{file_name}: sha256 does not match receipt")
 
         if fmt == "pdf":
+            expected_pdf_name = poster_pdf_name(
+                bundle.max_n,
+                data_date=bundle.data_date,
+                revision=bundle.data_revision,
+            )
+            if file_name != expected_pdf_name:
+                problems.append(
+                    f"receipt pdf file mismatch: expected {expected_pdf_name!r}, "
+                    f"got {file_name!r}"
+                )
             raw = path.read_bytes()
             try:
                 _x0, _y0, x1, y1 = parse_pdf_mediabox(raw)

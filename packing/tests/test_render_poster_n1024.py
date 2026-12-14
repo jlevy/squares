@@ -1120,15 +1120,17 @@ def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -
     assert default_posters.html == explicit_false_posters.html
     assert "known-best-1-1024" not in default_posters.html
     assert default_posters.html.count('type="application/pdf"') == 2
-    assert "square-packings-100-20261008.pdf" in default_posters.html
-    assert "square-packings-324-20261008.pdf" in default_posters.html
+    assert "square-packings-100-2026-12-14-7477d6.pdf" in default_posters.html
+    assert "square-packings-324-2026-12-14-7477d6.pdf" in default_posters.html
     assert overview_sections.pdf_note() == overview_sections.pdf_note(include_1024=False)
     assert "known-best-1-1024.svg" not in overview_sections.pdf_note()
 
-    # Create a staged 1..1024 poster directory with a valid PNG preview.
+    # Create a staged 1..1024 poster directory with a valid PNG preview and dated+hashed PDF.
+    pdf_1024 = overview_sections.PDF_1024_CARD_SPEC[0]
+    assert pdf_1024 == "square-packings-1024-2026-12-14-7477d6.pdf"
     staged = tmp_path / "posters-1-1024"
     staged.mkdir()
-    (staged / "known-best-1-1024.pdf").write_bytes(b"%PDF-1.7\n%%EOF\n")
+    (staged / pdf_1024).write_bytes(b"%PDF-1.7\n%%EOF\n")
     (staged / "known-best-1-1024.svg").write_text(
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"/>\n', encoding="utf-8"
     )
@@ -1142,9 +1144,9 @@ def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -
     # Enabling include_1024 adds the 3rd PDF card and SVG link on posters.html.
     three_posters = render_overview.posters_page(include_1024=True, poster_1024_dir=staged)
     assert three_posters.html.count('type="application/pdf"') == 3
-    assert 'href="square-packings-100-20261008.pdf"' in three_posters.html
-    assert 'href="square-packings-324-20261008.pdf"' in three_posters.html
-    assert 'href="known-best-1-1024.pdf"' in three_posters.html
+    assert 'href="square-packings-100-2026-12-14-7477d6.pdf"' in three_posters.html
+    assert 'href="square-packings-324-2026-12-14-7477d6.pdf"' in three_posters.html
+    assert f'href="{pdf_1024}"' in three_posters.html
     assert 'src="known-best-1-1024.png"' in three_posters.html
     assert 'width="2400" height="1708"' in three_posters.html
     assert 'href="known-best-1-1024.svg">1 to 1,024</a>' in three_posters.html
@@ -1153,9 +1155,9 @@ def test_site_posters_three_card_wiring_and_default_invariance(tmp_path: Path) -
     # while default overview_page keeps the 324-case poster unchanged.
     default_home = render_overview.overview_page()
     home_1024 = render_overview.overview_page(include_1024=True, poster_1024_dir=staged)
-    assert "known-best-1-1024.pdf" not in default_home.html
-    assert 'href="square-packings-324-20261008.pdf"' in default_home.html
-    assert 'href="known-best-1-1024.pdf"' in home_1024.html
+    assert pdf_1024 not in default_home.html
+    assert 'href="square-packings-324-2026-12-14-7477d6.pdf"' in default_home.html
+    assert f'href="{pdf_1024}"' in home_1024.html
     assert 'src="known-best-1-1024.png"' in home_1024.html
 
     # Site file copy & staleness roundtrip.

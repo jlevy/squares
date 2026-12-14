@@ -787,7 +787,7 @@ DATA_PATHS: tuple[str, ...] = ("packing/frontier", "packing/atlas/known-best")
 #: line then needed a one-word playbook edit that would have done it again.
 DATA_EXCLUDED: tuple[str, ...] = (
     "packing/atlas/known-best/known-best-1-*",
-    "packing/atlas/known-best/square-packings-*-????????.pdf",
+    "packing/atlas/known-best/square-packings-*.pdf",
     "packing/atlas/known-best/video",
     "packing/frontier/README.md",
     "packing/atlas/known-best/README.md",
@@ -905,6 +905,14 @@ FIRST_PUBLISHED = PUBLICATION_HISTORY[-1].first_published
 #:                                            day is the one recorded
 #: The leading entry is proposed for the next publication; confirm its date at first deployment.
 EXPLAINER_HISTORY = (
+    PublicationHistoryEntry(
+        version="v0.4.36",
+        first_published="December 14, 2026",
+        result_scope=(
+            "Update Figure 2 and poster PDF download links to the dated and "
+            "revision-hashed square-packings-N-YYYY-MM-DD-hash.pdf filenames."
+        ),
+    ),
     PublicationHistoryEntry(
         version="v0.4.35",
         first_published="October 31, 2026",
@@ -1210,7 +1218,7 @@ EXPLAINER_FIRST_PUBLISHED = EXPLAINER_HISTORY[-1].first_published
 #: `PUBLICATION_DATE`, the day the edition was first published, which stood still while
 #: the article changed under it: merging is the whole publish, so the text a reader sees
 #: moves between editions. Change it in the commit that changes the article.
-EXPLAINER_REVISED = "October 22, 2026"
+EXPLAINER_REVISED = "December 14, 2026"
 
 #: The optimality review's own editions, newest first, each with the day it was first
 #: published and what changed in the paper: the review's history, as `EXPLAINER_HISTORY`
@@ -1546,6 +1554,16 @@ class ReleaseImpactDecision(NamedTuple):
 # New component cuts append decisions here, newest first, alongside their own histories.
 # No impact is invented retrospectively for the published baseline editions.
 RELEASE_IMPACTS: tuple[ReleaseImpactDecision, ...] = (
+    ReleaseImpactDecision(
+        component="paper:n11-lower-bounds-explainer",
+        previous_version="v0.4.35",
+        version="v0.4.36",
+        impact="patch",
+        reason=(
+            "Update Figure 2 and poster PDF download links to the dated and "
+            "revision-hashed square-packings-N-YYYY-MM-DD-hash.pdf filenames."
+        ),
+    ),
     ReleaseImpactDecision(
         component="infographics",
         previous_version="v0.7.0",
