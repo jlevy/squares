@@ -1,0 +1,255 @@
+{
+  "issue": 1249,
+  "repo": "https://github.com/wand125/square-packing",
+  "commit": "b4ed315701592dab2b5013aa07f6d749369dcd5d",
+  "release_tag": "square-deficiency-v1",
+  "release_assets": [
+    {
+      "path": "PAPER-source.zip",
+      "bytes": 164719,
+      "sha256": "5ba17f77f78d4ae5a6fd716da4fadc3a36e00b23804dc623fec5ec6ffd3e5ac6"
+    },
+    {
+      "path": "PAPER.pdf",
+      "bytes": 495290,
+      "sha256": "e6dd1bf0523a0815f25905a25ad6e6021a2c1774308438aebf6cd3d1c9b486f7"
+    },
+    {
+      "path": "SHA256SUMS",
+      "bytes": 253,
+      "sha256": "f1609b232a84a2b838ca0e832180b5e302eec1173b9c407cac351cf5d8dc16ef"
+    },
+    {
+      "path": "square-deficiency-v1.tar.gz",
+      "bytes": 66913486,
+      "sha256": "fd05a8cf8299d7e8a3b159b8740fdcdaf49864fefb1a55583188bfdbef059882"
+    }
+  ],
+  "git_files": [
+    {
+      "path": ".gitignore",
+      "bytes": 188,
+      "sha256": "394fc1aa3b51b1a30362fcc8a5a683a43050cf30c37f3b79a5e97cf71b4d3905"
+    },
+    {
+      "path": "ASSET.json",
+      "bytes": 2348,
+      "sha256": "e636dd2898b43d39dcc92eede9a8cd34a6419504353631625c09ee39de28f2e0"
+    },
+    {
+      "path": "PAPER.md",
+      "bytes": 48692,
+      "sha256": "6fa2ba65e14c491d957dc5d04ac1fc7e8c495482922d059b1c6f3015a74f93d9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8184,
+      "sha256": "014b34e7b9bb2f8a52d2c0d81ba9c33686c8fd474e332f17ebceb25d0ca22584"
+    },
+    {
+      "path": "construct.py",
+      "bytes": 3029,
+      "sha256": "02162c943570d34870d65abc20180a7a682cd03cbc834603c9d618057c273924"
+    },
+    {
+      "path": "data.json",
+      "bytes": 1975,
+      "sha256": "eb75025ad1a11fb850ee63bbea5fb3c6ca1aa6ebed56a04c39033b0d21ef2b30"
+    },
+    {
+      "path": "figures/cuts.svg",
+      "bytes": 7827,
+      "sha256": "9aadefe71ffe689e9c173048b194881dad654673332aa0645e556f96785cd523"
+    },
+    {
+      "path": "figures/fold.svg",
+      "bytes": 2975,
+      "sha256": "2b9ebb7aea07be135e99e7cfa3356161272df6092f8b6e21427e99a68c9183b2"
+    },
+    {
+      "path": "finite/COORDINATES.md",
+      "bytes": 4918,
+      "sha256": "e22f5e6c0760ce04d4446943d1a535ffc7fbe05054ff52fce58481fffee24f3e"
+    },
+    {
+      "path": "finite/README.md",
+      "bytes": 7320,
+      "sha256": "2c0280810edd37f414f81924cc90b1ef68519eb332d1876d84c85c2b3fa4f1b5"
+    },
+    {
+      "path": "finite/check.cpp",
+      "bytes": 10980,
+      "sha256": "01abaf433a848e3ab2504a7f311e9593f051d424099842b532d89b547a25530f"
+    },
+    {
+      "path": "finite/check.py",
+      "bytes": 9587,
+      "sha256": "c4380d044af88d4a7215df2fd1a4c308fcb90255a7883f68071990ec0bbce413"
+    },
+    {
+      "path": "finite/comparisons.csv",
+      "bytes": 525,
+      "sha256": "b86a1c00fba7458596a752f1cafbaa9dda9521ee2e40b361e185da23cd47bec0"
+    },
+    {
+      "path": "finite/comparisons.py",
+      "bytes": 1728,
+      "sha256": "0dcf3ec1a62849aba524759a0c0b6822c4d14b6e067e7d49b2de0068f5248ded"
+    },
+    {
+      "path": "finite/export.py",
+      "bytes": 6381,
+      "sha256": "06b4ede52dd9e588e661770d1ee36eb1ccda320326059cbc80035279752b8324"
+    },
+    {
+      "path": "finite/generate.py",
+      "bytes": 1824,
+      "sha256": "ab8b1b6fba9f7cb6202a45668dff9eeaab4bd9a8df61e5632d238343e7de6217"
+    },
+    {
+      "path": "finite/geometry-result.json",
+      "bytes": 1705,
+      "sha256": "4a68bacd74ac2866ca9745f725438669654049bfc84823f85990661f2ed1146c"
+    },
+    {
+      "path": "finite/geometry.py",
+      "bytes": 7737,
+      "sha256": "be556467ab8a27b67973392a54564ed01df45f28f45f3a46ed601a6bb284a369"
+    },
+    {
+      "path": "finite/hull-results.json",
+      "bytes": 1446,
+      "sha256": "ad0a93011616ff60609e3b0a96d2f5d2b6b9001b2d8d06f7619cbab6c4c8bf46"
+    },
+    {
+      "path": "finite/hulls.py",
+      "bytes": 7100,
+      "sha256": "407c4e72d79d66b2be0d15d0c40f1c63f07d503bf7754f6ea97ffa926d75a40c"
+    },
+    {
+      "path": "finite/result.json",
+      "bytes": 190,
+      "sha256": "a744f61a696014263b24465fe4754924505aaee727e3d201d691a54f455b0e02"
+    },
+    {
+      "path": "finite/rules.py",
+      "bytes": 3078,
+      "sha256": "21f49293b062118a8060a2ed500f99b31dfc4ceacd62847e5cfc1d20e93209ee"
+    },
+    {
+      "path": "finite/test.py",
+      "bytes": 3773,
+      "sha256": "a4d391c64b36f50dc4dbc610b9c648728653896e4d14990e2813e437f556092c"
+    },
+    {
+      "path": "finite/test_hulls.py",
+      "bytes": 2037,
+      "sha256": "53c53d5ab1ea43565d413962e40ad56052e58712429933862af234eaf0158a5b"
+    },
+    {
+      "path": "rebuild.py",
+      "bytes": 4088,
+      "sha256": "31dd81d961e390460e7226a83aea31fe8800dff3a77b9b607dc6115cbbf6edbf"
+    },
+    {
+      "path": "small/README.md",
+      "bytes": 7530,
+      "sha256": "ab1cbedd99fae4ab68e1af8feb790e2cfa9793975e69db92cc7ce7580ad488a6"
+    },
+    {
+      "path": "small/UPSTREAM-LICENSE.txt",
+      "bytes": 1068,
+      "sha256": "c51886c0f7e6724a7d89fc22cb237a1688ba1bbff04cb21a13b8e1a01fb15578"
+    },
+    {
+      "path": "small/check.py",
+      "bytes": 6424,
+      "sha256": "a113ab180883b76190ec505ea819b1caca4ce8f020e5efca9832527423916011"
+    },
+    {
+      "path": "small/comparison.csv",
+      "bytes": 53282,
+      "sha256": "daa241a6f3c59438cb5b291e175572bf78c39d8f556cdbf1ef000543d334b959"
+    },
+    {
+      "path": "small/generate.py",
+      "bytes": 8497,
+      "sha256": "2a6fd157300963cabde6ae75d4381ebb91a00c5ba86233a02c22efc6f0fd9894"
+    },
+    {
+      "path": "small/junction-table-15-400.txt",
+      "bytes": 7060,
+      "sha256": "bfc99b9bcc6df3041ba75b150a9a3ee62e745c56b5800cc0c913ce154117b215"
+    },
+    {
+      "path": "small/parameters.csv",
+      "bytes": 88759,
+      "sha256": "a92d8c88765a2a8930e8457b64f3c1fe47bd02bfeeadff8e36872c99bcec290c"
+    },
+    {
+      "path": "small/power-results.jsonl",
+      "bytes": 303,
+      "sha256": "83aa2854aac76d8f46519528dd4186f262fd7653499a072eb117ddabbed5a03e"
+    },
+    {
+      "path": "small/powers.py",
+      "bytes": 689,
+      "sha256": "f2cabf61cd11494e16742ddd52102e263443bec85837018699175f210ee91ea2"
+    },
+    {
+      "path": "small/result.json",
+      "bytes": 170,
+      "sha256": "a5526ac2ed89c59a047d1ce7ff168f1282dd825b100d8f5299c24602d526de7f"
+    },
+    {
+      "path": "small/test.py",
+      "bytes": 1481,
+      "sha256": "5c8ba79d23405462de3a14a6603534f35fd07c4060c6b287b8fb26bf4c99bdca"
+    },
+    {
+      "path": "tail/RANGES.md",
+      "bytes": 3699,
+      "sha256": "4038880b252a4af30a46f9968841a985c60ffb4a671dec619a0f2bd04a0aa203"
+    },
+    {
+      "path": "tail/README.md",
+      "bytes": 3023,
+      "sha256": "286e89060547122f43460dc2575d55c4feb6138449d87ddd4f2313aa31d8f87e"
+    },
+    {
+      "path": "tail/check.py",
+      "bytes": 8328,
+      "sha256": "9b1413a61425addada14c06538e5da2bf04f12e9a5aeb4ce2e7aa144e3d82944"
+    },
+    {
+      "path": "tail/construct.py",
+      "bytes": 6474,
+      "sha256": "21854ecb4459a151cac7ca9a8066f599baa32e4137ae37a5e5093779e6be7e0c"
+    },
+    {
+      "path": "tail/examples.jsonl",
+      "bytes": 2271,
+      "sha256": "7910041b7dbf2aebc0b73745f41de5c2bb29c5a5212b758ffd0503c672091a73"
+    },
+    {
+      "path": "tail/ranges-result.json",
+      "bytes": 645,
+      "sha256": "ed92bbf6f44eb6f70299e63c980972e72dfaca02a80211fd056f8d58c4ba9a8a"
+    },
+    {
+      "path": "tail/ranges.py",
+      "bytes": 7226,
+      "sha256": "7b158e674598a29674dce9da91c8e506dba05e7fac839f976c611f8ba65c13f0"
+    },
+    {
+      "path": "tail/result.json",
+      "bytes": 1257,
+      "sha256": "2777d06cd9468f06adffaddd58a53c3db5dc961f0c5b1f270d6be894f24c6f82"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 5823,
+      "sha256": "1669a667353a5ab4e0023ebdb132cd1a88513e9d0fcee9ca5e102b8b833706cb"
+    }
+  ]
+}
