@@ -1,0 +1,42 @@
+{
+  "issue": 1245,
+  "frozen_before_source_read": true,
+  "controls": [
+    {
+      "id": "E-CTRL-1",
+      "kind": "lean_scanner_negative",
+      "description": "Synthetic Lean file containing `sorry` in code (not comment) must be flagged by the scanner.",
+      "expected": "REJECTED"
+    },
+    {
+      "id": "E-CTRL-2",
+      "kind": "lean_scanner_negative",
+      "description": "Synthetic Lean file containing `axiom fake : False`, `native_decide`, `+native`, `unsafe`, and `set_option` must flag every escape token.",
+      "expected": "REJECTED"
+    },
+    {
+      "id": "E-CTRL-3",
+      "kind": "lean_scanner_comment_positive",
+      "description": "Synthetic Lean file with `sorry` and `axiom` only inside `--` line comments and nested `/- /- ... -/ -/` block comments must pass with zero escapes.",
+      "expected": "ACCEPTED"
+    },
+    {
+      "id": "E-CTRL-4",
+      "kind": "analytic_negative",
+      "description": "Tightened constant `7.9 * eps * theta^2` or `0.5 * theta^2` vs `sec(theta) - 1` on `[0, pi/4]` and `eps in (0, 1/2]` must be refuted by the interval checker.",
+      "expected": "REFUTED"
+    },
+    {
+      "id": "E-CTRL-5",
+      "kind": "analytic_negative",
+      "description": "Extending `sec(theta) - 1 <= theta^2` past its crossing point (e.g. to `[0, 1.3]`) must be refuted by the interval checker.",
+      "expected": "REFUTED"
+    },
+    {
+      "id": "E-CTRL-6",
+      "kind": "quantifier_negative",
+      "description": "Synthetic theorem statement with swapped quantifiers `forall k, exists c > 0` instead of `exists c > 0, forall k` must be flagged by the signature auditor.",
+      "expected": "REJECTED"
+    }
+  ]
+}
