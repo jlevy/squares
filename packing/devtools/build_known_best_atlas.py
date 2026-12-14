@@ -238,6 +238,13 @@ SUMMARY_CARD_HEIGHT = Decimal(242)
 SUMMARY_PACKING_SIZE = Decimal(158)
 #: Outline strokes contribute half their width on either side of a box edge.
 SUMMARY_CONTAINER_STROKE = Decimal("1.15")
+#: Print/PDF unit-square border width at the 8x8 reference grid (`158 / 8 = 19.75` u).
+SUMMARY_SQUARE_STROKE = Decimal("0.42")
+SUMMARY_SQUARE_STROKE_REFERENCE_GRID = Decimal(8)
+#: Ratio of unit-square border width to drawn unit-square side at the 8x8 grid (`42 / 1975`).
+SUMMARY_SQUARE_STROKE_RATIO = (
+    SUMMARY_SQUARE_STROKE * SUMMARY_SQUARE_STROKE_REFERENCE_GRID / SUMMARY_PACKING_SIZE
+)
 SUMMARY_OUTLINE_GAP = SUMMARY_COLUMN_PITCH - SUMMARY_PACKING_SIZE - SUMMARY_CONTAINER_STROKE
 #: Additional horizontal separation before an inline regular-grid suffix, in drawing units.
 POSTER_GRID_GAP = SUMMARY_PACKING_SIZE / 2
@@ -2047,6 +2054,25 @@ def tile_frame(built: BuiltCase) -> PackingFrame:
     return regularized_frame(entry, pose=pose)
 
 
+def summary_square_stroke_width(unit_size: Decimal) -> Decimal:
+    """Scale print/PDF unit-square border width proportionally to drawn unit-square size.
+
+    Anchors the border-to-unit ratio at the 8x8 reference grid (`0.42 / (158 / 8)`),
+    thickening unit borders for smaller `n` and thinning them for denser grids while
+    capping at `SUMMARY_CONTAINER_STROKE` (`1.15`) so outer container boxes keep a
+    constant line weight across all sizes.
+    """
+    proportional = (
+        unit_size
+        * SUMMARY_SQUARE_STROKE
+        * SUMMARY_SQUARE_STROKE_REFERENCE_GRID
+        / SUMMARY_PACKING_SIZE
+    )
+    return min(SUMMARY_CONTAINER_STROKE, proportional).quantize(
+        Decimal("0.0001"), rounding=ROUND_HALF_EVEN
+    )
+
+
 def _append_summary_card(
     root: ET.Element,
     built: BuiltCase,
@@ -2069,7 +2095,7 @@ def _append_summary_card(
     scale = SUMMARY_PACKING_SIZE / reference_side
     drawing_size = side * scale if row_sizing else SUMMARY_PACKING_SIZE
     ratio = side / reference_side
-    square_stroke = format_svg_number(Decimal("0.42") * ratio) if row_sizing else "0.42"
+    square_stroke = format_svg_number(summary_square_stroke_width(scale))
     reference_y = packing_y
     packing_y += SUMMARY_PACKING_SIZE - drawing_size
     colors = assign_square_colors(frame, spec)

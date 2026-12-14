@@ -640,10 +640,16 @@ def test_polished_poster_typography_badges_and_stroke_tapering(tmp_path: Path) -
     assert "Squares Project regularized views" in POSTER_REGULARIZATION_LINE
     assert "SQPB" not in POSTER_REGULARIZATION_LINE
 
-    # Stroke stays exact 0.42 through side=18 (n<=324) and tapers proportionally at side=32.
-    assert square_stroke_width(4.0) == pytest.approx(SUMMARY_SQUARE_STROKE)
-    assert square_stroke_width(18.0) == pytest.approx(SUMMARY_SQUARE_STROKE)
-    assert 0.20 < square_stroke_width(32.0) < SUMMARY_SQUARE_STROKE
+    # Unit-square border scales proportionally to drawn unit-square size using the
+    # 8x8 reference grid ratio (`0.42 / (158 / 8)`), capped at SUMMARY_CONTAINER_STROKE.
+    assert square_stroke_width(8.0) == pytest.approx(SUMMARY_SQUARE_STROKE)
+    assert square_stroke_width(4.0) == pytest.approx(SUMMARY_SQUARE_STROKE * 2.0)
+    assert square_stroke_width(1.0) == pytest.approx(SUMMARY_CONTAINER_STROKE)
+    assert square_stroke_width(18.0) == pytest.approx(SUMMARY_SQUARE_STROKE * (8.0 / 18.0))
+    assert square_stroke_width(32.0) == pytest.approx(SUMMARY_SQUARE_STROKE * (8.0 / 32.0))
+    assert square_stroke_width(32.0, packing_size=SUMMARY_PACKING_SIZE * 0.9) == pytest.approx(
+        SUMMARY_SQUARE_STROKE * (8.0 / 32.0) * 0.9
+    )
 
     # Long degree captions step down from 5 to 4 decimals without weakening the upper bound.
     caption_128 = format_side_caption(

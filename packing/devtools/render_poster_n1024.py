@@ -162,9 +162,14 @@ SUMMARY_SMALL_SIZE = 14.0
 POSTER_BOUND_DECIMAL_PLACES = 5
 POSTER_BOUND_DEGREE_GAP = 5.0
 SUMMARY_ITALIC_KERN = 0.055
-#: Ratio of square border width to unit-square side at k=18 (0.42 / (158/18) ~= 0.048).
-#: Keeps exact house 0.42 stroke through n=324 and prevents over-dark borders at k=19..32.
-DENSE_SQUARE_STROKE_RATIO = 0.048
+#: Ratio of unit-square border width to drawn unit-square side at the 8x8 reference grid
+#: (`0.42 / (158 / 8) = 42 / 1975 ~= 0.0212658`). Applied consistently across all rows,
+#: thickening borders for larger unit squares and thinning them for denser grids while
+#: capping at `SUMMARY_CONTAINER_STROKE` (`1.15`) so outer container boxes stay uniform.
+SQUARE_STROKE_REFERENCE_GRID = 8.0
+SQUARE_STROKE_RATIO = (
+    SUMMARY_SQUARE_STROKE * SQUARE_STROKE_REFERENCE_GRID / SUMMARY_PACKING_SIZE
+)
 
 POSTER_TITLE_SIZE = 144.0
 POSTER_TITLE_TRACKING = 4.5
@@ -326,9 +331,13 @@ def square_stroke_width(
     *,
     packing_size: float = SUMMARY_PACKING_SIZE,
 ) -> float:
-    """Keep house 0.42 stroke on spacious tiles and taper proportionally for dense tiles."""
+    """Scale unit-square border proportionally to drawn unit-square size (8x8 ratio).
+
+    Caps at `SUMMARY_CONTAINER_STROKE` (`1.15`) so unit-square borders never thicken
+    the outer container outline on large low-n tiles.
+    """
     unit = packing_size / side
-    return min(SUMMARY_SQUARE_STROKE, unit * DENSE_SQUARE_STROKE_RATIO)
+    return min(SUMMARY_CONTAINER_STROKE, unit * SQUARE_STROKE_RATIO)
 
 
 def _fmt(value: float, decimals: int = DEFAULT_SVG_DECIMALS) -> str:
@@ -2342,7 +2351,7 @@ def render_grouped_svg(
             draw_size_local = _fmt(draw_size_svg, decimals)
             stroke_sq = _fmt(
                 square_stroke_width(geom.reference_side, packing_size=tile.packing_size),
-                decimals,
+                4,
             )
             packing_bottom_svg = SUMMARY_PACKING_INSET_Y + slot_size_svg
             label_y_val = packing_bottom_svg + SUMMARY_LABEL_OFFSET

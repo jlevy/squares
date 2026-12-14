@@ -3676,11 +3676,43 @@ def test_the_poster_stays_inside_its_byte_budget() -> None:
         name for square in squares for name in square.attrib if name.startswith("data-")
     ]
     assert {tuple(sorted(square.attrib)) for square in squares} == {("fill", "points")}
-    # The second lever: the stroke is stated once per card, on the group.
+    # The second lever: the stroke is stated once per card, on the group, scaled
+    # proportionally to unit-square size using the 8x8 reference grid ratio (capped at
+    # SUMMARY_CONTAINER_STROKE so outer container boxes stay uniform).
+    cards_by_n = {
+        int(card.attrib["data-n"]): card
+        for card in root.iter()
+        if card.attrib.get("data-feature") == "packing-card"
+    }
     groups = [node for node in root.iter() if node.attrib.get("data-feature") == "square-fills"]
     assert len(groups) == composite.count
-    assert {group.attrib["stroke-width"] for group in groups} == {"0.42"}
     assert {group.attrib["stroke-linejoin"] for group in groups} == {"round"}
+    stroke_by_n = {
+        n: Decimal(
+            next(
+                node.attrib["stroke-width"]
+                for node in card
+                if node.attrib.get("data-feature") == "square-fills"
+            )
+        )
+        for n, card in cards_by_n.items()
+    }
+    assert stroke_by_n[64] == Decimal("0.42")
+    assert stroke_by_n[16] == Decimal("0.84")
+    assert stroke_by_n[1] == known_best_builder.SUMMARY_CONTAINER_STROKE
+    assert stroke_by_n[100] < stroke_by_n[64]
+    assert stroke_by_n[324] == Decimal("0.1867")
+    assert all(
+        Decimal(0) < width <= known_best_builder.SUMMARY_CONTAINER_STROKE
+        for width in stroke_by_n.values()
+    )
+    outlines = [
+        node.attrib["stroke-width"]
+        for node in root.iter()
+        if node.attrib.get("data-feature") == "container-outline"
+    ]
+    assert len(outlines) == composite.count
+    assert set(outlines) == {"1.15"}
     # The third: every coordinate is rounded to the declared number of decimals.
     decimals = composite.coordinate_decimals
     assert decimals == 3
