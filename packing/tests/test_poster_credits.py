@@ -204,9 +204,10 @@ def test_credits_for_horizon_counts_chronology_and_dynamic_provers() -> None:
     assert len(g1024["packings"].names) == 43
     # Printed lower_bounds exclude metadata-only method/historical acknowledgments
     # (Burns, Mira, Massaccesi, Tokoharu, Levy), matching credit-attributions.json policy.
-    assert len(g100["lower_bounds"].names) == 28
-    assert len(g324["lower_bounds"].names) == 30
-    assert len(g1024["lower_bounds"].names) == 30
+    assert len(g100["lower_bounds"].names) == 29
+    assert len(g324["lower_bounds"].names) == 31
+    assert len(g1024["lower_bounds"].names) == 31
+    assert "Park" in g100["lower_bounds"].names
     for ack_name in ("Burns", "Mira", "Massaccesi", "Tokoharu", "Levy"):
         assert ack_name not in g1024["lower_bounds"].names
     g1024_all = {
@@ -215,7 +216,7 @@ def test_credits_for_horizon_counts_chronology_and_dynamic_provers() -> None:
             registry, 1024, include_acknowledgments=True
         )
     }
-    assert len(g1024_all["lower_bounds"].names) == 35
+    assert len(g1024_all["lower_bounds"].names) == 36
     for ack_name in ("Burns", "Mira", "Massaccesi", "Tokoharu", "Levy"):
         assert ack_name in g1024_all["lower_bounds"].names
     assert "Levy" in g1024["optimality"].names
@@ -395,7 +396,7 @@ def test_consolidated_credit_paragraphs_shared_with_known_best_atlas() -> None:
     assert paragraphs[0].clauses[0].prefix == "Best packings due to"
     assert len(paragraphs[0].names) == 33
     assert paragraphs[1].clauses[0].prefix == "Lower bounds due to"
-    assert len(paragraphs[1].names) == 30
+    assert len(paragraphs[1].names) == 31
     assert len(paragraphs[2].clauses) == 2
     assert paragraphs[2].clauses[0].prefix == "Optimality proofs due to"
     assert paragraphs[2].clauses[1].prefix == "formalizations (Lean, HOL Light) by"

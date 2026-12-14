@@ -1074,6 +1074,21 @@ poster_credits:
             - "T-262"
             - "T-266"
 
+    - label: "Park"
+      contributor_id: "david-park"
+      entity_kind: "person"
+      aliases:
+        - "David Park"
+        - "davidpark7500-code"
+        - "@davidwilliamp"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-12-13"
+          horizon_min_n: 30
+          sources:
+            - "[Park n30 lower 2026-12-13]"
+            - "T-394"
+
     - label: "PingYou Ltd"
       entity_kind: "organization"
       aliases:
