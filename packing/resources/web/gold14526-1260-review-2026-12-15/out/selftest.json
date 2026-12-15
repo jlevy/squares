@@ -1,0 +1,98 @@
+{
+  "all_passed": true,
+  "tests": [
+    {
+      "id": "K0a",
+      "ok": true,
+      "captures": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "K0b",
+      "ok": true,
+      "completed_count": 13,
+      "total_mass": "5",
+      "base_capture": "1/4",
+      "all_8_identical": true
+    },
+    {
+      "id": "K0c",
+      "ok": true,
+      "cases": {
+        "TOTAL_MASS_GE_N": {
+          "refused": true,
+          "errors": [
+            "TOTAL_MASS_GE_N"
+          ],
+          "matched": true
+        },
+        "NONPOSITIVE_MASS": {
+          "refused": true,
+          "errors": [
+            "NONPOSITIVE_MASS:row=0"
+          ],
+          "matched": true
+        },
+        "INVALID_RECT": {
+          "refused": true,
+          "errors": [
+            "INVALID_RECT:row=0"
+          ],
+          "matched": true
+        },
+        "OUTSIDE_BOARD": {
+          "refused": true,
+          "errors": [
+            "OUTSIDE_BOARD:row=0"
+          ],
+          "matched": true
+        },
+        "MASS_CONFLICT": {
+          "refused": true,
+          "errors": [
+            "MASS_CONFLICT:row=1",
+            "MASS_CONFLICT:row=1",
+            "MASS_CONFLICT:row=1",
+            "MASS_CONFLICT:row=1"
+          ],
+          "matched": true
+        }
+      }
+    },
+    {
+      "id": "K0d",
+      "ok": true,
+      "pass_run": {
+        "status": "PASS",
+        "nodes": 452652,
+        "leaves": 226334
+      },
+      "fail_run": {
+        "status": "FAIL",
+        "nodes": 49
+      }
+    },
+    {
+      "id": "K0e",
+      "ok": true,
+      "cases_checked": 200,
+      "soundness_violations": 0,
+      "max_conservative_gap": 0.073299
+    },
+    {
+      "id": "K0f",
+      "ok": true,
+      "ellsworth_root_lo": 5.824444616674059,
+      "ellsworth_root_width_lt_1e60": true,
+      "synthetic_4sq_feasible": true,
+      "synthetic_axis_persistence": true,
+      "synthetic_contraction_pass": true,
+      "synthetic_neg_mult_refused": true,
+      "synthetic_oversized_refused": true
+    }
+  ]
+}
