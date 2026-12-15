@@ -1,0 +1,10 @@
+[ubsan-smoke] Testing all 5 clean-room stages under sanitizers...
+  six omitted-0: excluded=1 nodes=1
+  uniform sample (9 masks incl. tree mask 0): excluded=9/9
+  adaptive mask 1: excluded=1 nodes=19
+  capture: empty=16 captured=1 max_err=12586
+  reduce 16: sweeps=139 surviving=1 max_err=10000
+[ubsan-smoke] ALL PASSED with zero UB!
+real 36.05
+user 31.43
+sys 0.77

@@ -1,0 +1,142 @@
+{
+  "all_positive_tables_passed": true,
+  "all_5_tamper_controls_refused": true,
+  "w1_boxes17": {
+    "passed": true,
+    "angles_ok": true,
+    "stacks_ok": true,
+    "stack_offsets_hi": {
+      "SW_V": 0.01275,
+      "SE_W": 0.1152,
+      "SW_U": 0.00159,
+      "V_A_sum": 0.16032078470392083
+    },
+    "axes_checked": 125,
+    "all_125_axes_rejected": true,
+    "min_axis_margin": 0.046211070186353655,
+    "worst_axis": "D-G#4",
+    "sec2_transverse_ok": true,
+    "min_sec2_slack": 0.14362899108086288,
+    "all_5_eta_margins_ok": true,
+    "min_eta_slack": 0.010453050544930656,
+    "D_a_hi": 12152,
+    "D_le_12744": true,
+    "G_stability_ok": true,
+    "dJg_lo": 0.49758711944558737,
+    "exact_witness_pos_inside": true,
+    "exact_witness_ang_inside": true,
+    "max_ref_err_1e5": 11513,
+    "boxes_pairwise_disjoint": true,
+    "min_box_gap_1e5": 67575
+  },
+  "w1_boxes16": {
+    "passed": true,
+    "angles_ok": true,
+    "stacks_ok": true,
+    "stack_offsets_hi": {
+      "SW_V": 0.01347,
+      "SE_W": 0.10007,
+      "SW_U": 0.00171,
+      "V_A_sum": 0.16172717877400625
+    },
+    "axes_checked": 125,
+    "all_125_axes_rejected": true,
+    "min_axis_margin": 0.044613723840484086,
+    "worst_axis": "D-G#4",
+    "sec2_transverse_ok": true,
+    "min_sec2_slack": 0.08322609163575376,
+    "all_5_eta_margins_ok": false,
+    "min_eta_slack": -0.026773908364246236,
+    "D_a_hi": 12176,
+    "D_le_12744": true,
+    "G_stability_ok": true,
+    "dJg_lo": 0.49616367465244754,
+    "exact_witness_pos_inside": true,
+    "exact_witness_ang_inside": true,
+    "max_ref_err_1e5": 10000,
+    "boxes_pairwise_disjoint": true,
+    "min_box_gap_1e5": 64321
+  },
+  "w1_boxeswide": {
+    "passed": true,
+    "angles_ok": true,
+    "stacks_ok": true,
+    "stack_offsets_hi": {
+      "SW_V": 0.0306,
+      "SE_W": 0.12067,
+      "SW_U": 0.00462,
+      "V_A_sum": 0.19156609644071673
+    },
+    "axes_checked": 125,
+    "all_125_axes_rejected": true,
+    "min_axis_margin": 0.008346538287012059,
+    "worst_axis": "D-G#4",
+    "sec2_transverse_ok": true,
+    "min_sec2_slack": 0.11835832252991034,
+    "all_5_eta_margins_ok": true,
+    "min_eta_slack": 0.0028918697979816886,
+    "D_a_hi": 12664,
+    "D_le_12744": true,
+    "G_stability_ok": true,
+    "dJg_lo": 0.47088509695691694,
+    "exact_witness_pos_inside": true,
+    "exact_witness_ang_inside": true,
+    "max_ref_err_1e5": 12020,
+    "boxes_pairwise_disjoint": true,
+    "min_box_gap_1e5": 66111
+  },
+  "comparison_vs_submission": {
+    "boxes17": {
+      "w1_subset_of_submission": true,
+      "wider_entries": [],
+      "max_pos_tightening_1e5": 561,
+      "max_ang_tightening_1_32768": 288
+    },
+    "boxes16": {
+      "w1_subset_of_submission": true,
+      "wider_entries": [],
+      "max_pos_tightening_1e5": 634,
+      "max_ang_tightening_1_32768": 384
+    },
+    "boxeswide": {
+      "w1_subset_of_submission": true,
+      "wider_entries": [],
+      "max_pos_tightening_1e5": 273,
+      "max_ang_tightening_1_32768": 128
+    }
+  },
+  "tamper_controls": {
+    "tc1_side_4690_refused": true,
+    "tc1_failed_checks": [
+      "angles_ok",
+      "stacks_ok",
+      "all_125_axes_rejected",
+      "sec2_transverse_ok",
+      "all_5_eta_margins_ok",
+      "D_le_12744",
+      "G_stability_ok"
+    ],
+    "tc1_min_axis_margin": -0.71274,
+    "tc2_widen_B_to_zero_refused": true,
+    "tc2_failed_checks": [
+      "angles_ok",
+      "sec2_transverse_ok",
+      "all_5_eta_margins_ok"
+    ],
+    "tc3_widen_G_to_zero_refused": true,
+    "tc3_failed_checks": [
+      "angles_ok",
+      "G_stability_ok"
+    ],
+    "tc4_push_D_past_12744_refused": true,
+    "tc4_failed_checks": [
+      "all_5_eta_margins_ok",
+      "D_le_12744"
+    ],
+    "tc5_shift_F_plus_020_refused": true,
+    "tc5_failed_checks": [
+      "exact_witness_pos_inside"
+    ],
+    "tc5_min_axis_margin": 0.046211070186353655
+  }
+}

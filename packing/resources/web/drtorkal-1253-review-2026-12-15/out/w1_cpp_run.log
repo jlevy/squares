@@ -1,0 +1,37 @@
+=== Stage 1: six (6-center exclusions) ===
+  omitted 0 (1.767): excluded=1 nodes=1 depth=0 wall=0.00389304s
+  omitted 1 (1.767): excluded=1 nodes=61 depth=6 wall=0.645987s
+  omitted 3 (1.767): excluded=1 nodes=23 depth=5 wall=0.142734s
+  NC1 omitted 1 (1.768): excluded=0 (expected 0!) nodes=26 wall=0.451221s
+=== Stage 2: uniform (8,206 canonical masks, 8 threads) ===
+  K8=3160 K16=4319 K32=548 K64=159 tree=13 (nodes=540) forward=7 wall=12.653s
+    forwarded: 1011111111111111 0010010
+    forwarded: 1011101111111111 0110010
+    forwarded: 1011110111111111 0110010
+    forwarded: 1011111111011111 0011010
+    forwarded: 1011111111101111 0011010
+    forwarded: 1101111111011111 0100101
+    forwarded: 1011110111011111 0111010
+  NC3 mask0 at S=5.0: status=forward (expected forward!)
+=== Stage 3: adaptive (forwarded non-Bidwell masks + all 5 submission masks) ===
+  1011101111111111 0110010: excluded=1 nodes=19 depth=6 wall=1.73033s
+  1011110111111111 0110010: excluded=1 nodes=31 depth=7 wall=2.57737s
+  1011111111101111 0011010: excluded=1 nodes=61 depth=9 wall=5.01548s
+  1101111111011111 0100101: excluded=1 nodes=61 depth=9 wall=5.23293s
+  1011110111011111 0111010: excluded=1 nodes=325 depth=13 wall=16.8576s
+  1011111111111111 0010010: excluded=1 nodes=13 depth=5 wall=1.80015s
+  NC2 Bidwell mask: excluded=0 (expected 0!) nodes=105 wall=8.90973s
+=== Stage 4: capture (Bidwell mask 7-split capture) ===
+  passed=1 empty=16 captured=1 failed=0 max_err=12586/100000 words_covered=128/128 wall=3.77602s
+    captured leaf 0010100: err=12586/100000
+  NC4a cap=0.10: passed=0 (expected 0!)
+  NC4b tamper B.y+0.16: passed=0 (expected 0!) failed_leaves=1
+=== Stage 5: reduce (modes 17, 16, wide + NC5 at 4.690, parallel) ===
+  mode=17 S=467560 sweeps=248 empty=5 surviving=1 [010] max_err=11513/100000 wall=7.30635s
+  mode=16 S=467560 sweeps=139 empty=1 surviving=1 [0] max_err=10000/100000 wall=2.26244s
+  mode=wide S=467600 sweeps=278 empty=5 surviving=1 [010] max_err=12020/100000 wall=27.9968s
+  mode=wide S=469000 sweeps=612 empty=0 surviving=8 [000,001,010,011,100,101,110,111] max_err=15000/100000 wall=13.811s
+=== DONE in 79.4002s. Receipt written to /Volumes/spud-ext3/squares-intake-2026-12-14/worktrees/pr-val-1253-w1/packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_cpp_receipt.json ===
+real 79.87
+user 176.57
+sys 1.11
