@@ -77,6 +77,27 @@ size, SHA-256, and combined `tree_sha256`.
 - **Non-destructive by default:** Routine `push`, `pull`, and `verify` never delete
   remote objects. Only `smoke-test` cleans up its own ephemeral `_smoke/<run-id>` prefix.
 
+## Build-Time Website Hydration (Zero Runtime Storage Dependency)
+
+The GitHub Pages deployment (`.github/workflows/pages.yml`) treats object storage as a
+strictly **build-time** artifact source, never a runtime dependency of `squaremath.org`:
+
+- [`packing/storage/published-partitions.yaml`](../../../packing/storage/published-partitions.yaml)
+  pins the active public HTTPS base URL (overridable via
+  `SQUAREMATH_PUBLIC_STORAGE_BASE_URL` or `--local-root`) and the exact `tree_sha256`
+  digest of each partition needed to build the `n = 1..1,024` site (`pose_bundle`,
+  `poster_1024`, `witness_manifest`, `regularized_manifest`).
+- [`devtools.hydrate_pages_data`](../../../packing/devtools/hydrate_pages_data.py)
+  downloads those pinned files over anonymous HTTPS (no secrets in GitHub Actions, works
+  identically on fork PRs and fresh clones), checks every `_receipt.json` `tree_sha256`
+  and every file’s byte length and SHA-256, and hands them to
+  `devtools.render_overview`.
+- `devtools.render_overview` copies `square-packings-1024-*.pdf`,
+  `known-best-1-1024.{png,svg}`, `atlas-data/*`, and `cases/325.html`–`cases/1024.html`
+  directly into the static GitHub Pages artifact.
+  Visitors’ browsers load 100% of pages, pose shards, images, and PDFs from
+  `squaremath.org` with zero runtime requests to object storage.
+
 ## Standard Commands
 
 Run from `packing/` using the project Python 3.14 environment:
@@ -135,6 +156,7 @@ stays auditable alongside the repository.
 | 2026-12-14 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v9` | 4 files (`18,814,651` B: `known-best-1-1024.pdf` at `5,638,230` B — refreshed after merging Wave 2A PR #1244 (`T-392`–`T-397`) with updated `1..324` lower bounds, David Park (`T-394`) added to `PosterCredits/v1` (78 entries, 31 printed lower-bound authors), and short pinned data-revision stamp `December 14, 2026 · 7477d6` — + `13,708`-path SVG + `2400 × 2366` px PNG + `poster-receipt.json`; `tree_sha256=b5edacb731a82a74...`), verified via `verify --full` |
 | 2026-12-14 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v10` | 4 files (`18,816,870` B: `known-best-1-1024.pdf` at `5,638,557` B — PDF-only proportional unit-square border scaling anchored at the $8 \times 8$ reference grid (`42 / 1975 ≈ 0.02127` border-to-unit ratio, capped at `1.15`, tapering smoothly to `0.0945` at $k = 32$) while keeping both black and gray outer container boxes unchanged at `1.15`, stamp `December 14, 2026 · 7477d6` — + `13,708`-path SVG + `2400 × 2366` px PNG + `poster-receipt.json`; `tree_sha256=e2fd3bba696d54bf...`), verified via `verify --full` |
 | 2026-12-14 | Pushed & verified partition | `gs://squaremath-org/squaremath/posters/n-1-1024/v11` | 4 files (`18,820,051` B: `square-packings-1024-2026-12-14-7477d6.pdf` at `5,638,627` B — unified dated+hashed PDF filename `square-packings-<N>-<YYYY-MM-DD>-<hash6>.pdf` matching the `100` and `324` posters, plus clarified `325..1024` upstream catalog provenance naming Kaggle notebooks via Daniel’s catalog, GeiserX, and Couzo — + `13,708`-path SVG + `2400 × 2366` px PNG + `poster-receipt.json`; `tree_sha256=5d17a9866a87b45a...`), verified via `verify --full` |
+| 2026-12-15 | Enabled public read-only IAM | `gs://squaremath-org` | Cleared `public_access_prevention` (`inherited`) and granted `allUsers` → `roles/storage.objectViewer` while keeping all writes authenticated-only (`ANON GET 200` on `posters/n-1-1024/v11/_receipt.json`, `ANON PUT 403 Forbidden`); wired SHA-256-pinned build-time hydration via `packing/storage/published-partitions.yaml` and `devtools.hydrate_pages_data` for `.github/workflows/pages.yml` (zero runtime storage dependency for `squaremath.org`) |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
