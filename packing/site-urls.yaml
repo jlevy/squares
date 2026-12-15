@@ -35159,6 +35159,364 @@ urls:
     - packing/resources/web/de-winter-1246-review-2026-12-14/out/cleanroom-decide-grids7.json
     - packing/resources/web/de-winter-1246-review-2026-12-14/out/cleanroom-decide-v2-grids4.json
     - packing/resources/web/de-winter-1246-review-2026-12-14/out/exact-probes-k6.json
+- path: result/t-404.html
+  canonical: result/t-404.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 155
+    established: null
+    attribution:
+      source_keys:
+      - '[Daniel issue 1243 2026-12-13]'
+      published: '2026-12-13'
+    builds_on: null
+    evidence:
+    - E-evand-1243-certificate-report
+    - E-evand-1243-exact-feasibility
+    - E-evand-1243-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1243-2026-12-13/README.md
+    - packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s155_1213.cert
+    - packing/resources/web/evand-issue1243-2026-12-13/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-1243-review-2026-12-14/out/decisions.json
+    - docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md
+- path: result/t-405.html
+  canonical: result/t-405.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 206
+    established: null
+    attribution:
+      source_keys:
+      - '[Daniel issue 1243 2026-12-13]'
+      published: '2026-12-13'
+    builds_on: null
+    evidence:
+    - E-evand-1243-certificate-report
+    - E-evand-1243-exact-feasibility
+    - E-evand-1243-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1243-2026-12-13/README.md
+    - packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s206_1213.cert
+    - packing/resources/web/evand-issue1243-2026-12-13/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-1243-review-2026-12-14/out/decisions.json
+    - docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md
+- path: result/t-406.html
+  canonical: result/t-406.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 271
+    established: null
+    attribution:
+      source_keys:
+      - '[Daniel issue 1243 2026-12-13]'
+      published: '2026-12-13'
+    builds_on: null
+    evidence:
+    - E-evand-1243-certificate-report
+    - E-evand-1243-exact-feasibility
+    - E-evand-1243-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1243-2026-12-13/README.md
+    - packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s271_1213.cert
+    - packing/resources/web/evand-issue1243-2026-12-13/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-1243-review-2026-12-14/out/decisions.json
+    - docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md
+- path: result/t-407.html
+  canonical: result/t-407.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 292
+    established: null
+    attribution:
+      source_keys:
+      - '[Daniel issue 1243 2026-12-13]'
+      published: '2026-12-13'
+    builds_on: null
+    evidence:
+    - E-evand-1243-certificate-report
+    - E-evand-1243-exact-feasibility
+    - E-evand-1243-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1243-2026-12-13/README.md
+    - packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s292_1213.cert
+    - packing/resources/web/evand-issue1243-2026-12-13/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-1243-review-2026-12-14/out/decisions.json
+    - docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md
+- path: result/t-408.html
+  canonical: result/t-408.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 306
+    established: null
+    attribution:
+      source_keys:
+      - '[Daniel issue 1243 2026-12-13]'
+      published: '2026-12-13'
+    builds_on: null
+    evidence:
+    - E-evand-1243-certificate-report
+    - E-evand-1243-exact-feasibility
+    - E-evand-1243-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1243-2026-12-13/README.md
+    - packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s306_1213.cert
+    - packing/resources/web/evand-issue1243-2026-12-13/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-1243-review-2026-12-14/out/decisions.json
+    - docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md
+- path: result/t-409.html
+  canonical: result/t-409.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 308
+    established: null
+    attribution:
+      source_keys:
+      - '[Daniel issue 1243 2026-12-13]'
+      published: '2026-12-13'
+    builds_on: null
+    evidence:
+    - E-evand-1243-certificate-report
+    - E-evand-1243-exact-feasibility
+    - E-evand-1243-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/evand-issue1243-2026-12-13/README.md
+    - packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s308_1213.cert
+    - packing/resources/web/evand-issue1243-2026-12-13/receipts/exact-certification.json.xz
+    - packing/resources/web/evand-1243-review-2026-12-14/out/decisions.json
+    - docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md
+- path: result/t-410.html
+  canonical: result/t-410.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 206
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1247 exact polys 2026-12-14]'
+      published: '2026-12-14'
+    builds_on: null
+    evidence:
+    - E-de-winter-1247-n206-exact-side-report
+    - E-de-winter-1247-n206-n292-replay
+    artifacts:
+    - packing/resources/web/de-winter-1247-exact-polys-2026-12-14/README.md
+    - packing/resources/web/de-winter-1247-exact-polys-2026-12-14/acquisition/sources.json
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n206.json
+    - docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+- path: result/t-411.html
+  canonical: result/t-411.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 240
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1247 exact polys 2026-12-14]'
+      published: '2026-12-14'
+    builds_on: null
+    evidence:
+    - E-de-winter-1247-n240-exact-side-report
+    artifacts:
+    - packing/resources/web/de-winter-1247-exact-polys-2026-12-14/README.md
+    - packing/resources/web/de-winter-1247-exact-polys-2026-12-14/acquisition/sources.json
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n240.json
+    - docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+- path: result/t-412.html
+  canonical: result/t-412.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 292
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1247 exact polys 2026-12-14]'
+      published: '2026-12-14'
+    builds_on: null
+    evidence:
+    - E-de-winter-1247-n292-exact-side-report
+    - E-de-winter-1247-n206-n292-replay
+    artifacts:
+    - packing/resources/web/de-winter-1247-exact-polys-2026-12-14/README.md
+    - packing/resources/web/de-winter-1247-exact-polys-2026-12-14/acquisition/sources.json
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n292.json
+    - docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+- path: result/t-413.html
+  canonical: result/t-413.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 71
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1248 exact polys 2026-12-14]'
+      published: '2026-12-14'
+    builds_on: null
+    evidence:
+    - E-de-winter-1248-n071-exact-side-report
+    artifacts:
+    - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/README.md
+    - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/acquisition/sources.json
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n71.json
+    - docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md
+- path: result/t-414.html
+  canonical: result/t-414.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 273
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1248 exact polys 2026-12-14]'
+      published: '2026-12-14'
+    builds_on: null
+    evidence:
+    - E-de-winter-1248-n273-exact-side-report
+    artifacts:
+    - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/README.md
+    - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/acquisition/sources.json
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n273.json
+    - docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md
+- path: result/t-415.html
+  canonical: result/t-415.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 304
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1248 exact polys 2026-12-14]'
+      published: '2026-12-14'
+    builds_on: null
+    evidence:
+    - E-de-winter-1248-n304-exact-side-report
+    artifacts:
+    - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/README.md
+    - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/acquisition/sources.json
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n304.json
+    - docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md
+- path: result/t-416.html
+  canonical: result/t-416.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 308
+    established: null
+    attribution:
+      source_keys:
+      - '[de Winter issue 1248 exact polys 2026-12-14]'
+      published: '2026-12-14'
+    builds_on: null
+    evidence:
+    - E-de-winter-1248-n308-exact-side-report
+    artifacts:
+    - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/README.md
+    - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/acquisition/sources.json
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n308.json
+    - docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md
 - path: results.html
   canonical: results.html
   kind: page

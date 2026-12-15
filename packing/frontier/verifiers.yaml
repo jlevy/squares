@@ -13521,3 +13521,203 @@ verifiers:
     note: >-
       Receipts in packing/resources/web/de-winter-1246-review-2026-12-14/out/
       (cleanroom-decide-grids7.json, cleanroom-decide-v2-grids4.json, controls-cleanroom.json).
+  - id: V-evand-1243-review-exact
+    program: r1243_exact.py + r1243_selftest.py + r1243_controls_v2.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room Python 3.14 standard-library exact rational verifier for Evan Daniel’s
+      twelve certificates of issue 1243 (six primary KKT certificates and six regularized
+      views at 155, 206, 271, 292, 306, and 308). Verifies SHA-256 digests, strict
+      cardinality, exact unit squares, exact box containment, uniform contraction, and
+      all 206,064 unordered pairs on two independent pairwise deciders (Method A:
+      separating edge normals; Method B: exact bounding-box filter plus exact
+      Sutherland–Hodgman polygon clipping) with 0 disagreements, 22/22 synthetic self-tests
+      (400 adversarial pairs), and 120/120 subject controls.
+    source:
+    - packing/resources/web/evand-1243-review-2026-12-14/programs/r1243_exact.py
+    - packing/resources/web/evand-1243-review-2026-12-14/programs/r1243_selftest.py
+    - packing/resources/web/evand-1243-review-2026-12-14/programs/r1243_controls_v2.py
+    independence_record: docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google DeepMind)
+        setting: >-
+          blind Stage 4 mathematical and computational review lane r1243, tbd-strong-max,
+          maximum reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written, self-tested, and frozen (commit abd5982e2d) before cloning
+          evand/square-packing or reading any submission file. Distinct AI system family
+          (Gemini vs producer’s Claude Code / Claude Fable 5.2, finding F9).
+    note: >-
+      SHA-256 r1243_exact.py
+      363cca85aae3c84293a652a14d70c2497ccab766af7bbe0016522dfaa2f55ce8;
+      r1243_selftest.py
+      b6d53228221b06efa8127595f0add50f8ca36d26af0e3d847567fad58d2f86e5;
+      r1243_controls_v2.py
+      29dfb8cc595e52a494cfccf4d79bff2854884adfbe6328cf01a6d6467fe5f2fd. Receipts in
+      packing/resources/web/evand-1243-review-2026-12-14/out/.
+  - id: V-de-winter-1247-1248-review-poly
+    program: cleanroom_poly_galois.py + cleanroom_selftest.py + cleanroom_controls.py + cleanroom_run_all.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    - interval-certified
+    role: decides
+    summary: >-
+      Clean-room Python 3.14 (python-flint/FLINT/Arb, gmpy2, mpmath) exact polynomial and
+      Galois certifier for Joost de Winter’s issues 1247 and 1248: decodes stored binary
+      and JSON polynomials, decides exact primitivity, degree, leading sign, irreducibility
+      over Q, full symmetric Galois group S_d on both author primes and fresh disjoint
+      primes, arb_poly simple root isolation (to 41,600 dp), global real-root counts and
+      ordinals (exact Möbius–Descartes for n = 206, 292; rigorous Bernstein-ball
+      subdivision for n = 240), exact Z[S] quadratic side bridge at n = 240, and n = 304
+      mod-469762049 Rabin irreducibility, 38/5 residue, and 7-variable X-bridge, plus 6/6
+      self-tests and 12/12 negative controls.
+    source:
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/programs/cleanroom_poly_galois.py
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/programs/cleanroom_selftest.py
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/programs/cleanroom_controls.py
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/programs/cleanroom_run_all.py
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google DeepMind)
+        setting: >-
+          blind Stage 4 mathematical and computational review lane for #1247 and #1248,
+          strong sub-agent tier, medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written, self-tested, and frozen (commit 9de34f4bf5) before reading any author
+          .py or .cpp file. Distinct AI system family (Gemini vs OpenAI GPT 6.3 Astra).
+    note: >-
+      SHA-256 cleanroom_poly_galois.py
+      c4f5abd00a0aebdfd2acaa1fbdc25793c28adb00062b6b3e23da2faef7385f37;
+      cleanroom_selftest.py
+      51a63e23288322fc826b55555f75ccb03eeba47ae448468655fd539b0527c862;
+      cleanroom_controls.py
+      3a9f03bd929b43f3ff19d62142edbd88046f001ada0b76622e52ee407e8fe9a6;
+      cleanroom_run_all.py
+      b3955284ea6706d9860790d2161fd36308927b60ab1d80cfd5b101acd4d313d4. Receipts in
+      packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/.
+  - id: V-de-winter-1247-1248-review-geom
+    program: cleanroom_geometry.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - interval-certified
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Clean-room outward-rounded mpmath.iv Krawczyk contact certifier (including
+      independent 41x41 stationary Lagrange-multiplier system at n = 206 and 5-variable
+      flint.fmpq_mpoly rational-function geometry at n = 71), full zero-tolerance wall and
+      pairwise packing verifier across all seven counts of issues 1247 and 1248, and D4
+      pose identity comparator against main’s standing house witnesses.
+    source:
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/programs/cleanroom_geometry.py
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+    independence:
+      read:
+      - mathematics
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google DeepMind)
+        setting: >-
+          blind Stage 4 mathematical and computational review lane for #1247 and #1248,
+          strong sub-agent tier, medium reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written, self-tested, and frozen before reading any author .py or .cpp file.
+          Distinct AI system family (Gemini vs OpenAI GPT 6.3 Astra).
+    note: >-
+      SHA-256 cleanroom_geometry.py
+      a7103134f554a845f9b91aebbf3f0994a1db90b9c0ab5667d3c3b0439e1791d9. Receipts in
+      packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/.
+  - id: V-de-winter-1247-source-verify
+    program: n206-292/verify.py
+    author: Joost de Winter
+    provenance: external
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      External deterministic elimination verifier in
+      JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604
+      attachments/Squaremath-Polynomials-206-240-292.zip (n206-292/verify.py, 8,054 bytes,
+      MIT licence): replays the full contact-system elimination bridges reproducing all 60
+      coefficients of polynomial292.json (2.31 s) and all 509 coefficients of
+      polynomial206.json (31.51 s; 4.57 CPU-s combined in post-freeze isolated replay).
+    source:
+    - packing/resources/web/de-winter-1247-exact-polys-2026-12-14/README.md
+    - packing/resources/web/de-winter-1247-1248-review-2026-12-14/README.md
+    versions:
+    - sha256: ae5b5228900258efd942f50eb25322bdc1c8d8738439caf2acf2fb0a1ed7e6c9
+      revision: 284c9ff0e939c6b0ef180048f1b8eb0e6d02d604
+      note: >-
+        n206-292/verify.py (8,054 bytes) inside
+        attachments/Squaremath-Polynomials-206-240-292.zip (1,428,131 bytes, SHA-256
+        c35ae45d64ea780258a22a03061e5f78973c4e0a0ebd52961aba0e257c301e2a, kept external
+        under OR-18), replayed offline after the blind Stage 4 findings freeze.
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - producer-code
+      clean_room: false
+      shares:
+      - producer-code
+      written_by:
+      - kind: person
+        name: Joost de Winter
+      - kind: ai
+        system: GPT 6.3 Astra (OpenAI)
+        setting: author-disclosed assistance on issue 1247 and archive READMEs
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: Producer’s own verification script, replayed offline in isolation post-freeze.
+    note: >-
+      Replayed offline in docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+      (4.57 CPU-s combined for n = 206 and n = 292).

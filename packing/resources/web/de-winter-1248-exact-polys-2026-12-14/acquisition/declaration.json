@@ -1,0 +1,32 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-1248-exact-polys",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "6c6d0e4d48a3622b5ea145673d4ff31032bf1574",
+  "source_commit": "6c6d0e4d48a3622b5ea145673d4ff31032bf1574",
+  "retrieved_at_utc": "2026-12-15T17:33Z",
+  "git_scope": "Detached checkout of JoostdeWinter/square-packing at commit 6c6d0e4d48a3622b5ea145673d4ff31032bf1574 (committed 2026-12-14T07:53:34Z, 'Add exact polynomials for 71, 273, 304 and 308'), which jlevy/squares#1248 names. Scope covers LICENSE, attachments/README.md, attachments/SHA256SUMS, attachments/Squaremath-Polynomials-71-273-304.zip (67,631,812 bytes), and attachments/Squaremath-Polynomials-308.zip (56,400,246 bytes), both ZIPs pinned by digest only under OR-18. No source program was executed in writing this packet; the blind Stage 4 review (docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md) verified all stored polynomials, fresh-prime S_d Galois groups, high-precision root isolation, Krawczyk contact zeros, zero-tolerance geometries, D4 pose matches, and n = 304 modular/algebraic checks deterministically clean-room in packing/resources/web/de-winter-1247-1248-review-2026-12-14/.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Joost de Winter (root LICENSE retained; all four inner LICENSE files are also MIT with no non-MIT third-party files).",
+  "claims": [
+    "Exact primitive irreducible minimal side polynomials over Q, full symmetric Galois groups S_d, claimed global real-root ordinals, and zero-tolerance contact-system packings for four packings: n = 71 (Thomas Schadt / #1127, degree 13,708, claimed 101st of 148 real roots, 8.944071557570315506565203868717..., S_13708), n = 273 (T-353 / #1135, degree 8,544, claimed 25th of 102 real roots, 16.978119363430111979727269660340..., S_8544), n = 304 (T-369 / T-273 / #1223, degree 26,910, claimed 220th of 262 real roots, 17.920944093340242061018812711569..., S_26910), and n = 308 (historical T-354 / #1135, NOT #1243 / T-409, degree 11,576, claimed 286th of 436 real roots, 17.995554047368946460901150304503..., S_11576).",
+    "Shows none of the four sides is expressible by radicals. No new layout, unrestricted local minimality, or global optimality is claimed."
+  ],
+  "scope": [
+    "LICENSE",
+    "attachments/README.md",
+    "attachments/SHA256SUMS",
+    "attachments/Squaremath-Polynomials-71-273-304.zip",
+    "attachments/Squaremath-Polynomials-308.zip"
+  ],
+  "pinned_only": [
+    {
+      "match": "attachments/Squaremath-Polynomials-71-273-304.zip",
+      "reason": "67,631,812-byte ZIP archive kept out of Git under OR-18 and pinned by upstream commit 6c6d0e4d48a3622b5ea145673d4ff31032bf1574 and SHA-256 digest"
+    },
+    {
+      "match": "attachments/Squaremath-Polynomials-308.zip",
+      "reason": "56,400,246-byte ZIP archive kept out of Git under OR-18 and pinned by upstream commit 6c6d0e4d48a3622b5ea145673d4ff31032bf1574 and SHA-256 digest"
+    }
+  ]
+}

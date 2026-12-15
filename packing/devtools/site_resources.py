@@ -512,7 +512,10 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "206 (T-402, #1223) are confirmed at V3/C3. A unified suite of 219 direct "
             "whole-board measure certificates and one deletion transfer raises all 220 "
             "remaining non-reported-proved open lower bounds below 325 at V3/C3 "
-            "(T-403, #1246)."
+            "(T-403, #1246). Exact minimal side polynomials and full symmetric Galois "
+            "groups S_d are recorded for 206 and 292 at V3/C2 (T-410, T-412, #1247) and "
+            "at V3/C1 pending Linux/GCC replay for 240 (T-411, #1247) and 71, 273, 304 "
+            "and earlier 308 (T-413 to T-416, #1248)."
         ),
     ),
     (

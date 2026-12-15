@@ -2461,6 +2461,43 @@ review.
   replays in
   [web/de-winter-1246-review-2026-12-14/](web/de-winter-1246-review-2026-12-14/README.md).
 
+- **[Daniel issue 1243 2026-12-13]** retains Evan Daniel’s six primary exact rational
+  KKT certificates and six same-side regularized display views at
+  $n = 155, 206, 271, 292, 306$, and $308$,
+  [jlevy/squares#1243](https://github.com/jlevy/squares/issues/1243)
+  (`evand/square-packing@d9f827b1`, MIT), supporting
+  [T-404–T-409](../frontier/RESULTS.md) (`upper-bound`, `V3/C3`, `S3`), with retained
+  sources, maintained dual-route certification and sharp controls in
+  [web/evand-issue1243-2026-12-13/](web/evand-issue1243-2026-12-13/README.md) and blind
+  cross-family Stage 4 clean-room receipts in
+  [web/evand-1243-review-2026-12-14/](web/evand-1243-review-2026-12-14/README.md).
+
+- **[de Winter issue 1247 exact polys 2026-12-14]** pins Joost de Winter’s exact
+  primitive irreducible minimal side polynomials, $S_d$ Galois certificates, and
+  zero-tolerance contact-system packings for $n = 206$ (deg 508, `T-405`), $n = 240$
+  (deg 1,566, `T-350`), and $n = 292$ (deg 59, `T-407`),
+  [jlevy/squares#1247](https://github.com/jlevy/squares/issues/1247)
+  (`JoostdeWinter/square-packing@284c9ff0`,
+  `attachments/Squaremath-Polynomials-206-240-292.zip` pinned by digest under `OR-18`,
+  MIT), supporting [T-410–T-412](../frontier/RESULTS.md) (`exact-side`, `V3/C2` at 206
+  and 292, `V3/C1` at 240, `S3`), in
+  [web/de-winter-1247-exact-polys-2026-12-14/](web/de-winter-1247-exact-polys-2026-12-14/README.md)
+  with blind Stage 4 clean-room receipts in
+  [web/de-winter-1247-1248-review-2026-12-14/](web/de-winter-1247-1248-review-2026-12-14/README.md).
+
+- **[de Winter issue 1248 exact polys 2026-12-14]** pins Joost de Winter’s exact
+  primitive irreducible minimal side polynomials, $S_d$ Galois certificates, and
+  zero-tolerance contact-system packings for $n = 71$ (deg 13,708, Schadt / `#1127`),
+  $n = 273$ (deg 8,544, `T-353`), $n = 304$ (deg 26,910, `T-369` / `T-273`), and
+  $n = 308$ (deg 11,576, historical `T-354`, not `T-409` / `#1243`),
+  [jlevy/squares#1248](https://github.com/jlevy/squares/issues/1248)
+  (`JoostdeWinter/square-packing@6c6d0e4d`, both bulk ZIPs pinned by digest under
+  `OR-18`, MIT), supporting [T-413–T-416](../frontier/RESULTS.md) (`exact-side`,
+  `V3/C1`, `S3`), in
+  [web/de-winter-1248-exact-polys-2026-12-14/](web/de-winter-1248-exact-polys-2026-12-14/README.md)
+  with blind Stage 4 clean-room receipts in
+  [web/de-winter-1247-1248-review-2026-12-14/](web/de-winter-1247-1248-review-2026-12-14/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

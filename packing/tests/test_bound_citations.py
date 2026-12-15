@@ -961,12 +961,13 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     ),
     # A certified ceiling that trailed its report by two units of the printed place was
     # cited as reported until 2026-10-05, when the exact optimum of the same packing put
-    # both lanes on one side (T-098), and PingYou Ltd's tighter certificate of it since the
-    # adoption of 17 October 2026 (T-174). Its verified lower bound moved from Karakuş's
-    # strip bound (T-083) to Karakuş's half-integer family (T-395) on 13 December 2026,
-    # and to de Winter's issue-1246 suite (T-403) on 15 December 2026.
+    # both lanes on one side (T-098), PingYou Ltd's tighter certificate of it since the
+    # adoption of 17 October 2026 (T-174), and Evan Daniel's new arrangement since 15
+    # December 2026 (T-405, #1243). Its verified lower bound moved from Karakuş's strip
+    # bound (T-083) to Karakuş's half-integer family (T-395) on 13 December 2026, and to
+    # de Winter's issue-1246 suite (T-403) on 15 December 2026.
     206: (
-        ("Couzo et al., GitHub (confirmed T-174)", "external", "verified"),
+        ("Daniel 2026, GitHub (confirmed T-405)", "external", "verified"),
         (
             "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
             "external",

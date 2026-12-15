@@ -2134,6 +2134,9 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     "[de Winter issue 1223 local minima 2026-12-12]": _import(
         "de-winter-1223-local-minima-2026-12-12"
     ),
+    # Wave 3 (15 December 2026): Evan Daniel's issue 1243 six new rational upper-bound
+    # certificates at 155, 206, 271, 292, 306 and 308.
+    "[Daniel issue 1243 2026-12-13]": _import("evand-issue1243-2026-12-13"),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }

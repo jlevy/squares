@@ -1,0 +1,66 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-15T17:33Z",
+  "git_scope": "Sparse checkout of evand/square-packing at d9f827b14804c6d5a673d00d898c116389ceb789 (committed 2026-12-13T20:18:53Z, 'Candidates: s(155), s(206), s(271), s(292), s(306), s(308) certificates (2026-12-13)'), the commit issue #1243 names. Retained: LICENSE, CREDITS.md, and all twelve certificate files under search/packer/candidates/: s{155,206,271,292,306,308}_1213.cert and their six same-side s*_1213_regularized.cert display views. The two exact checkers the certificates name (search/exact/verify_cert.py and verify_cert2.py) are pinned by digest against the identical copies the n183 packet retains. No source program ran in writing this packet.",
+  "sources": [
+    {
+      "id": "evand-issue1243-2026-12-13",
+      "source_url": "https://github.com/evand/square-packing",
+      "source_ref": "d9f827b14804c6d5a673d00d898c116389ceb789",
+      "source_commit": "d9f827b14804c6d5a673d00d898c116389ceb789",
+      "committed_utc": "2026-12-13T20:18:53Z",
+      "git_tree": "7dbf8b50b4682ff3dabf4c9ebc1b194c54fdc68d",
+      "archived_path": "packing/resources/web/evand-issue1243-2026-12-13/source",
+      "subtree_manifest": "packing/resources/web/evand-issue1243-2026-12-13/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "CREDITS.md",
+        "search/exact/verify_cert.py",
+        "search/exact/verify_cert2.py",
+        "search/packer/candidates/s155_1213.cert",
+        "search/packer/candidates/s155_1213_regularized.cert",
+        "search/packer/candidates/s206_1213.cert",
+        "search/packer/candidates/s206_1213_regularized.cert",
+        "search/packer/candidates/s271_1213.cert",
+        "search/packer/candidates/s271_1213_regularized.cert",
+        "search/packer/candidates/s292_1213.cert",
+        "search/packer/candidates/s292_1213_regularized.cert",
+        "search/packer/candidates/s306_1213.cert",
+        "search/packer/candidates/s306_1213_regularized.cert",
+        "search/packer/candidates/s308_1213.cert",
+        "search/packer/candidates/s308_1213_regularized.cert"
+      ],
+      "subtree_file_count": 16,
+      "subtree_total_bytes": 498925,
+      "retained_file_count": 14,
+      "retained_total_bytes": 492423,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "search/exact/verify_cert.py",
+          "bytes": 3401,
+          "sha256": "3299ca0c0f02f7c221deeea69a9a85b5a90db6bc410b20727fdff211c92bed52",
+          "reason": "The source's two standalone exact checkers, which the certificates and the issue name; byte-identical to the copies the n183 packet retains at 3a9948c, and never executed here.",
+          "identical_to": "packing/resources/web/evand-n183-subgrid-2026-10-19/source/search/exact/verify_cert.py"
+        },
+        {
+          "path": "search/exact/verify_cert2.py",
+          "bytes": 3101,
+          "sha256": "55140a35d95d9eaa64a14c3b044641efbcda94ebfc3b12b7dec9fa52692e31d3",
+          "reason": "The source's two standalone exact checkers, which the certificates and the issue name; byte-identical to the copies the n183 packet retains at 3a9948c, and never executed here.",
+          "identical_to": "packing/resources/web/evand-n183-subgrid-2026-10-19/source/search/exact/verify_cert2.py"
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Evan Daniel (LICENSE retained, unchanged since 8a8879a). CREDITS.md says the repository's work was produced with Claude (Anthropic) under human direction; commit d9f827b1 carries a Co-Authored-By trailer naming Claude Fable 5.2.",
+      "claims": [
+        "search/packer/candidates/s155_1213.cert states s(155) <= 6475720304915926873673931375941/(5*10^29) = 12.951440609831853747347862751882; issue #1243 prints 12.951440609832 (12-place ceiling), 8.20e-4 below T-197 (12.952260944651), as a new arrangement with an exact KKT point; s155_1213_regularized.cert is a regularized display view at the exact same side.",
+        "search/packer/candidates/s206_1213.cert states s(206) <= 743006671349788200303106355779/(5*10^28) = 14.86013342699576400606212711558; issue #1243 prints 14.860133426996, 2.52e-5 below T-174 (14.860158663392), as a new arrangement (search start credited to Francisco Couzo) with an exact KKT point; s206_1213_regularized.cert is a regularized display view at the exact same side.",
+        "search/packer/candidates/s271_1213.cert states s(271) <= 16947786891163543611171899281043/10^30 = 16.947786891163543611171899281043; issue #1243 prints 16.947786891164, 1.15e-3 below T-352 (16.948940028372), as a new uneven-arm pinwheel arrangement from scratch with an exact KKT point; s271_1213_regularized.cert is a regularized display view at the exact same side.",
+        "search/packer/candidates/s292_1213.cert states s(292) <= 17589053943331050005706866253627/10^30 = 17.589053943331050005706866253627; issue #1243 prints 17.589053943332, 9.62e-4 below T-323 (17.590016439231), as a new arrangement (search start credited to Joost de Winter / Mishapolk) with an exact KKT point; s292_1213_regularized.cert is a regularized display view at the exact same side.",
+        "search/packer/candidates/s306_1213.cert states s(306) <= 1796289796064818884026321684209/10^29 = 17.96289796064818884026321684209; issue #1243 prints 17.962897960649, 5.36e-4 below T-174 (17.963433717492), as a new arrangement (search start credited to Francisco Couzo) with an exact KKT point; s306_1213_regularized.cert is a regularized display view at the exact same side.",
+        "search/packer/candidates/s308_1213.cert states s(308) <= 4498353973334001125671937149741/(2.5*10^29) = 17.993415893336004502687748598964; issue #1243 prints 17.993415893337, 2.14e-3 below T-354 (17.995554047369), as a new uneven-arm pinwheel arrangement from scratch with an exact KKT point; s308_1213_regularized.cert is a regularized display view at the exact same side.",
+        "Issue #1243 states that the author's two exact checkers (search/exact/verify_cert.py and verify_cert2.py) report VALID on all twelve certificate files, that the search, checks, and request were prepared with Claude (Claude Code) under Evan Daniel's direction, and that local-optimality diagnostics are 80-digit numerical evidence rather than interval proofs. Those statements are the author's; no source program ran here."
+      ]
+    }
+  ]
+}

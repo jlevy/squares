@@ -45673,3 +45673,224 @@ issues:
       receipts in web/de-winter-1246-review-2026-12-14/). AI disclosure recorded as GPT
       6.3 Astra (issue) / OpenAI ChatGPT and Codex (archive, F5); top-level archive licence
       and upstream attachments/SHA256SUMS entry remain author questions (F4, F6).
+  - number: 1243
+    title: '155, 206, 271, 292, 306, 308: registration request'
+    author: evand
+    opened: '2026-12-13'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Evan Daniel reports six new-arrangement exact rational upper-bound certificates
+      (and six same-side regularized display views) at n = 155, 206, 271, 292, 306, and
+      308 (evand/square-packing@d9f827b14804c6d5a673d00d898c116389ceb789, MIT licence),
+      beating the standing houses by 2.52e-5 to 2.14e-3. Registered as T-404..T-409
+      (all V3/C3, S3, adopted as the six new houses with regularized display views
+      including Cohesive Gravity at n = 292).
+    read_through: '2026-12-15T00:30:00Z'
+    results:
+    - key: n155
+      claim: s(155) <= 12.951440609832 (12-place ceiling of exact rational s155_1213.cert), 8.20e-4 below T-197.
+      source: body
+      register:
+      - T-404
+    - key: n206
+      claim: s(206) <= 14.860133426996 (12-place ceiling of exact rational s206_1213.cert), 2.52e-5 below T-174.
+      source: body
+      register:
+      - T-405
+    - key: n271
+      claim: s(271) <= 16.947786891164 (12-place ceiling of exact rational s271_1213.cert), 1.15e-3 below T-352.
+      source: body
+      register:
+      - T-406
+    - key: n292
+      claim: s(292) <= 17.589053943332 (12-place ceiling of exact rational s292_1213.cert), 9.62e-4 below T-323.
+      source: body
+      register:
+      - T-407
+    - key: n306
+      claim: s(306) <= 17.962897960649 (12-place ceiling of exact rational s306_1213.cert), 5.36e-4 below T-174.
+      source: body
+      register:
+      - T-408
+    - key: n308
+      claim: s(308) <= 17.993415893337 (12-place ceiling of exact rational s308_1213.cert), 2.14e-3 below T-354.
+      source: body
+      register:
+      - T-409
+    beads: [think-ykt7]
+    answer_bead: think-ykt7
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1243#issuecomment-7715906450
+      date: '2026-12-14'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n155
+      - result: n206
+      - result: n271
+      - result: n292
+      - result: n306
+      - result: n308
+    - url: https://github.com/jlevy/squares/issues/1243#issuecomment-7718721891
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n155
+        status: reviewed
+      - result: n206
+        status: reviewed
+      - result: n271
+        status: reviewed
+      - result: n292
+        status: reviewed
+      - result: n306
+        status: reviewed
+      - result: n308
+        status: reviewed
+    close_when: >-
+      T-404..T-409 (V3/C3, S3) merge to main, deploy, and the owner posts the closing
+      Stage 7 reply on GitHub.
+    notes: >-
+      Retained in web/evand-issue1243-2026-12-13/ at
+      evand/square-packing@d9f827b14804c6d5a673d00d898c116389ceb789 (MIT). Stage 4 review:
+      docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md (PR #1250,
+      receipts in web/evand-1243-review-2026-12-14/). Claude (Claude Code) / Claude Fable
+      5.2 assistance disclosed; blind review ran on Gemini (distinct system family).
+  - number: 1247
+    title: Exact polynomials for the sides of the 206, 240 and 292 packings
+    author: JoostdeWinter
+    opened: '2026-12-14'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter reports exact primitive irreducible minimal side polynomials, full
+      symmetric Galois groups S_d, global real-root ordinals, and zero-tolerance
+      contact-system packings for n = 206 (deg 508, S_508, on T-405 / #1243), n = 240
+      (deg 1,566, S_1566, on T-350 / #1135), and n = 292 (deg 59, S_59, on T-407 / #1243)
+      at JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 (MIT).
+      Registered as T-410 (V3/C2, S3), T-411 (V3/C1, S3, Linux/GCC norm.cpp replay
+      tracked in think-ni66), and T-412 (V3/C2, S3).
+    read_through: '2026-12-15T02:15:00Z'
+    results:
+    - key: n206-exact-side
+      claim: "Exact degree-508 minimal side polynomial (15th of 28 real roots, S_508) for Evan Daniel’s #1243 packing (T-405)."
+      source: body
+      register:
+      - T-410
+    - key: n240-exact-side
+      claim: Exact degree-1,566 minimal side polynomial (35th of 64 real roots, S_1566) for Evan Daniel’s T-350 (#1135) packing.
+      source: body
+      register:
+      - T-411
+    - key: n292-exact-side
+      claim: "Exact degree-59 minimal side polynomial (4th of 7 real roots, S_59) for Evan Daniel’s #1243 packing (T-407)."
+      source: body
+      register:
+      - T-412
+    beads: [think-ykt7, think-ni66]
+    answer_bead: think-ykt7
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1247#issuecomment-7715912511
+      date: '2026-12-14'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n206-exact-side
+      - result: n240-exact-side
+      - result: n292-exact-side
+    - url: https://github.com/jlevy/squares/issues/1247#issuecomment-7720820310
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n206-exact-side
+        status: reviewed
+      - result: n240-exact-side
+        status: reviewed
+      - result: n292-exact-side
+        status: reviewed
+    close_when: >-
+      T-410..T-412 merge to main, deploy, and the owner posts the closing Stage 7 reply on
+      GitHub (with Linux/GCC norm.cpp replay for T-411 tracked under think-ni66).
+    notes: >-
+      Pinned in web/de-winter-1247-exact-polys-2026-12-14/ at
+      JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 (MIT;
+      attachments/Squaremath-Polynomials-206-240-292.zip kept external under OR-18).
+      Stage 4 review: docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+      (PR #1252, clean-room receipts in web/de-winter-1247-1248-review-2026-12-14/).
+  - number: 1248
+    title: Exact polynomials for the sides of the 71, 273, 304 and 308 packings
+    author: JoostdeWinter
+    opened: '2026-12-14'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter reports exact primitive irreducible minimal side polynomials, full
+      symmetric Galois groups S_d, claimed global real-root ordinals, and zero-tolerance
+      contact-system packings for n = 71 (deg 13,708, Schadt / #1127), n = 273 (deg 8,544,
+      T-353), n = 304 (deg 26,910, T-369 / T-273 / #1223), and n = 308 (deg 11,576,
+      historical T-354 / #1135 configuration — NOT #1243 / T-409) at
+      JoostdeWinter/square-packing@6c6d0e4d48a3622b5ea145673d4ff31032bf1574 (MIT).
+      Registered as T-413..T-416 (all V3/C1, S3; Linux x86-64 GCC/GMP/AVX2 replay tracked
+      in think-ni66).
+    read_through: '2026-12-15T02:15:00Z'
+    results:
+    - key: n71-exact-side
+      claim: Exact degree-13,708 minimal side polynomial (S_13708) for Thomas Schadt’s n = 71 packing (#1127).
+      source: body
+      register:
+      - T-413
+    - key: n273-exact-side
+      claim: Exact degree-8,544 minimal side polynomial (S_8544) for Evan Daniel’s T-353 (#1135) packing.
+      source: body
+      register:
+      - T-414
+    - key: n304-exact-side
+      claim: Exact degree-26,910 minimal side polynomial (S_26910) for Evan Daniel’s T-369 / T-273 (#1223) packing.
+      source: body
+      register:
+      - T-415
+    - key: n308-exact-side
+      claim: "Exact degree-11,576 minimal side polynomial (S_11576) for historical T-354 (#1135) at n = 308 (not T-409 / #1243)."
+      source: body
+      register:
+      - T-416
+    beads: [think-ykt7, think-ni66]
+    answer_bead: think-ykt7
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1248#issuecomment-7715914484
+      date: '2026-12-14'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n71-exact-side
+      - result: n273-exact-side
+      - result: n304-exact-side
+      - result: n308-exact-side
+    - url: https://github.com/jlevy/squares/issues/1248#issuecomment-7720820953
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n71-exact-side
+        status: reviewed
+      - result: n273-exact-side
+        status: reviewed
+      - result: n304-exact-side
+        status: reviewed
+      - result: n308-exact-side
+        status: reviewed
+    close_when: >-
+      T-413..T-416 merge to main, deploy, and the owner posts the closing Stage 7 reply on
+      GitHub (with Linux x86-64 GCC/GMP/AVX2 replay tracked under think-ni66).
+    notes: >-
+      Pinned in web/de-winter-1248-exact-polys-2026-12-14/ at
+      JoostdeWinter/square-packing@6c6d0e4d48a3622b5ea145673d4ff31032bf1574 (MIT; both
+      ZIPs totalling 118.29 MiB kept external under OR-18). Stage 4 review:
+      docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md (PR #1252,
+      clean-room receipts in web/de-winter-1247-1248-review-2026-12-14/).

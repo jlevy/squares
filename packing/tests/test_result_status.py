@@ -638,6 +638,13 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-393",
         "T-394",
         "T-395",
+        # Wave 3 Stage 5A (#1243, 15 December 2026, T-404..T-409) replaces the last houses
+        # of T-197 (155), T-352 (271), T-323 (292), and T-354 (308); T-174 keeps its
+        # remaining houses beyond 206 and 306.
+        "T-197",
+        "T-323",
+        "T-352",
+        "T-354",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets
