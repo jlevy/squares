@@ -2058,6 +2058,7 @@ case or experiment separately.
 | [De Winter’s Pure-Python Restricted Sub-Claims for Twenty Unit Squares (#1055): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md) | dated review record | record | retained | — |
 | [Stage 4 Review: Joost de Winter’s Exact Sides, Minimal Polynomials, $S_d$ Galois Groups, and Contact Obstructions for $n = 146$ and $n = 293$ (#1163)](docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md) | dated review record | record | retained | — |
 | [Stage 4 Review: Joost de Winter’s Exact Degree-480 Minimal Side Polynomial and $S_{480}$ Galois Certificate for $n = 227$ (`T-225`, #1127 Follow-Up)](docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md) | dated review record | record | retained | — |
+| [Joost de Winter’s 220 Strict Lower Bounds Below 325 (#1246): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |
