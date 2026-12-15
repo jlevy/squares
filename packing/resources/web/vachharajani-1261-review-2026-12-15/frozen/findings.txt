@@ -1,0 +1,164 @@
+# Stage 4 Review Findings: Issue #1261 — Poojan Vachharajani, s(190) = 14 (Lean 4 Formal Proof)
+
+Review date: 2026-12-15
+Issue: jlevy/squares#1261
+Upstream repository: pj-mathematician/square-packing-proofs
+Upstream commit: 3a9d064145b0b6581220d46845547bed0fd43ee0
+Upstream release tag: v1.0.0
+Zenodo concept DOI: 10.5281/zenodo.25241145
+Zenodo v1.0.0 DOI: 10.5281/zenodo.25241146 (created 2026-12-15T13:44:30Z, Apache-2.0,
+  creator: Vachharajani, Poojan; archive pj-mathematician/square-packing-proofs-v1.0.0.zip,
+  244,427,608 bytes, md5:c0295112f7cb481b0e249c150c5538d0)
+Licence: Apache-2.0 (root LICENSE verified, sha256 b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1)
+Toolchain pinned: leanprover/lean4:v4.36.0 (Mathlib pinned to fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+AI disclosure (upstream): Anthropic Claude Fable 5.2 + OpenAI GPT-6.2 Astra
+Reviewer: Gemini, strongest tier, high reasoning (distinct AI system family from upstream)
+
+## 1. Executive Verdict
+
+MATHEMATICAL CLAIM s(190) = 14: CONFIRMED (independently re-implemented clean-room in C++17 exact __int128 arithmetic).
+LEAN 4.36.0 FORMALIZATION AUDIT: SOUNDNESS & CLOSURE AUDIT CLEAN (0 hard escape tokens across all 71,814 Lean files; zero definition/reduction defects); LOCAL 192-CORE LEAN KERNEL REPLAY NOT RUN PER COMPUTE POLICY (tracked as explicit follow-up bead).
+
+Recommended epistemic rungs for registration (decision for maintainer / registration pass):
+- Mathematical theorem s(190) = 14: V3 / C3 (independently re-implemented clean-room verifier decided 100% of the weighted-area cover on [0, 14]^2 without reading any of the 71,530 generated Lean certificate modules, and passed all K0-1 through K0-6 controls).
+- Significance & novelty: S5 / previously-published (closes the open optimal-packing case n = 190, previously bracketed as 13.86450228 < s(190) <= 14, establishing the k = 14 instance of s(k^2 - 6) = k).
+- Formalization replay status (V4/V5): NOT YET REPLAYED locally (upstream build took ~10.7h wall / ~2,000 CPU-hours on a 192-core proof box; upstream receipts s190/receipts/* are complete and internally consistent, and 71,830/71,832 ONE_TREE.sha256 entries match byte-for-byte with the remaining 2 being the documented Lake commit pins). Follow-up bead required if V4/V5 kernel replay is desired.
+
+## 2. Audit (A): Full Lean 4.36.0 Source, Closure, Definition, and Custody Audit
+
+### 2.1 Exhaustive Escape-Token Scan (programs/r1261_lean_audit.py -> out/audit-s190-lean.json)
+- Files scanned: 71,814 .lean files (11,795,885 lines; 1,790,361,463 bytes) in 86 s wall (377 s CPU).
+- Hard escape tokens: 0 total across all 71,814 files:
+    sorry: 0, admit: 0, axiom: 0, native_decide: 0, +native: 0, native := true: 0,
+    reduceBool/reduceNat: 0, ofReduceBool/ofReduceNat: 0, trustCompiler: 0,
+    implemented_by: 0, extern: 0, unsafe: 0, partial: 0, opaque: 0, meta: 0, sorryAx: 0.
+- set_option occurrences: 830,140 total, 100% within the benign allowlist (out/closure-and-custody-s190.json):
+    maxHeartbeats (302,160), maxRecDepth (302,066), Elab.async (71,294),
+    profiler (71,294), profiler.threshold (71,294), linter.style.longLine (4,025),
+    linter.style.maxHeartbeats (4,003), linter.style.setOption (4,003), linter.style.whitespace (1).
+    Zero debug.* or kernel-weakening options.
+
+### 2.2 Import Closure & Cross-Check (out/closure-and-custody-s190.json, out/lean-closure-core-s190.json)
+- Transitive closure of SqPack.Draft.R20OneTree: exact 71,538 local modules (matching AUDIT.md), 0 missing.
+- External imports: strictly Mathlib (71 modules) and Std (1 module).
+- Non-Draft local modules in closure (8 total):
+    SqPack.Basic, SqPack.Interior, SqPack.Squares, SqPack.Small, SqPack.Cover,
+    SqPack.MeasureCover, SqPack.ArchiveBridge, SquarePackingArchive.Geometry.
+- Cross-check with repository tool devtools.lean_closure on the 70-module handwritten core
+  reduction (SqPack.Draft.FundedCellFloorsR18): toolchain leanprover/lean4:v4.36.0, 0 missing,
+  0 escape tokens on every checked pattern.
+
+### 2.3 Line-by-Line Mathematical & Definition Audit
+- SqPack/Basic.lean:
+  - Unit square USq(x, y, theta): closedSet = {p : |cos(theta)*(p.x-x) + sin(theta)*(p.y-y)| <= 1/2
+    AND |-sin(theta)*(p.x-x) + cos(theta)*(p.y-y)| <= 1/2}; openSet uses strict < 1/2.
+  - IsPacking L f: every f(i).closedSet subset [0, L]^2, and for i != j,
+    Disjoint (f i).openSet (f j).openSet (boundary contact permitted; independent arbitrary real rotations).
+  - Packable n L: exists f : Fin n -> USq, IsPacking L f.
+  - IsOptimal n L: Packable n L AND forall L' < L, ¬ Packable n L'.
+  - Matches this repository's unrestricted unit-square packing convention (conventions.md) with zero mismatch.
+  - ArchiveBridge.lean further proves equivalence with chelokot's SquarePackingArchive.Geometry
+    (isMinimumSide_iff_isOptimal, hasPacking_iff).
+- SqPack/MeasureCover.lean:
+  - not_packable_of_measure_cover: for any finite Borel measure mu on R^2, if every closed unit square
+    in [0, L]^2 has mu(Q) >= T and n * T > mu([0, L]^2), then for every L' < L, ¬ Packable n L'.
+  - Scaling argument audited line-by-line: scaling centers by L/L' > 1 separates any two closed unit
+    squares with disjoint open interiors into strictly disjoint closed unit squares (via separating
+    axis / convex support function strict inequality) contained in [0, L]^2, so finite additivity
+    of mu yields n * T <= sum mu(Q_i) = mu(union Q_i) <= mu([0, L]^2), contradiction.
+- SqPack/Draft/R20OneTree.lean -> R20T1Roots.lean, R19Lines.lean, R19MixedFamily.lean,
+  FundedGrid.lean, FundedData.lean, FundedSym*.lean, FundedFold*.lean, FundedArea*.lean,
+  ConcaveLayer*.lean, FundedMove*.lean, FundedCellFloorsR18.lean, FundedFlatSoundR17.lean:
+  - Upper bound: packable_grid gives Packable 190 14 from the 14 x 14 grid (190 <= 196).
+  - Lower bound: constructs finite Borel measure mu on [0, 14]^2 (4,549 seed codes -> 16,686
+    horizontal 1D segments + identical vertical transpose + 2D central patch [5.8, 8.2]^2 of
+    density 999,600,000), total mass M = 189,851,368,724, threshold T = 999,219,331,
+    190 * T - M = 304,166 > 0.
+  - D4 symmetry reduction reduces all poses in [0, 14]^2 to centers in [0.5, 7]^2 and
+    half-tangent t = tan(theta/2) in [0, 7/16] (since tan(pi/8) = sqrt(2) - 1 < 7/16 = 0.4375).
+  - Outer monotone convergence from t -> 0+ closes t = 0 from the open-interval cover t in (0, 1/128].
+  - Zero soundness gaps, zero missing branches, zero boundary-case defects identified.
+
+### 2.4 Producer Build Receipts & Custody Audit
+- s190/receipts/SUMMARY.txt & RESULT.txt: 71,813 freshly built project modules in 38,605 s
+  (~10.72 h wall on 192-core box with --par 16 --threads 12), rc=0, 161,876 Lake jobs.
+- s190/receipts/EXIT_CODES.tsv: all 167 build-stage entries exit 0.
+- s190/receipts/print_axioms.txt: all 88 audited declarations (including SqPack.isOptimal_190)
+  report strictly [propext, Classical.choice, Quot.sound] — zero sorryAx, zero Lean.ofReduceBool.
+- s190/receipts/ONE_TREE.sha256 (71,832 entries):
+  - 71,827 files in s190/ + 3 TSVs (BUILD_BATCHES.tsv, CALLS.tsv, T1_PROVENANCE.tsv) in
+    s190/receipts/ = 71,830 / 71,832 match byte-for-byte (including 100% of all 71,814 .lean files).
+  - Exact 2 differences: lean/SqPack/lakefile.toml and lean/SqPack/lake-manifest.json, which pin
+    Mathlib v4.36.0 tag to commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842, matching AUDIT.md Section 5.
+- Attribution / vendoring: SquarePacking/VENDORED.md (Hakan Karakuş, Apache-2.0) and
+  SquarePackingArchive/VENDORED.md (chelokot, Apache-2.0) properly retain provenance and licences.
+
+## 3. Audit (B): Independent Clean-Room C++17 Exact __int128 Geometric Decision
+
+Program: programs/r1261_verify_s190.cpp (compiled with clang++ -std=c++17 -O3 -pthread -Wall -Wextra -Werror)
+Output receipt: out/verify-s190-cleanroom.json
+Input read from upstream: ONLY the 4,549 integer seed codes of Data.seeds in FundedData.lean
+  plus the central 2D patch [5.8, 8.2]^2 of density 999,600,000.
+Generated Lean certificate files read: ZERO (0 of 71,530).
+Floating-point arithmetic used in certification bounds: NONE (100% exact __int128 with directed rounding).
+
+Results of single end-to-end run (8 threads, Apple Silicon Mac):
+- Wall time: 91.82 s (total process time 1m 32.83s; user CPU 629.49 s, sys CPU 4.64 s = 0.175 CPU-hours).
+- Measure extraction & exact D4 symmetry:
+    seed_count = 4,549; expanded_h_edges = 16,686; merged_h_segments = 16,686
+    half_weight = 92,046,836,362; patch_mass = 5,757,696,000; total_mass = 189,851,368,724
+    threshold T = 999,219,331; exclusion margin 190*T - M = 304,166 > 0
+    exact_mirror_sym_x = true; exact_mirror_sym_y = true (and vertical board = transpose of horizontal)
+- Regime 3 (axis-parallel t = 0, direct exact check across all 4,225 cells in [0.5, 7]^2):
+    PASSED. min_open_limit_mass = 999,600,000 >= T (attained at cell [63, 63]).
+- Regime 2 (small angles t in (0, 1/128], exact singularity-free moving-rail biconcave bounds):
+    PASSED in 36.09 s wall across all 4,225 cells.
+    boxes_checked = 14,365,681 (cert_empty = 0, cert_lines = 3,708,792, cert_mixed = 3,827,689).
+- Regime 1 (large angles t in [1/128, 7/16], exact arc-enclosure biconcave + critical-height trapezoid bounds):
+    PASSED in 55.73 s wall across all 16,900 roots (65 x 65 x 4).
+    boxes_checked = 33,489,180 (cert_empty = 1,004, cert_area = 143,797,
+      cert_lines = 12,327,831, cert_mixed = 4,280,408).
+- Total exact boxes decided across Regimes 1 + 2: 47,854,861. Zero failures.
+- Verdict: verdict_s190_eq_14_independently_decided = true.
+
+## 4. Controls Summary (All Passed)
+
+Pre-inspection self-tests (Commit 2, f5fc8328a0):
+- K0-1 (sorry/admit synthetic): PASS (caught both)
+- K0-2 (15 escape tokens synthetic): PASS (caught all 15)
+- K0-3 (clean Lean file with decoy tokens in comments/strings): PASS (0 false positives)
+- K0-4a/b/c/d (exact Fraction/int128 measure-cover engine positive & mutant controls): PASS (all 4)
+- K0-5 (190*T > M arithmetic positive & mutant T-1601): PASS
+
+Target-measure controls on s(190) = 14 (Commit 3, out/verify-s190-cleanroom.json):
+- K0-6a (14x14 grid packing consistency): PASS
+    open_196_sum = 101,252,644,360 <= M (189,851,368,724);
+    open_min = 100,282 < T (192 of 196 open grid squares < T);
+    closed_min = 999,600,000 >= T (adjacent closed squares share heavy integer grid-line mass).
+- K0-6b (mutant threshold T' = 999,700,000): PASS — REFUSED with exact counterexample
+    mass 999,600,000 < 999,700,000 at pose [6.575, 6.575, t = 249/4096].
+- K0-6c (mutant container side L = 14.02): PASS — REFUSED with exact counterexample
+    mass 484,676,663 < 999,219,331 at pose [13.51, 0.54, t = 253/65536].
+
+## 5. Defects & Caveats
+
+- Blocking defects: NONE.
+- Major defects: NONE.
+- Minor defects: NONE.
+- Operational caveat / follow-up item: Local Lean 4.36.0 kernel replay (`lake build`) was intentionally
+  not executed per repository compute policy (~2,000 CPU-hours on 192 cores). Thus the mathematical
+  theorem s(190) = 14 is independently re-implemented and decided at V3/C3, while the formal Lean
+  kernel replay (required for V4/V5 formalization rungs) remains open and should be tracked as a
+  dedicated cloud/proof-box follow-up bead pinned to commit 3a9d064145b0b6581220d46845547bed0fd43ee0.
+
+## 6. Follow-Up Lean Replay Bead Specification
+
+- Title: Replay Lean 4.36.0 kernel build for Vachharajani #1261 s(190) = 14 (V4/V5 promotion)
+- Target commit: pj-mathematician/square-packing-proofs@3a9d064145b0b6581220d46845547bed0fd43ee0
+  (Zenodo v1.0.0: 10.5281/zenodo.25241146)
+- Toolchain: leanprover/lean4:v4.36.0; Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+- Hardware requirement: >= 64–192 CPU cores, >= 200 GiB free SSD, vm.max_map_count >= 262144
+  (~2,000 CPU-hours; ~11 h wall on 192 cores)
+- Verification target: Freshly build SqPack.Draft.R20OneTree and SqPack.Audit with zero pre-built
+  .olean reuse for local modules; confirm #print axioms SqPack.isOptimal_190 reports strictly
+  [propext, Classical.choice, Quot.sound], and record full Lean build log + SHA-256 digest.

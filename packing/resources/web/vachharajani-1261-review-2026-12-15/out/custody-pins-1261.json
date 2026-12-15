@@ -1,0 +1,151 @@
+{
+  "upstream_repo": "pj-mathematician/square-packing-proofs",
+  "upstream_commit": "3a9d064145b0b6581220d46845547bed0fd43ee0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "core_files": {
+    "README.md": {
+      "bytes": 3513,
+      "sha256": "055f6a0628ec265d51709b7b8e704c082cd10ba40661e20fec5138c8bf690915"
+    },
+    "LICENSE": {
+      "bytes": 11357,
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+    },
+    "s190/AUDIT.md": {
+      "bytes": 6759,
+      "sha256": "ddc172eaacb301922e783d2e361ecbd0012fe12e5d3a857f4c0149d8f081326d"
+    },
+    "s190/README.md": {
+      "bytes": 5888,
+      "sha256": "2e9292ad4714c7ba0d7c6e0f143c01ab2d206cbb903adef7864e5740392566f5"
+    },
+    "s190/lean/SqPack/lean-toolchain": {
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    "s190/lean/SqPack/lakefile.toml": {
+      "bytes": 1062,
+      "sha256": "fa054b5b0c44a97e6b3187e5d3d3d0aec3ccf016188478e93824edc9adfaa8d0"
+    },
+    "s190/lean/SqPack/lake-manifest.json": {
+      "bytes": 3243,
+      "sha256": "72ad6cf3174d2f71e1b40e1f061e47d1a3202107c7c31495e76655af6d8839ea"
+    },
+    "s190/lean/SqPack/SqPack/Basic.lean": {
+      "bytes": 7574,
+      "sha256": "57f3d1491db7ec8d483fce0d0ae1d911e6c5de980a2dde15b02dc64d4dac8a0a"
+    },
+    "s190/lean/SqPack/SqPack/Interior.lean": {
+      "bytes": 3217,
+      "sha256": "fd08cd3bd67cac1833cbcdd5671ebb3502ab6103deaff30d908618e643e21286"
+    },
+    "s190/lean/SqPack/SqPack/Squares.lean": {
+      "bytes": 9994,
+      "sha256": "ae0ed685220125223adcfad86e095f443626726ed4045ac2e9a65f24ba2cee48"
+    },
+    "s190/lean/SqPack/SqPack/Small.lean": {
+      "bytes": 6645,
+      "sha256": "22df8ec85d14f3474274240915e24c89444e2eb7d8569d808853cb4f8b5e505c"
+    },
+    "s190/lean/SqPack/SqPack/Cover.lean": {
+      "bytes": 10612,
+      "sha256": "b00081c8b71e4aa4d3568214a4cd69796fa2037d6d9a580cddf7efa7beb16a19"
+    },
+    "s190/lean/SqPack/SqPack/MeasureCover.lean": {
+      "bytes": 5197,
+      "sha256": "6a03d7f7c6acfbdc62b87417766dce75fb9ea69e441e3e1bb3b5404df903aaa1"
+    },
+    "s190/lean/SqPack/SqPack/ArchiveBridge.lean": {
+      "bytes": 9840,
+      "sha256": "18d16f7db2e8af7346fca2abe8456c5dd9d686625c4e8fdcafe52dc792f9b615"
+    },
+    "s190/lean/SqPack/SqPack/Audit.lean": {
+      "bytes": 5693,
+      "sha256": "26d39e121b2c94706b70eb10035a6c74ba02f80cd6f071a4a69f64b65fa00274"
+    },
+    "s190/lean/SqPack/SquarePackingArchive/Geometry.lean": {
+      "bytes": 24067,
+      "sha256": "51e626a98059575612a31820338a79f7e464cbd9c77419cb173128d89d67454c"
+    },
+    "s190/lean/SqPack/SquarePackingArchive/VENDORED.md": {
+      "bytes": 10992,
+      "sha256": "218a5d65b285cb9e33d8aa1f47210d29ec644f28be01ef4fe7bb7374e14aa847"
+    },
+    "s190/lean/SqPack/SqPack/Draft/R20OneTree.lean": {
+      "bytes": 310,
+      "sha256": "8e657d5f455245924ea67edef4ba7b02db21ae71c62f2193f33d11643146e3c8"
+    },
+    "s190/lean/SqPack/SqPack/Draft/R20T1Roots.lean": {
+      "bytes": 4037,
+      "sha256": "5c813da441aedd99e855f6d3446c2fc6689fbeab8297d29d153033ecab262a82"
+    },
+    "s190/lean/SqPack/SqPack/Draft/R19Lines.lean": {
+      "bytes": 5365,
+      "sha256": "06fcb5498caa8c3a3212dbacd6cad8db32f8751f1d86f8ed1bb622fe01d88106"
+    },
+    "s190/lean/SqPack/SqPack/Draft/R19MixedFamily.lean": {
+      "bytes": 1945,
+      "sha256": "c30f17f8ef5a502748ccfa593ac2b9f120955501f8c5100b9940f5adbf279bc0"
+    },
+    "s190/lean/SqPack/SqPack/Draft/FundedGrid.lean": {
+      "bytes": 3600,
+      "sha256": "6cc563cef5493dcd474489e3101976ad41f47078022323412b9275ca812b0fad"
+    },
+    "s190/lean/SqPack/SqPack/Draft/FundedData.lean": {
+      "bytes": 66221,
+      "sha256": "3b253964687e9abe2e8d7640263b278ee6fbf7f2d25acdbc24bbd7803b346470"
+    },
+    "s190/lean/SqPack/SqPack/Draft/FundedCellFloorsR18.lean": {
+      "bytes": 1610,
+      "sha256": "896b3002bfe798b6a6ca2acf14eb428474f458ef8b8bffba09c1660308e94bae"
+    },
+    "s190/receipts/SUMMARY.txt": {
+      "bytes": 1421,
+      "sha256": "6eeecc7cfe6c4bd18885f9d0c2a7c9b66f13ef2f3761cdd7f16fa906cfee6544"
+    },
+    "s190/receipts/RESULT.txt": {
+      "bytes": 121,
+      "sha256": "3e3b5a9baba506e0d4e42591ae18ff99d896fa65d43b04b59bf36d1bbff7d974"
+    },
+    "s190/receipts/print_axioms.txt": {
+      "bytes": 9569,
+      "sha256": "99b33ea7f5dbbb34274c7f4dc2defe798bb516b61bdb9d51c40fb8c4105cba3f"
+    },
+    "s190/receipts/EXIT_CODES.tsv": {
+      "bytes": 4523,
+      "sha256": "b7548aad2a9d7d52dc1422802099f415708e7c438446978768092b63f9e508c5"
+    },
+    "s190/receipts/CALLS.tsv": {
+      "bytes": 642311,
+      "sha256": "cddc0f99920c0d27980a5fedf040d02ae749367284859cbb96eee203af1b3214"
+    },
+    "s190/receipts/ONE_TREE.sha256": {
+      "bytes": 8186013,
+      "sha256": "0396299a7c6c04e923c6f316984be3752f55661a1a710f39ebb8431f7c45fa11"
+    },
+    "s190/lean/SqPack/SquarePacking/VENDORED.md": {
+      "bytes": 2131,
+      "sha256": "94d5619caaf1dba950617365878ba1fd05dd17071efc26fcc264fe99742c800e"
+    }
+  },
+  "zenodo": {
+    "concept_doi": "10.5281/zenodo.25241145",
+    "concept_recid": "25241145",
+    "version_doi": "10.5281/zenodo.25241146",
+    "version_recid": 25241146,
+    "version": "1.0.0",
+    "title": "Square packing proofs: machine-checked Lean 4 proofs of optimal packings of unit squares in a square (v1.0.0: s(190) = 14)",
+    "created": "2026-12-15T13:44:30.046442+00:00",
+    "license": "apache2.0",
+    "creators": [
+      "Vachharajani, Poojan"
+    ],
+    "files": [
+      {
+        "key": "pj-mathematician/square-packing-proofs-v1.0.0.zip",
+        "size": 244427608,
+        "checksum": "md5:c0295112f7cb481b0e249c150c5538d0"
+      }
+    ]
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "issue": 1261,
+  "subject": "pj-mathematician/square-packing-proofs@3a9d064145b0b6581220d46845547bed0fd43ee0 (s(190) = 14)",
+  "frozen_before_source_read": true,
+  "controls": [
+    {
+      "id": "K0-1",
+      "kind": "lean_scanner_negative",
+      "description": "Synthetic Lean file containing `sorry` and `admit` in code (not comments) must be flagged and rejected by the clean-room scanner.",
+      "expected": "REJECTED"
+    },
+    {
+      "id": "K0-2",
+      "kind": "lean_scanner_negative",
+      "description": "Synthetic Lean file containing `axiom`, `native_decide`, `+native`, `native := true`, `ofReduceBool`, `reduceBool`, `trustCompiler`, `implemented_by`, `extern`, `unsafe`, `partial`, `opaque`, `meta`, `set_option`, and `sorryAx` must flag every escape token.",
+      "expected": "REJECTED"
+    },
+    {
+      "id": "K0-3",
+      "kind": "lean_scanner_comment_positive",
+      "description": "Synthetic Lean file with escape tokens only inside `--` line comments, nested `/- /- ... -/ -/` block comments, and string literals (including escaped quotes) must pass with zero escapes.",
+      "expected": "ACCEPTED"
+    },
+    {
+      "id": "K0-4a",
+      "kind": "measure_cover_positive_toy",
+      "description": "Clean-room C++17 __int128 measure-cover verifier accepts the exact toy certificate s(2) = 2 (single unit atom at (1,1) in [0,2]^2, M=1, T=1, 2*T > M) over 100% of closed unit-square poses in [0,2]^2 x [0,pi/4], while confirming open grid squares (0,1)^2 and (1,2)^2 capture mass 0 < T.",
+      "expected": "ACCEPTED"
+    },
+    {
+      "id": "K0-4b",
+      "kind": "measure_cover_negative_threshold",
+      "description": "Raising threshold T on the toy certificate (or lowering an atom weight below T) must be refused by the clean-room C++17 verifier with a concrete counterexample pose.",
+      "expected": "REFUSED"
+    },
+    {
+      "id": "K0-4c",
+      "kind": "measure_cover_negative_enlarged_side",
+      "description": "Enlarging the container side of the toy certificate from 2 to 2 + 1/100 must be refused by the clean-room C++17 verifier with a concrete counterexample pose.",
+      "expected": "REFUSED"
+    },
+    {
+      "id": "K0-4d",
+      "kind": "measure_cover_negative_segment_rect",
+      "description": "Exact __int128 verifier for mixed atom + axis-parallel line-segment + 2D rectangle weights must accept a valid exact cover and refuse a weight-reduced or side-enlarged mutant.",
+      "expected": "ACCEPTED_VALID_REFUSED_MUTANT"
+    },
+    {
+      "id": "K0-5",
+      "kind": "arithmetic_margin_control",
+      "description": "Exact integer check of 190 * 999219331 - 189851368724 = 304166 > 0 accepts the claimed global margin and refuses a mutant threshold lowered by 1601 (margin -24 < 0).",
+      "expected": "ACCEPTED_VALID_REFUSED_MUTANT"
+    },
+    {
+      "id": "K0-6",
+      "kind": "s190_certificate_controls",
+      "description": "Post-extraction controls on the actual s(190)=14 weight function: (a) explicit 14x14 grid packing of 190 open unit squares captures total mass <= M and min mass < T; (b) perturbed threshold/weight mutant is REFUSED; (c) enlarged container side 14 + delta mutant is REFUSED.",
+      "expected": "GRID_CONSISTENT_AND_MUTANTS_REFUSED"
+    }
+  ]
+}
