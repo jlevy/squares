@@ -29081,7 +29081,7 @@ urls:
     scope:
       n_values:
       - 210
-    established: '2026-12-12'
+    established: null
     attribution:
       source_keys:
       - '[de Winter issue 1214 n210 upper bound 2026-12-12]'
@@ -29117,7 +29117,7 @@ urls:
     scope:
       n_values:
       - 199
-    established: '2026-12-12'
+    established: null
     attribution:
       source_keys:
       - '[de Winter issue 1218 n199 upper bound 2026-12-12]'
@@ -29151,7 +29151,7 @@ urls:
     scope:
       n_values:
       - 261
-    established: '2026-12-12'
+    established: null
     attribution:
       source_keys:
       - '[de Winter issue 1223 n261 upper bound 2026-12-12]'
@@ -29185,7 +29185,7 @@ urls:
     scope:
       n_values:
       - 303
-    established: '2026-12-12'
+    established: null
     attribution:
       source_keys:
       - '[de Winter issue 1223 n303 upper bound 2026-12-12]'
@@ -29240,7 +29240,7 @@ urls:
       - 304
       - 306
       - 307
-    established: '2026-12-12'
+    established: null
     attribution:
       source_keys:
       - '[de Winter issue 1223 local minima 2026-12-12]'

@@ -98,3 +98,26 @@ deferrals:
       of route B, think-ozx8); cited with route B's verify_exact.py run when the house adopts T-247
       (think-vv1q owns that adoption). Re-checked 2026-12-10: T-247 was superseded at 297 by T-299
       and T-370; disposition remains tracked in think-vv1q.
+  - evidence: E-de-winter-1223-local-minima-replay
+    results:
+    - T-402
+    bead: think-8xy2
+    blocked_on: think-8xy2
+    recorded: '2026-12-14'
+    reason: >-
+      Complete offline replay of de Winter's local-minimality suite across 22 algebraic packings
+      below 325 (including all 11 second-order kernel counts) and n = 206's explicit box, a
+      local-minimality claim on no bound. No case record has a block for local minimality yet;
+      like T-261, case-record citation waits on think-8xy2 (and clean-room second-order
+      verification is tracked on think-3yut).
+  - evidence: E-de-winter-1223-local-minima-review-independent
+    results:
+    - T-402
+    bead: think-8xy2
+    blocked_on: think-8xy2
+    recorded: '2026-12-14'
+    reason: >-
+      Clean-room blind Stage 4 and PR 1239 validation suite deciding all 22 algebraic packings
+      and printed sides, 11/22 first-order local minima, and n = 206's explicit neighbourhood
+      box H7, a local-minimality claim on no bound. No case record has a block for local
+      minimality yet; case-record citation waits on think-8xy2 alongside T-261.

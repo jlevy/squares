@@ -618,6 +618,13 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-179",
         "T-365",
         "T-380",
+        # Wave 2B (14 December 2026): T-399 (#1218) supersedes T-285 at its only count
+        # (n = 199); T-400 (#1223) supersedes T-351 at its only count (n = 261); T-401
+        # (#1223) supersedes T-278 at its only count (n = 303). T-370 retains 204, 295
+        # and 297 after T-398 takes 210.
+        "T-278",
+        "T-285",
+        "T-351",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets

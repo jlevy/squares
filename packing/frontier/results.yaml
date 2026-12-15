@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-13'
+last_reviewed: '2026-12-14'
 results:
   - id: T-001
     kind: lower-bound
@@ -61206,13 +61206,13 @@ results:
     headline: "de Winter refines T-370 at `n = 210` to `14.971210632446` (`2.977e-8` below `T-370`)"
     claim: >-
       Joost de Winter’s exact rational certificate (12 December 2026,
-      JoostdeWinter/square-packing@4336db05, folder n210/, MIT licence,
+      JoostdeWinter/square-packing, folder n210/, MIT licence,
       jlevy/squares#1214) proves s(210) <=
-      9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471 / (625 * 10^96),
+      9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
       whose 16-place ceiling is 14.9712106324450251, 24-place ceiling is
       14.971210632445025053223527, and 12-place ceiling is 14.971210632446.
 
-      The exact side lies 2.977067e-8 below T-370 (1.989e59 times T-370’s contraction
+      The exact side lies 2.977067e-8 (2.977e-8) below T-370 (1.989e59 times T-370’s contraction
       margin of 1.497e-67, within_margin: false), refining T-370’s layout with a contact
       change in a tilted band (26 near contacts gained, 1 lost). Both maintained exact
       routes (with sharp controls at exact contact and 1e-30 past contact) and the blind
@@ -61224,12 +61224,12 @@ results:
 
       Per Joost de Winter’s provenance clarification on 13 December 2026
       (jlevy/squares#1214, issuecomment-7681013145), the filing account JoostdeWinter641
-      is confirmed as his account (applying to #1198 and #1214), #1214 is confirmed as
-      the formal filing, and the underlying construction is credited to jazivxt and
-      GeiserX (Sergio Fernández Rubio) as in T-370 (Alex Chilton’s Kaggle compilation was
-      only an indirect route), with Joost de Winter refining and certifying the packing
-      using Evan Daniel’s contact solver and disclosed GPT-6.3 Astra (OpenAI) assistance.
-      Adopted as the house at n = 210 on 14 December 2026.
+      was acknowledged by the author as his account (applying to #1198 and #1214), #1214
+      was designated as the formal filing, and the underlying construction is credited to
+      jazivxt and GeiserX (Sergio Fernández Rubio) as in T-370 (Alex Chilton’s Kaggle
+      compilation was only an indirect route), with Joost de Winter refining and
+      certifying the packing using Evan Daniel’s contact solver and disclosed GPT-6.3
+      Astra (OpenAI) assistance. Adopted as the house at n = 210 on 14 December 2026.
     scope:
       n_values: [210]
     verification: V3
@@ -61293,7 +61293,7 @@ results:
     notes: >-
       V3/C3 cross-family clean-room confirmation (Claude vs GPT-6.3 Astra / OpenAI,
       finding F9). Filing account JoostdeWinter641 confirmed by JoostdeWinter on
-      2026-12-13T21:48:10Z (issuecomment-7681013145), which also corrected construction
+      13 December 2026 (issuecomment-7681013145), which also corrected construction
       credit to jazivxt and GeiserX (Sergio Fernández Rubio) as in T-370. Adopted as the
       house at n = 210 (replacing T-370) on 14 December 2026.
     next_rung: V4 and C4 require a second distinct adversarial review and documented human oversight.
@@ -61323,13 +61323,13 @@ results:
     headline: "de Winter lowers `s(199)` to `14.613209875632` with a new arrangement (`1.480e-3` below `T-285`)"
     claim: >-
       Joost de Winter’s exact rational certificate (12 December 2026,
-      JoostdeWinter/square-packing@97eaa74b, attachments/upper-199.zip, MIT licence,
+      JoostdeWinter/square-packing, attachments/upper-199.zip, MIT licence,
       jlevy/squares#1218) proves s(199) <=
-      14613209875631443615196638219007088000104479563566299897363871803273392007292884948507 / 10^84,
+      14613209875631443615196638219007088000104479563566299897363871803273392007292884948507/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
       whose 16-place ceiling is 14.6132098756314437, 24-place ceiling is
       14.613209875631443615196639, and 12-place ceiling is 14.613209875632.
 
-      The exact side lies 1.479978e-3 below T-285 (14.6146898532835806). Measured here
+      The exact side lies 1.479978e-3 (1.480e-3) below T-285 (14.6146898532835806). Measured here
       and in the Stage 4 review, it is a new arrangement relative to T-285 (no symmetry
       matches centres one to one; optimal assignment moves 66 squares beyond 0.1 and
       reverses 27 tilted squares). In issuecomment-7668974791 (13 December 2026), the
@@ -61345,7 +61345,7 @@ results:
       161 synthetic self-tests, and 108 controls) accept both upper-199/rational/n199.cert
       and upper-199/witnesses/n-199.yaml (wall clearance 1e-74, least pair gap ~1e-74).
       Discloses GPT-6.3 Astra (OpenAI Codex) for optimization and verification and Claude
-      Opus 5.5 commit preparation (trailer on commit 6cf4004f, finding F8). Adopted as
+      Opus 5.5 commit preparation (finding F8). Adopted as
       the house at n = 199 on 14 December 2026.
     scope:
       n_values: [199]
@@ -61426,14 +61426,14 @@ results:
     claim: >-
       From Joost de Winter’s exact algebraic packing main/algebraic/n261.json in
       attachments/local-minima-22.zip (12 December 2026,
-      JoostdeWinter/square-packing@97eaa74b, MIT licence, jlevy/squares#1223, requested
+      JoostdeWinter/square-packing, MIT licence, jlevy/squares#1223, requested
       for upper-bound registration in issuecomment-7668847129), a certified exact
       rational inner packing proves s(261) <=
-      16671025212790095095141790724712699717748955424165862153534447 / 10^60, whose
-      16-place ceiling is 16.6710252127900951, 24-place ceiling is
+      16671025212790095095141790724712699717748955424165862153534447/1000000000000000000000000000000000000000000000000000000000000,
+      whose 16-place ceiling is 16.6710252127900951, 24-place ceiling is
       16.671025212790095095141791, and 12-place ceiling is 16.671025212791.
 
-      The exact side lies 1.812715e-11 below Evan Daniel’s T-351 (16.6710252128082223),
+      The exact side lies 1.812715e-11 (1.813e-11) below Evan Daniel’s T-351 (16.6710252128082223),
       which is 1.087e8 times T-351’s Option D contraction margin of 1.667e-19
       (within_margin: false). Measured one to one with T-351 under the identity (max
       centre move 3.248e-5, max turn 0.00090 deg, 0 squares moved beyond 1e-3), it is a
@@ -61534,14 +61534,14 @@ results:
     claim: >-
       From Joost de Winter’s exact algebraic packing main/algebraic/n303.json in
       attachments/local-minima-22.zip (12 December 2026,
-      JoostdeWinter/square-packing@97eaa74b, MIT licence, jlevy/squares#1223, requested
+      JoostdeWinter/square-packing, MIT licence, jlevy/squares#1223, requested
       for upper-bound registration in issuecomment-7668847129), a certified exact
       rational inner packing proves s(303) <=
-      17901789273153008696718228211871055952684990687272087687322541 / 10^60, whose
-      16-place ceiling is 17.9017892731530087, 24-place ceiling is
+      17901789273153008696718228211871055952684990687272087687322541/1000000000000000000000000000000000000000000000000000000000000,
+      whose 16-place ceiling is 17.9017892731530087, 24-place ceiling is
       17.901789273153008696718229, and 12-place ceiling is 17.901789273154.
 
-      The exact side lies 3.481635e-12 below Doğa Özden’s T-278 (17.9017892731564904),
+      The exact side lies 3.481635e-12 (3.482e-12) below Doğa Özden’s T-278 (17.9017892731564904),
       which is 1.0234 times T-278’s Option D contraction margin of 3.402014e-12
       (within_margin: false). Measured one to one with T-278 under the identity (max
       centre move 2.953e-3, max turn 0.08287 deg, 4 squares moved beyond 1e-3, 0 beyond
@@ -61645,7 +61645,7 @@ results:
     headline: "de Winter certifies local minimality for 22 algebraic packings below 325 (explicit box at `n = 206`)"
     claim: >-
       Joost de Winter’s local-minimality release (12 December 2026,
-      JoostdeWinter/square-packing@97eaa74b, attachments/local-minima-22.zip, MIT
+      JoostdeWinter/square-packing, attachments/local-minima-22.zip, MIT
       licence, jlevy/squares#1223) certifies that 22 algebraic square packings below 325
       — at n = 127, 130, 147, 154, 175, 183, 199, 206, 210, 211, 236, 241, 260, 261, 262,
       267, 270, 298, 303, 304, 306, and 307 — are local minima of the container side L*
@@ -61670,10 +61670,9 @@ results:
       - At the remaining 11/22 counts where the first-order model has a non-trivial
         kernel (127, 130, 210, 236, 260, 261, 267, 270, 298, 303, and 307), the
         second-order proof in PROOF.md was audited mathematically with no gaps found and
-        confirmed by complete offline replay of the producer’s verification suite
-        (same-implementation, reproducing every record byte for byte in ~2 CPU-minutes).
-        Independent clean-room re-implementation of the second-order checker is tracked
-        on think-3yut.
+        replayed offline on the producer’s verification suite (same-implementation,
+        reproducing every record byte for byte in ~2 CPU-minutes). Independent clean-room
+        re-implementation of the second-order checker is tracked on think-3yut.
 
       The results establish local minimality of the 22 named configurations only (not
       rigidity, strict minimality, or global optimality), keeping the existing
@@ -61737,8 +61736,8 @@ results:
       OR-18. Unfiled polynomial material in the archive (ISSUE-polynomials.md) is not
       registered here.
     next_rung: >-
-      Clean-room second-order verification at the 11 kernel counts (think-3yut), a second
-      distinct adversarial review, and documented human oversight for V4/C4.
+      V4 and C4 require clean-room second-order verification at the 11 kernel counts
+      (think-3yut), a second distinct adversarial review, and documented human oversight.
     reviews:
     - path: docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
       kind: adversarial

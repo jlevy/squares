@@ -3846,15 +3846,15 @@ RESULTS: dict[str, Prose] = {
         reported=(
             "on [jlevy/squares#1214](https://github.com/jlevy/squares/issues/1214) "
             "(filed by `JoostdeWinter641`, confirmed by `JoostdeWinter` on "
-            "2026-12-13T21:48:10Z), pinned at "
+            "13 December 2026), pinned at "
             "[JoostdeWinter/square-packing]"
             "(https://github.com/JoostdeWinter/square-packing/tree/"
             "4336db053ee766f2c1e9a74cd157ffd6086234d4/n210)"
         ),
         producer_route=True,
         ai=(
-            "Issue 1214 states that the optimization and verification were carried out by "
-            "Joost de Winter with GPT-6.3 Astra (OpenAI)."
+            "For T-398, issue 1214 states that the optimization and verification were "
+            "carried out by Joost de Winter with GPT-6.3 Astra (OpenAI)."
         ),
         routes=(
             "The first maintained route, `sqpack`’s rational witness verifier, reproduces "
@@ -3905,10 +3905,10 @@ RESULTS: dict[str, Prose] = {
         ),
         producer_route=True,
         ai=(
-            "Issue 1218 and the author’s follow-up (`issuecomment-7668974791`) disclose "
-            "GPT-6.3 Astra (OpenAI Codex) for optimization, certificate generation and "
-            "verification, and Claude for commit preparation (commit `6cf4004f` carries a "
-            "Claude Opus 5.5 trailer, finding F8)."
+            "For T-399, issue 1218 and the author’s follow-up (`issuecomment-7668974791`) "
+            "disclose GPT-6.3 Astra (OpenAI Codex) for optimization, certificate "
+            "generation and verification, and Claude Opus 5.5 for commit preparation "
+            "(finding F8)."
         ),
         routes=(
             "The first maintained route, `sqpack`’s rational witness verifier, reproduces "
@@ -3944,7 +3944,7 @@ RESULTS: dict[str, Prose] = {
         diversity=(
             "by a Claude agent (lane r1218), distinct from the producer’s GPT-6.3 Astra "
             "(OpenAI) optimization/verification while noting the Claude Opus 5.5 "
-            "commit-preparation trailer on `6cf4004f` (finding F8)"
+            "commit-preparation trailer (finding F8)"
         ),
     ),
     "T-400": Prose(
@@ -3960,10 +3960,10 @@ RESULTS: dict[str, Prose] = {
         ),
         producer_route=False,
         ai=(
-            "Issue 1223 and its follow-up (`issuecomment-7668847129`) state that the "
-            "search, proofs and programs were produced with GPT-6.3 Astra (OpenAI Codex) "
-            "under Joost de Winter’s direction, and that Claude prepared the repository "
-            "commits."
+            "For T-400, issue 1223 and its follow-up (`issuecomment-7668847129`) state "
+            "that the search, proofs and programs were produced with GPT-6.3 Astra "
+            "(OpenAI Codex) under Joost de Winter’s direction, and that Claude prepared "
+            "the repository commits."
         ),
         routes=(
             "Both maintained exact routes independently certified the derived rational "
@@ -4010,10 +4010,10 @@ RESULTS: dict[str, Prose] = {
         ),
         producer_route=False,
         ai=(
-            "Issue 1223 and its follow-up (`issuecomment-7668847129`) state that the "
-            "search, proofs and programs were produced with GPT-6.3 Astra (OpenAI Codex) "
-            "under Joost de Winter’s direction, and that Claude prepared the repository "
-            "commits."
+            "For T-401, issue 1223 and its follow-up (`issuecomment-7668847129`) state "
+            "that the search, proofs and programs were produced with GPT-6.3 Astra "
+            "(OpenAI Codex) under Joost de Winter’s direction, and that Claude prepared "
+            "the repository commits."
         ),
         routes=(
             "Both maintained exact routes independently certified the derived rational "

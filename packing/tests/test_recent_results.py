@@ -168,7 +168,11 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # S_8 Galois group, and exact C_4 quarter-turn symmetry for T-347's regularized view
     # at n = 209 (jlevy/squares#1194); exact-side entry claiming no new bound.
     assert without["T-389"] == "exact-side"
-    assert len(without) == 29
+    # T-402, from 2026-12-14: Joost de Winter's local-minimality certificates for 22
+    # algebraic packings below 325 plus explicit neighbourhood box H7 at n = 206
+    # (jlevy/squares#1223); restricted-optimality entry claiming no new bound on s(n).
+    assert without["T-402"] == "restricted-optimality"
+    assert len(without) == 30
 
 
 def test_standing_agrees_with_the_recent_rows(
