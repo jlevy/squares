@@ -1,0 +1,32 @@
+{
+  "all_passed": true,
+  "controls": {
+    "K0-4a": {
+      "expected": "ACCEPTED",
+      "passed": true,
+      "boxes_checked": 1,
+      "open_grid_mass_q1": "0",
+      "open_grid_mass_q2": "0"
+    },
+    "K0-4b": {
+      "expected": "REFUSED",
+      "passed": true,
+      "boxes_checked": 1,
+      "counterexample_mass": "1"
+    },
+    "K0-4c": {
+      "expected": "REFUSED",
+      "passed": true,
+      "boxes_checked": 18,
+      "counterexample_pose": ["30854391/20646400", "30854391/20646400", "63/64"],
+      "counterexample_mass": "0"
+    },
+    "K0-4d": {
+      "expected": "ACCEPTED_VALID_REFUSED_MUTANT",
+      "passed": true,
+      "valid_boxes_checked": 83575,
+      "mutant_boxes_checked": 2,
+      "mutant_counterexample_mass": "367/6"
+    }
+  }
+}
