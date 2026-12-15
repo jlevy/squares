@@ -1,0 +1,45 @@
+{
+  "selftest_v2": {
+    "valid_ok": true,
+    "valid_nodes": 3984,
+    "invalid_refused": true
+  },
+  "ok": true,
+  "count": 1,
+  "passed": 1,
+  "total_wall_s": 194.49,
+  "results": [
+    {
+      "certificate": "G130_11.615",
+      "kind": "grid",
+      "n": 130,
+      "side": "2323/200",
+      "board_rects": 2385,
+      "n_minus_total": "8318353/80000000000000",
+      "probe_k6": {
+        "checked": 37,
+        "below_one": 0,
+        "min_capture_float": 1.0037544447529,
+        "min_capture_excess": 0.003754444752900099,
+        "min_label": "axis_corner"
+      },
+      "cleanroom_decision": {
+        "ok": true,
+        "status": "DECIDED",
+        "n": 130,
+        "side": "2323/200",
+        "input_rows": 2385,
+        "board_rects": 2385,
+        "n_minus_total": "8318353/80000000000000",
+        "initial_bins": 128,
+        "ang_splits": 214936,
+        "nodes": 3779717,
+        "leaves": 1889636,
+        "least_accepted_int": 281474977031061,
+        "least_accepted_float": 1.0000000011383072,
+        "least_excess": 1.1383072262560745e-09,
+        "wall_s": 192.086
+      }
+    }
+  ]
+}

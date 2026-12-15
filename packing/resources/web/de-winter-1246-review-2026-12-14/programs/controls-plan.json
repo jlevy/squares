@@ -1,0 +1,90 @@
+{
+  "lane": "r1246",
+  "issue": 1246,
+  "baseline_main": "30d54c2f91",
+  "frozen_before_download": true,
+  "synthetic_self_tests": [
+    {
+      "id": "K0a",
+      "description": "Strict rational and terminating-decimal parser accepts valid integers, p/q, and decimals and rejects malformed strings, floats with NaN/Inf, and negative-zero/garbage.",
+      "expected": "PASS"
+    },
+    {
+      "id": "K0b",
+      "description": "Exact D4 rectangle-measure expansion and premise checks accept a valid synthetic density on [0, L]^2 and verify 8-fold symmetry invariance.",
+      "expected": "PASS"
+    },
+    {
+      "id": "K0c",
+      "description": "Premise checker rejects synthetic measures with total mass == n, total mass > n, negative/zero row mass, degenerate rectangle (x0 >= x1), or rectangle extending past board [0, F]^2.",
+      "expected": "REFUSED (5/5 named error codes)"
+    },
+    {
+      "id": "K0d",
+      "description": "Exact Fraction polygon clipping of rotated unit square and common octagon matches analytical areas at 0 deg, 45 deg, and 3-4-5 Pythagorean rotation (t = 1/3).",
+      "expected": "PASS (exact Fraction equality)"
+    },
+    {
+      "id": "K0e",
+      "description": "Exact deletion monotonicity, t-layer integer border (t=1,2,3), and q-fold tiling checkers accept valid derivations and reject k > floor(sqrt(n)), m > n + (k+t)^2 - k^2, strict-from-non-strict, and wrong endpoint.",
+      "expected": "PASS (all valid accepted, all invalid refused)"
+    },
+    {
+      "id": "K0f",
+      "description": "Clean-room exact-__int128 C decider (r1246_decide_core.c) decides a valid uniform density of mass 1.01 on [0, 1.004]^2 (s(2) > 1.004? actually uniform density rho=1.01 on [0, 1.5]^2 with n=3: total 2.2725 < 3, every unit square captures 1.01 >= 1).",
+      "expected": "PASS (DECIDED over full reduced pose space)"
+    },
+    {
+      "id": "K0g",
+      "description": "Clean-room C decider refuses a uniform density of rho=0.99 on [0, 1.5]^2 (below 1 everywhere) and refuses a density with an uncovered corner.",
+      "expected": "REFUSED (NOT_DECIDED / FAIL)"
+    },
+    {
+      "id": "K0h",
+      "description": "Soundness audit of r1246_decide_core.c triangle Brunn-Minkowski PSD bound against exact Fraction polygon clipping on 200 random interior poses across random rotated octagons and rectangle fields.",
+      "expected": "PASS (200/200 conservative: lower_bound <= exact_capture)"
+    },
+    {
+      "id": "K0i",
+      "description": "Exact quadratic-surd and interval comparator in r1246_frontier.py agrees with high-precision arithmetic on rational, sqrt, and truncated-decimal frontier bounds.",
+      "expected": "PASS"
+    }
+  ],
+  "subject_controls": [
+    {
+      "id": "K1",
+      "description": "Mass deflation tamper: scale all rectangle masses of a verified standalone #1246 certificate (including n=126 and at least 2 other counts) by factor phi = 1 - 2*(c_min - 1) or 99/100 so an exact unit square captures < 1.",
+      "expected": "REFUSED by both clean-room C decider and author verifier; exact Fraction capture < 1 exhibited"
+    },
+    {
+      "id": "K2",
+      "description": "Total-mass premise tamper: raise one rectangle mass so total mass == n (or > n) on a real #1246 certificate.",
+      "expected": "REFUSED by both clean-room premise checker and author verifier"
+    },
+    {
+      "id": "K3",
+      "description": "Geometry/sign premise tamper: move one rectangle outside [0, F]^2, negate one mass, and corrupt one claimed bound in results.csv by +1e-6.",
+      "expected": "REFUSED by both clean-room premise/table checker and author verifier"
+    },
+    {
+      "id": "K4",
+      "description": "Board-enlargement / empty-margin tamper: enlarge board side L by +0.01 (or +0.001) without rescaling the density.",
+      "expected": "REFUSED by both clean-room C decider and author verifier; exact unit square < 1 exhibited"
+    },
+    {
+      "id": "K5",
+      "description": "Derivation tamper (for any derived/border/deletion counts): mutate a border step to m = n + 2*floor(sqrt(n)) + 2, or inflate a derived endpoint by +1e-9.",
+      "expected": "REFUSED by clean-room derivation checker and author verifier"
+    },
+    {
+      "id": "K6",
+      "description": "Exact Fraction unit-square and core capture cross-check on stratified sample of #1246 certificates (corners, walls, 45-deg, random poses, float-descent minima).",
+      "expected": "0 poses below 1; exact margins recorded"
+    },
+    {
+      "id": "K7",
+      "description": "Archive integrity control: verify all SHA-256 digests if a manifest exists, and confirm zero path traversal or symlink entries in SquarePacking-LowerBounds.zip.",
+      "expected": "PASS (all digests match, zip safe)"
+    }
+  ]
+}
