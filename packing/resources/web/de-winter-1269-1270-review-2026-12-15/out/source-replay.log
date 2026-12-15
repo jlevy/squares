@@ -1,0 +1,48 @@
+=== Route 3a: n497_n592/check.py (offline env -i) ===
+PASS n=497 side=22.780287243614346 close pairs checked=1704
+PASS n=592 side=24.796759942812404 close pairs checked=2057
+exit=0
+
+=== Route 3b: n636/verify.py (offline env -i) ===
+PASS  rebuilt 636 squares  201930 pairs  2.855 s
+PASS  502488722723207230897/19531250000000000000 < 13 + 9*sqrt(2)
+exit=0
+
+=== Route 3c: n636/build_636.py (offline env -i) ===
+PASS  636 squares, 201930 pairs, side 502488722723207230897/19531250000000000000
+exit=0
+
+=== n636 SHA256SUMS and WITNESSES.sha256 check ===
+BASELINES.md: OK
+Public-coordinate-screen-636.csv: OK
+README.md: OK
+REPLAY.md: OK
+SOURCES.md: OK
+WITNESSES.sha256: OK
+audit_source.py: OK
+build_636.py: OK
+comparison.json: OK
+construction-636.md: OK
+construction-636.svg: OK
+directions.py: OK
+notices/Evan-Daniel-LICENSE.txt: OK
+notices/Squares-Project-LICENSE.txt: OK
+receipts/candidate-n0636.json: OK
+receipts/goebel-n0636.json: OK
+receipts/independent-n0636.json: OK
+receipts/offer-n0636.json: OK
+receipts/offline.json: OK
+references/n-0636.yaml: OK
+run.py: OK
+search/bank.py: OK
+search/engine.py: OK
+search/replay.py: OK
+search/requirements.txt: OK
+source/n-0539.txt: OK
+verify.py: OK
+witnesses/n-0636.txt: OK
+witnesses/n-0636.yaml: OK
+SHA256SUMS exit=0
+witnesses/n-0636.txt: OK
+witnesses/n-0636.yaml: OK
+WITNESSES.sha256 exit=0

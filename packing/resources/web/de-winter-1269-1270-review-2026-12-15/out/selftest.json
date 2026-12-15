@@ -1,0 +1,62 @@
+{
+  "all_passed": true,
+  "passed": 11,
+  "total": 11,
+  "checks": [
+    {
+      "name": "K0a_2x2_touching_grid",
+      "passed": true,
+      "detail": "valid=True, touching=6, wall_contacts=16"
+    },
+    {
+      "name": "K0b_wall_shrink_1e-30_refused",
+      "passed": true,
+      "detail": "valid=False, wall_violations=8"
+    },
+    {
+      "name": "K0c_overlap_1e-30_refused",
+      "passed": true,
+      "detail": "valid=False, overlaps=1, disagree=0"
+    },
+    {
+      "name": "K0d_rotated_exact_contact_accepted",
+      "passed": true,
+      "detail": "valid=True, touching=1"
+    },
+    {
+      "name": "K0e_rotated_overlap_1e-30_refused",
+      "passed": true,
+      "detail": "valid=False, overlaps=1"
+    },
+    {
+      "name": "K0f_non_unit_square_refused",
+      "passed": true,
+      "detail": "failures=5"
+    },
+    {
+      "name": "K0g_skewed_square_refused",
+      "passed": true,
+      "detail": "failures=5"
+    },
+    {
+      "name": "K0h_differential_300_random_pairs",
+      "passed": true,
+      "detail": "ov=142, touch=6, strict=152, disagreements=0"
+    },
+    {
+      "name": "K0i_ceiling_12_exact",
+      "passed": true,
+      "detail": "c1=22.780287243615, c2=22.780287243615"
+    },
+    {
+      "name": "K0j_gobel_integer_boundary",
+      "passed": true,
+      "detail": "below=True, above=False"
+    },
+    {
+      "name": "K0k_exact_terminating_decimal",
+      "passed": true,
+      "detail": "1/2=0.5, 1/5=0.2, 3/4=0.75, 1/3=None"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+[
+  {
+    "n": 497,
+    "K1_tightest_pair_overlap": {
+      "mode": "normal_push(gap+1e-30) on pair (237, 239)",
+      "expected_refused": true,
+      "passed": true,
+      "route1": {
+        "valid": false,
+        "n": 497,
+        "side": "45560574487228694184039270641873751182832218074075207775293977494897/2000000000000000000000000000000000000000000000000000000000000000000",
+        "pairs_tested": 123256,
+        "touching_pairs": 0,
+        "strict_pairs": 123255,
+        "container_contacts": 0,
+        "minimum_containment_clearance": "1/2500000000000000000000000000000000000000000000000000000000000000000",
+        "minimum_best_pair_gap": "-1/1000000000000000000000000000000",
+        "failure_count": 1,
+        "first_failure": [
+          "overlap",
+          "squares 237 and 239 overlap"
+        ],
+        "elapsed_seconds": 38.674
+      },
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 1,
+        "wall_violations": 0,
+        "method_disagreements": 0,
+        "failure_count": 1,
+        "first_failure": "squares 237 and 239 overlap (Method A)",
+        "elapsed_seconds": 12.4014
+      }
+    },
+    "K2_box_wall_shrink": {
+      "shrunk_below_max_coord_by": "1e-30",
+      "original_min_wall_clearance": "1/2500000000000000000000000000000000000000000000000000000000000000000",
+      "expected_refused": true,
+      "passed": true,
+      "route1": {
+        "valid": false,
+        "n": 497,
+        "side": "2847535905451793386502454415116984448927013629629700485955873593431/125000000000000000000000000000000000000000000000000000000000000000",
+        "pairs_tested": 123256,
+        "touching_pairs": 0,
+        "strict_pairs": 123256,
+        "container_contacts": 0,
+        "minimum_containment_clearance": "-1/1000000000000000000000000000000",
+        "minimum_best_pair_gap": "144969067053927899520377519251545044522746769600170974545065884477339975013593373286864247020967860128746905603190353616106372278461761/212560983582391972982780884370369412994340026893520430700502274934567688916635704247551640599405253163210504781209620728171530973875042000000000000000000000000000000000000000000000000000000000000000000",
+        "failure_count": 76,
+        "first_failure": [
+          "container",
+          "square 215 violates y<=s"
+        ],
+        "elapsed_seconds": 30.4619
+      },
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 0,
+        "wall_violations": 76,
+        "method_disagreements": 0,
+        "failure_count": 50,
+        "first_failure": "square 215 corner 2 violates y<=S",
+        "elapsed_seconds": 9.684
+      }
+    },
+    "K3_cardinality_drop": {
+      "expected_refused": true,
+      "passed": true,
+      "route1_semantic_problems": [
+        "n=497 but the artifact contains 496 squares"
+      ],
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 0,
+        "wall_violations": 0,
+        "method_disagreements": 0,
+        "failure_count": 1,
+        "first_failure": "cardinality mismatch: declared n=497, got 496",
+        "elapsed_seconds": 12.3306
+      }
+    }
+  },
+  {
+    "n": 592,
+    "K1_tightest_pair_overlap": {
+      "mode": "normal_push(gap+1e-30) on pair (41, 45)",
+      "expected_refused": true,
+      "passed": true,
+      "route1": {
+        "valid": false,
+        "n": 592,
+        "side": "6199189985703100835412162630889536864469746534588142339046721664823/250000000000000000000000000000000000000000000000000000000000000000",
+        "pairs_tested": 174936,
+        "touching_pairs": 0,
+        "strict_pairs": 174934,
+        "container_contacts": 0,
+        "minimum_containment_clearance": "1/20000000000000000000000000000000000000000000000000000000000000000",
+        "minimum_best_pair_gap": "-1/1000000000000000000000000000000",
+        "failure_count": 2,
+        "first_failure": [
+          "overlap",
+          "squares 40 and 45 overlap"
+        ],
+        "elapsed_seconds": 43.4348
+      },
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 2,
+        "wall_violations": 0,
+        "method_disagreements": 0,
+        "failure_count": 2,
+        "first_failure": "squares 40 and 45 overlap (Method A)",
+        "elapsed_seconds": 13.7205
+      }
+    },
+    "K2_box_wall_shrink": {
+      "shrunk_below_max_coord_by": "1e-30",
+      "original_min_wall_clearance": "1/20000000000000000000000000000000000000000000000000000000000000000",
+      "expected_refused": true,
+      "passed": true,
+      "route1": {
+        "valid": false,
+        "n": 592,
+        "side": "12398379971406201670824325261778573728939493069176284678093443329621/500000000000000000000000000000000000000000000000000000000000000000",
+        "pairs_tested": 174936,
+        "touching_pairs": 0,
+        "strict_pairs": 174936,
+        "container_contacts": 0,
+        "minimum_containment_clearance": "-1/1000000000000000000000000000000",
+        "minimum_best_pair_gap": "523746252800405259831798723876301603731465714830179308321328213466763741197475779740302613876824504593277858080130964049692026502729/5290452363492034721950427664611347735618267215303505355659079212121669260843577454216538447704147644444575629527971809102723550284500000000000000000000000000000000000000000000000000000000000000000",
+        "failure_count": 50,
+        "first_failure": [
+          "container",
+          "square 136 violates y<=s"
+        ],
+        "elapsed_seconds": 56.4753
+      },
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 0,
+        "wall_violations": 50,
+        "method_disagreements": 0,
+        "failure_count": 50,
+        "first_failure": "square 136 corner 2 violates y<=S",
+        "elapsed_seconds": 11.1232
+      }
+    },
+    "K3_cardinality_drop": {
+      "expected_refused": true,
+      "passed": true,
+      "route1_semantic_problems": [
+        "n=592 but the artifact contains 591 squares"
+      ],
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 0,
+        "wall_violations": 0,
+        "method_disagreements": 0,
+        "failure_count": 1,
+        "first_failure": "cardinality mismatch: declared n=592, got 591",
+        "elapsed_seconds": 9.4631
+      }
+    }
+  },
+  {
+    "n": 636,
+    "K1_tightest_pair_overlap": {
+      "mode": "normal_push(gap+1e-30) on pair (0, 450)",
+      "expected_refused": true,
+      "passed": true,
+      "route1": {
+        "valid": false,
+        "n": 636,
+        "side": "502488722723207230897/19531250000000000000",
+        "pairs_tested": 201930,
+        "touching_pairs": 743,
+        "strict_pairs": 201186,
+        "container_contacts": 132,
+        "minimum_containment_clearance": "0",
+        "minimum_best_pair_gap": "-1/1000000000000000000000000000000",
+        "failure_count": 1,
+        "first_failure": [
+          "overlap",
+          "squares 0 and 450 overlap"
+        ],
+        "elapsed_seconds": 28.5937
+      },
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 1,
+        "wall_violations": 0,
+        "method_disagreements": 0,
+        "failure_count": 1,
+        "first_failure": "squares 0 and 450 overlap (Method A)",
+        "elapsed_seconds": 10.8459
+      }
+    },
+    "K2_box_wall_shrink": {
+      "shrunk_below_max_coord_by": "1e-30",
+      "original_min_wall_clearance": "0",
+      "expected_refused": true,
+      "passed": true,
+      "route1": {
+        "valid": false,
+        "n": 636,
+        "side": "25727422603428210221926399999999/1000000000000000000000000000000",
+        "pairs_tested": 201930,
+        "touching_pairs": 746,
+        "strict_pairs": 201184,
+        "container_contacts": 84,
+        "minimum_containment_clearance": "-1/1000000000000000000000000000000",
+        "minimum_best_pair_gap": "0",
+        "failure_count": 48,
+        "first_failure": [
+          "container",
+          "square 556 violates x<=s"
+        ],
+        "elapsed_seconds": 24.234
+      },
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 0,
+        "wall_violations": 48,
+        "method_disagreements": 0,
+        "failure_count": 48,
+        "first_failure": "square 556 corner 1 violates x<=S",
+        "elapsed_seconds": 7.4497
+      }
+    },
+    "K3_cardinality_drop": {
+      "expected_refused": true,
+      "passed": true,
+      "route1_semantic_problems": [
+        "n=636 but the artifact contains 635 squares"
+      ],
+      "route2": {
+        "valid": false,
+        "overlapping_pairs": 0,
+        "wall_violations": 0,
+        "method_disagreements": 0,
+        "failure_count": 1,
+        "first_failure": "cardinality mismatch: declared n=636, got 635",
+        "elapsed_seconds": 7.2419
+      }
+    }
+  }
+]

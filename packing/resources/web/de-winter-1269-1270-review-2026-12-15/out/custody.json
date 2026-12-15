@@ -1,0 +1,246 @@
+{
+  "source_repo": "https://github.com/JoostdeWinter/square-packing",
+  "head_commit": "56662d3998ed55f216c1bca5cd948a8f9b0f4e1a",
+  "n497_n592_commit": "4d72ad16e4610128e13e9ebf230e96402c10b671",
+  "n636_commit": "56662d3998ed55f216c1bca5cd948a8f9b0f4e1a",
+  "license": {
+    "path": "LICENSE",
+    "bytes": 1072,
+    "sha256": "324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a"
+  },
+  "n497_n592_files": [
+    {
+      "path": "n497_n592/LICENSE-Apache-2.0.txt",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "n497_n592/LICENSE-Evan-Daniel.txt",
+      "bytes": 1068,
+      "sha256": "c51886c0f7e6724a7d89fc22cb237a1688ba1bbff04cb21a13b8e1a01fb15578"
+    },
+    {
+      "path": "n497_n592/README.md",
+      "bytes": 2774,
+      "sha256": "56be7e45f42fbaf9c359f159009b95aadab77d18517382ca37e32829e3267648"
+    },
+    {
+      "path": "n497_n592/check.py",
+      "bytes": 1734,
+      "sha256": "3ceec45d71489557f598682ee3558be688904f98ce1777eea23aaba3cbc71d8a"
+    },
+    {
+      "path": "n497_n592/coordinates/n0497.txt",
+      "bytes": 217421,
+      "sha256": "7d98f08f4986d028dcce61c67f017bb9587d89282a619f505583f1089bcd3283"
+    },
+    {
+      "path": "n497_n592/coordinates/n0592.txt",
+      "bytes": 240219,
+      "sha256": "b52ef9288c17105c7c30077e07f3b53ce5a144fa3e7caae28e754e3b2f4363e6"
+    },
+    {
+      "path": "n497_n592/n497.md",
+      "bytes": 2878,
+      "sha256": "ef5b4fef96b4dd7cc7f35188bd52c2480cf4749f6368e9ebcfe890a14a5da5bf"
+    },
+    {
+      "path": "n497_n592/n592.md",
+      "bytes": 2362,
+      "sha256": "3fb2fe6c9d78186564de23874b3c9a1bb0653819bc4d658bb1e706470fd93a90"
+    },
+    {
+      "path": "n497_n592/witnesses/n0497.yaml",
+      "bytes": 290890,
+      "sha256": "213b262a18be2214abef1dd4dbc12c40956a97f0f5cdbcc4076accbde7d3264d"
+    },
+    {
+      "path": "n497_n592/witnesses/n0592.yaml",
+      "bytes": 327577,
+      "sha256": "b35a53d334cc06b42a9a5c08e58c31a68d13139c95d189c6aaca5e458ba44769"
+    }
+  ],
+  "n636_files": [
+    {
+      "path": "n636/BASELINES.md",
+      "bytes": 2657,
+      "sha256": "4499e967531f0f56bce60c5f4a836d718ee4f63c890b92f944c3d13cb1de9c96"
+    },
+    {
+      "path": "n636/Public-coordinate-screen-636.csv",
+      "bytes": 17842,
+      "sha256": "3391e42f8ba87121b9fe7cb8fc5ea4dacff8fa44b26309337f6c7cd437148088"
+    },
+    {
+      "path": "n636/README.md",
+      "bytes": 4170,
+      "sha256": "a0aca03fe9715a4728e084abaaf42e75240be0e3144d5f71c86fa43a68d19de6"
+    },
+    {
+      "path": "n636/REPLAY.md",
+      "bytes": 2233,
+      "sha256": "485248c32f2acc5f58190d52c4fab4dd1f3440920b26965289c30a6e129caa5c"
+    },
+    {
+      "path": "n636/SHA256SUMS",
+      "bytes": 2487,
+      "sha256": "33081bac16ad7eaebf1b10b7de383c5f699634b7ff17f4cb748f8dc8ba06fae0"
+    },
+    {
+      "path": "n636/SOURCES.md",
+      "bytes": 3148,
+      "sha256": "77c312e079d4e66b6734b20799b802ef8ebe11550eafa3f8bf21426b52c4cbab"
+    },
+    {
+      "path": "n636/WITNESSES.sha256",
+      "bytes": 175,
+      "sha256": "0ce9dab01d304ac90ecdb59c892b93d15dc30381de6ad4e0c4550cae49e1fd08"
+    },
+    {
+      "path": "n636/audit_source.py",
+      "bytes": 1929,
+      "sha256": "16380c7c4314d4a971e98e02ff41fc9b35105725b6e761cde916295f9bc01fc3"
+    },
+    {
+      "path": "n636/build_636.py",
+      "bytes": 4031,
+      "sha256": "fbf1da10139c86e510cb510ff79bb9cc8a0007e961eb686edd39f9329813dbd2"
+    },
+    {
+      "path": "n636/comparison.json",
+      "bytes": 773,
+      "sha256": "e31f0cf72fc36866ecabe7805cf84a202b584c6c19d946e8314ca61c681d6564"
+    },
+    {
+      "path": "n636/construction-636.md",
+      "bytes": 5775,
+      "sha256": "057e9188ad52b9629dd1e7570633fb503f2640f6a7820a057e9ecb5d7ccf8122"
+    },
+    {
+      "path": "n636/construction-636.svg",
+      "bytes": 90083,
+      "sha256": "d0f22ed4073e0ae418d36662e7301633b05a050a749745c8826e933aec900290"
+    },
+    {
+      "path": "n636/directions.py",
+      "bytes": 1727,
+      "sha256": "c5550303d4d4fd012735a3ab95b5ebb6618ba0eeaee4b197bb641ebf2b2a174a"
+    },
+    {
+      "path": "n636/notices/Evan-Daniel-LICENSE.txt",
+      "bytes": 1068,
+      "sha256": "c51886c0f7e6724a7d89fc22cb237a1688ba1bbff04cb21a13b8e1a01fb15578"
+    },
+    {
+      "path": "n636/notices/Squares-Project-LICENSE.txt",
+      "bytes": 22045,
+      "sha256": "37e843e6f72de34505f3d361b4c74f2556dcf634610672ec270b0cff77ebeb21"
+    },
+    {
+      "path": "n636/receipts/candidate-n0636.json",
+      "bytes": 535,
+      "sha256": "1973655b37fff72cc1282799ccd62b440a765eeaf548a9fee3fc4c88f223bf24"
+    },
+    {
+      "path": "n636/receipts/goebel-n0636.json",
+      "bytes": 491,
+      "sha256": "e8e29e710635dbe24441bab7a544001d40e444480a8952acc6289da42690dc13"
+    },
+    {
+      "path": "n636/receipts/independent-n0636.json",
+      "bytes": 390,
+      "sha256": "a453ab372722f19eb05ffbbcec2a09f4c836678ea044b8ade74eaa32b921e788"
+    },
+    {
+      "path": "n636/receipts/offer-n0636.json",
+      "bytes": 643,
+      "sha256": "2b2c5fbb72dc27dae2f5b2d736a9d3c6c43bafe68d6ea5219630d5f9fa950e3f"
+    },
+    {
+      "path": "n636/receipts/offline.json",
+      "bytes": 700,
+      "sha256": "a1b5e89d5e442912bab2886f1e2458f1c6a98518fc60d8ef1055fe6b9e9a452d"
+    },
+    {
+      "path": "n636/references/n-0636.yaml",
+      "bytes": 164525,
+      "sha256": "40468f5bdb4245c04efe5057bace69f8d92f9b3943dd74423c332522f3bfe383"
+    },
+    {
+      "path": "n636/run.py",
+      "bytes": 20122,
+      "sha256": "72caddb0cc27cc7c05f571ad917bc78ca83a5695a530b5525405a8a061fc4faa"
+    },
+    {
+      "path": "n636/search/bank.py",
+      "bytes": 1427,
+      "sha256": "13a153b08b2bc9049321ed67098a270f5e6865075b8ac1d4831f6f5ed5ef2f97"
+    },
+    {
+      "path": "n636/search/engine.py",
+      "bytes": 8183,
+      "sha256": "49d0ba011cdb161e2c9638e2ef3e907eec7562939399649ef2c05ddf8bf6728a"
+    },
+    {
+      "path": "n636/search/replay.py",
+      "bytes": 1669,
+      "sha256": "d231896203c0ed7142a0a72995353eba9b97e3babd0cb7e177b0d1896161f4c9"
+    },
+    {
+      "path": "n636/search/requirements.txt",
+      "bytes": 27,
+      "sha256": "1668a3152e33680d94637b13421c15e68bd97cd8701f7f555c691f5bc5c0b9f3"
+    },
+    {
+      "path": "n636/source/n-0539.txt",
+      "bytes": 32693,
+      "sha256": "8db0fb808f66df9660e41b3208fde47c047b857948deea9ecd3a0fada57b315c"
+    },
+    {
+      "path": "n636/verify.py",
+      "bytes": 4607,
+      "sha256": "38e1a703915cd9cd0ca9e629e2d54a64cb6534454182422f4d90639bd4810d75"
+    },
+    {
+      "path": "n636/witnesses/n-0636.txt",
+      "bytes": 37495,
+      "sha256": "b68b750a16f06d58a6cea1c9d77a2a81ee0256066a8fd104454b103d4842533b"
+    },
+    {
+      "path": "n636/witnesses/n-0636.yaml",
+      "bytes": 335877,
+      "sha256": "32058554c67bde173c6cf1a125436c96c4e54f37f75bcb5d4b0bd9645b4b8865"
+    }
+  ],
+  "standing_n1024_partition": {
+    "gcs_prefix": "https://storage.googleapis.com/squaremath-org/squaremath/corpus/n-325-1024/witnesses/v1",
+    "published_tree_sha256": "c1f5c787a1d4ab64ade33b9a717a76724fee88db80179658c8dec0a33d9e596a",
+    "files": [
+      {
+        "path": "manifest.json",
+        "bytes": 749613,
+        "sha256": "f99bcc1a120e67de873543678e117fe272fc798f47ea6e838733f767820844e5"
+      },
+      {
+        "path": "n-0497.yaml",
+        "bytes": 88010,
+        "sha256": "9c8e0a7c0c9795a26362d23c211c98977da19206eac2effad105500928caab06"
+      },
+      {
+        "path": "n-0592.yaml",
+        "bytes": 110353,
+        "sha256": "da447bc67c7a41bd8a98121703ce3fa52494ba7865dd31cc2c429d174d9c434d"
+      },
+      {
+        "path": "n-0636.yaml",
+        "bytes": 164525,
+        "sha256": "40468f5bdb4245c04efe5057bace69f8d92f9b3943dd74423c332522f3bfe383"
+      }
+    ]
+  },
+  "n636_donor_check": {
+    "donor_n": 539,
+    "donor_side_exact": "463426222723207230897/19531250000000000000",
+    "side636_minus_donor_side": "2"
+  }
+}
