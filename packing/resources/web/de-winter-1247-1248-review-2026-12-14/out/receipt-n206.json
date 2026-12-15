@@ -1,0 +1,235 @@
+{
+  "n": 206,
+  "issue": 1247,
+  "claimed": {
+    "layout": "Daniel, 13 December",
+    "degree": 508,
+    "root": 15,
+    "real_roots": 28,
+    "directory": "n206-292",
+    "decimal_places": 36,
+    "lower_endpoint": "14.860133426995764005913525781309669737",
+    "sha256_ascending_ordinary": "83965228eb47427b8d5e7b17c4b8eb80c30b78fbf9c625ff7ebb20a58dc44703",
+    "height_bits_ordinary": 2099
+  },
+  "stats": {
+    "degree": 508,
+    "content": 1,
+    "primitive": true,
+    "leading_positive": true,
+    "leading_bits": 161,
+    "height_bits": 2099,
+    "height_digits": 632
+  },
+  "author_primes_match": true,
+  "author_sd_cert": {
+    "certified_sd": true,
+    "reason": "ok",
+    "degree": 508,
+    "irreducible": true,
+    "primitive": true,
+    "num_proper_divisors": 4,
+    "unexcluded_blocks": [],
+    "jordan_witnesses": [
+      {
+        "prime": 11,
+        "cycle_length": 3
+      },
+      {
+        "prime": 19,
+        "cycle_length": 197
+      },
+      {
+        "prime": 19,
+        "cycle_length": 311
+      },
+      {
+        "prime": 23,
+        "cycle_length": 43
+      }
+    ],
+    "odd_primes": [
+      23
+    ],
+    "primes_used": [
+      11,
+      19,
+      23
+    ]
+  },
+  "fresh_sd_cert": {
+    "certified_sd": true,
+    "reason": "ok",
+    "degree": 508,
+    "irreducible": true,
+    "primitive": true,
+    "num_proper_divisors": 4,
+    "unexcluded_blocks": [],
+    "jordan_witnesses": [
+      {
+        "prime": 2011,
+        "cycle_length": 7
+      },
+      {
+        "prime": 2011,
+        "cycle_length": 173
+      },
+      {
+        "prime": 2017,
+        "cycle_length": 5
+      },
+      {
+        "prime": 2017,
+        "cycle_length": 37
+      },
+      {
+        "prime": 2029,
+        "cycle_length": 19
+      },
+      {
+        "prime": 2029,
+        "cycle_length": 37
+      }
+    ],
+    "odd_primes": [
+      2011,
+      2027,
+      2029
+    ],
+    "primes_used": [
+      2011,
+      2017,
+      2027,
+      2029
+    ]
+  },
+  "fresh_records": [
+    {
+      "ok": true,
+      "prime": 2011,
+      "degree": 508,
+      "factor_degrees": [
+        1,
+        7,
+        15,
+        88,
+        95,
+        129,
+        173
+      ],
+      "num_factors": 7,
+      "odd_permutation": true,
+      "elapsed_s": 0.291
+    },
+    {
+      "ok": true,
+      "prime": 2017,
+      "degree": 508,
+      "factor_degrees": [
+        1,
+        2,
+        5,
+        37,
+        77,
+        386
+      ],
+      "num_factors": 6,
+      "odd_permutation": false,
+      "elapsed_s": 0.228
+    },
+    {
+      "ok": true,
+      "prime": 2027,
+      "degree": 508,
+      "factor_degrees": [
+        1,
+        1,
+        2,
+        16,
+        21,
+        166,
+        301
+      ],
+      "num_factors": 7,
+      "odd_permutation": true,
+      "elapsed_s": 0.301
+    },
+    {
+      "ok": true,
+      "prime": 2029,
+      "degree": 508,
+      "factor_degrees": [
+        2,
+        2,
+        8,
+        19,
+        37,
+        143,
+        297
+      ],
+      "num_factors": 7,
+      "odd_permutation": true,
+      "elapsed_s": 0.248
+    }
+  ],
+  "root_isolation": {
+    "isolated": true,
+    "sign_lo": 1,
+    "sign_hi": -1,
+    "deriv_sign": -1,
+    "prec_bits": 1982,
+    "attempts": 1,
+    "elapsed_s": 0.01
+  },
+  "global_real_roots": {
+    "ok": true,
+    "real_root_count": 28,
+    "negative_root_count": 0,
+    "matched_ordinals": [
+      15
+    ],
+    "elapsed_s": 13.027
+  },
+  "gap_below_1243_bound": {
+    "strictly_below_house": true,
+    "gap_approx": 2.3599408647421867e-13,
+    "gap_min": 2.3599408647421867e-13,
+    "gap_max": 2.3599408647421867e-13
+  },
+  "geometry": {
+    "ok": true,
+    "n": 206,
+    "centered": false,
+    "stationary": true,
+    "m_active": 41,
+    "n_independent_contacts": 20,
+    "extra_contact_fail": 0,
+    "side_mid": "14.8601334269957640059135257813096697370499045",
+    "side_radius": 1.7351423028740766e-179,
+    "krawczyk": {
+      "certified": true,
+      "contraction_inf_norm": 4.836017592571589e-123,
+      "y_inf_norm": 594.8342429095275,
+      "input_radius": 9.999999999999998e-128,
+      "contracted_max_radius": 2.0602404926764556e-177,
+      "elapsed_s": 3.311
+    },
+    "geometry": {
+      "ok": true,
+      "n": 206,
+      "walls_total": 824,
+      "walls_strict": 780,
+      "walls_exact_zero": 44,
+      "walls_fail": 0,
+      "min_wall_margin": 9.999999992286646e-07,
+      "pairs_total": 21115,
+      "pairs_strict": 20639,
+      "pairs_exact_zero": 476,
+      "pairs_fail": 0,
+      "min_pair_margin": 8.786333690687705e-08,
+      "elapsed_s": 1.818
+    },
+    "elapsed_s": 5.531
+  },
+  "elapsed_s": 20.047
+}

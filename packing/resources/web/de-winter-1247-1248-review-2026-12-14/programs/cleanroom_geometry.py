@@ -37,7 +37,8 @@ def _eval_sparse_5var_iv(poly: list[list[Any]], xs: list[Any]) -> Any:
     """Evaluate 5-variable sparse polynomial [[e0..e4], coeff_str] on mpmath.iv vector."""
     acc = mpmath.iv.mpf(0)
     for exps, c_str in poly:
-        term = mpmath.iv.mpf(int(c_str))
+        cf = Fraction(str(c_str))
+        term = _iv_from_frac(cf.numerator, cf.denominator)
         for j, e in enumerate(exps):
             if e:
                 term *= xs[j] ** e
@@ -50,12 +51,12 @@ def _eval_sparse_5var_grad_iv(poly: list[list[Any]], xs: list[Any]) -> list[Any]
     nvars = len(xs)
     grad = [mpmath.iv.mpf(0) for _ in range(nvars)]
     for exps, c_str in poly:
-        c_val = int(c_str)
+        cf = Fraction(str(c_str))
         for i in range(nvars):
             ei = exps[i]
             if ei == 0:
                 continue
-            term = mpmath.iv.mpf(c_val * ei)
+            term = _iv_from_frac(cf.numerator * ei, cf.denominator)
             for j, e in enumerate(exps):
                 p = e - 1 if j == i else e
                 if p:
@@ -468,24 +469,56 @@ def verify_n71_system(
         # AND (either it is identically 0 at a random rational point t_rand, or it vanishes on k_box
         # with exact algebraic check in SymPy!). Let's do a fast random-prime modular check in F_p
         # for identical zero, plus exact check for ideal membership!
-        import sympy as sp
+        # Exact 5-variable rational-function arithmetic in compiled C via flint.fmpq_mpoly!
+        import flint  # type: ignore[import-not-found]
 
-        t_syms = sp.symbols("t0:5")
-        poly_cache: dict[int, Any] = {}
+        m_ctx = flint.fmpq_mpoly_ctx.get(("t0", "t1", "t2", "t3", "t4"), "degrevlex")
+        mpoly_cache: dict[int, Any] = {}
 
-        def get_sp_poly(idx: int) -> Any:
-            if idx not in poly_cache:
-                expr = sp.Integer(0)
+        def get_mpoly(idx: int) -> Any:
+            if idx not in mpoly_cache:
+                mp_d: dict[tuple[int, ...], Any] = {}
                 for exps, c_str in polys[idx]:
-                    mon = sp.Integer(int(c_str))
-                    for j, e in enumerate(exps):
-                        if e:
-                            mon *= t_syms[j] ** e
-                    expr += mon
-                poly_cache[idx] = sp.Poly(expr, *t_syms, domain="QQ")
-            return poly_cache[idx]
+                    cf = Fraction(str(c_str))
+                    mp_d[tuple(int(e) for e in exps)] = flint.fmpq(cf.numerator, cf.denominator)
+                mpoly_cache[idx] = flint.fmpq_mpoly(mp_d, m_ctx)
+            return mpoly_cache[idx]
 
-        # Fast check: evaluate all 114 polynomials at 3 random points mod 1000003 to detect identical zeros.
+        poly_one = flint.fmpq_mpoly({(0, 0, 0, 0, 0): flint.fmpq(1)}, m_ctx)
+        poly_two = flint.fmpq_mpoly({(0, 0, 0, 0, 0): flint.fmpq(2)}, m_ctx)
+
+        def rf_norm(n_p: Any, d_p: Any) -> tuple[Any, Any]:
+            if n_p.is_zero():
+                return n_p, poly_one
+            if d_p.is_one():
+                return n_p, d_p
+            g = n_p.gcd(d_p)
+            if not g.is_constant():
+                return n_p // g, d_p // g
+            return n_p, d_p
+
+        def rf_add(a: tuple[Any, Any], b: tuple[Any, Any], sgn_b: int = 1) -> tuple[Any, Any]:
+            na, da = a
+            nb, db = b
+            if da == db:
+                return rf_norm(na + nb if sgn_b == 1 else na - nb, da)
+            g = da.gcd(db)
+            da1 = da // g
+            db1 = db // g
+            num = na * db1 + nb * da1 if sgn_b == 1 else na * db1 - nb * da1
+            return rf_norm(num, da * db1)
+
+        def rf_mul(a: tuple[Any, Any], b: tuple[Any, Any]) -> tuple[Any, Any]:
+            return rf_norm(a[0] * b[0], a[1] * b[1])
+
+        def rf_scale(a: tuple[Any, Any], q: int) -> tuple[Any, Any]:
+            if q == 0:
+                return flint.fmpq_mpoly({}, m_ctx), poly_one
+            if q == 1:
+                return a
+            return a[0] * flint.fmpq(q), a[1]
+
+        # Fast check: evaluate all 114 polynomials at 2 random points mod 1000003 to detect identical zeros.
         p_mod = 1000003
         test_pts = [(17, 23, 31, 41, 53), (71, 83, 97, 101, 107)]
         poly_vals_mod: list[list[int]] = []
@@ -494,7 +527,8 @@ def verify_n71_system(
             for p_raw in polys:
                 acc = 0
                 for exps, c_str in p_raw:
-                    term = int(c_str) % p_mod
+                    cf = Fraction(str(c_str))
+                    term = (cf.numerator * pow(cf.denominator, -1, p_mod)) % p_mod
                     for j, e in enumerate(exps):
                         if e:
                             term = (term * pow(pt[j], e, p_mod)) % p_mod
@@ -504,12 +538,12 @@ def verify_n71_system(
 
         def _is_ident_zero_wall(i: int, axis: int, sgn: int) -> bool:
             sq = sq_specs[i]
-            # Check exact zero at test_pts mod p_mod using rational evaluation.
-            # Notice half-extent signs are fixed on k_box!
             ux, uy = dirs_iv[i]
             su = 1 if ux > 0 else (-1 if ux < 0 else 0)
             sv = 1 if uy > 0 else (-1 if uy < 0 else 0)
-            if su == 0 or sv == 0:
+            if su == 0 and not get_mpoly(sq[2][0]).is_zero():
+                return False
+            if sv == 0 and not get_mpoly(sq[3][0]).is_zero():
                 return False
             for pt_idx in range(len(test_pts)):
                 vp = poly_vals_mod[pt_idx]
@@ -521,27 +555,26 @@ def verify_n71_system(
                 v_v = (vp[v_num] * pow(vp[v_den], -1, p_mod)) % p_mod
                 h_v = ((su * u_v + sv * v_v) * pow(2, -1, p_mod)) % p_mod
                 s_v = (vp[s_num_idx] * pow(vp[s_den_idx], -1, p_mod)) % p_mod
-                if sgn == -1:
-                    m_v = (c_v - h_v) % p_mod
-                else:
-                    m_v = (s_v - (c_v + h_v)) % p_mod
+                m_v = ((c_v - h_v) if sgn == -1 else (s_v - (c_v + h_v))) % p_mod
                 if m_v != 0:
                     return False
-            # Confirm symbolically in QQ(t) for 100% determinism!
-            c_e = get_sp_poly(sq[axis][0]).as_expr() / get_sp_poly(sq[axis][1]).as_expr()
-            u_e = get_sp_poly(sq[2][0]).as_expr() / get_sp_poly(sq[2][1]).as_expr()
-            v_e = get_sp_poly(sq[3][0]).as_expr() / get_sp_poly(sq[3][1]).as_expr()
-            h_e = (su * u_e + sv * v_e) / 2
-            s_e = get_sp_poly(s_num_idx).as_expr() / get_sp_poly(s_den_idx).as_expr()
-            expr = (c_e - h_e) if sgn == -1 else (s_e - (c_e + h_e))
-            return sp.cancel(expr) == 0
+            c_rf = rf_norm(get_mpoly(sq[axis][0]), get_mpoly(sq[axis][1]))
+            u_rf = rf_norm(get_mpoly(sq[2][0]), get_mpoly(sq[2][1]))
+            v_rf = rf_norm(get_mpoly(sq[3][0]), get_mpoly(sq[3][1]))
+            h_num, h_den = rf_add(rf_scale(u_rf, su), rf_scale(v_rf, sv), 1)
+            h_rf = rf_norm(h_num, h_den * poly_two)
+            if sgn == -1:
+                m_num, _ = rf_add(c_rf, h_rf, -1)
+            else:
+                s_rf = rf_norm(get_mpoly(s_num_idx), get_mpoly(s_den_idx))
+                ch_rf = rf_add(c_rf, h_rf, 1)
+                m_num, _ = rf_add(s_rf, ch_rf, -1)
+            return bool(m_num.is_zero())
 
-        rel_polys_sp: list[Any] | None = None
+        rel_polys_mp: list[Any] | None = None
 
         def _is_zero_pair(i: int, j: int) -> bool:
-            nonlocal rel_polys_sp
-            # Check which of the 4 axes has margin straddling 0 on k_box, then check exact symbolic identity
-            # or exact divisibility by one of the 5 defining relations!
+            nonlocal rel_polys_mp
             cxi, cyi = centers_iv[i]
             cxj, cyj = centers_iv[j]
             uxi, uyi = dirs_iv[i]
@@ -557,12 +590,12 @@ def verify_n71_system(
             ]
             sqi, sqj = sq_specs[i], sq_specs[j]
 
-            def sq_exprs(sq: Any) -> tuple[Any, Any, Any, Any]:
+            def sq_rfs(sq: Any) -> tuple[tuple[Any, Any], tuple[Any, Any], tuple[Any, Any], tuple[Any, Any]]:
                 return (
-                    get_sp_poly(sq[0][0]).as_expr() / get_sp_poly(sq[0][1]).as_expr(),
-                    get_sp_poly(sq[1][0]).as_expr() / get_sp_poly(sq[1][1]).as_expr(),
-                    get_sp_poly(sq[2][0]).as_expr() / get_sp_poly(sq[2][1]).as_expr(),
-                    get_sp_poly(sq[3][0]).as_expr() / get_sp_poly(sq[3][1]).as_expr(),
+                    rf_norm(get_mpoly(sq[0][0]), get_mpoly(sq[0][1])),
+                    rf_norm(get_mpoly(sq[1][0]), get_mpoly(sq[1][1])),
+                    rf_norm(get_mpoly(sq[2][0]), get_mpoly(sq[2][1])),
+                    rf_norm(get_mpoly(sq[3][0]), get_mpoly(sq[3][1])),
                 )
 
             for nx, ny, is_i, ax_id in axes:
@@ -577,41 +610,45 @@ def verify_n71_system(
                 for sgn in (1, -1):
                     m = sgn * proj - req
                     if m.a <= 0 <= m.b:
-                        # Check signs of p1, p2 are fixed (or 0 if same frame).
                         s1 = 1 if p1 > 0 else (-1 if p1 < 0 else 0)
                         s2 = 1 if p2 > 0 else (-1 if p2 < 0 else 0)
-                        # Build exact symbolic margin!
-                        xi_e, yi_e, uxi_e, uyi_e = sq_exprs(sqi)
-                        xj_e, yj_e, uxj_e, uyj_e = sq_exprs(sqj)
-                        dxe, dye = xj_e - xi_e, yj_e - yi_e
+                        xi_r, yi_r, uxi_r, uyi_r = sq_rfs(sqi)
+                        xj_r, yj_r, uxj_r, uyj_r = sq_rfs(sqj)
+                        dx_r = rf_add(xj_r, xi_r, -1)
+                        dy_r = rf_add(yj_r, yi_r, -1)
                         if ax_id == 0:
-                            nxe, nye = uxi_e, uyi_e
+                            nx_r, ny_r = uxi_r, uyi_r
                         elif ax_id == 1:
-                            nxe, nye = -uyi_e, uxi_e
+                            nx_r, ny_r = rf_scale(uyi_r, -1), uxi_r
                         elif ax_id == 2:
-                            nxe, nye = uxj_e, uyj_e
+                            nx_r, ny_r = uxj_r, uyj_r
                         else:
-                            nxe, nye = -uyj_e, uxj_e
+                            nx_r, ny_r = rf_scale(uyj_r, -1), uxj_r
                         if is_i:
-                            p1e = uxj_e * nxe + uyj_e * nye
-                            p2e = -uyj_e * nxe + uxj_e * nye
+                            p1_r = rf_add(rf_mul(uxj_r, nx_r), rf_mul(uyj_r, ny_r), 1)
+                            p2_r = rf_add(rf_mul(rf_scale(uyj_r, -1), nx_r), rf_mul(uxj_r, ny_r), 1)
                         else:
-                            p1e = uxi_e * nxe + uyi_e * nye
-                            p2e = -uyi_e * nxe + uxi_e * nye
-                        if s1 == 0 and sp.cancel(p1e) != 0:
+                            p1_r = rf_add(rf_mul(uxi_r, nx_r), rf_mul(uyi_r, ny_r), 1)
+                            p2_r = rf_add(rf_mul(rf_scale(uyi_r, -1), nx_r), rf_mul(uxi_r, ny_r), 1)
+                        if s1 == 0 and not p1_r[0].is_zero():
                             continue
-                        if s2 == 0 and sp.cancel(p2e) != 0:
+                        if s2 == 0 and not p2_r[0].is_zero():
                             continue
-                        me = sp.cancel(sgn * (dxe * nxe + dye * nye) - (1 + s1 * p1e + s2 * p2e) / 2)
-                        if me == 0:
+                        proj_r = rf_add(rf_mul(dx_r, nx_r), rf_mul(dy_r, ny_r), 1)
+                        req_num_r = rf_add(
+                            (poly_one, poly_one),
+                            rf_add(rf_scale(p1_r, s1), rf_scale(p2_r, s2), 1),
+                            1,
+                        )
+                        req_r = rf_norm(req_num_r[0], req_num_r[1] * poly_two)
+                        num_poly, _ = rf_add(rf_scale(proj_r, sgn), req_r, -1)
+                        if num_poly.is_zero():
                             return True
-                        num_me, _ = sp.fraction(me)
-                        num_poly = sp.Poly(num_me, *t_syms, domain="QQ")
-                        if rel_polys_sp is None:
-                            rel_polys_sp = [get_sp_poly(idx) for idx in d["relations"]]
-                        for rp in rel_polys_sp:
-                            _, rem = sp.div(num_poly, rp, domain="QQ")
-                            if rem.is_zero:
+                        if rel_polys_mp is None:
+                            rel_polys_mp = [get_mpoly(idx) for idx in d["relations"]]
+                        for rp in rel_polys_mp:
+                            _, rem = divmod(num_poly, rp)
+                            if rem.is_zero():
                                 return True
             return False
 

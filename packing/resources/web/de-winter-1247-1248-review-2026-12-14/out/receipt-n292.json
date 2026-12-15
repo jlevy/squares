@@ -1,0 +1,293 @@
+{
+  "n": 292,
+  "issue": 1247,
+  "claimed": {
+    "layout": "Daniel, 13 December",
+    "degree": 59,
+    "root": 4,
+    "real_roots": 7,
+    "directory": "n206-292",
+    "decimal_places": 36,
+    "lower_endpoint": "17.589053943331050005530975714193316752",
+    "sha256_ascending_ordinary": "e35066d2b6e49af8e3972c2305c560958ef5cf5cd5d23421df5749d6524dd3cb",
+    "height_bits_ordinary": 274
+  },
+  "stats": {
+    "degree": 59,
+    "content": 1,
+    "primitive": true,
+    "leading_positive": true,
+    "leading_bits": 37,
+    "height_bits": 274,
+    "height_digits": 83
+  },
+  "author_primes_match": true,
+  "author_sd_cert": {
+    "certified_sd": true,
+    "reason": "ok",
+    "degree": 59,
+    "irreducible": true,
+    "primitive": true,
+    "num_proper_divisors": 0,
+    "unexcluded_blocks": [],
+    "jordan_witnesses": [
+      {
+        "prime": 11,
+        "cycle_length": 2
+      },
+      {
+        "prime": 11,
+        "cycle_length": 29
+      },
+      {
+        "prime": 17,
+        "cycle_length": 29
+      },
+      {
+        "prime": 29,
+        "cycle_length": 11
+      },
+      {
+        "prime": 73,
+        "cycle_length": 37
+      }
+    ],
+    "odd_primes": [
+      11,
+      73
+    ],
+    "primes_used": [
+      11,
+      17,
+      29,
+      73
+    ]
+  },
+  "fresh_sd_cert": {
+    "certified_sd": true,
+    "reason": "ok",
+    "degree": 59,
+    "irreducible": true,
+    "primitive": true,
+    "num_proper_divisors": 0,
+    "unexcluded_blocks": [],
+    "jordan_witnesses": [
+      {
+        "prime": 2011,
+        "cycle_length": 3
+      },
+      {
+        "prime": 2011,
+        "cycle_length": 5
+      },
+      {
+        "prime": 2027,
+        "cycle_length": 3
+      },
+      {
+        "prime": 2027,
+        "cycle_length": 5
+      },
+      {
+        "prime": 2027,
+        "cycle_length": 41
+      },
+      {
+        "prime": 2029,
+        "cycle_length": 2
+      },
+      {
+        "prime": 2029,
+        "cycle_length": 19
+      },
+      {
+        "prime": 2029,
+        "cycle_length": 37
+      },
+      {
+        "prime": 2053,
+        "cycle_length": 43
+      },
+      {
+        "prime": 2063,
+        "cycle_length": 41
+      }
+    ],
+    "odd_primes": [
+      2027,
+      2029,
+      2053
+    ],
+    "primes_used": [
+      2011,
+      2017,
+      2027,
+      2029,
+      2039,
+      2053,
+      2063
+    ]
+  },
+  "fresh_records": [
+    {
+      "ok": true,
+      "prime": 2011,
+      "degree": 59,
+      "factor_degrees": [
+        1,
+        1,
+        3,
+        5,
+        49
+      ],
+      "num_factors": 5,
+      "odd_permutation": false,
+      "elapsed_s": 0.0
+    },
+    {
+      "ok": true,
+      "prime": 2017,
+      "degree": 59,
+      "factor_degrees": [
+        1,
+        3,
+        9,
+        10,
+        36
+      ],
+      "num_factors": 5,
+      "odd_permutation": false,
+      "elapsed_s": 0.0
+    },
+    {
+      "ok": true,
+      "prime": 2027,
+      "degree": 59,
+      "factor_degrees": [
+        1,
+        1,
+        3,
+        5,
+        8,
+        41
+      ],
+      "num_factors": 6,
+      "odd_permutation": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "ok": true,
+      "prime": 2029,
+      "degree": 59,
+      "factor_degrees": [
+        1,
+        2,
+        19,
+        37
+      ],
+      "num_factors": 4,
+      "odd_permutation": true,
+      "elapsed_s": 0.0
+    },
+    {
+      "ok": true,
+      "prime": 2039,
+      "degree": 59,
+      "factor_degrees": [
+        1,
+        2,
+        56
+      ],
+      "num_factors": 3,
+      "odd_permutation": false,
+      "elapsed_s": 0.002
+    },
+    {
+      "ok": true,
+      "prime": 2053,
+      "degree": 59,
+      "factor_degrees": [
+        1,
+        1,
+        14,
+        43
+      ],
+      "num_factors": 4,
+      "odd_permutation": true,
+      "elapsed_s": 0.001
+    },
+    {
+      "ok": true,
+      "prime": 2063,
+      "degree": 59,
+      "factor_degrees": [
+        3,
+        15,
+        41
+      ],
+      "num_factors": 3,
+      "odd_permutation": false,
+      "elapsed_s": 0.001
+    }
+  ],
+  "root_isolation": {
+    "isolated": true,
+    "sign_lo": 1,
+    "sign_hi": -1,
+    "deriv_sign": -1,
+    "prec_bits": 827,
+    "attempts": 1,
+    "elapsed_s": 0.019
+  },
+  "global_real_roots": {
+    "ok": true,
+    "real_root_count": 7,
+    "negative_root_count": 0,
+    "matched_ordinals": [
+      4
+    ],
+    "elapsed_s": 0.006
+  },
+  "gap_below_1243_bound": {
+    "strictly_below_house": true,
+    "gap_approx": 9.499944690242857e-13,
+    "gap_min": 9.499944690242857e-13,
+    "gap_max": 9.499944690242857e-13
+  },
+  "geometry": {
+    "ok": true,
+    "n": 292,
+    "centered": false,
+    "stationary": false,
+    "m_active": 20,
+    "n_independent_contacts": 20,
+    "extra_contact_fail": 0,
+    "side_mid": "17.5890539433310500055309757141933167527528926",
+    "side_radius": 2.120729481290538e-179,
+    "krawczyk": {
+      "certified": true,
+      "contraction_inf_norm": 9.727322509646527e-123,
+      "y_inf_norm": 511.8771677848178,
+      "input_radius": 9.999999999999998e-128,
+      "contracted_max_radius": 5.032876646280863e-177,
+      "elapsed_s": 1.596
+    },
+    "geometry": {
+      "ok": true,
+      "n": 292,
+      "walls_total": 1168,
+      "walls_strict": 1117,
+      "walls_exact_zero": 51,
+      "walls_fail": 0,
+      "min_wall_margin": 2.718848893381183e-05,
+      "pairs_total": 42486,
+      "pairs_strict": 41954,
+      "pairs_exact_zero": 532,
+      "pairs_fail": 0,
+      "min_pair_margin": 3.0758225273576003e-06,
+      "elapsed_s": 7.508
+    },
+    "elapsed_s": 9.427
+  },
+  "elapsed_s": 9.519
+}
