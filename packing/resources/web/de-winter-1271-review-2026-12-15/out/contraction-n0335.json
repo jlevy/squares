@@ -1,0 +1,36 @@
+{
+ "format": "contraction-margin-v1",
+ "n": 335,
+ "certificate": {
+  "label": "gcs-v1",
+  "input": "witness-center-basis",
+  "path": "n-0335.yaml",
+  "outside_repository": true,
+  "sha256": "dd3f330a2abcfc6f31d654896151aa930529d9b56a6cb404270158ff6bcfd61d"
+ },
+ "side": "187948159209884909/10000000000000000",
+ "lambda_star": "1000000000000000/1000000000050203",
+ "one_minus_lambda_star": "5.020300e-11",
+ "binding_pair": [
+  140,
+  326
+ ],
+ "contracted_side": "1879481592103869389/100000000005020300",
+ "margin": "8933531536813852086527/10000000000502030000000000000000",
+ "margin_float": "8.933532e-10",
+ "against": {
+  "certificate": {
+   "label": "1271",
+   "input": "witness-corners",
+   "path": "n-0335.yaml",
+   "outside_repository": true,
+   "sha256": "2a4990696d9efba1f7350d1970d92b018c2c75be229f51e6e7453cd028afcd6f"
+  },
+  "side": "1879481592008914554483917471254110197270301113905923974558501890933/100000000000000000000000000000000000000000000000000000000000000000",
+  "gain": "89934535516082528745889802729698886094076025441498109067/100000000000000000000000000000000000000000000000000000000000000000",
+  "gain_float": "8.993454e-10",
+  "gain_over_margin": "1.0067",
+  "within_margin": false
+ },
+ "cpu_seconds": 4.16
+}
