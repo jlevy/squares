@@ -1,0 +1,53 @@
+{
+  "commit": "3a9d064145b0b6581220d46845547bed0fd43ee0",
+  "set_option_keys": {
+    "Elab.async": 71294,
+    "linter.style.longLine": 4025,
+    "linter.style.maxHeartbeats": 4003,
+    "linter.style.setOption": 4003,
+    "linter.style.whitespace": 1,
+    "maxHeartbeats": 302160,
+    "maxRecDepth": 302066,
+    "profiler": 71294,
+    "profiler.threshold": 71294
+  },
+  "one_tree_sha256": {
+    "entries": 71832,
+    "ok": 71827,
+    "mismatches": [
+      {
+        "path": "lean/SqPack/lake-manifest.json",
+        "expected": "3e3e695ea44a54de1aea960e67846e4c21e7521f596ec83016f7b40cdc5e289b",
+        "actual": "72ad6cf3174d2f71e1b40e1f061e47d1a3202107c7c31495e76655af6d8839ea"
+      },
+      {
+        "path": "lean/SqPack/lakefile.toml",
+        "expected": "0235da29bb3862cd8e6bbb67ddf68fe83bc5c7c939b7ea8ddf0b9a9af5bdec15",
+        "actual": "fa054b5b0c44a97e6b3187e5d3d3d0aec3ccf016188478e93824edc9adfaa8d0"
+      }
+    ],
+    "missing": [
+      "BUILD_BATCHES.tsv",
+      "CALLS.tsv",
+      "T1_PROVENANCE.tsv"
+    ]
+  },
+  "r20_one_tree_closure": {
+    "module_count": 71538,
+    "missing": [],
+    "external": {
+      "Mathlib": 71,
+      "Std": 1
+    },
+    "non_draft_modules": [
+      "SqPack.ArchiveBridge",
+      "SqPack.Basic",
+      "SqPack.Cover",
+      "SqPack.Interior",
+      "SqPack.MeasureCover",
+      "SqPack.Small",
+      "SqPack.Squares",
+      "SquarePackingArchive.Geometry"
+    ]
+  }
+}

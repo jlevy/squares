@@ -1,0 +1,93 @@
+{
+  "all_passed": true,
+  "controls": {
+    "K0-1": {
+      "expected": "REJECTED",
+      "passed": true,
+      "escapes": {
+        "sorry": [
+          2
+        ],
+        "admit": [
+          4
+        ]
+      }
+    },
+    "K0-2": {
+      "expected": "REJECTED",
+      "passed": true,
+      "escapes": {
+        "axiom": [
+          1
+        ],
+        "native_decide": [
+          2
+        ],
+        "plus_native": [
+          3
+        ],
+        "native_true": [
+          4
+        ],
+        "reduceBool_or_Nat": [
+          6
+        ],
+        "ofReduceBool_or_Nat": [
+          5
+        ],
+        "trustCompiler": [
+          7
+        ],
+        "implemented_by": [
+          8
+        ],
+        "extern": [
+          9
+        ],
+        "unsafe": [
+          10
+        ],
+        "partial": [
+          11
+        ],
+        "opaque": [
+          12
+        ],
+        "meta": [
+          13
+        ],
+        "set_option": [
+          14
+        ],
+        "sorryAx": [
+          15
+        ]
+      }
+    },
+    "K0-3": {
+      "expected": "ACCEPTED",
+      "passed": true,
+      "escapes": {}
+    },
+    "K0-5": {
+      "expected": "ACCEPTED_VALID_REFUSED_MUTANT",
+      "passed": true,
+      "valid": {
+        "n": 190,
+        "threshold": 999219331,
+        "total_mass": 189851368724,
+        "n_times_threshold": 189851672890,
+        "margin": 304166,
+        "excludes_n_squares": true
+      },
+      "mutant": {
+        "n": 190,
+        "threshold": 999217730,
+        "total_mass": 189851368724,
+        "n_times_threshold": 189851368700,
+        "margin": -24,
+        "excludes_n_squares": false
+      }
+    }
+  }
+}
