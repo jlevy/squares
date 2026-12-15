@@ -808,7 +808,7 @@ COMPOSITES_MAY_TRAIL = True
 #: The last data commit, pinned in full: what `data_revision` returned when it was last
 #: re-pinned. Full rather than six characters so the drift check compares a commit, not
 #: a prefix.
-DATA_REVISION = "51fb90f6eaa2a928ba29010e7955de444b3e5d75"
+DATA_REVISION = "34b94dd0db78c2f009ce222463d61d4ba9b39e05"
 
 #: The version, written the one way it is ever written: `v0.4.1-f5e113`. Semver core,
 #: then the data revision, in the shape a build identifier takes everywhere else.
