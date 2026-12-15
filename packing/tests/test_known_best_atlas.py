@@ -1182,14 +1182,14 @@ def test_the_poster_canvas_is_what_its_specification_computes() -> None:
     assert float(canvas.legend_baseline) == pytest.approx(778.7511853125)
     assert canvas.explainer_baseline is not None
     assert float(canvas.explainer_baseline) == pytest.approx(484.16015625)
-    # Four packing, four lower-bound, and seven optimality/formalization credit lines
+    # Four packing, four lower-bound, and eight optimality/formalization credit lines
     # tapered along the triangle diagonal from PosterCredits/v1, then the four tapered
     # lines of the regularization credit, precede the closing anchors and three-line
     # project credit. The default canvas reserves the deepest possible date descender.
-    assert float(canvas.citations_baseline) == pytest.approx(3277.7277478125)
-    assert float(canvas.credit_baseline) == pytest.approx(3016.7746228125)
-    assert float(canvas.stamp_baseline) == pytest.approx(3088.7746228125)
-    assert float(canvas.website_baseline) == pytest.approx(3421.7277478125)
+    assert float(canvas.citations_baseline) == pytest.approx(3352.2589978125)
+    assert float(canvas.credit_baseline) == pytest.approx(3091.3058728125)
+    assert float(canvas.stamp_baseline) == pytest.approx(3163.3058728125)
+    assert float(canvas.website_baseline) == pytest.approx(3496.2589978125)
     assert (composite.svg_name, composite.pdf_name) == (
         "known-best-1-324.svg",
         "square-packings-324-2026-12-14-7477d6.pdf",
@@ -3470,18 +3470,23 @@ def test_poster_closing_block_refuses_a_long_line_overlapping_cards(
 
 
 def test_poster_information_is_complete_left_aligned_and_clear_of_cards() -> None:
-    root = ET.fromstring(_committed_poster_svg())
+    svg_text = _committed_poster_svg()
+    root = ET.fromstring(svg_text)
     block = root.find('svg:g[@data-feature="poster-information"]', SVG)
     assert block is not None
     left, right, top, bottom = (
         Decimal(block.attrib[f"data-{edge}"]) for edge in ("left", "right", "top", "bottom")
     )
+    identity = known_best_builder.retained_identity(svg_text)
     layout = known_best_builder._information_layout(  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
         known_best_builder.resolved_composites()[1],
-        known_best_builder.retained_identity(_committed_poster_svg()),
+        identity,
     )
     assert (left, right, top) == (204, 2804, 120)
-    assert bottom == Decimal(known_best_builder.format_svg_number(layout.bottom))
+    # A poster that trails the pin (`sqpack.release`, rule 3) retains the credit-block
+    # height of the data it was drawn from until the next infographic edition redraws it.
+    if identity.current or not COMPOSITES_MAY_TRAIL:
+        assert bottom == Decimal(known_best_builder.format_svg_number(layout.bottom))
     cards = [card for card in root if card.attrib.get("data-feature") == "packing-card"]
     card_text = {node for card in cards for node in card.iter(f"{{{SVG['svg']}}}text")}
     information_text = set(block.iter(f"{{{SVG['svg']}}}text"))
