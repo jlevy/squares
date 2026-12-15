@@ -1,0 +1,216 @@
+{
+  "squares28_proof_zip": {
+    "url": "https://github.com/user-attachments/files/36383855/squares28-proof.zip",
+    "bytes": 200854,
+    "sha256": "57a3a0b09ea1de3113eb4d18f977b99ef7b0db490d2c07545cdbcac1de083415",
+    "declared_sha256_match": true,
+    "member_count": 40
+  },
+  "squares28_pdf": {
+    "url": "https://github.com/user-attachments/files/36383856/squares28.pdf",
+    "bytes": 842883,
+    "sha256": "c85f3d047d9e3463004f8cd30a3c82c4699e8a4f0e897a41b63092d1fcb6e83d"
+  },
+  "members": [
+    {
+      "path": "n28/README.md",
+      "bytes": 6579,
+      "sha256": "2d92612ec25d4101965922ee7e46f63e68d90776973da4363347db62e3147cdb"
+    },
+    {
+      "path": "n28/dual.json",
+      "bytes": 132568,
+      "sha256": "1e1bb0ff488d55ae617138ebc00908b07ba7a316fbe5bca585c7e878d95914ec"
+    },
+    {
+      "path": "n28/exact28.py",
+      "bytes": 4082,
+      "sha256": "a8f5796d465697b91cb60363c9c53ed4795f6d1b922f6469fae67461f2fadf20"
+    },
+    {
+      "path": "n28/local-proof.md",
+      "bytes": 4604,
+      "sha256": "26d3253a63c54a11b2b0017c7f81a380287c9e5a66c15172a566d9fb13097e3b"
+    },
+    {
+      "path": "n28/local.log",
+      "bytes": 642,
+      "sha256": "75b1a77581eb9d76e65e7e17a0bb036cf03648bcb0e8e8139997c4cde2b6f1ea"
+    },
+    {
+      "path": "n28/local.py",
+      "bytes": 5142,
+      "sha256": "d27d07504f12135302531c47da25d90a2f536d3257078d5de25d78bb8dbcf4b8"
+    },
+    {
+      "path": "n28/lower/CROSSCHECK.md",
+      "bytes": 4857,
+      "sha256": "a17ed9eae22f16a0814e76d27ff2dc5e3b7fbe179c1b6224ff2871c9074b14a6"
+    },
+    {
+      "path": "n28/lower/LICENSE-Hosono.txt",
+      "bytes": 1064,
+      "sha256": "c0dd43e7892932c81335f74a2fdbf1a98f5977bab14c0c4c30e3abcc97c34904"
+    },
+    {
+      "path": "n28/lower/controls.py",
+      "bytes": 1266,
+      "sha256": "3b37b16263caebc296de4daf05825bd835297b57ee953ef949f81b730f5874e0"
+    },
+    {
+      "path": "n28/lower/cover.cpp",
+      "bytes": 4427,
+      "sha256": "ae1f3834b4f6c8d7427a9a349f89360311e315e41987f719f285ba6ed7fb2b7a"
+    },
+    {
+      "path": "n28/lower/cross.cpp",
+      "bytes": 4598,
+      "sha256": "acee7856c5578cb1af6164608c20de9a48cfdac714f0c31f86bfb03ecfd882cd"
+    },
+    {
+      "path": "n28/lower/cross.py",
+      "bytes": 2344,
+      "sha256": "356b89032c3933bde25e09b453ffa8d941a4962da092426ef2b94b2b131d362e"
+    },
+    {
+      "path": "n28/lower/crosscheck.log",
+      "bytes": 3656,
+      "sha256": "de06b3bbfffea76fdb0f09aa91b66dfb9fff73896783bb43e37060764acc31c8"
+    },
+    {
+      "path": "n28/lower/hosono.json.gz",
+      "bytes": 47427,
+      "sha256": "692667294c42c50f966f533c14140af8708f4188f4cd99e34d273ea8e44e4248"
+    },
+    {
+      "path": "n28/lower/orbit.py",
+      "bytes": 1401,
+      "sha256": "144c6b1e871ce220a6e0ccf5e25318a350ae615d21ee72d6edbb02b1ca6787ed"
+    },
+    {
+      "path": "n28/lower/proof.md",
+      "bytes": 7008,
+      "sha256": "2658891b242549abe37b20ac28e3226ae9bf61a93995b29ba4d35920065b1a23"
+    },
+    {
+      "path": "n28/lower/rebuild.py",
+      "bytes": 1384,
+      "sha256": "3375a5ff0877d54f0209b6f636f204ef07a86659bdb8a23ff7be7aba852585a4"
+    },
+    {
+      "path": "n28/lower/rectangles.txt",
+      "bytes": 174297,
+      "sha256": "b4356e88712c71b77677a7bf20fa42c3714c05d900059d95c72734547bac2dc9"
+    },
+    {
+      "path": "n28/lower/replay.txt",
+      "bytes": 3507,
+      "sha256": "ec563d999438e2a481c79d8e949f0e1c2406768d553568e5d112674b355c07ce"
+    },
+    {
+      "path": "n28/lower/verify.py",
+      "bytes": 3419,
+      "sha256": "57e9f19793d0812dafa144aca4f835c3db4ebb5fac1758574494851bf3fb2720"
+    },
+    {
+      "path": "n28/make_dual.py",
+      "bytes": 717,
+      "sha256": "36e476a06259a6bcc471309ee4f2896427236282d5165b9f4255d368ffbecc2a"
+    },
+    {
+      "path": "n28/rational.json",
+      "bytes": 33678,
+      "sha256": "088a93c2f17b99ed44cdbfe486c172adc9cbda80d45b96aad6ab3cf5ab074973"
+    },
+    {
+      "path": "n28/restricted28.md",
+      "bytes": 9469,
+      "sha256": "828581b8791853076ca7aa09234c993b59e7bfa273acfb8adb6ceb0530fcd408"
+    },
+    {
+      "path": "n28/search/README.md",
+      "bytes": 3219,
+      "sha256": "c880f42d8322b8fcc95aa0496ee3c315130b53e21953ed827a4d40398e458179"
+    },
+    {
+      "path": "n28/search/c2.log",
+      "bytes": 4324,
+      "sha256": "305736818c7a78838509475b084d7eec2defcca09d0e11ca7b17452d1edac862"
+    },
+    {
+      "path": "n28/search/c2.rational",
+      "bytes": 17086,
+      "sha256": "b8ad22e511891314a388bef00e646a0f16e1fa22e2c1719967e3cd507fd2cf25"
+    },
+    {
+      "path": "n28/search/c2.txt",
+      "bytes": 1714,
+      "sha256": "ac70b6197243da8facde8617580e76dd02a7072e3527199725f1a9ab261b1f16"
+    },
+    {
+      "path": "n28/search/c4.log",
+      "bytes": 4927,
+      "sha256": "d4214fa1c917b70a43d1d410012e09517939482670fb6fdb05832f630ebf5e9e"
+    },
+    {
+      "path": "n28/search/c4.rational",
+      "bytes": 19259,
+      "sha256": "dfad124bd6bd4abceebcbe600dfb368e4e32f26ca6a641741fdd104c712fdcc3"
+    },
+    {
+      "path": "n28/search/c4.txt",
+      "bytes": 1705,
+      "sha256": "4121f9ade15d0f262960ea73a7de6e7e921738c6d06add9d7c73a5f277ce4654"
+    },
+    {
+      "path": "n28/search/check.py",
+      "bytes": 2379,
+      "sha256": "aaeb594e11183aac4fec4c944871ffb3c8ce522a4e25a1cd25bbe6b150c67fc7"
+    },
+    {
+      "path": "n28/search/explore.cpp",
+      "bytes": 9455,
+      "sha256": "f542c79b0c4ff80968509e7f770f184a36eb37395fe3b45341bae9d8ca5c4967"
+    },
+    {
+      "path": "n28/search/gen.log",
+      "bytes": 3120,
+      "sha256": "dd06eaddee77f8bc2e6d08b2cb71aab15c56d598391ccb3dba84c66ac32fc04f"
+    },
+    {
+      "path": "n28/search/gen.rational",
+      "bytes": 19708,
+      "sha256": "653448b8b3230c94bd4762f1ef6e4865e93df519b5be7c1fc547a64bfbffba98"
+    },
+    {
+      "path": "n28/search/gen.txt",
+      "bytes": 1704,
+      "sha256": "4bb3ce8bc3d302e452613698879698aced47dba26fc8eee14971209e9119c868"
+    },
+    {
+      "path": "n28/search/gradient.cpp",
+      "bytes": 641,
+      "sha256": "4fa0a3a004f50ae1cb7ade1efc445d543bc0e6343b6ab4b14a549bfcb9634856"
+    },
+    {
+      "path": "n28/unique.log",
+      "bytes": 266,
+      "sha256": "7df55f94087402cfa3164ee828b931231a078be6bd0a4981c14d5d54a4d55b32"
+    },
+    {
+      "path": "n28/unique28.py",
+      "bytes": 1519,
+      "sha256": "4f323ed1c100ddec1c32e07d480ba5ed699b06551752555a55ad37f59221a1f5"
+    },
+    {
+      "path": "n28/upper28.py",
+      "bytes": 2911,
+      "sha256": "7a30453d963099b9bceb63f994011cf372859fbdee10f24ac5b1dd3c5e796334"
+    },
+    {
+      "path": "n28/SHA256SUMS",
+      "bytes": 3185,
+      "sha256": "137b6d4866a5ea00df25292f45d6ee7c40011201221c66d7fd23d1c90e07a65e"
+    }
+  ]
+}
