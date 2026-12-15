@@ -47,6 +47,33 @@ from `sqpack`.
 | `out/receipt-cleanroom-extra.json` | `cleanroom_extra_checks.py` | 164 strict gaps (`min = 0.039469`), 102 disk rects, `six` omitted-0 excluded in 3 nodes |
 | `out/replay-full.log` | isolated `verify.py` + `check_files.py` | `Full finite replay passed.` in 185.2 s wall (75.0 s user CPU); 58/58 `SHA256SUMS` pass |
 
+## W1 Addendum: Clean-Room C++17 Polygon-Kernel Re-Implementation (2026-12-15)
+
+Added on branch `claude/intake-2026-12-15-val-1253-w1` to close Finding **F1 / W1**
+without modifying any frozen file (`shasum -a 256 -c frozen/*-digests.txt` remains
+`15/15 OK`).
+
+### W1 Programs
+
+| Program | Decides | Build / Usage |
+| --- | --- | --- |
+| `programs/w1_kernel.hpp` | Clean-room C++17 `__int128` polygon convex hull, outward unit-box union-of-halfplanes clipping, exact rational $K(\alpha_e, \beta)$ & $\tan^2(\Delta/2)$ arc-loss bounds, adaptive and uniform-grid propagation engines | Header included by `w1_verify.cpp` |
+| `programs/w1_verify.cpp` | Independent 5-stage C++17 verifier (`six`, `uniform` 8,206 masks, `adaptive`, `capture`, `reduce` 17/16/wide), 6 C++ negative controls (`NC1`–`NC5`), and `ubsan-smoke` mode | `clang++ -std=c++17 -O3 -Wall -Wextra -pthread programs/w1_verify.cpp -o w1_verify && ./w1_verify --stage all --out-dir out --threads 8` |
+| `programs/w1_verify_boxes.py` | Clean-room Python 3.14.7 (`-I`, stdlib + `cleanroom_geometry` / `cleanroom_galois_s18`) bridge, stack-offset, 125-axis, 5-$\eta$, `D <= 12744`, `G` derivative, exact NF witness containment (position & angle), subset comparison, and 5 tamper controls (`TC1`–`TC5`) | `python3 -I programs/w1_verify_boxes.py SOURCE_DIR out --receipt out/w1_bridge_receipt.json` |
+
+### W1 Receipts
+
+| File | Produced by | Summary |
+| --- | --- | --- |
+| `out/w1_ubsan_smoke.log` | `w1_verify` (`-fsanitize=undefined,address`) | All 5 stages tested under UBSan/ASan in 36.05 s wall (31.43 s user CPU); zero findings |
+| `out/w1_cpp_run.log` | `w1_verify --stage all --threads 8` (`-O3`) | All 5 stages + `NC1`–`NC5` passed in 79.87 s wall (176.57 s user CPU) |
+| `out/w1_cpp_receipt.json` | `w1_verify --stage all --threads 8` | Machine-readable verdicts: `six` (85 nodes), `uniform` (8,199/8,206 excluded), `adaptive` (6/6 non-Bidwell excluded, 510 nodes), `capture` (`16` empty + `1` captured, `max_err = 0.12586`), `reduce` (`17`, `16`, `wide` unique surviving branch) |
+| `out/w1_boxes17.txt` | `w1_verify` (`reduce 17`) | Independently generated 17-square boxes at `4.6756` (`max_err = 0.11513`, strict subset of `regions/boxes17.txt`) |
+| `out/w1_boxes16.txt` | `w1_verify` (`reduce 16`) | Independently generated 16-square boxes at `4.6756` (`max_err = 0.10000`, strict subset of `regions/boxes16.txt`) |
+| `out/w1_boxeswide.txt` | `w1_verify` (`reduce wide`) | Independently generated 17-square boxes at `4.676` (`max_err = 0.12020`, `D_hi = 12664 <= 12744`, strict subset of `regions/boxeswide.txt`) |
+| `out/w1_boxes_nc5_4690.txt` | `w1_verify` (`NC5` at `4.690`) | Negative control boxes at enlarged side `4.690` (all 8 branches survive; rejected by bridge) |
+| `out/w1_bridge_receipt.json` | `w1_verify_boxes.py` | All 3 W1 region tables pass 125 axes, 4 stack offsets, 5 transverse/$\eta$ margins, `D <= 12744`, $\partial_g J_L > 0.34$, exact Bidwell NF position & angle containment, pairwise disjointness; `5/5` tamper controls refused |
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
