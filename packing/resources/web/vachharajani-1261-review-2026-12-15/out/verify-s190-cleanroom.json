@@ -1,0 +1,65 @@
+{
+  "verdict_s190_eq_14_independently_decided": true,
+  "wall_seconds": 91.8183,
+  "threads": 8,
+  "measure": {
+    "seed_count": 4549,
+    "expanded_h_edges": 16686,
+    "merged_h_segments": 16686,
+    "half_weight": 92046836362,
+    "patch_mass": 5757696000,
+    "total_mass": 189851368724,
+    "threshold": 999219331,
+    "exclusion_margin_190T_minus_M": 304166,
+    "exact_mirror_sym_x": true,
+    "exact_mirror_sym_y": true
+  },
+  "regime3_axis_parallel_t0": {
+    "passed": true,
+    "cells_checked": 4225,
+    "min_open_limit_mass": 999600000,
+    "min_cell": [63, 63]
+  },
+  "regime2_small_angles_0_to_1_128": {
+    "passed": true,
+    "wall_seconds": 36.0874,
+    "cells": 4225,
+    "boxes_checked": 14365681,
+    "cert_empty": 0,
+    "cert_lines": 3708792,
+    "cert_mixed": 3827689,
+    "fail_reason": ""
+  },
+  "regime1_large_angles_1_128_to_7_16": {
+    "passed": true,
+    "wall_seconds": 55.7275,
+    "roots": 16900,
+    "boxes_checked": 33489180,
+    "cert_empty": 1004,
+    "cert_area": 143797,
+    "cert_lines": 12327831,
+    "cert_mixed": 4280408,
+    "fail_reason": ""
+  },
+  "controls_K0_6": {
+    "K0-6a_grid_consistency": {
+      "passed": true,
+      "open_196_sum": 101252644360,
+      "open_min": 100282,
+      "open_below_T_count": 192,
+      "closed_min": 999600000
+    },
+    "K0-6b_threshold_mutant": {
+      "passed": true,
+      "mutant_threshold": 999700000,
+      "counterexample_mass": 999600000,
+      "counterexample_pose": "[6575000000/1e9, 6575000000/1e9, 249/4096]"
+    },
+    "K0-6c_enlarged_side_14_02_mutant": {
+      "passed": true,
+      "mutant_side": "14.02",
+      "counterexample_mass": 484676663,
+      "counterexample_pose": "[13510000000/1e9, 540000000/1e9, 253/65536]"
+    }
+  }
+}

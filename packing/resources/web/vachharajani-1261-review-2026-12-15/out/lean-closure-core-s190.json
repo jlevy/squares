@@ -1,0 +1,1879 @@
+{
+  "kind": "lean-import-closure/v1",
+  "source_url": "https://github.com/pj-mathematician/square-packing-proofs",
+  "commit": "3a9d064145b0b6581220d46845547bed0fd43ee0",
+  "tree": "44cf1bfc34f485cf90b4cb331de8caaab0e4543e",
+  "root": "s190/lean/SqPack",
+  "targets": [
+    "SqPack.Draft.FundedCellFloorsR18"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "packages": [
+    {
+      "name": "mathlib",
+      "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "input_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+    },
+    {
+      "name": "plausible",
+      "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "input_rev": "main"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "input_rev": "main"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "input_rev": "main"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "input_rev": "main"
+    },
+    {
+      "name": "aesop",
+      "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "input_rev": "master"
+    },
+    {
+      "name": "Qq",
+      "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "input_rev": "master"
+    },
+    {
+      "name": "batteries",
+      "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "input_rev": "main"
+    },
+    {
+      "name": "Cli",
+      "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+      "input_rev": "v4.36.0"
+    }
+  ],
+  "libraries": [
+    "SqPack",
+    "SquarePacking",
+    "SquarePackingArchive"
+  ],
+  "modules": [
+    {
+      "module": "SqPack.ArchiveBridge",
+      "path": "s190/lean/SqPack/SqPack/ArchiveBridge.lean",
+      "blob": "9f6dc0279ca5161ede27cf9504e2af4e46f888bb",
+      "bytes": 9840,
+      "lines": 190,
+      "imports": [
+        "SqPack.Basic",
+        "SquarePackingArchive.Geometry"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Basic",
+      "path": "s190/lean/SqPack/SqPack/Basic.lean",
+      "blob": "07c243288be5ba8b797507ea5de0eb4f3f2877a0",
+      "bytes": 7574,
+      "lines": 180,
+      "imports": [
+        "Mathlib"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Cover",
+      "path": "s190/lean/SqPack/SqPack/Cover.lean",
+      "blob": "f1eb2bb2e86e78a4ceadff53bd1c4736329f0e91",
+      "bytes": 10612,
+      "lines": 215,
+      "imports": [
+        "SqPack.Small"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.ConcaveLayer",
+      "path": "s190/lean/SqPack/SqPack/Draft/ConcaveLayer.lean",
+      "blob": "1534b57b81fbb1720a361deb7a5f020e82920de6",
+      "bytes": 7446,
+      "lines": 138,
+      "imports": [
+        "SqPack.Basic"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.ConcaveLayerArc",
+      "path": "s190/lean/SqPack/SqPack/Draft/ConcaveLayerArc.lean",
+      "blob": "465422138874c0e4477e597dec3fddedd6340f79",
+      "bytes": 4451,
+      "lines": 85,
+      "imports": [
+        "SqPack.Draft.ConcaveLayerBox"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.ConcaveLayerBoard",
+      "path": "s190/lean/SqPack/SqPack/Draft/ConcaveLayerBoard.lean",
+      "blob": "c4c032abc7da5f4e7d7548fb486acb139cad886c",
+      "bytes": 5541,
+      "lines": 119,
+      "imports": [
+        "SqPack.Draft.ConcaveLayerMeasure"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.ConcaveLayerBox",
+      "path": "s190/lean/SqPack/SqPack/Draft/ConcaveLayerBox.lean",
+      "blob": "58aa1be0a05dfe64e91363e010ba39296f5d758d",
+      "bytes": 9519,
+      "lines": 177,
+      "imports": [
+        "SqPack.Draft.ConcaveLayerBoard"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.ConcaveLayerMeasure",
+      "path": "s190/lean/SqPack/SqPack/Draft/ConcaveLayerMeasure.lean",
+      "blob": "6e4f857a692b213e1197465bdc12d588e7251cc3",
+      "bytes": 5284,
+      "lines": 106,
+      "imports": [
+        "SqPack.Draft.ConcaveLayer",
+        "SqPack.MeasureCover"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.ConcaveLayerSlab",
+      "path": "s190/lean/SqPack/SqPack/Draft/ConcaveLayerSlab.lean",
+      "blob": "7d5bfe99db725d93c7a622ee71efd4650e9bf2b4",
+      "bytes": 10915,
+      "lines": 233,
+      "imports": [
+        "SqPack.Draft.ConcaveLayerArc"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.ConcaveLayerSlabMoving",
+      "path": "s190/lean/SqPack/SqPack/Draft/ConcaveLayerSlabMoving.lean",
+      "blob": "3674e5ecc33dfeebbcab73e337d0292cdfeac425",
+      "bytes": 6159,
+      "lines": 110,
+      "imports": [
+        "SqPack.Draft.FundedMoving"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.ConcaveLayerTurn",
+      "path": "s190/lean/SqPack/SqPack/Draft/ConcaveLayerTurn.lean",
+      "blob": "235ba065438dc94b673f79bf5a3180035f236550",
+      "bytes": 2658,
+      "lines": 55,
+      "imports": [
+        "SqPack.Draft.ConcaveLayer"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedAcceptedTree",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedAcceptedTree.lean",
+      "blob": "ed46f68e46fb44b6fa1f3eddd413ca1b1587af50",
+      "bytes": 4174,
+      "lines": 83,
+      "imports": [
+        "SqPack.Draft.FundedPhysicalTree"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedArcs",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedArcs.lean",
+      "blob": "615a53063b06d734e392758074dad78f285330d4",
+      "bytes": 3886,
+      "lines": 84,
+      "imports": [
+        "SqPack.Draft.ConcaveLayerSlab"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedArea",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedArea.lean",
+      "blob": "6ec7fbb81cb5b8bd08dfca1e45a7045f659de46e",
+      "bytes": 6100,
+      "lines": 110,
+      "imports": [
+        "SqPack.Draft.ConcaveLayerSlab"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedAreaRules",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedAreaRules.lean",
+      "blob": "4d6b88ae8700b648caca70f91db0de323424115e",
+      "bytes": 5388,
+      "lines": 84,
+      "imports": [
+        "SqPack.Draft.FundedSlabCheck"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedAreaVolume",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedAreaVolume.lean",
+      "blob": "d53b498399de0ad1b4b97b80b6c19657d124e4f2",
+      "bytes": 1977,
+      "lines": 45,
+      "imports": [
+        "SqPack.Draft.FundedStrips"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedCaps",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedCaps.lean",
+      "blob": "7afe89727e0e069d6591d0519176dc20d2713ce6",
+      "bytes": 7997,
+      "lines": 134,
+      "imports": [
+        "SqPack.Draft.FundedGrid"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedCellFloorsR18",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedCellFloorsR18.lean",
+      "blob": "1b639d6110198f8b7a47dbdaed756677eb42e88d",
+      "bytes": 1610,
+      "lines": 31,
+      "imports": [
+        "SqPack.Draft.FundedMoveFinalR18"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedCells",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedCells.lean",
+      "blob": "a084fa380bb15c4cb443af52336007a6a8cc908e",
+      "bytes": 3250,
+      "lines": 64,
+      "imports": [
+        "SqPack.Small"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedCentral",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedCentral.lean",
+      "blob": "8f0928b135910d778c58949e495b4e93165a65f1",
+      "bytes": 3058,
+      "lines": 49,
+      "imports": [
+        "SqPack.Draft.FundedAreaRules"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedData",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedData.lean",
+      "blob": "fbb3732a9f41adb8ef47402208560c7dbd15d2dc",
+      "bytes": 66221,
+      "lines": 1090,
+      "imports": [
+        "SqPack.Draft.FundedGrid"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedFaceLink",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedFaceLink.lean",
+      "blob": "fa3778e6df4a0962e89cb48e87bafe4386b65518",
+      "bytes": 9263,
+      "lines": 166,
+      "imports": [
+        "SqPack.Draft.FundedFixed",
+        "SqPack.Draft.FundedTree"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedFixed",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedFixed.lean",
+      "blob": "4c6cc6d12a9313f17b99c0f533f9edb0a86c33f0",
+      "bytes": 3935,
+      "lines": 68,
+      "imports": [
+        "SqPack.Draft.FundedLeaf"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedFold",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedFold.lean",
+      "blob": "dd2378d61f2321d116193136124cf630c9950862",
+      "bytes": 7496,
+      "lines": 149,
+      "imports": [
+        "SqPack.Draft.FundedSymBase",
+        "SqPack.Draft.FundedArcs",
+        "SqPack.Draft.ConcaveLayerTurn"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedFoldTarget",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedFoldTarget.lean",
+      "blob": "71cb2190d7dbb322a1ed2ad175e1b618214e6eee",
+      "bytes": 1548,
+      "lines": 37,
+      "imports": [
+        "SqPack.Draft.FundedSym",
+        "SqPack.Draft.FundedFold",
+        "SqPack.Draft.FundedSymData",
+        "SqPack.Draft.FundedTargetR15"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedForest",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedForest.lean",
+      "blob": "7188689b56c74b5634b62913f5edfa96b419e3f2",
+      "bytes": 4066,
+      "lines": 77,
+      "imports": [
+        "SqPack.Draft.FundedPositiveCover",
+        "SqPack.Draft.FundedMixedTree",
+        "SqPack.Draft.FundedCentral",
+        "SqPack.Draft.FundedCells"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedGrid",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedGrid.lean",
+      "blob": "2c1239c5e32fb7af490ecf147d11d9e63b5c94cc",
+      "bytes": 3600,
+      "lines": 77,
+      "imports": [
+        "SqPack.Draft.FundedAreaVolume"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedIntegerLeaf",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedIntegerLeaf.lean",
+      "blob": "5cf8f63a46b8c7231ce1268d82defce5df8d3f29",
+      "bytes": 8144,
+      "lines": 141,
+      "imports": [
+        "SqPack.Draft.FundedFaceLink",
+        "SqPack.Draft.FundedSelection"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedLeaf",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedLeaf.lean",
+      "blob": "b87a53bdec6dbbbab4d1ade3033808bbb6c9fbf8",
+      "bytes": 5526,
+      "lines": 110,
+      "imports": [
+        "SqPack.Draft.FundedArcs",
+        "SqPack.Draft.FundedStrips"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMixedTree",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMixedTree.lean",
+      "blob": "934442d24d51c352f72a3b7d07b78dd4a918927c",
+      "bytes": 4437,
+      "lines": 70,
+      "imports": [
+        "SqPack.Draft.FundedRibbons",
+        "SqPack.Draft.FundedAreaRules"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMoveCellR18",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMoveCellR18.lean",
+      "blob": "03391a5308fb81134b1bb0b433e68cd0bc015ea7",
+      "bytes": 8431,
+      "lines": 152,
+      "imports": [
+        "SqPack.Draft.FundedMoveSoundR18"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMoveEndR18",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMoveEndR18.lean",
+      "blob": "374b1c62a9083c62f42786cfec8cddd7de4e934d",
+      "bytes": 2109,
+      "lines": 37,
+      "imports": [
+        "SqPack.Draft.FundedMoveCellR18",
+        "SqPack.Draft.FundedRootsR16"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMoveFinalR18",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMoveFinalR18.lean",
+      "blob": "05f411790d305a1b71078e9c3d2bb47716433c5f",
+      "bytes": 2470,
+      "lines": 46,
+      "imports": [
+        "SqPack.Draft.FundedMoveEndR18",
+        "SqPack.Draft.FundedPatchForest"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMoveR18",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMoveR18.lean",
+      "blob": "450e6f943089e66dc3c90beba94d486f6b9db2e9",
+      "bytes": 11362,
+      "lines": 243,
+      "imports": [
+        "SqPack.Draft.FundedMovingPartR17",
+        "SqPack.Draft.FundedSmallForest"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMoveSoundR18",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMoveSoundR18.lean",
+      "blob": "cb14bc2e8ca0ac06d69f9fbbdacf5c8036b0a6f0",
+      "bytes": 30185,
+      "lines": 448,
+      "imports": [
+        "SqPack.Draft.FundedMoveR18"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMoving",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMoving.lean",
+      "blob": "9ff4c198070c78816e210e8299a6a6ff10676774",
+      "bytes": 5327,
+      "lines": 95,
+      "imports": [
+        "SqPack.Draft.FundedArea"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMovingBox",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMovingBox.lean",
+      "blob": "45c02e5f71e52d4cc3f6f4cfb59e1de5350f8516",
+      "bytes": 4653,
+      "lines": 67,
+      "imports": [
+        "SqPack.Draft.FundedMovingSlab",
+        "SqPack.Draft.FundedIntegerLeaf"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMovingForest",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMovingForest.lean",
+      "blob": "9edc3b983daaad03b3d13d4061e9c046f8ea5228",
+      "bytes": 5793,
+      "lines": 98,
+      "imports": [
+        "SqPack.Draft.FundedMovingLeaf",
+        "SqPack.Draft.FundedForest"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMovingLeaf",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMovingLeaf.lean",
+      "blob": "f9b44bb62a0db887acd1829f67c99ed6146c11f0",
+      "bytes": 7181,
+      "lines": 112,
+      "imports": [
+        "SqPack.Draft.FundedMovingBox",
+        "SqPack.Draft.FundedSlabCheck"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMovingPartR17",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMovingPartR17.lean",
+      "blob": "a0bf2f9dc6131d0e88dc6bf6fbd7755da61b079e",
+      "bytes": 4249,
+      "lines": 60,
+      "imports": [
+        "SqPack.Draft.FundedMovingLeaf"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedMovingSlab",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedMovingSlab.lean",
+      "blob": "4d4d7c12b4e14e4836bb146e99df7f95eae4ca87",
+      "bytes": 4761,
+      "lines": 86,
+      "imports": [
+        "SqPack.Draft.ConcaveLayerSlabMoving",
+        "SqPack.Draft.FundedArcs"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchChord",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchChord.lean",
+      "blob": "3ee9d923b3b77027a39b5edaa2e1ad3c79376d3b",
+      "bytes": 3737,
+      "lines": 78,
+      "imports": [
+        "SqPack.Draft.FundedMovingBox"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchForest",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchForest.lean",
+      "blob": "7168aa60d5f6588506c61bbd5038555455f641bf",
+      "bytes": 5225,
+      "lines": 91,
+      "imports": [
+        "SqPack.Draft.FundedPatchLeaf",
+        "SqPack.Draft.FundedRootsR16"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchLeaf",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchLeaf.lean",
+      "blob": "56a1b4bb4eb52265a6cd3744632b06a0268d8042",
+      "bytes": 6451,
+      "lines": 91,
+      "imports": [
+        "SqPack.Draft.FundedPatchSyntax"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchLift",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchLift.lean",
+      "blob": "a3e12b6db6701eb7926be55db620b7aacf0cef26",
+      "bytes": 4284,
+      "lines": 69,
+      "imports": [
+        "SqPack.Draft.FundedPatchPhysical"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchPanel",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchPanel.lean",
+      "blob": "4d4696632d6cad060a1ea2eb814a47a0ef0ec38b",
+      "bytes": 6242,
+      "lines": 98,
+      "imports": [
+        "SqPack.Draft.FundedPatchLift"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchPhysical",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchPhysical.lean",
+      "blob": "571728abec511e8c8ca4b20338d5bcd66499ff20",
+      "bytes": 6233,
+      "lines": 99,
+      "imports": [
+        "SqPack.Draft.FundedPatchSecant",
+        "SqPack.Draft.FundedFold",
+        "SqPack.Draft.FundedSym"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchRails",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchRails.lean",
+      "blob": "a20c47772046ab72e4d8cb0f242e35628cd18139",
+      "bytes": 6004,
+      "lines": 98,
+      "imports": [
+        "SqPack.Draft.FundedPatchPanel",
+        "SqPack.Draft.FundedPatchStrips"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchSecant",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchSecant.lean",
+      "blob": "663ae7ef97f959bcebecc650dbaa923a0b312054",
+      "bytes": 4790,
+      "lines": 77,
+      "imports": [
+        "SqPack.Draft.FundedPatchChord",
+        "Mathlib.Analysis.Convex.Deriv",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchStrips",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchStrips.lean",
+      "blob": "22c81ad5eebdb786df17ce8d1b48d3e2f039511b",
+      "bytes": 11653,
+      "lines": 200,
+      "imports": [
+        "SqPack.Draft.FundedPatchPhysical",
+        "SqPack.Draft.FundedMovingLeaf"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPatchSyntax",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPatchSyntax.lean",
+      "blob": "379e1efe17fbed3d708241886e4a822abb5f533b",
+      "bytes": 2668,
+      "lines": 64,
+      "imports": [
+        "SqPack.Draft.FundedPatchRails",
+        "SqPack.Draft.FundedMovingForest"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPhysicalTree",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPhysicalTree.lean",
+      "blob": "b5e0df10c77e72d7e45771e834d2f5cd607f4df8",
+      "bytes": 5283,
+      "lines": 92,
+      "imports": [
+        "SqPack.Draft.FundedIntegerLeaf",
+        "SqPack.Draft.FundedData"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedPositiveCover",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedPositiveCover.lean",
+      "blob": "9c173678121e878545364260b95c872b862e8f80",
+      "bytes": 6844,
+      "lines": 121,
+      "imports": [
+        "SqPack.Draft.FundedFoldTarget",
+        "SqPack.Draft.FundedCells",
+        "SqPack.ArchiveBridge"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedRibbons",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedRibbons.lean",
+      "blob": "0583eef81fc52115665d729c40bfcfb4af38c3d4",
+      "bytes": 5594,
+      "lines": 103,
+      "imports": [
+        "SqPack.Draft.FundedAcceptedTree"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedRootsR16",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedRootsR16.lean",
+      "blob": "36c4638ebdc417c7b4df12da021cf99bbff28155",
+      "bytes": 11306,
+      "lines": 210,
+      "imports": [
+        "SqPack.Draft.FundedSmallForest",
+        "SqPack.Draft.FundedForest"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedSelection",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedSelection.lean",
+      "blob": "13ba239ff36e158dfa7a318a5fa0d13230ea36b2",
+      "bytes": 3523,
+      "lines": 77,
+      "imports": [
+        "SqPack.Draft.FundedGrid",
+        "SqPack.Draft.FundedLeaf"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedSlabCheck",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedSlabCheck.lean",
+      "blob": "f134df937b90e379f630d50f74037e2f3a6fa5b1",
+      "bytes": 6053,
+      "lines": 113,
+      "imports": [
+        "SqPack.Draft.FundedCaps",
+        "SqPack.Draft.FundedAcceptedTree",
+        "SqPack.Draft.FundedSlabWalls"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedSlabWalls",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedSlabWalls.lean",
+      "blob": "d674362c1fe23372e714abd23cc929d455a7c222",
+      "bytes": 4428,
+      "lines": 90,
+      "imports": [
+        "SqPack.Small",
+        "SqPack.Draft.FundedArcs",
+        "SqPack.Draft.FundedAreaVolume"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedSmallForest",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedSmallForest.lean",
+      "blob": "c43851955687c8f0479a140d7b6f8731565130d7",
+      "bytes": 5261,
+      "lines": 97,
+      "imports": [
+        "SqPack.Draft.FundedMovingForest"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedStrips",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedStrips.lean",
+      "blob": "16b28af8b42737334c26cc161b38c66f1a8f7419",
+      "bytes": 6268,
+      "lines": 111,
+      "imports": [
+        "SqPack.Draft.FundedArea"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedSym",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedSym.lean",
+      "blob": "944bd602370edcab1b74d5b9ec775ce09f367230",
+      "bytes": 16788,
+      "lines": 379,
+      "imports": [
+        "SqPack.Draft.FundedSymBase"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedSymBase",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedSymBase.lean",
+      "blob": "00bca3cea8218197d89323c98f31008c3c872578",
+      "bytes": 837,
+      "lines": 26,
+      "imports": [
+        "SqPack.Draft.FundedGrid"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedSymData",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedSymData.lean",
+      "blob": "1712f1e6078e6179a26c6a4bea1b3d760d421449",
+      "bytes": 1179,
+      "lines": 29,
+      "imports": [
+        "SqPack.Draft.FundedData"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedTargetR15",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedTargetR15.lean",
+      "blob": "5c401e9ccca11f67e559e329200b60abdd6fab5e",
+      "bytes": 2269,
+      "lines": 48,
+      "imports": [
+        "SqPack.Draft.FundedData",
+        "SqPack.MeasureCover"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Draft.FundedTree",
+      "path": "s190/lean/SqPack/SqPack/Draft/FundedTree.lean",
+      "blob": "8234d6cb545ed461b4bb9c26d6a2cc615d3a3cf2",
+      "bytes": 4795,
+      "lines": 126,
+      "imports": [
+        "Std"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Interior",
+      "path": "s190/lean/SqPack/SqPack/Interior.lean",
+      "blob": "f91b079e9e57df219980cab0039e4dd132ba453b",
+      "bytes": 3217,
+      "lines": 82,
+      "imports": [
+        "SqPack.Squares"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.MeasureCover",
+      "path": "s190/lean/SqPack/SqPack/MeasureCover.lean",
+      "blob": "d99e81a6d061750862f0e0d85b8b15e3c4dd8320",
+      "bytes": 5197,
+      "lines": 93,
+      "imports": [
+        "SqPack.Cover"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Small",
+      "path": "s190/lean/SqPack/SqPack/Small.lean",
+      "blob": "87006e05a34892025c6f535294ef65e69a7e2234",
+      "bytes": 6645,
+      "lines": 149,
+      "imports": [
+        "SqPack.Interior"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SqPack.Squares",
+      "path": "s190/lean/SqPack/SqPack/Squares.lean",
+      "blob": "599642a443e9b319c8b260dad7a15a0bdd70b813",
+      "bytes": 9994,
+      "lines": 235,
+      "imports": [
+        "SqPack.Basic"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "SquarePackingArchive.Geometry",
+      "path": "s190/lean/SqPack/SquarePackingArchive/Geometry.lean",
+      "blob": "4398066bab5a90c9b65b403509b65941e89b5b3d",
+      "bytes": 24067,
+      "lines": 601,
+      "imports": [
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    }
+  ],
+  "missing": [],
+  "external": {
+    "Mathlib": 5,
+    "Std": 1
+  },
+  "escapes": {
+    "\\bsorry\\b": 0,
+    "^\\s*axiom\\b": 0,
+    "\\bnative_decide\\b": 0,
+    "\\bofReduceBool\\b": 0,
+    "\\bimplemented_by\\b": 0,
+    "@\\[extern": 0,
+    "debug\\.skipKernelTC": 0,
+    "\\bunsafe\\b": 0,
+    "\\+native\\b": 0,
+    "\\bnative\\s*:=\\s*true\\b": 0,
+    "\\breduce(?:Bool|Nat)\\b": 0,
+    "\\btrustCompiler\\b": 0
+  },
+  "scope": [
+    "s190/lean/SqPack/SqPack/ArchiveBridge.lean",
+    "s190/lean/SqPack/SqPack/Basic.lean",
+    "s190/lean/SqPack/SqPack/Cover.lean",
+    "s190/lean/SqPack/SqPack/Draft/ConcaveLayer.lean",
+    "s190/lean/SqPack/SqPack/Draft/ConcaveLayerArc.lean",
+    "s190/lean/SqPack/SqPack/Draft/ConcaveLayerBoard.lean",
+    "s190/lean/SqPack/SqPack/Draft/ConcaveLayerBox.lean",
+    "s190/lean/SqPack/SqPack/Draft/ConcaveLayerMeasure.lean",
+    "s190/lean/SqPack/SqPack/Draft/ConcaveLayerSlab.lean",
+    "s190/lean/SqPack/SqPack/Draft/ConcaveLayerSlabMoving.lean",
+    "s190/lean/SqPack/SqPack/Draft/ConcaveLayerTurn.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedAcceptedTree.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedArcs.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedArea.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedAreaRules.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedAreaVolume.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedCaps.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedCellFloorsR18.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedCells.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedCentral.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedData.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedFaceLink.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedFixed.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedFold.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedFoldTarget.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedForest.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedGrid.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedIntegerLeaf.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedLeaf.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMixedTree.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMoveCellR18.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMoveEndR18.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMoveFinalR18.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMoveR18.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMoveSoundR18.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMoving.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMovingBox.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMovingForest.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMovingLeaf.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMovingPartR17.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedMovingSlab.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchChord.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchForest.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchLeaf.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchLift.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchPanel.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchPhysical.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchRails.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchSecant.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchStrips.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPatchSyntax.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPhysicalTree.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedPositiveCover.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedRibbons.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedRootsR16.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedSelection.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedSlabCheck.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedSlabWalls.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedSmallForest.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedStrips.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedSym.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedSymBase.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedSymData.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedTargetR15.lean",
+    "s190/lean/SqPack/SqPack/Draft/FundedTree.lean",
+    "s190/lean/SqPack/SqPack/Interior.lean",
+    "s190/lean/SqPack/SqPack/MeasureCover.lean",
+    "s190/lean/SqPack/SqPack/Small.lean",
+    "s190/lean/SqPack/SqPack/Squares.lean",
+    "s190/lean/SqPack/SquarePackingArchive/Geometry.lean",
+    "s190/lean/SqPack/lake-manifest.json",
+    "s190/lean/SqPack/lakefile.toml",
+    "s190/lean/SqPack/lean-toolchain"
+  ]
+}
