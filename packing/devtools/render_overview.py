@@ -119,6 +119,15 @@ ATLAS_GRID_SCRIPT = BROWSER / "atlas-grid.js"
 #: Site directory and URL base holding quantized pose bundles (`meta.json`, `poses-*.bin`).
 ATLAS_DATA_DIR = "atlas-data"
 ATLAS_POSE_BUNDLE_URL = f"{ATLAS_DATA_DIR}/"
+#: Pinned build-time object-storage partition manifest hydrated into static Pages outputs.
+PUBLISHED_PARTITIONS_MANIFEST = PACKING / "storage" / "published-partitions.yaml"
+#: Static quantized pose bundle and extended-frontier JSON files copied into `atlas-data/`.
+ATLAS_DATA_FILES: tuple[str, ...] = (
+    f"{ATLAS_DATA_DIR}/meta.json",
+    f"{ATLAS_DATA_DIR}/poses-1-324.bin",
+    f"{ATLAS_DATA_DIR}/poses-325-1024.bin",
+    f"{ATLAS_DATA_DIR}/frontier-cases-325-1024.json",
+)
 EMBED_SCRIPT = BROWSER / "embed.js"
 CASE_POPOVER_SCRIPT = BROWSER / "case-popover.js"
 ARTICLE_LOADER_SCRIPT = BROWSER / "article-loader.js"
@@ -618,6 +627,10 @@ RENDER_INPUTS: tuple[Path, ...] = (
     PACKING / "devtools" / "result_status.py",
     PACKING / "devtools" / "site_urls.py",
     PACKING / "site-urls.yaml",
+    PACKING / "devtools" / "hydrate_pages_data.py",
+    PUBLISHED_PARTITIONS_MANIFEST,
+    PACKING / "devtools" / "render_n1024_cases.py",
+    PACKING / "devtools" / "site_horizons.py",
     # The card every page's head names is drawn beside the pages, in the page's colours.
     PACKING / "devtools" / "social_card.py",
     PACKING / "devtools" / "rung_scale.py",
@@ -729,7 +742,7 @@ VERIFICATION_META = PageMeta(
 )
 POSTERS_META = PageMeta(
     "Posters",
-    "Printable PDF posters of the first hundred or all 324 best-known square packings, "
+    "Printable PDF posters of the first 100, 324, or 1,024 best-known square packings, "
     "with bounds and linked source records.",
     "posters.html",
 )
@@ -2405,7 +2418,7 @@ def forwarder_head(new: str, meta: PageMeta | None, *, old: str = "") -> str:
     return f"{head_tags(meta)}\n{favicon_html(root='../' * old.count('/'))}"
 
 
-def forwarder_pages() -> list[Page]:
+def forwarder_pages(*, available_max_n: int | None = None) -> list[Page]:
     """A forwarder at each address a page used to have (`MOVED_PAGES`), so no link written
     before the change breaks.
 
@@ -2460,7 +2473,10 @@ def forwarder_pages() -> list[Page]:
         if old in {"cases.html", "cases/index.html"}:
             from devtools.render_frontier_page import frontier_cases  # noqa: PLC0415
 
-            known = ",".join(str(case["n"]) for case in frontier_cases())
+            numbers = [int(case["n"]) for case in frontier_cases()]
+            if available_max_n is not None and numbers and available_max_n > numbers[-1]:
+                numbers.extend(range(numbers[-1] + 1, available_max_n + 1))
+            known = ",".join(str(n) for n in numbers)
             page = page.replace("<html ", f'<html data-case-numbers="{known}" ', 1)
         assert_fetches_only_assets(old, page)
         pages.append(Page(old, page))
@@ -2518,12 +2534,17 @@ def render_site(
             workers=case_workers,
         )
     )
+    all_forwarders = (
+        forwarder_pages()
+        if available_max_n is None
+        else forwarder_pages(available_max_n=available_max_n)
+    )
     return [
         *all_pages,
         *result_fragments(),
         *all_records,
         *contributor_pages(),
-        *forwarder_pages(),
+        *all_forwarders,
     ]
 
 
@@ -3007,7 +3028,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         witness_manifest=effective_witness_manifest,
     )
     contributors = contributor_pages()
-    forwarders = forwarder_pages()
+    forwarders = (
+        forwarder_pages()
+        if bundle.available_max_n is None
+        else forwarder_pages(available_max_n=bundle.available_max_n)
+    )
     if args.check:
         from devtools.site_github_links import decorate_github_links  # noqa: PLC0415
 

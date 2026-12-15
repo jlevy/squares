@@ -216,6 +216,10 @@ name: Certificate page
       - packing/devtools/check_published_site.py
       - packing/devtools/site_urls.py
       - packing/site-urls.yaml
+      - packing/devtools/hydrate_pages_data.py
+      - packing/storage/published-partitions.yaml
+      - packing/devtools/render_n1024_cases.py
+      - packing/devtools/site_horizons.py
       - packing/site-changelog.yaml
       - packing/site-changelog.schema.yaml
       - packing/devtools/render_changelog.py
@@ -1033,6 +1037,14 @@ jobs:
       - name: Install the pinned Chromium headless shell
         run: uv run --frozen --group dev python -m playwright install --only-shell chromium
 
+      # Hydrate SHA-256-pinned n = 1..1,024 inputs from public read-only object storage
+      # at build time only; render_overview copies every served file into the static
+      # GitHub Pages bundle so squaremath.org has zero runtime storage dependency.
+      - name: Hydrate pinned n = 1..1024 site inputs from object storage
+        run: >-
+          uv run --frozen --group dev python -m devtools.hydrate_pages_data
+          --output "$RUNNER_TEMP/pages-1024"
+
       # The pages are not checked in, so a render that does not reproduce itself would
       # show only here: two renders, at once as `prepare`'s are, the second outside
       # `site/`, have to agree on every file they write, the shared assets under `assets/`
@@ -1043,9 +1055,10 @@ jobs:
         run: |
           uv run --frozen --group dev python -m devtools.render_contributors --checkout-evidence
           twin="$RUNNER_TEMP/render-twin"
-          uv run --frozen --group dev python -m devtools.render_overview --output "$twin" &
+          data="$RUNNER_TEMP/pages-1024"
+          uv run --frozen --group dev python -m devtools.render_overview --available-max-n 1024 --default-max-n 1024 --pose-bundle-dir "$data/pose-bundle" --witness-manifest "$data/manifests/manifest.json" --regularized-manifest "$data/manifests/regularization-manifest.json" --poster-1024-dir "$data/poster-1024" --output "$twin" &
           twin_pid=$!
-          uv run --frozen --group dev python -m devtools.render_overview --output site
+          uv run --frozen --group dev python -m devtools.render_overview --available-max-n 1024 --default-max-n 1024 --pose-bundle-dir "$data/pose-bundle" --witness-manifest "$data/manifests/manifest.json" --regularized-manifest "$data/manifests/regularization-manifest.json" --poster-1024-dir "$data/poster-1024" --output site
           wait "$twin_pid"
           diff --recursive site "$twin"
           test -s site/index.html

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import http.client
+import json
 import re
 import struct
 import threading
@@ -345,8 +346,15 @@ def site_naming(named: Sequence[str], /, **overrides: bytes) -> dict[str, bytes]
     }
     pages[EXPLAINER] = explainer_page()
     # The record files a check samples, beside the record page that indexes them all.
-    for n in {1, RECORD_FILE_SAMPLE, CASE_COUNT}:
+    for n in {1, RECORD_FILE_SAMPLE, CASE_COUNT, CASE_COUNT + 1, 1024}:
         pages[render_case_pages.case_url(n)] = case_record(n)
+    pages[check_published_site.EXTENDED_FRONTIER_JSON] = json.dumps(
+        {
+            "availableMaxN": 1024,
+            "defaultMaxN": CASE_COUNT,
+            "cases": [{"n": n} for n in range(CASE_COUNT + 1, 1025)],
+        }
+    ).encode()
     for address in OVERVIEWS:
         pages[address] = result_overview(address.rsplit("/", 1)[1].removesuffix(".html"))
     for review in REVIEW_PAPERS:
@@ -507,7 +515,11 @@ def test_the_served_files_are_the_markdown_edition_the_pdf_and_the_composite_ass
     assert SERVED[1] == LOWER_BOUNDS_PDF == "papers/n11-lower-bounds-explainer.pdf"
     assert LOWER_BOUNDS_MARKDOWN.endswith(f"/{MARKDOWN_OUTPUT.name}")
     assert LOWER_BOUNDS_PDF.endswith(f"/{PDF_OUTPUT.name}")
-    assert set(SERVED[2:]) == {asset.name for asset in COMPOSITE_ASSETS}
+    assert set(SERVED[2:]) == {
+        *(asset.name for asset in COMPOSITE_ASSETS),
+        *render_overview.POSTER_1024_FILES,
+        *render_overview.ATLAS_DATA_FILES,
+    }
 
 
 def test_the_checked_pages_are_every_page_the_site_serves_but_the_workbench() -> None:
@@ -2533,7 +2545,9 @@ def test_check_holds_every_page_to_its_head_and_the_site_to_its_card(
     # The record files the check samples are pages a reader shares too.
     records = [
         render_case_pages.case_url(n)
-        for n in sorted({1, check_published_site.RECORD_FILE_SAMPLE, CASE_COUNT})
+        for n in sorted(
+            {1, check_published_site.RECORD_FILE_SAMPLE, CASE_COUNT, CASE_COUNT + 1, 1024}
+        )
     ]
     for name in shared:
         assert f"{name}: {clean}" in lines, name

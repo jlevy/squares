@@ -35,6 +35,7 @@ import argparse
 import hashlib
 import html
 import http.client
+import json
 import os
 import posixpath
 import re
@@ -153,13 +154,20 @@ def paper_files(page: str) -> tuple[str, str]:
 #: What is served with the optimality paper's page (`paper_files`).
 OPTIMALITY_PAPER_MARKDOWN, _OPTIMALITY_PAPER_PDF = paper_files(OPTIMALITY_PAPER)
 OPTIMALITY_PAPER_FILES = paper_files(OPTIMALITY_PAPER)
-#: Every file the deploy serves with the lower-bounds explainer, by path under the site's
-#: root: its Markdown and PDF beside it, and the atlas's files at the root.
+#: Every file the deploy serves with the lower-bounds explainer and extended 1..1,024
+#: overview build: Markdown and PDF beside the paper, the 100/324/1,024 poster files at
+#: the site root, and the static quantized pose bundle under `atlas-data/`.
 SERVED = (
     LOWER_BOUNDS_MARKDOWN,
     LOWER_BOUNDS_PDF,
     *(asset.name for asset in COMPOSITE_ASSETS),
+    *render_overview.POSTER_1024_FILES,
+    *render_overview.ATLAS_DATA_FILES,
 )
+#: The 1..1,024 vector poster PDF served directly from GitHub Pages (zero runtime GCS).
+POSTER_1024_PDF = render_overview.POSTER_1024_FILES[0]
+#: Extended Frontier Survey JSON index served under `atlas-data/`.
+EXTENDED_FRONTIER_JSON = f"{render_overview.ATLAS_DATA_DIR}/frontier-cases-325-1024.json"
 
 #: What a forwarder says about where its page is now: the address the script reads, the
 #: refresh a reader without scripts follows, and the link.
@@ -1942,12 +1950,16 @@ def check(
         return cache[key]
 
     phase("registry")
+    from sqpack.known_best import KNOWN_BEST_CORPUS  # noqa: PLC0415
+
     registered = site_urls.load_registry()
     expected_cases = sorted(
         int(match[1])
         for row in registered
         if row.kind == "record" and (match := re.fullmatch(r"cases/(\d+)\.html", row.path))
     )
+    core_cases = [n for n in expected_cases if n <= KNOWN_BEST_CORPUS.last_n]
+    extended_cases = [n for n in expected_cases if n > KNOWN_BEST_CORPUS.last_n]
     # The walk appends as it goes, so a deadline in this phase keeps what it reached.
     deployed_registry_checks(site, read, timeout=timeout, rows=registered, results=results)
     phase("content")
@@ -2090,17 +2102,46 @@ def check(
     if bodies:
         links_main("the result overviews", "\n".join(bodies))
 
-    # Frontier Survey names every canonical case record in register order. The registry
-    # walk checks all records; this content sample also verifies their identities.
+    # Frontier Survey statically indexes every core case record (`1..324`) in register
+    # order, and serves `325..1024` via the static `atlas-data/frontier-cases-325-1024.json`
+    # bundle copied into GitHub Pages at build time (zero runtime GCS dependency).
     results.append(
         (
-            bool(indexed) and indexed == expected_cases,
+            bool(indexed) and indexed == core_cases,
             f"frontier.html indexes {len(indexed)} registered case records in order",
         )
     )
-    sample = (
-        sorted({indexed[0], RECORD_FILE_SAMPLE, indexed[-1]} & set(indexed)) if indexed else []
+    if extended_cases:
+        ext_status, ext_body = read(site + EXTENDED_FRONTIER_JSON, timeout=timeout)
+        ext_indexed: list[int] = []
+        if ext_status == 200:
+            try:
+                ext_doc = json.loads(ext_body.decode("utf-8"))
+                raw_cases = ext_doc.get("cases", []) if isinstance(ext_doc, dict) else []
+                ext_indexed = [
+                    int(item["n"])
+                    for item in raw_cases
+                    if isinstance(item, dict) and isinstance(item.get("n"), int)
+                ]
+            except UnicodeDecodeError, json.JSONDecodeError, ValueError:
+                ext_indexed = []
+        results.append(
+            (
+                ext_status == 200 and ext_indexed == extended_cases,
+                (
+                    f"{EXTENDED_FRONTIER_JSON}: HTTP {ext_status}, indexes {len(ext_indexed)} "
+                    "extended case records in order"
+                ),
+            )
+        )
+    sample_pool = set(indexed) | set(extended_cases)
+    sample_targets = (
+        {indexed[0], RECORD_FILE_SAMPLE, indexed[-1]}
+        | ({extended_cases[0], extended_cases[-1]} if extended_cases else set())
+        if indexed
+        else set()
     )
+    sample = sorted(sample_targets & sample_pool)
     records: list[str] = []
     for n in sample:
         address = render_case_pages.case_url(n)
@@ -2179,7 +2220,7 @@ def check(
     for name in SERVED:
         if name == LOWER_BOUNDS_MARKDOWN:
             continue
-        head_only = name != LOWER_BOUNDS_PDF
+        head_only = name not in {LOWER_BOUNDS_PDF, POSTER_1024_PDF}
         status, body = read(site + name, head=head_only, timeout=timeout)
         line = f"served {name}: HTTP {status}"
         ok = status == 200
@@ -2192,6 +2233,12 @@ def check(
                 "matches fetched page"
                 if source_matches
                 else "missing, malformed, or mismatched"
+            )
+        elif name == POSTER_1024_PDF:
+            pdf_valid = body.startswith(b"%PDF-")
+            ok = ok and pdf_valid
+            line += (
+                f", {len(body)} bytes, {'valid PDF' if pdf_valid else 'missing %PDF- header'}"
             )
         results.append((ok, line))
 
