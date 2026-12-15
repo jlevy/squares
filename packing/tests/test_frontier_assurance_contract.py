@@ -429,7 +429,10 @@ def test_every_external_proof_in_the_register_declares_its_review() -> None:
     # (T-358) declares its read, the stage 4 review of 6 December 2026 (informally-verified).
     # 14 since 2026-12-07: Joost de Winter's exact side polynomials for n = 83, 84, 86
     # (T-359..T-361) declare their reads from the 6 December review (informally-verified).
-    assert len(external) == 14, "the count moved; check the new record declares its review"
+    # 21 since 2026-12-15: Joost de Winter's seven exact side polynomials for n = 206, 240,
+    # 292 (#1247, T-410..T-412) and n = 71, 273, 304, 308 (#1248, T-413..T-416) declare
+    # their reads from the 14 December blind Stage 4 reviews (informally-verified).
+    assert len(external) == 21, "the count moved; check the new record declares its review"
     for record in external:
         assert record["external_review"]["state"] in {
             "not-reviewed",
