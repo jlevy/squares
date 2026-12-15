@@ -1,0 +1,9 @@
+{
+  "all_ok": true,
+  "base_red": {"covered": true, "intervals": 16, "max_depth": 8},
+  "base_blue": {"covered": true, "intervals": 9, "max_depth": 5},
+  "displaced_28": {"red_passed": 28, "blue_passed": 28, "total": 28, "max_depth": 9},
+  "auxiliary_141": {"red_passed": 141, "blue_passed": 141, "total": 141, "max_depth": 9},
+  "controls": {"single_mark_deletions_refused": 22, "single_mark_deletions_total": 22, "shrunk_tile_refused": true, "enlarged_board_refused": true, "bad_move_refused": true},
+  "elapsed_sec": 0.491
+}

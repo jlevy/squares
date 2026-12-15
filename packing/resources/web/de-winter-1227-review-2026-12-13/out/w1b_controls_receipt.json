@@ -1,0 +1,16 @@
+{
+  "refused": 10,
+  "total": 10,
+  "controls": [
+    {"id": "C1", "desc": "v3 row 1 truncated last command", "refused": true, "error": "EOF without closing branch (target 8)"},
+    {"id": "C2", "desc": "v3 row 1 wrong target tile", "refused": true, "error": "wrong empty tile 8 expected 9"},
+    {"id": "C3", "desc": "v3 row 1 trailing token", "refused": true, "error": "trailing tokens (1)"},
+    {"id": "C4", "desc": "v3 row 5063 missing split child", "refused": true, "error": "EOF without closing branch (target 20)"},
+    {"id": "C5", "desc": "v3 row 5063 corrupted path tile", "refused": true, "error": "path verification failed"},
+    {"id": "C6", "desc": "v3 row 5782 gap split missing children", "refused": true, "error": "unexpected EOF waiting for target"},
+    {"id": "C7", "desc": "37-cases row 3102 premature E", "refused": true, "error": "E without empty tile"},
+    {"id": "C8", "desc": "37-cases row 3324 tampered path tile", "refused": true, "error": "P path verification failed"},
+    {"id": "C9", "desc": "11-cases Q rejected when disallowed", "refused": true, "error": "Q not allowed"},
+    {"id": "C10", "desc": "11-cases non-increasing T partition", "refused": true, "error": "bad T cut"}
+  ]
+}

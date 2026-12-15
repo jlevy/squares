@@ -517,6 +517,134 @@ result or request record.
 For the import lane: the subject is the folder at the pin; decided parts and the held
 work are above, and the receipts are in the packet’s `out/`.
 
+## Addendum (W1–W4 Independent Clean-Room Re-Implementation, 2026-12-15)
+
+A follow-up clean-room validation pass executed held work **W1** (both assignment
+coverage **W1a** and elimination certificates **W1b**), **W2** (grid enclosures,
+tridiagonal matrices, regenerated inequalities, and 289 Farkas contradictions), **W3**
+(base cover, all 28 displaced covers, and all 141 auxiliary covers), and **W4** (corner
+row 6431 in both coordinate frames) against Joost de Winter’s follow-up specification
+and certificate packages in `JoostdeWinter/square-packing` (MIT licence, `LICENSE`
+SHA-256 `324f918c18cdddf76fb5365f1ff8b3c126bf83ab47937c59d1d2443ba61b9c7a`), pinned at
+commit `b08122894e1d09341ef4ee4f6822236aba6105f9` (and verified identical on the
+specification and certificate inputs at `2ee1f4d07709e93d91789fa3e2fbe31f39694b8d` and
+`HEAD` `26cae5615049df8cbdac6ca3acbe733291d04355`). **Major Finding F7 and all four held
+work items (`W1`, `W2`, `W3`, `W4`) are now CLOSED.**
+
+**Reviewer independence (F8 / O2):** This addendum was executed by **Gemini** (Google
+DeepMind), an AI system family distinct from both the proof producer (OpenAI GPT-6.3
+Astra) and the producer’s auditor / 13 December reviewer (Anthropic Claude).
+It remains an AI verification record, not a human oversight record.
+Zero third-party source or data files are copied into Git; all inputs are referenced
+strictly by commit SHA and SHA-256 digest:
+
+| Pinned input (`JoostdeWinter/square-packing`) | SHA-256 |
+| --- | --- |
+| `s20_w1_review/v3/assignments.txt` (8,400 listed rows, $L$) | `8880b7655d9bcb84940789d47edba7ba2e21d61df5d4716810f390734fb117a2` |
+| `s20_w1_review/v3/proofs.txt` (8,363 `v3` certificates) | `ba159d1fa966e41372c746667d30d97351dc9ac641b8a9f8ac46b817834fb63d` |
+| `s20_w1_review/37-cases/assignments.txt` | `66f27473ca388e91b175437a1ab31151514f3b8173cc227c0727d28503aa15cd` |
+| `s20_w1_review/37-cases/proofs.txt` (26 certificates) | `311bbfebe225049208986b6a2b3d2111776db73d3b06814decb8a03bfb19d91f` |
+| `s20_w1_review/11-cases/assignments.txt` | `4001fbd9627c11fe5c0b2a6e5f3634a89484db7c1a9462a716c5a58e0eb591ce` |
+| `s20_w1_review/11-cases/proofs.txt` (11 certificates) | `217e2ff003e65048c757a73cd70efcf74c2fb8cef753a361c3ed4fccbc227ddd` |
+| `s20_w1_review/11-cases/grid/1608.json` | `74cb048b6dddbe72a25f26a9387c1cb337514c6a8b68f9264b4b9cc7c5b714e5` |
+| `s20_w1_review/11-cases/grid/2079.json` | `56239f1776fc75d4d6257d4883231dbb84347608037874ae0d17043277a3ea75` |
+| `s20_w1_review/11-cases/grid/3353.json` | `adc9ef70b7fbc22c7b127ea85febdfaf7793defdf78b61227ebeea4b122e0abd` |
+| `s20_w1_review/11-cases/grid/6420.json` | `c9c3e7efbf57c4bb827c549d68e1cb5fd6786efca5a688fc0e4125e095fc1c57` |
+| `s20_w1_independent/W1a/W1a_coverage_check.zip` | `0259f6429d0ccd7173de928045474cb3c62b51ec098ff44c2ad1b591e47b68e2` |
+| `s20_w1_independent/W1b/w1b_verifier_frozen.zip` | `b31f616bb3a7c619ec7823ccda685307f519edf25208995a7f18612388d5c4cc` |
+| `s20_w1_independent/W1a/priority403.csv` | `09e73a8e84202107d2755336d0915e90c5c249bb4564b60d769548927839ad01` |
+
+### Independent Clean-Room Implementation
+
+From the written mathematical specifications alone (`COVERS.md`, `v3/PROOF.md`,
+`v3/Paths-v2.md`, `37-cases/PROOF.md`, `11-cases/PROOF.md`, `11-cases/PATHS.md`,
+`rows/Grid-rows.md`, `11-cases/grid/Proof.md`, `11-cases/grid/Corner.md`, and the `W1a`
+mathematical brief), without reading or copying any author `.cpp`, `.hpp`, or `.py`
+verification code, we wrote five standalone first-party programs in
+[`packing/resources/web/de-winter-1227-review-2026-12-13/programs/`](../../../packing/resources/web/de-winter-1227-review-2026-12-13/README.md):
+
+1. **`w1_covers.cpp` (C++17, exact `__int128` polynomial arithmetic):** moving-frame
+   polynomial rectangle-subtraction cover prover over $t = \tan(\theta/2) \in [0, 1]$
+   for the base cover, all 28 single-mark displacements used by `W1a`/`W1b`, and all 141
+   auxiliary point sets from `s20_proof/data/{moves,racks*}.txt`, in both red and
+   quarter-turned blue orientations.
+2. **`w1b_geom.hpp` and `w1b_verify.cpp` (C++17, exact `__int128`):** standalone
+   outer-polygon kernel (outward floor/ceil unit-box crossing hulls, exact rational
+   half-angle grids `32..512` including the piecewise-linear nonuniform map for
+   `120/240/480`, exact $O(g)$-per-bin source-projection caching cross-checked against
+   brute-force $O(g^2)$ contraction, unit and variable chord sweeps, displaced-mark
+   disjunctions, five-tile path terminals with all three offset tests, coordinate/gap/
+   angle splits, grid refinements, and `Q` extrema export) that verifies elimination
+   certificates starting strictly from the raw assigned marks, with zero imported
+   enclosures.
+3. **`w1a_coverage.cpp` (C++17, exact `__int128`):** standalone $D_4$ orbit census
+   (explicit enumeration cross-checked against Burnside’s lemma), single-color outer
+   profiles on $g = 20$ for all 231 red masks (blue by exact quarter-turn), exhaustive
+   MRV perfect-matching enumeration across all 6,787 canonical representatives with zero
+   stabilizer pruning, and a five-stage sound outer-enclosure filter (`Stage A` through
+   `Stage E`: `g = 10, 20, 32, 64` with chord sweeps, displaced-mark disjunctions, and
+   depth-3 coordinate bisection) compared against $L$ only after enumeration completes.
+4. **`w1_grid_corner.py` (CPython 3.14.7 `-I`, standard library `fractions.Fraction` and
+   `math.isqrt` only):** standalone verifier for the four coupled grid rows (`1608`,
+   `2079`, `3353`, `6420`) and corner row `6431`, consuming solely our own
+   `w1b_verify.cpp`-regenerated `Q` enclosures.
+
+All three C++17 binaries compiled cleanly with Apple Clang (`arm64`) under both
+`-std=c++17 -O3 -Wall -Wextra` (zero warnings) and
+`-std=c++17 -O2 -g -fsanitize=undefined,address` (`out/w1_ubsan_smoke.log`, exit 0, zero
+sanitizer findings across covers, `W1a` census/positive control/30 reps, all 10 `W1b`
+tamper controls, `v3` rows `464/5063/5326/5782`, and `37-cases` row `3102`).
+
+### Clean-Room Verdicts Across Every Component
+
+| Component | Clean-room verdict | Key metrics & receipts | Wall / User CPU (`-O3`) |
+| --- | --- | --- | --- |
+| **W3 Covers** (`w1_covers.cpp`) | **PASS (100%)** | Base red & blue pass (`16` & `9` intervals); **28/28** displaced red & blue pass; **141/141** auxiliary sets from `s20_proof/data/` red & blue pass (`max_depth = 9`); `out/w1_covers_receipt.json` | `0.49 s` / `0.49 s` |
+| **W1a Assignment Coverage** (`w1a_coverage.cpp`) | **PASS ($A \subseteq U_{\text{ours}} \subseteq P_{403} \subseteq L$)** | 53,361 pairs $\to$ **6,787** $D_4$ reps (`1:3, 2:11, 4:212, 8:6561`, Burnside equal), zero stabilizer pruning; `Stage A` `44,108` $\to$ `B` `7,407` $\to$ `C` `1,681` $\to$ `D` `578` $\to$ `E` **`161` survivors across `134` reps** (`125` in `v3`, `25` in `37-cases`, `11` in `11-cases`); **161/161** in $L$ and in `priority403.csv` (`0` outside $L$); `out/w1a_coverage_receipt.json` | `79.3 s` / `9.45 min` |
+| **W1b `v3` Priority & W1a Survivors** (`w1b_verify.cpp`) | **PASS (366/366 & 125/125)** | All **366/366** `v3` rows of `priority403.csv` eliminated (`349` strict exact-step, `9` early-empty via sound rounding, `8` closed within $\le 3$ sound sweeps; all 7 `v3` split rows `7/7` strict); all **125/125** `v3` rows of $U_{\text{ours}}$ eliminated (`120` strict, `3` early-empty, `2` extra-sweep); `out/w1b_v3_priority403_receipt.json`, `out/w1b_v3_ours161_receipt.json` | `73.9 s` / `3.11 min` |
+| **W1b `37-cases`** (`w1b_verify.cpp`) | **PASS (26/26 strict)** | **26/26** eliminated strictly (zero failures, zero no-ops); `out/w1b_37cases_receipt.json` | `53.8 s` / `3.39 min` |
+| **W1b `11-cases`** (`w1b_verify.cpp`) | **PASS (11/11 strict)** | **11/11** strict (zero failures, zero no-ops): 6 closed geometrically/by paths (`3385, 5046, 5619, 6543, 6723, 6741`) and 5 regenerated `Q` enclosures exported (`1608, 2079, 3353, 6420, 6431`); `out/w1b_11cases_receipt.json` | `132.2 s` / `8.68 min` |
+| **W2 Grid Closures** (`w1_grid_corner.py`) | **PASS (4/4 cases, 289/289 Farkas)** | On our own `Q` exports: all B1 premises hold; **1,024/1,024** tridiagonal Schur-pivot matrices positive-definite; **76,606** inequalities regenerated with exact SHA-256 `0877c690033850e8f25dfd6d1f6015f777b64575cdfc368809ae84d59cc50037` matching `rows/Grid-rows.md`; **289/289** positive-integer Farkas contradictions pass (`64 + 96 + 48 + 81`, 4,233 entries); `out/w1_grid_corner_receipt.json` | `1.9 s` / `1.8 s` |
+| **W4 Corner 6431** (`w1_grid_corner.py`) | **PASS (both frames)** | On our own `6431` `Q` export: derived transposition relabelling `per` swapping `7 <-> 9`; **25/25** analytic inequalities certified in exact rational/Taylor bounds; all table, pose, 5-strip, and horizontal-chain bounds pass in **both** frames (untransposed $Y_9 \le 0.350054$, $Y_2 \ge -0.000509$; transposed $Y_9 \le 0.349860$, $Y_2 \ge -0.001025$; $x_6 < 2.070$ exception does not arise in either frame); confirms A3 ($0.3501 < 0.433 \ll 0.701$); `out/w1_grid_corner_receipt.json` | (included above) |
+| **Total clean-room `-O3` proof run** | **COMPLETE** | End-to-end independent clean-room proof of $s(20) = 5$ (plus `9.2` CPU-min UBSan/ASan smoke test, `33.9` CPU-min total) | **`~5.7 min` / `~24.7 min`** |
+
+### Positive, Negative, and Tamper Controls (42/42 Refused, 1/1 Positive Survived)
+
+Every control ran on the clean-room verifiers and matched its required outcome:
+
+| Suite | Controls | Result |
+| --- | --- | --- |
+| Covers (`w1_covers.cpp`) | 22 single-mark deletions; shrunk tile (`999/1000`); enlarged board (`5001/1000`); mark `(2, 0.9)` moved to `(2.2, 0.9)` | **25/25 REFUSED** |
+| Coverage (`w1a_coverage.cpp`) | Positive control: explicit 20-square $4 \times 5$ packing at side `5.0000001` (20 distinct nearest red & blue marks, zero other-mark violations); negative control: drop 1 survivor from $L$ | **1/1 SURVIVED**; **1/1 REFUSED** (`outside_L = 1`) |
+| Certificates (`w1b_verify.cpp`, `C1`–`C10`) | Truncated `v3` row 1 (`C1`); wrong target tile (`C2`); trailing token (`C3`); missing split child on row 5063 (`C4`); corrupted path tile (`C5`); missing gap children on row 5782 (`C6`); premature `E` on row 3102 (`C7`); tampered path tile on row 3324 (`C8`); `Q` disallowed (`C9`); non-increasing `T` partition (`C10`) | **10/10 REFUSED** (`out/w1b_controls_receipt.json`) |
+| Grid & Corner (`w1_grid_corner.py`) | Grid `6420`: drop strict row (`GC1`), zero weight (`GC2`), enlarge box (`GC3`); Corner `6431`: push $Y_9 > 0.701$ (`CC1`), push $Y_2 < -0.016$ (`CC2`), activate bin 110 on tile 7 with $a_{\max} = 1 > 0.16$ in transposed frame (`CC3`) | **6/6 REFUSED** (`out/w1_grid_corner_receipt.json`) |
+
+### Resolution of Author Questions (`A1`–`A4`) and Updated Verdict
+
+- **A1 & A2:** Answered by the author’s 13 December supplement (`c55e2ef7`, dedicated
+  `safe` regression test and `Obstacles.md` derivation) and bypassed entirely by our
+  clean-room `__int128` verifier, which uses neither `safe` nor `contacts::forbid`.
+- **A3:** Independently confirmed on our regenerated `6431` enclosure: $\max Y_9$ is
+  `0.350054` (untransposed) and `0.349860` (transposed), well below `0.433` and `0.701`.
+- **A4:** Independently closed by `w1_grid_corner.py`, which regenerates all 76,606 rows
+  solely from `rows/Grid-rows.md` and our own `Q` exports and reproduces the exact
+  SHA-256 digest `0877c690...c50037`.
+- **Updated verdict on $s(20) = 5$ (`T-397`, `S5`):** **Confirmed, independently
+  re-implemented clean-room (`V3/C3`).** Together with the trivial $4 \times 5$ grid
+  upper bound ($s(20) \le 5$), every logical and computational step — base and 28
+  displaced covers (plus all 141 auxiliary covers), $D_4$ orbit census, exhaustive
+  matching enumeration without stabilizer pruning
+  ($A \subseteq U_{\text{ours}} \subseteq
+  P_{403} \subseteq L$), elimination of all 161/161 clean-room W1a survivors and all
+  403/403 priority assignments (including all 26 `37-cases` and all 11 `11-cases`),
+  independent regeneration of all five `Q` enclosures, all 1,024 grid matrices and 289
+  Farkas contradictions, and both coordinate frames of corner row 6431 — is now
+  independently verified clean-room with zero remaining blockers.
+  All 16 pre-existing frozen digests in `frozen/*-digests.txt` remain untouched and pass
+  `16/16`. Registration and promotion of `T-397` from `V0/C1` to `V3/C3` (and moving
+  `packing/frontier/n-020.md` from `open` to `proved`) belong to the separate import
+  lane.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

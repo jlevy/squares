@@ -1,0 +1,16 @@
+{
+  "positive_control_survived": true,
+  "census": {"masks": 231, "pairs": 53361, "reps": 6787, "burnside": 6787},
+  "reps_checked": 6787,
+  "stages": {
+    "A": {"survivors": 44108, "wall_sec": 2.69394},
+    "B": {"survivors": 7407, "wall_sec": 21.8189},
+    "C": {"survivors": 1681, "wall_sec": 14.1551},
+    "D": {"survivors": 578, "wall_sec": 20.8036},
+    "E": {"survivors": 161, "wall_sec": 19.2633}
+  },
+  "unique_surviving_reps": 134,
+  "in_pinned_8400": 161,
+  "outside_pinned_8400": 0,
+  "total_wall_sec": 78.9423
+}
