@@ -279,9 +279,9 @@ GOLDEN_UNSTABLE = {
         270,
         # 272 and 292 joined on 18 November 2026 with Polkovskyi's certificates there
         # (T-322, T-323). 273 left on 7 December 2026 (think-kfx0): Evan Daniel's
-        # issue-1135 certificate there (T-353) is stable across tolerances.
+        # issue-1135 certificate there (T-353) is stable across tolerances. 292 left on
+        # 15 December 2026 (Wave 3 Stage 5A, T-407, #1243): stable across tolerances.
         272,
-        292,
         293,
         # 295 joined on 7 December 2026 with T-370's issue-1037 certificate (think-36ui).
         295,
@@ -296,6 +296,8 @@ GOLDEN_UNSTABLE = {
         304,
         305,
         307,
+        # 308 joined on 15 December 2026 (Wave 3 Stage 5A, T-409, #1243).
+        308,
     ],
 }
 

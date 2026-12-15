@@ -615,12 +615,12 @@ def test_a_line_about_a_few_counts_prints_each_bound_where_the_line_stays_brief(
 ) -> None:
     """Two bounds fit in a current line. Supersession prose can push the same two
     beyond the brief limit, as T-174's at 132 did until 11 November 2026; since T-292
-    superseded it there and T-354 superseded T-221 at 308 on 7 December 2026, the
+    superseded it there and T-409 superseded T-354 at 308 on 15 December 2026, the
     shorter clause leaves both bounds printed. T-151's nine counts stay elided (review A,
     A8)."""
     lines, _ = run(capsys, ["--ids", "T-141", "T-151", "--date", "2026-10-14", "--all"])
     assert lines[1].startswith(
-        "s(132) ≤ 11.98569, s(308) ≤ 17.99827 (verified), since superseded by T-292 and T-354"
+        "s(132) ≤ 11.98569, s(308) ≤ 17.99827 (verified), since superseded by T-292 and T-409"
     )
     assert len(ra.before_link(lines[1])) <= ra.BRIEF_LIMIT
     assert lines[2].startswith("s(n) ≤ … at 9 counts, n = 176\u2013305 (verified), since ")
@@ -804,12 +804,13 @@ def test_a_new_best_credits_the_case_records_finder_and_improver(
     own source, and names Polkovskyi by his full name, not the handle the case keeps.
     T-320 left 268 in the pass of 20 November 2026 (T-331), so T-314 at 147, Roberto Ono's
     packing as he improved it, stands in for it. T-318 left 260 in the pass of 7 December
-    2026 (T-369), leaving T-314, T-319, and T-323."""
+    2026 (T-369), and T-323 left 292 in the pass of 15 December 2026 (T-407), leaving T-314
+    and T-319."""
     lines, _ = run(
         capsys,
         [
             "--ids",
-            *("T-314", "T-319", "T-323"),
+            *("T-314", "T-319"),
             "--date",
             "2026-11-18",
             "--min-significance",
@@ -820,7 +821,6 @@ def test_a_new_best_credits_the_case_records_finder_and_improver(
     polkovskyi = "improved by Mykhailo Polkovskyi https://"
     assert credited["T-319"].startswith(f"Joost de Winter, {polkovskyi}")
     assert credited["T-314"].startswith(f"Roberto Ono, {polkovskyi}")
-    assert credited["T-323"].startswith(f"Joost de Winter, {polkovskyi}")
     # The register's own credit line still credits the source's author first.
     finders, _after = ra.credit_parts(ra.credit_text(records.results["T-319"], records.sources))
     assert finders == ["Polkovskyi"]

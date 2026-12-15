@@ -47,10 +47,10 @@ GOLDEN_BY_CORPUS: dict[str, tuple[int, int, list[int]]] = {
     "n=1..100": (86, 13, [40]),
     "n=1..200": (182, 17, [40]),
     # The adoption of 7 December 2026 (think-kfx0) moved 308 to Evan Daniel's issue-1135
-    # packing (T-354), which had no single translating square; Wave 3 (#1243, T-409)
-    # replaced 308 with a smaller packing with 65 movable squares, and Wave 4 (#1260,
-    # T-423) proved Ellsworth's n = 28 packing locally rigid, leaving only n = 40
-    # undetermined.
+    # packing (T-354), which had no single translating square; T-409 (15 December 2026,
+    # #1243) replaced T-354 with a packing having 65 movable squares, returning 308 to
+    # not-rigid, and Wave 4 (#1260, T-423) proved Ellsworth's n = 28 packing locally
+    # rigid, leaving only n = 40 undetermined.
     "n=1..324": (302, 21, [40]),
 }
 

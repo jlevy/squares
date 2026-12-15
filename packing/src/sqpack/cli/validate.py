@@ -376,6 +376,9 @@ SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
     "n=1..200": (70, 509, 182, 2427),
     "n=1..324": (129, 2142, 302, 7846),
 }
+# T-409 (15 December 2026, #1243) replaced T-354 at 308 and has 65 movable squares, and
+# T-423 (15 December 2026, #1260) proved Ellsworth's n = 28 packing locally rigid, so no
+# count remains undetermined by a translation-screen miss.
 UNDETERMINED_BY_MISS = ()
 #: The cases the two sampled sweeps re-derive on every pull request, computed here from
 #: the same constant the tools compute it from rather than re-typed. `sqpack.cli.validate`
