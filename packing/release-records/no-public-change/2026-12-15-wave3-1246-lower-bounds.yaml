@@ -58,7 +58,8 @@ reason: >-
   Wave 3 Stage 5B registration of T-403 (#1246, Joost de Winter's 220 strict lower
   bounds below 325, V3/C3, S4, News), Stage 7 closing replies in result-requests.yaml
   (#1214, #1218, #1223, #1245, #1249), measured HTML byte-budget adjustments in
-  site_urls.py (cases/19.html, cases/268.html, result/t-233.html, result/t-403.html),
+  site_urls.py (cases/19.html, cases/211.html, cases/268.html, cases/307.html,
+  result/t-233.html, result/t-403.html),
   and Flowmark line-start operator unescaping in render_case_pages.py's plain_bound.
   Touches no n = 11 content and changes no paper methods, tables, figures, or PDF
   layout. Via devtools.compare_paper_renders against origin/main (f98f7d053c) with

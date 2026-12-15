@@ -122,6 +122,26 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "choice, leaving 46,280 bytes of headroom; its timing was not re-measured."
         ),
     ),
+    "cases/211.html": (
+        345_000,
+        (
+            "Full house history plus the T-403 (#1246) lower-bound section and typeset "
+            "general bound; prepared HTML measures 303,255 bytes locally on 15 December "
+            "2026, past the 300,000 record ceiling. The ceiling moves to 345,000 as a "
+            "measured choice, leaving 41,745 bytes of headroom for one more adoption; its "
+            "timing was not re-measured."
+        ),
+    ),
+    "cases/307.html": (
+        345_000,
+        (
+            "Full house history plus the T-403 (#1246) lower-bound section and typeset "
+            "general bound; prepared HTML measures 302,473 bytes locally on 15 December "
+            "2026, past the 300,000 record ceiling. The ceiling moves to 345,000 as a "
+            "measured choice, leaving 42,527 bytes of headroom for one more adoption; its "
+            "timing was not re-measured."
+        ),
+    ),
     "cases/237.html": (
         340_000,
         (
