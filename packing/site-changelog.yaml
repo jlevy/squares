@@ -6,6 +6,68 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: de-winter-1227-s20-optimality-reported
+    date: '2026-12-13'
+    title: Joost de Winter Reports Computer-Assisted Optimality Proof for s(20) = 5 (T-397)
+    significance:
+      score: 5
+      rationale: >-
+        Registers Joost de Winter's computer-assisted optimality claim for twenty unit
+        squares (s(20) = 5, T-397, #1227) at V0/C1 on the reported lane without changing
+        the verified lower bound (T-374): closes the 0.08726 gap above 4.91274373 to meet
+        the trivial 5 × 4 grid and completes the k = 5 member of s(k² − 5) = k alongside
+        V0/C1 T-382 (k = 6) and T-298 (k ≥ 7). Held at V0/C1 pending clean-room
+        re-implementation of the C++ enclosure kernels (finding F7).
+    topics: [optimality, verification]
+    categories: [records]
+    pull_requests: [1244]
+    issues: [1227]
+    result_ids: [T-397]
+    summary: >-
+      [Joost de Winter](packing/contributors/people/joost-de-winter.md) reported a
+      computer-assisted optimality proof showing s(20) = 5 (`T-397`, #1227), recorded at
+      `V0/C1` on the reported lane while the verified lower bound remains `T-374`.
+    details: >-
+      The MIT-licensed `s20_proof` package combines exact point covers, an orbit census,
+      native C++ screens and enclosures, and sixteen geometric closures. The blind stage 4
+      mathematical review independently checked the exact-rational setup and replayed the
+      C++ binaries with zero blocking defects, while holding confirmation at `V0/C1`
+      because the core C++ enclosure kernels were read and replayed rather than
+      independently re-implemented (finding F7).
+    references:
+      - label: Blind stage 4 mathematical review (13 December 2026)
+        target: docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+  - id: karakus-1228-half-integer-lower-bounds
+    date: '2026-12-13'
+    title: Hakan Karakuş Proves Half-Integer Lower-Bound Family and 39 Verified Improvements (T-395)
+    significance:
+      score: 4
+      rationale: >-
+        Establishes the sharp infinite lower-bound family s(k² + k − 5) exceeding k + 1/2
+        for every integer k ≥ 6 (with W(6.5) = 25/4 attained by the 6 × 6 grid at s(37)
+        exceeding 13/2) plus the k ≥ 16 strengthening L + 1/(84L), raising both verified
+        and reported lower bounds across 39 open counts in 1..324 (lifting 24 counts
+        cleanly above unverified T-180 / T-388) with blind stage 4 review confirmation
+        (T-395).
+    topics: [lower-bound, verification]
+    categories: [records]
+    pull_requests: [1244]
+    issues: [1228]
+    result_ids: [T-395]
+    summary: >-
+      [Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved the infinite
+      half-integer lower-bound family s(k² + k − 5) > k + 1/2 for every k ≥ 6 — including
+      sharp s(37) > 13/2 — plus L + 1/(84L) for k ≥ 16, raising verified lower bounds at
+      39 open counts from 37 through 304 (`T-395`, #1228, `S4`).
+    details: >-
+      A reusable periodic corner-and-wall density construction proves that every packing
+      at side k + 1/2 leaves at least 25/4 area uncovered, paired with thirteen finite
+      measures (37 through 127) and 26 derived improvements through 304, lifting 24 open
+      counts cleanly above unverified `T-180` and `T-388`. The blind stage 4 review
+      independently checked the geometric premises and certificates.
+    references:
+      - label: Blind stage 4 mathematical review (13 December 2026)
+        target: docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md
   - id: v0-optimality-and-formalizations-t382-t386
     date: '2026-12-11'
     title: Five Reported Optimality Proofs and Proof-Assistant Formalizations (T-382 to T-386)
@@ -3421,6 +3483,11 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1244
+  title: 'intake: register T-392..T-397 (#1225, #1224/#1219-#1221, #1226, #1228 S4, #1222, #1227 V0/C1 S5)'
+  merged_at: '2026-12-13T22:22:21Z'
+  base_ref: main
+  merge_commit: 30d54c2f91d4452d144f503821e79a949d58f183
 - number: 1190
   title: 'records(V0/C1): register reported optimality claims and formalizations T-382..T-386'
   merged_at: '2026-12-11T00:43:23Z'
@@ -4261,6 +4328,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1244
   - 1190
   - 1160
   - 1157

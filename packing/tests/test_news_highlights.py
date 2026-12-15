@@ -324,34 +324,38 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # PR #1190's 11 December S5 item (T-382..T-386) leads the box, followed by both
-    # 7 December S5 items in frozen (date desc, id asc) order — Karakuş's Lean 4
-    # asymptotic formalization (#1145, #1117) and wlo2's exact optimality proof at
-    # n = 27 (T-367, #1157, #1130). Newer S5 items have moved T-245 and T-194 off the
-    # homepage; the archive keeps them.
+    # PR #1244's 13 December S5 item (T-397) leads the box, followed by PR #1190's
+    # 11 December S5 item (T-382..T-386) and Karakuş's 7 December Lean 4 asymptotic
+    # formalization (#1145, #1117). Newer S5 items have moved T-367, T-245 and T-194
+    # off the homepage; the archive keeps them.
     cards = _cards(news_highlights.render(document))
+    archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
+        "de-winter-1227-s20-optimality-reported",
         "v0-optimality-and-formalizations-t382-t386",
         "karakus-asymptotic-waste-and-deficiency-lean",
-        "wlo2-s27-exact-optimality",
     ]
+    top = cards["de-winter-1227-s20-optimality-reported"]
+    assert 'datetime="2026-12-13"' in top
+    assert "T-397" in top
+    assert "V0/C1" in top
     newest = cards["v0-optimality-and-formalizations-t382-t386"]
     assert 'datetime="2026-12-11"' in newest
     assert "T-382" in newest
     assert "V0/C1" in newest
-    lead = cards["wlo2-s27-exact-optimality"]
+    lead = archive_cards["wlo2-s27-exact-optimality"]
     assert 'datetime="2026-12-07"' in lead
     assert "T-367" in lead
     assert "V3/C3" in lead
     assert 'href="https://squaremath.org/results.html#t-367"' in lead
     assert 'datetime="2026-12-07"' in cards["karakus-asymptotic-waste-and-deficiency-lean"]
-    latest = _cards(render_changelog.render_news(document))["jatloe-n12-reported-proof"]
+    latest = archive_cards["jatloe-n12-reported-proof"]
     assert 'datetime="2026-10-25"' in latest
     assert "T-245 remains reported at V0/C0" in latest
     assert "the Lean build has not been replayed" in latest
     assert 'href="https://squaremath.org/result/t-245.html"' in latest
-    card = _cards(render_changelog.render_news(document))["fitzharding-n19-reported-proof"]
+    card = archive_cards["fitzharding-n19-reported-proof"]
     assert 'datetime="2026-10-16"' in card
     assert "V0/C1" in card
     assert "the Lean build has not been replayed here" in card
@@ -374,6 +378,8 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
     document: render_changelog.Document,
 ) -> None:
     expected = {
+        "de-winter-1227-s20-optimality-reported": (("Joost de Winter", "joost-de-winter"),),
+        "karakus-1228-half-integer-lower-bounds": (("Hakan Karakuş", "hakan-karakus"),),
         "wlo2-s27-exact-optimality": (
             ("Frits Göbel", "f-gobel"),
             ("Hiroaki Hosono", "hiroaki-hosono"),
@@ -412,8 +418,9 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
-        assert "wlo2-s27-exact-optimality" in cards
+        assert "de-winter-1227-s20-optimality-reported" in cards
         if every:
+            assert "wlo2-s27-exact-optimality" in cards
             assert "fitzharding-n19-reported-proof" in cards
         for identifier, people in expected.items():
             if identifier not in cards and not every:
