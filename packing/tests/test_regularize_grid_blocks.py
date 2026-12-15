@@ -1,15 +1,18 @@
-"""Tests for the rigid-block 1D X/Y-lattice grid regularizer (`regularize_grid_blocks`)."""
+"""Tests for the Cohesive Gravity 1D-lattice regularizer (`regularize_grid_blocks/2`)."""
 
 from __future__ import annotations
 
 import json
 import math
+import random
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pytest
 
+from devtools import flip_regularization as flip
 from devtools import regularize_grid_blocks as gb
 from devtools import regularize_n1024_batch as batch
 from sqpack.witness import load_witness, validate_witness_document, witness_document
@@ -115,8 +118,8 @@ def _assert_admitted_two_route(
 
 def test_algorithm_and_parameter_validation() -> None:
     """Public metadata matches contract and invalid parameters raise `GridBlocksError`."""
-    assert gb.ALGORITHM == "regularize_grid_blocks/1"
-    assert gb.CREDIT == "Regularized by the Squares Project (regularize_grid_blocks/1)"
+    assert gb.ALGORITHM == "regularize_grid_blocks/2"
+    assert gb.CREDIT == "Regularized by the Squares Project (regularize_grid_blocks/2)"
     witness = _make_canonical_grid(4)
     with pytest.raises(gb.GridBlocksError):
         gb.regularize(witness, near_axis_degrees=0.0)
@@ -250,7 +253,7 @@ def test_wedged_near_axis_square_is_pruned_while_grid_regularizes() -> None:
     assert ev.measures["house_total"] > report["before"]["measures"]["house_total"]
 
 
-@pytest.mark.parametrize("filename", ["n-068.yaml", "n-105.yaml"])
+@pytest.mark.parametrize("filename", ["n-068.yaml", "n-105.yaml", "n-131.yaml"])
 def test_known_best_rational_witnesses(filename: str) -> None:
     """Real rational known-best witnesses regularize cleanly with two-route exact proof."""
     witness = load_witness(KNOWN_BEST / filename, fallback_schema=gb.WITNESS_SCHEMA)
@@ -261,9 +264,10 @@ def test_known_best_rational_witnesses(filename: str) -> None:
     assert ev.measures["house_total"] > report["before"]["measures"]["house_total"]
 
 
-def test_known_best_algebraic_number_field_witness() -> None:
-    """A real `algebraic-number-field` witness (`n = 102`) regularizes cleanly over Q(alpha)."""
-    witness = load_witness(KNOWN_BEST / "n-102.yaml", fallback_schema=gb.WITNESS_SCHEMA)
+@pytest.mark.parametrize("filename", ["n-102.yaml", "n-123.yaml"])
+def test_known_best_algebraic_number_field_witnesses(filename: str) -> None:
+    """Real `algebraic-number-field` witnesses (`n = 102`, `n = 123`) regularize cleanly."""
+    witness = load_witness(KNOWN_BEST / filename, fallback_schema=gb.WITNESS_SCHEMA)
     assert witness["scalar"]["kind"] == "algebraic-number-field"
 
     view, report = gb.regularize(witness)
@@ -273,6 +277,200 @@ def test_known_best_algebraic_number_field_witness() -> None:
     assert ev.measures["near_axis"] == 0
     assert ev.measures["uneven_axis"] < report["before"]["measures"]["uneven_axis"]
     assert ev.measures["house_total"] > report["before"]["measures"]["house_total"]
+    if filename == "n-123.yaml":
+        assert ev.measures["light_axis"] == 0
+        assert ev.measures["uneven_axis"] == 0
+        assert ev.measures["house_total"] == 338
+        assert report["improvement"]["admitted_seam_relocations"] > 0
+
+
+def test_pristine_symmetric_n226_has_zero_movement() -> None:
+    """Pristine symmetric `n = 226` moves zero squares and reports `no-change`."""
+    witness = load_witness(KNOWN_BEST / "n-226.yaml", fallback_schema=gb.WITNESS_SCHEMA)
+    view, report = gb.regularize(witness)
+    assert view is None
+    assert report["status"] == "no-change"
+
+
+def _make_staircase_677_style_witness(*, equalized: bool = False) -> dict[str, Any]:
+    """Build a synthetic `n = 677`-style jagged multi-row staircase with `0.52` row slack.
+
+    Side `s = 7.92`: five bottom rows of 6 unit squares (`30` axis squares) sitting left of
+    a frozen tilted column at `x = 7.22` (left reach `6.52`, leaving `0.52` horizontal slack
+    per row between the left wall and the tilted column while keeping the left half strictly
+    heavier so `flip_regularization` picks one fixed D4 pose across starting offsets).
+    When `equalized=False`, row 0 sits against the tilted column (leaving a `0.52` left wall
+    slit) and rows 1..4 split at staggered columns `1+5, 2+4, 3+3, 4+2`; when `equalized=True`,
+    every row spreads its `0.52` slack evenly across gaps.
+    """
+    side = Fraction(792, 100)
+    slack = Fraction(52, 100)
+    one, zero = Fraction(1), Fraction(0)
+    tilt_c, tilt_s = _pythagorean_rotation(Fraction(1, 3))  # 36.87 deg, support along x = 0.7
+    rows: list[tuple[Fraction, Fraction, Fraction, Fraction]] = []
+    splits = (0, 1, 2, 3, 4)
+    for row_idx, split_col in enumerate(splits):
+        y = HALF + row_idx
+        for col in range(6):
+            if equalized:
+                x = HALF + col + slack * Fraction(col + 1, 7)
+            else:
+                x = HALF + col + (slack if col >= split_col else Fraction(0))
+            rows.append((x, y, one, zero))
+    # Frozen tilted column along the right wall (`x = 7.22`, left reach `7.22 - 0.70 = 6.52`).
+    rows.extend(
+        (Fraction(722, 100), ty, tilt_c, tilt_s)
+        for ty in (Fraction(7, 10), Fraction(21, 10), Fraction(35, 10), Fraction(49, 10))
+    )
+    return _make_rational_witness("W-test-staircase-677-style", side, rows)
+
+
+def _view_centers_float(view: dict[str, Any]) -> np.ndarray:
+    return np.array(
+        [
+            [float(Fraction(sq["center"][0])), float(Fraction(sq["center"][1]))]
+            for sq in view["squares"]
+        ],
+        dtype=float,
+    )
+
+
+def test_staircase_677_style_consolidates_and_is_deterministic() -> None:
+    """Cohesive Gravity consolidates a jagged 0.52-slack staircase deterministically under
+    index permutation, alternate equalized start pose, and D4 symmetry."""
+    base_w = _make_staircase_677_style_witness(equalized=False)
+    view_base, rep_base = gb.regularize(base_w)
+    assert view_base is not None
+    ev_base = _assert_admitted_two_route(base_w, view_base, rep_base)
+    assert ev_base.measures["house_total"] > rep_base["before"]["measures"]["house_total"]
+    assert ev_base.measures["uneven_axis"] < rep_base["before"]["measures"]["uneven_axis"]
+    assert rep_base["improvement"]["per_square_regressions"] == 0
+    xy_base = _view_centers_float(view_base)
+
+    # 1. Exact index-permutation invariance (0.0 diff after unpermuting).
+    rng = random.Random(20261215)
+    perm = list(range(len(base_w["squares"])))
+    rng.shuffle(perm)
+    perm_w = {
+        **base_w,
+        "id": "W-test-staircase-perm",
+        "squares": [
+            {**base_w["squares"][orig_i], "id": new_i + 1} for new_i, orig_i in enumerate(perm)
+        ],
+    }
+    view_perm, rep_perm = gb.regularize(perm_w)
+    assert view_perm is not None
+    _assert_admitted_two_route(perm_w, view_perm, rep_perm)
+    xy_perm = _view_centers_float(view_perm)
+    inv_perm = [0] * len(perm)
+    for new_i, orig_i in enumerate(perm):
+        inv_perm[orig_i] = new_i
+    perm_diff = float(np.max(np.linalg.norm(xy_perm[inv_perm] - xy_base, axis=1)))
+    assert perm_diff == 0.0
+
+    # 2. Alternate equalized starting pose converges to the identical canonical packing.
+    alt_w = _make_staircase_677_style_witness(equalized=True)
+    view_alt, rep_alt = gb.regularize(alt_w)
+    assert view_alt is not None
+    ev_alt = _assert_admitted_two_route(alt_w, view_alt, rep_alt)
+    assert ev_alt.measures == ev_base.measures
+    xy_alt = _view_centers_float(view_alt)
+    alt_diff = float(np.max(np.linalg.norm(xy_alt - xy_base, axis=1)))
+    assert alt_diff < 1e-8
+
+    # 3. D4 invariance: turning the witness by Pose(90, True) yields the identical packing.
+    turn = flip.Pose(rotate=90, flip=True)
+    side_q = Fraction(base_w["side"])
+    turned_squares = []
+    for sq in base_w["squares"]:
+        x0, y0 = Fraction(sq["center"][0]), Fraction(sq["center"][1])
+        c0, s0 = Fraction(sq["basis"][0]), Fraction(sq["basis"][1])
+        tx, ty = turn.point(x0, y0, side_q)
+        # Rotate 90 CCW: (-s, c), then flip across falling diagonal: (-c, s), canonicalize.
+        tc, ts = (c0, -s0) if s0 < 0 else ((s0, c0) if s0 > 0 else (Fraction(1), Fraction(0)))
+        turned_squares.append(
+            {
+                "id": sq["id"],
+                "center": [_literal(tx), _literal(ty)],
+                "basis": [_literal(tc), _literal(ts)],
+            }
+        )
+    turned_w = {**base_w, "id": "W-test-staircase-d4", "squares": turned_squares}
+    view_d4, rep_d4 = gb.regularize(turned_w)
+    assert view_d4 is not None
+    ev_d4 = _assert_admitted_two_route(turned_w, view_d4, rep_d4)
+    assert ev_d4.measures == ev_base.measures
+    inv_turn = turn.inverse()
+    xy_d4_back = np.array(
+        [
+            [
+                float(
+                    inv_turn.point(
+                        Fraction(sq["center"][0]), Fraction(sq["center"][1]), side_q
+                    )[0]
+                ),
+                float(
+                    inv_turn.point(
+                        Fraction(sq["center"][0]), Fraction(sq["center"][1]), side_q
+                    )[1]
+                ),
+            ]
+            for sq in view_d4["squares"]
+        ],
+        dtype=float,
+    )
+    d4_diff = float(np.max(np.linalg.norm(xy_d4_back - xy_base, axis=1)))
+    assert d4_diff < 1e-8
+
+
+def test_analytic_center_tiebreak_centers_wall_free_floating_group() -> None:
+    """A wall-free floating axis square trapped between frozen tilted barriers is placed at
+    its unique analytic center independent of initial offset."""
+    one, zero = Fraction(1), Fraction(0)
+    tilt_c, tilt_s = _pythagorean_rotation(
+        Fraction(1, 3)
+    )  # (4/5, 3/5), support along x/y = 0.7
+    side = Fraction(8)
+
+    def _build(float_x: Fraction) -> dict[str, Any]:
+        # Lower-left slack 2x2 grid (provides strict house_total gain) + a floating axis
+        # square trapped between four frozen tilted barriers around (5, 5) with 0.4 horizontal
+        # corridor `[4.8, 5.2]` and 0.4 vertical corridor `[4.8, 5.2]`.
+        rows = [
+            (HALF + Fraction(1, 20), HALF + Fraction(1, 20), one, zero),
+            (Fraction(16, 10), HALF + Fraction(1, 20), one, zero),
+            (HALF + Fraction(1, 20), Fraction(16, 10), one, zero),
+            (Fraction(162, 100), Fraction(162, 100), one, zero),
+            # Floating wall-free axis square (index 4)
+            (float_x, Fraction(5), one, zero),
+            # Four frozen tilted barriers around (5, 5) with axis support 0.7 + 0.5 = 1.2:
+            # left barrier at x=3.6 -> x >= 4.8; right barrier at x=6.4 -> x <= 5.2;
+            # bottom barrier at y=3.6 -> y >= 4.8; top barrier at y=6.4 -> y <= 5.2.
+            (Fraction(36, 10), Fraction(5), tilt_c, tilt_s),
+            (Fraction(64, 10), Fraction(5), tilt_c, tilt_s),
+            (Fraction(5), Fraction(36, 10), tilt_c, tilt_s),
+            (Fraction(5), Fraction(64, 10), tilt_c, tilt_s),
+        ]
+        return _make_rational_witness("W-test-floating-ac", side, rows)
+
+    w_left = _build(Fraction(485, 100))
+    w_right = _build(Fraction(515, 100))
+    v_left, r_left = gb.regularize(w_left)
+    v_right, r_right = gb.regularize(w_right)
+    assert v_left is not None
+    assert v_right is not None
+    _assert_admitted_two_route(w_left, v_left, r_left)
+    _assert_admitted_two_route(w_right, v_right, r_right)
+    assert r_left["blocks"]["analytic_center_tiebreak"] is True
+    assert r_right["blocks"]["analytic_center_tiebreak"] is True
+    x_l = float(Fraction(v_left["squares"][4]["center"][0]))
+    x_r = float(Fraction(v_right["squares"][4]["center"][0]))
+    # Unique strictly convex analytic center inside [4.8, 5.2] (including container walls
+    # [0.5, 7.5], which shift the log-barrier optimum by ~-0.0035 from 5.0): identical
+    # regardless of whether the floating square starts near the left or right barrier.
+    assert 4.95 < x_l < 5.05
+    assert 4.95 < x_r < 5.05
+    assert abs(x_l - x_r) < 1e-8
 
 
 def test_cli_smoke_and_output_guard(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
