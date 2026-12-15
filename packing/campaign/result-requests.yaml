@@ -44802,7 +44802,7 @@ issues:
       would close the case. The issue asks for independent review of the C++ geometric
       reductions and names GPT-6.3 Astra (OpenAI) for the proof and software and Claude
       (Anthropic) for the replay and audit.
-    read_through: '2026-12-13T23:06:12Z'
+    read_through: '2026-12-15T19:00:00Z'
     results:
     - key: n20-optimality
       claim: >-
@@ -44817,7 +44817,6 @@ issues:
       source: body
       register:
       - T-397
-      bead: think-ck36
     beads: [think-uu1r, think-ck36, think-65z0, think-4wb2, think-xja2]
     answer_bead: think-uu1r
     replies:
@@ -44846,7 +44845,18 @@ issues:
         status: incomplete
         position: current
       beads: [think-ck36, think-65z0, think-4wb2, think-xja2]
-    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    - url: https://github.com/jlevy/squares/issues/1227#issuecomment-7744554863
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n20-optimality
+        id: T-397
+        verification: V3
+        confirmation: C3
+        status: reviewed
+        position: current
+    close_when: T-397 (V3/C3, S5) merges to main, deploys, and the owner posts the closing Stage 7 reply on GitHub.
     notes: >-
       Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
       issue has no comments and carries the intake and n-20 labels. Source pin:
@@ -44969,6 +44979,15 @@ issues:
       JoostdeWinter/square-packing@6fa79e03f995007d9d2aeb22895b0d23514a2b66/s20_w3_replay,
       a JavaScript/BigInt replay for W3. Both folders are pinned, not retained, and
       nothing in either was executed or reviewed here (think-ck36, think-uu1r).
+
+      Read on 15 December: three further author comments on 14 December
+      (#issuecomment-7705010684, #issuecomment-7705028691, #issuecomment-7706496453)
+      supplying the W1-W4 specification and certificate packages pinned at
+      JoostdeWinter/square-packing@b08122894e1d09341ef4ee4f6822236aba6105f9 (identical at
+      2ee1f4d0 and 26cae561). On 15 December, the independent Gemini W1-W4 clean-room
+      addendum (PR #1266, reply #issuecomment-7744554863) closed major finding F7 and all
+      four held work items (think-ck36, think-65z0, think-4wb2, think-xja2), promoting
+      T-397 from V0/C1 to V3/C3 and closing open case n = 20.
   - number: 1228
     title: 'improved lower bound s(37) > 6.5 and a general result'
     author: Hakkush-07
@@ -45614,7 +45633,8 @@ issues:
     title: 'Strict lower bounds for 220 counts below 325'
     author: JoostdeWinter
     opened: '2026-12-14'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -45660,6 +45680,17 @@ issues:
       reported:
       - result: lower-bounds-220-below-325
         status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1246#issuecomment-7744711620
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: lower-bounds-220-below-325
+        id: T-403
+        verification: V3
+        confirmation: C3
+        status: recorded
+        position: current
     close_when: >-
       T-403 (V3/C3, S4) merges to main, deploys, and the owner posts the closing Stage 7
       reply on GitHub.
@@ -45894,3 +45925,176 @@ issues:
       ZIPs totalling 118.29 MiB kept external under OR-18). Stage 4 review:
       docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md (PR #1252,
       clean-room receipts in web/de-winter-1247-1248-review-2026-12-14/).
+  - number: 1253
+    title: 's(17) = Bidwell’s side and a closed six-ball of optimal packings: registration request'
+    author: DrTorkal
+    opened: '2026-12-15'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      DrTorkal (pseudonym) submits a self-contained proof archive
+      (DrTorkal-s17-submission.zip, SHA-256 03638301...280314, embedded Git bundle commit
+      a4f58d0e, no licence specified per F2) establishing s(17) = L at Bidwell’s degree-18
+      algebraic side (Main Claim E, T-417, V3/C3, S5, closing open case n = 17), exact
+      classification of all optimal packings as a closed six-ball D^6 modulo D_4 x S_17
+      (Claim C, T-418, V3/C3, S3), 560(S - L) steep-tilt stability on [L, 4.676] and
+      exchange barrier past 4.676 (Claim D, T-419, V3/C3, S3), and Gal(S/Q) = S_18
+      non-solvability by radicals (Claim G, T-420, V3/C3, S2). OpenAI Codex (GPT-6.3 Astra)
+      authorship with zero human audit disclosed; all four claims independently confirmed
+      clean-room by Gemini in
+      docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md and its W1
+      addendum (PRs #1258, #1259).
+    read_through: '2026-12-15T19:00:00Z'
+    results:
+    - key: s17-optimality
+      claim: >-
+        s(17) = L (Bidwell’s exact degree-18 algebraic side) via a 23-cell cover at 4.676,
+        integer polygon exclusions, 7-split capture, local reductions, and four-angle
+        strict concavity proof; proposed as a simplification of T-153 with no priority claim
+        against Bidwell, Overbeck, or Fitzharding.
+      source: body
+      register:
+      - T-417
+    - key: s17-six-ball
+      claim: >-
+        Exact classification of all optimal n = 17 packings at S = L modulo D_4 x S_17 as a
+        closed six-dimensional ball D^6 (including exact corner-lift formula tau).
+      source: body
+      register:
+      - T-418
+    - key: s17-stability-barrier
+      claim: >-
+        560(S - L) steep-tilt stability on [L, 4.676] and continuous reconfiguration
+        exchange barrier strictly past side 4.676 separating all 8 * 17! labelled components.
+      source: body
+      register:
+      - T-419
+    - key: s17-galois-s18
+      claim: >-
+        Bidwell’s degree-18 minimal polynomial for s(17) has Galois group Gal(S/Q) = S_18
+        over Q, ruling out radical expressions for L.
+      source: body
+      register:
+      - T-420
+    beads: []
+    answer_bead: think-ykt7
+    replies: []
+    close_when: >-
+      T-417..T-420 (all V3/C3, with S5 News card for T-417) merge to main, deploy, and the
+      owner posts the closing Stage 7 reply on GitHub.
+    notes: >-
+      DrTorkal-s17-submission.zip (542,843 bytes, SHA-256
+      03638301510bde0e510347405dfdab6f906c418787c36148c692ef9496280314, bundle commit
+      a4f58d0e69674085e8bf45e6e01d1c2432b54863, 58 files) has no licence specified (F2), so
+      zero third-party bytes are retained in Git. Stage 4 review and W1 clean-room addendum:
+      docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md (PRs #1258,
+      #1259; receipts in web/drtorkal-1253-review-2026-12-15/). Comment 1 by JoostdeWinter
+      on n = 10 reconfiguration is out of scope (F10) and tracked separately.
+  - number: 1260
+    title: 's(28) > 5.74608 by an integer rectangle measure, plus local isolation of the Ellsworth packing: registration request'
+    author: Gold14526
+    opened: '2026-12-15'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Gold14526 submits squares28-proof.zip (200,854 bytes, SHA-256 57a3a0b0...083415, no
+      licence covering newly authored files per F3) and squares28.pdf (SHA-256
+      c85f3d04...1fcb6e83d) proving Claim A s(28) > 35913/6250 = 5.74608 (T-422, V3/C3, S2,
+      raising both lower lanes above T-403’s 5.74559) and Claim B simultaneous-motion local
+      isolation of David Ellsworth’s n = 28 packing at fixed side L_* across five explicit
+      neighbourhoods (T-423, V3/C3, S2, upgrading n-028.md rigidity to verified
+      locally-rigid). OpenAI ChatGPT/Codex assistance disclosed; both claims independently
+      confirmed clean-room by Gemini in
+      docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md (PR
+      #1263).
+    read_through: '2026-12-15T19:00:00Z'
+    results:
+    - key: n28-lower-35913-6250
+      claim: >-
+        s(28) > 35913/6250 = 5.74608 for unrestricted 28-square packing via a D_4-symmetric
+        integer rectangle measure (3,074 rows completing to 7,068 distinct rectangles, total
+        mass 27.9999756056808 < 28).
+      source: body
+      register:
+      - T-422
+    - key: n28-ellsworth-local-isolation
+      claim: >-
+        Exact algebraic reconstruction and simultaneous-motion local isolation of David
+        Ellsworth’s n = 28 packing at fixed side L_* across five explicit neighbourhoods
+        (including |v_ix|, |v_iy| <= 0.030 and |tan delta_i| <= 0.020 modulo quarter turns).
+      source: body
+      register:
+      - T-423
+    beads: []
+    answer_bead: think-ykt7
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1260#issuecomment-7742052940
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n28-lower-35913-6250
+        status: reviewed
+      - result: n28-ellsworth-local-isolation
+        status: reviewed
+    close_when: >-
+      T-422 and T-423 (both V3/C3, S2) merge to main, deploy, and the owner posts the
+      closing Stage 7 reply on GitHub.
+    notes: >-
+      squares28-proof.zip (SHA-256 57a3a0b09ea1de3113eb4d18f977b99ef7b0db490d2c07545cdbcac1de083415,
+      n28/lower/rectangles.txt SHA-256 b4356e88712c71b77677a7bf20fa42c3714c05d900059d95c72734547bac2dc9)
+      has no licence covering newly authored files (F3), so zero third-party bytes are
+      retained in Git. Stage 4 review:
+      docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md (PR
+      #1263; receipts in web/gold14526-1260-review-2026-12-15/).
+  - number: 1261
+    title: 's(190) = 14 (Lean 4 formal proof): registration request'
+    author: pj-mathematician
+    opened: '2026-12-15'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Poojan Vachharajani (pj-mathematician) submits a Lean 4.36.0 proof of s(190) = 14
+      (pj-mathematician/square-packing-proofs@3a9d0641, v1.0.0, Apache-2.0, Zenodo DOI
+      10.5281/zenodo.25241145 / 25241146), closing open case n = 190 and establishing the
+      k = 14 instance of s(k^2 - 6) = k (T-421, V3/C3, S5). Discloses Anthropic Claude
+      Fable 5.2 and OpenAI GPT-6.2 Astra assistance; mathematical optimality s(190) = 14
+      independently confirmed clean-room in exact __int128 C++17 (47,854,861 boxes, 91.82 s
+      wall) with full 71,814-file Lean static/closure/custody audit by Gemini in
+      docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md (PR #1265);
+      ~2,000 CPU-h Lean 4.36.0 kernel replay tracked under think-6ojx.
+    read_through: '2026-12-15T19:00:00Z'
+    results:
+    - key: s190-optimality
+      claim: >-
+        s(190) = 14 for unrestricted 190-square packing via a D_4-symmetric weighted-area
+        measure on [0, 14]^2 (4,549 seed codes, total mass 189,851,368,724 < 190 *
+        999,219,331) and the 14 x 14 grid, formalized as SqPack.isOptimal_190 in Lean
+        4.36.0.
+      source: body
+      register:
+      - T-421
+      bead: think-6ojx
+    beads: [think-6ojx]
+    answer_bead: think-ykt7
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1261#issuecomment-7743071629
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: s190-optimality
+        status: reviewed
+    close_when: >-
+      T-421 (V3/C3, S5) merges to main, deploys, and the owner posts the closing Stage 7
+      reply on GitHub (with full ~2,000 CPU-h Lean 4.36.0 kernel replay tracked under
+      think-6ojx).
+    notes: >-
+      Pinned at pj-mathematician/square-packing-proofs@3a9d064145b0b6581220d46845547bed0fd43ee0
+      (tag v1.0.0, Apache-2.0, Zenodo DOI 10.5281/zenodo.25241145 / 25241146). Stage 4
+      review: docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md (PR
+      #1265; receipts in web/vachharajani-1261-review-2026-12-15/). Zero third-party Lean
+      source files copied into Git.

@@ -75,11 +75,11 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         "Complete n=11 proof/certificate record and prepared bounds measure 416,870 bytes.",
     ),
     "cases/17.html": (
-        550_000,
+        575_000,
         (
-            "Complete n=17 proof/certificate record and prepared bounds measure 501,977 "
-            "bytes on 16 October 2026 with T-154's source-build evidence, 499,855 on main "
-            "at 26d8bb335. The ceiling leaves room for the open n=17 intakes."
+            "Complete n=17 proof/certificate record and prepared bounds measure 560,811 "
+            "bytes on 15 December 2026 after T-417..T-420 closed n = 17 at Bidwell's "
+            "exact degree-18 algebraic side."
         ),
     ),
     "cases/18.html": (

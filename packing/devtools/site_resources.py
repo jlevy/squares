@@ -748,6 +748,14 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             " at V3/C3 (T-395, #1228)."
         ),
     ),
+    (
+        "https://github.com/pj-mathematician/square-packing-proofs",
+        "Poojan Vachharajani",
+        (
+            "Exact weighted-area proof of s(190) = 14, confirmed clean-room in C++17"
+            " (T-421, #1261)."
+        ),
+    ),
 )
 
 #: David Ellsworth's Squares in Squares catalogue, the record's `[Kingbird]`.
@@ -983,6 +991,28 @@ OTHER_SITES: tuple[tuple[str, str, str, str], ...] = (
         (
             "Results Release 1, reported packings for six counts from n = 68 to 131, each"
             " since superseded."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1253",
+        "Issue #1253: s(17) = Bidwell\u2019s side and a closed six-ball of optimal packings",
+        "DrTorkal",
+        (
+            "Global optimality s(17) = L closing open case n = 17 (T-417), exact closed"
+            " six-ball D^6 classification of optimal packings (T-418), 560(S \u2212 L)"
+            " steep-tilt stability and exchange barrier past 4.676 (T-419), and"
+            " Gal(S/Q) = S_18 (T-420), all independently confirmed clean-room (V3/C3)."
+        ),
+    ),
+    (
+        "https://github.com/jlevy/squares/issues/1260",
+        "Issue #1260: s(28) > 35913/6250 and local isolation of Ellsworth\u2019s packing",
+        "Gold14526",
+        (
+            "Strict lower bound s(28) > 35913/6250 = 5.74608 via a D4-symmetric rectangle"
+            " measure (T-422) and simultaneous-motion local isolation of Ellsworth\u2019s"
+            " n = 28 packing across five neighbourhoods (T-423), both independently"
+            " confirmed clean-room (V3/C3)."
         ),
     ),
 )

@@ -177,7 +177,13 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # 304, 308 (historical T-354, #1248); exact-side entries claiming no new bound.
     for entry in ("T-410", "T-411", "T-412", "T-413", "T-414", "T-415", "T-416"):
         assert without[entry] == "exact-side"
-    assert len(without) == 37
+    # T-418..T-420 and T-423, from 2026-12-15: Wave 4 structure/rigidity/Galois entries
+    # (#1253 Claims C, D, G at n = 17; #1260 Claim B at n = 28) claiming no new bound.
+    assert without["T-418"] == "uniqueness"
+    assert without["T-419"] == "rigidity"
+    assert without["T-420"] == "exact-side"
+    assert without["T-423"] == "rigidity"
+    assert len(without) == 41
 
 
 def test_standing_agrees_with_the_recent_rows(

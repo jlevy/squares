@@ -1,0 +1,48 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/contributors/people/drtorkal.md
+  - packing/contributors/people/gold14526.md
+  - packing/contributors/people/poojan-vachharajani.md
+  - packing/devtools/audit_ds7_lower_bounds.py
+  - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
+  - packing/frontier/README.md
+  - packing/frontier/results.yaml
+  - packing/frontier/rigidity-sources.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Wave 4 Stage 5 registration closing three open optimality cases at V3/C3 (S5) and
+  registering #1260 at n = 28: DrTorkal’s #1253 (T-417 s(17) = L optimality closing n = 17,
+  T-418 closed six-ball D^6, T-419 560(S - L) steep-tilt stability and exchange barrier,
+  T-420 Gal(S/Q) = S_18), promotion of Joost de Winter’s #1227 (T-397 s(20) = 5 from
+  reported-only to V3/C3 clean-room, closing n = 20), Poojan Vachharajani’s #1261 (T-421
+  s(190) = 14 closing n = 190, clean-room C++17 with Lean 4.36.0 kernel replay tracked
+  under think-6ojx), and Gold14526’s #1260 (T-422 s(28) > 35913/6250 and T-423 Ellsworth
+  local isolation), plus generalizing root(...) verified lower-bound comparison in
+  audit_ds7_lower_bounds.py and updating validate.py frontier/rigidity tripwires. Touches
+  no n = 11 content and changes no paper methods, tables, figures, or PDF layout. Via
+  devtools.compare_paper_renders against origin/main (cdcda54d8e) with local Google Chrome,
+  paper:n11-optimality-review, paper:n11-threshold-bound-review, and
+  paper:square-packing-methods-survey are byte-identical across all 43 rendered files each,
+  and paper:n11-lower-bounds-explainer is deterministic across all 55 rendered files and
+  differs from the baseline only in papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md (the routine register-total count). No PDF is
+  reprinted and all four papers keep their current versions (v0.4.36, v0.1.11, v0.1.4, and
+  v0.2.7).

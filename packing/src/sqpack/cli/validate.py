@@ -141,15 +141,20 @@ FRONTIER_COUNTS: dict[str, tuple[int, int, int]] = {
     # 2026-12-13: de Winter's s(20) = 5 (T-397, V0/C1) closes n = 20 in the reported lane
     # only, leaving its verified lane open, so the reported-open count falls by one in every
     # corpus.
-    "n=1..100": (50, 44, 0),
-    "n=1..200": (134, 120, 0),
-    "n=1..324": (242, 220, 0),
-    # Readiness tripwire for n = 1..1024: n = 1..324 (242, 220, 0) plus the 700
+    # 2026-12-15: Wave 4 clean-room V3/C3 closures close n = 17 (DrTorkal T-417, already
+    # reported-proved on T-153), n = 20 (de Winter T-397 promoted from V0/C1 to V3/C3,
+    # already reported-proved), and n = 190 (Vachharajani T-421, newly proved in both
+    # lanes): formal-open falls by 2 in 1..100 and by 3 in 1..200/324/1024; reported-open
+    # falls by 1 in 1..200/324/1024.
+    "n=1..100": (48, 44, 0),
+    "n=1..200": (131, 119, 0),
+    "n=1..324": (239, 219, 0),
+    # Readiness tripwire for n = 1..1024: n = 1..324 (239, 219, 0) plus the 700
     # counts n = 325..1024 across rows k = 19..32 (14 rows), where universal exact
     # families close 4 * 14 = 56 verified counts (k^2, T-084, T-086, T-064 -> 644
     # formal-open) and 6 * 14 = 84 reported counts (+ T-081, T-298 -> 616
     # reported-open), with 0 Nagamochi-bounded (T-085 refuted Lemma 1).
-    "n=1..1024": (886, 836, 0),
+    "n=1..1024": (883, 835, 0),
 }
 #: n = 68, 103, 105, 110 and 131 left the exclusions on 2026-09-29, when their records
 #: moved from UnitSquare renderings to Francisco Couzo's packings (T-056), and n = 69, the
@@ -371,7 +376,7 @@ SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
     "n=1..200": (70, 509, 182, 2427),
     "n=1..324": (129, 2142, 302, 7846),
 }
-UNDETERMINED_BY_MISS = (28, 308)
+UNDETERMINED_BY_MISS = ()
 #: The cases the two sampled sweeps re-derive on every pull request, computed here from
 #: the same constant the tools compute it from rather than re-typed. `sqpack.cli.validate`
 #: may not import `devtools`, so this is the shared definition both sides reach: a stride
@@ -2930,7 +2935,7 @@ def _frontier_rigidity(context: Context) -> str:
     # and what is left after the tilings and the three stronger arguments is the screen's
     # own split. Only that split's smaller half is a finding rather than a count, so only
     # it is pinned; think-93on re-argues it when the corpus grows.
-    stronger = (5, 11, 40)
+    stronger = (5, 11, 17, 28, 40)
     tilings = sum(1 for n in KNOWN_BEST_CORPUS.numbers if math.isqrt(n) ** 2 == n)
     # Undetermined is the screen's excluded records (whose geometry is too coarse to
     # read contacts from) plus n=28, the one screened record the screen misses that no

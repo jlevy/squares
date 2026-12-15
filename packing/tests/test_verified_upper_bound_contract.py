@@ -26,7 +26,6 @@ import os
 import re
 import stat
 from decimal import Decimal, localcontext
-from fractions import Fraction
 from pathlib import Path
 
 import pytest
@@ -929,17 +928,24 @@ def test_n17_endpoint_ceiling_keeps_report_and_optimality_distinct() -> None:
     case = cases()[17]
     upper = case["verified_upper_bound"]
     reported = case["reported_upper_bound"]
+    expected_root = (
+        "root(4775s^{18}-190430s^{17}+3501307s^{16}-39318012s^{15}+300416928s^{14}"
+        "-1640654808s^{13}+6502333062s^{12}-18310153596s^{11}+32970034584s^{10}"
+        "-18522084588s^9-93528282146s^8+350268230564s^7-662986732745s^6"
+        "+808819596154s^5-660388959899s^4+358189195800s^3-126167814419s^2"
+        "+26662976550s-2631254953, 4.6755300936045509516341112704831466487671, "
+        "4.6755300936045509516341112704831466487672)"
+    )
     assert upper == {
-        "value": "4.6755300936045509516342148538535054",
-        "exact_form": "23377650468022754758171074269267527/5000000000000000000000000000000000",
-        "evidence": ["E-n017-certified-endpoint"],
+        "value": "4.6755300936045509516341112704831466487672",
+        "exact_form": expected_root,
+        "evidence": ["E-n017-certified-endpoint", "E-n017-drtorkal-1253-optimality-cleanroom"],
     }
     assert Decimal(upper["value"]) < Decimal("4.675530093604551")
-    assert Fraction(upper["exact_form"]) == Fraction(upper["value"])
     assert bounds_agree_at_declared_precision(reported, upper)
     assert reported["algebraic_degree"] == 18
-    assert case["status"] == "open"
-    assert case["verified_lower_bound"]["exact_form"] == "18641771/4000000"
+    assert case["status"] == "proved"
+    assert case["verified_lower_bound"]["exact_form"] == expected_root
     assert "E-n017-kleddamag-rational-upper" in case["evidence"]
     assert all(
         "E-kingbird-upper-register" not in blocker.get("evidence", [])
@@ -947,8 +953,8 @@ def test_n17_endpoint_ceiling_keeps_report_and_optimality_distinct() -> None:
     )
     body = _body(17)
     assert CEILING_HEADING not in body
-    assert "degree-18 polynomial" in body
-    assert "global minimum" in body
+    assert "degree-18" in body
+    assert "T-417" in body
 
 
 def test_every_trailing_case_says_so_in_the_record_a_reader_opens() -> None:

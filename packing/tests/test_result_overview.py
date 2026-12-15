@@ -839,12 +839,12 @@ def test_a_result_that_is_no_bound_is_not_set_back_in_its_chain(
 
 def test_a_chain_names_only_the_successors_on_its_own_cases(bodies: dict[str, str]) -> None:
     """T-019 is about n = 17 to 19 and superseded on each; on n = 17's chain its step
-    names only the results on that case that supersede it now, T-093, which replaced
-    T-043 on 2026-10-05 (think-6zg1), and since 2026-10-12 T-153, which holds the
-    reported lower bound there, not those that supersede it at n = 18 or 19."""
+    names only the results on that case that supersede it now, T-153, which holds the
+    reported lower bound there since 2026-10-12, and T-417, which replaced T-093 and
+    proved s(17) on 2026-12-15, not those that supersede it at n = 18 or 19."""
     step = bodies["T-043"].split('data-step="t-019"', 1)[1].split("</li>", 1)[0]
     chips = step.split('<p class="site-result-step-chips">', 1)[1].split("</p>", 1)[0]
-    assert re.findall(r'href="results\.html#(t-\d+)"', chips) == ["t-093", "t-153"]
+    assert re.findall(r'href="results\.html#(t-\d+)"', chips) == ["t-153", "t-417"]
 
 
 @pytest.mark.parametrize("result_id", [SETTLED, EARLIER, BROAD])
@@ -1080,14 +1080,14 @@ def test_the_gap_bar_keeps_the_films_scale() -> None:
 
 
 def test_compact_lower_labels_keep_recorded_facts_and_gap_positions() -> None:
-    fact = dict(overview_sections.atlas_film_facts()[16])
+    fact = dict(overview_sections.atlas_film_facts()[17])
     original = dict(fact)
     bar = result_overview.gap_bar(fact)
     bound = result_overview.film_bound(fact)
-    assert ">4.66</span>" in bar
-    assert "4.66044" in bound
-    assert "4.660442" not in bound
-    at = result_overview.bar_at(float(str(fact["lower"])), result_overview.grid_floor(17))
+    assert ">4.70</span>" in bar
+    assert "4.70710" in bound
+    assert "4.707106" not in bound
+    at = result_overview.bar_at(float(str(fact["lower"])), result_overview.grid_floor(18))
     assert f"left: {at:.3f}%" in bar
     assert fact == original
 

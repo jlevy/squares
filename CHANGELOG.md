@@ -25,6 +25,18 @@ An explicit sharp signed tile bound $1 - \iint_Q W_\varepsilon \le 2\varepsilon(
 
 Issues, PRs and supporting records: [Issue \#1245](https://github.com/jlevy/squares/issues/1245) · [PR \#1251](https://github.com/jlevy/squares/pull/1251) · [Blind stage 4 mathematical review (14 December 2026)](docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md).
 
+<a id="changelog-entry-de-winter-1227-s20-optimality-verified"></a>
+
+#### Independent Clean-Room Verification Confirms s(20) = 5, Closing Open Case n = 20 (T-397)
+
+Significance S5: Completes independent clean-room W1–W4 re-implementation of Joost de Winter’s s(20) = 5 proof (T-397, \#1227), closing Stage 4 major finding F7, promoting T-397 from V0/C1 to V3/C3, and closing open case n = 20 in the verified lane (superseding T-374 and establishing the k = 5 member of s(k² − 5) = k).
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md)’s optimality proof $s(20) = 5$ (`T-397`, #1227) is now independently confirmed clean-room across every stage (`V3/C3`, `S5`), closing open case $n = 20$ in the verified lane and superseding `T-374` ($4.91274373$).
+
+The 15 December W1–W4 clean-room addendum (Gemini, distinct AI system family from both OpenAI GPT-6.3 Astra and Anthropic Claude, closing F7 and F8) re-implemented all remaining computational links solely from the written specifications in exact `__int128` C++17 and exact Python `Fraction` arithmetic: W3 base, 28 displaced, and 141 auxiliary covers; W1a 6,787-orbit census without stabilizer pruning and five-stage matching filter (161/161 clean-room survivors in `priority403.csv` and $L$); W1b elimination of all 161/161 survivors and 403/403 priority assignments from raw marks alone with 5 regenerated `Q` enclosures; W2 four grid closures (1,024 PD matrices, 76,606 regenerated inequalities, 289/289 Farkas contradictions); and W4 corner row 6431 in both coordinate frames (UBSan/ASan clean, 1/1 positive control, 42/42 negative controls refused).
+
+Issues, PRs and supporting records: [Issue \#1227](https://github.com/jlevy/squares/issues/1227) · [PR \#1266](https://github.com/jlevy/squares/pull/1266) · [Blind stage 4 review and W1–W4 clean-room addendum (15 December 2026)](docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md).
+
 <a id="changelog-entry-de-winter-1246-220-lower-bounds"></a>
 
 #### Joost de Winter Raises All 220 Remaining Open Lower Bounds Below 325 (T-403)
@@ -37,6 +49,18 @@ Building on [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md), [Ha
 
 Issues, PRs and supporting records: [Issue \#1246](https://github.com/jlevy/squares/issues/1246) · [PR \#1255](https://github.com/jlevy/squares/pull/1255) · [Blind stage 4 mathematical review (15 December 2026)](docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md).
 
+<a id="changelog-entry-drtorkal-1253-s17-optimality-and-six-ball"></a>
+
+#### DrTorkal Proves s(17) Equals Bidwell’s Side and Classifies Optimal Packings as a Six-Ball (T-417–T-420)
+
+Significance S5: Delivers the first independently confirmed clean-room (V3/C3) optimality proof for seventeen unit squares, closing the long-standing open case n = 17 in the verified lane at Bidwell’s exact degree-18 algebraic side (T-417), alongside clean-room confirmations that all optimal packings form a closed six-ball modulo container symmetries and tile relabelling (T-418), obey 560(S − L) steep-tilt stability with an exchange barrier past 4.676 (T-419), and have full symmetric Galois group S18 over Q (T-420).
+
+[DrTorkal](packing/contributors/people/drtorkal.md) proved $s(17) = L$ at John Bidwell’s exact degree-18 algebraic side — closing open case $n = 17$ in the verified lane (`T-417`, `V3/C3`, `S5`) — and classified all optimal packings as a closed six-ball $D^6$ modulo $D_4 \times S_{17}$ (`T-418`), with $560(S - L)$ steep-tilt stability and exchange barrier past $4.676$ (`T-419`) and $\operatorname{Gal}(S/\mathbb{Q}) = S_{18}$ (`T-420`, #1253).
+
+Using a 23-cell cover at side 4.676, 8,206 canonical $D_4/V_4$ masks, exact polygon exclusions, 7-split capture of the Bidwell mask, local reductions, and a four-angle strict-concavity transfer proof, the submission closes $n = 17$ while keeping [Overbeck](packing/contributors/people/marc-leonard-overbeck.md)’s `T-153` on the reported lower lane for first-report priority. The blind stage 4 review and W1 clean-room addendum (Gemini, distinct AI system family from OpenAI Codex / GPT-6.3 Astra) independently re-implemented every computational stage in exact `__int128` C++17 (`79.87 s` wall, UBSan/ASan clean) and exact Python 3.14 (including the $\mathbb{Q}[t]/(p(t))$ upper witness, 16 exact motion witnesses, 164 strict gaps, 102 disk rectangles, and 22/22 negative controls). Zero third-party files are retained in Git because no licence is specified on the submission archive (F2).
+
+Issues, PRs and supporting records: [Issue \#1253](https://github.com/jlevy/squares/issues/1253) · [PR \#1259](https://github.com/jlevy/squares/pull/1259) · [Blind stage 4 review and W1 clean-room addendum (15 December 2026)](docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md).
+
 <a id="changelog-entry-hosono-1249-uniform-deficiency-upper-bound"></a>
 
 #### Hiroaki Hosono Proves Uniform Deficiency Upper Bound with Coefficient 25 (\#1249)
@@ -48,6 +72,18 @@ Significance S4: Establishes the first uniform order K^(3/8) deficiency upper bo
 Splitting each band end into two blocks differing by one level and rotating the gap into three trapezoids covers $2 \le K \le 32$ by the $(K - 1) \times (K - 1)$ grid, $33 \le K \le 2^{92}$ by 2,778 exact rational/integer intervals (4,039,288 intermediate blocks), and $K > 2^{92}$ by rational tail estimates ($< 24.962$). The blind stage 4 review re-derived all lemmas, independently re-implemented and decided all 2,778 intervals and Sections 7–9 tail bounds in exact Python `Fraction` arithmetic, SAT-verified 12 explicit packings, and reproduced both C++/GMP and Python verifiers (settles no finite count $n \le 324$).
 
 Issues, PRs and supporting records: [Issue \#1249](https://github.com/jlevy/squares/issues/1249) · [PR \#1251](https://github.com/jlevy/squares/pull/1251) · [Blind stage 4 mathematical review (14 December 2026)](docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md).
+
+<a id="changelog-entry-vachharajani-1261-s190-optimality"></a>
+
+#### Poojan Vachharajani Proves s(190) = 14, Closing Open Case n = 190 (T-421)
+
+Significance S5: Settles the open optimal-packing case n = 190 at s(190) = 14 in both reported and verified lanes (T-421, \#1261, V3/C3, S5), closing the 0.027527 gap above T-403’s 13.972473 and establishing the k = 14 instance of s(k² − 6) = k, with independent clean-room exact 128-bit integer C++17 verification across 47,854,861 boxes.
+
+[Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) proved $s(190) = 14$ via a $D_4$-symmetric weighted-area measure and Lean 4.36.0 proof — closing open case $n = 190$ in both reported and verified lanes and establishing the $k = 14$ instance of $s(k^2 - 6) = k$ (`T-421`, #1261, `V3/C3`, `S5`).
+
+Expanding 4,549 integer seed codes to 16,686 horizontal and 16,686 vertical 1D grid segments plus the central $[5.8, 8.2]^2$ patch gives total mass $M = 189{,}851{,}368{,}724 < 190 T$ at $T = 999{,}219{,}331$ (margin $304{,}166$). The blind stage 4 review (Gemini, distinct AI system family from Anthropic Claude Fable 5.2 and OpenAI GPT-6.2 Astra) independently decided 100% of the cover in exact `__int128` C++17 across 47,854,861 boxes in `91.82 s` wall while reading only the 4,549 seed codes and zero generated Lean modules, and scanned all 71,814 Lean files for zero hard escape tokens. Full ~2,000 CPU-hour Lean 4.36.0 kernel replay (`V4`/`V5`) is deferred under `think-6ojx`.
+
+Issues, PRs and supporting records: [Issue \#1261](https://github.com/jlevy/squares/issues/1261) · [PR \#1265](https://github.com/jlevy/squares/pull/1265) · [Blind stage 4 mathematical review (15 December 2026)](docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md).
 
 <a id="changelog-date-2026-12-13"></a>
 

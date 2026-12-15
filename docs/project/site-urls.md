@@ -775,7 +775,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/167.html | cases/167.html | record | overview | 2026-10-03 | 2026-10-31 | live |
 | cases/168.html | cases/168.html | record | overview | 2026-10-03 | 2026-12-10 | live |
 | cases/169.html | cases/169.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/17.html | cases/17.html | record | overview | 2026-10-03 | 2026-10-13 | live |
+| cases/17.html | cases/17.html | record | overview | 2026-10-03 | 2026-12-15 | live |
 | cases/170.html | cases/170.html | record | overview | 2026-10-03 | 2026-12-15 | live |
 | cases/171.html | cases/171.html | record | overview | 2026-10-03 | 2026-12-15 | live |
 | cases/172.html | cases/172.html | record | overview | 2026-10-03 | 2026-12-15 | live |
@@ -809,7 +809,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | cases/198.html | cases/198.html | record | overview | 2026-10-03 | 2026-12-15 | live |
 | cases/199.html | cases/199.html | record | overview | 2026-10-03 | 2026-12-15 | live |
 | cases/2.html | cases/2.html | record | overview | 2026-10-03 | 2026-10-31 | live |
-| cases/20.html | cases/20.html | record | overview | 2026-10-03 | 2026-12-13 | live |
+| cases/20.html | cases/20.html | record | overview | 2026-10-03 | 2026-12-15 | live |
 | cases/200.html | cases/200.html | record | overview | 2026-10-03 | 2026-12-15 | live |
 | cases/201.html | cases/201.html | record | overview | 2026-10-03 | 2026-12-15 | live |
 | cases/202.html | cases/202.html | record | overview | 2026-10-03 | 2026-12-15 | live |
@@ -1778,6 +1778,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | profiles/david-park.html | profiles/david-park.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/david-r-maciver.html | profiles/david-r-maciver.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/david-w-cantrell.html | profiles/david-w-cantrell.html | page | overview | 2026-10-13 | 2026-10-22 | live |
+| profiles/drtorkal.html | profiles/drtorkal.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/e-summins.html | profiles/e-summins.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/eric-deleeuw.html | profiles/eric-deleeuw.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/erich-friedman.html | profiles/erich-friedman.html | page | overview | 2026-10-13 | 2026-10-22 | live |
@@ -1785,6 +1786,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | profiles/evert-stenlund.html | profiles/evert-stenlund.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/f-gobel.html | profiles/f-gobel.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/francisco-couzo.html | profiles/francisco-couzo.html | page | overview | 2026-10-13 | 2026-10-22 | live |
+| profiles/gold14526.html | profiles/gold14526.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/griffin-casson.html | profiles/griffin-casson.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/gustavo-massaccesi.html | profiles/gustavo-massaccesi.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/guzhou0806.html | profiles/guzhou0806.html | page | overview | 2026-10-13 | 2026-10-22 | live |
@@ -1822,6 +1824,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | profiles/pertti-hamalainen.html | profiles/pertti-hamalainen.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/peter-shiu.html | profiles/peter-shiu.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/philippe-ryckelynck.html | profiles/philippe-ryckelynck.html | page | overview | 2026-10-13 | 2026-10-22 | live |
+| profiles/poojan-vachharajani.html | profiles/poojan-vachharajani.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/rc-vaughan.html | profiles/rc-vaughan.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/rio-calle.html | profiles/rio-calle.html | page | overview | 2026-10-13 | 2026-10-22 | live |
 | profiles/robert-barnett.html | profiles/robert-barnett.html | page | overview | 2026-10-13 | 2026-10-22 | live |
@@ -2244,7 +2247,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-394.html | result/t-394.html | result | overview | 2026-12-13 | 2026-12-13 | live |
 | result/t-395.html | result/t-395.html | result | overview | 2026-12-13 | 2026-12-13 | live |
 | result/t-396.html | result/t-396.html | result | overview | 2026-12-13 | 2026-12-13 | live |
-| result/t-397.html | result/t-397.html | result | overview | 2026-12-13 | 2026-12-13 | live |
+| result/t-397.html | result/t-397.html | result | overview | 2026-12-13 | 2026-12-15 | live |
 | result/t-398.html | result/t-398.html | result | overview | 2026-12-14 | 2026-12-14 | live |
 | result/t-399.html | result/t-399.html | result | overview | 2026-12-14 | 2026-12-14 | live |
 | result/t-400.html | result/t-400.html | result | overview | 2026-12-14 | 2026-12-14 | live |
@@ -2264,6 +2267,13 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | result/t-414.html | result/t-414.html | result | overview | 2026-12-15 | 2026-12-15 | live |
 | result/t-415.html | result/t-415.html | result | overview | 2026-12-15 | 2026-12-15 | live |
 | result/t-416.html | result/t-416.html | result | overview | 2026-12-15 | 2026-12-15 | live |
+| result/t-417.html | result/t-417.html | result | overview | 2026-12-15 | 2026-12-15 | live |
+| result/t-418.html | result/t-418.html | result | overview | 2026-12-15 | 2026-12-15 | live |
+| result/t-419.html | result/t-419.html | result | overview | 2026-12-15 | 2026-12-15 | live |
+| result/t-420.html | result/t-420.html | result | overview | 2026-12-15 | 2026-12-15 | live |
+| result/t-421.html | result/t-421.html | result | overview | 2026-12-15 | 2026-12-15 | live |
+| result/t-422.html | result/t-422.html | result | overview | 2026-12-15 | 2026-12-15 | live |
+| result/t-423.html | result/t-423.html | result | overview | 2026-12-15 | 2026-12-15 | live |
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |
@@ -2320,7 +2330,7 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | --- | ---: | --- |
 | atlas.html | 400,000 | On 22 October 2026 the standalone 324-case Visual Atlas measures 295,318 bytes with every drawing visible by default and one shared case popover. The 400,000-byte ceiling leaves 104,682 bytes above this measurement. The complete bounds table has its own Frontier Survey budget. |
 | cases/11.html | 500,000 | Complete n=11 proof/certificate record and prepared bounds measure 416,870 bytes. |
-| cases/17.html | 550,000 | Complete n=17 proof/certificate record and prepared bounds measure 501,977 bytes on 16 October 2026 with T-154's source-build evidence, 499,855 on main at 26d8bb335. The ceiling leaves room for the open n=17 intakes. |
+| cases/17.html | 575,000 | Complete n=17 proof/certificate record and prepared bounds measure 560,811 bytes on 15 December 2026 after T-417..T-420 closed n = 17 at Bidwell's exact degree-18 algebraic side. |
 | cases/18.html | 450,000 | Complete n=18 certificate record; prepared HTML measured 326,548 bytes before T-356 and T-358 were registered, 360,136 bytes in hosted run 47785501977 on 7 December 2026 once both exclusions joined the case page, and 413,293 bytes locally on 13 December 2026 once T-396 (#1222) joined the verified lower lane, past 400,000. The ceiling moves to 450,000 as a measured choice, leaving 36,707 bytes of headroom; its timing was not re-measured. |
 | cases/19.html | 355,000 | Complete n=19 certificate and lower-bound history; prepared HTML measures 312,999 bytes locally on 15 December 2026 once T-403 (#1246) joins the lower lane, past the 300,000 record ceiling. The ceiling moves to 355,000 as a measured choice, leaving 42,001 bytes of headroom; its timing was not re-measured. |
 | cases/20.html | 350,000 | Complete n=20 certificate and restricted-orientation history plus the T-397 (#1227, V0/C1) reported optimality section; prepared HTML measures 308,474 bytes locally on 13 December 2026, past the 300,000 record ceiling. The ceiling moves to 350,000 as a measured choice, leaving 41,526 bytes of headroom; its timing was not re-measured. |

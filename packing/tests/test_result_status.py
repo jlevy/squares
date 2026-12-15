@@ -645,6 +645,11 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-323",
         "T-352",
         "T-354",
+        # Wave 4 Stage 5 (15 December 2026): T-417 (#1253) closes n = 17, superseding
+        # T-093 (Guzhou0806 R071); T-397 promoted to V3/C3 (#1227) closes n = 20,
+        # superseding T-374's last held count.
+        "T-093",
+        "T-374",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets
@@ -766,14 +771,13 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         assert by, entry
         assert entry not in by, entry
     assert view.superseding(records.results["T-037"], records) == ("T-060",)
-    # T-019's counts are held now by R071's replay at n = 17 (T-093), Overbeck's
-    # candidate equality (T-153, a report at C1) on n = 17's reported lane, Mira Cult's
-    # reported exact optimality claim at n = 18 (T-383, V0/C1, registered 10 December
-    # 2026), de Winter's issue-1222 border derivation at n = 18 (T-396, registered 13
-    # December 2026), and de Winter's issue-1246 lower bound at n = 19 (T-403,
-    # registered 15 December 2026).
+    # T-019's counts are held now by Overbeck's candidate equality (T-153, a report at C1)
+    # on n = 17's reported lane, Mira Cult's reported exact optimality claim at n = 18
+    # (T-383, V0/C1), de Winter's issue-1222 border derivation at n = 18 (T-396),
+    # de Winter's issue-1246 lower bound at n = 19 (T-403), and DrTorkal's exact optimality
+    # proof at n = 17 (T-417, registered 15 December 2026).
     assert view.position_marks(records.results["T-019"], view.SUPERSEDED, records) == [
-        "superseded by T-093, T-153 (reported), T-383 (reported), T-396 and T-403"
+        "superseded by T-153 (reported), T-383 (reported), T-396, T-403 and T-417"
     ]
     # Only a bound supersedes: at n = 13 and 46 a correction and an audit carry the
     # lower bound's evidence beside the optimality results that hold it, at n = 46 since

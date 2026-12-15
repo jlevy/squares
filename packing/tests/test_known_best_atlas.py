@@ -880,8 +880,9 @@ RETAINED_EQUALITIES = frozenset(
         *range(97, 101),
     }
 )
-#: What a rebuild from the current records prints: those same 50 cases.
-REBUILT_EQUALITIES = RETAINED_EQUALITIES
+#: What a rebuild from the current records prints: those 50 cases plus n = 17 (T-417)
+#: and n = 20 (T-397 promoted to V3/C3), both closed in Wave 4 on 2026-12-15.
+REBUILT_EQUALITIES = RETAINED_EQUALITIES | {17, 20}
 
 
 def _assert_current_composite_equalities(bounds: list[str], expected: frozenset[int]) -> None:
@@ -1588,7 +1589,7 @@ def test_print_cards_color_recent_numbers_and_keep_independent_accents(index: in
     flags = {
         9: RecentContributions(upper=False, lower=False, optimal=False),
         11: RecentContributions(upper=False, lower=True, optimal=True),
-        17: RecentContributions(upper=True, lower=True, optimal=False),
+        18: RecentContributions(upper=True, lower=True, optimal=False),
     }
     for case in known_best_builder.retained_cases(tuple(flags)):
         append(
@@ -1612,7 +1613,7 @@ def test_print_cards_color_recent_numbers_and_keep_independent_accents(index: in
         assert label is not None
         assert label.attrib["fill"] == known_best_builder.LABEL_MUTED_COLOR
     for feature in ("side-bound", "lower-bound"):
-        line = cards[17].find(f"svg:text[@data-feature='{feature}']", SVG)
+        line = cards[18].find(f"svg:text[@data-feature='{feature}']", SVG)
         assert line is not None
         assert (
             len([span for span in line if span.attrib.get("fill") == FIRST_PARTY_ACCENT_COLOR])
@@ -3188,8 +3189,8 @@ def test_poster_single_dark_r_retains_verified_and_catalogue_metadata() -> None:
             assert badge.attrib["fill"] == known_best_builder.PAPER_THEME.muted
             assert badge.attrib["fill"] != FIRST_PARTY_ACCENT_COLOR
     assert entries[11]["rigidity"]["state"] == "established"
-    assert entries[28]["rigidity"]["state"] == "not-established"
-    assert entries[28]["rigidity"]["basis"] == "catalogue-annotation"
+    assert entries[28]["rigidity"]["state"] == "established"
+    assert entries[28]["rigidity"]["basis"] == "first-party-argument"
     assert entries[52]["rigidity"]["known_rigid"] is False
 
 
@@ -4121,14 +4122,14 @@ def test_known_rigid_keeps_verified_and_catalogue_assurance_distinct_in_metadata
         n for n, e in entries.items() if e["rigidity"]["basis"] == "catalogue-annotation"
     )
 
-    assert annotated == [28, 40]
+    assert annotated == [40]
     assert record["figure"]["totals"]["rigidity_catalogue_annotated"] == len(annotated)
     # The 1-100 figure's legend counts its own cases, whatever the corpus has grown to.
     composite = next(
         c for c in record["figure"]["composites"] if c["stem"] == "known-best-1-100"
     )
     assert composite["totals"]["rigidity_catalogue_annotated"] == len(annotated)
-    assert composite["totals"]["rigidity_established"] == 12
+    assert composite["totals"]["rigidity_established"] == 13
     assert composite["totals"]["rigidity_known"] == 14
     assert record["figure"]["totals"]["rigidity_known"] == 22
     for n in annotated:
@@ -5393,9 +5394,9 @@ def test_shared_print_attributions_preserve_full_roles_sources_and_corpus_scope(
     assert sorted(
         n for group in metadata["lower_bounds"]["case_groups"] for n in group["cases"]
     ) == list(range(1, 325))
-    assert len(metadata["optimality"]["sources"]) == 35
-    assert len(metadata["optimality"]["cases"]) == 82
-    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 50
+    assert len(metadata["optimality"]["sources"]) == 38
+    assert len(metadata["optimality"]["cases"]) == 85
+    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 52
     assert [case["n"] for case in metadata["construction"]["cases"]] == list(range(1, 325))
     method = next(
         person

@@ -3,8 +3,23 @@
   "contract": "packing.squares:ExactSideRegister/v1",
   "generated_by": "python -m devtools.exact_side_register --update",
   "spec": "docs/project/specs/active/plan-2026-10-25-exact-side-register.md",
-  "totals": {"entries":28,"counts":27,"subjects":{"house":12,"staged-house":5,"configuration":11},"intervals":{"decided":26,"measured":1,"reported":1},"largest_decided_degree":41},
+  "totals": {"entries":29,"counts":28,"subjects":{"house":13,"staged-house":5,"configuration":11},"intervals":{"decided":27,"measured":1,"reported":1},"largest_decided_degree":41},
   "entries": [
+    {
+      "n": 17,
+      "subject": "house",
+      "configuration": null,
+      "stated_by": {"results":[{"id":"T-065","kind":"upper-bound","rungs":"V3/C3"},{"id":"T-417","kind":"optimality","rungs":"V3/C3"}],"source_key":null,"evidence":["E-n017-certified-endpoint","E-n017-drtorkal-1253-optimality-cleanroom"]},
+      "degree": 18,
+      "polynomial": "4775s^{18}-190430s^{17}+3501307s^{16}-39318012s^{15}+300416928s^{14}-1640654808s^{13}+6502333062s^{12}-18310153596s^{11}+32970034584s^{10}-18522084588s^9-93528282146s^8+350268230564s^7-662986732745s^6+808819596154s^5-660388959899s^4+358189195800s^3-126167814419s^2+26662976550s-2631254953",
+      "reference": null,
+      "measured": null,
+      "form": "root(4775s^{18}-190430s^{17}+3501307s^{16}-39318012s^{15}+300416928s^{14}-1640654808s^{13}+6502333062s^{12}-18310153596s^{11}+32970034584s^{10}-18522084588s^9-93528282146s^8+350268230564s^7-662986732745s^6+808819596154s^5-660388959899s^4+358189195800s^3-126167814419s^2+26662976550s-2631254953, 4.6755300936045509516341112704831466487671, 4.6755300936045509516341112704831466487672)",
+      "interval": {"low":"4.6755300936045509516341112704831466487671","high":"4.6755300936045509516341112704831466487672","basis":"decided"},
+      "irreducible": "decided",
+      "house": {"results":["T-065","T-417"],"relation":"is","gap":null,"basis":"decided"},
+      "staged": null
+    },
     {
       "n": 29,
       "subject": "configuration",

@@ -86,7 +86,19 @@ def test_table82_contradiction_is_excluded_without_rewriting_the_theorem() -> No
 @pytest.mark.parametrize(
     ("n", "verified_exact", "note_fragment", "verified_value"),
     [
-        (17, "18641771/4000000", "s(17) > 18641771/4000000", "4.66044275"),
+        (
+            17,
+            (
+                "root(4775s^{18}-190430s^{17}+3501307s^{16}-39318012s^{15}+300416928s^{14}"
+                "-1640654808s^{13}+6502333062s^{12}-18310153596s^{11}+32970034584s^{10}"
+                "-18522084588s^9-93528282146s^8+350268230564s^7-662986732745s^6"
+                "+808819596154s^5-660388959899s^4+358189195800s^3-126167814419s^2"
+                "+26662976550s-2631254953, 4.6755300936045509516341112704831466487671, "
+                "4.6755300936045509516341112704831466487672)"
+            ),
+            "H-255",
+            "4.6755300936045509516341112704831466487672",
+        ),
     ],
 )
 def test_indexed_external17_report_holds_the_verified_lane_at_the_selectors_fixed_point(
@@ -94,40 +106,25 @@ def test_indexed_external17_report_holds_the_verified_lane_at_the_selectors_fixe
 ) -> None:
     """The strongest indexed external n17 lower-bound report, and what it may and may not move.
 
-    It was anabologyco-maker's 9141/2000, below the verified lane at both sizes.
-    Since 2026-09-20 Guzhou0806's historical R012 has supplied the n = 18 report. At
-    n = 17 later strict bounds supersede R012 -- Overbeck's 461300/99853 from
-    2026-09-22, Guzhou0806's R052 231001/50000 from 2026-09-25, Overbeck's v1.1.0
-    232001/50000 and then Overbeck's 466001/100000 (building on this project, Mira and
-    Guzhou0806), both from 2026-09-27, Guzhou0806's R068 116511/25000, continuing
-    Overbeck's charge, from 2026-09-29, and then R071 18641771/4000000 on R068's charge
-    unchanged (T-093), reported from 2026-10-05 above the verified lane until its paired
-    replay passed here the same day, when the two fields came to hold the same value.
-    The verified field keeps R071. Since 2026-10-12 the reported field holds Overbeck's
-    candidate equality instead (T-153), which
-    `test_n17_reported_candidate_equality_is_not_misparsed_or_ranked` covers. At n = 18
-    R012 held the report below a stronger first-party rung until Hosono's rectangle
-    report replaced it; see the next test. Either way the audit's own selector must be
-    at a fixed point: with R071 in the reported lane, as it was until T-153, no DS7
-    candidate exceeds it, so the selector raises nothing.
+    From 2026-10-05 to 2026-12-15 Guzhou0806's R071 (18641771/4000000, T-093) held the
+    verified lane at n = 17 while Overbeck's candidate equality (T-153) held the reported
+    lane. On 2026-12-15 DrTorkal's #1253 proof (T-417) closed n = 17's verified lane at
+    Bidwell's exact degree-18 algebraic root L, keeping T-153 on the reported lane for
+    first-report priority. Either way the audit's selector must be at a fixed point: no
+    DS7 candidate exceeds L, so the selector raises nothing.
     """
     case = ds7.read_case(REPO, None, n)
     verified = case["verified_lower_bound"]
     assert verified["value"] == verified_value
     assert verified["exact_form"] == verified_exact
-    assert "E-n017-guzhou-r071-source-replay" in verified["evidence"]
+    assert "E-n017-drtorkal-1253-optimality-cleanroom" in verified["evidence"]
     assert note_fragment in case["reported_lower_bound"]["note"]
-    verified_expression, _ = ds7.field_expression(case, "verified_lower_bound")
-    assert ds7.compare(verified_expression, ds7.exact_parse(verified_exact))["sign"] == 0
-    as_reported = deepcopy(case)
-    as_reported["reported_status"] = "open"
-    as_reported["reported_lower_bound"] = deepcopy(verified)
-    reported_expression, _ = ds7.field_expression(as_reported, "reported_lower_bound")
-    assert ds7.compare(reported_expression, verified_expression)["sign"] == 0
-    assert not ds7.report_without_parser_identity(as_reported, "reported_lower_bound")
-    assert ds7.select_update(as_reported) is None
+    assert not ds7.report_without_parser_identity(case, "verified_lower_bound")
+    assert ds7.select_update(case) is None
     comparison = next(row for row in ds7.audit(REPO, None, None, n)["rows"] if row["n"] == n)
     assert comparison["verified_lower_bound"]["current_exact"] == verified_exact
+    assert comparison["verified_lower_bound"]["comparison"]["sign"] == -1
+    assert "unique root" in comparison["verified_lower_bound"]["exact_identity_basis"]
 
 
 def test_a_stronger_non_ds7_report_at_n18_is_left_in_place() -> None:
@@ -202,8 +199,6 @@ def test_n17_reported_candidate_equality_is_not_misparsed_or_ranked() -> None:
     assert ds7.report_without_parser_identity(case, "reported_lower_bound")
     assert not ds7.report_without_parser_identity(case, "verified_lower_bound")
     assert ds7.select_update(case) is None
-    verified, _ = ds7.field_expression(case, "verified_lower_bound")
-    assert ds7.compare(verified, sp.Rational(reported["value"]))["sign"] < 0
     comparison = next(row for row in ds7.audit(REPO, None, None, 17)["rows"] if row["n"] == 17)
     assert comparison["reported_lower_bound"]["comparison"]["sign"] is None
     assert comparison["reported_lower_bound"]["current_exact"] is None
@@ -211,6 +206,8 @@ def test_n17_reported_candidate_equality_is_not_misparsed_or_ranked() -> None:
         comparison["verified_lower_bound"]["current_exact"]
         == case["verified_lower_bound"]["exact_form"]
     )
+    assert comparison["verified_lower_bound"]["comparison"]["sign"] == -1
+    assert "unique root" in comparison["verified_lower_bound"]["exact_identity_basis"]
     for key, value in (
         ("value", "4.67"),
         ("source_key", "[another source]"),

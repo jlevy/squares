@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **380** programs: **69** external and **311** first-party; **275** decide claims and **105** check premises.
-- **916** of **1216** evidence entries name the programs that verified them: 476 independently re-implemented, 352 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **388** programs: **69** external and **319** first-party; **282** decide claims and **106** check premises.
+- **924** of **1227** evidence entries name the programs that verified them: 484 independently re-implemented, 352 reproduced with the producer’s code, 63 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -412,6 +412,14 @@ second implementation agrees.
 | [`V-de-winter-1247-1248-review-poly`](#v-de-winter-1247-1248-review-poly) | cleanroom_poly_galois.py + cleanroom_selftest.py + cleanroom_controls.py + cleanroom_run_all.py | Squares Project (Levy) | first-party | decides | 2 | 0 |
 | [`V-de-winter-1247-1248-review-geom`](#v-de-winter-1247-1248-review-geom) | cleanroom_geometry.py | Squares Project (Levy) | first-party | decides | 2 | 0 |
 | [`V-de-winter-1247-source-verify`](#v-de-winter-1247-source-verify) | n206-292/verify.py | Joost de Winter | external | decides | 1 | 2 |
+| [`V-drtorkal-1253-review-exact`](#v-drtorkal-1253-review-exact) | cleanroom_galois_s18.py | Squares Project (Levy) | first-party | decides | 4 | 4 |
+| [`V-drtorkal-1253-review-w1-cpp`](#v-drtorkal-1253-review-w1-cpp) | w1_kernel.hpp | Squares Project (Levy) | first-party | decides | 3 | 3 |
+| [`V-de-winter-1227-review-w1-cpp`](#v-de-winter-1227-review-w1-cpp) | w1_covers.cpp | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1227-review-w1-grid-corner`](#v-de-winter-1227-review-w1-grid-corner) | w1_grid_corner.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-vachharajani-1261-review-cpp`](#v-vachharajani-1261-review-cpp) | r1261_verify_s190.cpp | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-vachharajani-1261-review-lean-audit`](#v-vachharajani-1261-review-lean-audit) | r1261_lean_audit.py | Squares Project (Levy) | first-party | premises | 1 | 1 |
+| [`V-gold14526-1260-review-cover`](#v-gold14526-1260-review-cover) | r1260_cover.cpp | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-gold14526-1260-review-local`](#v-gold14526-1260-review-local) | r1260_local.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 
 ## By Program
 
@@ -7440,6 +7448,139 @@ External deterministic elimination verifier in JoostdeWinter/square-packing@284c
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-de-winter-1247-n206-n292-replay` | replayed here | reproduced with the producer’s code | full, 2 of 2: Complete deterministic offline replay of n206-292/verify.py reproducing all 509 coefficients at n = 206 and all 60 coefficients at n = 292 from the contact systems, alongside clean-room verification of every polynomial, Galois, real-root, Krawczyk, and geometric claim. | T-410, T-412 |
+
+### `V-drtorkal-1253-review-exact`
+
+**cleanroom_galois_s18.py, cleanroom_audit_1253.py, cleanroom_extra_checks.py, cleanroom_geometry.py, cleanroom_selftest.py, w1_verify_boxes.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Blind Stage 4 clean-room exact Python 3.14 (standard library only, run with -I) verification suite for jlevy/squares#1253. Independently certifies Bidwell’s degree-18 polynomial identity with H-255, irreducibility, unique root isolation, and Gal(S/Q) = S_18 via Frobenius cycle types mod 7, 37, and 109 (cross-checked with python-flint 0.9.0); exact number-field SAT/wall verification of upper/witness.json and all 16 algebraic motion witnesses plus 2 negative controls in Q[t]/(p(t)); the 23-cell cover and capacities, 8,206-mask orbit census, 512-bin Hessian bounds, 164 strict inequalities and 102 open-unit-disk covering rectangles of Claim C, and all 125 competing signed axes, 5 eta margins, D angle ceiling b <= 12744, and G derivative floor on the clean-room W1 region tables w1_boxes17/16/wide, plus 12/12 pre-download controls K01-K12 and 5/5 bridge tamper controls TC1-TC5.
+
+- Source: [`packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_galois_s18.py`](../../packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_galois_s18.py), [`packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_audit_1253.py`](../../packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_audit_1253.py), [`packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_extra_checks.py`](../../packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_extra_checks.py), [`packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_geometry.py`](../../packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_geometry.py), [`packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_selftest.py`](../../packing/resources/web/drtorkal-1253-review-2026-12-15/programs/cleanroom_selftest.py), [`packing/resources/web/drtorkal-1253-review-2026-12-15/programs/w1_verify_boxes.py`](../../packing/resources/web/drtorkal-1253-review-2026-12-15/programs/w1_verify_boxes.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md`](../../docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (blind Stage 4 mathematical and computational review lane r1253 and W1 addendum, tbd-strong-max, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, Core Galois and self-test programs frozen pre-download; audit, extra checks, and W1 bridge verifier written clean-room from mathematical specifications only. Distinct AI system family (Gemini vs OpenAI Codex / GPT-6.3 Astra, finding F8).
+- Note: Receipts in packing/resources/web/drtorkal-1253-review-2026-12-15/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n017-drtorkal-1253-optimality-cleanroom` | replayed here | independently re-implemented, clean-room | full, 5 of 5: Complete clean-room verification of s(17) = L (Bidwell’s exact degree-18 algebraic side): exact Q[t]/(p(t)) upper witness (68 walls, 136 pairs, 2 tamper controls), 23-cell cover and capacities, 8,206 canonical masks, W1 exact __int128 C++ exclusions of all 3 six-centre cases (85 nodes) and all 8,205 non-Bidwell masks (uniform + adaptive 510 nodes), 128-word Bidwell capture (max error 0.12586 < 0.14950), clean-room region tables w1_boxes17/16/wide strictly contained in submission tables, all 125 competing signed axes, 512-bin Hessian and strict concavity proof, UBSan/ASan smoke test, and 22/22 negative/tamper controls (K01-K12, NC1-NC5, TC1-TC5). | T-417 |
+| `E-n017-drtorkal-1253-six-ball-cleanroom` | replayed here | independently re-implemented, clean-room | full, 1 of 1: Complete clean-room verification of Claim C (exact classification of all optimal n = 17 packings at S = L as a closed six-ball D^6 modulo D_4 x S_17): global reduction to 13 fixed squares and 3 slide lines via W1 clean-room optimality, all 164 strict inequalities (min gap 0.039469 at FG), all 102 open-unit-disk covering rectangles, exact corner-lift formula tau = tan|phi| max(0, rho + cos phi - 1) with max lift in (0.002194163, 0.002194170), all 16 exact Q[t]/(p(t)) algebraic motion witnesses and 2 negative controls, trivial stabilizer in D_4 x S_17, and re-derived radial homeomorphism onto D^6. | T-418 |
+| `E-n017-drtorkal-1253-stability-cleanroom` | replayed here | independently re-implemented, clean-room | full, 1 of 1: Complete clean-room verification of Claim D on [L, 4.676]: global capture into clean-room w1_boxeswide.txt (max error 0.12020 < 0.122), all 125 competing signed axes rejected (min margin 0.008347), all 5 eta margins (min slack 0.002892), D angle ceiling 12664 <= 12744 (closing F3), G derivative floor >= 0.470885 > 0.34, 17 pairwise disjoint label boxes (min gap 0.66111), re-derived 560(S - L) steep-tilt stability and exchange barrier past 4.676, and 5/5 bridge tamper controls TC1-TC5 refused. | T-419 |
+| `E-n017-drtorkal-1253-galois-cleanroom` | replayed here | independently re-implemented, clean-room | full, 1 of 1: Pre-download pure-Python DDF, exact Sturm chain, and 6x6 Bareiss Sylvester resultant on Bidwell’s degree-18 minimal polynomial (cross-checked with python-flint 0.9.0): exact identity with H-255, irreducibility over Q, unique root isolation in (4.67, 4.68), unramified Frobenius cycle types (18) mod 7, (2, 5, 11) mod 37, and (1, 17) mod 109 proving Gal(S/Q) = S_18 and non-solvability by radicals, plus Galois negative controls in K01-K12. | T-420 |
+
+### `V-drtorkal-1253-review-w1-cpp`
+
+**w1_kernel.hpp, w1_verify.cpp** · Squares Project (Levy) · first-party · decides · C++ · exact-algebraic
+
+Independent clean-room W1 C++17 exact signed __int128 polygon-propagation and branch-and-bound verifier for jlevy/squares#1253 (~1,270 lines). Written solely from the mathematical specifications without reading or copying producer C++ or search trees: excludes all 3 six-centre cases at side 1.767 (85 nodes), independently enumerates all 8,206 canonical D_4/V_4 masks and excludes all 8,205 non-Bidwell masks via multi-resolution uniform sieve and adaptive branch-and-bound (510 nodes), captures the Bidwell mask across all 128 words (max error 0.12586 < 0.14950), and generates clean-room region tables w1_boxes17/16/wide strictly contained in the submission tables (79.87 s wall, zero UBSan/ASan findings, 5/5 negative controls NC1-NC5 refused).
+
+- Source: [`packing/resources/web/drtorkal-1253-review-2026-12-15/programs/w1_kernel.hpp`](../../packing/resources/web/drtorkal-1253-review-2026-12-15/programs/w1_kernel.hpp), [`packing/resources/web/drtorkal-1253-review-2026-12-15/programs/w1_verify.cpp`](../../packing/resources/web/drtorkal-1253-review-2026-12-15/programs/w1_verify.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md`](../../docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md)
+- Independence: its authors read mathematics, proof-text, specification; it shares none of the producer’s code; written by Gemini (Google DeepMind) (W1 clean-room validation addendum for jlevy/squares#1253, tbd-strong-max), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room from mathematical specifications alone using exact __int128 arithmetic and tangent-squared arc-loss bounds; reads no producer search trees. Distinct AI system family (Gemini vs OpenAI Codex / GPT-6.3 Astra).
+- Note: Receipts in packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_*.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n017-drtorkal-1253-optimality-cleanroom` | replayed here | independently re-implemented, clean-room | full, 5 of 5: Complete clean-room verification of s(17) = L (Bidwell’s exact degree-18 algebraic side): exact Q[t]/(p(t)) upper witness (68 walls, 136 pairs, 2 tamper controls), 23-cell cover and capacities, 8,206 canonical masks, W1 exact __int128 C++ exclusions of all 3 six-centre cases (85 nodes) and all 8,205 non-Bidwell masks (uniform + adaptive 510 nodes), 128-word Bidwell capture (max error 0.12586 < 0.14950), clean-room region tables w1_boxes17/16/wide strictly contained in submission tables, all 125 competing signed axes, 512-bin Hessian and strict concavity proof, UBSan/ASan smoke test, and 22/22 negative/tamper controls (K01-K12, NC1-NC5, TC1-TC5). | T-417 |
+| `E-n017-drtorkal-1253-six-ball-cleanroom` | replayed here | independently re-implemented, clean-room | full, 1 of 1: Complete clean-room verification of Claim C (exact classification of all optimal n = 17 packings at S = L as a closed six-ball D^6 modulo D_4 x S_17): global reduction to 13 fixed squares and 3 slide lines via W1 clean-room optimality, all 164 strict inequalities (min gap 0.039469 at FG), all 102 open-unit-disk covering rectangles, exact corner-lift formula tau = tan|phi| max(0, rho + cos phi - 1) with max lift in (0.002194163, 0.002194170), all 16 exact Q[t]/(p(t)) algebraic motion witnesses and 2 negative controls, trivial stabilizer in D_4 x S_17, and re-derived radial homeomorphism onto D^6. | T-418 |
+| `E-n017-drtorkal-1253-stability-cleanroom` | replayed here | independently re-implemented, clean-room | full, 1 of 1: Complete clean-room verification of Claim D on [L, 4.676]: global capture into clean-room w1_boxeswide.txt (max error 0.12020 < 0.122), all 125 competing signed axes rejected (min margin 0.008347), all 5 eta margins (min slack 0.002892), D angle ceiling 12664 <= 12744 (closing F3), G derivative floor >= 0.470885 > 0.34, 17 pairwise disjoint label boxes (min gap 0.66111), re-derived 560(S - L) steep-tilt stability and exchange barrier past 4.676, and 5/5 bridge tamper controls TC1-TC5 refused. | T-419 |
+
+### `V-de-winter-1227-review-w1-cpp`
+
+**w1_covers.cpp, w1a_coverage.cpp, w1b_geom.hpp, w1b_verify.cpp** · Squares Project (Levy) · first-party · decides · C++ · exact-algebraic
+
+Independent clean-room W1/W3 C++17 exact signed __int128 verifier suite for jlevy/squares#1227 (s(20) = 5). Proves the base cover, all 28 displaced covers, and all 141 auxiliary point sets in red and blue (w1_covers.cpp); independently performs the 53,361-pair / 6,787-orbit D_4 census with Burnside check and zero stabilizer pruning plus five-stage outer-enclosure matching filter confirming A <= U_ours (161 survivors) <= P_403 <= L (w1a_coverage.cpp); and eliminates all 161/161 clean-room survivors and all 403/403 priority assignments (366 v3, 26 37-cases, 11 11-cases) from raw marks alone while regenerating all five Q enclosures (w1b_verify.cpp), with zero UBSan/ASan findings, 1/1 positive control surviving, and 36/36 cover/coverage/ certificate negative controls refused.
+
+- Source: [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1_covers.cpp`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1_covers.cpp), [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1a_coverage.cpp`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1a_coverage.cpp), [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1b_geom.hpp`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1b_geom.hpp), [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1b_verify.cpp`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1b_verify.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md`](../../docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (W1-W4 clean-room validation addendum for jlevy/squares#1227, tbd-strong-max), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room from written mathematical specifications alone without reading or copying author C++ or Python verification code. Distinct AI system family (Gemini vs OpenAI GPT-6.3 Astra producer and Anthropic Claude auditor/initial reviewer, closing F8/O2).
+- Note: Receipts in packing/resources/web/de-winter-1227-review-2026-12-13/out/w1*.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n020-de-winter-1227-w1-cleanroom` | replayed here | independently re-implemented, clean-room | full, 4 of 4: Complete clean-room W1-W4 verification of s(20) = 5: W3 base cover, 28/28 displaced covers, and 141/141 auxiliary point sets in red and blue; W1a 53,361-pair / 6,787-orbit D_4 census (Burnside equal, zero stabilizer pruning) and five-stage matching filter proving A <= U_ours (161 survivors) <= P_403 <= L; W1b elimination of all 161/161 clean-room survivors and all 403/403 priority assignments (366 v3, 26 37-cases, 11 11-cases) from raw marks with 5 regenerated Q enclosures; W2 4/4 grid closures (1,024/1,024 PD matrices, 76,606 regenerated rows matching SHA-256 0877c690..., 289/289 Farkas contradictions); W4 corner row 6431 in both untransposed and transposed frames (25/25 analytic inequalities); UBSan/ASan smoke test; 1/1 positive control and 42/42 negative/tamper controls refused. | T-397 |
+
+### `V-de-winter-1227-review-w1-grid-corner`
+
+**w1_grid_corner.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Independent clean-room W2/W4 exact Python 3.14 (fractions.Fraction and math.isqrt, run with -I) verifier for jlevy/squares#1227 consuming solely the clean-room w1b_verify.cpp Q enclosure exports. Verifies all 4 coupled grid closures (1608, 2079, 3353, 6420): 1,024/1,024 positive-definite tridiagonal Schur-pivot matrices, exact regeneration of all 76,606 inequalities matching Grid-rows.md SHA-256 0877c690..., and 289/289 positive-integer Farkas contradictions; certifies corner row 6431 in both untransposed and transposed coordinate frames (25/25 analytic inequalities and all table/pose/strip bounds); and refuses 6/6 grid and corner tamper controls GC1-GC3 and CC1-CC3.
+
+- Source: [`packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1_grid_corner.py`](../../packing/resources/web/de-winter-1227-review-2026-12-13/programs/w1_grid_corner.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md`](../../docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (W1-W4 clean-room validation addendum for jlevy/squares#1227, tbd-strong-max), with its own prompt and code; authorship in common with the producer’s: none, Written clean-room from written mathematical specifications alone without reading author verification code; consumes solely clean-room regenerated Q enclosures. Distinct AI system family (Gemini vs OpenAI GPT-6.3 Astra and Anthropic Claude).
+- Note: Receipts in packing/resources/web/de-winter-1227-review-2026-12-13/out/w1_grid_corner_receipt.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n020-de-winter-1227-w1-cleanroom` | replayed here | independently re-implemented, clean-room | full, 4 of 4: Complete clean-room W1-W4 verification of s(20) = 5: W3 base cover, 28/28 displaced covers, and 141/141 auxiliary point sets in red and blue; W1a 53,361-pair / 6,787-orbit D_4 census (Burnside equal, zero stabilizer pruning) and five-stage matching filter proving A <= U_ours (161 survivors) <= P_403 <= L; W1b elimination of all 161/161 clean-room survivors and all 403/403 priority assignments (366 v3, 26 37-cases, 11 11-cases) from raw marks with 5 regenerated Q enclosures; W2 4/4 grid closures (1,024/1,024 PD matrices, 76,606 regenerated rows matching SHA-256 0877c690..., 289/289 Farkas contradictions); W4 corner row 6431 in both untransposed and transposed frames (25/25 analytic inequalities); UBSan/ASan smoke test; 1/1 positive control and 42/42 negative/tamper controls refused. | T-397 |
+
+### `V-vachharajani-1261-review-cpp`
+
+**r1261_verify_s190.cpp, r1261_measure_cover.cpp** · Squares Project (Levy) · first-party · decides · C++ · exact-algebraic
+
+Blind Stage 4 clean-room exact signed __int128 C++17 weighted-area cover verifier for jlevy/squares#1261 (s(190) = 14). Reading only the 4,549 integer seed codes of Data.seeds from FundedData.lean and zero of the 71,530 generated Lean certificate modules, verifies exact D_4 symmetry, total mass M = 189,851,368,724, exclusion margin 190 T - M = 304,166 > 0 at T = 999,219,331, and 100% coverage of [0.5, 7]^2 x [0, 7/16] across 47,854,861 exact boxes in Regimes 1, 2, and 3 in 91.82 s wall (629.5 s user CPU), passing all pre-inspection controls K0-4a..K0-4d and target-measure controls K0-6a..K0-6c.
+
+- Source: [`packing/resources/web/vachharajani-1261-review-2026-12-15/programs/r1261_verify_s190.cpp`](../../packing/resources/web/vachharajani-1261-review-2026-12-15/programs/r1261_verify_s190.cpp), [`packing/resources/web/vachharajani-1261-review-2026-12-15/programs/r1261_measure_cover.cpp`](../../packing/resources/web/vachharajani-1261-review-2026-12-15/programs/r1261_measure_cover.cpp)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md`](../../docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (blind Stage 4 mathematical and computational review lane r1261, strongest tier, high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Core measure-cover engine and controls K0-4a..K0-4d frozen before cloning the submission; s(190) verifier reads only the 4,549 integer seed codes and zero generated Lean modules. Distinct AI system family (Gemini vs Anthropic Claude Fable 5.2 and OpenAI GPT-6.2 Astra).
+- Note: Receipts in packing/resources/web/vachharajani-1261-review-2026-12-15/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n190-vachharajani-1261-optimality-cleanroom` | replayed here | independently re-implemented, clean-room | full, 3 of 3: Complete clean-room mathematical verification of s(190) = 14 reading only the 4,549 integer seed codes of FundedData.lean (zero generated Lean modules read): exact D_4 symmetry, total mass M = 189,851,368,724, margin 190 T - M = 304,166 > 0 at T = 999,219,331, 100% coverage of [0.5, 7]^2 x [0, 7/16] across 47,854,861 exact __int128 boxes in Regimes 1-3 (91.82 s wall), exhaustive static audit of all 71,814 Lean files, and all K0-1..K0-6 controls passing. | T-421 |
+
+### `V-vachharajani-1261-review-lean-audit`
+
+**r1261_lean_audit.py** · Squares Project (Levy) · first-party · checks premises · Python · exact-algebraic
+
+Blind Stage 4 clean-room Python 3.14 static hygiene, import-closure, and custody scanner for jlevy/squares#1261. Scanned all 71,814 Lean files (11,795,885 lines, 1.79 GB) at pj-mathematician/square-packing-proofs@3a9d0641 confirming 0 hard escape tokens, benign set_option keys only, complete 71,538-module transitive import closure of SqPack.Draft.R20OneTree, 71,830/71,832 ONE_TREE.sha256 exact matches (+2 documented Mathlib v4.36.0 Lake commit pins), and 88 print_axioms declarations depending strictly on [propext, Classical.choice, Quot.sound]; passes synthetic controls K0-1, K0-2, K0-3, K0-5.
+
+- Source: [`packing/resources/web/vachharajani-1261-review-2026-12-15/programs/r1261_lean_audit.py`](../../packing/resources/web/vachharajani-1261-review-2026-12-15/programs/r1261_lean_audit.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md`](../../docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md)
+- Independence: its authors read mathematics, specification; it shares none of the producer’s code; written by Gemini (Google DeepMind) (blind Stage 4 mathematical and computational review lane r1261, strongest tier, high reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written and self-tested before cloning pj-mathematician/square-packing-proofs. Distinct AI system family (Gemini vs Anthropic Claude Fable 5.2 and OpenAI GPT-6.2 Astra).
+- Note: Receipts in packing/resources/web/vachharajani-1261-review-2026-12-15/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n190-vachharajani-1261-optimality-cleanroom` | replayed here | independently re-implemented, clean-room | full, 3 of 3: Complete clean-room mathematical verification of s(190) = 14 reading only the 4,549 integer seed codes of FundedData.lean (zero generated Lean modules read): exact D_4 symmetry, total mass M = 189,851,368,724, margin 190 T - M = 304,166 > 0 at T = 999,219,331, 100% coverage of [0.5, 7]^2 x [0, 7/16] across 47,854,861 exact __int128 boxes in Regimes 1-3 (91.82 s wall), exhaustive static audit of all 71,814 Lean files, and all K0-1..K0-6 controls passing. | T-421 |
+
+### `V-gold14526-1260-review-cover`
+
+**r1260_cover.cpp, r1260_cover.py, r1260_premises.py, r1260_selftest.py** · Squares Project (Levy) · first-party · decides · C++, Python · exact-algebraic
+
+Blind Stage 4 clean-room exact Fraction premise checker and signed __int128 C++17 whole-board rectangle-measure verifier for jlevy/squares#1260 Claim A (s(28) > 35913/6250 = 5.74608). Independently verifies D_4 completion of 3,074 input rows to 7,068 distinct rectangles of total mass 27.9999756056808 < 28, decides the entire continuous pose domain across 4,096 intervals (242,661,643 nodes, 121,240,921 leaves, max depth 46) in one pass, and refuses all synthetic and target negative controls K0a-K0f and K1-K4b.
+
+- Source: [`packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_cover.cpp`](../../packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_cover.cpp), [`packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_cover.py`](../../packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_cover.py), [`packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_premises.py`](../../packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_premises.py), [`packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_selftest.py`](../../packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md`](../../docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (blind Stage 4 mathematical and computational review lane r1260, tbd-strong-max, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, Frozen before downloading squares28-proof.zip or reading any producer .py or .cpp file. Distinct AI system family (Gemini vs OpenAI ChatGPT/Codex, F7).
+- Note: Receipts in packing/resources/web/gold14526-1260-review-2026-12-15/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n028-gold14526-1260-lower-cleanroom` | replayed here | independently re-implemented, clean-room | full, 4,096 of 4,096: Complete blind clean-room verification of s(28) > 35913/6250 = 5.74608: exact Fraction D_4 completion (3,074 rows to 7,068 distinct rectangles, total mass 27.9999756056808 < 28), unmodified Commit-2 signed __int128 C++17 whole-board cover across 4,096 intervals (242,661,643 nodes, 121,240,921 leaves, max depth 46), 138-pose exact Fraction probe, byte-for-byte offline producer replays (normal, UBSan, cross.py), and all K0a-K0f and K1-K4b controls refused. | T-422 |
+
+### `V-gold14526-1260-review-local`
+
+**r1260_local.py, r1260_local_verify.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Blind Stage 4 clean-room exact algebraic and rational-interval lambda-contraction verifier for jlevy/squares#1260 Claim B (simultaneous-motion local isolation of David Ellsworth’s n = 28 packing at fixed side L_*). Independently certifies the degree-6 minimal polynomial and 28-square feasibility (112 walls, 378 pairs, 116 exact contact rows), all 168 nonnegative dual multiplier rows (worst l_1 residual 6.970e-11 <= 1e-6), separating-axis persistence (worst non-tight gap -0.136529 < -0.136), finite-round contraction across all five neighbourhoods (19, 11, 5, 3, and 10 rounds), and refuses 4/4 tamper controls K6a-K6d.
+
+- Source: [`packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_local.py`](../../packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_local.py), [`packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_local_verify.py`](../../packing/resources/web/gold14526-1260-review-2026-12-15/programs/r1260_local_verify.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md`](../../docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Gemini (Google DeepMind) (blind Stage 4 mathematical and computational review lane r1260, tbd-strong-max, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: none, Written and executed from local-proof.md and dual.json before opening any producer .py or .cpp file. Distinct AI system family (Gemini vs OpenAI ChatGPT/Codex, F7).
+- Note: Receipts in packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-local.json.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-n028-gold14526-1260-isolation-cleanroom` | replayed here | independently re-implemented, clean-room | full, 5 of 5: Complete blind clean-room verification of simultaneous-motion local isolation of David Ellsworth’s n = 28 packing at fixed side L_*: degree-6 minimal polynomial and 28-square feasibility (112 walls, 378 pairs, 116 exact contact rows), 168 nonnegative dual multiplier rows (worst l_1 residual 6.970e-11 <= 1e-6), separating-axis persistence (worst non-tight gap -0.136529 < -0.136), finite-round lambda-contraction across all five explicit neighbourhoods (19, 11, 5, 3, and 10 rounds, including |v_ix|, |v_iy| <= 0.030 and |tan delta_i| <= 0.020), byte-for-byte producer local.py replay, and 4/4 tamper controls K6a-K6d refused. | T-423 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

@@ -44,12 +44,14 @@ from tests import site_browser
 #: brought Greff's covers (T-184, T-191) to C3, which proved n = 76 and 95, two more in
 #: every corpus, and the s(95) cover's total below 96 proved n = 96 too (T-191), one more.
 #: 2026-12-07: wlo2's exact 32-mark proof-tree replay (T-367) proved n = 27 in both lanes,
-#: one more in every corpus.
+#: one more in every corpus. 2026-12-15: Wave 4 clean-room replays closed n = 17 (T-417),
+#: n = 20 (T-397 promoted to V3/C3), and n = 190 (T-421), adding two to 1..100 and three
+#: to 1..200, 1..324, and 1..1024.
 FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
-    "n=1..100": (50, 50),
-    "n=1..200": (66, 134),
-    "n=1..324": (82, 242),
-    "n=1..1024": (138, 886),
+    "n=1..100": (52, 48),
+    "n=1..200": (69, 131),
+    "n=1..324": (85, 239),
+    "n=1..1024": (141, 883),
 }
 
 # Source-reported closures from T-062 to T-064, and T-066 and T-067 at n = 59 and 77,
@@ -65,12 +67,14 @@ FRONTIER_LANE_SPLIT: dict[str, tuple[int, int]] = {
 # 139, 164, 191, 220, 251, 284 and 319 in this lane only. 2026-12-07: T-367 closes n = 27
 # in both lanes, so this one too. 2026-12-10: T-382 (n = 31), T-383 (n = 18) and T-384
 # (n = 26) at V0/C1 close those three counts in this lane only. 2026-12-13: T-397 (n = 20)
-# at V0/C1 closes n = 20 in this lane only pending W1-W4.
+# at V0/C1 closes n = 20 in this lane only pending W1-W4. 2026-12-15: Wave 4 promotes
+# T-397 (n = 20) and closes n = 17 (T-417) in the verified lane (both were already
+# reported-proved) and closes n = 190 (T-421) in both lanes.
 REPORTED_LANE_SPLIT: dict[str, tuple[int, int]] = {
     "n=1..100": (56, 44),
-    "n=1..200": (80, 120),
-    "n=1..324": (104, 220),
-    "n=1..1024": (188, 836),
+    "n=1..200": (81, 119),
+    "n=1..324": (105, 219),
+    "n=1..1024": (189, 835),
 }
 
 WORKFLOW = Path(__file__).resolve().parents[2] / ".github/workflows/packing-validation.yml"

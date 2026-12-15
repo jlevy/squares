@@ -181,7 +181,7 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
     # match `site_urls`.
     exceptions = {
         "cases/11.html": 500_000,
-        "cases/17.html": 550_000,
+        "cases/17.html": 575_000,
         "cases/18.html": 450_000,
         "cases/19.html": 355_000,
         "cases/20.html": 350_000,

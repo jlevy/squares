@@ -15752,7 +15752,7 @@ sources:
   scope:
     n_values:
     - 20
-  reviewed: '2026-12-13'
+  reviewed: '2026-12-15'
   source_date: '2026-12-12'
   disposition: current-report
   replay_disposition: case-specific
@@ -15764,6 +15764,7 @@ sources:
   evidence:
   - E-n020-de-winter-1227-exact-report
   - E-n020-de-winter-1227-review-audit
+  - E-n020-de-winter-1227-w1-cleanroom
   notes: >-
     T-397 (optimality, V0/C1, S5, issue #1227, think-uu1r) records Joost de Winter’s
     reported s(20) = 5 proof on the reported lane of n-020.md while keeping status open
@@ -16264,6 +16265,93 @@ sources:
     global real-root replay (think-ni66). Pinned to commit
     6c6d0e4d48a3622b5ea145673d4ff31032bf1574 and the two bulk ZIPs under OR-18.
     MIT-licensed throughout.
+- id: drtorkal-1253-s17-six-ball-2026-12-15
+  title: >-
+    DrTorkal’s s(17) = Bidwell’s side optimality, closed six-ball, stability, and S_18 Galois proof (issue 1253)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1253
+  local: resources/web/drtorkal-1253-review-2026-12-15/
+  source_key: '[DrTorkal s17 six-ball 2026-12-15]'
+  scope:
+    n_values:
+    - 17
+  reviewed: '2026-12-15'
+  source_date: '2026-12-15'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-017.md
+  - resources/web/drtorkal-1253-review-2026-12-15/README.md
+  - docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+  evidence:
+  - E-n017-drtorkal-1253-optimality-report
+  - E-n017-drtorkal-1253-optimality-cleanroom
+  - E-n017-drtorkal-1253-six-ball-cleanroom
+  - E-n017-drtorkal-1253-stability-cleanroom
+  - E-n017-drtorkal-1253-galois-cleanroom
+  notes: >-
+    T-417 (s(17) = L optimality, V3/C3, S5, closing open case n = 17), T-418 (closed
+    six-ball D^6 modulo D_4 x S_17, V3/C3, S3), T-419 (560(S - L) steep-tilt stability
+    and exchange barrier past 4.676, V3/C3, S3), and T-420 (Gal(S/Q) = S_18, V3/C3, S2).
+    DrTorkal-s17-submission.zip (SHA-256 03638301...280314, bundle commit a4f58d0e) has no
+    licence specified (F2), so zero third-party bytes are retained in Git.
+- id: vachharajani-1261-s190-lean-2026-12-15
+  title: >-
+    Poojan Vachharajani’s Lean 4.36.0 proof that s(190) = 14 (issue 1261)
+  role: source-repository
+  url: https://github.com/pj-mathematician/square-packing-proofs/tree/3a9d064145b0b6581220d46845547bed0fd43ee0
+  local: resources/web/vachharajani-1261-review-2026-12-15/
+  source_key: '[Vachharajani s190 Lean 2026-12-15]'
+  scope:
+    n_values:
+    - 190
+  reviewed: '2026-12-15'
+  source_date: '2026-12-15'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-190.md
+  - resources/web/vachharajani-1261-review-2026-12-15/README.md
+  - docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
+  evidence:
+  - E-n190-vachharajani-1261-optimality-report
+  - E-n190-vachharajani-1261-optimality-cleanroom
+  notes: >-
+    T-421 (s(190) = 14, V3/C3, S5, closing open case n = 190): mathematical optimality
+    independently confirmed clean-room in exact __int128 C++17 (47,854,861 boxes, 91.82 s
+    wall) alongside an exhaustive 71,814-file Lean static/closure/custody audit at
+    pj-mathematician/square-packing-proofs@3a9d0641 (v1.0.0, Apache-2.0); full ~2,000 CPU-h
+    Lean 4.36.0 kernel replay tracked under think-6ojx.
+- id: gold14526-1260-n28-lower-and-isolation-2026-12-15
+  title: >-
+    Gold14526’s lower bound s(28) > 35913/6250 and Ellsworth local isolation (issue 1260)
+  role: first-party-release
+  url: https://github.com/jlevy/squares/issues/1260
+  local: resources/web/gold14526-1260-review-2026-12-15/
+  source_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+  scope:
+    n_values:
+    - 28
+  reviewed: '2026-12-15'
+  source_date: '2026-12-15'
+  disposition: current-report
+  replay_disposition: case-specific
+  represented_by:
+  - frontier/results.yaml
+  - frontier/n-028.md
+  - resources/web/gold14526-1260-review-2026-12-15/README.md
+  - docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
+  evidence:
+  - E-n028-gold14526-1260-lower-report
+  - E-n028-gold14526-1260-lower-cleanroom
+  - E-n028-gold14526-1260-isolation-cleanroom
+  notes: >-
+    T-422 (s(28) > 35913/6250 = 5.74608, V3/C3, S2) and T-423 (simultaneous-motion local
+    isolation of Ellsworth’s n = 28 packing across five neighbourhoods, V3/C3, S2).
+    squares28-proof.zip (SHA-256 57a3a0b0...083415) has no licence covering newly authored
+    files (F3), so zero third-party bytes are retained in Git.
 selected_overrides:
 - n: 29
   source_id: pingyou-pr622-certificate-2026-10-15

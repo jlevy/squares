@@ -78,19 +78,22 @@ def test_additive_rigidity_metadata_preserves_all_existing_mathematical_facts(
             assert entry[key] == old[key]
         for key in ("state", "basis", "provenance", "evidence"):
             assert entry["rigidity"][key] == old["rigidity"][key]
-    assert figure["totals"]["rigidity_established"] == 20
-    assert figure["totals"]["rigidity_catalogue_annotated"] == 2
+    assert figure["totals"]["rigidity_established"] == 21
+    assert figure["totals"]["rigidity_catalogue_annotated"] == 1
 
 
 def test_source_reports_remain_reports_when_the_icon_is_unified(
     context: RigidityContext,
 ) -> None:
-    for n in (28, 40):
-        record = rigidity_metadata(n, build_bound_citations.load_case(n), context=context)
-        assert record["known_rigid"]
-        assert record["assessments"][0]["property"] == "undetermined"
-        positive = [a for a in record["assessments"] if a["property"] == "locally-rigid"]
-        assert [a["assurance"] for a in positive] == ["reported"]
+    record = rigidity_metadata(40, build_bound_citations.load_case(40), context=context)
+    assert record["known_rigid"]
+    assert record["assessments"][0]["property"] == "undetermined"
+    positive = [a for a in record["assessments"] if a["property"] == "locally-rigid"]
+    assert [a["assurance"] for a in positive] == ["reported"]
+    twenty_eight = rigidity_metadata(28, build_bound_citations.load_case(28), context=context)
+    assert twenty_eight["known_rigid"]
+    assert twenty_eight["assessments"][0]["property"] == "locally-rigid"
+    assert twenty_eight["assessments"][0]["assurance"] == "verified"
 
 
 def test_dates_name_the_actual_proof_source_and_import_events(context: RigidityContext) -> None:

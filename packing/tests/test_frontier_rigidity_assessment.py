@@ -44,19 +44,21 @@ GOLDEN_BY_CORPUS: dict[str, tuple[int, int, list[int]]] = {
     # Couzo's packings (T-056) replaced the renderings the screen excluded at n = 68, 103,
     # 105, 110 and 131, and the screen found a translating square in each; the catalogue's
     # packing replaced the last, n = 69, on 2026-10-05 (T-088), and the same holds there.
-    "n=1..100": (86, 12, [28, 40]),
-    "n=1..200": (182, 16, [28, 40]),
+    "n=1..100": (86, 13, [40]),
+    "n=1..200": (182, 17, [40]),
     # The adoption of 7 December 2026 (think-kfx0) moved 308 to Evan Daniel's issue-1135
-    # packing (T-354), which has no single translating square at any tolerance screened;
-    # like 28 and 40, a screen miss leaves it undetermined rather than claiming rigidity.
-    "n=1..324": (301, 20, [28, 40, 308]),
+    # packing (T-354), which had no single translating square; Wave 3 (#1243, T-409)
+    # replaced 308 with a smaller packing with 65 movable squares, and Wave 4 (#1260,
+    # T-423) proved Ellsworth's n = 28 packing locally rigid, leaving only n = 40
+    # undetermined.
+    "n=1..324": (302, 21, [40]),
 }
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTIER = ROOT / "frontier"
 CATALOGUE_RIGID = (5, 11, 28, 40)
 # Adopted packings outside the catalogue's annotated four where no single square translates.
-ADOPTED_IMMOBILE = (308,)
+ADOPTED_IMMOBILE: tuple[int, ...] = ()
 
 
 def _case(n: int) -> dict:
@@ -92,13 +94,14 @@ def test_every_record_now_carries_an_assessment() -> None:
 def test_rigid_records_are_exactly_the_tilings_plus_n5_and_n11() -> None:
     """Rigidity is claimed only where an argument exists, never from a screen miss."""
     perfect = [n for n in KNOWN_BEST_CORPUS.numbers if math.isqrt(n) ** 2 == n]
-    assert _by_property()["locally-rigid"] == sorted([*perfect, 5, 11])
+    assert _by_property()["locally-rigid"] == sorted([*perfect, 5, 11, 28])
     for n in perfect:
         assert _rigidity(n)["evidence"] == [TILING_EVIDENCE]
         assert _rigidity(n)["assurance"] == "verified"
-    # n=11 rests on the tangent-cone work and n=5 on the order-2m proof reviewed as
-    # T-014; neither is anything this assessment derived.
-    for n in (5, 11):
+    # n=11 rests on the tangent-cone work, n=5 on the order-2m proof reviewed as T-014,
+    # and n=28 on the exact simultaneous-motion isolation proof T-423 (#1260); none is
+    # anything this assessment derived.
+    for n in (5, 11, 28):
         assert TILING_EVIDENCE not in _rigidity(n)["evidence"]
         assert ESCAPE_EVIDENCE not in _rigidity(n)["evidence"]
 
@@ -123,10 +126,16 @@ def test_the_catalogues_rigid_annotation_is_not_promoted_to_our_finding() -> Non
     """
     for n in CATALOGUE_RIGID:
         assert _case(n)["reported_upper_bound"]["catalogue_rigid"] == "rigid"
-    for n in (28, 40):
+    for n in (40,):
         assert _rigidity(n)["property"] == "undetermined", (
             f"n={n}: the catalogue's word became our claim"
         )
+    twenty_eight = _rigidity(28)
+    assert twenty_eight["property"] == "locally-rigid"
+    assert twenty_eight["assurance"] == "verified"
+    assert twenty_eight["method"] == "exact-algebraic"
+    assert "E-n028-gold14526-1260-isolation-cleanroom" in twenty_eight["evidence"]
+    assert ESCAPE_EVIDENCE not in twenty_eight["evidence"]
     five = _rigidity(5)
     assert five["property"] == "locally-rigid"
     assert five["assurance"] == "verified"
@@ -177,8 +186,14 @@ def test_the_scope_names_the_square_it_moved() -> None:
     for n, case in cases.items():
         if case["movable_square_count"] == 0:
             continue
+        block = _rigidity(n)
+        if ESCAPE_EVIDENCE not in block["evidence"]:
+            # Stronger exact-algebraic classification (e.g. n = 17 six-ball T-418) owns
+            # the rigidity block instead of the single-square escape screen.
+            assert block["assurance"] == "verified"
+            continue
         index = case["movable_squares"][0]["square_index"]
-        assert f"Square {index} of the retained witness" in _rigidity(n)["scope"]
+        assert f"Square {index} of the retained witness" in block["scope"]
 
 
 def test_rigidity_evidence_must_resolve_and_cover_its_case() -> None:

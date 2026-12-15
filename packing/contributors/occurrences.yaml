@@ -16919,10 +16919,10 @@ occurrences:
     path: packing/frontier/n-028.md
     record_key: '28'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Gold14526
   start: 0
   end: 9
-  label: de Winter
+  label: Gold14526
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -20787,10 +20787,10 @@ occurrences:
     path: packing/frontier/n-190.md
     record_key: '190'
     field: /reported_lower_bound/proved_by/0
-  expected_text: de Winter
+  expected_text: Vachharajani
   start: 0
-  end: 9
-  label: de Winter
+  end: 12
+  label: Vachharajani
   role: lower-bound-prover
   disposition: unresolved
   evidence: []
@@ -37129,6 +37129,174 @@ occurrences:
   start: 24
   end: 30
   label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    field: /authors/0
+  expected_text: DrTorkal
+  start: 0
+  end: 8
+  label: DrTorkal
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    field: /credit
+  expected_text: DrTorkal after Bidwell, Levy, Overbeck
+  start: 0
+  end: 8
+  label: DrTorkal
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    field: /credit
+  expected_text: DrTorkal after Bidwell, Levy, Overbeck
+  start: 15
+  end: 22
+  label: Bidwell
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    field: /credit
+  expected_text: DrTorkal after Bidwell, Levy, Overbeck
+  start: 24
+  end: 28
+  label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    field: /credit
+  expected_text: DrTorkal after Bidwell, Levy, Overbeck
+  start: 30
+  end: 38
+  label: Overbeck
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani s190 Lean 2026-12-15]'
+    field: /authors/0
+  expected_text: Vachharajani
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani s190 Lean 2026-12-15]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 0
+  end: 12
+  label: Vachharajani
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani s190 Lean 2026-12-15]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 19
+  end: 26
+  label: Karakus
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Vachharajani s190 Lean 2026-12-15]'
+    field: /credit
+  expected_text: Vachharajani after Karakus, chelokot
+  start: 28
+  end: 36
+  label: chelokot
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    field: /authors/0
+  expected_text: Gold14526
+  start: 0
+  end: 9
+  label: Gold14526
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    field: /credit
+  expected_text: Gold14526 after Hosono, de Winter, Ellsworth
+  start: 0
+  end: 9
+  label: Gold14526
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    field: /credit
+  expected_text: Gold14526 after Hosono, de Winter, Ellsworth
+  start: 16
+  end: 22
+  label: Hosono
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    field: /credit
+  expected_text: Gold14526 after Hosono, de Winter, Ellsworth
+  start: 24
+  end: 33
+  label: de Winter
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    field: /credit
+  expected_text: Gold14526 after Hosono, de Winter, Ellsworth
+  start: 35
+  end: 44
+  label: Ellsworth
   role: prerequisite
   disposition: unresolved
   evidence: []

@@ -2498,6 +2498,34 @@ review.
   with blind Stage 4 clean-room receipts in
   [web/de-winter-1247-1248-review-2026-12-14/](web/de-winter-1247-1248-review-2026-12-14/README.md).
 
+- **[DrTorkal s17 six-ball 2026-12-15]** pins DrTorkal’s global optimality proof
+  $s(17) = L$ at Bidwell’s exact degree-18 algebraic side (`T-417`, `V3/C3`, `S5`,
+  closing open case $n = 17$), exact classification of all optimal packings as a closed
+  six-ball $D^6$ modulo $D_4 \times S_{17}$ (`T-418`, `V3/C3`, `S3`), $560(S - L)$
+  steep-tilt stability and exchange barrier past $4.676$ (`T-419`, `V3/C3`, `S3`), and
+  $\operatorname{Gal}(S/\mathbb{Q}) = S_{18}$ (`T-420`, `V3/C3`, `S2`),
+  [jlevy/squares#1253](https://github.com/jlevy/squares/issues/1253) (no licence
+  specified per F2 so zero third-party bytes are retained in Git), with blind Stage 4
+  and W1 clean-room receipts in
+  [web/drtorkal-1253-review-2026-12-15/](web/drtorkal-1253-review-2026-12-15/README.md).
+
+- **[Vachharajani s190 Lean 2026-12-15]** pins Poojan Vachharajani’s Lean 4.36.0 proof
+  that $s(190) = 14$ (`T-421`, `V3/C3`, `S5`, closing open case $n = 190$ and
+  establishing $k = 14$ of $s(k^2 - 6) = k$),
+  [jlevy/squares#1261](https://github.com/jlevy/squares/issues/1261)
+  (`pj-mathematician/square-packing-proofs@3a9d0641`, `v1.0.0`, Apache-2.0, Zenodo DOI
+  `10.5281/zenodo.25241145`), with blind Stage 4 clean-room C++17 and static Lean audit
+  receipts in
+  [web/vachharajani-1261-review-2026-12-15/](web/vachharajani-1261-review-2026-12-15/README.md).
+
+- **[Gold14526 n28 lower and isolation 2026-12-15]** pins Gold14526’s strict lower bound
+  $s(28) > 35913/6250 = 5.74608$ (`T-422`, `V3/C3`, `S2`) and simultaneous-motion local
+  isolation of David Ellsworth’s $n = 28$ packing at fixed side $L_{\ast}$ (`T-423`,
+  `V3/C3`, `S2`), [jlevy/squares#1260](https://github.com/jlevy/squares/issues/1260) (no
+  licence covering newly authored files per F3 so zero third-party bytes are retained in
+  Git), with blind Stage 4 clean-room receipts in
+  [web/gold14526-1260-review-2026-12-15/](web/gold14526-1260-review-2026-12-15/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
