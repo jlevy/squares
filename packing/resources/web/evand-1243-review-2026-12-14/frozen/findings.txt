@@ -1,0 +1,100 @@
+Stage 4 Blind Mathematical Review — Frozen Findings for Issue #1243 (Lane r1243)
+===============================================================================
+Date: 2026-12-14 UTC
+Reviewed against main: 30d54c2f91d4452d144f503821e79a949d58f183
+Source pin: https://github.com/evand/square-packing @ d9f827b14804c6d5a673d00d898c116389ceb789
+  Author / Committer: Evan Daniel <evanbd@gmail.com>
+  AuthorDate / CommitDate: Sun Dec 13 13:18:53 2026 -0700 (2026-12-13T20:18:53Z)
+  Trailer: Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+  License: MIT License, Copyright (c) 2026 Evan Daniel (SHA-256 c51886c0f7e6724a7d89fc22cb237a1688ba1bbff04cb21a13b8e1a01fb15578)
+Reviewer: Gemini, tbd-strong-max, maximum reasoning (distinct AI system family from producer's Claude).
+
+1. FREEZE ORDER & CHECKER INTEGRITY
+- Commit 1 (290691b67d): froze programs/issue-1243.json, programs/plan.md, programs/controls-plan.json
+  BEFORE cloning evand/square-packing or opening any submission file.
+- Commit 2 (abd5982e2d): froze programs/r1243_exact.py, programs/r1243_selftest.py,
+  programs/r1243_controls.py, and out/selftest.json (22/22 synthetic self-tests K0a-K0f passed,
+  including 400 random/adversarial pairs with 0 disagreements between Method A and Method B)
+  BEFORE cloning evand/square-packing or reading any third-party code.
+- Post-freeze driver fix (r1243_controls_v2.py): frozen r1243_exact.py ran UNMODIFIED byte for byte
+  (SHA-256 363cca85aae3c84293a652a14d70c2497ccab766af7bbe0016522dfaa2f55ce8). Two driver-only bugs in
+  r1243_controls.py were fixed in r1243_controls_v2.py (missing `n` argument in `_rec(...)` calls;
+  multi-line YAML block-wrapped `exact_form:` in packing/frontier/n-206.md).
+- Source code (verify_cert.py, verify_cert2.py) and accompanying JSON reports were opened ONLY AFTER
+  all clean-room exact decisions and K1-K9 controls completed.
+
+2. CLEAN-ROOM EXACT DECISIONS (ALL 12 CERTIFICATES: 6 PRIMARY KKT + 6 REGULARIZED VIEWS)
+Every file matched its issue SHA-256 byte for byte (H1), parsed strictly with exact cardinality (H2),
+formed exact unit squares from exact corners (H3), lay strictly inside (0, S)^2 with 0 wall contacts
+and least wall clearance 5e-21 (H4), passed BOTH independent exact pair deciders (Method A: separating
+edge normals; Method B: bounding-box separation + exact Sutherland-Hodgman polygon clipping) with 0
+overlaps, 0 touching pairs, and 0 disagreements between Method A and Method B (H5), and satisfied exact
+12-place ceiling and strict improvement over main's verified house bound (H6).
+
+Count | Exact side S (exact terminating decimal = issue S') | 12-place ceil | Main house (T-NNN, 12-place ceil) | Exact gain R - S | Min pair gap (Method A) | Verdict
+------|----------------------------------------------------|---------------|-----------------------------------|------------------|-------------------------|--------
+155   | 6475720304915926873673931375941 / 5e29 = 12.951440609831853747347862751882 | 12.951440609832 | T-197 (12.952260944651) | 8.20334818710288e-4 | 1.000e-20 (2, 24)     | VALID (both files)
+206   | 743006671349788200303106355779 / 5e28 = 14.86013342699576400606212711558  | 14.860133426996 | T-174 (14.860158663392) | 2.52363961392306e-5 | 1.000e-20 (24, 25)    | VALID (both files)
+271   | 16947786891163543611171899281043 / 1e30 = 16.947786891163543611171899281043 | 16.947786891164 | T-352 (16.948940028372) | 1.15313720758154e-3 | 1.000e-20 (28, 37)    | VALID (both files)
+292   | 17589053943331050005706866253627 / 1e30 = 17.589053943331050005706866253627 | 17.589053943332 | T-323 (17.590016439231) | 9.62495899042214e-4 | 1.000e-20 (252, 255)  | VALID (both files)
+306   | 1796289796064818884026321684209 / 1e29 = 17.96289796064818884026321684209  | 17.962897960649 | T-174 (17.963433717492) | 5.35756843236899e-4 | 1.000e-20 (25, 44)    | VALID (both files)
+308   | 4498353973334001125671937149741 / 2.5e29 = 17.993415893336004502687748598964 | 17.993415893337 | T-354 (17.995554047369) | 2.13815403294196e-3 | 1.000e-20 (9, 17)     | VALID (both files)
+
+All 120/120 subject controls (K1-K9, 20 per count across all 6 counts) came out as expected
+(0 unexpected, 0 probes; 60.9s wall, 56.8s CPU).
+
+3. MAINTAINED IDENTITY & OPTION D CONTRACTION MEASUREMENTS (K10)
+All six packings are NEW ARRANGEMENTS relative to main's standing houses (devtools.measure_identity):
+- n=155 vs T-197 house: one_to_one=False, 33 squares moved > 0.1 (max 0.952, max turn 44.47 deg), 0 shared tilts, centred L^2=6.49 (runner-up 8.99).
+- n=206 vs T-174 house: one_to_one=False, 37 squares moved > 0.1 (max 0.875, max turn 44.73 deg), 0 shared tilts, centred L^2=11.39 (runner-up 11.79).
+- n=271 vs T-352 house: one_to_one=False, 173 squares moved > 0.1 (max 1.101, max turn 38.62 deg), 0 shared tilts, centred L^2=66.74 (runner-up 66.81).
+- n=292 vs T-323 house: one_to_one=False, 94 squares moved > 0.1 (max 1.002, max turn 43.57 deg), 0 shared tilts, centred L^2=24.61 (runner-up 27.82).
+- n=306 vs T-174 house: one_to_one=False, 57 squares moved > 0.1 (max 0.854, max turn 39.90 deg), 0 shared tilts, centred L^2=10.23 (runner-up 13.16).
+- n=308 vs T-354 house: one_to_one=False, 114 squares moved > 0.1 (max 0.996, max turn 22.63 deg), 0 shared tilts, centred L^2=24.68 (runner-up 24.68).
+  (Note: atlas/known-best/regularized/n-308-regularized.yaml.gz uses representation=corners, so measure_identity's witness-center-basis adapter does not read it; house witness n-308.yaml was measured directly.)
+
+All six pass Option D decisively (devtools.contraction_margin on standing house --against #1243):
+- n=155: house margin 1.295226e-19 (pair 9, 10), gain/margin = 6.33e15, within_margin=False (full routes).
+- n=206: house margin 0 (touching pair 190, 206), gain = 2.523640e-5, within_margin=False (full routes).
+- n=271: house margin 1.694894e-19 (pair 11, 12), gain/margin = 6.80e15, within_margin=False (full routes).
+- n=292: house margin 7.030684e-14 (pair 196, 209), gain/margin = 1.37e10, within_margin=False (full routes).
+- n=306: house margin 0 (touching pair 260, 266), gain = 5.357568e-4, within_margin=False (--no-routes; 531-digit PingYou witness exceeded 7 min under pure-Python route 2).
+- n=308: house margin 1.799555e-19 (pair 84, 86), gain/margin = 1.19e16, within_margin=False (--no-routes).
+
+4. SOURCE AUDIT & ISOLATED REPLAY
+- search/exact/verify_cert.py (SHA-256 3299ca0c0f02f7c221deeea69a9a85b5a90db6bc410b20727fdff211c92bed52)
+  and search/exact/verify_cert2.py (SHA-256 55140a35d95d9eaa64a14c3b044641efbcda94ebfc3b12b7dec9fa52692e31d3)
+  are byte-identical to Evan Daniel's retained verifiers in evand-square-packing-2026-10-05.
+- Both use Python standard library only, no network or external I/O.
+- Isolated replay (env -i, python3 -I -B): 12/12 VALID on verify_cert.py and 12/12 VALID on verify_cert2.py
+  (81s wall total), matching our clean-room checker's exact least wall square and least pair (i, j)
+  on every single one of the 12 files.
+
+5. FINDINGS (ALL NOTES; ZERO BLOCKING, ZERO MAJOR, ZERO MINOR)
+- F1 (note): All 12 certificates are uniformly padded (~1e-20 dilation; least wall clearance 5e-21,
+  least pair gap ~1e-20, zero exact wall/pair contacts). Uniform contraction recovers S* to 21 digits.
+- F2 (note): All 6 are genuinely new arrangements (0 shared tilts, one_to_one=False, 33-173 squares
+  displaced > 0.1) and clear Option D by 10-16 orders of magnitude (or against zero-margin houses).
+- F3 (note): KKT vs regularized view differences: at 155, 206, 271, 306, 308 the regularized view is
+  1-to-1 with the KKT certificate at the identical exact side S; at 292, because the KKT point has 39
+  rattlers and 144 flat motions, regularizing straightens 22 tilted squares (81 -> 59 tilted; 42 -> 6
+  angle classes) and moves 22 squares > 0.1 (max 0.589), making nearest-centre matching non-1-to-1
+  between s292_1213.cert and s292_1213_regularized.cert even though both are valid packings at side S.
+- F4 (note): Commit message wording minor discrepancy: commit d9f827b1 says "(seven records, one issue)"
+  while staging six counts (155, 206, 271, 292, 306, 308) and 12 certificate files.
+- F5 (note): Local-optimality figures (S*, flat motions, corner-corner contacts, rattlers, MILP dS,
+  including n=306's dS = -3.3e-17 float noise) are 80-digit numerical evidence as explicitly stated by
+  the author, not interval proofs; upper-bound validity does not depend on them.
+- F6 (note): Kaggle side-only claims carry no coordinates and are uncheckable; Evan Daniel clearly
+  discloses lower side-only leaderboard entries at 271, 306, and 308 and earlier side-only entries near
+  the claimed sides at 155, 206, 271, 292.
+- F7 (note): Source verifiers verify_cert.py and verify_cert2.py slice rows[1:n+1] (ignoring any trailing
+  lines) and print binary64 float(S):.20g; all 12 files at the pin have exact cardinality n (checked by
+  our strict parser) and exact rational S is authoritative.
+- F8 (note): Attribution & lineage: Evan Daniel is the finder of all 6 new arrangements; explicit start
+  packings credited by the author are Francisco Couzo (206, 306) and Joost de Winter / Mishapolk (292);
+  155 replaces evand's own T-197 (#669) from an unlogged 2026-11-28 ancestor; 271 and 308 are built from
+  scratch (uneven-arm pinwheel) replacing evand's own T-352 and T-354 (#1135).
+- F9 (note): AI disclosure & system-family independence: issue discloses Claude (Claude Code) under
+  Evan Daniel's direction, matching commit trailer Co-Authored-By: Claude Fable 5.2 (Anthropic). This
+  reviewer is Gemini (distinct AI system family, zero shared code), supporting V3 / C3 cleanly.
