@@ -1,0 +1,141 @@
+{
+  "selftest_v2": {
+    "valid_ok": true,
+    "valid_nodes": 48,
+    "invalid_refused": true
+  },
+  "ok": true,
+  "count": 4,
+  "passed": 4,
+  "total_wall_s": 1270.057,
+  "results": [
+    {
+      "certificate": "G130_11.615",
+      "kind": "grid",
+      "n": 130,
+      "side": "2323/200",
+      "board_rects": 2385,
+      "n_minus_total": "8318353/80000000000000",
+      "probe_k6": {
+        "checked": 37,
+        "below_one": 0,
+        "min_capture_float": 1.0037544447529,
+        "min_capture_excess": 0.003754444752900099,
+        "min_label": "axis_corner"
+      },
+      "cleanroom_decision": {
+        "ok": true,
+        "status": "DECIDED",
+        "n": 130,
+        "side": "2323/200",
+        "input_rows": 2385,
+        "board_rects": 2385,
+        "n_minus_total": "8318353/80000000000000",
+        "initial_bins": 128,
+        "ang_splits": 393816,
+        "nodes": 4940488,
+        "leaves": 2470308,
+        "least_accepted_int": 281474977364557,
+        "least_accepted_float": 1.000000002323123,
+        "least_excess": 2.3231230272813264e-09,
+        "wall_s": 94.547
+      }
+    },
+    {
+      "certificate": "G126_11.472815",
+      "kind": "grid",
+      "n": 126,
+      "side": "2294563/200000",
+      "board_rects": 3865,
+      "n_minus_total": "257582600261312961/2500000000000000000000000",
+      "probe_k6": {
+        "checked": 37,
+        "below_one": 0,
+        "min_capture_float": 1.0021801359250788,
+        "min_capture_excess": 0.002180135925078819,
+        "min_label": "axis_corner"
+      },
+      "cleanroom_decision": {
+        "ok": true,
+        "status": "DECIDED",
+        "n": 126,
+        "side": "2294563/200000",
+        "input_rows": 3865,
+        "board_rects": 3865,
+        "n_minus_total": "257582600261312961/2500000000000000000000000",
+        "initial_bins": 128,
+        "ang_splits": 1017244,
+        "nodes": 10872210,
+        "leaves": 5436169,
+        "least_accepted_int": 281474976803803,
+        "least_accepted_float": 1.0000000003309246,
+        "least_excess": 3.3092462103923026e-10,
+        "wall_s": 293.716
+      }
+    },
+    {
+      "certificate": "G111_10.815511",
+      "kind": "grid",
+      "n": 111,
+      "side": "10815511/1000000",
+      "board_rects": 4945,
+      "n_minus_total": "128178105321019/1250000000000000000000",
+      "probe_k6": {
+        "checked": 37,
+        "below_one": 0,
+        "min_capture_float": 1.0034108154592725,
+        "min_capture_excess": 0.003410815459272465,
+        "min_label": "axis_corner"
+      },
+      "cleanroom_decision": {
+        "ok": true,
+        "status": "DECIDED",
+        "n": 111,
+        "side": "10815511/1000000",
+        "input_rows": 4945,
+        "board_rects": 4945,
+        "n_minus_total": "128178105321019/1250000000000000000000",
+        "initial_bins": 128,
+        "ang_splits": 1456006,
+        "nodes": 15068598,
+        "leaves": 7534363,
+        "least_accepted_int": 281474976810635,
+        "least_accepted_float": 1.0000000003551968,
+        "least_excess": 3.551967608927953e-10,
+        "wall_s": 357.407
+      }
+    },
+    {
+      "certificate": "G149_12.43738",
+      "kind": "grid",
+      "n": 149,
+      "side": "621869/50000",
+      "board_rects": 4728,
+      "n_minus_total": "32383970817485422711/312500000000000000000000000",
+      "probe_k6": {
+        "checked": 37,
+        "below_one": 0,
+        "min_capture_float": 1.0022006662586387,
+        "min_capture_excess": 0.002200666258638684,
+        "min_label": "axis_corner"
+      },
+      "cleanroom_decision": {
+        "ok": true,
+        "status": "DECIDED",
+        "n": 149,
+        "side": "621869/50000",
+        "input_rows": 4728,
+        "board_rects": 4728,
+        "n_minus_total": "32383970817485422711/312500000000000000000000000",
+        "initial_bins": 128,
+        "ang_splits": 1432643,
+        "nodes": 14738492,
+        "leaves": 7369310,
+        "least_accepted_int": 281474976721720,
+        "least_accepted_float": 1.0000000000393072,
+        "least_excess": 3.930722414224874e-11,
+        "wall_s": 518.943
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+# Blind Stage 4 Findings — Issue #1246 (Lane `r1246`)
+
+Frozen: 2026-12-15 UTC
+Baseline: `main` at `30d54c2f91` (verified zero frontier bound changes through `origin/main` `b7722c1bcd`)
+Reviewer: Gemini, `tbd-strong-max`, maximum reasoning (distinct system family from stated producer tools: GPT 6.3 Astra / OpenAI ChatGPT and Codex)
+Subject: GitHub issue #1246 (`JoostdeWinter`, "Strict lower bounds for 220 counts below 325")
+Pinned source: `JoostdeWinter/square-packing` commit `284c9ff0e939c6b0ef180048f1b8eb0e6d02d604` (unchanged at `main` head `2ee1f4d07709e93d91789fa3e2fbe31f39694b8d`)
+Archive: `attachments/SquarePacking-LowerBounds.zip` (6,086,138 bytes, SHA-256 `33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00`, 1,287 members, 0 unsafe paths)
+
+## Verdict
+
+ACCEPTED — NO BLOCKING, MAJOR, OR MINOR DEFECTS FOUND.
+
+All 220 claimed strict lower bounds `s(n) > L` (`n < 325`, every `L` an exact terminating decimal) hold:
+- 219 counts are proved by 219 distinct direct whole-board measure certificates (`200` symmetric tensor grids `G*`, `10` JSON rectangle fields `B*`, `9` extended finite fields `F*` comprising `8` `finite_txt` + `1` `json_field` `F58_7.951825`).
+- 1 count (`n = 112`, `s(112) > 10.815511`) is proved by 1-square deletion monotonicity (`deleted = 1`, `border_width = 0`) from direct certificate `G111_10.815511` (`s(111) > 10.815511`). A weaker direct certificate for `n = 112` (`10.807921`) is also retained in the archive.
+- All 220 counts are open on `main` (`30d54c2f91` and `b7722c1bcd`), strictly improve BOTH the verified lower bound AND the reported lower bound on `main` (220/220), and lie strictly below the verified upper bound on `main` (220/220).
+
+## Verification Summary & Receipts
+
+1. **Archive Integrity & Custody (K7):**
+   - `programs/source-files.json`: 1,287 zip members, 0 path traversal / symlink entries.
+   - All internal SHA-256 manifests (`source.sha256`, `fields.sha256`, `SHA256SUMS`) verified 100% (`out/source-quick-checks.log`: `PASS file integrity`).
+
+2. **Clean-Room Exact Premises & Transfers — ALL 220 Claims / ALL 219 Direct Certificates:**
+   - Program: frozen `r1246_exact.py` + disclosed post-freeze adapter `r1246_run_cleanroom.py` (written from prose docs only, before reading any `.py`/`.cpp` file).
+   - Receipt: `out/premises-all-219.json` (9.013 s wall).
+   - Outcome: `ok: true`; 219/219 direct certificates pass exact `fractions.Fraction` checks (nonnegative/positive masses, inside frame, strict $D_4$ symmetry, exact integer/rational total mass `< n`, smallest margin `n - M = 1e-10` at `B19_4.827925`); 220/220 `results.csv` endpoints are exact terminating decimals and pass transfer checks (`219` direct + `1` deletion at `n = 112`); 220/220 `standalone.csv` transfers pass.
+
+3. **Clean-Room Frontier Comparison Against `main` (`30d54c2f91` / `b7722c1bcd`):**
+   - Program: frozen `r1246_frontier.py` via `r1246_run_cleanroom.py`.
+   - Receipt: `out/frontier-comparison.json`.
+   - Outcome: 220/220 `open`, 220/220 `strictly_above_verified`, 220/220 `strictly_above_reported`, 220/220 `strictly_below_upper`, 0 closed cases claimed.
+   - Overlap with Wave 2A (`T-392`..`T-396`): all 49 counts citing `T-392` (1: n=38), `T-393` (8: n=53,55-58,161,188,217), `T-394` (1: n=30), `T-395` (39 counts) in `reported_lower`, plus 3 counts (`n=126, 149, 150`) citing `T-396` (`E-de-winter-1222-derived-verify`) in `verified_lower`, are strictly improved.
+   - Largest gain over reported lower bound: `n = 126` (`+0.159491`, from `11.313323851` to `11.472815`), followed by `n = 149` (`+0.156953`), `n = 173` (`+0.148683`), `n = 150` (`+0.142553`).
+   - Largest gain over verified lower bound on `main`: `n = 150` (`+0.208123`, from `12.2673` to `12.475423`), followed by `n = 170` (`+0.205064`), `n = 171` (`+0.201980`), `n = 197` (`+0.200014`); `n = 126` is 10th (`+0.188115`, from `11.2847`).
+   - Smallest gains: `n = 38` (`+1.2e-6`), `n = 42` (`+1.5e-6`), `n = 43` (`+3.0e-6`), `n = 39` and `n = 67` (`+5.0e-6`).
+
+4. **Clean-Room Exact `Fraction` Pose Probes (K6):**
+   - Receipt: `out/exact-probes-k6.json`.
+   - Outcome: 29 stratified certificates (`10` B, `9` F, `10` G; `n = 19..318`), 1,218 exact poses (`42` per certificate: corners, wall midpoints, center, 45-deg, and random poses), `0` poses below `1`. Minimum exact excess: `+1.9769e-4` at `B19_4.827925` (`axis_corner`).
+
+5. **Clean-Room Independent Whole-Board `__int128` C Decisions (Stratified Sample):**
+   - Programs: frozen v1 `r1246_decide_core.c` + `r1246_decide_core.py`, and post-freeze blind v2 `r1246_decide_core_v2.c` + `r1246_decide_core_v2.py` (written while 100% blind to all `.py`/`.cpp` files in the archive, adding enclosed-rectangle inheritance and local unresolved-box angular bisection).
+   - Receipts:
+     - `out/cleanroom-decide-grids7.json` (v1): `G130_11.615` DECIDED (`7,518,706` nodes, `3,759,124` leaves, `293` intervals, `least_excess = 2.809e-9`, `62.0 s` wall).
+     - `out/cleanroom-decide-v2-sample12.json` and `out/cleanroom-decide-v2-sample7.json` (v2 parameter sweeps on `G130_11.615`): both DECIDED (`3,219,906` and `3,779,717` nodes; `185.7 s` and `192.1 s` wall).
+     - `out/cleanroom-decide-v2-grids4.json` (v2, 4 major grids covering 5 claimed counts via `n=111->112`):
+       - `G130_11.615` (`n=130`): DECIDED (`4,940,488` nodes, `393,816` ang splits, `least_excess = 2.323e-9`, `94.5 s` wall)
+       - `G126_11.472815` (`n=126`, #1 reported gain): DECIDED (`10,872,210` nodes, `1,017,244` ang splits, `least_excess = 3.309e-10`, `293.7 s` wall)
+       - `G111_10.815511` (`n=111` and derived `n=112`): DECIDED (`15,068,598` nodes, `1,456,006` ang splits, `least_excess = 3.552e-10`, `357.4 s` wall)
+       - `G149_12.43738` (`n=149`, #2 reported gain): DECIDED (`14,738,492` nodes, `1,432,643` ang splits, `least_excess = 3.931e-11`, `518.9 s` wall)
+       - Total v2 4-grid run: `45,619,788` nodes, `1,270.1 s` wall (`~21.2 min`), `selftest_v2` valid/invalid both PASS.
+
+6. **Negative / Tamper Controls (K0a-K0i, K1-K5, T1-T4):**
+   - Synthetic self-tests `K0a`–`K0i` (`out/selftest.json`, frozen in Commit 2): 9/9 PASS (including 200/200 conservative Brunn-Minkowski PSD audits).
+   - Clean-room tamper controls `K1`–`K5` (`out/controls-cleanroom.json`) on `G126_11.472815`, `B30_5.89525`, `F37_6.50009` + derivation tampers: 100% REFUSED (`K1` 99/100 mass deflation exhibits exact captures `0.9903..0.9922 < 1` and `NOT_DECIDED`; `K2` `total == n` refused with `TOTAL_MASS_GE_N`; `K3` out-of-frame and negative mass refused; `K4` `+0.05` board enlargement exhibits exact captures `0.0..0.0059 < 1` and `NOT_DECIDED`; `K5` invalid border `m > n + (k+t)^2 - k^2` and `+1e-9` inflated deletion both refused).
+   - Author verifier tamper controls `T1`–`T4` (`out/controls-author-verifier.json`): 4/4 REFUSED (`T1` mass deflation -> `UNDECIDED`, `T2` padded board -> `UNDECIDED`, `T3` excess mass -> `AssertionError`, `T4` corrupted `results.csv` -> `AssertionError: results.csv`).
+
+7. **Line-by-Line Source Code Audit & Isolated Offline Full Producer Replay:**
+   - Audited `verify.py`, `replay.py`, `gridverify.py`, `extension.py`, `quick.cpp`, `upstream/geometry.py`, and `ARITHMETIC.md`. No network calls, no destructive I/O, assertions enforced (`__debug__`), rigorous integer rounding (`floor`/`ceil`, outward for enclosure, inward for clipping), verified `short_clip` (`K = (G/2 - 4)*G`, `|x|, |y| <= 2G`), `fill_edges` explicit `__int128` feasibility + strict CCW convexity aborts, `green_clip` directed `__int128` Green's-theorem integration, `Triangle::bound` exact `__int128` PSD affine minorant, and explicit runtime input bounds (`X1, Y1 <= 12*G`, `total <= 400*M`, `num <= AQ/20`).
+   - Quick checks (`out/source-quick-checks.log`, isolated `env -i`):
+     - `verify.py`: PASS (`430` masses, `220` bounds from `219` direct proofs, `1354` implications; `4.77 s` wall, `2.42 s` CPU).
+     - `controls.py --geometry` (UBSan): PASS (`3.73 s` wall, `1.96 s` CPU).
+     - `local_check.py --count 10000` (UBSan): PASS `10,075` exact area comparisons (`11.97 s` wall, `4.03 s` CPU).
+     - `crosscheck.py` (6 historical joins): PASS (`2.14 s` wall, `0.50 s` CPU).
+     - `check.py` (historical 19 arithmetic): PASS (`0.92 s` wall, `0.19 s` CPU).
+   - Full whole-board replay (`verify.py --replay best --whole --workers 6`, `out/source-replay-best-whole.log`, `out/replay-comparison.json`):
+     - PASS 219/219 selected proofs across all 84 root angle bins each (`1,419,066,696` total nodes).
+     - Timing: `6,610.65` CPU-s (`1.836` CPU-h; user `6,388.54 s`, sys `224.89 s`), `6,387.65 s` elapsed (`6,409.16 s` real wall, `~106.8 min`).
+     - Exact match to bundled archive receipts: `219/219` exact `nodes` matches (`max_node_diff_pct = 0.0%`), `219/219` exact `least` integer matches. Smallest `least`: `281,474,976,710,723` (`2^48 + 67`, excess `2.380e-13`) at `G239_15.614`. Slowest single proof: `G275_16.71701` (`106.935` CPU-s); fastest: `G65_8.37261` (`3.941` CPU-s).
+   - Reference-checker UBSan cross-check (`verify.py --replay best --whole --reference --sanitize --case 30 37 126`, `out/source-replay-ref-ubsan-30-37-126.log`):
+     - PASS 3/3 (`B30_5.89525`, `F37_6.50009`, `G126_11.472815`) through unmodified `upstream/coverage.cpp` under `-fsanitize=undefined -fno-sanitize-recover=all` (`452.47` CPU-s, `426.63 s` elapsed, zero sanitizer traps).
+
+## Graded Findings (All Notes; 0 Blocking, 0 Major, 0 Minor)
+
+- **F1 (note) — Confirmation relation and verification diversity:** Full 219-proof whole-board replay is `same-implementation` (reproduced with the producer's code, `quick.cpp`, matching bundled receipts node-for-node), strengthened by (a) clean-room exact premise + transfer verification of all 220/220 claims, (b) independent clean-room whole-board `__int128` C decisions on 4 major grids covering 5 counts (`111, 112, 126, 130, 149`), (c) UBSan replay of the unmodified `upstream/coverage.cpp` on 3 cross-format counts (`30, 37, 126`), and (d) 1,218 exact `Fraction` pose probes across 29 certificates.
+- **F2 (note) — 220 bounds from 219 direct proofs:** `n = 112` (`s(112) > 10.815511`) is derived by 1-square deletion from `G111_10.815511` (`deleted = 1, border_width = 0`), as `README.md` line 66 states. Sound.
+- **F3 (note) — Largest-gain framing against `main`:** `n = 126` (`+0.159491`) is the largest gain over the *reported* lower bound (`11.313323851`); over the *verified* lower bound on `main`, `n = 150` (`+0.208123`, from `12.2673` via `T-396`) is largest and `n = 126` (`+0.188115`) is 10th. All 220 counts strictly improve both verified and reported lanes on `main`.
+- **F4 (note) — Custody and pinning:** Issue #1246 links to mutable `blob/main/...`, and `attachments/SHA256SUMS` in `JoostdeWinter/square-packing` at `2ee1f4d07709e93d91789fa3e2fbe31f39694b8d` omits `SquarePacking-LowerBounds.zip`. Pinned here to `284c9ff0e939c6b0ef180048f1b8eb0e6d02d604` / SHA-256 `33bee8cb...9291b00`.
+- **F5 (note) — AI-assistance disclosure and PDF author metadata:** Issue #1246 names "GPT 6.3 Astra"; archive docs (`SOURCES.md:17`, `FAMILIES.md:23`, `quick.cpp:2`) name "OpenAI ChatGPT and Codex"; `paper/proof.typ:1` sets PDF author metadata to `"OpenAI ChatGPT and Codex"` rather than Joost de Winter. No AI co-author trailer on commit `284c9ff0e939`. Reviewer family (Gemini) is strictly distinct from the stated producer family (OpenAI).
+- **F6 (note) — Archive-internal root licence:** Third-party notices (`notices/Park-LICENSE.txt`, `upstream/LICENSE`, `upstream/LICENSE-CC-BY-4.0`, `upstream/licenses/*`) are preserved, and the upstream repo root is MIT (Copyright 2026 Joost de Winter), but the zip itself contains no top-level `LICENSE` for its new root files (`quick.cpp`/`hull.cpp` also derive from Apache-2.0 `upstream/coverage.cpp`).
+- **F7 (note) — Platform and runtime bounds:** `README.md:11` mentions Linux, while the suite compiles and reproduces bit-for-bit node counts on macOS `arm64`. Unlike `r1185_bnb.c`, `quick.cpp:468-504` enforces all geometric/integer range preconditions at runtime.
+
+## Recommended Classifications (Advisory; Owner Decides)
+
+- **Kind:** `lower-bound` (220 open counts below 325).
+- **Verification (`V`):** `V3` (complete machine-checkable certificates replayed with passing status; `V4` awaits a second distinct adversarial AI review and a human oversight record).
+- **Confirmation (`C`):** `C3` across all 220 counts (complete offline whole-board replay of all 219 direct certificates + exact transfer check for `n = 112` + negative controls retained; `relationship_to_generator: same-implementation` for the full 219-certificate replay, with an additional `independent-implementation` clean-room `sample` evidence entry covering `4` of `219` direct certificates / `5` of `220` counts, plus `3` cross-format `upstream/coverage.cpp` UBSan replays).
+- **Significance (`S`):** `S4` confirmed — raises all 220 remaining non-reported-proved open counts below 325 in one unified family, introduces reusable symmetric cutting-plane tensor-grid witnesses (`200` new grids) plus a fast exact integer verifier (`quick.cpp`) with single-cut dyadic shortcut and lattice-octagon Green's-theorem integration, and delivers gains up to `+0.208` over verified bounds (`+0.159` over reported bounds).
+- **Novelty (`N`):** `apparently-novel` (220/220 strictly above both verified and reported lower bounds on `main` `b7722c1bcd`).
