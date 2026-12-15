@@ -1,0 +1,110 @@
+{
+  "lane": "r1243",
+  "issue": 1243,
+  "counts": [155, 206, 271, 292, 306, 308],
+  "frozen_before_fetch": true,
+  "synthetic_selftests": [
+    {
+      "id": "K0a",
+      "description": "Valid synthetic packings (axis-parallel touching, padded, 3-4-5 rotated touching/padded, mixed-angle)",
+      "expected": "accept_both_methods_exact_counts"
+    },
+    {
+      "id": "K0b",
+      "description": "Sharp 1e-30 negative perturbations (pair overlap, side shrink below extent, corner across x=0)",
+      "expected": "refuse_both_methods"
+    },
+    {
+      "id": "K0c",
+      "description": "Format, cardinality, duplicate square, non-positive side, and 1e-30 non-unit square mutations",
+      "expected": "refuse"
+    },
+    {
+      "id": "K0d",
+      "description": "400 random and adversarial rational pairs tested differentially by Method A vs Method B",
+      "expected": "zero_disagreements"
+    },
+    {
+      "id": "K0e",
+      "description": "Quarter-turn half-angle tangent reparametrization t -> (1+t)/(1-t), -1/t, (t-1)/(t+1)",
+      "expected": "identical_corner_sets_and_margins"
+    },
+    {
+      "id": "K0f",
+      "description": "Exact 12-place ceiling rounding on exact decimal and exact + 1e-30",
+      "expected": "exact_ceiling_match"
+    }
+  ],
+  "subject_controls": [
+    {
+      "id": "K1_contact",
+      "description": "Move one square of the tightest pair by its exact margin along its separating normal to exact contact",
+      "expected": "accept_with_touching_pair"
+    },
+    {
+      "id": "K1_overlap",
+      "description": "Move one square of the tightest pair by margin + 1e-30 past contact",
+      "expected": "refuse_both_methods_naming_pair"
+    },
+    {
+      "id": "K2_wall_exact",
+      "description": "Lower side S to exact max corner extent",
+      "expected": "accept"
+    },
+    {
+      "id": "K2_wall_fail",
+      "description": "Lower side S to exact max corner extent minus 1e-30; shift all squares left by min x-clearance + 1e-30",
+      "expected": "refuse_wall"
+    },
+    {
+      "id": "K2_contract",
+      "description": "Uniform contraction of centres and side about origin to first contact lambda* (accept) and lambda* - 1e-30 (refuse)",
+      "expected": "accept_then_refuse"
+    },
+    {
+      "id": "K3_count_dup",
+      "description": "Duplicate first square over last; drop last square; append copy of first square",
+      "expected": "refuse_all_three"
+    },
+    {
+      "id": "K4_shape",
+      "description": "Scale corners of first square and first turned square by 1 +/- 1e-30; perturb one corner by 1e-30",
+      "expected": "refuse_non_unit_or_non_parallelogram"
+    },
+    {
+      "id": "K5_orient_negate_all",
+      "description": "Negate tangent t -> -t on all turned squares simultaneously",
+      "expected": "refuse_overlap"
+    },
+    {
+      "id": "K5_orient_reparam",
+      "description": "Restate three turned squares with (1+t)/(1-t) and -1/t",
+      "expected": "accept_identical_counts_and_margin"
+    },
+    {
+      "id": "K6_symmetry",
+      "description": "Reflect horizontally, quarter-turn, and reverse square order",
+      "expected": "accept_identical_counts_and_margin"
+    },
+    {
+      "id": "K7_regularized_pair",
+      "description": "Verify regularized view has identical exact side S, valid under both methods, and record displacements vs KKT cert",
+      "expected": "accept_same_side"
+    },
+    {
+      "id": "K8_ceilings",
+      "description": "Verify claimed 12-place bound is exact ceiling of S and lowering by 1e-12 falls strictly below S",
+      "expected": "exact_ceiling_verified"
+    },
+    {
+      "id": "K9_register_delta",
+      "description": "Verify S < R_n strictly against main frontier exact_form and check improvement rounding",
+      "expected": "strict_improvement_verified"
+    },
+    {
+      "id": "K10_identity_and_option_d",
+      "description": "Run maintained devtools.measure_identity and devtools.contraction_margin against main house witnesses",
+      "expected": "measure_arrangement_and_within_margin"
+    }
+  ]
+}
