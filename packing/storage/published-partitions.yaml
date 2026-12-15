@@ -5,12 +5,12 @@ version: 1
 base_url: https://storage.googleapis.com/squaremath-org/squaremath
 partitions:
   pose_bundle:
-    partition: corpus/pose-bundles/n-1-1024-v3
-    tree_sha256: b423d7233386f1000e2f333793d9d051fad8862d352f9b118cb0ed9f7254a4a4
+    partition: corpus/pose-bundles/n-1-1024-v4
+    tree_sha256: 651a4d8cfa00cb117087aa3d3d09736ec945cdf75f6116ba50357fb73bc1f518
     target: pose-bundle
   poster_1024:
-    partition: posters/n-1-1024/v11
-    tree_sha256: 5d17a9866a87b45a9f851220b92d88e51b587016937d7823851bb0ded20950ec
+    partition: posters/n-1-1024/v12
+    tree_sha256: 95eb50ff6727388f51d44cfa7aa4d650c8c41f057d8df76b5552d7bdf2d6f1e4
     target: poster-1024
   witness_manifest:
     partition: corpus/n-325-1024/witnesses/v1
@@ -19,8 +19,8 @@ partitions:
     files:
       - manifest.json
   regularized_manifest:
-    partition: corpus/n-325-1024/regularized/v2
-    tree_sha256: d0fea17f480c9b8a319ce8bb2c47b44dd0503d61089383dc1e00e0432c084bb3
+    partition: corpus/n-325-1024/regularized/v3
+    tree_sha256: 7c6396e528bb3bfea8908d2d518ddd0f77151d67a5ed3a023ab0849a68029f1d
     target: manifests
     files:
       - regularization-manifest.json

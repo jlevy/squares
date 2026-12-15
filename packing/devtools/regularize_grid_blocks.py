@@ -4194,26 +4194,21 @@ def _evaluate_atlas_count(
     printed = grid.own_side(house)
     facts = driver.case_facts(n)
     bound = driver.verified_bound(facts)
+    relation = driver.side_relation(side_exact, printed, driver.upper_bound(facts))
+    bound_refusal: str | None = None
     if bound is not None:
         cmp_bound = bound.compare(side_exact)
-        if cmp_bound is None or cmp_bound != 0:
-            if cmp_bound is None:
-                report["status"] = "refused"
-                report["refusal"] = f"unreadable bound U: {bound.unread}"
-                return n, None, report
-            if cmp_bound < 0:
-                report["status"] = "refused"
-                report["refusal"] = "row 3: view side below verified upper bound U"
-                return n, None, report
-            if cmp_bound > 0 and n not in axis.ABOVE_U:
-                report["status"] = "refused"
-                report["refusal"] = "row 4: view side above verified upper bound U"
-                return n, None, report
-
-    relation = driver.side_relation(side_exact, printed, driver.upper_bound(facts))
-    if relation not in {"same", "bound"}:
+        if cmp_bound is None:
+            bound_refusal = f"unreadable bound U: {bound.unread}"
+        elif cmp_bound < 0:
+            bound_refusal = "row 3: view side below verified upper bound U"
+        elif cmp_bound > 0 and n not in axis.ABOVE_U:
+            bound_refusal = "row 4: view side above verified upper bound U"
+    if bound_refusal is None and relation not in {"same", "bound"}:
+        bound_refusal = f"row 4: unsupported side relation {relation!r}"
+    if bound_refusal is not None:
         report["status"] = "refused"
-        report["refusal"] = f"row 4: unsupported side relation {relation!r}"
+        report["refusal"] = bound_refusal
         return n, None, report
 
     frame = driver.source_frame(house)
