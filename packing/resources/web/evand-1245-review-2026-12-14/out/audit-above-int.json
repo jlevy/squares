@@ -1,0 +1,990 @@
+{
+  "root": "/Volumes/spud-ext3/tmp/review-1245-1249/src-1245/lean-above-int",
+  "lean_file_count": 7,
+  "total_lines": 7308,
+  "total_escapes": 0,
+  "clean": true,
+  "pins": {
+    "lean-toolchain": {
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+      "text": "leanprover/lean4:v4.36.0"
+    },
+    "lakefile.toml": {
+      "bytes": 419,
+      "sha256": "dcdc3481866dfa2e7bae2f87d0f1a9ac8f4beb113d1862c126b1a5f5ae15b035"
+    },
+    "lake-manifest.json": {
+      "bytes": 3502,
+      "sha256": "1e574b1932b9f4516e1385b1749289aca6f80333f922f318c8dbc96de8baef8f",
+      "packages": [
+        {
+          "name": "\u00absquare-packing\u00bb",
+          "rev": "c2dc51229059d76aeb5e8c160b482a58194250c3",
+          "inputRev": "c2dc51229059d76aeb5e8c160b482a58194250c3",
+          "url": "https://github.com/Hakkush-07/square-packing"
+        },
+        {
+          "name": "mathlib",
+          "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+          "inputRev": "v4.36.0",
+          "url": "https://github.com/leanprover-community/mathlib4"
+        },
+        {
+          "name": "plausible",
+          "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+          "inputRev": "main",
+          "url": "https://github.com/leanprover-community/plausible"
+        },
+        {
+          "name": "LeanSearchClient",
+          "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+          "inputRev": "main",
+          "url": "https://github.com/leanprover-community/LeanSearchClient"
+        },
+        {
+          "name": "importGraph",
+          "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+          "inputRev": "main",
+          "url": "https://github.com/leanprover-community/import-graph"
+        },
+        {
+          "name": "proofwidgets",
+          "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+          "inputRev": "main",
+          "url": "https://github.com/leanprover-community/ProofWidgets4"
+        },
+        {
+          "name": "aesop",
+          "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+          "inputRev": "master",
+          "url": "https://github.com/leanprover-community/aesop"
+        },
+        {
+          "name": "Qq",
+          "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+          "inputRev": "master",
+          "url": "https://github.com/leanprover-community/quote4"
+        },
+        {
+          "name": "batteries",
+          "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+          "inputRev": "main",
+          "url": "https://github.com/leanprover-community/batteries"
+        },
+        {
+          "name": "Cli",
+          "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+          "inputRev": "v4.36.0",
+          "url": "https://github.com/leanprover/lean4-cli"
+        }
+      ]
+    }
+  },
+  "files": [
+    {
+      "lines": 277,
+      "bytes": 14623,
+      "sha256": "e1072bd12409024ee38c09366b9477453a788b49d3fa70158d460169cdc0137a",
+      "escapes": {},
+      "escape_total": 0,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "slitSet",
+          "line": 35
+        },
+        {
+          "kind": "def",
+          "name": "nonSlitWaste",
+          "line": 39
+        },
+        {
+          "kind": "theorem",
+          "name": "extraSquareTest_nonneg",
+          "line": 42
+        },
+        {
+          "kind": "theorem",
+          "name": "one_le_extraSquareTest_of_notMem_slitSet",
+          "line": 48
+        },
+        {
+          "kind": "theorem",
+          "name": "integrableOn_extraSquareTest_rect",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "nonSlitWaste_le_integral_uncovered",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "extraSquareTest_global_balance",
+          "line": 113
+        },
+        {
+          "kind": "theorem",
+          "name": "extra_add_nonSlitWaste_le_angularEnergy",
+          "line": 172
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_minimumSide_extra_coarse",
+          "line": 190
+        }
+      ],
+      "path": "AboveInt/CoarseAboveInteger.lean"
+    },
+    {
+      "lines": 1116,
+      "bytes": 65684,
+      "sha256": "a67ad00f6160229f423a597f978fee3bce6db121f254eedfd03f3a8f0045934e",
+      "escapes": {},
+      "escape_total": 0,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "exists_right_cell",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_top_cell",
+          "line": 59
+        },
+        {
+          "kind": "theorem",
+          "name": "exterior_cell_angle",
+          "line": 68
+        },
+        {
+          "kind": "def",
+          "name": "gridCell",
+          "line": 72
+        },
+        {
+          "kind": "theorem",
+          "name": "measurableSet_gridCell",
+          "line": 75
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_gridCell",
+          "line": 78
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_extraSquareTest_gridCell",
+          "line": 82
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_gridCell_inter_slitSet_le",
+          "line": 115
+        },
+        {
+          "kind": "def",
+          "name": "outerBorder",
+          "line": 158
+        },
+        {
+          "kind": "theorem",
+          "name": "measurableSet_outerBorder",
+          "line": 161
+        },
+        {
+          "kind": "theorem",
+          "name": "outerBorder_ae_subset_slitSet",
+          "line": 167
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_outerBorder_inter_tile_le",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_localWaste_centers_le",
+          "line": 245
+        },
+        {
+          "kind": "theorem",
+          "name": "border_large_area_le",
+          "line": 268
+        },
+        {
+          "kind": "def",
+          "name": "mixedCells",
+          "line": 384
+        },
+        {
+          "kind": "theorem",
+          "name": "fixed_cutoff_bound",
+          "line": 395
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_cutoff_mixedCells_le",
+          "line": 794
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_extra_add_nonSlitWaste_le_rpow",
+          "line": 938
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_minimumSide_extra_rigidity",
+          "line": 1006
+        }
+      ],
+      "path": "AboveInt/RigidityAboveInteger.lean"
+    },
+    {
+      "lines": 1884,
+      "bytes": 107989,
+      "sha256": "64ccb7036052a8337e43bc9438f3b3b37f328beae91b1c60f6a5b34e65b6607e",
+      "escapes": {},
+      "escape_total": 0,
+      "declarations": [
+        {
+          "kind": "theorem",
+          "name": "inv_cos_sub_one_le_sq",
+          "line": 41
+        },
+        {
+          "kind": "theorem",
+          "name": "overlap_core_trig_ineq",
+          "line": 54
+        },
+        {
+          "kind": "theorem",
+          "name": "sin_le_cos_of_le_pi_div_four",
+          "line": 70
+        },
+        {
+          "kind": "theorem",
+          "name": "cos_add_sin_gt_one",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "cos_add_sin_lt_two",
+          "line": 84
+        },
+        {
+          "kind": "theorem",
+          "name": "closedTile_add_zsmul_half_pi",
+          "line": 90
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_angle_mem_Icc_neg_pi_div_four",
+          "line": 110
+        },
+        {
+          "kind": "theorem",
+          "name": "retainedWeight_reflect_ae",
+          "line": 131
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_extraSquareTest_reflect_x",
+          "line": 164
+        },
+        {
+          "kind": "def",
+          "name": "unitCell",
+          "line": 203
+        },
+        {
+          "kind": "def",
+          "name": "xShifts",
+          "line": 205
+        },
+        {
+          "kind": "def",
+          "name": "yShifts",
+          "line": 208
+        },
+        {
+          "kind": "def",
+          "name": "tileCount",
+          "line": 212
+        },
+        {
+          "kind": "theorem",
+          "name": "openTile_coord_dist_lt_one",
+          "line": 216
+        },
+        {
+          "kind": "theorem",
+          "name": "floor_mem_xShifts",
+          "line": 246
+        },
+        {
+          "kind": "theorem",
+          "name": "floor_mem_yShifts",
+          "line": 254
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_closedTile_eq_openTile",
+          "line": 262
+        },
+        {
+          "kind": "theorem",
+          "name": "measurable_tileCount",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "tileCount_nonneg",
+          "line": 284
+        },
+        {
+          "kind": "theorem",
+          "name": "setIntegral_openTile_eq_unitCell",
+          "line": 288
+        },
+        {
+          "kind": "theorem",
+          "name": "integrableOn_tileCount",
+          "line": 377
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_unitCell_tileCount",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "extraSquareTest_periodic",
+          "line": 399
+        },
+        {
+          "kind": "theorem",
+          "name": "integrableOn_extraSquareTest",
+          "line": 403
+        },
+        {
+          "kind": "theorem",
+          "name": "tile_discrepancy_eq_strips",
+          "line": 416
+        },
+        {
+          "kind": "theorem",
+          "name": "interval_mod_one_hit",
+          "line": 575
+        },
+        {
+          "kind": "theorem",
+          "name": "interval_mod_one_unique",
+          "line": 581
+        },
+        {
+          "kind": "def",
+          "name": "yLow",
+          "line": 590
+        },
+        {
+          "kind": "def",
+          "name": "yHigh",
+          "line": 595
+        },
+        {
+          "kind": "def",
+          "name": "vertLen",
+          "line": 600
+        },
+        {
+          "kind": "theorem",
+          "name": "vertSlice_eq_Ioo",
+          "line": 605
+        },
+        {
+          "kind": "theorem",
+          "name": "yHigh_sub_yLow",
+          "line": 626
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_vertSlice",
+          "line": 693
+        },
+        {
+          "kind": "theorem",
+          "name": "vertLen_eq_zero_of_abs_ge",
+          "line": 703
+        },
+        {
+          "kind": "theorem",
+          "name": "vertLen_le_inv_cos",
+          "line": 714
+        },
+        {
+          "kind": "theorem",
+          "name": "vertLen_eq_ramp",
+          "line": 722
+        },
+        {
+          "kind": "def",
+          "name": "xMarg",
+          "line": 742
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_tileCount_snd",
+          "line": 745
+        },
+        {
+          "kind": "theorem",
+          "name": "xMarg_eq_two_terms",
+          "line": 825
+        },
+        {
+          "kind": "theorem",
+          "name": "xMarg_eq_on_overlap",
+          "line": 873
+        },
+        {
+          "kind": "theorem",
+          "name": "xMarg_le_inv_cos",
+          "line": 904
+        },
+        {
+          "kind": "theorem",
+          "name": "xMarg_tip_bound",
+          "line": 939
+        },
+        {
+          "kind": "def",
+          "name": "qSwap",
+          "line": 1102
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_openTile_iff_qSwap",
+          "line": 1105
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_horizSlice",
+          "line": 1112
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_tileCount_fst",
+          "line": 1125
+        },
+        {
+          "kind": "theorem",
+          "name": "yMarg_tip_bound",
+          "line": 1209
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_overlap_le",
+          "line": 1381
+        },
+        {
+          "kind": "theorem",
+          "name": "one_sub_integral_extraSquareTest_le_pos",
+          "line": 1437
+        },
+        {
+          "kind": "theorem",
+          "name": "integral_extraSquareTest_angle_zero",
+          "line": 1789
+        },
+        {
+          "kind": "theorem",
+          "name": "one_sub_integral_extraSquareTest_le",
+          "line": 1836
+        },
+        {
+          "kind": "theorem",
+          "name": "one_sub_integral_extraSquareTest_le_sq",
+          "line": 1869
+        }
+      ],
+      "path": "AboveInt/SignedTileBound.lean"
+    },
+    {
+      "lines": 954,
+      "bytes": 54732,
+      "sha256": "9835d41e49d3e0f456b0f950a37e20ac3d16bef4fa8905e82bc4d6ccbadaa830",
+      "escapes": {},
+      "escape_total": 0,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "largeSlitEnergy",
+          "line": 43
+        },
+        {
+          "kind": "theorem",
+          "name": "largeSlitEnergy_nonneg",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "largeSlitEnergy_le_angularEnergy",
+          "line": 51
+        },
+        {
+          "kind": "def",
+          "name": "massCutoff",
+          "line": 59
+        },
+        {
+          "kind": "def",
+          "name": "invSmooth",
+          "line": 62
+        },
+        {
+          "kind": "theorem",
+          "name": "invSmooth_nonneg",
+          "line": 65
+        },
+        {
+          "kind": "theorem",
+          "name": "invSmooth_eq_inv_near",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "invSmooth_eq_zero",
+          "line": 81
+        },
+        {
+          "kind": "theorem",
+          "name": "contDiff_invSmooth",
+          "line": 92
+        },
+        {
+          "kind": "theorem",
+          "name": "hasCompactSupport_invSmooth",
+          "line": 107
+        },
+        {
+          "kind": "theorem",
+          "name": "hasDerivAt_invSmooth_of_mem",
+          "line": 116
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_invSmooth_bounds",
+          "line": 124
+        },
+        {
+          "kind": "def",
+          "name": "covMass",
+          "line": 139
+        },
+        {
+          "kind": "def",
+          "name": "numField",
+          "line": 143
+        },
+        {
+          "kind": "def",
+          "name": "slitSmoothed",
+          "line": 147
+        },
+        {
+          "kind": "theorem",
+          "name": "covMass_bounds",
+          "line": 150
+        },
+        {
+          "kind": "theorem",
+          "name": "numField_bounds",
+          "line": 169
+        },
+        {
+          "kind": "theorem",
+          "name": "slitSmoothed_nonneg",
+          "line": 194
+        },
+        {
+          "kind": "theorem",
+          "name": "contDiff_covMass",
+          "line": 200
+        },
+        {
+          "kind": "theorem",
+          "name": "contDiff_numField",
+          "line": 205
+        },
+        {
+          "kind": "theorem",
+          "name": "contDiff_slitSmoothed",
+          "line": 213
+        },
+        {
+          "kind": "theorem",
+          "name": "hasCompactSupport_slitSmoothed",
+          "line": 219
+        },
+        {
+          "kind": "theorem",
+          "name": "fderiv_averagedTileField_apply",
+          "line": 238
+        },
+        {
+          "kind": "theorem",
+          "name": "support_fderiv_kernel_sub",
+          "line": 255
+        },
+        {
+          "kind": "theorem",
+          "name": "integrable_fderiv_kernel_sub",
+          "line": 265
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_fderiv_averagedTileField_le_const",
+          "line": 272
+        },
+        {
+          "kind": "theorem",
+          "name": "covered_diff_integral_le",
+          "line": 305
+        },
+        {
+          "kind": "theorem",
+          "name": "one_sub_covMass_le",
+          "line": 345
+        },
+        {
+          "kind": "theorem",
+          "name": "low_covMass_nonSlit_lower",
+          "line": 390
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_slitSmoothed_gradient_bound",
+          "line": 430
+        },
+        {
+          "kind": "theorem",
+          "name": "pinwheelCompletion_covers_compl",
+          "line": 674
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_largeSlitEnergy_le_sq",
+          "line": 739
+        }
+      ],
+      "path": "AboveInt/SlitEnergy.lean"
+    },
+    {
+      "lines": 2169,
+      "bytes": 125021,
+      "sha256": "63b560fba517561b99b622ab573066bb7eb4337f87020fc3ac82d3cb8d77ebfa",
+      "escapes": {},
+      "escape_total": 0,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "slitThresholdConst",
+          "line": 44
+        },
+        {
+          "kind": "def",
+          "name": "slitInclination",
+          "line": 47
+        },
+        {
+          "kind": "theorem",
+          "name": "slitInclination_nonneg",
+          "line": 50
+        },
+        {
+          "kind": "theorem",
+          "name": "slitInclination_le_inclination",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "slitInclination_le_pi_div_four",
+          "line": 58
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_slitInclination_sub_le",
+          "line": 62
+        },
+        {
+          "kind": "def",
+          "name": "shiftedSlitSet",
+          "line": 76
+        },
+        {
+          "kind": "theorem",
+          "name": "measurableSet_shiftedSlitSet",
+          "line": 79
+        },
+        {
+          "kind": "theorem",
+          "name": "localWaste_sdiff_slit_translate",
+          "line": 86
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_Icc_inter_fract_lt_le",
+          "line": 109
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_linear_fract_lt_le",
+          "line": 140
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_box_inter_shiftedSlitSet_le",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "half_inclination_le_abs_cos_sin",
+          "line": 233
+        },
+        {
+          "kind": "theorem",
+          "name": "facingGap_nonSlit_area_ge",
+          "line": 308
+        },
+        {
+          "kind": "structure",
+          "name": "LongAlignedContact",
+          "line": 751
+        },
+        {
+          "kind": "theorem",
+          "name": "SharesSegment.exists_longAlignedContact",
+          "line": 769
+        },
+        {
+          "kind": "def",
+          "name": "localFaceGraph",
+          "line": 805
+        },
+        {
+          "kind": "theorem",
+          "name": "localFaceGraph_comparisons",
+          "line": 809
+        },
+        {
+          "kind": "theorem",
+          "name": "localFaceGraph_orientation",
+          "line": 825
+        },
+        {
+          "kind": "theorem",
+          "name": "tendsto_cos_sin_sub",
+          "line": 841
+        },
+        {
+          "kind": "theorem",
+          "name": "LongAlignedContact.eventually_facingGap",
+          "line": 855
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_turn_angle_zero",
+          "line": 1053
+        },
+        {
+          "kind": "theorem",
+          "name": "axisParallel_tiles_eq",
+          "line": 1061
+        },
+        {
+          "kind": "def",
+          "name": "axisParallel_longAligned_horiz",
+          "line": 1086
+        },
+        {
+          "kind": "def",
+          "name": "axisParallel_longAligned_vert",
+          "line": 1140
+        },
+        {
+          "kind": "def",
+          "name": "LongAlignedContact.symm",
+          "line": 1203
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_openTile_in_openBox",
+          "line": 1245
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_pos_lt_finite",
+          "line": 1270
+        },
+        {
+          "kind": "theorem",
+          "name": "closedTile_subset_disk10_of_meet_disk7",
+          "line": 1309
+        },
+        {
+          "kind": "theorem",
+          "name": "mem_disk10_of_near_disk9",
+          "line": 1333
+        },
+        {
+          "kind": "theorem",
+          "name": "axisParallel_disjoint_coords",
+          "line": 1350
+        },
+        {
+          "kind": "theorem",
+          "name": "axisParallel_detour_longAligned",
+          "line": 1368
+        },
+        {
+          "kind": "theorem",
+          "name": "center_in_five_slit",
+          "line": 1688
+        },
+        {
+          "kind": "theorem",
+          "name": "eventually_centers_inside_seven",
+          "line": 1694
+        },
+        {
+          "kind": "theorem",
+          "name": "DiskPackingLimit.eventually_linear_slit",
+          "line": 1711
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_slit_orientation_stability",
+          "line": 2017
+        },
+        {
+          "kind": "theorem",
+          "name": "volume_disk_inter_slitSet_le",
+          "line": 2132
+        }
+      ],
+      "path": "AboveInt/SlitStability.lean"
+    },
+    {
+      "lines": 900,
+      "bytes": 49505,
+      "sha256": "091dd78636055443f53cdcfb731a27c5e064f5873787d269cbb853f3ae3b1bf8",
+      "escapes": {},
+      "escape_total": 0,
+      "declarations": [
+        {
+          "kind": "def",
+          "name": "smallSlitEnergy",
+          "line": 49
+        },
+        {
+          "kind": "theorem",
+          "name": "smallSlitEnergy_nonneg",
+          "line": 53
+        },
+        {
+          "kind": "theorem",
+          "name": "angularEnergy_eq_small_add_large",
+          "line": 57
+        },
+        {
+          "kind": "theorem",
+          "name": "unit_mul_re_ge_quarter",
+          "line": 71
+        },
+        {
+          "kind": "theorem",
+          "name": "norm_integral_planeMode_rect_le",
+          "line": 103
+        },
+        {
+          "kind": "def",
+          "name": "diagSinc",
+          "line": 135
+        },
+        {
+          "kind": "theorem",
+          "name": "neg_re_integral_openTile_planeMode",
+          "line": 139
+        },
+        {
+          "kind": "theorem",
+          "name": "abs_diagSinc_le",
+          "line": 165
+        },
+        {
+          "kind": "theorem",
+          "name": "diagSinc_bounds_small",
+          "line": 185
+        },
+        {
+          "kind": "theorem",
+          "name": "sum_diagSinc_le",
+          "line": 196
+        },
+        {
+          "kind": "def",
+          "name": "badPhaseSet",
+          "line": 278
+        },
+        {
+          "kind": "theorem",
+          "name": "measurableSet_badPhaseSet",
+          "line": 282
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_badPhaseSet_volume_bound",
+          "line": 293
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_smallSlitEnergy_fourier_bound",
+          "line": 393
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_minimumSide_extra_sqrt_of_ge_one",
+          "line": 622
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_minimumSide_extra_sqrt",
+          "line": 836
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_minimumSide_extra_combined",
+          "line": 847
+        },
+        {
+          "kind": "theorem",
+          "name": "exists_packingNumber_eq_sq_just_above_int",
+          "line": 876
+        }
+      ],
+      "path": "AboveInt/SqrtAboveInteger.lean"
+    },
+    {
+      "lines": 8,
+      "bytes": 244,
+      "sha256": "1f066442789b67a9812776dae7f51ae76587fbcfc908889539fe8142e3aada85",
+      "escapes": {},
+      "escape_total": 0,
+      "declarations": [],
+      "path": "AboveInt.lean"
+    }
+  ]
+}

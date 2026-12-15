@@ -2043,6 +2043,8 @@ case or experiment separately.
 | [Joost de Winter’s Local-Minimality Certificates for 22 Algebraic Packings (#1223): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md) | dated review record | record | retained | — |
 | [David Park’s Lower Bounds for 30 Squares (#1226): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md) | dated review record | record | retained | — |
 | [Evan Daniel’s Six Upper Bounds at 155, 206, 271, 292, 306, and 308 (#1243): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md) | dated review record | record | retained | — |
+| [Evan Daniel’s Just-Above-Integer Lower Bounds in Lean 4 (#1245): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md) | dated review record | record | retained | — |
+| [wand125’s Uniform Deficiency Upper Bound $c^*(K) \le \lceil 25 K^{3/8} \rceil - 2$ (#1249): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Exact Regularization at 305 Squares](packing/cases/register_candidates/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Drawing Runs for the Exact 127 and 305 Houses](packing/cases/regularized_drawings/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |

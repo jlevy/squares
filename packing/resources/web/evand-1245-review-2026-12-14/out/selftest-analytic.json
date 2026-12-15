@@ -1,0 +1,74 @@
+{
+  "all_passed": true,
+  "sec_minus_one_le_theta_sq_on_0_pi_4": {
+    "certified": true,
+    "refuted": false,
+    "near_zero_ratio_hi": "[0.5006256517042306105765509054903970709905091146829776419, 0.5006256517042306105765509054903970709905091146829776419]",
+    "max_ratio_hi_on_domain": "[0.6721121686286536492855544139308640010970526844307602463, 0.6721121686286536492855544139308640010970526844307602463]",
+    "c": "1/1",
+    "theta_max": "pi/4"
+  },
+  "exponent_algebra": {
+    "all_ok": true,
+    "checks": {
+      "crossover_tier3_vs_tier2_m_exp": {
+        "value": "1/3",
+        "expected": "1/3",
+        "ok": true
+      },
+      "crossover_tier2_vs_area_m_exp": {
+        "value": "3/5",
+        "expected": "3/5",
+        "side_exp_at_crossover": "-2/5",
+        "ok": true
+      },
+      "tier2_beats_tier1_for_all_m_ge_1": {
+        "delta_m_exp": "1/24",
+        "delta_k_exp": "1/24",
+        "ok": true
+      },
+      "m_eq_1_exponent_ordering": {
+        "exponents": {
+          "upper_Bui_McClenagan": "-2/5",
+          "tier3_evand": "-1/2",
+          "tier2_rigidity": "-5/8",
+          "tier1_coarse": "-2/3",
+          "area_bound": "-1"
+        },
+        "ok": true
+      },
+      "eps_half_factor": {
+        "value": "8",
+        "expected": "8",
+        "ok": true
+      }
+    }
+  },
+  "controls": {
+    "E-CTRL-4a_half_theta_sq": {
+      "certified": false,
+      "refuted": true,
+      "witness_theta": "pi/4",
+      "lhs_lo": "[0.4142135623730950488016887242096980785696718753769414819, 0.4142135623730950488016887242096980785696718753769414819]",
+      "rhs_hi": "[0.3084251375340424568385778437461297229785531064762749543, 0.3084251375340424568385778437461297229785531064762749543]"
+    },
+    "E-CTRL-4b_0.67_theta_sq": {
+      "certified": false,
+      "refuted": true,
+      "witness_theta": "pi/4",
+      "lhs_lo": "[0.4142135623730950488016887242096980785696718753769414819, 0.4142135623730950488016887242096980785696718753769414819]",
+      "rhs_hi": "[0.4132896842956168921636943106198138287912611626782103098, 0.4132896842956168921636943106198138287912611626782103098]"
+    },
+    "E-CTRL-5_domain_1.3": {
+      "certified": false,
+      "refuted": true,
+      "witness_theta": "1.3",
+      "lhs_lo": "[2.738334127075441171943668396414717178390228311924269028, 2.738334127075441171943668396414717178390228311924269028]",
+      "rhs_hi": "[1.690000000000000000000000000000000000000000000000003635, 1.690000000000000000000000000000000000000000000000003635]"
+    }
+  },
+  "polygon_integrator_unit_area_test": {
+    "area": 1.0,
+    "ok": true
+  }
+}

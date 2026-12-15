@@ -1,0 +1,323 @@
+{
+  "kind": "lean-import-closure/v1",
+  "source_url": "https://github.com/evand/square-packing",
+  "commit": "dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532",
+  "tree": "c9528d764f035ee608ac31760983712697534c9d",
+  "root": "lean-above-int",
+  "targets": [
+    "AboveInt"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "packages": [
+    {
+      "name": "«square-packing»",
+      "rev": "c2dc51229059d76aeb5e8c160b482a58194250c3",
+      "input_rev": "c2dc51229059d76aeb5e8c160b482a58194250c3"
+    },
+    {
+      "name": "mathlib",
+      "rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+      "input_rev": "v4.36.0"
+    },
+    {
+      "name": "plausible",
+      "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+      "input_rev": "main"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+      "input_rev": "main"
+    },
+    {
+      "name": "importGraph",
+      "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+      "input_rev": "main"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+      "input_rev": "main"
+    },
+    {
+      "name": "aesop",
+      "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+      "input_rev": "master"
+    },
+    {
+      "name": "Qq",
+      "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+      "input_rev": "master"
+    },
+    {
+      "name": "batteries",
+      "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+      "input_rev": "main"
+    },
+    {
+      "name": "Cli",
+      "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+      "input_rev": "v4.36.0"
+    }
+  ],
+  "libraries": [
+    "AboveInt"
+  ],
+  "modules": [
+    {
+      "module": "AboveInt",
+      "path": "lean-above-int/AboveInt.lean",
+      "blob": "c54a8f9c96c2d4038b2db47c47fade6ef70311c0",
+      "bytes": 244,
+      "lines": 8,
+      "imports": [
+        "AboveInt.SignedTileBound",
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.RigidityAboveInteger",
+        "AboveInt.SlitStability",
+        "AboveInt.SlitEnergy",
+        "AboveInt.SqrtAboveInteger"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "AboveInt.CoarseAboveInteger",
+      "path": "lean-above-int/AboveInt/CoarseAboveInteger.lean",
+      "blob": "0292862af635eb2c8a3700c584f3a2405f11fb03",
+      "bytes": 14623,
+      "lines": 277,
+      "imports": [
+        "AboveInt.SignedTileBound",
+        "Mathlib.MeasureTheory.Function.Floor",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "AboveInt.RigidityAboveInteger",
+      "path": "lean-above-int/AboveInt/RigidityAboveInteger.lean",
+      "blob": "7962bee8fb1ad7942ae871608e3376cb2ead174b",
+      "bytes": 65684,
+      "lines": 1116,
+      "imports": [
+        "AboveInt.CoarseAboveInteger",
+        "SquarePacking.Fourier.RealRigidity",
+        "Mathlib.MeasureTheory.Function.Floor",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "AboveInt.SignedTileBound",
+      "path": "lean-above-int/AboveInt/SignedTileBound.lean",
+      "blob": "4344b31d419ea5e91d0da50a866c1f487748c7bf",
+      "bytes": 107989,
+      "lines": 1884,
+      "imports": [
+        "SquarePacking.WastedSpace.AboveInteger",
+        "SquarePacking.Geometry.RealExteriorGrid",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic",
+        "Mathlib.MeasureTheory.Function.Floor",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "AboveInt.SlitEnergy",
+      "path": "lean-above-int/AboveInt/SlitEnergy.lean",
+      "blob": "ad86471a45ee4f9390a84c93e2acb830e0a20fc9",
+      "bytes": 54732,
+      "lines": 954,
+      "imports": [
+        "AboveInt.SlitStability",
+        "SquarePacking.Geometry.RealExteriorGrid",
+        "Mathlib.Analysis.Calculus.Deriv.Inv",
+        "Mathlib.Analysis.Calculus.FDeriv.Mul",
+        "Mathlib.Analysis.Calculus.LocalExtr.Basic",
+        "Mathlib.MeasureTheory.Group.Integral",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "AboveInt.SlitStability",
+      "path": "lean-above-int/AboveInt/SlitStability.lean",
+      "blob": "fdfc1146624ad06311a7ffad60189f9c7a0c11cf",
+      "bytes": 125021,
+      "lines": 2169,
+      "imports": [
+        "AboveInt.CoarseAboveInteger",
+        "SquarePacking.Geometry.OrientationStability",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds",
+        "Mathlib.MeasureTheory.Function.Floor",
+        "Mathlib.MeasureTheory.Integral.Prod",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    },
+    {
+      "module": "AboveInt.SqrtAboveInteger",
+      "path": "lean-above-int/AboveInt/SqrtAboveInteger.lean",
+      "blob": "7e035a852b65a76a5248628779a2b3ae85d12617",
+      "bytes": 49505,
+      "lines": 900,
+      "imports": [
+        "AboveInt.CoarseAboveInteger",
+        "AboveInt.RigidityAboveInteger",
+        "AboveInt.SlitEnergy",
+        "SquarePacking.Fourier.DetectorConcentration",
+        "SquarePacking.Fourier.TileFourier",
+        "SquarePacking.Transport.RealSectionDefect",
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "escapes": {
+        "\\bsorry\\b": 0,
+        "^\\s*axiom\\b": 0,
+        "\\bnative_decide\\b": 0,
+        "\\bofReduceBool\\b": 0,
+        "\\bimplemented_by\\b": 0,
+        "@\\[extern": 0,
+        "debug\\.skipKernelTC": 0,
+        "\\bunsafe\\b": 0,
+        "\\+native\\b": 0,
+        "\\bnative\\s*:=\\s*true\\b": 0,
+        "\\breduce(?:Bool|Nat)\\b": 0,
+        "\\btrustCompiler\\b": 0
+      }
+    }
+  ],
+  "missing": [],
+  "external": {
+    "Mathlib": 42,
+    "SquarePacking": 8
+  },
+  "escapes": {
+    "\\bsorry\\b": 0,
+    "^\\s*axiom\\b": 0,
+    "\\bnative_decide\\b": 0,
+    "\\bofReduceBool\\b": 0,
+    "\\bimplemented_by\\b": 0,
+    "@\\[extern": 0,
+    "debug\\.skipKernelTC": 0,
+    "\\bunsafe\\b": 0,
+    "\\+native\\b": 0,
+    "\\bnative\\s*:=\\s*true\\b": 0,
+    "\\breduce(?:Bool|Nat)\\b": 0,
+    "\\btrustCompiler\\b": 0
+  },
+  "scope": [
+    "lean-above-int/AboveInt.lean",
+    "lean-above-int/AboveInt/CoarseAboveInteger.lean",
+    "lean-above-int/AboveInt/RigidityAboveInteger.lean",
+    "lean-above-int/AboveInt/SignedTileBound.lean",
+    "lean-above-int/AboveInt/SlitEnergy.lean",
+    "lean-above-int/AboveInt/SlitStability.lean",
+    "lean-above-int/AboveInt/SqrtAboveInteger.lean",
+    "lean-above-int/lake-manifest.json",
+    "lean-above-int/lakefile.toml",
+    "lean-above-int/lean-toolchain"
+  ]
+}

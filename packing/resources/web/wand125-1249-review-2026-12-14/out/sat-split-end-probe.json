@@ -1,0 +1,59 @@
+{
+  "ok": true,
+  "params": {
+    "k_hi": 140,
+    "k_lo": 132,
+    "b": 36,
+    "v": 5
+  },
+  "hi_endpoint": {
+    "counts": {
+      "grid": 10816,
+      "V_m": 16,
+      "V_I": 12,
+      "V_J": 5,
+      "V_end_total": 491,
+      "H_m": 16,
+      "H_I": 12,
+      "H_J": 5,
+      "H_end_total": 491
+    },
+    "sat": {
+      "accepted": true,
+      "K": 140,
+      "side": "304984942916/2178464545",
+      "N": 19260,
+      "C": 340,
+      "pairs_checked": 98684
+    }
+  },
+  "lo_transferred": {
+    "counts": {
+      "grid": 9216,
+      "V_m": 16,
+      "V_I": 12,
+      "V_J": 5,
+      "V_end_total": 491,
+      "H_m": 16,
+      "H_I": 12,
+      "H_J": 5,
+      "H_end_total": 491
+    },
+    "sat": {
+      "accepted": true,
+      "K": 132,
+      "side": "287557226556/2178464545",
+      "N": 17084,
+      "C": 340,
+      "pairs_checked": 88944
+    }
+  },
+  "buggy_gap_shift_control": {
+    "accepted": false,
+    "reason": "squares 13200 and 13720 have overlapping open interiors",
+    "pair": [
+      13200,
+      13720
+    ]
+  }
+}
