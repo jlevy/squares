@@ -2097,6 +2097,7 @@ case or experiment separately.
 | [Joost de Winter’s 220 Strict Lower Bounds Below 325 (#1246): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md) | dated review record | record | retained | — |
 | [DrTorkal’s Candidate Proof That Seventeen Unit Squares Need Bidwell’s Side and Form a Closed Six-Ball of Optima (#1253): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md) | dated review record | record | retained | — |
 | [Gold14526’s Lower Bound s(28) > 35913/6250 and Ellsworth Packing Local Isolation (#1260): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md) | dated review record | record | retained | — |
+| [Eight Public Kaggle Upper Bounds at 328, 335, 374, 379, 423, 737, 908, and 971 (#1271): Stage 4 Mathematical Review and Stage 5 `n > 324` Import-Path Audit](docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Three Upper Bounds Above 324 at 497, 592, and 636 (#1269, #1270): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |

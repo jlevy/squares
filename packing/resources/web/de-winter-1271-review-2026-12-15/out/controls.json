@@ -1,0 +1,418 @@
+{
+  "total_elapsed_seconds": 139.6141,
+  "all_controls_refused": true,
+  "results": [
+    {
+      "file": "n-0328.yaml",
+      "n": 328,
+      "controls": [
+        {
+          "control": "C1_tightest_pair_overlap",
+          "pair_indices": [
+            6,
+            16
+          ],
+          "moved_square_index": 16,
+          "target_overlap": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "overlap: squares 6 and 16 overlap",
+            "overlap: squares 10 and 16 overlap"
+          ],
+          "route1_elapsed_s": 17.5722,
+          "route2_valid": false,
+          "route2_failures": [
+            "squares 10 and 16 overlap (sat_gap=-1.000e-60, 2*area=1.514e-60)",
+            "squares 6 and 16 overlap (sat_gap=-1.000e-60, 2*area=4.859e-61)"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.2481,
+          "both_refused": true
+        },
+        {
+          "control": "C2_shrink_box_past_wall",
+          "original_side_minus_max_coord": "3/10000000000000000000000000000000000000000000000000000000000000000",
+          "target_overflow": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "container: square 296 violates y<=s",
+            "container: square 296 violates y<=s",
+            "container: square 297 violates y<=s",
+            "container: square 297 violates y<=s",
+            "container: square 299 violates y<=s",
+            "container: square 299 violates y<=s",
+            "container: square 300 violates x<=s",
+            "container: square 300 violates x<=s",
+            "container: square 301 violates y<=s",
+            "container: square 301 violates y<=s"
+          ],
+          "route1_elapsed_s": 17.6173,
+          "route2_valid": false,
+          "route2_failures": [
+            "square 296 corner 2 violates y<=side",
+            "square 296 corner 3 violates y<=side",
+            "square 297 corner 2 violates y<=side",
+            "square 297 corner 3 violates y<=side",
+            "square 299 corner 2 violates y<=side",
+            "square 299 corner 3 violates y<=side",
+            "square 300 corner 1 violates x<=side",
+            "square 300 corner 2 violates x<=side",
+            "square 301 corner 2 violates y<=side",
+            "square 301 corner 3 violates y<=side"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.7537,
+          "both_refused": true
+        },
+        {
+          "control": "C3_deform_square_corner",
+          "square_index": 0,
+          "corner_index": 1,
+          "perturbation": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "shape: square 0 edge 0 is not unit length",
+            "shape: square 0 edge 1 is not unit length",
+            "shape: square 0 corner 1 is not a right angle",
+            "shape: square 0 corner 2 is not a right angle"
+          ],
+          "route1_elapsed_s": 17.8614,
+          "route2_valid": false,
+          "route2_failures": [
+            "square 0 edge 0 squared length != 1",
+            "square 0 corner 1 is not orthogonal",
+            "square 0 edge 1 squared length != 1",
+            "square 0 corner 2 is not orthogonal",
+            "square 0 opposite edges do not close a parallelogram",
+            "square 0 degenerate orientation 1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.7057,
+          "both_refused": true
+        },
+        {
+          "control": "C4_duplicate_square",
+          "duplicated_from": 0,
+          "overwritten_index": 327,
+          "route1_valid": false,
+          "route1_failures": [
+            "overlap: squares 0 and 327 overlap"
+          ],
+          "route1_elapsed_s": 16.8321,
+          "route2_valid": false,
+          "route2_failures": [
+            "squares 0 and 327 overlap (sat_gap=-1.000e+00, 2*area=2.000e+00)"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.0409,
+          "both_refused": true
+        }
+      ],
+      "all_controls_refused": true
+    },
+    {
+      "file": "n-0374.yaml",
+      "n": 374,
+      "controls": [
+        {
+          "control": "C1_tightest_pair_overlap",
+          "pair_indices": [
+            138,
+            147
+          ],
+          "moved_square_index": 147,
+          "target_overlap": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "overlap: squares 138 and 147 overlap"
+          ],
+          "route1_elapsed_s": 14.0895,
+          "route2_valid": false,
+          "route2_failures": [
+            "squares 147 and 138 overlap (sat_gap=-1.000e-60, 2*area=1.373e-101)"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 0.9612,
+          "both_refused": true
+        },
+        {
+          "control": "C2_shrink_box_past_wall",
+          "original_side_minus_max_coord": "0",
+          "target_overflow": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "container: square 341 violates x<=s",
+            "container: square 341 violates x<=s",
+            "container: square 343 violates x<=s",
+            "container: square 343 violates x<=s",
+            "container: square 345 violates y<=s",
+            "container: square 345 violates y<=s",
+            "container: square 349 violates y<=s",
+            "container: square 349 violates y<=s",
+            "container: square 350 violates y<=s",
+            "container: square 350 violates y<=s"
+          ],
+          "route1_elapsed_s": 14.4856,
+          "route2_valid": false,
+          "route2_failures": [
+            "square 341 corner 1 violates x<=side",
+            "square 341 corner 2 violates x<=side",
+            "square 343 corner 1 violates x<=side",
+            "square 343 corner 2 violates x<=side",
+            "square 345 corner 2 violates y<=side",
+            "square 345 corner 3 violates y<=side",
+            "square 349 corner 2 violates y<=side",
+            "square 349 corner 3 violates y<=side",
+            "square 350 corner 2 violates y<=side",
+            "square 350 corner 3 violates y<=side"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.0183,
+          "both_refused": true
+        },
+        {
+          "control": "C3_deform_square_corner",
+          "square_index": 0,
+          "corner_index": 1,
+          "perturbation": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "shape: square 0 edge 0 is not unit length",
+            "shape: square 0 edge 1 is not unit length",
+            "shape: square 0 corner 0 is not a right angle",
+            "shape: square 0 corner 1 is not a right angle",
+            "shape: square 0 corner 2 is not a right angle"
+          ],
+          "route1_elapsed_s": 14.1859,
+          "route2_valid": false,
+          "route2_failures": [
+            "square 0 edge 0 squared length != 1",
+            "square 0 corner 1 is not orthogonal",
+            "square 0 edge 1 squared length != 1",
+            "square 0 corner 2 is not orthogonal",
+            "square 0 corner 0 is not orthogonal",
+            "square 0 opposite edges do not close a parallelogram",
+            "square 0 degenerate orientation 6436239804356712632550010084184467715609000000000000000000008620905287242600046668739915815532284391/6436239804356712632550010084184467715609000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.2436,
+          "both_refused": true
+        },
+        {
+          "control": "C4_duplicate_square",
+          "duplicated_from": 0,
+          "overwritten_index": 373,
+          "route1_valid": false,
+          "route1_failures": [
+            "overlap: squares 0 and 373 overlap"
+          ],
+          "route1_elapsed_s": 13.2579,
+          "route2_valid": false,
+          "route2_failures": [
+            "squares 0 and 373 overlap (sat_gap=-1.000e+00, 2*area=2.000e+00)"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.2138,
+          "both_refused": true
+        }
+      ],
+      "all_controls_refused": true
+    },
+    {
+      "file": "n-0737.yaml",
+      "n": 737,
+      "controls": [
+        {
+          "control": "C1_tightest_pair_overlap",
+          "pair_indices": [
+            3,
+            4
+          ],
+          "moved_square_index": 4,
+          "target_overlap": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "overlap: squares 3 and 4 overlap"
+          ],
+          "route1_elapsed_s": 65.3746,
+          "route2_valid": false,
+          "route2_failures": [
+            "squares 4 and 3 overlap (sat_gap=-1.000e-60, 2*area=4.883e-118)"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.4017,
+          "both_refused": true
+        },
+        {
+          "control": "C2_shrink_box_past_wall",
+          "original_side_minus_max_coord": "0",
+          "target_overflow": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "container: square 102 violates y<=s",
+            "container: square 102 violates y<=s",
+            "container: square 103 violates y<=s",
+            "container: square 103 violates y<=s",
+            "container: square 104 violates y<=s",
+            "container: square 104 violates y<=s",
+            "container: square 108 violates y<=s",
+            "container: square 108 violates y<=s",
+            "container: square 109 violates y<=s",
+            "container: square 109 violates y<=s"
+          ],
+          "route1_elapsed_s": 66.0948,
+          "route2_valid": false,
+          "route2_failures": [
+            "square 102 corner 2 violates y<=side",
+            "square 102 corner 3 violates y<=side",
+            "square 103 corner 2 violates y<=side",
+            "square 103 corner 3 violates y<=side",
+            "square 104 corner 2 violates y<=side",
+            "square 104 corner 3 violates y<=side",
+            "square 108 corner 2 violates y<=side",
+            "square 108 corner 3 violates y<=side",
+            "square 109 corner 2 violates y<=side",
+            "square 109 corner 3 violates y<=side"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.8542,
+          "both_refused": true
+        },
+        {
+          "control": "C3_deform_square_corner",
+          "square_index": 0,
+          "corner_index": 1,
+          "perturbation": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "shape: square 0 edge 0 is not unit length",
+            "shape: square 0 edge 1 is not unit length",
+            "shape: square 0 corner 0 is not a right angle",
+            "shape: square 0 corner 1 is not a right angle",
+            "shape: square 0 corner 2 is not a right angle"
+          ],
+          "route1_elapsed_s": 65.6965,
+          "route2_valid": false,
+          "route2_failures": [
+            "square 0 edge 0 squared length != 1",
+            "square 0 corner 1 is not orthogonal",
+            "square 0 edge 1 squared length != 1",
+            "square 0 corner 2 is not orthogonal",
+            "square 0 corner 0 is not orthogonal",
+            "square 0 opposite edges do not close a parallelogram",
+            "square 0 degenerate orientation 1557622880350166496179855091449039369000000000000000000000002056937073979699136144363658550960631/1557622880350166496179855091449039369000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.9621,
+          "both_refused": true
+        },
+        {
+          "control": "C4_duplicate_square",
+          "duplicated_from": 0,
+          "overwritten_index": 736,
+          "route1_valid": false,
+          "route1_failures": [
+            "overlap: squares 0 and 736 overlap"
+          ],
+          "route1_elapsed_s": 64.1955,
+          "route2_valid": false,
+          "route2_failures": [
+            "squares 0 and 736 overlap (sat_gap=-1.000e+00, 2*area=2.000e+00)"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.4369,
+          "both_refused": true
+        }
+      ],
+      "all_controls_refused": true
+    },
+    {
+      "file": "n-0971.yaml",
+      "n": 971,
+      "controls": [
+        {
+          "control": "C1_tightest_pair_overlap",
+          "pair_indices": [
+            100,
+            173
+          ],
+          "moved_square_index": 173,
+          "target_overlap": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "overlap: squares 100 and 173 overlap"
+          ],
+          "route1_elapsed_s": 115.329,
+          "route2_valid": false,
+          "route2_failures": [
+            "squares 100 and 173 overlap (sat_gap=-1.000e-60, 2*area=3.734e-102)"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.3495,
+          "both_refused": true
+        },
+        {
+          "control": "C2_shrink_box_past_wall",
+          "original_side_minus_max_coord": "98031610000000000030693697091/1000000000000000000000000000000000000098031610000000000000000000000",
+          "target_overflow": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "container: square 199 violates y<=s"
+          ],
+          "route1_elapsed_s": 115.8816,
+          "route2_valid": false,
+          "route2_failures": [
+            "square 199 corner 2 violates y<=side"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 2.8776,
+          "both_refused": true
+        },
+        {
+          "control": "C3_deform_square_corner",
+          "square_index": 0,
+          "corner_index": 1,
+          "perturbation": "1e-60",
+          "route1_valid": false,
+          "route1_failures": [
+            "shape: square 0 edge 0 is not unit length",
+            "shape: square 0 edge 1 is not unit length",
+            "shape: square 0 corner 1 is not a right angle",
+            "shape: square 0 corner 2 is not a right angle"
+          ],
+          "route1_elapsed_s": 115.555,
+          "route2_valid": false,
+          "route2_failures": [
+            "square 0 edge 0 squared length != 1",
+            "square 0 corner 1 is not orthogonal",
+            "square 0 edge 1 squared length != 1",
+            "square 0 corner 2 is not orthogonal",
+            "square 0 opposite edges do not close a parallelogram",
+            "square 0 degenerate orientation 1000000000000000000000000000000000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 2.7993,
+          "both_refused": true
+        },
+        {
+          "control": "C4_duplicate_square",
+          "duplicated_from": 0,
+          "overwritten_index": 970,
+          "route1_valid": false,
+          "route1_failures": [
+            "overlap: squares 0 and 970 overlap"
+          ],
+          "route1_elapsed_s": 112.2429,
+          "route2_valid": false,
+          "route2_failures": [
+            "squares 0 and 970 overlap (sat_gap=-1.000e+00, 2*area=2.000e+00)"
+          ],
+          "route2_method_a_b_disagreements": 0,
+          "route2_elapsed_s": 1.3019,
+          "both_refused": true
+        }
+      ],
+      "all_controls_refused": true
+    }
+  ]
+}

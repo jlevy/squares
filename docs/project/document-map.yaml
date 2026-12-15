@@ -1756,6 +1756,10 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md
+    role: review
+    authority: record
+    lifecycle: retained
   - path: docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md
     role: review
     authority: record
