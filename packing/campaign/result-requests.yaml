@@ -45689,7 +45689,7 @@ issues:
         id: T-403
         verification: V3
         confirmation: C3
-        status: recorded
+        status: confirmed
         position: current
     close_when: >-
       T-403 (V3/C3, S4) merges to main, deploys, and the owner posts the closing Stage 7
@@ -45708,7 +45708,8 @@ issues:
     title: '155, 206, 271, 292, 306, 308: registration request'
     author: evand
     opened: '2026-12-13'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -45781,6 +45782,47 @@ issues:
         status: reviewed
       - result: n308
         status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1243#issuecomment-7748738686
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n155
+        id: T-404
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n206
+        id: T-405
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n271
+        id: T-406
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n292
+        id: T-407
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n306
+        id: T-408
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n308
+        id: T-409
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: >-
       T-404..T-409 (V3/C3, S3) merge to main, deploy, and the owner posts the closing
       Stage 7 reply on GitHub.
@@ -45794,7 +45836,8 @@ issues:
     title: Exact polynomials for the sides of the 206, 240 and 292 packings
     author: JoostdeWinter
     opened: '2026-12-14'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -45844,6 +45887,26 @@ issues:
         status: reviewed
       - result: n292-exact-side
         status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1247#issuecomment-7748740658
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n206-exact-side
+        id: T-410
+        verification: V3
+        confirmation: C2
+        status: confirmed
+      - result: n240-exact-side
+        id: T-411
+        verification: V3
+        confirmation: C1
+        status: recorded
+      - result: n292-exact-side
+        id: T-412
+        verification: V3
+        confirmation: C2
+        status: confirmed
     close_when: >-
       T-410..T-412 merge to main, deploy, and the owner posts the closing Stage 7 reply on
       GitHub (with Linux/GCC norm.cpp replay for T-411 tracked under think-ni66).
@@ -45857,7 +45920,8 @@ issues:
     title: Exact polynomials for the sides of the 71, 273, 304 and 308 packings
     author: JoostdeWinter
     opened: '2026-12-14'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -45916,6 +45980,31 @@ issues:
         status: reviewed
       - result: n308-exact-side
         status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1248#issuecomment-7748742616
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n71-exact-side
+        id: T-413
+        verification: V3
+        confirmation: C1
+        status: recorded
+      - result: n273-exact-side
+        id: T-414
+        verification: V3
+        confirmation: C1
+        status: recorded
+      - result: n304-exact-side
+        id: T-415
+        verification: V3
+        confirmation: C1
+        status: recorded
+      - result: n308-exact-side
+        id: T-416
+        verification: V3
+        confirmation: C1
+        status: recorded
     close_when: >-
       T-413..T-416 merge to main, deploy, and the owner posts the closing Stage 7 reply on
       GitHub (with Linux x86-64 GCC/GMP/AVX2 replay tracked under think-ni66).
