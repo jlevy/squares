@@ -697,6 +697,14 @@ allowlist:
       uploaded or downloaded partition manifest, file entry, and tree digest is verified
       by SHA-256 across the local-to-GCS transport boundary before accepting cached or
       fetched bytes. No repository source file is hashed or pinned.
+  - path: packing/devtools/hydrate_pages_data.py
+    kind: download
+    boundary: >-
+      Build-time hydration of bulk object-storage partitions over unauthenticated HTTPS
+      outside Git (OR-18): verifies each downloaded partition's `_receipt.json`
+      `tree_sha256` against `published-partitions.yaml` and checks every fetched file's
+      SHA-256 across the external-storage download boundary before copying into static
+      GitHub Pages outputs. No repository source file is hashed or pinned.
   - path: packages/workbench/tools/workbench_tools/build_candidate.py
     kind: generated-artifact
     boundary: >-

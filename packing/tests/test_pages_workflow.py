@@ -1895,6 +1895,18 @@ def test_the_partial_checkouts_keep_the_directories_the_render_links() -> None:
         "/packing/resources/web/evand-square-packing-2026-10-05/receipts/",
         "!/packing/resources/web/evand-square-packing-2026-10-05/receipts/*",
         "/packing/resources/web/evand-square-packing-2026-10-05/receipts/register-comparison.json",
+        "/packing/resources/web/evand-exact-and-local-reports-2026-10-07/",
+        "!/packing/resources/web/evand-exact-and-local-reports-2026-10-07/*",
+        "/packing/resources/web/evand-exact-and-local-reports-2026-10-07/reported-catalogue.json",
+        "/packing/resources/web/wand125-closed-form-2026-10-14/",
+        "!/packing/resources/web/wand125-closed-form-2026-10-14/*",
+        "/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/",
+        "!/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/*",
+        "/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/",
+        "!/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/*",
+        "/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/",
+        "!/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/*",
+        "/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/intervals.json.gz",
     )
     kept["publish"] = kept["overview"]
     assert set(kept) == PAPER_JOBS | {"overview", "publish"}
@@ -1906,7 +1918,11 @@ def test_the_partial_checkouts_keep_the_directories_the_render_links() -> None:
         if job == "overview" and declared in restored:
             return True
         if job in {"overview", "publish"}:
-            return declared == REPO / kept["overview"][-1].removeprefix("/")
+            return declared in {
+                REPO / pattern.removeprefix("/")
+                for pattern in kept["overview"]
+                if not pattern.startswith("!") and not pattern.endswith("/")
+            }
         for pattern in kept.get(job, ()):
             path = REPO / pattern.strip("/")
             if declared == path or (pattern.endswith("/") and declared.is_relative_to(path)):
@@ -2054,6 +2070,8 @@ REVIEW_CHECKOUTS: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {
         (
             "packing/resources/bibliography.yaml",
             "packing/resources/web/evand-square-packing-2026-10-05/receipts/register-comparison.json",
+            "packing/resources/web/evand-exact-and-local-reports-2026-10-07/reported-catalogue.json",
+            "packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/intervals.json.gz",
         ),
         (
             "packing/resources/web/unrelated/README.md",
