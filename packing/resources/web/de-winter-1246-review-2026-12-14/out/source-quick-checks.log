@@ -1,0 +1,63 @@
+=== verify.py (quick audit) ===
+PASS file integrity
+PASS n=151 side=12.50018927 mass=150.9999996855898188812516894  surplus=0.0000003144101811187483106
+PASS n=177 side=13.50002244 mass=176.9999997921592535121014496  surplus=0.0000002078407464878985504
+PASS n=205 side=14.50002168 mass=204.99999990904581067568  surplus=0.00000009095418932432
+PASS n=235 side=15.50002131 mass=234.9999989849109849575  surplus=0.0000010150890150425
+PASS n=267 side=16.50359784 mass=266.99999922960841684305043776  surplus=0.00000077039158315694956224
+PASS n=301 side=17.50336782 mass=300.99999953983600609238962004  surplus=0.00000046016399390761037996
+PASS 430 exact masses, including every archived witness
+PASS conservative comparisons and direct improvements for 220 counts
+PASS archived records with 40572 root entries and 0 aggregate-only records
+PASS best 220 lower bounds from 219 direct proofs
+PASS economy 220 lower bounds from 119 direct proofs
+PASS standalone 220 lower bounds from 120 direct proofs
+PASS staged review plan with 286 distinct full-board proofs
+PASS 120 whole-board records in standalone.txt
+PASS 166 whole-board records in remaining.txt
+PASS 1354 direct and derived claims including superseded endpoints
+Arithmetic and log audit only. Use --replay standalone for fresh whole-board checks.
+real 4.77
+user 2.23
+sys 0.19
+=== controls.py --geometry (UBSan) ===
+PASS exact reference mass
+PASS rejected negative density
+PASS rejected asymmetric grid
+PASS rejected excess mass
+PASS rejected missing angle bin
+PASS rejected insufficient recorded coverage
+PASS deletion and border conditions
+PASS positive and negative single-tile tests under the sanitizer
+real 3.73
+user 1.39
+sys 0.57
+=== local_check.py --count 10000 (UBSan) ===
+PASS exact area comparisons 10075
+real 11.97
+user 3.78
+sys 0.25
+=== crosscheck.py (6 historical joins) ===
+PASS 151 direct partition mass 150.9999996855898188812516894
+PASS 177 direct partition mass 176.9999997921592535121014496
+PASS 205 direct partition mass 204.99999990904581067568
+PASS 235 direct partition mass 234.9999989849109849575
+PASS 267 direct partition mass 266.99999922960841684305043776
+PASS 301 direct partition mass 300.99999953983600609238962004
+real 2.14
+user 0.47
+sys 0.03
+=== check.py (historical 19 arithmetic) ===
+PASS pinned geometric inputs and checker hashes
+Arithmetic only. Use --full for the underlying coverage tests.
+PASS n=151 side=12.50018927 mass=150.9999996855898188812516894  surplus=0.0000003144101811187483106
+PASS n=177 side=13.50002244 mass=176.9999997921592535121014496  surplus=0.0000002078407464878985504
+PASS n=205 side=14.50002168 mass=204.99999990904581067568  surplus=0.00000009095418932432
+PASS n=235 side=15.50002131 mass=234.9999989849109849575  surplus=0.0000010150890150425
+PASS n=267 side=16.50359784 mass=266.99999922960841684305043776  surplus=0.00000077039158315694956224
+PASS n=301 side=17.50336782 mass=300.99999953983600609238962004  surplus=0.00000046016399390761037996
+PASS 40 listed bounds from 19 direct certificates
+Done.
+real 0.92
+user 0.17
+sys 0.02

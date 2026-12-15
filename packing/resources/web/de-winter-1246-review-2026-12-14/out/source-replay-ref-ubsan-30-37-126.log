@@ -1,0 +1,30 @@
+PASS file integrity
+PASS n=151 side=12.50018927 mass=150.9999996855898188812516894  surplus=0.0000003144101811187483106
+PASS n=177 side=13.50002244 mass=176.9999997921592535121014496  surplus=0.0000002078407464878985504
+PASS n=205 side=14.50002168 mass=204.99999990904581067568  surplus=0.00000009095418932432
+PASS n=235 side=15.50002131 mass=234.9999989849109849575  surplus=0.0000010150890150425
+PASS n=267 side=16.50359784 mass=266.99999922960841684305043776  surplus=0.00000077039158315694956224
+PASS n=301 side=17.50336782 mass=300.99999953983600609238962004  surplus=0.00000046016399390761037996
+PASS 430 exact masses, including every archived witness
+PASS conservative comparisons and direct improvements for 220 counts
+PASS archived records with 40572 root entries and 0 aggregate-only records
+PASS best 220 lower bounds from 219 direct proofs
+PASS economy 220 lower bounds from 119 direct proofs
+PASS standalone 220 lower bounds from 120 direct proofs
+PASS staged review plan with 286 distinct full-board proofs
+PASS 120 whole-board records in standalone.txt
+PASS 166 whole-board records in remaining.txt
+PASS 1354 direct and derived claims including superseded endpoints
+Checking B30_5.89525
+PASS 30 side 23581/4000 whole board bins 84 nodes 2648895 least 281474976808518
+B30_5.89525 202.046 CPU seconds
+Checking F37_6.50009
+PASS 37 side 650009/100000 whole board bins 84 nodes 2723324 least 281474976756939
+F37_6.50009 161.27 CPU seconds
+Checking G126_11.472815
+PASS 126 side 2294563/200000 whole board bins 84 nodes 3499439 least 281474976745811
+G126_11.472815 89.156 CPU seconds
+PASS 3 selected proofs 452.47 CPU seconds 426.63 elapsed seconds
+real 447.00
+user 442.88
+sys 12.47

@@ -1,0 +1,99 @@
+{
+  "ok": true,
+  "K1_mass_deflation": [
+    {
+      "certificate": "G126_11.472815",
+      "refused": true,
+      "status": "NOT_DECIDED",
+      "probe_min_capture": 0.9921583345658281,
+      "probe_below_one": 4
+    },
+    {
+      "certificate": "B30_5.89525",
+      "refused": true,
+      "status": "NOT_DECIDED",
+      "probe_min_capture": 0.990330639408,
+      "probe_below_one": 3
+    },
+    {
+      "certificate": "F37_6.50009",
+      "refused": true,
+      "status": "NOT_DECIDED",
+      "probe_min_capture": 0.9903026535111862,
+      "probe_below_one": 4
+    }
+  ],
+  "K2_total_mass_eq_n": [
+    {
+      "certificate": "G126_11.472815",
+      "refused": true,
+      "errors": [
+        "TOTAL_MASS_GE_N"
+      ]
+    },
+    {
+      "certificate": "B30_5.89525",
+      "refused": true,
+      "errors": [
+        "TOTAL_MASS_GE_N"
+      ]
+    },
+    {
+      "certificate": "F37_6.50009",
+      "refused": true,
+      "errors": [
+        "TOTAL_MASS_GE_N"
+      ]
+    }
+  ],
+  "K3_geometry_sign": [
+    {
+      "certificate": "G126_11.472815",
+      "out_of_frame_refused": true,
+      "neg_mass_refused": true
+    },
+    {
+      "certificate": "B30_5.89525",
+      "out_of_frame_refused": true,
+      "neg_mass_refused": true
+    },
+    {
+      "certificate": "F37_6.50009",
+      "out_of_frame_refused": true,
+      "neg_mass_refused": true
+    }
+  ],
+  "K4_enlarged_board": [
+    {
+      "certificate": "G126_11.472815",
+      "refused": true,
+      "status": "NOT_DECIDED",
+      "probe_min_capture": 0.005947014255830105,
+      "probe_below_one": 3
+    },
+    {
+      "certificate": "B30_5.89525",
+      "refused": true,
+      "status": "NOT_DECIDED",
+      "probe_min_capture": 0.0,
+      "probe_below_one": 4
+    },
+    {
+      "certificate": "F37_6.50009",
+      "refused": true,
+      "status": "NOT_DECIDED",
+      "probe_min_capture": 0.0,
+      "probe_below_one": 3
+    }
+  ],
+  "K5_derivation_tamper": {
+    "border_over_max_refused": true,
+    "border_errors": [
+      "BORDER_COUNT_EXCEEDS_MAX"
+    ],
+    "inflated_deletion_refused": true,
+    "deletion_errors": [
+      "CLAIMED_EXCEEDS_PREMISE"
+    ]
+  }
+}
