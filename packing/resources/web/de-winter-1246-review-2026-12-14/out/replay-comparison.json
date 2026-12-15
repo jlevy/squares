@@ -1,0 +1,16 @@
+{
+  "replayed_count": 219,
+  "matched_in_bundled": 219,
+  "exact_node_matches": 219,
+  "exact_least_matches": 219,
+  "max_node_diff_pct": 0.0,
+  "node_diff_count": 0,
+  "sample_diffs": [],
+  "total_nodes_replayed": 1419066696,
+  "total_cpu_s_sum": 6610.621,
+  "bundled_cpu_s_sum": 7536.308,
+  "min_least_int": 281474976710723,
+  "min_least_cid": "G239_15.614",
+  "min_least_excess": 2.3803181647963356e-13,
+  "all_least_ge_2_48": true
+}

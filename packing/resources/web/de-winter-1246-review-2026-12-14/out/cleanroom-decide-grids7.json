@@ -1,0 +1,45 @@
+{
+  "ok": true,
+  "count": 1,
+  "passed": 1,
+  "total_wall_s": 62.401,
+  "results": [
+    {
+      "certificate": "G130_11.615",
+      "kind": "grid",
+      "n": 130,
+      "side": "2323/200",
+      "board_rects": 2385,
+      "n_minus_total": "8318353/80000000000000",
+      "probe_k6": {
+        "checked": 37,
+        "below_one": 0,
+        "min_capture_float": 1.0037544447529,
+        "min_capture_excess": 0.003754444752900099,
+        "min_label": "axis_corner"
+      },
+      "cleanroom_decision": {
+        "ok": true,
+        "status": "DECIDED",
+        "n": 130,
+        "side": "2323/200",
+        "input_rows": 2385,
+        "board_rects": 2385,
+        "n_minus_total": "8318353/80000000000000",
+        "intervals": 293,
+        "splits": 37,
+        "nodes": 7518706,
+        "leaves": 3759124,
+        "least_accepted_int": 281474977501303,
+        "least_accepted_float": 1.0000000028089424,
+        "least_excess": 2.8089424120025797e-09,
+        "cover": {
+          "ok": true,
+          "count": 293,
+          "end_t": "83/200"
+        },
+        "wall_s": 62.003
+      }
+    }
+  ]
+}
