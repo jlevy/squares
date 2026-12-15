@@ -36,6 +36,7 @@ import sympy as sp
 import yaml
 
 from cases.trump11.packing import S_MIN_POLY
+from devtools import exact_sides
 from sqpack import retained_json
 from sqpack.field import NumberField
 from sqpack.known_best import KNOWN_BEST_CORPUS, sorted_case_paths
@@ -490,6 +491,44 @@ def n11_verified_root_comparison(
     raise ValueError(f"exact sign against the Trump side not separated: {candidate}")
 
 
+def verified_root_comparison(
+    case: Mapping[str, Any], candidate: sp.Expr
+) -> tuple[dict[str, Any], str] | None:
+    """Compare any verified `root(...)` lower bound without trusting display digits."""
+    n11 = n11_verified_root_comparison(case, candidate)
+    if n11 is not None:
+        return (
+            n11,
+            "unique root of P_trump11 in (387/100, 388/100); display decimal not used",
+        )
+    bound = case["verified_lower_bound"]
+    exact_form = bound.get("exact_form")
+    if not isinstance(exact_form, str) or not exact_form.strip().startswith("root("):
+        return None
+    side = exact_sides.read_form(exact_form)
+    if not isinstance(side, exact_sides.Algebraic):
+        return None
+    for digits in (8, 16, 32, 64, 128):
+        candidate_lo, candidate_hi = enclosure(candidate, digits)
+        root_lo, root_hi = exact_sides.enclosure(side, Fraction(1, 10**digits))
+        lo, hi = candidate_lo - root_hi, candidate_hi - root_lo
+        if lo > 0 or hi < 0:
+            return (
+                {
+                    "sign": 1 if lo > 0 else -1,
+                    "difference_interval": [str(lo), str(hi)],
+                    "digits": digits,
+                },
+                (
+                    f"unique root of degree-{side.degree} minimal polynomial in "
+                    f"({side.low}, {side.high}); display decimal not used"
+                ),
+            )
+    raise ValueError(
+        f"exact sign against n={case['n']} algebraic lower bound not separated: {candidate}"
+    )
+
+
 def read_case(repo: Path, revision: str | None, n: int) -> dict[str, Any]:
     path = f"packing/frontier/n-{n:03d}.md"
     source = (
@@ -775,15 +814,13 @@ def audit(
                 }
                 continue
             if lane == "verified_lower_bound":
-                root_comparison = n11_verified_root_comparison(case, best)
-                if root_comparison is not None:
+                root_result = verified_root_comparison(case, best)
+                if root_result is not None:
+                    root_comparison, root_basis = root_result
                     comparisons[lane] = {
                         "current_record_value": str(case[lane]["value"]),
                         "current_exact": case[lane]["exact_form"],
-                        "exact_identity_basis": (
-                            "unique root of P_trump11 in (387/100, 388/100); "
-                            "display decimal not used"
-                        ),
+                        "exact_identity_basis": root_basis,
                         "comparison": root_comparison,
                     }
                     continue

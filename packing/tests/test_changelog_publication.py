@@ -240,16 +240,17 @@ def test_news_has_one_card_per_entry_and_home_shows_the_newest_at_its_opening_le
     assert re.findall(r'data-news-entry="([^"]+)"', home) == carried
     shown = re.findall(r'<section class="site-news-day" id="changelog-entry-([^"]+)"', home)
     assert shown == [entry["id"] for entry in selected]
-    # Today News holds eight S5 articles, so the box opens on S5 and shows PR #1244's
-    # 13 December item (T-397), PR #1190's 11 December item (T-382..T-386), and Karakuş's
-    # 7 December Lean 4 asymptotic formalization (asymptotic register, no T-NNN id).
+    # Today News holds eleven S5 articles, so the box opens on S5 and shows the three
+    # 15 December Wave 4 closure items: DrTorkal's s(17) proof (T-417..T-420), de Winter's
+    # clean-room confirmed s(20) = 5 (T-397), and Vachharajani's s(190) = 14 proof (T-421).
     assert levels == (5,)
-    assert selected[0]["id"] == "de-winter-1227-s20-optimality-reported"
-    assert selected[1]["id"] == "v0-optimality-and-formalizations-t382-t386"
+    assert selected[0]["id"] == "de-winter-1227-s20-optimality-verified"
+    assert selected[1]["id"] == "drtorkal-1253-s17-optimality-and-six-ball"
+    assert selected[2]["id"] == "vachharajani-1261-s190-optimality"
     assert [entry.get("result_ids") for entry in selected] == [
         ["T-397"],
-        ["T-382", "T-383", "T-384", "T-385", "T-386"],
-        None,
+        ["T-417", "T-418", "T-419", "T-420"],
+        ["T-421"],
     ]
     for entry in selected:
         anchor = render_changelog.entry_anchor(entry["id"])

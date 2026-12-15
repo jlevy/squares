@@ -324,32 +324,41 @@ def test_news_keeps_both_reported_proofs_and_their_complete_qualification_text(
 def test_homepage_leads_with_the_s12_and_s19_lean_proof_reports(
     document: render_changelog.Document,
 ) -> None:
-    # PR #1244's 13 December S5 item (T-397) leads the box, followed by PR #1190's
-    # 11 December S5 item (T-382..T-386) and Karakuş's 7 December Lean 4 asymptotic
-    # formalization (#1145, #1117). Newer S5 items have moved T-367, T-245 and T-194
-    # off the homepage; the archive keeps them.
+    # Wave 4's three 15 December S5 optimality closures lead the box (de Winter's
+    # clean-room confirmed s(20) = 5 T-397, DrTorkal's s(17) proof T-417..T-420, and
+    # Vachharajani's s(190) = 14 proof T-421). Earlier S5 items stay in the archive.
     cards = _cards(news_highlights.render(document))
     archive_cards = _cards(render_changelog.render_news(document))
     shown = [key for key, card in cards.items() if not card.startswith("<section hidden ")]
     assert shown[:3] == [
-        "de-winter-1227-s20-optimality-reported",
-        "v0-optimality-and-formalizations-t382-t386",
-        "karakus-asymptotic-waste-and-deficiency-lean",
+        "de-winter-1227-s20-optimality-verified",
+        "drtorkal-1253-s17-optimality-and-six-ball",
+        "vachharajani-1261-s190-optimality",
     ]
-    top = cards["de-winter-1227-s20-optimality-reported"]
-    assert 'datetime="2026-12-13"' in top
+    top = cards["de-winter-1227-s20-optimality-verified"]
+    assert 'datetime="2026-12-15"' in top
     assert "T-397" in top
-    assert "V0/C1" in top
-    newest = cards["v0-optimality-and-formalizations-t382-t386"]
-    assert 'datetime="2026-12-11"' in newest
-    assert "T-382" in newest
-    assert "V0/C1" in newest
+    assert "V3/C3" in top
+    s17 = cards["drtorkal-1253-s17-optimality-and-six-ball"]
+    assert 'datetime="2026-12-15"' in s17
+    assert "T-417" in s17
+    assert "V3/C3" in s17
+    s190 = cards["vachharajani-1261-s190-optimality"]
+    assert 'datetime="2026-12-15"' in s190
+    assert "T-421" in s190
+    assert "V3/C3" in s190
+    earlier = archive_cards["v0-optimality-and-formalizations-t382-t386"]
+    assert 'datetime="2026-12-11"' in earlier
+    assert "T-382" in earlier
+    assert "V0/C1" in earlier
     lead = archive_cards["wlo2-s27-exact-optimality"]
     assert 'datetime="2026-12-07"' in lead
     assert "T-367" in lead
     assert "V3/C3" in lead
     assert 'href="https://squaremath.org/results.html#t-367"' in lead
-    assert 'datetime="2026-12-07"' in cards["karakus-asymptotic-waste-and-deficiency-lean"]
+    assert (
+        'datetime="2026-12-07"' in archive_cards["karakus-asymptotic-waste-and-deficiency-lean"]
+    )
     latest = archive_cards["jatloe-n12-reported-proof"]
     assert 'datetime="2026-10-25"' in latest
     assert "T-245 remains reported at V0/C0" in latest
@@ -383,6 +392,12 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             ("Hakan Karakuş", "hakan-karakus"),
         ),
         "hosono-1249-uniform-deficiency-upper-bound": (("Hiroaki Hosono", "hiroaki-hosono"),),
+        "de-winter-1227-s20-optimality-verified": (("Joost de Winter", "joost-de-winter"),),
+        "drtorkal-1253-s17-optimality-and-six-ball": (
+            ("DrTorkal", "drtorkal"),
+            ("Marc Leonard Overbeck", "marc-leonard-overbeck"),
+        ),
+        "vachharajani-1261-s190-optimality": (("Poojan Vachharajani", "poojan-vachharajani"),),
         "de-winter-1227-s20-optimality-reported": (("Joost de Winter", "joost-de-winter"),),
         "karakus-1228-half-integer-lower-bounds": (("Hakan Karakuş", "hakan-karakus"),),
         "wlo2-s27-exact-optimality": (
@@ -423,7 +438,7 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
             f'<div class="site-news" data-news{attributes} data-contributor-plain>' in rendered
         )
         cards = _cards(rendered)
-        assert "de-winter-1227-s20-optimality-reported" in cards
+        assert "de-winter-1227-s20-optimality-verified" in cards
         if every:
             assert "wlo2-s27-exact-optimality" in cards
             assert "fitzharding-n19-reported-proof" in cards

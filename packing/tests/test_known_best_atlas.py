@@ -880,8 +880,9 @@ RETAINED_EQUALITIES = frozenset(
         *range(97, 101),
     }
 )
-#: What a rebuild from the current records prints: those same 50 cases.
-REBUILT_EQUALITIES = RETAINED_EQUALITIES
+#: What a rebuild from the current records prints: those 50 cases plus n = 17 (T-417)
+#: and n = 20 (T-397 promoted to V3/C3), both closed in Wave 4 on 2026-12-15.
+REBUILT_EQUALITIES = RETAINED_EQUALITIES | {17, 20}
 
 
 def _assert_current_composite_equalities(bounds: list[str], expected: frozenset[int]) -> None:
@@ -1181,14 +1182,14 @@ def test_the_poster_canvas_is_what_its_specification_computes() -> None:
     assert float(canvas.legend_baseline) == pytest.approx(778.7511853125)
     assert canvas.explainer_baseline is not None
     assert float(canvas.explainer_baseline) == pytest.approx(484.16015625)
-    # Four packing, four lower-bound, and seven optimality/formalization credit lines
+    # Four packing, four lower-bound, and eight optimality/formalization credit lines
     # tapered along the triangle diagonal from PosterCredits/v1, then the four tapered
     # lines of the regularization credit, precede the closing anchors and three-line
     # project credit. The default canvas reserves the deepest possible date descender.
-    assert float(canvas.citations_baseline) == pytest.approx(3277.7277478125)
-    assert float(canvas.credit_baseline) == pytest.approx(3016.7746228125)
-    assert float(canvas.stamp_baseline) == pytest.approx(3088.7746228125)
-    assert float(canvas.website_baseline) == pytest.approx(3421.7277478125)
+    assert float(canvas.citations_baseline) == pytest.approx(3352.2589978125)
+    assert float(canvas.credit_baseline) == pytest.approx(3091.3058728125)
+    assert float(canvas.stamp_baseline) == pytest.approx(3163.3058728125)
+    assert float(canvas.website_baseline) == pytest.approx(3496.2589978125)
     assert (composite.svg_name, composite.pdf_name) == (
         "known-best-1-324.svg",
         "square-packings-324-2026-12-14-7477d6.pdf",
@@ -1588,7 +1589,7 @@ def test_print_cards_color_recent_numbers_and_keep_independent_accents(index: in
     flags = {
         9: RecentContributions(upper=False, lower=False, optimal=False),
         11: RecentContributions(upper=False, lower=True, optimal=True),
-        17: RecentContributions(upper=True, lower=True, optimal=False),
+        18: RecentContributions(upper=True, lower=True, optimal=False),
     }
     for case in known_best_builder.retained_cases(tuple(flags)):
         append(
@@ -1612,7 +1613,7 @@ def test_print_cards_color_recent_numbers_and_keep_independent_accents(index: in
         assert label is not None
         assert label.attrib["fill"] == known_best_builder.LABEL_MUTED_COLOR
     for feature in ("side-bound", "lower-bound"):
-        line = cards[17].find(f"svg:text[@data-feature='{feature}']", SVG)
+        line = cards[18].find(f"svg:text[@data-feature='{feature}']", SVG)
         assert line is not None
         assert (
             len([span for span in line if span.attrib.get("fill") == FIRST_PARTY_ACCENT_COLOR])
@@ -3188,8 +3189,8 @@ def test_poster_single_dark_r_retains_verified_and_catalogue_metadata() -> None:
             assert badge.attrib["fill"] == known_best_builder.PAPER_THEME.muted
             assert badge.attrib["fill"] != FIRST_PARTY_ACCENT_COLOR
     assert entries[11]["rigidity"]["state"] == "established"
-    assert entries[28]["rigidity"]["state"] == "not-established"
-    assert entries[28]["rigidity"]["basis"] == "catalogue-annotation"
+    assert entries[28]["rigidity"]["state"] == "established"
+    assert entries[28]["rigidity"]["basis"] == "first-party-argument"
     assert entries[52]["rigidity"]["known_rigid"] is False
 
 
@@ -3469,18 +3470,23 @@ def test_poster_closing_block_refuses_a_long_line_overlapping_cards(
 
 
 def test_poster_information_is_complete_left_aligned_and_clear_of_cards() -> None:
-    root = ET.fromstring(_committed_poster_svg())
+    svg_text = _committed_poster_svg()
+    root = ET.fromstring(svg_text)
     block = root.find('svg:g[@data-feature="poster-information"]', SVG)
     assert block is not None
     left, right, top, bottom = (
         Decimal(block.attrib[f"data-{edge}"]) for edge in ("left", "right", "top", "bottom")
     )
+    identity = known_best_builder.retained_identity(svg_text)
     layout = known_best_builder._information_layout(  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
         known_best_builder.resolved_composites()[1],
-        known_best_builder.retained_identity(_committed_poster_svg()),
+        identity,
     )
     assert (left, right, top) == (204, 2804, 120)
-    assert bottom == Decimal(known_best_builder.format_svg_number(layout.bottom))
+    # A poster that trails the pin (`sqpack.release`, rule 3) retains the credit-block
+    # height of the data it was drawn from until the next infographic edition redraws it.
+    if identity.current or not COMPOSITES_MAY_TRAIL:
+        assert bottom == Decimal(known_best_builder.format_svg_number(layout.bottom))
     cards = [card for card in root if card.attrib.get("data-feature") == "packing-card"]
     card_text = {node for card in cards for node in card.iter(f"{{{SVG['svg']}}}text")}
     information_text = set(block.iter(f"{{{SVG['svg']}}}text"))
@@ -4121,14 +4127,14 @@ def test_known_rigid_keeps_verified_and_catalogue_assurance_distinct_in_metadata
         n for n, e in entries.items() if e["rigidity"]["basis"] == "catalogue-annotation"
     )
 
-    assert annotated == [28, 40]
+    assert annotated == [40]
     assert record["figure"]["totals"]["rigidity_catalogue_annotated"] == len(annotated)
     # The 1-100 figure's legend counts its own cases, whatever the corpus has grown to.
     composite = next(
         c for c in record["figure"]["composites"] if c["stem"] == "known-best-1-100"
     )
     assert composite["totals"]["rigidity_catalogue_annotated"] == len(annotated)
-    assert composite["totals"]["rigidity_established"] == 12
+    assert composite["totals"]["rigidity_established"] == 13
     assert composite["totals"]["rigidity_known"] == 14
     assert record["figure"]["totals"]["rigidity_known"] == 22
     for n in annotated:
@@ -5393,9 +5399,9 @@ def test_shared_print_attributions_preserve_full_roles_sources_and_corpus_scope(
     assert sorted(
         n for group in metadata["lower_bounds"]["case_groups"] for n in group["cases"]
     ) == list(range(1, 325))
-    assert len(metadata["optimality"]["sources"]) == 35
-    assert len(metadata["optimality"]["cases"]) == 82
-    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 50
+    assert len(metadata["optimality"]["sources"]) == 38
+    assert len(metadata["optimality"]["cases"]) == 85
+    assert sum(case["n"] <= 100 for case in metadata["optimality"]["cases"]) == 52
     assert [case["n"] for case in metadata["construction"]["cases"]] == list(range(1, 325))
     method = next(
         person
@@ -5535,7 +5541,7 @@ def test_print_attribution_paragraphs_share_the_balanced_packing_measure() -> No
     width = known_best_builder._text_width  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     measure = max(width(line, known_best_builder.POSTER_BODY_SIZE) for line in packing)
     assert len(packing) == 4
-    assert [len(lines) for lines in attributed] == [4, 7]
+    assert [len(lines) for lines in attributed] == [4, 8]
     for paragraph, lines in zip(paragraphs, attributed, strict=True):
         assert " ".join(lines) == " ".join(paragraph.atoms)
         assert (

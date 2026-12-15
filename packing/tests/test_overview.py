@@ -1695,10 +1695,10 @@ def test_a_cases_visual_summary_carries_what_the_film_shows() -> None:
         "note": "(confirmed T-011)",
     }
     seventeen = facts[17]
-    assert seventeen["exact"] is False
-    assert (seventeen["lower"], seventeen["upper"]) == ("4.660442", "4.675531")
-    assert seventeen["open"] == ["optimality"]
-    assert seventeen["cite"]["lower"]["note"] == "(confirmed T-093)"
+    assert seventeen["exact"] is True
+    assert (seventeen["lower"], seventeen["upper"]) == (None, "4.675530")
+    assert seventeen["open"] == []
+    assert seventeen["cite"]["lower"]["note"] == "(confirmed T-417)"
     # A floor that stands in for Nagamochi 2005's withdrawn bound names the work it corrects.
     # n = 155 was this test's case until 2026-12-15, when T-403 (#1246) superseded T-180 on
     # every remaining open count below 325; exact optimal k^2 - 2 cases such as n = 34
@@ -4197,9 +4197,10 @@ def test_only_t060_of_the_s5_results_still_holds(overview: overview_data.Overvie
     s5 = [r for r in overview.results if r.record["significance"]["score"] >= 5]
     holding = {r.id for r in s5 if r.standing == render_recent_results.HOLDS}
     # The audit's reading of the record; update it when the record moves on. T-060's
-    # exact n = 11 value superseded T-037's 31/8, and T-367 proved s(27) = 5 + sqrt(2)/2
-    # on 2026-12-07.
-    assert holding == {"T-060", "T-367"}
+    # exact n = 11 value superseded T-037's 31/8, T-367 proved s(27) = 5 + sqrt(2)/2
+    # on 2026-12-07, and Wave 4 (2026-12-15) proved n = 17 (T-417), n = 20 (T-397),
+    # and n = 190 (T-421).
+    assert holding == {"T-060", "T-367", "T-397", "T-417", "T-421"}
 
 
 def test_recent_results_has_no_lead_line(page: str) -> None:
@@ -5179,8 +5180,8 @@ def test_a_recent_result_keeps_neutral_dates_and_its_significance_marks(
         assert result.standing == render_recent_results.HOLDS, result_id
         assert set(cases) <= set(scope_values(dict(result.record["scope"]))), result_id
     assert recent_results["T-060"] == (11,)
-    assert recent_results["T-093"] == (17,)
-    assert not {"T-037", "T-007", "T-057", "T-043"} & set(recent_results)
+    assert recent_results["T-417"] == (17,)
+    assert not {"T-037", "T-007", "T-057", "T-043", "T-093"} & set(recent_results)
     table = overview_sections.results_table(overview)
     recent = overview_sections.recent_table(overview)
     for result in overview.results:

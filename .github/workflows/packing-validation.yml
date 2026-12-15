@@ -1640,6 +1640,10 @@ jobs:
             /packing/resources/papers/trump-2023-packing-11-unit-squares.raw.md
             /packing/resources/web/kingbird-squares-in-squares-rigid.md
             /packing/resources/web/kingbird-squares-in-squares.md
+            /packing/resources/web/drtorkal-1253-review-2026-12-15/README.md
+            /packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-cleanroom-extra.json
+            /packing/resources/web/gold14526-1260-review-2026-12-15/README.md
+            /packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-local.json
 
       - name: Install uv and Python 3.14
         uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0

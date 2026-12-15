@@ -6,6 +6,114 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: drtorkal-1253-s17-optimality-and-six-ball
+    date: '2026-12-15'
+    title: DrTorkal Proves s(17) Equals Bidwell’s Side and Classifies Optimal Packings as a Six-Ball (T-417–T-420)
+    significance:
+      score: 5
+      rationale: >-
+        Delivers the first independently confirmed clean-room (V3/C3) optimality proof for
+        seventeen unit squares, closing the long-standing open case n = 17 in the verified
+        lane at Bidwell’s exact degree-18 algebraic side (T-417), alongside clean-room
+        confirmations that all optimal packings form a closed six-ball modulo container
+        symmetries and tile relabelling (T-418), obey 560(S − L) steep-tilt stability with
+        an exchange barrier past 4.676 (T-419), and have full symmetric Galois group S18
+        over Q (T-420).
+    topics: [optimality, uniqueness, rigidity, verification]
+    categories: [records]
+    pull_requests: [1259]
+    issues: [1253]
+    result_ids: [T-417, T-418, T-419, T-420]
+    summary: >-
+      [DrTorkal](packing/contributors/people/drtorkal.md) proved $s(17) = L$ at John
+      Bidwell’s exact degree-18 algebraic side — closing open case $n = 17$ in the verified
+      lane (`T-417`, `V3/C3`, `S5`) — and classified all optimal packings as a closed
+      six-ball $D^6$ modulo $D_4 \times S_{17}$ (`T-418`), with $560(S - L)$ steep-tilt
+      stability and exchange barrier past $4.676$ (`T-419`) and
+      $\operatorname{Gal}(S/\mathbb{Q}) = S_{18}$ (`T-420`, #1253).
+    details: >-
+      Using a 23-cell cover at side 4.676, 8,206 canonical $D_4/V_4$ masks, exact polygon
+      exclusions, 7-split capture of the Bidwell mask, local reductions, and a four-angle
+      strict-concavity transfer proof, the submission closes $n = 17$ while keeping
+      [Overbeck](packing/contributors/people/marc-leonard-overbeck.md)’s `T-153` on the
+      reported lower lane for first-report priority. The blind stage 4 review and W1
+      clean-room addendum (Gemini, distinct AI system family from OpenAI Codex / GPT-6.3
+      Astra) independently re-implemented every computational stage in exact `__int128`
+      C++17 (`79.87 s` wall, UBSan/ASan clean) and exact Python 3.14 (including the
+      $\mathbb{Q}[t]/(p(t))$ upper witness, 16 exact motion witnesses, 164 strict gaps,
+      102 disk rectangles, and 22/22 negative controls). Zero third-party files are
+      retained in Git because no licence is specified on the submission archive (F2).
+    references:
+      - label: Blind stage 4 review and W1 clean-room addendum (15 December 2026)
+        target: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+  - id: de-winter-1227-s20-optimality-verified
+    date: '2026-12-15'
+    title: Independent Clean-Room Verification Confirms s(20) = 5, Closing Open Case n = 20 (T-397)
+    significance:
+      score: 5
+      rationale: >-
+        Completes independent clean-room W1–W4 re-implementation of Joost de Winter’s s(20) = 5
+        proof (T-397, #1227), closing Stage 4 major finding F7, promoting T-397 from V0/C1
+        to V3/C3, and closing open case n = 20 in the verified lane (superseding T-374 and
+        establishing the k = 5 member of s(k² − 5) = k).
+    topics: [optimality, verification]
+    categories: [records]
+    pull_requests: [1266]
+    issues: [1227]
+    result_ids: [T-397]
+    summary: >-
+      [Joost de Winter](packing/contributors/people/joost-de-winter.md)’s optimality proof
+      $s(20) = 5$ (`T-397`, #1227) is now independently confirmed clean-room across every
+      stage (`V3/C3`, `S5`), closing open case $n = 20$ in the verified lane and
+      superseding `T-374` ($4.91274373$).
+    details: >-
+      The 15 December W1–W4 clean-room addendum (Gemini, distinct AI system family from
+      both OpenAI GPT-6.3 Astra and Anthropic Claude, closing F7 and F8) re-implemented all
+      remaining computational links solely from the written specifications in exact
+      `__int128` C++17 and exact Python `Fraction` arithmetic: W3 base, 28 displaced, and
+      141 auxiliary covers; W1a 6,787-orbit census without stabilizer pruning and
+      five-stage matching filter (161/161 clean-room survivors in `priority403.csv` and
+      $L$); W1b elimination of all 161/161 survivors and 403/403 priority assignments from
+      raw marks alone with 5 regenerated `Q` enclosures; W2 four grid closures (1,024 PD
+      matrices, 76,606 regenerated inequalities, 289/289 Farkas contradictions); and W4
+      corner row 6431 in both coordinate frames (UBSan/ASan clean, 1/1 positive control,
+      42/42 negative controls refused).
+    references:
+      - label: Blind stage 4 review and W1–W4 clean-room addendum (15 December 2026)
+        target: docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+  - id: vachharajani-1261-s190-optimality
+    date: '2026-12-15'
+    title: Poojan Vachharajani Proves s(190) = 14, Closing Open Case n = 190 (T-421)
+    significance:
+      score: 5
+      rationale: >-
+        Settles the open optimal-packing case n = 190 at s(190) = 14 in both reported and
+        verified lanes (T-421, #1261, V3/C3, S5), closing the 0.027527 gap above T-403’s
+        13.972473 and establishing the k = 14 instance of s(k² − 6) = k, with independent
+        clean-room exact 128-bit integer C++17 verification across 47,854,861 boxes.
+    topics: [optimality, formalization, verification]
+    categories: [records]
+    pull_requests: [1265]
+    issues: [1261]
+    result_ids: [T-421]
+    summary: >-
+      [Poojan Vachharajani](packing/contributors/people/poojan-vachharajani.md) proved
+      $s(190) = 14$ via a $D_4$-symmetric weighted-area measure and Lean 4.36.0 proof —
+      closing open case $n = 190$ in both reported and verified lanes and establishing the
+      $k = 14$ instance of $s(k^2 - 6) = k$ (`T-421`, #1261, `V3/C3`, `S5`).
+    details: >-
+      Expanding 4,549 integer seed codes to 16,686 horizontal and 16,686 vertical 1D grid
+      segments plus the central $[5.8, 8.2]^2$ patch gives total mass
+      $M = 189{,}851{,}368{,}724 < 190 T$ at $T = 999{,}219{,}331$ (margin $304{,}166$).
+      The blind stage 4 review (Gemini, distinct AI system family from Anthropic Claude
+      Fable 5.2 and OpenAI GPT-6.2 Astra) independently decided 100% of the cover in exact
+      `__int128` C++17 across 47,854,861 boxes in `91.82 s` wall while reading only the
+      4,549 seed codes and zero generated Lean modules, and scanned all 71,814 Lean files
+      for zero hard escape tokens. Full ~2,000 CPU-hour Lean 4.36.0 kernel replay
+      (`V4`/`V5`) is deferred under `think-6ojx`.
+    references:
+      - label: Blind stage 4 mathematical review (15 December 2026)
+        target: docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
   - id: de-winter-1246-220-lower-bounds
     date: '2026-12-15'
     title: Joost de Winter Raises All 220 Remaining Open Lower Bounds Below 325 (T-403)
@@ -3593,6 +3701,21 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1266
+  title: "Review issue 1227 (W1-W4 addendum): independent clean-room verification of s(20) = 5 (stage 4, review only)"
+  merged_at: '2026-12-15T17:54:19Z'
+  base_ref: main
+  merge_commit: cdcda54d8ee681ad5deed38296df189bdcb8a412
+- number: 1265
+  title: "Review issue 1261: Poojan Vachharajani's s(190) = 14 Lean 4 proof, independently decided clean-room in C++17 (stage 4, review only)"
+  merged_at: '2026-12-15T16:37:39Z'
+  base_ref: main
+  merge_commit: e60417ed3f45984dc571b0666a7ba5360e5d7f59
+- number: 1259
+  title: "review: W1 clean-room C++17 validation addendum for #1253 (s(17) = Bidwell's side, F1 closed -> V3/C3)"
+  merged_at: '2026-12-15T12:27:14Z'
+  base_ref: main
+  merge_commit: 9571c6cbfa969d152ce2838c810df21cb00d9b99
 - number: 1255
   title: "Review issue 1246: Joost de Winter's 220 strict lower bounds below 325 (stage 4, review only)"
   merged_at: '2026-12-15T10:41:39Z'
@@ -4448,6 +4571,9 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1266
+  - 1265
+  - 1259
   - 1255
   - 1251
   - 1244

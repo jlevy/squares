@@ -1,8 +1,8 @@
 {
   "figure": {
     "composites": [
-      {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":81,"degree_known":98,"degree_recorded_upstream":17,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":50,"rigidity_catalogue_annotated":2,"rigidity_established":12,"rigidity_known":14}},
-      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":82,"rigidity_catalogue_annotated":2,"rigidity_established":20,"rigidity_known":22}}
+      {"columns":10,"layout":"10 by 10, row-major n=1..100","range":{"count":100,"first_n":1,"last_n":100},"rows":10,"square_count":5050,"stem":"known-best-1-100","totals":{"degree_derived_here":81,"degree_known":98,"degree_recorded_upstream":17,"exact_value_known":98,"lower_bound_correction":16,"lower_bound_first_proved_here":0,"lower_bound_recent_result":81,"only_known_numerically":2,"proved_optimal":52,"rigidity_catalogue_annotated":1,"rigidity_established":13,"rigidity_known":14}},
+      {"columns":35,"layout":"35 by 18, right-aligned square-bound triangle n=1..324","range":{"count":324,"first_n":1,"last_n":324},"rows":18,"square_count":52650,"stem":"known-best-1-324","totals":{"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":85,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}}
     ],
     "entries": [
       {
@@ -428,21 +428,21 @@
         "side": {"display":"s(16) = 4","provenance":"frontier","relation":"equality","value":"4.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":18,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":null,"minimal_polynomial":"4775s^{18}-190430s^{17}+3501307s^{16}-39318012s^{15}+300416928s^{14}-1640654808s^{13}+6502333062s^{12}-18310153596s^{11}+32970034584s^{10}-18522084588s^9-93528282146s^8+350268230564s^7-662986732745s^6+808819596154s^5-660388959899s^4+358189195800s^3-126167814419s^2+26662976550s-2631254953=0","state":"minimal-polynomial"},
-        "lower": {"correction":false,"display":"s(17) ≥ 4.660442","evidence":["E-n017-guzhou-r071-source-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"4.66044275"},
+        "lower": {"correction":false,"display":"s(17) ≥ 4.675530","evidence":["E-n017-drtorkal-1253-optimality-cleanroom"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"4.6755300936045509516341112704831466487672"},
         "n": 17,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"4.67553009360455","source_url":"https://kingbird.myphotos.cc/packing/square-17.svg","witness_id":"W-known-best-n017","witness_path":"packing/witnesses/known-best/n-017.yaml"},
           "assessments": [
             {
-              "assurance": "numerically-checked",
-              "evidence_refs": ["E-translation-escape-not-rigid"],
-              "method": "numerical-multiprecision",
+              "assurance": "verified",
+              "evidence_refs": ["E-n017-drtorkal-1253-six-ball-cleanroom"],
+              "method": "exact-algebraic",
               "property": "not-rigid",
-              "scope": "Square 5 of the retained witness (witness id 6) translates 0.071507 along (-0.707107, 0.707107) with the packing still valid, so the configuration admits a non-trivial feasible motion; 2 of its 17 squares do. Every constraint is exactly affine in the slide parameter, so the arithmetic carries no linearization error, but the coordinates are the witness's own finite-precision transcription: this settles the retained configuration, not the true optimum. Rigidity and optimality are independent, and this bears only on the former.",
-              "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
+              "scope": "Exact algebraic classification of all optimal packings of 17 unit squares at Bidwell's exact side L (T-418, Claim C of #1253): modulo D_4 container symmetries and S_17 relabelling (orientations modulo pi/2), the space of all optimal packings is homeomorphic to a closed six-dimensional ball D^6, with 13 fixed squares, 3 slide lines, 2 free squares obeying the exact corner-lift formula tau = tan|phi| max(0, rho + cos phi - 1), and 16 exact Q[t]/(p(t)) motion witnesses verified clean-room. (Separately, the retained witness's translation-escape screen also exhibits a finite slide on Square 5.)",
+              "sources": [{"date_note":"Clean-room exact algebraic verification of Claim C (T-418, closed six-ball D^6 classification of all optimal n = 17 packings at S = L) completed and dated 2026-12-15 alongside the W1 optimality addendum.","date_reference":"packing/resources/web/drtorkal-1253-review-2026-12-15/README.md","determination_precision":"day","determined_at":"2026-12-15","evidence_ref":"E-n017-drtorkal-1253-six-ball-cleanroom","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-cleanroom-extra.json","reviewed_at":"2026-12-15"}]
             }
           ],
           "basis": "none",
@@ -451,7 +451,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(17) ≤ 4.675531","provenance":"frontier","relation":"upper-bound","value":"4.67553009360455"}
+        "side": {"display":"s(17) = 4.675530","provenance":"frontier","relation":"equality","value":"4.67553009360455"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -506,11 +506,11 @@
         "side": {"display":"s(19) ≤ 4.885619","provenance":"frontier","relation":"upper-bound","value":"4.88561808316412"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"5","minimal_polynomial":"s - 5 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(20) ≥ 4.912743","evidence":["E-de-winter-1042-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"4.91274373"},
+        "lower": {"correction":false,"display":"s(20) ≥ 5","evidence":["E-n020-de-winter-1227-w1-cleanroom"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"5"},
         "n": 20,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"5.0","source_url":null,"witness_id":"W-known-best-n020","witness_path":"packing/witnesses/known-best/n-020.yaml"},
           "assessments": [
@@ -529,7 +529,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(20) ≤ 5","provenance":"frontier","relation":"upper-bound","value":"5.0"}
+        "side": {"display":"s(20) = 5","provenance":"frontier","relation":"equality","value":"5.0"}
       },
       {
         "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -716,27 +716,27 @@
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"},{"glyph":"R","meaning":"known rigid","style":"solid"}],
         "exactness": {"degree":6,"degree_provenance":"frontier","degree_recorded_upstream":true,"exact_form":null,"minimal_polynomial":"s^6-24s^5+212s^4-812s^3+1025s^2+882s-1615=0","state":"minimal-polynomial"},
-        "lower": {"correction":false,"display":"s(28) ≥ 5.745590","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"5.74559"},
+        "lower": {"correction":false,"display":"s(28) ≥ 5.746080","evidence":["E-n028-gold14526-1260-lower-cleanroom"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"5.74608"},
         "n": 28,
         "optimality": {"provenance":"frontier","status":"open"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"5.82444461667405","source_url":"https://kingbird.myphotos.cc/packing/square-28.svg","witness_id":"W-known-best-n028","witness_path":"packing/witnesses/known-best/n-028.yaml"},
           "assessments": [
             {
-              "assurance": "numerically-checked",
-              "evidence_refs": ["E-translation-escape-not-rigid"],
-              "method": "numerical-multiprecision",
-              "property": "undetermined",
-              "scope": "Assessed and not settled. No square of the retained witness can be translated at any tolerance screened, which is consistent with rigidity but does not establish it: rotation and coordinated multi-square motion are outside the screen. What a source says about this packing's rigidity is carried by reported_upper_bound.catalogue_rigid and is deliberately not restated here as a finding of ours.",
-              "sources": [{"date_note":"The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.","date_reference":null,"determination_precision":"unknown","determined_at":null,"evidence_ref":"E-translation-escape-not-rigid","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/atlas/known-best/translation-escape-screen.json","reviewed_at":"2026-09-07"}]
+              "assurance": "verified",
+              "evidence_refs": ["E-n028-gold14526-1260-isolation-cleanroom"],
+              "method": "exact-algebraic",
+              "property": "locally-rigid",
+              "scope": "Simultaneous-motion local isolation of David Ellsworth’s 2025 n = 28 packing at exact algebraic fixed side L_* (root of s^6 - 24 s^5 + 212 s^4 - 812 s^3 + 1025 s^2 + 882 s - 1615 = 0) across five explicit neighbourhoods — including |v_ix|, |v_iy| <= 0.030 and |tan delta_i| <= 0.020 modulo quarter turns — via exact material-point dual multipliers (168 rows, worst l_1 residual 6.970e-11) and finite-round lambda-contraction (T-423, Claim B of #1260), independently verified clean-room in exact rational/interval arithmetic. Rules out any distinct feasible packing of side <= L_* inside each neighbourhood without settling global optimality.",
+              "sources": [{"date_note":"Clean-room exact rational/interval verification of Claim B (T-423, simultaneous-motion local isolation of Ellsworth's n = 28 packing at fixed side L_* across five explicit neighbourhoods) completed and dated 2026-12-15.","date_reference":"packing/resources/web/gold14526-1260-review-2026-12-15/README.md","determination_precision":"day","determined_at":"2026-12-15","evidence_ref":"E-n028-gold14526-1260-isolation-cleanroom","recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-local.json","reviewed_at":"2026-12-15"}]
             },
             {"assurance":"reported","evidence_refs":[],"method":"source-assertion","property":"locally-rigid","scope":"The cited source explicitly calls the selected construction rigid at its fixed side.","sources":[{"date_note":"The catalogue's explicit Rigid annotations do not date when rigidity was determined. Packing discovery years and archive dates are different events.","date_reference":null,"determination_precision":"unknown","determined_at":null,"recorded_at":"2026-10-08","recording_event":"Import of the unified displayed-packing rigidity assessment after the 2026-10-08 source audit.","reference":"packing/resources/web/kingbird-squares-in-squares.md","source_id":"kingbird-rigid-catalogue","url":"https://kingbird.myphotos.cc/packing/squares_in_squares.html"}]}
           ],
-          "basis": "catalogue-annotation",
-          "evidence": "Kingbird annotates this packing \"Rigid.\" This repository has not established it; see the record's own rigidity block for what it has.",
+          "basis": "first-party-argument",
+          "evidence": "Simultaneous-motion local isolation of David Ellsworth’s 2025 n = 28 packing at exact algebraic fixed side L_* (root of s^6 - 24 s^5 + 212 s^4 - 812 s^3 + 1025 s^2 + 882 s - 1615 = 0) across five explicit neighbourhoods — including |v_ix|, |v_iy| <= 0.030 and |tan delta_i| <= 0.020 modulo quarter turns — via exact material-point dual multipliers (168 rows, worst l_1 residual 6.970e-11) and finite-round lambda-contraction (T-423, Claim B of #1260), independently verified clean-room in exact rational/interval arithmetic. Rules out any distinct feasible packing of side <= L_* inside each neighbourhood without settling global optimality.",
           "known_rigid": true,
-          "provenance": "catalogue",
-          "state": "not-established"
+          "provenance": "frontier",
+          "state": "established"
         },
         "side": {"display":"s(28) ≤ 5.824445","provenance":"frontier","relation":"upper-bound","value":"5.82444461667405"}
       },
@@ -5012,11 +5012,11 @@
         "side": {"display":"s(189) ≤ 14","provenance":"frontier","relation":"upper-bound","value":"14.0"}
       },
       {
-        "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
+        "badges": [{"glyph":"O","meaning":"proved optimal","style":"solid"},{"glyph":"=","meaning":"exact value known","style":"solid"}],
         "exactness": {"degree":1,"degree_provenance":"derived","degree_recorded_upstream":false,"exact_form":"14","minimal_polynomial":"s - 14 = 0","state":"closed-form"},
-        "lower": {"correction":false,"display":"s(190) ≥ 13.972473","evidence":["E-de-winter-1246-220-lower-replay"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":true,"value":"13.972473"},
+        "lower": {"correction":false,"display":"s(190) ≥ 14","evidence":["E-n190-vachharajani-1261-optimality-cleanroom"],"first_proved_here":false,"provenance":"frontier","recent_result":true,"shown":false,"value":"14"},
         "n": 190,
-        "optimality": {"provenance":"frontier","status":"open"},
+        "optimality": {"provenance":"frontier","status":"proved"},
         "rigidity": {
           "assessed_geometry": {"reported_side":"14.0","source_url":null,"witness_id":"W-known-best-n190","witness_path":"packing/witnesses/known-best/n-190.yaml"},
           "assessments": [
@@ -5035,7 +5035,7 @@
           "provenance": "absent",
           "state": "not-established"
         },
-        "side": {"display":"s(190) ≤ 14","provenance":"frontier","relation":"upper-bound","value":"14.0"}
+        "side": {"display":"s(190) = 14","provenance":"frontier","relation":"equality","value":"14.0"}
       },
       {
         "badges": [{"glyph":"=","meaning":"exact value known","style":"solid"}],
@@ -8595,7 +8595,7 @@
     "generated_by": "python -m devtools.build_composite_figure_data",
     "provenance_vocabulary": {"absent":"No source on hand supplies it. Not a claim that the fact is unknown to mathematics.","catalogue":"Transcribed here from the retained catalogue, not carried by the frontier record.","derived":"Computed by this repository from a fact it already holds.","frontier":"Read from the case's frontier record, which transcribes a retained source."},
     "range": {"count":324,"first_n":1,"last_n":324},
-    "totals": {"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":82,"rigidity_catalogue_annotated":2,"rigidity_established":20,"rigidity_known":22}
+    "totals": {"degree_derived_here":221,"degree_known":318,"degree_recorded_upstream":97,"exact_value_known":318,"lower_bound_correction":32,"lower_bound_first_proved_here":0,"lower_bound_recent_result":297,"only_known_numerically":6,"proved_optimal":85,"rigidity_catalogue_annotated":1,"rigidity_established":21,"rigidity_known":22}
   },
   "softschema": {"contract":"packing.squares:CompositeFigure/v1","envelope":"figure","schema":"composite-figure.schema.yaml","status":"enforced"}
 }

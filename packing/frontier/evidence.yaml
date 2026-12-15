@@ -74700,15 +74700,11 @@ evidence:
         6fa79e0 awaiting review).
     limitations: >-
       JoostdeWinter/square-packing@97eaa74b (s20_proof/, 149 files, MIT, jlevy/squares#1227)
-      reports s(20) = 5. Registered at V0/C1 on the reported lane under the 13 December
-      2026 policy for prominent claims with open Stage 4 findings: Stage 4 found zero
-      blocking defects and passed full producer replay, but recorded major finding F7
-      (enclosure propagation, screens from 8,400 bijections to 62 branches, and 16
-      geometric closures rest on ~3,000 lines of producer C++ alone). Open validation beads
-      think-ck36 (W1), think-65z0 (W2), think-4wb2 (W3), and think-xja2 (W4) track
-      independent confirmation; verified lower bound at n = 20 remains 491274373/100000000
-      (T-374) and verified status remains open.
-    source_reviewed: '2026-12-13'
+      reports s(20) = 5. Originally registered at V0/C1 on 2026-12-13 pending independent
+      W1-W4 validation for Stage 4 major finding F7; on 2026-12-15 the W1-W4 clean-room
+      addendum (E-n020-de-winter-1227-w1-cleanroom) closed F7 and promoted T-397 to V3/C3,
+      closing open case n = 20.
+    source_reviewed: '2026-12-15'
   - id: E-n020-de-winter-1227-review-audit
     claim: derived-structure
     scope:
@@ -76586,4 +76582,440 @@ evidence:
       n = 304 modular/algebraic component clean-room, while upstream multi-modular C++/GMP
       elimination bridges and global real-root counts await Linux x86-64 GCC/GMP/AVX2
       replay under think-ni66. Cited on n-071.md, n-273.md, n-304.md, and n-308.md.
+    source_reviewed: '2026-12-15'
+  - id: E-n017-drtorkal-1253-optimality-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 17
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-15'
+      reviewed_by: >-
+        Gemini (Google DeepMind), tbd-strong-max, maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1253 and W1 addendum
+      note: >-
+        docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md and its W1
+        addendum reviewed DrTorkal-s17-submission.zip (SHA-256 03638301...280314, embedded
+        Git bundle at a4f58d0e69674085e8bf45e6e01d1c2432b54863, 58 files, no licence per
+        F2) with zero blocking defects, full 185.2 s offline producer replay byte-for-byte,
+        and full independent clean-room W1 re-implementation (E-n017-drtorkal-1253-optimality-cleanroom).
+    limitations: >-
+      DrTorkal-s17-submission.zip (jlevy/squares#1253, commit a4f58d0e) has no licence
+      specified (finding F2), so zero third-party source or certificate bytes are retained
+      in Git; the submission makes no priority claim against Bidwell, Overbeck (T-153), or
+      Fitzharding (T-154). Independent clean-room confirmation is recorded separately in
+      E-n017-drtorkal-1253-optimality-cleanroom.
+    source_reviewed: '2026-12-15'
+  - id: E-n017-drtorkal-1253-optimality-cleanroom
+    claim: exact-value
+    scope:
+      n_values:
+      - 17
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    certificate: packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_cpp_receipt.json
+    replay: >-
+      With DrTorkal-s17-submission.zip (SHA-256 03638301...280314, commit a4f58d0e) staged
+      outside the repository, compile and run programs/w1_verify.cpp (--stage all --threads 8)
+      and run packing/.venv/bin/python3 -I on programs/w1_verify_boxes.py,
+      cleanroom_audit_1253.py, cleanroom_galois_s18.py, and cleanroom_selftest.py in
+      packing/resources/web/drtorkal-1253-review-2026-12-15/ as documented in its README.md.
+    replay_status: passed
+    verifiers:
+    - V-drtorkal-1253-review-w1-cpp
+    - V-drtorkal-1253-review-exact
+    independence_record: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete clean-room verification of s(17) = L (Bidwell’s exact degree-18
+          algebraic side): exact Q[t]/(p(t)) upper witness (68 walls, 136 pairs, 2 tamper
+          controls), 23-cell cover and capacities, 8,206 canonical masks, W1 exact __int128
+          C++ exclusions of all 3 six-centre cases (85 nodes) and all 8,205 non-Bidwell
+          masks (uniform + adaptive 510 nodes), 128-word Bidwell capture (max error
+          0.12586 < 0.14950), clean-room region tables w1_boxes17/16/wide strictly
+          contained in submission tables, all 125 competing signed axes, 512-bin Hessian
+          and strict concavity proof, UBSan/ASan smoke test, and 22/22 negative/tamper
+          controls (K01-K12, NC1-NC5, TC1-TC5).
+        checked: 5
+        of: 5
+    limitations: >-
+      AI-authored clean-room verification by Gemini (distinct AI system family from
+      producer OpenAI Codex / GPT-6.3 Astra); not a human oversight record (V3/C3, not
+      V4/C4). Zero third-party source or certificate files are retained in Git due to F2
+      (no licence specified in DrTorkal-s17-submission.zip).
+    source_reviewed: '2026-12-15'
+  - id: E-n017-drtorkal-1253-six-ball-cleanroom
+    claim: derived-structure
+    scope:
+      n_values:
+      - 17
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    certificate: packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-cleanroom-extra.json
+    replay: >-
+      With DrTorkal-s17-submission.zip (SHA-256 03638301...280314, commit a4f58d0e) staged
+      outside the repository, run packing/.venv/bin/python3 -I on
+      programs/cleanroom_audit_1253.py and programs/cleanroom_extra_checks.py plus
+      programs/w1_verify.cpp and programs/w1_verify_boxes.py in
+      packing/resources/web/drtorkal-1253-review-2026-12-15/.
+    replay_status: passed
+    verifiers:
+    - V-drtorkal-1253-review-exact
+    - V-drtorkal-1253-review-w1-cpp
+    independence_record: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete clean-room verification of Claim C (exact classification of all optimal
+          n = 17 packings at S = L as a closed six-ball D^6 modulo D_4 x S_17): global
+          reduction to 13 fixed squares and 3 slide lines via W1 clean-room optimality, all
+          164 strict inequalities (min gap 0.039469 at FG), all 102 open-unit-disk covering
+          rectangles, exact corner-lift formula tau = tan|phi| max(0, rho + cos phi - 1)
+          with max lift in (0.002194163, 0.002194170), all 16 exact Q[t]/(p(t)) algebraic
+          motion witnesses and 2 negative controls, trivial stabilizer in D_4 x S_17, and
+          re-derived radial homeomorphism onto D^6.
+        checked: 1
+        of: 1
+    limitations: >-
+      AI-authored clean-room verification by Gemini (distinct AI system family from OpenAI
+      Codex / GPT-6.3 Astra); not a human oversight record (V3/C3). Zero third-party files
+      retained in Git (finding F2).
+    source_reviewed: '2026-12-15'
+  - id: E-n017-drtorkal-1253-stability-cleanroom
+    claim: derived-structure
+    scope:
+      n_values:
+      - 17
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    certificate: packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_bridge_receipt.json
+    replay: >-
+      With DrTorkal-s17-submission.zip (SHA-256 03638301...280314, commit a4f58d0e) staged
+      outside the repository, run programs/w1_verify.cpp (--stage all --threads 8) and
+      packing/.venv/bin/python3 -I on programs/w1_verify_boxes.py in
+      packing/resources/web/drtorkal-1253-review-2026-12-15/.
+    replay_status: passed
+    verifiers:
+    - V-drtorkal-1253-review-exact
+    - V-drtorkal-1253-review-w1-cpp
+    independence_record: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete clean-room verification of Claim D on [L, 4.676]: global capture into
+          clean-room w1_boxeswide.txt (max error 0.12020 < 0.122), all 125 competing signed
+          axes rejected (min margin 0.008347), all 5 eta margins (min slack 0.002892), D
+          angle ceiling 12664 <= 12744 (closing F3), G derivative floor >= 0.470885 > 0.34,
+          17 pairwise disjoint label boxes (min gap 0.66111), re-derived 560(S - L)
+          steep-tilt stability and exchange barrier past 4.676, and 5/5 bridge tamper
+          controls TC1-TC5 refused.
+        checked: 1
+        of: 1
+    limitations: >-
+      AI-authored clean-room verification by Gemini (distinct AI system family from OpenAI
+      Codex / GPT-6.3 Astra); not a human oversight record (V3/C3). Zero third-party files
+      retained in Git (finding F2).
+    source_reviewed: '2026-12-15'
+  - id: E-n017-drtorkal-1253-galois-cleanroom
+    claim: derived-structure
+    scope:
+      n_values:
+      - 17
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[DrTorkal s17 six-ball 2026-12-15]'
+    certificate: packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-galois-s18.json
+    replay: >-
+      Run packing/.venv/bin/python3 -I on programs/cleanroom_galois_s18.py and
+      programs/cleanroom_selftest.py in
+      packing/resources/web/drtorkal-1253-review-2026-12-15/ (standalone, reads only
+      n-017.md’s H-255 system and polynomial).
+    replay_status: passed
+    verifiers:
+    - V-drtorkal-1253-review-exact
+    independence_record: docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Pre-download pure-Python DDF, exact Sturm chain, and 6x6 Bareiss Sylvester
+          resultant on Bidwell’s degree-18 minimal polynomial (cross-checked with
+          python-flint 0.9.0): exact identity with H-255, irreducibility over Q, unique
+          root isolation in (4.67, 4.68), unramified Frobenius cycle types (18) mod 7,
+          (2, 5, 11) mod 37, and (1, 17) mod 109 proving Gal(S/Q) = S_18 and
+          non-solvability by radicals, plus Galois negative controls in K01-K12.
+        checked: 1
+        of: 1
+    limitations: >-
+      AI-authored clean-room verification by Gemini (distinct AI system family from OpenAI
+      Codex / GPT-6.3 Astra); not a human oversight record (V3/C3).
+    source_reviewed: '2026-12-15'
+  - id: E-n020-de-winter-1227-w1-cleanroom
+    claim: exact-value
+    scope:
+      n_values:
+      - 20
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter s20 claim 2026-12-12]'
+    certificate: packing/resources/web/de-winter-1227-review-2026-12-13/out/w1a_coverage_receipt.json
+    replay: >-
+      With JoostdeWinter/square-packing@b08122894e1d09341ef4ee4f6822236aba6105f9 (s20_proof,
+      s20_w1_review, s20_w1_independent) staged outside the repository, compile and run
+      programs/w1_covers.cpp, w1a_coverage.cpp, w1b_verify.cpp and run
+      packing/.venv/bin/python3 -I on programs/w1_grid_corner.py in
+      packing/resources/web/de-winter-1227-review-2026-12-13/ as documented in its README.md.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1227-review-w1-cpp
+    - V-de-winter-1227-review-w1-grid-corner
+    independence_record: docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete clean-room W1-W4 verification of s(20) = 5: W3 base cover, 28/28
+          displaced covers, and 141/141 auxiliary point sets in red and blue; W1a 53,361-pair
+          / 6,787-orbit D_4 census (Burnside equal, zero stabilizer pruning) and five-stage
+          matching filter proving A <= U_ours (161 survivors) <= P_403 <= L; W1b elimination
+          of all 161/161 clean-room survivors and all 403/403 priority assignments (366 v3,
+          26 37-cases, 11 11-cases) from raw marks with 5 regenerated Q enclosures; W2 4/4
+          grid closures (1,024/1,024 PD matrices, 76,606 regenerated rows matching SHA-256
+          0877c690..., 289/289 Farkas contradictions); W4 corner row 6431 in both
+          untransposed and transposed frames (25/25 analytic inequalities); UBSan/ASan smoke
+          test; 1/1 positive control and 42/42 negative/tamper controls refused.
+        checked: 4
+        of: 4
+    limitations: >-
+      AI-authored clean-room verification by Gemini (distinct AI system family from both
+      producer OpenAI GPT-6.3 Astra and producer auditor / 13 December reviewer Anthropic
+      Claude, closing F7 and F8/O2); not a human oversight record (V3/C3, not V4/C4). Zero
+      third-party source or certificate bytes are retained in Git.
+    source_reviewed: '2026-12-15'
+  - id: E-n190-vachharajani-1261-optimality-report
+    claim: exact-value
+    scope:
+      n_values:
+      - 190
+    assurance: reported
+    reported_method: proof-assistant-checked
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Vachharajani s190 Lean 2026-12-15]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-15'
+      reviewed_by: >-
+        Gemini (Google DeepMind), strongest tier, high reasoning, blind Stage 4
+        mathematical and computational review lane r1261
+      note: >-
+        docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md audited all
+        71,814 Lean files at pj-mathematician/square-packing-proofs@3a9d0641 (0 hard
+        escapes, 71,538-module transitive closure of SqPack.Draft.R20OneTree, 71,830/71,832
+        ONE_TREE.sha256 exact matches + 2 documented Lake Mathlib pins, 88 print_axioms
+        declarations strictly on [propext, Classical.choice, Quot.sound]) and independently
+        decided the mathematical theorem s(190) = 14 clean-room in exact __int128 C++17
+        (E-n190-vachharajani-1261-optimality-cleanroom). Local Lean 4.36.0 kernel replay
+        (~2,000 CPU-h) is deferred to think-6ojx.
+    limitations: >-
+      Producer Lean 4.36.0 build (~2,000 CPU-h on a 192-core host) was not replayed
+      locally per compute policy and is tracked under think-6ojx for V4/V5 formalization
+      confirmation. Mathematical optimality s(190) = 14 is independently verified
+      clean-room at V3/C3 in E-n190-vachharajani-1261-optimality-cleanroom.
+    source_reviewed: '2026-12-15'
+  - id: E-n190-vachharajani-1261-optimality-cleanroom
+    claim: exact-value
+    scope:
+      n_values:
+      - 190
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Vachharajani s190 Lean 2026-12-15]'
+    certificate: packing/resources/web/vachharajani-1261-review-2026-12-15/out/verify-s190-cleanroom.json
+    replay: >-
+      With pj-mathematician/square-packing-proofs@3a9d064145b0b6581220d46845547bed0fd43ee0
+      staged outside the repository, compile and run programs/r1261_verify_s190.cpp and
+      run packing/.venv/bin/python3 -I on programs/r1261_lean_audit.py in
+      packing/resources/web/vachharajani-1261-review-2026-12-15/ as documented in its
+      README.md.
+    replay_status: passed
+    verifiers:
+    - V-vachharajani-1261-review-cpp
+    - V-vachharajani-1261-review-lean-audit
+    independence_record: docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete clean-room mathematical verification of s(190) = 14 reading only the
+          4,549 integer seed codes of FundedData.lean (zero generated Lean modules read):
+          exact D_4 symmetry, total mass M = 189,851,368,724, margin 190 T - M = 304,166
+          > 0 at T = 999,219,331, 100% coverage of [0.5, 7]^2 x [0, 7/16] across
+          47,854,861 exact __int128 boxes in Regimes 1-3 (91.82 s wall), exhaustive static
+          audit of all 71,814 Lean files, and all K0-1..K0-6 controls passing.
+        checked: 3
+        of: 3
+    limitations: >-
+      Establishes the mathematical optimality theorem s(190) = 14 independently at V3/C3
+      (distinct AI system family: Gemini vs Anthropic Claude Fable 5.2 and OpenAI GPT-6.2
+      Astra; not a human oversight record). Independent Lean 4.36.0 kernel replay (~2,000
+      CPU-h) for V4/V5 formalization confirmation is deferred under think-6ojx.
+    source_reviewed: '2026-12-15'
+  - id: E-n028-gold14526-1260-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 28
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    replay_status: not-attempted
+    verifiers: []
+    external_review:
+      state: informally-verified
+      date: '2026-12-15'
+      reviewed_by: >-
+        Gemini (Google DeepMind), tbd-strong-max, maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1260
+      note: >-
+        docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
+        reviewed squares28-proof.zip (SHA-256 57a3a0b0...083415, 39 members, no licence
+        for newly authored files per F3) with zero findings above note, full clean-room
+        independent verification of Claim A (E-n028-gold14526-1260-lower-cleanroom) and
+        Claim B (E-n028-gold14526-1260-isolation-cleanroom), and byte-for-byte offline
+        producer replays (including UBSan).
+    limitations: >-
+      squares28-proof.zip (jlevy/squares#1260) has no licence file covering newly authored
+      files (finding F3), so zero third-party bytes are retained in Git. Independent
+      clean-room verification is recorded in E-n028-gold14526-1260-lower-cleanroom.
+    source_reviewed: '2026-12-15'
+  - id: E-n028-gold14526-1260-lower-cleanroom
+    claim: lower-bound
+    scope:
+      n_values:
+      - 28
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    certificate: packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-cover-4096.json
+    replay: >-
+      With squares28-proof.zip (SHA-256 57a3a0b0...083415) staged outside the repository,
+      compile and run programs/r1260_cover.cpp (--intervals 4096) and run
+      packing/.venv/bin/python3 -I on programs/r1260_premises.py and r1260_selftest.py in
+      packing/resources/web/gold14526-1260-review-2026-12-15/ as documented in its README.md.
+    replay_status: passed
+    verifiers:
+    - V-gold14526-1260-review-cover
+    independence_record: docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete blind clean-room verification of s(28) > 35913/6250 = 5.74608: exact
+          Fraction D_4 completion (3,074 rows to 7,068 distinct rectangles, total mass
+          27.9999756056808 < 28), unmodified Commit-2 signed __int128 C++17 whole-board
+          cover across 4,096 intervals (242,661,643 nodes, 121,240,921 leaves, max depth
+          46), 138-pose exact Fraction probe, byte-for-byte offline producer replays
+          (normal, UBSan, cross.py), and all K0a-K0f and K1-K4b controls refused.
+        checked: 4096
+        of: 4096
+    limitations: >-
+      AI-authored clean-room verification by Gemini (distinct AI system family from OpenAI
+      ChatGPT/Codex, F7); not a human oversight record (V3/C3). Zero third-party files
+      retained in Git due to F3 (no licence covering newly authored files).
+    source_reviewed: '2026-12-15'
+  - id: E-n028-gold14526-1260-isolation-cleanroom
+    claim: derived-structure
+    scope:
+      n_values:
+      - 28
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    certificate: packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-local.json
+    replay: >-
+      With squares28-proof.zip (SHA-256 57a3a0b0...083415) staged outside the repository,
+      run packing/.venv/bin/python3 -I on programs/r1260_local_verify.py in
+      packing/resources/web/gold14526-1260-review-2026-12-15/ as documented in its README.md.
+    replay_status: passed
+    verifiers:
+    - V-gold14526-1260-review-local
+    independence_record: docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete blind clean-room verification of simultaneous-motion local isolation of
+          David Ellsworth’s n = 28 packing at fixed side L_*: degree-6 minimal polynomial
+          and 28-square feasibility (112 walls, 378 pairs, 116 exact contact rows), 168
+          nonnegative dual multiplier rows (worst l_1 residual 6.970e-11 <= 1e-6),
+          separating-axis persistence (worst non-tight gap -0.136529 < -0.136), finite-round
+          lambda-contraction across all five explicit neighbourhoods (19, 11, 5, 3, and 10
+          rounds, including |v_ix|, |v_iy| <= 0.030 and |tan delta_i| <= 0.020), byte-for-byte
+          producer local.py replay, and 4/4 tamper controls K6a-K6d refused.
+        checked: 5
+        of: 5
+    limitations: >-
+      Establishes simultaneous-motion local isolation of David Ellsworth’s n = 28 packing
+      at fixed side L_* (ruling out any strictly smaller packing inside each explicit
+      neighbourhood) without settling global optimality. AI-authored clean-room
+      verification by Gemini (distinct AI system family from OpenAI ChatGPT/Codex, F7);
+      zero third-party files retained in Git (finding F3).
     source_reviewed: '2026-12-15'

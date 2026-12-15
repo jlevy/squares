@@ -7254,16 +7254,18 @@ sources:
     note: >-
       JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (2026-12-12,
       MIT licence), folder s20_proof/ (Git tree 0bc54a39f56fb08a91be34ed982533b8af37cec4,
-      149 files), reported in jlevy/squares#1227 (with author review supplements pinned at
-      c55e2ef, a01a436, and 6fa79e0 on 2026-12-13, not yet reviewed): candidate
-      computer-assisted optimality proof s(20) = 5 via 22-mark Bentz cover and quarter
-      turn, 53,361 ordered mask pairs in 6,787 symmetry classes, C++ screens and enclosure
-      propagation from 8,400 bijections to 62 branches across 47 assignments, and 41 path,
-      4 grid (290 integer certificates), 1 corner, and 16 native geometric closures.
-      Recorded at V0/C1 (T-397, S5) on the reported lane pending independent W1-W4
-      validation (think-ck36, think-65z0, think-4wb2, think-xja2) for Stage 4 major finding
-      F7 in docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
-      (receipts in web/de-winter-1227-review-2026-12-13/).
+      149 files), with follow-up specification and certificate packages pinned at
+      b08122894e1d09341ef4ee4f6822236aba6105f9 (verified identical at 2ee1f4d0 and
+      26cae561), reported in jlevy/squares#1227: computer-assisted optimality proof
+      s(20) = 5 via 22-mark Bentz cover and quarter turn, 53,361 ordered mask pairs in
+      6,787 symmetry classes, C++ screens and enclosure propagation from 8,400 bijections
+      to 62 branches across 47 assignments, and 41 path, 4 grid (289/290 integer Farkas
+      certificates), 1 corner, and 16 native geometric closures. Initially recorded at
+      V0/C1 on 2026-12-13 pending independent W1-W4 validation; promoted to V3/C3 (T-397,
+      S5, independently re-implemented clean-room by Gemini, closing open case n = 20)
+      after the 2026-12-15 W1-W4 addendum to
+      docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md (receipts in
+      web/de-winter-1227-review-2026-12-13/).
   - key: '[de Winter issue 1214 n210 upper bound 2026-12-12]'
     authors: [de Winter]
     year: 2026
@@ -7567,6 +7569,92 @@ sources:
       docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md (clean-room
       receipts in web/de-winter-1247-1248-review-2026-12-14/). Pinned in
       web/de-winter-1248-exact-polys-2026-12-14/.
+  - key: '[DrTorkal s17 six-ball 2026-12-15]'
+    authors:
+    - DrTorkal
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-15'
+    lineage: builds-on-project
+    credit: DrTorkal after Bidwell, Levy, Overbeck
+    short_credit: DrTorkal after Bidwell et al.
+    ai_assistance:
+      sentence: >-
+        The issue and CREDITS.md disclose that OpenAI Codex (GPT-6.3 Astra) produced the
+        proof, code, text, and computational checks with zero human audit.
+      marker: GPT-6.3 Astra
+      anchor: T-417
+    note: >-
+      DrTorkal-s17-submission.zip (542,843 bytes, SHA-256
+      03638301510bde0e510347405dfdab6f906c418787c36148c692ef9496280314; embedded Git
+      bundle DrTorkal-s17.bundle at commit a4f58d0e69674085e8bf45e6e01d1c2432b54863, Git
+      tree 1708efe8e048d816e4b8e4197c5243840b5836e9, 58 files, no licence specified per
+      F2 so zero third-party bytes are retained in Git), reported in jlevy/squares#1253:
+      global optimality s(17) = L at Bidwell’s degree-18 algebraic side (Main Claim E,
+      T-417, V3/C3, S5, closing open case n = 17), exact classification of all optimal
+      packings as a closed six-ball D^6 modulo D_4 x S_17 (Claim C, T-418, V3/C3, S3),
+      560(S - L) steep-tilt stability on [L, 4.676] and exchange barrier past 4.676
+      (Claim D, T-419, V3/C3, S3), and Gal(S/Q) = S_18 non-solvability by radicals
+      (Claim G, T-420, V3/C3, S2). Independently re-implemented clean-room by Gemini in
+      docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md and its W1
+      addendum (receipts in web/drtorkal-1253-review-2026-12-15/).
+  - key: '[Vachharajani s190 Lean 2026-12-15]'
+    authors:
+    - Vachharajani
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-15'
+    lineage: independent
+    credit: Vachharajani after Karakus, chelokot
+    ai_assistance:
+      sentence: >-
+        The issue discloses Anthropic Claude Fable 5.2 and OpenAI GPT-6.2 Astra assistance
+        under Poojan Vachharajani’s direction.
+      marker: Claude Fable 5.2
+      anchor: T-421
+    note: >-
+      pj-mathematician/square-packing-proofs at 3a9d064145b0b6581220d46845547bed0fd43ee0
+      (tag v1.0.0, Apache-2.0 licence; Zenodo concept DOI 10.5281/zenodo.25241145, v1.0.0
+      DOI 10.5281/zenodo.25241146), reported in jlevy/squares#1261: Lean 4.36.0 proof of
+      s(190) = 14 via a D_4-symmetric weighted-area measure (4,549 seed codes expanding to
+      16,686 horizontal and 16,686 vertical segments plus [5.8, 8.2]^2 central patch;
+      total mass 189,851,368,724 < 190 * 999,219,331). Mathematical optimality s(190) = 14
+      independently confirmed clean-room in exact __int128 C++17 (47,854,861 boxes,
+      91.82 s wall, reading zero generated Lean modules) alongside a 71,814-file Lean
+      static/closure/custody audit in
+      docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md (T-421, V3/C3,
+      S5, closing open case n = 190; receipts in web/vachharajani-1261-review-2026-12-15/).
+      Full ~2,000 CPU-h Lean 4.36.0 kernel replay (V4/V5) tracked under think-6ojx.
+  - key: '[Gold14526 n28 lower and isolation 2026-12-15]'
+    authors:
+    - Gold14526
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-15'
+    lineage: independent
+    credit: Gold14526 after Hosono, de Winter, Ellsworth
+    short_credit: Gold14526 after Hosono et al.
+    ai_assistance:
+      sentence: >-
+        The issue states that OpenAI ChatGPT/Codex developed the modified measure, local
+        argument, verification programs, computations, and submission at Gold14526’s
+        request.
+      marker: ChatGPT/Codex
+      anchor: T-422
+    note: >-
+      GitHub user attachments squares28-proof.zip (200,854 bytes, SHA-256
+      57a3a0b09ea1de3113eb4d18f977b99ef7b0db490d2c07545cdbcac1de083415, 39 members, no
+      licence covering newly authored files per F3 so zero third-party bytes are retained
+      in Git; n28/lower/rectangles.txt SHA-256 b4356e88712c71b77677a7bf20fa42c3714c05d900059d95c72734547bac2dc9)
+      and squares28.pdf (842,883 bytes, SHA-256
+      c85f3d047d9e3463004f8cd30a3c82c4699e8a4f0e897a41b63092d1fcb6e83d), reported in
+      jlevy/squares#1260: Claim A unrestricted lower bound s(28) > 35913/6250 = 5.74608
+      (T-422, V3/C3, S2, raising both lower lanes above T-403’s 5.74559) and Claim B
+      exact algebraic reconstruction and simultaneous-motion local isolation of David
+      Ellsworth’s n = 28 packing at fixed side L_* across five explicit neighbourhoods
+      (T-423, V3/C3, S2). Both independently confirmed clean-room by Gemini in
+      docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
+      (receipts in web/gold14526-1260-review-2026-12-15/).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev
@@ -7641,3 +7729,6 @@ credited_names:
   Juneyoung Lee: Lee
   Hakan Karakuş: Karakuş
   David Park: Park
+  DrTorkal: DrTorkal
+  Poojan Vachharajani: Vachharajani
+  Gold14526: Gold14526

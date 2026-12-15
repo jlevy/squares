@@ -6155,7 +6155,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-13'
+  lastmod: '2026-12-15'
   status: live
 - path: cases/170.html
   canonical: cases/170.html
@@ -6427,7 +6427,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-15'
   status: live
 - path: cases/200.html
   canonical: cases/200.html
@@ -14382,6 +14382,14 @@ urls:
   first_published: '2026-10-13'
   lastmod: '2026-10-22'
   status: live
+- path: profiles/drtorkal.html
+  canonical: profiles/drtorkal.html
+  kind: page
+  generator: devtools.render_contributors:contributor_pages
+  producer: overview
+  first_published: '2026-10-13'
+  lastmod: '2026-10-22'
+  status: live
 - path: profiles/e-summins.html
   canonical: profiles/e-summins.html
   kind: page
@@ -14432,6 +14440,14 @@ urls:
   status: live
 - path: profiles/francisco-couzo.html
   canonical: profiles/francisco-couzo.html
+  kind: page
+  generator: devtools.render_contributors:contributor_pages
+  producer: overview
+  first_published: '2026-10-13'
+  lastmod: '2026-10-22'
+  status: live
+- path: profiles/gold14526.html
+  canonical: profiles/gold14526.html
   kind: page
   generator: devtools.render_contributors:contributor_pages
   producer: overview
@@ -14728,6 +14744,14 @@ urls:
   status: live
 - path: profiles/philippe-ryckelynck.html
   canonical: profiles/philippe-ryckelynck.html
+  kind: page
+  generator: devtools.render_contributors:contributor_pages
+  producer: overview
+  first_published: '2026-10-13'
+  lastmod: '2026-10-22'
+  status: live
+- path: profiles/poojan-vachharajani.html
+  canonical: profiles/poojan-vachharajani.html
   kind: page
   generator: devtools.render_contributors:contributor_pages
   producer: overview
@@ -34693,7 +34717,7 @@ urls:
   generator: devtools.render_overview:result_fragments
   producer: overview
   first_published: '2026-12-13'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-15'
   status: live
   identity:
     kind: optimality
@@ -34709,6 +34733,7 @@ urls:
     evidence:
     - E-n020-de-winter-1227-exact-report
     - E-n020-de-winter-1227-review-audit
+    - E-n020-de-winter-1227-w1-cleanroom
     artifacts:
     - docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
     - packing/resources/web/de-winter-1227-review-2026-12-13/README.md
@@ -34716,6 +34741,40 @@ urls:
     - packing/resources/web/de-winter-1227-review-2026-12-13/out/cover-base-r1227.json
     - packing/resources/web/de-winter-1227-review-2026-12-13/out/paths-r1227.json
     - packing/resources/web/de-winter-1227-review-2026-12-13/out/corner-r1227.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/w1_covers_receipt.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/w1a_coverage_receipt.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/w1b_v3_priority403_receipt.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/w1b_v3_ours161_receipt.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/w1b_37cases_receipt.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/w1b_11cases_receipt.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/w1_grid_corner_receipt.json
+    - packing/resources/web/de-winter-1227-review-2026-12-13/out/w1_ubsan_smoke.log
+  amendments:
+  - date: '2026-12-15'
+    reason: 'Independent clean-room W1-W4 verification addendum (PR #1266) closed major finding F7
+      and promoted T-397 (s(20) = 5) from V0/C1 to V3/C3, adding clean-room evidence E-n020-de-winter-1227-w1-cleanroom
+      and its W1-W4 receipt artifacts.'
+    previous:
+      kind: optimality
+      scope:
+        n_values:
+        - 20
+      established: null
+      attribution:
+        source_keys:
+        - '[de Winter s20 claim 2026-12-12]'
+        published: '2026-12-12'
+      builds_on: null
+      evidence:
+      - E-n020-de-winter-1227-exact-report
+      - E-n020-de-winter-1227-review-audit
+      artifacts:
+      - docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
+      - packing/resources/web/de-winter-1227-review-2026-12-13/README.md
+      - packing/resources/web/de-winter-1227-review-2026-12-13/out/orbits-r1227.json
+      - packing/resources/web/de-winter-1227-review-2026-12-13/out/cover-base-r1227.json
+      - packing/resources/web/de-winter-1227-review-2026-12-13/out/paths-r1227.json
+      - packing/resources/web/de-winter-1227-review-2026-12-13/out/corner-r1227.json
 - path: result/t-398.html
   canonical: result/t-398.html
   kind: result
@@ -35517,6 +35576,204 @@ urls:
     - packing/resources/web/de-winter-1248-exact-polys-2026-12-14/acquisition/sources.json
     - packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n308.json
     - docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md
+- path: result/t-417.html
+  canonical: result/t-417.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 17
+    established: null
+    attribution:
+      source_keys:
+      - '[DrTorkal s17 six-ball 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-n017-drtorkal-1253-optimality-report
+    - E-n017-drtorkal-1253-optimality-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/README.md
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-cleanroom-audit.json
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_cpp_receipt.json
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_bridge_receipt.json
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_boxes17.txt
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_boxes16.txt
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_boxeswide.txt
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_ubsan_smoke.log
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/replay-full.log
+- path: result/t-418.html
+  canonical: result/t-418.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: uniqueness
+    scope:
+      n_values:
+      - 17
+    established: null
+    attribution:
+      source_keys:
+      - '[DrTorkal s17 six-ball 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-n017-drtorkal-1253-six-ball-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/README.md
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-cleanroom-audit.json
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-cleanroom-extra.json
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_cpp_receipt.json
+- path: result/t-419.html
+  canonical: result/t-419.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: rigidity
+    scope:
+      n_values:
+      - 17
+    established: null
+    attribution:
+      source_keys:
+      - '[DrTorkal s17 six-ball 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-n017-drtorkal-1253-stability-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/README.md
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_bridge_receipt.json
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/w1_boxeswide.txt
+- path: result/t-420.html
+  canonical: result/t-420.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: exact-side
+    scope:
+      n_values:
+      - 17
+    established: null
+    attribution:
+      source_keys:
+      - '[DrTorkal s17 six-ball 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-n017-drtorkal-1253-galois-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/README.md
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-galois-s18.json
+    - packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-flint-galois.txt
+- path: result/t-421.html
+  canonical: result/t-421.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: optimality
+    scope:
+      n_values:
+      - 190
+    established: null
+    attribution:
+      source_keys:
+      - '[Vachharajani s190 Lean 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-n190-vachharajani-1261-optimality-report
+    - E-n190-vachharajani-1261-optimality-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md
+    - packing/resources/web/vachharajani-1261-review-2026-12-15/README.md
+    - packing/resources/web/vachharajani-1261-review-2026-12-15/out/verify-s190-cleanroom.json
+    - packing/resources/web/vachharajani-1261-review-2026-12-15/out/audit-s190-lean.json
+    - packing/resources/web/vachharajani-1261-review-2026-12-15/out/closure-and-custody-s190.json
+    - packing/resources/web/vachharajani-1261-review-2026-12-15/out/custody-pins-1261.json
+    - packing/resources/web/vachharajani-1261-review-2026-12-15/out/lean-closure-core-s190.json
+- path: result/t-422.html
+  canonical: result/t-422.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: lower-bound
+    scope:
+      n_values:
+      - 28
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n28 lower and isolation 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-n028-gold14526-1260-lower-report
+    - E-n028-gold14526-1260-lower-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
+    - packing/resources/web/gold14526-1260-review-2026-12-15/README.md
+    - packing/resources/web/gold14526-1260-review-2026-12-15/out/premises-and-probe.json
+    - packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-cover-4096.json
+    - packing/resources/web/gold14526-1260-review-2026-12-15/out/source-replay-verify.log
+    - packing/resources/web/gold14526-1260-review-2026-12-15/out/source-replay-verify-sanitize.log
+    - packing/resources/web/gold14526-1260-review-2026-12-15/out/source-replay-cross.log
+- path: result/t-423.html
+  canonical: result/t-423.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-15'
+  lastmod: '2026-12-15'
+  status: live
+  identity:
+    kind: rigidity
+    scope:
+      n_values:
+      - 28
+    established: null
+    attribution:
+      source_keys:
+      - '[Gold14526 n28 lower and isolation 2026-12-15]'
+      published: '2026-12-15'
+    builds_on: null
+    evidence:
+    - E-n028-gold14526-1260-isolation-cleanroom
+    artifacts:
+    - docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md
+    - packing/resources/web/gold14526-1260-review-2026-12-15/README.md
+    - packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-local.json
+    - packing/resources/web/gold14526-1260-review-2026-12-15/out/source-quick-replays.log
 - path: results.html
   canonical: results.html
   kind: page

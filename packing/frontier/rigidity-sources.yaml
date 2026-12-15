@@ -42,6 +42,22 @@ audit:
       determined_at: null
       date_reference: null
       date_note: The current retained screen has no generation date; the historical source-review date does not date the current witness assessments.
+    E-n017-drtorkal-1253-six-ball-cleanroom:
+      reference: packing/resources/web/drtorkal-1253-review-2026-12-15/out/receipt-cleanroom-extra.json
+      determined_at: '2026-12-15'
+      date_reference: packing/resources/web/drtorkal-1253-review-2026-12-15/README.md
+      date_note: >-
+        Clean-room exact algebraic verification of Claim C (T-418, closed six-ball D^6
+        classification of all optimal n = 17 packings at S = L) completed and dated
+        2026-12-15 alongside the W1 optimality addendum.
+    E-n028-gold14526-1260-isolation-cleanroom:
+      reference: packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-local.json
+      determined_at: '2026-12-15'
+      date_reference: packing/resources/web/gold14526-1260-review-2026-12-15/README.md
+      date_note: >-
+        Clean-room exact rational/interval verification of Claim B (T-423,
+        simultaneous-motion local isolation of Ellsworth's n = 28 packing at fixed side
+        L_* across five explicit neighbourhoods) completed and dated 2026-12-15.
   source_assertions:
     - id: kingbird-rigid-catalogue
       reference: packing/resources/web/kingbird-squares-in-squares.md

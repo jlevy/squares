@@ -218,15 +218,15 @@ def _entry(records: view.Records, entry: str, **changed: Any) -> Mapping[str, An
 
 
 def test_a_superseded_entry_whose_bound_still_stands_is_refused(records: view.Records) -> None:
-    """The mismatch one way: marked superseded, and still the best on record. T-093
-    holds the verified bound at n = 17 (T-043 until 2026-10-05), and T-048's 37/5 is the
-    verified bound at n = 50 since its replay was recorded on 2026-10-02. The reported
-    lane is held too: n = 11's record reports the proved value as the source rounds it,
-    below the verified one."""
-    assert view.standing(records.results["T-093"], records) == view.HOLDS
-    # T-142 at n = 28 stood here until 15 December 2026, when T-403 (#1246) superseded it;
-    # T-379 at n = 31 (and T-391 at n = 26) still holds its single verified lower bound.
-    for entry, n in (("T-093", 17), ("T-379", 31)):
+    """The mismatch one way: marked superseded, and still the best on record. T-422
+    holds the verified bound at n = 28 (T-093 at n = 17 stood here until 2026-12-15, when
+    T-417 closed n = 17), and T-379 holds the verified bound at n = 31. The reported lane
+    is held too: n = 11's record reports the proved value as the source rounds it, below
+    the verified one."""
+    assert view.standing(records.results["T-422"], records) == view.HOLDS
+    # T-093 at n = 17 stood here until 15 December 2026, when T-417 (#1253) proved s(17);
+    # T-422 at n = 28 and T-379 at n = 31 each hold a single verified lower bound.
+    for entry, n in (("T-422", 28), ("T-379", 31)):
         (verified,) = check_standing.problems(records.results[entry], view.SUPERSEDED, records)
         assert f"{entry} is superseded, yet at n = {n}" in verified
         assert "no worse than the verified one" in verified
@@ -235,7 +235,7 @@ def test_a_superseded_entry_whose_bound_still_stands_is_refused(records: view.Re
     assert "T-018 is superseded, yet at n = 11" in reported
     assert "no worse than the reported one" in reported
     # A tie is not superseded either: the same value under another entry's citation.
-    tied = _entry(records, "T-001", headline="`s(17) ≥ 18641771/4000000`")
+    tied = _entry(records, "T-001", headline="`s(28) ≥ 35913/6250`", scope={"n_values": [28]})
     assert check_standing.problems(tied, view.SUPERSEDED, records)
 
 
@@ -297,20 +297,30 @@ def test_a_second_proof_of_a_reported_value_is_a_reported_second_certificate(
     reported lane under T-153's citation and derive superseded, which the check refuses: a
     tie is cited by the case record or recorded as a second proof."""
     assert records.results["T-154"]["kind"] == "formalization"
-    record = _entry(records, "T-154", kind=kind)
+    # T-154 at n = 17 stood as the reported-only example until 2026-12-15, when T-417
+    # closed n = 17's verified lane at the same exact value L. T-154 remains a reported
+    # second certificate at C1, while a reported-only equality at n = 12 (where reported
+    # s(12) = 4 exceeds verified 9929/2500) exercises the reported-only rejection path.
+    record = _entry(
+        records,
+        "T-154",
+        kind=kind,
+        headline="`s(12) = 4` in Lean 4",
+        scope={"n_values": [12]},
+    )
     assert record["confirmation"] in check_standing.UNREPLAYED
     assert check_standing.restates(record, records)
     reported = view.SECOND_CERTIFICATE_REPORTED
     assert view.standing(record, records) == reported
     assert check_standing.problems(record, reported, records) == []
     line = check_standing.summary(record, reported, records)
-    assert "equals the reported bound at n = 17" in line
+    assert "equals the reported bound at n = 12" in line
     (verified,) = check_standing.problems(record, view.SECOND_CERTIFICATE, records)
     assert "does not state the verified value" in verified
     bound = {**record, "kind": "optimality"}
     assert view.standing(bound, records) == view.SUPERSEDED
     (refused,) = check_standing.problems(bound, view.SUPERSEDED, records)
-    assert "T-154 is superseded, yet at n = 17" in refused
+    assert "T-154 is superseded, yet at n = 12" in refused
     assert "no worse than the reported one" in refused
 
 
@@ -321,34 +331,51 @@ def test_a_second_proof_keeps_a_standing_through_its_later_rungs(
     """The claim of a simplification or a formalization states the relations of the
     result it proves again, so those relations stand in for a bound kind's directions.
     Replayed (C2 or C3) before the case records adopt it, T-154's `s(17) = …` states a
-    lower bound strictly above n = 17's verified one: it is pending adoption, not
-    superseded, and the check agrees. Adopted, with n = 17's verified lower bound citing
-    its evidence, it is the current best, and a second proof moves no bound by itself, so
-    the check refuses it until its kind is revisited (review A4 on #592); so too where
-    the reported lane alone cites it. The owner decides the kind it then takes, and once
-    the register records one outside the second proofs, the check is satisfied. A second
-    proof that states only what its case records hold still has nothing to improve on
-    (`test_an_entry_improves_only_in_the_directions_its_kind_bounds`)."""
-    record = _entry(records, "T-154", kind=kind)
-    assert check_standing.directions(record, check_standing.findings(record, records)) == {
+    lower bound strictly above a pre-closure verified bound at n = 17: it is pending
+    adoption, not superseded, and the check agrees. Adopted, with n = 17's verified
+    lower bound citing its evidence, it is the current best, and a second proof moves
+    no bound by itself, so the check refuses it until its kind is revisited (review A4
+    on #592); so too where the reported lane alone cites it. The owner decides the kind
+    it then takes, and once the register records one outside the second proofs, the
+    check is satisfied."""
+    case_17 = records.cases[17]
+    pre_closure = dataclasses.replace(
+        records,
+        cases={
+            **records.cases,
+            17: {
+                **case_17,
+                "status": "open",
+                "verified_lower_bound": {
+                    "value": "4.66044275",
+                    "exact_form": "18641771/4000000",
+                    "evidence": ["E-n017-guzhou-r071-source-replay"],
+                },
+            },
+        },
+    )
+    record = _entry(pre_closure, "T-154", kind=kind)
+    assert check_standing.directions(record, check_standing.findings(record, pre_closure)) == {
         LOWER,
         UPPER,
     }
     for rung in ("C2", "C3"):
         replayed = {**record, "confirmation": rung}
-        assert not check_standing.restates(replayed, records)
-        better = check_standing.improvements(replayed, records)
+        assert not check_standing.restates(replayed, pre_closure)
+        better = check_standing.improvements(replayed, pre_closure)
         assert [(finding.n, finding.direction) for finding in better] == [(17, LOWER)]
-        assert view.standing(replayed, records) == view.PENDING_ADOPTION
-        assert check_standing.problems(replayed, view.PENDING_ADOPTION, records) == []
-        line = check_standing.summary(replayed, view.PENDING_ADOPTION, records)
+        assert view.standing(replayed, pre_closure) == view.PENDING_ADOPTION
+        assert check_standing.problems(replayed, view.PENDING_ADOPTION, pre_closure) == []
+        line = check_standing.summary(replayed, view.PENDING_ADOPTION, pre_closure)
         assert "better than the case record at n = 17" in line
         assert not view.superseded(replayed, view.PENDING_ADOPTION)
-    case = records.cases[17]
-    lane = {**case["reported_lower_bound"], "evidence": ["E-n017-fitzharding-lean-report"]}
+    lane = {**case_17["reported_lower_bound"], "evidence": ["E-n017-fitzharding-lean-report"]}
     adopted = dataclasses.replace(
-        records,
-        cases={**records.cases, 17: {**case, "status": "proved", "verified_lower_bound": lane}},
+        pre_closure,
+        cases={
+            **pre_closure.cases,
+            17: {**case_17, "status": "proved", "verified_lower_bound": lane},
+        },
     )
     replayed = {**record, "confirmation": "C3"}
     assert view.standing(replayed, adopted) == view.HOLDS
@@ -357,7 +384,11 @@ def test_a_second_proof_keeps_a_standing_through_its_later_rungs(
     assert "its kind is revisited, as the owner decides" in revisit
     assert "packing/site-urls.yaml" in revisit
     reported = dataclasses.replace(
-        records, cases={**records.cases, 17: {**case, "reported_lower_bound": lane}}
+        pre_closure,
+        cases={
+            **pre_closure.cases,
+            17: {**pre_closure.cases[17], "reported_lower_bound": lane},
+        },
     )
     assert view.standing(record, reported) == view.HOLDS_REPORTED
     (alone,) = check_standing.problems(record, view.HOLDS_REPORTED, reported)
@@ -432,25 +463,25 @@ def test_one_rung_partition_decides_the_lane_and_the_word(records: view.Records)
 
 
 def test_an_entry_that_holds_one_case_of_several_stands(records: view.Records) -> None:
-    """T-374 is beaten at n = 18 by T-396 and still holds n = 20. It still holds a case
-    bound, so it is not superseded, and the summary names both. The example was T-179
-    until 2026-12-13, when Wave 2A (T-396) superseded n = 149, and T-069 before
-    2026-12-07."""
-    record = records.results["T-374"]
+    """T-396 is beaten at n = 126, 149, 150 by T-403 and still holds n = 18 (and sixteen
+    other counts). It still holds a case bound, so it is not superseded, and the summary
+    names both. The example was T-374 until 2026-12-15, when T-397's V3/C3 promotion
+    closed n = 20, T-179 until 2026-12-13, and T-069 before 2026-12-07."""
+    record = records.results["T-396"]
     assert view.standing(record, records) == view.HOLDS
     assert check_standing.problems(record, view.HOLDS, records) == []
     line = check_standing.summary(record, view.HOLDS, records)
-    assert "equals the verified bound at n = 20 " in line
-    assert "beaten at n = 18" in line
+    assert "equals the verified bound at n = 116" in line
+    assert "beaten at n = 126" in line
     assert check_standing.problems(record, view.SUPERSEDED, records)
 
 
 def test_an_entry_may_not_state_more_than_its_case_record_carries(
     records: view.Records,
 ) -> None:
-    over = _entry(records, "T-093", headline="`s(17) > 4.67`")
+    over = _entry(records, "T-422", headline="`s(28) > 5.75`")
     (problem,) = check_standing.problems(over, view.HOLDS, records)
-    assert "T-093 states more than the verified bound its case record carries" in problem
+    assert "T-422 states more than the verified bound its case record carries" in problem
 
 
 def test_an_entry_that_holds_some_counts_may_be_staged_at_others(
@@ -518,8 +549,8 @@ def test_the_command_fails_on_a_mismatch(
     monkeypatch.setattr(view, "standing", lambda *_: view.SUPERSEDED)
     assert check_standing.main(["--cases"]) == 1
     printed = capsys.readouterr()
-    assert "FAIL  T-093 is superseded, yet at n = 17" in printed.err
-    assert "n = 17 lower 18641771/4000000: verified equal, reported beaten" in printed.out
+    assert "FAIL  T-422 is superseded, yet at n = 28" in printed.err
+    assert "n = 28 lower 35913/6250: verified equal, reported equal" in printed.out
     assert "n = 17 lower 116511/25000: verified beaten, reported beaten" in printed.out
 
 
