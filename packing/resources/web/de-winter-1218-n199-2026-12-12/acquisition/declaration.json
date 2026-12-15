@@ -1,0 +1,20 @@
+{
+  "format": "external-source-declaration-v1",
+  "id": "de-winter-1218-n199-2026-12-12",
+  "source_url": "https://github.com/JoostdeWinter/square-packing",
+  "source_ref": "97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
+  "source_commit": "97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
+  "retrieved_at_utc": "2026-12-13T04:00Z",
+  "git_scope": "A sparse checkout of JoostdeWinter/square-packing at commit 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (2026-12-12T20:18:00Z; attachment first committed by 6cf4004fd0134c38809ec2080f0bc08d8da4ddbc at 2026-12-12T07:10:52Z), the pin named in jlevy/squares#1218 (filed 2026-12-12T07:14:07Z by JoostdeWinter; bead think-8u9i) and accepted by Stage 4 review docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md. Scope is root LICENSE and attachments/upper-199.zip (103,028 bytes, MIT licensed), both retained unchanged. No source program inside the archive ran in writing this packet.",
+  "archived_dir": "source",
+  "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (1,072 bytes); root README and attachments/README.md state all attachments are released under MIT. Inside the zip, Evan Daniel's verify_cert.py and verify_cert2.py carry his MIT notice (LICENSE-Evan-Daniel.txt).",
+  "claims": [
+    "attachments/upper-199.zip contains upper-199/rational/n199.cert and upper-199/witnesses/n-199.yaml stating the exact same 199-square packing with exact rational side 14613209875631443615196638219007088000104479563566299897363871803273392007292884948507 / 10^85 = 14.613209875631443615196638219007... (12-place ceiling 14.613209875632, 24-place ceiling 14.613209875631443615196639), 1.479977652137e-3 below T-285.",
+    "Measured in the Stage 4 review as a new arrangement relative to T-285 and every prior registered packing at 199 (not T-285 refined). Discloses GPT-6.3 Astra (OpenAI) for optimization and verification; commit 6cf4004f carries a Claude Opus 5.5 Co-Authored-By trailer (review finding F8)."
+  ],
+  "scope": [
+    "LICENSE",
+    "attachments/upper-199.zip"
+  ],
+  "pinned_only": []
+}

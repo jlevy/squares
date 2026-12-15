@@ -2618,7 +2618,10 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # T-369 (7 December 2026) consolidates 11 houses (105, 130, 156, 180, 182, 260,
     # 270, 272, 299, 304, 307) onto de Winter's issue-1063 supplementary enclosures,
     # replacing five single-source packets (net -4 sources: 47 -> 43).
-    assert len(expected_sources) == 43
+    # Wave 2B (14 December 2026, T-398 to T-401) adds four keyed source entries (#1214
+    # n = 210, #1218 n = 199, #1223 n = 261, #1223 n = 303) while retiring two
+    # single-house sources (T-285 at 199 and T-278 at 303): net +2 sources (43 -> 45).
+    assert len(expected_sources) == 45
     assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_canonical
     assert set(json.loads(credit_block.attrib["data-source-keys"])) == expected_sources
     assert credit_block.find("svg:text[@data-feature='packing-credits-heading']", SVG) is None
@@ -2822,12 +2825,12 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (172, ["Evan Daniel"], ["Doğa Özden", "Joost de Winter"]),
         (179, ["Doğa Özden"], []),
         (180, ["Doğa Özden"], ["Mishapolk"]),
-        (199, ["Evan Daniel"], ["Doğa Özden", "Joost de Winter"]),
+        (199, ["Joost de Winter"], []),
         (90, ["jazivxt"], ["Joost de Winter"]),
         (109, ["Samanyu-dev"], []),
         (202, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (204, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
-        (210, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
+        (210, ["jazivxt", "Sergio Fernández Rubio"], ["Joost de Winter"]),
         (259, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (263, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
         (295, ["Sergio Fernández Rubio"], ["Joost de Winter"]),
@@ -2844,7 +2847,7 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
         (269, ["Doğa Özden"], []),
         (270, ["Joost de Winter"], []),
         (299, ["Joost de Winter"], []),
-        (303, ["Evan Daniel"], ["Doğa Özden"]),
+        (303, ["Evan Daniel"], ["Doğa Özden", "Joost de Winter"]),
         (307, ["ntumlnoob"], ["Francisco Couzo", "Doğa Özden", "Mishapolk"]),
     ):
         reported = build_bound_citations.load_case(n)["reported_upper_bound"]
@@ -2889,7 +2892,12 @@ def test_print_credit_hold_preserves_the_edition_and_current_case_credits(
     # Verify the hold mechanism still filters names when monkeypatched for future cuts.
     try:
         with monkeypatch.context() as context:
-            context.setattr(known_best_builder, "PRINT_CREDIT_HELD", {90: ("jazivxt",)})
+            # Wave 2B (T-398) credits jazivxt at n = 210 as well as n = 90.
+            context.setattr(
+                known_best_builder,
+                "PRINT_CREDIT_HELD",
+                {90: ("jazivxt",), 210: ("jazivxt",)},
+            )
             filtered = printed_names()
             assert "jazivxt" not in filtered
     finally:

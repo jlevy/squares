@@ -1,0 +1,149 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-12T05:09Z",
+  "git_scope": "A sparse checkout of JoostdeWinter/square-packing at commit 4336db053ee766f2c1e9a74cd157ffd6086234d4 (committed 2026-12-12T03:02:07Z, 'Add n = 210 packing'), the pin named in jlevy/squares#1214 (filed 2026-12-12T03:04:10Z by GitHub account JoostdeWinter641, credit name Joost de Winter; bead think-ujbp) and accepted by Stage 4 review docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md. Scope is root LICENSE and n210/. LICENSE (MIT, 1,072 bytes), n210/rational/n210.cert, n210/witnesses/n-210.yaml, n210/README.md, n210/ISSUE.md, n210/SHA256SUMS and n210/LICENSE-Evan-Daniel.txt are retained; n210/witnesses/n-210.yaml (1,500+ lines) is stored as deterministic gzip under OR-18. Source programs, replay logs, algebraic JSON, PROOF.md and comparison inputs are pinned by digest only; no source program ran in writing this packet.",
+  "sources": [
+    {
+      "id": "de-winter-1214-n210-2026-12-12",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "4336db053ee766f2c1e9a74cd157ffd6086234d4",
+      "source_commit": "4336db053ee766f2c1e9a74cd157ffd6086234d4",
+      "committed_utc": "2026-12-12T03:02:07Z",
+      "git_tree": "9db3f81e10865900eb60f9a3273583d0f59aff37",
+      "archived_path": "packing/resources/web/de-winter-1214-n210-2026-12-12/source",
+      "subtree_manifest": "packing/resources/web/de-winter-1214-n210-2026-12-12/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "n210"
+      ],
+      "subtree_file_count": 26,
+      "subtree_total_bytes": 559121,
+      "retained_file_count": 7,
+      "retained_total_bytes": 261548,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "n210/PROOF.md",
+          "bytes": 6420,
+          "sha256": "7fe103bdba3dcd6b6a6efcaed30c4a503b70ec161081bfc94968907d7bc3999e",
+          "reason": "Source proof note; pinned by digest only."
+        },
+        {
+          "path": "n210/algebraic/n210.json",
+          "bytes": 31259,
+          "sha256": "4c93e9ab03996ed7cef5dd80fbe2fe7ae585ffe8271dc7503645fce6d6a52752",
+          "reason": "Algebraic system for the limiting packing, not claimed as a separate bound here; pinned by digest only."
+        },
+        {
+          "path": "n210/check.py",
+          "bytes": 5888,
+          "sha256": "461008f966c2d222e84d5200be6e32eae8502ef8d08a195602d688d84d21b81a",
+          "reason": "Producer helper and check scripts; pinned by digest only and never executed in writing this packet."
+        },
+        {
+          "path": "n210/compare.py",
+          "bytes": 3531,
+          "sha256": "408c495fb92809d625acfed250f70cdc27821cb66b2fa2df1820b33870e03fad",
+          "reason": "Producer helper and check scripts; pinned by digest only and never executed in writing this packet."
+        },
+        {
+          "path": "n210/export.py",
+          "bytes": 1007,
+          "sha256": "9af3907fad0dcdc8f0e3cce0265c62a7dbbedd60af155839477c8f584262b6e2",
+          "reason": "Producer helper and check scripts; pinned by digest only and never executed in writing this packet."
+        },
+        {
+          "path": "n210/freecheck.py",
+          "bytes": 7907,
+          "sha256": "4743c15f85ae28c8f7c89499e7d23505e7b165c3b0ffafbb5a775d0c1364ae52",
+          "reason": "Producer helper and check scripts; pinned by digest only and never executed in writing this packet."
+        },
+        {
+          "path": "n210/inputs/comparison.json",
+          "bytes": 1318,
+          "sha256": "ff2484a6d3723d0bf27c7b3589540c440772dfa6ce4789ca937556cf13c7a085",
+          "reason": "Comparison inputs (copies of this repository's prior witness, schema, private earlier certificate and comparison.json); pinned by digest only."
+        },
+        {
+          "path": "n210/inputs/n210.yaml",
+          "bytes": 135173,
+          "sha256": "b7b9d7e85a1040059357fda614b5a7ce50c95b0a071a5cd65046de4ce8b47324",
+          "reason": "Comparison inputs (copies of this repository's prior witness, schema, private earlier certificate and comparison.json); pinned by digest only."
+        },
+        {
+          "path": "n210/inputs/previous.cert",
+          "bytes": 83163,
+          "sha256": "5ae71272c0bfe0d75a23b262ee037fa3df6a7a58b4c324006502a75588c6b423",
+          "reason": "Comparison inputs (copies of this repository's prior witness, schema, private earlier certificate and comparison.json); pinned by digest only."
+        },
+        {
+          "path": "n210/inputs/witness.schema.yaml",
+          "bytes": 9013,
+          "sha256": "754ddd6eea0558344c174302318ed1e7235d9665f37ef4f6fdea1f1e627664dc",
+          "reason": "Comparison inputs (copies of this repository's prior witness, schema, private earlier certificate and comparison.json); pinned by digest only."
+        },
+        {
+          "path": "n210/replay.sh",
+          "bytes": 459,
+          "sha256": "ddf4af4a560ed544371058aa35c5d35cf37a693cf155d26add239f68f2bda854",
+          "reason": "Producer shell replay script; pinned by digest only and never executed."
+        },
+        {
+          "path": "n210/replay/algebraic.txt",
+          "bytes": 159,
+          "sha256": "935b7a39fb5892ba74e65425a3b35ba27bf59b6804ac4d7fe44cdbe011954c51",
+          "reason": "Producer replay log texts, which decide nothing; pinned by digest only."
+        },
+        {
+          "path": "n210/replay/clearance.txt",
+          "bytes": 445,
+          "sha256": "ce8876d7acb69c4322398d0fd891481963dc6e1742f51a31c880fa3b5fa8d473",
+          "reason": "Producer replay log texts, which decide nothing; pinned by digest only."
+        },
+        {
+          "path": "n210/replay/comparison.txt",
+          "bytes": 1509,
+          "sha256": "f40077d56e2b91b5f0b3795374e183f4d7694270a440d9321e39f0d461812bb3",
+          "reason": "Producer replay log texts, which decide nothing; pinned by digest only."
+        },
+        {
+          "path": "n210/replay/schema.txt",
+          "bytes": 76,
+          "sha256": "58815d47c506be37cea3cf5833d16bd79544e31f40a476ea7167cd956e327585",
+          "reason": "Producer replay log texts, which decide nothing; pinned by digest only."
+        },
+        {
+          "path": "n210/system261.py",
+          "bytes": 3022,
+          "sha256": "89d84ed2a2930cdc08b430c489a352fccb1d6fdc3f522ab6f2af77e4823a2a9a",
+          "reason": "Producer helper and check scripts; pinned by digest only and never executed in writing this packet."
+        },
+        {
+          "path": "n210/verify_cert.py",
+          "bytes": 3401,
+          "sha256": "3299ca0c0f02f7c221deeea69a9a85b5a90db6bc410b20727fdff211c92bed52",
+          "reason": "Evan Daniel's standalone verifier, byte-identical to evand-square-packing-2026-10-05; never executed in writing this packet.",
+          "identical_to": "packing/resources/web/evand-square-packing-2026-10-05/square-packing/s12/search/exact/verify_cert.py"
+        },
+        {
+          "path": "n210/verify_cert2.py",
+          "bytes": 3101,
+          "sha256": "55140a35d95d9eaa64a14c3b044641efbcda94ebfc3b12b7dec9fa52692e31d3",
+          "reason": "Evan Daniel's standalone verifier, byte-identical to evand-square-packing-2026-10-05; never executed in writing this packet.",
+          "identical_to": "packing/resources/web/evand-square-packing-2026-10-05/square-packing/s12/search/exact/verify_cert2.py"
+        },
+        {
+          "path": "n210/verify_export.py",
+          "bytes": 722,
+          "sha256": "bddd220bca8972c298dca53cbc677401cadf06562bcf011089e48861b78e24a8",
+          "reason": "Producer helper and check scripts; pinned by digest only and never executed in writing this packet."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit 4336db053ee766f2c1e9a74cd157ffd6086234d4 (1,072 bytes); root README states all files are released under MIT. n210/verify_cert.py and n210/verify_cert2.py carry Evan Daniel's MIT notice in n210/LICENSE-Evan-Daniel.txt.",
+      "claims": [
+        "n210/rational/n210.cert and n210/witnesses/n-210.yaml state the exact same 210-square packing in exact rational arithmetic with exact side 9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471 / (625 * 10^96) = 14.971210632445025053223526638432... (12-place ceiling 14.971210632446, 24-place ceiling 14.971210632445025053223527), 2.977066564445e-8 below T-370 and below T-370 contracted to first contact.",
+        "The issue describes the packing as a refinement of T-370's layout (Sergio Fern\u00e1ndez Rubio, refined and certified by Joost de Winter; earlier public Kaggle start by Alex Chilton) with a contact change in a tilted band, claims neither a new arrangement nor optimality, and discloses GPT-6.3 Astra (OpenAI) assistance."
+      ]
+    }
+  ]
+}

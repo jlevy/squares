@@ -216,6 +216,10 @@ name: Certificate page
       - packing/devtools/check_published_site.py
       - packing/devtools/site_urls.py
       - packing/site-urls.yaml
+      - packing/devtools/hydrate_pages_data.py
+      - packing/storage/published-partitions.yaml
+      - packing/devtools/render_n1024_cases.py
+      - packing/devtools/site_horizons.py
       - packing/site-changelog.yaml
       - packing/site-changelog.schema.yaml
       - packing/devtools/render_changelog.py
@@ -1015,6 +1019,18 @@ jobs:
             /packing/resources/web/evand-square-packing-2026-10-05/receipts/
             !/packing/resources/web/evand-square-packing-2026-10-05/receipts/*
             /packing/resources/web/evand-square-packing-2026-10-05/receipts/register-comparison.json
+            /packing/resources/web/evand-exact-and-local-reports-2026-10-07/
+            !/packing/resources/web/evand-exact-and-local-reports-2026-10-07/*
+            /packing/resources/web/evand-exact-and-local-reports-2026-10-07/reported-catalogue.json
+            /packing/resources/web/wand125-closed-form-2026-10-14/
+            !/packing/resources/web/wand125-closed-form-2026-10-14/*
+            /packing/resources/web/wand125-closed-form-2026-10-14/square-packing/
+            !/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/*
+            /packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/
+            !/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/*
+            /packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/
+            !/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/*
+            /packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/intervals.json.gz
 
       - name: Install uv and Python 3.14
         uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
@@ -1033,6 +1049,14 @@ jobs:
       - name: Install the pinned Chromium headless shell
         run: uv run --frozen --group dev python -m playwright install --only-shell chromium
 
+      # Hydrate SHA-256-pinned n = 1..1,024 inputs from public read-only object storage
+      # at build time only; render_overview copies every served file into the static
+      # GitHub Pages bundle so squaremath.org has zero runtime storage dependency.
+      - name: Hydrate pinned n = 1..1024 site inputs from object storage
+        run: >-
+          uv run --frozen --group dev python -m devtools.hydrate_pages_data
+          --output "$RUNNER_TEMP/pages-1024"
+
       # The pages are not checked in, so a render that does not reproduce itself would
       # show only here: two renders, at once as `prepare`'s are, the second outside
       # `site/`, have to agree on every file they write, the shared assets under `assets/`
@@ -1043,9 +1067,10 @@ jobs:
         run: |
           uv run --frozen --group dev python -m devtools.render_contributors --checkout-evidence
           twin="$RUNNER_TEMP/render-twin"
-          uv run --frozen --group dev python -m devtools.render_overview --output "$twin" &
+          data="$RUNNER_TEMP/pages-1024"
+          uv run --frozen --group dev python -m devtools.render_overview --available-max-n 1024 --default-max-n 1024 --pose-bundle-dir "$data/pose-bundle" --witness-manifest "$data/manifests/manifest.json" --regularized-manifest "$data/manifests/regularization-manifest.json" --poster-1024-dir "$data/poster-1024" --output "$twin" &
           twin_pid=$!
-          uv run --frozen --group dev python -m devtools.render_overview --output site
+          uv run --frozen --group dev python -m devtools.render_overview --available-max-n 1024 --default-max-n 1024 --pose-bundle-dir "$data/pose-bundle" --witness-manifest "$data/manifests/manifest.json" --regularized-manifest "$data/manifests/regularization-manifest.json" --poster-1024-dir "$data/poster-1024" --output site
           wait "$twin_pid"
           diff --recursive site "$twin"
           test -s site/index.html
@@ -2134,6 +2159,18 @@ jobs:
             /packing/resources/web/evand-square-packing-2026-10-05/receipts/
             !/packing/resources/web/evand-square-packing-2026-10-05/receipts/*
             /packing/resources/web/evand-square-packing-2026-10-05/receipts/register-comparison.json
+            /packing/resources/web/evand-exact-and-local-reports-2026-10-07/
+            !/packing/resources/web/evand-exact-and-local-reports-2026-10-07/*
+            /packing/resources/web/evand-exact-and-local-reports-2026-10-07/reported-catalogue.json
+            /packing/resources/web/wand125-closed-form-2026-10-14/
+            !/packing/resources/web/wand125-closed-form-2026-10-14/*
+            /packing/resources/web/wand125-closed-form-2026-10-14/square-packing/
+            !/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/*
+            /packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/
+            !/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/*
+            /packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/
+            !/packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/*
+            /packing/resources/web/wand125-closed-form-2026-10-14/square-packing/problems/closed-form/intervals.json.gz
 
       - name: Install uv and Python 3.14
         uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0

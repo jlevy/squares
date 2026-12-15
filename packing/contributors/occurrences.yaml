@@ -20949,29 +20949,11 @@ occurrences:
     path: packing/frontier/n-199.md
     record_key: '199'
     field: /reported_upper_bound/found_by/0
-  expected_text: Evan Daniel
+  expected_text: Joost de Winter
   start: 0
-  end: 11
-  label: Evan Daniel
+  end: 15
+  label: Joost de Winter
   role: construction-finder
-  disposition: resolved
-  evidence:
-  - repository-license
-  - bibliography
-  note: 'Reviewed packing/frontier/n-199.md /reported_upper_bound/found_by/0: the
-    case''s credit after the house adoption of 9 November 2026 names Evan Daniel as
-    construction finder, as the adopted result''s register entry (T-284, T-282''s
-    packing with one L step) and its stage 4 review credit him; the label is the source''s.'
-  contributor_id: evan-daniel
-- origin:
-    path: packing/frontier/n-199.md
-    record_key: '199'
-    field: /reported_upper_bound/improved_by/0
-  expected_text: Doğa Özden
-  start: 0
-  end: 10
-  label: Doğa Özden
-  role: construction-improver
   disposition: unresolved
   evidence: []
   note: Identity review pending.
@@ -20990,18 +20972,6 @@ occurrences:
   note: Reviewed 2026-10-21 against the named profile sources; the printed source
     text and credit role are retained.
   contributor_id: trevor-green
-- origin:
-    path: packing/frontier/n-199.md
-    record_key: '199'
-    field: /reported_upper_bound/improved_by/1
-  expected_text: Joost de Winter
-  start: 0
-  end: 15
-  label: Joost de Winter
-  role: construction-improver
-  disposition: unresolved
-  evidence: []
-  note: Identity review pending.
 - origin:
     path: packing/frontier/n-200.md
     record_key: '200'
@@ -21356,10 +21326,10 @@ occurrences:
     path: packing/frontier/n-210.md
     record_key: '210'
     field: /reported_upper_bound/found_by/0
-  expected_text: Sergio Fernández Rubio
+  expected_text: jazivxt
   start: 0
-  end: 22
-  label: Sergio Fernández Rubio
+  end: 7
+  label: jazivxt
   role: construction-finder
   disposition: unresolved
   evidence: []
@@ -21385,6 +21355,18 @@ occurrences:
   end: 15
   label: Joost de Winter
   role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/frontier/n-210.md
+    record_key: '210'
+    field: /reported_upper_bound/found_by/1
+  expected_text: Sergio Fernández Rubio
+  start: 0
+  end: 22
+  label: Sergio Fernández Rubio
+  role: construction-finder
   disposition: unresolved
   evidence: []
   note: Identity review pending.
@@ -22550,6 +22532,18 @@ occurrences:
     span 0:6. Source-keyed wand125 certificate/tool lineage; retained commit-author
     metadata and owner confirmation bind wand125 to Hiroaki Hosono.
 - origin:
+    path: packing/frontier/n-261.md
+    record_key: '261'
+    field: /reported_upper_bound/improved_by/0
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
     path: packing/frontier/n-262.md
     record_key: '262'
     field: /reported_lower_bound/proved_by/0
@@ -23584,6 +23578,18 @@ occurrences:
   start: 0
   end: 10
   label: Doğa Özden
+  role: construction-improver
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/frontier/n-303.md
+    record_key: '303'
+    field: /reported_upper_bound/improved_by/1
+  expected_text: Joost de Winter
+  start: 0
+  end: 15
+  label: Joost de Winter
   role: construction-improver
   disposition: unresolved
   evidence: []
@@ -36929,6 +36935,222 @@ occurrences:
 - origin:
     path: packing/resources/bibliography.yaml
     record_key: '[de Winter s20 claim 2026-12-12]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1214 n210 upper bound 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1214 n210 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after GeiserX, jazivxt
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1214 n210 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after GeiserX, jazivxt
+  start: 16
+  end: 23
+  label: GeiserX
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1214 n210 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after GeiserX, jazivxt
+  start: 25
+  end: 32
+  label: jazivxt
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1218 n199 upper bound 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1218 n199 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n261 upper bound 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n261 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Daniel
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n261 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Daniel
+  start: 16
+  end: 22
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Ozden, Daniel, Deotte, Chilton, Levy
+  start: 0
+  end: 9
+  label: de Winter
+  role: credited-contributor
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Ozden, Daniel, Deotte, Chilton, Levy
+  start: 16
+  end: 21
+  label: Ozden
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Ozden, Daniel, Deotte, Chilton, Levy
+  start: 23
+  end: 29
+  label: Daniel
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Ozden, Daniel, Deotte, Chilton, Levy
+  start: 31
+  end: 37
+  label: Deotte
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Ozden, Daniel, Deotte, Chilton, Levy
+  start: 39
+  end: 46
+  label: Chilton
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+    field: /credit
+  expected_text: de Winter after Ozden, Daniel, Deotte, Chilton, Levy
+  start: 48
+  end: 52
+  label: Levy
+  role: prerequisite
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 local minima 2026-12-12]'
+    field: /authors/0
+  expected_text: de Winter
+  start: 0
+  end: 9
+  label: de Winter
+  role: source-author
+  disposition: unresolved
+  evidence: []
+  note: Identity review pending.
+- origin:
+    path: packing/resources/bibliography.yaml
+    record_key: '[de Winter issue 1223 local minima 2026-12-12]'
     field: /credit
   expected_text: de Winter
   start: 0

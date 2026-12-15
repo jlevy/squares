@@ -25,8 +25,8 @@ second implementation agrees.
 
 ## The Short Version
 
-- **369** programs: **66** external and **303** first-party; **265** decide claims and **104** check premises.
-- **899** of **1185** evidence entries name the programs that verified them: 465 independently re-implemented, 349 reproduced with the producer’s code, 60 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
+- **373** programs: **67** external and **306** first-party; **269** decide claims and **104** check premises.
+- **909** of **1200** evidence entries name the programs that verified them: 472 independently re-implemented, 350 reproduced with the producer’s code, 62 re-implemented, sharing the producer’s components, 25 no relation: a proof, a derivation or a report.
 
 ## Programs
 
@@ -92,8 +92,8 @@ second implementation agrees.
 | [`V-ozden-910-review-premises`](#v-ozden-910-review-premises) | premises.py | Squares Project (Levy) | first-party | premises | 1 | 0 |
 | [`V-check-basic-bounds`](#v-check-basic-bounds) | devtools.check_basic_bounds | Squares Project (Levy) | first-party | decides | 3 | 19 |
 | [`V-optimal-moduli`](#v-optimal-moduli) | cases.small_n.optimal_moduli | Squares Project (Levy) | first-party | decides | 1 | 1 |
-| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 169 | 184 |
-| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 158 | 180 |
+| [`V-sqpack-verify`](#v-sqpack-verify) | sqpack.verify | Squares Project (Levy) | first-party | decides | 173 | 188 |
+| [`V-check-rational-witness-independent`](#v-check-rational-witness-independent) | devtools.check_rational_witness_independent | Squares Project (Levy) | first-party | decides | 162 | 184 |
 | [`V-check-nagamochi-lemma1-counterexample`](#v-check-nagamochi-lemma1-counterexample) | devtools.check_nagamochi_lemma1_counterexample | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-check-karakus-strip-measure`](#v-check-karakus-strip-measure) | devtools.check_karakus_strip_measure | Squares Project (Levy) | first-party | decides | 1 | 2 |
 | [`V-upper-bound-promotion`](#v-upper-bound-promotion) | devtools.upper_bound_packets | Squares Project (Levy) | first-party | decides | 6 | 5 |
@@ -401,6 +401,10 @@ second implementation agrees.
 | [`V-karakus-1228-review-data`](#v-karakus-1228-review-data) | r1228_data.py | Squares Project (Levy) | first-party | premises | 2 | 1 |
 | [`V-de-winter-1222-review-derive`](#v-de-winter-1222-review-derive) | r1222_derive.py + r1222_selftest.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
 | [`V-de-winter-1227-review-audit`](#v-de-winter-1227-review-audit) | r1227_orbits.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1214-review-exact`](#v-de-winter-1214-review-exact) | r1198_exact.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1218-review-exact`](#v-de-winter-1218-review-exact) | r1198_exact.py | Squares Project (Levy) | first-party | decides | 1 | 1 |
+| [`V-de-winter-1223-review-exact`](#v-de-winter-1223-review-exact) | r1223_model.py | Squares Project (Levy) | first-party | decides | 3 | 3 |
+| [`V-de-winter-1223-local-minima-verify`](#v-de-winter-1223-local-minima-verify) | verify.py | Joost de Winter | external | decides | 1 | 1 |
 
 ## By Program
 
@@ -1750,6 +1754,10 @@ Decides a packing pair by pair and wall by wall: by exact sign in a number field
 | `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
 | `E-de-winter-1063-exact-feasibility` | replayed here | independently re-implemented | full, 13 of 13: All 13 enclosures (every square, wall inequality, and unordered pair on both maintained GMP routes). | T-369 |
 | `E-de-winter-1198-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 2 of 2: Both certificates (n = 264 and n = 298), every square, wall and pair on both maintained routes. | T-390 |
+| `E-de-winter-1214-n210-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 1 of 1: The n = 210 certificate, every square, wall, and all 21,945 pairs on both maintained routes. | T-398 |
+| `E-de-winter-1218-n199-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 1 of 1: The n = 199 certificate, every square, wall, and all 19,701 pairs on both maintained routes. | T-399 |
+| `E-de-winter-1223-n261-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 261 exact rational inner packing, every square, wall, and all 33,930 pairs on both maintained routes. | T-400 |
+| `E-de-winter-1223-n303-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 303 exact rational inner packing, every square, wall, and all 45,753 pairs on both maintained routes. | T-401 |
 
 ### `V-check-rational-witness-independent`
 
@@ -1922,6 +1930,10 @@ Decides a rational-corner witness pair by pair and wall by wall in Fraction arit
 | `E-geiserx-1037-five-rational-feasibility` | replayed here | independently re-implemented | full, 5 of 5: All five remaining rational configurations (204, 210, 264, 295, 297) and both gross controls at each count on both maintained exact routes. | T-370 |
 | `E-de-winter-1063-exact-feasibility` | replayed here | independently re-implemented | full, 13 of 13: All 13 enclosures (every square, wall inequality, and unordered pair on both maintained GMP routes). | T-369 |
 | `E-de-winter-1198-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 2 of 2: Both certificates (n = 264 and n = 298), every square, wall and pair on both maintained routes. | T-390 |
+| `E-de-winter-1214-n210-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 1 of 1: The n = 210 certificate, every square, wall, and all 21,945 pairs on both maintained routes. | T-398 |
+| `E-de-winter-1218-n199-exact-feasibility` | replayed here | re-implemented, sharing named components | full, 1 of 1: The n = 199 certificate, every square, wall, and all 19,701 pairs on both maintained routes. | T-399 |
+| `E-de-winter-1223-n261-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 261 exact rational inner packing, every square, wall, and all 33,930 pairs on both maintained routes. | T-400 |
+| `E-de-winter-1223-n303-exact-feasibility` | replayed here | independently re-implemented | full, 1 of 1: The n = 303 exact rational inner packing, every square, wall, and all 45,753 pairs on both maintained routes. | T-401 |
 
 ### `V-check-nagamochi-lemma1-counterexample`
 
@@ -7241,6 +7253,71 @@ Blind Stage 4 clean-room exact rational Python 3.14 checkers for the independent
 | evidence | run | code | coverage | results |
 | --- | --- | --- | --- | --- |
 | `E-n020-de-winter-1227-review-audit` | replayed here | independently re-implemented, clean-room | full, 4 of 4: Stage 4 independently decided components of jlevy/squares#1227: base 22-mark Bentz cover over all rotations (D2), 53,361-pair / 6,787-orbit D4 census with 76 least keys (D1), all 58 path steps / 41 path branches conditional on the 65 supplied enclosures (D3), and all 38 corner numeric inequalities + untransposed table (D4), plus 23-row self-test (does NOT decide the C++ screens, enclosures, grid rows, auxiliary covers, or 16 geometric closures) | T-397 |
+
+### `V-de-winter-1214-review-exact`
+
+**r1198_exact.py, r1214_forms.py, r1214_check.py, r1214_controls.py, r1214_selftest.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Blind Stage 4 clean-room exact rational verifier for jlevy/squares issue 1214 (JoostdeWinter/square-packing@4336db05, n = 210), reusing the frozen Python 3.14 standard-library exact geometry kernel r1198_exact.py with newly frozen strict tangent-certificate and centre-basis YAML readers before any source script or README in n210/ was read. Decides every unit-square norm, every wall inequality (least wall slack 1e-74), and all 21,945 pairs over fractions.Fraction by both separating edge normals without distance filter and exact Sutherland-Hodgman polygon clipping, verifies exact identity of n210.cert and n-210.yaml, confirms the 12- and 24-place ceilings, and passes 62 + 74 synthetic self-tests and 102 pre-declared controls (78 expected verdicts, 24 probes, zero unexpected).
+
+- Source: [`packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1198_exact.py`](../../packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1198_exact.py), [`packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_forms.py`](../../packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_forms.py), [`packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_check.py`](../../packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_check.py), [`packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_controls.py`](../../packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_controls.py), [`packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_selftest.py`](../../packing/resources/web/de-winter-1214-review-2026-12-12/programs/r1214_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md`](../../docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md)
+- Independence: its authors read mathematics, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical and computational review lane r1214 (think-ujbp), model Fable 5.2; reasoning setting unrecorded), with its own prompt and code; authorship in common with the producer’s: none, Frozen and executed before opening any program, README, note, or replay log in n210/. Distinct AI system family: issue 1214 discloses GPT-6.3 Astra (OpenAI), while this reviewer is Claude (Anthropic) (finding F9).
+- Note: Receipts in packing/resources/web/de-winter-1214-review-2026-12-12/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1214-n210-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 210 squares, walls, all 21,945 pairs by two exact methods, exact cert/YAML equality, ceilings, and 102 controls. | T-398 |
+
+### `V-de-winter-1218-review-exact`
+
+**r1198_exact.py, r1214_forms.py, r1214_check.py, r1218_controls.py, r1218_selftest.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic
+
+Blind Stage 4 clean-room exact rational verifier for jlevy/squares issue 1218 (JoostdeWinter/square-packing@97eaa74b, attachments/upper-199.zip, n = 199), reusing the frozen Python 3.14 standard-library exact geometry kernel (r1198_exact.py) and frozen strict readers (r1214_forms.py, r1214_check.py) unchanged before any source program in upper-199/ was opened. Decides all 199 unit-square norms, wall inequalities, and all 19,701 pairs over fractions.Fraction by both separating edge normals and exact Sutherland-Hodgman polygon clipping, confirms exact identity of n199.cert and n-199.yaml and the 12- and 24-place ceilings, and runs 161 synthetic self-tests plus 108 controls (81 expected verdicts and 26 probes matching; 1 receipt parser note on T-285 unrelated to the packing).
+
+- Source: [`packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1198_exact.py`](../../packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1198_exact.py), [`packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1214_forms.py`](../../packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1214_forms.py), [`packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1214_check.py`](../../packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1214_check.py), [`packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1218_controls.py`](../../packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1218_controls.py), [`packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1218_selftest.py`](../../packing/resources/web/de-winter-1218-review-2026-12-13/programs/r1218_selftest.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md`](../../docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md)
+- Independence: its authors read mathematics, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical and computational review lane r1218 (think-8u9i), tbd-strong-max, maximum reasoning), with its own prompt and code; authorship in common with the producer’s: system-family, Frozen and executed before opening any program, README, note, or replay log in upper-199/. Issue 1218 discloses GPT-6.3 Astra (OpenAI Codex) for optimization and verification, while commit 6cf4004f carries a Claude Opus 5.5 co-author trailer (finding F8), giving a commit-preparation system-family overlap.
+- Note: Receipts in packing/resources/web/de-winter-1218-review-2026-12-13/out/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1218-n199-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: All 199 squares, walls, all 19,701 pairs by two exact methods, exact cert/YAML equality, ceilings, and controls. | T-399 |
+
+### `V-de-winter-1223-review-exact`
+
+**r1223_model.py, r1223_root.py, r1223_qalpha.py, r1223_geometry.py, r1223_foc.py, r1223_inner.py, r1223_sides.py, r1223_selftest.py, val_n206_h7.py, val_n304.py** · Squares Project (Levy) · first-party · decides · Python · exact-algebraic, interval-certified
+
+Blind Stage 4 clean-room exact rational and outward-rounded interval verifier suite for jlevy/squares issue 1223 (JoostdeWinter/square-packing@97eaa74b, attachments/local-minima-22.zip), extended by the 13 December 2026 validation addendum (PR 1239: val_n206_h7.py and val_n304.py). Decides all 22/22 algebraic configurations, exact contact packings, and 12-/24-place printed sides (Krawczyk enclosures in rational intervals plus exact degree-9 Q(alpha) identities at n = 175 and exact polynomial syzygies at n = 304), constructs and exactly decides rational inner packings at n = 261 and n = 303 (r1223_inner.py), independently decides unrestricted first-order local minimality at 11/22 counts (147, 154, 175, 183, 199, 206, 211, 241, 262, 304, 306), and certifies the explicit neighbourhood box H7 at n = 206 (DC = 1e-9, DT = 1e-11) in 640-bit outward-rounded intervals, with 15/15 self-tests and all K1-K10, K206-1..5, and K304-1..6 negative controls passing. Does not independently re-implement the second-order local-minimality checks at the 11 kernel counts (tracked on think-3yut).
+
+- Source: [`packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_model.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_model.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_root.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_root.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_qalpha.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_qalpha.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_geometry.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_geometry.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_foc.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_foc.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_inner.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_inner.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_sides.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_sides.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_selftest.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs/r1223_selftest.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs-validation-2026-12-13/val_n206_h7.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs-validation-2026-12-13/val_n206_h7.py), [`packing/resources/web/de-winter-1223-review-2026-12-13/programs-validation-2026-12-13/val_n304.py`](../../packing/resources/web/de-winter-1223-review-2026-12-13/programs-validation-2026-12-13/val_n304.py)
+- Versions run: this repository's commits, which Git holds
+- What its authors read and used: [`docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md`](../../docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md)
+- Independence: its authors read mathematics, proof-text, specification, certificate-format; it shares none of the producer’s code; written by Claude (Anthropic) (blind Stage 4 mathematical review lane r1223 (think-1jzh, tbd-strong-max, maximum reasoning) and 13 December validation pass (think-k9ui, think-usu0)), with its own prompt and code; authorship in common with the producer’s: none, Initial r1223 suite frozen and executed before opening any archive program; addendum val_n206_h7.py and val_n304.py read JSON model data and proof texts only, without opening producer code. Distinct AI system family for search, proofs, and programs (GPT-6.3 Astra / OpenAI Codex vs Claude / Anthropic, finding F13; Claude prepared upstream repository commits only).
+- Note: Receipts in packing/resources/web/de-winter-1223-review-2026-12-13/receipts/ and out-validation-2026-12-13/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1223-n261-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: Exact Krawczyk root enclosure, contact packing geometry, rational inner packing construction and exact pair/wall feasibility, and Option D contraction margin against T-351. | T-400 |
+| `E-de-winter-1223-n303-review-exact-feasibility` | replayed here | independently re-implemented, clean-room | full, 1 of 1: Exact Krawczyk root enclosure, contact packing geometry, rational inner packing construction and exact pair/wall feasibility, and Option D contraction margin against T-278. | T-401 |
+| `E-de-winter-1223-local-minima-review-independent` | replayed here | independently re-implemented, clean-room | sample, 11 of 22: 22/22 algebraic configurations, contact packings, and 12-/24-place printed sides independently decided (21 in PR 1236 + n = 304 polynomial syzygies in PR 1239); 11/22 first-order local minima (147, 154, 175, 183, 199, 206, 211, 241, 262, 304, 306) and n = 206 explicit neighbourhood box H7 independently decided clean-room (all K1-K10, K206-1..5, K304-1..6 controls refused); 11/22 second-order kernel counts (127, 130, 210, 236, 260, 261, 267, 270, 298, 303, 307) rest on complete producer replay in E-de-winter-1223-local-minima-replay pending think-3yut | T-402 |
+
+### `V-de-winter-1223-local-minima-verify`
+
+**verify.py, main/lift.py, main/optimum.py, main/check.py, main/freecheck.py, n206/unrestricted206.py** · Joost de Winter · external · decides · Python · exact-algebraic, interval-certified
+
+Producer exact and interval local-minimality verification suite in JoostdeWinter/square-packing@97eaa74b attachments/local-minima-22.zip (MIT licence, jlevy/squares issue 1223). Replayed offline in isolation during the 13 December 2026 Stage 4 review across all 22 algebraic packings (including all 11 second-order kernel counts: 127, 130, 210, 236, 260, 261, 267, 270, 298, 303, 307) and n = 206's explicit box, reproducing every retained record byte for byte in about 2 CPU-minutes.
+
+- Source: [`packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/sources.json`](../../packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/sources.json)
+- Versions run: SHA-256 `f27e99f8bcb9…`, revision `97eaa74bf7f1` (attachments/local-minima-22.zip (MIT licence, 128 files verified against SHA256SUMS) at JoostdeWinter/square-packing@97eaa74bf7f18730136682ca3f39b1ca7aecb27d, containing verify.py, main/lift.py, main/optimum.py, main/check.py, main/freecheck.py, and n206/unrestricted206.py; replayed offline in packing/resources/web/de-winter-1223-review-2026-12-13/replay/verify-all.txt.)
+- Independence: its authors read mathematics, proof-text, producer-code; it shares producer-code; written by Joost de Winter; Codex (OpenAI) (GPT-6.3 Astra (disclosed in issue 1223 and follow-up issuecomment-7668847129)); authorship in common with the producer’s: people, Producer's own verification suite replayed offline here without modification (same-implementation replay for the 11 second-order counts while think-3yut tracks clean-room second-order re-implementation).
+- Note: Upstream archive at https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip pinned by SHA-256 f27e99f8bcb9a23663fbc1c10ce1cd89a052edeb238549129e9973a60af23860 in packing/resources/web/de-winter-1223-local-minima-2026-12-12/; replay outputs in packing/resources/web/de-winter-1223-review-2026-12-13/replay/.
+
+| evidence | run | code | coverage | results |
+| --- | --- | --- | --- | --- |
+| `E-de-winter-1223-local-minima-replay` | replayed here | reproduced with the producer’s code | full, 22 of 22: All 22 algebraic configurations (including all 11 second-order kernel counts) and n = 206 explicit neighbourhood box replayed offline on the producer's exact/interval checkers. | T-402 |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

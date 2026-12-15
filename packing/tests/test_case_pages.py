@@ -191,7 +191,7 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
         "cases/268.html": 340_000,
         "cases/270.html": 355_000,
         "cases/299.html": 340_000,
-        "cases/303.html": 360_000,
+        "cases/303.html": 435_000,
         "cases/304.html": 350_000,
     }
     for name, size in sizes.items():

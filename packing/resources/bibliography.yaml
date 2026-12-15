@@ -7264,6 +7264,133 @@ sources:
       validation (think-ck36, think-65z0, think-4wb2, think-xja2) for Stage 4 major finding
       F7 in docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md
       (receipts in web/de-winter-1227-review-2026-12-13/).
+  - key: '[de Winter issue 1214 n210 upper bound 2026-12-12]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: independent
+    credit: de Winter after GeiserX, jazivxt
+    ai_assistance:
+      sentence: >-
+        The issue states that the optimization and verification were carried out by Joost
+        de Winter with GPT-6.3 Astra (OpenAI).
+      marker: GPT-6.3 Astra
+      anchor: T-398
+    note: >-
+      JoostdeWinter/square-packing at 4336db053ee766f2c1e9a74cd157ffd6086234d4
+      (2026-12-12T03:02:07Z, MIT licence), folder n210/, reported in jlevy/squares#1214
+      (filed by JoostdeWinter641; confirmed by JoostdeWinter on 2026-12-13T21:48:10Z,
+      correcting construction attribution to jazivxt and GeiserX / Sergio Fernández Rubio
+      as in T-370 rather than Alex Chilton's indirect compilation): exact rational
+      certificate n210/rational/n210.cert (and identical Witness/v2 twin n-210.yaml) for
+      s(210) <= 14.971210632445025053223526638432... (12-place ceiling 14.971210632446),
+      2.977067e-8 below T-370 (within_margin: false), refining T-370's arrangement with a
+      contact change in a tilted band using Evan Daniel's contact solver. Retained in
+      web/de-winter-1214-n210-2026-12-12/ with Stage 4 review in
+      docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md.
+  - key: '[de Winter issue 1218 n199 upper bound 2026-12-12]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: independent
+    credit: de Winter
+    ai_assistance:
+      sentence: >-
+        The issue states that the optimization, certificate, and verification were carried
+        out by Joost de Winter with GPT-6.3 Astra (OpenAI Codex), and that Claude prepared
+        the repository commits.
+      marker: GPT-6.3 Astra
+      anchor: T-399
+    note: >-
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+      (attachment first committed 6cf4004f on 2026-12-12T07:10:52Z, MIT licence),
+      attachments/upper-199.zip, reported in jlevy/squares#1218: exact rational
+      certificate upper-199/rational/n199.cert (and identical Witness/v2 twin n-199.yaml)
+      for s(199) <= 14.613209875631443615196638219007... (12-place ceiling
+      14.613209875632), 1.479978e-3 below T-285, a new arrangement relative to T-285; the
+      author withdrew automatic T-285 credit in issuecomment-7668974791 while noting both
+      numerical starting points (T-285 and malyshevdanil's public Kaggle output). Retained
+      in web/de-winter-1218-n199-2026-12-12/ with Stage 4 review in
+      docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md.
+  - key: '[de Winter issue 1223 n261 upper bound 2026-12-12]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: independent
+    credit: de Winter after Daniel
+    ai_assistance:
+      sentence: >-
+        The issue follow-up states that the search, proofs, and programs were produced
+        with GPT-6.3 Astra (OpenAI Codex) under Joost de Winter’s direction, and that
+        Claude prepared the repository commits.
+      marker: GPT-6.3 Astra
+      anchor: T-400
+    note: >-
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+      (attachment first committed b09cd760 on 2026-12-12T09:50:34Z, MIT licence),
+      attachments/local-minima-22.zip (main/algebraic/n261.json), registered on author
+      request in jlevy/squares#1223 (issuecomment-7668847129): exact rational inner
+      packing at n = 261 with exact side 16671025212790095095141790724712699717748955424165862153534447 / 10^60
+      (12-place ceiling 16.671025212791), 1.812715e-11 below T-351 (1.087e8x T-351's
+      contraction margin, within_margin: false), refining Evan Daniel's T-351 arrangement.
+      Derived Witness/v2 fact retained in web/de-winter-1223-local-minima-2026-12-12/facts/n-261.yaml.gz
+      matching web/de-winter-1223-review-2026-12-13/certs/r1223-n261.cert.
+  - key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: builds-on-project
+    credit: de Winter after Ozden, Daniel, Deotte, Chilton, Levy
+    short_credit: de Winter after Ozden, Daniel et al.
+    ai_assistance:
+      sentence: >-
+        The issue follow-up states that the search, proofs, and programs were produced
+        with GPT-6.3 Astra (OpenAI Codex) under Joost de Winter’s direction, and that
+        Claude prepared the repository commits.
+      marker: GPT-6.3 Astra
+      anchor: T-401
+    note: >-
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+      (attachment first committed b09cd760 on 2026-12-12T09:50:34Z, MIT licence),
+      attachments/local-minima-22.zip (main/algebraic/n303.json), registered on author
+      request in jlevy/squares#1223 (issuecomment-7668847129): exact rational inner
+      packing at n = 303 with exact side 17901789273153008696718228211871055952684990687272087687322541 / 10^60
+      (12-place ceiling 17.901789273154), 3.481635e-12 below T-278 (1.0234x T-278's
+      contraction margin, within_margin: false), refining Doğa Özden's T-278 further
+      arrangement of Evan Daniel's T-272 packing (after Chris Deotte's fault DP, from
+      Alex Chilton's public Kaggle output, inheriting T-278's builds-on-project lineage).
+      Derived Witness/v2 fact retained in web/de-winter-1223-local-minima-2026-12-12/facts/n-303.yaml.gz
+      matching web/de-winter-1223-review-2026-12-13/certs/r1223-n303.cert.
+  - key: '[de Winter issue 1223 local minima 2026-12-12]'
+    authors: [de Winter]
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-12'
+    lineage: independent
+    credit: de Winter
+    ai_assistance:
+      sentence: >-
+        The issue and follow-up state that the search, proofs, and programs were produced
+        with GPT-6.3 Astra (OpenAI Codex) under Joost de Winter’s direction, and that
+        Claude prepared the repository commits.
+      marker: GPT-6.3 Astra
+      anchor: T-402
+    note: >-
+      JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d
+      (attachment first committed b09cd760 on 2026-12-12T09:50:34Z, MIT licence),
+      attachments/local-minima-22.zip (781,744 bytes, SHA-256 f27e99f8...3c60, pinned by
+      digest under OR-18), reported in jlevy/squares#1223: local minimality certificates
+      for 22 algebraic packings below 325 (127, 130, 147, 154, 175, 183, 199, 206, 210,
+      211, 236, 241, 260, 261, 262, 267, 270, 298, 303, 304, 306, 307) under independent
+      translation and rotation with contacts free to open and same-side motions allowed,
+      plus an explicit neighbourhood box at n = 206 (DC = 1e-9, DT = 1e-11). Stage 4
+      review (PR #1236) and validation addendum (PR #1239) in
+      docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md (receipts in
+      web/de-winter-1223-review-2026-12-13/).
   - key: '[Daniel above-integer Lean 2026-12-14]'
     authors:
     - Daniel

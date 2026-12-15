@@ -3841,6 +3841,214 @@ RESULTS: dict[str, Prose] = {
             "code frozen before any source script was read"
         ),
     ),
+    "T-398": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1214](https://github.com/jlevy/squares/issues/1214) "
+            "(filed by `JoostdeWinter641`, confirmed by `JoostdeWinter` on "
+            "13 December 2026), pinned at "
+            "[JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/tree/"
+            "4336db053ee766f2c1e9a74cd157ffd6086234d4/n210)"
+        ),
+        producer_route=True,
+        ai=(
+            "For T-398, issue 1214 states that the optimization and verification were "
+            "carried out by Joost de Winter with GPT-6.3 Astra (OpenAI)."
+        ),
+        routes=(
+            "The first maintained route, `sqpack`’s rational witness verifier, reproduces "
+            "the `packing-witness verify` run reported on the issue; the two maintained "
+            "routes share certificate parsing, exact rational arithmetic and separating "
+            "axes with each other, while the 12 December review’s clean-room checker "
+            "shares no code with either route or the source. The source’s own "
+            "`verify_cert.py`, `verify_cert2.py`, `compare.py`, `verify_export.py` and "
+            "`freecheck.py` were replayed in isolation during the review and reproduced "
+            "their retained logs."
+        ),
+        lineage_at={
+            210: (
+                "Per Joost de Winter’s provenance clarification of 13 December 2026 "
+                "(`issuecomment-7681013145`), the construction is credited to `jazivxt` "
+                "(Kaggle notebook `jazivxt/boxed-in-sub`) and `GeiserX` (Sergio Fernández "
+                "Rubio) as in T-370 (Alex Chilton’s Kaggle compilation was an indirect "
+                "route), with Joost de Winter refining and certifying the packing using "
+                "Evan Daniel’s contact solver. Measured against T-370, it pairs one to "
+                "one under the identity (44 squares move beyond $10^{-3}$, 1 beyond "
+                "$10^{-1}$, max move $0.3258$, max turn $2.868^\\circ$; 26 near contacts "
+                "gained and 1 lost in a tilted band). The exact side lies "
+                "$2.977067 \\times 10^{-8}$ below T-370 ($1.989 \\times 10^{59}$ times "
+                "T-370’s contraction margin, `within_margin: false`). MIT licensed."
+            ),
+        },
+        third_route=(
+            ", and the 12 December review’s clean-room checker (`r1214_check.py` over "
+            "`r1198_exact.py`), written and frozen using only the Python 3.14 standard "
+            "library before any program in `n210/` was read, decided every square, wall "
+            "and all 21,945 pairs in exact `fractions.Fraction` arithmetic by both "
+            "separating edge normals and exact Sutherland–Hodgman clipping, confirmed "
+            "exact equality of `n210.cert` and `n-210.yaml`, and passed 136 synthetic "
+            "self-tests and 102 pre-declared controls"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1214), a distinct AI system family from the "
+            "producer’s disclosed GPT-6.3 Astra (OpenAI) assistance (finding F9)"
+        ),
+    ),
+    "T-399": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1218](https://github.com/jlevy/squares/issues/1218), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/blob/"
+            "97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/upper-199.zip)"
+        ),
+        producer_route=True,
+        ai=(
+            "For T-399, issue 1218 and the author’s follow-up (`issuecomment-7668974791`) "
+            "disclose GPT-6.3 Astra (OpenAI Codex) for optimization, certificate "
+            "generation and verification, and Claude Opus 5.5 for commit preparation "
+            "(finding F8)."
+        ),
+        routes=(
+            "The first maintained route, `sqpack`’s rational witness verifier, reproduces "
+            "the `packing-witness verify` run reported on the issue; the two maintained "
+            "routes share certificate parsing, exact rational arithmetic and separating "
+            "axes with each other, while the 13 December review’s clean-room checker "
+            "shares no code with either route or the source. All source programs "
+            "reproduced their retained logs in isolation."
+        ),
+        lineage_at={
+            199: (
+                "Measured against T-285, this is a new arrangement: no symmetry matches "
+                "centres one to one, and the optimal assignment moves 66 squares beyond "
+                "$0.1$ and reverses 27 tilted squares. In `issuecomment-7668974791`, the "
+                "author documented the population search initialized from T-285 and "
+                "`malyshevdanil`’s public Kaggle notebook (relattice breakthrough at "
+                "trial 150905) and withdrew the automatic retention of T-285’s credits; "
+                "credit therefore stands to Joost de Winter alone. The exact side lies "
+                "$1.479978 \\times 10^{-3}$ below T-285 ($2.79 \\times 10^{-12}$ below "
+                "the side-only Kaggle figure for team OigaZhDn, noted without "
+                "coordinates). MIT licensed."
+            ),
+        },
+        third_route=(
+            ", and the 13 December review’s clean-room checker (`r1214_check.py` over "
+            "`r1198_exact.py`), reused unchanged from the frozen standard-library kernel "
+            "before any program in `upper-199/` was opened, decided every square, wall "
+            "and all 19,701 pairs in exact `fractions.Fraction` arithmetic by both "
+            "separating edge normals and exact Sutherland–Hodgman clipping, confirmed "
+            "exact equality of `n199.cert` and `n-199.yaml`, and ran 161 synthetic "
+            "self-tests and 108 controls"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1218), distinct from the producer’s GPT-6.3 Astra "
+            "(OpenAI) optimization/verification while noting the Claude Opus 5.5 "
+            "commit-preparation trailer (finding F8)"
+        ),
+    ),
+    "T-400": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1223](https://github.com/jlevy/squares/issues/1223) "
+            "(upper-bound registration requested in "
+            "[issuecomment-7668847129]"
+            "(https://github.com/jlevy/squares/issues/1223#issuecomment-7668847129)), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/blob/"
+            "97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip)"
+        ),
+        producer_route=False,
+        ai=(
+            "For T-400, issue 1223 and its follow-up (`issuecomment-7668847129`) state "
+            "that the search, proofs and programs were produced with GPT-6.3 Astra "
+            "(OpenAI Codex) under Joost de Winter’s direction, and that Claude prepared "
+            "the repository commits."
+        ),
+        routes=(
+            "Both maintained exact routes independently certified the derived rational "
+            "inner packing (`facts/n-261.yaml.gz`, matching `r1223-n261.cert`) across "
+            "all 33,930 pairs with sharp controls at exact contact and $10^{-30}$ past "
+            "contact; the 13 December review’s clean-room suite (`r1223_root.py`, "
+            "`r1223_geometry.py`, `r1223_inner.py`) independently enclosed the algebraic "
+            "root and built and decided the inner packing without running producer code."
+        ),
+        lineage_at={
+            261: (
+                "Derived from `main/algebraic/n261.json` in `local-minima-22.zip`, a "
+                "refinement of Evan Daniel’s T-351 arrangement (from Joost de Winter’s "
+                "earlier refinement of T-351). Measured one to one with T-351 under the "
+                "identity (max centre move $3.248 \\times 10^{-5}$, max turn "
+                "$0.00090^\\circ$, zero squares moved beyond $10^{-3}$). The exact side "
+                "lies $1.812715 \\times 10^{-11}$ below T-351 ($1.087 \\times 10^{8}$ "
+                "times T-351’s contraction margin, `within_margin: false`). MIT licensed."
+            ),
+        },
+        third_route=(
+            ", and the 13 December review’s clean-room exact and interval suite "
+            "(`V-de-winter-1223-review-exact`) independently enclosed the algebraic "
+            "contact solution by Krawczyk in rational intervals, verified every contact "
+            "and non-contact pair, and built and decided the 60-place rational inner "
+            "packing (`clearance 1e-30`) with Option D margin check against T-351"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1223), a distinct AI system family from the "
+            "producer’s disclosed GPT-6.3 Astra (OpenAI Codex) search and proofs "
+            "(finding F13; Claude prepared upstream repository commits only)"
+        ),
+    ),
+    "T-401": Prose(
+        author="Joost de Winter",
+        reported=(
+            "on [jlevy/squares#1223](https://github.com/jlevy/squares/issues/1223) "
+            "(upper-bound registration requested in "
+            "[issuecomment-7668847129]"
+            "(https://github.com/jlevy/squares/issues/1223#issuecomment-7668847129)), "
+            "pinned at [JoostdeWinter/square-packing]"
+            "(https://github.com/JoostdeWinter/square-packing/blob/"
+            "97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip)"
+        ),
+        producer_route=False,
+        ai=(
+            "For T-401, issue 1223 and its follow-up (`issuecomment-7668847129`) state "
+            "that the search, proofs and programs were produced with GPT-6.3 Astra "
+            "(OpenAI Codex) under Joost de Winter’s direction, and that Claude prepared "
+            "the repository commits."
+        ),
+        routes=(
+            "Both maintained exact routes independently certified the derived rational "
+            "inner packing (`facts/n-303.yaml.gz`, matching `r1223-n303.cert`) across "
+            "all 45,753 pairs with sharp controls at exact contact and $10^{-30}$ past "
+            "contact; the 13 December review’s clean-room suite (`r1223_root.py`, "
+            "`r1223_geometry.py`, `r1223_inner.py`) independently enclosed the algebraic "
+            "root and built and decided the inner packing without running producer code."
+        ),
+        lineage_at={
+            303: (
+                "Derived from `main/algebraic/n303.json` in `local-minima-22.zip`, a "
+                "refinement of Doğa Özden’s T-278 further arrangement of Evan Daniel’s "
+                "T-272 fault-line packing (after Chris Deotte’s fault DP; numerical start "
+                "from Alex Chilton’s public Kaggle notebook). Measured one to one with "
+                "T-278 under the identity (max centre move $2.953 \\times 10^{-3}$, max "
+                "turn $0.08287^\\circ$, 4 squares moved beyond $10^{-3}$). The exact side "
+                "lies $3.481635 \\times 10^{-12}$ below T-278 ($1.0234$ times T-278’s "
+                "contraction margin of $3.402014 \\times 10^{-12}$, `within_margin: "
+                "false`). MIT licensed."
+            ),
+        },
+        third_route=(
+            ", and the 13 December review’s clean-room exact and interval suite "
+            "(`V-de-winter-1223-review-exact`) independently enclosed the algebraic "
+            "contact solution by Krawczyk in rational intervals, verified every contact "
+            "and non-contact pair, and built and decided the 60-place rational inner "
+            "packing (`clearance 1e-30`) with Option D margin check against T-278"
+        ),
+        diversity=(
+            "by a Claude agent (lane r1223), a distinct AI system family from the "
+            "producer’s disclosed GPT-6.3 Astra (OpenAI Codex) search and proofs "
+            "(finding F13; Claude prepared upstream repository commits only)"
+        ),
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -4983,14 +5191,13 @@ CREDITS: dict[int, Credit] = {
     # beyond a tenth (the 9 November review of issue 938, F10 and F13).
     # The pass of 21 November 2026 (think-8yyy): Joost de Winter's issue 939 (T-285), T-284's
     # packing with its 172-square core re-solved, a new result under option D (think-b0w5).
+    # T-399 (14 December 2026, think-8u9i): Joost de Winter's issue 1218 new arrangement
+    # at 199, 1.480e-3 below T-285; author withdrew automatic T-285 credit in
+    # issuecomment-7668974791 while noting both starting points (T-285 and malyshevdanil).
     199: Credit(
-        (DANIEL,),
-        (OZDEN, DE_WINTER),
-        "Joost de Winter’s re-solve of the core of Doğa Özden’s 172-square packing plus an "
-        "L of 27, its 172 squares Özden’s further arrangement of Evan Daniel’s packing from "
-        "an L-cut of this count’s former record, Nate Chaoweeraprasit’s SQUISH packing as "
-        "Siddharth Gupta refined it",
-        construction="extension",
+        (DE_WINTER,),
+        (),
+        "Joost de Winter’s new arrangement at 199, 1.480e-3 below T-285",
     ),
     202: Credit(
         ("Sergio Fernández Rubio",),
@@ -5046,10 +5253,14 @@ CREDITS: dict[int, Credit] = {
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-317).
     # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
     # certified by Joost de Winter in issue #1037.
+    # T-398 (14 December 2026, think-ujbp): Joost de Winter's issue 1214 refinement of
+    # T-370 at 210 (2.977e-8 below T-370). Per issuecomment-7681013145, construction
+    # credit stands to jazivxt and Sergio Fernández Rubio (GeiserX) as in T-370.
     210: Credit(
-        ("Sergio Fernández Rubio",),
+        ("jazivxt", "Sergio Fernández Rubio"),
         (DE_WINTER,),
-        "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
+        "Joost de Winter’s refinement of jazivxt and Sergio Fernández Rubio’s (GeiserX) "
+        "T-370 packing",
     ),
     # Couzo's further arrangement of Ostashev's issue-575 design, five squares beyond a
     # tenth against T-182 and T-175 (RT-1 of the 16 October review; T-188 records no
@@ -5204,11 +5415,12 @@ CREDITS: dict[int, Credit] = {
     ),
     # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-351), a new
     # arrangement at 261 with no public start (disclosed non-KKT), 7.75e-3 below T-174.
+    # T-400 (14 December 2026, think-guq9): Joost de Winter's issue 1223 refinement of
+    # Evan Daniel's T-351 arrangement at 261 (1.813e-11 below T-351).
     261: Credit(
         (DANIEL,),
-        (),
-        "Evan Daniel’s new arrangement at 261, below PingYou Ltd’s exact re-solve of Robert "
-        "Barnett’s refinement of Ryan Xu’s packing",
+        (DE_WINTER,),
+        "Joost de Winter’s refinement of Evan Daniel’s T-351 arrangement at 261",
     ),
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-319).
     # The owner's answer of 17 November 2026 (think-bx2a): "de Winter, improved by
@@ -5402,11 +5614,14 @@ CREDITS: dict[int, Credit] = {
     # T-278 (adopted on 9 November 2026), Doğa Özden's further arrangement of T-272's
     # packing, one to one with it under the identity, 5 squares beyond a tenth (the 9
     # November review).
+    # T-401 (14 December 2026, think-lgv0): Joost de Winter's issue 1223 refinement of
+    # Doğa Özden's T-278 further arrangement of Evan Daniel's T-272 packing at 303
+    # (3.482e-12 below T-278, from Alex Chilton's public Kaggle output).
     303: Credit(
         (DANIEL,),
-        (OZDEN,),
-        "Doğa Özden’s further arrangement of Evan Daniel’s packing built by his fault-line "
-        "composer after Chris Deotte’s multi-gadget fault DP",
+        (OZDEN, DE_WINTER),
+        "Joost de Winter’s refinement of Doğa Özden’s T-278 further arrangement of Evan "
+        "Daniel’s T-272 fault-line packing (after Chris Deotte’s fault DP)",
     ),
     # T-273 (adopted on 5 November 2026), Evan Daniel's new packing of issue 914, a composer
     # build whose gadget donors were not recorded: one to one with T-242's under no symmetry,

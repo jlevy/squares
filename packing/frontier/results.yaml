@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-13'
+last_reviewed: '2026-12-14'
 results:
   - id: T-001
     kind: lower-bound
@@ -61199,6 +61199,567 @@ results:
       and transposed corner premises (W4, think-xja2). V4 and C4 additionally require a
       second accepting adversarial review from a distinct AI system family (closing F8) and
       a retained human oversight record.
+  - id: T-398
+    kind: upper-bound
+    registered: '2026-12-14'
+    landed: '2026-12-14'
+    headline: "de Winter refines T-370 at `n = 210` to `14.971210632446` (`2.977e-8` below `T-370`)"
+    claim: >-
+      Joost de Winter’s exact rational certificate (12 December 2026,
+      JoostdeWinter/square-packing, folder n210/, MIT licence,
+      jlevy/squares#1214) proves s(210) <=
+      9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      whose 16-place ceiling is 14.9712106324450251, 24-place ceiling is
+      14.971210632445025053223527, and 12-place ceiling is 14.971210632446.
+
+      The exact side lies 2.977067e-8 (2.977e-8) below T-370 (1.989e59 times T-370’s contraction
+      margin of 1.497e-67, within_margin: false), refining T-370’s layout with a contact
+      change in a tilted band (26 near contacts gained, 1 lost). Both maintained exact
+      routes (with sharp controls at exact contact and 1e-30 past contact) and the blind
+      clean-room cross-family Stage 4 review (V-de-winter-1214-review-exact, Claude vs
+      GPT-6.3 Astra / OpenAI, all 21,945 pairs decided by separating edge normals and
+      exact Sutherland–Hodgman clipping, 136 synthetic self-tests and 102 pre-declared
+      controls) accept both n210/rational/n210.cert and its identical Witness/v2 twin
+      n210/witnesses/n-210.yaml (least wall clearance 1e-74, least pair gap > 1e-74).
+
+      Per Joost de Winter’s provenance clarification on 13 December 2026
+      (jlevy/squares#1214, issuecomment-7681013145), the filing account JoostdeWinter641
+      was acknowledged by the author as his account (applying to #1198 and #1214), #1214
+      was designated as the formal filing, and the underlying construction is credited to
+      jazivxt and GeiserX (Sergio Fernández Rubio) as in T-370 (Alex Chilton’s Kaggle
+      compilation was only an indirect route), with Joost de Winter refining and
+      certifying the packing using Evan Daniel’s contact solver and disclosed GPT-6.3
+      Astra (OpenAI) assistance. Adopted as the house at n = 210 on 14 December 2026.
+    scope:
+      n_values: [210]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Refinement of T-370’s existing arrangement at n = 210 reducing the certified side
+        by 2.977e-8 (far below the S2/S3 threshold near 1.5e-5), strictly beyond T-370’s
+        Option D contraction margin, with no new arrangement or technique.
+      scored: '2026-12-14'
+      by: think-ujbp import lane, confirming S2 from docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1214 n210 upper bound 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Not compound. V3/C3 is independently earned by E-de-winter-1214-n210-review-exact-feasibility
+      (clean-room cross-family blind Stage 4 exact verifier V-de-winter-1214-review-exact
+      deciding all 210 squares, walls, and 21,945 pairs by two geometric methods) and
+      corroborated by E-de-winter-1214-n210-exact-feasibility across both maintained
+      exact routes and sharp controls.
+    regularizations:
+    - n: 210
+      of: T-370
+      by: '[de Winter issue 1214 n210 upper bound 2026-12-12]'
+      method: >-
+        Numerical refinement of T-370’s arrangement with a contact change in a tilted
+        band and exact certification via Evan Daniel’s contact solver (clearance 1e-74)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1214-review-2026-12-12/out/identity-n210.json
+        one_to_one: true
+        moved: 44
+        max_move: 0.325823
+        max_turn_deg: 2.868
+    evidence:
+    - E-de-winter-1214-n210-upper-report
+    - E-de-winter-1214-n210-exact-feasibility
+    - E-de-winter-1214-n210-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/README.md
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/acquisition/claims.json
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/source/n210/rational/n210.cert
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/source/n210/witnesses/n-210.yaml
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/receipts/sharp-controls.json
+    - docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md
+    - packing/resources/web/de-winter-1214-review-2026-12-12/README.md
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/check-n210.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/controls-n210.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/identity-n210.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/contraction-n210-T370-vs-issue1214.json
+    controls:
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/receipts/sharp-controls.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/selftest-r1198.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/selftest-r1214.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/controls-n210.json
+    notes: >-
+      V3/C3 cross-family clean-room confirmation (Claude vs GPT-6.3 Astra / OpenAI,
+      finding F9). Filing account JoostdeWinter641 confirmed by JoostdeWinter on
+      13 December 2026 (issuecomment-7681013145), which also corrected construction
+      credit to jazivxt and GeiserX (Sergio Fernández Rubio) as in T-370. Adopted as the
+      house at n = 210 (replacing T-370) on 14 December 2026.
+    next_rung: V4 and C4 require a second distinct adversarial review and documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), model Fable 5.2 (reasoning setting unrecorded), blind Stage 4
+        mathematical and computational review lane r1214 (think-ujbp), finished before the
+        import began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-12'
+      scope: >-
+        Complete finite exact rational feasibility of n210/rational/n210.cert and
+        n210/witnesses/n-210.yaml at n = 210 by two independent geometric methods over
+        fractions.Fraction, exact form identity, 12- and 24-place ceilings, 136 synthetic
+        self-tests, 102 controls, isolated producer replays, identity against T-370, and
+        Option D contraction margin.
+      verdict: accepted
+      covers:
+      - T-398
+  - id: T-399
+    kind: upper-bound
+    registered: '2026-12-14'
+    landed: '2026-12-14'
+    headline: "de Winter lowers `s(199)` to `14.613209875632` with a new arrangement (`1.480e-3` below `T-285`)"
+    claim: >-
+      Joost de Winter’s exact rational certificate (12 December 2026,
+      JoostdeWinter/square-packing, attachments/upper-199.zip, MIT licence,
+      jlevy/squares#1218) proves s(199) <=
+      14613209875631443615196638219007088000104479563566299897363871803273392007292884948507/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000,
+      whose 16-place ceiling is 14.6132098756314437, 24-place ceiling is
+      14.613209875631443615196639, and 12-place ceiling is 14.613209875632.
+
+      The exact side lies 1.479978e-3 (1.480e-3) below T-285 (14.6146898532835806). Measured here
+      and in the Stage 4 review, it is a new arrangement relative to T-285 (no symmetry
+      matches centres one to one; optimal assignment moves 66 squares beyond 0.1 and
+      reverses 27 tilted squares). In issuecomment-7668974791 (13 December 2026), the
+      author documented the population search initialized from T-285 and malyshevdanil’s
+      public Kaggle notebook (relattice breakthrough at trial 150905) and withdrew the
+      automatic retention of T-285’s credits; credit therefore stands to Joost de Winter
+      alone. The side-only Kaggle figure for team OigaZhDn (14.613209875634229...,
+      2.79e-12 above this side, without coordinates) is noted as context.
+
+      Both maintained exact routes (with sharp controls) and the blind clean-room Stage 4
+      review (V-de-winter-1218-review-exact, deciding all 199 unit squares, walls, and
+      19,701 pairs by separating edge normals and exact Sutherland–Hodgman clipping,
+      161 synthetic self-tests, and 108 controls) accept both upper-199/rational/n199.cert
+      and upper-199/witnesses/n-199.yaml (wall clearance 1e-74, least pair gap ~1e-74).
+      Discloses GPT-6.3 Astra (OpenAI Codex) for optimization and verification and Claude
+      Opus 5.5 commit preparation (finding F8). Adopted as
+      the house at n = 199 on 14 December 2026.
+    scope:
+      n_values: [199]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 3
+      rationale: >-
+        New arrangement at n = 199 reducing the certified side by 1.480e-3 below T-285,
+        matching the S3 tier for major single-count upper-bound improvements above 1e-3
+        (aligned with T-284, T-317, and T-390).
+      scored: '2026-12-14'
+      by: think-8u9i import lane, confirming S3 from docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1218 n199 upper bound 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Not compound. V3/C3 is independently earned by E-de-winter-1218-n199-review-exact-feasibility
+      (clean-room blind Stage 4 exact verifier V-de-winter-1218-review-exact deciding all
+      199 squares, walls, and 19,701 pairs by two geometric methods) and corroborated by
+      E-de-winter-1218-n199-exact-feasibility across both maintained exact routes and
+      sharp controls.
+    evidence:
+    - E-de-winter-1218-n199-upper-report
+    - E-de-winter-1218-n199-exact-feasibility
+    - E-de-winter-1218-n199-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/README.md
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/acquisition/claims.json
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/source/attachments/upper-199.zip
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/receipts/sharp-controls.json
+    - docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md
+    - packing/resources/web/de-winter-1218-review-2026-12-13/README.md
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/check-n199.json
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/controls-n199.json
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/identity-n199.json
+    controls:
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/receipts/sharp-controls.json
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/selftest-r1198.json
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/selftest-r1214.json
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/selftest-r1218.json
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/controls-n199.json
+    notes: >-
+      V3/C3 clean-room confirmation. Credit stands to Joost de Winter alone after the
+      author withdrew automatic T-285 credit in issuecomment-7668974791 (acknowledging
+      both numerical starting points: T-285 and malyshevdanil’s Kaggle notebook).
+      Discloses GPT-6.3 Astra (OpenAI Codex) for optimization/verification and Claude
+      Opus 5.5 commit-prep trailer (finding F8). Adopted as the house at n = 199
+      (replacing T-285) on 14 December 2026.
+    next_rung: V4 and C4 require a second distinct adversarial review and documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1218 (think-8u9i), finished before the
+        import began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Complete finite exact rational feasibility of upper-199/rational/n199.cert and
+        upper-199/witnesses/n-199.yaml at n = 199 by two independent geometric methods
+        over fractions.Fraction, exact form identity, 12- and 24-place ceilings, 161
+        synthetic self-tests, 108 controls, isolated producer replays, arrangement
+        identity against T-285, and degree-88 side polynomial check.
+      verdict: accepted
+      covers:
+      - T-399
+  - id: T-400
+    kind: upper-bound
+    registered: '2026-12-14'
+    landed: '2026-12-14'
+    headline: "de Winter refines T-351 at `n = 261` to `16.671025212791` (`1.813e-11` below `T-351`)"
+    claim: >-
+      From Joost de Winter’s exact algebraic packing main/algebraic/n261.json in
+      attachments/local-minima-22.zip (12 December 2026,
+      JoostdeWinter/square-packing, MIT licence, jlevy/squares#1223, requested
+      for upper-bound registration in issuecomment-7668847129), a certified exact
+      rational inner packing proves s(261) <=
+      16671025212790095095141790724712699717748955424165862153534447/1000000000000000000000000000000000000000000000000000000000000,
+      whose 16-place ceiling is 16.6710252127900951, 24-place ceiling is
+      16.671025212790095095141791, and 12-place ceiling is 16.671025212791.
+
+      The exact side lies 1.812715e-11 (1.813e-11) below Evan Daniel’s T-351 (16.6710252128082223),
+      which is 1.087e8 times T-351’s Option D contraction margin of 1.667e-19
+      (within_margin: false). Measured one to one with T-351 under the identity (max
+      centre move 3.248e-5, max turn 0.00090 deg, 0 squares moved beyond 1e-3), it is a
+      refinement of Evan Daniel’s T-351 arrangement credited to Evan Daniel, improved by
+      Joost de Winter (from the author’s earlier refinement of T-351).
+
+      The algebraic packing and rational inner packing were independently decided
+      clean-room in the blind cross-family Stage 4 review (V-de-winter-1223-review-exact,
+      Claude vs GPT-6.3 Astra / OpenAI Codex) and independently re-verified across all
+      33,930 pairs on both maintained exact routes with sharp controls (wall clearance
+      5e-31, least pair gap 1e-30). Discloses GPT-6.3 Astra (OpenAI Codex) for search,
+      proofs, and programs and Claude for repository commit preparation. Adopted as the
+      house at n = 261 on 14 December 2026.
+    scope:
+      n_values: [261]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Refinement of Evan Daniel’s T-351 arrangement at n = 261 reducing the certified
+        side by 1.813e-11, strictly beyond T-351’s Option D contraction margin, below the
+        S2/S3 threshold.
+      scored: '2026-12-14'
+      by: think-guq9 import lane, confirming S2 from docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1223 n261 upper bound 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Not compound. V3/C3 is earned independently by E-de-winter-1223-n261-review-exact-feasibility
+      (clean-room Stage 4 Krawczyk root enclosure, packing decision, and rational inner
+      packing check) and E-de-winter-1223-n261-exact-feasibility across both maintained
+      exact routes and sharp controls.
+    regularizations:
+    - n: 261
+      of: T-351
+      by: '[de Winter issue 1223 n261 upper bound 2026-12-12]'
+      method: >-
+        Exact algebraic contact-system refinement of T-351’s arrangement followed by
+        60-place rational inner-packing dilation (clearance 1e-30)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/identity-261.json
+        one_to_one: true
+        moved: 0
+        max_move: 3.247714e-05
+        max_turn_deg: 0.0009002
+    evidence:
+    - E-de-winter-1223-n261-upper-report
+    - E-de-winter-1223-n261-exact-feasibility
+    - E-de-winter-1223-n261-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/README.md
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/claims.json
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/facts/n-261.yaml.gz
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/sharp-controls-n261.json
+    - docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    - packing/resources/web/de-winter-1223-review-2026-12-13/certs/r1223-n261.cert
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/inner/n261.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/identity-261.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/margin-261.json
+    controls:
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/sharp-controls-n261.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/inner/n261.json
+    notes: >-
+      V3/C3 cross-family clean-room confirmation. Registered on author request in
+      issuecomment-7668847129 crediting Evan Daniel (T-351), improved by Joost de Winter.
+      Adopted as the house at n = 261 (replacing T-351) on 14 December 2026.
+    next_rung: V4 and C4 require a second distinct adversarial review and documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical review lane r1223 (think-1jzh, think-guq9), finished before the
+        import began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Clean-room Krawczyk root enclosure, contact packing geometry, exact rational
+        inner-packing construction and feasibility at n = 261, arrangement identity, and
+        Option D contraction margin against T-351.
+      verdict: accepted
+      covers:
+      - T-400
+      - T-401
+      - T-402
+  - id: T-401
+    kind: upper-bound
+    registered: '2026-12-14'
+    landed: '2026-12-14'
+    headline: "de Winter refines T-278 at `n = 303` to `17.901789273154` (`3.482e-12` below `T-278`)"
+    claim: >-
+      From Joost de Winter’s exact algebraic packing main/algebraic/n303.json in
+      attachments/local-minima-22.zip (12 December 2026,
+      JoostdeWinter/square-packing, MIT licence, jlevy/squares#1223, requested
+      for upper-bound registration in issuecomment-7668847129), a certified exact
+      rational inner packing proves s(303) <=
+      17901789273153008696718228211871055952684990687272087687322541/1000000000000000000000000000000000000000000000000000000000000,
+      whose 16-place ceiling is 17.9017892731530087, 24-place ceiling is
+      17.901789273153008696718229, and 12-place ceiling is 17.901789273154.
+
+      The exact side lies 3.481635e-12 (3.482e-12) below Doğa Özden’s T-278 (17.9017892731564904),
+      which is 1.0234 times T-278’s Option D contraction margin of 3.402014e-12
+      (within_margin: false). Measured one to one with T-278 under the identity (max
+      centre move 2.953e-3, max turn 0.08287 deg, 4 squares moved beyond 1e-3, 0 beyond
+      1e-2), it is a refinement of T-278 (Evan Daniel’s T-272 fault-line arrangement after
+      Chris Deotte’s fault DP, improved by Doğa Özden), with the further refinement
+      credited to Joost de Winter and the numerical starting point acknowledged from Alex
+      Chilton’s public Kaggle output.
+
+      The algebraic packing and rational inner packing were independently decided
+      clean-room in the blind cross-family Stage 4 review (V-de-winter-1223-review-exact,
+      Claude vs GPT-6.3 Astra / OpenAI Codex) and independently re-verified across all
+      45,753 pairs on both maintained exact routes with sharp controls (wall clearance
+      5e-31, least pair gap 1e-30). Discloses GPT-6.3 Astra (OpenAI Codex) for search,
+      proofs, and programs and Claude for repository commit preparation. Adopted as the
+      house at n = 303 on 14 December 2026.
+    scope:
+      n_values: [303]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Refinement of T-278’s arrangement at n = 303 reducing the certified side by
+        3.482e-12, strictly beyond T-278’s Option D contraction margin (1.0234x), below
+        the S2/S3 threshold.
+      scored: '2026-12-14'
+      by: think-lgv0 import lane, confirming S2 from docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Not compound. V3/C3 is earned independently by E-de-winter-1223-n303-review-exact-feasibility
+      (clean-room Stage 4 Krawczyk root enclosure, packing decision, and rational inner
+      packing check) and E-de-winter-1223-n303-exact-feasibility across both maintained
+      exact routes and sharp controls.
+    regularizations:
+    - n: 303
+      of: T-278
+      by: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+      method: >-
+        Exact algebraic contact-system refinement of T-278’s arrangement followed by
+        60-place rational inner-packing dilation (clearance 1e-30)
+      side: solved
+      identity:
+        basis: measured
+        measured_in: packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/identity-303.json
+        one_to_one: true
+        moved: 4
+        max_move: 0.002952871
+        max_turn_deg: 0.08287
+    evidence:
+    - E-de-winter-1223-n303-upper-report
+    - E-de-winter-1223-n303-exact-feasibility
+    - E-de-winter-1223-n303-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/README.md
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/claims.json
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/facts/n-303.yaml.gz
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/sharp-controls-n303.json
+    - docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    - packing/resources/web/de-winter-1223-review-2026-12-13/certs/r1223-n303.cert
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/inner/n303.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/identity-303.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/margin-303.json
+    controls:
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/sharp-controls-n303.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/inner/n303.json
+    notes: >-
+      V3/C3 cross-family clean-room confirmation. Registered on author request in
+      issuecomment-7668847129 retaining Evan Daniel and Doğa Özden’s T-278 arrangement
+      credits with further refinement credited to Joost de Winter (numerical start from
+      Alex Chilton’s public Kaggle output). Adopted as the house at n = 303 (replacing
+      T-278) on 14 December 2026.
+    next_rung: V4 and C4 require a second distinct adversarial review and documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical review lane r1223 (think-1jzh, think-lgv0), finished before the
+        import began
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Clean-room Krawczyk root enclosure, contact packing geometry, exact rational
+        inner-packing construction and feasibility at n = 303, arrangement identity, and
+        Option D contraction margin against T-278.
+      verdict: accepted
+      covers:
+      - T-400
+      - T-401
+      - T-402
+  - id: T-402
+    kind: restricted-optimality
+    registered: '2026-12-14'
+    landed: '2026-12-14'
+    headline: "de Winter certifies local minimality for 22 algebraic packings below 325 (explicit box at `n = 206`)"
+    claim: >-
+      Joost de Winter’s local-minimality release (12 December 2026,
+      JoostdeWinter/square-packing, attachments/local-minima-22.zip, MIT
+      licence, jlevy/squares#1223) certifies that 22 algebraic square packings below 325
+      — at n = 127, 130, 147, 154, 175, 183, 199, 206, 210, 211, 236, 241, 260, 261, 262,
+      267, 270, 298, 303, 304, 306, and 307 — are local minima of the container side L*
+      under unrestricted independent translation and rotation of every square, with
+      contacts free to open and motions at the same side allowed. At n = 206, a second
+      certificate gives an explicit finite neighbourhood box: every centre coordinate
+      within 1e-9 and every half-angle tangent within 1e-11 of the reference packing
+      satisfies L >= L*.
+
+      In the blind cross-family Stage 4 review (PR #1236, Claude vs GPT-6.3 Astra /
+      OpenAI Codex) and the 13 December 2026 validation addendum (PR #1239, beads
+      think-k9ui and think-usu0):
+      - All 22/22 algebraic roots, contact packings, and 12- and 24-place printed sides
+        were independently decided clean-room (21 counts in PR #1236 plus n = 304 via
+        exact polynomial syzygies in PR #1239).
+      - Unrestricted first-order local minimality was independently decided clean-room at
+        11/22 counts (147, 154, 175, 183, 199, 206, 211, 241, 262, 304, and 306), and the
+        explicit finite neighbourhood box H7 at n = 206 (DC = 1e-9, DT = 1e-11) was
+        independently certified clean-room in 640-bit outward-rounded interval arithmetic
+        (65x65 active system, weighted contraction 6.579e-7 < 1/2, 5/5 negative controls
+        refused).
+      - At the remaining 11/22 counts where the first-order model has a non-trivial
+        kernel (127, 130, 210, 236, 260, 261, 267, 270, 298, 303, and 307), the
+        second-order proof in PROOF.md was audited mathematically with no gaps found and
+        replayed offline on the producer’s verification suite (same-implementation,
+        reproducing every record byte for byte in ~2 CPU-minutes). Independent clean-room
+        re-implementation of the second-order checker is tracked on think-3yut.
+
+      The results establish local minimality of the 22 named configurations only (not
+      rigidity, strict minimality, or global optimality), keeping the existing
+      arrangement credits at every count. Discloses GPT-6.3 Astra (OpenAI Codex) for
+      search, proofs, and programs and Claude for repository commit preparation.
+    scope:
+      n_values: [127, 130, 147, 154, 175, 183, 199, 206, 210, 211, 236, 241, 260, 261, 262, 267, 270, 298, 303, 304, 306, 307]
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 2
+      rationale: >-
+        Citable unrestricted local-minimality certificates across 22 algebraic
+        configurations (plus an explicit finite-neighbourhood box at n = 206), short of
+        rigidity or global optimality, matching the S2 tier of T-261 and T-364.
+      scored: '2026-12-14'
+      by: think-1jzh import lane, confirming S2 from docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter issue 1223 local minima 2026-12-12]'
+      published: '2026-12-12'
+    composition: >-
+      Compound across two confirmation strengths. All 22/22 algebraic configurations,
+      packings, and printed sides, 11/22 first-order local-minimality certificates (147,
+      154, 175, 183, 199, 206, 211, 241, 262, 304, 306), and n = 206’s explicit
+      neighbourhood box H7 are independently decided clean-room
+      (E-de-winter-1223-local-minima-review-independent). The other 11/22 second-order
+      counts (127, 130, 210, 236, 260, 261, 267, 270, 298, 303, 307) stand at V3/C3
+      through mathematical audit plus complete offline producer replay
+      (E-de-winter-1223-local-minima-replay, same-implementation), with clean-room
+      second-order verification tracked on think-3yut.
+    unfinished_confirmations:
+    - what: >-
+        Clean-room independent second-order local-minimality verification for the 11
+        kernel counts (127, 130, 210, 236, 260, 261, 267, 270, 298, 303, 307) without
+        producer code
+      rung: C4
+      link: think-3yut
+    evidence:
+    - E-de-winter-1223-local-minima-report
+    - E-de-winter-1223-local-minima-replay
+    - E-de-winter-1223-local-minima-review-independent
+    artifacts:
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/README.md
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/sources.json
+    - docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    - packing/resources/web/de-winter-1223-review-2026-12-13/README.md
+    - packing/resources/web/de-winter-1223-review-2026-12-13/replay/verify-all.txt
+    - packing/resources/web/de-winter-1223-review-2026-12-13/out-validation-2026-12-13/n206-h7-validation.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/out-validation-2026-12-13/n304-validation.json
+    controls:
+    - packing/resources/web/de-winter-1223-review-2026-12-13/out-validation-2026-12-13/n206-h7-validation.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/out-validation-2026-12-13/n304-validation.json
+    notes: >-
+      V3/C3: 22/22 algebraic configurations/packings/sides and 11/22 first-order local
+      minima + n = 206 explicit box H7 independently decided clean-room (PRs #1236 and
+      #1239); 11/22 second-order kernel counts confirmed by complete offline producer
+      replay (same-implementation) with clean-room second-order check tracked on
+      think-3yut. Bulk archive attachments/local-minima-22.zip is pinned by digest under
+      OR-18. Unfiled polynomial material in the archive (ISSUE-polynomials.md) is not
+      registered here.
+    next_rung: >-
+      V4 and C4 require clean-room second-order verification at the 11 kernel counts
+      (think-3yut), a second distinct adversarial review, and documented human oversight.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+      kind: adversarial
+      reviewer: >-
+        Claude (Anthropic), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical review lane r1223 (think-1jzh), plus 13 December validation addendum
+        (PR #1239, beads think-k9ui and think-usu0)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-13'
+      scope: >-
+        Mathematical audit of PROOF.md, PROOF175.md, and n206/UNRESTRICTED206.md;
+        clean-room Krawczyk/packing/side decisions across all 22 counts (including exact
+        polynomial syzygies at n = 304 in PR #1239), clean-room first-order local
+        minimality at 11/22 counts, clean-room 640-bit interval certification of n = 206
+        explicit neighbourhood H7, complete offline producer replay across all 22 counts,
+        and K1-K10, K206-1..5, and K304-1..6 negative controls.
+      verdict: accepted
+      covers:
+      - T-400
+      - T-401
+      - T-402
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.
@@ -61915,18 +62476,18 @@ regularized_drawings:
         max_turn_deg: 3.43775e-34
       view: packing/atlas/known-best/regularized/n-198-regularized.yaml.gz
     - n: 199
-      of: T-285
+      of: T-399
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 61
-        max_move: 0.07764994
-        max_turn_deg: 0.462392
+        moved: 54
+        max_move: 0.08044666
+        max_turn_deg: 2.39901
       view: packing/atlas/known-best/regularized/n-199-regularized.yaml.gz
     - n: 202
       of: T-344
@@ -62014,7 +62575,7 @@ regularized_drawings:
         max_turn_deg: 0.226676
       view: packing/atlas/known-best/regularized/n-209-regularized.yaml.gz
     - n: 210
-      of: T-370
+      of: T-398
       by: project
       method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
       modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
@@ -62023,9 +62584,9 @@ regularized_drawings:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 33
-        max_move: 0.3609208
-        max_turn_deg: 0.247556
+        moved: 25
+        max_move: 0.4171047
+        max_turn_deg: 0.0
       view: packing/atlas/known-best/regularized/n-210-regularized.yaml.gz
     - n: 211
       of: T-188
@@ -62243,7 +62804,7 @@ regularized_drawings:
         max_turn_deg: 2.29183e-49
       view: packing/atlas/known-best/regularized/n-260-regularized.yaml.gz
     - n: 261
-      of: T-351
+      of: T-400
       by: project
       method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
       modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
@@ -62253,8 +62814,8 @@ regularized_drawings:
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
         moved: 102
-        max_move: 0.4682012
-        max_turn_deg: 0.254829
+        max_move: 0.4681782
+        max_turn_deg: 0.25393
       view: packing/atlas/known-best/regularized/n-261-regularized.yaml.gz
     - n: 262
       of: T-319
@@ -62525,18 +63086,18 @@ regularized_drawings:
         max_turn_deg: 2.2217
       view: packing/atlas/known-best/regularized/n-302-regularized.yaml.gz
     - n: 303
-      of: T-278
+      of: T-401
       by: project
-      method: "regularize_grid_slack/2: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
-      modifications: ["port of his coincidence placement (regularize_grid_slack/2) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
+      method: "regularize_grid_slack/3: Evan Daniel's coincidence placement (evand/square-packing search/regularize reg.coincidences and reg.place, MIT), ported to start from the witness's exact frame, over its number field where it has one, and to keep its contacts, then the same-side exact re-solve, through devtools.regularize_grid_slack"
+      modifications: ["port of his coincidence placement (regularize_grid_slack/3) rather than his code", "same-side exact re-solve (devtools.regularize_same_side)"]
       side: same
       identity:
         basis: measured
         measured_in: packing/atlas/known-best/regularized/index.json
         one_to_one: true
-        moved: 133
-        max_move: 0.1375857
-        max_turn_deg: 0.168398
+        moved: 144
+        max_move: 0.1375896
+        max_turn_deg: 0.169018
       view: packing/atlas/known-best/regularized/n-303-regularized.yaml.gz
     - n: 304
       of: T-369

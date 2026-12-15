@@ -1,0 +1,39 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-13T04:00Z",
+  "git_scope": "A sparse checkout of JoostdeWinter/square-packing at commit 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (2026-12-12T20:18:00Z; attachment first committed by b09cd76055950deb581c9c1d03b86df9ed32e38f at 2026-12-12T09:50:34Z), the pin named in jlevy/squares#1223 (filed 2026-12-12T09:53:36Z by JoostdeWinter; beads think-1jzh, think-guq9, think-lgv0) and reviewed by docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md (with validation addendum PR #1239). Scope is root LICENSE (retained) and attachments/local-minima-22.zip (781,744 bytes, pinned by digest only under OR-18). The two exact rational inner packings derived from main/algebraic/n261.json and main/algebraic/n303.json (matching de-winter-1223-review-2026-12-13/certs/r1223-n261.cert and r1223-n303.cert) are retained as derived Witness/v2 facts under facts/.",
+  "sources": [
+    {
+      "id": "de-winter-1223-local-minima-2026-12-12",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
+      "source_commit": "97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
+      "committed_utc": "2026-12-12T20:18:00Z",
+      "git_tree": "0eef12088fa11a287e9eb70a613bb9936999371b",
+      "archived_path": "packing/resources/web/de-winter-1223-local-minima-2026-12-12/source",
+      "subtree_manifest": "packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "attachments/local-minima-22.zip"
+      ],
+      "subtree_file_count": 2,
+      "subtree_total_bytes": 782816,
+      "retained_file_count": 1,
+      "retained_total_bytes": 1072,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "attachments/local-minima-22.zip",
+          "bytes": 781744,
+          "sha256": "f27e99f8bcb9a23663fbc1c10ce1cd89a052edeb238549129e9973a60af23860",
+          "reason": "781,744-byte ZIP archive of 129 members kept out of Git under OR-18 and pinned by upstream commit and SHA-256 digest; derived rational inner packings at 261 and 303 are retained under facts/ and review certificates under de-winter-1223-review-2026-12-13/certs/."
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter, by root LICENSE at commit 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (1,072 bytes); root README and attachments/README.md state all attachments are released under MIT.",
+      "claims": [
+        "Local minimality certificates for 22 algebraic square packings below 325 (127, 130, 147, 154, 175, 183, 199, 206, 210, 211, 236, 241, 260, 261, 262, 267, 270, 298, 303, 304, 306, 307) under independent translation and rotation with contacts free to open and same-side motions allowed, plus an explicit neighbourhood box at n = 206 (centre radius 1e-9, half-angle tangent radius 1e-11).",
+        "Exact rational inner packings derived from main/algebraic/n261.json and main/algebraic/n303.json establish s(261) <= 16.671025212791 (exact side 16671025212790095095141790724712699717748955424165862153534447 / 10^60, 1.8127e-11 below T-351, within_margin: false) and s(303) <= 17.901789273154 (exact side 17901789273153008696718228211871055952684990687272087687322541 / 10^60, 3.4816e-12 below T-278, within_margin: false); author requested registration of both in #1223 comment issuecomment-7668847129."
+      ]
+    }
+  ]
+}
