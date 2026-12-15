@@ -183,7 +183,8 @@ def test_case_profile_href_compaction_preserves_anchors_and_other_attributes() -
 def test_lower_bound_scope_links_people_without_changing_reviewed_credits() -> None:
     case = next(case for case in render_frontier_page.frontier_cases() if case["n"] == 149)
     panel = render_case_pages._lower_panel(case)  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
-    assert '<a href="profiles/hiroaki-hosono.html">Hosono</a>' in panel
+    # Since 15 December 2026 (T-403, #1246), de Winter replaces Hosono on n = 149.
+    assert '<a href="profiles/joost-de-winter.html">de Winter</a>' in panel
 
 
 def test_surname_labels_use_registry_wide_collisions_and_explicit_order() -> None:

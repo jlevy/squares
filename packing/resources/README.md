@@ -2447,6 +2447,20 @@ review.
   tail, and SAT checkers and replay receipts in
   [web/wand125-1249-review-2026-12-14/](web/wand125-1249-review-2026-12-14/README.md).
 
+- **[de Winter 220 lower bounds 2026-12-14]** pins Joost de Winter’s 220 strict rational
+  lower bounds raising every remaining non-reported-proved open count below 325,
+  [jlevy/squares#1246](https://github.com/jlevy/squares/issues/1246)
+  (`JoostdeWinter/square-packing@284c9ff0`, `attachments/SquarePacking-LowerBounds.zip`,
+  pinned by commit and SHA-256 digest only with zero archive certificate files copied
+  under `OR-18`), combining 200 cutting-plane symmetric tensor grids, 10 JSON rectangle
+  fields (including David Park’s field at $n = 30$), 9 extended finite fields (building
+  on Hakan Karakuş’s upstream package), and 1 deletion transfer ($n = 112$ from
+  $n = 111$), supporting [T-403](../frontier/RESULTS.md) (`lower-bound`, `V3/C3`, `S4`),
+  with blind Stage 4 clean-room checkers, offline 219-proof whole-board replay receipts,
+  clean-room `__int128` C decisions on 4 major grids (5 counts), and 3 UBSan reference
+  replays in
+  [web/de-winter-1246-review-2026-12-14/](web/de-winter-1246-review-2026-12-14/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

@@ -791,23 +791,23 @@ def test_the_chain_on_eleven_squares_says_how_each_result_stands_there(
 def test_a_chain_step_says_both_standings_of_a_result_that_holds_elsewhere(
     overview: overview_data.Overview, bodies: dict[str, str]
 ) -> None:
-    """T-362 is the current best at n = 132-133 and superseded at n = 53, 55-58 by T-393,
-    and its step in that chain says both. T-179 on T-375 was this test's case until
-    2026-12-13, when Wave 2A (T-396) superseded T-179's last count (n = 149)."""
-    steps = dict(STEP.findall(bodies["T-393"]))
-    assert steps["t-393"] == overview_sections.standing_key(HOLDS)
-    wide = _result(overview, "T-362")
+    """T-083 is the current best on k^2 - 1 optimal counts and superseded on T-403's 220
+    open counts below 325, and its step in T-403's chain says both. T-362 on T-393 was
+    this test's case until 2026-12-15, when Wave 3B (T-403, #1246) superseded both."""
+    steps = dict(STEP.findall(bodies["T-403"]))
+    assert steps["t-403"] == overview_sections.standing_key(HOLDS)
+    wide = _result(overview, "T-083")
     assert wide.standing == HOLDS
-    assert result_overview.standing_on(wide, [53]) == SUPERSEDED
-    step = bodies["T-393"].split('data-step="t-362"', 1)[1].split("</li>", 1)[0]
+    assert result_overview.standing_on(wide, [19]) == SUPERSEDED
+    step = bodies["T-403"].split('data-step="t-083"', 1)[1].split("</li>", 1)[0]
     # A result that still stands draws no chip, so the step has none for its standing
     # elsewhere and says in words how it stands on this case.
     assert not overview_sections.is_superseded(wide)
     assert ">current best<" not in step
     assert ">superseded<" not in step
-    # T-393's chain spans several cases, so the words are for all of them.
+    # T-403's chain spans several cases, so the words are for all of them.
     assert "on these cases, superseded by <a href=" in step
-    assert steps["t-362"] == overview_sections.standing_key(SUPERSEDED)
+    assert steps["t-083"] == overview_sections.standing_key(SUPERSEDED)
 
 
 def test_a_result_superseded_in_part_stays_current_in_its_chain(

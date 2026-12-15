@@ -509,7 +509,10 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "Rational refinements at 210 (T-398, #1214), 261 (T-400, #1223) and 303 "
             "(T-401, #1223), a new arrangement at 199 (T-399, #1218), and local "
             "minimality certificates for 22 algebraic packings with an explicit box at "
-            "206 (T-402, #1223) are confirmed at V3/C3."
+            "206 (T-402, #1223) are confirmed at V3/C3. A unified suite of 219 direct "
+            "whole-board measure certificates and one deletion transfer raises all 220 "
+            "remaining non-reported-proved open lower bounds below 325 at V3/C3 "
+            "(T-403, #1246)."
         ),
     ),
     (

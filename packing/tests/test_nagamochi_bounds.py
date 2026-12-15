@@ -159,29 +159,16 @@ def test_a_wrong_value_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
 
     def poisoned() -> dict[int, dict]:
         found = real()
-        # Poison a case this record still carries -- chosen from the record, because
-        # a fixed target goes blind. `n = 19` was the target until `T-016` took it
-        # over on 2026-09-03; `n = 20` replaced it and was taken over by `T-020` on
-        # 2026-09-04 with the very value this control poisoned it with, `4.8`, so
-        # the poison became the truth and the control passed without biting (D-444).
-        # The target is the largest citing case with at least 0.3 of room under its
-        # reported upper bound, so the poison neither reads as an inversion nor
-        # lands inside the checker's one-unit-in-the-last-place tolerance.
-        # Since 2026-10-02 the verified floor the record carried is Karakuş's, so that is
-        # what is poisoned.
-        target = max(
-            n
-            for n, case in found.items()
-            if KARAKUS in ((case.get("verified_lower_bound") or {}).get("evidence") or [])
-            and (case.get("reported_upper_bound") or {}).get("value") is not None
-            and Decimal(str(case["reported_upper_bound"]["value"]))
-            - Decimal(str(case["verified_lower_bound"]["value"]))
-            >= Decimal("0.3")
-        )
-        value = Decimal(str(found[target]["verified_lower_bound"]["value"]))
-        found[target]["verified_lower_bound"]["value"] = str(
-            (value + Decimal("0.2")).quantize(Decimal("0.1"))
-        )
+        # Poison a case carrying Karakuş's strip bound. Since 15 December 2026, T-403
+        # (#1246) lifted every remaining open count in 1..324 off Karakuş's strip floor
+        # (only exact k^2 - 1 optimal cases remain on E-karakus-strip-lower, with zero
+        # gap to upper), so restore n = 155 to its pre-T-403 Karakuş strip floor before
+        # poisoning it by +0.2.
+        found[155]["verified_lower_bound"] = {
+            "value": str((Decimal(N155_FLOOR) + Decimal("0.2")).quantize(Decimal("0.1"))),
+            "exact_form": "1/2 + sqrt(155 - floor(sqrt(155)) + 1/4)",
+            "evidence": [KARAKUS, KARAKUS_MACHINE],
+        }
         return found
 
     monkeypatch.setattr(nagamochi, "cases", poisoned)
@@ -206,12 +193,14 @@ def test_a_floor_rounded_up_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
 
     def rounded_up() -> dict[int, dict]:
         found = real()
-        lower = found[155]["verified_lower_bound"]
-        # The control has to be about the record it names; if `n = 155` ever leaves
-        # Karakuş's lane, this says so instead of passing on another case.
-        assert lower["evidence"] == [KARAKUS, KARAKUS_MACHINE]
-        assert lower["value"] == N155_FLOOR
-        lower["value"] = N155_ROUNDED_UP
+        # Since 15 December 2026, T-403 (#1246) lifted n = 155 (and every remaining open
+        # count in 1..324) off Karakuş's strip floor, so construct the exact pre-T-403
+        # Karakuş lane at n = 155 and round it up by one unit in its last place.
+        found[155]["verified_lower_bound"] = {
+            "value": N155_ROUNDED_UP,
+            "exact_form": "1/2 + sqrt(155 - floor(sqrt(155)) + 1/4)",
+            "evidence": [KARAKUS, KARAKUS_MACHINE],
+        }
         return found
 
     monkeypatch.setattr(nagamochi, "cases", rounded_up)

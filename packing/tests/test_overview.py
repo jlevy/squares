@@ -1700,10 +1700,13 @@ def test_a_cases_visual_summary_carries_what_the_film_shows() -> None:
     assert seventeen["open"] == ["optimality"]
     assert seventeen["cite"]["lower"]["note"] == "(confirmed T-093)"
     # A floor that stands in for Nagamochi 2005's withdrawn bound names the work it corrects.
-    assert facts[155]["cite"]["lower"]["corrects"] == "corrects Nagamochi 2005"
-    assert facts[155]["cite"]["upper"]["corrects"] is None
+    # n = 155 was this test's case until 2026-12-15, when T-403 (#1246) superseded T-180 on
+    # every remaining open count below 325; exact optimal k^2 - 2 cases such as n = 34
+    # (chelokot's T-086 replacing Nagamochi 2005) permanently retain the correction tag.
+    assert facts[34]["cite"]["lower"]["corrects"] == "corrects Nagamochi 2005"
+    assert facts[34]["cite"]["upper"] is None
     # The summary draws it between the reference and the note, as the frontier does.
-    summary = result_overview.film_facts_html(facts[155])
+    summary = result_overview.film_facts_html(facts[34])
     tag = '<span class="site-corrects">corrects Nagamochi 2005</span>'
     assert summary.count(tag) == 1
     assert "site-corrects" not in result_overview.film_facts_html(eleven)
@@ -4313,7 +4316,7 @@ PROBLEM_STATEMENT = (
         "only to lie between an upper bound "
         "(the size of the enclosing square for the tightest packing ever discovered, such "
         "as $s(29) \\le 5.934$) and a lower bound (a size below which it is proved that no "
-        "packing can exist, such as the reported $s(29) \\ge 5.82065$)."
+        "packing can exist, such as the reported $s(29) \\ge 5.820665$)."
     ),
 )
 

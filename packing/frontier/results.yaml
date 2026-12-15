@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:ResultsRegister/v1
   schema: results.schema.yaml
   status: enforced
-last_reviewed: '2026-12-14'
+last_reviewed: '2026-12-15'
 results:
   - id: T-001
     kind: lower-bound
@@ -61760,6 +61760,360 @@ results:
       - T-400
       - T-401
       - T-402
+
+  - id: T-403
+    kind: lower-bound
+    registered: '2026-12-15'
+    landed: '2026-12-15'
+    headline: "de Winter raises 220 open lower bounds below 325 via cutting-plane densities"
+    claim: >-
+      Joost de Winter’s issue #1246 lower-bound suite (14 December 2026,
+      JoostdeWinter/square-packing, MIT repository licence with preserved Apache-2.0 and
+      MIT third-party notices) proves strict terminating-decimal rational lower bounds
+      s(n) > L across all 220 remaining non-reported-proved open counts below 325,
+      strictly raising both verified and reported lower bounds at every count for
+      unrestricted unit-square packing with independent rotations and pairwise disjoint
+      interiors. Gains reach +0.208123 over verified bounds at n = 150 (12.2673 to
+      12.475423) and +0.159491 over reported bounds at n = 126 (11.313323851 to
+      11.472815).
+
+      The 220 claims rest on 219 distinct direct whole-board D4-symmetric measure
+      certificates — 200 newly searched cutting-plane symmetric tensor grids (G*), 10
+      JSON rectangle fields (B*, reusing David Park’s field at n = 30), and 9 extended
+      finite fields (F*, building on Hakan Karakuş’s upstream package) — together with
+      one 1-square deletion transfer at n = 112 (s(112) >= s(111) > 10.815511 from
+      G111_10.815511), building on earlier work by Hiroaki Hosono, Hakan Karakuş, David
+      Park, and Joost de Winter.
+
+      In the blind Stage 4 mathematical and computational review (Gemini, distinct AI
+      system family from the disclosed OpenAI tools GPT 6.3 Astra / ChatGPT and Codex),
+      all 219 direct whole-board proofs passed offline replay through the audited
+      producer verifier quick.cpp across all 84 root angle bins (1,419,066,696 nodes,
+      matching every bundled node count and least-bound integer bit for bit), and three
+      cross-format certificates (n = 30, 37, 126) also passed unmodified
+      upstream/coverage.cpp under UBSan.
+
+      Clean-room exact rational programs independently re-implemented and decided all
+      220 premises, transfers, and terminating-decimal endpoints plus 1,218 exact pose
+      probes across 29 certificates, while a clean-room exact-__int128 C branch-and-bound
+      decider independently re-implemented and decided four major grids covering five
+      counts (111, 112, 126, 130, 149; 45,619,788 v2 nodes plus 7,518,706 v1 nodes),
+      with all synthetic self-tests and clean-room and author-verifier negative controls
+      passing. Overall confirmation stands at V3/C3, reproduced with the producer’s code
+      across the full 219-certificate replay.
+    scope:
+      n_values:
+      - 19
+      - 28
+      - 29
+      - 30
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 93
+      - 94
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 162
+      - 163
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 189
+      - 190
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 218
+      - 219
+      - 226
+      - 227
+      - 228
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 248
+      - 249
+      - 250
+      - 257
+      - 258
+      - 259
+      - 260
+      - 261
+      - 262
+      - 263
+      - 264
+      - 265
+      - 266
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 273
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 280
+      - 281
+      - 282
+      - 283
+      - 290
+      - 291
+      - 292
+      - 293
+      - 294
+      - 295
+      - 296
+      - 297
+      - 298
+      - 299
+      - 300
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+      - 314
+      - 315
+      - 316
+      - 317
+      - 318
+    verification: V3
+    confirmation: C3
+    significance:
+      score: 4
+      rationale: >-
+        Advances every remaining non-reported-proved open lower bound below 325 (220
+        counts in one unified family) with gains up to +0.208 over verified bounds
+        (n = 150) and +0.159 over reported bounds (n = 126), pairing 200 newly searched
+        cutting-plane symmetric tensor-grid certificates with a reusable fast exact
+        integer verifier (quick.cpp). Matches the S4 anchor of a reusable technique and
+        broad bound family (aligned with T-180, T-375, and T-395).
+      scored: '2026-12-15'
+      by: >-
+        Wave 3 intake lane, confirming S4 from
+        docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+    novelty: previously-published
+    attribution:
+      source_keys:
+      - '[de Winter 220 lower bounds 2026-12-14]'
+      published: '2026-12-14'
+    composition: >-
+      Full V3/C3 coverage across all 220 counts is earned by
+      E-de-winter-1246-220-lower-replay, confirmed as reproduced with the producer’s
+      code (same-implementation offline replay of audited quick.cpp across all 219
+      direct whole-board certificates, 1,419,066,696 nodes, plus exact 1-square deletion
+      at n = 112 and 3 unmodified upstream/coverage.cpp UBSan replays at 30, 37, and
+      126, with all 220 exact premises and transfers independently re-implemented by
+      V-de-winter-1246-review-exact).
+
+      A clean-room independent re-implementation sample
+      (E-de-winter-1246-220-review-independent, V-de-winter-1246-review-decide)
+      independently decided 4 major grids covering 5 counts (111, 112, 126, 130, 149)
+      before any producer code was read. Following epistemics.md, the whole entry stands
+      at V3/C3, reproduced with the producer’s code.
+    reviews:
+    - path: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+      kind: adversarial
+      reviewer: >-
+        Gemini (Google DeepMind), tbd-strong-max with maximum reasoning, blind Stage 4
+        mathematical and computational review lane r1246; distinct AI system family from
+        producer tools (OpenAI GPT 6.3 Astra / ChatGPT and Codex, F5)
+      reviewer_kind: ai
+      relation: project
+      date: '2026-12-15'
+      scope: >-
+        Clean-room exact Fraction verification of all 219 direct certificates and 220
+        results.csv / standalone.csv transfers and decimal endpoints, exact frontier
+        comparison against main, 1,218 exact Sutherland-Hodgman pose probes across 29
+        certificates, clean-room exact-__int128 C whole-board decisions on 4 major grids
+        covering 5 counts (111, 112, 126, 130, 149), line-by-line source audit of
+        quick.cpp and Python drivers, full offline 219-proof whole-board replay
+        (1,419,066,696 nodes), 3 unmodified upstream/coverage.cpp UBSan replays (30, 37,
+        126), 10,075 UBSan exact area checks, and K0a-K0i, K1-K7, and T1-T4 controls.
+      verdict: accepted
+      covers:
+      - T-403
+    evidence:
+    - E-de-winter-1246-220-lower-report
+    - E-de-winter-1246-220-lower-replay
+    - E-de-winter-1246-220-review-independent
+    artifacts:
+    - docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+    - packing/resources/web/de-winter-1246-review-2026-12-14/README.md
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/premises-all-219.json
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/frontier-comparison.json
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/source-replay-best-whole.log
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/replay-comparison.json
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/source-replay-ref-ubsan-30-37-126.log
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/cleanroom-decide-grids7.json
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/cleanroom-decide-v2-grids4.json
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/exact-probes-k6.json
+    controls:
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/selftest.json
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/controls-cleanroom.json
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/controls-author-verifier.json
+    - packing/resources/web/de-winter-1246-review-2026-12-14/out/source-quick-checks.log
+    notes: >-
+      Registered on 15 December 2026 for jlevy/squares#1246. The upstream archive
+      attachments/SquarePacking-LowerBounds.zip is pinned by commit and digest in
+      evidence.yaml, verifiers.yaml, and bibliography.yaml and kept external under OR-18
+      with zero archive certificate bytes copied. AI disclosure is recorded as GPT 6.3
+      Astra (issue) / OpenAI ChatGPT and Codex (archive, finding F5); third-party notices
+      are preserved inside the archive while a top-level archive licence and upstream
+      checksum entry remain author questions (F4, F6). Accompanied by an S4 News card in
+      packing/site-changelog.yaml.
+    next_rung: >-
+      Running an independent re-implementation across the remaining 215 direct whole-board
+      certificates would raise the whole family from reproduced with the producer’s code
+      to independently re-implemented alongside the 4 grids (5 counts) already decided
+      clean-room; V4/C4 additionally requires a second accepting adversarial review by a
+      distinct reviewer and a documented human oversight record.
 
 # Generated by python -m devtools.regularized_drawings from the regularized layer's
 # index (packing/atlas/known-best/regularized/index.json); do not edit by hand.

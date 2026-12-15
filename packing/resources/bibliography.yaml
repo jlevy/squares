@@ -7445,6 +7445,40 @@ sources:
       2,778 intervals and Sections 7-9 tail estimates in exact Python Fraction arithmetic,
       SAT-verified 12 explicit packings, and reproduced both C++/GMP and Python verifiers,
       recording V3/C1 (S4) for the whole unformalized theorems.
+  - key: '[de Winter 220 lower bounds 2026-12-14]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-14'
+    lineage: builds-on-project
+    credit: de Winter after Hosono, Karakus, Park, Levy
+    short_credit: de Winter after Hosono et al.
+    ai_assistance:
+      sentence: >-
+        The issue states that the searches and proofs were made with GPT 6.3 Astra, while
+        the archive notes name OpenAI ChatGPT and Codex under Joost de Winter’s direction.
+      marker: GPT 6.3 Astra
+      anchor: T-403
+    note: >-
+      JoostdeWinter/square-packing at 284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 (2026-12-14,
+      unchanged at main head 2ee1f4d07709e93d91789fa3e2fbe31f39694b8d, MIT repository
+      licence with preserved Apache-2.0 and MIT third-party notices inside the archive),
+      attachments/SquarePacking-LowerBounds.zip (6,086,138 bytes, SHA-256
+      33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00, 1,287 members,
+      pinned by digest under OR-18), reported in jlevy/squares#1246: 220 strict rational
+      (terminating decimal) lower bounds raising every remaining non-reported-proved open
+      count below 325 via 219 direct whole-board D4-symmetric measure certificates (200
+      cutting-plane tensor grids G*, 10 JSON rectangle fields B* including David Park’s
+      field at n = 30, and 9 extended finite fields F* building on Hakan Karakuş’s
+      upstream package) plus 1 deletion transfer (n = 112 from G111_10.815511). Confirmed
+      at V3/C3 (T-403, S4, same-implementation full 219-certificate offline replay via
+      verify.py --replay best --whole matching bundled receipts across 1,419,066,696 nodes,
+      supplemented by clean-room exact Fraction premises across all 220 claims, 4 major
+      grids / 5 counts independently decided clean-room in exact __int128 C, and 3 UBSan
+      reference replays on unmodified upstream/coverage.cpp) in
+      docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md (receipts
+      in web/de-winter-1246-review-2026-12-14/).
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

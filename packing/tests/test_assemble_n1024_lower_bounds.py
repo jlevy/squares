@@ -201,11 +201,13 @@ def test_cross_check_live_frontier_n049_to_n324(
     assert xcheck["checked_count"] == 276
     assert xcheck["disagreement_count"] == 0
     assert xcheck["all_ok"] is True
-    assert xcheck["exact_verified_matches_by_theorem"]["T-083"] > 0
+    # Since 15 December 2026, T-403 (#1246) supersedes both T-083 and T-180 on every open
+    # count in 49..324, so all non-optimal counts in 49..324 are verified/reported overrides.
+    assert xcheck["exact_verified_matches_by_theorem"].get("T-083", 0) == 0
     assert xcheck["exact_verified_matches_by_theorem"]["T-084"] == 11
     assert xcheck["exact_verified_matches_by_theorem"]["T-086"] == 11
     assert xcheck["exact_verified_matches_by_theorem"]["trivial-k2"] == 12
-    assert xcheck["exact_reported_matches_by_theorem"]["T-180"] > 0
+    assert xcheck["exact_reported_matches_by_theorem"].get("T-180", 0) == 0
     assert xcheck["verified_override_count"] > 0
     assert xcheck["reported_override_count"] > 0
 

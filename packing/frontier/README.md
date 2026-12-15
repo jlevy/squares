@@ -682,10 +682,10 @@ Ranked by gap—the best-known packing minus the verified lower bound, which is 
 | --- | --- | --- | --- |
 | 17 | 0.0151 | Bidwell | carried to $\frac{18641771}{4000000}$ by Guzhou0806 after Overbeck |
 | 31 | 0.0218 | grid | $6^2 - 5$, carried to $\frac{11956481}{2000000}$ by de Winter after wlo2, Hosono, Tokoharu, Özden and Levy (T-379) |
-| 94 | 0.0278 | grid | $10^2 - 6$, carried to $\frac{39889}{4000}$ by de Winter after Özden, Hosono, Tokoharu and Levy (T-375) |
+| 94 | 0.0268 | grid | $10^2 - 6$, carried to $\frac{39893}{4000}$ by de Winter after Hosono, Karakuş, Park and Levy (T-403) |
 | 12 | 0.0284 | grid | $4^2 - 4$, carried to $\frac{9929}{2500}$ by unnir after Daniel, Ryu and Levy (T-274) |
-| 75 | 0.0469 | grid | $9^2 - 6$, carried to $\frac{1790613}{200000}$ by de Winter after Hosono, Tokoharu and Levy (T-375) |
-| 58 | 0.0482 | grid | $8^2 - 6$, carried to $\frac{7951759}{1000000}$ by de Winter after Hosono, Tokoharu and Levy (T-362) |
+| 75 | 0.0459 | grid | $9^2 - 6$, carried to $\frac{1790813}{200000}$ by de Winter after Hosono, Karakuş, Park and Levy (T-403) |
+| 58 | 0.0482 | grid | $8^2 - 6$, carried to $\frac{318073}{40000}$ by de Winter after Hosono, Karakuş, Park and Levy (T-403) |
 
 The $n = 17$ bound is Guzhou0806 / N17 project’s R071, continuing Overbeck’s charge
 (Overbeck building on Squares Project (Joshua Levy), Mira and Guzhou0806): an exact

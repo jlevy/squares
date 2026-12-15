@@ -6,6 +6,45 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: de-winter-1246-220-lower-bounds
+    date: '2026-12-15'
+    title: Joost de Winter Raises All 220 Remaining Open Lower Bounds Below 325 (T-403)
+    significance:
+      score: 4
+      rationale: >-
+        Raises every remaining non-reported-proved open lower bound below 325 (220 counts
+        in one unified cutting-plane tensor-grid, rectangle-field, and extended-field
+        family) in both verified and reported lanes, with gains up to +0.208 over verified
+        bounds (n = 150) and +0.159 over reported bounds (n = 126), paired with a fast
+        exact integer verifier confirmed offline across all 219 direct whole-board proofs
+        (T-403).
+    topics: [lower-bound, verification]
+    categories: [records]
+    pull_requests: [1255]
+    issues: [1246]
+    result_ids: [T-403]
+    summary: >-
+      [Joost de Winter](packing/contributors/people/joost-de-winter.md) proved 220 strict
+      terminating-decimal lower bounds $s(n) > L$ raising every remaining
+      non-reported-proved open count below 325 in both verified and reported lanes, with
+      gains up to $+0.208$ over verified bounds at $n = 150$ and $+0.159$ over reported
+      bounds at $n = 126$ (`T-403`, #1246, `V3/C3`, `S4`).
+    details: >-
+      Building on [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md),
+      [Hakan Karakuş](packing/contributors/people/hakan-karakus.md), and
+      [David Park](packing/contributors/people/david-park.md) (supplying the $n = 30$
+      field), the suite pairs 219 direct whole-board $D_4$-symmetric measure certificates
+      — 200 newly searched cutting-plane symmetric tensor grids, 10 JSON rectangle fields,
+      and 9 extended finite fields — with a 1-square deletion transfer at $n = 112$ and a
+      reusable exact integer verifier (`quick.cpp`). The blind stage 4 review independently
+      verified all 220 exact rational premises and transfers, decided 4 major grids (5
+      counts: 111, 112, 126, 130, 149) clean-room in exact `__int128` C, replayed 3
+      cross-format certificates through unmodified `upstream/coverage.cpp` under UBSan, and
+      reproduced all 219 direct whole-board proofs offline node for node across
+      1,419,066,696 nodes.
+    references:
+      - label: Blind stage 4 mathematical review (15 December 2026)
+        target: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
   - id: daniel-1245-above-integer-lower-bounds-lean
     date: '2026-12-15'
     title: Evan Daniel Formalizes Just-Above-Integer Lower Bounds in Lean 4 (#1245)
@@ -3554,6 +3593,11 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1255
+  title: "Review issue 1246: Joost de Winter's 220 strict lower bounds below 325 (stage 4, review only)"
+  merged_at: '2026-12-15T10:41:39Z'
+  base_ref: main
+  merge_commit: 53850bb9b472926a71eac4ee2889183aa6ad0b2e
 - number: 1251
   title: "Review issues 1245 and 1249: Evan Daniel's Lean 4 above-integer lower bounds and wand125's c*(K) <= ceil(25 K^(3/8)) - 2 (stage 4, review only)"
   merged_at: '2026-12-15T00:41:08Z'
@@ -4404,6 +4448,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1255
   - 1251
   - 1244
   - 1190

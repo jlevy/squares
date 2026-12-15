@@ -31,7 +31,7 @@ LAYOUT = probe(PROBES, "case_layout/read")
 LINE = probe(PROBES, "case_title_line/read")
 OVERFLOW = probe(PROBES, "case_layout/overflow")
 NAVIGATION = probe(PROBES, "case_navigation/read")
-EXERCISED_CASES = (1, 5, 10, 11, 12, 13, 14, 15, 16, 17, 29, 32, 53, 291, 324)
+EXERCISED_CASES = (1, 5, 10, 11, 12, 13, 14, 15, 16, 17, 29, 32, 53, 54, 291, 324)
 
 
 def _free_port() -> int:
@@ -850,7 +850,7 @@ def test_case_summaries_keep_math_and_layout_when_fetched(
         direct_page = context.new_page()
         page = context.new_page()
         page.goto(f"{served}frontier.html", wait_until="load")
-        for n in (291, 5, 11, 17, 324):
+        for n in (291, 54, 5, 11, 17, 324):
             direct_page.goto(f"{served}cases/{n}.html", wait_until="load")
             direct_page.locator(f'article.site-case[data-case="{n}"]').wait_for(state="visible")
             if n == 291 and width == 1280 and theme == "light":
@@ -900,10 +900,13 @@ def test_case_summaries_keep_math_and_layout_when_fetched(
                 assert "data-kpress-math-rendered" in direct["generalBound"]
                 assert "sqrt(" not in direct["generalBound"]
                 assert fetched["generalBound"] == direct["generalBound"]
-                if width <= 390:
-                    assert direct["intervalScrollWidth"] > direct["intervalWidth"]
-                    assert fetched["intervalScrollWidth"] > fetched["intervalWidth"]
-                    assert direct["intervalOverflow"] == fetched["intervalOverflow"] == "auto"
+            # Long exact intervals stay scrollable on 390px viewports. n = 291 carried
+            # Green's long radical lower bound until 15 December 2026 (T-403, #1246);
+            # n = 54 carries 7696873/1000000 < s(54) <= 7 - (1/2)sqrt(2) + sqrt(1 + sqrt(2)).
+            if n == 54 and width <= 390:
+                assert direct["intervalScrollWidth"] > direct["intervalWidth"]
+                assert fetched["intervalScrollWidth"] > fetched["intervalWidth"]
+                assert direct["intervalOverflow"] == fetched["intervalOverflow"] == "auto"
             assert (popover.locator("[data-case-open]").get_attribute("href") or "").endswith(
                 f"cases/{n}.html"
             )

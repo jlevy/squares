@@ -183,16 +183,19 @@ def test_every_record_file_is_small(records: dict[str, str]) -> None:
         "cases/11.html": 500_000,
         "cases/17.html": 550_000,
         "cases/18.html": 450_000,
+        "cases/19.html": 355_000,
         "cases/20.html": 350_000,
         "cases/204.html": 475_000,
+        "cases/211.html": 345_000,
         "cases/237.html": 340_000,
         "cases/260.html": 405_000,
         "cases/264.html": 360_000,
-        "cases/268.html": 340_000,
+        "cases/268.html": 385_000,
         "cases/270.html": 355_000,
         "cases/299.html": 340_000,
         "cases/303.html": 435_000,
         "cases/304.html": 350_000,
+        "cases/307.html": 345_000,
     }
     for name, size in sizes.items():
         assert size < exceptions.get(name, RECORD_CEILING_BYTES), (name, size)
@@ -828,11 +831,17 @@ def test_case_291_typesets_the_general_bound_and_retains_the_exact_ceiling(
     assert 'id="the-verified-upper-bound-is-a-ceiling"' in record
     assert "<mn>17.53553390593273762200422181052425</mn>" in record
     assert "17.53553390593274" in record
+    # Since 15 December 2026 (T-403, #1246), de Winter's confirmed 4303/250 = 17.212
+    # replaces Trevor Green's unverified DS7 reported lower bound at n = 291.
     assert re.search(
-        r'href=(?:"\.\./profiles/trevor-green\.html"|\.\./profiles/trevor-green\.html)>Green</a>',
+        r'href=(?:"\.\./profiles/joost-de-winter\.html"'
+        r"|\.\./profiles/joost-de-winter\.html)>de Winter</a>",
         record,
     )
-    assert "Source-reported only; no verification promotion." in record
+    assert (
+        "Unrestricted unit-square packing with independent rotations and disjoint interiors."
+        in record
+    )
     # n = 290 took the same exact side on 13 October 2026 (T-156); n = 150 still holds
     # Evan Daniel's certificate side rounded up (T-101), short enough to set as a fraction.
     assert "<mn>17.53553390593273762200422181052425</mn>" in _record(records, 290)

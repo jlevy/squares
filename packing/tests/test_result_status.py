@@ -625,6 +625,19 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         "T-278",
         "T-285",
         "T-351",
+        # Wave 3B (15 December 2026): T-403 (#1246, 220 strict lower bounds below 325)
+        # raises every remaining non-reported-proved open count below 325, superseding
+        # the last remaining counts of ten earlier lower-bound entries.
+        "T-142",
+        "T-180",
+        "T-362",
+        "T-372",
+        "T-375",
+        "T-388",
+        "T-392",
+        "T-393",
+        "T-394",
+        "T-395",
     }  # fmt: skip
     # The house adoption of 11 October 2026 moved 42 case records to the smallest
     # confirmed and reviewed side the register held (think-fvz4): SQUISH's earlier packets
@@ -747,12 +760,13 @@ def test_superseded_is_marked_on_a_bound_and_where_a_later_result_is_declared() 
         assert entry not in by, entry
     assert view.superseding(records.results["T-037"], records) == ("T-060",)
     # T-019's counts are held now by R071's replay at n = 17 (T-093), Overbeck's
-    # candidate equality (T-153, a report at C1) on n = 17's reported lane, de Winter's
-    # issue-1039 lower bound at n = 19 (T-372), Mira Cult's reported exact optimality
-    # claim at n = 18 (T-383, V0/C1, registered 10 December 2026), and de Winter's
-    # issue-1222 border derivation at n = 18 (T-396, registered 13 December 2026).
+    # candidate equality (T-153, a report at C1) on n = 17's reported lane, Mira Cult's
+    # reported exact optimality claim at n = 18 (T-383, V0/C1, registered 10 December
+    # 2026), de Winter's issue-1222 border derivation at n = 18 (T-396, registered 13
+    # December 2026), and de Winter's issue-1246 lower bound at n = 19 (T-403,
+    # registered 15 December 2026).
     assert view.position_marks(records.results["T-019"], view.SUPERSEDED, records) == [
-        "superseded by T-093, T-153 (reported), T-372, T-383 (reported) and T-396"
+        "superseded by T-093, T-153 (reported), T-383 (reported), T-396 and T-403"
     ]
     # Only a bound supersedes: at n = 13 and 46 a correction and an audit carry the
     # lower bound's evidence beside the optimality results that hold it, at n = 46 since
@@ -794,20 +808,20 @@ def test_a_superseding_report_is_named_as_one() -> None:
     records = view.load_records()
     record = records.results["T-044"]
     (mark,) = view.supersessions(record, view.standing(record, records), records)
-    assert "T-375" in mark.by
+    assert "T-403" in mark.by
     # Li's reported optimality claim at n = 26 (T-384, V0/C1) holds n = 26's reported lane.
     assert mark.reported == frozenset({"T-384"})
     assert "T-384 (reported)" in mark.words()
-    assert "T-375 (reported)" not in mark.words()
-    reported = {**records.results["T-375"], "confirmation": "C1"}
-    before = dataclasses.replace(records, results={**records.results, "T-375": reported})
+    assert "T-403 (reported)" not in mark.words()
+    reported = {**records.results["T-403"], "confirmation": "C1"}
+    before = dataclasses.replace(records, results={**records.results, "T-403": reported})
     (mark,) = view.supersessions(record, view.standing(record, before), before)
     assert mark.reported == {
         result for result in mark.by if before.results[result]["confirmation"] in ("C0", "C1")
     }
-    assert mark.reported == {"T-375", "T-384"}
-    assert "T-375 (reported)" in mark.words()
-    assert "T-362 (reported)" not in mark.words()
+    assert mark.reported == {"T-403", "T-384"}
+    assert "T-403 (reported)" in mark.words()
+    assert "T-391 (reported)" not in mark.words()
     other = records.results["T-037"]
     marks = view.position_marks(other, view.standing(other, records), records)
     assert marks

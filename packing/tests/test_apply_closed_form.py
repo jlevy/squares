@@ -42,7 +42,9 @@ def test_the_lanes_it_raises_and_the_ones_it_leaves() -> None:
     # 2026-12-13: Karakuş's half-integer family (#1228, T-395) lifts six more counts
     # (127, 151, 177, 178, 205, 206) above T-180 on both lanes, bringing the remaining
     # T-180 closed-form lanes from 37 to 31.
-    assert len(raised) == 31
+    # 2026-12-15: de Winter's issue-1246 lower-bound suite (T-403) lifts all 31 remaining
+    # T-180 counts above T-180 on both lanes, leaving zero active T-180 lanes in 1..324.
+    assert len(raised) == 0
     t375_lifted = {
         *range(104, 108),
         *range(111, 116),
@@ -77,7 +79,9 @@ def test_the_lanes_it_raises_and_the_ones_it_leaves() -> None:
     # A registered report pending adoption is stronger at 125 (T-144) and 148 (T-179).
     assert 125 not in raised
     assert 148 not in raised
-    assert {126, 149} <= raised
+    # The underlying evaluation still covers the historical T-180 targets such as 126 and 149.
+    evaluated = {plan.n for plan in tool._evaluated_plans()}  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+    assert {126, 149} <= evaluated
 
 
 @pytest.mark.parametrize("delta", [Decimal(0), Decimal("0.01")])
@@ -106,11 +110,11 @@ def test_historical_replay_keeps_a_later_stronger_lane() -> None:
 
 
 def test_a_raised_lane_rounds_down_and_cites_the_report() -> None:
-    field = _case(149)["reported_lower_bound"]
+    plan = _plan(149)
+    field = tool.reported_field(plan)
     assert field["evidence"] == [tool.REPORT]
     assert field["source_key"] == tool.SOURCE_KEY
     value, exact = Decimal(field["value"]), Fraction(field["exact_form"])
-    plan = next(plan for plan in tool.plans() if plan.n == 149)
     assert Fraction(value) <= exact <= Fraction(plan.a30)
     assert exact > Fraction(plan.a30) - Fraction(1, 10**30)
 
@@ -147,7 +151,11 @@ A paragraph the case already has.
 
 
 def _plan(n: int = 149) -> tool.Plan:
-    return next(plan for plan in tool.plans() if plan.n == n)
+    return next(
+        plan
+        for plan in tool._evaluated_plans()  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
+        if plan.n == n
+    )
 
 
 def _record(held: str | None = None, upper: str = "12.71") -> str:
@@ -203,11 +211,16 @@ def test_the_generator_redrafts_a_raised_record_as_held_and_a_fresh_one_without_
     from devtools import generate_frontier_case as generator  # noqa: PLC0415
 
     n = 173
-    held = (tool.FRONTIER / f"n-{n:03d}.md").read_text(encoding="utf-8")
-    assert tool.carried(held)
     availability = generator.load_availability()
     catalogue = generator.load_drafting_catalogue([n], availability)
     on = "2026-09-30"
+    fresh = generator.generate_record(
+        n, availability=availability, catalogue=catalogue, review_date=on, retrieved_date=on
+    )
+    # Since 15 December 2026, T-403 (#1246) superseded T-180 on live n = 173, so construct
+    # the T-180-raised record from the fresh draft to keep testing the redraft invariant.
+    held = tool.apply_text(_plan(n), fresh)
+    assert tool.carried(held)
     redrafted = generator.redraft(
         n,
         held,
@@ -218,7 +231,4 @@ def test_the_generator_redrafts_a_raised_record_as_held_and_a_fresh_one_without_
     )
     assert tool.carried(redrafted)
     assert redrafted.count(tool.OPENING) == 1
-    fresh = generator.generate_record(
-        n, availability=availability, catalogue=catalogue, review_date=on, retrieved_date=on
-    )
     assert not tool.carried(generator.adopt_upper_bound_packet(n, fresh))
