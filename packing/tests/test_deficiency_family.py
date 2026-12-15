@@ -104,6 +104,22 @@ def test_the_two_sqrt_k_statements_are_their_integer_bounds() -> None:
         fang_theorem_a.theorem_a(5)
 
 
+def test_wand125_uniform_three_eighths_bound_is_exact_integer_arithmetic() -> None:
+    """Hosono's (wand125) Theorem 1: c*(K) <= ceil(25 K^{3/8}) - 2 for every K >= 2."""
+    for k in (*range(2, 400), 256, 6_561, 65_536, 143_651, 143_652, 145_264, 145_265):
+        bound = family.wand125_theorem_1(k)
+        ceil_val = bound + 2
+        assert (ceil_val - 1) ** 8 < (25**8) * (k**3) <= ceil_val**8
+    # Exact 8th powers: 25 * 256^(3/8) = 25 * 8 = 200 exactly, so ceil - 2 = 198.
+    assert family.wand125_theorem_1(256) == 198
+    assert family.wand125_theorem_1(6_561) == 25 * 27 - 2
+    # Crossover against Evan Daniel's RyuLayers: first smaller at 143,652, always from 145,265.
+    assert family.wand125_theorem_1(143_652) < family.daniel_layers(143_652)
+    assert family.wand125_theorem_1(145_265) < family.daniel_layers(145_265)
+    with pytest.raises(ValueError, match="k >= 2"):
+        family.wand125_theorem_1(1)
+
+
 @pytest.mark.parametrize(
     ("key", "date"),
     [

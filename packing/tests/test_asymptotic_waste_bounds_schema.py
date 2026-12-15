@@ -40,8 +40,9 @@ def test_the_register_holds_both_kinds(
     assert _errors(validator, register) == []
     exponents = [row.get("exponent") for row in register["deficiency_upper_bounds"]]
     # Kevin Fang's linear k - 1 - F(k) (T-163) leads; Ryu's sqrt k row, then Evan Daniel's
-    # and Kevin Fang's of the same kernel, then Ryu's smaller exponents.
-    assert exponents == [1, 0.5, 0.5, 0.5, 0.4, 0.375, 0.375]
+    # and Kevin Fang's of the same kernel, then Ryu's smaller exponents and Hosono's
+    # (wand125) uniform k^{3/8} row.
+    assert exponents == [1, 0.5, 0.5, 0.5, 0.4, 0.375, 0.375, 0.375]
     assert all(
         row["bound"].startswith("REPORTED:") for row in register["deficiency_upper_bounds"]
     )

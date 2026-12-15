@@ -50,7 +50,22 @@ open_problem: >
   Kevin Fang's independent ceil(sqrt(32k)) for every k >= 6 of 24 October; neither is
   the smaller at every k, and both are reported. For 15 <= k <= 33 and 36 <= k <= 38
   Kevin Fang's report of 13 October 2026 is smaller still: k - 1 - F(k), with F(k)
-  about 2(k - 15)/21.
+  about 2(k - 15)/21. On 14 December 2026, Hiroaki Hosono (wand125, #1249, V3/C1, S4;
+  audited here with clean-room exact Fraction decision of all 2,778 intervals on
+  [33, 2^92], exact SAT checks, and the K > 2^92 rational tail, plus C++/GMP and Python
+  replays) established the first uniform O(K^{3/8}) deficiency upper bound valid for
+  every integer K >= 2: c*(K) <= ceil(25 K^{3/8}) - 2, cutting Ryu's best asymptotic
+  coefficient (40.62) by 38.5% and overtaking every theorem-wide deficiency upper bound
+  from K = 145,265 onward, together with the asymptotic bound
+  c*(K) <= 64 (sqrt(2)/6)^{3/4} K^{3/8} + O(K^{7/20}) (~21.649745). Just above an
+  integer side k, Evan Daniel's Lean 4.36.0 formalization of 14 December 2026
+  (AboveInt, #1245, V0/C1, S4, building on Karakuş's library; audited mathematically
+  and statically with 0 escape tokens, local Lean 4.36.0 replay pending for V3/C3)
+  proves s(k^2 + 1) - k >= c k^{-1/2}, exact grid optimality N(x) = k^2 on
+  [k, k + c k^{-1/2}), and s(k^2 + m) - k >= c max(k^{-1/2}, m^{3/8} k^{-5/8}) for
+  1 <= m <= k via an explicit sharp signed tile bound and slit-immune Sobolev
+  stability (Hakan Karakuş's comment 1 on #1245 reports closing the remaining gap to
+  k^{-2/5}, a separate claim awaiting its own intake and Stage 4 review).
 
 upper_bounds:
   - bound: O(x^{7/11})
@@ -643,6 +658,92 @@ lower_bounds:
       REGISTER: results.yaml holds results by the counts n <= 324 they settle, and this
       theorem settles none (think-kqi1).
 
+  - bound: >-
+      s(k^2 + 1) - k >= c k^{-1/2} and s(k^2 + m) - k >= c k^{-1/2} for an absolute
+      constant c > 0 and every integer k >= 1, m >= 1
+      (AboveInt.exists_minimumSide_extra_sqrt,
+      AboveInt.exists_minimumSide_extra_sqrt_of_ge_one); exact grid optimality N(x) = k^2
+      and W(x) = x^2 - k^2 for every k >= 1 and x in [k, k + c k^{-1/2})
+      (AboveInt.exists_packingNumber_eq_sq_just_above_int); combined bound
+      s(k^2 + m) - k >= c max(k^{-1/2}, m^{3/8} k^{-5/8}) for all integers 1 <= m <= k
+      (AboveInt.exists_minimumSide_extra_rigidity,
+      AboveInt.exists_minimumSide_extra_combined); and explicit sharp signed tile bound
+      1 - int_Q W_eps <= 2 eps (sec theta - 1)/(1 - eps)^2 (<= 8 eps theta^2 for
+      eps <= 1/2), giving s(k^2 + m) - k >= c m^{1/3} k^{-2/3} without Fourier rigidity
+      (AboveInt.one_sub_integral_extraSquareTest_le,
+      AboveInt.one_sub_integral_extraSquareTest_le_sq,
+      AboveInt.exists_minimumSide_extra_coarse).
+    side_condition: >-
+      Integer sides k >= 1 approached from above: k^2 + m unit squares with m >= 1 for
+      the k^{-1/2} and exact grid-optimality statements, and 1 <= m <= k for the
+      combined m^{3/8} k^{-5/8} and non-Fourier m^{1/3} k^{-2/3} statements; closed unit
+      squares at arbitrary real centres and angles with pairwise disjoint open interiors
+      (upstream SquarePacking.Packing / minimumSide / packingNumber / minimumWaste).
+    authors: [Evan Daniel]
+    year: 2026
+    source_key: '[Daniel above-integer Lean 2026-12-14]'
+    local: null
+    retrieved: true
+    confidence: verified_against_primary
+    kernel: max(k^{-1/2}, m^{3/8} k^{-5/8}), at integer sides approached from above
+    constant: >-
+      Explicit sharp constant 2 eps (sec theta - 1)/(1 - eps)^2 (and 8 eps theta^2 for
+      eps <= 1/2) in Theorem 1's signed tile bound; NONE (ineffective) for Tiers 1-3's
+      existential constants c > 0, inherited from compactness (exists_diskPackingLimit
+      and upstream compactness-based rigidity and phase-defect lemmas; review finding F3).
+    corollary: >-
+      Establishes the first sub-linear k^{-1/2} and m^{3/8} k^{-5/8} lower-bound family
+      and exact grid-optimality interval [k, k + c k^{-1/2}) just above every integer
+      k >= 1, raising prior verified lower bounds (the area bound 1/(2k) and Karakuş's
+      strip-measure bound T-083) toward the O(k^{-2/5}) upper bound from Bui (2025) and
+      McClenagan (2026). Comment 1 on #1245 (Hakan Karakuş, 8be3389, 14 December 2026)
+      reports closing the remaining exponent gap to s(k^2 + 1) - k ~= k^{-2/5} by
+      building on Daniel's signed tile bound and slit-stability modules; that follow-up
+      is a separate claim requiring its own intake and Stage 4 review (finding F5).
+    complementary_case: >-
+      Just below an integer side (x -> k^-), waste is governed by the deficiency
+      c*(k) = Theta(k^{3/8}); away from integers, half-integer and uniform waste obey
+      Karakuş's k^{3/5} bound. Because Tiers 1-3 carry ineffective constants, this entry
+      gives no explicit numerical bound at any particular finite n <= 324.
+    note: >-
+      Evan Daniel (GitHub @evand), evand/square-packing at
+      dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532 (MIT licence; lean-above-int/ and
+      notes/above-integer-lower-bounds-2026-12-13.md, issue #1245, filed
+      2026-12-14T06:44:50Z), building on Hakan Karakuş's Lean 4.36.0 library
+      Hakkush-07/square-packing at c2dc51229059d76aeb5e8c160b482a58194250c3 (Apache-2.0;
+      adds only WastedSpace/AboveInteger.lean and BelowInteger.lean past #1117's
+      258736fc with zero changes to core Packing / minimumSide / packingNumber /
+      minimumWaste definitions and passing upstream CI run 49146333564). AI disclosure:
+      Gemini and Claude assisted with mathematical exploration, Lean 4 formalization,
+      writeup, and internal review under Evan Daniel's direction. Not peer-reviewed.
+      AUDITED HERE 2026-12-14 (blind stage 4 review,
+      docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md, custody
+      pins and checker receipts in web/evand-1245-review-2026-12-14/, zero third-party
+      source files copied; reviewer ran on Gemini, sharing one AI system family with the
+      producer, finding F4): (1) All 7 AboveInt Lean files (7,308 lines, pinned to
+      leanprover/lean4:v4.36.0 and Mathlib fc4f59e5) and upstream c2dc5122 closure have
+      0 escape tokens by both clean-room r1245_lean_audit.py and devtools.lean_closure.
+      (2) All 12 exported theorem signatures quantify c > 0 uniformly before k and m.
+      (3) Theorem 1 checked analytically and numerically: 50-digit interval checker
+      r1245_analytic_check.py certifies sec theta - 1 <= theta^2 on [0, pi/4] (max ratio
+      <= 0.6722) and refutes negative controls; independent exact polygon clipping over
+      10,848 poses attains ratio 1.000000 on 31 pairs and never exceeds the bound beyond
+      6.52e-15 float rounding. (4) All Tier 1-3 proofs (mod-1 corner cancellation, Type
+      A/B/C unit-cell coarea cutoff preserving Y, slit-immune stability Lemma 3.1,
+      covered-only Sobolev Z_+ <= C_2 Y^2, fixed-tau phase defect, unweighted diagonal
+      mode, and closing contradiction) re-derived without gap. (5) Local Lean 4.36.0
+      kernel replay did not run on the review host (elan/lake/lean absent, finding F1),
+      and evand/square-packing's verify.yml (run 49229299949) checks only legacy lean/
+      (v4.33.1), with no committed build/axiom receipt in dcf08a68 (finding F2).
+      RUNGS, read by the epistemics.md ladder: V0/C1 for the unbuilt Lean 4.36.0
+      formalization (V3/C1 as an audited public mathematical proof; S4), tracked for
+      local Lean 4.36.0 replay (lake build AboveInt, #print axioms, replayFromImports,
+      ~2-3 min wall with Mathlib cache) to promote to V3/C3; no human oversight record
+      or second kernel yet, so below V4/C4 and rung 5. The checker does not derive these
+      rungs, because the result is not in the register. NOT IN THE REGISTER: results.yaml
+      holds results by the counts n <= 324 they settle, and this theorem settles none
+      (think-kqi1).
+
 deficiency_upper_bounds:
   - bound: >-
       REPORTED: c*(k) <= k - 1 - F(k) for every integer k >= 15 (Theorem 2), in particular
@@ -678,17 +779,21 @@ deficiency_upper_bounds:
             statement: Theorem 1.1 of version 1.0
           - source_key: '[squarepacker k2-minus-c-upper v1.1 2026]'
             statement: Theorem 1.1 of version 1.1
+          - source_key: '[wand125 square deficiency 2026-12-14]'
+            statement: Theorem 1
         recomputed_by: packing/cases/asymptotic/deficiency_family.py
-        assessed: '2026-10-25'
+        assessed: '2026-12-14'
         note: >-
           Current: Theorem 2's bound is strictly the smallest statement of the family at
           k = 15 to 33 and 36 to 38. At 34 and 39 it ties Evan Daniel's 4 ceil(sqrt(2k-7))
           - 1, reported on 18 October, and the tie stays with this earlier report; at 35 and
           from 40 Daniel's bound is smaller, and Kevin Fang's Theorem A of 24 October, which
-          ties it at 40 and 41, from 42. Before those two rows the window was 15 to 68 and
-          70 to 75, with ties at 69 and 76 that stay with Ryu's Theorem 1.3. From 91 a tail
-          lemma decides every k. A comparison of theorem-wide statements, not of finite
-          certificates.
+          ties it at 40 and 41, from 42. Hiroaki Hosono's (wand125) uniform
+          ceil(25 k^{3/8}) - 2 for k >= 2 (14 December) exceeds T-163 on the entire window
+          and overtakes Daniel's bound from k = 145,265. Before Daniel's and Fang's sqrt k
+          rows the window was 15 to 68 and 70 to 75, with ties at 69 and 76 that stay with
+          Ryu's Theorem 1.3. From 91 a tail lemma decides every k. A comparison of
+          theorem-wide statements, not of finite certificates.
     local: web/fang-excess-theorem-2026-10-13/source/README.md
     retrieved: true
     confidence: verified_against_primary
@@ -1045,6 +1150,88 @@ deficiency_upper_bounds:
       per tier, the direct un-normalised covering of the tiers C for b <= 10^16, the
       133-instance re-implementation and the fifteen large end packings are reported and
       not in the release. Not refereed.
+  - bound: >-
+      REPORTED: c*(K) <= ceil(25 K^{3/8}) - 2 for every integer K >= 2 (Theorem 1),
+      where c*(K) = max{c : s(K^2 - c) = K}, from packings of K^2 - C unit squares with
+      0 < C < 25 K^{3/8} in a square of side strictly less than K; and asymptotically
+      c*(K) <= 64 (sqrt(2)/6)^{3/4} K^{3/8} + O(K^{7/20}) as K -> infinity (Theorem 2,
+      leading coefficient about 21.649745).
+    exponent: 0.375
+    side_condition: >-
+      Integer sides approached from below; every integer k >= 2 (written K >= 2 in the
+      manuscript), closed unit squares at arbitrary real centres and angles with pairwise
+      disjoint open interiors in a square of side strictly less than k.
+    authors: [Hiroaki Hosono]
+    year: 2026
+    source_key: '[wand125 square deficiency 2026-12-14]'
+    local: null
+    retrieved: true
+    confidence: verified_against_primary
+    kernel: k^{3/8}, at integer sides approached from below
+    constant: >-
+      25 uniformly for every integer K >= 2 (Theorem 1: (K - 1) x (K - 1) grid on
+      2 <= K <= 32, 2,778 exact rational and integer intervals covering 33 <= K <= 2^92
+      with tightest ratio 24.999999831 on [13354663937, 13388218368] at C = 156694, and
+      analytic rational tail C / K^{3/8} <= 24.96139146 < 24.962 < 25 for K > 2^92);
+      asymptotically 64 (sqrt(2)/6)^{3/4} ~= 21.649744958 with O(K^{7/20}) error
+      (Theorem 2).
+    corollary: >-
+      CHECKED BY COMPUTATION HERE (exact integer arithmetic to K = 220,000 plus certified
+      tail lemma): cuts Sungjoon Ryu's best v1.1 k^{3/8} coefficient (40.62 from
+      3.4*10^26) by 38.454% (40.603% below tier C3's 42.09) and is strictly smaller than
+      every Ryu v1.0 and v1.1 k^{3/8} tier everywhere and Ryu's Theorem 1.2 for every
+      K >= 1.6*10^7 (crossing near K = 2,022); first smaller than Ryu's Theorem 1.4 at
+      K = 8,469 (strictly smaller for all K >= 9,030), Kevin Fang's Theorem A at
+      K = 144,454 (all K >= 144,857), and Evan Daniel's RyuLayers at K = 143,652
+      (strictly smaller than every theorem-wide ledger bound for all K >= 145,265).
+    complementary_case: >-
+      Below K = 145,265, grid and atlas values (K <= 18), Kevin Fang's T-163
+      (15-33, 36-38), Evan Daniel's RyuLayers and Kevin Fang's Theorem A (K < 145,265),
+      and Sungjoon Ryu's five isolated Theorem 1.6 finite certificates (10^5 to 10^8, e.g.
+      24,790 vs 24,998 at 10^8) remain smaller where they apply.
+    note: >-
+      Hiroaki Hosono (GitHub wand125; issue #1249, filed 2026-12-14T10:56:08Z, asks to
+      credit wand125, mapped to Hiroaki Hosono / Hosono under attribution.md),
+      wand125/square-packing at b4ed315701592dab2b5013aa07f6d749369dcd5d
+      (problems/square-deficiency/) and release square-deficiency-v1
+      (square-deficiency-v1.tar.gz SHA-256 fd05a8cf...882, PAPER.pdf e6dd1bf0...f7,
+      PAPER-source.zip 5ba17f77...c6, PAPER.md 1b1846b8...dd). Two-block split-end and
+      rotated three-trapezoid gap construction building on Erdős-Graham bands and
+      Bui-Ryu tilted columns. Disclosed as an AI-assisted unrefereed working draft with
+      no formal proof; folder-level licence is implicit (review finding F2), so pinned
+      by commit and release checksums only with zero third-party source files copied.
+      CHECKED HERE 2026-12-14 (blind stage 4 review,
+      docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md, custody
+      pins and clean-room checker receipts in web/wand125-1249-review-2026-12-14/):
+      (1) All geometric lemmas (Sections 2-4), Transfer Lemma (Section 5), area-loss
+      identities (Equations 13-16), and Theorem 2 re-derived without defect, and all 31
+      grid checks on 2 <= K <= 32 plus exact-8th-power ceiling boundaries verified.
+      (2) Clean-room exact Python Fraction re-implementation r1249_clean_intervals.py,
+      written from PAPER.md and finite/README.md before opening any source code, checked
+      gap-free coverage of [33, 2^92] and recomputed every column of all 2,778 intervals
+      (3,231.5 s CPU: 160 Profile -2, 336 Profile -1, 2,282 split-end, 4,039,288 accepted
+      intermediate blocks, endpoint deficit sum 36,893,768,240,716, tightest margin
+      25^8 l^3 - C^8 > 0 at [13354663937, 13388218368], matching every reported count).
+      (3) Clean-room exact rational Separating Axis Theorem verifier
+      r1249_sat_verifier.py confirmed 10 explicit Profile -2 packings and 2 full
+      two-block split-end + rotated gap isometry + 5-trapezoid packings (K = 140,
+      N = 19,260 and transferred K = 132, N = 17,084, C = 340), refuting 7/7 negative
+      controls. (4) Clean-room r1249_clean_tail.py verified every Section 7-9 rational
+      interval estimate (Equation 25 <= 24.96139146 < 24.962 at r in {0.61, 0.641}) and
+      Theorem 2's constant 64 (sqrt(2)/6)^{3/4} in [21.6497449580096469,
+      21.6497449580096470]. (5) After findings freeze, both producer verifiers
+      reproduced completely: C++17/GMP finite/check.cpp in 23.03 s CPU (75.79 s wall)
+      and Python verify.py returning PASS all in 156.12 s CPU (394.05 s wall, all 11
+      parts).
+      RUNGS, read by the epistemics.md ladder: V3/C1 (S4) for the whole unformalized
+      theorems, with C3-grade clean-room independent exact Fraction confirmation of all
+      2,778 intervals, Sections 7-9 rational tail inequalities, and explicit SAT packings
+      (plus full reproduction with the producer's Python and C++/GMP verifiers) stated
+      beside the rung; no human oversight record, so below V4/C4 and rung 5. The checker
+      does not derive these rungs, because the result is not in the register. NOT IN THE
+      REGISTER: results.yaml holds results by the counts n <= 324 they settle, and
+      ceil(25 K^{3/8}) - 2 is strictly larger than the grid and atlas at every K <= 18
+      (think-kqi1).
 
 related_results:
   - result: >
@@ -1085,6 +1272,9 @@ relevance_to_small_n: >
   Fang's k - 1 - F(k), which equals the atlas at k = 15, 16 and 17. Evan Daniel's
   4 ceil(sqrt(2k-7)) - 1 and Kevin Fang's ceil(sqrt(32k)) move no case either: at every
   n <= 324 both lanes of the case's upper bound already lie below the least k either
-  gives (receipts/comparisons.json in web/fang-theorem-a-2026-10-24/). They carry no
+  gives (receipts/comparisons.json in web/fang-theorem-a-2026-10-24/). Neither Evan
+  Daniel's just-above-integer Lean bounds (#1245, ineffective constants) nor Hiroaki
+  Hosono's uniform ceil(25 K^{3/8}) - 2 (#1249, strictly above the grid and atlas at
+  every K <= 18) settles any count n <= 324. They carry no
   information at x ~ 3.88. The small-case and asymptotic branches share an origin and a
   moral (tilting helps) but are methodologically disjoint.

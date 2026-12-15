@@ -1,0 +1,20 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Wave 3 Stage 5 asymptotic registration for issues #1245 (Evan Daniel Lean 4.36.0
+  just-above-integer lower bounds, V0/C1, S4) and #1249 (Hiroaki Hosono / wand125 uniform
+  c*(K) <= ceil(25 K^{3/8}) - 2 deficiency upper bound, V3/C1, S4): updates
+  packing/frontier/asymptotic-waste-bounds.yaml,
+  packing/cases/asymptotic/deficiency_family.py, bibliography, contributor census,
+  packing/site-changelog.yaml / CHANGELOG.md, and packing/campaign/result-requests.yaml
+  (#1245 and #1249 only). Touches no finite-count result in packing/frontier/results.yaml.
+  Against origin/main b7722c1bcd, devtools.compare_paper_renders rendered
+  paper:square-packing-methods-survey twice with this branch's
+  packing/campaign/result-requests.yaml and once with origin/main's bytes swapped in:
+  all 43 rendered files are byte-identical across the three renders. No PDF is reprinted
+  and paper:square-packing-methods-survey keeps v0.2.7.

@@ -9,6 +9,34 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-15"></a>
+
+### 2026-12-15
+
+<a id="changelog-entry-daniel-1245-above-integer-lower-bounds-lean"></a>
+
+#### Evan Daniel Formalizes Just-Above-Integer Lower Bounds in Lean 4 (\#1245)
+
+Significance S4: Establishes the first sub-linear lower-bound family just above every integer side length, proving s(k² + 1) − k ≥ c k^(−1/2), exact grid optimality N(x) = k² for x from k up to k + c k^(−1/2), and s(k² + m) − k ≥ c max(k^(−1/2), m^(3/8) k^(−5/8)) for 1 ≤ m ≤ k in Lean 4.36.0 via an explicit sharp signed tile bound and slit-immune Sobolev stability. Recorded in the asymptotic waste register at V0/C1 pending local Lean 4.36.0 replay.
+
+[Evan Daniel](packing/contributors/people/evan-daniel.md) formalized just-above-integer lower bounds in Lean 4.36.0, building on [Hakan Karakuş](packing/contributors/people/hakan-karakus.md)’s Lean library: $s(k^2 + 1) - k \ge c\,k^{-1/2}$ for every $k \ge 1$, exact grid optimality $N(x) = k^2$ on $[k, k + c\,k^{-1/2})$, and $s(k^2 + m) - k \ge c\max(k^{-1/2}, m^{3/8}k^{-5/8})$ for $1 \le m \le k$ (#1245, `V0/C1`, `S4`).
+
+An explicit sharp signed tile bound $1 - \iint_Q W_\varepsilon \le 2\varepsilon(\sec\theta - 1)/(1 - \varepsilon)^2$ and a slit-immune local orientation stability and Sobolev chain close all three tiers across 7 Lean files (7,308 lines, 12 exported theorems). The blind stage 4 review re-derived every proof, certified the tile inequality on 50-digit intervals and 10,848 polygon-clipping poses, and confirmed zero kernel-escape tokens across `AboveInt` and upstream `c2dc5122`; the formalization stands at `V0/C1` pending local Lean 4.36.0 replay for `V3/C3` (settles no finite count $n \le 324$).
+
+Issues, PRs and supporting records: [Issue \#1245](https://github.com/jlevy/squares/issues/1245) · [PR \#1251](https://github.com/jlevy/squares/pull/1251) · [Blind stage 4 mathematical review (14 December 2026)](docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md).
+
+<a id="changelog-entry-hosono-1249-uniform-deficiency-upper-bound"></a>
+
+#### Hiroaki Hosono Proves Uniform Deficiency Upper Bound with Coefficient 25 (\#1249)
+
+Significance S4: Establishes the first uniform order K^(3/8) deficiency upper bound valid for every integer K ≥ 2, cutting Sungjoon Ryu&\#x27;s best asymptotic coefficient (40.62) by 38.5% to 25 and overtaking every theorem-wide deficiency upper bound from K = 145,265 onward via a reusable two-block split-end and rotated three-trapezoid gap construction, with clean-room exact rational confirmation of all 2,778 intervals and the rational tail.
+
+[Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md) proved the uniform deficiency upper bound $c^*(K) \le \lceil 25 K^{3/8} \rceil - 2$ for every integer $K \ge 2$ — cutting Sungjoon Ryu’s best $K^{3/8}$ coefficient (`40.62`) by 38.5% — plus the asymptotic bound $c^*(K) \le 64(\sqrt{2}/6)^{3/4} K^{3/8} + O(K^{7/20})$ ($\approx 21.65 K^{3/8}$), recorded in the asymptotic register at `V3/C1` (#1249, `S4`).
+
+Splitting each band end into two blocks differing by one level and rotating the gap into three trapezoids covers $2 \le K \le 32$ by the $(K - 1) \times (K - 1)$ grid, $33 \le K \le 2^{92}$ by 2,778 exact rational/integer intervals (4,039,288 intermediate blocks), and $K > 2^{92}$ by rational tail estimates ($< 24.962$). The blind stage 4 review re-derived all lemmas, independently re-implemented and decided all 2,778 intervals and Sections 7–9 tail bounds in exact Python `Fraction` arithmetic, SAT-verified 12 explicit packings, and reproduced both C++/GMP and Python verifiers (settles no finite count $n \le 324$).
+
+Issues, PRs and supporting records: [Issue \#1249](https://github.com/jlevy/squares/issues/1249) · [PR \#1251](https://github.com/jlevy/squares/pull/1251) · [Blind stage 4 mathematical review (14 December 2026)](docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md).
+
 <a id="changelog-date-2026-12-13"></a>
 
 ### 2026-12-13

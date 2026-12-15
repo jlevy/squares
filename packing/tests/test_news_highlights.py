@@ -378,6 +378,11 @@ def test_homepage_and_archive_link_preferred_names_directly_to_reviewed_profiles
     document: render_changelog.Document,
 ) -> None:
     expected = {
+        "daniel-1245-above-integer-lower-bounds-lean": (
+            ("Evan Daniel", "evan-daniel"),
+            ("Hakan Karakuş", "hakan-karakus"),
+        ),
+        "hosono-1249-uniform-deficiency-upper-bound": (("Hiroaki Hosono", "hiroaki-hosono"),),
         "de-winter-1227-s20-optimality-reported": (("Joost de Winter", "joost-de-winter"),),
         "karakus-1228-half-integer-lower-bounds": (("Hakan Karakuş", "hakan-karakus"),),
         "wlo2-s27-exact-optimality": (
