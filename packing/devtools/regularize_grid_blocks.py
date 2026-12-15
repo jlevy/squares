@@ -1,61 +1,69 @@
 #!/usr/bin/env python3
-"""Exact rigid-block grid regularizer using 1D X/Y-lattice IRL1 LP placement.
+"""Exact Cohesive Gravity grid regularizer using wide-horizon IRL1 LP and 1D X/Y lattices.
 
 Usage, from `packing/`, after
 `uv run --frozen --all-extras --group dev python -m devtools.regularize_grid_blocks`:
 
     WITNESS.yaml [--output OUT.yaml] [--near-axis-degrees 0.5] [--trust 0.25]
-        [--time-limit 15] [--json]
+        [--time-limit 45] [--json]
+    --admit-atlas [--n N ...] [--run-id ID] [--workers K] [--time-limit 45]
+        [--dry-run] [--json]
 
 Regularizes axis-aligned and near-axis grid regions of a `Witness/v2` packing at the
 source witness's exact side `s_W` (over `Q` or the witness's algebraic number field
 `Q(alpha)`), holding every non-axis tilted square frozen at its exact witness pose:
 
-1. **Exact frame & baseline.** Extract the witness's exact frame (`exact_frame` with
-   `number_field=True`) and measure its baseline house/stage contacts and the seven
-   `devtools.improvement_rule` regularity measures.
+1. **Exact frame, baseline & canonical D4 pose.** Extract the witness's exact frame
+   (`exact_frame` with `number_field=True`), measure its baseline house/stage contacts
+   and the seven `devtools.improvement_rule` regularity measures, and transform float
+   coordinates into the canonical `devtools.flip_regularization` D4 pose so 4-corner
+   gravity is strictly D4-invariant and index-permutation-invariant.
 2. **Feasible near-axis straightening.** Straighten every square within `near_axis_degrees`
-   of axis alignment jointly whenever feasible under a fast spatial-bucket elastic L1 LP
-   that preserves all witness house and stage contacts; if any near-axis square is genuinely
-   wedged against frozen tilted barriers, drop only the offending highest-tilt square(s)
-   (and any witness near-axis house-contact partners) until feasible.
-3. **Iteratively reweighted L1 (IRL1) continuous LP.** Maximize closed full-side contacts
-   and wall contacts using four fast continuous LP rounds (zero integer variables), driving
-   every closeable flush edge and wall gap to exact zero while releasing squeezed seams.
-4. **1D X/Y-lattice group decomposition.** Merge exact flush edges and staggered axis-axis
-   touching seams into independent 1D X-groups (`x_i = X_p + u_i`, `u_i in Z`) and 1D
-   Y-groups (`y_i = Y_q + v_i`, `v_i in Z`), guaranteeing zero gap on both full-side grid
-   contacts and staggered brickwork contacts, and pinning wall-seated groups exactly to
-   `1/2 - min_u` or `s_W - 1/2 - max_u`.
-5. **Per-group clearance LP & exact rational/field realization.** Solve a tiny `(P + Q)`-
-   variable LP maximizing per-group clearance on non-flush constraints, realize free group
-   origins as short exact rationals (denominator `<= 10^12` whenever possible, clamped
-   strictly inside the container), and run an exact spatial cutting-plane + 1D exact
-   feasible-interval + seam-splitting repair loop until zero overlaps and zero container
-   violations exist in exact arithmetic.
-6. **Non-regression & two-route exact verification.** Check Policy Row 7 (zero per-square
-   house or stage contact regressions; if any occur, hold the involved moved square(s) and
-   re-solve), check strict improvement under `devtools.improvement_rule.judge`, and decide
-   the final view on both maintained exact routes (`sqpack.witness.exact_verify` and
+   of axis alignment jointly whenever feasible under a fast spatial-bucket elastic L1 LP;
+   if any near-axis square is genuinely wedged against frozen tilted barriers, prune only
+   the offending highest-tilt square(s) (and their near-axis house partners) until feasible.
+3. **Cohesive Gravity (wide-horizon IRL1 + wall adhesion + 4-corner gravity).** Across all
+   four corner directions (`LD`, `LU`, `RD`, `RU`), run wide-horizon IRL1 full-side surface
+   tension (`edge_tol=0.68`, annealing `delta=(0.35, 0.08, 0.015, 0.002, 5e-4)`), wall
+   adhesion (`wall_tol=0.72`), and directional gravity (`gw=0.05`) over full container
+   bounds, followed by 1D X/Y-lattice group settling and an exact KKT interior-point
+   analytic-center tie-break for wall-free floating groups.
+4. **1D X/Y-lattice exact realization over `Q` / `Q(alpha)`.** Map the winning canonical
+   pose back to the witness's native frame, extract tight 1D X-groups (`x_i = X_p + u_i`,
+   `u_i in Z`) and Y-groups (`y_i = Y_q + v_i`, `v_i in Z`), pin wall-seated groups to
+   exact `1/2 - min_u` or `s_W - 1/2 - max_u`, realize free group origins as short exact
+   rationals, and run exact 1D feasible-interval, cutting-plane, and seam-splitting repair
+   until zero overlaps and zero container violations exist in exact arithmetic.
+5. **Policy Row 7 seam-relocation admission & two-route exact verification.** Evaluate
+   strict improvement under `devtools.improvement_rule.judge` and filter per-square drops
+   through `devtools.improvement_rule.disallowed_row7_regressions` (the 2026-12-15 seam-
+   relocation amendment); fall back to rigid kept-contact placement if cohesive corners
+   cannot clear Row 7; validate the `Witness/v2` schema and decide the final view on both
+   maintained exact routes (`sqpack.witness.exact_verify` and
    `check_rational_witness_independent` / `check_algebraic_witness_independent`).
 """
 
 from __future__ import annotations
 
 import argparse
+import gzip
+import hashlib
 import json
 import math
 import time
 from collections import defaultdict, deque
 from collections.abc import Collection, Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 from scipy.optimize import linprog
-from scipy.sparse import csr_array
+from scipy.sparse import bmat, csr_array, diags
+from scipy.sparse.linalg import spsolve
 from strif import atomic_output_file
 
 from devtools import census_atlas_contact_shades as shades
@@ -63,6 +71,7 @@ from devtools import census_drawing_regularity as census
 from devtools import check_algebraic_witness_independent as algebraic
 from devtools import check_rational_witness_independent as independent
 from devtools import exact_scalars as scalars
+from devtools import flip_regularization as flip
 from devtools import improvement_rule
 from devtools import register_regularized_bounds as rrb
 from devtools import regularize_evand as driver
@@ -77,20 +86,38 @@ from sqpack.witness import (
 from sqpack.yamlio import load_yaml
 
 ROOT = Path(__file__).resolve().parent.parent
+REPO = ROOT.parent
 WITNESSES = ROOT / "witnesses"
+KNOWN_BEST = WITNESSES / "known-best"
 WITNESS_SCHEMA = WITNESSES / "witness.schema.yaml"
 FORBIDDEN_OUTPUT_ROOTS = (WITNESSES, ROOT / "atlas")
 
-ALGORITHM = "regularize_grid_blocks/1"
-CREDIT = "Regularized by the Squares Project (regularize_grid_blocks/1)"
+ALGORITHM = "regularize_grid_blocks/2"
+CREDIT = "Regularized by the Squares Project (regularize_grid_blocks/2)"
 METHOD = (
-    "regularize_grid_blocks/1: rigid-block 1D X/Y-lattice IRL1 LP placement with "
-    "exact rational/field realization, non-regression repair, and two-route exact verification"
+    "regularize_grid_blocks/2: Cohesive Gravity wide-horizon IRL1 full-side surface tension, "
+    "wall adhesion, deterministic D4-invariant 4-corner gravity, exact 1D X/Y-lattice "
+    "realization over Q/Q(alpha) with analytic-center floating tie-break, Policy Row 7 "
+    "seam-relocation admission, and two-route exact verification"
 )
 
 NEAR_AXIS_DEGREES = 0.5
 TRUST = 0.25
-TIME_LIMIT = 15.0
+TIME_LIMIT = 45.0
+
+COHESIVE_EDGE_TOL = 0.68
+COHESIVE_REFINE_EDGE_TOL = 0.25
+COHESIVE_WALL_TOL = 0.72
+COHESIVE_GRAVITY_WEIGHT = 0.05
+COHESIVE_DELTAS: tuple[float, ...] = (0.35, 0.08, 0.015, 0.002, 5e-4)
+COHESIVE_REFINE_DELTAS: tuple[float, ...] = (0.02, 0.002, 5e-4)
+COHESIVE_REACH_PAIR = 3.0
+COHESIVE_CORNERS: tuple[tuple[int, str, float, float], ...] = (
+    (4, "LD", 1.0, 1.0),
+    (3, "LU", 1.0, -1.0),
+    (2, "RD", -1.0, 1.0),
+    (1, "RU", -1.0, -1.0),
+)
 
 HALF = Fraction(1, 2)
 HOUSE_RULE = shades.RULES[0]
@@ -1990,6 +2017,1480 @@ def _realize_and_repair_exact(
 
 
 # --------------------------------------------------------------------------------------
+# Phase 2B: Cohesive Gravity (D4-invariant wide-horizon IRL1 + 4-corner gravity + AC)
+# --------------------------------------------------------------------------------------
+
+
+def _support_f(c: float, s: float, nx: float, ny: float) -> float:
+    return 0.5 * (abs(nx * c + ny * s) + abs(-nx * s + ny * c))
+
+
+def _canonical_unit_cs(c: float, s: float) -> Vector:
+    """Canonical quarter-turn float rotation `(c, s)` with `c > 0, s >= 0`."""
+    for _ in range(4):
+        if c > 0.0 and s >= -1e-15:
+            if abs(s) <= 1e-12:
+                return 1.0, 0.0
+            return c, max(0.0, s)
+        c, s = -s, c
+    return 1.0, 0.0
+
+
+def _float_corners_from_pose(
+    xs: Sequence[float] | np.ndarray,
+    ys: Sequence[float] | np.ndarray,
+    cs: Sequence[float] | np.ndarray,
+    ss: Sequence[float] | np.ndarray,
+) -> list[list[tuple[float, float]]]:
+    squares: list[list[tuple[float, float]]] = []
+    for i in range(len(xs)):
+        x, y, c, s = float(xs[i]), float(ys[i]), float(cs[i]), float(ss[i])
+        hx, hy = 0.5 * c, 0.5 * s
+        vx, vy = -0.5 * s, 0.5 * c
+        squares.append(
+            [
+                (x + hx + vx, y + hy + vy),
+                (x - hx + vx, y - hy + vy),
+                (x - hx - vx, y - hy - vy),
+                (x + hx - vx, y + hy - vy),
+            ]
+        )
+    return squares
+
+
+def _canonical_flip_pose(
+    side: float,
+    xs: Sequence[float] | np.ndarray,
+    ys: Sequence[float] | np.ndarray,
+    cs: Sequence[float] | np.ndarray,
+    ss: Sequence[float] | np.ndarray,
+) -> flip.Pose:
+    """Compute the canonical D4 display pose via `devtools.flip_regularization`."""
+    return flip.decide(_float_corners_from_pose(xs, ys, cs, ss), side).pose
+
+
+def _apply_pose_arrays(
+    side: float,
+    xs: np.ndarray,
+    ys: np.ndarray,
+    cs: np.ndarray,
+    ss: np.ndarray,
+    *,
+    pose: flip.Pose,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Transform float centers and unit bases into `pose`."""
+    px = xs.copy()
+    py = ys.copy()
+    pc = cs.copy()
+    ps = ss.copy()
+    if pose.rotate == 90:
+        px, py = side - py, px
+        pc, ps = -ps, pc
+    elif pose.rotate == 180:
+        px, py = side - px, side - py
+        pc, ps = -pc, -ps
+    elif pose.rotate == 270:
+        px, py = py, side - px
+        pc, ps = ps, -pc
+    if pose.flip:
+        px, py = side - py, side - px
+        pc, ps = -ps, -pc
+    for i in range(len(px)):
+        c_can, s_can = _canonical_unit_cs(float(pc[i]), float(ps[i]))
+        pc[i], ps[i] = c_can, s_can
+    return px, py, pc, ps
+
+
+def _invert_pose_arrays(
+    side: float, px: np.ndarray, py: np.ndarray, pose: flip.Pose
+) -> tuple[np.ndarray, np.ndarray]:
+    """Map float centers from `pose` back to the native witness frame."""
+    wx = px.copy()
+    wy = py.copy()
+    if pose.flip:
+        wx, wy = side - wy, side - wx
+    inv_rot = (360 - pose.rotate) % 360
+    if inv_rot == 90:
+        wx, wy = side - wy, wx
+    elif inv_rot == 180:
+        wx, wy = side - wx, side - wy
+    elif inv_rot == 270:
+        wx, wy = wy, side - wx
+    return wx, wy
+
+
+def _best_normal_tie_float(
+    ri: Vector,
+    rj: Vector,
+    dx: float,
+    dy: float,
+    *,
+    prefer_axis: str = "none",
+) -> tuple[float, float, float, float]:
+    """Best separating normal oriented `i -> j`, breaking ties toward `prefer_axis`."""
+    ci, si = ri
+    cj, sj = rj
+    cands: list[tuple[float, float, float, float, float]] = []
+    for c, s in ((ci, si), (cj, sj)):
+        for fx, fy in ((c, s), (-s, c)):
+            sgn = -1.0 if fx * dx + fy * dy < 0.0 else 1.0
+            nx, ny = sgn * fx, sgn * fy
+            reach = _support_f(ci, si, nx, ny) + _support_f(cj, sj, nx, ny)
+            gap = nx * dx + ny * dy - reach
+            bonus = abs(ny) if prefer_axis == "y" else (abs(nx) if prefer_axis == "x" else 0.0)
+            cands.append((gap, bonus, nx, ny, reach))
+    max_gap = max(item[0] for item in cands)
+    near = [item for item in cands if item[0] >= max_gap - 1e-9]
+    chosen = max(near, key=lambda item: (item[1], item[0]))
+    return chosen[0], chosen[2], chosen[3], chosen[4]
+
+
+def _verify_true_sat_float(
+    side: float, xs: np.ndarray, ys: np.ndarray, cs: np.ndarray, ss: np.ndarray
+) -> tuple[float, float]:
+    """Exact-float64 spatial-bucket SAT containment and separation margins."""
+    n = len(xs)
+    worst_wall = 1e18
+    for i in range(n):
+        ex = _support_f(float(cs[i]), float(ss[i]), 1.0, 0.0)
+        ey = _support_f(float(cs[i]), float(ss[i]), 0.0, 1.0)
+        w = min(
+            float(xs[i]) - ex,
+            side - ex - float(xs[i]),
+            float(ys[i]) - ey,
+            side - ey - float(ys[i]),
+        )
+        worst_wall = min(worst_wall, w)
+
+    cell = 1.6
+    buckets: dict[tuple[int, int], list[int]] = defaultdict(list)
+    for i in range(n):
+        buckets[(math.floor(float(xs[i]) / cell), math.floor(float(ys[i]) / cell))].append(i)
+
+    worst_pair = 1e18
+    for (gx, gy), mems in buckets.items():
+        for dc in (-1, 0, 1):
+            for dr in (-1, 0, 1):
+                other = buckets.get((gx + dc, gy + dr))
+                if not other:
+                    continue
+                for i in mems:
+                    xi, yi, ci, si = float(xs[i]), float(ys[i]), float(cs[i]), float(ss[i])
+                    for j in other:
+                        if j <= i:
+                            continue
+                        dx = float(xs[j]) - xi
+                        dy = float(ys[j]) - yi
+                        if dx * dx + dy * dy > 2.25:
+                            continue
+                        gap, _nx, _ny, _reach = _best_normal_tie_float(
+                            (ci, si), (float(cs[j]), float(ss[j])), dx, dy
+                        )
+                        worst_pair = min(worst_pair, gap)
+    return float(worst_wall), float(worst_pair)
+
+
+def _score_float_pose(
+    side: float,
+    xs: np.ndarray,
+    ys: np.ndarray,
+    cs: np.ndarray,
+    ss: np.ndarray,
+    *,
+    tol: float = 2e-6,
+) -> tuple[int, int, int, int, int]:
+    """Fast O(n) float64 `(house_total, -light_axis, -staggered, -open_wall_gaps, stage)`."""
+    n = len(xs)
+    tilts = np.arctan2(ss, cs)
+    is_ax = tilts <= 1e-6
+    counts = np.zeros(n, dtype=int)
+    stage_ax = np.zeros(n, dtype=int)
+
+    for i in np.flatnonzero(is_ax):
+        xi, yi = float(xs[i]), float(ys[i])
+        for dist in (xi - 0.5, side - 0.5 - xi, yi - 0.5, side - 0.5 - yi):
+            if dist <= tol:
+                counts[i] += 1
+            if dist <= STAGE_RULE.gap:
+                stage_ax[i] += 1
+
+    cell = 1.5
+    buckets: dict[tuple[int, int], list[int]] = defaultdict(list)
+    for i in range(n):
+        buckets[(math.floor(float(xs[i]) / cell), math.floor(float(ys[i]) / cell))].append(i)
+
+    staggered = 0
+    for (gx, gy), mems in buckets.items():
+        for dc in (-1, 0, 1):
+            for dr in (-1, 0, 1):
+                other = buckets.get((gx + dc, gy + dr))
+                if not other:
+                    continue
+                for i in mems:
+                    xi, yi, ci, si, ti = (
+                        float(xs[i]),
+                        float(ys[i]),
+                        float(cs[i]),
+                        float(ss[i]),
+                        float(tilts[i]),
+                    )
+                    ax_i = bool(is_ax[i])
+                    for j in other:
+                        if j <= i:
+                            continue
+                        dt = abs(float(tilts[j]) - ti)
+                        dt = min(dt, abs(dt - math.pi / 2.0))
+                        if dt > 1e-6:
+                            continue
+                        dx = float(xs[j]) - xi
+                        dy = float(ys[j]) - yi
+                        if dx * dx + dy * dy > 1.2:
+                            continue
+                        along = abs(dx * ci + dy * si)
+                        across = abs(-dx * si + dy * ci)
+                        if (abs(along - 1.0) <= tol and across <= tol) or (
+                            abs(across - 1.0) <= tol and along <= tol
+                        ):
+                            counts[i] += 1
+                            counts[j] += 1
+                        if ax_i and bool(is_ax[j]):
+                            adx, ady = abs(dx), abs(dy)
+                            if (abs(adx - 1.0) <= STAGE_RULE.gap and ady <= STAGE_RULE.gap) or (
+                                abs(ady - 1.0) <= STAGE_RULE.gap and adx <= STAGE_RULE.gap
+                            ):
+                                stage_ax[i] += 1
+                                stage_ax[j] += 1
+                            if (abs(adx - 1.0) <= 1e-4 and 0.02 < ady < 0.98) or (
+                                abs(ady - 1.0) <= 1e-4 and 0.02 < adx < 0.98
+                            ):
+                                staggered += 1
+
+    counts = np.minimum(4, counts)
+    stage_ax = np.minimum(4, stage_ax)
+    ax_idx = np.flatnonzero(is_ax)
+    light_axis = int(np.sum(counts[ax_idx] <= 1)) if len(ax_idx) else 0
+    wall_open = 0
+    if len(ax_idx):
+        ax, ay = xs[ax_idx], ys[ax_idx]
+        wall_open = int(
+            np.sum((ax - 0.5 > 1e-4) & (ax - 0.5 < 0.99))
+            + np.sum((side - 0.5 - ax > 1e-4) & (side - 0.5 - ax < 0.99))
+            + np.sum((ay - 0.5 > 1e-4) & (ay - 0.5 < 0.99))
+            + np.sum((side - 0.5 - ay > 1e-4) & (side - 0.5 - ay < 0.99))
+        )
+    return int(counts.sum()), -light_axis, -staggered, -wall_open, int(stage_ax[ax_idx].sum())
+
+
+def _build_cohesive_sep_constraints(
+    side: float,
+    xs: np.ndarray,
+    ys: np.ndarray,
+    cs: np.ndarray,
+    ss: np.ndarray,
+    *,
+    mobile_idx: np.ndarray,
+    prefer_axis: str = "y",
+    reach_pair: float = COHESIVE_REACH_PAIR,
+) -> tuple[list[int], list[int], list[float], list[float], list[tuple[float, float]]]:
+    """Assemble full-container separation constraints over `mobile_idx` (no tight trust cap)."""
+    n = len(xs)
+    m_map = {int(sq): k for k, sq in enumerate(mobile_idx)}
+
+    cell = reach_pair
+    buckets: dict[tuple[int, int], list[int]] = defaultdict(list)
+    for i in range(n):
+        buckets[(math.floor(float(xs[i]) / cell), math.floor(float(ys[i]) / cell))].append(i)
+
+    ar: list[int] = []
+    ac: list[int] = []
+    av: list[float] = []
+    bu: list[float] = []
+    ridx = 0
+    r2 = reach_pair * reach_pair
+
+    for (gx, gy), mems in sorted(buckets.items()):
+        for dc in (-1, 0, 1):
+            for dr in (-1, 0, 1):
+                other = buckets.get((gx + dc, gy + dr))
+                if not other:
+                    continue
+                for i in mems:
+                    in_i = i in m_map
+                    xi, yi, ci, si = float(xs[i]), float(ys[i]), float(cs[i]), float(ss[i])
+                    for j in other:
+                        if j <= i:
+                            continue
+                        in_j = j in m_map
+                        if not in_i and not in_j:
+                            continue
+                        dx = float(xs[j]) - xi
+                        dy = float(ys[j]) - yi
+                        if dx * dx + dy * dy > r2:
+                            continue
+                        _gap, nx, ny, reach = _best_normal_tie_float(
+                            (ci, si),
+                            (float(cs[j]), float(ss[j])),
+                            dx,
+                            dy,
+                            prefer_axis=prefer_axis,
+                        )
+                        if in_i and in_j:
+                            ki, kj = m_map[i], m_map[j]
+                            if abs(nx) > 1e-15:
+                                ar.extend((ridx, ridx))
+                                ac.extend((2 * ki, 2 * kj))
+                                av.extend((nx, -nx))
+                            if abs(ny) > 1e-15:
+                                ar.extend((ridx, ridx))
+                                ac.extend((2 * ki + 1, 2 * kj + 1))
+                                av.extend((ny, -ny))
+                            bu.append(-reach)
+                            ridx += 1
+                        else:
+                            a_sq, t_sq = (i, j) if in_i else (j, i)
+                            ka = m_map[a_sq]
+                            if a_sq == j:
+                                nx, ny = -nx, -ny
+                            rhs = nx * float(xs[t_sq]) + ny * float(ys[t_sq]) - reach
+                            if abs(nx) > 1e-15:
+                                ar.append(ridx)
+                                ac.append(2 * ka)
+                                av.append(nx)
+                            if abs(ny) > 1e-15:
+                                ar.append(ridx)
+                                ac.append(2 * ka + 1)
+                                av.append(ny)
+                            bu.append(rhs)
+                            ridx += 1
+
+    bounds: list[tuple[float, float]] = []
+    for sq in mobile_idx:
+        sq_i = int(sq)
+        ex = _support_f(float(cs[sq_i]), float(ss[sq_i]), 1.0, 0.0)
+        ey = _support_f(float(cs[sq_i]), float(ss[sq_i]), 0.0, 1.0)
+        bounds.append((min(ex, float(xs[sq_i])), max(side - ex, float(xs[sq_i]))))
+        bounds.append((min(ey, float(ys[sq_i])), max(side - ey, float(ys[sq_i]))))
+    return ar, ac, av, bu, bounds
+
+
+def _extract_1d_groups_from_xy(
+    xs: np.ndarray,
+    ys: np.ndarray,
+    ax_idx: np.ndarray,
+    side: float,
+    *,
+    tol: float = 1e-5,
+    max_spread: float = 1e-5,
+) -> tuple[list[dict[int, int]], list[dict[int, int]]]:
+    """Extract independent 1D X-groups and Y-groups from float centers of `ax_idx`."""
+    ma = len(ax_idx)
+    if ma == 0:
+        return [], []
+    ax_x = [float(xs[int(sq)]) for sq in ax_idx]
+    ax_y = [float(ys[int(sq)]) for sq in ax_idx]
+    x_eq: list[tuple[int, int, int, float]] = []
+    y_eq: list[tuple[int, int, int, float]] = []
+    sb: dict[tuple[int, int], list[int]] = defaultdict(list)
+    for k in range(ma):
+        sb[(math.floor(ax_x[k] / 2.0), math.floor(ax_y[k] / 2.0))].append(k)
+    for k in range(ma):
+        xk, yk = ax_x[k], ax_y[k]
+        gxb, gyb = math.floor(xk / 2.0), math.floor(yk / 2.0)
+        for dc in (-1, 0, 1):
+            for dr in (-1, 0, 1):
+                for j in sb.get((gxb + dc, gyb + dr), ()):
+                    if j <= k:
+                        continue
+                    dx = ax_x[j] - xk
+                    dy = ax_y[j] - yk
+                    if abs(abs(dx) - 1.0) < tol and abs(dy) < tol:
+                        x_eq.append((k, j, 1 if dx > 0.0 else -1, abs(abs(dx) - 1.0)))
+                        y_eq.append((k, j, 0, abs(dy)))
+                    elif abs(abs(dy) - 1.0) < tol and abs(dx) < tol:
+                        y_eq.append((k, j, 1 if dy > 0.0 else -1, abs(abs(dy) - 1.0)))
+                        x_eq.append((k, j, 0, abs(dx)))
+                    elif abs(abs(dx) - 1.0) < tol and abs(dy) < 1.0 - 1e-4:
+                        x_eq.append((k, j, 1 if dx > 0.0 else -1, abs(abs(dx) - 1.0)))
+                    elif abs(abs(dy) - 1.0) < tol and abs(dx) < 1.0 - 1e-4:
+                        y_eq.append((k, j, 1 if dy > 0.0 else -1, abs(abs(dy) - 1.0)))
+    return (
+        _build_1d_groups(ma, ax_x, x_eq, side, max_spread=max_spread),
+        _build_1d_groups(ma, ax_y, y_eq, side, max_spread=max_spread),
+    )
+
+
+def _solve_analytic_center(
+    ar: Sequence[int],
+    ac: Sequence[int],
+    av: Sequence[float],
+    bu: Sequence[float],
+    bounds: Sequence[tuple[float, float]],
+    *,
+    v_init: np.ndarray,
+    deadline: float,
+) -> np.ndarray:
+    """Exact KKT interior-point analytic center (`max sum log(slack_k)`) + L1 polish."""
+    nv = len(bounds)
+    if nv == 0:
+        return v_init.copy()
+
+    rows_r = list(ar)
+    rows_c = list(ac)
+    rows_v = list(av)
+    rows_b = list(bu)
+    ridx = len(rows_b)
+    fixed_mask = np.zeros(nv, dtype=bool)
+    for j, (lo, hi) in enumerate(bounds):
+        if hi - lo <= 1e-10:
+            fixed_mask[j] = True
+        else:
+            rows_r.extend((ridx, ridx + 1))
+            rows_c.extend((j, j))
+            rows_v.extend((1.0, -1.0))
+            rows_b.extend((hi, -lo))
+            ridx += 2
+
+    if ridx == 0 or bool(np.all(fixed_mask)):
+        return v_init.copy()
+
+    a_all = csr_array((rows_v, (rows_r, rows_c)), shape=(ridx, nv))
+    b_all = np.array(rows_b, dtype=float)
+
+    # Phase-0 LP: max sum t_k s.t. A_all v + t <= b_all, 0 <= t <= 0.05
+    a_p0 = csr_array(
+        (
+            rows_v + [1.0] * ridx,
+            (rows_r + list(range(ridx)), rows_c + list(range(nv, nv + ridx))),
+        ),
+        shape=(ridx, nv + ridx),
+    )
+    c_p0 = np.zeros(nv + ridx)
+    c_p0[nv:] = -1.0
+    p0_bounds: list[tuple[float, float | None]] = [*bounds, *[(0.0, 0.05)] * ridx]
+    res0 = _solve_lp(c_p0, a_p0, b_all, p0_bounds, deadline=deadline, primal_tol=1e-10)
+    if res0.x is None:
+        return v_init.copy()
+
+    v = np.asarray(res0.x[:nv], dtype=float).copy()
+    slacks = b_all - np.asarray(a_all @ v, dtype=float)
+    open_mask = slacks > 1e-5
+    pinned_mask = ~open_mask
+
+    free_vars = np.flatnonzero(~fixed_mask)
+    fixed_vars = np.flatnonzero(fixed_mask)
+    if len(free_vars) == 0 or not bool(np.any(open_mask)):
+        return v
+
+    a_free = a_all[:, free_vars].tocsr()
+    fixed_contrib = (
+        np.asarray(a_all[:, fixed_vars] @ v[fixed_vars], dtype=float)
+        if len(fixed_vars)
+        else np.zeros(ridx, dtype=float)
+    )
+    rhs_free = b_all - fixed_contrib
+    a_open = a_free[open_mask].tocsr()
+    b_open = rhs_free[open_mask]
+    a_pin = a_free[pinned_mask].tocsr()
+    b_pin = np.asarray(a_pin @ v[free_vars], dtype=float)
+
+    x = v[free_vars].copy()
+    n_f = len(free_vars)
+    n_p = int(a_pin.shape[0])
+    reg_h = diags(np.full(n_f, 1e-8), format="csc")
+    reg_p = diags(np.full(n_p, -1e-12), format="csc")
+    init_s = b_open - np.asarray(a_open @ x, dtype=float)
+    if not bool(np.all(init_s > 0.0)):
+        return v
+    cur_f = float(-np.sum(np.log(init_s)))
+
+    for _it in range(30):
+        s = b_open - np.asarray(a_open @ x, dtype=float)
+        inv_s = 1.0 / s
+        grad = np.asarray(a_open.T @ inv_s, dtype=float)
+        h_mat = (a_open.T @ diags(inv_s * inv_s, format="csc") @ a_open).tocsc() + reg_h
+        try:
+            if n_p > 0:
+                k_mat = bmat([[h_mat, a_pin.T], [a_pin, reg_p]], format="csc")
+                rhs_kkt = np.concatenate([-grad, -(np.asarray(a_pin @ x, dtype=float) - b_pin)])
+                dx = np.asarray(spsolve(k_mat, rhs_kkt), dtype=float)[:n_f]
+            else:
+                dx = -np.asarray(spsolve(h_mat, grad), dtype=float)
+        except Exception:  # noqa: BLE001 -- singular KKT fallback keeps feasible Phase-0 point
+            break
+        if not bool(np.all(np.isfinite(dx))):
+            break
+        dec = float(-np.dot(grad, dx))
+        if dec < 1e-11:
+            break
+        adx = np.asarray(a_open @ dx, dtype=float)
+        pos = adx > 0.0
+        alpha = min(1.0, 0.95 * float(np.min(s[pos] / adx[pos]))) if bool(np.any(pos)) else 1.0
+        stepped = False
+        while alpha > 1e-12:
+            xn = x + alpha * dx
+            sn = b_open - np.asarray(a_open @ xn, dtype=float)
+            if bool(np.all(sn > 0.0)):
+                fn = float(-np.sum(np.log(sn)))
+                if fn < cur_f - 1e-4 * alpha * dec:
+                    x = xn
+                    cur_f = fn
+                    stepped = True
+                    break
+            alpha *= 0.5
+        if not stepped:
+            break
+
+    v_out = v.copy()
+    v_out[free_vars] = x
+    for j, (lo, hi) in enumerate(bounds):
+        v_out[j] = min(max(float(v_out[j]), lo), hi)
+
+    if float(np.max(np.asarray(a_all @ v_out, dtype=float) - b_all)) > 1e-10:
+        pr = list(rows_r)
+        pc = list(rows_c)
+        pv = list(rows_v)
+        pb = list(rows_b)
+        ri = ridx
+        for j in range(nv):
+            pr.extend((ri, ri, ri + 1, ri + 1))
+            pc.extend((j, nv + j, j, nv + j))
+            pv.extend((1.0, -1.0, -1.0, -1.0))
+            pb.extend((float(v_out[j]), -float(v_out[j])))
+            ri += 2
+        a_proj = csr_array((pv, (pr, pc)), shape=(ri, 2 * nv))
+        c_proj = np.zeros(2 * nv)
+        c_proj[nv:] = 1.0
+        proj_bounds: list[tuple[float, float | None]] = [*bounds, *[(0.0, None)] * nv]
+        res_p = _solve_lp(
+            c_proj,
+            a_proj,
+            np.array(pb, dtype=float),
+            proj_bounds,
+            deadline=deadline,
+            primal_tol=1e-10,
+        )
+        if res_p.x is not None:
+            v_out = np.asarray(res_p.x[:nv], dtype=float)
+    return v_out
+
+
+def _solve_group_polytope_float(
+    side: float,
+    xs: np.ndarray,
+    ys: np.ndarray,
+    cs: np.ndarray,
+    ss: np.ndarray,
+    *,
+    ax_idx: np.ndarray,
+    xgroups: Sequence[Mapping[int, int]],
+    ygroups: Sequence[Mapping[int, int]],
+    mode: str,
+    gx: float = 1.0,
+    gy: float = 1.0,
+    pin_walls: bool = True,
+    deadline: float,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Solve the 1D-lattice group polytope under directional gravity or analytic center."""
+    nx_g = len(xgroups)
+    ny_g = len(ygroups)
+    nv = nx_g + ny_g
+    if nv == 0:
+        return xs.copy(), ys.copy()
+
+    kx_grp: dict[int, int] = {}
+    kx_off: dict[int, int] = {}
+    ky_grp: dict[int, int] = {}
+    ky_off: dict[int, int] = {}
+    x0_g = np.zeros(nx_g)
+    y0_g = np.zeros(ny_g)
+    g_bounds: list[tuple[float, float]] = []
+
+    for p, offs in enumerate(xgroups):
+        for k, u in offs.items():
+            kx_grp[k] = p
+            kx_off[k] = u
+        ox = float(np.median([float(xs[int(ax_idx[k])]) - u for k, u in offs.items()]))
+        x0_g[p] = ox
+        lo = 0.5 - min(offs.values())
+        hi = side - 0.5 - max(offs.values())
+        if pin_walls and abs(ox - lo) < 1e-5:
+            g_bounds.append((lo, lo))
+        elif pin_walls and abs(ox - hi) < 1e-5:
+            g_bounds.append((hi, hi))
+        else:
+            g_bounds.append((min(lo, ox), max(hi, ox)))
+
+    for q, offs in enumerate(ygroups):
+        for k, v in offs.items():
+            ky_grp[k] = q
+            ky_off[k] = v
+        oy = float(np.median([float(ys[int(ax_idx[k])]) - v for k, v in offs.items()]))
+        y0_g[q] = oy
+        lo = 0.5 - min(offs.values())
+        hi = side - 0.5 - max(offs.values())
+        if pin_walls and abs(oy - lo) < 1e-5:
+            g_bounds.append((lo, lo))
+        elif pin_walls and abs(oy - hi) < 1e-5:
+            g_bounds.append((hi, hi))
+        else:
+            g_bounds.append((min(lo, oy), max(hi, oy)))
+
+    a_map = {int(sq): k for k, sq in enumerate(ax_idx)}
+    n = len(xs)
+    cell = 2.6
+    buckets: dict[tuple[int, int], list[int]] = defaultdict(list)
+    for i in range(n):
+        buckets[(math.floor(float(xs[i]) / cell), math.floor(float(ys[i]) / cell))].append(i)
+
+    gr: list[int] = []
+    gc: list[int] = []
+    gv: list[float] = []
+    gb: list[float] = []
+    gri = 0
+    for (gxb, gyb), mems in sorted(buckets.items()):
+        for dc in (-1, 0, 1):
+            for dr in (-1, 0, 1):
+                other = buckets.get((gxb + dc, gyb + dr))
+                if not other:
+                    continue
+                for i in mems:
+                    in_i = i in a_map
+                    for j in other:
+                        if j <= i:
+                            continue
+                        in_j = j in a_map
+                        if not in_i and not in_j:
+                            continue
+                        dx = float(xs[j]) - float(xs[i])
+                        dy = float(ys[j]) - float(ys[i])
+                        if dx * dx + dy * dy > cell * cell:
+                            continue
+                        if in_i and in_j:
+                            ki, kj = a_map[i], a_map[j]
+                            pi, ui = kx_grp[ki], kx_off[ki]
+                            pj, uj = kx_grp[kj], kx_off[kj]
+                            qi, vi = ky_grp[ki], ky_off[ki]
+                            qj, vj = ky_grp[kj], ky_off[kj]
+                            if pi == pj and abs(uj - ui) >= 1:
+                                continue
+                            if qi == qj and abs(vj - vi) >= 1:
+                                continue
+                            _gap, nx, ny, reach = _best_normal_tie_float(
+                                (1.0, 0.0), (1.0, 0.0), dx, dy, prefer_axis="y"
+                            )
+                            rhs = nx * (uj - ui) + ny * (vj - vi) - reach
+                            row_c: dict[int, float] = defaultdict(float)
+                            if abs(nx) > 1e-15:
+                                row_c[pi] += nx
+                                row_c[pj] -= nx
+                            if abs(ny) > 1e-15:
+                                row_c[nx_g + qi] += ny
+                                row_c[nx_g + qj] -= ny
+                            cleaned = {
+                                c_i: val for c_i, val in row_c.items() if abs(val) > 1e-14
+                            }
+                            if cleaned:
+                                for c_i, val in cleaned.items():
+                                    gr.append(gri)
+                                    gc.append(c_i)
+                                    gv.append(val)
+                                gb.append(rhs)
+                                gri += 1
+                        else:
+                            a_sq, t_sq = (i, j) if in_i else (j, i)
+                            ka = a_map[a_sq]
+                            p, u = kx_grp[ka], kx_off[ka]
+                            q, v = ky_grp[ka], ky_off[ka]
+                            _gap, nx, ny, reach = _best_normal_tie_float(
+                                (1.0, 0.0),
+                                (float(cs[t_sq]), float(ss[t_sq])),
+                                float(xs[t_sq]) - float(xs[a_sq]),
+                                float(ys[t_sq]) - float(ys[a_sq]),
+                            )
+                            rhs = (
+                                nx * (float(xs[t_sq]) - u) + ny * (float(ys[t_sq]) - v) - reach
+                            )
+                            if abs(nx) > 1e-15:
+                                gr.append(gri)
+                                gc.append(p)
+                                gv.append(nx)
+                            if abs(ny) > 1e-15:
+                                gr.append(gri)
+                                gc.append(nx_g + q)
+                                gv.append(ny)
+                            gb.append(rhs)
+                            gri += 1
+
+    if mode == "gravity":
+        a_g = csr_array((gv, (gr, gc)), shape=(gri, nv)) if gri > 0 else csr_array((0, nv))
+        b_g = np.array(gb, dtype=float)
+        c_g = np.zeros(nv)
+        for p, offs in enumerate(xgroups):
+            c_g[p] = gx * len(offs)
+        for q, offs in enumerate(ygroups):
+            c_g[nx_g + q] = 0.05 * gy * len(offs)
+        res = _solve_lp(c_g, a_g, b_g, g_bounds, deadline=deadline, primal_tol=1e-10)
+        if res.x is None:
+            return xs.copy(), ys.copy()
+        v_sol = np.asarray(res.x, dtype=float)
+    else:
+        v0 = np.concatenate([x0_g, y0_g])
+        v_sol = _solve_analytic_center(gr, gc, gv, gb, g_bounds, v_init=v0, deadline=deadline)
+
+    out_x, out_y = xs.copy(), ys.copy()
+    for p, offs in enumerate(xgroups):
+        for k, u in offs.items():
+            out_x[int(ax_idx[k])] = float(v_sol[p]) + u
+    for q, offs in enumerate(ygroups):
+        for k, v in offs.items():
+            out_y[int(ax_idx[k])] = float(v_sol[nx_g + q]) + v
+
+    ww, wp = _verify_true_sat_float(side, out_x, out_y, cs, ss)
+    if ww >= -1e-8 and wp >= -1e-8:
+        return out_x, out_y
+    return xs.copy(), ys.copy()
+
+
+def _has_wall_free_group(
+    coords: np.ndarray,
+    mobile_idx: np.ndarray,
+    groups: Sequence[Mapping[int, int]],
+    side: float,
+) -> bool:
+    for offs in groups:
+        origin = float(
+            np.median([float(coords[int(mobile_idx[k])]) - u for k, u in offs.items()])
+        )
+        lo = 0.5 - min(offs.values())
+        hi = side - 0.5 - max(offs.values())
+        if abs(origin - lo) >= 1e-5 and abs(origin - hi) >= 1e-5:
+            return True
+    return False
+
+
+def _cohesive_single_corner(
+    side: float,
+    xs0: np.ndarray,
+    ys0: np.ndarray,
+    cs: np.ndarray,
+    ss: np.ndarray,
+    *,
+    mobile_idx: np.ndarray,
+    gx: float,
+    gy: float,
+    deadline: float,
+    grav_weight: float = COHESIVE_GRAVITY_WEIGHT,
+) -> tuple[np.ndarray, np.ndarray, bool]:
+    """Run two-pass wide-horizon IRL1 + 1D gravity settling + analytic-center tie-break."""
+    m = len(mobile_idx)
+    if m == 0:
+        return xs0.copy(), ys0.copy(), False
+
+    xs, ys = xs0.copy(), ys0.copy()
+    for outer in range(2):
+        if time.perf_counter() >= deadline and outer > 0:
+            break
+        ar, ac, av, bu, bounds = _build_cohesive_sep_constraints(
+            side,
+            xs,
+            ys,
+            cs,
+            ss,
+            mobile_idx=mobile_idx,
+            prefer_axis="y",
+            reach_pair=COHESIVE_REACH_PAIR,
+        )
+        edge_tol = COHESIVE_EDGE_TOL if outer == 0 else COHESIVE_REFINE_EDGE_TOL
+        edges: list[tuple[int, int, float, float, float, float]] = []
+        cell = 2.0
+        buckets: dict[tuple[int, int], list[int]] = defaultdict(list)
+        for k, sq in enumerate(mobile_idx):
+            sq_i = int(sq)
+            key_b = (math.floor(float(xs[sq_i]) / cell), math.floor(float(ys[sq_i]) / cell))
+            buckets[key_b].append(k)
+        for k in range(m):
+            sq_i = int(mobile_idx[k])
+            xi, yi = float(xs[sq_i]), float(ys[sq_i])
+            gxb, gyb = math.floor(xi / cell), math.floor(yi / cell)
+            for dc in (-1, 0, 1):
+                for dr in (-1, 0, 1):
+                    for l_idx in buckets.get((gxb + dc, gyb + dr), ()):
+                        if l_idx <= k:
+                            continue
+                        sq_j = int(mobile_idx[l_idx])
+                        dx = float(xs[sq_j]) - xi
+                        dy = float(ys[sq_j]) - yi
+                        if abs(abs(dx) - 1.0) <= edge_tol and abs(dy) <= edge_tol:
+                            sgn = 1.0 if dx >= 0.0 else -1.0
+                            edges.append((k, l_idx, sgn, 0.0, 0.0, 1.0))
+                        elif abs(abs(dy) - 1.0) <= edge_tol and abs(dx) <= edge_tol:
+                            sgn = 1.0 if dy >= 0.0 else -1.0
+                            edges.append((k, l_idx, 0.0, sgn, 1.0, 0.0))
+
+        walls: list[tuple[int, int, bool]] = []
+        for k, sq in enumerate(mobile_idx):
+            sq_i = int(sq)
+            if float(xs[sq_i]) - 0.5 <= COHESIVE_WALL_TOL:
+                walls.append((k, 0, False))
+            if side - 0.5 - float(xs[sq_i]) <= COHESIVE_WALL_TOL:
+                walls.append((k, 0, True))
+            if float(ys[sq_i]) - 0.5 <= COHESIVE_WALL_TOL:
+                walls.append((k, 1, False))
+            if side - 0.5 - float(ys[sq_i]) <= COHESIVE_WALL_TOL:
+                walls.append((k, 1, True))
+
+        n_edges = len(edges)
+        ri = len(bu)
+        for e_idx, (ki, kj, ux, uy, vx, vy) in enumerate(edges):
+            g_col = 2 * m + 2 * e_idx
+            s_col = 2 * m + 2 * e_idx + 1
+            for sgn, rhs in ((1.0, 1.0), (-1.0, -1.0)):
+                if ux != 0.0:
+                    ar.extend((ri, ri))
+                    ac.extend((2 * kj, 2 * ki))
+                    av.extend((sgn * ux, -sgn * ux))
+                if uy != 0.0:
+                    ar.extend((ri, ri))
+                    ac.extend((2 * kj + 1, 2 * ki + 1))
+                    av.extend((sgn * uy, -sgn * uy))
+                ar.append(ri)
+                ac.append(g_col)
+                av.append(-1.0)
+                bu.append(rhs)
+                ri += 1
+            for sgn in (1.0, -1.0):
+                if vx != 0.0:
+                    ar.extend((ri, ri))
+                    ac.extend((2 * kj, 2 * ki))
+                    av.extend((sgn * vx, -sgn * vx))
+                if vy != 0.0:
+                    ar.extend((ri, ri))
+                    ac.extend((2 * kj + 1, 2 * ki + 1))
+                    av.extend((sgn * vy, -sgn * vy))
+                ar.append(ri)
+                ac.append(s_col)
+                av.append(-1.0)
+                bu.append(0.0)
+                ri += 1
+
+        total_cols = 2 * m + 2 * n_edges
+        a_mat = csr_array((av, (ar, ac)), shape=(ri, total_cols))
+        b_arr = np.array(bu, dtype=float)
+        full_bounds: list[tuple[float, float | None]] = [
+            *bounds,
+            *[(0.0, None)] * (2 * n_edges),
+        ]
+
+        deltas = COHESIVE_DELTAS if outer == 0 else COHESIVE_REFINE_DELTAS
+        w_edge = np.ones(n_edges)
+        w_wall = np.ones(len(walls))
+        sol_x: np.ndarray | None = None
+
+        for rnd, delta in enumerate(deltas):
+            if time.perf_counter() >= deadline and sol_x is not None:
+                break
+            c = np.zeros(total_cols)
+            for e_idx in range(n_edges):
+                c[2 * m + 2 * e_idx] = w_edge[e_idx]
+                c[2 * m + 2 * e_idx + 1] = w_edge[e_idx]
+            for w_idx, (k, ax, is_high) in enumerate(walls):
+                c[2 * k + ax] += (-w_wall[w_idx] if is_high else w_wall[w_idx]) * 0.5
+            w_scale = float(np.median(w_edge)) if n_edges > 0 else 1.0
+            gw = grav_weight * (w_scale if rnd == 0 else min(w_scale, 1.5))
+            c[0 : 2 * m : 2] += gw * gx
+            c[1 : 2 * m : 2] += gw * (0.25 * gy)
+
+            res = _solve_lp(c, a_mat, b_arr, full_bounds, deadline=deadline, primal_tol=1e-9)
+            if res.x is None:
+                break
+            sol_x = np.asarray(res.x, dtype=float)
+            for e_idx in range(n_edges):
+                err = float(sol_x[2 * m + 2 * e_idx] + sol_x[2 * m + 2 * e_idx + 1])
+                w_edge[e_idx] = min(200.0, 1.0 / (err + delta))
+            for w_idx, (k, ax, is_high) in enumerate(walls):
+                val = float(sol_x[2 * k + ax])
+                err = (side - 0.5 - val) if is_high else (val - 0.5)
+                w_wall[w_idx] = min(200.0, 1.0 / (max(0.0, err) + delta))
+
+        if sol_x is not None:
+            cand_x, cand_y = xs.copy(), ys.copy()
+            cand_x[mobile_idx] = sol_x[0 : 2 * m : 2]
+            cand_y[mobile_idx] = sol_x[1 : 2 * m : 2]
+            ww, wp = _verify_true_sat_float(side, cand_x, cand_y, cs, ss)
+            if ww >= -1e-8 and wp >= -1e-8:
+                xs, ys = cand_x, cand_y
+
+    xgroups, ygroups = _extract_1d_groups_from_xy(xs, ys, mobile_idx, side)
+    xs, ys = _solve_group_polytope_float(
+        side,
+        xs,
+        ys,
+        cs,
+        ss,
+        ax_idx=mobile_idx,
+        xgroups=xgroups,
+        ygroups=ygroups,
+        mode="gravity",
+        gx=gx,
+        gy=gy,
+        pin_walls=True,
+        deadline=deadline,
+    )
+
+    # Analytic-center tie-break for any wall-free floating 1D groups (preserves all wall pins
+    # and full-side contacts while uniquely centering floating pockets between tilted barriers).
+    ac_used = False
+    xg2, yg2 = _extract_1d_groups_from_xy(xs, ys, mobile_idx, side, tol=1e-6, max_spread=1e-6)
+    has_floating = _has_wall_free_group(xs, mobile_idx, xg2, side) or _has_wall_free_group(
+        ys, mobile_idx, yg2, side
+    )
+    if has_floating and time.perf_counter() < deadline:
+        score_grav = _score_float_pose(side, xs, ys, cs, ss)
+        ac_x, ac_y = _solve_group_polytope_float(
+            side,
+            xs,
+            ys,
+            cs,
+            ss,
+            ax_idx=mobile_idx,
+            xgroups=xg2,
+            ygroups=yg2,
+            mode="analytic_center",
+            pin_walls=True,
+            deadline=deadline,
+        )
+        score_ac = _score_float_pose(side, ac_x, ac_y, cs, ss)
+        if score_ac[:4] >= score_grav[:4] and score_ac[4] >= score_grav[4]:
+            if float(np.max(np.hypot(ac_x - xs, ac_y - ys))) > 1e-9:
+                ac_used = True
+            xs, ys = ac_x, ac_y
+
+    return xs, ys, ac_used
+
+
+def cohesive_gravity_best4(
+    side: float,
+    xs0: np.ndarray,
+    ys0: np.ndarray,
+    cs0: np.ndarray,
+    ss0: np.ndarray,
+    *,
+    mobile_mask: np.ndarray,
+    deadline: float,
+    canonical_pose: flip.Pose | None = None,
+) -> tuple[flip.Pose, list[tuple[str, np.ndarray, np.ndarray, bool]]]:
+    """D4-invariant, permutation-invariant 4-corner Cohesive Gravity in canonical flip pose.
+
+    Returns `(canonical_pose, ranked_candidates)` where each candidate is
+    `(corner_name, native_xs, native_ys, analytic_center_used)` ordered best-first by
+    `(house_total, -light_axis, -staggered, -open_wall_gaps, corner_rank)`.
+    """
+    n = len(xs0)
+    pose = (
+        canonical_pose
+        if canonical_pose is not None
+        else _canonical_flip_pose(side, xs0, ys0, cs0, ss0)
+    )
+    px, py, pc, ps = _apply_pose_arrays(side, xs0, ys0, cs0, ss0, pose=pose)
+
+    # Permute into canonical geometric `(x, y)` order so LP assembly and HiGHS pivots are
+    # bit-for-bit invariant to the input witness's square index ordering.
+    geo_order = sorted(
+        range(n),
+        key=lambda i: (
+            round(float(px[i]), 5),
+            round(float(py[i]), 5),
+            float(px[i]),
+            float(py[i]),
+        ),
+    )
+    inv_order = np.empty(n, dtype=int)
+    for pos, orig in enumerate(geo_order):
+        inv_order[orig] = pos
+    order_arr = np.array(geo_order, dtype=int)
+
+    sx = px[order_arr]
+    sy = py[order_arr]
+    sc = pc[order_arr]
+    ss = ps[order_arr]
+    smask = mobile_mask[order_arr]
+    mobile_idx = np.flatnonzero(smask)
+    if len(mobile_idx) == 0:
+        return pose, []
+
+    base_score = _score_float_pose(side, sx, sy, sc, ss)
+    scored: list[tuple[tuple[int, int, int, int, int], str, np.ndarray, np.ndarray, bool]] = []
+    for rank, cname, gx, gy in COHESIVE_CORNERS:
+        if scored and time.perf_counter() >= deadline:
+            break
+        xm, ym, ac_used = _cohesive_single_corner(
+            side, sx, sy, sc, ss, mobile_idx=mobile_idx, gx=gx, gy=gy, deadline=deadline
+        )
+        ww, wp = _verify_true_sat_float(side, xm, ym, sc, ss)
+        if ww < -1e-8 or wp < -1e-8:
+            continue
+        sc_m = _score_float_pose(side, xm, ym, sc, ss)
+        # Never consider a corner that drops total contacts or raises light_axis.
+        if sc_m[0] < base_score[0] or sc_m[1] < base_score[1]:
+            continue
+        key = (sc_m[0], sc_m[1], sc_m[2], sc_m[3], rank)
+        ux = xm[inv_order]
+        uy = ym[inv_order]
+        wx, wy = _invert_pose_arrays(side, ux, uy, pose)
+        scored.append((key, cname, wx, wy, ac_used))
+
+    scored.sort(key=lambda item: item[0], reverse=True)
+    deduped: list[tuple[str, np.ndarray, np.ndarray, bool]] = []
+    for _key, cname, wx, wy, ac_used in scored:
+        if any(
+            float(np.max(np.hypot(wx - px_prev, wy - py_prev))) < 1e-7
+            for _cn, px_prev, py_prev, _ac in deduped
+        ):
+            continue
+        deduped.append((cname, wx, wy, ac_used))
+    return pose, deduped
+
+
+def _choose_feasible_snapped_cohesive(
+    ctx: _ProblemContext, held_pose: set[int]
+) -> tuple[set[int], np.ndarray, np.ndarray]:
+    """Prune genuinely wedged near-axis squares without hard `kept_rows` or tight trust caps."""
+    snapped = (ctx.cand_axis - held_pose) | (ctx.exact_axis_set - held_pose)
+    xs_arr = np.array(ctx.xs, dtype=float)
+    ys_arr = np.array(ctx.ys, dtype=float)
+    if snapped <= ctx.exact_axis_set:
+        return snapped, xs_arr, ys_arr
+
+    near_rad_deg = math.degrees(HOUSE_RULE.angle_tolerance)
+    n = len(ctx.xs)
+    for _round in range(MAX_STRAIGHTEN_ROUNDS):
+        axis_idx = sorted(snapped)
+        m = len(axis_idx)
+        if m == 0 or snapped <= ctx.exact_axis_set or time.perf_counter() >= ctx.deadline:
+            break
+        cs_trial = np.array(
+            [1.0 if i in snapped else ctx.rots_f[i][0] for i in range(n)], dtype=float
+        )
+        ss_trial = np.array(
+            [0.0 if i in snapped else ctx.rots_f[i][1] for i in range(n)], dtype=float
+        )
+        mob = np.array(axis_idx, dtype=int)
+        a_r, a_c, a_v, b_u, bounds = _build_cohesive_sep_constraints(
+            ctx.side_f,
+            xs_arr,
+            ys_arr,
+            cs_trial,
+            ss_trial,
+            mobile_idx=mob,
+            prefer_axis="none",
+            reach_pair=COHESIVE_REACH_PAIR,
+        )
+        ridx = len(b_u)
+        if ridx == 0:
+            break
+
+        # Record which squares appear in each separation row so bad rows map back to squares.
+        row_sq: list[list[int]] = [[] for _ in range(ridx)]
+        for r_i, c_i in zip(a_r, a_c, strict=True):
+            row_sq[r_i].append(axis_idx[c_i // 2])
+
+        c_el = np.zeros(2 * m + ridx)
+        c_el[2 * m :] = 1.0
+        a_el = csr_array(
+            (
+                a_v + [-1.0] * ridx,
+                (a_r + list(range(ridx)), a_c + list(range(2 * m, 2 * m + ridx))),
+            ),
+            shape=(ridx, 2 * m + ridx),
+        )
+        res = _solve_lp(
+            c_el,
+            a_el,
+            np.array(b_u, dtype=float),
+            [*bounds, *[(0.0, None)] * ridx],
+            deadline=ctx.deadline,
+        )
+        if res.x is None:
+            break
+        bad_rows = [r for r, val in enumerate(res.x[2 * m :]) if float(val) > 1e-10]
+        if not bad_rows:
+            feas_x = xs_arr.copy()
+            feas_y = ys_arr.copy()
+            feas_x[mob] = np.asarray(res.x[0 : 2 * m : 2], dtype=float)
+            feas_y[mob] = np.asarray(res.x[1 : 2 * m : 2], dtype=float)
+            ww, wp = _verify_true_sat_float(ctx.side_f, feas_x, feas_y, cs_trial, ss_trial)
+            if ww >= -1e-8 and wp >= -1e-8:
+                xs_arr, ys_arr = feas_x, feas_y
+            break
+
+        droppable: set[int] = set()
+        cluster_adj: dict[int, set[int]] = defaultdict(set)
+        for r in bad_rows:
+            sq_in_row = [
+                s for s in set(row_sq[r]) if s in snapped and s not in ctx.exact_axis_set
+            ]
+            for s in sq_in_row:
+                droppable.add(s)
+            if len(sq_in_row) >= 2:
+                first = sq_in_row[0]
+                for other in sq_in_row[1:]:
+                    cluster_adj[first].add(other)
+                    cluster_adj[other].add(first)
+
+        if not droppable:
+            snapped = snapped & ctx.exact_axis_set
+            break
+
+        visited: set[int] = set()
+        to_drop: set[int] = set()
+        for seed in sorted(droppable):
+            if seed in visited:
+                continue
+            comp: list[int] = []
+            queue: deque[int] = deque([seed])
+            visited.add(seed)
+            while queue:
+                u = queue.popleft()
+                comp.append(u)
+                for v in cluster_adj[u]:
+                    if v not in visited:
+                        visited.add(v)
+                        queue.append(v)
+            worst = max(comp, key=lambda s: ctx.tilts[s])
+            to_drop.add(worst)
+            if ctx.tilts[worst] > near_rad_deg:
+                hq: deque[int] = deque([worst])
+                while hq:
+                    u = hq.popleft()
+                    for v in ctx.contacts.house_adj.get(u, ()):
+                        if v in snapped and v not in to_drop and ctx.tilts[v] > near_rad_deg:
+                            to_drop.add(v)
+                            hq.append(v)
+        snapped -= to_drop
+
+    return snapped, xs_arr, ys_arr
+
+
+def _lift_and_repair_cohesive(
+    ctx: _ProblemContext,
+    snapped: set[int],
+    wx: np.ndarray,
+    wy: np.ndarray,
+) -> _ExactSolution:
+    """Lift a Cohesive Gravity float pose `(wx, wy)` to exact `Q` / `Q(alpha)` and repair."""
+    axis_idx = sorted(snapped)
+    a_map = {sq: k for k, sq in enumerate(axis_idx)}
+    ax_arr = np.array(axis_idx, dtype=int)
+    xgroups, ygroups = _extract_1d_groups_from_xy(
+        wx, wy, ax_arr, ctx.side_f, tol=1e-7, max_spread=1e-7
+    )
+    x_ref = [float(wx[sq]) for sq in axis_idx]
+    y_ref = [float(wy[sq]) for sq in axis_idx]
+    state = _finalize_group_state(xgroups, ygroups, x_ref, y_ref, ctx)
+
+    # Build a cohesive context centered at `(wx, wy)` with no rigid `kept_rows` so exact
+    # LP cutting planes reflect the relocated seam topology rather than the witness's old pose.
+    wx_list = [float(v) for v in wx]
+    wy_list = [float(v) for v in wy]
+    cohesive_ctx = _ProblemContext(
+        witness=ctx.witness,
+        frame=ctx.frame,
+        field=ctx.field,
+        side_exact=ctx.side_exact,
+        side_f=ctx.side_f,
+        xs=wx_list,
+        ys=wy_list,
+        rots_f=ctx.rots_f,
+        tilts=ctx.tilts,
+        exact_axis_set=ctx.exact_axis_set,
+        cand_axis=ctx.cand_axis,
+        contacts=ctx.contacts,
+        nearby=_nearby_pairs(wx_list, wy_list, 2.6),
+        trust=ctx.trust,
+        deadline=ctx.deadline,
+    )
+    cohesive_feasible = _FeasibleAxisSet(
+        snapped=snapped,
+        axis_idx=axis_idx,
+        a_map=a_map,
+        kept_rows=[],
+        a_r=[],
+        a_c=[],
+        a_v=[],
+        b_u=[],
+        bounds=[],
+    )
+
+    reverted: set[int] = set()
+    unpinned_x: set[int] = set()
+    unpinned_y: set[int] = set()
+    extra_cuts: list[tuple[dict[int, float], float]] = []
+    repair_rounds = 0
+    unpinned_walls = 0
+    splits = 0
+    exact_1d_fixes = 0
+    min_t = 0.0
+
+    x_vals = [
+        float(np.median([x_ref[k] - u for k, u in offs.items()])) for offs in state.xgroups
+    ]
+    y_vals = [
+        float(np.median([y_ref[k] - v for k, v in offs.items()])) for offs in state.ygroups
+    ]
+    centers, exact_rots, x_q, y_q = _build_exact_centers(
+        cohesive_ctx, cohesive_feasible, state, x_vals, y_vals, reverted=reverted
+    )
+    active = snapped - reverted
+
+    def _stats() -> dict[str, Any]:
+        return {
+            "repair_rounds": repair_rounds,
+            "unpinned_walls": unpinned_walls,
+            "splits": splits,
+            "exact_1d_fixes": exact_1d_fixes,
+            "reverted_squares": len(reverted),
+            "min_group_margin": min_t,
+        }
+
+    for _round in range(MAX_REPAIR_ROUNDS):
+        wall_fails, pair_fails = _fast_exact_check(
+            centers, exact_rots, ctx.side_exact, active, ctx.field
+        )
+        if not wall_fails and not pair_fails:
+            return _ExactSolution(
+                ok=True,
+                centers=centers,
+                exact_rots=exact_rots,
+                active=active,
+                state=state,
+                stats=_stats(),
+            )
+        repair_rounds += 1
+        if time.perf_counter() >= ctx.deadline:
+            break
+
+        # Step A: Exact 1D feasible-interval repair on both axes of failing groups.
+        did_1d = False
+        repaired_groups: set[tuple[int, int]] = set()
+        pinch_blockers: list[PairFailure] = []
+        pinch_seams: list[tuple[int, int, int, int]] = []
+        for i, j, _gap, normal, _reach in pair_fails:
+            nx_f, ny_f = abs(float(normal[0])), abs(float(normal[1]))
+            axis_order = (0, 1) if nx_f >= ny_f else (1, 0)
+            for sq in (i, j):
+                if sq not in active:
+                    continue
+                k = a_map[sq]
+                for ax in axis_order:
+                    gid = state.kx_grp[k] if ax == 0 else state.ky_grp[k]
+                    is_pinned = (state.x_pin[gid] if ax == 0 else state.y_pin[gid]) is not None
+                    if is_pinned or (ax, gid) in repaired_groups:
+                        continue
+                    repaired_groups.add((ax, gid))
+                    fixed, blockers, pinch_ks = _exact_1d_interval_repair(
+                        ax,
+                        gid,
+                        state,
+                        axis_idx=axis_idx,
+                        centers=centers,
+                        exact_rots=exact_rots,
+                        x_q=x_q,
+                        y_q=y_q,
+                        field=ctx.field,
+                    )
+                    if fixed:
+                        exact_1d_fixes += 1
+                        did_1d = True
+                        break
+                    pinch_blockers.extend(blockers)
+                    if pinch_ks is not None:
+                        pinch_seams.append((ax, gid, pinch_ks[0], pinch_ks[1]))
+        if did_1d:
+            wf2, pf2 = _fast_exact_check(centers, exact_rots, ctx.side_exact, active, ctx.field)
+            if not wf2 and not pf2:
+                return _ExactSolution(
+                    ok=True,
+                    centers=centers,
+                    exact_rots=exact_rots,
+                    active=active,
+                    state=state,
+                    stats=_stats(),
+                )
+            wall_fails, pair_fails = wf2, pf2
+
+        # Step B: Unpin blocking walls and solve group LP with exact cutting planes.
+        all_pairs = [*pair_fails, *pinch_blockers]
+        unpinned_here, wide_cuts, n_unpin = _make_pair_cuts(
+            all_pairs,
+            state,
+            cohesive_ctx,
+            cohesive_feasible,
+            active=active,
+            unpinned_x=unpinned_x,
+            unpinned_y=unpinned_y,
+            pad_floor=1e-8,
+        )
+        unpinned_walls += n_unpin
+        solved_cut = False
+        if unpinned_here or wide_cuts:
+            ok2, x2, y2, min_t2 = _solve_group_lp(
+                cohesive_ctx,
+                cohesive_feasible,
+                state,
+                extra_cuts + wide_cuts,
+                reverted=reverted,
+            )
+            if ok2:
+                extra_cuts = extra_cuts + wide_cuts
+                x_vals, y_vals, min_t = x2, y2, min_t2
+                solved_cut = True
+            else:
+                _, gentle_cuts, _ = _make_pair_cuts(
+                    all_pairs,
+                    state,
+                    cohesive_ctx,
+                    cohesive_feasible,
+                    active=active,
+                    unpinned_x=unpinned_x,
+                    unpinned_y=unpinned_y,
+                    pad_floor=1e-11,
+                )
+                ok3, x3, y3, min_t3 = _solve_group_lp(
+                    cohesive_ctx,
+                    cohesive_feasible,
+                    state,
+                    extra_cuts + gentle_cuts,
+                    reverted=reverted,
+                )
+                if ok3:
+                    extra_cuts = extra_cuts + gentle_cuts
+                    x_vals, y_vals, min_t = x3, y3, min_t3
+                    solved_cut = True
+                elif unpinned_here:
+                    ok4, x4, y4, min_t4 = _solve_group_lp(
+                        cohesive_ctx, cohesive_feasible, state, extra_cuts, reverted=reverted
+                    )
+                    if ok4:
+                        x_vals, y_vals, min_t = x4, y4, min_t4
+                        solved_cut = True
+        if solved_cut:
+            next_centers, next_rots, next_xq, next_yq = _build_exact_centers(
+                cohesive_ctx, cohesive_feasible, state, x_vals, y_vals, reverted=reverted
+            )
+            wf_c, pf_c = _fast_exact_check(
+                next_centers, next_rots, ctx.side_exact, active, ctx.field
+            )
+            old_sig = (len(wall_fails), [(a, b, float(g)) for a, b, g, _, _ in pair_fails])
+            new_sig = (len(wf_c), [(a, b, float(g)) for a, b, g, _, _ in pf_c])
+            made_progress = (
+                (not wf_c and not pf_c)
+                or new_sig[0] < old_sig[0]
+                or len(new_sig[1]) < len(old_sig[1])
+                or (
+                    bool(new_sig[1])
+                    and bool(old_sig[1])
+                    and min(g for _, _, g in new_sig[1])
+                    > min(g for _, _, g in old_sig[1]) + 1e-13
+                )
+            )
+            if made_progress or unpinned_here:
+                centers, exact_rots, x_q, y_q = next_centers, next_rots, next_xq, next_yq
+                continue
+
+        # Step C: Seam-split pinched group or split offending square out of its 1D groups.
+        cur_x_ref = [float(centers[sq][0]) for sq in axis_idx]
+        cur_y_ref = [float(centers[sq][1]) for sq in axis_idx]
+        did_split = False
+        for ax, gid, k_lo, k_hi in pinch_seams:
+            offs = state.xgroups[gid] if ax == 0 else state.ygroups[gid]
+            if k_lo in offs and k_hi in offs and offs[k_lo] != offs[k_hi]:
+                lo_off, hi_off = min(offs[k_lo], offs[k_hi]), max(offs[k_lo], offs[k_hi])
+                mid_cut = (lo_off + hi_off - 1) // 2
+                next_state = _split_seam_in_group(
+                    state,
+                    ax,
+                    gid,
+                    mid_cut,
+                    x_ref=cur_x_ref,
+                    y_ref=cur_y_ref,
+                    ctx=cohesive_ctx,
+                    unpinned_x=unpinned_x,
+                    unpinned_y=unpinned_y,
+                )
+                if next_state is not state:
+                    state = next_state
+                    extra_cuts = []
+                    splits += 1
+                    did_split = True
+                    break
+
+        if not did_split:
+            offending: set[int] = set(wall_fails)
+            for i, j, _gap, _normal, _reach in pair_fails:
+                if i in active:
+                    offending.add(i)
+                if j in active:
+                    offending.add(j)
+            for sq in sorted(offending):
+                k = a_map[sq]
+                p = state.kx_grp[k]
+                q = state.ky_grp[k]
+                if len(state.xgroups[p]) > 1 or len(state.ygroups[q]) > 1:
+                    unpinned_x.add(k)
+                    unpinned_y.add(k)
+                    state = _split_square_from_groups(
+                        state,
+                        k,
+                        x_ref=cur_x_ref,
+                        y_ref=cur_y_ref,
+                        ctx=cohesive_ctx,
+                        unpinned_x=unpinned_x,
+                        unpinned_y=unpinned_y,
+                    )
+                    extra_cuts = []
+                    splits += 1
+                    did_split = True
+                    break
+
+        if did_split:
+            x_vals = [
+                float(np.median([cur_x_ref[k] - u for k, u in offs.items()]))
+                for offs in state.xgroups
+            ]
+            y_vals = [
+                float(np.median([cur_y_ref[k] - v for k, v in offs.items()]))
+                for offs in state.ygroups
+            ]
+            centers, exact_rots, x_q, y_q = _build_exact_centers(
+                cohesive_ctx, cohesive_feasible, state, x_vals, y_vals, reverted=reverted
+            )
+            continue
+
+        # Step D: Singleton still collides -> revert to exact witness pose.
+        offending_singletons: set[int] = set(wall_fails)
+        for i, j, _gap, _normal, _reach in pair_fails:
+            if i in active:
+                offending_singletons.add(i)
+            if j in active:
+                offending_singletons.add(j)
+        reverted |= offending_singletons
+        active = snapped - reverted
+        extra_cuts = []
+        centers, exact_rots, x_q, y_q = _build_exact_centers(
+            cohesive_ctx, cohesive_feasible, state, x_vals, y_vals, reverted=reverted
+        )
+
+    return _ExactSolution(
+        ok=False,
+        centers=centers,
+        exact_rots=exact_rots,
+        active=active,
+        state=state,
+        stats=_stats(),
+    )
+
+
+# --------------------------------------------------------------------------------------
 # Main public entry point
 # --------------------------------------------------------------------------------------
 
@@ -2001,8 +3502,10 @@ def _build_view_document(
     *,
     block_stats: Mapping[str, Any],
     verified: bool,
+    origin_witness: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Assemble a `Witness/v2` regularized view matching the repository's view schema."""
+    origin = ctx.witness if origin_witness is None else origin_witness
     n = len(ctx.frame.centers)
     matched = [
         same.Matched(same.AXIS, None, 0)
@@ -2010,9 +3513,9 @@ def _build_view_document(
         else same.Matched(ctx.frame.rotations[i], i, 0)
         for i in range(n)
     ]
-    view_id = f"{ctx.witness['id']}-regularized"
+    view_id = f"{origin['id']}-regularized"
     document = same.same_side_witness(
-        ctx.witness,
+        origin,
         ctx.frame,
         centers,  # type: ignore[arg-type]
         matched,
@@ -2027,7 +3530,7 @@ def _build_view_document(
         "credit": CREDIT,
         "method": METHOD,
         "side_relation": "same",
-        "derived_from": ctx.witness["id"],
+        "derived_from": origin["id"],
         "exact_frame": {"kind": ctx.frame.kind, "derivation": ctx.frame.derivation},
         "straightened": straightened,
         "frozen_tilted": True,
@@ -2037,15 +3540,255 @@ def _build_view_document(
     return document
 
 
-def _search_admitted_candidate(
+def _hold_targets_for_regressions(
+    regs: Sequence[Mapping[str, Any]],
+    contacts: _WitnessContacts,
+    after_partners: Mapping[str, Sequence[Sequence[str]]],
+    active: set[int],
+    held_pose: set[int],
+) -> set[int]:
+    newly_held: set[int] = set()
+    for reg in regs:
+        sq_idx = int(reg["square"])
+        rule_name = str(reg["rule"])
+        lost = set(contacts.partners[rule_name][sq_idx]) - set(
+            after_partners[rule_name][sq_idx]
+        )
+        hold_targets: list[int] = []
+        for partner_id in lost:
+            p_idx = contacts.id_to_index.get(partner_id)
+            if p_idx is not None and p_idx in active:
+                hold_targets.append(p_idx)
+        if sq_idx in active:
+            hold_targets.append(sq_idx)
+        for target in hold_targets:
+            if target not in held_pose:
+                newly_held.add(target)
+                break
+    return newly_held
+
+
+def _judge_and_check_row7(
+    candidate: Mapping[str, Any],
+    ctx: _ProblemContext,
+    before_summary: _DrawingSummary,
+    *,
+    house_verified: bool,
+    origin_contacts: _WitnessContacts | None = None,
+    origin_summary: _DrawingSummary | None = None,
+    origin_verified: bool = True,
+) -> tuple[
+    _DrawingSummary,
+    improvement_rule.Judgement,
+    list[dict[str, Any]],
+    list[dict[str, Any]],
+]:
+    """Measure `candidate`, judge under `improvement_rule`, and apply Policy Row 7."""
+    ids = [sq["id"] for sq in ctx.witness["squares"]]
+    after_summary = _measure_drawing(candidate)
+    gains, worse = improvement_rule.compare(after_summary.measures, before_summary.measures)
+    judgement = improvement_rule.judge(
+        gains,
+        worse,
+        smaller=False,
+        larger=False,
+        exact_gain=not house_verified,
+    )
+    regs = driver.regressions(ctx.contacts.partners, after_summary.partners, ids)
+    disallowed = improvement_rule.disallowed_row7_regressions(
+        regs, before_summary.measures, after_summary.measures, judgement
+    )
+    if origin_contacts is not None and origin_summary is not None:
+        o_gains, o_worse = improvement_rule.compare(
+            after_summary.measures, origin_summary.measures
+        )
+        o_judge = improvement_rule.judge(
+            o_gains,
+            o_worse,
+            smaller=False,
+            larger=False,
+            exact_gain=not origin_verified,
+        )
+        o_regs = driver.regressions(origin_contacts.partners, after_summary.partners, ids)
+        o_disallowed = improvement_rule.disallowed_row7_regressions(
+            o_regs, origin_summary.measures, after_summary.measures, o_judge
+        )
+        if not o_judge.improves:
+            return after_summary, o_judge, regs, [*disallowed, *o_disallowed]
+        if o_disallowed:
+            return after_summary, judgement, regs, [*disallowed, *o_disallowed]
+    return after_summary, judgement, regs, disallowed
+
+
+def _search_cohesive_candidate(
     ctx: _ProblemContext,
     before_summary: _DrawingSummary,
     *,
     house_verified: bool,
     report: dict[str, Any],
+    origin_witness: Mapping[str, Any] | None = None,
+    origin_contacts: _WitnessContacts | None = None,
+    origin_summary: _DrawingSummary | None = None,
+    origin_verified: bool = True,
 ) -> tuple[dict[str, Any] | None, str | None, str]:
-    """Run placement + exact repair + Policy Row 7 non-regression loop."""
-    ids = [sq["id"] for sq in ctx.witness["squares"]]
+    """Primary Cohesive Gravity search with 4-corner selection and Row 7 seam gate."""
+    n = len(ctx.frame.centers)
+    held_pose: set[int] = set()
+    last_status: str | None = "no-improvement"
+    last_reason = "no improving cohesive candidate"
+
+    for non_reg_round in range(1, 4):
+        if time.perf_counter() >= ctx.deadline:
+            return None, "refused", "time limit exceeded"
+
+        snapped, xs_start, ys_start = _choose_feasible_snapped_cohesive(ctx, held_pose)
+        if not snapped:
+            return None, "no-change", "no movable axis squares after holding"
+
+        cs_start = np.array(
+            [1.0 if i in snapped else ctx.rots_f[i][0] for i in range(n)], dtype=float
+        )
+        ss_start = np.array(
+            [0.0 if i in snapped else ctx.rots_f[i][1] for i in range(n)], dtype=float
+        )
+        mobile_mask = np.array([i in snapped for i in range(n)], dtype=bool)
+        canonical_pose, candidates = cohesive_gravity_best4(
+            ctx.side_f,
+            xs_start,
+            ys_start,
+            cs_start,
+            ss_start,
+            mobile_mask=mobile_mask,
+            deadline=ctx.deadline,
+        )
+        if not candidates:
+            return None, "no-change", "no feasible cohesive gravity pose"
+
+        first_disallowed: list[dict[str, Any]] = []
+        first_active: set[int] = set()
+        first_after_partners: dict[str, list[list[str]]] | None = None
+
+        for cname, wx, wy, ac_used in candidates:
+            if time.perf_counter() >= ctx.deadline:
+                break
+            exact_sol = _lift_and_repair_cohesive(ctx, snapped, wx, wy)
+            if not exact_sol.ok:
+                report["repair"] = exact_sol.stats
+                last_status, last_reason = "refused", "exact-repair-incomplete"
+                continue
+
+            max_digits = _max_literal_digits(exact_sol.centers)
+            if max_digits > MAX_LITERAL_DIGITS:
+                last_status = "refused"
+                last_reason = (
+                    f"literal-too-large: {max_digits} digits exceeds {MAX_LITERAL_DIGITS}"
+                )
+                continue
+
+            changed_squares = sum(
+                1
+                for i in range(n)
+                if (
+                    not scalars.equal(exact_sol.centers[i][0], ctx.frame.centers[i][0])
+                    or not scalars.equal(exact_sol.centers[i][1], ctx.frame.centers[i][1])
+                    or (i in exact_sol.active and i not in ctx.exact_axis_set)
+                )
+            )
+            if changed_squares == 0:
+                last_status, last_reason = "no-change", "no squares moved or straightened"
+                continue
+
+            block_stats = {
+                "mode": "cohesive-gravity",
+                "corner": cname,
+                "canonical_pose": canonical_pose.record(),
+                "analytic_center_tiebreak": ac_used,
+                "x_groups": len(exact_sol.state.xgroups),
+                "y_groups": len(exact_sol.state.ygroups),
+                "x_wall_pins": sum(1 for p in exact_sol.state.x_pin if p is not None),
+                "y_wall_pins": sum(1 for q in exact_sol.state.y_pin if q is not None),
+                "active_axis_squares": len(exact_sol.active),
+                "changed_squares": changed_squares,
+                "max_literal_digits": max_digits,
+                "non_regression_rounds": non_reg_round,
+                **exact_sol.stats,
+            }
+            candidate = _build_view_document(
+                ctx,
+                exact_sol.centers,
+                exact_sol.active,
+                block_stats=block_stats,
+                verified=True,
+                origin_witness=origin_witness,
+            )
+            after_summary, judgement, regs, disallowed = _judge_and_check_row7(
+                candidate,
+                ctx,
+                before_summary,
+                house_verified=house_verified,
+                origin_contacts=origin_contacts,
+                origin_summary=origin_summary,
+                origin_verified=origin_verified,
+            )
+            if not disallowed and judgement.improves:
+                report["blocks"] = block_stats
+                report["after"] = {
+                    "measures": after_summary.measures,
+                    "house_histogram": after_summary.house_histogram,
+                    "stage_histogram": after_summary.stage_histogram,
+                }
+                report["improvement"] = {
+                    "better": list(judgement.better),
+                    "worse": list(judgement.worse),
+                    "per_square_regressions": 0,
+                    "admitted_seam_relocations": len(regs),
+                    "seam_relocation_admitted": improvement_rule.seam_relocation_admitted(
+                        regs, before_summary.measures, after_summary.measures, judgement
+                    ),
+                    "improves": True,
+                    "reason": "",
+                }
+                return candidate, None, ""
+            if disallowed and not first_disallowed:
+                first_disallowed = disallowed
+                first_active = exact_sol.active
+                first_after_partners = after_summary.partners
+                last_status = "refused"
+                last_reason = f"Policy Row 7: {len(disallowed)} disallowed contact regressions"
+            elif not judgement.improves:
+                last_status = "no-improvement"
+                last_reason = judgement.reason or "no gain"
+
+        if first_disallowed and first_after_partners is not None:
+            newly_held = _hold_targets_for_regressions(
+                first_disallowed,
+                ctx.contacts,
+                first_after_partners,
+                first_active,
+                held_pose,
+            )
+            if not newly_held:
+                report["regressions"] = first_disallowed[:16]
+                break
+            held_pose |= newly_held
+            continue
+        break
+
+    return None, last_status, last_reason
+
+
+def _search_rigid_fallback_candidate(
+    ctx: _ProblemContext,
+    before_summary: _DrawingSummary,
+    *,
+    house_verified: bool,
+    report: dict[str, Any],
+    origin_witness: Mapping[str, Any] | None = None,
+    origin_contacts: _WitnessContacts | None = None,
+    origin_summary: _DrawingSummary | None = None,
+    origin_verified: bool = True,
+) -> tuple[dict[str, Any] | None, str | None, str]:
+    """Rigid kept-contact fallback (`regularize_grid_blocks/1` mode) + Row 7 gate."""
     n = len(ctx.frame.centers)
     held_pose: set[int] = set()
     outcome: tuple[dict[str, Any] | None, str | None, str] = (
@@ -2097,11 +3840,12 @@ def _search_admitted_candidate(
                 or (i in exact_sol.active and i not in ctx.exact_axis_set)
             )
         )
-        if changed_squares == 0 and house_verified:
+        if changed_squares == 0:
             outcome = (None, "no-change", "no squares moved or straightened")
             break
 
         block_stats = {
+            "mode": "rigid-fallback",
             "x_groups": len(exact_sol.state.xgroups),
             "y_groups": len(exact_sol.state.ygroups),
             "x_wall_pins": sum(1 for p in exact_sol.state.x_pin if p is not None),
@@ -2118,47 +3862,32 @@ def _search_admitted_candidate(
             exact_sol.active,
             block_stats=block_stats,
             verified=True,
+            origin_witness=origin_witness,
         )
-        after_summary = _measure_drawing(candidate)
-        regs = driver.regressions(ctx.contacts.partners, after_summary.partners, ids)
-        if regs:
-            newly_held: set[int] = set()
-            for reg in regs:
-                sq_idx = int(reg["square"])
-                rule_name = str(reg["rule"])
-                lost = set(ctx.contacts.partners[rule_name][sq_idx]) - set(
-                    after_summary.partners[rule_name][sq_idx]
-                )
-                hold_targets: list[int] = []
-                for partner_id in lost:
-                    p_idx = ctx.contacts.id_to_index.get(partner_id)
-                    if p_idx is not None and p_idx in exact_sol.active:
-                        hold_targets.append(p_idx)
-                if sq_idx in exact_sol.active:
-                    hold_targets.append(sq_idx)
-                for target in hold_targets:
-                    if target not in held_pose:
-                        newly_held.add(target)
-                        break
+        after_summary, judgement, regs, disallowed = _judge_and_check_row7(
+            candidate,
+            ctx,
+            before_summary,
+            house_verified=house_verified,
+            origin_contacts=origin_contacts,
+            origin_summary=origin_summary,
+            origin_verified=origin_verified,
+        )
+        if disallowed:
+            newly_held = _hold_targets_for_regressions(
+                disallowed, ctx.contacts, after_summary.partners, exact_sol.active, held_pose
+            )
             if not newly_held:
-                report["regressions"] = regs[:16]
+                report["regressions"] = disallowed[:16]
                 outcome = (
                     None,
                     "refused",
-                    f"Policy Row 7: {len(regs)} unresolvable contact regressions",
+                    f"Policy Row 7: {len(disallowed)} unresolvable contact regressions",
                 )
                 break
             held_pose |= newly_held
             continue
 
-        gains, worse = improvement_rule.compare(after_summary.measures, before_summary.measures)
-        judgement = improvement_rule.judge(
-            gains,
-            worse,
-            smaller=False,
-            larger=False,
-            exact_gain=not house_verified,
-        )
         report["blocks"] = block_stats
         report["after"] = {
             "measures": after_summary.measures,
@@ -2169,6 +3898,10 @@ def _search_admitted_candidate(
             "better": list(judgement.better),
             "worse": list(judgement.worse),
             "per_square_regressions": 0,
+            "admitted_seam_relocations": len(regs),
+            "seam_relocation_admitted": improvement_rule.seam_relocation_admitted(
+                regs, before_summary.measures, after_summary.measures, judgement
+            ),
             "improves": judgement.improves,
             "reason": judgement.reason,
         }
@@ -2182,18 +3915,68 @@ def _search_admitted_candidate(
     return outcome
 
 
+def _search_admitted_candidate(
+    ctx: _ProblemContext,
+    before_summary: _DrawingSummary,
+    *,
+    house_verified: bool,
+    report: dict[str, Any],
+    origin_witness: Mapping[str, Any] | None = None,
+    origin_contacts: _WitnessContacts | None = None,
+    origin_summary: _DrawingSummary | None = None,
+    origin_verified: bool = True,
+) -> tuple[dict[str, Any] | None, str | None, str]:
+    """Run Cohesive Gravity primary search, falling back to rigid kept-contact mode."""
+    candidate, fail_status, fail_reason = _search_cohesive_candidate(
+        ctx,
+        before_summary,
+        house_verified=house_verified,
+        report=report,
+        origin_witness=origin_witness,
+        origin_contacts=origin_contacts,
+        origin_summary=origin_summary,
+        origin_verified=origin_verified,
+    )
+    if candidate is not None:
+        return candidate, None, ""
+    if fail_status == "no-change" and not (ctx.cand_axis - ctx.exact_axis_set):
+        return None, fail_status, fail_reason
+    if time.perf_counter() >= ctx.deadline:
+        return None, fail_status, fail_reason
+
+    fallback, fb_status, fb_reason = _search_rigid_fallback_candidate(
+        ctx,
+        before_summary,
+        house_verified=house_verified,
+        report=report,
+        origin_witness=origin_witness,
+        origin_contacts=origin_contacts,
+        origin_summary=origin_summary,
+        origin_verified=origin_verified,
+    )
+    if fallback is not None:
+        return fallback, None, ""
+    return None, fail_status or fb_status, fail_reason or fb_reason
+
+
 def regularize(
     witness: Mapping[str, Any],
     *,
     near_axis_degrees: float = NEAR_AXIS_DEGREES,
     trust: float = TRUST,
     time_limit: float = TIME_LIMIT,
+    source_witness: Mapping[str, Any] | None = None,
 ) -> tuple[dict[str, Any] | None, dict[str, Any]]:
-    """Regularize a witness's grid blocks at `s_W` with exact verification and strict admission.
+    """Regularize a witness's grid blocks at `s_W` with Cohesive Gravity and exact verification.
+
+    When `source_witness` is supplied (for refining an already-regularized view), geometry
+    starts from `witness` while view metadata (`id`, `derived_from`, `source`, `claim`)
+    tracks `source_witness` and strict improvement + Policy Row 7 seam-relocation admission
+    are enforced against BOTH `witness` and `source_witness`.
 
     Returns `(view_dict, report_dict)` where `view_dict` is a fully schema-validated,
-    two-route exact-verified `Witness/v2` dictionary that strictly improves on `witness`
-    under `devtools.improvement_rule` with zero Policy Row 7 per-square contact regressions,
+    two-route exact-verified `Witness/v2` dictionary that strictly improves under
+    `devtools.improvement_rule` with zero disallowed Policy Row 7 regressions,
     or `(None, report_dict)` if no improving exact view is produced.
     """
     if not (math.isfinite(near_axis_degrees) and near_axis_degrees > 0.0):
@@ -2203,15 +3986,18 @@ def regularize(
     if not (math.isfinite(time_limit) and time_limit > 0.0):
         raise GridBlocksError(f"time_limit must be positive: {time_limit}")
 
+    origin = witness if source_witness is None else source_witness
     started = time.perf_counter()
     report: dict[str, Any] = {
         "generator": ALGORITHM,
         "n": int(witness["n"]),
-        "witness_id": str(witness["id"]),
+        "witness_id": str(origin["id"]),
         "settings": {
             "near_axis_degrees": near_axis_degrees,
             "trust": trust,
             "time_limit": time_limit,
+            "edge_tol": COHESIVE_EDGE_TOL,
+            "gravity_weight": COHESIVE_GRAVITY_WEIGHT,
         },
         "status": "refused",
         "refusal": None,
@@ -2262,8 +4048,25 @@ def regularize(
     }
     house_verified = (witness.get("claim") or {}).get("coordinate_provenance") == "verified"
 
+    origin_contacts: _WitnessContacts | None = None
+    origin_summary: _DrawingSummary | None = None
+    origin_verified = True
+    if source_witness is not None:
+        origin_contacts = _extract_witness_contacts(source_witness)
+        origin_summary = _measure_drawing(source_witness, partners=origin_contacts.partners)
+        origin_verified = (source_witness.get("claim") or {}).get(
+            "coordinate_provenance"
+        ) == "verified"
+
     candidate, fail_status, fail_reason = _search_admitted_candidate(
-        ctx, before_summary, house_verified=house_verified, report=report
+        ctx,
+        before_summary,
+        house_verified=house_verified,
+        report=report,
+        origin_witness=source_witness,
+        origin_contacts=origin_contacts,
+        origin_summary=origin_summary,
+        origin_verified=origin_verified,
     )
     if candidate is None:
         report["status"] = fail_status or "refused"
@@ -2304,6 +4107,337 @@ def regularize(
 
 
 # --------------------------------------------------------------------------------------
+# Atlas admission for n = 1..324
+# --------------------------------------------------------------------------------------
+
+
+def _atlas_default_candidates(root: Path = REPO) -> list[int]:
+    """Return all atlas counts whose currently drawn default picture has uneven/light/near."""
+    defaults_path = root / "packing/atlas/known-best/default-drawings.json"
+    states = json.loads(defaults_path.read_text(encoding="utf-8")).get("states") or []
+    counts: list[int] = []
+    for state in states:
+        measures = state.get("measures") or {}
+        if (
+            int(measures.get("uneven_axis") or 0) > 0
+            or int(measures.get("light_axis") or 0) > 0
+            or int(measures.get("near_axis") or 0) > 0
+        ):
+            counts.append(int(state["n"]))
+    return sorted(counts)
+
+
+def _evaluate_atlas_count(
+    task: tuple[int, str, float, float, float, Path],
+) -> tuple[int, driver.Admitted | None, dict[str, Any]]:
+    """Run Cohesive Gravity on one 1..324 atlas count and build `driver.Admitted` if won."""
+    from devtools import regularize_axis_components as axis  # noqa: PLC0415
+    from devtools import regularize_grid_slack as grid  # noqa: PLC0415
+
+    n, run_id, near_axis_degrees, trust, time_limit, root = task
+    house_path = root / f"packing/witnesses/known-best/n-{n:03d}.yaml"
+    data = house_path.read_bytes()
+    house: dict[str, Any] = load_yaml(data.decode("utf-8"))["witness"]
+
+    index = json.loads((root / driver.LAYER_INDEX_PATH).read_text(encoding="utf-8"))
+    entry = next((row for row in index["entries"] if int(row["n"]) == n), None)
+    if entry is not None and entry.get("review") is not None:
+        return (
+            n,
+            None,
+            {
+                "generator": ALGORITHM,
+                "n": n,
+                "status": "no-change",
+                "refusal": "owner review record holds current view (reviews.yaml)",
+                "seconds": {"total": 0.0},
+                "from_current": True,
+            },
+        )
+    defaults = json.loads(
+        (root / "packing/atlas/known-best/default-drawings.json").read_text(encoding="utf-8")
+    )
+    state_entry = next((row for row in defaults["states"] if int(row["n"]) == n), None)
+    draws_view = (
+        state_entry is not None
+        and state_entry.get("drawn") == "view"
+        and entry is not None
+        and entry.get("status") == "regularized"
+        and bool(entry.get("view"))
+    )
+
+    start_witness = house
+    source_witness: Mapping[str, Any] | None = None
+    if draws_view and entry is not None:
+        view_file = root / str(entry["view"]["path"])
+        if view_file.is_file():
+            current_view: dict[str, Any] = load_yaml(
+                gzip.decompress(view_file.read_bytes()).decode("utf-8")
+            )["witness"]
+            # Only refine an existing view when it sits at the witness's exact side.
+            if entry.get("side", {}).get("relation") in (None, "same"):
+                start_witness = current_view
+                source_witness = house
+
+    view, report = regularize(
+        start_witness,
+        near_axis_degrees=near_axis_degrees,
+        trust=trust,
+        time_limit=time_limit,
+        source_witness=source_witness,
+    )
+    report["from_current"] = source_witness is not None
+    if view is None:
+        return n, None, report
+
+    side_exact = scalars.parse(view["side"], scalars.field_of(view))
+    printed = grid.own_side(house)
+    facts = driver.case_facts(n)
+    bound = driver.verified_bound(facts)
+    relation = driver.side_relation(side_exact, printed, driver.upper_bound(facts))
+    bound_refusal: str | None = None
+    if bound is not None:
+        cmp_bound = bound.compare(side_exact)
+        if cmp_bound is None:
+            bound_refusal = f"unreadable bound U: {bound.unread}"
+        elif cmp_bound < 0:
+            bound_refusal = "row 3: view side below verified upper bound U"
+        elif cmp_bound > 0 and n not in axis.ABOVE_U:
+            bound_refusal = "row 4: view side above verified upper bound U"
+    if bound_refusal is None and relation not in {"same", "bound"}:
+        bound_refusal = f"row 4: unsupported side relation {relation!r}"
+    if bound_refusal is not None:
+        report["status"] = "refused"
+        report["refusal"] = bound_refusal
+        return n, None, report
+
+    frame = driver.source_frame(house)
+    m_side, m_placements = driver.measured_geometry(view)
+    ref_side = frame.side if frame.side is not None else Fraction(frame.side_text)
+    raw_ident = driver.identity(
+        (m_side, m_placements), (ref_side, frame.placements), (), "witness"
+    )
+    ident_fields = axis.measured_identity(house, view)
+    identity: dict[str, Any] = {
+        "basis": "measured",
+        "measured_in": driver.LAYER_INDEX_PATH,
+        **ident_fields,
+    }
+
+    before_partners = driver.contact_partners(house)
+    after_partners = driver.contact_partners(view)
+    contacts = {
+        rule: {
+            "before": driver.histogram(before_partners[rule]),
+            "after": driver.histogram(after_partners[rule]),
+        }
+        for rule in ("house", "stage")
+    }
+
+    imp = report.get("improvement") or {}
+    admitted_seams = int(imp.get("admitted_seam_relocations") or 0)
+    reason = (
+        f"every admission condition holds (Policy Row 7 seam-relocation amendment "
+        f"admitted {admitted_seams} single-step non-light drop"
+        f"{'' if admitted_seams == 1 else 's'})"
+        if admitted_seams > 0
+        else "every admission condition holds"
+    )
+    regularization: dict[str, Any] = {
+        "n": n,
+        "of_witness": str(house["id"]),
+        "provenance": driver.packing_credit(
+            facts, (house.get("source") or {}).get("key"), relation
+        ),
+        "by": "project",
+        "method": METHOD,
+        "side": "same" if relation == "same" else "solved",
+        "identity": identity,
+    }
+    routes = report.get("routes") or {}
+    provenance = {
+        "generator": ALGORITHM,
+        "from_current": source_witness is not None,
+        "mode": (report.get("blocks") or {}).get("mode", "cohesive-gravity"),
+        "selected_corner": (report.get("blocks") or {}).get("corner"),
+        "seam_relocation_admitted": bool(imp.get("seam_relocation_admitted")),
+        "admitted_seam_relocations": admitted_seams,
+        "max_literal_digits": (report.get("blocks") or {}).get("max_literal_digits"),
+    }
+    view_minus_reported = (
+        "0.000e+00"
+        if printed is not None and scalars.equal(side_exact, printed)
+        else (f"{float(side_exact) - float(printed):.3e}" if printed is not None else "-")
+    )
+    admitted = driver.Admitted(
+        n=n,
+        generator=ALGORITHM,
+        run={"id": run_id, "output": "same"},
+        source={
+            "witness": f"packing/witnesses/known-best/n-{n:03d}.yaml",
+            "id": str(house["id"]),
+            "scalar_kind": str(house["scalar"]["kind"]),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        },
+        side={
+            "reported": str(house["side"]),
+            "view": str(view["side"]),
+            "relation": relation,
+            "view_minus_reported": view_minus_reported,
+            "view_minus_verified_upper_bound": (
+                f"{bound.difference(side_exact):.3e}" if bound is not None else None
+            ),
+        },
+        view=dict(view),
+        provenance=provenance,
+        routes={
+            "repository_verifier": bool((routes.get("exact_verify") or {}).get("passed")),
+            "independent_checker": bool((routes.get("independent") or {}).get("passed")),
+        },
+        decision={"row": 10, "decision": "admit", "reason": reason},
+        measured={
+            "identity_by": (
+                f"{driver.IDENTITY_BY}, in devtools.regularize_grid_blocks, "
+                "measured against this checkout's witness"
+            ),
+            "shades_by": (
+                f"{driver.SHADES_BY}, in devtools.regularize_grid_blocks, "
+                "measured against this checkout's witness"
+            ),
+            "contacts": contacts,
+            "symmetry": int(raw_ident.get("symmetry") or 0),
+            "regressions": 0,
+            "level": None,
+            "groups": [],
+        },
+        regularization=regularization,
+        house_after=list(contacts["house"]["after"]),
+    )
+    return n, admitted, report
+
+
+def admit_atlas(
+    counts: Sequence[int] | None = None,
+    *,
+    run_id: str | None = None,
+    near_axis_degrees: float = NEAR_AXIS_DEGREES,
+    trust: float = TRUST,
+    time_limit: float = TIME_LIMIT,
+    workers: int = 1,
+    dry_run: bool = False,
+    root: Path = REPO,
+) -> dict[str, Any]:
+    """Run `regularize_grid_blocks/2` over `1..324` atlas counts and admit strict winners."""
+    selected = (
+        sorted(set(counts)) if counts is not None else _atlas_default_candidates(root=root)
+    )
+    chosen_run_id = run_id or f"grid-blocks-v2-{datetime.now(UTC).date().isoformat()}"
+    started = time.perf_counter()
+    tasks = [(n, chosen_run_id, near_axis_degrees, trust, time_limit, root) for n in selected]
+    results: list[tuple[int, driver.Admitted | None, dict[str, Any]]] = []
+    if workers > 1 and len(tasks) > 1:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            futures = [pool.submit(_evaluate_atlas_count, task) for task in tasks]
+            results = [future.result() for future in as_completed(futures)]
+    else:
+        results = [_evaluate_atlas_count(task) for task in tasks]
+    results.sort(key=lambda item: item[0])
+    wall_seconds = time.perf_counter() - started
+    cpu_seconds = sum(
+        float((rep.get("seconds") or {}).get("total") or 0.0) for _n, _adm, rep in results
+    )
+
+    admitted_list = [adm for _n, adm, _rep in results if adm is not None]
+    decisions: dict[str, int] = {}
+    per_count: list[dict[str, Any]] = []
+    for n, adm, rep in results:
+        label = "admit" if adm is not None else str(rep.get("status") or "refused")
+        decisions[label] = decisions.get(label, 0) + 1
+        entry_summary: dict[str, Any] = {
+            "n": n,
+            "status": label,
+            "from_current": bool(rep.get("from_current")),
+            "seconds": (rep.get("seconds") or {}).get("total"),
+            "refusal": rep.get("refusal"),
+        }
+        if adm is not None:
+            before_m = (rep.get("before") or {}).get("measures") or {}
+            after_m = (rep.get("after") or {}).get("measures") or {}
+            entry_summary["before"] = before_m
+            entry_summary["after"] = after_m
+            entry_summary["better"] = (rep.get("improvement") or {}).get("better")
+            entry_summary["admitted_seam_relocations"] = (rep.get("improvement") or {}).get(
+                "admitted_seam_relocations", 0
+            )
+            entry_summary["corner"] = (rep.get("blocks") or {}).get("corner")
+            entry_summary["digits"] = (rep.get("blocks") or {}).get("max_literal_digits")
+        per_count.append(entry_summary)
+
+    write_summary: dict[str, Any] = {
+        "written": [],
+        "kept_current": [],
+        "kept_why": {},
+        "excluded": [],
+    }
+    if admitted_list and not dry_run:
+        gen_block = {
+            "tool": "packing/devtools/regularize_grid_blocks.py",
+            "generated_by": (
+                "python -m devtools.regularize_grid_blocks --admit-atlas --n N ... "
+                "--run-id RUN_ID"
+            ),
+            "method": METHOD,
+            "credit": CREDIT,
+            "settings": {
+                "near_axis_degrees": near_axis_degrees,
+                "trust": trust,
+                "time_limit": time_limit,
+                "edge_tol": COHESIVE_EDGE_TOL,
+                "wall_tol": COHESIVE_WALL_TOL,
+                "gravity_weight": COHESIVE_GRAVITY_WEIGHT,
+            },
+        }
+        run_block = {
+            "id": chosen_run_id,
+            "generator": ALGORITHM,
+            "finished": datetime.now(UTC).date().isoformat(),
+            "parameters": {
+                "near_axis_degrees": near_axis_degrees,
+                "trust": trust,
+                "time_limit": time_limit,
+                "edge_tol": COHESIVE_EDGE_TOL,
+                "wall_tol": COHESIVE_WALL_TOL,
+                "gravity_weight": COHESIVE_GRAVITY_WEIGHT,
+                "from_current": True,
+            },
+            "counts": len(selected),
+            "decisions": dict(sorted(decisions.items())),
+            "cost": {
+                "cpu_seconds": round(cpu_seconds, 2),
+                "wall_seconds": round(wall_seconds, 2),
+                "workers": workers,
+            },
+        }
+        write_summary = driver.admit_views(
+            admitted_list, root, generators={ALGORITHM: gen_block}, runs=[run_block]
+        )
+
+    return {
+        "generator": ALGORITHM,
+        "run_id": chosen_run_id,
+        "evaluated": len(selected),
+        "admitted_candidates": [adm.n for adm in admitted_list],
+        "decisions": dict(sorted(decisions.items())),
+        "wall_seconds": round(wall_seconds, 2),
+        "cpu_seconds": round(cpu_seconds, 2),
+        "workers": workers,
+        "dry_run": dry_run,
+        "write": write_summary,
+        "counts": per_count,
+    }
+
+
+# --------------------------------------------------------------------------------------
 # Command line
 # --------------------------------------------------------------------------------------
 
@@ -2320,8 +4454,21 @@ def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         description="Regularize a witness's grid blocks at s_W with exact verification."
     )
-    p.add_argument("witness", type=Path, help="source Witness/v2 YAML file")
+    p.add_argument("witness", nargs="?", type=Path, help="source Witness/v2 YAML file")
     p.add_argument("--output", type=Path, help="where to write the regularized Witness/v2 YAML")
+    p.add_argument(
+        "--admit-atlas",
+        action="store_true",
+        help="run over 1..324 atlas counts and admit strict winners into the regularized layer",
+    )
+    p.add_argument(
+        "--n", type=int, nargs="+", help="atlas counts to evaluate with --admit-atlas"
+    )
+    p.add_argument("--run-id", type=str, help="run id recorded in index.json for --admit-atlas")
+    p.add_argument("--workers", type=int, default=1, help="worker processes for --admit-atlas")
+    p.add_argument(
+        "--dry-run", action="store_true", help="evaluate --admit-atlas without writing files"
+    )
     p.add_argument("--near-axis-degrees", type=float, default=NEAR_AXIS_DEGREES)
     p.add_argument("--trust", type=float, default=TRUST)
     p.add_argument("--time-limit", type=float, default=TIME_LIMIT)
@@ -2331,6 +4478,39 @@ def _parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.admit_atlas:
+        summary = admit_atlas(
+            args.n,
+            run_id=args.run_id,
+            near_axis_degrees=args.near_axis_degrees,
+            trust=args.trust,
+            time_limit=args.time_limit,
+            workers=max(1, args.workers),
+            dry_run=args.dry_run,
+        )
+        if args.json:
+            print(json.dumps(summary, indent=2, default=str))
+        else:
+            print(
+                f"{ALGORITHM} --admit-atlas: evaluated={summary['evaluated']} "
+                f"admitted={len(summary['admitted_candidates'])} "
+                f"written={summary['write']['written']} "
+                f"wall={summary['wall_seconds']}s cpu={summary['cpu_seconds']}s"
+            )
+            for row in summary["counts"]:
+                if row["status"] == "admit":
+                    b, a = row["before"], row["after"]
+                    print(
+                        f"  n={row['n']:3d}: house {b['house_total']}->{a['house_total']} "
+                        f"stage {b['stage_total']}->{a['stage_total']} "
+                        f"light {b['light_axis']}->{a['light_axis']} "
+                        f"uneven {b['uneven_axis']}->{a['uneven_axis']} "
+                        f"seams={row['admitted_seam_relocations']} "
+                        f"corner={row['corner']} digits={row['digits']} ({row['seconds']}s)"
+                    )
+        return 0
+    if args.witness is None:
+        raise GridBlocksError("provide a WITNESS path or pass --admit-atlas")
     witness = load_witness(args.witness, fallback_schema=WITNESS_SCHEMA)
     view, report = regularize(
         witness,
