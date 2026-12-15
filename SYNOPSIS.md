@@ -2068,6 +2068,7 @@ case or experiment separately.
 | [Stage 4 Review: Joost de Winter’s Exact Minimal Side Polynomials and $S_d$ Galois Certificates for $n = 206, 240$, and $292$ (#1247)](docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md) | dated review record | record | retained | — |
 | [Stage 4 Review: Joost de Winter’s Exact Minimal Side Polynomials and $S_d$ Galois Certificates for $n = 71, 273, 304$, and $308$ (#1248)](docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md) | dated review record | record | retained | — |
 | [Joost de Winter’s 220 Strict Lower Bounds Below 325 (#1246): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md) | dated review record | record | retained | — |
+| [DrTorkal’s Candidate Proof That Seventeen Unit Squares Need Bidwell’s Side and Form a Closed Six-Ball of Optima (#1253): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |

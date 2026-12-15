@@ -1,0 +1,288 @@
+{
+  "polynomial_source": "packing/frontier/n-017.md",
+  "polynomial_desc": [
+    4775,
+    -190430,
+    3501307,
+    -39318012,
+    300416928,
+    -1640654808,
+    6502333062,
+    -18310153596,
+    32970034584,
+    -18522084588,
+    -93528282146,
+    350268230564,
+    -662986732745,
+    808819596154,
+    -660388959899,
+    358189195800,
+    -126167814419,
+    26662976550,
+    -2631254953
+  ],
+  "galois": {
+    "degree": 18,
+    "prime_limit": 5000,
+    "certified_irreducible_over_Q": true,
+    "certified_galois_S_n": true,
+    "not_solvable_by_radicals": true,
+    "witness_n_cycle": {
+      "p": 7,
+      "degrees": [
+        18
+      ]
+    },
+    "witness_1_and_n_minus_1": {
+      "p": 109,
+      "degrees": [
+        1,
+        17
+      ]
+    },
+    "witness_transposition_from_cycle": {
+      "p": 37,
+      "degrees": [
+        2,
+        5,
+        11
+      ],
+      "odd_lcm": 55
+    },
+    "sample_unramified_factorizations": [
+      {
+        "p": 3,
+        "degrees": [
+          5,
+          13
+        ]
+      },
+      {
+        "p": 7,
+        "degrees": [
+          18
+        ]
+      },
+      {
+        "p": 11,
+        "degrees": [
+          6,
+          12
+        ]
+      },
+      {
+        "p": 13,
+        "degrees": [
+          2,
+          2,
+          3,
+          4,
+          7
+        ]
+      },
+      {
+        "p": 17,
+        "degrees": [
+          7,
+          11
+        ]
+      },
+      {
+        "p": 19,
+        "degrees": [
+          1,
+          8,
+          9
+        ]
+      },
+      {
+        "p": 23,
+        "degrees": [
+          4,
+          14
+        ]
+      },
+      {
+        "p": 29,
+        "degrees": [
+          2,
+          2,
+          14
+        ]
+      },
+      {
+        "p": 31,
+        "degrees": [
+          1,
+          2,
+          2,
+          13
+        ]
+      },
+      {
+        "p": 37,
+        "degrees": [
+          2,
+          5,
+          11
+        ]
+      },
+      {
+        "p": 41,
+        "degrees": [
+          2,
+          3,
+          6,
+          7
+        ]
+      },
+      {
+        "p": 43,
+        "degrees": [
+          1,
+          5,
+          5,
+          7
+        ]
+      },
+      {
+        "p": 47,
+        "degrees": [
+          3,
+          15
+        ]
+      },
+      {
+        "p": 53,
+        "degrees": [
+          6,
+          12
+        ]
+      },
+      {
+        "p": 59,
+        "degrees": [
+          1,
+          1,
+          16
+        ]
+      },
+      {
+        "p": 61,
+        "degrees": [
+          1,
+          3,
+          14
+        ]
+      },
+      {
+        "p": 67,
+        "degrees": [
+          3,
+          15
+        ]
+      },
+      {
+        "p": 71,
+        "degrees": [
+          1,
+          3,
+          7,
+          7
+        ]
+      },
+      {
+        "p": 73,
+        "degrees": [
+          1,
+          2,
+          2,
+          2,
+          3,
+          8
+        ]
+      },
+      {
+        "p": 79,
+        "degrees": [
+          1,
+          1,
+          2,
+          4,
+          4,
+          6
+        ]
+      },
+      {
+        "p": 83,
+        "degrees": [
+          1,
+          1,
+          1,
+          1,
+          5,
+          9
+        ]
+      },
+      {
+        "p": 89,
+        "degrees": [
+          5,
+          13
+        ]
+      },
+      {
+        "p": 97,
+        "degrees": [
+          1,
+          4,
+          6,
+          7
+        ]
+      },
+      {
+        "p": 101,
+        "degrees": [
+          2,
+          16
+        ]
+      },
+      {
+        "p": 103,
+        "degrees": [
+          18
+        ]
+      }
+    ]
+  },
+  "root_isolation": {
+    "interval": [
+      "467/100",
+      "117/25"
+    ],
+    "roots_in_open_interval_by_sturm": 1,
+    "total_real_roots_by_sturm": 4,
+    "f_lo_sign": -1,
+    "f_hi_sign": 1,
+    "bisected_lo_65d": "4.67553009360455095163411127048314664876714385501587969541688950414",
+    "bisected_hi_65d": "4.67553009360455095163411127048314664876714385501587969541688950415"
+  },
+  "h255_identity": {
+    "resultant_degree": 28,
+    "cleared_P_degree": 36,
+    "gcd_Q_degree": 18,
+    "Q_divides_resultant": true,
+    "Q_divides_cleared_P": true,
+    "t_star_isolation": {
+      "roots_in_035_038": 1,
+      "lo_65d": "0.36204389331432338345362197873994416421829324303674152063837937643",
+      "hi_65d": "0.36204389331432338345362197873994416421829324303674152063837937644"
+    },
+    "L_from_t_star_bounds": [
+      "4.675530093604551",
+      "4.675530093604551"
+    ]
+  },
+  "h255_and_P_root_enclosures_overlap": true,
+  "verdict": "CERTIFIED_S18_AND_IDENTITY"
+}
