@@ -1,0 +1,164 @@
+[
+  {
+    "custody": {
+      "file": "/Volumes/spud-ext3/tmp/review-1269-1270-src/square-packing/n497_n592/witnesses/n0497.yaml",
+      "bytes": 290890,
+      "sha256": "213b262a18be2214abef1dd4dbc12c40956a97f0f5cdbcc4076accbde7d3264d",
+      "id": "W-n497-astra-20261215",
+      "n": 497,
+      "representation": "center-basis",
+      "origin": "lower-left"
+    },
+    "decision": {
+      "verdict": "VALID",
+      "valid": true,
+      "n": 497,
+      "side_exact_rational": "45560574487228694184039270641873751182832218074075207775293977494897/2000000000000000000000000000000000000000000000000000000000000000000",
+      "side_exact_decimal": "22.7802872436143470920196353209368755914161090370376038876469887474485",
+      "side_decimal_30": "22.780287243614347092019635320937",
+      "side_ceiling_12": "22.780287243615",
+      "all_pairs": 123256,
+      "aabb_strict_skipped": 121087,
+      "sat_evaluated": 2169,
+      "method_b_clipped": 420,
+      "method_disagreements": 0,
+      "overlapping_pairs": 0,
+      "touching_pairs": 0,
+      "strict_pairs": 123256,
+      "wall_violations": 0,
+      "wall_contacts": 0,
+      "cw_squares": 0,
+      "axis_aligned_squares": 348,
+      "tilted_squares": 149,
+      "tilt_classes": 33,
+      "max_corner_denom_digits": 202,
+      "min_wall_clearance_approx": "0.0000000000000000000000000000000000000000000000000000000000000000004",
+      "min_wall_clearance_exact": "1/2500000000000000000000000000000000000000000000000000000000000000000",
+      "min_wall_detail": {
+        "square_0based": 0,
+        "corner": 0,
+        "wall": "x>=0"
+      },
+      "min_pair_gap_approx": "6.820116496014e-67",
+      "min_pair_gap_exact": "144969067053927899520377519251545044522746769600170974545065884477339975013593373286864247020967860128746905603190353616106372278461761/212560983582391972982780884370369412994340026893520430700502274934567688916635704247551640599405253163210504781209620728171530973875042000000000000000000000000000000000000000000000000000000000000000000",
+      "min_pair_indices_0based": [
+        237,
+        239
+      ],
+      "failure_count": 0,
+      "failures": [],
+      "elapsed_seconds": 3.6133
+    }
+  },
+  {
+    "custody": {
+      "file": "/Volumes/spud-ext3/tmp/review-1269-1270-src/square-packing/n497_n592/witnesses/n0592.yaml",
+      "bytes": 327577,
+      "sha256": "b35a53d334cc06b42a9a5c08e58c31a68d13139c95d189c6aaca5e458ba44769",
+      "id": "W-n592-astra-20261215",
+      "n": 592,
+      "representation": "center-basis",
+      "origin": "lower-left"
+    },
+    "decision": {
+      "verdict": "VALID",
+      "valid": true,
+      "n": 592,
+      "side_exact_rational": "6199189985703100835412162630889536864469746534588142339046721664823/250000000000000000000000000000000000000000000000000000000000000000",
+      "side_exact_decimal": "24.796759942812403341648650523558147457878986138352569356186886659292",
+      "side_decimal_30": "24.796759942812403341648650523558",
+      "side_ceiling_12": "24.796759942813",
+      "all_pairs": 174936,
+      "aabb_strict_skipped": 172377,
+      "sat_evaluated": 2559,
+      "method_b_clipped": 426,
+      "method_disagreements": 0,
+      "overlapping_pairs": 0,
+      "touching_pairs": 0,
+      "strict_pairs": 174936,
+      "wall_violations": 0,
+      "wall_contacts": 0,
+      "cw_squares": 0,
+      "axis_aligned_squares": 441,
+      "tilted_squares": 151,
+      "tilt_classes": 27,
+      "max_corner_denom_digits": 199,
+      "min_wall_clearance_approx": "0.00000000000000000000000000000000000000000000000000000000000000005",
+      "min_wall_clearance_exact": "1/20000000000000000000000000000000000000000000000000000000000000000",
+      "min_wall_detail": {
+        "square_0based": 75,
+        "corner": 0,
+        "wall": "x>=0"
+      },
+      "min_pair_gap_approx": "9.899838743746e-65",
+      "min_pair_gap_exact": "523746252800405259831798723876301603731465714830179308321328213466763741197475779740302613876824504593277858080130964049692026502729/5290452363492034721950427664611347735618267215303505355659079212121669260843577454216538447704147644444575629527971809102723550284500000000000000000000000000000000000000000000000000000000000000000",
+      "min_pair_indices_0based": [
+        41,
+        45
+      ],
+      "failure_count": 0,
+      "failures": [],
+      "elapsed_seconds": 4.0471
+    }
+  },
+  {
+    "custody": {
+      "file": "/Volumes/spud-ext3/tmp/review-1269-1270-src/square-packing/n636/witnesses/n-0636.yaml",
+      "bytes": 335877,
+      "sha256": "32058554c67bde173c6cf1a125436c96c4e54f37f75bcb5d4b0bd9645b4b8865",
+      "id": "W-jdw-20261215-n0636",
+      "n": 636,
+      "representation": "corners",
+      "origin": "lower-left"
+    },
+    "decision": {
+      "verdict": "VALID",
+      "valid": true,
+      "n": 636,
+      "side_exact_rational": "502488722723207230897/19531250000000000000",
+      "side_exact_decimal": "25.7274226034282102219264",
+      "side_decimal_30": "25.727422603428210221926400000000",
+      "side_ceiling_12": "25.727422603429",
+      "all_pairs": 201930,
+      "aabb_strict_skipped": 199594,
+      "sat_evaluated": 2336,
+      "method_b_clipped": 1398,
+      "method_disagreements": 0,
+      "overlapping_pairs": 0,
+      "touching_pairs": 746,
+      "strict_pairs": 201184,
+      "wall_violations": 0,
+      "wall_contacts": 132,
+      "cw_squares": 0,
+      "axis_aligned_squares": 410,
+      "tilted_squares": 226,
+      "tilt_classes": 126,
+      "max_corner_denom_digits": 63,
+      "min_wall_clearance_approx": "0",
+      "min_wall_clearance_exact": "0/1",
+      "min_wall_detail": {
+        "square_0based": 0,
+        "corner": 0,
+        "wall": "x>=0"
+      },
+      "min_pair_gap_approx": "0",
+      "min_pair_gap_exact": "0/1",
+      "min_pair_indices_0based": [
+        0,
+        450
+      ],
+      "failure_count": 0,
+      "failures": [],
+      "elapsed_seconds": 2.0288
+    },
+    "gobel_comparison": {
+      "gobel_exact_form": "13 + 9*sqrt(2)",
+      "gobel_decimal_30": "25.727922061357855439215198517887",
+      "side_gt_13": true,
+      "strictly_below_gobel": true,
+      "exact_integer_margin_162q2_minus_p_minus_13q_sq": "4849957940933027669226410293328575391",
+      "margin_decimal_30": "0.000499457929645217288798517887",
+      "margin_decimal_12": "0.000499457930"
+    }
+  }
+]
