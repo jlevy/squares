@@ -2994,7 +2994,7 @@ def test_poster_accents_recent_contributions_independently_in_svg_and_pdf() -> N
         line = cards[211].find(f"svg:text[@data-feature='{feature}']", SVG)
         assert line is not None
         assert "".join(line.itertext()) == (
-            "s(211) ≤ 14.99355" if feature == "side-bound" else "s(211) ≥ 14.54457"
+            "s(211) ≤ 14.99355" if feature == "side-bound" else "s(211) ≥ 14.68400"
         )
         colored = [span for span in line if span.attrib.get("fill") == FIRST_PARTY_ACCENT_COLOR]
         assert len(colored) == 1

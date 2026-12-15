@@ -10,6 +10,7 @@ paths:
   - packing/devtools/render_case_pages.py
   - packing/devtools/site_resources.py
   - packing/devtools/site_urls.py
+  - packing/frontier/README.md
   - packing/frontier/n-029.md
   - packing/frontier/n-051.md
   - packing/frontier/n-070.md
@@ -69,5 +70,7 @@ reason: >-
   and differs from the baseline only in papers/n11-lower-bounds-explainer.html and
   papers/n11-lower-bounds-explainer.md (the routine register-total count "402 results"
   to "403 results"), and swapping render_case_pages.py alone is byte-identical across
-  all four papers (55/43/43/43 files). No PDF is reprinted and all four papers keep
+  all four papers (55/43/43/43 files), and swapping frontier/README.md + n-088.md is
+  byte-identical across all 43 rendered files of paper:square-packing-methods-survey.
+  No PDF is reprinted and all four papers keep
   their current versions (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).

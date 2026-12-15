@@ -53,8 +53,8 @@ WIDTHS = (1280, 1024, 768, 390)
 #: 37/5 and from the morning of 6 October 2977/400 (T-070), until sqverify-fast decided
 #: its own certificate (T-090) later that day, and then n = 96's, until T-191's cover
 #: proved s(96) = 10 on 2 November 2026; it was n = 104's until Wave B (T-375) raised
-#: n = 104 on 7 December 2026, and is n = 149's since.
-CASES = (1, 5, 11, 12, 51, 70, 88, 108, 149, 230)
+#: 149's until 15 December 2026 (T-403), and is n = 26's since.
+CASES = (1, 5, 11, 12, 26, 51, 70, 88, 108, 149, 230)
 ROWS = [f"n-{n}" for n in CASES]
 #: The drawing's side before it had a column: 2.6rem.
 OLD_THUMB = 41.6
@@ -251,10 +251,12 @@ def test_a_fraction_shows_its_decimal_and_a_name_stays_whole(
     # November 2026. Since then it is n = 104, 257/25 by monotonicity from n = 101's
     # replayed linear certificate (T-073, T-080), beside its own reported bound of about
     # 10.2885.
-    # Since 13 December 2026 T-396 raises n = 149's verified lower bound from 306/25 = 12.24
-    # (T-179) to 122673/10000 = 12.2673 beside T-180's reported closed form.
-    assert rows["n-149"]["cells"][column("Verified lower")]["approx"] == ["= 12.2673"]
-    assert rows["n-88"]["cells"][column("Reported lower")]["approx"] == ["= 9.649803"]
+    # Since 15 December 2026 T-403 (#1246) holds both lanes at n = 149 (so its verified
+    # cell reads "same"); n = 26 carries T-391's terminating 1113/200 = 5.565 verified
+    # lower bound beside T-384's reported optimality claim, and n = 88 carries T-403's
+    # terminating 4837597/500000 = 9.675194.
+    assert rows["n-26"]["cells"][column("Verified lower")]["approx"] == ["= 5.565"]
+    assert rows["n-88"]["cells"][column("Reported lower")]["approx"] == ["= 9.675194"]
     assert all(cell["approx"] == [] for cell in rows["n-1"]["cells"])
     assert rows["n-11"]["cells"][column("Reported lower")]["broken"] == []
     for width in WIDTHS:

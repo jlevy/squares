@@ -914,12 +914,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # the finder and two improvers. Since the intake of 19 October 2026 the lower line is
     # Hosono's fine-net certificate of 16 October, 853/100, replayed as T-205, whose
     # source record credits "Hosono after Tokoharu and Levy".
-    # Since 7 December 2026 the lower line is Joost de Winter's issue-1060 bound
-    # (T-375), replayed here.
+    # Since 15 December 2026 the lower line is Joost de Winter's issue-1246 suite
+    # (T-403), replayed here.
     68: (
         ("Couzo et al., GitHub (confirmed T-174)", "external", "verified"),
         (
-            "de Winter after Hosono et al. 2026, GitHub (confirmed T-375)",
+            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
             "external",
             "verified",
         ),
@@ -932,12 +932,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # until 3 October 2026, when the replayed linear certificate of 2 October was recorded
     # (T-080); on PR 305's line it was Karakuş's from 2 October (T-083) until the two lines
     # merged.
-    # Since 7 December 2026 the lower line is Joost de Winter's issue-1060 bound
-    # (T-375), replayed here.
+    # Since 15 December 2026 the lower line is Joost de Winter's issue-1246 suite
+    # (T-403), replayed here.
     101: (
         ("Friedman & Ellsworth, Squares in Squares (reported)", "external", "reported"),
         (
-            "de Winter after Hosono et al. 2026, GitHub (confirmed T-375)",
+            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
             "external",
             "verified",
         ),
@@ -949,11 +949,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # PingYou Ltd refined it since the adoption of 17 October 2026 (T-174), and since 11
     # November 2026 Joost de Winter's pinwheel (T-292), a new arrangement. Its verified
     # lower bound moved from Karakuş's strip bound (T-083) to Joost de Winter's
-    # cut-and-insert certificate (T-362) on 7 December 2026.
+    # cut-and-insert certificate (T-362) on 7 December 2026, and to his issue-1246
+    # suite (T-403) on 15 December 2026.
     132: (
         ("de Winter 2026, GitHub (confirmed T-292)", "external", "verified"),
         (
-            "de Winter after Hosono, Tokoharu, Levy 2026 (confirmed T-362)",
+            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
             "external",
             "verified",
         ),
@@ -962,11 +963,12 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # cited as reported until 2026-10-05, when the exact optimum of the same packing put
     # both lanes on one side (T-098), and PingYou Ltd's tighter certificate of it since the
     # adoption of 17 October 2026 (T-174). Its verified lower bound moved from Karakuş's
-    # strip bound (T-083) to Karakuş's half-integer family (T-395) on 13 December 2026.
+    # strip bound (T-083) to Karakuş's half-integer family (T-395) on 13 December 2026,
+    # and to de Winter's issue-1246 suite (T-403) on 15 December 2026.
     206: (
         ("Couzo et al., GitHub (confirmed T-174)", "external", "verified"),
         (
-            "Karakus after Hosono, de Winter 2026, GitHub (confirmed T-395)",
+            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
             "external",
             "verified",
         ),
@@ -974,11 +976,13 @@ RECORDED: dict[int, tuple[tuple[str, str, str] | None, tuple[str, str, str] | No
     # De Winter's packing at Daniel's exact optimum (T-098) until the house adoption of 11
     # October 2026 took Daniil Ostashev's issue 501 packing (T-149), and the adoption of 15
     # October 2026 Francisco Couzo's continuation of it, issue 586's certificate (T-182),
-    # and the adoption of 16 October 2026 his further arrangement at 487b058 (T-188).
+    # and the adoption of 16 October 2026 his further arrangement at 487b058 (T-188). Its
+    # verified lower bound moved from Karakuş's strip bound (T-083) to de Winter's
+    # issue-1246 suite (T-403) on 15 December 2026.
     211: (
         ("Ostashev & Couzo, GitHub (confirmed T-188)", "external", "verified"),
         (
-            "Karakuş 2026, arXiv corrects Nagamochi 2005 (confirmed T-083)",
+            "de Winter after Hosono et al. 2026, GitHub (confirmed T-403)",
             "external",
             "verified",
         ),
@@ -1005,10 +1009,11 @@ def test_the_recorded_register_gives_these_lines(n: int) -> None:
         # their fine-net certificates' census replays of 4 November were mapped (T-233 at
         # n = 26 on 4 November, T-132 at n = 29 in the pass of 17 November).
         # Both rose again on 7 December 2026 under Joost de Winter's issue-1060 suite (T-375),
-        # and n = 26 rose on 12 December 2026 under Michael Lingzhi Li's board 1113/200
-        # replay (T-391).
+        # n = 26 rose on 12 December 2026 under Michael Lingzhi Li's board 1113/200
+        # replay (T-391), and n = 29 rose on 15 December 2026 under de Winter's issue-1246
+        # suite (T-403).
         (26, "Michael Lingzhi Li", "GitHub", "T-391"),
-        (29, "de Winter after Hosono et al.", "GitHub", "T-375"),
+        (29, "de Winter after Hosono et al.", "GitHub", "T-403"),
     ],
 )
 def test_promoted_external_bounds_keep_the_sources_credit(
@@ -1085,8 +1090,8 @@ RECORDED_LINKS: dict[tuple[int, str], tuple[list[str], list[str]]] = {
     # Karakuş's general bound since 2026-10-02, read here; its Proposition 5.1 machine-checked
     # here since 2026-10-06. n = 101 stood here until its linear certificate's replay was
     # recorded (T-080) on 3 October.
-    (106, "lower"): (["T-375"], ["T-375"]),
-    (101, "lower"): (["T-375"], ["T-375"]),
+    (106, "lower"): (["T-403"], ["T-403"]),
+    (101, "lower"): (["T-403"], ["T-403"]),
     # This project's own bound, established rather than confirmed, was T-030's until
     # 2026-10-02 (`test_a_novel_first_party_bound_cites_this_project_and_its_result` keeps
     # that shape); then Hosono's rectangle bound, which T-045 replays, until 2026-10-05;
@@ -1338,8 +1343,11 @@ def test_the_corrections_on_record_are_recent_and_name_nagamochi_2005() -> None:
     # Karakuş's strip bound; 162 since 7 December, when de Winter's replayed #1060
     # non-T-180 bounds (T-375) lifted 40 more counts off Karakuş's strip bound; 120 since
     # 13 December, when Karakuş's half-integer family (#1228, T-395) and de Winter's
-    # verified-lane closure (#1222, T-396) lifted 42 more counts off T-083.
-    assert len(corrected) == 120
+    # verified-lane closure (#1222, T-396) lifted 42 more counts off T-083; 32 since
+    # 15 December 2026, when de Winter's issue-1246 suite (T-403) lifted all 88 remaining
+    # open counts off T-083, leaving the 32 exact k^2 - 2 and k^2 - 1 optimal counts
+    # (chelokot T-086 and Karakuş T-083/T-084 for k = 3..18).
+    assert len(corrected) == 32
     t375_karakus_lifted = {
         106,
         107,

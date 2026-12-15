@@ -224,7 +224,9 @@ def test_a_superseded_entry_whose_bound_still_stands_is_refused(records: view.Re
     lane is held too: n = 11's record reports the proved value as the source rounds it,
     below the verified one."""
     assert view.standing(records.results["T-093"], records) == view.HOLDS
-    for entry, n in (("T-093", 17), ("T-142", 28)):
+    # T-142 at n = 28 stood here until 15 December 2026, when T-403 (#1246) superseded it;
+    # T-379 at n = 31 (and T-391 at n = 26) still holds its single verified lower bound.
+    for entry, n in (("T-093", 17), ("T-379", 31)):
         (verified,) = check_standing.problems(records.results[entry], view.SUPERSEDED, records)
         assert f"{entry} is superseded, yet at n = {n}" in verified
         assert "no worse than the verified one" in verified

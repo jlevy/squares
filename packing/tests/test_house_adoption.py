@@ -868,14 +868,10 @@ def test_a_refresh_brings_a_lane_to_the_writers_text_of_the_same_side() -> None:
     assert isinstance(side, Fraction)
     literal = adopt.exact_form(side)
     assert committed.count(f"exact_form: {literal}\n") == 2
-    # T-371 (#1061, think-l9fk) added an exact-side section and two evidence entries after
-    # T-370's adoption pass; strip that post-adoption registration before testing `refreshed`.
-    ev_tail = "  - E-de-winter-1061-exact-report\n  - E-de-winter-1061-review-replay\n"
-    assert ev_tail in committed
-    adopted = committed.replace(ev_tail, "", 1)
-    sec_start = adopted.index("\n## Exact Algebraic Side\n")
-    sec_end = adopted.index("\n<!-- This document follows common-doc-guidelines.md.", sec_start)
-    adopted = adopted[:sec_start] + adopted[sec_end:]
+    # T-371 (#1061, think-l9fk) and T-403 (#1246, Wave 3B) added post-adoption layers
+    # after T-370's adoption pass; test `refreshed` on the record as its adoption pass
+    # wrote it (`replayed_text`), while confirming the committed file still holds the side.
+    adopted = adopt.replayed_text(move)
     assert adopt.refreshed(move, adopted) == adopted
     unreduced = f"{side.numerator * 2}/{side.denominator * 2}"
     assert adopt.form_side(unreduced) == side
@@ -4144,6 +4140,214 @@ def _wave2a_lower_body_projection(n: int, body: str) -> str:
     return _flat(body)
 
 
+T403_RESOURCE = {
+    "key": "[de Winter 220 lower bounds 2026-12-14]",
+    "local": "web/de-winter-1246-review-2026-12-14",
+    "url": (
+        "https://github.com/JoostdeWinter/square-packing/tree/"
+        "284c9ff0e939c6b0ef180048f1b8eb0e6d02d604"
+    ),
+    "role": "lower-bound-proof",
+    "retrieved": True,
+}
+T403_PRIOR_SR: dict[int, str] = {
+    29: "2026-12-07",
+    68: "2026-12-07",
+    70: "2026-12-07",
+    84: "2026-12-13",
+    86: "2026-12-07",
+    90: "2026-12-07",
+    102: "2026-12-07",
+    103: "2026-12-07",
+    105: "2026-12-07",
+    108: "2026-12-07",
+    109: "2026-12-07",
+    110: "2026-12-07",
+    123: "2026-12-07",
+    126: "2026-12-13",
+    127: "2026-12-13",
+    129: "2026-12-13",
+    130: "2026-12-07",
+    131: "2026-12-07",
+    132: "2026-12-07",
+    146: "2026-12-07",
+    147: "2026-12-07",
+    153: "2026-12-13",
+    154: "2026-12-13",
+    155: "2026-10-19",
+    156: "2026-12-07",
+    157: "2026-11-11",
+    172: "2026-11-21",
+    175: "2026-11-05",
+    176: "2026-10-16",
+    179: "2026-12-13",
+    180: "2026-12-13",
+    181: "2026-10-17",
+    182: "2026-12-07",
+    183: "2026-10-19",
+    199: "2026-12-14",
+    202: "2026-11-22",
+    204: "2026-12-07",
+    206: "2026-12-13",
+    207: "2026-12-13",
+    208: "2026-12-13",
+    209: "2026-12-07",
+    210: "2026-12-14",
+    211: "2026-10-16",
+    227: "2026-10-22",
+    228: "2026-12-07",
+    229: "2026-12-07",
+    232: "2026-11-22",
+    234: "2026-12-07",
+    236: "2026-12-13",
+    237: "2026-12-13",
+    238: "2026-12-13",
+    239: "2026-10-17",
+    240: "2026-12-07",
+    241: "2026-10-15",
+    258: "2026-10-23",
+    259: "2026-11-21",
+    260: "2026-12-07",
+    261: "2026-12-14",
+    262: "2026-11-18",
+    263: "2026-11-22",
+    264: "2026-12-11",
+    267: "2026-12-13",
+    268: "2026-12-13",
+    269: "2026-12-13",
+    270: "2026-12-13",
+    271: "2026-12-07",
+    272: "2026-12-07",
+    273: "2026-12-07",
+    292: "2026-11-18",
+    293: "2026-11-05",
+    295: "2026-12-07",
+    297: "2026-12-07",
+    298: "2026-12-11",
+    299: "2026-12-07",
+    302: "2026-12-13",
+    303: "2026-12-14",
+    304: "2026-12-13",
+    305: "2026-11-23",
+    306: "2026-10-17",
+    307: "2026-12-07",
+    308: "2026-12-07",
+}
+T403_PARAGRAPH_RE = re.compile(
+    r"\*\*External intake and Stage 4 review, 15 December 2026 \(T-403, `V3/C3`\)\.\*\*.*?"
+    r"Hakan Karakuş, and David Park\."
+)
+
+
+def _t403_lower_front_projection(n: int, held: dict[str, Any], wrote: dict[str, Any]) -> None:
+    """Check Wave 3B's (15 Dec 2026, T-403) lower adoption and project it back."""
+    assert held["source_reviewed"] == "2026-12-15", n
+    held["source_reviewed"] = T403_PRIOR_SR[n]
+    assert held["verified_lower_bound"]["evidence"] == ["E-de-winter-1246-220-lower-replay"], n
+    assert held["reported_lower_bound"]["source_key"] == T403_RESOURCE["key"], n
+    assert held["reported_lower_bound"]["evidence"] == ["E-de-winter-1246-220-lower-report"], n
+    t403_evs = (
+        "E-de-winter-1246-220-lower-report",
+        "E-de-winter-1246-220-lower-replay",
+        "E-de-winter-1246-220-review-independent",
+    )
+    held["evidence"] = [e for e in held["evidence"] if e not in t403_evs]
+    held["resources"] = [r for r in held["resources"] if r != T403_RESOURCE]
+    if n in WAVE2A_PRIOR_SR:
+        if n == 126:
+            held["verified_lower_bound"] = {
+                "value": "11.24",
+                "exact_form": "281/25",
+                "evidence": ["E-de-winter-1222-derived-verify"],
+            }
+        else:
+            ev = (
+                "E-karakus-1228-finite-r1185-replay"
+                if n in WAVE2A_T395_FINITE
+                else "E-karakus-1228-half-integer-replay"
+            )
+            held["verified_lower_bound"] = {
+                **held["verified_lower_bound"],
+                "evidence": [ev],
+            }
+            held["reported_lower_bound"] = {
+                **held["reported_lower_bound"],
+                "source_key": T395_RESOURCE["key"],
+                "evidence": ["E-karakus-1228-half-integer-report"],
+            }
+    elif n in T375_LOWER_BY_N:
+        value, exact, _prior_sr, _prior_vlb, _prior_rlb_exact, _history = T375_LOWER_BY_N[n]
+        held["verified_lower_bound"] = {
+            "value": value,
+            "exact_form": exact,
+            "evidence": ["E-de-winter-1060-lower-replay"],
+        }
+        held["reported_lower_bound"] = {
+            **held["reported_lower_bound"],
+            "value": value,
+            "exact_form": exact,
+            "source_key": T375_RESOURCE["key"],
+            "evidence": ["E-de-winter-1060-lower-report"],
+        }
+    elif n in T388_LOWER_ADOPTED:
+        held["verified_lower_bound"] = wrote["verified_lower_bound"]
+        held["reported_lower_bound"] = {
+            **held["reported_lower_bound"],
+            "source_key": T375_RESOURCE["key"],
+            "evidence": ["E-de-winter-1060-v0-conditional-report"],
+        }
+    elif n == 132:
+        held["verified_lower_bound"] = {
+            "value": "11.6518905809",
+            "exact_form": "116518905809/10000000000",
+            "evidence": ["E-de-winter-1134-cut-lower-replay"],
+        }
+        held["reported_lower_bound"] = {
+            **held["reported_lower_bound"],
+            "value": "11.6518905809",
+            "exact_form": "116518905809/10000000000",
+            "evidence": ["E-de-winter-1134-cut-lower-report"],
+        }
+    else:
+        held["verified_lower_bound"] = wrote["verified_lower_bound"]
+        held["reported_lower_bound"] = wrote["reported_lower_bound"]
+
+
+def _t403_lower_body_projection(n: int, body: str) -> str:
+    """Strip Wave 3B's T-403 paragraph and historical tense rewrites from the body."""
+    assert len(T403_PARAGRAPH_RE.findall(body)) == 1, n
+    body = T403_PARAGRAPH_RE.sub("", body, count=1)
+    if n not in WAVE2A_PRIOR_SR:
+        body = body.replace(
+            "(issue #1060, `T-375`, `V3/C3`, `S4`) previously raised both lower lanes to",
+            "(issue #1060, `T-375`, `V3/C3`, `S4`) raises both lower lanes to",
+        )
+    if n not in T375_LOWER_BY_N and n not in T388_LOWER_ADOPTED:
+        body = body.replace(
+            f"lower bound here was previously $s({n})",
+            f"lower bound here is now $s({n})",
+        )
+    t403_unchanged_rewrite = frozenset({29, 68, 70, 86, 109, 126, 127, 206})
+    if n in t403_unchanged_rewrite or (
+        n not in T375_LOWER_BY_N
+        and n not in T388_LOWER_ADOPTED
+        and n not in WAVE2A_PRIOR_SR
+        and n not in (210, 303)
+    ):
+        body = body.replace(
+            "verified lower bound was then unchanged.",
+            "verified lower bound is unchanged.",
+        )
+    if n not in WAVE2A_PRIOR_SR and n not in T375_LOWER_BY_N:
+        body = body.replace(
+            "independently verified here was previously $",
+            "independently verified here is $",
+        )
+    body = body.replace("\\- floor(sqrt(N))", "- floor(sqrt(N))")
+    body = body.replace("\\+ 1/4).", "+ 1/4).")
+    return _flat(body)
+
+
 def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
     replayed: list[adopt.Move],
 ) -> None:
@@ -4176,6 +4380,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         for old, new in LATER_FINDERS:
             written = written.replace(old, new)
         held, wrote = _front(committed), _front(written)
+        if move.n in T403_PRIOR_SR:
+            _t403_lower_front_projection(move.n, held, wrote)
         if move.n in WAVE2A_PRIOR_SR:
             _wave2a_lower_front_projection(move.n, held, wrote)
         if move.n in T375_LOWER_BY_N:
@@ -4187,6 +4393,8 @@ def test_the_writer_rebuilds_every_adopted_record_from_its_prior_state(
         if (move.n, move.house.result) in LATER_CITATIONS:
             _later_citation_projection((move.n, move.house.result), held)
         historical_body = _body(committed)
+        if move.n in T403_PRIOR_SR:
+            historical_body = _t403_lower_body_projection(move.n, historical_body)
         if move.n in WAVE2A_PRIOR_SR:
             historical_body = _wave2a_lower_body_projection(move.n, historical_body)
         if (move.n, move.house.result) in LATER_HISTORY_REWRITES:
@@ -4470,8 +4678,10 @@ def test_an_opening_only_refresh_keeps_later_lower_bound_evidence_and_prose(
     assert _flat(marker + new_after.split("\n\n", 1)[0]) == _flat(adopt.opening(move))
     refreshed_front = _front(refreshed)
     replayed_front = _front(adopt.replayed_text(move))
+    _t403_lower_front_projection(108, refreshed_front, replayed_front)
+    refreshed_body = _t403_lower_body_projection(108, _body(refreshed))
     refreshed_body = _t375_lower_projection(
-        108, refreshed_front, replayed_front, _body(refreshed)
+        108, refreshed_front, replayed_front, refreshed_body
     )
     _n108_later_lower_projection(refreshed_front, replayed_front, refreshed_body)
     assert adopt.refreshed_opening(move, refreshed) == refreshed
@@ -4512,7 +4722,14 @@ def test_a_refresh_limited_to_named_counts_leaves_the_others_unread(
     marker = f"**House adoption, {adopt.day_words(175)}.**"
     paths = {}
     for move in moves:
-        text = select.case_path(move.n).read_text(encoding="utf-8")
+        # Since 15 December 2026, T-403 (#1246) added a later lower-bound layer to every
+        # adopted house; give n = 175 its pre-T-403 adopted text while n = 108 keeps its
+        # live committed text with later lower-bound layers.
+        text = (
+            adopt.replayed_text(move)
+            if move.n == 175
+            else select.case_path(move.n).read_text(encoding="utf-8")
+        )
         if move.n == 175:
             before, after = text.split(marker, 1)
             text = before + marker + " Stale opening.\n\n" + after.split("\n\n", 1)[1]
