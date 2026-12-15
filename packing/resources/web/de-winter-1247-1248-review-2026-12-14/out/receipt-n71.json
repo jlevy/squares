@@ -1,0 +1,308 @@
+{
+  "n": 71,
+  "issue": 1248,
+  "claimed": {
+    "layout": "Schadt",
+    "degree": 13708,
+    "root": 101,
+    "real_roots": 148,
+    "directory": "n71",
+    "decimal_places": 37600,
+    "sha256_ascending_ordinary": "0031c840e0ffc4e66f1adbe6e8d09890c0cc1ef8bd173f7c5afa95adebfbbe13",
+    "height_bits_ordinary": 42011,
+    "lower_endpoint_prefix": "8.944071557570315506565203868717210448457074188519"
+  },
+  "stats_centered_T_minus_6": {
+    "degree": 13708,
+    "content": 1,
+    "primitive": true,
+    "leading_positive": true,
+    "leading_bits": 877,
+    "height_bits": 28550,
+    "height_digits": 8595
+  },
+  "leading_coeff_exact_check": true,
+  "author_primes_match": true,
+  "author_sd_cert": {
+    "certified_sd": true,
+    "reason": "ok",
+    "degree": 13708,
+    "irreducible": true,
+    "primitive": true,
+    "num_proper_divisors": 10,
+    "unexcluded_blocks": [],
+    "jordan_witnesses": [
+      {
+        "prime": 638648321,
+        "cycle_length": 5
+      },
+      {
+        "prime": 638648321,
+        "cycle_length": 1327
+      }
+    ],
+    "odd_primes": [
+      638648321
+    ],
+    "primes_used": [
+      638648321,
+      639778817
+    ]
+  },
+  "fresh_sd_cert": {
+    "certified_sd": true,
+    "reason": "ok",
+    "degree": 13708,
+    "irreducible": true,
+    "primitive": true,
+    "num_proper_divisors": 10,
+    "unexcluded_blocks": [],
+    "jordan_witnesses": [
+      {
+        "prime": 100019,
+        "cycle_length": 2
+      },
+      {
+        "prime": 100043,
+        "cycle_length": 89
+      },
+      {
+        "prime": 100043,
+        "cycle_length": 2887
+      },
+      {
+        "prime": 100043,
+        "cycle_length": 10069
+      },
+      {
+        "prime": 100049,
+        "cycle_length": 223
+      },
+      {
+        "prime": 100049,
+        "cycle_length": 12973
+      },
+      {
+        "prime": 100103,
+        "cycle_length": 367
+      },
+      {
+        "prime": 100103,
+        "cycle_length": 3539
+      }
+    ],
+    "odd_primes": [
+      100019,
+      100043,
+      100103,
+      100109
+    ],
+    "primes_used": [
+      100019,
+      100043,
+      100049,
+      100057,
+      100069,
+      100103,
+      100109
+    ]
+  },
+  "fresh_records": [
+    {
+      "ok": true,
+      "prime": 100019,
+      "degree": 13708,
+      "factor_degrees": [
+        1,
+        2,
+        25,
+        583,
+        13097
+      ],
+      "num_factors": 5,
+      "odd_permutation": true,
+      "elapsed_s": 135.339
+    },
+    {
+      "ok": true,
+      "prime": 100043,
+      "degree": 13708,
+      "factor_degrees": [
+        1,
+        2,
+        16,
+        22,
+        89,
+        311,
+        311,
+        2887,
+        10069
+      ],
+      "num_factors": 9,
+      "odd_permutation": true,
+      "elapsed_s": 32.856
+    },
+    {
+      "ok": true,
+      "prime": 100049,
+      "degree": 13708,
+      "factor_degrees": [
+        1,
+        2,
+        6,
+        8,
+        42,
+        65,
+        112,
+        223,
+        276,
+        12973
+      ],
+      "num_factors": 10,
+      "odd_permutation": false,
+      "elapsed_s": 46.33
+    },
+    {
+      "ok": true,
+      "prime": 100057,
+      "degree": 13708,
+      "factor_degrees": [
+        1,
+        3,
+        5,
+        6,
+        14,
+        18,
+        44,
+        58,
+        133,
+        136,
+        267,
+        310,
+        980,
+        1080,
+        3569,
+        7084
+      ],
+      "num_factors": 16,
+      "odd_permutation": false,
+      "elapsed_s": 31.263
+    },
+    {
+      "ok": true,
+      "prime": 100069,
+      "degree": 13708,
+      "factor_degrees": [
+        1,
+        3,
+        4,
+        6,
+        8,
+        12,
+        18,
+        228,
+        849,
+        1325,
+        1492,
+        2324,
+        3247,
+        4191
+      ],
+      "num_factors": 14,
+      "odd_permutation": false,
+      "elapsed_s": 24.987
+    },
+    {
+      "ok": true,
+      "prime": 100103,
+      "degree": 13708,
+      "factor_degrees": [
+        1,
+        2,
+        10,
+        65,
+        367,
+        849,
+        2679,
+        3539,
+        6196
+      ],
+      "num_factors": 9,
+      "odd_permutation": true,
+      "elapsed_s": 27.725
+    },
+    {
+      "ok": true,
+      "prime": 100109,
+      "degree": 13708,
+      "factor_degrees": [
+        2,
+        2,
+        2,
+        6,
+        6,
+        7,
+        7,
+        10,
+        54,
+        86,
+        404,
+        584,
+        12538
+      ],
+      "num_factors": 13,
+      "odd_permutation": true,
+      "elapsed_s": 144.912
+    }
+  ],
+  "root_isolation": {
+    "isolated": true,
+    "sign_lo": 1,
+    "sign_hi": -1,
+    "deriv_sign": -1,
+    "prec_bits": 181105,
+    "attempts": 1,
+    "elapsed_s": 35.25
+  },
+  "geometry": {
+    "ok": true,
+    "unit_ok": true,
+    "side_mid": "8.94407155757031550656520386871721044845707419",
+    "side_radius": 1.4448047972059415e-175,
+    "krawczyk": {
+      "certified": true,
+      "contraction_inf_norm": 2.0124788586747247e-87,
+      "y_inf_norm": 68.59312304965351,
+      "input_radius": 1e-92,
+      "contracted_max_radius": 7.1931288133590885e-177,
+      "elapsed_s": 23.838
+    },
+    "geometry": {
+      "ok": true,
+      "n": 71,
+      "walls_total": 284,
+      "walls_strict": 254,
+      "walls_exact_zero": 30,
+      "walls_fail": 0,
+      "min_wall_margin": 5.000250008333125e-05,
+      "pairs_total": 2485,
+      "pairs_strict": 2315,
+      "pairs_exact_zero": 170,
+      "pairs_fail": 0,
+      "min_pair_margin": 1.8988739918734486e-05,
+      "elapsed_s": 1.459
+    }
+  },
+  "pose_vs_house_n071": {
+    "n": 71,
+    "house_witness": "n-071.yaml",
+    "house_side_float": 8.944071557570316,
+    "house_side_exact": "89440715575703155065652038687172104484570741885199/10000000000000000000000000000000000000000000000000",
+    "d4_op": 0,
+    "bijective_nn": true,
+    "max_center_move": 0.00014142135623760796,
+    "max_angle_diff_deg": 0.005729577951314013,
+    "squares_moved_gt_1e4": 2
+  },
+  "elapsed_s": 764.863
+}

@@ -1,0 +1,73 @@
+# Blind Clean-Room Findings: Issues #1247 and #1248
+
+Frozen BEFORE reading any author verification program (.py, .cpp, .h) or author log.
+Clean-room suite executed under CPython 3.14.7 with python-flint 0.9.0, gmpy2 2.3.2,
+mpmath 1.3.0, numpy 2.5.5, and PyYAML 6.0.4 in isolated external scratch venv
+`/Volumes/spud-ext3/tmp/review-1247-1248/venv-flint`.
+
+## Summary Table (All 7 Cases)
+
+| Issue | n | Degree | Height (bits) | Prim. | Author S_d | Fresh S_d | Root iso. | Global real roots | Krawczyk & geom (walls / pairs fail) | Standing / ref match |
+| --- | ---: | ---: | ---: | --- | --- | --- | --- | --- | --- | --- |
+| #1247 | 292 | 59 | 274 | YES | YES | YES (7 primes) | YES | YES: 4 of 7 (0 neg) | YES (0 / 0) | #1243 (gap 9.50e-13 below 12-place ceil) |
+| #1247 | 206 | 508 | 2,099 | YES | YES | YES (4 primes) | YES | YES: 15 of 28 (0 neg) | YES stationary 41x41 (0 / 0) | #1243 (gap 2.36e-13 below 12-place ceil) |
+| #1247 | 240 | 1,566 | 5,876 | YES | YES | YES (3 primes + ang) | YES | YES: 35 of 64 (1 neg) | YES (0 / 0) + exact Z[S] bridge | T-350 (#1135), D4 id, gap 1.60e-19 |
+| #1248 | 71 | 13,708 | 28,550 (T-6) | YES | YES | YES (7 primes) | YES (37,600 dp) | not replayed (budget) | YES 5-var + fmpq_mpoly (0 / 0) | n-071 (Schadt/#1127), D4 id (2 rattlers) |
+| #1248 | 273 | 8,544 | 33,889 | YES | YES | YES (5 primes + ang) | YES (28,800 dp) | not replayed (budget) | YES (0 / 0) | T-353 (#1135), D4 id, gap 1.70e-19 |
+| #1248 | 304 | 26,910 | 110,598 (unexpanded) | mod p | 469762049 + grp | Rabin deg 26,792 | not in zip | not replayed (budget) | YES 47x47 (0 / 0) + X-bridge + ex 38/5 | T-273 (#1223), D4 id |
+| #1248 | 308 | 11,576 | 47,731 | YES | YES | YES (5 primes + ang) | YES (41,600 dp) | not replayed (budget) | YES (0 / 0) | T-354 (#1135), D4 id, gap 1.80e-19 (NOT #1243!) |
+
+## Negative Controls (C01-C12)
+
+12/12 pre-declared negative controls refused/flagged as expected (`out/receipt-controls.json`):
+- C01 (2*P_292): refused, content=2
+- C02 ((W+1)*P_292): refused, subset_sum_not_excluded
+- C03 (p=2 | a_59): refused, bad_reduction_divides_lc
+- C04 ((W^2+3W+5)^2): refused, not_squarefree_mod_p
+- C05 (even-only primes on P_292): refused, no_odd_permutation
+- C06 (constant-term bump on P_292): refused by arb root isolation
+- C07 (shifted root-free interval): refused by arb root isolation
+- C08 (side shrunk by 1e-30 on n=292): refused, 27 wall failures
+- C09 (duplicate square 0->1 on n=292): refused, 2 pair failures
+- C10 (Krawczyk center perturbed by 1e-30 on n=292): refused at Krawczyk
+- C11 (P_240 + 1 in exact Z[S] quadratic side bridge): refused
+- C12 (#1248 n=308 vs #1243 new n=308 bound): flagged, exceeds #1243 by 2.138154e-3, belongs to T-354 (#1135)
+
+## Pre-Audit Blind Findings
+
+1. **All 7 algebraic claims and all 7 exact contact packings pass every clean-room check run.**
+   Zero mathematical errors, zero geometric overlaps, zero wall violations, and zero Galois
+   defects were found across all 7 cases.
+2. **Epistemic boundary (same shape as #1128 F-1):**
+   - For all 6 stored integer polynomials (292, 206, 240, 273, 308, 71), primitivity, degree,
+     positive leading sign, irreducibility over Q, full symmetric Galois group S_d (on both
+     author primes AND fresh disjoint clean-room primes), unique simple root isolation in the
+     claimed interval, Krawczyk unique zero, zero-tolerance geometry (all 4n walls and all
+     n(n-1)/2 pairs), and D_4 pose identity against standing main houses (240, 273, 308, 71)
+     are deterministically decided clean-room here.
+   - For #1247 (292, 206, 240), global real-root counts and ordinals (4/7, 15/28, 35/64) are
+     also deterministically decided clean-room here, and for n=240 the exact Z[S] angular-to-side
+     resultant bridge is 100% deterministically decided across all 1,567 coefficients.
+   - Upstream multivariate contact-system-to-polynomial elimination resultants (for all 7 cases)
+     and global real-root counts for #1248's four huge degrees (71, 273, 304, 308) were not
+     replayed clean-room within this lane's compute budget. For n=304 specifically, the archive
+     ships a compact formula + one modular reduction (p=469762049, whose degree-26,792 cofactor
+     we deterministically proved irreducible by Rabin's test and whose value at 38/5 matches
+     example-38-over-5.txt mod 469762049 identically) rather than an expanded integer polynomial.
+   - Under epistemics.md's composition rule, full polynomial-attainment claims therefore stand at
+     C1 (partial independent confirmation) until upstream elimination bridges are deterministically
+     replayed, while the component polynomial/Galois/root/geometry checks are independently
+     decided clean-room. (If the author's fast verification scripts are replayed in Phase 4,
+     source-code replay can additionally record C2 where complete.)
+3. **Cross-issue dependencies:**
+   - #1247 n=206 and n=292 depend on open issue #1243 (Evan Daniel, Dec 13). Neither packing is
+     on main yet (main holds PingYou #574 at 206 and Mishapolk T-323 at 292).
+   - #1248 n=308 is for Evan Daniel's earlier T-354 (#1135) packing (17.995554...), NOT #1243's
+     new smaller n=308 packing (17.993415893337, 2.14e-3 smaller). Once #1243 is adopted as house
+     at n=308, #1248's n=308 entry remains valid as a historical `subject: configuration` entry in
+     exact-side-register.json (just like T-193 at n=292).
+4. **Custody / OR-18:**
+   - None of the three ZIPs are listed in upstream `attachments/SHA256SUMS` (minor custody omission).
+   - All internal `SHA256SUMS` manifests across all three archives pass 100% byte-for-byte.
+   - Archive sizes: 1.36 MiB (#1247), 64.50 MiB + 53.79 MiB = 118.29 MiB (#1248). Under OR-18,
+     none of the ZIPs or `.bin` files may be committed to Git; pin by upstream commit + SHA-256.
