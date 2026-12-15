@@ -50,3 +50,27 @@ export interface TrajectoryReader {
   sampleSide(progress: number): number;
   missSide: number;
 }
+
+/** Live stage rendering backend selection; SVG export stays lossless via `sceneSvg`. */
+export type StageRenderMode = "svg" | "canvas" | "auto";
+export type ResolvedStageRenderMode = "svg" | "canvas";
+
+/** Optional correspondence or relationship overlay segment in world coordinates. */
+export interface SceneLineOverlay {
+  x1: number;
+  y1: number;
+  x2: number;
+  y2: number;
+  kind: "correspondence" | "relation" | "relation-met" | "relation-unmet";
+}
+
+/** Optional frame, bound, ghost, and edge overlays rendered alongside a `PaintedSceneFrame`. */
+export interface SceneOverlay {
+  /** Container stroke hex colour, null to omit, or undefined for the default frame grey. */
+  containerStroke?: string | null;
+  containerStrokeWidth?: number;
+  boundBox?: { side: number; stroke: string; opacity: number; strokeWidth: number } | null;
+  boundTrace?: { side: number; stroke: string; opacity: number; strokeWidth: number } | null;
+  ghost?: { x: number; y: number; angleDegrees: number; opacity: number } | null;
+  lines?: readonly SceneLineOverlay[];
+}

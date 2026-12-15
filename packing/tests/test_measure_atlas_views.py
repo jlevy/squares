@@ -56,22 +56,40 @@ def _report(view: str, per: int | None, tiles: list[dict[str, Any]]) -> dict[str
 
 
 def _triangle(last: int, per: int) -> dict[str, Any]:
-    """Complete rows, right aligned on a canvas that keeps the viewport tile scale."""
+    """Complete rows, right aligned on a canvas that keeps the viewport tile scale, with
+    n = 1 joined onto the top line alongside n = 2..4 across the half-drawing gap."""
     size = WIDTH / per
-    canvas_width = max(WIDTH, (2 * atlas.row_of(last) - 1) * size)
+    half_drawing = (size - 4) / 2
+    widest = max(2 * atlas.row_of(last) - 1, min(4, last))
+    canvas_width = max(WIDTH, widest * size + (half_drawing if last >= 2 else 0.0))
     tiles: list[dict[str, Any]] = []
-    for k in range(1, atlas.row_of(last) + 1):
-        count = 2 * k - 1
-        for index, n in enumerate(range((k - 1) ** 2 + 1, k * k + 1)):
-            tiles.append(
-                _tile(
-                    n,
-                    LEFT + canvas_width - count * size + index * size,
-                    (k - 1) * (size + 18),
-                    size,
+    if last == 1:
+        tiles.append({**_tile(1, LEFT + canvas_width - size, 0.0, size), "grid_from": True})
+    else:
+        top_count = min(4, last)
+        top_span = top_count * size + half_drawing
+        top_left = LEFT + canvas_width - top_span
+        for idx, n in enumerate(range(1, top_count + 1)):
+            x = top_left + idx * size + (half_drawing if n >= 2 else 0.0)
+            tile = _tile(n, x, 0.0, size)
+            if n in (1, 2):
+                tile["grid_from"] = True
+            tiles.append(tile)
+        for k in range(3, atlas.row_of(last) + 1):
+            count = 2 * k - 1
+            for index, n in enumerate(range((k - 1) ** 2 + 1, k * k + 1)):
+                if n > last:
+                    break
+                tiles.append(
+                    _tile(
+                        n,
+                        LEFT + canvas_width - count * size + index * size,
+                        (k - 2) * (size + 18),
+                        size,
+                    )
                 )
-            )
-    report = _report("triangle", per, [tile for tile in tiles if tile["n"] <= last])
+    report = _report("triangle", per, tiles)
+    report["gap_px"] = 0.0
     report["canvas"] = {**report["cells"], "right": LEFT + canvas_width, "width": canvas_width}
     return report
 
@@ -130,6 +148,7 @@ def test_a_complete_right_aligned_triangle_has_no_problem(last: int, per: int) -
     assert atlas.layout_problems(report) == []
     found = atlas.summary(report)
     assert (found["view"], found["shown"], found["per_line"]) == ("triangle", last, per)
+    assert found["lines"] == atlas.row_of(last) - 1
     assert found["wrapped"] == [
         k for k in range(1, atlas.row_of(last) + 1) if len(atlas.row_lines(k, per)) > 1
     ]
@@ -154,7 +173,15 @@ def test_each_fault_of_a_layout_is_named() -> None:
     assert "outside the block: [100]" in problems(_moved(right, 100, by=300))
     assert "n = 99 runs over n = 100" in problems(_moved(right, 99, by=20))
     assert "row 9's line of n = 65 misses the right edge" in problems(_moved(right, 81, by=-4))
-    assert "row 1's line of n = 1 misses the right edge" in problems(_moved(right, 1, by=4))
+    assert "row 2's line of n = 1 misses the right edge" in problems(_moved(right, 4, by=-4))
+    assert "gap before n = 2" in problems(_moved(right, 1, by=4))
+    # Invalid row merges (e.g. k >= 3 mixed onto another row) are still strictly rejected.
+    row3_top = next(tile["top"] for tile in right["tiles"] if tile["n"] == 5)
+    assert "the line of n = 5 holds two rows" in problems(_moved(right, 5, down=-row3_top))
+    row4_top = next(tile["top"] for tile in right["tiles"] if tile["n"] == 10)
+    assert "the line of n = 10 holds two rows" in problems(
+        _moved(right, 10, down=row3_top - row4_top)
+    )
     # A whole logical row overlaps the one above it.
     over = right
     for n in range(82, 101):
@@ -391,7 +418,7 @@ def test_a_panned_complete_grid_row_must_reach_its_canvas_right_edge() -> None:
 
 
 def test_ink_clearances_measure_actual_outlines_and_caption_ink_without_separator() -> None:
-    report = _triangle(4, 3)
+    report = _triangle(9, 5)
     for tile in report["tiles"]:
         tile["outline"] = {
             "left": tile["left"] + 3,

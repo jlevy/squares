@@ -651,7 +651,7 @@ def test_a_pressed_size_keeps_the_readers_row_in_place(
     and that tile moved three tiles or more."""
     page = _open(browser, site + "atlas.html", DESKTOP)
     try:
-        page.evaluate(STEP, {"by": 1500})
+        page.evaluate(STEP, {"by": 900})
         deep = _read(page)
         looked = page.evaluate(MIDDLE, {"n": None})
         pressed = SIZES[SIZES.index(deep["shown"]) + step]

@@ -78,6 +78,7 @@ from devtools.regularize_axis_components import (
     LOCAL_FACE_GENERATOR,
     LOCAL_STENCIL_GENERATOR,
 )
+from sqpack.known_best import KNOWN_BEST_CORPUS
 from sqpack.render.color import assign_square_colors
 from sqpack.render.model import RenderSpec
 from sqpack.yamlio import load_yaml
@@ -88,7 +89,7 @@ GENERATOR = "python -m devtools.census_drawing_regularity"
 FORMAT = "drawing-regularity-census-v1"
 INDEX = Path("packing/atlas/known-best/regularized/index.json")
 WITNESS = "packing/witnesses/known-best/n-{n:03d}.yaml"
-COUNTS = range(1, 325)
+COUNTS = KNOWN_BEST_CORPUS.numbers
 
 SPEC = RenderSpec(overlays=frozenset())
 """The house renderer's defaults: angle tolerance `1e-6` radians, contact `2e-6`."""
@@ -414,7 +415,12 @@ def parser() -> argparse.ArgumentParser:
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     command.add_argument("--tree", type=Path, default=REPO, help="checkout to read")
-    command.add_argument("--n", type=int, nargs="+", help="counts (default 1..324)")
+    command.add_argument(
+        "--n",
+        type=int,
+        nargs="+",
+        help=f"counts (default {KNOWN_BEST_CORPUS.first_n}..{KNOWN_BEST_CORPUS.last_n})",
+    )
     command.add_argument("--workers", type=int, default=1, help="processes (default 1)")
     command.add_argument("--output", type=Path, help="write the census JSON here")
     command.add_argument("--json", action="store_true", help="print the census JSON")

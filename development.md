@@ -704,7 +704,7 @@ The four groups and the two pooled solo jobs divide the whole steps this way:
 | Deferred job | Steps | Shape |
 | --- | --- | --- |
 | `deferred-threshold-1440` | threshold dilation-limit record, 1440 steps | `--jobs 1 --inner-jobs 2` |
-| `deferred-atlas-grid` | known-best n=1..324 atlas rebuild; finer-net dilation-limit record, 720 steps; exact rational grid replay | `--jobs 1 --inner-jobs 2` |
+| `deferred-atlas-grid` | known-best atlas rebuild; finer-net dilation-limit record, 720 steps; exact rational grid replay | `--jobs 1 --inner-jobs 2` |
 | `deferred-controls-finer` | negative controls; finer-net dilation-limit record, 1440 steps | `--jobs 1 --inner-jobs 2` |
 | `deferred-threshold-720-rigidity` | threshold dilation-limit record, 720 steps; n=40 rigidity bracket still reproduces | `--jobs 1 --inner-jobs 2` |
 | `screen` | single-square translation escape screen | `--jobs 1 --inner-jobs 4` |

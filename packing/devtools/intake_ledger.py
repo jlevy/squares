@@ -124,6 +124,7 @@ from devtools import goebel_construction as goebel
 from devtools import render_recent_results as view
 from devtools.retained_data import read_retained_text, retained_exists
 from devtools.upper_bound_reports import Span, below, exact_span, grid_side, printed_span
+from sqpack.known_best import LEGACY_WALK_HORIZON
 from sqpack.retained_json import dumps as retained_dumps
 from sqpack.yamlio import safe_load
 
@@ -146,8 +147,9 @@ SNAPSHOT_FORMAT = "intake-ledger-github-v1"
 VERDICTS_FORMAT = "intake-ledger-verdicts-v1"
 STARTS_FORMAT = "intake-ledger-starts-v2"
 GITHUB_REPOSITORY = "jlevy/squares"
-#: The case corpus is ``n = 1..324``; above it the start is a beyond-horizon row or the grid.
-HORIZON = 324
+#: Historical horizon of the frozen intake ledgers (`n = 1..324`); above it the start is a
+#: beyond-horizon row or the grid.
+HORIZON = LEGACY_WALK_HORIZON
 #: How a printed side was rounded; see the module docstring.
 ROUNDINGS = ("up", "binary64", "nearest", "unstated", "cut", "exact")
 KINDS = ("issue", "comment", "pull-request", "publication")

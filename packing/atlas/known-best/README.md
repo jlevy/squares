@@ -64,10 +64,10 @@ The composite ships in four forms, all drawn from that one SVG in one build:
 
 | File | Size | For |
 | --- | --- | --- |
-| [`known-best-1-100.svg`](known-best-1-100.svg) | 2150 × 3898 units | the source; scales to anything |
-| [`known-best-1-100.png`](known-best-1-100.png) | 2150 × 3898 px | the GitHub-facing raster preview |
-| [`known-best-1-100@2x.png`](known-best-1-100@2x.png) | 4300 × 7796 px | attaching, or downscaling for social media |
-| [`square-packings-100-20261008.pdf`](square-packings-100-20261008.pdf) | 22.40 × 40.60 in | printing; vector, so text stays selectable |
+| [`known-best-1-100.svg`](known-best-1-100.svg) | 2150 × 3356 units | the source; scales to anything |
+| [`known-best-1-100.png`](known-best-1-100.png) | 2150 × 3356 px | the GitHub-facing raster preview |
+| [`known-best-1-100@2x.png`](known-best-1-100@2x.png) | 4300 × 6712 px | attaching, or downscaling for social media |
+| [`square-packings-100-2026-12-14-7477d6.pdf`](square-packings-100-2026-12-14-7477d6.pdf) | 22.40 × 34.96 in | printing; vector, so text stays selectable |
 
 Each export carries the SHA-256 of its source SVG, so `--check` rejects any one of them
 that has fallen behind the drawing.
@@ -149,7 +149,7 @@ PDF is a 78.09-by-55.84-inch page.
 | --- | --- | --- |
 | [`known-best-1-324.svg`](known-best-1-324.svg) | 7497 × 5361 units | the source; scales to anything |
 | [`known-best-1-324.png`](known-best-1-324.png) | 7497 × 5361 px | the raster embedded above |
-| [`square-packings-324-20261008.pdf`](square-packings-324-20261008.pdf) | 78.09 × 55.84 in | printing; vector, so text stays selectable |
+| [`square-packings-324-2026-12-14-7477d6.pdf`](square-packings-324-2026-12-14-7477d6.pdf) | 78.09 × 55.84 in | printing; vector, so text stays selectable |
 
 The poster publishes one raster and a vector PDF. The rectangular poster’s 2x raster
 measured 5,055,264 bytes for 83 megapixels; the poster publishes a single preview, while

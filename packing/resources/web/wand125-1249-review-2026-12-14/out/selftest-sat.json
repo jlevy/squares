@@ -1,0 +1,35 @@
+{
+  "all_passed": true,
+  "positive_tilted_control": {
+    "accepted": true,
+    "K": 3,
+    "side": "11/5",
+    "N": 2,
+    "C": 7,
+    "pairs_checked": 1
+  },
+  "W-CTRL-1_shrunk_box": {
+    "accepted": false,
+    "reason": "square 1 escapes [0, 2199999999/1000000000]^2 (center=(3/2,13/10), extent=7/10)"
+  },
+  "W-CTRL-2_overlap": {
+    "accepted": false,
+    "reason": "squares 0 and 1 have overlapping open interiors",
+    "pair": [
+      0,
+      1
+    ]
+  },
+  "W-CTRL-3_duplicate": {
+    "accepted": false,
+    "reason": "squares 0 and 1 have overlapping open interiors",
+    "pair": [
+      0,
+      1
+    ]
+  },
+  "W-CTRL-4_side_eq_K": {
+    "accepted": false,
+    "reason": "side 3 is not strictly less than K=3"
+  }
+}

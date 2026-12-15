@@ -17,6 +17,7 @@ __WORKBENCH_CSS__
       <h1 class="sr-only" id="stage-accessible-title">Workbench</h1>
       <p class="sr-only" id="stage-accessible-description"></p>
       <p class="sr-only" id="stage-keyboard-help">Press Enter to focus a square in Pack mode. Use the arrow keys to move it, hold Shift for larger moves, use Q and E to rotate it, and press Escape to return to the stage. Space controls playback when the stage itself has focus.</p>
+      <canvas id="packing-canvas" width="1056" height="1056" aria-hidden="true" hidden></canvas>
       <svg id="packing-svg" viewBox="0 0 1 1" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Packing squares">
         <g id="world" transform="scale(1 -1)">
           <!-- In the catalogue the container is geometry only: the scene keeps its size, and the
@@ -251,7 +252,7 @@ __WORKBENCH_CSS__
     <section id="pack-workspace" class="subpanel workspace" aria-labelledby="pack-workspace-title" hidden>
       <h2 id="pack-workspace-title">Pack one arrangement</h2>
       <div class="row">
-        <label>Squares <input id="pack-count" type="number" min="1" max="400" step="1" value="17"></label>
+        <label>Squares <input id="pack-count" type="number" min="1" max="1024" step="1" value="17"></label>
         <label>Seed <input id="pack-seed" type="number" min="0" max="4294967295" step="1" value="1"></label>
         <label>Start <select id="pack-start"><option value="grid">Grid</option><option value="random">Random</option><option value="given" disabled>Imported or edited arrangement</option></select></label>
         <label>Shake <input id="pack-shake" type="range" min="0" max="10" step="1" value="3"><output id="pack-shake-value">3</output></label>

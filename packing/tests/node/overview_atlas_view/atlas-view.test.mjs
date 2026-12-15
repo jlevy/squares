@@ -68,7 +68,8 @@ function lines(last, per) {
  */
 function rowLines(k, per) {
   return lines(k * k, per)
-    .filter((line) => line[0]?.row === k)
+    .map((line) => line.filter((tile) => tile.row === k))
+    .filter((line) => line.length > 0)
     .map((line) => line.length);
 }
 
@@ -94,11 +95,13 @@ void test("row k holds the cases after (k - 1) squared, up to k squared", () => 
   }
 });
 
-void test("the longest row has 2k - 1 tiles: 19 of a hundred cases and 35 of 324", () => {
+void test("the longest row has 2k - 1 tiles: 4 of four, 19 of a hundred, 35 of 324, 63 of 1024", () => {
   assert.equal(atlas.widest(1), 1);
+  assert.equal(atlas.widest(4), 4);
   assert.equal(atlas.widest(100), 19);
   assert.equal(atlas.widest(101), 21);
   assert.equal(atlas.widest(324), 35);
+  assert.equal(atlas.widest(1024), 63);
 });
 
 void test("a line budgets the shared cell minimum and the gaps between tiles", () => {
@@ -149,11 +152,16 @@ void test("every complete row ends at the same rightmost canvas column", () => {
   ])) {
     for (let n = 1; n <= last; n += 1) {
       const k = atlas.row(n);
-      assert.deepEqual(
-        place(n, columns),
-        { row: k, line: k, column: columns - (2 * k - 1) + n - (k - 1) ** 2, opens: k > 1 },
-        String(n),
-      );
+      const expected =
+        k <= 2
+          ? { row: k, line: 1, column: columns - 4 + n, opens: false }
+          : {
+              row: k,
+              line: k - 1,
+              column: columns - (2 * k - 1) + n - (k - 1) ** 2,
+              opens: true,
+            };
+      assert.deepEqual(place(n, columns), expected, String(n));
     }
   }
 });
@@ -170,7 +178,16 @@ void test("nineteen cases stay on one line even when the viewport holds eight", 
 
 void test("short rows use consecutive columns ending at the right edge", () => {
   assert.deepEqual(
-    lines(16, 8)[2]?.map(({ n, column }) => [n, column]),
+    lines(16, 8)[0]?.map(({ n, column }) => [n, column]),
+    [
+      [1, 5],
+      [2, 6],
+      [3, 7],
+      [4, 8],
+    ],
+  );
+  assert.deepEqual(
+    lines(16, 8)[1]?.map(({ n, column }) => [n, column]),
     [
       [5, 4],
       [6, 5],
@@ -185,16 +202,20 @@ void test("short rows use consecutive columns ending at the right edge", () => {
 
 void test("a canvas narrower than a row keeps the row complete", () => {
   assert.deepEqual(rowLines(5, 3), [9]);
-  assert.deepEqual(place(17, 3), { row: 5, line: 5, column: 1, opens: true });
-  assert.deepEqual(place(25, 3), { row: 5, line: 5, column: 9, opens: true });
+  assert.deepEqual(place(17, 3), { row: 5, line: 4, column: 1, opens: true });
+  assert.deepEqual(place(25, 3), { row: 5, line: 4, column: 9, opens: true });
 });
 
 void test("perfect squares occupy the common final column without wrapped lines", () => {
   for (let columns = 35; columns <= 40; columns += 1) {
-    for (let k = 1; k <= 18; k += 1) {
+    // n = 1 sits to the left of n = 2, 3, 4 on physical line 1.
+    const one = atlas.place(1, columns);
+    assert.equal(one.line, 1);
+    assert.equal(one.column, columns - 3);
+    for (let k = 2; k <= 18; k += 1) {
       const square = atlas.place(k * k, columns);
       assert.equal(square.column, columns);
-      assert.equal(square.line, k);
+      assert.equal(square.line, k - 1);
     }
   }
 });
@@ -211,34 +232,43 @@ void test("retained grid suffixes stay beside their non-grid prefix with a separ
       const first = (k - 1) ** 2 + 1;
       const boundary = starts[k];
       assert.ok(boundary !== undefined);
+      const expectedLine = k <= 2 ? 1 : k - 1;
       for (let n = first; n <= k * k; n += 1) {
         const at = atlas.place(n, columns, starts);
-        assert.equal(at.line, k);
+        assert.equal(at.line, expectedLine);
         assert.equal(at.segmentLine, 1);
         assert.equal(at.segmentColumn, n - (n >= boundary ? boundary : first) + 1);
-        assert.equal(at.gap, boundary > first && n >= boundary);
+        assert.equal(at.gap, k === 2 || (boundary > first && n >= boundary));
       }
-      assert.equal(atlas.place(k * k, columns, starts).column, columns);
+      assert.equal(atlas.place(k * k, columns, starts).column, k === 1 ? columns - 3 : columns);
     }
   }
   // Row 8's six non-grid and nine grid cases share one physical line.
   assert.equal(atlas.place(56, 35, starts).line, atlas.place(55, 35, starts).line);
   assert.equal(atlas.place(56, 35, starts).segmentColumn, 1);
   assert.equal(atlas.place(56, 35, starts).gap, true);
-  assert.equal(atlas.place(2, 35, starts).gap, false);
+  // Row 2 joins row 1 on physical line 1 across the half-tile separator.
+  assert.equal(atlas.place(1, 35, starts).line, 1);
+  assert.equal(atlas.place(2, 35, starts).line, 1);
+  assert.equal(atlas.place(1, 35, starts).gap, false);
+  assert.equal(atlas.place(2, 35, starts).gap, true);
 });
 
-void test("cases read left to right and top to bottom, with one row per line", () => {
+void test("cases read left to right and top to bottom, with row 1 joined onto row 2", () => {
   for (const last of [100, 324]) {
     const columns = atlas.widest(last);
     const found = lines(last, columns);
-    assert.equal(found.length, atlas.row(last));
+    assert.equal(found.length, atlas.row(last) - 1);
     assert.deepEqual(
       found.flatMap((line) => line.map(({ n }) => n)),
       Array.from({ length: last }, (_, i) => i + 1),
     );
-    for (const line of found) {
-      assert.equal(new Set(line.map(({ row }) => row)).size, 1);
+    assert.deepEqual(
+      found[0]?.map(({ n }) => n),
+      [1, 2, 3, 4],
+    );
+    for (const [index, line] of found.entries()) {
+      assert.equal(new Set(line.map(({ row }) => row)).size, index === 0 ? 2 : 1);
       assert.equal(new Set(line.map(({ column }) => column)).size, line.length);
       assert.equal(line.at(-1)?.column, columns);
     }
@@ -253,11 +283,9 @@ void test("complete row counts are independent of viewport capacity", () => {
   }
 });
 
-void test("every row after the first opens one ordinary physical line", () => {
-  for (const line of lines(324, 35)) {
-    const first = line[0];
-    assert.ok(first !== undefined);
-    assert.ok(line.every((tile) => tile.opens === first.row > 1));
+void test("every physical line after the first opens one ordinary physical line", () => {
+  for (const [index, line] of lines(324, 35).entries()) {
+    assert.ok(line.every((tile) => tile.opens === index > 0));
   }
 });
 
@@ -639,4 +667,103 @@ void test("The pan sets off from rest and meets its path with no lag and no corn
   // the line's speed.
   const speeds = Array.from({ length: 101 }, (_, at) => speed(at / 100));
   assert.ok(speeds.every((value) => value >= 0 && value < 1.4));
+});
+
+void test("maxNOf selects valid range stops and falls back to defaultMaxN on invalid queries", () => {
+  const stops = [324, 1024];
+  assert.equal(atlas.maxNOf("", 324, stops), 324);
+  assert.equal(atlas.maxNOf("?max-n=324", 324, stops), 324);
+  assert.equal(atlas.maxNOf("?max-n=1024", 324, stops), 1024);
+  assert.equal(atlas.maxNOf("?max-n=324", 1024, stops), 324);
+  assert.equal(atlas.maxNOf("?atlas=grid&max-n=1024&size=large", 324, stops), 1024);
+  for (const invalid of [
+    "?max-n=",
+    "?max-n=0",
+    "?max-n=-324",
+    "?max-n=500",
+    "?max-n=abc",
+    "?max-n=1024.5",
+    "?max-n=1024px",
+  ]) {
+    assert.equal(atlas.maxNOf(invalid, 324, stops), 324, invalid);
+  }
+  assert.equal(atlas.maxNOf("?max-n=1024", 324, []), 324);
+});
+
+void test("searchForMaxN omits the default horizon, preserves other params, and round-trips", () => {
+  assert.equal(atlas.searchForMaxN("", 324, 324), "");
+  assert.equal(atlas.searchForMaxN("", 1024, 324), "?max-n=1024");
+  assert.equal(atlas.searchForMaxN("?max-n=1024", 324, 324), "");
+  assert.equal(
+    atlas.searchForMaxN("?atlas=grid&size=large", 1024, 324),
+    "?atlas=grid&size=large&max-n=1024",
+  );
+  assert.equal(
+    atlas.searchForMaxN("?atlas=grid&max-n=1024&size=large&scale=fixed", 324, 324),
+    "?atlas=grid&size=large&scale=fixed",
+  );
+  assert.equal(atlas.searchForMaxN("?scale=fixed&max-n=324", 1024, 1024), "?scale=fixed");
+  assert.equal(atlas.searchForMaxN("?scale=fixed", 324, 1024), "?scale=fixed&max-n=324");
+  const stops = [324, 1024];
+  for (const base of ["", "?atlas=grid&size=medium", "?scale=global&max-n=1024"]) {
+    for (const defaultMaxN of stops) {
+      for (const target of stops) {
+        const next = atlas.searchForMaxN(base, target, defaultMaxN);
+        assert.equal(atlas.maxNOf(next, defaultMaxN, stops), target);
+      }
+    }
+  }
+});
+
+const EMBED_SOURCE = readFileSync(
+  new URL("../../../devtools/overview/embed.js", import.meta.url),
+  "utf8",
+);
+
+/**
+ * Run `embed.js` against a synthetic location and return the attributes written on `<html>`.
+ * @param {string} search
+ * @param {string} [pathname]
+ * @returns {Record<string, string>}
+ */
+function runEmbed(search, pathname = "/atlas.html") {
+  /** @type {Record<string, string>} */
+  const attributes = {};
+  vm.runInContext(
+    EMBED_SOURCE,
+    vm.createContext({
+      URLSearchParams,
+      location: { search, pathname, hash: "" },
+      matchMedia: () => ({ matches: false }),
+      document: {
+        documentElement: {
+          dataset: {},
+          /** @param {string} name @param {string} value */
+          setAttribute(name, value) {
+            attributes[name] = value;
+          },
+        },
+        addEventListener() {},
+      },
+    }),
+  );
+  return attributes;
+}
+
+void test("embed.js pre-paint bootstrap honors valid ?max-n= on atlas/home/frontier pages only", () => {
+  for (const pathname of [
+    "/atlas.html",
+    "/index.html",
+    "/",
+    "/frontier.html",
+    "/squares/atlas.html",
+    "/squares/frontier.html",
+  ]) {
+    assert.equal(runEmbed("?max-n=1024", pathname)["data-site-atlas-max-n"], "1024", pathname);
+    assert.equal(runEmbed("?max-n=324", pathname)["data-site-atlas-max-n"], "324", pathname);
+  }
+  for (const invalid of ["", "?max-n=0", "?max-n=abc", "?max-n=-5", "?max-n=10001", "?max-n=1.5"]) {
+    assert.equal(runEmbed(invalid, "/atlas.html")["data-site-atlas-max-n"], undefined, invalid);
+  }
+  assert.equal(runEmbed("?max-n=1024", "/results.html")["data-site-atlas-max-n"], undefined);
 });

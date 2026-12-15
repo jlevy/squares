@@ -66,6 +66,7 @@ from sqpack.fractional.certificate import (
     grid_refutation_order,
     least_size_certified,
 )
+from sqpack.known_best import case_number_from_path, sorted_case_paths
 from sqpack.yamlio import load_yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -207,8 +208,8 @@ def cases() -> list[dict]:
     own two bounds.
     """
     rows = []
-    for path in sorted(FRONTIER.glob("n-*.md")):
-        n = int(path.stem.split("-")[1])
+    for path in sorted_case_paths(FRONTIER.glob("n-*.md")):
+        n = case_number_from_path(path)
         record = case_record(path)
         lower = record.get("verified_lower_bound")
         if not lower or lower.get("value") is None:

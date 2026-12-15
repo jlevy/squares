@@ -42,11 +42,14 @@ measures tied. Exactness is the gain of a view that replaces a numerically check
 witness; a view that ties today’s drawing on every goal is no improvement, and the
 change is not made.
 
-Where more than one view of a count passes, the first in this order is drawn: Evan
-Daniel’s, then grid-slack’s by rising straightening threshold.
-A passing view that another passing view dominates, being worse on some measure and
-better on none, is skipped.
-`devtools.regularize_select` applies exactly these rules.
+Where more than one view of a count passes for $n \le 324$, `devtools.regularize_select`
+skips any view dominated by another passing view (worse on some measure and better on
+none) and picks the first remaining view in preference order: Evan Daniel’s vendored
+regularizer, then `regularize_grid_slack/*` by rising straightening threshold.
+For $n = 325..1024$, `devtools.regularize_n1024_batch` runs `regularize_grid_slack/3`
+and, whenever it yields no view or leaves residual light, uneven, or near-axis squares,
+also runs `regularize_grid_blocks/1`, keeping the stronger admitted view under
+`improvement_rule` (with `regularize_axis_components/2` as fallback).
 A view at row 7 or 8 goes to the owner, and a view below $U$ is registered before it is
 drawn; both are described below.
 A view below $U$ is a smaller packing, so once validated it becomes the count’s house
@@ -65,29 +68,66 @@ the examples use `RUNS=/tmp/regularize`.
 python -m devtools.regularize_evand run --run-dir $RUNS/evand --n 87 106 152 --workers 2
 python -m devtools.regularize_grid_slack --n 146 176 199 --run-dir $RUNS/grid-0.5
 python -m devtools.regularize_grid_slack --n 146 176 199 --run-dir $RUNS/grid-5 \
-  --near-axis-degrees 5
+  --near-axis-degrees 5 --escalate
+python -m devtools.regularize_grid_blocks witnesses/known-best/n-105.yaml \
+  --output $RUNS/n-105-blocks.yaml --json
 ```
 
-The driver of Evan Daniel’s regularizer costs about 13.7 CPU-hours over all 324 counts
-(49,302 CPU-seconds in the `evand-regularize-full` receipt, 3.8 hours of wall at four
-workers) and writes a receipt for each run.
+The driver of Evan Daniel’s vendored regularizer (`evand-regularize`) costs about 13.7
+CPU-hours over all 324 counts (49,302 CPU-seconds in the `evand-regularize-full`
+receipt, 3.8 hours of wall at four workers) and writes a receipt for each run.
 A handful of re-housed counts takes 2 to 4 CPU-minutes each
 (`evand-regularize-adopt518-v2-rerun-2026-10-13`: 2,097 CPU-seconds for 15 counts).
-The grid-slack generator takes seconds to a few minutes a count.
+Because its 80-digit KKT solve scales poorly past $n = 324$, it runs on the $n \le 324$
+corpus only.
+
+`regularize_grid_slack/3` (Squares Project regularization building on Evan Daniel’s
+coincidence-placement method) takes seconds to a few minutes per count.
 Each grid-slack run has one straightening threshold, half a degree by default; run other
 thresholds into their own directories, since views from runs at 1 and 5 degrees are
 admitted on the same terms.
+Pass `--escalate` (or `--contact-mode per-square`, `--disjunctive-corners`,
+`--from-current`) when a base run leaves uneven or near-axis squares.
+
+`regularize_grid_blocks/1` is a wholly first-party Squares Project regularizer using
+continuous iteratively reweighted L1 (IRL1) LP placement (zero integer variables),
+independent 1D X/Y-lattice group decomposition, exact $\mathbb{Q}$ or
+$\mathbb{Q}(\alpha)$ realization, and cutting-plane overlap repair.
+It finishes in seconds even at $n = 1024$ and recovers counts where the coincidence MILP
+hits its time limit or leaves staggered blocks uneven.
 
 An algebraic house, whose witness states its squares in a real number field, runs the
-same commands. Since version 2 (think-mbdw, 26 October 2026) the grid-slack generator
-starts from that witness’s own exact pose, re-solves in its field and writes the view
-there, at the witness’s side; both exact routes for a number field decide it, as the
-policy’s obligation 1 names them.
+same commands. Both `regularize_grid_slack/3` (since version 2, think-mbdw, 26 October
+2026\) and `regularize_grid_blocks/1` start from that witness’s own exact pose, re-solve
+in its field, and write the view there at the witness’s side; both exact routes for a
+number field decide it, as the policy’s obligation 1 names them.
 Evan Daniel’s driver solves such a witness to a rational side just above the algebraic
 $U$, which is not drawn (row 4). The 21 runs on the seven algebraic houses of 23
 October, at three thresholds, took 28 CPU-minutes in all (43 to 499 seconds of wall a
 count on a host at a load of 10 to 20), nine tenths of it `exact_verify` over the field;
 the independent route took 1 to 12 seconds a view.
+
+For the extended $n = 325..1024$ corpus, run the strict batch driver instead of invoking
+per-count runs by hand:
+
+```bash
+python -m devtools.regularize_n1024_batch \
+  --witness-dir storage/local/staging/witnesses-325-1024 \
+  --output-dir storage/local/staging/regularized-325-1024 \
+  --workers 8 --resume
+```
+
+For each witness, `regularize_n1024_batch` short-circuits exact canonical integer grids
+as `regular-as-published`, runs `regularize_grid_slack/3`, runs
+`regularize_grid_blocks/1` whenever grid-slack yields no view or leaves residual light,
+uneven, or near-axis squares, falls back to `regularize_axis_components/2` only if
+neither strong pass admits a view, checks both exact routes plus Policy Row 7 and
+`improvement_rule`, and computes the canonical D4 flip pose via `flip_regularization`.
+Every count lands in one of the three resting states (`regularized`,
+`regular-as-published`, or `decided-no-better`), with zero `pending` or `exempt` counts;
+`devtools.render_n1024_cases` reads the resulting `regularization-manifest.json` to emit
+schema-validated `SquarePackingCase/v2` records and `cases/325..1024.html` pages with
+layered credit lines.
 
 ### 2. Decide Finished Runs Again After a Change
 
@@ -204,7 +244,8 @@ trail until the next version or a redraw (`build_known_best_atlas --update-compo
 The same record’s `states` gives every count, n = 1..324, its regularization state: what
 is drawn, the drawn picture’s measures, the witness (its id, its source’s key, path and
 revision, and its side), the runs that decided that witness, and one of `regularized` (a
-view of Evan Daniel’s regularizer or the grid-slack generator is drawn),
+view from `evand-regularize`, `evand-author-regularize/1`, `regularize_grid_slack/*`,
+`regularize_grid_blocks/1`, or `regularize_local_stencil/1` is drawn),
 `regular-as-published` (the house drawing has no uneven and no near-axis square, no
 strong view of the count has lapsed, and `PENDING_ALLOWED` does not hold it for its
 bead’s runs), `decided-no-better` (the strong generators ran on this witness and drew
@@ -242,17 +283,26 @@ the gate. When a pull request regularizes a pending count, it takes the count of
 
 The note says who regularized the drawing and that a pure regularization, one whose side
 is not below $U$ and which so proves no new bound, is not a result (the policy’s section
-9, question 16): by the Squares Project, with the generator’s credit line, the side
-relation, the registered result that holds the packing and the view.
-Where the drawn regularization’s exact side is itself registered as an upper bound, the
-note names that result instead; where a result registers this project’s regularization
-of a count the layer does not draw by that method, the note credits it and names the
-result; where the house is itself a regularization its source published, the source is
-credited first. Where Evan Daniel’s regularizer or the grid-slack port of his placement
-made the view, the note and the register’s item also name this project’s modifications
-to it, or say it ran unmodified (the policy’s section 7): the owner asked on 13 October
-2026 that they be noted.
-They are read from the view’s index entry, so the retry rungs must be there.
+9, question 16). It uses the three-tier credit conventions of
+[policy section 7](../policies/regularization-policy.md#7-credit) (**Squares Project
+regularization** for wholly first-party tools `regularize_grid_blocks/1`,
+`regularize_axis_components/2`, and `regularize_local_stencil/1,2`; **Squares Project
+regularization (building on Evan Daniel’s method)** for `regularize_grid_slack/*`; and
+**Evan Daniel’s regularizer with Squares Project modifications** for vendored
+`evand-regularize` runs, or direct author credit for `evand-author-regularize/1`),
+together with the side relation, the registered result that holds the packing, and the
+view.
+Where the drawn regularization’s exact side is itself registered as an upper bound,
+the note names that result instead; where a result registers this project’s
+regularization of a count the layer does not draw by that method, the note credits it
+and names the result; where the house is itself a regularization its source published,
+the source is credited first.
+Where `evand-regularize` or `regularize_grid_slack/*` made a view in the $n \le 324$
+layer, the note and the register’s item also name this project’s modifications, or say
+it ran unmodified (the policy’s section 7): the owner asked on 13 October 2026 that they
+be noted. First-party generators (`regularize_grid_blocks/1`,
+`regularize_axis_components/2`, `regularize_local_stencil/1,2`) carry no `modifications`
+field. They are read from the view’s index entry, so the retry rungs must be there.
 `layer` records them from a run’s reports; for a view admitted without them, run the
 counts again and record them from the new run, which writes only where its view is the
 drawn view byte for byte and the entry records no rungs or retry yet, names the new run
@@ -289,8 +339,9 @@ The re-pin subject names the short hash of the data commit it pins.
 packing-validate --records
 python -m devtools.regularize_axis_components --verify-atlas
 python -m pytest tests/test_regularize_evand.py tests/test_regularize_grid_slack.py \
-  tests/test_regularize_select.py tests/test_regularized_drawings.py \
-  tests/test_render_regularized_atlas.py tests/test_improvement_rule.py \
+  tests/test_regularize_grid_blocks.py tests/test_regularize_select.py \
+  tests/test_regularized_drawings.py tests/test_render_regularized_atlas.py \
+  tests/test_render_n1024_cases.py tests/test_improvement_rule.py \
   tests/test_default_drawings.py
 python -m devtools.release_pin --check
 ```

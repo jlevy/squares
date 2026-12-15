@@ -1,0 +1,42 @@
+{
+  "issue": 1249,
+  "frozen_before_source_read": true,
+  "controls": [
+    {
+      "id": "W-CTRL-1",
+      "kind": "sat_packing_negative",
+      "description": "Valid tilted packing shrunk to side S - 1e-9 (or exact rational violation of containment) must be REFUTED by the clean-room SAT verifier.",
+      "expected": "REFUTED"
+    },
+    {
+      "id": "W-CTRL-2",
+      "kind": "sat_packing_negative",
+      "description": "Two unit squares with overlapping open interiors (rotated pair separated by 0.999999 along minimum axis) must be REFUTED by the clean-room SAT verifier.",
+      "expected": "REFUTED"
+    },
+    {
+      "id": "W-CTRL-3",
+      "kind": "sat_packing_negative",
+      "description": "Duplicated square in an otherwise valid packing must be REFUTED by the clean-room SAT verifier.",
+      "expected": "REFUTED"
+    },
+    {
+      "id": "W-CTRL-4",
+      "kind": "sat_packing_negative",
+      "description": "Valid packing with side S = K (not strictly less than K) must be REFUTED as a sub-K deficiency packing.",
+      "expected": "REFUTED"
+    },
+    {
+      "id": "W-CTRL-5",
+      "kind": "grid_bound_negative",
+      "description": "Grid check must REFUSE K = 55 where 2K - 1 = 109 >= 25 * 55^(3/8) ~ 112.37? Wait: exact threshold checked by code — testing K = 100 where 2K - 1 = 199 > 25 * 100^(3/8) ~ 140.58 must be REFUTED.",
+      "expected": "REFUTED"
+    },
+    {
+      "id": "W-CTRL-6",
+      "kind": "interval_coverage_negative",
+      "description": "Interval partition with a 1-integer gap between consecutive intervals (e.g. [33, 100] and [102, 200]) must be REFUTED by the coverage checker.",
+      "expected": "REFUTED"
+    }
+  ]
+}
