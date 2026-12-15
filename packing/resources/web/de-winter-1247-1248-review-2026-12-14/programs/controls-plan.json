@@ -1,0 +1,78 @@
+{
+  "review": "issues #1247 (n=206, 240, 292) and #1248 (n=71, 273, 304, 308)",
+  "declared_before_opening_archives": true,
+  "controls": [
+    {
+      "id": "C01",
+      "category": "polynomial",
+      "mutation": "Scale primitive polynomial by 2 (2 * P_n(W))",
+      "expected": "refused: content == 2 != 1"
+    },
+    {
+      "id": "C02",
+      "category": "irreducibility",
+      "mutation": "Multiply P_n(W) by (W + 1)",
+      "expected": "refused: reducible factor of degree 1 detected"
+    },
+    {
+      "id": "C03",
+      "category": "galois",
+      "mutation": "Pass a prime p dividing leading coefficient a_d",
+      "expected": "refused: bad reduction (p | a_d)"
+    },
+    {
+      "id": "C04",
+      "category": "galois",
+      "mutation": "Square-free check on (W^2 + 3W + 5)^2",
+      "expected": "refused: gcd(P, P') != 1 mod p"
+    },
+    {
+      "id": "C05",
+      "category": "galois",
+      "mutation": "Prime witness set lacking an odd permutation or lacking a Jordan prime cycle l in (d/2, d-3]",
+      "expected": "refused: S_d certificate incomplete"
+    },
+    {
+      "id": "C06",
+      "category": "root",
+      "mutation": "Perturb constant term a_0 -> a_0 + max(1, floor(|a_0|/10^30))",
+      "expected": "refused: root isolation bracket / sign change or algebraic bridge fails"
+    },
+    {
+      "id": "C07",
+      "category": "root",
+      "mutation": "Supply wrong real-root ordinal (k-1 or k+1) or shifted root-free interval",
+      "expected": "refused: bracket fails to enclose claimed side or fails opposite endpoint signs"
+    },
+    {
+      "id": "C08",
+      "category": "geometry",
+      "mutation": "Shrink container side W by 1e-30",
+      "expected": "refused: wall-inequality violations on touching squares"
+    },
+    {
+      "id": "C09",
+      "category": "geometry",
+      "mutation": "Duplicate square 0 onto square 1, or push a touching pair 1e-30 inward",
+      "expected": "refused: pair-separation violation"
+    },
+    {
+      "id": "C10",
+      "category": "krawczyk",
+      "mutation": "Perturb Krawczyk center by 1e-30 (or 1e-50)",
+      "expected": "refused: Krawczyk containment fails"
+    },
+    {
+      "id": "C11",
+      "category": "algebraic_bridge",
+      "mutation": "Replace P_n(W) with P_n(W) + 1 in algebraic bridge / resultant / modular check",
+      "expected": "refused: divisibility or modular identity fails"
+    },
+    {
+      "id": "C12",
+      "category": "cross_issue",
+      "mutation": "Compare #1248 n=308 algebraic root against #1243 new n=308 upper bound (17.993415893337)",
+      "expected": "flagged: #1248 n=308 root exceeds #1243 bound by > 2e-3 and corresponds to #1135 / T-354"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "all_controls_passed": true,
+  "passed_count": 12,
+  "total_count": 12,
+  "controls": {
+    "C01": {
+      "refused": true,
+      "content": 2
+    },
+    "C02": {
+      "refused": true,
+      "reason": "subset_sum_not_excluded",
+      "surviving_subset_sums": [
+        1,
+        2,
+        9,
+        51,
+        58
+      ]
+    },
+    "C03": {
+      "refused": true,
+      "reason": "bad_reduction_divides_lc"
+    },
+    "C04": {
+      "refused": true,
+      "reason": "not_squarefree_mod_p"
+    },
+    "C05": {
+      "refused": true,
+      "reason": "no_odd_permutation",
+      "primes_tested": [
+        29,
+        101,
+        103,
+        109,
+        127,
+        139
+      ]
+    },
+    "C06": {
+      "refused": true,
+      "sign_lo": 1,
+      "sign_hi": 1
+    },
+    "C07": {
+      "refused": true,
+      "sign_lo": -1,
+      "sign_hi": -1
+    },
+    "C08": {
+      "refused": true,
+      "walls_fail": 27
+    },
+    "C09": {
+      "refused": true,
+      "pairs_fail": 2
+    },
+    "C10": {
+      "refused": true,
+      "stage": "krawczyk"
+    },
+    "C11": {
+      "refused": true,
+      "exact_match_all_coefficients": false
+    },
+    "C12": {
+      "refused": true,
+      "exceeds_1243_by": 0.002138154031946461,
+      "gap_below_T354_1135": 1.799555404739849e-19,
+      "belongs_to": "T-354 (#1135), NOT #1243"
+    }
+  },
+  "elapsed_s": 15.598
+}
