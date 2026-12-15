@@ -14,6 +14,7 @@ export * as motionSettings from "../motion-settings.js";
 export { forceLaw as simulation } from "../simulation/force-law.js";
 export { simulationKernel as kernel } from "../simulation/kernel.js";
 export { packSimulation as pack } from "../simulation/pack.js";
+export { relationGraph as relation } from "../simulation/relation.js";
 export { packingResolver as resolve } from "../simulation/resolve.js";
 export * as startProposals from "../simulation/start-proposals.js";
 export { trajectorySimulation as trajectory } from "../simulation/trajectory.js";

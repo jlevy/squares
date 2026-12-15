@@ -201,11 +201,11 @@ name: Certificate page
       - packing/devtools/templates/fonts/**
       - packing/atlas/known-best/known-best-1-100.svg
       - packing/atlas/known-best/known-best-1-100.png
-      - packing/atlas/known-best/square-packings-100-20261008.pdf
+      - packing/atlas/known-best/square-packings-100-2026-12-14-7477d6.pdf
       - packing/atlas/known-best/known-best-1-100-card.png
       - packing/atlas/known-best/known-best-1-324.svg
       - packing/atlas/known-best/known-best-1-324.png
-      - packing/atlas/known-best/square-packings-324-20261008.pdf
+      - packing/atlas/known-best/square-packings-324-2026-12-14-7477d6.pdf
       - vendor/kpress
       - packing/pyproject.toml
       - packing/uv.lock
@@ -400,8 +400,8 @@ jobs:
             known-best-1-100-card.png
             known-best-1-324.svg
             known-best-1-324.png
-            square-packings-100-20261008.pdf
-            square-packings-324-20261008.pdf
+            square-packings-100-2026-12-14-7477d6.pdf
+            square-packings-324-2026-12-14-7477d6.pdf
           )
           for name in "${exports[@]}"; do
             test -s "atlas/known-best/$name"
@@ -2259,8 +2259,10 @@ jobs:
             mkdir -p "$(dirname "$1")"
             cp "$2" "$1"
           }
-          moved known-best-1-100.pdf square-packings-100-20261008.pdf
-          moved known-best-1-324.pdf square-packings-324-20261008.pdf
+          moved known-best-1-100.pdf square-packings-100-2026-12-14-7477d6.pdf
+          moved known-best-1-324.pdf square-packings-324-2026-12-14-7477d6.pdf
+          moved square-packings-100-20261008.pdf square-packings-100-2026-12-14-7477d6.pdf
+          moved square-packings-324-20261008.pdf square-packings-324-2026-12-14-7477d6.pdf
           moved t-018-explainer.md papers/n11-lower-bounds-explainer.md
           moved t-018-explainer.pdf papers/n11-lower-bounds-explainer.pdf
           moved n11-optimality/t-060-explainer.md papers/n11-optimality-review.md

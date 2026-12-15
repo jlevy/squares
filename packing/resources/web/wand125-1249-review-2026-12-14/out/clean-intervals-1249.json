@@ -1,0 +1,163 @@
+{
+  "ok": true,
+  "elapsed_seconds": 3231.527,
+  "floor_sum_brute_test": true,
+  "coverage": {
+    "covered": true,
+    "count": 2778,
+    "start": 33,
+    "end": 4951760157141521099596496896
+  },
+  "interval_count": 2778,
+  "accepted_intermediate_blocks_one_end_per_band": 4039288,
+  "sum_of_endpoint_deficits": 36893768240716,
+  "profile_counts": {
+    "-2": 160,
+    "-1": 336,
+    "0": 190,
+    "1": 74,
+    "2": 39,
+    "3": 208,
+    "4": 64,
+    "5": 104,
+    "6": 9,
+    "7": 61,
+    "8": 17,
+    "9": 17,
+    "10": 197,
+    "11": 72,
+    "12": 178,
+    "13": 193,
+    "14": 859
+  },
+  "worst_ratio_row": {
+    "lo": 13354663937,
+    "hi": 13388218368,
+    "C": 156694,
+    "profile": 0,
+    "C_over_lo_3_8_approx": 24.999999831450484,
+    "exact_margin_25_8_lo3_minus_C8": 19601821694725694777901769902460609
+  },
+  "explicit_sat_checks": [
+    {
+      "interval": [
+        33,
+        34
+      ],
+      "K": 33,
+      "b": 8,
+      "N": 1047,
+      "C": 42,
+      "pairs_checked": 5242,
+      "accepted": true
+    },
+    {
+      "interval": [
+        33,
+        34
+      ],
+      "K": 34,
+      "b": 8,
+      "N": 1114,
+      "C": 42,
+      "pairs_checked": 5353,
+      "accepted": true
+    },
+    {
+      "interval": [
+        35,
+        36
+      ],
+      "K": 35,
+      "b": 8,
+      "N": 1181,
+      "C": 44,
+      "pairs_checked": 5869,
+      "accepted": true
+    },
+    {
+      "interval": [
+        35,
+        36
+      ],
+      "K": 36,
+      "b": 8,
+      "N": 1252,
+      "C": 44,
+      "pairs_checked": 6196,
+      "accepted": true
+    },
+    {
+      "interval": [
+        41,
+        42
+      ],
+      "K": 41,
+      "b": 9,
+      "N": 1635,
+      "C": 46,
+      "pairs_checked": 7974,
+      "accepted": true
+    },
+    {
+      "interval": [
+        41,
+        42
+      ],
+      "K": 42,
+      "b": 9,
+      "N": 1718,
+      "C": 46,
+      "pairs_checked": 8616,
+      "accepted": true
+    },
+    {
+      "interval": [
+        53,
+        54
+      ],
+      "K": 53,
+      "b": 10,
+      "N": 2757,
+      "C": 52,
+      "pairs_checked": 13390,
+      "accepted": true
+    },
+    {
+      "interval": [
+        53,
+        54
+      ],
+      "K": 54,
+      "b": 10,
+      "N": 2864,
+      "C": 52,
+      "pairs_checked": 13877,
+      "accepted": true
+    },
+    {
+      "interval": [
+        81,
+        84
+      ],
+      "K": 81,
+      "b": 12,
+      "N": 6501,
+      "C": 60,
+      "pairs_checked": 31145,
+      "accepted": true
+    },
+    {
+      "interval": [
+        81,
+        84
+      ],
+      "K": 84,
+      "b": 12,
+      "N": 6996,
+      "C": 60,
+      "pairs_checked": 33346,
+      "accepted": true
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "lane": "r1243",
+  "passed": 22,
+  "total": 22,
+  "all_passed": true,
+  "elapsed_sec": 0.09,
+  "records": [
+    {
+      "control": "K0a",
+      "name": "4_axis_touching",
+      "passed": true,
+      "detail": "touching=6 wall_zero=8"
+    },
+    {
+      "control": "K0a",
+      "name": "4_axis_padded_1e-30",
+      "passed": true,
+      "detail": "min_gap=1.000e-30"
+    },
+    {
+      "control": "K0a",
+      "name": "2_rotated_345_touching",
+      "passed": true,
+      "detail": "touching=1 wall_zero=3"
+    },
+    {
+      "control": "K0a",
+      "name": "2_mixed_angles_valid",
+      "passed": true,
+      "detail": "min_gap=0.200000"
+    },
+    {
+      "control": "K0b",
+      "name": "rotated_overlap_1e-30",
+      "passed": true,
+      "detail": "gap=-1.000e-30"
+    },
+    {
+      "control": "K0b",
+      "name": "side_shrink_1e-30",
+      "passed": true,
+      "detail": "wall_neg=1"
+    },
+    {
+      "control": "K0b",
+      "name": "left_wall_1e-30",
+      "passed": true,
+      "detail": "min_slack=-1.000e-30"
+    },
+    {
+      "control": "K0c",
+      "name": "parse_refuse_missing_row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "parse_refuse_extra_row",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "parse_refuse_extra_token",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "parse_refuse_zero_side",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "parse_refuse_neg_side",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "parse_refuse_float_sci",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "parse_refuse_zero_den",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "parse_refuse_expected_n_mismatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "duplicate_square_refused",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0c",
+      "name": "non_unit_shrunk_1e-30_refused",
+      "passed": true,
+      "detail": "[{'square': 0, 'reason': 'edge squared lengths (999999999999999999999999999998000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000, 999999999999999999999999999998000000000000000000000000000001/1000000000000000000000000000000000000000000000000000000000000) != (1, 1)'}]"
+    },
+    {
+      "control": "K0c",
+      "name": "non_parallelogram_1e-30_refused",
+      "passed": true,
+      "detail": "[{'square': 0, 'reason': 'not a parallelogram'}]"
+    },
+    {
+      "control": "K0d",
+      "name": "400_pairs_method_a_vs_b",
+      "passed": true,
+      "detail": "disagreements=0 ov=131 touch=35 strict=234"
+    },
+    {
+      "control": "K0e",
+      "name": "quarter_turn_tangent_equivalence",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "control": "K0f",
+      "name": "exact_12_place_ceiling",
+      "passed": true,
+      "detail": "exact=12.951440609832 plus=12.951440609833 minus=12.951440609832"
+    },
+    {
+      "control": "K0f",
+      "name": "uniform_contraction_synthetic",
+      "passed": true,
+      "detail": "contracted_side=2 margin=3.000e-30"
+    }
+  ]
+}

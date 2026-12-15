@@ -275,6 +275,10 @@ writing its moves would have failed."""
 BOX_MARGIN = 1e-6
 """Float bounding boxes only prefilter exact tests. Coordinates stay below twenty, where
 binary64 is good to about 4e-15, so a pair whose boxes are this far apart is apart."""
+_SPATIAL_CELL = 2.0
+"""Grid bucket width for exact float-box spatial prefiltering (unit squares span <= 2x2)."""
+_SPATIAL_SLACK = 1e-6
+"""Extra float slack on spatial cell bounds so binary64 division never misses a box edge."""
 HOLD_SLIDES = "slides"
 """A held square keeps its straightened pose and takes no slide."""
 HOLD_POSE = "pose"
@@ -359,6 +363,65 @@ def boxes_apart(first: Box, second: Box) -> bool:
     )
 
 
+class _SpatialBoxes:
+    """Exact float-box spatial bucket index over piece indices.
+
+    Querying a box with `pad` returns a strict superset of every index whose float box
+    comes within `pad` of the query box, in ascending index order so exact tie-breaking
+    matches a full linear scan bit-for-bit.
+    """
+
+    def __init__(self, boxes: Sequence[Box]) -> None:
+        self._boxes: list[Box] = list(boxes)
+        self._cells_of: list[tuple[tuple[int, int], ...]] = []
+        self._buckets: dict[tuple[int, int], set[int]] = {}
+        for index, box in enumerate(self._boxes):
+            cells = self._box_cells(box)
+            self._cells_of.append(cells)
+            for cell in cells:
+                self._buckets.setdefault(cell, set()).add(index)
+
+    @staticmethod
+    def _box_cells(box: Box) -> tuple[tuple[int, int], ...]:
+        gx0 = math.floor(box[0] / _SPATIAL_CELL)
+        gx1 = math.floor(box[1] / _SPATIAL_CELL)
+        gy0 = math.floor(box[2] / _SPATIAL_CELL)
+        gy1 = math.floor(box[3] / _SPATIAL_CELL)
+        return tuple((gx, gy) for gx in range(gx0, gx1 + 1) for gy in range(gy0, gy1 + 1))
+
+    def update(self, index: int, box: Box) -> None:
+        old_cells = self._cells_of[index]
+        new_cells = self._box_cells(box)
+        self._boxes[index] = box
+        if new_cells == old_cells:
+            return
+        for cell in old_cells:
+            bucket = self._buckets.get(cell)
+            if bucket is not None:
+                bucket.discard(index)
+                if not bucket:
+                    del self._buckets[cell]
+        self._cells_of[index] = new_cells
+        for cell in new_cells:
+            self._buckets.setdefault(cell, set()).add(index)
+
+    def query(self, box: Box, *, exclude: int, pad: float = BOX_MARGIN) -> list[int]:
+        margin = pad + _SPATIAL_SLACK
+        gx0 = math.floor((box[0] - margin) / _SPATIAL_CELL)
+        gx1 = math.floor((box[1] + margin) / _SPATIAL_CELL)
+        gy0 = math.floor((box[2] - margin) / _SPATIAL_CELL)
+        gy1 = math.floor((box[3] + margin) / _SPATIAL_CELL)
+        found: set[int] = set()
+        buckets = self._buckets
+        for gx in range(gx0, gx1 + 1):
+            for gy in range(gy0, gy1 + 1):
+                bucket = buckets.get((gx, gy))
+                if bucket:
+                    found.update(bucket)
+        found.discard(exclude)
+        return sorted(found)
+
+
 def axis_square(center: Point) -> Corners:
     """The exactly axis-aligned unit square at `center`, counter-clockwise from lower-left."""
     cx, cy = center
@@ -393,6 +456,32 @@ def _projection(corners: Corners, axis: Point) -> tuple[Fraction, Fraction]:
     return min(values), max(values)
 
 
+def _axis_overlap_interval(
+    moving: Corners, direction: Direction, fixed: Corners
+) -> tuple[Fraction, Fraction] | None:
+    """Exact overlap interval when both squares are axis-aligned and sliding along one axis."""
+    dx, dy = direction
+    mx0, mx1, my0, my1 = bounding_box(moving)
+    fx0, fx1, fy0, fy1 = bounding_box(fixed)
+    if dx != 0:
+        if not (my0 < fy1 and fy0 < my1):
+            return None
+        step, a0, a1, b0, b1 = dx, mx0, mx1, fx0, fx1
+    else:
+        if not (mx0 < fx1 and fx0 < mx1):
+            return None
+        step, a0, a1, b0, b1 = dy, my0, my1, fy0, fy1
+    if step == 1:
+        enter, leave = b0 - a1, b1 - a0
+    elif step == -1:
+        enter, leave = a0 - b1, a1 - b0
+    else:
+        enter, leave = (b0 - a1) / step, (b1 - a0) / step
+        if step < 0:
+            enter, leave = leave, enter
+    return (enter, leave) if enter < leave else None
+
+
 def interior_overlap_interval(
     moving: Corners, direction: Direction, fixed: Corners
 ) -> tuple[Fraction, Fraction] | None:
@@ -404,12 +493,15 @@ def interior_overlap_interval(
     answer is their intersection, `None` when it is empty.  Exact over the rationals,
     which is what lets a slide stop at a zero gap without calling it an overlap.
     """
+    dx, dy = direction
+    if (dx == 0) != (dy == 0) and is_exact_axis(moving) and is_exact_axis(fixed):
+        return _axis_overlap_interval(moving, direction, fixed)
     low: Fraction | None = None
     high: Fraction | None = None
     for axis in _edge_normals(moving) + _edge_normals(fixed):
         a_lo, a_hi = _projection(moving, axis)
         b_lo, b_hi = _projection(fixed, axis)
-        speed = direction[0] * axis[0] + direction[1] * axis[1]
+        speed = dx * axis[0] + dy * axis[1]
         if speed == 0:
             if a_lo < b_hi and b_lo < a_hi:
                 continue
@@ -464,10 +556,10 @@ def slide_limit(
     elif wall_room == limit:
         blockers.append(Blocker("wall", wall_name))
     swept = (
-        min(min_x, min_x + dx * distance),
-        max(max_x, max_x + dx * distance),
-        min(min_y, min_y + dy * distance),
-        max(max_y, max_y + dy * distance),
+        min(min_x, min_x + dx * limit),
+        max(max_x, max_x + dx * limit),
+        min(min_y, min_y + dy * limit),
+        max(max_y, max_y + dy * limit),
     )
     swept_box: Box = (float(swept[0]), float(swept[1]), float(swept[2]), float(swept[3]))
     for position, (name, fixed) in enumerate(others):
@@ -494,6 +586,13 @@ def slide_limit(
         room = max(enter, Fraction(0))
         if room < limit:
             limit, blockers = room, [Blocker("square", name)]
+            swept = (
+                min(min_x, min_x + dx * limit),
+                max(max_x, max_x + dx * limit),
+                min(min_y, min_y + dy * limit),
+                max(max_y, max_y + dy * limit),
+            )
+            swept_box = (float(swept[0]), float(swept[1]), float(swept[2]), float(swept[3]))
         elif room == limit:
             blockers.append(Blocker("square", name))
     if limit == distance and blockers and blockers[0].kind != "target":
@@ -567,9 +666,18 @@ def stage_partners(poses: Sequence[Pose], side: float, ids: Sequence[str]) -> li
     square's frame, one centre offset is a side and the other nothing, each within the
     gap."""
     found = [_stage_walls(pose, side) for pose in poses]
-    for left in range(len(poses)):
-        for right in range(left + 1, len(poses)):
-            if _stage_pair(poses[left], poses[right]):
+    if len(poses) <= 32:
+        for left in range(len(poses)):
+            for right in range(left + 1, len(poses)):
+                if _stage_pair(poses[left], poses[right]):
+                    found[left].append(ids[right])
+                    found[right].append(ids[left])
+        return found
+    reach = shades.PAIR_REACH
+    spatial = _SpatialBoxes([(x, x, y, y) for x, y, _ in poses])
+    for left, (x, y, _angle) in enumerate(poses):
+        for right in spatial.query((x - reach, x + reach, y - reach, y + reach), exclude=left):
+            if right > left and _stage_pair(poses[left], poses[right]):
                 found[left].append(ids[right])
                 found[right].append(ids[left])
     return found
@@ -581,13 +689,22 @@ def stage_contacts(poses: Sequence[Pose], side: float) -> list[int]:
     return [min(4, len(found)) for found in stage_partners(poses, side, ids)]
 
 
-def stage_count_of(index: int, poses: Sequence[Pose], side: float) -> int:
+def stage_count_of(
+    index: int,
+    poses: Sequence[Pose],
+    side: float,
+    *,
+    candidates: Sequence[int] | None = None,
+) -> int:
     """One square's stage count, equal to its entry in `stage_contacts`."""
     count = len(_stage_walls(poses[index], side))
-    for other, pose in enumerate(poses):
+    target = poses[index]
+    indices = range(len(poses)) if candidates is None else candidates
+    for other in indices:
         if other == index:
             continue
-        first, second = (poses[index], pose) if index < other else (pose, poses[index])
+        pose = poses[other]
+        first, second = (target, pose) if index < other else (pose, target)
         if _stage_pair(first, second):
             count += 1
     return min(4, count)
@@ -607,7 +724,14 @@ def house_partners(poses: Sequence[Pose], side: float, ids: Sequence[str]) -> li
     ]
 
 
-def house_count_of(index: int, poses: Sequence[Pose], side: float, ids: Sequence[str]) -> int:
+def house_count_of(
+    index: int,
+    poses: Sequence[Pose],
+    side: float,
+    ids: Sequence[str],
+    *,
+    candidates: Sequence[int] | None = None,
+) -> int:
     """One square's house count, equal to its entry in `house_partners`.
 
     Only squares within the census's pair reach can share an edge with it, so the
@@ -615,12 +739,15 @@ def house_count_of(index: int, poses: Sequence[Pose], side: float, ids: Sequence
     """
     x, y, _angle = poses[index]
     reach = shades.PAIR_REACH
+    indices = range(len(poses)) if candidates is None else candidates
     order = [
         index,
         *(
             other
-            for other, (ox, oy, _other_angle) in enumerate(poses)
-            if other != index and abs(ox - x) <= reach and abs(oy - y) <= reach
+            for other in indices
+            if other != index
+            and abs(poses[other][0] - x) <= reach
+            and abs(poses[other][1] - y) <= reach
         ),
     ]
     packing = shades.Packing(
@@ -845,13 +972,22 @@ def exact_frame(witness: dict[str, Any], *, smallest_dilation: bool = False) -> 
 # --------------------------------------------------------------------------------------
 
 
-def _feasible(index: int, corners: Corners, pieces: Sequence[Piece], side: Fraction) -> bool:
+def _feasible(
+    index: int,
+    corners: Corners,
+    pieces: Sequence[Piece],
+    side: Fraction,
+    *,
+    spatial: _SpatialBoxes | None = None,
+) -> bool:
     """Whether `corners` in place of piece `index` is exactly inside and interior-disjoint."""
     min_x, max_x, min_y, max_y = bounding_box(corners)
     if min_x < 0 or min_y < 0 or max_x > side or max_y > side:
         return False
     box: Box = (float(min_x), float(max_x), float(min_y), float(max_y))
-    for other, piece in enumerate(pieces):
+    candidates = range(len(pieces)) if spatial is None else spatial.query(box, exclude=index)
+    for other in candidates:
+        piece = pieces[other]
         if other == index or boxes_apart(box, piece.box):
             continue
         if separated(corners, piece.corners, rational_sign) is None:
@@ -880,14 +1016,20 @@ def straighten(
         Piece(p.square_id, proposed.get(i, p.corners), p.source_angle)
         for i, p in enumerate(pieces)
     ]
-    if all(_feasible(index, trial[index].corners, trial, side) for index in candidates):
+    trial_spatial = _SpatialBoxes([p.box for p in trial])
+    if all(
+        _feasible(index, trial[index].corners, trial, side, spatial=trial_spatial)
+        for index in candidates
+    ):
         for index in candidates:
             pieces[index].place(proposed[index])
             pieces[index].status = "exact-axis"
     else:
+        piece_spatial = _SpatialBoxes([p.box for p in pieces])
         for index in candidates:
-            if _feasible(index, proposed[index], pieces, side):
+            if _feasible(index, proposed[index], pieces, side, spatial=piece_spatial):
                 pieces[index].place(proposed[index])
+                piece_spatial.update(index, pieces[index].box)
                 pieces[index].status = "exact-axis"
             else:
                 pieces[index].status = "rotation-blocked"
@@ -907,6 +1049,8 @@ def _attempt_slide(
     ids: Sequence[str],
     by_id: dict[str, Piece],
     snap_tolerance: Fraction,
+    spatial: _SpatialBoxes | None = None,
+    poses: list[Pose] | None = None,
 ) -> dict[str, Any] | None:
     """Slide one square along one axis toward its lattice target; return the move or None."""
     piece = pieces[index]
@@ -917,8 +1061,21 @@ def _attempt_slide(
     sign = 1 if target > position else -1
     direction: Direction = (sign, 0) if axis == 0 else (0, sign)
     distance = abs(target - position)
-    others = [(p.square_id, p.corners) for i, p in enumerate(pieces) if i != index]
-    boxes = [p.box for i, p in enumerate(pieces) if i != index]
+    if spatial is not None:
+        dist_f = float(distance)
+        pmin_x, pmax_x, pmin_y, pmax_y = piece.box
+        swept_query: Box = (
+            min(pmin_x, pmin_x + direction[0] * dist_f),
+            max(pmax_x, pmax_x + direction[0] * dist_f),
+            min(pmin_y, pmin_y + direction[1] * dist_f),
+            max(pmax_y, pmax_y + direction[1] * dist_f),
+        )
+        near = spatial.query(swept_query, exclude=index)
+        others = [(pieces[i].square_id, pieces[i].corners) for i in near]
+        boxes = [pieces[i].box for i in near]
+    else:
+        others = [(p.square_id, p.corners) for i, p in enumerate(pieces) if i != index]
+        boxes = [p.box for i, p in enumerate(pieces) if i != index]
     limit, blockers = slide_limit(piece.corners, direction, distance, others, side, boxes=boxes)
     bound = 10**SLIDE_DIGITS
     if abs(limit.numerator) >= bound or limit.denominator >= bound:
@@ -931,12 +1088,30 @@ def _attempt_slide(
         return None
     moved = translate(piece.corners, direction, limit)
     walls = float(side)
-    poses = [p.pose for p in pieces]
-    stage_before = stage_count_of(index, poses, walls)
-    house_before = house_count_of(index, poses, walls, ids)
-    poses[index] = pose_of(moved)
-    stage_after = stage_count_of(index, poses, walls)
-    house_after = house_count_of(index, poses, walls, ids)
+    working_poses = poses if poses is not None else [p.pose for p in pieces]
+    old_pose = working_poses[index]
+    new_pose = pose_of(moved)
+    if spatial is not None:
+        reach = shades.PAIR_REACH
+        bx, by, _ = old_pose
+        before_near = spatial.query(
+            (bx - reach, bx + reach, by - reach, by + reach), exclude=index
+        )
+        stage_before = stage_count_of(index, working_poses, walls, candidates=before_near)
+        house_before = house_count_of(index, working_poses, walls, ids, candidates=before_near)
+        working_poses[index] = new_pose
+        ax, ay, _ = new_pose
+        after_near = spatial.query(
+            (ax - reach, ax + reach, ay - reach, ay + reach), exclude=index
+        )
+        stage_after = stage_count_of(index, working_poses, walls, candidates=after_near)
+        house_after = house_count_of(index, working_poses, walls, ids, candidates=after_near)
+    else:
+        stage_before = stage_count_of(index, working_poses, walls)
+        house_before = house_count_of(index, working_poses, walls, ids)
+        working_poses[index] = new_pose
+        stage_after = stage_count_of(index, working_poses, walls)
+        house_after = house_count_of(index, working_poses, walls, ids)
     ends_on_face = any(
         b.kind == "wall" or (b.kind == "square" and by_id[b.name].exact_axis) for b in blockers
     )
@@ -958,6 +1133,12 @@ def _attempt_slide(
     }
     if accepted:
         piece.place(moved)
+        if poses is not None:
+            poses[index] = piece.pose
+        if spatial is not None:
+            spatial.update(index, piece.box)
+    elif poses is not None:
+        poses[index] = old_pose
     return move
 
 
@@ -979,6 +1160,8 @@ def compact(
     )
     ids = [p.square_id for p in pieces]
     by_id = {p.square_id: p for p in pieces}
+    spatial = _SpatialBoxes([p.box for p in pieces])
+    poses = [p.pose for p in pieces]
     passes = 0
     converged = False
     accepted = rejected = snaps = compactions = 0
@@ -996,6 +1179,8 @@ def compact(
                     ids=ids,
                     by_id=by_id,
                     snap_tolerance=snap_tolerance,
+                    spatial=spatial,
+                    poses=poses,
                 )
                 if move is None:
                     continue

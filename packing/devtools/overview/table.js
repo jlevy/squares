@@ -375,6 +375,271 @@
     return { ...row.dataset };
   }
 
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const ROW_CONTROLS = "a[href], button, input, select, textarea, label, summary";
+  const GRID_THUMB_PATH = "M25 0v100M50 0v100M75 0v100M0 25h100M0 50h100M0 75h100";
+  const TILTED_THUMB_PATH =
+    "M0 25h100M0 75h100M25 0v25M50 0v25M75 0v25M25 75v25M50 75v25M75 75v25" +
+    "M26 50l14-14 14 14-14 14zM60 50l14-14 14 14-14 14z";
+
+  /**
+   * Numeric sort key extracted from a formatted bound or its decimal approximation.
+   * @param {string} primary
+   * @param {string} [approx=""]
+   * @returns {string}
+   */
+  function numericSortValue(primary, approx = "") {
+    const trimmed = primary.trim();
+    if (/^-?\d+(?:\.\d+)?…?$/.test(trimmed)) {
+      return trimmed.replace(/…$/, "");
+    }
+    const cleaned = approx
+      .trim()
+      .replace(/^[≈=\s]+/, "")
+      .replace(/…$/, "");
+    if (cleaned !== "" && !Number.isNaN(Number.parseFloat(cleaned))) {
+      return cleaned;
+    }
+    return trimmed.replace(/…$/, "");
+  }
+
+  /**
+   * Parse `?max-n=N` from `search`, matching an allowed stop or falling back to `defaultMaxN`.
+   * @param {string} search
+   * @param {number} defaultMaxN
+   * @param {readonly number[]} stops
+   * @returns {number}
+   */
+  function parseFrontierMaxN(search, defaultMaxN, stops) {
+    const raw = new URLSearchParams(search).get("max-n");
+    if (raw === null || !/^\d+$/.test(raw)) {
+      return defaultMaxN;
+    }
+    const parsed = Number.parseInt(raw, 10);
+    return stops.includes(parsed) ? parsed : defaultMaxN;
+  }
+
+  /**
+   * Compact inline SVG icon for an extended frontier row (zero network requests).
+   * @param {Document} doc
+   * @param {boolean} isGrid
+   * @returns {SVGSVGElement}
+   */
+  function buildThumbSvg(doc, isGrid) {
+    const svg = doc.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "-1 -1 102 102");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    const frame = doc.createElementNS(SVG_NS, "rect");
+    frame.setAttribute("x", "0");
+    frame.setAttribute("y", "0");
+    frame.setAttribute("width", "100");
+    frame.setAttribute("height", "100");
+    frame.setAttribute("fill", "none");
+    frame.setAttribute("stroke", "currentColor");
+    frame.setAttribute("stroke-width", "1.2");
+    const detail = doc.createElementNS(SVG_NS, "path");
+    detail.setAttribute("d", isGrid ? GRID_THUMB_PATH : TILTED_THUMB_PATH);
+    detail.setAttribute("fill", "none");
+    detail.setAttribute("stroke", "currentColor");
+    detail.setAttribute("stroke-width", "0.6");
+    detail.setAttribute("stroke-linejoin", "round");
+    svg.append(frame, detail);
+    return svg;
+  }
+
+  /**
+   * Construct one extended frontier table row purely through DOM APIs (no `innerHTML`).
+   * @param {Document} doc
+   * @param {FrontierExtraCase} item
+   * @param {string} popoverId
+   * @returns {HTMLTableRowElement}
+   */
+  function buildExtendedRow(doc, item, popoverId) {
+    const tr = doc.createElement("tr");
+    const nStr = String(item.n);
+    tr.id = `n-${nStr}`;
+    tr.dataset.n = nStr;
+    tr.dataset.status = item.status;
+    tr.dataset.open = String(item.status === "open");
+    tr.dataset.recent = "false";
+    tr.dataset.caseRow = nStr;
+    tr.dataset.caseHref = item.caseHref;
+    tr.dataset.extendedRow = "true";
+    tr.setAttribute("aria-label", `n = ${nStr}, ${item.status}: open its case record`);
+    tr.tabIndex = 0;
+    tr.setAttribute("aria-expanded", "false");
+    if (popoverId !== "") {
+      tr.setAttribute("aria-controls", popoverId);
+    }
+
+    // 0: Packing thumbnail icon
+    const thumbCell = doc.createElement("td");
+    thumbCell.className = "site-thumb";
+    thumbCell.append(buildThumbSvg(doc, item.isGrid));
+
+    // 1: Case number link
+    const nCell = doc.createElement("td");
+    nCell.className = "num site-col-n";
+    nCell.setAttribute("data-value", nStr);
+    const nLink = doc.createElement("a");
+    nLink.href = item.caseHref;
+    nLink.setAttribute("data-case", nStr);
+    nLink.setAttribute("aria-label", `n = ${nStr}: open its case record`);
+    nLink.textContent = nStr;
+    nCell.append(nLink);
+
+    // 2: Recent
+    const recentCell = doc.createElement("td");
+    recentCell.setAttribute("data-value", "0");
+
+    // 3: Status
+    const statusCell = doc.createElement("td");
+    statusCell.setAttribute("data-value", item.status);
+    const chip = doc.createElement("span");
+    chip.className = "site-chip";
+    chip.setAttribute("data-case-status", item.status);
+    chip.textContent = item.status;
+    statusCell.append(chip);
+    if (item.reportedStatus !== "" && item.reportedStatus !== item.status) {
+      statusCell.append(doc.createTextNode(` (reported ${item.reportedStatus})`));
+    }
+
+    // 4: Best known packing
+    const upperCell = doc.createElement("td");
+    upperCell.className = "num";
+    upperCell.setAttribute("data-value", numericSortValue(item.upper, item.upperApprox));
+    const upperVal = doc.createElement("span");
+    upperVal.className = "site-decimal";
+    upperVal.textContent = item.upper;
+    upperCell.append(upperVal);
+    if (item.upperApprox !== "") {
+      const approx = doc.createElement("span");
+      approx.className = "site-approx";
+      approx.textContent = item.upperApprox;
+      upperCell.append(approx);
+    }
+    if (item.upperCredit !== "") {
+      const credit = doc.createElement("span");
+      credit.className = "site-frontier-note site-cell-quiet";
+      credit.textContent = item.upperCredit;
+      upperCell.append(credit);
+    }
+    if (item.claimOnly) {
+      const claimNote = doc.createElement("span");
+      claimNote.className = "site-frontier-note site-cell-quiet";
+      claimNote.textContent = "claim-only";
+      upperCell.append(claimNote);
+    }
+
+    // 5: Verified upper
+    const verifiedUpperCell = doc.createElement("td");
+    verifiedUpperCell.className = "num";
+    verifiedUpperCell.setAttribute("data-value", numericSortValue(item.verifiedUpper));
+    if (item.verifiedUpperSame) {
+      const same = doc.createElement("span");
+      same.className = "site-frontier-same";
+      same.textContent = "\u2713 same";
+      verifiedUpperCell.append(same);
+    } else {
+      const val = doc.createElement("span");
+      val.className = "site-decimal";
+      val.textContent = item.verifiedUpper;
+      verifiedUpperCell.append(val);
+    }
+
+    // 6: Reported lower
+    const lowerCell = doc.createElement("td");
+    lowerCell.className = "num";
+    lowerCell.setAttribute("data-value", numericSortValue(item.lower));
+    const lowerVal = doc.createElement("span");
+    lowerVal.className = "site-decimal";
+    lowerVal.textContent = item.lower;
+    lowerCell.append(lowerVal);
+    if (item.lowerCredit !== "") {
+      const lowerCredit = doc.createElement("span");
+      lowerCredit.className = "site-frontier-note site-cell-quiet";
+      lowerCredit.textContent = item.lowerCredit;
+      lowerCell.append(lowerCredit);
+    }
+
+    // 7: Verified lower
+    const verifiedLowerCell = doc.createElement("td");
+    verifiedLowerCell.className = "num";
+    verifiedLowerCell.setAttribute("data-value", numericSortValue(item.verifiedLower));
+    if (item.verifiedLowerSame) {
+      const same = doc.createElement("span");
+      same.className = "site-frontier-same";
+      same.textContent = "\u2713 same";
+      verifiedLowerCell.append(same);
+    } else {
+      const val = doc.createElement("span");
+      val.className = "site-decimal";
+      val.textContent = item.verifiedLower;
+      verifiedLowerCell.append(val);
+    }
+
+    // 8: Gap
+    const gapCell = doc.createElement("td");
+    gapCell.className = "num";
+    gapCell.setAttribute("data-value", item.gapVal);
+    if (item.gap === "0") {
+      gapCell.textContent = "0";
+    } else {
+      const gapSpan = doc.createElement("span");
+      gapSpan.className = "site-decimal";
+      gapSpan.textContent = item.gap;
+      gapCell.append(gapSpan);
+    }
+
+    // 9: Records
+    const recordsCell = doc.createElement("td");
+    recordsCell.className = "site-records";
+    const fileLink = doc.createElement("a");
+    fileLink.href = item.caseHref;
+    fileLink.setAttribute("data-case", nStr);
+    fileLink.textContent = item.recordLabel;
+    const recordLink = doc.createElement("a");
+    recordLink.className = "site-cell-quiet";
+    recordLink.href = item.caseHref;
+    recordLink.setAttribute("data-case", nStr);
+    recordLink.textContent = "Record";
+    recordsCell.append(fileLink, doc.createTextNode(" "), recordLink);
+
+    tr.append(
+      thumbCell,
+      nCell,
+      recentCell,
+      statusCell,
+      upperCell,
+      verifiedUpperCell,
+      lowerCell,
+      verifiedLowerCell,
+      gapCell,
+      recordsCell,
+    );
+    return tr;
+  }
+
+  /**
+   * Runtime check for one extended frontier payload entry.
+   * @param {unknown} raw
+   * @returns {raw is FrontierExtraCase}
+   */
+  function isFrontierExtraCase(raw) {
+    if (typeof raw !== "object" || raw === null) {
+      return false;
+    }
+    const candidate = /** @type {Record<string, unknown>} */ (raw);
+    return (
+      typeof candidate.n === "number" &&
+      Number.isInteger(candidate.n) &&
+      typeof candidate.status === "string" &&
+      typeof candidate.caseHref === "string" &&
+      typeof candidate.recordLabel === "string"
+    );
+  }
+
   /**
    * Wire one table to its tools bar. Safe to call twice: a wired table is skipped.
    * @param {HTMLTableElement} table
@@ -391,6 +656,10 @@
     }
     const count = tools?.querySelector(".site-count") ?? null;
     const noun = count?.getAttribute("data-noun") ?? "rows";
+    /** @type {number | null} */
+    let activeMaxN = null;
+    /** @type {{ column: number, type: SiteTableSortType, direction: "ascending" | "descending", missingLast: boolean } | null} */
+    let activeSort = null;
 
     const applyFilters = () => {
       if (!tools) {
@@ -401,15 +670,37 @@
       const filters = readFilters(tools, localDay(now), utcDay(now));
       const target = fragmentTarget();
       const rows = Array.from(body.rows);
-      const passes = rows.map(
-        (row) => rowMatches(rowData(row), filters) || (row.id !== "" && row.id === target),
-      );
-      rows.forEach((row, index) => {
-        row.hidden = passes[index] !== true;
-      });
-      if (count) {
-        count.textContent = countText(passes.filter(Boolean).length, rows.length, noun);
+      let total = 0;
+      let shown = 0;
+      for (const row of rows) {
+        if (activeMaxN !== null) {
+          const rowN = Number.parseInt(row.dataset.n ?? "", 10);
+          if (!Number.isNaN(rowN) && rowN > activeMaxN) {
+            row.hidden = true;
+            continue;
+          }
+        }
+        total += 1;
+        const matches = rowMatches(rowData(row), filters) || (row.id !== "" && row.id === target);
+        row.hidden = !matches;
+        if (matches) {
+          shown += 1;
+        }
       }
+      if (count) {
+        count.textContent = countText(shown, total, noun);
+      }
+    };
+
+    /**
+     * Reorder `body.rows` according to `state`.
+     * @param {{ column: number, type: SiteTableSortType, direction: "ascending" | "descending", missingLast: boolean }} state
+     */
+    const reorderRows = (state) => {
+      const current = Array.from(body.rows);
+      const keys = current.map((row) => cellKey(row.cells[state.column]));
+      const order = sortOrder(keys, state.type, state.direction, state.missingLast);
+      body.append(...order.flatMap((index) => current[index] ?? []));
     };
 
     const headings = Array.from(table.tHead?.rows[0]?.cells ?? []);
@@ -433,15 +724,13 @@
           }
         }
         heading.setAttribute("aria-sort", direction);
-        const current = Array.from(body.rows);
-        const keys = current.map((row) => cellKey(row.cells[column]));
-        const order = sortOrder(
-          keys,
+        activeSort = {
+          column,
           type,
           direction,
-          heading.getAttribute("data-sort-empty") === "last",
-        );
-        body.append(...order.flatMap((index) => current[index] ?? []));
+          missingLast: heading.getAttribute("data-sort-empty") === "last",
+        };
+        reorderRows(activeSort);
         applyFilters();
       };
       heading.addEventListener("click", sort);
@@ -500,16 +789,349 @@
         }
         applyFilters();
       });
+
+      const extraUrl =
+        typeof tools.getAttribute === "function" ? tools.getAttribute("data-frontier-extra") : null;
+      /** @type {(() => void) | null} */
+      let restoreFrontierRange = null;
+      if (extraUrl !== null && extraUrl !== "") {
+        let baseMaxN = 0;
+        for (const row of Array.from(body.rows)) {
+          const rowN = Number.parseInt(row.dataset.n ?? "", 10);
+          if (!Number.isNaN(rowN) && rowN > baseMaxN) {
+            baseMaxN = rowN;
+          }
+        }
+        const rawDefault = Number.parseInt(tools.getAttribute("data-default-max-n") ?? "", 10);
+        const rawAvailable = Number.parseInt(tools.getAttribute("data-available-max-n") ?? "", 10);
+        const defaultMaxN = Number.isNaN(rawDefault) ? baseMaxN : rawDefault;
+        const availableMaxN = Number.isNaN(rawAvailable) ? baseMaxN : rawAvailable;
+        const rangeGroup = tools.querySelector("[data-frontier-ranges]");
+        const rangeButtons = [
+          ...(rangeGroup?.querySelectorAll("button[data-frontier-range]") ?? []),
+        ].filter((button) => button instanceof HTMLButtonElement);
+        const stops = rangeButtons
+          .map((button) => Number.parseInt(button.getAttribute("data-frontier-range") ?? "", 10))
+          .filter((stop) => !Number.isNaN(stop) && stop > 0);
+        const effectiveStops =
+          stops.length > 0 ? stops : [...new Set([baseMaxN, defaultMaxN, availableMaxN])];
+        const minInput = tools.querySelector('input[data-filter="n"][data-bound="min"]');
+        const maxInput = tools.querySelector('input[data-filter="n"][data-bound="max"]');
+        const casePopover = document.querySelector("[data-case-popover]");
+        const popoverId = casePopover instanceof HTMLElement ? casePopover.id : "";
+
+        /** @type {Promise<FrontierExtraPayload> | null} */
+        let extraPromise = null;
+        let extendedAppended = false;
+        let loadToken = 0;
+
+        /**
+         * Update `n` min/max input constraints for the active horizon.
+         * @param {number} limit
+         * @param {number | null} previousLimit
+         */
+        const syncNumberInputs = (limit, previousLimit) => {
+          const limitStr = String(limit);
+          if (minInput instanceof HTMLInputElement) {
+            minInput.max = limitStr;
+            if (
+              previousLimit !== null &&
+              limit < previousLimit &&
+              minInput.value !== "" &&
+              Number.parseFloat(minInput.value) > limit
+            ) {
+              minInput.value = "";
+            }
+          }
+          if (maxInput instanceof HTMLInputElement) {
+            maxInput.max = limitStr;
+            maxInput.placeholder = limitStr;
+            if (
+              previousLimit !== null &&
+              limit < previousLimit &&
+              maxInput.value !== "" &&
+              Number.parseFloat(maxInput.value) > limit
+            ) {
+              maxInput.value = "";
+            }
+          }
+        };
+
+        /** @param {number} limit */
+        const markRangeButtons = (limit) => {
+          const limitStr = String(limit);
+          tools.setAttribute("data-frontier-max-n", limitStr);
+          for (const button of rangeButtons) {
+            const selected = button.getAttribute("data-frontier-range") === limitStr;
+            button.setAttribute("aria-selected", String(selected));
+            button.tabIndex = selected ? 0 : -1;
+          }
+        };
+
+        /** @param {number} limit */
+        const syncRangeUrl = (limit) => {
+          if (
+            typeof URL !== "function" ||
+            typeof history === "undefined" ||
+            typeof history.replaceState !== "function" ||
+            typeof location.href !== "string"
+          ) {
+            return;
+          }
+          const url = new URL(location.href);
+          if (limit === defaultMaxN) {
+            url.searchParams.delete("max-n");
+          } else {
+            url.searchParams.set("max-n", String(limit));
+          }
+          if (url.href !== location.href) {
+            history.replaceState(null, "", url);
+          }
+        };
+
+        /**
+         * Fetch and cache `atlas-data/frontier-cases-325-1024.json` once.
+         * @returns {Promise<FrontierExtraPayload>}
+         */
+        const fetchExtraCases = () => {
+          if (extraPromise === null) {
+            extraPromise = fetch(extraUrl).then(async (response) => {
+              if (!response.ok) {
+                throw new Error(`HTTP ${String(response.status)}`);
+              }
+              /** @type {unknown} */
+              const parsed = await response.json();
+              if (
+                typeof parsed !== "object" ||
+                parsed === null ||
+                !Array.isArray(/** @type {{ cases?: unknown }} */ (parsed).cases)
+              ) {
+                throw new Error("Invalid frontier extra payload");
+              }
+              return /** @type {FrontierExtraPayload} */ (parsed);
+            });
+          }
+          return extraPromise;
+        };
+
+        /**
+         * Switch active frontier range, lazily fetching extended rows on first expansion.
+         * @param {number} targetMaxN
+         * @param {boolean} updateHistory
+         * @returns {Promise<void>}
+         */
+        const activateRange = async (targetMaxN, updateHistory) => {
+          loadToken += 1;
+          const token = loadToken;
+          markRangeButtons(targetMaxN);
+          if (updateHistory) {
+            syncRangeUrl(targetMaxN);
+          }
+          if (targetMaxN <= baseMaxN || extendedAppended) {
+            const previousLimit = activeMaxN;
+            activeMaxN = targetMaxN;
+            syncNumberInputs(targetMaxN, previousLimit);
+            if (activeSort !== null) {
+              reorderRows(activeSort);
+            }
+            applyFilters();
+            return;
+          }
+          tools.setAttribute("data-frontier-loading", "true");
+          if (count) {
+            count.textContent = `Loading 1\u2013${String(targetMaxN)}\u2026`;
+          }
+          try {
+            const payload = await fetchExtraCases();
+            if (!extendedAppended) {
+              const doc = table.ownerDocument;
+              const fragment = doc.createDocumentFragment();
+              for (const entry of payload.cases) {
+                if (!isFrontierExtraCase(entry) || entry.n <= baseMaxN) {
+                  continue;
+                }
+                if (doc.getElementById(`n-${String(entry.n)}`) !== null) {
+                  continue;
+                }
+                fragment.append(buildExtendedRow(doc, entry, popoverId));
+              }
+              body.append(fragment);
+              extendedAppended = true;
+            }
+            tools.removeAttribute("data-frontier-loading");
+            if (token === loadToken) {
+              const previousLimit = activeMaxN;
+              activeMaxN = targetMaxN;
+              syncNumberInputs(targetMaxN, previousLimit);
+              if (activeSort !== null) {
+                reorderRows(activeSort);
+              }
+              applyFilters();
+              const targetId = fragmentTarget();
+              if (targetId !== "") {
+                const targetEl = table.ownerDocument.getElementById(targetId);
+                if (targetEl instanceof HTMLElement && !targetEl.hidden) {
+                  targetEl.scrollIntoView({ block: "nearest" });
+                }
+              }
+            } else {
+              applyFilters();
+            }
+          } catch {
+            extraPromise = null;
+            tools.removeAttribute("data-frontier-loading");
+            if (token === loadToken) {
+              const previousLimit = activeMaxN;
+              activeMaxN = baseMaxN;
+              markRangeButtons(baseMaxN);
+              syncNumberInputs(baseMaxN, previousLimit);
+              applyFilters();
+            }
+          }
+        };
+
+        // Delegate clicks and keyboard activation on dynamically appended extended rows to
+        // their native `a[data-case][href]` link, which `case-popover.js` intercepts on document.
+        body.addEventListener("click", (event) => {
+          if (
+            event.defaultPrevented ||
+            event.button !== 0 ||
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            !(event.target instanceof Element)
+          ) {
+            return;
+          }
+          const row = event.target.closest('tr[data-extended-row="true"]');
+          if (!(row instanceof HTMLTableRowElement) || !body.contains(row)) {
+            return;
+          }
+          const control = event.target.closest(ROW_CONTROLS);
+          if (control !== null && row.contains(control)) {
+            return;
+          }
+          const selection = document.getSelection();
+          if (
+            selection !== null &&
+            !selection.isCollapsed &&
+            selection.anchorNode !== null &&
+            row.contains(selection.anchorNode)
+          ) {
+            return;
+          }
+          const link = row.querySelector("a[data-case][href]");
+          if (link instanceof HTMLAnchorElement) {
+            event.preventDefault();
+            link.click();
+          }
+        });
+        body.addEventListener("keydown", (event) => {
+          if (
+            !(event.target instanceof HTMLTableRowElement) ||
+            event.target.getAttribute("data-extended-row") !== "true" ||
+            (event.key !== "Enter" && event.key !== " ") ||
+            event.altKey ||
+            event.ctrlKey ||
+            event.metaKey
+          ) {
+            return;
+          }
+          const link = event.target.querySelector("a[data-case][href]");
+          if (link instanceof HTMLAnchorElement) {
+            event.preventDefault();
+            link.click();
+          }
+        });
+
+        rangeGroup?.addEventListener("click", (event) => {
+          const button =
+            event.target instanceof Element
+              ? event.target.closest("button[data-frontier-range]")
+              : null;
+          if (!(button instanceof HTMLButtonElement)) {
+            return;
+          }
+          const stop = Number.parseInt(button.getAttribute("data-frontier-range") ?? "", 10);
+          if (!Number.isNaN(stop)) {
+            void activateRange(stop, true);
+          }
+        });
+        rangeGroup?.addEventListener("keydown", (event) => {
+          if (!(event instanceof KeyboardEvent)) {
+            return;
+          }
+          const focused = document.activeElement;
+          const index = focused instanceof HTMLButtonElement ? rangeButtons.indexOf(focused) : -1;
+          if (index < 0 || event.altKey || event.ctrlKey || event.metaKey) {
+            return;
+          }
+          /** @type {Record<string, number>} */
+          const move = {
+            ArrowRight: (index + 1) % rangeButtons.length,
+            ArrowLeft: (index + rangeButtons.length - 1) % rangeButtons.length,
+            Home: 0,
+            End: rangeButtons.length - 1,
+          };
+          const nextIndex = move[event.key];
+          if (nextIndex === undefined) {
+            return;
+          }
+          const next = rangeButtons[nextIndex];
+          if (next === undefined) {
+            return;
+          }
+          event.preventDefault();
+          next.focus();
+          const stop = Number.parseInt(next.getAttribute("data-frontier-range") ?? "", 10);
+          if (!Number.isNaN(stop)) {
+            void activateRange(stop, true);
+          }
+        });
+
+        restoreFrontierRange = () => {
+          const target = parseFrontierMaxN(location.search, defaultMaxN, effectiveStops);
+          void activateRange(target, false);
+        };
+
+        let initialStop = parseFrontierMaxN(location.search, defaultMaxN, effectiveStops);
+        const hashMatch = /^n-(\d+)$/.exec(fragmentTarget());
+        if (hashMatch !== null) {
+          const hashN = Number.parseInt(hashMatch[1] ?? "", 10);
+          if (!Number.isNaN(hashN) && hashN > initialStop && hashN <= availableMaxN) {
+            const needed = effectiveStops.find((stop) => stop >= hashN);
+            if (needed !== undefined) {
+              initialStop = needed;
+            }
+          }
+        }
+        if (initialStop > baseMaxN) {
+          activeMaxN = baseMaxN;
+          void activateRange(initialStop, false);
+        } else {
+          activeMaxN = initialStop;
+          markRangeButtons(initialStop);
+          syncNumberInputs(initialStop, null);
+        }
+      }
+
       tools.addEventListener("input", applyFilters);
       tools.addEventListener("change", applyFilters);
       window.addEventListener("hashchange", applyFilters);
       window.addEventListener("popstate", () => {
         restoreSignificance();
-        applyFilters();
+        if (restoreFrontierRange !== null) {
+          restoreFrontierRange();
+        } else {
+          applyFilters();
+        }
       });
       presetFilters(tools, new URLSearchParams(location.search));
       restoreSignificance();
-      applyFilters();
+      if (tools.getAttribute?.("data-frontier-loading") !== "true") {
+        applyFilters();
+      }
     }
   }
 

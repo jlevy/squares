@@ -17,6 +17,8 @@ The page is one of `render_overview.PAGES`; render it with the rest of the site:
 from __future__ import annotations
 
 import html
+import json
+import math
 import re
 import xml.etree.ElementTree as ET
 from collections.abc import Callable, Iterable, Mapping
@@ -35,6 +37,7 @@ from devtools.render_recent_results import RecentCounts
 from devtools.repo_links import repo_url
 from devtools.validate_schemas import check as check_record
 from sqpack.assurance import bounds_agree_at_declared_precision
+from sqpack.known_best import case_number_from_path, sorted_case_paths
 
 PACKING = Path(__file__).resolve().parents[1]
 TEMPLATES = PACKING / "devtools" / "templates"
@@ -534,7 +537,9 @@ def drawing_img(n: int, *, regularized: bool = False, size: int = 100) -> str:
 
 def _drawn_counts() -> list[int]:
     """Every case the house renderer has drawn, in order."""
-    return [int(path.stem.split("-")[1]) for path in sorted(RENDERINGS.glob("n-*.svg"))]
+    return [
+        case_number_from_path(path) for path in sorted_case_paths(RENDERINGS.glob("n-*.svg"))
+    ]
 
 
 def drawing_paths() -> tuple[str, ...]:
@@ -584,7 +589,7 @@ def _square_path(corners: list[tuple[int, int]]) -> str:
 
 def frontier_cases() -> list[dict[str, Any]]:
     """Every case, each validated against its declared contract before it is read."""
-    paths = sorted(tables.FRONTIER.glob("n-*.md"))
+    paths = sorted_case_paths(tables.FRONTIER.glob("n-*.md"))
     for path in paths:
         errors = check_record(path)
         if errors:
@@ -839,11 +844,308 @@ def _heading(label: str, kind: str, classes: str) -> str:
     return f'<th scope="col"{sort}{named}>{html.escape(label)}</th>'
 
 
-def _tools(count: int, last: int) -> str:
+def frontier_extra_filename(n_min: int = 325, n_max: int = 1024) -> str:
+    """Filename under `atlas-data/` holding compact extended frontier rows."""
+    return f"frontier-cases-{n_min}-{n_max}.json"
+
+
+def frontier_range_tabs(
+    *,
+    default_max_n: int,
+    available_max_n: int,
+    stops: tuple[int, ...] = (324, 1024),
+) -> str:
+    """Compact segmented Range chooser (`1-324` | `1-1024`) for the frontier tools bar.
+
+    Returns an empty string when fewer than two stops fall within `available_max_n`,
+    keeping the default `n = 1..324` frontier toolbar byte-identical.
+    """
+    if available_max_n < 1:
+        raise ValueError(f"available_max_n must be >= 1, got {available_max_n}")
+    effective_default = max(1, min(default_max_n, available_max_n))
+    effective_stops = tuple(
+        sorted(
+            {stop for stop in stops if 1 <= stop <= available_max_n}
+            | {effective_default, available_max_n}
+        )
+    )
+    if len(effective_stops) <= 1:
+        return ""
+    tabs = "".join(
+        f'<button type="button" role="tab" id="frontier-range-{stop}" '
+        f'data-frontier-range="{stop}" '
+        f'aria-selected="{"true" if stop == effective_default else "false"}" '
+        f'aria-controls="frontier-table"'
+        f"{'' if stop == effective_default else ' tabindex="-1"'}>"
+        f"1\u2013{stop}</button>"
+        for stop in effective_stops
+    )
+    return (
+        '<fieldset class="site-result-significance">'
+        '<legend class="site-visually-hidden">Range</legend>'
+        '<span class="site-tabs site-chooser-small" role="tablist" '
+        'aria-label="Frontier range" data-frontier-ranges>'
+        '<span class="site-cell-quiet" aria-hidden="true">Range&#160;</span>'
+        f"{tabs}</span></fieldset>"
+    )
+
+
+def _format_compact_exact(exact_form: str | None) -> str | None:
+    """Plain Unicode form for a short radical closed form (zero HTML), else None."""
+    if not exact_form or "sqrt(" not in exact_form or len(exact_form) > 40:
+        return None
+    compact = re.sub(r"\*\s*sqrt\(", "\u221a(", exact_form)
+    compact = compact.replace("sqrt(", "\u221a(")
+    return re.sub(r"√\((\d+)\)", "\u221a\\1", compact)
+
+
+def _normalize_decimal_str(value: Decimal) -> str:
+    """Compact non-scientific decimal string with trailing zeros stripped."""
+    if value == 0:
+        return "0"
+    text = format(value.normalize(), "f")
+    if "." in text:
+        text = text.rstrip("0").rstrip(".")
+    return text or "0"
+
+
+def build_extended_frontier_payload(
+    *,
+    available_max_n: int = 1024,
+    default_max_n: int | None = None,
+    n_min: int = 325,
+    pose_bundle_files: Mapping[str, bytes] | None = None,
+    pose_bundle_dir: Path | None = None,
+    witness_manifest_path: Path | None = None,
+) -> dict[str, Any]:
+    """Build compact JSON payload for dynamic `n = n_min..available_max_n` frontier rows.
+
+    Reads exact witness provenance from `witness_manifest_path` when supplied, falling back
+    cleanly to `pose_bundle`'s `meta.json` when only a pose bundle is available, combined with
+    universal lower bounds from `devtools.assemble_n1024_lower_bounds`. All string fields are
+    plain text (zero HTML markup) so the browser constructs DOM rows safely via `textContent`.
+    """
+    from devtools import assemble_n1024_lower_bounds as lower_bounds  # noqa: PLC0415
+    from devtools import render_n1024_cases  # noqa: PLC0415
+    from devtools.site_horizons import resolve_page_horizon  # noqa: PLC0415
+
+    if pose_bundle_files is None and pose_bundle_dir is None and witness_manifest_path is None:
+        raise ValueError("pass pose_bundle_files, pose_bundle_dir, or witness_manifest_path")
+
+    meta_cases_by_n: dict[int, dict[str, Any]] = {}
+    bundle_max_n: int | None = None
+    if pose_bundle_files is not None:
+        meta = json.loads(pose_bundle_files["meta.json"].decode("utf-8"))
+        bundle_max_n = int(meta["max_n"])
+        meta_cases_by_n = {int(entry["n"]): dict(entry) for entry in meta["cases"]}
+    elif pose_bundle_dir is not None:
+        meta = json.loads((pose_bundle_dir / "meta.json").read_text(encoding="utf-8"))
+        bundle_max_n = int(meta["max_n"])
+        meta_cases_by_n = {int(entry["n"]): dict(entry) for entry in meta["cases"]}
+
+    witness_by_n: dict[int, dict[str, Any]] = (
+        render_n1024_cases.load_witness_manifest(witness_manifest_path)
+        if witness_manifest_path is not None
+        else {}
+    )
+
+    source_ceilings = [
+        ceiling
+        for ceiling in (
+            bundle_max_n,
+            max(witness_by_n) if witness_by_n else None,
+        )
+        if ceiling is not None
+    ]
+    effective_max_n = min(available_max_n, max(source_ceilings)) if source_ceilings else 0
+    horizon = resolve_page_horizon(
+        "frontier",
+        corpus_max_n=n_min - 1,
+        available_override=max(n_min - 1, effective_max_n),
+    )
+    effective_default = (
+        max(1, min(default_max_n, horizon.available_max_n))
+        if default_max_n is not None
+        else horizon.default_max_n
+    )
+    if effective_max_n < n_min:
+        return {
+            "defaultMaxN": effective_default,
+            "availableMaxN": effective_max_n,
+            "cases": [],
+        }
+
+    lb_bundle = lower_bounds.assemble_lower_bounds(n_min=n_min, n_max=effective_max_n)
+    lb_by_n = {int(rec["n"]): rec for rec in lb_bundle["records"]}
+
+    rows: list[dict[str, Any]] = []
+    for n in range(n_min, effective_max_n + 1):
+        l_entry = lb_by_n[n]
+        w_entry = witness_by_n.get(n)
+        m_entry = meta_cases_by_n.get(n)
+        if w_entry is None and m_entry is None:
+            continue
+
+        root_k = math.isqrt(n)
+        k = root_k if root_k * root_k == n else root_k + 1
+
+        if w_entry is not None:
+            record = render_n1024_cases.build_case_frontmatter(n, w_entry, l_entry)
+            r_ub = record["reported_upper_bound"]
+            v_ub = record["verified_upper_bound"]
+            r_lb = record["reported_lower_bound"]
+            v_lb = record["verified_lower_bound"]
+            status = str(record["status"])
+            reported_status = str(record["reported_status"])
+            tier = str(w_entry.get("source_tier") or "grid")
+            is_grid = tier == "grid"
+            claim_only = bool(
+                isinstance(w_entry.get("claim_only_note"), str)
+                and str(w_entry["claim_only_note"]).strip()
+            )
+            compact_exact = (
+                None if claim_only else _format_compact_exact(r_ub.get("exact_form"))
+            )
+            if compact_exact is not None:
+                upper_text = compact_exact
+                upper_approx = f"\u2248 {decimal_text(r_ub['value'])}"
+            else:
+                upper_text = decimal_text(r_ub["value"])
+                upper_approx = ""
+            ub_who = ", ".join(str(name) for name in (r_ub.get("found_by") or []))
+            ub_year = str(r_ub["found_year"]) if r_ub.get("found_year") else ""
+            upper_credit = " ".join(part for part in (ub_who, ub_year) if part)
+            v_ub_val = str(v_ub["value"])
+            verified_upper_text = decimal_text(v_ub_val)
+            verified_upper_same = (not claim_only) and bounds_agree_at_declared_precision(
+                r_ub, v_ub
+            )
+        else:
+            assert m_entry is not None
+            r_lb = l_entry["reported_lower_bound"]
+            v_lb = l_entry["verified_lower_bound"]
+            reported_status = str(l_entry["reported_status"])
+            is_grid = bool(m_entry.get("grid"))
+            provisional = bool(m_entry.get("provisional"))
+            side = float(m_entry["side"])
+            is_int_grid = is_grid and abs(side - k) <= 1e-12
+            v_ub_val = str(k) if is_int_grid else f"{side:.14f}".rstrip("0").rstrip(".")
+            v_ub_exact: str | None = str(k) if is_int_grid else None
+            claim_only = False
+            upper_text = decimal_text(v_ub_val)
+            upper_approx = ""
+            upper_credit = "" if is_int_grid else str(m_entry.get("credit") or "")
+            verified_upper_text = decimal_text(v_ub_val)
+            verified_upper_same = not provisional
+            up_id = v_ub_exact or v_ub_val
+            lo_id = v_lb.get("exact_form") or str(v_lb["value"])
+            status = (
+                "proved"
+                if (not provisional and up_id is not None and up_id == lo_id)
+                else "open"
+            )
+
+        v_lb_val = str(v_lb["value"])
+        r_lb_val = str(r_lb["value"])
+        lower_text = decimal_text(r_lb_val)
+        verified_lower_text = decimal_text(v_lb_val)
+        verified_lower_same = bounds_agree_at_declared_precision(r_lb, v_lb)
+        lb_who = ", ".join(str(name) for name in (r_lb.get("proved_by") or []))
+        lb_year = str(r_lb["proved_year"]) if r_lb.get("proved_year") else ""
+        lower_credit = " ".join(part for part in (lb_who, lb_year) if part)
+
+        gap_dec = max(Decimal(0), Decimal(v_ub_val) - Decimal(v_lb_val))
+        if status == "proved" or gap_dec == 0:
+            gap_text = "0"
+            gap_val = "0"
+        else:
+            gap_text = decimal_text(gap_dec)
+            gap_val = _normalize_decimal_str(gap_dec)
+
+        rows.append(
+            {
+                "n": n,
+                "status": status,
+                "reportedStatus": reported_status,
+                "upper": upper_text,
+                "upperApprox": upper_approx,
+                "upperCredit": upper_credit,
+                "verifiedUpper": verified_upper_text,
+                "verifiedUpperSame": verified_upper_same,
+                "lower": lower_text,
+                "lowerCredit": lower_credit,
+                "verifiedLower": verified_lower_text,
+                "verifiedLowerSame": verified_lower_same,
+                "gap": gap_text,
+                "gapVal": gap_val,
+                "claimOnly": claim_only,
+                "isGrid": is_grid,
+                "caseHref": f"cases/{n}.html",
+                "recordLabel": f"n-{n:04d}.md",
+            }
+        )
+
+    return {
+        "defaultMaxN": effective_default,
+        "availableMaxN": effective_max_n,
+        "cases": rows,
+    }
+
+
+def frontier_extra_json_bytes(
+    *,
+    available_max_n: int = 1024,
+    default_max_n: int | None = None,
+    n_min: int = 325,
+    pose_bundle_files: Mapping[str, bytes] | None = None,
+    pose_bundle_dir: Path | None = None,
+    witness_manifest_path: Path | None = None,
+) -> bytes:
+    """Serialize compact deterministic UTF-8 JSON for `frontier-cases-325-1024.json`."""
+    payload = build_extended_frontier_payload(
+        available_max_n=available_max_n,
+        default_max_n=default_max_n,
+        n_min=n_min,
+        pose_bundle_files=pose_bundle_files,
+        pose_bundle_dir=pose_bundle_dir,
+        witness_manifest_path=witness_manifest_path,
+    )
+    return (
+        json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
+    ).encode("utf-8")
+
+
+def _tools(
+    count: int,
+    last: int,
+    *,
+    default_max_n: int | None = None,
+    available_max_n: int | None = None,
+    range_stops: tuple[int, ...] = (),
+    extra_data_url: str | None = None,
+) -> str:
     """The filter bar, hidden until the table script wires it up."""
     number = f'type="number" data-filter="n" min="1" max="{last}" size="4"'
+    extra_attrs = ""
+    range_html = ""
+    if available_max_n is not None and available_max_n > last and extra_data_url:
+        effective_default = max(
+            1, min(default_max_n if default_max_n is not None else last, available_max_n)
+        )
+        stops = range_stops or (last, available_max_n)
+        range_html = frontier_range_tabs(
+            default_max_n=effective_default,
+            available_max_n=available_max_n,
+            stops=stops,
+        )
+        extra_attrs = (
+            f' data-frontier-extra="{html.escape(extra_data_url, quote=True)}"'
+            f' data-default-max-n="{effective_default}"'
+            f' data-available-max-n="{available_max_n}"'
+        )
     return (
-        '<div class="site-table-tools" data-table="frontier" hidden>'
+        f'<div class="site-table-tools" data-table="frontier"{extra_attrs} hidden>'
+        f"{range_html}"
         '<label>Status <select data-filter="status"><option value="">all</option>'
         '<option value="open">open</option><option value="proved">proved</option>'
         "</select></label>"
@@ -856,10 +1158,40 @@ def _tools(count: int, last: int) -> str:
     )
 
 
-def table_html(cases: list[dict[str, Any]], *, include_popover: bool = True) -> str:
+def table_html(
+    cases: list[dict[str, Any]],
+    *,
+    include_popover: bool = True,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    extra_data_url: str | None = None,
+) -> str:
     """The controls, the table and the popover its rows open each case's record in, as
     one HTML block with no blank line inside it."""
     from devtools.render_case_pages import case_popover  # noqa: PLC0415
+
+    last = max(case["n"] for case in cases)
+    resolved_default: int | None = None
+    resolved_available: int | None = None
+    resolved_stops: tuple[int, ...] = ()
+    resolved_extra_url: str | None = None
+    if available_max_n is not None and available_max_n > last and extra_data_url:
+        from devtools.site_horizons import resolve_page_horizon  # noqa: PLC0415
+
+        horizon = resolve_page_horizon(
+            "frontier",
+            corpus_max_n=last,
+            available_override=available_max_n,
+        )
+        if horizon.allow_toggle and horizon.available_max_n > last:
+            resolved_available = horizon.available_max_n
+            resolved_default = (
+                max(1, min(default_max_n, resolved_available))
+                if default_max_n is not None
+                else horizon.default_max_n
+            )
+            resolved_stops = horizon.range_stops
+            resolved_extra_url = extra_data_url
 
     recent = recent_lower_bounds()
     corrected = corrected_lower_bounds()
@@ -868,8 +1200,16 @@ def table_html(cases: list[dict[str, Any]], *, include_popover: bool = True) -> 
         case_row(case, recent=recent.get(case["n"], False), corrects=corrected.get(case["n"]))
         for case in cases
     )
+    tools = _tools(
+        len(cases),
+        last,
+        default_max_n=resolved_default,
+        available_max_n=resolved_available,
+        range_stops=resolved_stops,
+        extra_data_url=resolved_extra_url,
+    )
     return (
-        f"{_tools(len(cases), max(case['n'] for case in cases))}\n"
+        f"{tools}\n"
         '<div class="site-table-wrap site-wide site-frontier" id="frontier-table">\n'
         '<table class="kpress-table site-table">\n'
         f"<thead><tr>{head}</tr></thead>\n<tbody>\n{rows}\n</tbody>\n</table>\n</div>\n"
@@ -877,7 +1217,13 @@ def table_html(cases: list[dict[str, Any]], *, include_popover: bool = True) -> 
     )
 
 
-def frontier_markdown(fill: Callable[..., str]) -> str:
+def frontier_markdown(
+    fill: Callable[..., str],
+    *,
+    available_max_n: int | None = None,
+    default_max_n: int | None = None,
+    extra_data_url: str | None = None,
+) -> str:
     """The survey's definitions and complete table, filled from the case records."""
     cases = frontier_cases()
     values = {
@@ -885,7 +1231,12 @@ def frontier_markdown(fill: Callable[..., str]) -> str:
         "PROVED": str(sum(case["status"] == "proved" for case in cases)),
         "OPEN": str(sum(case["status"] == "open" for case in cases)),
         "RECENT_SINCE": since_prose(),
-        "TABLE": table_html(cases),
+        "TABLE": table_html(
+            cases,
+            available_max_n=available_max_n,
+            default_max_n=default_max_n,
+            extra_data_url=extra_data_url,
+        ),
     }
     template = FRONTIER_ARTICLE.read_text(encoding="utf-8")
     return fill(template, values, where=FRONTIER_ARTICLE.name)

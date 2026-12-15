@@ -1,0 +1,1369 @@
+softschema:
+  contract: packing.squares:PosterCredits/v1
+  schema: poster-credits.schema.yaml
+  envelope: poster_credits
+  status: enforced
+
+poster_credits:
+  credit_scope:
+    - 1
+    - 1024
+  chronology_policy: >-
+    Earliest evidenced credited result within each category, preserving year, day, or
+    author-clock timestamp precision. Strict non-overlapping date intervals establish
+    order via atlas_credit_attributions.chronological_names; incomparable dates use
+    case-folded alphabetical ties without claiming intra-interval publication priority,
+    and undated credits follow last.
+  categories:
+    - key: packings
+      prefix: "Best packings due to"
+      description: >-
+        Finders and improvers of active best-known non-grid packings across n = 1..1024,
+        including contributors held back from the v0.7.0 1..324 posters and staged
+        325..1024 records.
+    - key: lower_bounds
+      prefix: "Lower bounds due to"
+      description: >-
+        Verified and reported lower-bound proof authors plus explicit method-lineage
+        contributors retained in the attribution audit across n = 1..1024.
+    - key: optimality
+      prefix: "Optimality proofs due to"
+      description: >-
+        Accepted and active optimality theorem and direct-prerequisite proof authors
+        across n = 1..1024.
+    - key: formalizations
+      prefix: "Formalizations"
+      description: >-
+        Formalization proof contributors and verification-infrastructure contributors,
+        with active proof assistants rendered dynamically in deterministic order
+        (Lean, HOL Light).
+  entries:
+    - label: "Ahmed"
+      contributor_id: "manasseh-ahmed"
+      entity_kind: "person"
+      aliases:
+        - "Manasseh Ahmed"
+        - "Mannaseh Ahmed"
+        - "Queuingtheorydotcom"
+        - "ManassehA06"
+        - "MathCompSciFTW"
+        - "Square Packing Fan"
+        - "SquarePackingFan"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-09-29"
+          horizon_min_n: 11
+          sources:
+            - "[Ahmed n11 optimality 2026]"
+            - "[Jatloe n12 Lean 2026-10-16]"
+            - "T-060"
+            - "T-245"
+        - category: "optimality"
+          first_date: "2026-09-29T03:17:20Z"
+          horizon_min_n: 11
+          sources:
+            - "[Ahmed n11 optimality 2026]"
+            - "T-060"
+        - category: "formalizations"
+          first_date: "2026-10-06"
+          horizon_min_n: 11
+          provers:
+            - "Lean"
+          sources:
+            - "[Ahmed 11SquaresFormalized 2026]"
+            - "[Jatloe n12 Lean 2026-10-16]"
+            - "T-060"
+            - "T-245"
+
+    - label: "alexchilton"
+      contributor_id: "alexchilton"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 634
+          sources:
+            - "[Kaggle competition notebook]"
+
+    - label: "aqibrazadev"
+      contributor_id: "aqibrazadev"
+      entity_kind: "handle"
+      aliases:
+        - >-
+          aqibrazadev, Kaggle notebook "squares-in-squares-top-lb-blending-visualization"
+          run 361516058; earlier construction credits in the notebook; earlier seed and
+          construction credits retained in provenance
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 364
+          sources:
+            - "[franciscouzo/square-packing]"
+
+    - label: "areebbb"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 333
+          sources:
+            - "[Kaggle competition notebook]"
+
+    - label: "avazaku"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 380
+          sources:
+            - "[Kaggle competition notebook]"
+
+    - label: "Bentz"
+      contributor_id: "wolfram-bentz"
+      entity_kind: "person"
+      aliases:
+        - "Wolfram Bentz"
+        - "W. Bentz"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2010-09-13"
+          horizon_min_n: 13
+          sources:
+            - "[Bentz 2010]"
+            - "[Bentz 2016]"
+            - "T-004"
+            - "T-006"
+            - "T-008"
+        - category: "optimality"
+          first_date: "2010-09-13"
+          horizon_min_n: 13
+          sources:
+            - "[Bentz 2010]"
+            - "[Bentz 2016]"
+            - "T-006"
+            - "T-008"
+
+    - label: "Bidwell"
+      contributor_id: "john-bidwell"
+      entity_kind: "person"
+      aliases:
+        - "John Bidwell"
+      credits:
+        - category: "packings"
+          first_date: "1998"
+          horizon_min_n: 17
+          sources:
+            - "[Kingbird]"
+
+    - label: "Burns"
+      contributor_id: "sam-burns"
+      entity_kind: "person"
+      aliases:
+        - "Sam Burns"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-08-06"
+          horizon_min_n: 17
+          standing: "acknowledgment"
+          sources:
+            - "[Burns–Massaccesi n17]"
+          note: "Accepted historical certificate and explicit weighted-point method lineage."
+
+    - label: "Cantrell"
+      contributor_id: "david-w-cantrell"
+      entity_kind: "person"
+      aliases:
+        - "David W. Cantrell"
+      credits:
+        - category: "packings"
+          first_date: "2002"
+          horizon_min_n: 37
+          sources:
+            - "[Kingbird]"
+
+    - label: "Cats and boxes"
+      entity_kind: "handle"
+      aliases:
+        - "Cats and boxes 😼"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 605
+          sources:
+            - "[evand square-packing 2026-12-09]"
+          note: "Non-printable emoji stripped from display label; raw spelling retained in aliases."
+
+    - label: "Chang"
+      contributor_id: "allen-chang"
+      entity_kind: "person"
+      aliases:
+        - "Allen Chang"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 83
+          sources:
+            - "[Kingbird]"
+            - "[Chang n83 2026-09-24]"
+
+    - label: "Chaoweeraprasit"
+      contributor_id: "nate-chaoweeraprasit"
+      entity_kind: "person"
+      aliases:
+        - "Nate Chaoweeraprasit"
+        - "Nate Chaoweeraprasit (itsnaka)"
+        - "itsnaka"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 88
+          sources:
+            - "[Gupta rational refinements 2026-10-08]"
+            - "[PingYou PR 574 certificates 2026-10-13]"
+            - "[Daniel exact current records 2026-10-16]"
+
+    - label: "Couzo"
+      contributor_id: "francisco-couzo"
+      entity_kind: "person"
+      aliases:
+        - "Francisco Couzo"
+        - >-
+          Francisco Couzo (square-packing live search); refines the packing of Kirill
+          Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier
+          construction credits retained; earlier seed and construction credits retained
+          in provenance
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 68
+          sources:
+            - "[Couzo exact certificates 2026-10-09]"
+            - "[Couzo certificates 2026-10-13]"
+            - "[franciscouzo/square-packing]"
+
+    - label: "Daniel"
+      contributor_id: "evan-daniel"
+      entity_kind: "person"
+      aliases:
+        - "Evan Daniel"
+        - "evand"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 70
+          sources:
+            - "[Daniel exact current records 2026-10-16]"
+            - "[Daniel issue 914 2026-11-05]"
+            - "[Daniel issue 1135 2026-12-05]"
+        - category: "lower_bounds"
+          first_date: "2026-08-25"
+          horizon_min_n: 12
+          sources:
+            - "[evand square-packing 2026]"
+            - "[evand square-packing 2026-09-28]"
+            - "[evand square-packing 2026-10-01]"
+            - "T-049"
+        - category: "optimality"
+          first_date: "2026-09-12T05:46:15-06:00"
+          horizon_min_n: 13
+          sources:
+            - "[evand square-packing 2026]"
+            - "[evand square-packing 2026-09-28]"
+            - "[evand square-packing 2026-10-01]"
+            - "T-006"
+            - "T-051"
+            - "T-052"
+            - "T-053"
+            - "T-062"
+            - "T-064"
+        - category: "formalizations"
+          first_date: "2026-09-27T22:58:50-06:00"
+          horizon_min_n: 2
+          provers:
+            - "Lean"
+          sources:
+            - "[evand square-packing 2026-09-28]"
+            - "[Daniel S12H Lean 2026-09-28]"
+            - "[Daniel small-n rectangles Lean 2026-10-22]"
+            - "T-006"
+            - "T-064"
+            - "T-236"
+            - "T-238"
+            - "T-249"
+
+    - label: "de Winter"
+      contributor_id: "joost-de-winter"
+      entity_kind: "person"
+      aliases:
+        - "Joost de Winter"
+        - "JoostdeWinter"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 90
+          sources:
+            - "[Daniel regularized lists 2026-10-20]"
+            - "[de Winter issue 997 follow-up 2026-11-21]"
+            - "[de Winter n298 n264 upper bounds 1198 2026-12-11]"
+        - category: "lower_bounds"
+          first_date: "2026-11-17"
+          horizon_min_n: 18
+          sources:
+            - "[de Winter s108 lower bound 2026-11-17]"
+            - "[de Winter lower bounds 1039 2026-11-19]"
+            - "[de Winter issue 1042 public replay 2026-11-20]"
+            - "[de Winter issue 1060 lower bounds 2026-11-21]"
+            - "[de Winter cut lower bounds 2026-12-05]"
+            - "T-327"
+            - "T-362"
+            - "T-372"
+            - "T-374"
+            - "T-375"
+
+    - label: "DeVincentis"
+      contributor_id: "joe-devincentis"
+      entity_kind: "person"
+      aliases:
+        - "Joe DeVincentis"
+      credits:
+        - category: "packings"
+          first_date: null
+          horizon_min_n: 54
+          sources:
+            - "[Kingbird]"
+          note: "Catalogue improver on n = 54; improvement year is not recorded."
+
+    - label: "El Moumni"
+      contributor_id: "s-el-moumni"
+      entity_kind: "person"
+      aliases:
+        - "Said El Moumni"
+        - "S. El Moumni"
+      credits:
+        - category: "lower_bounds"
+          first_date: "1999"
+          horizon_min_n: 7
+          sources:
+            - "[El Moumni 1999]"
+        - category: "optimality"
+          first_date: "1999"
+          horizon_min_n: 7
+          sources:
+            - "[El Moumni 1999]"
+          note: "Accepted s(15) = 4 and s(8) = 3 proofs; historical n = 7 attribution retained in frontier."
+
+    - label: "Ellsworth"
+      contributor_id: "david-ellsworth"
+      entity_kind: "person"
+      aliases:
+        - "David Ellsworth"
+      credits:
+        - category: "packings"
+          first_date: "2024"
+          horizon_min_n: 28
+          sources:
+            - "[Kingbird]"
+            - "[PingYou PR 622 certificate 2026-10-15]"
+
+    - label: "EvolvingPrograms"
+      entity_kind: "organization"
+      aliases:
+        - "Evolving Programs"
+      credits:
+        - category: "formalizations"
+          first_date: "2026-10-06"
+          horizon_min_n: 11
+          provers:
+            - "Lean"
+          sources:
+            - "[Ahmed 11SquaresFormalized 2026]"
+            - "T-060"
+
+    - label: "Fernández Rubio"
+      entity_kind: "person"
+      aliases:
+        - "Sergio Fernández Rubio"
+        - "Sergio Fernández Rubio (GeiserX)"
+        - "GeiserX"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 202
+          sources:
+            - "[GeiserX issue 1037 2026-11-18]"
+            - "[GeiserX issue 1040 2026-11-19]"
+            - "[GeiserX/squares-in-squares]"
+
+    - label: "Fitzharding"
+      contributor_id: "oscar-fitzharding"
+      entity_kind: "person"
+      aliases:
+        - "Oscar Fitzharding"
+        - "ofitzharding"
+        - "@ofitzharding"
+      credits:
+        - category: "formalizations"
+          first_date: "2026-10-12"
+          horizon_min_n: 17
+          provers:
+            - "Lean"
+          sources:
+            - "[Fitzharding n17 Lean 2026]"
+            - "[Fitzharding n19 Lean 2026]"
+            - "T-154"
+            - "T-194"
+
+    - label: "Friedman"
+      contributor_id: "erich-friedman"
+      entity_kind: "person"
+      aliases:
+        - "Erich Friedman"
+        - "E. Friedman"
+      credits:
+        - category: "packings"
+          first_date: "1997"
+          horizon_min_n: 26
+          sources:
+            - "[Kingbird]"
+            - "[Friedman 1998]"
+        - category: "lower_bounds"
+          first_date: "1998-03-06"
+          horizon_min_n: 2
+          sources:
+            - "[Friedman DS7]"
+        - category: "optimality"
+          first_date: "1998-03-06"
+          horizon_min_n: 2
+          sources:
+            - "[Friedman DS7]"
+
+    - label: "Gharabaghi"
+      entity_kind: "person"
+      aliases:
+        - "Sara Gharabaghi"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-10-26"
+          horizon_min_n: 44
+          sources:
+            - "[Khalili Gharabaghi s44 cover 2026-10-29]"
+            - "[Khalili Gharabaghi k2m5 family 2026-11-13]"
+            - "T-252"
+            - "T-298"
+        - category: "optimality"
+          first_date: "2026-10-26"
+          horizon_min_n: 44
+          sources:
+            - "[Khalili Gharabaghi s44 cover 2026-10-29]"
+            - "T-252"
+
+    - label: "Göbel"
+      contributor_id: "f-gobel"
+      entity_kind: "person"
+      aliases:
+        - "Frits Göbel"
+        - "F. Göbel"
+        - "Gobel"
+        - "Goebel"
+      credits:
+        - category: "packings"
+          first_date: "1979"
+          horizon_min_n: 5
+          sources:
+            - "[Kingbird]"
+            - "[Göbel 1979]"
+        - category: "lower_bounds"
+          first_date: "1979"
+          horizon_min_n: 5
+          sources:
+            - "[Göbel 1979]"
+            - "T-237"
+        - category: "optimality"
+          first_date: "1979"
+          horizon_min_n: 5
+          sources:
+            - "[Göbel 1979]"
+            - "T-237"
+
+    - label: "Green"
+      contributor_id: "trevor-green"
+      entity_kind: "person"
+      aliases:
+        - "Trevor Green"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2000"
+          horizon_min_n: 170
+          sources:
+            - "[Friedman DS7]"
+            - "E-green-ds7-theorem9-reported-lower"
+
+    - label: "Greff"
+      contributor_id: "benjamin-greff"
+      entity_kind: "person"
+      aliases:
+        - "Benjamin Greff"
+        - "bengreff"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-10-14"
+          horizon_min_n: 76
+          sources:
+            - "[bengreff s76 certificate 2026-10-14]"
+            - "[bengreff s95 certificate 2026-10-15]"
+            - "T-184"
+            - "T-191"
+        - category: "optimality"
+          first_date: "2026-10-14"
+          horizon_min_n: 76
+          sources:
+            - "[bengreff s76 certificate 2026-10-14]"
+            - "[bengreff s95 certificate 2026-10-15]"
+            - "T-184"
+            - "T-191"
+
+    - label: "Gupta"
+      contributor_id: "siddharth-gupta"
+      entity_kind: "person"
+      aliases:
+        - "Siddharth Gupta"
+        - "SidG2k1"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 88
+          sources:
+            - "[Gupta rational refinements 2026-10-08]"
+            - "[PingYou PR 574 certificates 2026-10-13]"
+
+    - label: "Gurevitch"
+      contributor_id: "benjamin-gurevitch"
+      entity_kind: "person"
+      aliases:
+        - "Benjamin Gurevitch"
+        - "Benjamin-Gurevitch"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-10-16"
+          horizon_min_n: 12
+          sources:
+            - "[Jatloe n12 Lean 2026-10-16]"
+            - "T-245"
+        - category: "formalizations"
+          first_date: "2026-10-06"
+          horizon_min_n: 11
+          provers:
+            - "Lean"
+          sources:
+            - "[Ahmed 11SquaresFormalized 2026]"
+            - "[Jatloe n12 Lean 2026-10-16]"
+            - "T-060"
+            - "T-245"
+
+    - label: "Guzhou0806"
+      contributor_id: "guzhou0806"
+      entity_kind: "handle"
+      aliases:
+        - "guzhou0806"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-09-20"
+          horizon_min_n: 17
+          sources:
+            - "[n17 weighted certificates 2026-09-20]"
+            - "[Guzhou0806 n17 R071]"
+            - "[Guzhou0806 n40 new supports 2026-10-11]"
+            - "T-032"
+            - "T-093"
+            - "T-157"
+        - category: "formalizations"
+          first_date: "2026-10-06"
+          horizon_min_n: 11
+          provers:
+            - "Lean"
+          sources:
+            - "[Ahmed 11SquaresFormalized 2026]"
+            - "T-060"
+
+    - label: "Hajba"
+      contributor_id: "karoly-hajba"
+      entity_kind: "person"
+      aliases:
+        - "Károly Hajba"
+      credits:
+        - category: "packings"
+          first_date: "2024"
+          horizon_min_n: 83
+          sources:
+            - "[Kingbird]"
+
+    - label: "Hämäläinen"
+      contributor_id: "pertti-hamalainen"
+      entity_kind: "person"
+      aliases:
+        - "Pertti Hämäläinen"
+      credits:
+        - category: "packings"
+          first_date: "1980"
+          horizon_min_n: 18
+          sources:
+            - "[Kingbird]"
+
+    - label: "He"
+      entity_kind: "person"
+      aliases:
+        - "Jiahao He"
+        - "Grotex"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-11-28"
+          horizon_min_n: 110
+          sources:
+            - "[He derived lower bounds 2026-11-28]"
+            - "T-365"
+
+    - label: "hmbelvedere"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: null
+          horizon_min_n: 69
+          sources:
+            - "[Kingbird]"
+          note: "Catalogue improver on n = 69; improvement year is not recorded."
+
+    - label: "Hosono"
+      contributor_id: "hiroaki-hosono"
+      entity_kind: "person"
+      aliases:
+        - "Hiroaki Hosono"
+        - "wand125"
+        - "wand_125"
+        - "@wand_125"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-09-22"
+          horizon_min_n: 18
+          sources:
+            - "[wand125 point bounds 2026]"
+            - "[wand125 mixed bounds check2 2026-10-06]"
+            - "[wand125 closed form 2026-10-14]"
+            - "T-044"
+            - "T-180"
+        - category: "optimality"
+          first_date: "2026-09-28"
+          horizon_min_n: 21
+          sources:
+            - "[wand125 point and mixed bounds 2026-09-28]"
+            - "[wand125 exact covers 2026-10-01]"
+            - "T-054"
+            - "T-055"
+            - "T-063"
+            - "T-066"
+            - "T-067"
+        - category: "formalizations"
+          first_date: "2026-09-29"
+          horizon_min_n: 11
+          provers:
+            - "Lean"
+          sources:
+            - "[wand125 n21 zero-margin Lean 2026-09-29]"
+            - "[Ahmed 11SquaresFormalized 2026]"
+            - "[wand125 n59 Lean kernel 2026-10-11]"
+            - "[wand125 Valid7 Lean v2 2026-10-17]"
+            - "T-234"
+            - "T-235"
+            - "T-250"
+            - "T-251"
+
+    - label: "Jatloe"
+      contributor_id: "jatloe"
+      entity_kind: "handle"
+      aliases:
+        - "jatloe"
+        - "@jatloe"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-10-16"
+          horizon_min_n: 12
+          sources:
+            - "[Jatloe n12 Lean 2026-10-16]"
+            - "T-245"
+        - category: "formalizations"
+          first_date: "2026-10-16"
+          horizon_min_n: 12
+          provers:
+            - "Lean"
+          sources:
+            - "[Jatloe n12 Lean 2026-10-16]"
+            - "T-245"
+
+    - label: "jazivxt"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 90
+          sources:
+            - "[jazivxt s90 upper bound 2026-11-15]"
+            - "[de Winter issue 997 follow-up 2026-11-21]"
+
+    - label: "JoeGun"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 232
+          sources:
+            - "[JoeGun upper bounds 2026-11-16]"
+            - "[de Winter n232 rational certificate 2026-11-21]"
+            - "[squares project regularized n305 2026-11-23]"
+
+    - label: "Julian-JJ"
+      contributor_id: "julian-jj"
+      entity_kind: "handle"
+      credits:
+        - category: "formalizations"
+          first_date: "2026-10-06"
+          horizon_min_n: 11
+          provers:
+            - "Lean"
+          sources:
+            - "[Ahmed 11SquaresFormalized 2026]"
+            - "T-060"
+
+    - label: "Karakuş"
+      contributor_id: "hakan-karakus"
+      entity_kind: "person"
+      aliases:
+        - "Hakan Karakuş"
+        - "Karakus"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-09-29"
+          horizon_min_n: 8
+          sources:
+            - "[Karakuş 2026]"
+            - "T-083"
+            - "T-084"
+        - category: "optimality"
+          first_date: "2026-09-29T12:44:05Z"
+          horizon_min_n: 8
+          sources:
+            - "[Karakuş 2026]"
+            - "T-084"
+        - category: "formalizations"
+          first_date: "2026-11-29"
+          horizon_min_n: 3
+          provers:
+            - "Lean"
+          sources:
+            - "[Karakuş strip measure Lean 2026-11-29]"
+            - "T-386"
+
+    - label: "Kearney"
+      contributor_id: "michael-j-kearney"
+      entity_kind: "person"
+      aliases:
+        - "Michael J. Kearney"
+        - "Michael J Kearney"
+        - "Michael Kearney"
+        - "M. J. Kearney"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2002-02-11"
+          horizon_min_n: 6
+          sources:
+            - "[Kearney–Shiu 2002]"
+        - category: "optimality"
+          first_date: "2002-02-11"
+          horizon_min_n: 6
+          sources:
+            - "[Kearney–Shiu 2002]"
+
+    - label: "Khalili"
+      entity_kind: "person"
+      aliases:
+        - "Mohsen Khalili"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-10-26"
+          horizon_min_n: 44
+          sources:
+            - "[Khalili Gharabaghi s44 cover 2026-10-29]"
+            - "[Khalili Gharabaghi k2m5 family 2026-11-13]"
+            - "T-252"
+            - "T-298"
+        - category: "optimality"
+          first_date: "2026-10-26"
+          horizon_min_n: 44
+          sources:
+            - "[Khalili Gharabaghi s44 cover 2026-10-29]"
+            - "T-252"
+
+    - label: "Kodaj"
+      entity_kind: "person"
+      aliases:
+        - "Tomáš Kodaj"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 232
+          sources:
+            - "[de Winter n232 rational certificate 2026-11-21]"
+            - "[squares project regularized n305 2026-11-23]"
+
+    - label: "Kristiansen"
+      contributor_id: "amund-kristiansen"
+      entity_kind: "person"
+      aliases:
+        - "Amund Kristiansen"
+        - "Amund Kristiansen (@amundsk)"
+        - "amundsk"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 334
+          sources:
+            - "[jlevy/squares #798]"
+
+    - label: "Lee"
+      entity_kind: "person"
+      aliases:
+        - "Juneyoung Lee"
+      credits:
+        - category: "formalizations"
+          first_date: "2026-12-03"
+          horizon_min_n: 5
+          provers:
+            - "HOL Light"
+          sources:
+            - "[Lee HOL Light square packing 2026-12-03]"
+            - "T-385"
+
+    - label: "Levy"
+      contributor_id: "joshua-levy"
+      entity_kind: "person"
+      aliases:
+        - "Joshua Levy"
+        - "jlevy"
+        - "ojoshe"
+        - "Squares Project"
+        - "Square Packing Project"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-08-31"
+          horizon_min_n: 17
+          standing: "acknowledgment"
+          sources:
+            - "T-001"
+          note: "First-party lower-bound register and explicit method lineage."
+        - category: "optimality"
+          first_date: "2026-09-06"
+          horizon_min_n: 11
+          sources:
+            - "T-060"
+            - "E-n011-trump-local-theorem-first-clause"
+          note: "Direct prerequisite local isolation theorem for s(11)."
+
+    - label: "Lewis"
+      contributor_id: "ctjlewis"
+      entity_kind: "handle"
+      aliases:
+        - "ctjlewis"
+        - "CTJLewis"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-10-16"
+          horizon_min_n: 12
+          sources:
+            - "[Jatloe n12 Lean 2026-10-16]"
+            - "T-245"
+        - category: "formalizations"
+          first_date: "2026-10-06"
+          horizon_min_n: 11
+          provers:
+            - "Lean"
+          sources:
+            - "[Ahmed 11SquaresFormalized 2026]"
+            - "[Jatloe n12 Lean 2026-10-16]"
+            - "T-060"
+            - "T-245"
+
+    - label: "Li"
+      entity_kind: "person"
+      aliases:
+        - "Michael Lingzhi Li"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-11-27"
+          horizon_min_n: 26
+          sources:
+            - "[Li n26 exact proof 2026-11-27]"
+            - "[Li n26 response 2026-12-11]"
+            - "T-384"
+            - "T-391"
+          note: "Michael Lingzhi Li (distinct from contributor profile can-li)."
+
+    - label: "malyshevdanil"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 401
+          sources:
+            - "[Kaggle competition notebook]"
+
+    - label: "Massaccesi"
+      contributor_id: "gustavo-massaccesi"
+      entity_kind: "person"
+      aliases:
+        - "Gustavo Massaccesi"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-08-21"
+          horizon_min_n: 17
+          standing: "acknowledgment"
+          sources:
+            - "[Burns–Massaccesi n17]"
+            - "T-015"
+          note: "Accepted historical certificate and explicit weighted-point method lineage."
+
+    - label: "Mira"
+      contributor_id: "mira"
+      entity_kind: "handle"
+      aliases:
+        - "Mira-acc"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-08-11"
+          horizon_min_n: 17
+          standing: "acknowledgment"
+          sources:
+            - "E-n017-mira-point-certificate-replay"
+          note: "Mira-acc/17squares (distinct from Mira Cult / Mira-Cult/math)."
+
+    - label: "Mira Cult"
+      entity_kind: "handle"
+      aliases:
+        - "Mira-Cult"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-11-20"
+          horizon_min_n: 18
+          sources:
+            - "[Mira Cult n18 exact proof 2026-11-20]"
+            - "T-383"
+          note: "Mira-Cult/math (distinct from contributor profile mira / Mira-acc)."
+
+    - label: "Morandi"
+      contributor_id: "maurizio-morandi"
+      entity_kind: "person"
+      aliases:
+        - "Maurizio Morandi"
+      credits:
+        - category: "packings"
+          first_date: "2010"
+          horizon_min_n: 69
+          sources:
+            - "[Kingbird]"
+
+    - label: "Nagamochi"
+      contributor_id: "hiroshi-nagamochi"
+      entity_kind: "person"
+      aliases:
+        - "Hiroshi Nagamochi"
+        - "H. Nagamochi"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2005"
+          horizon_min_n: 23
+          sources:
+            - "[Nagamochi 2005]"
+            - "T-007"
+          note: "Explicitly acknowledged weighted-measure method and frontier reported lower-bound lineage."
+        - category: "optimality"
+          first_date: "2005-07-30"
+          horizon_min_n: 23
+          sources:
+            - "[Nagamochi 2005]"
+            - "T-007"
+          note: "Historical near-square theorem lineage retained in proved frontier records."
+
+    - label: "nilanjansaha123"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 691
+          sources:
+            - "[Kaggle competition notebook]"
+
+    - label: "ntumlnoob"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 307
+          sources:
+            - "[de Winter rational enclosures 1063 2026-11-21]"
+
+    - label: "Ono"
+      entity_kind: "person"
+      aliases:
+        - "Roberto Ono"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 147
+          sources:
+            - "[Ono issue 984 2026-11-14]"
+            - "[Mishapolk issue 1009 2026-11-16]"
+
+    - label: "Ostashev"
+      contributor_id: "daniil-ostashev"
+      entity_kind: "person"
+      aliases:
+        - "Daniil Ostashev"
+        - "dostashev"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 129
+          sources:
+            - "[Couzo certificates 2026-10-13]"
+            - "[Couzo verified bounds 2026-10-14]"
+            - "[Mishapolk KKT refinements 2026-10-14]"
+
+    - label: "Overbeck"
+      contributor_id: "marc-leonard-overbeck"
+      entity_kind: "person"
+      aliases:
+        - "Marc Leonard Overbeck"
+        - "Kleddamag"
+        - "kleddamag"
+        - "@kleddamag"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-09-21"
+          horizon_min_n: 17
+          sources:
+            - "[Kleddamag n17 certified bound]"
+            - "[Overbeck n17 candidate 2026]"
+            - "T-038"
+
+    - label: "Özden"
+      entity_kind: "person"
+      aliases:
+        - "Doğa Özden"
+        - "Ozden"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 156
+          sources:
+            - "[Özden s156 upper bound 2026-11-10]"
+            - "[de Winter n179 algebraic certificate 2026-11-20]"
+            - "[de Winter rational enclosures 1063 2026-11-21]"
+        - category: "lower_bounds"
+          first_date: "2026-11-03"
+          horizon_min_n: 94
+          sources:
+            - "[Özden s94 dilation 2026-11-03]"
+            - "[Özden s94 lower bound 2026-11-05]"
+            - "T-262"
+            - "T-266"
+
+    - label: "Park"
+      contributor_id: "david-park"
+      entity_kind: "person"
+      aliases:
+        - "David Park"
+        - "davidpark7500-code"
+        - "@davidwilliamp"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-12-13"
+          horizon_min_n: 30
+          sources:
+            - "[Park n30 lower 2026-12-13]"
+            - "T-394"
+
+    - label: "PingYou Ltd"
+      entity_kind: "organization"
+      aliases:
+        - "PingYou Ltd (BuddenPing)"
+        - "BuddenPing"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 29
+          sources:
+            - "[PingYou PR 574 certificates 2026-10-13]"
+            - "[PingYou PR 622 certificate 2026-10-15]"
+            - "[franciscouzo/square-packing]"
+
+    - label: "Polkovskyi"
+      contributor_id: "mykhailo-polkovskyi"
+      entity_kind: "person"
+      aliases:
+        - "Mykhailo Polkovskyi"
+        - "Mishapolk"
+        - "Mikhail Polk"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 103
+          sources:
+            - "[Mishapolk KKT refinements 2026-10-14]"
+            - "[Mishapolk issue 1009 2026-11-16]"
+
+    - label: "prvsiyan"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 342
+          sources:
+            - "[Kaggle competition notebook]"
+
+    - label: "Rehwaldt"
+      contributor_id: "seth-rehwaldt"
+      entity_kind: "person"
+      aliases:
+        - "Seth Rehwaldt"
+        - "lollipoll"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 68
+          sources:
+            - "[Rehwaldt Couzo refinements 2026-10-07]"
+            - "[PingYou PR 574 certificates 2026-10-13]"
+
+    - label: "Ryu"
+      contributor_id: "ryu-sungjoon"
+      entity_kind: "person"
+      aliases:
+        - "Ryu Sungjoon"
+        - "Sungjoon Ryu"
+        - "squarepacker"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-10-02"
+          horizon_min_n: 12
+          sources:
+            - "[squarepacker s12 2026]"
+            - "[squarepacker s12 2026-10-05]"
+            - "T-078"
+            - "T-095"
+
+    - label: "Samanyu-dev"
+      entity_kind: "handle"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 109
+          sources:
+            - "[Samanyu-dev square packing 2026-11-07]"
+
+    - label: "Schadt"
+      contributor_id: "thomas-schadt"
+      entity_kind: "person"
+      aliases:
+        - "Thomas Schadt"
+        - "BalthasarStrauss"
+      credits:
+        - category: "packings"
+          first_date: "2025"
+          horizon_min_n: 29
+          sources:
+            - "[Kingbird]"
+            - "[PingYou PR 622 certificate 2026-10-15]"
+
+    - label: "Shiu"
+      contributor_id: "peter-shiu"
+      entity_kind: "person"
+      aliases:
+        - "Peter Shiu"
+        - "P. Shiu"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2002-02-11"
+          horizon_min_n: 6
+          sources:
+            - "[Kearney–Shiu 2002]"
+        - category: "optimality"
+          first_date: "2002-02-11"
+          horizon_min_n: 6
+          sources:
+            - "[Kearney–Shiu 2002]"
+
+    - label: "Stenlund"
+      contributor_id: "evert-stenlund"
+      entity_kind: "person"
+      aliases:
+        - "Evert Stenlund"
+      credits:
+        - category: "packings"
+          first_date: "1980"
+          horizon_min_n: 66
+          sources:
+            - "[Kingbird]"
+
+    - label: "Stromquist"
+      contributor_id: "walter-stromquist"
+      entity_kind: "person"
+      aliases:
+        - "Walter Stromquist"
+        - "W. R. Stromquist"
+        - "W. Stromquist"
+      credits:
+        - category: "lower_bounds"
+          first_date: "1984-09-11"
+          horizon_min_n: 6
+          sources:
+            - "[Stromquist Memo I]"
+            - "[Stromquist Memo II]"
+            - "[Stromquist 2003]"
+        - category: "optimality"
+          first_date: "1984-09-11"
+          horizon_min_n: 6
+          sources:
+            - "[Stromquist Memo I]"
+            - "[Stromquist Memo II]"
+            - "[Stromquist 2003]"
+
+    - label: "Tokoharu"
+      contributor_id: "tokoharu"
+      entity_kind: "handle"
+      aliases:
+        - "tokoharu"
+        - "Kishimoto"
+        - "Shogo Kishimoto"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-09-22"
+          horizon_min_n: 11
+          standing: "acknowledgment"
+          sources:
+            - "[Tokoharu density 2026]"
+            - "T-047"
+          note: "Canonical profile display_name is Tokoharu; Kishimoto retained as alias from credit-attributions.json."
+
+    - label: "Trump"
+      contributor_id: "walter-trump"
+      entity_kind: "person"
+      aliases:
+        - "Walter Trump"
+      credits:
+        - category: "packings"
+          first_date: "1979"
+          horizon_min_n: 11
+          sources:
+            - "[Kingbird]"
+
+    - label: "Tymchishin"
+      contributor_id: "kirill-tymchishin"
+      entity_kind: "person"
+      aliases:
+        - "Kirill Tymchishin"
+        - "kirilltym"
+        - >-
+          Kirill Tymchishin (kirilltym), Kaggle "CPU Alternating Reclosure" v3; earlier
+          construction credits in its source notices; earlier seed and construction
+          credits retained in provenance
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 327
+          sources:
+            - "[franciscouzo/square-packing]"
+
+    - label: "unnir"
+      entity_kind: "handle"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-11-08"
+          horizon_min_n: 12
+          sources:
+            - "[unnir s12 2026-11-08]"
+            - "T-274"
+
+    - label: "Vlasenko"
+      contributor_id: "andrey-vlasenko"
+      entity_kind: "person"
+      aliases:
+        - "Andrey Vlasenko"
+        - "chelokot"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-09-04"
+          horizon_min_n: 7
+          sources:
+            - "[chelokot Nagamochi counterexample 2026]"
+            - "T-086"
+        - category: "optimality"
+          first_date: "2026-09-04T23:39:33Z"
+          horizon_min_n: 2
+          sources:
+            - "[chelokot Nagamochi counterexample 2026]"
+            - "T-086"
+        - category: "formalizations"
+          first_date: "2026-08-29"
+          horizon_min_n: 2
+          provers:
+            - "Lean"
+          sources:
+            - "[chelokot small-n Lean 2026-09-05]"
+            - "[chelokot Nagamochi counterexample 2026]"
+            - "T-238"
+            - "T-086"
+
+    - label: "Wainwright"
+      contributor_id: "robert-wainwright"
+      entity_kind: "person"
+      aliases:
+        - "Robert Wainwright"
+      credits:
+        - category: "packings"
+          first_date: "1979"
+          horizon_min_n: 19
+          sources:
+            - "[Kingbird]"
+
+    - label: "wlo2"
+      entity_kind: "handle"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-11-26"
+          horizon_min_n: 27
+          sources:
+            - "[wlo2 n31 lower bound 2026-11-26]"
+            - "[wlo2 s27 exact proof 2026-12-02]"
+            - "[wlo2 s31 exact proof 2026-12-03]"
+            - "T-366"
+            - "T-367"
+            - "T-382"
+        - category: "optimality"
+          first_date: "2026-12-02"
+          horizon_min_n: 27
+          sources:
+            - "[wlo2 s27 exact proof 2026-12-02]"
+            - "T-367"
+
+    - label: "Xu"
+      contributor_id: "ryan-xu"
+      entity_kind: "person"
+      aliases:
+        - "Ryan Xu"
+        - "ry-xu"
+        - "@small_LM"
+      credits:
+        - category: "packings"
+          first_date: "2026"
+          horizon_min_n: 51
+          sources:
+            - "[Couzo exact certificates 2026-10-09]"
+            - "[Daniel trio126 2026-10-09]"
+            - "[PingYou PR 574 certificates 2026-10-13]"

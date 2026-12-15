@@ -59,10 +59,8 @@ properties:
             reads_as: {type: string, minLength: 1}
             counts: {type: integer, minimum: 0}
   entries:
-    description: Every count's decision, n = 1..324 in order.
+    description: Every count's decision in corpus order.
     type: array
-    minItems: 324
-    maxItems: 324
     items: {$ref: "#/$defs/entry"}
 $defs:
   rotate:
@@ -73,7 +71,7 @@ $defs:
     additionalProperties: false
     required: [n, drawn, rendering, rotate, flip, decided_by, quadrants]
     properties:
-      n: {type: integer, minimum: 1, maximum: 324}
+      n: {type: integer, minimum: 1}
       drawn:
         description: >-
           The default picture: the count's regularized view, or its house drawing
@@ -82,7 +80,7 @@ $defs:
       rendering:
         description: The retained rendering the picture is read from, repository-relative.
         type: string
-        pattern: ^packing/atlas/known-best/(regularized/)?rendering/n-[0-9]{3}\.svg$
+        pattern: ^packing/atlas/known-best/(regularized/)?rendering/n-[0-9]{3,}\.svg$
       rotate: {$ref: "#/$defs/rotate"}
       flip:
         description: >-

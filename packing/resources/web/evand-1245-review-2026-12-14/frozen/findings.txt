@@ -1,0 +1,52 @@
+# Frozen Independent Findings: Issue #1245 (Evan Daniel, Lean 4.36.0 Just-Above-Integer Lower Bounds)
+
+Frozen 2026-12-14 UTC after auditing evand/square-packing@dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532
+and upstream Hakkush-07/square-packing@c2dc51229059d76aeb5e8c160b482a58194250c3.
+
+Verdict: MATHEMATICALLY SOUND; no blocking, major, or minor mathematical defect found.
+Local Lean 4.36.0 kernel replay did NOT run on this host (elan/lake/lean absent).
+
+Key Evidence:
+- Clean-room Lean audit (r1245_lean_audit.py) & devtools.lean_closure: 7 files, 7,308 lines,
+  0 escape tokens (sorry/admit/axiom/native_decide/+native/unsafe/implemented_by/extern/
+  partial/set_option) in lean-above-int/AboveInt/.
+- Toolchain: leanprover/lean4:v4.36.0; Mathlib pinned at fc4f59e5 (identical to #1117).
+- Upstream delta 258736fc..c2dc5122 in SquarePacking/WastedSpace/, Geometry/, Packing.lean,
+  Basic.lean adds only AboveInteger.lean (193 lines) and BelowInteger.lean (231 lines),
+  modifying zero audited definitions and introducing zero escape tokens; Hakkush-07 CI run
+  49146333564 passed on c2dc5122.
+- All 12 exported theorem signatures audited: uniform existential quantifier order
+  (exists c > 0, forall k m, ...), non-vacuous hypotheses, faithful to SquarePacking
+  definitions (minimumSide, Packing, packingNumber, minimumWaste).
+- Clean-room interval & exponent checker (r1245_analytic_check.py): certifies
+  sec(theta) - 1 <= theta^2 on [0, pi/4] (max ratio <= 0.6722 < 1), 2*eps*(sec(theta)-1)/(1-eps)^2
+  <= 8*eps*theta^2 on (0, 1/2], all exact Fraction exponent crossovers, and refutes controls
+  E-CTRL-4a, E-CTRL-4b, E-CTRL-5.
+- Clean-room polygon-clipping probe (out/probe-signed-tile-bound.json): 10,848 poses across
+  eps in [0.002, 0.8], theta in [0, pi/4]; max excess 6.52e-15 (float rounding); sharp ratio
+  1.000000 attained on 31 pairs.
+- Hand re-derivation of Theorems 1, 2, 3 (SignedTileBound, CoarseAboveInteger,
+  RigidityAboveInteger, SlitStability + 1-step axis-parallel detour, SlitEnergy covered-only
+  smoothing + 2D FTC Sobolev, SqrtAboveInteger fixed-tau defect + unweighted diagonal mode):
+  no mathematical gap found.
+
+Findings (all notes):
+- F1 (note): Local Lean 4.36.0 replay not run here (elan/lake/lean not installed); file
+  follow-up validation bead (~2-3 min wall with Mathlib cache).
+- F2 (note): evand CI (.github/workflows/verify.yml, run 49229299949) covers only legacy
+  lean/ (v4.33.1), not lean-above-int/ (v4.36.0), and no build/axiom receipt file is
+  committed in dcf08a68. Under strict source-build admission (epistemics.md), the formal
+  claim stands at V0/C1 until receipts are retained or local replay runs (target V3/C3);
+  as an audited public mathematical proof, it qualifies for V3/C1.
+- F3 (note): Ineffective existential constants in Tiers 2-3 settle no finite count n <= 324;
+  place in packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds), NOT results.yaml.
+- F4 (note): AI-system-family overlap disclosed (issue discloses Gemini + Claude assistance;
+  reviewer is Gemini). Section 5 (H_eps, [measured]) is exploratory and outside formal claim.
+- F5 (note): Comment 1 (Hakkush-07@8be3389, k^{-2/5}) is a separate later result requiring
+  its own intake/review; per epistemics.md, later supersession does not lower #1245's S4 score.
+
+Recommended rungs & placement:
+- Placement: packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds), not results.yaml.
+- Rungs: V0/C1 for the unbuilt formalization claim (V3/C1 as an audited mathematical proof;
+  target V3/C3 upon local Lean 4.36.0 replay in follow-up validation bead).
+- Significance: S4.

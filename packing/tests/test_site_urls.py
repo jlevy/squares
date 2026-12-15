@@ -441,8 +441,8 @@ def test_dated_atlas_pdf_url_dates_follow_declared_edition_not_source_data(
     current = {entry.path: entry for entry in site_urls.derive_registry(prior)}
     for path in dated:
         assert (current[path].first_published, current[path].lastmod) == (
-            "2026-10-08",
-            "2026-10-08",
+            "2026-12-14",
+            "2026-12-14",
         )
     for last in (100, 324):
         alias = f"known-best-1-{last}.pdf"

@@ -1027,10 +1027,10 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | frontier.html | frontier.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | index.html | / | page | overview | 2026-09-29 | 2026-10-22 | live |
 | known-best-1-100-card.png | known-best-1-100-card.png | asset-file | paper:n11-lower-bounds-explainer | 2026-09-29 | 2026-10-22 | live |
-| known-best-1-100.pdf | square-packings-100-20261008.pdf | copy | assembly | 2026-09-29 | 2026-10-22 | live → square-packings-100-20261008.pdf |
+| known-best-1-100.pdf | square-packings-100-2026-12-14-7477d6.pdf | copy | assembly | 2026-09-29 | 2026-10-22 | live → square-packings-100-2026-12-14-7477d6.pdf |
 | known-best-1-100.png | known-best-1-100.png | asset-file | paper:n11-lower-bounds-explainer | 2026-09-29 | 2026-10-22 | live |
 | known-best-1-100.svg | known-best-1-100.svg | asset-file | paper:n11-lower-bounds-explainer | 2026-09-29 | 2026-10-22 | live |
-| known-best-1-324.pdf | square-packings-324-20261008.pdf | copy | assembly | 2026-09-29 | 2026-10-22 | live → square-packings-324-20261008.pdf |
+| known-best-1-324.pdf | square-packings-324-2026-12-14-7477d6.pdf | copy | assembly | 2026-09-29 | 2026-10-22 | live → square-packings-324-2026-12-14-7477d6.pdf |
 | known-best-1-324.png | known-best-1-324.png | asset-file | paper:n11-lower-bounds-explainer | 2026-09-29 | 2026-10-22 | live |
 | known-best-1-324.svg | known-best-1-324.svg | asset-file | paper:n11-lower-bounds-explainer | 2026-09-29 | 2026-10-22 | live |
 | n11-optimality/index.html | papers/n11-optimality-review.html | forwarder | overview | 2026-09-29 | 2026-10-22 | forwarded → papers/n11-optimality-review.html |
@@ -1039,9 +1039,9 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | n11-optimality/t-060-explainer.pdf | papers/n11-optimality-review.pdf | copy | assembly | 2026-09-29 | 2026-10-22 | live → papers/n11-optimality-review.pdf |
 | news.html | news.html | page | overview | 2026-10-14 | 2026-10-22 | live |
 | papers.html | papers.html | page | overview | 2026-09-29 | 2026-10-22 | live |
-| papers/n11-lower-bounds-explainer.html | papers/n11-lower-bounds-explainer.html | paper-file | paper:n11-lower-bounds-explainer | 2026-09-05 | 2026-10-22 | live |
-| papers/n11-lower-bounds-explainer.md | papers/n11-lower-bounds-explainer.md | paper-file | paper:n11-lower-bounds-explainer | 2026-09-05 | 2026-10-22 | live |
-| papers/n11-lower-bounds-explainer.pdf | papers/n11-lower-bounds-explainer.pdf | paper-file | paper:n11-lower-bounds-explainer | 2026-09-05 | 2026-10-22 | live |
+| papers/n11-lower-bounds-explainer.html | papers/n11-lower-bounds-explainer.html | paper-file | paper:n11-lower-bounds-explainer | 2026-09-05 | 2026-12-14 | live |
+| papers/n11-lower-bounds-explainer.md | papers/n11-lower-bounds-explainer.md | paper-file | paper:n11-lower-bounds-explainer | 2026-09-05 | 2026-12-14 | live |
+| papers/n11-lower-bounds-explainer.pdf | papers/n11-lower-bounds-explainer.pdf | paper-file | paper:n11-lower-bounds-explainer | 2026-09-05 | 2026-12-14 | live |
 | papers/n11-optimality-review.html | papers/n11-optimality-review.html | paper-file | paper:n11-optimality-review | 2026-09-30 | 2026-10-13 | live |
 | papers/n11-optimality-review.md | papers/n11-optimality-review.md | paper-file | paper:n11-optimality-review | 2026-09-30 | 2026-10-13 | live |
 | papers/n11-optimality-review.pdf | papers/n11-optimality-review.pdf | paper-file | paper:n11-optimality-review | 2026-09-30 | 2026-10-13 | live |
@@ -1547,8 +1547,10 @@ Patterns admit declared namespaces, file types and sixteen-digit asset names.
 | results.html | results.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | sitemap.xml | sitemap.xml | site-file | overview | 2026-10-07 | 2026-10-22 | live |
 | social-card.png | social-card.png | asset-file | overview | 2026-09-29 | 2026-10-22 | live |
-| square-packings-100-20261008.pdf | square-packings-100-20261008.pdf | asset-file | paper:n11-lower-bounds-explainer | 2026-10-08 | 2026-10-08 | live |
-| square-packings-324-20261008.pdf | square-packings-324-20261008.pdf | asset-file | paper:n11-lower-bounds-explainer | 2026-10-08 | 2026-10-08 | live |
+| square-packings-100-2026-12-14-7477d6.pdf | square-packings-100-2026-12-14-7477d6.pdf | asset-file | paper:n11-lower-bounds-explainer | 2026-12-14 | 2026-12-14 | live |
+| square-packings-100-20261008.pdf | square-packings-100-2026-12-14-7477d6.pdf | copy | assembly | 2026-10-08 | 2026-10-22 | live → square-packings-100-2026-12-14-7477d6.pdf |
+| square-packings-324-2026-12-14-7477d6.pdf | square-packings-324-2026-12-14-7477d6.pdf | asset-file | paper:n11-lower-bounds-explainer | 2026-12-14 | 2026-12-14 | live |
+| square-packings-324-20261008.pdf | square-packings-324-2026-12-14-7477d6.pdf | copy | assembly | 2026-10-08 | 2026-10-22 | live → square-packings-324-2026-12-14-7477d6.pdf |
 | status.html | atlas.html | forwarder | overview | 2026-09-29 | 2026-10-22 | forwarded → atlas.html |
 | synopsis.html | synopsis.html | page | overview | 2026-09-29 | 2026-10-22 | live |
 | synopsis/experiments-conducted.html | synopsis/experiments-conducted.html | page | overview | 2026-10-07 | 2026-10-22 | live |

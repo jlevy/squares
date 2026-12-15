@@ -490,7 +490,8 @@ def _assert_line_edge(
     line: list[dict[str, Any]], k: int, per: int, left: float, right: float
 ) -> None:
     assert per >= 1
-    assert {atlas.row_of(tile["n"]) for tile in line} == {k}
+    expected_rows = {1, 2} if k == 1 and len(line) > 1 else {k}
+    assert {atlas.row_of(tile["n"]) for tile in line} == expected_rows
     assert min(tile["left"] for tile in line) >= left - atlas.EDGE
     assert max(tile["right"] for tile in line) == pytest.approx(right, abs=atlas.EDGE)
 
@@ -950,7 +951,12 @@ def test_the_triangle_sets_complete_rows_at_a_common_right_edge(
     tiles = {tile["n"]: tile for tile in triangle["tiles"]}
     assert sorted(tiles) == list(range(1, 325))
     left = triangle["canvas"]["left"]
-    for k in range(1, 19):
+    assert tiles[1]["top"] == pytest.approx(tiles[2]["top"], abs=atlas.EDGE)
+    assert tiles[2]["left"] - tiles[1]["right"] == pytest.approx(
+        triangle["gap_px"] + tiles[2]["drawing_slot_width"] / 2, abs=atlas.EDGE
+    )
+    _assert_line_edge([tiles[n] for n in range(1, 5)], 1, 10, left, triangle["canvas"]["right"])
+    for k in range(2, 19):
         row = [tiles[n] for n in range((k - 1) ** 2 + 1, k * k + 1)]
         tops = sorted({tile["top"] for tile in row})
         sizes = tuple(sum(tile["top"] == top for tile in row) for top in tops)
@@ -1153,7 +1159,12 @@ def test_a_phone_pans_complete_readable_rows_at_the_right_edge(
     for tile in tiles.values():
         assert tile["left"] >= cells["left"] - atlas.EDGE, tile["n"]
         assert tile["right"] <= cells["right"] + atlas.EDGE, tile["n"]
-    for k in range(1, 19):
+    assert tiles[1]["top"] == pytest.approx(tiles[2]["top"], abs=atlas.EDGE)
+    assert tiles[2]["left"] - tiles[1]["right"] == pytest.approx(
+        phone["gap_px"] + tiles[2]["drawing_slot_width"] / 2, abs=atlas.EDGE
+    )
+    _assert_line_edge([tiles[n] for n in range(1, 5)], 1, 4, cells["left"], cells["right"])
+    for k in range(2, 19):
         row = [tiles[n] for n in range((k - 1) ** 2 + 1, k * k + 1)]
         tops = sorted({tile["top"] for tile in row})
         sizes = tuple(sum(tile["top"] == top for tile in row) for top in tops)
@@ -1646,11 +1657,7 @@ def test_extra_gaps_follow_the_retained_suffix_without_web_captions(
         assert tile["grid_marker_lines"] == []
         assert "first grid packing" in tile["name"]
         previous = found.get(n - 1)
-        if (
-            previous
-            and atlas.row_of(n - 1) == atlas.row_of(n)
-            and previous["top"] == tile["top"]
-        ):
+        if previous and abs(previous["top"] - tile["top"]) <= atlas.EDGE:
             crossing += 1
             gap = tile["left"] - previous["right"]
             assert gap == pytest.approx(
@@ -1658,11 +1665,7 @@ def test_extra_gaps_follow_the_retained_suffix_without_web_captions(
             )
         else:
             k = atlas.row_of(n)
-            line = [
-                t
-                for t in report["tiles"]
-                if atlas.row_of(t["n"]) == k and abs(t["top"] - tile["top"]) <= atlas.EDGE
-            ]
+            line = [t for t in report["tiles"] if abs(t["top"] - tile["top"]) <= atlas.EDGE]
             _assert_line_edge(
                 line, k, report["per_line"], report["canvas"]["left"], report["canvas"]["right"]
             )
@@ -1700,12 +1703,16 @@ def test_first_grid_spacing_is_present_without_captions_before_atlas_scripts(
         assert first["grid_label"] is None
         assert first["grid_marker_lines"] == []
         previous = tiles.get(first["n"] - 1)
-        if previous and atlas.row_of(previous["n"]) == k and previous["top"] == first["top"]:
+        if previous and abs(previous["top"] - first["top"]) <= atlas.EDGE:
             assert first["left"] - previous["right"] == pytest.approx(
                 report["gap_px"] + first["drawing_width"] / 2, abs=atlas.EDGE
             )
         else:
-            line = [tile for tile in row if tile["top"] == first["top"]]
+            line = [
+                tile
+                for tile in report["tiles"]
+                if abs(tile["top"] - first["top"]) <= atlas.EDGE
+            ]
             _assert_line_edge(
                 line, k, columns, report["canvas"]["left"], report["canvas"]["right"]
             )
@@ -1799,7 +1806,7 @@ def test_wide_triangle_uses_grid_capacity_without_a_row_length_cap(seen: Reading
     assert _drawing_slot_width(report) == pytest.approx(
         _drawing_slot_width(seen["wide, small grid"]), abs=0.5
     )
-    assert atlas.summary(report)["lines"] == 18
+    assert atlas.summary(report)["lines"] == 17
     assert atlas.summary(report)["wrapped"] == []
     initial = seen["initial CSS, wide"]
     _assert_uniform_lines(
@@ -1810,7 +1817,7 @@ def test_wide_triangle_uses_grid_capacity_without_a_row_length_cap(seen: Reading
     )
     _assert_frame_extent(initial)
     assert initial["columns"] == report["per_line"]
-    assert len({tile["top"] for tile in initial["tiles"]}) == 18
+    assert len({tile["top"] for tile in initial["tiles"]}) == 17
     assert initial["overflow"] == 0
 
 

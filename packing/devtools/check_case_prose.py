@@ -127,6 +127,7 @@ from typing import Any
 from devtools.check_math_spans import located_math_spans
 from devtools.check_rung_figures import decimal_matches, round_to
 from devtools.migrate_math import plain
+from sqpack.known_best import sorted_case_paths
 from sqpack.yamlio import safe_load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -827,7 +828,7 @@ def main() -> int:
         help="re-render nearest-rounded bound figures in the direction that keeps them true",
     )
     args = parser.parse_args()
-    paths = sorted(FRONTIER.glob("n-*.md"))
+    paths = sorted_case_paths(FRONTIER.glob("n-*.md"))
     if args.fix:
         rewritten = sum(rewrite_directionally_safe_figures(path) for path in paths)
         print(f"  {rewritten} bound figure(s) re-rendered without strengthening a bound")

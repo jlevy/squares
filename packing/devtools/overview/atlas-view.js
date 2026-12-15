@@ -112,6 +112,8 @@
   const SIZE_PARAM = "size";
   /** The query parameter that names drawing scale within each tile. */
   const SCALE_PARAM = "scale";
+  /** The query parameter that names the active case horizon (`max-n`). */
+  const MAX_N_PARAM = "max-n";
   /** The sizes from the smallest. */
   /** @type {readonly AtlasSize[]} */
   const SIZES = ["small", "medium", "large", "xlarge"];
@@ -157,12 +159,13 @@
   }
 
   /**
-   * How many tiles the longest row has when cases 1 to `last` show: row k has 2k - 1.
+   * How many tiles the longest visual row has when cases 1 to `last` show:
+   * max(2k - 1, min(4, last)) since n = 1 joins n = 2..4 on the top row.
    * @param {number} last
    * @returns {number}
    */
   function widest(last) {
-    return 2 * row(last) - 1;
+    return Math.max(2 * row(last) - 1, Math.min(4, last));
   }
 
   /**
@@ -524,8 +527,10 @@
   /**
    * Where case `n` stands in a complete Triangle row, right aligned in `per`
    * canvas columns. Viewport capacity controls drawing scale separately. A smaller
-   * canvas request still holds the entire row. Segments keep their local columns,
-   * and mixed rows retain the extra horizontal separator before the grid suffix.
+   * canvas request still holds the entire row. Case `n = 1` joins `n = 2..4` on physical
+   * line 1 with the half-drawing grid separator between `1x1` and `2x2`, while `k >= 3`
+   * occupies physical line `k - 1`. Segments keep their local columns, and mixed rows
+   * retain the extra horizontal separator before the grid suffix.
    * @param {number} n
    * @param {number} per
    * @param {AtlasGridStarts} starts first retained grid count by one-based row k
@@ -533,6 +538,33 @@
    */
   function place(n, per, starts = {}) {
     const k = row(n);
+    if (k <= 2) {
+      const count = 4;
+      const columns = Math.max(count, Math.floor(per));
+      if (k === 1) {
+        return {
+          row: 1,
+          line: 1,
+          column: columns - count + 1,
+          opens: false,
+          gap: false,
+          segmentLine: 1,
+          segmentColumn: 1,
+        };
+      }
+      const prefix = starts[2] === undefined ? 3 : starts[2] - 2;
+      const at = n - 1;
+      const inGrid = at > prefix;
+      return {
+        row: 2,
+        line: 1,
+        column: columns - count + n,
+        opens: false,
+        gap: true,
+        segmentLine: 1,
+        segmentColumn: inGrid ? at - prefix : at,
+      };
+    }
     const count = 2 * k - 1;
     const columns = Math.max(count, Math.floor(per));
     const prefix = starts[k] === undefined ? count : starts[k] - (k - 1) ** 2 - 1;
@@ -540,9 +572,9 @@
     const inGrid = at > prefix;
     return {
       row: k,
-      line: k,
+      line: k - 1,
       column: columns - count + at,
-      opens: k > 1,
+      opens: true,
       gap: inGrid && prefix > 0,
       segmentLine: 1,
       segmentColumn: inGrid ? at - prefix : at,
@@ -615,6 +647,35 @@
   /** @param {string} search @param {AtlasScale} scale @returns {string} */
   function searchForScale(search, scale) {
     return searchWith(search, SCALE_PARAM, scale === "row" ? null : scale);
+  }
+
+  /**
+   * The atlas range stop a query string asks for: the matching stop in `stops` when
+   * `?max-n=N` names one, else `defaultMaxN`.
+   * @param {string} search
+   * @param {number} defaultMaxN
+   * @param {readonly number[]} stops
+   * @returns {number}
+   */
+  function maxNOf(search, defaultMaxN, stops) {
+    const raw = new URLSearchParams(search).get(MAX_N_PARAM);
+    if (raw === null || !/^\d+$/.test(raw)) {
+      return defaultMaxN;
+    }
+    const parsed = Number.parseInt(raw, 10);
+    return stops.includes(parsed) ? parsed : defaultMaxN;
+  }
+
+  /**
+   * `search` with `max-n` written when `maxN` differs from `defaultMaxN`, or removed
+   * when equal to `defaultMaxN`, keeping every other parameter in its place.
+   * @param {string} search
+   * @param {number} maxN
+   * @param {number} defaultMaxN
+   * @returns {string}
+   */
+  function searchForMaxN(search, maxN, defaultMaxN) {
+    return searchWith(search, MAX_N_PARAM, maxN === defaultMaxN ? null : String(maxN));
   }
 
   /**
@@ -785,18 +846,46 @@
     sizes,
     scales = null,
     drawings = null,
+    ranges = null,
+    defaultMaxN,
+    rangeStops,
+    externalLayout = false,
     scoped = false,
     onDrawingChange,
+    onViewChange,
+    onSizeChange,
+    onScaleChange,
+    onRangeChange,
   }) {
     const buttons = tabs === null ? [] : tabsOf(tabs);
     const sizeButtons = sizes === null ? [] : tabsOf(sizes);
     const scaleButtons = scales === null ? [] : tabsOf(scales);
     const drawingButtons = drawings === null ? [] : tabsOf(drawings);
+    const rangeButtons = ranges === null ? [] : tabsOf(ranges);
+    const buttonRangeStops = rangeButtons
+      .map((tab) => Number.parseInt(tab.dataset.atlasRangeTab ?? "", 10))
+      .filter((stop) => Number.isInteger(stop) && stop >= 1);
+    const resolvedRangeStops =
+      rangeStops !== undefined && rangeStops.length > 0 ? rangeStops : buttonRangeStops;
+    const rawDefaultMaxN =
+      cells.dataset.atlasDefaultMaxN ?? cells.dataset.atlasMaxN ?? block.dataset.atlasMaxN ?? "";
+    const parsedDefaultMaxN = /^\d+$/.test(rawDefaultMaxN)
+      ? Number.parseInt(rawDefaultMaxN, 10)
+      : 0;
+    const resolvedDefaultMaxN =
+      defaultMaxN !== undefined && Number.isInteger(defaultMaxN) && defaultMaxN >= 1
+        ? defaultMaxN
+        : parsedDefaultMaxN >= 1
+          ? parsedDefaultMaxN
+          : (resolvedRangeStops[0] ?? 324);
+    let currentMaxN = resolvedDefaultMaxN;
     /** @type {Record<number, number>} */
     const starts = {};
-    for (const tile of cells.querySelectorAll("[data-atlas-grid-from]")) {
-      const n = Number(tile.getAttribute("data-atlas-n"));
-      starts[row(n)] = n;
+    if (!externalLayout) {
+      for (const tile of cells.querySelectorAll("[data-atlas-grid-from]")) {
+        const n = Number(tile.getAttribute("data-atlas-n"));
+        starts[row(n)] = n;
+      }
     }
     /** The tiles a line holds and the last case shown, as last arranged. */
     let arranged = "";
@@ -837,6 +926,9 @@
     // neither the tiles a line holds nor the last case shown has changed. The size's
     // scale is the stylesheet's (`--site-atlas-scale`), read as the tiles are arranged.
     const arrange = () => {
+      if (externalLayout) {
+        return;
+      }
       const root = Number.parseFloat(getComputedStyle(document.documentElement).fontSize);
       const style = getComputedStyle(cells);
       const least = lengthPx(style.getPropertyValue("--site-atlas-cell-min"), root);
@@ -952,6 +1044,10 @@
     // window has jumped, and nothing is where the reader last saw it.
     /** @param {() => void} mutate */
     const change = (mutate) => {
+      if (externalLayout) {
+        mutate();
+        return;
+      }
       const style = getComputedStyle(block);
       const duration = milliseconds(style.getPropertyValue("--site-atlas-move-duration"));
       const easing = style.getPropertyValue("--site-atlas-move-easing").trim() || "ease-out";
@@ -1117,6 +1213,21 @@
       }
     };
 
+    /** @param {number} next */
+    const markRange = (next) => {
+      currentMaxN = next;
+      block.dataset.atlasRange = String(next);
+      cells.dataset.atlasMaxN = String(next);
+      if (!scoped) {
+        document.documentElement.dataset.siteAtlasMaxN = String(next);
+      }
+      for (const tab of rangeButtons) {
+        const on = Number.parseInt(tab.dataset.atlasRangeTab ?? "", 10) === next;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+      }
+    };
+
     /** @param {string} search */
     const readdress = (search) => {
       history.replaceState(history.state, "", `${location.pathname}${search}${location.hash}`);
@@ -1137,7 +1248,7 @@
     // reader's row keeps its place across though its tiles change size.
     /** @param {AtlasSize} [next] */
     const unzoom = (next = showing ?? size()) => {
-      if (!block.hasAttribute("data-atlas-zoom")) {
+      if (externalLayout || !block.hasAttribute("data-atlas-zoom")) {
         return;
       }
       const room = cells.clientWidth;
@@ -1192,6 +1303,7 @@
       if (!scoped) {
         readdress(searchFor(location.search, next));
       }
+      onViewChange?.(next);
     };
 
     /** @param {AtlasSize} next */
@@ -1207,6 +1319,7 @@
         });
       }
       readdress(searchForSize(location.search, next));
+      onSizeChange?.(next);
     };
 
     /** @param {AtlasScale} next */
@@ -1218,6 +1331,22 @@
       if (!scoped) {
         readdress(searchForScale(location.search, next));
       }
+      onScaleChange?.(next);
+    };
+
+    /** @param {number} next */
+    const selectRange = (next) => {
+      if (!Number.isInteger(next) || next < 1 || next === currentMaxN) {
+        return;
+      }
+      if (resolvedRangeStops.length > 0 && !resolvedRangeStops.includes(next)) {
+        return;
+      }
+      markRange(next);
+      if (!scoped) {
+        readdress(searchForMaxN(location.search, next, resolvedDefaultMaxN));
+      }
+      onRangeChange?.(next);
     };
 
     /** Switch the existing images without persisting a mode.
@@ -1228,34 +1357,36 @@
       }
       change(() => {
         block.dataset.atlasDrawing = next;
-        for (const image of cells.querySelectorAll("img[data-atlas-original-src]")) {
-          const tile = image.closest(".site-atlas-cell");
-          if (!(image instanceof HTMLImageElement) || !(tile instanceof HTMLElement)) {
-            continue;
+        if (!externalLayout) {
+          for (const image of cells.querySelectorAll("img[data-atlas-original-src]")) {
+            const tile = image.closest(".site-atlas-cell");
+            if (!(image instanceof HTMLImageElement) || !(tile instanceof HTMLElement)) {
+              continue;
+            }
+            const original = next === "original";
+            const source = original
+              ? image.dataset.atlasOriginalSrc
+              : image.dataset.atlasRegularizedSrc;
+            const side = original
+              ? image.dataset.atlasOriginalSide
+              : image.dataset.atlasRegularizedSide;
+            const credit = original
+              ? image.dataset.atlasOriginalCredit
+              : image.dataset.atlasRegularizedCredit;
+            if (!source || !side || !credit) {
+              continue;
+            }
+            image.src = source;
+            image.alt = `${original ? "Original" : "Regularized"} packing of ${tile.dataset.atlasN} unit squares`;
+            image.title = credit;
+            delete image.dataset.atlasImageState;
+            tile.dataset.atlasSide = side;
+            tile.style.setProperty("--site-atlas-side", side);
+            tile.toggleAttribute(
+              "data-atlas-row-smaller",
+              Number(side) < row(Number(tile.dataset.atlasN)),
+            );
           }
-          const original = next === "original";
-          const source = original
-            ? image.dataset.atlasOriginalSrc
-            : image.dataset.atlasRegularizedSrc;
-          const side = original
-            ? image.dataset.atlasOriginalSide
-            : image.dataset.atlasRegularizedSide;
-          const credit = original
-            ? image.dataset.atlasOriginalCredit
-            : image.dataset.atlasRegularizedCredit;
-          if (!source || !side || !credit) {
-            continue;
-          }
-          image.src = source;
-          image.alt = `${original ? "Original" : "Regularized"} packing of ${tile.dataset.atlasN} unit squares`;
-          image.title = credit;
-          delete image.dataset.atlasImageState;
-          tile.dataset.atlasSide = side;
-          tile.style.setProperty("--site-atlas-side", side);
-          tile.toggleAttribute(
-            "data-atlas-row-smaller",
-            Number(side) < row(Number(tile.dataset.atlasN)),
-          );
         }
         for (const tab of drawingButtons) {
           const on = tab.dataset.atlasDrawingTab === next;
@@ -1264,7 +1395,7 @@
         }
         labelPanel();
       });
-      onDrawingChange?.();
+      onDrawingChange?.(next);
     };
 
     if (tabs !== null) {
@@ -1273,11 +1404,12 @@
       wire(tabs, (tab) => select(tab.dataset.atlasTab === "triangle" ? "triangle" : "grid"));
     }
     mark(scoped ? view() : viewOf(location.search));
-    following =
+    const wantsFollow =
       document.documentElement.hasAttribute("data-site-atlas-follow") &&
       !explicitSize &&
       view() === "triangle" &&
       !reduced.matches;
+    following = !externalLayout && wantsFollow;
     if (following) {
       // All at once, before anything reads a style, so the triangle goes from its first
       // paint to its zoomed drawing, its rows moved into the picture, in one restyle.
@@ -1285,7 +1417,7 @@
       block.dataset.atlasZoom = "";
       picture.append(...cells.childNodes);
       cells.append(picture);
-    } else {
+    } else if (!externalLayout) {
       // The stylesheet keeps a triangle that will follow out of sight until it is framed;
       // one that will not is shown at once, at its own size.
       document.documentElement.removeAttribute("data-site-atlas-follow");
@@ -1295,11 +1427,17 @@
         ? asSize(sizeQuery)
         : explicitSize
           ? size()
-          : following
+          : wantsFollow
             ? "xlarge"
             : automaticSize(),
     );
     markScale(scoped ? drawingScale() : scaleOf(location.search));
+    if (ranges !== null || rangeStops !== undefined) {
+      const initialMaxN = scoped
+        ? resolvedDefaultMaxN
+        : maxNOf(location.search, resolvedDefaultMaxN, resolvedRangeStops);
+      markRange(initialMaxN);
+    }
     if (sizes !== null) {
       wire(sizes, (tab) => selectSize(asSize(tab.dataset.atlasSizeTab)));
     }
@@ -1313,8 +1451,10 @@
     wideScreen.addEventListener("change", () => {
       if (!explicitSize && !block.hasAttribute("data-atlas-follow")) {
         stop();
-        markSize(automaticSize());
+        const nextSize = automaticSize();
+        markSize(nextSize);
         arrange();
+        onSizeChange?.(nextSize);
       }
     });
 
@@ -1326,6 +1466,17 @@
         selectDrawing(tab.dataset.atlasDrawingTab === "original" ? "original" : "regularized"),
       );
       drawings.hidden = false;
+    }
+    if (ranges !== null) {
+      wire(ranges, (tab) => {
+        const target = Number.parseInt(tab.dataset.atlasRangeTab ?? "", 10);
+        if (Number.isInteger(target) && target >= 1) {
+          selectRange(target);
+        }
+      });
+      if (rangeButtons.length > 1) {
+        ranges.hidden = false;
+      }
     }
 
     // The tiles of the four sizes at the block's width now, as `arrange` works them
@@ -1634,9 +1785,9 @@
       // along the row at the framing's point, the reader's own row's left end in view,
       // and at the end to the left edge.
       const range = Math.max(0, (laid.spans.at(-1) ?? 0) * zoom - room);
-      const framed =
-        followLeft(room, framedWidth, shareAt(framing), room * PAN_BEND, width - framedWidth) -
-        (room - width);
+      const behind = Math.max(0, width - framedWidth);
+      const f0 = followLeft(room, framedWidth, shareAt(framing), room * PAN_BEND);
+      const framed = smoothMax(behind, f0, Math.min(f0, room * PAN_BEND)) - (room - framedWidth);
       // The reader's own pan holds while they pause and eases back onto the path as they
       // scroll on, by a factor of e a window of scroll, so drift cannot build up.
       nudge *= Math.exp(-Math.abs(scrolled - reading.scrolled) / laid.stage);
@@ -1676,7 +1827,7 @@
     // The tiles a line holds follow the block's width. A new width is settled on the next
     // frame, at most once a frame, and placed without a move: the window is already
     // moving everything. A following triangle is laid out again in the same frame.
-    if ("ResizeObserver" in window) {
+    if (!externalLayout && "ResizeObserver" in window) {
       new ResizeObserver((entries) => {
         const width =
           entries[0]?.borderBoxSize[0]?.inlineSize ?? cells.getBoundingClientRect().width;
@@ -1844,6 +1995,8 @@
     searchForSize,
     scaleOf,
     searchForScale,
+    maxNOf,
+    searchForMaxN,
     rowRatio,
     largestSide,
     stepTo,

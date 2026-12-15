@@ -705,7 +705,10 @@ def test_a_same_tab_link_card_leads_only_to_a_page_of_the_site() -> None:
     assert "target=" not in same
     assert "rel=" not in same
     assert same.split(">", 1)[1] == made.split(">", 1)[1]
-    for address in ("https://github.com/jlevy/squares", "square-packings-100-20261008.pdf"):
+    for address in (
+        "https://github.com/jlevy/squares",
+        "square-packings-100-2026-12-14-7477d6.pdf",
+    ):
         with pytest.raises(SystemExit, match="only a page of this site"):
             overview_sections.link_card(address, "Label", "Headline", "A note.", new_tab=False)
 
@@ -733,7 +736,7 @@ def test_a_site_page_is_a_page_the_site_serves() -> None:
         "",
         "#recent-results",
         "https://github.com/jlevy/squares",
-        "square-packings-100-20261008.pdf",
+        "square-packings-100-2026-12-14-7477d6.pdf",
         "nowhere.html",
         "papers/",
         "workbench",
@@ -7436,8 +7439,10 @@ def test_each_file_that_moved_keeps_its_canonical_paper_or_atlas_copy() -> None:
     under their dated names. Copies are made when the site is assembled, by the workflow's
     `publish` job and by `preview_site.copy_moved_files`."""
     assert dict(render_overview.MOVED_FILES) == {
-        "known-best-1-100.pdf": "square-packings-100-20261008.pdf",
-        "known-best-1-324.pdf": "square-packings-324-20261008.pdf",
+        "known-best-1-100.pdf": "square-packings-100-2026-12-14-7477d6.pdf",
+        "known-best-1-324.pdf": "square-packings-324-2026-12-14-7477d6.pdf",
+        "square-packings-100-20261008.pdf": "square-packings-100-2026-12-14-7477d6.pdf",
+        "square-packings-324-20261008.pdf": "square-packings-324-2026-12-14-7477d6.pdf",
         "t-018-explainer.md": "papers/n11-lower-bounds-explainer.md",
         "t-018-explainer.pdf": "papers/n11-lower-bounds-explainer.pdf",
         "n11-optimality/t-060-explainer.md": "papers/n11-optimality-review.md",
@@ -7446,7 +7451,7 @@ def test_each_file_that_moved_keeps_its_canonical_paper_or_atlas_copy() -> None:
     pages = {new for _, new in render_overview.MOVED_PAGES}
     for old, new in render_overview.MOVED_FILES:
         assert Path(old).suffix == Path(new).suffix in {".md", ".pdf"}
-        if old.startswith("known-best-1-"):
+        if old.startswith(("known-best-1-", "square-packings-")):
             assert new in {asset.name for asset in COMPOSITE_ASSETS}
         else:
             assert str(Path(new).with_suffix(".html")) in pages, new

@@ -1,0 +1,63 @@
+# Frozen Independent Findings: Issue #1249 (wand125, c*(K) <= ceil(25 K^(3/8)) - 2)
+
+Frozen 2026-12-14 UTC strictly BEFORE reading any Python or C++ source file in
+wand125/square-packing (verify.py, finite/check.py, finite/check.cpp, tail/check.py,
+tail/ranges.py, construct.py, etc.).
+
+Verdict: MATHEMATICALLY SOUND; no blocking, major, or minor mathematical defect found.
+
+Key Clean-Room Evidence:
+- Release custody: square-deficiency-v1 SHA256SUMS all pass; PAPER.md in release tarball
+  is byte-identical to git pin b4ed315701592dab2b5013aa07f6d749369dcd5d.
+- Exact integer grid check (2 <= K <= 32): all 31 inequalities (2K-1)^8 < 25^8 K^3 hold
+  (grid remains valid up to K = 57; negative control W-CTRL-5 refuted at K = 58 and 100).
+- Exact ceiling-minus-two implication C < 25 K^(3/8) => c*(K) <= ceil(25 K^(3/8)) - 2
+  verified on all boundary cases including exact 8th powers K = 256, 6561, 65536.
+- Clean-room 2,778-interval verifier (r1249_clean_intervals.py, 3,231.5 s exact Fraction):
+  - Contiguous exact integer coverage of [33, 2^92] with zero gaps (W-CTRL-6 refuted).
+  - Profile counts: -2 (160), -1 (336), 0..14 (2,282); total 2,778 intervals.
+  - All 33 columns of every row reproduced exactly: 4,039,288 accepted intermediate blocks
+    (one end per band), endpoint deficit sum 36,893,768,240,716.
+  - Tightest ratio at [13,354,663,937, 13,388,218,368], C = 156,694 (ratio ~ 24.999999831,
+    exact integer margin 25^8 l^3 - C^8 = 19,601,821,694,725,694,777,901,769,902,460,609 > 0).
+  - All transfer preconditions (b < lo, R_V > hi - lo, R_H > hi - lo, 0 < C < 2*lo - 1) hold.
+- Clean-room exact SAT verification (r1249_sat_verifier.py + r1249_sat_geometry_probe.py):
+  - 10 explicit Profile -2 packings (K = 33, 34, 35, 36, 41, 42, 53, 54, 81, 84) accepted
+    with exact deficit match.
+  - Two complete two-block split-end + rotated gap isometry + 5-trapezoid packings (K = 140,
+    N = 19,260, 98,684 pairs; transferred K = 132, N = 17,084, 88,944 pairs, identical C = 340)
+    accepted; +1/20 gap-shift negative control and W-CTRL-1..4 all refuted.
+- Clean-room tail & Theorem 2 verifier (r1249_clean_tail.py, exact Fraction & FInt intervals):
+  - All 5 Section 7 table rows verified (Outside trap 2.12698 < 2.127; Cap/Left/Right/Channel
+    F_max and end bounds all below stated ceilings).
+  - All Section 8-9 rescaled intervals verified (e1_first <= 2.6579 < 22, e1_second <= 2.2994
+    < 20.625, zeta*h^3 in [8.36, 10.22], contact_cost 1.1549 < 1.155, total 6.94).
+  - Eq (25) verified: <= 24.96139146 < 24.962 at both endpoints r in {0.61, 0.641}.
+  - Theorem 2 constant 64*(sqrt(2)/6)^(3/4) = 21.649744958009647... (50-digit iv) and
+    O(K^(7/20)) error exponent verified; hand audit of Sections 2-10 finds no gap.
+- Ledger comparisons (r1249_bounds_and_compare.py, exact integers + tail lemma):
+  - Reduction vs Ryu v1.1 40.62 is 38.454% (40.603% vs 42.09).
+  - Beats Ryu Thm 1.2 (k >= 1.6e7) and all 12 Ryu v1.1 k^(3/8) tiers everywhere.
+  - Strictly smaller than Fang Thm A from K = 144,857 (first at 144,454) and Daniel RyuLayers
+    from K = 145,265 (first at 143,652).
+  - Does not beat grid or atlas for any K <= 18 (n <= 324); leaves Fang T-163 window intact;
+    Ryu's 5 finite Thm 1.6 certificates (10^5..10^8) remain slightly smaller at those 5 counts.
+
+Findings (all notes):
+- F1 (note): Two tie-breaking/fallback behaviors in intervals.csv (row 501 plain == chain
+  tie chooses plain with 0 steps; row 1229 P < 1 at step 2 falls back to plain) are sound
+  and match Section 4's "Require P, M' >= 1".
+- F2 (note): No LICENSE file inside problems/square-deficiency/ or problems/; root LICENSE.md
+  leaves folder-level license implicit. Ask author to clarify license explicitly; copy zero
+  third-party code into this repository.
+- F3 (note): Registration in asymptotic-waste-bounds.yaml (deficiency_upper_bounds) also
+  requires updating packing/cases/asymptotic/deficiency_family.py so test_deficiency_family.py
+  recomputes T-163's assessment cleanly.
+
+Recommended rungs & placement:
+- Placement: packing/frontier/asymptotic-waste-bounds.yaml (deficiency_upper_bounds), NOT
+  results.yaml (settles no finite count n <= 324).
+- Rungs: V3/C1 for the whole unformalized theorem (with C3-grade clean-room exact confirmation
+  of all 2,778 finite intervals, rational tail inequalities, and explicit SAT packings stated
+  beside the rung).
+- Significance: S4.

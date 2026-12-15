@@ -79,3 +79,12 @@ packages/workbench/node_modules
 # 2.6 and 4.5 MB, are hosted outside Git (OR-18) and listed in
 # packing/hosted/squarepacker-k2-minus-c-upper-certificates.yaml; its fetch puts them here.
 /packing/cases/asymptotic/hosted/squarepacker-k2-minus-c-upper/*.json.gz
+
+# Local environment files carrying operator credentials (e.g. GCP_CREDENTIALS_BASE64).
+# Never commit real credentials; `.env.example` holds the tracked placeholder template.
+.env
+.env.*
+!.env.example
+
+# Local hydrated object-storage partitions synced via `devtools.sync_storage` (OR-18).
+/packing/storage/local/

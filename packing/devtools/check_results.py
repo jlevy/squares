@@ -95,6 +95,7 @@ from sqpack.assurance import (
     confirming_execution,
     external_formal_build_problems,
 )
+from sqpack.known_best import case_number_from_path, sorted_case_paths
 from sqpack.yamlio import safe_load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -873,7 +874,10 @@ BOUND_FIELDS = (*LOWER_BOUND_FIELDS, "reported_upper_bound", "verified_upper_bou
 
 def case_packings(frontier: Path = FRONTIER) -> list[Mapping[str, Any]]:
     """Each case record's `packing` front matter, in `n` order."""
-    return [_frontmatter(path).get("packing") or {} for path in sorted(frontier.glob("n-*.md"))]
+    return [
+        _frontmatter(path).get("packing") or {}
+        for path in sorted_case_paths(frontier.glob("n-*.md"))
+    ]
 
 
 def case_bound_evidence(
@@ -2072,8 +2076,8 @@ def rung_label_problems(
     for record in results:
         for n in scope_values(record["scope"]):
             by_n.setdefault(n, set()).add(record["id"])
-    for path in sorted(FRONTIER.glob("n-*.md")) if cases is None else cases:
-        scoped = by_n.get(int(path.stem.removeprefix("n-")), set())
+    for path in sorted_case_paths(FRONTIER.glob("n-*.md")) if cases is None else cases:
+        scoped = by_n.get(case_number_from_path(path), set())
         problems.extend(
             f"{path.name}: {problem}"
             for problem in label_problems(
