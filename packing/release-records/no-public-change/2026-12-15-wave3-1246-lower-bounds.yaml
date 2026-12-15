@@ -7,6 +7,7 @@ paths:
   - packing/atlas/known-best/bound-citations.json
   - packing/atlas/known-best/composite-figure.json
   - packing/campaign/result-requests.yaml
+  - packing/devtools/render_case_pages.py
   - packing/devtools/site_resources.py
   - packing/devtools/site_urls.py
   - packing/frontier/n-029.md
@@ -56,14 +57,16 @@ outputs:
 reason: >-
   Wave 3 Stage 5B registration of T-403 (#1246, Joost de Winter's 220 strict lower
   bounds below 325, V3/C3, S4, News), Stage 7 closing replies in result-requests.yaml
-  (#1214, #1218, #1223, #1245, #1249), and measured HTML byte-budget adjustments in
-  site_urls.py (cases/19.html, cases/268.html, result/t-233.html, result/t-403.html).
+  (#1214, #1218, #1223, #1245, #1249), measured HTML byte-budget adjustments in
+  site_urls.py (cases/19.html, cases/268.html, result/t-233.html, result/t-403.html),
+  and Flowmark line-start operator unescaping in render_case_pages.py's plain_bound.
   Touches no n = 11 content and changes no paper methods, tables, figures, or PDF
   layout. Via devtools.compare_paper_renders against origin/main (f98f7d053c) with
   local Chromium, paper:n11-optimality-review, paper:n11-threshold-bound-review, and
   paper:square-packing-methods-survey are byte-identical across all 43 rendered files
-  each, and paper:n11-lower-bounds-explainer is deterministic across all 55 rendered
-  files and differs from the baseline only in papers/n11-lower-bounds-explainer.html
-  and papers/n11-lower-bounds-explainer.md (the routine register-total count "402
-  results" to "403 results"). No PDF is reprinted and all four papers keep their
-  current versions (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).
+  each, paper:n11-lower-bounds-explainer is deterministic across all 55 rendered files
+  and differs from the baseline only in papers/n11-lower-bounds-explainer.html and
+  papers/n11-lower-bounds-explainer.md (the routine register-total count "402 results"
+  to "403 results"), and swapping render_case_pages.py alone is byte-identical across
+  all four papers (55/43/43/43 files). No PDF is reprinted and all four papers keep
+  their current versions (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).

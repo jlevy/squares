@@ -469,7 +469,8 @@ def prose_markdown(body: str) -> str:
     parts = _FENCED.split(_FENCE.sub(fence, body))
 
     def plain_bound(match: re.Match[str]) -> str:
-        tex = code_tex(" ".join(match.group(2).split()))
+        raw = re.sub(r"\\([+-])", r"\1", match.group(2))
+        tex = code_tex(" ".join(raw.split()))
         return f"{match.group(1)}${tex}$" if tex is not None else match.group(0)
 
     def demote(match: re.Match[str]) -> str:
