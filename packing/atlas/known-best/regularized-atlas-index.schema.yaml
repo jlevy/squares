@@ -52,6 +52,8 @@ properties:
       regularize_grid_slack/1: {$ref: '#/$defs/generator'}
       regularize_grid_slack/2: {$ref: '#/$defs/generator'}
       regularize_grid_slack/3: {$ref: '#/$defs/generator'}
+      regularize_grid_blocks/1: {$ref: '#/$defs/generator'}
+      regularize_grid_blocks/2: {$ref: '#/$defs/generator'}
       regularize_local_stencil/1: {$ref: '#/$defs/generator'}
       regularize_local_stencil/2: {$ref: '#/$defs/generator'}
   runs:
@@ -70,7 +72,8 @@ $defs:
   generator_id:
     enum: [regularize_axis_components/2, evand-regularize, evand-author-regularize/1,
            regularize_grid_slack/0, regularize_grid_slack/1, regularize_grid_slack/2,
-           regularize_grid_slack/3, regularize_local_stencil/1, regularize_local_stencil/2]
+           regularize_grid_slack/3, regularize_grid_blocks/1, regularize_grid_blocks/2,
+           regularize_local_stencil/1, regularize_local_stencil/2]
   axis_generator:
     type: object
     additionalProperties: false
@@ -300,6 +303,7 @@ $defs:
       generator:
         enum: [evand-regularize, evand-author-regularize/1, regularize_grid_slack/0,
                regularize_grid_slack/1, regularize_grid_slack/2, regularize_grid_slack/3,
+               regularize_grid_blocks/1, regularize_grid_blocks/2,
                regularize_local_stencil/1, regularize_local_stencil/2]
       run:
         type: object

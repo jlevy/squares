@@ -36,6 +36,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = ROOT.parent
@@ -242,4 +243,65 @@ def judge(
     return Judgement(
         better=(*gains, *((SIDE,) if smaller else ()), *((EXACTNESS,) if exact_gain else ())),
         worse=(*worse, *((SIDE,) if larger else ())),
+    )
+
+
+def is_seam_relocation_drop(regression: Mapping[str, Any]) -> bool:
+    """Whether one per-square contact drop qualifies under the 2026-12-15 Policy Row 7
+    seam-relocation amendment (`docs/project/policies/regularization-policy.md`, section 4
+    row 7 and section 9 item 17).
+
+    Relocating an open row gap out of a staggered staircase or off a container wall into
+    one straight seam trades which squares border the seam (`4 -> 3` along the interior of
+    the new seam, and `3 -> 2` where a seam endpoint meets a tilted island).
+
+    - Under the `house` rule: single-step non-light drop (`before - after == 1` and
+      `after >= 2`, i.e., `4 -> 3` or `3 -> 2`). Strictly rejects `4 -> 2/1/0` and any
+      house drop into a light square (`after <= 1`).
+    - Under the `stage` rule: rejects any `4 -> 2/1/0` drop; non-falling `stage_total`
+      is enforced by `worse == []`.
+    """
+    before = int(regression["before"])
+    after = int(regression["after"])
+    if str(regression.get("rule") or "") == "house":
+        return (before - after == 1) and (after >= 2)
+    return not (before == 4 and after <= 2)
+
+
+def disallowed_row7_regressions(
+    regressions: Sequence[Mapping[str, Any]],
+    before_measures: Mapping[str, int | None],
+    after_measures: Mapping[str, int | None],
+    judgement: Judgement,
+) -> list[dict[str, Any]]:
+    """Return the per-square contact drops that Policy Row 7 still blocks after applying
+    the 2026-12-15 seam-relocation amendment.
+
+    When `judgement.improves` holds with `worse == []` and `light_axis` does not increase
+    (`after_light <= before_light`), qualifying seam-relocation drops
+    (`is_seam_relocation_drop`) are auto-admitted; all other drops remain blocked for Row 7
+    review or non-regression repair. When those preconditions do not hold, every drop is
+    returned as disallowed.
+    """
+    if not regressions:
+        return []
+    before_light = before_measures.get("light_axis")
+    after_light = after_measures.get("light_axis")
+    light_ok = (
+        before_light is not None and after_light is not None and after_light <= before_light
+    )
+    if not (judgement.improves and not judgement.worse and light_ok):
+        return [dict(item) for item in regressions]
+    return [dict(item) for item in regressions if not is_seam_relocation_drop(item)]
+
+
+def seam_relocation_admitted(
+    regressions: Sequence[Mapping[str, Any]],
+    before_measures: Mapping[str, int | None],
+    after_measures: Mapping[str, int | None],
+    judgement: Judgement,
+) -> bool:
+    """Whether every per-square drop in `regressions` is admitted under Policy Row 7."""
+    return not disallowed_row7_regressions(
+        regressions, before_measures, after_measures, judgement
     )

@@ -48,7 +48,7 @@ none) and picks the first remaining view in preference order: Evan Daniel’s ve
 regularizer, then `regularize_grid_slack/*` by rising straightening threshold.
 For $n = 325..1024$, `devtools.regularize_n1024_batch` runs `regularize_grid_slack/3`
 and, whenever it yields no view or leaves residual light, uneven, or near-axis squares,
-also runs `regularize_grid_blocks/1`, keeping the stronger admitted view under
+also runs `regularize_grid_blocks/2`, keeping the stronger admitted view under
 `improvement_rule` (with `regularize_axis_components/2` as fallback).
 A view at row 7 or 8 goes to the owner, and a view below $U$ is registered before it is
 drawn; both are described below.
@@ -89,16 +89,19 @@ admitted on the same terms.
 Pass `--escalate` (or `--contact-mode per-square`, `--disjunctive-corners`,
 `--from-current`) when a base run leaves uneven or near-axis squares.
 
-`regularize_grid_blocks/1` is a wholly first-party Squares Project regularizer using
-continuous iteratively reweighted L1 (IRL1) LP placement (zero integer variables),
+`regularize_grid_blocks/2` (superseding `regularize_grid_blocks/1`) is a wholly
+first-party Squares Project regularizer using Cohesive Gravity: wide-horizon iteratively
+reweighted L1 (IRL1) full-side surface tension, wall adhesion, and deterministic
+D4-invariant 4-corner gravity over full container bounds (zero integer variables),
 independent 1D X/Y-lattice group decomposition, exact $\mathbb{Q}$ or
-$\mathbb{Q}(\alpha)$ realization, and cutting-plane overlap repair.
-It finishes in seconds even at $n = 1024$ and recovers counts where the coincidence MILP
-hits its time limit or leaves staggered blocks uneven.
+$\mathbb{Q}(\alpha)$ realization with an analytic-center tie-break for wall-free
+floating groups, Policy Row 7 seam-relocation admission, and cutting-plane overlap
+repair. It finishes in seconds even at $n = 1024$ and recovers counts where the
+coincidence MILP hits its time limit or leaves staggered blocks or wall slits uneven.
 
 An algebraic house, whose witness states its squares in a real number field, runs the
 same commands. Both `regularize_grid_slack/3` (since version 2, think-mbdw, 26 October
-2026\) and `regularize_grid_blocks/1` start from that witness’s own exact pose, re-solve
+2026\) and `regularize_grid_blocks/2` start from that witness’s own exact pose, re-solve
 in its field, and write the view there at the witness’s side; both exact routes for a
 number field decide it, as the policy’s obligation 1 names them.
 Evan Daniel’s driver solves such a witness to a rational side just above the algebraic
@@ -119,12 +122,13 @@ python -m devtools.regularize_n1024_batch \
 
 For each witness, `regularize_n1024_batch` short-circuits exact canonical integer grids
 as `regular-as-published`, runs `regularize_grid_slack/3`, runs
-`regularize_grid_blocks/1` whenever grid-slack yields no view or leaves residual light,
-uneven, or near-axis squares, falls back to `regularize_axis_components/2` only if
-neither strong pass admits a view, checks both exact routes plus Policy Row 7 and
-`improvement_rule`, and computes the canonical D4 flip pose via `flip_regularization`.
-Every count lands in one of the three resting states (`regularized`,
-`regular-as-published`, or `decided-no-better`), with zero `pending` or `exempt` counts;
+`regularize_grid_blocks/2` whenever grid-slack yields no view or leaves residual light,
+uneven, or near-axis squares (or refines a settled prior batch directory via
+`--refine-from`), falls back to `regularize_axis_components/2` only if neither strong
+pass admits a view, checks both exact routes plus Policy Row 7 and `improvement_rule`,
+and computes the canonical D4 flip pose via `flip_regularization`. Every count lands in
+one of the three resting states (`regularized`, `regular-as-published`, or
+`decided-no-better`), with zero `pending` or `exempt` counts;
 `devtools.render_n1024_cases` reads the resulting `regularization-manifest.json` to emit
 schema-validated `SquarePackingCase/v2` records and `cases/325..1024.html` pages with
 layered credit lines.
@@ -245,7 +249,7 @@ The same record’s `states` gives every count, n = 1..324, its regularization s
 is drawn, the drawn picture’s measures, the witness (its id, its source’s key, path and
 revision, and its side), the runs that decided that witness, and one of `regularized` (a
 view from `evand-regularize`, `evand-author-regularize/1`, `regularize_grid_slack/*`,
-`regularize_grid_blocks/1`, or `regularize_local_stencil/1` is drawn),
+`regularize_grid_blocks/1,2`, or `regularize_local_stencil/1,2` is drawn),
 `regular-as-published` (the house drawing has no uneven and no near-axis square, no
 strong view of the count has lapsed, and `PENDING_ALLOWED` does not hold it for its
 bead’s runs), `decided-no-better` (the strong generators ran on this witness and drew

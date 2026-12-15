@@ -89,6 +89,7 @@ SCHEMA_REGULARIZATION_GENERATORS: frozenset[str] = frozenset(
         "regularize_grid_slack/2",
         "regularize_grid_slack/3",
         "regularize_grid_blocks/1",
+        "regularize_grid_blocks/2",
         "regularize_local_stencil/1",
         "regularize_local_stencil/2",
     }
@@ -98,6 +99,7 @@ FIRST_PARTY_REGULARIZATION_GENERATORS: frozenset[str] = frozenset(
     {
         "regularize_axis_components/2",
         "regularize_grid_blocks/1",
+        "regularize_grid_blocks/2",
         "regularize_local_stencil/1",
         "regularize_local_stencil/2",
     }

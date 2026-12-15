@@ -209,3 +209,105 @@ def test_straightening_near_axis_squares_is_not_penalized_as_light_or_uneven_reg
     gains, worse = rule.compare(regressed, drawing)
     assert worse == ["light_axis"]
     assert not rule.judge(gains, worse, smaller=False, larger=False, exact_gain=False).improves
+
+
+@pytest.mark.parametrize(
+    ("regression", "expected"),
+    [
+        ({"rule": "house", "square": 1, "id": "1", "before": 4, "after": 3}, True),
+        ({"rule": "house", "square": 2, "id": "2", "before": 3, "after": 2}, True),
+        ({"rule": "house", "square": 3, "id": "3", "before": 4, "after": 2}, False),
+        ({"rule": "house", "square": 4, "id": "4", "before": 4, "after": 1}, False),
+        ({"rule": "house", "square": 5, "id": "5", "before": 4, "after": 0}, False),
+        ({"rule": "house", "square": 6, "id": "6", "before": 3, "after": 1}, False),
+        ({"rule": "house", "square": 7, "id": "7", "before": 2, "after": 1}, False),
+        ({"rule": "house", "square": 8, "id": "8", "before": 1, "after": 0}, False),
+        ({"rule": "stage", "square": 9, "id": "9", "before": 4, "after": 3}, True),
+        ({"rule": "stage", "square": 10, "id": "10", "before": 3, "after": 2}, True),
+        ({"rule": "stage", "square": 11, "id": "11", "before": 3, "after": 1}, True),
+        ({"rule": "stage", "square": 12, "id": "12", "before": 4, "after": 2}, False),
+        ({"rule": "stage", "square": 13, "id": "13", "before": 4, "after": 1}, False),
+        ({"rule": "stage", "square": 14, "id": "14", "before": 4, "after": 0}, False),
+    ],
+)
+def test_is_seam_relocation_drop(regression: dict[str, object], *, expected: bool) -> None:
+    """2026-12-15 Policy Row 7 seam-relocation predicate per-square rules."""
+    assert rule.is_seam_relocation_drop(regression) is expected
+
+
+def test_row7_seam_relocation_admission_and_rejections() -> None:
+    """Row 7 auto-admits qualifying seam trades iff judgement improves with worse=[] and
+    non-increasing light_axis; rejects 4->2, 3->1, delta_light_axis > 0, and ties."""
+    before = {
+        "light_axis": 8,
+        "uneven_axis": 60,
+        "near_axis": 0,
+        "classes": 5,
+        "hues": 5,
+        "house_total": 2008,
+        "stage_total": 2012,
+    }
+    after = {
+        "light_axis": 6,
+        "uneven_axis": 14,
+        "near_axis": 0,
+        "classes": 5,
+        "hues": 5,
+        "house_total": 2064,
+        "stage_total": 2066,
+    }
+    gains, worse = rule.compare(after, before)
+    imp = rule.judge(gains, worse, smaller=False, larger=False, exact_gain=False)
+    assert imp.improves
+    assert not imp.worse
+
+    admitted_regs = [
+        {"rule": "house", "square": 10, "id": "10", "before": 4, "after": 3},
+        {"rule": "house", "square": 11, "id": "11", "before": 3, "after": 2},
+        {"rule": "stage", "square": 12, "id": "12", "before": 4, "after": 3},
+        {"rule": "stage", "square": 13, "id": "13", "before": 3, "after": 2},
+    ]
+    assert rule.disallowed_row7_regressions([], before, after, imp) == []
+    assert rule.seam_relocation_admitted([], before, after, imp) is True
+    assert rule.disallowed_row7_regressions(admitted_regs, before, after, imp) == []
+    assert rule.seam_relocation_admitted(admitted_regs, before, after, imp) is True
+
+    # Mixed list: only 4->2 and house 3->1 are disallowed.
+    bad_4_to_2 = {"rule": "house", "square": 20, "id": "20", "before": 4, "after": 2}
+    bad_3_to_1 = {"rule": "house", "square": 21, "id": "21", "before": 3, "after": 1}
+    bad_stage_4_to_2 = {"rule": "stage", "square": 22, "id": "22", "before": 4, "after": 2}
+    mixed = [*admitted_regs, bad_4_to_2, bad_3_to_1, bad_stage_4_to_2]
+    disallowed = rule.disallowed_row7_regressions(mixed, before, after, imp)
+    assert disallowed == [bad_4_to_2, bad_3_to_1, bad_stage_4_to_2]
+    assert rule.seam_relocation_admitted(mixed, before, after, imp) is False
+
+    # Delta light_axis > 0 blocks ALL seam relocations, even if near_axis absorbed light_axis.
+    before_near = {**before, "near_axis": 2, "light_axis": 8}
+    after_more_light = {**after, "near_axis": 0, "light_axis": 9}
+    g_nl, w_nl = rule.compare(after_more_light, before_near)
+    imp_nl = rule.judge(g_nl, w_nl, smaller=False, larger=False, exact_gain=False)
+    assert imp_nl.improves
+    assert not imp_nl.worse
+    assert (
+        rule.disallowed_row7_regressions(admitted_regs, before_near, after_more_light, imp_nl)
+        == admitted_regs
+    )
+    assert (
+        rule.seam_relocation_admitted(admitted_regs, before_near, after_more_light, imp_nl)
+        is False
+    )
+
+    # Non-improving tie or worse goal blocks ALL drops.
+    tie_imp = rule.judge([], [], smaller=False, larger=False, exact_gain=False)
+    assert (
+        rule.disallowed_row7_regressions(admitted_regs, before, before, tie_imp)
+        == admitted_regs
+    )
+    assert rule.seam_relocation_admitted(admitted_regs, before, before, tie_imp) is False
+    worse_imp = rule.judge(
+        ["house_total"], ["stage_total"], smaller=False, larger=False, exact_gain=False
+    )
+    assert (
+        rule.disallowed_row7_regressions(admitted_regs, before, after, worse_imp)
+        == admitted_regs
+    )

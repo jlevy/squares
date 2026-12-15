@@ -429,6 +429,128 @@ record (`result-requests.yaml`), frontier case (`packing/frontier/n-017.md`), wi
 or changelog. All review programs, receipts, and frozen digest records live in
 [`packing/resources/web/drtorkal-1253-review-2026-12-15/`](../../../packing/resources/web/drtorkal-1253-review-2026-12-15/README.md).
 
+## Addendum (W1 Independent Clean-Room C++ Re-Implementation, 2026-12-15)
+
+A follow-up clean-room validation pass executed held work **W1** against the pinned
+submission archive `DrTorkal-s17-submission.zip` (SHA-256
+`03638301510bde0e510347405dfdab6f906c418787c36148c692ef9496280314`, Git bundle commit
+`a4f58d0e69674085e8bf45e6e01d1c2432b54863`, 58/58 `SHA256SUMS` re-verified).
+**Finding F1 / W1 is now CLOSED.**
+
+### Independent Clean-Room Implementation
+
+From the mathematical specifications alone (`global/cover.md`, `sieve/README.md`,
+`capture/README.md`, `regions/README.md`, `stress/README.md`, `CLAIMS.md`, `CHECKS.md`),
+without copying or reading the producer’s C++ source during authoring, we wrote a
+standalone C++17 polygon-kernel and branch-and-bound verifier (`programs/w1_kernel.hpp`,
+`programs/w1_verify.cpp`, ~1,270 lines) and a standalone Python 3.14.7 bridge verifier
+(`programs/w1_verify_boxes.py`, standard library only, run with `-I`).
+
+Key architectural differences from the producer’s C++ engine:
+
+- **Exact 128-bit integer arithmetic (`__int128`):** all half-plane dot products, exact
+  fractional edge-crossing comparisons, exact `floor`/`ceil` unit-box rounding, exact
+  rational separation width $K(\alpha_e, \beta)$, and exact wall half-widths run in
+  128-bit signed integers, eliminating 32-bit/64-bit headroom concerns (F5).
+- **Exact tangent-squared arc-loss bound:** instead of the producer’s truncated
+  direction-grid difference (`-5/N` cushion) and $w^2/(2T^2)$ loss, our kernel computes
+  $\lfloor N \min_{\beta \in I_2} K(\alpha_e, \beta) \rfloor$ directly from the exact
+  rational half-angle identity and bounds the arc loss by
+  $1 - \cos(\Delta/2) \le \frac{1}{2}\tan^2(\Delta/2) =
+  \frac{T^2(a_1 - a_0)^2}{2(T^2 + a_0 a_1)^2}$ (halved to $\frac{1}{4}\tan^2(\Delta/2)$
+  for disjoint acute intervals with fixed supporting vertex), plus
+  $\lceil 2S \rceil + 2$ direction units for normal truncation.
+- **Independent search and branching:** the clean-room verifier reads no search trees
+  from `certificates/*.txt`. It independently enumerates all 8,206 canonical $D_4$/$V_4$
+  masks, runs its own multi-resolution uniform sieve ($K = 8, 16, 32, 64, 128$) and
+  median-bin adaptive branch-and-bound, runs the 7-split capture plan from
+  `capture/README.md`, and generates its own region tables (`out/w1_boxes17.txt`,
+  `out/w1_boxes16.txt`, `out/w1_boxeswide.txt`).
+- **Sanitizer check:** compiled with Apple Clang 21 (`arm64`) under both
+  `-std=c++17 -O3 -Wall -Wextra` (zero warnings) and
+  `-std=c++17 -O2 -g -fsanitize=undefined,address` (`--stage ubsan-smoke`, exercising
+  all five stages in `36.05 s` wall / `31.43 s` user CPU with zero sanitizer findings,
+  `out/w1_ubsan_smoke.log`).
+
+### Clean-Room Verdicts Across All Five Bulk C++ Components
+
+The full `-O3` run (`--stage all --threads 8`, `out/w1_cpp_run.log`,
+`out/w1_cpp_receipt.json`) completed in **79.87 s wall** (`176.57 s` user CPU, `1.11 s`
+sys CPU), followed by the clean-room Python bridge audit (`out/w1_bridge_receipt.json`,
+`0.68 s` user CPU):
+
+| Component | Clean-room W1 verdict | Clean-room metrics | Producer replay (for comparison) |
+| --- | --- | --- | --- |
+| 1. `six` (omitted 0, 1, 3 at side `1.767`) | **ALL 3 EXCLUDED** | `1`, `61`, `23` nodes (**85 total**, `0.79 s` wall) | `3`, `503`, `161` nodes (667 total) |
+| 2. `uniform` (8,206 canonical masks at `4.676`) | **8,199 EXCLUDED, 7 FORWARDED** | `K8=3160`, `K16=4319`, `K32=548`, `K64=159`, `tree=13` (540 nodes), `forward=7` (`12.65 s` wall) | 8,200 excluded (1,316 tree nodes), 6 forwarded |
+| 3. `adaptive` (all 6 non-Bidwell survivors, incl. all 5 submission masks) | **ALL 6 EXCLUDED** (only Bidwell mask `1011111111011111 0011010` survives) | `19`, `31`, `61`, `61`, `325`, `13` nodes (**510 total**, max depth `13`, `16.86 s` wall) | `91`, `347`, `413`, `365`, `411` nodes (1,627 total, max depth `18`) |
+| 4. `capture` (Bidwell mask 7-split plan) | **CAPTURED (`128/128` words covered)** | `16` empty + `1` captured (`0010100`), max error **`0.12586`** (`< 0.14950`, `3.78 s` wall) | `19` empty + `3` captured, max error `0.12796` |
+| 5. `reduce` (`17`, `16`, `wide`) + clean-room bridge | **ALL 3 VALID & STRICT SUBSETS OF SUBMISSION TABLES** | Only branch `010` (`17`, `wide`) / `0` (`16`) survives; max errors **`0.11513`** (`17`, `< 0.117`), `0.10000` (`16`), **`0.12020`** (`wide`, `< 0.122`); `28.00 s` parallel wall | `0.11667` (`17`), `0.10000` (`16`), `0.12110` (`wide`) |
+
+Clean-room Python bridge (`w1_verify_boxes.py`, `out/w1_bridge_receipt.json`) on our
+independently generated tables:
+
+- **`w1_boxes17.txt`:** all 125 competing signed axes rejected (min margin
+  **`0.046211`** at `D-G#4`), all 4 stack offsets hold, all 5 §2 transverse intervals
+  (`min_slack =
+  0.143629`) and all 5 Claim D $\eta$ margins (`min_slack = 0.010453`) hold, exact
+  algebraic Bidwell witness contained in both position and angle, all 17 boxes pairwise
+  disjoint (`min_gap = 0.67575`), and **strictly contained** in `regions/boxes17.txt`
+  (`0` wider entries across all 102 bounds).
+- **`w1_boxes16.txt`:** all 125 competing signed axes rejected (min margin
+  **`0.044614`** at `D-G#4`), all 4 stack offsets hold, all 5 §2 transverse intervals
+  hold (`min_slack = 0.083226`), exact algebraic Bidwell witness contained in both
+  position and angle, all 16 boxes pairwise disjoint (`min_gap = 0.64321`), and
+  **strictly contained** in `regions/boxes16.txt` (`0` wider entries across all 96
+  bounds).
+- **`w1_boxeswide.txt`:** all 125 competing signed axes rejected (min margin
+  **`0.008347`** at `D-G#4`, vs `0.003223` on the submission table), all 4 stack offsets
+  hold, all 5 §2 transverse intervals (`min_slack = 0.118358`) and all 5 Claim D $\eta$
+  margins (`min_slack = 0.002892`) hold, `D` angle ceiling **`12664 <= 12744`** holds
+  strictly (also closing F3’s check on our own table), `G` derivative floor
+  $\partial_g J_L \ge 0.470885 > 0.34$ holds, exact algebraic Bidwell witness contained
+  in both position and angle, all 17 boxes pairwise disjoint (`min_gap = 0.66111`), and
+  **strictly contained** in `regions/boxeswide.txt` (`0` wider entries across all 102
+  bounds).
+
+### Negative and Tamper Controls (10/10 Refused)
+
+Every negative and tamper control ran on the clean-room C++17 verifier and clean-room
+Python bridge and was refused as required:
+
+| Control | Perturbation | Clean-room result |
+| --- | --- | --- |
+| `NC1` (`six`) | Enlarge 6-centre box from `1.767` to `1.768` (contains exact $5\sqrt{2}/4$ packing) | **REFUSED exclusion** (omitted-1 unresolved, 26 nodes) |
+| `NC2` (`adaptive`) | Run exclusion on Bidwell mask `1011111111011111 0011010` at `4.676` | **REFUSED exclusion** (unresolved, 105 nodes) |
+| `NC3` (`uniform`) | Run sieve on mask `1111111111111111 1000000` at feasible side `5.0` | **REFUSED exclusion** (`forward`) |
+| `NC4a` (`capture`) | Tighten capture tolerance from `0.14950` to `0.10000` | **REFUSED capture** (`passed = false`) |
+| `NC4b` (`capture`) | Tamper reference centre `B.y` by `+0.16` | **REFUSED capture** (`passed = false`, 1 failed leaf) |
+| `NC5` / `TC1` (`reduce` + bridge) | Enlarge container side to `4.690` (`out/w1_boxes_nc5_4690.txt`) | **REFUSED** (all 8 branches survive, `max_err = 0.15`, bridge fails 7 checks, `min_axis = -0.71274`) |
+| `TC2` (bridge) | Widen `B` angle in `w1_boxeswide.txt` to include `0` | **REFUSED** (`angles_ok`, `sec2_transverse_ok`, `all_5_eta_margins_ok` fail) |
+| `TC3` (bridge) | Widen `G` angle in `w1_boxeswide.txt` to include `0` | **REFUSED** (`angles_ok`, `G_stability_ok` fail) |
+| `TC4` (bridge) | Push `D` upper angle in `w1_boxeswide.txt` from `12664` to `12900` (`> 12744`) | **REFUSED** (`D_le_12744`, `all_5_eta_margins_ok` fail) |
+| `TC5` (bridge) | Shift `F` box in `w1_boxes17.txt` by `+0.20` in $x$ | **REFUSED** (`exact_witness_pos_inside` fails) |
+
+### Updated Claim Status After W1
+
+With **F1 / W1 closed** by a completely independent clean-room C++17 re-implementation
+(and all earlier hand derivations, exact algebraic checks, and `frozen/*-digests.txt`
+15/15 intact), every computational and analytic link of all four claims is now
+independently decided clean-room:
+
+| Claim | Previous status | Updated status after W1 |
+| --- | --- | --- |
+| Main claim E ($s(17) = L$, simplification of `T-153`) | Held on F1/W1 (`V0/C1`) | **Confirmed, independently re-implemented clean-room (`V3/C3`)** |
+| Claim C (global closed six-ball $D^6$ of optima) | Held on F1/W1 (`V0/C1`) | **Confirmed, independently re-implemented clean-room (`V3/C3`)** |
+| Claim D ($560(S - L)$ steep-tilt stability and exchange barrier) | Held on F1/W1 (`V0/C1`) | **Confirmed, independently re-implemented clean-room (`V3/C3`)** |
+| Claim G ($\operatorname{Gal}(S/\mathbb{Q}) = S_{18}$) | `V3/C3` clean-room | **Confirmed, independently re-implemented clean-room (`V3/C3`)** |
+
+Finding **F2** (no open licence specified in the submission archive) remains open and
+still prevents archiving any third-party source or certificate files in Git.
+All new W1 clean-room programs and receipts live in
+[`packing/resources/web/drtorkal-1253-review-2026-12-15/`](../../../packing/resources/web/drtorkal-1253-review-2026-12-15/README.md).
+The pre-existing `frozen/*-digests.txt` files are untouched and pass `15/15`.
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

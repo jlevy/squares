@@ -249,7 +249,7 @@ def test_decided_no_better_when_strong_passes_yield_no_view(
     monkeypatch.setattr(
         batch,
         "run_grid_blocks_pass",
-        lambda *_a, **_k: (None, {"generator": "regularize_grid_blocks/1", "timed_out": False}),
+        lambda *_a, **_k: (None, {"generator": "regularize_grid_blocks/2", "timed_out": False}),
     )
     monkeypatch.setattr(
         batch,
@@ -269,14 +269,14 @@ def test_decided_no_better_when_strong_passes_yield_no_view(
     assert receipt["state"] == "decided-no-better"
     assert receipt["drawn"] == "house"
     assert receipt["view"] is None
-    assert receipt["runs"]["grid_blocks"]["generator"] == "regularize_grid_blocks/1"
+    assert receipt["runs"]["grid_blocks"]["generator"] == "regularize_grid_blocks/2"
     _validate_flip_schema(flip_doc)
 
 
 def test_grid_blocks_fallback_when_grid_slack_yields_no_view(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """When grid_slack yields no view, grid_blocks/1 regularizes and verifies on both routes."""
+    """When grid_slack yields no view, grid_blocks/2 regularizes and verifies on both routes."""
     witness_dir = tmp_path / "witnesses"
     output_dir = tmp_path / "out"
     witness_dir.mkdir()
@@ -297,7 +297,7 @@ def test_grid_blocks_fallback_when_grid_slack_yields_no_view(
     assert manifest["totals"]["after"]["light_axis"] == 0
     receipt = json.loads((output_dir / "per_n" / "n-0004.json").read_text(encoding="utf-8"))
     assert receipt["state"] == "regularized"
-    assert receipt["generator"] == "regularize_grid_blocks/1"
+    assert receipt["generator"] == "regularize_grid_blocks/2"
     assert receipt["improvement"]["per_square_regressions"] == 0
     assert receipt["improvement"]["routes"]["exact_verify"]["passed"] is True
     assert receipt["improvement"]["routes"]["independent"]["passed"] is True
@@ -339,14 +339,14 @@ def test_prefer_candidate_picks_pareto_and_lower_light_axis() -> None:
         "regularize_grid_slack/3", light=24, uneven=102, near=0, house=2200, stage=2350
     )
     strong_blocks = _eval(
-        "regularize_grid_blocks/1", light=18, uneven=91, near=0, house=2300, stage=2360
+        "regularize_grid_blocks/2", light=18, uneven=91, near=0, house=2300, stage=2360
     )
     assert batch.prefer_candidate(strong_blocks, weak_slack) is True
     assert batch.prefer_candidate(weak_slack, strong_blocks) is False
 
     # Trade-off where stage_total differs slightly: fewer light/uneven + higher house wins.
     tradeoff_blocks = _eval(
-        "regularize_grid_blocks/1", light=6, uneven=41, near=0, house=2399, stage=2340
+        "regularize_grid_blocks/2", light=6, uneven=41, near=0, house=2399, stage=2340
     )
     assert batch.prefer_candidate(tradeoff_blocks, weak_slack) is True
     assert batch.prefer_candidate(weak_slack, tradeoff_blocks) is False
@@ -398,3 +398,57 @@ def test_real_known_best_witnesses_n26_and_n29(tmp_path: Path) -> None:
     _validate_flip_schema(flip_doc)
     assert (output_dir / batch.MANIFEST_FILENAME).is_file()
     assert (output_dir / batch.FLIP_FILENAME).is_file()
+
+
+def test_refine_from_copies_untouched_and_refines_selected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """`--refine-from` copies settled non-target counts and refines target uneven counts."""
+    witness_dir = tmp_path / "witnesses"
+    prior_dir = tmp_path / "v2"
+    output_dir = tmp_path / "v3"
+    witness_dir.mkdir()
+    _write_witness(witness_dir / "n-0004.yaml", _make_perturbed_rational_witness(n_id=4))
+    _write_witness(witness_dir / "n-0009.yaml", _make_grid_witness(9))
+
+    # Build a settled prior v2 directory where n=4 was left decided-no-better and n=9 is grid.
+    monkeypatch.setattr(
+        batch,
+        "run_grid_slack_pass",
+        lambda *_a, **_k: (None, {"generator": "regularize_grid_slack/3", "timed_out": False}),
+    )
+    monkeypatch.setattr(
+        batch,
+        "run_grid_blocks_pass",
+        lambda *_a, **_k: (None, {"generator": "regularize_grid_blocks/2", "timed_out": False}),
+    )
+    monkeypatch.setattr(
+        batch,
+        "run_axis_components_pass",
+        lambda *_a, **_k: (
+            None,
+            {"generator": "regularize_axis_components/2", "timed_out": False},
+        ),
+    )
+    v2_manifest, _ = batch.run_batch(
+        witness_dir, prior_dir, batch.BatchConfig(workers=1, time_limit=5.0, wall_timeout=15.0)
+    )
+    assert v2_manifest["totals"]["states"]["decided-no-better"] == 1
+    assert v2_manifest["totals"]["states"]["regular-as-published"] == 1
+
+    # Restore real grid_blocks/2 pass and refine from v2 into v3.
+    monkeypatch.undo()
+    v3_manifest, v3_flip = batch.run_batch(
+        witness_dir,
+        output_dir,
+        batch.BatchConfig(workers=1, time_limit=10.0, wall_timeout=30.0),
+        refine_from=prior_dir,
+        refine_counts=[4],
+    )
+    by_n = {entry["n"]: entry for entry in v3_manifest["entries"]}
+    assert by_n[4]["state"] == "regularized"
+    assert by_n[4]["generator"] == "regularize_grid_blocks/2"
+    assert by_n[4]["after"]["light_axis"] == 0
+    assert by_n[9]["state"] == "regular-as-published"
+    assert (output_dir / "views" / "n-0004-regularized.yaml.gz").is_file()
+    _validate_flip_schema(v3_flip)
