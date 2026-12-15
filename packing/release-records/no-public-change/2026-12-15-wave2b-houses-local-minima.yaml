@@ -9,12 +9,14 @@ paths:
   - packing/campaign/result-requests.yaml
   - packing/devtools/adopt_houses.py
   - packing/devtools/site_resources.py
+  - packing/devtools/site_urls.py
   - packing/devtools/upper_bound_houses.py
   - packing/devtools/upper_bound_reports.py
   - packing/frontier/n-199.md
   - packing/frontier/n-261.md
   - packing/frontier/results.yaml
   - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
 outputs:
   - papers/n11-lower-bounds-explainer.html
   - papers/n11-lower-bounds-explainer.md
@@ -28,7 +30,9 @@ reason: >-
   Wave 2B Stage 5 registration and house adoption of T-398 through T-402 covering
   issues #1214 (n = 210), #1218 (n = 199), and #1223 (n = 261, n = 303, and 22
   local-minimality certificates plus n = 206 neighbourhood box H7), alongside Wave 2A
-  Stage 7 reply receipts in result-requests.yaml (#1219-#1222, #1224-#1228). Touches no
+  Stage 7 reply receipts in result-requests.yaml (#1219-#1222, #1224-#1228), measured
+  HTML byte-budget adjustments in site_urls.py (cases/303.html, result/t-007.html,
+  result/t-174.html), and updated SCREEN_FINDINGS in validate.py. Touches no
   n = 11 content and changes no paper methods, tables, figures, or PDF layout. Via
   devtools.compare_paper_renders against origin/main (b7722c1bcd),
   paper:n11-optimality-review, paper:n11-threshold-bound-review, and

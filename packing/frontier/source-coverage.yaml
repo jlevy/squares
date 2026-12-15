@@ -15798,7 +15798,7 @@ sources:
 - id: de-winter-1218-n199-2026-12-12
   title: Joost de Winter’s new 199-square arrangement (issue 1218)
   role: source-repository
-  url: https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/upper-199.zip
+  url: https://github.com/JoostdeWinter/square-packing/tree/97eaa74bf7f18730136682ca3f39b1ca7aecb27d
   local: resources/web/de-winter-1218-n199-2026-12-12/
   source_key: '[de Winter issue 1218 n199 upper bound 2026-12-12]'
   scope:
@@ -15822,7 +15822,7 @@ sources:
 - id: de-winter-1223-n261-2026-12-12
   title: Joost de Winter’s n = 261 algebraic inner-packing refinement (issue 1223)
   role: source-repository
-  url: https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip
+  url: https://github.com/JoostdeWinter/square-packing/tree/97eaa74bf7f18730136682ca3f39b1ca7aecb27d
   local: resources/web/de-winter-1223-local-minima-2026-12-12/
   source_key: '[de Winter issue 1223 n261 upper bound 2026-12-12]'
   scope:
@@ -15846,7 +15846,7 @@ sources:
 - id: de-winter-1223-n303-2026-12-12
   title: Joost de Winter’s n = 303 algebraic inner-packing refinement (issue 1223)
   role: source-repository
-  url: https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip
+  url: https://github.com/JoostdeWinter/square-packing/tree/97eaa74bf7f18730136682ca3f39b1ca7aecb27d
   local: resources/web/de-winter-1223-local-minima-2026-12-12/
   source_key: '[de Winter issue 1223 n303 upper bound 2026-12-12]'
   scope:
@@ -15870,7 +15870,7 @@ sources:
 - id: de-winter-1223-local-minima-2026-12-12
   title: Joost de Winter’s local-minimality certificates for 22 algebraic packings (issue 1223)
   role: source-repository
-  url: https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip
+  url: https://github.com/JoostdeWinter/square-packing/tree/97eaa74bf7f18730136682ca3f39b1ca7aecb27d
   local: resources/web/de-winter-1223-local-minima-2026-12-12/
   source_key: '[de Winter issue 1223 local minima 2026-12-12]'
   scope:

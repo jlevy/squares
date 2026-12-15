@@ -2176,11 +2176,7 @@ def comparison_reader(declaration: Declaration) -> Callable[[str, int], Fraction
     needed: dict[Path, dict[int, str]] = {}
     for reference in [*declaration["houses"], *declaration["pending"]]:
         reader = reference.get("reader")
-        if (
-            reader is None
-            or (packet := import_packet(reader)) is None
-            or not (packet / DECLARATION).is_file()
-        ):
+        if reader is None or (packet := import_packet(reader)) is None:
             continue
         packets[reader] = packet
         needed.setdefault(packet, {}).setdefault(reference["n"], reader)

@@ -194,6 +194,8 @@ GOLDEN_UNSTABLE = {
         179,
         180,
         181,
+        # 199 rejoined on 14 December 2026 (Wave 2B, T-399, #1218).
+        199,
     ],
     "n=1..324": [
         68,
@@ -232,6 +234,8 @@ GOLDEN_UNSTABLE = {
         179,
         180,
         181,
+        # 199 rejoined on 14 December 2026 (Wave 2B, T-399, #1218).
+        199,
         # 204 left on 7 December 2026: T-370's issue-1037 certificate there (think-36ui)
         # is stable across tolerances.
         206,
@@ -252,7 +256,7 @@ GOLDEN_UNSTABLE = {
         # 260, 293 and 299 joined on 31 October 2026, with the new witnesses the adoption
         # wrote there (think-3guf), whose margins are 1e-12 and 1e-20 dilations.
         260,
-        261,
+        # 261 left on 14 December 2026 (Wave 2B, T-400, #1223): stable across tolerances.
         # 262 joined on 18 November 2026 with Polkovskyi's certificate there (T-319).
         262,
         # T-344 at 263 changes the screen's outcome across tolerances.

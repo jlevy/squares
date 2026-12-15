@@ -193,7 +193,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/303.html": (
-        360_000,
+        435_000,
         (
             "A section for each packing that has been the house, each listing every other "
             "side; prepared HTML measures 307,154 bytes in hosted run 42586831248 on 9 "
@@ -201,9 +201,13 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "registered beside T-272's house section, before any adoption, and 326,923 "
             "bytes locally after T-278's adoption that day (think-463r). An adoption grows "
             "a case page by 27 to 33 KB (cases/204.html's measurements), so the ceiling "
-            "moves to 360,000 as a measured choice, 33,077 above the page, for one more "
-            "adoption at the larger growth. Its timing was not re-measured; how a page that "
-            "grows with every adoption scales is think-rp0d's question."
+            "moved to 360,000 as a measured choice, 33,077 above the page, for one more "
+            "adoption at the larger growth. On 15 December 2026, once Wave 2B adopts "
+            "T-401 (#1223) and registers T-402 at n = 303, hosted CI on PR #1256 measures "
+            "397,448 bytes, past 360,000, so the ceiling moves to 435,000 as a measured "
+            "choice, leaving 37,552 bytes for one more adoption. Its timing was not "
+            "re-measured; how a page that grows with every adoption scales is "
+            "think-rp0d's question."
         ),
     ),
     "cases/204.html": (
@@ -231,7 +235,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-007.html": (
-        950_000,
+        1_000_000,
         (
             "Complete broad scope history and prepared exact bounds measure 711,115 bytes. "
             "Main measures 794,770 bytes on 18 November 2026 (a1a8d0aae, hosted run "
@@ -243,8 +247,11 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "past 850,000, so the ceiling moves to 900,000 as a measured choice, room for "
             "about 37 more listed results at 1.3 KB. On 7 December 2026, once Wave B "
             "(T-372 to T-375) joins the register, hosted run 47907146488 measures 900,587 "
-            "bytes, past 900,000, so the ceiling moves to 950,000 as a measured choice, "
-            "leaving 49,413 bytes of headroom. Those are byte measurements only; the "
+            "bytes, past 900,000, so the ceiling moved to 950,000 as a measured choice, "
+            "leaving 49,413 bytes of headroom. On 15 December 2026, once Wave 2B (T-398 "
+            "to T-402) joins the register, hosted CI on PR #1256 measures 955,789 bytes, "
+            "past 950,000, so the ceiling moves to 1,000,000 as a measured choice, "
+            "leaving 44,211 bytes of headroom. Those are byte measurements only; the "
             "timing is owed under think-v4me."
         ),
     ),
@@ -472,7 +479,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-174.html": (
-        450_000,
+        500_000,
         (
             "The complete 68-case result and its 89-step history with prepared math "
             "measure 305,917 bytes. Three-run desktop/mobile, light/dark and no-JS "
@@ -492,7 +499,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "about 14 more listed results at 1.4 KB, or 8 at the 2.3 KB of #1001's. On 7 "
             "December 2026, once T-347, T-350, T-351 and T-353 (#1135) supersede T-174 at "
             "209, 240, 261 and 273, hosted run 47770935477 measures 400,022 bytes, past "
-            "400,000, so the ceiling moves to 450,000 as a measured choice, leaving ~50 KB. "
+            "400,000, so the ceiling moved to 450,000 as a measured choice, leaving ~50 KB. "
+            "On 15 December 2026, once Wave 2B (T-398 to T-402) joins T-174's scope chain, "
+            "hosted CI on PR #1256 measures 456,617 bytes, past 450,000, so the ceiling "
+            "moves to 500,000 as a measured choice, leaving 43,383 bytes of headroom. "
             "Those are byte measurements only; the timing is owed under think-v4me."
         ),
     ),
