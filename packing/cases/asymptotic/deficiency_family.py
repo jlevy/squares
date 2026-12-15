@@ -25,7 +25,9 @@ function that gives its value there:
   Fang's later Theorem A, ceil(sqrt(32k)) for k >= 6 (``fang_theorem_a.theorem_a``), two
   rows of kernel sqrt k reported on 18 and 24 October 2026;
 - Ryu's k^{2/5} and k^{3/8} rows, which speak only from k = 1.6*10^7, 4*10^26 and
-  2.48*10^12, beyond every k this comparison decides one by one.
+  2.48*10^12, beyond every k this comparison decides one by one;
+- Hiroaki Hosono's (wand125) uniform k^{3/8} bound, ceil(25 k^{3/8}) - 2 for every
+  k >= 2 (`wand125_theorem_1`), reported on 14 December 2026.
 
 The waste bounds of the ledger's ``upper_bounds`` are each O(x^a) with no constant, so
 none states a value of c*(k) at any k; a row there that gains a ``constant`` fails the
@@ -57,6 +59,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections.abc import Callable, Mapping, Sequence
@@ -82,6 +85,7 @@ RYU = "[squarepacker k2-minus-c-upper 2026]"
 RYU_V11 = "[squarepacker k2-minus-c-upper v1.1 2026]"
 DANIEL = "[Daniel k2-minus-c Lean 2026-10-18]"
 FANG_A = "[Fang Theorem A 2026-10-24]"
+WAND125 = "[wand125 square deficiency 2026-12-14]"
 #: A day-precision bibliography date, the only kind that orders a tie.
 DAY = re.compile(r"\d{4}-\d{2}-\d{2}")
 
@@ -96,6 +100,17 @@ def daniel_layers(k: int) -> int:
     if k < 7:
         raise ValueError(f"Daniel's bound is stated for k >= 7, not k = {k}")
     return 4 * fang_theorem_a.ceil_sqrt(2 * k - 7) - 1
+
+
+def wand125_theorem_1(k: int) -> int:
+    """Hiroaki Hosono's (wand125) c*(k) <= ceil(25 k^{3/8}) - 2 for every k >= 2."""
+    if k < 2:
+        raise ValueError(f"Hosono's bound is stated for k >= 2, not k = {k}")
+    target = (25**8) * (k**3)
+    # Iterated integer square root equals floor(target^(1/8)) exactly for all target >= 0.
+    root = math.isqrt(math.isqrt(math.isqrt(target)))
+    ceil_val = root if root**8 == target else root + 1
+    return ceil_val - 2
 
 
 def ams(k: int) -> int:
@@ -280,6 +295,29 @@ STATEMENTS: tuple[Statement, ...] = (
             "the sawtooth accounting and the lift of each band (Lemmas 8.6-8.8, 8.11). Each "
             "C_E is certified by the author's covering, code/cert_v3/cert_v3.py or "
             "code/cert_v4/cert_v4.py, at 320 x 128 boxes."
+        ),
+    ),
+    Statement(
+        WAND125,
+        "Theorem 1",
+        2,
+        "k^{3/8}, at integer sides approached from below",
+        "k >= 2",
+        wand125_theorem_1,
+        bound=(
+            "REPORTED: c*(K) <= ceil(25 K^{3/8}) - 2 for every integer K >= 2 (Theorem 1), "
+            "where c*(K) = max{c : s(K^2 - c) = K}, from packings of K^2 - C unit squares "
+            "with 0 < C < 25 K^{3/8} in a square of side strictly less than K; and "
+            "asymptotically c*(K) <= 64 (sqrt(2)/6)^{3/4} K^{3/8} + O(K^{7/20}) as K -> "
+            "infinity (Theorem 2, leading coefficient about 21.649745)."
+        ),
+        constant=(
+            "25 uniformly for every integer K >= 2 (Theorem 1: (K - 1) x (K - 1) grid on "
+            "2 <= K <= 32, 2,778 exact rational and integer intervals covering "
+            "33 <= K <= 2^92 with tightest ratio 24.999999831 on "
+            "[13354663937, 13388218368] at C = 156694, and analytic rational tail "
+            "C / K^{3/8} <= 24.96139146 < 24.962 < 25 for K > 2^92); asymptotically "
+            "64 (sqrt(2)/6)^{3/4} ~= 21.649744958 with O(K^{7/20}) error (Theorem 2)."
         ),
     ),
 )

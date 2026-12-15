@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-13'
+last_reviewed: '2026-12-15'
 issues:
   - number: 420
     title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -45241,3 +45241,140 @@ issues:
       the mathematics, implementation, verification and writing. The files were read
       from Git objects of a clone made without a checkout; nothing in them was executed
       at triage.
+  - number: 1245
+    title: 'Just-above-integer lower bounds in Lean 4: s(k² + 1) − k ≥ c·k⁻¹/² and s(k² + m) − k ≥ c·max(k⁻¹/², m³/⁸ k⁻⁵/⁸): registration request'
+    author: evand
+    opened: '2026-12-14'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Evan Daniel reports Lean 4.36.0 asymptotic lower bounds just above an integer side
+      length (evand/square-packing@dcf08a68, MIT, building on Apache-2.0
+      Hakkush-07/square-packing@c2dc5122): s(k^2 + 1) - k >= c k^{-1/2} and
+      s(k^2 + m) - k >= c k^{-1/2} for all k, m >= 1, exact grid optimality N(x) = k^2 on
+      [k, k + c k^{-1/2}), combined s(k^2 + m) - k >= c max(k^{-1/2}, m^{3/8} k^{-5/8})
+      for 1 <= m <= k, and the explicit sharp signed tile bound 1 - int_Q W_eps <=
+      2 eps (sec theta - 1)/(1 - eps)^2 giving s(k^2 + m) - k >= c m^{1/3} k^{-2/3}.
+      Recorded in packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds) at V0/C1
+      (S4) after blind stage 4 audit
+      (docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md); local
+      Lean 4.36.0 replay pending for V3/C3. Comment 1 by Hakan Karakuş (8be3389) reports
+      a separate follow-up closing the exponent to k^{-2/5}. Gemini and Claude assistance
+      disclosed.
+    read_through: '2026-12-15T00:56:03Z'
+    results:
+    - key: above-integer-lower-bounds-lean
+      claim: >-
+        Lean 4.36.0 formalization (AboveInt, 7 files, 12 exported theorems) proving
+        s(k^2 + 1) - k >= c k^{-1/2}, exact grid optimality N(x) = k^2 on
+        [k, k + c k^{-1/2}), s(k^2 + m) - k >= c max(k^{-1/2}, m^{3/8} k^{-5/8}) for
+        1 <= m <= k, and the explicit sharp signed tile bound
+        1 - int_Q W_eps <= 2 eps (sec theta - 1)/(1 - eps)^2.
+      source: body
+      not_registered: >-
+        Recorded in packing/frontier/asymptotic-waste-bounds.yaml (lower_bounds,
+        [Daniel above-integer Lean 2026-12-14], V0/C1 for the unbuilt Lean 4.36.0
+        formalization, V3/C1 as an audited mathematical proof, S4) with blind stage 4
+        review docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md
+        and custody/checker receipts in web/evand-1245-review-2026-12-14/ (0 escape
+        tokens across all 7 AboveInt files and upstream c2dc5122; 12 exported signatures
+        audited; Theorem 1 certified on 50-digit intervals and 10,848 polygon-clipping
+        poses; Tiers 1-3 proofs re-derived). Settles no finite count n <= 324, so the
+        current result register has no applicable scope (think-kqi1). Local Lean 4.36.0
+        replay (lake build AboveInt, #print axioms, replayFromImports) remains pending
+        for V3/C3 promotion.
+      queued: false
+    beads: [think-ykt7, think-kqi1]
+    answer_bead: think-ykt7
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1245#issuecomment-7715908280
+      date: '2026-12-14'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: above-integer-lower-bounds-lean
+    - url: https://github.com/jlevy/squares/issues/1245#issuecomment-7719297563
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: above-integer-lower-bounds-lean
+        verification: V0
+        confirmation: C1
+        status: reviewed
+    close_when: >-
+      The asymptotic register disposition is posted in a closing reply naming the
+      follow-up Lean 4.36.0 replay bead.
+    notes: >-
+      Pinned at evand/square-packing@dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532 (MIT)
+      building on Hakkush-07/square-packing@c2dc51229059d76aeb5e8c160b482a58194250c3
+      (Apache-2.0). Comment 1 (#issuecomment-7715648048, Hakkush-07 at 8be3389) reports a
+      separate k^{-2/5} follow-up requiring its own intake and Stage 4 review.
+  - number: 1249
+    title: 'c*(K) ≤ ⌈25 K^(3/8)⌉ − 2 for every integer K ≥ 2: registration request'
+    author: wand125
+    opened: '2026-12-14'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Hiroaki Hosono (GitHub wand125; issue asks to credit wand125, mapped to Hiroaki
+      Hosono / Hosono under attribution.md) reports the uniform deficiency upper bound
+      c*(K) <= ceil(25 K^{3/8}) - 2 for every integer K >= 2 (Theorem 1) and asymptotic
+      bound c*(K) <= 64 (sqrt(2)/6)^{3/4} K^{3/8} + O(K^{7/20}) (Theorem 2, leading
+      coefficient ~21.649745), pinned at wand125/square-packing@b4ed3157 and release
+      square-deficiency-v1. Recorded in packing/frontier/asymptotic-waste-bounds.yaml
+      (deficiency_upper_bounds, exponent 0.375) and packing/cases/asymptotic/deficiency_family.py
+      at V3/C1 (S4) after blind stage 4 audit
+      (docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md) with
+      C3-grade clean-room exact Fraction decision of all 2,778 intervals and the tail
+      plus both C++/GMP and Python source replays. AI-assisted working draft disclosed.
+    read_through: '2026-12-15T00:56:06Z'
+    results:
+    - key: uniform-deficiency-25-k-three-eighths
+      claim: >-
+        Theorem 1: c*(K) <= ceil(25 K^{3/8}) - 2 for every integer K >= 2 (grid on
+        2 <= K <= 32, 2,778 exact rational/integer intervals on 33 <= K <= 2^92, rational
+        tail < 24.962 for K > 2^92); Theorem 2: c*(K) <= 64 (sqrt(2)/6)^{3/4} K^{3/8} +
+        O(K^{7/20}).
+      source: body
+      not_registered: >-
+        Recorded in packing/frontier/asymptotic-waste-bounds.yaml
+        (deficiency_upper_bounds, [wand125 square deficiency 2026-12-14], exponent 0.375,
+        V3/C1, S4, with C3-grade clean-room exact Fraction decision of all 2,778
+        intervals, Sections 7-9 rational tail, and 12 explicit SAT packings plus full
+        C++/GMP and Python source replays) and registered in
+        packing/cases/asymptotic/deficiency_family.py (recomputing T-163's window
+        cleanly). Blind stage 4 review:
+        docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md (receipts
+        in web/wand125-1249-review-2026-12-14/; pinned by commit and release SHA-256
+        digests only with zero source files copied pending explicit folder-level licence,
+        finding F2). Settles no finite count n <= 324, so the current result register has
+        no applicable scope (think-kqi1).
+      queued: false
+    beads: [think-ykt7, think-kqi1]
+    answer_bead: think-ykt7
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1249#issuecomment-7715916193
+      date: '2026-12-14'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: uniform-deficiency-25-k-three-eighths
+    - url: https://github.com/jlevy/squares/issues/1249#issuecomment-7719298510
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: uniform-deficiency-25-k-three-eighths
+        verification: V3
+        confirmation: C1
+        status: reviewed
+    close_when: >-
+      The asymptotic register disposition is posted in a closing reply on GitHub.
+    notes: >-
+      Pinned at wand125/square-packing@b4ed315701592dab2b5013aa07f6d749369dcd5d
+      (problems/square-deficiency/) and release square-deficiency-v1. Folder-level
+      licence is implicit under root LICENSE.md (finding F2), so zero third-party source
+      files are copied into this repository.

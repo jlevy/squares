@@ -1304,11 +1304,11 @@ def test_retained_poster_preserves_triangle_card_sizes_and_positions() -> None:
         for card in cards:
             if card.attrib["data-segment"] == "grid":
                 drawn.setdefault(int(card.attrib["data-row"]) + 1, int(card.attrib["data-n"]))
-        # Only rows 10 and 13 differ from the current layout: 157 left the grid on 11
-        # November 2026 (T-293), and 90 on 15 November 2026 (T-303). A count that leaves or
-        # joins the grid before the redraw adds its row here, on purpose.
+        # Since the 14 December 2026 redraw (7477d6), no row differs from the current
+        # layout. A count that leaves or joins the grid before the next redraw adds its
+        # row here, on purpose.
         moved = sorted(row for row, first in drawn.items() if by_row[row].first_grid_n != first)
-        assert moved == [10, 13], moved
+        assert moved == [], moved
         by_row = {row: GridTransition(row, first) for row, first in drawn.items()}
     assert [int(card.attrib["data-n"]) for card in cards] == list(range(1, 325))
     for card in cards:

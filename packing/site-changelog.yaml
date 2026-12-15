@@ -6,6 +6,77 @@ softschema:
   status: enforced
 repository: https://github.com/jlevy/squares
 entries:
+  - id: daniel-1245-above-integer-lower-bounds-lean
+    date: '2026-12-15'
+    title: Evan Daniel Formalizes Just-Above-Integer Lower Bounds in Lean 4 (#1245)
+    significance:
+      score: 4
+      rationale: >-
+        Establishes the first sub-linear lower-bound family just above every integer side
+        length, proving s(k² + 1) − k ≥ c k^(−1/2), exact grid optimality N(x) = k² for
+        x from k up to k + c k^(−1/2), and s(k² + m) − k ≥ c max(k^(−1/2), m^(3/8) k^(−5/8))
+        for 1 ≤ m ≤ k in Lean 4.36.0 via an explicit sharp signed tile bound and slit-immune
+        Sobolev stability. Recorded in the asymptotic waste register at V0/C1 pending
+        local Lean 4.36.0 replay.
+    topics: [lower-bound, formalization, verification]
+    categories: [records]
+    pull_requests: [1251]
+    issues: [1245]
+    summary: >-
+      [Evan Daniel](packing/contributors/people/evan-daniel.md) formalized
+      just-above-integer lower bounds in Lean 4.36.0, building on
+      [Hakan Karakuş](packing/contributors/people/hakan-karakus.md)’s Lean library:
+      $s(k^2 + 1) - k \ge c\,k^{-1/2}$ for every $k \ge 1$, exact grid optimality
+      $N(x) = k^2$ on $[k, k + c\,k^{-1/2})$, and
+      $s(k^2 + m) - k \ge c\max(k^{-1/2}, m^{3/8}k^{-5/8})$ for $1 \le m \le k$
+      (#1245, `V0/C1`, `S4`).
+    details: >-
+      An explicit sharp signed tile bound
+      $1 - \iint_Q W_\varepsilon \le 2\varepsilon(\sec\theta - 1)/(1 - \varepsilon)^2$
+      and a slit-immune local orientation stability and Sobolev chain close all three
+      tiers across 7 Lean files (7,308 lines, 12 exported theorems). The blind stage 4
+      review re-derived every proof, certified the tile inequality on 50-digit intervals
+      and 10,848 polygon-clipping poses, and confirmed zero kernel-escape tokens across
+      `AboveInt` and upstream `c2dc5122`; the formalization stands at `V0/C1` pending
+      local Lean 4.36.0 replay for `V3/C3` (settles no finite count $n \le 324$).
+    references:
+      - label: Blind stage 4 mathematical review (14 December 2026)
+        target: docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md
+  - id: hosono-1249-uniform-deficiency-upper-bound
+    date: '2026-12-15'
+    title: Hiroaki Hosono Proves Uniform Deficiency Upper Bound with Coefficient 25 (#1249)
+    significance:
+      score: 4
+      rationale: >-
+        Establishes the first uniform order K^(3/8) deficiency upper bound valid for every
+        integer K ≥ 2, cutting Sungjoon Ryu's best asymptotic coefficient (40.62) by 38.5%
+        to 25 and overtaking every theorem-wide deficiency upper bound from K = 145,265
+        onward via a reusable two-block split-end and rotated three-trapezoid gap
+        construction, with clean-room exact rational confirmation of all 2,778 intervals
+        and the rational tail.
+    topics: [upper-bound, verification]
+    categories: [records]
+    pull_requests: [1251]
+    issues: [1249]
+    summary: >-
+      [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md) proved the uniform
+      deficiency upper bound $c^*(K) \le \lceil 25 K^{3/8} \rceil - 2$ for every integer
+      $K \ge 2$ — cutting Sungjoon Ryu’s best $K^{3/8}$ coefficient (`40.62`) by 38.5% —
+      plus the asymptotic bound
+      $c^*(K) \le 64(\sqrt{2}/6)^{3/4} K^{3/8} + O(K^{7/20})$ ($\approx 21.65 K^{3/8}$),
+      recorded in the asymptotic register at `V3/C1` (#1249, `S4`).
+    details: >-
+      Splitting each band end into two blocks differing by one level and rotating the gap
+      into three trapezoids covers $2 \le K \le 32$ by the $(K - 1) \times (K - 1)$ grid,
+      $33 \le K \le 2^{92}$ by 2,778 exact rational/integer intervals (4,039,288
+      intermediate blocks), and $K > 2^{92}$ by rational tail estimates ($< 24.962$). The
+      blind stage 4 review re-derived all lemmas, independently re-implemented and
+      decided all 2,778 intervals and Sections 7–9 tail bounds in exact Python `Fraction`
+      arithmetic, SAT-verified 12 explicit packings, and reproduced both C++/GMP and
+      Python verifiers (settles no finite count $n \le 324$).
+    references:
+      - label: Blind stage 4 mathematical review (14 December 2026)
+        target: docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md
   - id: de-winter-1227-s20-optimality-reported
     date: '2026-12-13'
     title: Joost de Winter Reports Computer-Assisted Optimality Proof for s(20) = 5 (T-397)
@@ -3483,6 +3554,11 @@ entries:
       - label: Revised verification and confirmation ladder
         target: https://github.com/jlevy/squares/pull/262
 deliveries:
+- number: 1251
+  title: "Review issues 1245 and 1249: Evan Daniel's Lean 4 above-integer lower bounds and wand125's c*(K) <= ceil(25 K^(3/8)) - 2 (stage 4, review only)"
+  merged_at: '2026-12-15T00:41:08Z'
+  base_ref: main
+  merge_commit: b5381b6f655b03dc649c090d2cead4eb30d90175
 - number: 1244
   title: 'intake: register T-392..T-397 (#1225, #1224/#1219-#1221, #1226, #1228 S4, #1222, #1227 V0/C1 S5)'
   merged_at: '2026-12-13T22:22:21Z'
@@ -4328,6 +4404,7 @@ stacks:
   evidence: https://github.com/jlevy/squares/pull/518
 coverage:
   pull_requests:
+  - 1251
   - 1244
   - 1190
   - 1160
