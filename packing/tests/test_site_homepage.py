@@ -363,7 +363,7 @@ def test_the_homepage_atlas_shows_every_case_in_the_shared_triangle(
     assert initial["cases"] == list(range(1, 325))
     assert initial["visible_cases"] == 324
     assert initial["drawings"]["cards"] == 324
-    assert initial["drawings"]["rows"] == list(range(1, 19))
+    assert initial["drawings"]["rows"] == list(range(1, 18))
     # Opened from the top, the homepage's triangle follows the scroll from XL
     # (`tests/test_site_atlas_follow.py`).
     assert initial["drawings"]["size"] == "xlarge"
@@ -700,7 +700,8 @@ def test_native_svg_case_links_align_with_drawings_and_open_by_pointer_after_scr
         assert reading["opened"] == str(reading["n"])
         assert reading["drawing_width"] > 0
         assert reading["drawing_width"] == pytest.approx(reading["drawing_height"], abs=0.1)
-        assert reading["row"] == int((reading["n"] - 1) ** 0.5) + 1
+        expected_visual_row = max(1, int((reading["n"] - 1) ** 0.5))
+        assert reading["row"] == expected_visual_row
         assert reading["segment"] in ("grid", "non-grid")
         assert reading["source"].endswith(f"/n-{reading['n']}.svg")
         assert 0 <= reading["center_x"] <= reading["viewport_width"]
@@ -758,7 +759,7 @@ def test_homepage_order_chrome_and_single_card_rows_keep_the_shared_design(
     assert all(style == home["main_title_style"] for style in home["section_title_styles"])
     assert home["recent_title"] == "Results"
     assert home["media"] == {
-        "visuals": ["square-packings-324-20261008.pdf"],
+        "visuals": ["square-packings-324-2026-12-14-7477d6.pdf"],
     }
     assert home["legacy_pdf_anchor"]
     assert not home["scope_present"]

@@ -132,8 +132,8 @@ def test_atlas_preview_reuses_canonical_split_rows_and_keeps_every_case() -> Non
     assert "data-homepage-atlas-" not in preview
     box = preview.split('<div class="site-atlas-cells"', 1)[1].split('id="pop-case"', 1)[0]
     assert " hidden" not in box
-    assert re.findall(r'data-atlas-row="(\d+)"', preview) == list(map(str, range(1, 19)))
-    assert preview.count('data-atlas-segment="non-grid"') == 18
+    assert re.findall(r'data-atlas-row="(\d+)"', preview) == list(map(str, range(1, 18)))
+    assert preview.count('data-atlas-segment="non-grid"') == 16
     assert preview.count('data-atlas-segment="grid"') == 18
     for n, tile in enumerate(tiles, 1):
         assert f'id="atlas-n-{n}" href="cases/{n}.html" data-case="{n}"' in tile

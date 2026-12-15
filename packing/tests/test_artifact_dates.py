@@ -51,8 +51,8 @@ def test_no_derived_date_in_the_tree_is_other_than_its_rule_gives() -> None:
     assert [row.artifact for row in found if row.wrong] == []
     derived = {row.artifact for row in found if row.expected is not None}
     assert {
-        "square-packings-100-20261008.pdf CreationDate, ModDate",
-        "square-packings-324-20261008.pdf CreationDate, ModDate",
+        "square-packings-100-2026-12-14-7477d6.pdf CreationDate, ModDate",
+        "square-packings-324-2026-12-14-7477d6.pdf CreationDate, ModDate",
         "optimality paper, Original proof",
         "threshold-bound review, Original proof",
     } <= derived
@@ -76,8 +76,8 @@ def test_poster_date_report_uses_download_names_and_keeps_the_data_date(
     found = artifact_dates._poster_rows()  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     pdf_rows = [row for row in found if row.artifact.endswith("CreationDate, ModDate")]
     assert [row.artifact for row in pdf_rows] == [
-        "square-packings-100-20261008.pdf CreationDate, ModDate",
-        "square-packings-324-20261008.pdf CreationDate, ModDate",
+        "square-packings-100-2026-12-14-7477d6.pdf CreationDate, ModDate",
+        "square-packings-324-2026-12-14-7477d6.pdf CreationDate, ModDate",
     ]
     assert all(row.shows == row.expected == "20261007120000Z" for row in pdf_rows)
     date_rows = [row for row in found if row.artifact.endswith("(SVG, PNG, PDF)")]

@@ -47,6 +47,8 @@ const NOT_OURS = [
   "packing/resources/**",
   // The rendered site, which `render_overview` writes and Git ignores; its sources are linted.
   "packing/site/**",
+  // Local object-storage staging and site previews (git-ignored; sources are linted).
+  "packing/storage/local/**",
   ".claude/**",
   ".worktrees/**",
 ];

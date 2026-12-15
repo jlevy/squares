@@ -5,7 +5,7 @@ import {
 } from "../core/runtime-contracts.ts";
 
 export const ANIMATION_CONTRACT = "packing.squares:PackingAnimation/v1";
-export const MAX_ANIMATION_SQUARES = 324;
+export const MAX_ANIMATION_SQUARES = 1024;
 export const MAX_ANIMATION_FRAMES = 10_000;
 export const MAX_ANIMATION_PAIR_CHECKS = 5_000_000;
 export type JsonValue =

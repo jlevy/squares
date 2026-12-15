@@ -57,8 +57,11 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
 
-#: The corpus is ``n = 1..324``; every reader asks for counts beyond it.
-HORIZON = 324
+from sqpack.known_best import LEGACY_WALK_HORIZON
+
+#: Historical horizon of the frozen beyond-horizon walks (`n = 1..324`); every reader
+#: asks for counts beyond it.
+HORIZON = LEGACY_WALK_HORIZON
 #: The build every reading starts from: it proves every count from 325 to 10,345 (`reach`).
 BUILD = 10_500
 #: The largest build `side` makes before it refuses a count it cannot prove final.
