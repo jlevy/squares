@@ -1,0 +1,91 @@
+{
+  "lane": "r1253",
+  "date_utc": "2026-12-15",
+  "subject": "jlevy/squares#1253",
+  "controls": [
+    {
+      "id": "K01",
+      "component": "galois_s18",
+      "kind": "positive",
+      "description": "Bidwell degree-18 polynomial P(s) from packing/frontier/n-017.md is irreducible over Q, has unique real root in (4.67, 4.68) matching H-255 resultant, and has Galois group S_18 via unramified Frobenius primes of cycle types (18), (1,17), and (2, odd...).",
+      "expected": "PASS"
+    },
+    {
+      "id": "K02",
+      "component": "galois_s18",
+      "kind": "negative",
+      "description": "Reducible degree-18 polynomial (s^2 - 2)(s^16 + s + 1) must be rejected as reducible.",
+      "expected": "REJECT_REDUCIBLE"
+    },
+    {
+      "id": "K03",
+      "component": "galois_s18",
+      "kind": "negative",
+      "description": "Cyclotomic polynomial Phi_19(s) = sum_{k=0}^{18} s^k (irreducible, Galois group C_18) must be rejected for S_18.",
+      "expected": "REJECT_NOT_S18"
+    },
+    {
+      "id": "K04",
+      "component": "galois_s18",
+      "kind": "negative",
+      "description": "Alternating polynomial x^4 + 8x + 12 (irreducible, Gal = A_4, square discriminant) must be rejected for S_4 (no transposition found).",
+      "expected": "REJECT_NO_TRANSPOSITION"
+    },
+    {
+      "id": "K05",
+      "component": "galois_s18",
+      "kind": "negative",
+      "description": "Imprimitive solvable polynomial x^18 - 2 (irreducible by Eisenstein) must be rejected for S_18.",
+      "expected": "REJECT_NOT_S18"
+    },
+    {
+      "id": "K06",
+      "component": "geometry_packing",
+      "kind": "positive",
+      "description": "Exact 4x4 grid of 16 unit squares in [0, 4]^2 passes exact SAT and wall check with exact contacts; rotated 2-square packing in [0, 1 + 1/sqrt(2)]^2 passes interval SAT.",
+      "expected": "PASS"
+    },
+    {
+      "id": "K07",
+      "component": "geometry_packing",
+      "kind": "negative",
+      "description": "Two squares overlapping by 10^-30 must be refused by exact SAT.",
+      "expected": "REJECT_OVERLAP"
+    },
+    {
+      "id": "K08",
+      "component": "geometry_packing",
+      "kind": "negative",
+      "description": "One square extending 10^-30 outside [0, S]^2 must be refused by exact wall check.",
+      "expected": "REJECT_WALL"
+    },
+    {
+      "id": "K09",
+      "component": "geometry_packing",
+      "kind": "negative",
+      "description": "Non-unit orientation vector with c^2 + s^2 = 1 + 10^-20 must be refused.",
+      "expected": "REJECT_NON_UNIT"
+    },
+    {
+      "id": "K10",
+      "component": "geometry_cover",
+      "kind": "positive_and_negative",
+      "description": "Valid 2x2 cover of [0, 2]^2 passes exact strip-sweep coverage; puncturing a 10^-12 x 10^-12 hole is refused with an exact uncovered witness point.",
+      "expected": "PASS_AND_REJECT_HOLE"
+    },
+    {
+      "id": "K11",
+      "component": "geometry_capacity",
+      "kind": "negative",
+      "description": "A square cell of side 1/sqrt(2) + 10^-6 fails the diameter < 1 capacity check; a wall cell exceeding the depth-width wall lemma fails the wall capacity check.",
+      "expected": "REJECT_CAPACITY"
+    },
+    {
+      "id": "K12",
+      "component": "interval_math",
+      "kind": "positive",
+      "description": "Outward-rounded rational interval arithmetic Iv encloses sqrt(2), sin(pi/6)=1/2, cos(pi/3)=1/2, sin^2+cos^2=1, and tan(pi/4)=1 rigorously with tight widths.",
+      "expected": "PASS"
+    }
+  ]
+}

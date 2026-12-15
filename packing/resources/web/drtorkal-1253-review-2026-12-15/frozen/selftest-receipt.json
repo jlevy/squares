@@ -1,0 +1,200 @@
+{
+  "lane": "r1253",
+  "all_passed": true,
+  "passed_count": 12,
+  "total_count": 12,
+  "controls": [
+    {
+      "id": "K01",
+      "expected": "PASS",
+      "passed": true,
+      "detail": {
+        "p_18": {
+          "p": 7,
+          "degrees": [
+            18
+          ]
+        },
+        "p_1_17": {
+          "p": 109,
+          "degrees": [
+            1,
+            17
+          ]
+        },
+        "p_2": {
+          "p": 37,
+          "degrees": [
+            2,
+            5,
+            11
+          ],
+          "odd_lcm": 55
+        },
+        "L_prefix": "4.6755300936045509516341112704",
+        "total_real_roots": 4
+      }
+    },
+    {
+      "id": "K02",
+      "expected": "REJECT_REDUCIBLE",
+      "passed": true,
+      "detail": {
+        "certified_irreducible": false
+      }
+    },
+    {
+      "id": "K03",
+      "expected": "REJECT_NOT_S18",
+      "passed": true,
+      "detail": {
+        "certified_irreducible": true,
+        "witness_n_cycle": {
+          "p": 2,
+          "degrees": [
+            18
+          ]
+        },
+        "witness_1_and_n_minus_1": null,
+        "witness_transposition": null
+      }
+    },
+    {
+      "id": "K04",
+      "expected": "REJECT_NO_TRANSPOSITION",
+      "passed": true,
+      "detail": {
+        "witness_1_and_n_minus_1": {
+          "p": 5,
+          "degrees": [
+            1,
+            3
+          ]
+        },
+        "witness_transposition": null
+      }
+    },
+    {
+      "id": "K05",
+      "expected": "REJECT_NOT_S18",
+      "passed": true,
+      "detail": {
+        "witness_n_cycle": {
+          "p": 13,
+          "degrees": [
+            18
+          ]
+        },
+        "witness_1_and_n_minus_1": null,
+        "witness_transposition": null
+      }
+    },
+    {
+      "id": "K06",
+      "expected": "PASS",
+      "passed": true,
+      "detail": {
+        "grid16_contacts": 42,
+        "rot2_iv": true,
+        "rot2_nf": {
+          "n": 2,
+          "valid": true,
+          "non_unit_indices": [],
+          "wall_checks": 8,
+          "wall_violations": [],
+          "wall_exact_contacts": 4,
+          "pair_checks": 1,
+          "pair_violations": [],
+          "pair_exact_contacts": 1
+        }
+      }
+    },
+    {
+      "id": "K07",
+      "expected": "REJECT_OVERLAP",
+      "passed": true,
+      "detail": {
+        "pair_violations": [
+          {
+            "i": 0,
+            "j": 1,
+            "margin": "-1/1000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "K08",
+      "expected": "REJECT_WALL",
+      "passed": true,
+      "detail": {
+        "wall_violations": [
+          {
+            "square": 0,
+            "wall": 0,
+            "margin": "-1/1000000000000000000000000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "K09",
+      "expected": "REJECT_NON_UNIT",
+      "passed": true,
+      "detail": {
+        "non_unit_indices": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "K10",
+      "expected": "PASS_AND_REJECT_HOLE",
+      "passed": true,
+      "detail": {
+        "good": {
+          "covered": true,
+          "num_cells": 4,
+          "critical_x_count": 3,
+          "strips_checked": 2
+        },
+        "bad": {
+          "covered": false,
+          "strips_checked": 2,
+          "uncovered_witness": [
+            "1999999999999/2000000000000",
+            "1/2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "K11",
+      "expected": "REJECT_CAPACITY",
+      "passed": true,
+      "detail": {
+        "bad_interior": false,
+        "good_corner_exp247": {
+          "capacity_le_1": true,
+          "method": "interval_bb_wall_clipped",
+          "diameter_sq": "6241/5000",
+          "diameter_float": 1.117228714274745,
+          "nodes_visited": 231,
+          "leaves_pruned": 107
+        },
+        "bad_wall": false
+      }
+    },
+    {
+      "id": "K12",
+      "expected": "PASS",
+      "passed": true,
+      "detail": {
+        "sin_pi6_width": 1.536033555164257e-51,
+        "cos_pi3_width": 1.5510138466463756e-47,
+        "tan_pi4_width": 5.545745036495367e-51,
+        "pyth_pt_width": 2.4522784633711467e-65
+      }
+    }
+  ]
+}

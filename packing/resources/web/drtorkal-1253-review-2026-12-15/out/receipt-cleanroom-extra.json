@@ -1,0 +1,17 @@
+{
+  "lane": "r1253",
+  "claim_c_strict_and_disk_cover": {
+    "strict_count": 164,
+    "exact_pairs_count": 25,
+    "exact_walls_count": 15,
+    "total_accounted": 204,
+    "all_strict_positive": true,
+    "min_strict_gap": 0.039469103927807316,
+    "min_strict_label": "F_G",
+    "disk_cover_rects": 102
+  },
+  "six_omitted_0_cleanroom": {
+    "omitted_0_excluded_cleanroom": true,
+    "nodes_visited": 3
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "lane": "r1253",
+  "claim_g_and_upper_and_motions": {
+    "polynomial_matches_h255_Q": true,
+    "exact_side_S_matches_n017": true,
+    "galois_P_S18": true,
+    "galois_S_S18": true,
+    "galois_primes_S": {
+      "18": {
+        "p": 7,
+        "degrees": [
+          18
+        ]
+      },
+      "1_17": {
+        "p": 109,
+        "degrees": [
+          1,
+          17
+        ]
+      },
+      "2_odd": {
+        "p": 37,
+        "degrees": [
+          2,
+          5,
+          11
+        ],
+        "odd_lcm": 55
+      }
+    },
+    "upper_witness_nf": {
+      "n": 17,
+      "valid": true,
+      "non_unit_indices": [],
+      "wall_checks": 68,
+      "wall_violations": [],
+      "wall_exact_contacts": 15,
+      "pair_checks": 136,
+      "pair_violations": [],
+      "pair_exact_contacts": 24
+    },
+    "upper_tamper_a_rejected": true,
+    "upper_tamper_b_rejected": true,
+    "motions_all_16_valid": true,
+    "motions_detail": [
+      {
+        "label": "interior_sample",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "lam_-",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "lam_+",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "mu_-",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "mu_+",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "rho_-",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "rho_+",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "zeta_-",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "zeta_+",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "delta_-",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "delta_+",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "t_r_-",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "t_r_+",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 20
+      },
+      {
+        "label": "corner_strict_lift",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 23
+      },
+      {
+        "label": "corner_contact_zeta_0",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 24
+      },
+      {
+        "label": "corner_contact_zeta_1/200",
+        "valid": true,
+        "wall_contacts": 13,
+        "pair_contacts": 23
+      }
+    ],
+    "motion_tamper_lift_rejected": true,
+    "motion_tamper_wall_rejected": true,
+    "rivals_all_5_valid": true,
+    "rivals_detail": [
+      {
+        "trial": 26278,
+        "L": "4.67553019184304",
+        "valid": true,
+        "above_bidwell_L": true
+      },
+      {
+        "trial": 17047,
+        "L": "4.67764834318853",
+        "valid": true,
+        "above_bidwell_L": true
+      },
+      {
+        "trial": 20811,
+        "L": "4.67764830117497",
+        "valid": true,
+        "above_bidwell_L": true
+      },
+      {
+        "trial": 10134,
+        "L": "4.67764829973889",
+        "valid": true,
+        "above_bidwell_L": true
+      },
+      {
+        "trial": 7137,
+        "L": "4.67764830108809",
+        "valid": true,
+        "above_bidwell_L": true
+      }
+    ]
+  },
+  "cover_23_and_orbits": {
+    "cover_exact": {
+      "covered": true,
+      "num_cells": 23,
+      "critical_x_count": 11,
+      "strips_checked": 10
+    },
+    "inner_7_diam_lt_1": true,
+    "six_inner_7_disks_lt_half_at_1767": true,
+    "outer_4_corners_cap1_exact": true,
+    "outer_12_sides_cap1_exact": true,
+    "six_center_feasible_example_valid": true,
+    "orbit_counts_by_m": {
+      "1": 3,
+      "2": 54,
+      "3": 599,
+      "4": 2589,
+      "5": 4961
+    },
+    "total_masks": 8206,
+    "cert_masks_exact_match": true
+  },
+  "stress_stability_completion": {
+    "multipliers_in_stated_boxes": true,
+    "hessian_1d_bounds_512_radian_bins": true,
+    "max_Xpp_certified": -0.7546318119491506,
+    "max_Ypp_certified": -1.77973490149107,
+    "hessian_entry_bounds_ok": true,
+    "scaled_diag_dominance_plus_003I": true,
+    "sdd_slacks": [
+      0.004,
+      0.03393,
+      0.05128,
+      0.20165
+    ],
+    "wide_D_a_hi": 12744,
+    "wide_D_tan_le_12744": true,
+    "wide_D_trig_ok": true,
+    "wide_G_stability_ok": true,
+    "wide_125_axes_checked": 125,
+    "wide_min_axis_margin": 0.0032232742930139303,
+    "wide_all_125_axes_rejected": true,
+    "wide_all_5_eta_margins_ok": true,
+    "exact_bidwell_witness_inside_boxes17": true,
+    "exact_bidwell_witness_inside_boxeswide": true,
+    "completion_max_lift_ok": true,
+    "completion_max_lift_bounds": [
+      0.0021941632722258437,
+      0.0021941690217567827
+    ],
+    "completion_yE_at_12_lt_2195": true,
+    "completion_yE_at_12_hi": 2.191344794511827
+  }
+}

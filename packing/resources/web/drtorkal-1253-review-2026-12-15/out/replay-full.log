@@ -1,0 +1,258 @@
+=== check_files.py ===
+58 file digests match SHA256SUMS
+=== verify.py (full) ===
+Full producer replay 2026-12-15T10:33:45.973703+00:00
+Darwin 25.5.0 arm64 CPython 3.14.7
+> g++ --version
+Apple clang version 21.0.0 (clang-2100.1.1.101)
+Target: arm64-apple-darwin25.5.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+  0.363 s
+> g++ -dumpmachine
+arm64-apple-darwin25.5.0
+  0.051 s
+> python -B endpoint.py
+Root box radius 1e-11, contraction factor below 5.409e-10
+Root box radius 1e-55, contraction factor below 5.409e-54
+Inner box < H-255 box < outer box, by strict inclusion.
+a 0.36204389331432338345362197873994416421829324303674
+b 0.33094867472273991042980853328291563417467200399969
+L 4.6755300936045509516341112704831466487671438550159
+  0.077 s
+> python -B identities.py
+Endpoint derivatives, tangent-point identities and construction contacts agree.
+  0.203 s
+> python -B exact_side.py
+Elimination and root isolation passed.
+Mod 7 both polynomials have distinct factors of degrees [18]
+Mod 37 both polynomials have distinct factors of degrees [2, 5, 11]
+Mod 109 both polynomials have distinct factors of degrees [1, 17]
+  0.415 s
+> python -B upper/check.py --controls
+Exact upper witness at Bidwell's side, 17 unit squares
+68 walls checked, 15 at equality
+136 pairs checked, 24 at equality
+Rejected mutated witness: wall violation at a
+Rejected mutated witness: overlapping pair ab
+  6.763 s
+> python -B stress/check.py
+Endpoint multipliers [0.0830649355, 0.0830649698] [0.2917451055, 0.2917451245] [0.2713333003, 0.2713333415] [0.7074230952, 0.7074231687]
+Transverse and stack bounds OK
+Other signed axes rejected 124 worst upper bound -0.007810885413304257
+Wall-refined horizontal axis rejected
+  0.164 s
+> python -B competitors/family_check.py
+164 strict inequalities checked, smallest gap > 0.03946.
+25 pairs and 15 wall inequalities handled analytically in family.md.
+Both free centers confined to the southwest window with 102 rectangles.
+  0.563 s
+> python -B motions.py
+16 exact packings at L, 1088 wall tests, 2176 pair tests
+Rejected invalid motion, overlapping pair aR
+Rejected invalid motion, wall violation at R
+  18.678 s
+> python -B global/patterns.py
+1 1 3
+2 3 54
+3 20 599
+4 77 2589
+5 246 4961
+total 8206
+  0.126 s
+1024 subintervals. Scaled dominance margins 0.004 0.03393 0.05128 0.20165
+Quadratic and linear stability constants passed.
+Curvature and stability constants passed in 1.631 s
+Trial 26278, L = 4.67553019184304, >30 degrees = 7, minimum certified clearance 5e-12
+  refused side 1
+  refused coincident centers
+Trial 17047, L = 4.67764834318853, >30 degrees = 6, minimum certified clearance 5e-12
+  refused side 1
+  refused coincident centers
+Trial 20811, L = 4.67764830117497, >30 degrees = 7, minimum certified clearance 5.01e-12
+  refused side 1
+  refused coincident centers
+Trial 10134, L = 4.67764829973889, >30 degrees = 8, minimum certified clearance 5.01e-12
+  refused side 1
+  refused coincident centers
+Trial 7137, L = 4.67764830108809, >30 degrees = 9, minimum certified clearance 5e-12
+  refused side 1
+  refused coincident centers
+> python -B global/patterns.py --list
+  0.231 s
+All outer orbits and inner assignments covered.
+  refused dropped mask
+  refused duplicated mask
+Rivals, enumeration and trace structure passed in 2.681 s
+> g++ -std=c++14 -O3 -Wall -Wextra -pedantic global/six.cpp -o <temp>/six.exe
+  5.867 s
+> <temp>/six.exe
+  11.863 s
+six 4 rows, SHA256 361cbd6a1720151df6f454c4a5752bc2391e56abdd07a8ad105bead7b1bef671
+  refused six omitted first record
+  refused six altered bound
+> <temp>/six.exe --control
+  7.043 s
+667 nodes excluded. Feasible side 1.768 unresolved as required.
+> g++ -std=c++14 -O3 -Wall -Wextra -pedantic sieve/uniform.cpp -o <temp>/uniform.exe
+sieve/uniform.cpp:310:23: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  310 |         if(!ruled_out(move(child),mask,depth+1,nodes))return false;
+      |                       ^
+      |                       std::
+1 warning generated.
+  4.699 s
+> <temp>/uniform.exe --constants
+  0.507 s
+K=8 all wall, direction and separation bounds passed.
+K=16 all wall, direction and separation bounds passed.
+K=32 all wall, direction and separation bounds passed.
+K=64 all wall, direction and separation bounds passed.
+K=128 all wall, direction and separation bounds passed.
+  refused unsafe wall
+  refused excess separation cost
+> <temp>/uniform.exe
+1111111111111111 1000000     15 nodes  empty
+1011111111111111 1000010      9 nodes  empty
+1011111111111111 1000001     17 nodes  empty
+1011111111111111 0010010    205 nodes  empty
+1101111111111111 1000010      9 nodes  empty
+1011101111111111 0110010     32 nodes  forwarded
+1011110111111111 0110010    164 nodes  forwarded
+1011111110111111 1001001     13 nodes  empty
+1011111110111111 1000110      9 nodes  empty
+1011111111011111 1001001      9 nodes  empty
+1011111111011111 1000110      7 nodes  empty
+1011111111011111 0011010     30 nodes  forwarded
+1011111111101111 1001001      9 nodes  empty
+1011111111101111 0011010     40 nodes  forwarded
+1101110111111111 1100010      7 nodes  empty
+1101111111011111 1001001      9 nodes  empty
+1101111111011111 0100101     13 nodes  forwarded
+Pattern 1000
+Pattern 2000
+1011110111011111 0111010     55 nodes  forwarded
+Pattern 3000
+1011110111101111 0111010     47 nodes  empty
+1101110111011111 0111010    617 nodes  empty
+Pattern 4000
+Pattern 5000
+Pattern 6000
+Pattern 7000
+Pattern 8000
+Inner  Input   K=8  K=16  K=32  K=64  Tree
+   1      3     3     3     1     1     0 
+   2     54    54    41    14     4     0 
+   3    599   582   322   104    12     5 
+   4   2589  2260   326    49     3     1 
+   5   4961  2316    51    10     0     0 
+8206 inputs, 1316 tree nodes
+  53.718 s
+uniform 8206 rows, SHA256 95231cee508dcd0120f0c3d1e4644719dc11158ccd8950a09f9407977a84a900
+  refused uniform omitted first record
+  refused uniform altered bound
+> g++ -std=c++14 -O3 -Wall -Wextra -pedantic sieve/adaptive.cpp -o <temp>/adaptive.exe
+sieve/adaptive.cpp:129:26: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  129 |             if(!excluded(move(t),depth+1)) return false;
+      |                          ^
+      |                          std::
+sieve/adaptive.cpp:142:28: warning: unqualified call to 'std::move' [-Wunqualified-std-cast-call]
+  142 |         bool ok=q.excluded(move(s),0);
+      |                            ^
+      |                            std::
+2 warnings generated.
+  3.499 s
+> <temp>/adaptive.exe
+  38.545 s
+adaptive 5 rows, SHA256 41409a58d88029f01c88d1acbf3fa727849f5b4f4f90ff5651229f50f3be03f8
+  refused adaptive omitted first record
+  refused adaptive altered bound
+> g++ -std=c++14 -O3 -Wall -Wextra -pedantic capture/bidwell.cpp -o <temp>/bidwell.exe
+  1.800 s
+> <temp>/bidwell.exe
+Empty 000
+Branch 0010000 captured with error at most 11475/100000
+Empty 0010001
+Empty 0010010
+Empty 0010011
+Branch 0010100 captured with error at most 12796/100000
+Empty 0010101
+Branch 0010110 captured with error at most 8352/100000
+Empty 0010111
+Empty 00110
+Empty 00111
+Empty 010
+Empty 01100
+Empty 011010
+Empty 011011
+Empty 0111
+Empty 1000
+Empty 1001
+Empty 101
+Empty 1100
+Empty 1101
+Empty 111
+19 empty leaves, 3 captured, maximum error 12796/100000
+  2.640 s
+capture 23 rows, SHA256 a876c0c0506afe4d1ba57b783fa435e934b06c608f5df122676feff09cba1039
+  refused capture omitted first record
+  refused capture altered bound
+8,205 whole patterns excluded. Bidwell mask captured.
+> g++ -std=c++14 -O3 -Wall -Wextra -pedantic regions/reduce.cpp -o <temp>/reduce.exe
+  2.927 s
+> <temp>/reduce.exe 17
+depth 2, branch 0 eliminated at stage 0
+depth 3, branch 2 survives
+depth 3, branch 3 eliminated at stage 0
+depth 3, branch 4 eliminated at stage 1
+depth 3, branch 5 eliminated at stage 2
+depth 3, branch 6 eliminated at stage 0
+depth 3, branch 7 eliminated at stage 0
+1 survivor(s) after 147 sweeps. Run bridge.py on stdout.
+  4.720 s
+> python -B regions/bridge.py regions/boxes17.txt
+All 19 directed separations forced. Minimum margin 0.027998033831662925
+Slide ranges checked.
+Angle, transverse and wall conditions hold.
+  0.072 s
+  refused 17 B angle allowed to reach zero
+  refused 17 G angle allowed to reach zero
+> <temp>/reduce.exe 16
+depth 1, branch 0 survives
+depth 1, branch 1 eliminated at stage 5
+1 survivor(s) after 115 sweeps. Run bridge.py on stdout.
+  1.479 s
+> python -B regions/bridge.py regions/boxes16.txt
+All 19 directed separations forced. Minimum margin 0.0242835373885326
+Slide ranges checked.
+Angle, transverse and wall conditions hold.
+  0.052 s
+  refused 16 B angle allowed to reach zero
+  refused 16 G angle allowed to reach zero
+> <temp>/reduce.exe wide
+depth 2, branch 0 eliminated at stage 0
+depth 3, branch 2 survives
+depth 3, branch 3 eliminated at stage 0
+depth 3, branch 4 eliminated at stage 0
+depth 3, branch 5 eliminated at stage 1
+depth 3, branch 6 eliminated at stage 0
+depth 3, branch 7 eliminated at stage 0
+1 survivor(s) after 168 sweeps. Run bridge.py on stdout.
+  12.647 s
+> python -B regions/bridge.py regions/boxeswide.txt --wide
+All 19 directed separations forced. Minimum margin 0.0032232742930139303
+Separation and transverse hypotheses hold through side 4.676.
+  0.059 s
+All 19 directed separations forced. Minimum margin 0.0032232742930139303
+Separation and transverse hypotheses hold through side 4.676.
+Wide table fixes handedness, quarter turn and all 17 labels.
+  refused wide B angle allowed to reach zero
+  refused barrier B angle allowed to reach zero
+  refused wide G angle allowed to reach zero
+  refused barrier G angle allowed to reach zero
+Full finite replay passed. The written argument needs separate review.
+Elapsed 185.192 s
+real 185.28
+user 74.96
+sys 3.29
+=== post-replay check_files.py ===
+58 file digests match SHA256SUMS

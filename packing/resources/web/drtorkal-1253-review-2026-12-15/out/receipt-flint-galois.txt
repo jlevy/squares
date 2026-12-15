@@ -1,0 +1,9 @@
+python-flint version: 0.9.0
+S(Y) Z[x] content: 1 num_factors: 1 degs: [(18, 1)]
+  mod 7: degs=[18] sqfree=True
+  mod 37: degs=[2, 5, 11] sqfree=True
+  mod 109: degs=[1, 17] sqfree=True
+P(X) Z[x] content: 1 num_factors: 1 degs: [(18, 1)]
+  mod 7: degs=[18] sqfree=True
+  mod 37: degs=[2, 5, 11] sqfree=True
+  mod 109: degs=[1, 17] sqfree=True

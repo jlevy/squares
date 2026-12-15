@@ -1,0 +1,107 @@
+Blind Stage 4 Review Findings — Issue #1253 (DrTorkal, s(17) = L and Six-Ball of Optima)
+Date: 2026-12-15 UTC
+Lane: r1253 (Gemini, tbd-strong-max, maximum reasoning; distinct AI family from producer GPT-6.3 Astra)
+Worktree base: b7722c1bcd
+Plan freeze commit: 3b0573b2cefbe0fc94450052af5f658f27ca6d5c
+Checker freeze commit: d79fd73b79d03bd3e8810a7f1c2b33b84725780c
+
+Archive Custody & Integrity:
+- ZIP: DrTorkal-s17-submission.zip (542,843 bytes)
+- ZIP SHA-256: 03638301510bde0e510347405dfdab6f906c418787c36148c692ef9496280314 (MATCHES issue #1253)
+- Git bundle: DrTorkal-s17.bundle (SHA-256 e526e970b0737e2ab269a67e73c52c31ac3c4af3827d21f06e4295fe7374c919)
+- Recovered Git commit: a4f58d0e69674085e8bf45e6e01d1c2432b54863 (MATCHES issue #1253)
+- Tree parity: source/ is byte-for-byte identical to recovered bundle commit.
+- Internal manifest: 58/58 file digests match source/SHA256SUMS before and after replay.
+- Licence: NO LICENCE SPECIFIED (START-HERE.md:9, CREDITS.md:58). Zero third-party files retained in Git.
+
+Separate Claim Verdicts:
+1. Claim G (Gal(S(Y)/Q) = S_18, no radical expression for L):
+   VERDICT: CONFIRMED (independently re-implemented clean-room + cross-checked with python-flint 0.9.0; 0 defects).
+   Recommended rungs: V3/C3 (independently re-implemented, clean-room). Significance: S2.
+   Evidence:
+   - Blind Commit-2 cleanroom_galois_s18.py (before downloading ZIP) proved irreducibility over Q,
+     unique root in (4.67, 4.68) matching H-255 resultant, and Frobenius cycle types (18) mod 7,
+     (2, 5, 11) mod 37 (55th power = transposition), and (1, 17) mod 109 (2-transitive => primitive)
+     => Gal = S_18 by Jordan's elementary lemma.
+   - Confirmed exact polynomial match between n-017.md, exact_side.py, and upper/witness.json.
+   - Cross-checked with python-flint 0.9.0 fmpz_poly.factor() and nmod_poly.factor() at p=7,37,109.
+
+2. Main Claim E (s(17) = L, proposed simplification of T-153):
+   VERDICT: NO BLOCKING DEFECT FOUND; COMPLETE PRODUCER REPLAY PASSED (185.2 s wall, 75.0 s user CPU,
+   byte-identical across all 7 certificate/region files on arm64 Apple Clang 21 vs Windows MinGW GCC 6.3.0);
+   HELD PENDING INDEPENDENT RE-IMPLEMENTATION OF C++ POLYGON KERNEL (Finding F1 / W1) BEFORE MOVING
+   n-017.md's VERIFIED LANE FROM open TO proved.
+   Recommended registration: Register as a simplification entry at V0/C1 (or V3/C3 reproduced with
+   producer's code if owner accepts producer-code replay + full line-by-line C++ audit; review recommends
+   holding verified status on W1, matching #1227's conservative standard for S5 optimality).
+   Significance: S4 (as a dramatic simplification of already-reported T-153/T-154 reducing compute from
+   ~1,273-2,347 CPU-hours to ~1.25 CPU-minutes; S5 if it becomes the first confirmed proof settling open n=17).
+   What was independently decided in clean-room code:
+   - Upper witness upper/witness.json in exact Q[t]/(p(t)): 68 walls (15 exact contacts), 136 pairs
+     (24 exact contacts), 2 tamper controls (-10^-60) rejected.
+   - 23-cell cover at U = 4.676: exact strip-sweep coverage of [0.5, 4.176]^2, exact capacity <= 1 for
+     all 4 corners, 12 side cells, and 7 inner cells (at both D=0.883 and D=0.8835), exact 6-center
+     feasible example at 5*sqrt(2)/4 in Q(sqrt(2)), and exact 8,206-mask orbit census {1:3, 2:54,
+     3:599, 4:2589, 5:4961} matching certificates/uniform.txt 100%.
+   - Analytic four-angle proof (stress/README.md §§2-5): all hand arguments re-derived line-by-line
+     (stacks, corner supports, P/Q sliders, elementary transfer lemma, 5 pair applications, strict
+     concavity, equality rigidity); multipliers, 512-bin 1D bounds, Hessian entry bounds, scaled
+     diagonal dominance of H + 0.03I, 125 competing signed normals on boxeswide.txt (min margin 0.003223),
+     and exact Bidwell witness containment inside boxes17.txt and boxeswide.txt all independently certified.
+   - Clean-room exact-rational polygon re-implementation independently reproduced six.cpp omitted-0 in 3 nodes.
+   - Full line-by-line audit of all 8 C++ files (~1,000 LOC) found zero soundness, overflow, rounding,
+     or split-boundary bugs.
+   What remains reproduced with producer's code only (F1 / W1):
+   - Bulk C++ executions: six.cpp omitted-1 & 3 (664 nodes), uniform.cpp (8,206 masks, 1,316 tree nodes),
+     adaptive.cpp (5 masks, 1,627 nodes), capture/bidwell.cpp (19 empty + 3 captured leaves), and
+     regions/reduce.cpp (boxes17, boxes16, boxeswide).
+
+3. Claim C (Complete classification of optima & closed six-ball D^6 modulo relabeling and D_4):
+   VERDICT:
+   - Conditional Claim C (given the 13 fixed squares and 3 slide lines of the local rigidity theorem):
+     CONFIRMED (independently re-implemented + full hand proof audit; 0 defects).
+     Clean-room receipts certify all 164 strict inequalities (min gap 0.039469 at F_G), 102 open-unit-disk
+     covering rectangles, exact corner-lift boundary tau = tan(|phi|) * max(0, rho + cos(phi) - 1),
+     maximum extra corner lift in (0.002194163, 0.002194170), all 16 exact algebraic motion examples
+     + 2 tamper controls in Q[t]/(p(t)); all 25 pairs + 15 walls hand arguments, trivial stabilizer in
+     D_4 x S_17, and the radial homeomorphism onto D^6 re-derived and verified without defect.
+   - Unconditional global Claim C (all optima at S = L): inherits F1/W1 dependency on global exclusion
+     & capture (s(17) = L).
+   Recommended rungs: V0/C1 (global, pending W1) with conditional component independently confirmed at V3/C3.
+   Significance: S3 (novel exact global classification & topology of the optimal packing space at n=17).
+
+4. Claim D (560(S - L) steep-tilt stability on [L, 4.676] & exchange barrier):
+   VERDICT: NO BLOCKING DEFECT FOUND; analytic derivation and interval bounds (all 125 axes, all 5 eta
+   margins, D row tan(t/2) <= 12744/32768, G row partial_g J_L > 0.34, discrete handedness/quarter-turn/
+   label invariants) independently certified conditional on boxeswide.txt; global universality for all
+   packings at S in [L, 4.676] inherits F1/W1 dependency on the C++ global exclusion, capture, and wide
+   reduction. Minor script omission F3 noted (D upper angle bound 12744/32768 not asserted by bridge.py
+   or corollaries.py, though true in boxeswide.txt).
+   Recommended rungs: V0/C1 (global, pending W1; or V3/C3 reproduced with producer's code alongside Main E).
+   Significance: S3 (quantitative stability and reconfiguration barrier through S = 4.676).
+
+Findings Summary:
+- F1 (MAJOR): Bulk C++ executions (six, uniform, adaptive, capture, reduce) were read line-by-line
+  and replayed byte-for-byte with producer's code, with only six.cpp omitted-0 (3 nodes) independently
+  re-implemented. Independent re-implementation W1 (~300 LOC polygon kernel) recommended before
+  admitting s(17) = L (and global C, D) to V3/C3 verified status.
+- F2 (MAJOR): No licence specified in submission (START-HERE.md:9, CREDITS.md:58); zero source/data
+  files copied into Git. Author should specify an open licence if source retention is desired.
+- F3 (MINOR): regions/bridge.py and corollaries.py do not assert D's upper angle bound b <= 12744
+  used by stress/stability.md:75-76 (checked independently: boxeswide.txt has D b=12744, valid).
+- F4 (MINOR): 3 Clang -Wunqualified-std-cast-call warnings for unqualified move() in sieve/uniform.cpp:310
+  and sieve/adaptive.cpp:129,142.
+- F5 (MINOR): int32_t headroom in sieve/uniform.cpp:200,221 reaches ~1.98e9 vs sentinel 2.09e9 (sound
+  at current scales, tight); stress/README.md:186 writes T_ff < -.83 strictly while corollaries.py:66
+  checks <= -.83 (strict inequality verified via max Y'' <= -1.6634).
+- F6 (NOTE): Claim C splits cleanly into an independently confirmed conditional theorem and a global
+  corollary depending on s(17) = L (F1).
+- F7 (NOTE): Claim D analytic/interval steps independently confirmed on boxeswide.txt; global scope
+  inherits F1.
+- F8 (NOTE): Pseudonym credit requested ("DrTorkal"; GitHub profile shows Ian Tillman); full AI
+  disclosure (GPT-6.3 Astra, zero human audit); cross-family reviewer independence (Gemini vs OpenAI);
+  no human oversight record.
+- F9 (NOTE): Dramatic simplification vs T-153 (~185 s wall / 75 s CPU vs ~1,273-2,347 CPU-hours) and
+  independent of T-153/T-154 certificates; makes no priority claim.
+- F10 (NOTE): Comment 1 on #1253 by Joost de Winter is a separate n=10 reconfiguration note (out of
+  scope for DrTorkal's n=17 claims; track separately during intake).
