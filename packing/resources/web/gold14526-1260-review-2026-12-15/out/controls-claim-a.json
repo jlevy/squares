@@ -1,0 +1,52 @@
+{
+  "K1_99_100": {
+    "refused": true,
+    "status": "FAIL",
+    "nodes": 2671,
+    "wall_s": 0.302
+  },
+  "K1_998_1000": {
+    "refused": true,
+    "status": "FAIL",
+    "nodes": 670,
+    "wall_s": 0.011,
+    "exact_corner_capture_float": 0.9990068699415859,
+    "exact_corner_lt_1": true
+  },
+  "K2_open_side_plus_0.005": {
+    "refused": true,
+    "status": "FAIL",
+    "nodes": 589234,
+    "wall_s": 0.221
+  },
+  "K2_open_side_plus_0.001": {
+    "refused": true,
+    "status": "FAIL",
+    "nodes": 1124150,
+    "wall_s": 0.379
+  },
+  "K3_drop_max_mass_rect": {
+    "dropped_index": 72,
+    "dropped_mass_float": 0.15050871470055,
+    "refused": true,
+    "status": "FAIL",
+    "nodes": 7020006,
+    "wall_s": 2.185
+  },
+  "K4_mass_boundary_ge_28": {
+    "refused": true,
+    "errors": [
+      "MASS_CONFLICT:row=1",
+      "MASS_CONFLICT:row=1",
+      "MASS_CONFLICT:row=1",
+      "MASS_CONFLICT:row=1",
+      "MASS_CONFLICT:row=1",
+      "MASS_CONFLICT:row=1",
+      "MASS_CONFLICT:row=1",
+      "MASS_CONFLICT:row=1",
+      "TOTAL_MASS_GE_N"
+    ],
+    "total_mass_float": 28.0001707602344
+  },
+  "all_negative_controls_refused": true
+}

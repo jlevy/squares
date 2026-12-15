@@ -1,0 +1,49 @@
+=== lower/rebuild.py ===
+PASS: complete weighted table reconstructed from Hosono's rectangle data
+real 0.23
+user 0.19
+sys 0.01
+EXIT=0
+=== lower/controls.py ===
+PASS: rejected duplicated rectangle
+PASS: rejected excessive total mass
+PASS: unresolved after reducing the masses by 1 percent
+real 3.56
+user 0.78
+sys 0.58
+EXIT=0
+=== local.py ===
+PASS: 28 unit squares, 112 walls, 378 pairs, 52 pair contacts
+L^6-24L^5+212L^4-812L^3+1025L^2+882L-1615 = 0
+s(28) <= L < 5.8244446166740592969586287588483810199039013470552914501064926613734404
+PASS: Y >= 0, all 168 signed unit rows, residual L1 <= 10^-6
+PASS: isolated for |dx|, |dy| <= 22/1000, |tan(delta)| <= 22/1000 (19 rounds)
+PASS: isolated for |dx|, |dy| <= 30/1000, |tan(delta)| <= 20/1000 (11 rounds)
+PASS: isolated for |dx|, |dy| <= 35/1000, |tan(delta)| <= 15/1000 (5 rounds)
+PASS: isolated for |dx|, |dy| <= 40/1000, |tan(delta)| <= 5/1000 (3 rounds)
+PASS: isolated for |dx|, |dy| <= 10/1000, |tan(delta)| <= 25/1000 (10 rounds)
+real 2.29
+user 0.89
+sys 0.02
+EXIT=0
+=== unique28.py ===
+PASS: 28 unit squares, 112 walls, 378 pairs, 52 pair contacts
+L^6-24L^5+212L^4-812L^3+1025L^2+882L-1615 = 0
+s(28) <= L < 5.8244446166740592969586287588483810199039013470552914501064926613734404
+PASS: equality-case disk cover, 110 cells, and the lower corner of C_1.
+real 1.20
+user 0.30
+sys 0.01
+EXIT=0
+=== search/check.py ===
+search/gen.rational verified
+search/c2.rational verified
+search/c4.rational verified
+real 0.94
+user 0.25
+sys 0.01
+EXIT=0
+=== Byte-for-byte check: local.py vs local.log ===
+MATCH: local.log exact
+=== Byte-for-byte check: unique28.py vs unique.log ===
+MATCH: unique.log exact

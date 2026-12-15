@@ -1,0 +1,151 @@
+================================================================================
+FROZEN STAGE 4 BLIND MATHEMATICAL & COMPUTATIONAL REVIEW FINDINGS
+Issue #1260 (Gold14526): s(28) > 35913/6250 = 5.74608 and Ellsworth local isolation
+Date: 2026-12-15 UTC
+Reviewer: Gemini, tbd-strong-max, maximum reasoning (lane r1260)
+Baseline: main @ 9571c6cbfa
+Commit 1 (plan):     8d9518746417205b7835e2ca4493a6bd889fa560
+Commit 2 (checkers): 6cfbcea2ff80807de6e5fcc567147832f438d0bb
+================================================================================
+
+1. VERDICTS (SEPARATE FOR EACH CLAIM)
+
+- Claim A — Unrestricted lower bound s(28) > 35913/6250 = 5.74608:
+  CONFIRMED WITHOUT MATHEMATICAL OR COMPUTATIONAL GAP.
+  Independently re-implemented clean-room in exact Fraction + signed __int128 C++17
+  before downloading or reading any producer source code; unmodified Commit-2 frozen
+  verifier passed the entire continuous pose domain (4,096 intervals, 242,661,643
+  nodes, 121,240,921 leaves, 183,897 infeasible-pruned, max depth 46, 288.0 s wall,
+  1,259.5 s CPU) and refused every negative/tamper control (K1-K4). Post-clean-room
+  line-by-line audit of all producer C++/Python code found zero soundness or overflow
+  defects, and isolated offline replays reproduced lower/replay.txt (both normal and
+  full --sanitize UBSan, 124,635,773 nodes) and lower/crosscheck.log (130,163,530
+  nodes) byte-for-byte.
+
+- Claim B — Local isolation of David Ellsworth's n = 28 packing at fixed side L*:
+  CONFIRMED WITHOUT MATHEMATICAL OR COMPUTATIONAL GAP.
+  Independently re-derived all geometric, separating-axis persistence, material-point
+  rotation, parallel-contact owner-max, and lambda-contraction inequalities in
+  local-proof.md (zero tail-to-zero gap). Clean-room exact RInterval/Fraction
+  verification (before reading local.py or exact28.py) reconstructed all 28 poses to
+  < 7e-66 width, verified agreement with Ellsworth's minimal polynomial
+  s^6 - 24s^5 + 212s^4 - 812s^3 + 1025s^2 + 882s - 1615 = 0 and identity with
+  W-known-best-n028 (max center diff 5.18e-58), verified 112 wall tests and 378 pair
+  tests, enumerated all 116 exact contact rows (40 wall + 76 pair, worst non-tight
+  axis gap -0.136529 < -0.136), confirmed all 168 x 116 nonnegative integer
+  multipliers in dual.json with worst exact row L1 residual 6.970e-11 <= 1e-6,
+  verified all five claimed neighbourhoods in exact Fraction arithmetic matching
+  every round count (19, 11, 5, 3, 10), and refused all four K6 negative controls.
+  Isolated offline replay of local.py reproduced local.log byte-for-byte.
+
+2. CUSTODY & PROVENANCE RECEIPTS
+
+- squares28-proof.zip: HTTP 200, 200,854 bytes,
+  SHA-256 = 57a3a0b09ea1de3113eb4d18f977b99ef7b0db490d2c07545cdbcac1de083415
+  (exact match to issue #1260). Safe archive: 39 members, 0 symlinks, 0 path
+  traversals, all 39 lines of n28/SHA256SUMS pass.
+- squares28.pdf: HTTP 200, 842,883 bytes,
+  SHA-256 = c85f3d047d9e3463004f8cd30a3c82c4699e8a4f0e897a41b63092d1fcb6e83d
+  (no SHA-256 declared in issue #1260).
+- n28/lower/rectangles.txt: 174,297 bytes,
+  SHA-256 = b4356e88712c71b77677a7bf20fa42c3714c05d900059d95c72734547bac2dc9
+  (exact match to issue #1260).
+- n28/lower/hosono.json.gz (decompressed):
+  SHA-256 = a2e47a39e310c695fafeb8d1c744f930a561b3be7d71bbdb359e362eaebacb8d,
+  exact match to this repository's archived T-192 candidate.json
+  (packing/resources/web/wand125-continuous-n28-2026-10-15/.../candidate.json).
+- Licence: n28/lower/LICENSE-Hosono.txt covers Hosono's MIT input data; no licence
+  file covers Gold14526's newly authored code/data files. Both attachments are
+  hosted only as GitHub user attachments (no pinned public Git repository).
+
+3. FRONTIER COMPARISON (n = 28)
+
+- Claim A lower bound:        35913/6250          = 5.74608
+- main verified (T-142):      2297/400            = 5.7425      (gain +0.00358 = +179/50000)
+- main reported (T-388):      11490681/2000000    = 5.7453405   (gain +0.0007395 = +1479/2000000)
+- Hosono T-192 (reported):    1149/200            = 5.745       (gain +0.00108 = +27/25000)
+- de Winter #1246 B28_5.74559: 574559/100000      = 5.74559     (gain +0.00049 = +49/100000)
+- Upper bound (Ellsworth L*): 5.824444616674059... (remaining gap ~0.0783646)
+
+4. CLEAN-ROOM MEASUREMENTS & CONTROLS (BEFORE READING PRODUCER SOURCE)
+
+- Premises (out/premises-and-probe.json):
+  * 3,074 input rows -> 7,068 distinct D4 images, 0 mass conflicts, D4-invariant.
+  * Exact total mass = 34999969507101/1250000000000 = 27.9999756056808 < 28
+    (margin below 28 = 30492899/1250000000000 = 2.43943192e-5).
+  * Exact Fraction probe (K5): 138 poses evaluated, 0 below 1; least exact capture
+    found = 50050444385851/50000000000000 = 1.00100888771702 at corner (5.24554, 5.24554, t=0).
+- Clean-room C++17 __int128 whole-board verifier (unmodified Commit-2 r1260_cover.cpp):
+  * Initial diagnostic run at 96 intervals (out/cleanroom-cover.json): hit MAX_DEPTH=48
+    at tight right-wall box (dx~3e-6, lb=0.99999909, exact center capture 1.0000756);
+    11,962,375 nodes, 4.57 s wall, 17.73 s CPU.
+  * Full deciding run at 4,096 intervals (out/cleanroom-cover-4096.json): PASS,
+    242,661,643 nodes, 121,240,921 leaves, 183,897 pruned infeasible, 1,416,977 angle
+    splits, max depth 46 (< 48), 288.03 s wall, 1,259.50 s CPU.
+- Claim A negative controls (out/controls-claim-a.json, out/controls-claim-a-extra.json):
+  * K1 (99/100 mass scale): REFUSED (FAIL, 2,671 nodes).
+  * K1 (998/1000 sharp mass scale): REFUSED (FAIL, 670 nodes; exact corner capture 0.999007 < 1).
+  * K2 (open side +0.005 and +0.001): REFUSED (FAIL, 589,234 and 1,124,150 nodes).
+  * K3 / K3b (drop max-mass rect overall & in upper-right quadrant): REFUSED (FAIL, 7,020,006 and 6,166,484 nodes).
+  * K4 / K4b (mass boundary >= 28, single-row & orbit-consistent): REFUSED (TOTAL_MASS_GE_N).
+- Claim B clean-room exact verification (out/cleanroom-local.json):
+  * t* and L* isolated to < 7e-66; overlaps Ellsworth's minimal polynomial root.
+  * 112 wall tests PASS (20 active, min slack 0.6409); 378 pair tests PASS (52 active, min slack 0.07975).
+  * Identity vs W-known-best-n028: max center diff 5.18e-58 (reflection/swap).
+  * rational.json exact feasibility PASS at side = L* + 2.632e-75 (checked at 90-digit precision).
+  * 116 exact contact rows (40 wall + 76 pair), worst non-tight axis gap -0.136529 < -0.136.
+  * dual.json: all 168 x 116 = 19,488 entries nonnegative ints; exact RInterval worst row L1 residual = 6.970e-11 <= 1e-6.
+  * All 5 claimed neighbourhoods verified in exact Fraction lambda-contraction:
+    (0.022, 0.022): 19 rounds (final max ratio 0.8319);
+    (0.030, 0.020): 11 rounds (final max ratio 0.8605);
+    (0.035, 0.015): 5 rounds (final max ratio 0.8001);
+    (0.040, 0.005): 3 rounds (final max ratio 0.1740);
+    (0.010, 0.025): 10 rounds (final max ratio 0.8924).
+  * All 4 K6 negative controls (negated multiplier, zeroed dual row, 1e-6 pose perturbation, oversized (0.050, 0.050) box): REFUSED.
+
+5. POST-CLEAN-ROOM ISOLATED OFFLINE PRODUCER REPLAYS (env -i, -EB, fresh copy)
+
+- lower/verify.py -j 4:
+  PASS, 83 slabs, 124,635,773 nodes, 62,317,928 mass leaves, 0 empty leaves, max depth 50.
+  Exact byte-for-byte match to lower/replay.txt. Wall 56.52 s, CPU 198.43 s.
+- lower/verify.py -j 4 --sanitize (UBSan -fsanitize=undefined -fno-sanitize-recover=all):
+  PASS, 124,635,773 nodes, 0 UB findings.
+  Exact byte-for-byte match to lower/replay.txt. Wall 106.44 s, CPU 291.58 s.
+- lower/cross.py lower/rectangles.txt 540000 -j 4:
+  PASS, 60 slabs, 130,163,530 nodes, 65,080,408 leaves.
+  Exact byte-for-byte match to lower/crosscheck.log. Wall 129.25 s, CPU 198.27 s.
+- lower/rebuild.py: PASS (reconstructs rectangles.txt from hosono.json.gz). Wall 0.23 s, CPU 0.20 s.
+- lower/controls.py: PASS (3/3 negative controls refused). Wall 3.56 s, CPU 1.36 s.
+- local.py: PASS, exact byte-for-byte match to local.log. Wall 2.29 s, CPU 0.91 s.
+- unique28.py: PASS (110 cells), exact byte-for-byte match to unique.log. Wall 1.20 s, CPU 0.31 s.
+- search/check.py (gen/c2/c4.rational): PASS (all 3 verified). Wall 0.94 s, CPU 0.26 s.
+
+6. GRADED FINDINGS (0 blocking, 0 major, 0 minor, 7 notes)
+
+- F1 (note): Claim A (s(28) > 35913/6250 = 5.74608) confirmed without gap by blind
+  clean-room __int128 re-implementation and byte-for-byte producer replays (incl. UBSan).
+- F2 (note): Claim B (Ellsworth packing local isolation across all 5 neighbourhoods,
+  incl. 0.030/0.020) confirmed without gap by blind clean-room exact algebraic/interval
+  re-implementation and byte-for-byte local.py replay; does not alter upper bound or
+  global optimality.
+- F3 (note): Custody and licence gaps — LICENSE-Hosono.txt covers only Hosono's MIT input;
+  no licence file covers Gold14526's newly authored files; archive hosted only as GitHub
+  user attachments (not a pinned public Git repo); squares28.pdf digest omitted in issue.
+- F4 (note): Confirmation relation (Claim A) — clean-room r1260_cover.cpp + producer
+  cover.cpp + producer cross.cpp are independent implementations of the same rectangle-
+  measure / half-angle / four-half-plane cut-loss theorem; no method-distinct checker
+  (e.g. sqverify-fast or Brunn-Minkowski octagon) was run.
+- F5 (note): Supplementary archive results (rational.json, restricted28.md + unique28.py,
+  search/*.rational) are sound and verified here; none enters Claim A or Claim B.
+- F6 (note): Bundled README.md and squares28.pdf compare only against T-142 (5.7425) and
+  T-388 (5.7453405); the issue body supplies the comparison against #1246 B28_5.74559 (+0.00049).
+- F7 (note): Distinct AI system family — submission authored by OpenAI ChatGPT/Codex at
+  Gold14526's request; reviewed here by Gemini (tbd-strong-max, maximum reasoning).
+
+7. TOTAL COMPUTE COST
+
+- Deciding clean-room runs + premises/probes + controls + Claim B + all isolated
+  producer replays (incl. full UBSan): ~1,978 CPU-seconds (~0.55 CPU-hours), ~605 s wall.
+- Including 96-interval diagnostic clean-room run and synthetic self-tests:
+  ~1,998 CPU-seconds (~0.56 CPU-hours).
+================================================================================
