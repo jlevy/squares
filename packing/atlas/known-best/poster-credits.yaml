@@ -319,6 +319,12 @@ poster_credits:
             - "T-372"
             - "T-374"
             - "T-375"
+        - category: "optimality"
+          first_date: "2026-12-12"
+          horizon_min_n: 20
+          sources:
+            - "[de Winter s20 claim 2026-12-12]"
+            - "T-397"
 
     - label: "DeVincentis"
       contributor_id: "joe-devincentis"
@@ -332,6 +338,23 @@ poster_credits:
           sources:
             - "[Kingbird]"
           note: "Catalogue improver on n = 54; improvement year is not recorded."
+
+    - label: "DrTorkal"
+      contributor_id: "drtorkal"
+      entity_kind: "handle"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-12-15"
+          horizon_min_n: 17
+          sources:
+            - "[DrTorkal s17 six-ball 2026-12-15]"
+            - "T-417"
+        - category: "optimality"
+          first_date: "2026-12-15"
+          horizon_min_n: 17
+          sources:
+            - "[DrTorkal s17 six-ball 2026-12-15]"
+            - "T-417"
 
     - label: "El Moumni"
       contributor_id: "s-el-moumni"
@@ -484,6 +507,17 @@ poster_credits:
           sources:
             - "[Göbel 1979]"
             - "T-237"
+
+    - label: "Gold14526"
+      contributor_id: "gold14526"
+      entity_kind: "handle"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-12-15"
+          horizon_min_n: 28
+          sources:
+            - "[Gold14526 n28 lower and isolation 2026-12-15]"
+            - "T-422"
 
     - label: "Green"
       contributor_id: "trevor-green"
@@ -1051,6 +1085,12 @@ poster_credits:
             - "[Kleddamag n17 certified bound]"
             - "[Overbeck n17 candidate 2026]"
             - "T-038"
+        - category: "optimality"
+          first_date: "2026-10-12"
+          horizon_min_n: 17
+          sources:
+            - "[Overbeck n17 candidate 2026]"
+            - "T-153"
 
     - label: "Özden"
       entity_kind: "person"
@@ -1289,6 +1329,26 @@ poster_credits:
           sources:
             - "[unnir s12 2026-11-08]"
             - "T-274"
+
+    - label: "Vachharajani"
+      contributor_id: "poojan-vachharajani"
+      entity_kind: "person"
+      aliases:
+        - "Poojan Vachharajani"
+        - "pj-mathematician"
+      credits:
+        - category: "lower_bounds"
+          first_date: "2026-12-15"
+          horizon_min_n: 190
+          sources:
+            - "[Vachharajani s190 Lean 2026-12-15]"
+            - "T-421"
+        - category: "optimality"
+          first_date: "2026-12-15"
+          horizon_min_n: 190
+          sources:
+            - "[Vachharajani s190 Lean 2026-12-15]"
+            - "T-421"
 
     - label: "Vlasenko"
       contributor_id: "andrey-vlasenko"

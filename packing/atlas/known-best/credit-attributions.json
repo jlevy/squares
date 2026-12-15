@@ -800,7 +800,7 @@
         "verified_evidence_ids": ["E-n028-gold14526-1260-lower-cleanroom"],
         "local_paths": ["packing/resources/web/gold14526-1260-review-2026-12-15/README.md","packing/resources/web/gold14526-1260-review-2026-12-15/out/cleanroom-cover-receipt.json","docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md"],
         "primary_urls": ["https://github.com/jlevy/squares/issues/1260"],
-        "bibliography_record": {"key":"[Gold14526 n28 lower and isolation 2026-12-15]","authors":["Gold14526"],"year":2026,"venue":"GitHub","credit":"Gold14526 after Hosono, de Winter, Ellsworth","lineage":"builds-on-project","dated":"2026-12-15"}
+        "bibliography_record": {"key":"[Gold14526 n28 lower and isolation 2026-12-15]","authors":["Gold14526"],"year":2026,"venue":"GitHub","credit":"Gold14526 after Hosono, de Winter, Ellsworth","lineage":"independent","dated":"2026-12-15"}
       }
     ],
     "results": [

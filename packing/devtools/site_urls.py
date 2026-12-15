@@ -399,9 +399,26 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "think-v4me."
         ),
     ),
+    "result/t-045.html": (
+        350_000,
+        (
+            "Broad lower-bound scope history and prepared exact bounds measure 302,367 "
+            "bytes in hosted CI on 15 December 2026 (PR #1268) once Wave 4 registers "
+            "T-417..T-423 and promotes T-397 across its counts, past the 300,000 default "
+            "result ceiling; the ceiling moves to 350,000 as a measured choice, leaving "
+            "47,633 bytes of headroom. Byte measurement only; timing is owed under "
+            "think-v4me."
+        ),
+    ),
     "result/t-058.html": (
-        600_000,
-        "Complete broad scope history and prepared exact bounds measure 509,332 bytes.",
+        650_000,
+        (
+            "Complete broad scope history and prepared exact bounds measure 509,332 bytes; "
+            "hosted CI on 15 December 2026 (PR #1268) measures 602,854 bytes once Wave 4 "
+            "joins its counts, past 600,000, so the ceiling moves to 650,000 as a measured "
+            "choice, leaving 47,146 bytes of headroom. Byte measurement only; timing is owed "
+            "under think-v4me."
+        ),
     ),
     "result/t-046.html": (
         500_000,
@@ -667,7 +684,7 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "result/t-101.html": (
-        375_000,
+        425_000,
         (
             "The exact certificate at 109, its register list there and prepared math "
             "measure 300,939 bytes on 18 November 2026 at PR #1029's db76300d2 (hosted run "
@@ -676,7 +693,10 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "325,000 as a measured choice, room for about nine more such rows. On 7 December "
             "2026, hosted run 47814959378 measures 330,416 bytes once T-363 through T-366 "
             "join the register, past 325,000, so the ceiling moves to 375,000 as a measured "
-            "choice, leaving 44,584 bytes of headroom. A byte measurement only; the page's "
+            "choice, leaving 44,584 bytes of headroom. On 15 December 2026, hosted CI on PR "
+            "#1268 measures 375,752 bytes once Wave 4 joins the register, past 375,000, so "
+            "the ceiling moves to 425,000 as a measured choice, leaving 49,248 bytes of "
+            "headroom. A byte measurement only; the page's "
             "timing is owed under think-v4me."
         ),
     ),

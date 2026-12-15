@@ -7631,7 +7631,7 @@ sources:
     year: 2026
     venue: GitHub
     dated: '2026-12-15'
-    lineage: builds-on-project
+    lineage: independent
     credit: Gold14526 after Hosono, de Winter, Ellsworth
     short_credit: Gold14526 after Hosono et al.
     ai_assistance:

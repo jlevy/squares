@@ -2945,11 +2945,11 @@ def _frontier_rigidity(context: Context) -> str:
     # stronger argument has taken; both lists are per-corpus tripwires (think-93on).
     undetermined = len(SCREEN_EXCLUDED[KNOWN_BEST_CORPUS.label]) + len(UNDETERMINED_BY_MISS)
     not_rigid = KNOWN_BEST_CORPUS.count - len(stronger) - tilings - undetermined
-    _require_text(
-        review,
-        f"assessed: {tilings} locally-rigid, {not_rigid} not-rigid, "
-        f"{undetermined} undetermined, {len(stronger)} left to a stronger argument",
-    )
+    parts = [f"{tilings} locally-rigid", f"{not_rigid} not-rigid"]
+    if undetermined:
+        parts.append(f"{undetermined} undetermined")
+    parts.append(f"{len(stronger)} left to a stronger argument")
+    _require_text(review, "assessed: " + ", ".join(parts))
     _require_text(review, f"left to a stronger argument: n = {list(stronger)}")
     return output + review
 

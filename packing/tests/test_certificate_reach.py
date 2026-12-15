@@ -269,7 +269,7 @@ def test_the_cap_forecloses_solved_tilted_cases_and_the_new_n11_bound() -> None:
     by_cap = {
         row["n"] for row in rows if row["verdict"] == "foreclosed" and row["bound"] == "cap"
     }
-    assert by_cap == {5, 10, 11}
+    assert by_cap == {5, 10, 11, 17}
     for row in rows:
         if row["n"] in {5, 10}:
             assert row["lower"] == pytest.approx(row["upper"])
