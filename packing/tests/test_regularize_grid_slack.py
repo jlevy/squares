@@ -1064,6 +1064,291 @@ def test_move_bound_scales_with_trust_and_settings_validate() -> None:
     assert rep_wide["settings"]["trust"] == 0.9
     with pytest.raises(slack.GridSlackError, match="unknown contact mode"):
         slack.Settings(contact_mode="invalid")
+    with pytest.raises(slack.GridSlackError, match="time limit"):
+        slack.Settings(time_limit=0.0)
+    with pytest.raises(slack.GridSlackError, match="MIP relative gap"):
+        slack.Settings(mip_rel_gap=-0.01)
+    with pytest.raises(slack.GridSlackError, match="retry budget"):
+        slack.Settings(retry_budget=0.0)
+
+
+def test_milp_retry_budget_caps_retries_and_place_falls_back_to_lp(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """HiGHS retries share one wall-clock budget instead of multiplying `time_limit` by 5,
+    a feasible incumbent at timeout (`x is not None`) is kept immediately, and an empty
+    MILP timeout falls back cleanly to an LP-only placement."""
+    from scipy.optimize import OptimizeResult  # noqa: PLC0415
+
+    witness = scattered()
+    frame = slack.same.exact_frame(witness)
+    g = slack.geometry(frame, [])
+    kept = slack.kept_contacts(witness, g).rows
+
+    # 1. Shared retry budget stops after the first call exhausts `retry_budget`.
+    calls: list[dict[str, Any]] = []
+    clock = [0.0]
+
+    def fake_clock() -> float:
+        return clock[0]
+
+    def slow_timeout(*_args: Any, **kwargs: Any) -> OptimizeResult:
+        calls.append(dict(kwargs.get("options") or {}))
+        clock[0] += 5.0
+        return OptimizeResult(status=1, x=None, fun=None, message="Time limit reached.")
+
+    monkeypatch.setattr(slack.time, "perf_counter", fake_clock)
+    monkeypatch.setattr(slack, "milp", slow_timeout)
+    settings = slack.Settings(time_limit=10.0, mip_rel_gap=1e-3, retry_budget=4.0)
+    placed = slack.place(g, kept, settings)
+    assert len(calls) == 1
+    assert calls[0]["mip_rel_gap"] == pytest.approx(1e-3)
+    assert calls[0]["time_limit"] == pytest.approx(4.0)
+    assert placed.status == "placed"
+    assert placed.detail["milp_fallback"] == "lp-only"
+    assert placed.x is not None
+    assert placed.y is not None
+
+    # 2. A feasible incumbent at timeout (`status=1, x is not None`) is accepted without retry.
+    incumbent_calls = 0
+    real_milp = slack.milp
+
+    def timeout_with_incumbent(*args: Any, **kwargs: Any) -> OptimizeResult:
+        nonlocal incumbent_calls
+        incumbent_calls += 1
+        solved = real_milp(*args, **kwargs)
+        return OptimizeResult(
+            status=1,
+            x=solved.x,
+            fun=solved.fun,
+            mip_dual_bound=getattr(solved, "mip_dual_bound", None),
+            message="Time limit reached.",
+        )
+
+    monkeypatch.undo()
+    monkeypatch.setattr(slack, "rational_bound", lambda _n: None)
+    monkeypatch.setattr(slack, "milp", timeout_with_incumbent)
+    view, report = slack.regularize(witness, settings)
+    assert view is not None
+    assert incumbent_calls >= 1
+    assert report["settings"]["mip_rel_gap"] == pytest.approx(1e-3)
+    assert report["settings"]["retry_budget"] == pytest.approx(4.0)
+    _, default_report = slack.regularize(witness, slack.Settings())
+    assert "mip_rel_gap" not in default_report["settings"]
+    assert "retry_budget" not in default_report["settings"]
+
+
+def test_feasible_keeps_sub_1e9_rotation_entries_without_false_infeasibility() -> None:
+    """Two tightly packed squares rotated by ~9.99e-10 rad produce matrix coefficients just
+    below HiGHS's default `1e-9` `small_matrix_value` cutoff; `feasible` must pass
+    `small_matrix_value = 1e-12` so HiGHS does not drop them and report false infeasibility."""
+    t = Fraction(49, 10**11)
+    c, s = (1 - t * t) / (1 + t * t), 2 * t / (1 + t * t)
+    assert 0 < float(s) < 1e-9
+    # Place square 2 exactly tangent along square 1's rotated y-axis normal `(-s, c)`,
+    # shifted along x by 1 so the dropped `s * dx` term creates a ~1e-9 phantom violation.
+    x1, y1 = Fraction(6, 10), Fraction(6, 10)
+    x2 = x1 + c - s
+    y2 = y1 + s + c
+    witness = _basis_witness([(x1, y1, c, s), (x2, y2, c, s)], side="3")
+    frame = slack.same.exact_frame(witness)
+    g = slack.geometry(frame, [], freeze=True)
+    kept = slack.kept_contacts(witness, g).rows
+    assert slack.feasible(g, kept, slack.TRUST) is True
+
+
+def test_choose_snaps_bisects_large_near_axis_sets_with_fewer_lp_calls(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """When more than `SNAP_BISECT_THRESHOLD` near-axis squares are present and one
+    cannot straighten, `choose_snaps` finds the feasible subset by ordered bisection in
+    `O(log k)` LP calls rather than testing every square sequentially."""
+    # 11 tiny-tilt squares (0.01 deg) in a wide row plus 1 square tilted 0.4 deg wedged
+    # tight in a narrow corner slot where straightening violates containment.
+    t_small = Fraction(1, 12000)
+    cs, ss = (
+        (1 - t_small * t_small) / (1 + t_small * t_small),
+        2 * t_small / (1 + t_small * t_small),
+    )
+    t_big = Fraction(1, 300)
+    cb, sb = (1 - t_big * t_big) / (1 + t_big * t_big), 2 * t_big / (1 + t_big * t_big)
+    rows: list[tuple[Fraction, Fraction, Fraction, Fraction]] = [
+        (Fraction(2 * k + 1, 2) + Fraction(1, 10), Fraction(6, 10), cs, ss) for k in range(11)
+    ]
+    # Add a 12th square tilted at ~0.38 deg sitting tightly against an anchored 45-ish tilted
+    # barrier so turning only square 12 makes it infeasible when tilted squares are frozen.
+    t_bar = Fraction(1, 3)
+    cbar, sbar = (1 - t_bar * t_bar) / (1 + t_bar * t_bar), 2 * t_bar / (1 + t_bar * t_bar)
+    # Place square 12 at (1/2 + 1/1000, 3) with a barrier square right beside it on x.
+    y_hi = Fraction(3)
+    x12 = (cb + sb) / 2
+    gap_reach = slack.same.support((cb, sb), (cb, sb)) + slack.same.support(
+        (cbar, sbar), (cb, sb)
+    )
+    # Put barrier directly along x so when square 12 rotates to (1, 0), its reach changes.
+    rows.append((x12, y_hi, cb, sb))
+    rows.append((x12 + gap_reach, y_hi, cbar, sbar))
+    witness = _basis_witness(rows, side="15")
+    frame = slack.same.exact_frame(witness)
+
+    lp_calls = 0
+    real_feasible = slack.feasible
+
+    def counting_feasible(*args: Any, **kwargs: Any) -> bool:
+        nonlocal lp_calls
+        lp_calls += 1
+        return real_feasible(*args, **kwargs)
+
+    monkeypatch.setattr(slack, "feasible", counting_feasible)
+    snapped, refused, _tilts = slack.choose_snaps(
+        witness, frame, slack.Settings(near_axis_degrees=0.5), freeze=True
+    )
+    assert set(snapped) >= set(range(11))
+    assert len(snapped) + len(refused) == 12
+    assert lp_calls <= 10
+
+
+def test_settle_variant_repairs_penetrated_anchored_rows_by_deferring_and_unanchoring() -> None:
+    """When closing all tight rows simultaneously penetrates a separation row,
+    `settle_variant` repairs it exactly: first by deferring anchored-touching rows to `left`
+    (`defer-anchored`), and if an anchored square still pinches a straightened square by a
+    tiny tolerance overlap, by un-anchoring the conflicting square (`unanchor-conflict`)."""
+    one, zero = Fraction(1), Fraction(0)
+    t = Fraction(1, 5)
+    c, s = (1 - t * t) / (1 + t * t), 2 * t / (1 + t * t)
+    ext = (c + s) / 2
+
+    # --- Case 1: `defer-anchored` ---
+    # Axis square 1 on left+bottom walls `(1/2, 1/2)` with two nearly-parallel anchored-
+    # touching rows whose tiny positive gaps (`4e-9`, `6e-9`) satisfy all walls at `(1/2, 1/2)`
+    # yet intersect ~`2e-6` away (`> BLOWUP`) when closed ahead of the walls. Deferring
+    # anchored-touching rows to `left` settles cleanly at `(1/2, 1/2)` with 0 blowup.
+    t1, t2 = Fraction(1, 2000), Fraction(1, 1000)
+    c1, s1 = (1 - t1 * t1) / (1 + t1 * t1), 2 * t1 / (1 + t1 * t1)
+    c2, s2 = (1 - t2 * t2) / (1 + t2 * t2), 2 * t2 / (1 + t2 * t2)
+    witness_defer = _basis_witness(
+        [
+            (HALF, HALF, one, zero),
+            (Fraction(3), Fraction(3), c1, s1),
+            (Fraction(5), Fraction(3), c2, s2),
+        ],
+        side="8",
+    )
+    frame_d = slack.same.exact_frame(witness_defer)
+    poses_d = slack.view_poses(frame_d, [])
+    matched_d = slack.same.match_rotations(frame_d, poses_d, own=True)
+    # Pair rows between sq1 (moved) and anchored sq2, sq3 + walls.
+    tight_d = [
+        slack.same.Row(
+            "pair",
+            {0: -c1, 1: -s1, 2: c1, 3: s1},
+            c1 * (Fraction(3) - HALF) + s1 * (Fraction(3) - HALF) - Fraction(4, 10**9),
+            1,
+            {"squares": [1, 2]},
+            (0, 0, 1),
+        ),
+        slack.same.Row(
+            "pair",
+            {0: -c2, 1: -s2, 4: c2, 5: s2},
+            c2 * (Fraction(5) - HALF) + s2 * (Fraction(3) - HALF) - Fraction(6, 10**9),
+            1,
+            {"squares": [1, 3]},
+            (0, 0, 2),
+        ),
+        slack.same.Row(
+            "wall",
+            {0: Fraction(1)},
+            HALF,
+            1,
+            {"square": 1, "axis": "x", "wall": "low"},
+            (1, 0, 0),
+        ),
+        slack.same.Row(
+            "wall",
+            {1: Fraction(1)},
+            HALF,
+            1,
+            {"square": 1, "axis": "y", "wall": "low"},
+            (1, 0, 1),
+        ),
+    ]
+    variant_d = slack.settle_variant(
+        "anchored-tilted",
+        frame=frame_d,
+        poses=poses_d,
+        matched=matched_d,
+        tight=tight_d,
+        watched=[],
+        changed={0},
+    )
+    assert variant_d.refusal is None
+    assert variant_d.record.get("repair") == "defer-anchored"
+    assert variant_d.centers[0] == (HALF, HALF)
+    doc_d = slack.same.same_side_witness(
+        witness_defer, frame_d, variant_d.centers, matched_d, view_id="W-defer-test"
+    )
+    verdicts_d = slack.same.verify_both(doc_d, variant_d.centers, matched_d, frame_d.side)
+    assert verdicts_d["exact_verify"]["passed"]
+    assert verdicts_d["independent"]["passed"]
+
+    # --- Case 2: `unanchor-conflict` ---
+    # Axis square 1 at x = 1/2 sits on the left wall; anchored tilted square 2 sits 1e-12
+    # INSIDE the minimum horizontal reach (`HALF + HALF + ext - 1e-12`), simulating a tiny
+    # LP-tolerance pinch (like n = 964's 6.02e-13 pinch). Un-anchoring square 2 shifts it
+    # right by 1e-12 so both exact routes pass with zero overlap!
+    pinch = Fraction(1, 10**12)
+    x2_pinch = HALF + HALF + ext - pinch
+    witness_pinch = _basis_witness(
+        [(HALF, HALF, one, zero), (x2_pinch, HALF + Fraction(1, 5), c, s)], side="4"
+    )
+    frame_p = slack.same.exact_frame(witness_pinch)
+    poses_p = slack.view_poses(frame_p, [])
+    matched_p = slack.same.match_rotations(frame_p, poses_p, own=True)
+    tight_p = slack.same.tight_rows(frame_p, poses_p, matched_p)
+    variant_p = slack.settle_variant(
+        "anchored-tilted",
+        frame=frame_p,
+        poses=poses_p,
+        matched=matched_p,
+        tight=tight_p,
+        watched=[],
+        changed={0},
+    )
+    assert variant_p.refusal is None
+    assert variant_p.record.get("repair") == "unanchor-conflict"
+    assert variant_p.record.get("unanchored") == 1
+    doc_p = slack.same.same_side_witness(
+        witness_pinch, frame_p, variant_p.centers, matched_p, view_id="W-unanchor-test"
+    )
+    verdicts_p = slack.same.verify_both(doc_p, variant_p.centers, matched_p, frame_p.side)
+    assert verdicts_p["exact_verify"]["passed"]
+    assert verdicts_p["independent"]["passed"]
+
+
+def test_replace_flush_separation_margin_widens_only_non_flush_pairs() -> None:
+    """`replace_flush(..., separation_margin=1e-8)` keeps chosen flush coincidences exact
+    while pushing non-flush neighbours at least `1e-8` apart."""
+    one, zero = Fraction(1), Fraction(0)
+    # Three axis squares in a side-4 box: sq1 & sq2 chosen flush; sq3 sits near sq2.
+    witness = _basis_witness(
+        [
+            (HALF, HALF, one, zero),
+            (Fraction(15000001, 10000000), HALF, one, zero),
+            (Fraction(25000001, 10000000), HALF, one, zero),
+        ],
+        side="4",
+    )
+    frame = slack.same.exact_frame(witness)
+    g = slack.geometry(frame, [])
+    flush_12 = [slack.Candidate("pair", 0, 1, (1.0, 0.0), (0.0, 1.0))]
+    placed = slack.replace_flush(
+        g, slack.Rows(), flush_12, slack.Settings(), separation_margin=1e-8
+    )
+    assert placed.status == "placed"
+    assert placed.x is not None
+    assert placed.y is not None
+    assert float(placed.x[1] - placed.x[0]) == pytest.approx(1.0, abs=1e-9)
+    assert float(placed.x[2] - placed.x[1]) >= 1.0 + 1e-8 - 1e-10
 
 
 def test_high_precision_rational_checks_centres_and_rotations() -> None:

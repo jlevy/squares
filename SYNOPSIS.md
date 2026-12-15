@@ -860,6 +860,9 @@ case or experiment separately.
 
 | Document or collection | Role | Authority | Lifecycle | Current replacement |
 | --- | --- | --- | --- | --- |
+| [Feature: Expand Squares Coverage, Records, and Visuals to `n = 1024`](docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md) | implementation plan | current | transient | — |
+| [Source Inventory and Frontier Audit for Unit-Square Packings Across $n = 1\ldots1024$](docs/project/research/research-2026-12-08-n1024-source-inventory.md) | research synthesis | supporting | retained | — |
+| [Universal Lower Bounds for $n = 325\ldots1024$ and Exact-Form Parity Audit Against `evand/square-packing`](docs/project/research/research-2026-12-08-evand-exact-form-parity.md) | research synthesis | supporting | retained | — |
 | [wand125’s Fine-Net Certificates for $s(28) \ge 2297/400$ and $s(30) \ge 2357/400$: Mathematical Review](docs/project/reviews/review-2026-11-11-wand125-fine-net-n28-n30.md) | dated review record | record | retained | — |
 | [Mathematical Review: wand125’s Fine-Net Lower Bounds at n = 28 and n = 30](docs/project/reviews/review-2026-11-04-wand125-fine-net-n28-n30.md) | dated review record | record | retained | — |
 | [Mathematical Review: wand125’s Fine-Net Lower Bound at n = 29](docs/project/reviews/review-2026-11-04-wand125-fine-net-n29.md) | dated review record | record | retained | — |
@@ -892,6 +895,7 @@ case or experiment separately.
 | [Attribution Policy](attribution.md) | artifact and naming conventions | definitive | maintained | — |
 | [Person Profiles](packing/contributors/README.md) | component scope and use | current | maintained | — |
 | [Site Deployment](docs/project/guides/site-deployment.md) | component scope and use | current | maintained | — |
+| [Object Storage Sync](docs/project/guides/object-storage.md) | component scope and use | current | maintained | — |
 | [Feature: Square Math Domain and Deployment](docs/project/specs/active/plan-2026-10-22-squaremath-domain.md) | implementation plan | current | transient | — |
 | [Feature: Contributor Profiles and Linked Result Credits](docs/project/specs/active/plan-2026-10-10-contributor-profiles.md) | implementation plan | current | transient | — |
 | [Review: Evan Daniel’s Certificate at 303 from Issue #728](docs/project/reviews/review-2026-10-22-daniel-728.md) | dated review record | record | retained | — |
@@ -2042,6 +2046,9 @@ case or experiment separately.
 | [Joost de Winter’s 21 Derived Lower Bounds (#1222): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-de-winter-1222-derived-lower.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Local-Minimality Certificates for 22 Algebraic Packings (#1223): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md) | dated review record | record | retained | — |
 | [David Park’s Lower Bounds for 30 Squares (#1226): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-13-park-1226-n30-lower.md) | dated review record | record | retained | — |
+| [Evan Daniel’s Six Upper Bounds at 155, 206, 271, 292, 306, and 308 (#1243): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md) | dated review record | record | retained | — |
+| [Evan Daniel’s Just-Above-Integer Lower Bounds in Lean 4 (#1245): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md) | dated review record | record | retained | — |
+| [wand125’s Uniform Deficiency Upper Bound $c^*(K) \le \lceil 25 K^{3/8} \rceil - 2$ (#1249): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md) | dated review record | record | retained | — |
 | [Exact Regularization at 127 Squares](packing/cases/register_candidates/think-4z8z-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Exact Regularization at 305 Squares](packing/cases/register_candidates/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
 | [Drawing Runs for the Exact 127 and 305 Houses](packing/cases/regularized_drawings/think-huum-2026-11-23/README.md) | source retention and archive policy | record | retained | — |
@@ -2058,6 +2065,8 @@ case or experiment separately.
 | [De Winter’s Pure-Python Restricted Sub-Claims for Twenty Unit Squares (#1055): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-07-de-winter-1055-restricted.md) | dated review record | record | retained | — |
 | [Stage 4 Review: Joost de Winter’s Exact Sides, Minimal Polynomials, $S_d$ Galois Groups, and Contact Obstructions for $n = 146$ and $n = 293$ (#1163)](docs/project/reviews/review-2026-12-08-de-winter-1163-n146-n293.md) | dated review record | record | retained | — |
 | [Stage 4 Review: Joost de Winter’s Exact Degree-480 Minimal Side Polynomial and $S_{480}$ Galois Certificate for $n = 227$ (`T-225`, #1127 Follow-Up)](docs/project/reviews/review-2026-12-08-de-winter-1127-n227-exact-poly.md) | dated review record | record | retained | — |
+| [Stage 4 Review: Joost de Winter’s Exact Minimal Side Polynomials and $S_d$ Galois Certificates for $n = 206, 240$, and $292$ (#1247)](docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md) | dated review record | record | retained | — |
+| [Stage 4 Review: Joost de Winter’s Exact Minimal Side Polynomials and $S_d$ Galois Certificates for $n = 71, 273, 304$, and $308$ (#1248)](docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md) | dated review record | record | retained | — |
 | [Joost de Winter’s 220 Strict Lower Bounds Below 325 (#1246): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |

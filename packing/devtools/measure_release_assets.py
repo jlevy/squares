@@ -47,7 +47,7 @@ MODULE = "devtools.measure_release_assets"
 #: The composite family: what a re-stamp rewrites. Repository-relative, as git names it.
 COMPOSITE_FAMILY = re.compile(
     r"packing/atlas/known-best/(?:known-best-1-\d+[^/]*\.(?:svg|png|pdf)"
-    r"|square-packings-\d+-\d{8}\.pdf)\Z"
+    r"|square-packings-\d+-(?:\d{8}|\d{4}-\d{2}-\d{2}-[0-9a-f]{6})\.pdf)\Z"
 )
 #: The one text node a re-stamp is meant to change, whatever it says.
 STAMP_NODE = re.compile(r'(<text\b[^>]*data-feature="release-stamp"[^>]*>)[^<]*(</text>)')

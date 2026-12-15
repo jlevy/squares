@@ -1,0 +1,52 @@
+{
+  "all_passed": true,
+  "controls": {
+    "E-CTRL-1": {
+      "expected": "REJECTED",
+      "passed": true,
+      "escapes": {
+        "sorry": [
+          2
+        ]
+      }
+    },
+    "E-CTRL-2": {
+      "expected": "REJECTED",
+      "passed": true,
+      "escapes": {
+        "axiom": [
+          1
+        ],
+        "native_decide": [
+          4
+        ],
+        "plus_native": [
+          5
+        ],
+        "unsafe": [
+          3
+        ],
+        "set_option": [
+          2
+        ]
+      }
+    },
+    "E-CTRL-3": {
+      "expected": "ACCEPTED",
+      "passed": true,
+      "escapes": {}
+    },
+    "E-CTRL-6": {
+      "expected": "REJECTED_BAD_ACCEPTED_GOOD",
+      "passed": true,
+      "bad": {
+        "swapped_quantifier": true,
+        "ok": false
+      },
+      "good": {
+        "swapped_quantifier": false,
+        "ok": true
+      }
+    }
+  }
+}

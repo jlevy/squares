@@ -39,7 +39,7 @@ from sqpack.assurance import (
 )
 from sqpack.contributor_occurrences import OccurrenceError, load_occurrences
 from sqpack.contributors import ContributorError, load_contributor, load_contributors
-from sqpack.known_best import KNOWN_BEST_CORPUS
+from sqpack.known_best import KNOWN_BEST_CORPUS, sorted_case_paths
 from sqpack.yamlio import load_yaml, safe_load
 
 FRONTIER = pathlib.Path(__file__).resolve().parent.parent / "frontier"
@@ -58,6 +58,8 @@ DOCUMENT_MAP = FRONTIER.parent.parent / "docs" / "project" / "document-map.yaml"
 SITE_CHANGELOG = FRONTIER.parent / "site-changelog.yaml"
 COMPOSITE_FIGURE = FRONTIER.parent / "atlas" / "known-best" / "composite-figure.json"
 BOUND_CITATIONS = FRONTIER.parent / "atlas" / "known-best" / "bound-citations.json"
+#: Categorized print credits for atlas posters (`devtools.poster_credits`).
+POSTER_CREDITS = FRONTIER.parent / "atlas" / "known-best" / "poster-credits.yaml"
 #: The citation fields behind `BOUND_CITATIONS`, kept beside the archive index they mirror.
 BIBLIOGRAPHY = FRONTIER.parent / "resources" / "bibliography.yaml"
 TRANSLATION_ESCAPE_SCREEN = (
@@ -200,6 +202,13 @@ def check(path: pathlib.Path) -> list[str]:
     for e in sorted(v.iter_errors(payload), key=lambda e: list(e.instance_path)):
         loc = "/".join(str(x) for x in e.instance_path) or "<root>"
         errs.append(f"{loc}: {e.message}")
+    if not errs and path.resolve() == POSTER_CREDITS.resolve():
+        from devtools import poster_credits  # noqa: PLC0415
+
+        try:
+            poster_credits.load_poster_credits(path, repo=REPO)
+        except (poster_credits.PosterCreditsError, OSError, yaml.YAMLError) as error:
+            errs.append(str(error))
     return errs
 
 
@@ -290,7 +299,7 @@ def cross_checks() -> list[str]:
     errs.extend(verifier_problems(evidence_records))
 
     case_numbers: list[int] = []
-    for case in sorted(FRONTIER.glob("n-*.md")):
+    for case in sorted_case_paths(FRONTIER.glob("n-*.md")):
         doc = safe_load(case.read_text(encoding="utf-8").split("---\n")[1])
         packing = doc["packing"]
         case_numbers.append(packing["n"])
@@ -385,7 +394,7 @@ def corpus_paths() -> tuple[list[pathlib.Path], list[pathlib.Path]]:
     corpus this step does. A second enumeration would drift, and the first thing it
     would stop covering is whatever was added last.
     """
-    md = sorted(FRONTIER.glob("n-*.md")) + sorted(CONTRIBUTORS.glob("*.md"))
+    md = sorted_case_paths(FRONTIER.glob("n-*.md")) + sorted(CONTRIBUTORS.glob("*.md"))
     datasets = sorted(p for p in FRONTIER.glob("*.yaml") if not p.name.endswith(".schema.yaml"))
     datasets.append(CONTRIBUTOR_OCCURRENCES)
     datasets += [FRONTIER.parent / "defects.yaml"]
@@ -397,6 +406,7 @@ def corpus_paths() -> tuple[list[pathlib.Path], list[pathlib.Path]]:
     datasets.append(KNOWN_BEST_MANIFEST)
     datasets.append(COMPOSITE_FIGURE)
     datasets.append(BOUND_CITATIONS)
+    datasets.append(POSTER_CREDITS)
     datasets.append(BIBLIOGRAPHY)
     datasets.append(TRANSLATION_ESCAPE_SCREEN)
     datasets.append(CHUNK_PARTITION_ATLAS)

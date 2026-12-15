@@ -101,7 +101,12 @@ from devtools.site_tallies import (
 )
 from devtools.site_topics import topic_chip, topic_label
 from sqpack import release
-from sqpack.known_best import PackingSegment, grid_transitions
+from sqpack.known_best import (
+    PackingSegment,
+    composite_pdf_name,
+    grid_transitions,
+    poster_pdf_name,
+)
 from sqpack.yamlio import safe_load
 
 
@@ -3037,7 +3042,7 @@ VISUALIZE_PAGE = "visualize.html"
 #: note. PDF cards also belong to Papers; the film opens Visualize.
 ATLAS_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
     (
-        "square-packings-100-20261008.pdf",
+        composite_pdf_name("known-best-1-100"),
         "known-best-1-100-card.png",
         "PDF",
         "n = 1 to 100",
@@ -3047,7 +3052,7 @@ ATLAS_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
         ),
     ),
     (
-        "square-packings-324-20261008.pdf",
+        composite_pdf_name("known-best-1-324"),
         "known-best-1-324.png",
         "PDF",
         "n = 1 to 324",
@@ -3070,31 +3075,110 @@ ATLAS_CARDS: tuple[tuple[str, str, str, str, str], ...] = (
 PDF_CARD_SPECS = ATLAS_CARDS[:2]
 VIDEO_CARD_SPEC = ATLAS_CARDS[2]
 
+#: Optional third poster card covering n = 1 to 1,024, enabled only when a staged
+#: poster directory (`--poster-1024-dir`) supplies the dated+hashed PDF and SVG/PNG.
+PDF_1024_CARD_SPEC: tuple[str, str, str, str, str] = (
+    poster_pdf_name(1024),
+    "known-best-1-1024.png",
+    "PDF",
+    "n = 1 to 1,024",
+    (
+        "All 1,024 best-known square packings in a 32-row right-aligned triangle on one "
+        "vector sheet."
+    ),
+)
+#: Default intrinsic preview dimensions for `known-best-1-1024.png` (2400 px wide).
+POSTER_1024_PREVIEW_DIMENSIONS: tuple[int, int] = (2400, 1708)
+
+
+def poster_1024_pdf_name(poster_1024_dir: Path | None = None) -> str:
+    """Resolve the dated+hashed PDF filename for a staged `1..1024` poster directory."""
+    if poster_1024_dir is not None:
+        receipt_path = poster_1024_dir / "poster-receipt.json"
+        if receipt_path.is_file():
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            outputs = receipt.get("outputs") if isinstance(receipt, Mapping) else None
+            pdf_meta = outputs.get("pdf") if isinstance(outputs, Mapping) else None
+            file_name = pdf_meta.get("file") if isinstance(pdf_meta, Mapping) else None
+            if isinstance(file_name, str) and file_name.endswith(".pdf"):
+                return file_name
+        matches = sorted(poster_1024_dir.glob("square-packings-1024-*.pdf"))
+        if len(matches) == 1:
+            return matches[0].name
+    return PDF_1024_CARD_SPEC[0]
+
+
+def _media_card_markup(spec: tuple[str, str, str, str, str], *, size: CardSize) -> str:
+    href, hero, label, value, note = spec
+    return link_card(href, label, tex_bounds(value), tex_bounds(note), hero=hero, size=size)
+
 
 def _media_cards(specs: Sequence[tuple[str, str, str, str, str]]) -> str:
     """Direct media links with their existing thumbnails, labels and descriptions."""
+    size = SECTION_CARD_SIZES["atlas"]
+    return _cards([_media_card_markup(spec, size=size) for spec in specs])
+
+
+def poster_1024_card(
+    *,
+    size: CardSize | None = None,
+    poster_1024_dir: Path | None = None,
+) -> str:
+    """Direct PDF card for the optional staged `n = 1 to 1,024` vector poster."""
+    from devtools.render_overview import image_dimensions  # noqa: PLC0415
+
+    _default_href, hero, label, raw_value, raw_note = PDF_1024_CARD_SPEC
+    href = poster_1024_pdf_name(poster_1024_dir)
+    value = tex_bounds(raw_value)
+    note = tex_bounds(raw_note)
+    width, height = POSTER_1024_PREVIEW_DIMENSIONS
+    if poster_1024_dir is not None:
+        preview = poster_1024_dir / hero
+        if preview.is_file():
+            width, height = image_dimensions(preview)
+    hero_html = (
+        '<span class="site-card-hero">'
+        f'<img src="{_esc(hero)}" alt="" width="{width}" height="{height}" '
+        'loading="lazy" decoding="async"></span>'
+    )
+    heading = (
+        f"{hero_html}"
+        f'<span class="site-card-label">{_esc(label)}</span>'
+        f'<span class="site-card-value"{headline_math_face(value)}>{value}</span>'
+    )
+    body = heading + f'<span class="site-card-note">{note}</span>'
+    sized = _size_attribute(size or SECTION_CARD_SIZES["atlas"], value, note)
+    return (
+        f'<a class="site-card site-card-link" href="{_esc(href)}" type="application/pdf" '
+        f'data-go="page" {sized} target="_blank" rel="noopener noreferrer">{body}</a>'
+    )
+
+
+def pdf_cards(
+    *,
+    include_1024: bool = False,
+    poster_1024_dir: Path | None = None,
+) -> str:
+    """Poster PDF cards on `posters.html` (two tracked, plus optional 1..1,024 third card)."""
+    if not include_1024:
+        return _media_cards(PDF_CARD_SPECS)
+    size = SECTION_CARD_SIZES["atlas"]
     return _cards(
         [
-            link_card(
-                href,
-                label,
-                tex_bounds(value),
-                tex_bounds(note),
-                hero=hero,
-                size=SECTION_CARD_SIZES["atlas"],
-            )
-            for href, hero, label, value, note in specs
+            *(_media_card_markup(spec, size=size) for spec in PDF_CARD_SPECS),
+            poster_1024_card(size=size, poster_1024_dir=poster_1024_dir),
         ]
     )
 
 
-def pdf_cards() -> str:
-    """Both poster PDFs on Papers."""
-    return _media_cards(PDF_CARD_SPECS)
-
-
-def homepage_pdf_card() -> str:
-    """The complete 324-case poster as the homepage's featured PDF."""
+def homepage_pdf_card(
+    *,
+    include_1024: bool = False,
+    poster_1024_dir: Path | None = None,
+) -> str:
+    """The homepage's featured poster PDF card (`1 to 324` by default, or `1 to 1,024`)."""
+    if include_1024:
+        return _cards([poster_1024_card(size="large", poster_1024_dir=poster_1024_dir)])
     href, hero, label, value, note = PDF_CARD_SPECS[1]
     return _cards(
         [link_card(href, label, tex_bounds(value), tex_bounds(note), hero=hero, size="large")]
@@ -3114,14 +3198,18 @@ def homepage_video(film_url: str) -> str:
     )
 
 
-def pdf_note() -> str:
+def pdf_note(*, include_1024: bool = False) -> str:
     """Retained SVG/source links for the packing posters."""
     atlas = REPO / "packing" / "atlas" / "known-best"
+    svg_links = (
+        f'<a href="{branch_file(atlas / "known-best-1-100.svg")}">1 to 100</a>, '
+        f'<a href="{branch_file(atlas / "known-best-1-324.svg")}">1 to 324</a>'
+    )
+    if include_1024:
+        svg_links += ', <a href="known-best-1-1024.svg">1 to 1,024</a>'
     return (
-        '<p class="site-atlas-note site-navigation-copy">Each poster is also an SVG '
-        f'(<a href="{branch_file(atlas / "known-best-1-100.svg")}">1 to 100</a>, '
-        f'<a href="{branch_file(atlas / "known-best-1-324.svg")}">1 to 324</a>), '
-        f'and the <a href="{branch_file(atlas / "README.md")}">atlas README</a> '
+        f'<p class="site-atlas-note site-navigation-copy">Each poster is also an SVG '
+        f'({svg_links}), and the <a href="{branch_file(atlas / "README.md")}">atlas README</a> '
         "describes them all.</p>"
     )
 
@@ -3425,8 +3513,25 @@ def atlas_frame_stroke_fraction() -> float:
 
 
 @cache
+def atlas_reference_stroke() -> str:
+    """The compact renderer's enclosing outline stroke width, in SVG user units."""
+    from devtools.render_frontier_page import packing_svg  # noqa: PLC0415
+
+    svg = ET.fromstring(packing_svg(1, units=ATLAS_UNITS))
+    frame = svg.find("rect")
+    if frame is None:
+        raise ValueError("the compact atlas drawing has no enclosing frame")
+    return frame.attrib["stroke-width"]
+
+
+@cache
 def atlas_reference_svg() -> str:
-    """A Row reference with the same centered stroke as the packing renderer."""
+    """A Row reference with the same centered stroke as the packing renderer.
+
+    Shared stroke width, stroke color, and fill live in `site.css` and on
+    `.site-atlas-cells` (`--site-atlas-reference-stroke`), avoiding per-tile duplication
+    while preserving the `<svg class="site-atlas-reference"><rect/></svg>` geometry
+    contract (`test_overview.py`, `probes/site_atlas_views/reference.js`)."""
     from devtools.render_frontier_page import packing_svg  # noqa: PLC0415
 
     svg = ET.fromstring(packing_svg(1, units=ATLAS_UNITS))
@@ -3437,9 +3542,11 @@ def atlas_reference_svg() -> str:
         if child is not frame:
             svg.remove(child)
     svg.set("class", "site-atlas-reference")
-    svg.set("style", f"--site-atlas-reference-stroke:{frame.attrib['stroke-width']}px")
-    frame.set("fill", "none")
-    frame.set("stroke", "currentColor")
+    for attr in ("fill", "stroke", "stroke-width"):
+        frame.attrib.pop(attr, None)
+    for attr in ("x", "y"):
+        if frame.attrib.get(attr) == "0":
+            frame.attrib.pop(attr, None)
     return ET.tostring(svg, encoding="unicode")
 
 
@@ -3664,6 +3771,46 @@ def atlas_scale_tabs(panel: str = ATLAS_PANEL) -> str:
     )
 
 
+def atlas_range_tabs(
+    panel: str = ATLAS_PANEL,
+    *,
+    default_max_n: int,
+    available_max_n: int,
+    stops: tuple[int, ...] = (324, 1024),
+) -> str:
+    """Interactive case-horizon chooser (1..324, 1..1024, etc.) when multiple stops exist.
+
+    Returns an empty string when fewer than two stops fall within `available_max_n`,
+    keeping the `n = 1..324` controls markup unchanged until extended data is wired.
+    """
+    if available_max_n < 1:
+        raise ValueError(f"available_max_n must be >= 1, got {available_max_n}")
+    effective_default = max(1, min(default_max_n, available_max_n))
+    effective_stops = tuple(
+        sorted(
+            {stop for stop in stops if 1 <= stop <= available_max_n}
+            | {effective_default, available_max_n}
+        )
+    )
+    if len(effective_stops) <= 1:
+        return ""
+    tabs = "".join(
+        f'<button type="button" role="tab" id="atlas-range-{stop}" '
+        f'data-atlas-range-tab="{stop}" '
+        f'aria-selected="{"true" if stop == effective_default else "false"}" '
+        f'aria-controls="{panel}"'
+        f"{'' if stop == effective_default else ' tabindex="-1"'}>"
+        f"1\u2013{stop}</button>"
+        for stop in effective_stops
+    )
+    return (
+        f'<div class="site-tabs site-chooser-small site-atlas-ranges" role="tablist" '
+        f'aria-label="Atlas range" data-atlas-ranges data-atlas-panel="{panel}">'
+        f'<span class="site-atlas-control-label" aria-hidden="true">Range</span>'
+        f"{tabs}</div>"
+    )
+
+
 def atlas_legend() -> str:
     """The web key explains angle colors and contact shades, one item per column."""
     from devtools.atlas_legend import LegendItem, atlas_color_items  # noqa: PLC0415
@@ -3718,12 +3865,14 @@ def atlas_legend() -> str:
     )
 
 
-def _atlas_rows() -> tuple[list[str], str]:
-    """Canonical split rows and their drawing geometry for either Atlas surface. The
-    geometry is the box of tiles' own style: whether the triangle's widest row, the
+def _atlas_rows() -> tuple[list[str], str, int]:
+    """Canonical split rows, their drawing geometry, and max n for either Atlas surface.
+    The geometry is the box of tiles' own style: whether the triangle's widest row, the
     last, keeps the extra gap before its grid suffix (`--site-atlas-extra`), the largest
     enclosing side of all, which Global scale draws against until the script counts the
-    tiles shown (`--site-atlas-global-side`), and the drawing frame's fractions."""
+    tiles shown (`--site-atlas-global-side`), the widest row's tile count
+    (`--site-atlas-widest`), the shared reference stroke, and the drawing frame's
+    fractions."""
     from devtools import render_frontier_page as frontier  # noqa: PLC0415
 
     cases = frontier.frontier_cases()
@@ -3733,12 +3882,54 @@ def _atlas_rows() -> tuple[list[str], str]:
         untracked = sorted(set(regularized) - tracked)
         raise SystemExit(f"regularized views of untracked cases: {untracked}")
     manifest = json.loads((REPO / "packing/atlas/known-best/manifest.json").read_text())
-    transitions = grid_transitions(manifest["atlas"]["entries"])
+    transitions = list(grid_transitions(manifest["atlas"]["entries"]))
     sides = atlas_enclosing_sides()
     by_n = {case["n"]: case for case in cases}
     recent = recent_contributions_by_case()
     rows: list[str] = []
-    for transition in transitions:
+    if not transitions:
+        raise SystemExit("no atlas grid transitions found")
+    merged_top = (
+        (transitions[0], transitions[1])
+        if (
+            len(transitions) >= 2
+            and transitions[0].row == 1
+            and transitions[1].row == 2
+            and transitions[0].non_grid.empty
+            and transitions[1].non_grid.empty
+        )
+        else None
+    )
+    if merged_top is not None:
+        first_t, second_t = merged_top
+        top_groups: list[str] = []
+        for transition in (first_t, second_t):
+            segment = transition.grid
+            cells = "".join(
+                _atlas_cell(
+                    n,
+                    by_n[n]["status"],
+                    regularized=n in regularized,
+                    recent=recent[n].any,
+                    side=sides[n],
+                    grid_from=segment.first_n,
+                    segment=segment,
+                )
+                for n in segment.numbers
+            )
+            top_groups.append(
+                f'<div class="site-atlas-segment" data-atlas-segment="grid" '
+                f'data-first-n="{segment.first_n}" data-stop-n="{segment.stop_n}" '
+                f'style="--site-atlas-segment-count:{segment.count}">{cells}</div>'
+            )
+        rows.append(
+            f'<div class="site-atlas-row" data-atlas-row="1" '
+            f'style="--site-atlas-prefix-count:{first_t.grid.count};'
+            f'--site-atlas-row-count:{first_t.grid.count + second_t.grid.count}">'
+            f"{''.join(top_groups)}</div>"
+        )
+    remaining = transitions[2:] if merged_top is not None else transitions
+    for transition in remaining:
         groups: list[str] = []
         for kind, segment in (("non-grid", transition.non_grid), ("grid", transition.grid)):
             cells = "".join(
@@ -3759,23 +3950,38 @@ def _atlas_rows() -> tuple[list[str], str]:
                 f'data-first-n="{segment.first_n}" data-stop-n="{segment.stop_n}"{empty} '
                 f'style="--site-atlas-segment-count:{segment.count}">{cells}</div>'
             )
+        visual_row = transition.row - 1 if merged_top is not None else transition.row
         rows.append(
-            f'<div class="site-atlas-row" data-atlas-row="{transition.row}" '
+            f'<div class="site-atlas-row" data-atlas-row="{visual_row}" '
             f'style="--site-atlas-prefix-count:{transition.non_grid.count};'
             f'--site-atlas-row-count:{transition.non_grid.count + transition.grid.count}">'
             f"{''.join(groups)}</div>"
         )
     frame_inset, frame_span = atlas_frame_fractions()
+    max_row = transitions[-1].row
+    max_n = max(tracked)
+    widest = max(2 * max_row - 1, min(4, max_n))
+    has_extra = transitions[-1].has_irregular_prefix or (
+        merged_top is not None and max_row <= 2
+    )
     positions = (
-        f"--site-atlas-extra:{int(transitions[-1].has_irregular_prefix)};"
+        f"--site-atlas-extra:{int(has_extra)};"
         f"--site-atlas-global-side:{max(sides[n] for n in tracked)};"
+        f"--site-atlas-widest:{widest};"
+        f"--site-atlas-reference-stroke:{atlas_reference_stroke()}px;"
         f"--site-atlas-frame-inset:{frame_inset};--site-atlas-frame-span:{frame_span};"
         f"--site-atlas-ink-inset:{atlas_frame_ink_inset()}"
     )
-    return rows, positions
+    return rows, positions, max_n
 
 
-def atlas_grid(*, homepage: bool = False) -> str:
+def atlas_grid(
+    *,
+    homepage: bool = False,
+    default_max_n: int | None = None,
+    available_max_n: int | None = None,
+    pose_bundle: str | None = None,
+) -> str:
     """Every tracked case's known-best packing, n = 1 to 324, as a grid of drawings,
     each a link to its case record. With scripts, a cell opens the page's one case
     popover instead (`overview/case-popover.js`), which shows the case's record as its
@@ -3816,11 +4022,41 @@ def atlas_grid(*, homepage: bool = False) -> str:
     tiles.
     """
     from devtools.render_case_pages import case_popover  # noqa: PLC0415
+    from devtools.site_horizons import resolve_page_horizon  # noqa: PLC0415
 
     panel = "homepage-atlas-cells" if homepage else ATLAS_PANEL
     preview = " data-atlas-preview" if homepage else ""
     home_class = " site-homepage-atlas" if homepage else ""
-    rows, positions = _atlas_rows()
+    rows, positions, max_n = _atlas_rows()
+    horizon = resolve_page_horizon(
+        "homepage" if homepage else "atlas",
+        corpus_max_n=max_n,
+        available_override=available_max_n,
+    )
+    effective_available = horizon.available_max_n
+    effective_default = (
+        max(1, min(default_max_n, effective_available))
+        if default_max_n is not None
+        else horizon.default_max_n
+    )
+    range_tabs = (
+        atlas_range_tabs(
+            panel,
+            default_max_n=effective_default,
+            available_max_n=effective_available,
+            stops=horizon.range_stops,
+        )
+        if horizon.allow_toggle
+        else ""
+    )
+    extra_cells_attrs = ""
+    if effective_available > 324 or range_tabs:
+        extra_cells_attrs += (
+            f' data-atlas-default-max-n="{effective_default}"'
+            f' data-atlas-available-max-n="{effective_available}"'
+        )
+    if pose_bundle is not None:
+        extra_cells_attrs += f' data-atlas-pose-bundle="{_esc(pose_bundle)}"'
     # The triangle's one-line key ("Each row ends at a perfect square…") stood after the
     # tiles, and the line under the expander ("Every case from n = 1 to 324 is also in
     # the frontier survey, and each has a case record.") after that, until 2026-10-02
@@ -3838,9 +4074,10 @@ def atlas_grid(*, homepage: bool = False) -> str:
         f'data-atlas-drawing="regularized" data-atlas-grid{preview}>'
         '<div class="site-atlas-controls" data-atlas-controls>'
         f"{atlas_view_tabs(panel)}{atlas_size_tabs(panel)}{atlas_scale_tabs(panel)}"
-        f"{atlas_drawing_tabs(panel)}"
+        f"{atlas_drawing_tabs(panel)}{range_tabs}"
         f"{atlas_legend()}</div>"
-        f'<div class="site-atlas-cells" id="{panel}" style="{positions}">'
+        f'<div class="site-atlas-cells" id="{panel}" data-atlas-max-n="{effective_default}"'
+        f'{extra_cells_attrs} style="{positions}">'
         f"{''.join(rows)}</div>{fallback}</div>{case_popover()}"
     )
 

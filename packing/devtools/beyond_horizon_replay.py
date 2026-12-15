@@ -320,12 +320,15 @@ from devtools import evand_arrangement_reports as kernel
 from devtools import evand_exact_certificates as legacy
 from devtools import upper_bound_reports as reports
 from devtools.retained_data import read_retained_bytes, read_retained_text, retained_exists
+from sqpack.known_best import LEGACY_WALK_HORIZON
 from sqpack.retained_json import dumps as retained_dumps
 from sqpack.yamlio import safe_load
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 WEB = ROOT / "resources/web"
+#: Historical horizon of the frozen beyond-horizon walks and releases (`n = 1..324`).
+HORIZON = LEGACY_WALK_HORIZON
 #: The reach of the walks and releases frozen at 1024: the five walks and 20 releases on
 #: ``main`` before the work above 1024 (think-llit), which keep it. It is no longer a
 #: ceiling: a release decides the rows in its own window (`Release.decided_above`,
@@ -596,7 +599,7 @@ HISTORY = "upper-bounds-couzo-history-20261022"
 #: ``main`` whose only beyond-horizon rows are the two 8 October sources.
 HISTORY_READ_AT_MAIN = "a97b712b94a138ebe9998070dd08d0ba0f320e09"
 #: The counts the history walk reaches: beyond the corpus to `FROZEN_THROUGH`.
-HISTORY_COUNTS = range(reports.HORIZON + 1, FROZEN_THROUGH + 1)
+HISTORY_COUNTS = range(HORIZON + 1, FROZEN_THROUGH + 1)
 #: The sources whose rows are the history walk's starts, and so are not walked.
 HISTORY_START_SOURCES = (
     "couzo-extended-range-reports-2026-10-08",
@@ -1472,7 +1475,7 @@ class Release:
     claim_map: str = ""
     name: str = ""
     notebook_run: int = 0
-    decided_above: int = reports.HORIZON
+    decided_above: int = HORIZON
     decided_through: int | None = FROZEN_THROUGH
     walk_above: str = ""
     hosted: Path | None = None
@@ -3228,11 +3231,11 @@ def beyond_horizon_rows(
         "source": chosen.source_url,
         "revision": chosen.retained,
         "issue_pin": chosen.pin,
-        "horizon": reports.HORIZON,
+        "horizon": HORIZON,
         "limit": chosen.decided_through,
         "results": results,
     }
-    if chosen.decided_above != reports.HORIZON:
+    if chosen.decided_above != HORIZON:
         record["decided_above"] = chosen.decided_above
     if chosen.rounding != UP:
         record["issue_rounding"] = chosen.rounding
@@ -4477,7 +4480,7 @@ def source_history(issue: int | str, clone: Path, walk: Walk | None = None) -> d
     walk = walk or walk_of(chosen)
 
     def wanted(n: int | None) -> bool:
-        return n is not None and n > reports.HORIZON and walk.reaches(n)
+        return n is not None and n > HORIZON and walk.reaches(n)
 
     chain = _git(clone, "rev-list", "--reverse", "--topo-order", chosen.retained).split()
     _require(chain and chain[-1] == chosen.retained, "the clone does not hold the commit")
@@ -4580,7 +4583,7 @@ def source_history(issue: int | str, clone: Path, walk: Walk | None = None) -> d
         "source": chosen.source_url,
         "retained_commit": chosen.retained,
         "history_commits": len(chain),
-        "counts": [max(walk.above, reports.HORIZON) + 1, walk.through],
+        "counts": [max(walk.above, HORIZON) + 1, walk.through],
         "manifest": chosen.index,
         "manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
         "at_commit": pin_rows,
@@ -4835,7 +4838,7 @@ def release_walk_sources(
     after = later_reports(chosen, later, walk)
     reports_list += after
     if later:
-        inside = {n: highs[n] for n in _open_against(after, starts) if n <= reports.HORIZON}
+        inside = {n: highs[n] for n in _open_against(after, starts) if n <= HORIZON}
         prints = {
             n: {read for member in starts[n] for read in member.record_prints} for n in inside
         }
@@ -5991,7 +5994,7 @@ def earlier_issue_claims(walk: Walk) -> tuple[Release | None, list[dict[str, Any
     return chosen, [
         claim
         for claim in mapped_claims(chosen)
-        if int(claim["n"]) > reports.HORIZON
+        if int(claim["n"]) > HORIZON
         and walk.reaches(int(claim["n"]))
         and int(claim["n"]) not in replayed
     ]
@@ -6437,7 +6440,7 @@ def claim_map_walk_sources(
                 ),
             }
         )
-    inside = {n: highs[n] for n in counts if n <= reports.HORIZON}
+    inside = {n: highs[n] for n in counts if n <= HORIZON}
     prints = {
         n: {read for member in starts[n] for read in member.record_prints} for n in inside
     }
@@ -6533,7 +6536,7 @@ def declared_rows(chosen: Release) -> dict[str, Any]:
         if walk.reaches(n)
     }
     for n, (walk, count) in sorted(walked.items()):
-        if n <= reports.HORIZON or walk.holds(chosen.label, n) is not None:
+        if n <= HORIZON or walk.holds(chosen.label, n) is not None:
             continue
         if not any(
             step["report"] == chosen.label and step["verdict"] == RECORDED
@@ -7253,7 +7256,7 @@ def registered_corpus_counts(packet: str) -> set[int]:
         for entry in entries
         if any(str(path).startswith(prefix) for path in entry.get("artifacts") or ())
         for n in (entry.get("scope") or {}).get("n_values") or ()
-        if int(n) <= reports.HORIZON
+        if int(n) <= HORIZON
     }
 
 
@@ -7278,7 +7281,7 @@ def declaration_problems() -> list[str]:
             and walk.holds(chosen.label, n) is None
             and release_at(walk, chosen.label, n) is chosen
         }
-        recorded = {n for n in walked if n > reports.HORIZON}
+        recorded = {n for n in walked if n > HORIZON}
         corpus = walked - recorded
         if corpus:
             registered = registered_corpus_counts(chosen.packet)
@@ -7319,7 +7322,7 @@ def chain_problems(coverage: Mapping[str, Any]) -> list[str]:
     for walk in WALKS.values():
         for count in _counts(walk):
             n = count["n"]
-            if n <= reports.HORIZON or not walk.reaches(n):
+            if n <= HORIZON or not walk.reaches(n):
                 continue
             start = _start_source(count)
             chain = ([start] if start is not None else []) + [
@@ -7441,7 +7444,7 @@ def construction_problems(register: Mapping[str, Any]) -> list[str]:
     problems: list[str] = []
     for row in register["beyond_horizon_claims"]:
         n, value = int(row["n"]), str(row["value"])
-        if n <= reports.HORIZON:
+        if n <= HORIZON:
             continue
         where = f"n={n} from {row['source_id']}"
         marked = row.get("disposition") == coverage_check.ABOVE_CONSTRUCTION

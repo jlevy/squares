@@ -962,8 +962,8 @@ def test_the_published_document_names_the_sites_files_where_the_site_serves_them
     each of those files by its address on the site, and links nothing relatively."""
     assert f"]({SITE_ROOT}" not in document
     assert f"]({SITE_URL}known-best-1-100.svg)" in document
-    assert f"]({SITE_URL}square-packings-100-20261008.pdf)" in document
-    assert f"]({SITE_URL}square-packings-324-20261008.pdf)" in document
+    assert f"]({SITE_URL}square-packings-100-2026-12-14-7477d6.pdf)" in document
+    assert f"]({SITE_URL}square-packings-324-2026-12-14-7477d6.pdf)" in document
     relative = re.findall(r"\]\((?!https?://|#|mailto:)([^)\s]+)\)", document)
     assert relative == []
 
@@ -1303,7 +1303,13 @@ def test_no_site_version_or_data_hash_reaches_the_paper(page: str, document: str
         assert forbidden not in page
         assert forbidden not in document
     assert DATA_REVISION[:DATA_REVISION_LENGTH] not in words
-    assert DATA_REVISION[:DATA_REVISION_LENGTH] not in document
+    # Atlas poster download URLs intentionally carry their own dated+hashed filename.
+    document_without_atlas_pdf_urls = re.sub(
+        r"\]\([^)]*square-packings-\d+-\d{4}-\d{2}-\d{2}-[0-9a-f]{6}\.pdf\)",
+        "](...)",
+        document,
+    )
+    assert DATA_REVISION[:DATA_REVISION_LENGTH] not in document_without_atlas_pdf_urls
     assert DATA_REVISION not in page
     # Every version on the page is the paper's own or the release the films are on;
     # the site's edition is neither.

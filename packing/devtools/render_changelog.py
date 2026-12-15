@@ -476,18 +476,29 @@ def _day(value: str, label: str) -> None:
 
 
 @cache
-def _public_targets() -> frozenset[str]:
+def _public_targets(*, include_copies: bool = False) -> frozenset[str]:
     from devtools.render_overview import SITE_URL  # noqa: PLC0415
 
     registry = load_yaml((ROOT / "site-urls.yaml").read_text(encoding="utf-8"))
-    # Previous main records retain their published host when the freeze check reads
-    # them. Recognize that explicit alias without accepting arbitrary hostnames.
-    return frozenset(
+    # Previous main records retain their published host and pre-move copy paths when the
+    # freeze check reads them. Recognize those explicit registered aliases without
+    # admitting arbitrary URLs or non-canonical links in the current changelog.
+    targets = {
         root + row["canonical"]
         for root in (SITE_URL, "https://jlevy.github.io/squares/")
         for row in registry["urls"]
         if row.get("status") == "live" and not row.get("pattern")
-    )
+    }
+    if include_copies:
+        targets.update(
+            root + row["path"]
+            for root in (SITE_URL, "https://jlevy.github.io/squares/")
+            for row in registry["urls"]
+            if row.get("status") == "live"
+            and row.get("kind") == "copy"
+            and not row.get("pattern")
+        )
+    return frozenset(targets)
 
 
 @cache
@@ -550,11 +561,16 @@ def validate_previous_ref(document: Document, ref: str) -> None:
             check=True,
         ).stdout
     )
-    validate(previous, schema=previous_schema)
+    validate(previous, schema=previous_schema, allow_moved_copies=True)
     validate_frozen(document, previous)
 
 
-def validate(document: Document, *, schema: Document | None = None) -> None:
+def validate(
+    document: Document,
+    *,
+    schema: Document | None = None,
+    allow_moved_copies: bool = False,
+) -> None:
     """Enforce the structural contract and retained merge/publication semantics."""
     release.validate_release_impacts()
     meta = document.get("softschema")
@@ -676,9 +692,10 @@ def validate(document: Document, *, schema: Document | None = None) -> None:
             _target(entry["publication"]["evidence"], destination="github")
             if "date" in entry["publication"]:
                 _day(entry["publication"]["date"], f"{identifier} publication")
+        public_targets = _public_targets(include_copies=allow_moved_copies)
         for artifact in entry.get("artifacts", []):
             _target(artifact["target"], destination="github")
-            if artifact["target"].split("#", 1)[0] not in _public_targets():
+            if artifact["target"].split("#", 1)[0] not in public_targets:
                 raise ValueError(
                     f"{identifier}: artifact is not a registered public destination"
                 )

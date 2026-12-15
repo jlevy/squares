@@ -121,6 +121,7 @@ from devtools import squish_second_update_packets as squish_second
 from devtools import squish_upper_bound_packets as squish_first
 from devtools.retained_data import read_retained_bytes
 from sqpack.field import FieldElement
+from sqpack.known_best import LEGACY_WALK_HORIZON
 from sqpack.witness import (
     WitnessError,
     check_witness_semantics,
@@ -152,8 +153,9 @@ WITNESS_SCHEMA = ROOT / "witnesses/witness.schema.yaml"
 DECLARATION_FORMAT = "upper-bound-report-declaration-v1"
 CLAIMS_FORMAT = "upper-bound-report-claims-v1"
 BEYOND_FORMAT = "upper-bound-beyond-horizon-claims-v1"
-#: The case corpus is ``n = 1..324``; a count above it has no case record.
-HORIZON = 324
+#: Historical horizon of the frozen beyond-horizon walks and report receipts (`n = 1..324`);
+#: a count above it has no case record in those walks.
+HORIZON = LEGACY_WALK_HORIZON
 DISPLAY_PLACES = 16
 #: A terminating side with more places than this is stated as a fraction in a claim.
 CLAIM_PLACES = 40

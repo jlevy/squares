@@ -1,0 +1,10 @@
+{
+  "T1_bin_roundtrip": "PASS",
+  "T2_primitivity": "PASS",
+  "T3_galois_accept_and_refuse": "PASS",
+  "T4_rabin_irreducibility": "PASS",
+  "T5_root_isolation_and_descartes": "PASS",
+  "T6_krawczyk_and_geometry": "PASS",
+  "all_passed": true,
+  "elapsed_s": 0.047
+}

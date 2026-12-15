@@ -1,0 +1,228 @@
+{
+  "n": 240,
+  "issue": 1247,
+  "claimed": {
+    "layout": "Daniel, issue 1135",
+    "degree": 1566,
+    "root": 35,
+    "real_roots": 64,
+    "directory": "n240",
+    "decimal_places": 36,
+    "lower_endpoint": "15.964593587536680095989067850472280474",
+    "sha256_ascending_ordinary": "8feb3b84dfe045aeb5b9fbac715cc01e2a5c6228238f0ad2c0a96ea00e564e21",
+    "height_bits_ordinary": 5876
+  },
+  "stats_side": {
+    "degree": 1566,
+    "content": 1,
+    "primitive": true,
+    "leading_positive": true,
+    "leading_bits": 482,
+    "height_bits": 5876,
+    "height_digits": 1769
+  },
+  "stats_angular": {
+    "degree": 1566,
+    "content": 1,
+    "primitive": true,
+    "leading_positive": true,
+    "leading_bits": 878,
+    "height_bits": 1579,
+    "height_digits": 476
+  },
+  "author_primes_match_both_side_and_angular": true,
+  "author_sd_cert": {
+    "certified_sd": true,
+    "reason": "ok",
+    "degree": 1566,
+    "irreducible": true,
+    "primitive": true,
+    "num_proper_divisors": 14,
+    "unexcluded_blocks": [],
+    "jordan_witnesses": [
+      {
+        "prime": 636952577,
+        "cycle_length": 101
+      },
+      {
+        "prime": 636866561,
+        "cycle_length": 5
+      },
+      {
+        "prime": 636866561,
+        "cycle_length": 1229
+      }
+    ],
+    "odd_primes": [
+      636952577
+    ],
+    "primes_used": [
+      636977153,
+      636952577,
+      636866561
+    ]
+  },
+  "fresh_sd_cert": {
+    "certified_sd": true,
+    "reason": "ok",
+    "degree": 1566,
+    "irreducible": true,
+    "primitive": true,
+    "num_proper_divisors": 14,
+    "unexcluded_blocks": [],
+    "jordan_witnesses": [
+      {
+        "prime": 2011,
+        "cycle_length": 229
+      },
+      {
+        "prime": 2017,
+        "cycle_length": 277
+      }
+    ],
+    "odd_primes": [
+      2027
+    ],
+    "primes_used": [
+      2011,
+      2017,
+      2027
+    ]
+  },
+  "fresh_records": [
+    {
+      "ok": true,
+      "prime": 2011,
+      "degree": 1566,
+      "factor_degrees": [
+        3,
+        229,
+        602,
+        732
+      ],
+      "num_factors": 4,
+      "odd_permutation": false,
+      "elapsed_s": 1.817
+    },
+    {
+      "ok": true,
+      "prime": 2017,
+      "degree": 1566,
+      "factor_degrees": [
+        3,
+        12,
+        12,
+        18,
+        34,
+        57,
+        60,
+        115,
+        277,
+        978
+      ],
+      "num_factors": 10,
+      "odd_permutation": false,
+      "elapsed_s": 1.644
+    },
+    {
+      "ok": true,
+      "prime": 2027,
+      "degree": 1566,
+      "factor_degrees": [
+        1,
+        8,
+        10,
+        16,
+        26,
+        30,
+        273,
+        370,
+        832
+      ],
+      "num_factors": 9,
+      "odd_permutation": true,
+      "elapsed_s": 1.129
+    }
+  ],
+  "fresh_angular_matches_side": true,
+  "root_isolation": {
+    "isolated": true,
+    "sign_lo": 1,
+    "sign_hi": -1,
+    "deriv_sign": -1,
+    "prec_bits": 6429,
+    "attempts": 1,
+    "elapsed_s": 0.401
+  },
+  "global_real_roots": {
+    "ok": true,
+    "method": "bernstein_ball_rigorous",
+    "nodes_visited": 680,
+    "real_root_count": 64,
+    "negative_root_count": 1,
+    "matched_ordinals": [
+      35
+    ],
+    "elapsed_s": 253.42
+  },
+  "exact_z_s_side_bridge": {
+    "ok": true,
+    "resultant_degree": 1566,
+    "resultant_content": 3768800731019420555376992518618079987485067521010332309336531001358974412621466457094039223568607253741520351223998793461219563583909933213094541535367916141978437993167488290328330717527838596175341543921846753311039277490699906614220524224734520081081549913205361893244363703147621947250353649400223918665088225864715460022461950454716640081590845513525992563528863816703173282442931063283195960696063078490202534101320058281289682160275127932939250681432411277716230057658722640427990283787200149479509862573767120557831775321966494198149256477507221913246582033913370934992550167519998140757678789188302873465639806183506204275567653895608231026665557312075879761431054324510394904040915797102182263781468766897105954095656237966247941769230170277287255232836706630346491858918802067516669937798636002007211233006676717001896640514389476723439977700811251340909279666422154922271958507627762269444413307491314816338807155203339623797189290598683023801813955427611010553403320973578284826624,
+    "exact_match_all_coefficients": true,
+    "elapsed_s": 4.739
+  },
+  "gap_below_T350_house": {
+    "strictly_below_house": true,
+    "gap_approx": 1.5964593587571952e-19,
+    "gap_min": 1.5964593587571952e-19,
+    "gap_max": 1.5964593587571952e-19
+  },
+  "geometry": {
+    "ok": true,
+    "n": 240,
+    "centered": true,
+    "stationary": false,
+    "m_active": 18,
+    "n_independent_contacts": 18,
+    "extra_contact_fail": 0,
+    "side_mid": "15.9645935875366800959890678504722804741896282",
+    "side_radius": 1.1567615352493844e-179,
+    "krawczyk": {
+      "certified": true,
+      "contraction_inf_norm": 1.8114145762471373e-168,
+      "y_inf_norm": 137.9688849560151,
+      "input_radius": 9.999999999999999e-173,
+      "contracted_max_radius": 7.371944867349723e-178,
+      "elapsed_s": 0.366
+    },
+    "geometry": {
+      "ok": true,
+      "n": 240,
+      "walls_total": 960,
+      "walls_strict": 901,
+      "walls_exact_zero": 59,
+      "walls_fail": 0,
+      "min_wall_margin": 0.00020237927165309597,
+      "pairs_total": 28680,
+      "pairs_strict": 28116,
+      "pairs_exact_zero": 564,
+      "pairs_fail": 0,
+      "min_pair_margin": 3.0464070577671073e-08,
+      "elapsed_s": 3.142
+    },
+    "elapsed_s": 4.099
+  },
+  "pose_vs_house_T350": {
+    "n": 240,
+    "house_witness": "n-240.yaml",
+    "house_side_float": 15.96459358753668,
+    "house_side_exact": "3991148396884170024037178446587/250000000000000000000000000000",
+    "d4_op": 0,
+    "bijective_nn": true,
+    "max_center_move": 2.124706989126661e-15,
+    "max_angle_diff_deg": 1.4210854715202004e-14,
+    "squares_moved_gt_1e4": 0
+  },
+  "elapsed_s": 296.318
+}

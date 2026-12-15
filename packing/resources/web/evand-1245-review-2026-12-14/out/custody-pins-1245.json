@@ -1,0 +1,74 @@
+{
+  "issue": 1245,
+  "repo": "https://github.com/evand/square-packing",
+  "commit": "dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532",
+  "upstream_repo": "https://github.com/Hakkush-07/square-packing",
+  "upstream_commit": "c2dc51229059d76aeb5e8c160b482a58194250c3",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1068,
+      "sha256": "c51886c0f7e6724a7d89fc22cb237a1688ba1bbff04cb21a13b8e1a01fb15578"
+    },
+    {
+      "path": "lean-above-int/AboveInt/CoarseAboveInteger.lean",
+      "bytes": 14623,
+      "sha256": "e1072bd12409024ee38c09366b9477453a788b49d3fa70158d460169cdc0137a"
+    },
+    {
+      "path": "lean-above-int/AboveInt/RigidityAboveInteger.lean",
+      "bytes": 65684,
+      "sha256": "a67ad00f6160229f423a597f978fee3bce6db121f254eedfd03f3a8f0045934e"
+    },
+    {
+      "path": "lean-above-int/AboveInt/SignedTileBound.lean",
+      "bytes": 107989,
+      "sha256": "64ccb7036052a8337e43bc9438f3b3b37f328beae91b1c60f6a5b34e65b6607e"
+    },
+    {
+      "path": "lean-above-int/AboveInt/SlitEnergy.lean",
+      "bytes": 54732,
+      "sha256": "9835d41e49d3e0f456b0f950a37e20ac3d16bef4fa8905e82bc4d6ccbadaa830"
+    },
+    {
+      "path": "lean-above-int/AboveInt/SlitStability.lean",
+      "bytes": 125021,
+      "sha256": "63b560fba517561b99b622ab573066bb7eb4337f87020fc3ac82d3cb8d77ebfa"
+    },
+    {
+      "path": "lean-above-int/AboveInt/SqrtAboveInteger.lean",
+      "bytes": 49505,
+      "sha256": "091dd78636055443f53cdcfb731a27c5e064f5873787d269cbb853f3ae3b1bf8"
+    },
+    {
+      "path": "lean-above-int/AboveInt.lean",
+      "bytes": 244,
+      "sha256": "1f066442789b67a9812776dae7f51ae76587fbcfc908889539fe8142e3aada85"
+    },
+    {
+      "path": "lean-above-int/README.md",
+      "bytes": 4220,
+      "sha256": "d187275343d30967adcea50b2c2e07f4d958daa345f09d7e4513b8904df9ed80"
+    },
+    {
+      "path": "lean-above-int/lake-manifest.json",
+      "bytes": 3502,
+      "sha256": "1e574b1932b9f4516e1385b1749289aca6f80333f922f318c8dbc96de8baef8f"
+    },
+    {
+      "path": "lean-above-int/lakefile.toml",
+      "bytes": 419,
+      "sha256": "dcdc3481866dfa2e7bae2f87d0f1a9ac8f4beb113d1862c126b1a5f5ae15b035"
+    },
+    {
+      "path": "lean-above-int/lean-toolchain",
+      "bytes": 25,
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "path": "notes/above-integer-lower-bounds-2026-12-13.md",
+      "bytes": 36619,
+      "sha256": "4b54b0c115712f3b4aa7427e70323c85cf3df72af48e4752a6271675c73b4e16"
+    }
+  ]
+}

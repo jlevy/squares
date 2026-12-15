@@ -46,6 +46,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from sqpack.known_best import LEGACY_WALK_HORIZON, sorted_case_paths
 from sqpack.yamlio import safe_load
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -139,9 +140,10 @@ def method_limit_evidence(evidence_by_id: Mapping[str, Mapping[str, object]]) ->
     }
 
 
-#: The largest count with a case record (`devtools.upper_bound_reports.HORIZON`). Past
-#: it a report is a beyond-horizon row of the source register, never a case.
-HORIZON = 324
+#: Historical horizon of the frozen beyond-horizon walks (`LEGACY_WALK_HORIZON`,
+#: matching `devtools.upper_bound_reports.HORIZON`). Past it a report is a beyond-horizon row
+#: of the source register, never a case.
+HORIZON = LEGACY_WALK_HORIZON
 
 
 def beyond_horizon_evidence(
@@ -205,7 +207,7 @@ def orphaned_evidence(evidence_by_id: dict[str, dict]) -> list[str]:
     (`beyond_horizon_evidence`).
     """
     cited: set[str] = set()
-    for path in sorted(FRONTIER.glob("n-*.md")):
+    for path in sorted_case_paths(FRONTIER.glob("n-*.md")):
         case = safe_load(path.read_text(encoding="utf-8").split("---\n")[1])
         cited |= referenced_evidence(case["packing"])
     cited |= method_limit_evidence(evidence_by_id)

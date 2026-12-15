@@ -389,7 +389,9 @@ def test_dated_pdf_exports_do_not_move_the_data_revision(history: tuple[Path, st
         "known-best-1-324.pdf",
         "square-packings-100-20261008.pdf",
         "square-packings-324-20261008.pdf",
-        "square-packings-324-20261009.pdf",
+        "square-packings-100-2026-12-14-7477d6.pdf",
+        "square-packings-324-2026-12-14-7477d6.pdf",
+        "square-packings-1024-2026-12-14-7477d6.pdf",
     ):
         path = f"packing/atlas/known-best/{name}"
         _commit(repo, path, "generated PDF receipt\n")

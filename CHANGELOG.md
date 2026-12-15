@@ -9,6 +9,34 @@ The authoritative record is [site-changelog.yaml](packing/site-changelog.yaml).
 
 ## Changelog
 
+<a id="changelog-date-2026-12-13"></a>
+
+### 2026-12-13
+
+<a id="changelog-entry-de-winter-1227-s20-optimality-reported"></a>
+
+#### Joost de Winter Reports Computer-Assisted Optimality Proof for s(20) = 5 (T-397)
+
+Significance S5: Registers Joost de Winter&\#x27;s computer-assisted optimality claim for twenty unit squares (s(20) = 5, T-397, \#1227) at V0/C1 on the reported lane without changing the verified lower bound (T-374): closes the 0.08726 gap above 4.91274373 to meet the trivial 5 × 4 grid and completes the k = 5 member of s(k² − 5) = k alongside V0/C1 T-382 (k = 6) and T-298 (k ≥ 7). Held at V0/C1 pending clean-room re-implementation of the C++ enclosure kernels (finding F7).
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) reported a computer-assisted optimality proof showing s(20) = 5 (`T-397`, #1227), recorded at `V0/C1` on the reported lane while the verified lower bound remains `T-374`.
+
+The MIT-licensed `s20_proof` package combines exact point covers, an orbit census, native C++ screens and enclosures, and sixteen geometric closures. The blind stage 4 mathematical review independently checked the exact-rational setup and replayed the C++ binaries with zero blocking defects, while holding confirmation at `V0/C1` because the core C++ enclosure kernels were read and replayed rather than independently re-implemented (finding F7).
+
+Issues, PRs and supporting records: [Issue \#1227](https://github.com/jlevy/squares/issues/1227) · [PR \#1244](https://github.com/jlevy/squares/pull/1244) · [Blind stage 4 mathematical review (13 December 2026)](docs/project/reviews/review-2026-12-13-de-winter-1227-s20-optimality.md).
+
+<a id="changelog-entry-karakus-1228-half-integer-lower-bounds"></a>
+
+#### Hakan Karakuş Proves Half-Integer Lower-Bound Family and 39 Verified Improvements (T-395)
+
+Significance S4: Establishes the sharp infinite lower-bound family s(k² + k − 5) exceeding k + 1/2 for every integer k ≥ 6 (with W(6.5) = 25/4 attained by the 6 × 6 grid at s(37) exceeding 13/2) plus the k ≥ 16 strengthening L + 1/(84L), raising both verified and reported lower bounds across 39 open counts in 1..324 (lifting 24 counts cleanly above unverified T-180 / T-388) with blind stage 4 review confirmation (T-395).
+
+[Hakan Karakuş](packing/contributors/people/hakan-karakus.md) proved the infinite half-integer lower-bound family s(k² + k − 5) > k + 1/2 for every k ≥ 6 — including sharp s(37) > 13/2 — plus L + 1/(84L) for k ≥ 16, raising verified lower bounds at 39 open counts from 37 through 304 (`T-395`, #1228, `S4`).
+
+A reusable periodic corner-and-wall density construction proves that every packing at side k + 1/2 leaves at least 25/4 area uncovered, paired with thirteen finite measures (37 through 127) and 26 derived improvements through 304, lifting 24 open counts cleanly above unverified `T-180` and `T-388`. The blind stage 4 review independently checked the geometric premises and certificates.
+
+Issues, PRs and supporting records: [Issue \#1228](https://github.com/jlevy/squares/issues/1228) · [PR \#1244](https://github.com/jlevy/squares/pull/1244) · [Blind stage 4 mathematical review (13 December 2026)](docs/project/reviews/review-2026-12-13-karakus-1228-half-integer.md).
+
 <a id="changelog-date-2026-12-11"></a>
 
 ### 2026-12-11
@@ -1054,7 +1082,7 @@ exports share infographic edition v0.6.1. The lower-bounds paper is published as
 - The lower-bounds paper includes the refreshed Atlas. The tutorial clarifies the scope
   of its counting-certificate limitations.
 
-Published artifacts: [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-20261008.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-20261008.pdf) · [Lower-bounds paper](https://squaremath.org/papers/n11-lower-bounds-explainer.html).
+Published artifacts: [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf) · [Lower-bounds paper](https://squaremath.org/papers/n11-lower-bounds-explainer.html).
 
 Component editions: Site v0.7.7; Infographics v0.6.1; New Lower Bounds for Square Packing for n = 11 v0.4.7.
 
@@ -1274,7 +1302,7 @@ identify which component changed.
   release dates. The audit also accounts for internal work omitted from the public
   changelog.
 
-Published artifacts: [Current About changelog](https://squaremath.org/about.html#changelog) · [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-20261008.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-20261008.pdf) · [Current lower-bounds explainer](https://squaremath.org/papers/n11-lower-bounds-explainer.html).
+Published artifacts: [Current About changelog](https://squaremath.org/about.html#changelog) · [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf) · [Current lower-bounds explainer](https://squaremath.org/papers/n11-lower-bounds-explainer.html).
 
 Component editions: Site v0.6.0; Infographics v0.6.0; New Lower Bounds for Square Packing for n = 11 v0.4.6.
 
@@ -1304,7 +1332,7 @@ source packing and modification.
 - Both posters use the selected drawings and compact attribution. The records retain
   generator, modification and construction credits.
 
-Published artifacts: [Current atlas with Regularized / Original comparison](https://squaremath.org/atlas.html) · [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-20261008.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-20261008.pdf) · [Current exact-side batch record](https://squaremath.org/result/t-155.html) · [Current 290-square exact certificate record](https://squaremath.org/result/t-156.html).
+Published artifacts: [Current atlas with Regularized / Original comparison](https://squaremath.org/atlas.html) · [Current 1–100 packing infographic](https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf) · [Current 1–324 packing poster](https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf) · [Current exact-side batch record](https://squaremath.org/result/t-155.html) · [Current 290-square exact certificate record](https://squaremath.org/result/t-156.html).
 
 First public: 2026-10-14 ([publication evidence](https://github.com/jlevy/squares/actions/runs/38527537367/job/115733950233)).
 
@@ -1780,7 +1808,7 @@ different views of the same packings on screen and in print.
 The published v0.5.0 edition remains available. The redesign establishes no mathematical
 result or proof.
 
-Published artifacts: [Current interactive atlas](https://squaremath.org/atlas.html) · [Current 100-packing infographic PDF](https://squaremath.org/square-packings-100-20261008.pdf) · [Current 324-packing infographic PDF](https://squaremath.org/square-packings-324-20261008.pdf) · [Current 100-packing SVG](https://squaremath.org/known-best-1-100.svg) · [Current 324-packing SVG](https://squaremath.org/known-best-1-324.svg).
+Published artifacts: [Current interactive atlas](https://squaremath.org/atlas.html) · [Current 100-packing infographic PDF](https://squaremath.org/square-packings-100-2026-12-14-7477d6.pdf) · [Current 324-packing infographic PDF](https://squaremath.org/square-packings-324-2026-12-14-7477d6.pdf) · [Current 100-packing SVG](https://squaremath.org/known-best-1-100.svg) · [Current 324-packing SVG](https://squaremath.org/known-best-1-324.svg).
 
 [Publication evidence](https://github.com/jlevy/squares/actions/runs/38475195836/job/115566109702).
 

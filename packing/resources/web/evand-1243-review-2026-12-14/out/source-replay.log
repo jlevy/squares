@@ -1,0 +1,84 @@
+--- verify_cert.py s155_1213.cert ---
+n = 155, S = 6475720304915926873673931375941/500000000000000000000000000000 (~12.951440609831854189)
+  min wall clearance  = 5.000e-21  (square #57)
+  min pair separation = 1.000e-20  (squares #2, #24; 351 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s155_1213.cert ---
+VALID: 155 closed unit squares pairwise disjoint inside the open box of side 12.951440609831854189 (351 close pairs checked)
+--- verify_cert.py s155_1213_regularized.cert ---
+n = 155, S = 6475720304915926873673931375941/500000000000000000000000000000 (~12.951440609831854189)
+  min wall clearance  = 5.000e-21  (square #57)
+  min pair separation = 1.000e-20  (squares #19, #23; 330 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s155_1213_regularized.cert ---
+VALID: 155 closed unit squares pairwise disjoint inside the open box of side 12.951440609831854189 (330 close pairs checked)
+--- verify_cert.py s206_1213.cert ---
+n = 206, S = 743006671349788200303106355779/50000000000000000000000000000 (~14.860133426995764339)
+  min wall clearance  = 5.000e-21  (square #38)
+  min pair separation = 1.000e-20  (squares #24, #25; 442 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s206_1213.cert ---
+VALID: 206 closed unit squares pairwise disjoint inside the open box of side 14.860133426995764339 (442 close pairs checked)
+--- verify_cert.py s206_1213_regularized.cert ---
+n = 206, S = 743006671349788200303106355779/50000000000000000000000000000 (~14.860133426995764339)
+  min wall clearance  = 5.000e-21  (square #36)
+  min pair separation = 1.000e-20  (squares #17, #19; 403 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s206_1213_regularized.cert ---
+VALID: 206 closed unit squares pairwise disjoint inside the open box of side 14.860133426995764339 (403 close pairs checked)
+--- verify_cert.py s271_1213.cert ---
+n = 271, S = 16947786891163543611171899281043/1000000000000000000000000000000 (~16.947786891163541867)
+  min wall clearance  = 5.000e-21  (square #109)
+  min pair separation = 1.000e-20  (squares #28, #37; 650 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s271_1213.cert ---
+VALID: 271 closed unit squares pairwise disjoint inside the open box of side 16.947786891163541867 (650 close pairs checked)
+--- verify_cert.py s271_1213_regularized.cert ---
+n = 271, S = 16947786891163543611171899281043/1000000000000000000000000000000 (~16.947786891163541867)
+  min wall clearance  = 5.000e-21  (square #108)
+  min pair separation = 1.000e-20  (squares #36, #44; 605 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s271_1213_regularized.cert ---
+VALID: 271 closed unit squares pairwise disjoint inside the open box of side 16.947786891163541867 (605 close pairs checked)
+--- verify_cert.py s292_1213.cert ---
+n = 292, S = 17589053943331050005706866253627/1000000000000000000000000000000 (~17.589053943331048657)
+  min wall clearance  = 5.000e-21  (square #17)
+  min pair separation = 1.000e-20  (squares #252, #255; 727 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s292_1213.cert ---
+VALID: 292 closed unit squares pairwise disjoint inside the open box of side 17.589053943331048657 (727 close pairs checked)
+--- verify_cert.py s292_1213_regularized.cert ---
+n = 292, S = 17589053943331050005706866253627/1000000000000000000000000000000 (~17.589053943331048657)
+  min wall clearance  = 5.000e-21  (square #0)
+  min pair separation = 1.000e-20  (squares #245, #246; 641 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s292_1213_regularized.cert ---
+VALID: 292 closed unit squares pairwise disjoint inside the open box of side 17.589053943331048657 (641 close pairs checked)
+--- verify_cert.py s306_1213.cert ---
+n = 306, S = 1796289796064818884026321684209/100000000000000000000000000000 (~17.962897960648188445)
+  min wall clearance  = 5.000e-21  (square #167)
+  min pair separation = 1.000e-20  (squares #25, #44; 743 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s306_1213.cert ---
+VALID: 306 closed unit squares pairwise disjoint inside the open box of side 17.962897960648188445 (743 close pairs checked)
+--- verify_cert.py s306_1213_regularized.cert ---
+n = 306, S = 1796289796064818884026321684209/100000000000000000000000000000 (~17.962897960648188445)
+  min wall clearance  = 5.000e-21  (square #167)
+  min pair separation = 1.000e-20  (squares #3, #4; 715 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s306_1213_regularized.cert ---
+VALID: 306 closed unit squares pairwise disjoint inside the open box of side 17.962897960648188445 (715 close pairs checked)
+--- verify_cert.py s308_1213.cert ---
+n = 308, S = 4498353973334001125671937149741/250000000000000000000000000000 (~17.993415893336003109)
+  min wall clearance  = 5.000e-21  (square #133)
+  min pair separation = 1.000e-20  (squares #9, #17; 747 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s308_1213.cert ---
+VALID: 308 closed unit squares pairwise disjoint inside the open box of side 17.993415893336003109 (747 close pairs checked)
+--- verify_cert.py s308_1213_regularized.cert ---
+n = 308, S = 4498353973334001125671937149741/250000000000000000000000000000 (~17.993415893336003109)
+  min wall clearance  = 5.000e-21  (square #134)
+  min pair separation = 1.000e-20  (squares #32, #40; 722 pairs with |dc|^2 <= 2 checked by separating axes, the rest by disc separation)
+  VALID: s(n) <= S
+--- verify_cert2.py s308_1213_regularized.cert ---
+VALID: 308 closed unit squares pairwise disjoint inside the open box of side 17.993415893336003109 (722 close pairs checked)

@@ -144,7 +144,9 @@ def test_release_cost_counts_legacy_and_dated_pdf_exports(
     pdfs = {
         "packing/atlas/known-best/known-best-1-324.pdf": b"legacy PDF",
         "packing/atlas/known-best/square-packings-100-20261008.pdf": b"dated hundred PDF",
-        "packing/atlas/known-best/square-packings-324-20261008.pdf": b"dated poster PDF",
+        "packing/atlas/known-best/square-packings-324-2026-12-14-7477d6.pdf": (
+            b"dated poster PDF"
+        ),
     }
     changed = _commit(repo, "PDF edition", {**pdfs, "papers/other.pdf": b"other PDF"})
     cost = measure.commit_cost(changed)
@@ -169,8 +171,8 @@ def test_pdf_timing_reports_the_published_download_names(
     monkeypatch.setattr(render_composite_pdf, "render_pdf_bytes", lambda _stem: b"PDF")
     measure._atlas_pdfs()  # pyright: ignore[reportPrivateUsage]  # noqa: SLF001
     report = capsys.readouterr().out
-    assert "square-packings-100-20261008.pdf: 3 bytes" in report
-    assert "square-packings-324-20261008.pdf: 3 bytes" in report
+    assert "square-packings-100-2026-12-14-7477d6.pdf: 3 bytes" in report
+    assert "square-packings-324-2026-12-14-7477d6.pdf: 3 bytes" in report
 
 
 def test_raster_timing_uses_resolved_production_dimensions_without_rendering(

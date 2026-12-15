@@ -320,8 +320,9 @@ show. Both commands cover both composites, and `render_composite_pdf --check` ta
 `--stem` only to narrow itself to one.
 
 The published downloads are
-[`square-packings-100-20261008.pdf`](square-packings-100-20261008.pdf) and
-[`square-packings-324-20261008.pdf`](square-packings-324-20261008.pdf).
+[`square-packings-100-2026-12-14-7477d6.pdf`](square-packings-100-2026-12-14-7477d6.pdf)
+and
+[`square-packings-324-2026-12-14-7477d6.pdf`](square-packings-324-2026-12-14-7477d6.pdf).
 Their names carry the fixed edition date; the embedded PDF dates still follow the
 drawing’s data date.
 SVG and PNG filenames retain their internal composite stems.

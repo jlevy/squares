@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from decimal import ROUND_CEILING, ROUND_FLOOR, ROUND_HALF_UP, Decimal, localcontext
 from functools import cache
-from math import atan2, cos, degrees, hypot, radians, sin
+from math import atan2, cos, degrees, floor, hypot, radians, sin
 
 import mpmath as mp
 
@@ -28,6 +28,8 @@ HALF_QUARTER_RADIANS = QUARTER_TURN_RADIANS / 2
 RIGHT_ANGLE_HUE = 0
 DIAGONAL_HUE = 1
 RESERVED_HUES = 2
+CONTACT_GRID_MAX_CELLS_PER_BOX = 64
+CONTACT_GRID_MAX_COORDINATE_EXPONENT = 15
 HUE_ORDER_CONTRACT = (
     "right angles pinned to hue 0; 45 degree tilts pinned to hue 1; "
     "remaining classes assigned from hue 2 by descending class size"
@@ -636,6 +638,107 @@ def _edge_wall_candidates(
     )
 
 
+def _overlapping_box_pairs_sweep(
+    boxes: Sequence[tuple[Decimal, Decimal, Decimal, Decimal]],
+) -> list[tuple[int, int]]:
+    """Return every overlapping ``(left_index, right_index)`` box pair by exact x-sweep."""
+    order = sorted(range(len(boxes)), key=lambda index: boxes[index][0])
+    pairs: list[tuple[int, int]] = []
+    count = len(order)
+    for position in range(count):
+        first = order[position]
+        first_low_x, first_high_x, first_low_y, first_high_y = boxes[first]
+        if first_low_x > first_high_x or first_low_y > first_high_y:
+            continue
+        for other_position in range(position + 1, count):
+            second = order[other_position]
+            second_low_x, second_high_x, second_low_y, second_high_y = boxes[second]
+            if second_low_x > first_high_x:
+                break
+            if (
+                second_low_x > second_high_x
+                or second_low_y > second_high_y
+                or first_high_y < second_low_y
+                or second_high_y < first_low_y
+            ):
+                continue
+            pairs.append((first, second) if first < second else (second, first))
+    pairs.sort()
+    return pairs
+
+
+def _overlapping_box_pairs(
+    boxes: Sequence[tuple[Decimal, Decimal, Decimal, Decimal]],
+) -> list[tuple[int, int]]:
+    """Return every overlapping ``(left_index, right_index)`` box pair in index order.
+
+    Every non-empty box ``[low_x, high_x] x [low_y, high_y]`` covers the integer grid
+    cells ``[floor(low_x), floor(high_x)] x [floor(low_y), floor(high_y)]``. Exact
+    ``math.floor`` on ``Decimal`` is monotone and independent of the working precision,
+    so any two overlapping boxes share their canonical minimum cell
+    ``(max(left_x0, right_x0), max(left_y0, right_y0))``. Checking only that cell emits
+    each pair at most once without a seen-pair set, and exact ``Decimal`` interval
+    checks filter cell collisions back to the exact box-overlap predicate.
+
+    Boxes with huge coordinates or large cell spans (for example under synthetic large
+    tolerances) fall back to exact-``Decimal`` sweep-and-prune on ``low_x`` so bucket
+    enumeration never blows up.
+    """
+    if len(boxes) < 2:
+        return []
+    cell_bounds: list[tuple[int, int, int, int]] = []
+    for low_x, high_x, low_y, high_y in boxes:
+        if low_x > high_x or low_y > high_y:
+            cell_bounds.append((1, 0, 1, 0))
+            continue
+        if (
+            low_x.adjusted() > CONTACT_GRID_MAX_COORDINATE_EXPONENT
+            or high_x.adjusted() > CONTACT_GRID_MAX_COORDINATE_EXPONENT
+            or low_y.adjusted() > CONTACT_GRID_MAX_COORDINATE_EXPONENT
+            or high_y.adjusted() > CONTACT_GRID_MAX_COORDINATE_EXPONENT
+        ):
+            return _overlapping_box_pairs_sweep(boxes)
+        x0 = floor(low_x)
+        x1 = floor(high_x)
+        y0 = floor(low_y)
+        y1 = floor(high_y)
+        if (x1 - x0 + 1) * (y1 - y0 + 1) > CONTACT_GRID_MAX_CELLS_PER_BOX:
+            return _overlapping_box_pairs_sweep(boxes)
+        cell_bounds.append((x0, x1, y0, y1))
+
+    buckets: dict[tuple[int, int], list[int]] = defaultdict(list)
+    for index, (x0, x1, y0, y1) in enumerate(cell_bounds):
+        for cell_x in range(x0, x1 + 1):
+            for cell_y in range(y0, y1 + 1):
+                buckets[(cell_x, cell_y)].append(index)
+
+    pairs: list[tuple[int, int]] = []
+    for (cell_x, cell_y), members in buckets.items():
+        member_count = len(members)
+        if member_count < 2:
+            continue
+        for position in range(member_count):
+            left_index = members[position]
+            left_x0, _, left_y0, _ = cell_bounds[left_index]
+            left_low_x, left_high_x, left_low_y, left_high_y = boxes[left_index]
+            for other_position in range(position + 1, member_count):
+                right_index = members[other_position]
+                right_x0, _, right_y0, _ = cell_bounds[right_index]
+                if max(left_x0, right_x0) != cell_x or max(left_y0, right_y0) != cell_y:
+                    continue
+                right_low_x, right_high_x, right_low_y, right_high_y = boxes[right_index]
+                if (
+                    left_high_x < right_low_x
+                    or right_high_x < left_low_x
+                    or left_high_y < right_low_y
+                    or right_high_y < left_low_y
+                ):
+                    continue
+                pairs.append((left_index, right_index))
+    pairs.sort()
+    return pairs
+
+
 def _full_side_contacts(
     frame: PackingFrame,
     *,
@@ -647,45 +750,69 @@ def _full_side_contacts(
     candidates: dict[int, list[list[SideContact]]] = {
         index: [[] for _edge in edges] for index, edges in enumerate(square_edges)
     }
+    container_side = frame.container_side.projected
+    zero = Decimal(0)
     for square_index, edges in enumerate(square_edges):
-        if _orientation_distance(orientations[square_index], Decimal(0)) > angle_tolerance:
+        if _orientation_distance(orientations[square_index], zero) > angle_tolerance:
+            continue
+        xs = [edge[0][0] for edge in edges]
+        ys = [edge[0][1] for edge in edges]
+        min_x, max_x = min(xs), max(xs)
+        min_y, max_y = min(ys), max(ys)
+        if (
+            min_x > zero
+            and abs(min_x - zero) > contact_tolerance
+            and max_x < container_side
+            and abs(max_x - container_side) > contact_tolerance
+            and min_y > zero
+            and abs(min_y - zero) > contact_tolerance
+            and max_y < container_side
+            and abs(max_y - container_side) > contact_tolerance
+        ):
             continue
         for edge_index, edge in enumerate(edges):
             candidates[square_index][edge_index].extend(
                 contact
-                for contact in _edge_wall_candidates(
-                    edge, container_side=frame.container_side.projected
-                )
+                for contact in _edge_wall_candidates(edge, container_side=container_side)
                 if contact.residual <= contact_tolerance
             )
     boxes = [_contact_box(edges, tolerance=contact_tolerance) for edges in square_edges]
-    for left_index, left_edges in enumerate(square_edges):
-        left_low_x, left_high_x, left_low_y, left_high_y = boxes[left_index]
-        for right_index in range(left_index + 1, len(square_edges)):
-            right_low_x, right_high_x, right_low_y, right_high_y = boxes[right_index]
-            if (
-                left_high_x < right_low_x
-                or right_high_x < left_low_x
-                or left_high_y < right_low_y
-                or right_high_y < left_low_y
-            ):
-                continue
-            if (
-                _orientation_distance(orientations[left_index], orientations[right_index])
-                > angle_tolerance
-            ):
-                continue
-            for left_edge_index, left_edge in enumerate(left_edges):
-                for right_edge_index, right_edge in enumerate(square_edges[right_index]):
-                    residual = _edge_match_residual(left_edge, right_edge)
-                    if residual > contact_tolerance:
-                        continue
-                    candidates[left_index][left_edge_index].append(
-                        SideContact(frame.squares[right_index].square_id, residual)
+    for left_index, right_index in _overlapping_box_pairs(boxes):
+        if (
+            _orientation_distance(orientations[left_index], orientations[right_index])
+            > angle_tolerance
+        ):
+            continue
+        left_edges = square_edges[left_index]
+        right_edges = square_edges[right_index]
+        for left_edge_index, left_edge in enumerate(left_edges):
+            (left_x0, left_y0), (left_x1, left_y1) = left_edge
+            for right_edge_index, right_edge in enumerate(right_edges):
+                (right_x0, right_y0), (right_x1, right_y1) = right_edge
+                if not (
+                    (
+                        abs(left_x0 - right_x0) <= contact_tolerance
+                        and abs(left_y0 - right_y0) <= contact_tolerance
+                        and abs(left_x1 - right_x1) <= contact_tolerance
+                        and abs(left_y1 - right_y1) <= contact_tolerance
                     )
-                    candidates[right_index][right_edge_index].append(
-                        SideContact(frame.squares[left_index].square_id, residual)
+                    or (
+                        abs(left_x0 - right_x1) <= contact_tolerance
+                        and abs(left_y0 - right_y1) <= contact_tolerance
+                        and abs(left_x1 - right_x0) <= contact_tolerance
+                        and abs(left_y1 - right_y0) <= contact_tolerance
                     )
+                ):
+                    continue
+                residual = _edge_match_residual(left_edge, right_edge)
+                if residual > contact_tolerance:
+                    continue
+                candidates[left_index][left_edge_index].append(
+                    SideContact(frame.squares[right_index].square_id, residual)
+                )
+                candidates[right_index][right_edge_index].append(
+                    SideContact(frame.squares[left_index].square_id, residual)
+                )
     return {
         square_index: tuple(
             min(edge_candidates, key=lambda contact: (contact.residual, contact.contact_id))

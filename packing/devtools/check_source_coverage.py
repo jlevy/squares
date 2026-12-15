@@ -57,6 +57,7 @@ from sqpack.kingbird_catalogue import (
     normalized_polynomial,
     parse_entries,
 )
+from sqpack.known_best import sorted_case_paths
 from sqpack.yamlio import safe_load
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -1112,7 +1113,7 @@ def main() -> int:
 
     cases = {
         case["n"]: case
-        for case in (parse_case(path) for path in sorted(FRONTIER.glob("n-[0-9][0-9][0-9].md")))
+        for case in (parse_case(path) for path in sorted_case_paths(FRONTIER.glob("n-*.md")))
     }
     errors.extend(pending_intake_errors(pending, kingbird, earlier, cases))
     expected_ns = set(range(n_min, n_max + 1))

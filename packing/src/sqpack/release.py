@@ -694,6 +694,15 @@ PUBLICATION_STATUS = ""
 #: Both retained 1-100 and 1-324 graphics, their PDFs and PNGs share this history.
 INFOGRAPHIC_HISTORY = (
     PublicationHistoryEntry(
+        version="v0.8.0",
+        first_published="December 13, 2026",
+        result_scope=(
+            "Make the 1-100 diagram minimal with legend and compact credits, consolidate "
+            "1-324 credits onto PosterCredits/v1, add squaremath.org across project "
+            "credits, and refresh all tiles to current audited results."
+        ),
+    ),
+    PublicationHistoryEntry(
         version="v0.7.0",
         first_published="October 23, 2026",
         result_scope=(
@@ -778,7 +787,7 @@ DATA_PATHS: tuple[str, ...] = ("packing/frontier", "packing/atlas/known-best")
 #: line then needed a one-word playbook edit that would have done it again.
 DATA_EXCLUDED: tuple[str, ...] = (
     "packing/atlas/known-best/known-best-1-*",
-    "packing/atlas/known-best/square-packings-*-????????.pdf",
+    "packing/atlas/known-best/square-packings-*.pdf",
     "packing/atlas/known-best/video",
     "packing/frontier/README.md",
     "packing/atlas/known-best/README.md",
@@ -799,7 +808,7 @@ COMPOSITES_MAY_TRAIL = True
 #: The last data commit, pinned in full: what `data_revision` returned when it was last
 #: re-pinned. Full rather than six characters so the drift check compares a commit, not
 #: a prefix.
-DATA_REVISION = "29589f9b31e455dc011e6f1d9f7b15460d6ea8b9"
+DATA_REVISION = "7477d647874afb5e38f1b9505a99d5b52fe7e5e3"
 
 #: The version, written the one way it is ever written: `v0.4.1-f5e113`. Semver core,
 #: then the data revision, in the shape a build identifier takes everywhere else.
@@ -896,6 +905,14 @@ FIRST_PUBLISHED = PUBLICATION_HISTORY[-1].first_published
 #:                                            day is the one recorded
 #: The leading entry is proposed for the next publication; confirm its date at first deployment.
 EXPLAINER_HISTORY = (
+    PublicationHistoryEntry(
+        version="v0.4.36",
+        first_published="December 14, 2026",
+        result_scope=(
+            "Update Figure 2 and poster PDF download links to the dated and "
+            "revision-hashed square-packings-N-YYYY-MM-DD-hash.pdf filenames."
+        ),
+    ),
     PublicationHistoryEntry(
         version="v0.4.35",
         first_published="October 31, 2026",
@@ -1201,7 +1218,7 @@ EXPLAINER_FIRST_PUBLISHED = EXPLAINER_HISTORY[-1].first_published
 #: `PUBLICATION_DATE`, the day the edition was first published, which stood still while
 #: the article changed under it: merging is the whole publish, so the text a reader sees
 #: moves between editions. Change it in the commit that changes the article.
-EXPLAINER_REVISED = "October 22, 2026"
+EXPLAINER_REVISED = "December 14, 2026"
 
 #: The optimality review's own editions, newest first, each with the day it was first
 #: published and what changed in the paper: the review's history, as `EXPLAINER_HISTORY`
@@ -1537,6 +1554,27 @@ class ReleaseImpactDecision(NamedTuple):
 # New component cuts append decisions here, newest first, alongside their own histories.
 # No impact is invented retrospectively for the published baseline editions.
 RELEASE_IMPACTS: tuple[ReleaseImpactDecision, ...] = (
+    ReleaseImpactDecision(
+        component="paper:n11-lower-bounds-explainer",
+        previous_version="v0.4.35",
+        version="v0.4.36",
+        impact="patch",
+        reason=(
+            "Update Figure 2 and poster PDF download links to the dated and "
+            "revision-hashed square-packings-N-YYYY-MM-DD-hash.pdf filenames."
+        ),
+    ),
+    ReleaseImpactDecision(
+        component="infographics",
+        previous_version="v0.7.0",
+        version="v0.8.0",
+        impact="minor",
+        reason=(
+            "Make the 1-100 diagram minimal with legend and compact credits, consolidate "
+            "1-324 credits onto PosterCredits/v1, add squaremath.org across project "
+            "credits, and refresh all tiles to current audited results."
+        ),
+    ),
     ReleaseImpactDecision(
         component="paper:n11-lower-bounds-explainer",
         previous_version="v0.4.34",

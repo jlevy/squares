@@ -62,7 +62,7 @@ $defs:
     required: [n, subject, configuration, stated_by, degree, polynomial, reference, measured,
                form, interval, irreducible, house, staged]
     properties:
-      n: {type: integer, minimum: 1, maximum: 324}
+      n: {type: integer, minimum: 1}
       subject:
         description: >-
           house: the case's verified upper bound is this side. staged-house: a validated
