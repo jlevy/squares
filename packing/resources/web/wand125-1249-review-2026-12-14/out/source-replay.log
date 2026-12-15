@@ -1,0 +1,59 @@
+=== 1. C++17/GMP replay of finite/check.cpp ===
+2026-12-14T23:54:59Z
+In file included from /Volumes/spud-ext3/tmp/review-1245-1249/release-1249-unpacked/square-deficiency/finite/check.cpp:4:
+/opt/homebrew/opt/gmp/include/gmpxx.h:2163:29: warning: identifier '_mpz' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2163 | inline mpz_class operator"" _mpz(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpz
+/opt/homebrew/opt/gmp/include/gmpxx.h:2168:29: warning: identifier '_mpq' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2168 | inline mpq_class operator"" _mpq(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpq
+/opt/homebrew/opt/gmp/include/gmpxx.h:2175:29: warning: identifier '_mpf' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 2175 | inline mpf_class operator"" _mpf(const char* s)
+      |                  ~~~~~~~~~~~^~~~
+      |                  operator""_mpf
+3 warnings generated.
+{"first":33,"last":4951760157141521099596496896,"intervals":2778,"blocks":4039288,"sum_C":36893768240716,"worst_lo":13354663937}
+real 75.79
+user 23.03
+sys 0.27
+=== 2. Python 3.14 replay of verify.py (all parts) ===
+2026-12-14T23:56:24Z
+Checking files
+All six certificate streams match data.json.
+Checking finite
+2^5 < K <= 2^78 {"blocks": 1666232, "first": 33, "intervals": 2554, "last": 302231454903657293676544, "sum_C": 971368055244, "worst": [13354663937, 13388218368, 156694]}
+2^78 < K <= 2^87 {"blocks": 1187950, "first": 302231454903657293676545, "intervals": 144, "last": 154742504910672534362390528, "sum_C": 9088969644216, "worst": [2417851639229258349412353, 2568967366681086996250624, 34494033748]}
+2^87 < K <= 2^92 {"blocks": 1185106, "first": 154742504910672534362390529, "intervals": 80, "last": 4951760157141521099596496896, "sum_C": 26833430541256, "worst": [2475880078570760549798248449, 2630622583481433084160638976, 462718009576]}
+Grid and finite cover {"blocks": 4039288, "first": 33, "intervals": 2778, "last": 4951760157141521099596496896, "sum_C": 36893768240716, "worst": [13354663937, 13388218368, 156694]}
+Checking tail
+Rational estimates, upper coefficient 24.96139146
+Checking examples
+Large count 4951760157141521099596496897 587728482328
+Large count 1000000000000000000000000000000 4256998918972
+Checking small
+Geometry and default rule {"cases": 986, "first": 15, "gain": 4234, "histogram": {"2": 4, "3": 114, "4": 456, "5": 412}, "last": 1000, "published_gain": 1576, "runs": 35090, "squares": 333718953}
+Checking powers
+{"K": 100000, "N": 9999998518, "runs": 723, "side": "23044711776976246801060/230447117769772069", "N_evand": 9999998212, "b": 435, "gain": 306}
+{"K": 1000000, "N": 999999996418, "runs": 1663, "side": "511536332036607459694659240/511536332036607504929", "N_evand": 999999994344, "b": 1389, "gain": 2074}
+Checking tables
+Six comparisons with the formula match.
+Checking first
+Coordinate proof first [(8589934593, 132606), (8623489024, 132606)]
+Checking tight
+Coordinate proof tight [(13354663937, 156694), (13388218368, 156694)]
+Checking point
+Coordinate proof point [(100000000000, 332224)]
+Checking tests
+Both endpoints of six geometric tests verified. Four incorrect shifts rejected.
+{"cpp_file_tests": false, "floor_sums": 2000, "rejected_files": 8, "rejected_records": 126, "sample_intervals": 6}
+21 malformed or inadmissible coordinate cases rejected
+41 corrupted witnesses rejected
+packings 986
+powers 2
+PASS all
+real 394.05
+user 156.12
+sys 2.67
+2026-12-15T00:02:58Z
