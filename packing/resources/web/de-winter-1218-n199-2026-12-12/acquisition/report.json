@@ -1,0 +1,86 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1218",
+  "author": "Joost de Winter",
+  "source_key": "[de Winter issue 1218 n199 upper bound 2026-12-12]",
+  "report_evidence": "E-de-winter-1218-n199-upper-report",
+  "receipt_format": "de-winter-1218-exact-replay-v1",
+  "witness_prefix": "W-de-winter-1218-n",
+  "claim_limitations": "Complete 2026-12-12 exact rational centre/half-angle certificate upper-199/rational/n199.cert (and identical Witness/v2 centre-basis twin upper-199/witnesses/n-199.yaml) inside attachments/upper-199.zip at JoostdeWinter/square-packing@97eaa74bf7f18730136682ca3f39b1ca7aecb27d, reported in jlevy/squares#1218. Finite construction feasibility only; degree-88 algebraic limit, local optimum, KKT, rigidity, priority and global optimality are not replayed here.",
+  "read_on": "2026-12-13",
+  "read_at_main": "30d54c2f91d4452d144f503821e79a949d58f183",
+  "certificates": [
+    {
+      "n": 199,
+      "path": "attachments/upper-199.zip",
+      "format": "zip-member",
+      "options": [
+        {
+          "name": "member",
+          "value": "upper-199/rational/n199.cert"
+        },
+        {
+          "name": "format",
+          "value": "evand-cert"
+        }
+      ],
+      "offered": "14.613209875632",
+      "first_committed": "2026-12-12T07:10:52Z",
+      "same_packing": [
+        {
+          "path": "attachments/upper-199.zip",
+          "format": "zip-member",
+          "options": [
+            {
+              "name": "member",
+              "value": "upper-199/witnesses/n-199.yaml"
+            },
+            {
+              "name": "format",
+              "value": "witness-center-basis"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "requested": [
+    199
+  ],
+  "replayed": [
+    199
+  ],
+  "houses": [
+    {
+      "n": 199,
+      "reader": "[de Winter s199 upper bound 2026-11-09]",
+      "source_key": "[de Winter s199 upper bound 2026-11-09]",
+      "holders": "Evan Daniel, improved by Do\u011fa \u00d6zden and Joost de Winter",
+      "result": "T-285",
+      "reported_value": "14.6146898532835806",
+      "verified_value": "14.6146898532835806",
+      "evidence": [
+        "E-de-winter-939-exact-feasibility",
+        "E-de-winter-939-review-exact-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Joost de Winter's new 199-square packing at JoostdeWinter/square-packing 97eaa74, issue 1218",
+    "headline": "de Winter lowers s(199) to 14.613209875632 with a new arrangement (1.480e-3 below T-285)",
+    "significance": 3,
+    "source_checks": "The archive includes verify_cert.py, verify_cert2.py, compare.py, verify_export.py, freecheck.py and minimal.py, replayed in isolation during the blind Stage 4 review.",
+    "credit": "Credit Joost de Winter alone (new arrangement relative to T-285; author withdrew automatic T-285 credit). Discloses GPT-6.3 Astra (OpenAI) for optimization and verification and Claude Opus 5.5 commit-prep trailer (review finding F8). MIT licensed.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-8u9i",
+    "bibliography": {
+      "authors": [
+        "de Winter"
+      ],
+      "lineage": "independent",
+      "credit": "de Winter",
+      "note": "JoostdeWinter/square-packing at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d (attachment first committed 6cf4004f on 2026-12-12T07:10:52Z), attachments/upper-199.zip, reported in jlevy/squares#1218: exact rational certificate for s(199) <= 14.613209875631443615196638219007... (12-place ceiling 14.613209875632), 1.480e-3 below T-285, a new arrangement relative to T-285. GPT-6.3 Astra (OpenAI) assistance disclosed; commit 6cf4004f carries a Claude Opus 5.5 trailer. MIT licensed. Retained in web/de-winter-1218-n199-2026-12-12/."
+    }
+  }
+}

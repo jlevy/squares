@@ -2368,6 +2368,59 @@ review.
   (`optimality`, `V0/C1`, `S5`), with Stage 4 review checkers and receipts in
   [web/de-winter-1227-review-2026-12-13/](web/de-winter-1227-review-2026-12-13/README.md).
 
+- **[de Winter issue 1214 n210 upper bound 2026-12-12]** retains Joost de Winter’s exact
+  rational refinement of `T-370` at $n = 210$ ($s(210) \le 14.971210632446$,
+  $2.977 \times 10^{-8}$ below `T-370`),
+  [jlevy/squares#1214](https://github.com/jlevy/squares/issues/1214)
+  (`JoostdeWinter/square-packing@4336db05`, `n210/`, MIT), crediting `jazivxt` and
+  `GeiserX` (Sergio Fernández Rubio) for the construction refined by Joost de Winter,
+  supporting [T-398](../frontier/RESULTS.md) (`upper-bound`, `V3/C3`, `S2`), retained in
+  [web/de-winter-1214-n210-2026-12-12/](web/de-winter-1214-n210-2026-12-12/README.md) with
+  Stage 4 review programs and receipts in
+  [web/de-winter-1214-review-2026-12-12/](web/de-winter-1214-review-2026-12-12/README.md).
+
+- **[de Winter issue 1218 n199 upper bound 2026-12-12]** retains Joost de Winter’s exact
+  rational certificate for a new 199-square arrangement ($s(199) \le 14.613209875632$,
+  $1.480 \times 10^{-3}$ below `T-285`),
+  [jlevy/squares#1218](https://github.com/jlevy/squares/issues/1218)
+  (`JoostdeWinter/square-packing@97eaa74b`, `attachments/upper-199.zip`, MIT), supporting
+  [T-399](../frontier/RESULTS.md) (`upper-bound`, `V3/C3`, `S3`), retained in
+  [web/de-winter-1218-n199-2026-12-12/](web/de-winter-1218-n199-2026-12-12/README.md) with
+  Stage 4 review programs and receipts in
+  [web/de-winter-1218-review-2026-12-13/](web/de-winter-1218-review-2026-12-13/README.md).
+
+- **[de Winter issue 1223 n261 upper bound 2026-12-12]** retains the exact rational inner
+  packing at $n = 261$ ($s(261) \le 16.671025212791$, $1.813 \times 10^{-11}$ below
+  `T-351`) derived from `main/algebraic/n261.json` in
+  `JoostdeWinter/square-packing@97eaa74b` `attachments/local-minima-22.zip` (MIT),
+  registered on author request in
+  [jlevy/squares#1223](https://github.com/jlevy/squares/issues/1223#issuecomment-7668847129)
+  (Evan Daniel’s `T-351` arrangement refined by Joost de Winter), supporting
+  [T-400](../frontier/RESULTS.md) (`upper-bound`, `V3/C3`, `S2`), retained in
+  [web/de-winter-1223-local-minima-2026-12-12/](web/de-winter-1223-local-minima-2026-12-12/README.md).
+
+- **[de Winter issue 1223 n303 upper bound 2026-12-12]** retains the exact rational inner
+  packing at $n = 303$ ($s(303) \le 17.901789273154$, $3.482 \times 10^{-12}$ below
+  `T-278`) derived from `main/algebraic/n303.json` in
+  `JoostdeWinter/square-packing@97eaa74b` `attachments/local-minima-22.zip` (MIT),
+  registered on author request in
+  [jlevy/squares#1223](https://github.com/jlevy/squares/issues/1223#issuecomment-7668847129)
+  (Evan Daniel and Doğa Özden’s `T-278` arrangement refined by Joost de Winter, from Alex
+  Chilton’s public Kaggle output), supporting [T-401](../frontier/RESULTS.md)
+  (`upper-bound`, `V3/C3`, `S2`), retained in
+  [web/de-winter-1223-local-minima-2026-12-12/](web/de-winter-1223-local-minima-2026-12-12/README.md).
+
+- **[de Winter issue 1223 local minima 2026-12-12]** pins Joost de Winter’s local
+  minimality certificates for 22 algebraic square packings below 325 (including the
+  explicit neighbourhood box at $n = 206$),
+  [jlevy/squares#1223](https://github.com/jlevy/squares/issues/1223)
+  (`JoostdeWinter/square-packing@97eaa74b`, `attachments/local-minima-22.zip`, MIT),
+  supporting [T-402](../frontier/RESULTS.md) (`restricted-optimality`, `V3/C3`, `S2`),
+  pinned in
+  [web/de-winter-1223-local-minima-2026-12-12/](web/de-winter-1223-local-minima-2026-12-12/README.md)
+  with Stage 4 review programs, receipts, and PR `#1239` validation addendum in
+  [web/de-winter-1223-review-2026-12-13/](web/de-winter-1223-review-2026-12-13/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->

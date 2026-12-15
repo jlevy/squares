@@ -5547,7 +5547,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/128.html
   canonical: cases/128.html
@@ -5579,7 +5579,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/131.html
   canonical: cases/131.html
@@ -5723,7 +5723,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/148.html
   canonical: cases/148.html
@@ -5787,7 +5787,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/155.html
   canonical: cases/155.html
@@ -5971,7 +5971,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/176.html
   canonical: cases/176.html
@@ -6043,7 +6043,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/184.html
   canonical: cases/184.html
@@ -6179,7 +6179,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/2.html
   canonical: cases/2.html
@@ -6251,7 +6251,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/207.html
   canonical: cases/207.html
@@ -6291,7 +6291,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/211.html
   canonical: cases/211.html
@@ -6299,7 +6299,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/212.html
   canonical: cases/212.html
@@ -6515,7 +6515,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/237.html
   canonical: cases/237.html
@@ -6563,7 +6563,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-10-31'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/242.html
   canonical: cases/242.html
@@ -6731,7 +6731,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/261.html
   canonical: cases/261.html
@@ -6739,7 +6739,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/262.html
   canonical: cases/262.html
@@ -6747,7 +6747,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-07'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/263.html
   canonical: cases/263.html
@@ -6787,7 +6787,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/268.html
   canonical: cases/268.html
@@ -6819,7 +6819,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/271.html
   canonical: cases/271.html
@@ -7059,7 +7059,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-11'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/299.html
   canonical: cases/299.html
@@ -7115,7 +7115,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/304.html
   canonical: cases/304.html
@@ -7123,7 +7123,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-13'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/305.html
   canonical: cases/305.html
@@ -7139,7 +7139,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/307.html
   canonical: cases/307.html
@@ -7147,7 +7147,7 @@ urls:
   generator: devtools.render_case_pages:case_records
   producer: overview
   first_published: '2026-10-03'
-  lastmod: '2026-12-10'
+  lastmod: '2026-12-14'
   status: live
 - path: cases/308.html
   canonical: cases/308.html
@@ -29068,6 +29068,196 @@ urls:
     - packing/resources/web/de-winter-1227-review-2026-12-13/out/cover-base-r1227.json
     - packing/resources/web/de-winter-1227-review-2026-12-13/out/paths-r1227.json
     - packing/resources/web/de-winter-1227-review-2026-12-13/out/corner-r1227.json
+- path: result/t-398.html
+  canonical: result/t-398.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-14'
+  lastmod: '2026-12-14'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 210
+    established: '2026-12-12'
+    attribution:
+      source_keys:
+      - '[de Winter issue 1214 n210 upper bound 2026-12-12]'
+      published: '2026-12-12'
+    builds_on: null
+    evidence:
+    - E-de-winter-1214-n210-upper-report
+    - E-de-winter-1214-n210-exact-feasibility
+    - E-de-winter-1214-n210-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/README.md
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/acquisition/claims.json
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/source/n210/rational/n210.cert
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/source/n210/witnesses/n-210.yaml
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1214-n210-2026-12-12/receipts/sharp-controls.json
+    - docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md
+    - packing/resources/web/de-winter-1214-review-2026-12-12/README.md
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/check-n210.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/controls-n210.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/identity-n210.json
+    - packing/resources/web/de-winter-1214-review-2026-12-12/out/contraction-n210-T370-vs-issue1214.json
+- path: result/t-399.html
+  canonical: result/t-399.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-14'
+  lastmod: '2026-12-14'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 199
+    established: '2026-12-12'
+    attribution:
+      source_keys:
+      - '[de Winter issue 1218 n199 upper bound 2026-12-12]'
+      published: '2026-12-12'
+    builds_on: null
+    evidence:
+    - E-de-winter-1218-n199-upper-report
+    - E-de-winter-1218-n199-exact-feasibility
+    - E-de-winter-1218-n199-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/README.md
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/acquisition/claims.json
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/source/attachments/upper-199.zip
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1218-n199-2026-12-12/receipts/sharp-controls.json
+    - docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md
+    - packing/resources/web/de-winter-1218-review-2026-12-13/README.md
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/check-n199.json
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/controls-n199.json
+    - packing/resources/web/de-winter-1218-review-2026-12-13/out/identity-n199.json
+- path: result/t-400.html
+  canonical: result/t-400.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-14'
+  lastmod: '2026-12-14'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 261
+    established: '2026-12-12'
+    attribution:
+      source_keys:
+      - '[de Winter issue 1223 n261 upper bound 2026-12-12]'
+      published: '2026-12-12'
+    builds_on: null
+    evidence:
+    - E-de-winter-1223-n261-upper-report
+    - E-de-winter-1223-n261-exact-feasibility
+    - E-de-winter-1223-n261-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/README.md
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/claims.json
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/facts/n-261.yaml.gz
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/sharp-controls-n261.json
+    - docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    - packing/resources/web/de-winter-1223-review-2026-12-13/certs/r1223-n261.cert
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/inner/n261.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/identity-261.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/margin-261.json
+- path: result/t-401.html
+  canonical: result/t-401.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-14'
+  lastmod: '2026-12-14'
+  status: live
+  identity:
+    kind: upper-bound
+    scope:
+      n_values:
+      - 303
+    established: '2026-12-12'
+    attribution:
+      source_keys:
+      - '[de Winter issue 1223 n303 upper bound 2026-12-12]'
+      published: '2026-12-12'
+    builds_on: null
+    evidence:
+    - E-de-winter-1223-n303-upper-report
+    - E-de-winter-1223-n303-exact-feasibility
+    - E-de-winter-1223-n303-review-exact-feasibility
+    artifacts:
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/README.md
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/claims.json
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/facts/n-303.yaml.gz
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/exact-certification.json.xz
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/receipts/sharp-controls-n303.json
+    - docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    - packing/resources/web/de-winter-1223-review-2026-12-13/certs/r1223-n303.cert
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/inner/n303.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/identity-303.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/receipts/register/margin-303.json
+- path: result/t-402.html
+  canonical: result/t-402.html
+  kind: result
+  generator: devtools.render_overview:result_fragments
+  producer: overview
+  first_published: '2026-12-14'
+  lastmod: '2026-12-14'
+  status: live
+  identity:
+    kind: restricted-optimality
+    scope:
+      n_values:
+      - 127
+      - 130
+      - 147
+      - 154
+      - 175
+      - 183
+      - 199
+      - 206
+      - 210
+      - 211
+      - 236
+      - 241
+      - 260
+      - 261
+      - 262
+      - 267
+      - 270
+      - 298
+      - 303
+      - 304
+      - 306
+      - 307
+    established: '2026-12-12'
+    attribution:
+      source_keys:
+      - '[de Winter issue 1223 local minima 2026-12-12]'
+      published: '2026-12-12'
+    builds_on: null
+    evidence:
+    - E-de-winter-1223-local-minima-report
+    - E-de-winter-1223-local-minima-replay
+    - E-de-winter-1223-local-minima-review-independent
+    artifacts:
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/README.md
+    - packing/resources/web/de-winter-1223-local-minima-2026-12-12/acquisition/sources.json
+    - docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md
+    - packing/resources/web/de-winter-1223-review-2026-12-13/README.md
+    - packing/resources/web/de-winter-1223-review-2026-12-13/replay/verify-all.txt
+    - packing/resources/web/de-winter-1223-review-2026-12-13/out-validation-2026-12-13/n206-h7-validation.json
+    - packing/resources/web/de-winter-1223-review-2026-12-13/out-validation-2026-12-13/n304-validation.json
 - path: results.html
   canonical: results.html
   kind: page

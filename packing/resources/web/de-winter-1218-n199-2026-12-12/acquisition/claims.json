@@ -1,0 +1,40 @@
+{
+  "format": "upper-bound-report-claims-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1218",
+  "source": "https://github.com/JoostdeWinter/square-packing",
+  "revision": "97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
+  "read_on": "2026-12-13",
+  "read_at_main": "30d54c2f91d4452d144f503821e79a949d58f183",
+  "horizon": 324,
+  "results": [
+    {
+      "n": 199,
+      "certificate": "attachments/upper-199.zip",
+      "format": "zip-member",
+      "requested": true,
+      "replayed": true,
+      "offered_side": "14.613209875632",
+      "printed_in": "https://github.com/jlevy/squares/issues/1218",
+      "exact_side": "14613209875631443615196638219007088000104479563566299897363871803273392007292884948507/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ceiling": "14.6132098756314437",
+      "first_committed": "2026-12-12T07:10:52Z",
+      "grid_side": "15",
+      "case": {
+        "source_key": "[de Winter s199 upper bound 2026-11-09]",
+        "holders": "Evan Daniel, improved by Do\u011fa \u00d6zden and Joost de Winter",
+        "result": "T-285",
+        "reported_value": "14.6146898532835806",
+        "verified_value": "14.6146898532835806",
+        "evidence": [
+          "E-de-winter-939-exact-feasibility",
+          "E-de-winter-939-review-exact-feasibility"
+        ],
+        "exact_side": "1461468985328358057514628890087947061618972730200175769881498026931092424681356737007190165664341823168492765447/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "relation": "below",
+        "difference": "147997765213695994965068187238261608524773843545780145110846603753223952068242156490165664341823168492765447/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "pending": [],
+      "smallest": "this certificate"
+    }
+  ]
+}

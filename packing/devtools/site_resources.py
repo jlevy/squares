@@ -505,7 +505,11 @@ OTHER_PROJECTS: tuple[tuple[str, str, str], ...] = (
             "Reweighted and slit lower-bound densities at 38 (T-392, #1225), at 53, "
             "55-58, 161, 188 and 217 (T-393, #1224), and a 20-count verified-lane "
             "closure (T-396, #1222) are confirmed at V3/C3; a candidate s(20) = 5 "
-            "optimality proof (#1227) is recorded at V0/C1 pending W1-W4 (T-397)."
+            "optimality proof (#1227) is recorded at V0/C1 pending W1-W4 (T-397). "
+            "Rational refinements at 210 (T-398, #1214), 261 (T-400, #1223) and 303 "
+            "(T-401, #1223), a new arrangement at 199 (T-399, #1218), and local "
+            "minimality certificates for 22 algebraic packings with an explicit box at "
+            "206 (T-402, #1223) are confirmed at V3/C3."
         ),
     ),
     (

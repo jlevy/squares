@@ -1,0 +1,40 @@
+{
+  "format": "upper-bound-report-claims-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1214",
+  "source": "https://github.com/JoostdeWinter/square-packing",
+  "revision": "4336db053ee766f2c1e9a74cd157ffd6086234d4",
+  "read_on": "2026-12-13",
+  "read_at_main": "30d54c2f91d4452d144f503821e79a949d58f183",
+  "horizon": 324,
+  "results": [
+    {
+      "n": 210,
+      "certificate": "n210/rational/n210.cert",
+      "format": "evand-cert",
+      "requested": true,
+      "replayed": true,
+      "offered_side": "14.971210632446",
+      "printed_in": "https://github.com/jlevy/squares/issues/1214",
+      "exact_side": "9357006645278140658264704149020039524512279125526253246472620226915451424735649418484317568745267471/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ceiling": "14.9712106324450251",
+      "first_committed": "2026-12-12T03:02:07Z",
+      "grid_side": "15",
+      "case": {
+        "source_key": "[GeiserX issue 1037 2026-11-18]",
+        "holders": "Sergio Fern\u00e1ndez Rubio, improved by Joost de Winter",
+        "result": "T-370",
+        "reported_value": "14.9712106622156907",
+        "verified_value": "14.9712106622156907",
+        "evidence": [
+          "E-geiserx-1037-five-rational-feasibility",
+          "E-geiserx-1037-five-independent-feasibility"
+        ],
+        "exact_side": "14971210662215690697676428404983383369893977942817536021190216261561265748360293/1000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "relation": "below",
+        "difference": "18606666027783063604094575081671457088734706766771264936560339667989533706515682431254732529/625000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "pending": [],
+      "smallest": "this certificate"
+    }
+  ]
+}

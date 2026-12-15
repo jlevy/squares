@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-13'
+last_reviewed: '2026-12-14'
 issues:
   - number: 420
     title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -42923,7 +42923,7 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       The issue, naming Joost de Winter as the author of the optimization and
       verification, reports an upper bound from an exact rational packing:
@@ -42931,9 +42931,12 @@ issues:
       verified bound. It describes the packing as a refinement of the existing layout
       with changed contacts in a tilted band, claims neither a new arrangement nor
       optimality, and says a second, algebraic packing lies slightly below the rational
-      side. It asks that the construction credits of T-370 and of Alex Chilton's public
-      packing be kept. GPT-6.3 Astra is named as the AI tool.
-    read_through: '2026-12-12T05:09:17Z'
+      side. In issuecomment-7681013145 (2026-12-13T21:48:10Z), JoostdeWinter confirmed
+      JoostdeWinter641 as his account, confirmed #1214 as the formal filing, and
+      corrected provenance to credit jazivxt and GeiserX (Sergio Fernández Rubio) as in
+      T-370 (not Alex Chilton's indirect compilation). GPT-6.3 Astra is named as the AI
+      tool.
+    read_through: '2026-12-13T21:48:10Z'
     results:
     - key: n210-rational-certificate
       claim: >-
@@ -42941,16 +42944,8 @@ issues:
         n210/rational/n210.cert, which the issue puts 2.977066564445e-8 below T-370's
         side and below T-370 contracted to first contact.
       source: body
-      not_registered: >-
-        Triage is pending and the folder is pinned, not retained. The stage 4 review of
-        12 December (docs/project/reviews/review-2026-12-12-de-winter-1214-n210-upper.md,
-        receipts in packing/resources/web/de-winter-1214-review-2026-12-12/) accepts the
-        bound, its findings all notes: it decided the 210 squares, the walls and all
-        21,945 pairs in exact rational arithmetic with a clean-room checker, and replayed
-        the source's compare.py, its two polygon verifiers and its clearance check. The
-        import waits on the owner's decisions on credit and scoring (think-ujbp).
-      queued: true
-      bead: think-ujbp
+      register:
+      - T-398
     beads: [think-ujbp, think-jxps]
     answer_bead: think-ujbp
     replies:
@@ -43090,13 +43085,22 @@ issues:
       recorded under awaiting_author; the questions of the account, of credit and of
       the lineage stay the owner's. No register entry, frontier row, claim, witness or
       result changes.
+
+      Read on 14 December: JoostdeWinter's comment of 2026-12-13T21:48:10Z
+      (https://github.com/jlevy/squares/issues/1214#issuecomment-7681013145) answers all
+      three questions: (1) confirms JoostdeWinter641 is his account (applying to #1198
+      and #1214), (2) confirms #1214 is the formal filing, and (3) corrects construction
+      attribution to jazivxt (Kaggle jazivxt/boxed-in-sub) and GeiserX (Sergio Fernández
+      Rubio) as in T-370, noting Alex Chilton's notebook was only an indirect compilation,
+      with Joost de Winter refining and certifying using Evan Daniel's contact solver and
+      GPT-6.3 Astra. Registered as T-398 (V3/C3, S2) and adopted as the house at n = 210.
   - number: 1218
     title: 'registration requests(199) ≤ 14.613209875632 — smaller certified upper bound than T-285'
     author: JoostdeWinter
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter, who names GPT-6.3 Astra (OpenAI) for the optimization and
       verification, reports an upper bound from an exact rational packing:
@@ -43106,8 +43110,8 @@ issues:
       packing slightly below the rational side whose side has degree 88, and a side
       2.79e-12 below the archived Kaggle per-puzzle figure for team OigaZhDn, which he
       calls consistent with a refinement of the same arrangement. He claims neither
-      optimality nor a leaderboard rank, and asks that T-285's credits (Evan Daniel, Doğa
-      Özden and Joost de Winter) be retained.
+      optimality nor a leaderboard rank, and in issuecomment-7668974791 withdrew the
+      automatic retention of T-285's credits.
     read_through: '2026-12-13T08:29:31Z'
     results:
     - key: n199-rational-certificate
@@ -43117,19 +43121,8 @@ issues:
         the issue puts 0.00147998 below T-285's 14.614689853284, and the source's README
         1.479977652137E-3 below T-285 and below T-285 contracted to first contact.
       source: body
-      not_registered: >-
-        Triage is pending and the attachment is pinned, not retained. The stage 4 review
-        of 13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md, receipts
-        in packing/resources/web/de-winter-1218-review-2026-12-13/) accepts the bound,
-        its ten findings all notes: a clean-room checker decided both data forms in
-        exact rational arithmetic, all 19,701 pairs apart by two methods and every wall
-        slack positive, and devtools.measure_identity finds a new arrangement, not T-285
-        refined, so option D does not arise. The source's programs were replayed. The
-        import waits on the owner's decisions on credit, rungs and the algebraic side
-        (think-8u9i).
-      queued: true
-      bead: think-8u9i
+      register:
+      - T-399
     - key: n199-algebraic-degree-88
       claim: >-
         An algebraic packing of 199 squares slightly below the rational side, whose side
@@ -43139,16 +43132,10 @@ issues:
         irreducible integer polynomial of degree 88 (upper-199/side-polynomial.json).
       source: body
       not_registered: >-
-        Triage is pending. The stage 4 review of 13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1218-n199-upper.md, receipts
-        in packing/resources/web/de-winter-1218-review-2026-12-13/) replayed the
-        source's check.py and freecheck.py, which pass, without examining their
-        argument, and measured the side polynomial: irreducible of degree 88, with one
-        root in the stated interval, 1.5613e-73 below the rational side. The issue
-        claims no separate bound from this packing; whether the algebraic side is
-        recorded is the owner's (think-8u9i).
-      queued: true
-      bead: think-8u9i
+        No separate bound is claimed from the algebraic packing on #1218; its rational
+        witness is registered and adopted as T-399 (V3/C3, S3), and local minimality of
+        the limiting algebraic packing at n = 199 is certified in T-402 (#1223).
+      queued: false
     beads: [think-8u9i]
     answer_bead: think-8u9i
     replies:
@@ -43303,7 +43290,8 @@ issues:
     title: 'Raised lower bound for 53 unit squares to s(53) > 7.6394514997'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-13'
     kind: result-report
     triage: done
     summary: >-
@@ -43314,7 +43302,7 @@ issues:
       52.9999999999, its last step covering 3,640 angular intervals. GPT-6.3 Astra
       (OpenAI) is named as AI assistance. The same author's #1224, eight hours later,
       states a higher bound at 53.
-    read_through: '2026-12-13T05:16:11Z'
+    read_through: '2026-12-13T22:56:49Z'
     results:
     - key: n53-lower-76394514997-over-10000000000
       claim: >-
@@ -43339,6 +43327,12 @@ issues:
       reported:
       - result: n53-lower-76394514997-over-10000000000
       beads: [think-4zxf]
+    - url: https://github.com/jlevy/squares/issues/1219#issuecomment-7682104578
+      date: '2026-12-13'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n53-lower-76394514997-over-10000000000
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43414,7 +43408,8 @@ issues:
     title: 'Raised lower bound for 217 unit squares to s(217) > 14.86409'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-13'
     kind: result-report
     triage: done
     summary: >-
@@ -43425,7 +43420,7 @@ issues:
       216.9998681444622635, shipped as measure.json.gz, with a final boundary test over
       1,394 angular intervals. GPT-6.3 Astra (OpenAI) is named as AI assistance. The
       same author's #1224, eight hours later, states a higher bound at 217.
-    read_through: '2026-12-13T05:16:12Z'
+    read_through: '2026-12-13T23:05:24Z'
     results:
     - key: n217-lower-1486409-over-100000
       claim: >-
@@ -43449,6 +43444,12 @@ issues:
       reported:
       - result: n217-lower-1486409-over-100000
       beads: [think-7ds5]
+    - url: https://github.com/jlevy/squares/issues/1220#issuecomment-7682238003
+      date: '2026-12-13'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n217-lower-1486409-over-100000
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43525,7 +43526,8 @@ issues:
     title: 'Stronger lower bounds at n = 161 and 188 using weighted slits<claim>: registration request'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-13'
     kind: result-report
     triage: done
     summary: >-
@@ -43535,7 +43537,7 @@ issues:
       fields of #1185, which the T-380 review decided directly; total mass n - 1/10^9.
       GPT-6.3 Astra (OpenAI) is named as AI assistance. The same author's #1224, eight
       hours later, states higher bounds at both counts.
-    read_through: '2026-12-13T05:16:13Z'
+    read_through: '2026-12-13T23:05:34Z'
     results:
     - key: n161-lower-128647584261-over-10000000000
       claim: >-
@@ -43572,6 +43574,13 @@ issues:
       - result: n161-lower-128647584261-over-10000000000
       - result: n188-lower-346615807-over-25000000
       beads: [think-ahhk]
+    - url: https://github.com/jlevy/squares/issues/1221#issuecomment-7682240539
+      date: '2026-12-13'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n161-lower-128647584261-over-10000000000
+      - result: n188-lower-346615807-over-25000000
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43655,7 +43664,8 @@ issues:
     title: 'Close the verified lower-bound table under deletion and integer borders'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-13'
     kind: result-report
     triage: done
     summary: >-
@@ -43668,7 +43678,7 @@ issues:
       as reported and does not supersede a stronger reported one, and asks that the
       original certificates' credits be kept. GPT-6.3 Astra (OpenAI) is named as having
       done the work.
-    read_through: '2026-12-13T08:30:49Z'
+    read_through: '2026-12-13T23:05:42Z'
     results:
     - key: n18-border-from-t367
       claim: >-
@@ -43723,6 +43733,29 @@ issues:
       - result: n18-border-from-t367
       - result: deletion-from-t375
       - result: border-from-t375
+    - url: https://github.com/jlevy/squares/issues/1222#issuecomment-7682242804
+      date: '2026-12-13'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n18-border-from-t367
+        id: T-396
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: deletion-from-t375
+        id: T-396
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: superseded in part
+      - result: border-from-t375
+        id: T-396
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -43814,15 +43847,16 @@ issues:
     opened: '2026-12-12'
     state: open
     kind: result-report
-    triage: pending
+    triage: done
     summary: >-
       Joost de Winter reports computer-assisted proofs that 22 specified algebraic
       packings, at 127, 130, 147, 154, 175, 183, 199, 206, 210, 211, 236, 241, 260, 261,
       262, 267, 270, 298, 303, 304, 306 and 307, are local minima of the container side
       when every square translates and rotates independently, contacts may open and
-      motions at the same side are allowed, with an explicit neighbourhood at 206. The
-      results are local, no frontier change is requested, and the existing arrangement
-      credits are to be kept. GPT-6.3 Astra is named as the AI assistance.
+      motions at the same side are allowed, with an explicit neighbourhood at 206. In
+      issuecomment-7668847129, the author also requested upper-bound registration of the
+      n = 261 and n = 303 refinements. GPT-6.3 Astra (OpenAI Codex) and Claude commit
+      preparation are disclosed.
     read_through: '2026-12-13T08:32:42Z'
     results:
     - key: local-minima-22
@@ -43833,20 +43867,8 @@ issues:
         side at least L*. results.csv states each side rounded up at 24 places, from
         11.800793726614962238505096 at 127 to 17.979230960383883266825440 at 307.
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
-        in packing/resources/web/de-winter-1223-review-2026-12-13/) finds nothing
-        against the argument, all findings notes: its own exact and interval programs
-        decide the configurations, packings and printed sides at 21 counts (304 replayed
-        only, think-usu0) and local minimality under independent motion at 147, 154,
-        175, 183, 199, 206, 211, 241, 262 and 306; the other eleven counts rest on
-        PROOF.md's second-order argument, read and replayed (think-3yut). At 261 and 303
-        the configurations lie below T-351 and T-278, which the issue does not claim;
-        whether they are recorded, and with which credit, is the owner's (think-1jzh).
-      queued: true
-      bead: think-1jzh
+      register:
+      - T-402
     - key: n206-explicit-neighbourhood
       claim: >-
         At 206 a second proof (n206/UNRESTRICTED206.md, n206/unrestricted206.py) gives
@@ -43854,17 +43876,24 @@ issues:
         configuration by at most 1e-9 and each half-angle tangent by at most 1e-11
         cannot decrease the side 14.860158663391903236691650 (rounded up).
       source: body
-      not_registered: >-
-        Triage is pending and the archive is pinned, not retained. The stage 4 review of
-        13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
-        in packing/resources/web/de-winter-1223-review-2026-12-13/) read
-        UNRESTRICTED206.md and replayed unrestricted206.py, which passes, and found the
-        radius it uses correct; no independent program decides the box yet (think-k9ui).
-        Local minimality at 206 itself is decided by the review's first-order route
-        (think-1jzh).
-      queued: true
-      bead: think-1jzh
+      register:
+      - T-402
+    - key: n261-rational-refinement
+      claim: >-
+        Exact rational inner packing derived from main/algebraic/n261.json proving
+        s(261) <= 16.671025212791 (1.8127e-11 below T-351, within_margin: false),
+        refining Evan Daniel's T-351 arrangement.
+      source: https://github.com/jlevy/squares/issues/1223#issuecomment-7668847129
+      register:
+      - T-400
+    - key: n303-rational-refinement
+      claim: >-
+        Exact rational inner packing derived from main/algebraic/n303.json proving
+        s(303) <= 17.901789273154 (3.4816e-12 below T-278, within_margin: false),
+        refining Doğa Özden's T-278 further arrangement of Evan Daniel's T-272 packing.
+      source: https://github.com/jlevy/squares/issues/1223#issuecomment-7668847129
+      register:
+      - T-401
     - key: n55-n71-n304-side-polynomials
       claim: >-
         Nonzero univariate integer polynomials vanishing at the construction sides at 55
@@ -43876,15 +43905,10 @@ issues:
         left open.
       source: source
       not_registered: >-
-        Triage is pending and the archive is pinned, not retained. A claim of the
-        archive that the issue does not make: the stage 4 review of 13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
-        in packing/resources/web/de-winter-1223-review-2026-12-13/) replayed its
-        programs, each of which printed its record, without reviewing them, and
-        recommends a separate import on the author's ISSUE-polynomials.md, which is the
-        owner's (think-1jzh).
-      queued: true
-      bead: think-1jzh
+        Archive material not claimed in #1223; the author confirmed in
+        issuecomment-7668847129 that ISSUE-polynomials.md has not been filed and may come
+        later as a separate issue.
+      queued: false
     - key: n55-six-function-minimax
       claim: >-
         At 55 the maximum of the six rational side functions of the archive's angular
@@ -43893,15 +43917,10 @@ issues:
         local question at 55 open.
       source: source
       not_registered: >-
-        Triage is pending and the archive is pinned, not retained. A claim of the
-        archive that the issue does not make: the stage 4 review of 13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
-        in packing/resources/web/de-winter-1223-review-2026-12-13/) replayed its
-        programs, each of which printed its record, without reviewing them, and
-        recommends a separate import on the author's ISSUE-polynomials.md, which is the
-        owner's (think-1jzh).
-      queued: true
-      bead: think-1jzh
+        Archive material not claimed in #1223; the author confirmed in
+        issuecomment-7668847129 that ISSUE-polynomials.md has not been filed and may come
+        later as a separate issue.
+      queued: false
     - key: five-minimal-polynomials-rederived
       claim: >-
         Rederivations from the exact contact models of five minimal polynomials the
@@ -43910,15 +43929,9 @@ issues:
         41), citing #639. The archive claims no priority for them.
       source: source
       not_registered: >-
-        Triage is pending and the archive is pinned, not retained. A claim of the
-        archive that the issue does not make: the stage 4 review of 13 December
-        (docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md, receipts
-        in packing/resources/web/de-winter-1223-review-2026-12-13/) replayed its
-        programs, each of which printed its record, without reviewing them, and
-        recommends a separate import on the author's ISSUE-polynomials.md, which is the
-        owner's (think-1jzh).
-      queued: true
-      bead: think-1jzh
+        Rederivations of previously known minimal polynomials with no priority claimed,
+        not filed as an issue claim.
+      queued: false
     beads: [think-1jzh, think-guq9, think-lgv0]
     answer_bead: think-1jzh
     replies:
@@ -44056,7 +44069,8 @@ issues:
     title: 'Raised lower bounds for 53, 55–58, 161, 188 and 217 unit squares'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-13'
     kind: result-report
     triage: done
     summary: >-
@@ -44071,7 +44085,7 @@ issues:
       T-380 review's K5 decision and the author's integer kernel, with a whole-board
       route offered. The issue names GPT-6.3 Astra for the search, proofs and
       verification.
-    read_through: '2026-12-13T08:31:58Z'
+    read_through: '2026-12-13T23:05:49Z'
     results:
     - key: n53-lower-76414514997-over-10000000000
       claim: >-
@@ -44169,6 +44183,59 @@ issues:
       - result: n161-lower-128655784261-over-10000000000
       - result: n188-lower-346640057-over-25000000
       - result: n217-lower-743259-over-50000
+    - url: https://github.com/jlevy/squares/issues/1224#issuecomment-7682244524
+      date: '2026-12-13'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n53-lower-76414514997-over-10000000000
+        id: T-393
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n55-lower-7746855803-over-1000000000
+        id: T-393
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n56-lower-78210940767-over-10000000000
+        id: T-393
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n57-lower-78878343113-over-10000000000
+        id: T-393
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n58-lower-7951799-over-1000000
+        id: T-393
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n161-lower-128655784261-over-10000000000
+        id: T-393
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n188-lower-346640057-over-25000000
+        id: T-393
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n217-lower-743259-over-50000
+        id: T-393
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: JoostdeWinter/square-packing at
@@ -44305,7 +44372,8 @@ issues:
     title: 'Lower bound for n = 38, s(38) > 329/50 = 6.58'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-13'
     kind: result-report
     triage: done
     summary: >-
@@ -44318,7 +44386,7 @@ issues:
       centre cells with no gaps, and that the package also holds a separate certificate
       at 6.57885 with the original masses and an optional faster area calculation.
       GPT-6.3 Astra is named as having done the search and the verification.
-    read_through: '2026-12-13T08:19:47Z'
+    read_through: '2026-12-13T23:05:53Z'
     results:
     - key: n38-lower-329-50
       claim: >-
@@ -44365,6 +44433,18 @@ issues:
       kind: follow-up
       reported:
       - result: n38-lower-329-50
+      - result: n38-lower-131577-20000
+    - url: https://github.com/jlevy/squares/issues/1225#issuecomment-7682245749
+      date: '2026-12-13'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n38-lower-329-50
+        id: T-392
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
       - result: n38-lower-131577-20000
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
@@ -44486,7 +44566,8 @@ issues:
     title: 'Proposed improved lower bound for s(30) > 5.8945 — Request for independent verification'
     author: davidpark7500-code
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-13'
     kind: result-report
     triage: done
     summary: >-
@@ -44499,7 +44580,7 @@ issues:
       the certificate and of the mathematical argument, names ChatGPT as having
       developed the methods, arguments, verification code and drafts, and offers a
       pinned repository if one is needed.
-    read_through: '2026-12-13T05:16:19Z'
+    read_through: '2026-12-13T23:05:58Z'
     results:
     - key: n30-lower-5.8945
       claim: >-
@@ -44551,6 +44632,19 @@ issues:
       - result: n30-lower-7369-1250-revision-2
       - result: n30-restricted-rotation-supplement
       beads: [think-kk7y]
+    - url: https://github.com/jlevy/squares/issues/1226#issuecomment-7682247224
+      date: '2026-12-13'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n30-lower-5.8945
+      - result: n30-lower-7369-1250-revision-2
+        id: T-394
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n30-restricted-rotation-supplement
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Not checked at this read: the two attachments. The body's
@@ -44652,7 +44746,7 @@ issues:
       would close the case. The issue asks for independent review of the C++ geometric
       reductions and names GPT-6.3 Astra (OpenAI) for the proof and software and Claude
       (Anthropic) for the replay and audit.
-    read_through: '2026-12-13T12:17:38Z'
+    read_through: '2026-12-13T23:06:12Z'
     results:
     - key: n20-optimality
       claim: >-
@@ -44684,6 +44778,18 @@ issues:
       kind: follow-up
       reported:
       - result: n20-optimality
+    - url: https://github.com/jlevy/squares/issues/1227#issuecomment-7682250856
+      date: '2026-12-13'
+      by: jlevy
+      kind: import
+      reported:
+      - result: n20-optimality
+        id: T-397
+        verification: V0
+        confirmation: C1
+        status: incomplete
+        position: current
+      beads: [think-ck36, think-65z0, think-4wb2, think-xja2]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
@@ -44811,7 +44917,8 @@ issues:
     title: 'improved lower bound s(37) > 6.5 and a general result'
     author: Hakkush-07
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-13'
     kind: result-report
     triage: done
     summary: >-
@@ -44826,7 +44933,7 @@ issues:
       deductions from the coverage estimates, which are checked externally. Credit is
       asked for Hakan Karakus, building on Hosono and de Winter; ChatGPT and Codex
       assisted.
-    read_through: '2026-12-13T07:26:55Z'
+    read_through: '2026-12-13T23:06:08Z'
     results:
     - key: n37-strict
       claim: >-
@@ -44981,6 +45088,53 @@ issues:
       - result: half-integer-gain
       - result: deletion-entries
       - result: border-entries
+    - url: https://github.com/jlevy/squares/issues/1228#issuecomment-7682249807
+      date: '2026-12-13'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n37-strict
+        id: T-395
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: finite-strict-bounds
+        id: T-395
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: half-integer-theorem
+        id: T-395
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: half-integer-gain
+        id: T-395
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: deletion-entries
+        id: T-395
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: border-entries
+        id: T-395
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: half-integer-rectangles
+      - result: seven-sixteenths-and-w9.9
+      - result: grid-threshold
+      - result: slicing-estimate
+      - result: goebel-thirteen-tiles
+      beads: [think-t4at, think-iie2]
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Source pin: Hakkush-07/square-packing at f87a04859c27c63857464c8253254f3d59316ed0

@@ -1,0 +1,66 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1214",
+  "author": "Joost de Winter",
+  "source_key": "[de Winter issue 1214 n210 upper bound 2026-12-12]",
+  "report_evidence": "E-de-winter-1214-n210-upper-report",
+  "receipt_format": "de-winter-1214-exact-replay-v1",
+  "witness_prefix": "W-de-winter-1214-n",
+  "claim_limitations": "Complete 2026-12-12 exact rational centre/half-angle certificate n210/rational/n210.cert (and identical Witness/v2 centre-basis twin n210/witnesses/n-210.yaml) at JoostdeWinter/square-packing@4336db053ee766f2c1e9a74cd157ffd6086234d4, reported in jlevy/squares#1214. Finite construction feasibility only; algebraic limit, local optimum, KKT, rigidity, novelty, priority and global optimality are not replayed here.",
+  "read_on": "2026-12-13",
+  "read_at_main": "30d54c2f91d4452d144f503821e79a949d58f183",
+  "certificates": [
+    {
+      "n": 210,
+      "path": "n210/rational/n210.cert",
+      "format": "evand-cert",
+      "offered": "14.971210632446",
+      "first_committed": "2026-12-12T03:02:07Z",
+      "same_packing": [
+        {
+          "path": "n210/witnesses/n-210.yaml",
+          "format": "witness-center-basis"
+        }
+      ]
+    }
+  ],
+  "requested": [
+    210
+  ],
+  "replayed": [
+    210
+  ],
+  "houses": [
+    {
+      "n": 210,
+      "reader": "[GeiserX issue 1037 2026-11-18]",
+      "source_key": "[GeiserX issue 1037 2026-11-18]",
+      "holders": "Sergio Fern\u00e1ndez Rubio, improved by Joost de Winter",
+      "result": "T-370",
+      "reported_value": "14.9712106622156907",
+      "verified_value": "14.9712106622156907",
+      "evidence": [
+        "E-geiserx-1037-five-rational-feasibility",
+        "E-geiserx-1037-five-independent-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Joost de Winter's refinement of the 210-square packing T-370 at JoostdeWinter/square-packing 4336db05, issue 1214",
+    "headline": "de Winter refines T-370 at n = 210 to 14.971210632446 (2.977e-8 below T-370)",
+    "significance": 2,
+    "source_checks": "The source folder includes verify_cert.py, verify_cert2.py, compare.py, verify_export.py and freecheck.py, replayed in isolation during the blind Stage 4 review.",
+    "credit": "Credit construction to jazivxt and Sergio Fern\u00e1ndez Rubio (GeiserX) as in T-370, refined and certified by Joost de Winter (filing account JoostdeWinter641 confirmed by JoostdeWinter in #1214 comment of 2026-12-13T21:48:10Z) using Evan Daniel's contact solver and GPT-6.3 Astra (OpenAI) assistance as disclosed. MIT licensed.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-ujbp",
+    "bibliography": {
+      "authors": [
+        "de Winter"
+      ],
+      "lineage": "independent",
+      "credit": "de Winter after GeiserX, jazivxt",
+      "note": "JoostdeWinter/square-packing at 4336db053ee766f2c1e9a74cd157ffd6086234d4 (2026-12-12T03:02:07Z), n210/, reported in jlevy/squares#1214 (filing account JoostdeWinter641 confirmed and provenance corrected by JoostdeWinter on 2026-12-13T21:48:10Z): exact rational certificate for s(210) <= 14.971210632445025053223526638432... (12-place ceiling 14.971210632446), 2.977e-8 below T-370 (1.99e59x T-370's contraction margin, within_margin: false). Refines T-370's arrangement (jazivxt and GeiserX / Sergio Fern\u00e1ndez Rubio) with a contact change in a tilted band using Evan Daniel's contact solver. GPT-6.3 Astra (OpenAI) assistance disclosed. MIT licensed. Retained in web/de-winter-1214-n210-2026-12-12/."
+    }
+  }
+}

@@ -2851,16 +2851,19 @@ def _credit_date_key(value: date | int | None) -> tuple[int, int, int, int]:
 #: T-390 (11 December 2026, think-79k7) replaces T-355 at 264 and T-101 at 298 with new
 #: arrangements credited to Joost de Winter alone (a name already printed), so 264 leaves
 #: the hold and 298 needs none.
+#: T-399 (14 December 2026, think-8u9i) replaces T-285 at 199 with a new arrangement
+#: credited to Joost de Winter alone (already printed), so 199 leaves the hold; T-398
+#: (think-ujbp) credits jazivxt alongside Sergio Fernández Rubio at 210, so 210 holds
+#: both names until the next poster cut.
 #: T-341 and T-342 credit Levy for the certificates in case prose, outside the poster
 #: construction credit block.
 PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {
-    **dict.fromkeys(
-        (156, 172, 179, 180, 199, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)
-    ),
+    **dict.fromkeys((156, 172, 179, 180, 237, 268, 269, 270, 299, 303, 307), ("Doğa Özden",)),
     147: ("Roberto Ono",),
     90: ("jazivxt",),
     109: ("Samanyu-dev",),
-    **dict.fromkeys((202, 204, 210, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
+    210: ("jazivxt", "Sergio Fernández Rubio"),
+    **dict.fromkeys((202, 204, 259, 263, 295, 297), ("Sergio Fernández Rubio",)),
     **dict.fromkeys((232, 305), ("Tomáš Kodaj", "JoeGun")),
 }
 #: The infographic edition the hold was set under. While the hold is not empty, a version
