@@ -2117,6 +2117,23 @@ HOUSES: dict[str, Callable[[int], Fraction]] = {
     "[de Winter n298 n264 upper bounds 1198 2026-12-11]": _import(
         "de-winter-1198-n298-n264-2026-12-11"
     ),
+    # The intake pass of 13 December 2026 (Wave 2B): Joost de Winter's issues 1214, 1218
+    # and 1223 rational upper-bound certificates at 210, 199, 261 and 303.
+    "[de Winter issue 1214 n210 upper bound 2026-12-12]": _import(
+        "de-winter-1214-n210-2026-12-12"
+    ),
+    "[de Winter issue 1218 n199 upper bound 2026-12-12]": _import(
+        "de-winter-1218-n199-2026-12-12"
+    ),
+    "[de Winter issue 1223 n261 upper bound 2026-12-12]": _import(
+        "de-winter-1223-local-minima-2026-12-12"
+    ),
+    "[de Winter issue 1223 n303 upper bound 2026-12-12]": _import(
+        "de-winter-1223-local-minima-2026-12-12"
+    ),
+    "[de Winter issue 1223 local minima 2026-12-12]": _import(
+        "de-winter-1223-local-minima-2026-12-12"
+    ),
     # T-155: the side of the retained view of Evan Daniel's regularizer at each count.
     "[Daniel regularizer 2026-10-11]": regularized.view_side,
 }

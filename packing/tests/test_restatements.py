@@ -295,8 +295,9 @@ def test_the_held_points_of_9_november_are_classified_under_option_d() -> None:
     certified KKT points below their sides (think-463r). Against T-275 at 232 and T-276 at
     268 they gain 1.1251 and 1.0321 of each certificate's own uniform-contraction margin,
     new results there, but both lie above today's houses, T-307 and T-331, so neither is
-    a candidate; at 303 the point is 1.0234 of T-278's margin and below the house, a
-    candidate for think-4z8z (review A5 of #1030)."""
+    a candidate; at 303 the point is 1.0234 of T-278's margin and lay below T-278 until
+    Wave 2B adopted Joost de Winter's T-401 (#1223) on 14 December 2026, which lies below
+    it too (review A5 of #1030)."""
     package = check_results.ROOT / "cases/regularized_drawings/think-463r-2026-11-09"
     for n, held, share in ((232, "t275", "1.1251"), (268, "t276", "1.0321")):
         receipt = json.loads(
@@ -315,4 +316,4 @@ def test_the_held_points_of_9_november_are_classified_under_option_d() -> None:
     )
     against = receipt["against"]
     assert (against["gain_over_margin"], against["within_margin"]) == ("1.0234", False)
-    assert Fraction(against["side"]) < _house_side(303)
+    assert Fraction(against["side"]) > _house_side(303)

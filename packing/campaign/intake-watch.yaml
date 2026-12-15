@@ -3228,7 +3228,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 4336db053ee766f2c1e9a74cd157ffd6086234d4
     read_on: '2026-12-12'
-    bead: think-ujbp
     note: >-
       One commit of 12 December (03:02:07Z) past the 4993a09 read, "Add n = 210
       packing", on 26 files. It adds the folder n210, 25 files: an exact rational packing
@@ -3268,7 +3267,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 97eaa74bf7f18730136682ca3f39b1ca7aecb27d
     read_on: '2026-12-13'
-    bead: think-gvta
     note: >-
       Seven commits of 12 December (06:37:30Z to 20:18:00Z) past the 4336db0 read, each
       the source of an issue this pass imports. 15ea4eb (06:37:30Z) adds
@@ -3407,7 +3405,7 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 554700ef88056a92ddce496bbaf85b63cc14ce17
     read_on: '2026-12-13'
-    bead: think-gvta
+    bead: think-ck36
     note: >-
       Four commits of 13 December (08:12:25Z to 09:47:10Z) past the 97eaa74 read, 19
       files. c55e2ef adds attachments/SquareMath-s20-1227-supplement.zip (Git blob

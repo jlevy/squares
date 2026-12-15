@@ -157,7 +157,7 @@ NEXT_CANDIDATES = {
 #: Joost de Winter's issue-1063 rational enclosures (T-369).
 NEXT_MOVED_LATER = {
     105: ("T-369", "2026-12-07"),
-    261: ("T-351", "2026-12-07"),
+    261: ("T-400", "2026-12-14"),
     272: ("T-369", "2026-12-07"),
 }
 
@@ -190,7 +190,7 @@ MOVED_AGAIN = {
 MOVED_LATER = {
     271: ("T-352", "2026-12-07"),
     204: ("T-370", "2026-12-07"),
-    303: ("T-278", "2026-11-09"),
+    303: ("T-401", "2026-12-14"),
     156: ("T-369", "2026-12-07"),
 }
 
@@ -237,7 +237,7 @@ T193_BELOW_T186 = (175, 204, 232, 302)
 #: T-146 and below T-193's side there, and the pass of 21 November took 199 on to Joost de
 #: Winter's re-solve of T-284's core (T-285), a new result under option D (think-b0w5).
 #: The 22 November pass adopted de Winter's rational certificate as T-340 at 232.
-OVERTAKEN = {175: "T-267", 199: "T-285", 204: "T-370", 232: "T-340", 292: "T-323"}
+OVERTAKEN = {175: "T-267", 199: "T-399", 204: "T-370", 232: "T-340", 292: "T-323"}
 #: The algebraic houses the pass of 23 October 2026 adopted once the writer wrote an
 #: algebraic side (think-ot5c): PR #574's at 70, 153 and 207 (T-174), and issue 639's exact
 #: forms at the six counts whose forms the packet retains and that owe no correction
@@ -362,9 +362,9 @@ def test_the_records_of_the_lifted_hold_keep_their_next_candidates_until_adopted
         180: "T-369",
         182: "T-369",
         209: "T-347",
-        210: "T-370",
+        210: "T-398",
         240: "T-350",
-        261: "T-351",
+        261: "T-400",
         263: "T-344",
         268: "T-331",
         269: "T-297",
@@ -1933,7 +1933,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         182: "T-369",
         268: "T-331",
         293: "T-271",
-        303: "T-278",
+        303: "T-401",
         304: "T-369",
         155: "T-197",
         183: "T-220",
@@ -1948,7 +1948,7 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         270: "T-369",
         130: "T-369",
         172: "T-286",
-        199: "T-285",
+        199: "T-399",
         232: "T-340",
         307: "T-369",
         156: "T-369",
@@ -1964,14 +1964,14 @@ def test_the_historical_custody_receipt_is_retained_separately_from_the_union() 
         127: "T-341",
         264: "T-390",
         305: "T-342",
-        210: "T-370",
+        210: "T-398",
         272: "T-369",
         292: "T-323",
         295: "T-370",
         209: "T-347",
         234: "T-349",
         240: "T-350",
-        261: "T-351",
+        261: "T-400",
         273: "T-353",
         298: "T-390",
     }
@@ -2261,13 +2261,14 @@ def test_each_pass_keeps_the_records_it_moved_as_that_pass_read_them(
                 continue
             again.add(n)
             # As the earlier pass left it: at that pass's house, dated that day, or later
-            # where the one writer that ran between the passes moved the date on,
-            # `apply_closed_form`, to its intake of 14 October 2026.
+            # where an intermediate writer moved the date on: `apply_closed_form` (14
+            # October 2026) or Wave 2A's lower adoption on 13 December 2026 (`n = 303`,
+            # between T-278 on 9 November and T-401 on 14 December).
             packing = _front(archives[day][n])
-            assert packing["source_reviewed"] in {
-                earlier[-1],
-                max(earlier[-1], closed_form.INTAKE),
-            }
+            allowed_sr = {earlier[-1], max(earlier[-1], closed_form.INTAKE)}
+            if (day, n) == ("2026-12-14", 303):
+                allowed_sr.add("2026-12-13")
+            assert packing["source_reviewed"] in allowed_sr
             assert f"**House adoption, {adopt.words(earlier[-1])}.**" in archives[day][n]
             assert prior[n] == archives[earlier[0]][n] != archives[day][n]
     assert again, "no count has been adopted twice"
@@ -3934,6 +3935,9 @@ T388_EVIDENCE = (
     "E-de-winter-1042-t180-conditional-report",
     "E-de-winter-1060-v0-conditional-report",
 )
+# Counts whose T-388 (10 Dec 2026) lower-bound registration occurred AFTER their latest
+# upper-house adoption pass (so it is projected out during historical replay; 210 and 303
+# were re-adopted on 14 Dec 2026 and already carry T-388 in their 2026-12-14 prior archive).
 T388_LOWER_ADOPTED: frozenset[int] = frozenset(
     {
         *range(153, 158),
@@ -3943,6 +3947,7 @@ T388_LOWER_ADOPTED: frozenset[int] = frozenset(
         *range(267, 273),
         *range(302, 309),
     }
+    - {210, 303}
 )
 T388_PARAGRAPH_RE = re.compile(
     r"\*\*Joost de Winter’s `#1060` conditional lower bound, 10 December 2026\.\*\*.*?"
@@ -4025,7 +4030,8 @@ WAVE2A_PRIOR_SR: dict[int, str] = {
     269: "2026-11-13",
     270: "2026-12-07",
     302: "2026-10-23",
-    303: "2026-11-09",
+    # 303 was re-adopted on 14 December 2026 (T-401), so Wave 2A is already in
+    # its prior archive.
     304: "2026-12-07",
 }
 WAVE2A_T395_PARAGRAPH_RE = re.compile(
@@ -4363,14 +4369,16 @@ def test_a_house_that_is_the_replaced_packing_keeps_what_the_record_knew_of_it(
 
 def test_a_credits_stated_construction_is_the_schemas_and_reaches_the_case() -> None:
     """A credit that states how its house's packing was built names a value the case
-    schema's `construction_method` enum admits, and the case record carries it: T-284 is
-    one L step on T-282's packing, an `extension` (review F13 of #938)."""
+    schema's `construction_method` enum admits, and the case record carries it. (T-284/T-285
+    held `extension` at 199 until T-399 replaced it with a new arrangement on 14 December
+    2026.)"""
     schema = safe_load((select.FRONTIER / "square-packing-case.schema.yaml").read_text())
     stated = {n: c.construction for n, c in adopt.CREDITS.items() if c.construction is not None}
-    assert stated == {199: "extension"}
+    assert stated == {}
     assert set(stated.values()) <= set(_enum(schema, "construction_method"))
-    lane = _front(select.case_path(199).read_text(encoding="utf-8"))["reported_upper_bound"]
-    assert lane["construction_method"] == "extension"
+    for n, method in stated.items():
+        lane = _front(select.case_path(n).read_text(encoding="utf-8"))["reported_upper_bound"]
+        assert lane["construction_method"] == method
 
 
 def _enum(schema: object, field: str) -> list[str]:

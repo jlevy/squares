@@ -1794,6 +1794,14 @@ def test_every_import_reader_is_the_packet_whose_source_key_names_it() -> None:
         #: T-352's 271 is issue 1135's certificate under a key of its own (preserving Couzo,
         #: Chaoweeraprasit and Levy start credit), read from that release's packet.
         "[Daniel issue 1135 n271 2026-12-05]": "[Daniel issue 1135 2026-12-05]",
+        #: T-400's 261 and T-401's 303 are issue 1223's rational inner-packing certificates
+        #: under keys of their own, read from the shared issue-1223 local-minima packet.
+        "[de Winter issue 1223 n261 upper bound 2026-12-12]": (
+            "[de Winter issue 1223 local minima 2026-12-12]"
+        ),
+        "[de Winter issue 1223 n303 upper bound 2026-12-12]": (
+            "[de Winter issue 1223 local minima 2026-12-12]"
+        ),
     }
     for key, reader in readers.items():
         packet = reports.packet_path(reader.args[0])

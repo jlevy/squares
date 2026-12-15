@@ -1264,19 +1264,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-198.svg"
     },
     {
-      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/702c7af2db04c9b69696455ee3d33883a2935e8a/n199/n199_witness.yaml at 702c7af2db04c9b69696455ee3d33883a2935e8a",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/upper-199.zip at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         199
       ],
       "n": 199,
-      "path": "resources/web/de-winter-s199-upper-bound-2026-11-09/source/n199/n199_witness.yaml",
+      "path": "resources/web/de-winter-1218-n199-2026-12-12/source/attachments/upper-199.zip",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-09",
+      "retrieved": "2026-12-13",
       "source_n": 199,
-      "url": "https://github.com/JoostdeWinter/square-packing/blob/702c7af2db04c9b69696455ee3d33883a2935e8a/n199/n199_witness.yaml"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/upper-199.zip"
     },
     {
       "attribution": "SVG and high-precision updates by David Ellsworth; catalogue based on Erich Friedman's original compilation.",
@@ -1425,19 +1425,19 @@
       "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s209_1204.cert"
     },
     {
-      "attribution": "Sergio Fernández Rubio (GeiserX); rational certificates by Joost de Winter, https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n210.cert at attachment-sha256:19c069b42d6a6fbe87dd419d358e7b046eadbba20dbaadd7f519faab1152c5e9",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/4336db053ee766f2c1e9a74cd157ffd6086234d4/n210/rational/n210.cert at 4336db053ee766f2c1e9a74cd157ffd6086234d4",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         210
       ],
       "n": 210,
-      "path": "resources/web/geiserx-exact-1037-2026-11-22/source/rational/n210.cert.gz",
+      "path": "resources/web/de-winter-1214-n210-2026-12-12/source/n210/rational/n210.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-22",
+      "retrieved": "2026-12-12",
       "source_n": 210,
-      "url": "https://github.com/user-attachments/files/35051652/GeiserX_exact.zip#GeiserX_exact/rational/n210.cert"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/4336db053ee766f2c1e9a74cd157ffd6086234d4/n210/rational/n210.cert"
     },
     {
       "attribution": "Francisco Couzo, https://github.com/franciscouzo/square-packing/blob/487b05809099d8f7d006aaeb6bfc1ebe95cb8d0d/certificates/n211.cert at 487b05809099d8f7d006aaeb6bfc1ebe95cb8d0d",
@@ -1750,19 +1750,19 @@
       "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#260/candidate.json.gz"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s261_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         261
       ],
       "n": 261,
-      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s261_1204.cert",
-      "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-12-06",
+      "path": "resources/web/de-winter-1223-local-minima-2026-12-12/facts/n-261.yaml.gz",
+      "raw_asset_retained": false,
+      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
+      "retrieved": "2026-12-13",
       "source_n": 261,
-      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s261_1204.cert"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip"
     },
     {
       "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n262.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
@@ -2138,19 +2138,19 @@
       "url": "https://github.com/evand/square-packing/blob/7d1407a0b66c46e32cdbcbd5619586fe2bdd52a1/search/exact/cur/data/n-302.minpoly.json.gz"
     },
     {
-      "attribution": "Doğa Özden, https://github.com/kenaznia-doga/s303-upper-bound/blob/b43ca090fc2ff5e750fecc71d8514298fe164514/n-303-candidate.yaml at b43ca090fc2ff5e750fecc71d8514298fe164514",
+      "attribution": "Joost de Winter, https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip at 97eaa74bf7f18730136682ca3f39b1ca7aecb27d",
       "kind": "packet-derived-facts",
-      "license_status": "CC-BY-4.0",
+      "license_status": "MIT",
       "listed_n": [
         303
       ],
       "n": 303,
-      "path": "resources/web/ozden-s303-upper-bound-2026-11-09/source/n-303-candidate.yaml",
-      "raw_asset_retained": true,
-      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-09",
+      "path": "resources/web/de-winter-1223-local-minima-2026-12-12/facts/n-303.yaml.gz",
+      "raw_asset_retained": false,
+      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
+      "retrieved": "2026-12-13",
       "source_n": 303,
-      "url": "https://github.com/kenaznia-doga/s303-upper-bound/blob/b43ca090fc2ff5e750fecc71d8514298fe164514/n-303-candidate.yaml"
+      "url": "https://github.com/JoostdeWinter/square-packing/blob/97eaa74bf7f18730136682ca3f39b1ca7aecb27d/attachments/local-minima-22.zip"
     },
     {
       "attribution": "Joost de Winter (enclosure) after Evan Daniel, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#304/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",

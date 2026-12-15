@@ -358,10 +358,14 @@ SCREEN_EXCLUDED: dict[str, tuple[str, ...]] = {
 #: T-390 (issue #1198, 11 December 2026) updated the houses at 264 and 298, moving
 #: n=1..324 to 128 separating counts (2497 squares) and 301 translating counts
 #: (7858 squares).
+#: T-398..T-401 (Wave 2B, 14 December 2026) updated the houses at 199, 210, 261 and 303,
+#: moving n=1..200 to 70 separating counts (511 squares) and 182 translating counts
+#: (2429 squares) and n=1..324 to 128 separating counts (2368 squares) and 301 translating
+#: counts (7841 squares).
 SCREEN_FINDINGS: dict[str, tuple[int, int, int, int]] = {
     "n=1..100": (29, 112, 86, 584),
-    "n=1..200": (70, 515, 182, 2431),
-    "n=1..324": (128, 2497, 301, 7858),
+    "n=1..200": (70, 511, 182, 2429),
+    "n=1..324": (128, 2368, 301, 7841),
 }
 UNDETERMINED_BY_MISS = (28, 308)
 #: The cases the two sampled sweeps re-derive on every pull request, computed here from

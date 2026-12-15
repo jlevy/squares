@@ -1179,7 +1179,9 @@ def _sources() -> dict[str, Source]:
         # The pass of 18 November 2026 (think-i38n) moved 299 and 307, T-277's and T-279's only
         # houses, to Mykhailo Polkovskyi's re-solves of them (T-325, T-326), so T-277 and
         # T-279 are no sources here now.
-        packet_source("T-278", "ozden-s303-upper-bound-2026-11-09"),
+        # The pass of 14 December 2026 (Wave 2B) moved 303, T-278's only house, to Joost
+        # de Winter's issue 1223 algebraic inner-packing refinement (T-401), so T-278 is
+        # no source here now.
         # The same day's later pass (think-he66) moved 172 from T-257 and 270 from T-224 to
         # Doğa Özden's further arrangements of issues 935 and 936, T-282 and T-283, one packet
         # each; T-257 and T-224 keep no house here now.
@@ -1273,6 +1275,20 @@ def _sources() -> dict[str, Source]:
         # 298 and 264, descending from T-333) replaced T-101 at 298 and T-355 at 264.
         # 264 was T-343's, T-346's and T-355's only count, so none is a source here now.
         packet_source("T-390", "de-winter-1198-n298-n264-2026-12-11"),
+        # The pass of 14 December 2026 (Wave 2B) moved 210 from T-370 to T-398 (#1214),
+        # 199 from T-285 to T-399 (#1218), 261 from T-351 to T-400 (#1223), and 303 from
+        # T-278 to T-401 (#1223). T-285, T-351 and T-278 keep no house here now; T-370
+        # retains 204, 295 and 297.
+        packet_source("T-398", "de-winter-1214-n210-2026-12-12"),
+        packet_source("T-399", "de-winter-1218-n199-2026-12-12"),
+        _keyed(
+            packet_source("T-400", "de-winter-1223-local-minima-2026-12-12"),
+            "[de Winter issue 1223 n261 upper bound 2026-12-12]",
+        ),
+        _keyed(
+            packet_source("T-401", "de-winter-1223-local-minima-2026-12-12"),
+            "[de Winter issue 1223 n303 upper bound 2026-12-12]",
+        ),
         # The pass of 7 December 2026 (think-kfx0) moved 209, 229, 234, 240, 261, 271, 273
         # and 308 to Evan Daniel's eight certificates of issue 1135, T-347 to T-354: seven
         # new arrangements under [Daniel issue 1135 2026-12-05] (refuting 234's conjectured
@@ -1282,7 +1298,7 @@ def _sources() -> dict[str, Source]:
         packet_source("T-348", "evand-issue1135-2026-12-05"),
         packet_source("T-349", "evand-issue1135-2026-12-05"),
         packet_source("T-350", "evand-issue1135-2026-12-05"),
-        packet_source("T-351", "evand-issue1135-2026-12-05"),
+        # 261 (T-351's only house) moved to T-400 on 14 December 2026.
         _keyed(
             packet_source("T-352", "evand-issue1135-2026-12-05"),
             "[Daniel issue 1135 n271 2026-12-05]",
@@ -1293,7 +1309,7 @@ def _sources() -> dict[str, Source]:
         # issues 939 and 946 (T-285, T-286), T-284's and T-282's packings re-solved to the
         # exact local optimum of T-282's arrangement, new results under the owner's option D
         # of 17 November 2026 (think-b0w5), one packet each.
-        packet_source("T-285", "de-winter-s199-upper-bound-2026-11-09"),
+        # 199 (T-285's only house) moved to T-399 on 14 December 2026.
         packet_source("T-286", "de-winter-s172-upper-bound-2026-11-10"),
         # The pass of 18 November 2026 (think-i38n) moved thirteen counts to Mykhailo
         # Polkovskyi's issue 1009, one result a count read from one packet: new arrangements at
@@ -1496,14 +1512,14 @@ ADOPTED: dict[int, str] = {
     181: "T-174",
     182: "T-369",
     183: "T-220",
-    199: "T-285",
+    199: "T-399",
     202: "T-344",
     204: "T-370",
     206: "T-174",
     207: "T-174",
     208: "T-174",
     209: "T-347",
-    210: "T-370",
+    210: "T-398",
     211: "T-188",
     227: "T-225",
     228: "T-368",
@@ -1519,7 +1535,7 @@ ADOPTED: dict[int, str] = {
     258: "T-193",
     259: "T-337",
     260: "T-369",
-    261: "T-351",
+    261: "T-400",
     262: "T-319",
     263: "T-344",
     264: "T-390",
@@ -1537,7 +1553,7 @@ ADOPTED: dict[int, str] = {
     298: "T-390",
     299: "T-369",
     302: "T-193",
-    303: "T-278",
+    303: "T-401",
     304: "T-369",
     305: "T-342",
     306: "T-174",
@@ -1828,6 +1844,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
         }
     ),
     "2026-12-11": frozenset({264, 298}),
+    "2026-12-14": frozenset({199, 210, 261, 303}),
 }
 
 

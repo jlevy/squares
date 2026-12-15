@@ -2898,6 +2898,10 @@ def _credit_date_key(value: date | int | None) -> tuple[int, int, int, int]:
 #: T-390 (11 December 2026, think-79k7) replaces T-355 at 264 and T-101 at 298 with new
 #: arrangements credited to Joost de Winter alone (a name already printed), so 264 leaves
 #: the hold and 298 needs none.
+#: T-399 (14 December 2026, think-8u9i) replaces T-285 at 199 with a new arrangement
+#: credited to Joost de Winter alone; T-398 (think-ujbp) credits jazivxt alongside
+#: Sergio Fernández Rubio at 210 (all names already printed on the v0.8.0 posters via
+#: `PosterCredits/v1`, so `PRINT_CREDIT_HELD` stays empty).
 #: T-341 and T-342 credit Levy for the certificates in case prose, outside the poster
 #: construction credit block.
 PRINT_CREDIT_HELD: Mapping[int, tuple[str, ...]] = {}

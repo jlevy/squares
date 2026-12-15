@@ -71,7 +71,7 @@
       "form": "root(50176s^{16}-10225152s^{15}+976937792s^{14}-58096274464s^{13}+2407172202244s^{12}-73699218806072s^{11}+1725010674917512s^{10}-31492286233759660s^9+453289787075581265s^8-5162293192801582708s^7+46372030093910507184s^6-325181887010656340512s^5+1745524918447121592542s^4-6935174542056220950164s^3+19238595422446973371020s^2-33300065664630704067228s+27099820026073897132689, 14.6175721735928068435558612724500328081986, 14.6175721735928068435558612724500328081987)",
       "interval": {"low":"14.6175721735928068435558612724500328081986","high":"14.6175721735928068435558612724500328081987","basis":"decided"},
       "irreducible": "decided",
-      "house": {"results":["T-285"],"relation":"above","gap":"2.882e-3","basis":"decided"},
+      "house": {"results":["T-399"],"relation":"above","gap":"4.362e-3","basis":"decided"},
       "staged": null
     },
     {"n":202,"subject":"house","configuration":null,"stated_by":{"results":[{"id":"T-344","kind":"upper-bound","rungs":"V3/C3"}],"source_key":"[GeiserX issue 1037 2026-11-18]","evidence":["E-geiserx-1037-quadratic-feasibility","E-geiserx-1037-quadratic-independent-feasibility"]},"degree":2,"polynomial":"94s^2-2834s+21349","reference":null,"measured":null,"form":"(1417-19*sqrt(3))/94","interval":{"low":"14.7243727091084184193933885054403023939158","high":"14.7243727091084184193933885054403023939159","basis":"decided"},"irreducible":"decided","house":{"results":["T-344"],"relation":"is","gap":null,"basis":"decided"},"staged":null},
