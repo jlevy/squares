@@ -1304,10 +1304,9 @@ def test_retained_poster_preserves_triangle_card_sizes_and_positions() -> None:
         for card in cards:
             if card.attrib["data-segment"] == "grid":
                 drawn.setdefault(int(card.attrib["data-row"]) + 1, int(card.attrib["data-n"]))
-        # The v0.8.0 poster redrawn at 7477d6 already incorporates the grid departures at
-        # 157 (T-293) and 90 (T-303), and Wave 2B moves only non-grid houses (199, 210,
-        # 261, 303), so no row's grid transition differs from the retained poster. A count
-        # that leaves or joins the grid before the next redraw adds its row here, on purpose.
+        # Since the 14 December 2026 redraw (7477d6), no row differs from the current
+        # layout. A count that leaves or joins the grid before the next redraw adds its
+        # row here, on purpose.
         moved = sorted(row for row, first in drawn.items() if by_row[row].first_grid_n != first)
         assert moved == [], moved
         by_row = {row: GridTransition(row, first) for row, first in drawn.items()}

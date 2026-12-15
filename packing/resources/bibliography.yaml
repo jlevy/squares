@@ -7391,6 +7391,60 @@ sources:
       review (PR #1236) and validation addendum (PR #1239) in
       docs/project/reviews/review-2026-12-13-de-winter-1223-local-minima.md (receipts in
       web/de-winter-1223-review-2026-12-13/).
+  - key: '[Daniel above-integer Lean 2026-12-14]'
+    authors:
+    - Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-14'
+    lineage: independent
+    credit: Daniel after Karakus
+    note: >-
+      Evan Daniel (GitHub @evand), evand/square-packing at
+      dcf08a68d1a1e1c7f17a62fa3dfcf3c58391e532 (MIT licence; lean-above-int/ and
+      notes/above-integer-lower-bounds-2026-12-13.md), building on Hakan Karakuş's Lean
+      4.36.0 library Hakkush-07/square-packing at c2dc51229059d76aeb5e8c160b482a58194250c3
+      (Apache-2.0), reported in jlevy/squares#1245 (filed 2026-12-14T06:44:50Z): Lean
+      4.36.0 / Mathlib fc4f59e5 formalization (7 files, 7,308 lines, 12 exported theorems,
+      0 escape tokens) proving the explicit sharp signed tile bound 1 - int_Q W_eps <=
+      2 eps (sec theta - 1)/(1 - eps)^2, the non-Fourier bound s(k^2 + m) - k >=
+      c m^{1/3} k^{-2/3}, the combined bound s(k^2 + m) - k >= c max(k^{-1/2},
+      m^{3/8} k^{-5/8}) for 1 <= m <= k, s(k^2 + 1) - k >= c k^{-1/2} for all k >= 1, and
+      exact grid optimality N(x) = k^2 on [k, k + c k^{-1/2}). Discloses Gemini and Claude
+      assistance under Evan Daniel's direction; not peer-reviewed. Blind stage 4 audit
+      docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md (receipts in
+      web/evand-1245-review-2026-12-14/, zero third-party source files copied) re-derived
+      all proofs and checked all 12 signatures and Theorem 1 numerically (10,848 poses),
+      recording the unbuilt formalization at V0/C1 pending local Lean 4.36.0 replay for
+      V3/C3.
+  - key: '[wand125 square deficiency 2026-12-14]'
+    authors:
+    - Hosono
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-14'
+    lineage: independent
+    credit: Hosono
+    note: >-
+      Hiroaki Hosono (GitHub wand125; issue #1249 asks to credit wand125, mapped to
+      Hosono / Hiroaki Hosono under attribution.md), wand125/square-packing at
+      b4ed315701592dab2b5013aa07f6d749369dcd5d (problems/square-deficiency/) and release
+      square-deficiency-v1 (square-deficiency-v1.tar.gz SHA-256 fd05a8cf...882, PAPER.pdf
+      e6dd1bf0...f7, PAPER-source.zip 5ba17f77...c6, PAPER.md 1b1846b8...dd), reported in
+      jlevy/squares#1249 (filed 2026-12-14T10:56:08Z): Theorem 1 proves c*(K) <=
+      ceil(25 K^{3/8}) - 2 for every integer K >= 2 via the (K - 1) x (K - 1) grid
+      (2 <= K <= 32), 2,778 exact rational/integer intervals (33 <= K <= 2^92, 4,039,288
+      intermediate blocks, deficit sum 36,893,768,240,716), and a rational tail proof
+      (K > 2^92, ratio < 24.962 < 25); Theorem 2 proves c*(K) <= 64 (sqrt(2)/6)^{3/4}
+      K^{3/8} + O(K^{7/20}) (leading coefficient about 21.649745). Disclosed as an
+      AI-assisted unrefereed working draft with no formal proof; folder-level licence
+      implicit (review finding F2), so pinned by commit and release checksums only with
+      zero source files copied. Blind stage 4 audit
+      docs/project/reviews/review-2026-12-14-wand125-1249-deficiency-upper.md (receipts in
+      web/wand125-1249-review-2026-12-14/) independently re-implemented and decided all
+      2,778 intervals and Sections 7-9 tail estimates in exact Python Fraction arithmetic,
+      SAT-verified 12 explicit packings, and reproduced both C++/GMP and Python verifiers,
+      recording V3/C1 (S4) for the whole unformalized theorems.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

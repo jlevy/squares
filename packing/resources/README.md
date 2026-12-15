@@ -2421,6 +2421,32 @@ review.
   with Stage 4 review programs, receipts, and PR `#1239` validation addendum in
   [web/de-winter-1223-review-2026-12-13/](web/de-winter-1223-review-2026-12-13/README.md).
 
+- **[Daniel above-integer Lean 2026-12-14]** pins Evan Daniel’s Lean 4.36.0 asymptotic
+  just-above-integer lower bounds $s(k^2 + 1) - k \ge c\,k^{-1/2}$, exact grid
+  optimality $N(x) = k^2$ on $[k, k + c\,k^{-1/2})$, and
+  $s(k^2 + m) - k \ge c\max(k^{-1/2}, m^{3/8}k^{-5/8})$ for $1 \le m \le k$,
+  [jlevy/squares#1245](https://github.com/jlevy/squares/issues/1245)
+  (`evand/square-packing@dcf08a68`, `lean-above-int/` and
+  `notes/above-integer-lower-bounds-2026-12-13.md`, MIT, building on
+  `Hakkush-07/square-packing@c2dc5122`, Apache-2.0), recorded in
+  [asymptotic-waste-bounds.yaml](../frontier/asymptotic-waste-bounds.yaml)
+  (`lower_bounds`, `V0/C1`, `S4`, local Lean 4.36.0 replay pending for `V3/C3`), with
+  Stage 4 audit checkers and custody pins in
+  [web/evand-1245-review-2026-12-14/](web/evand-1245-review-2026-12-14/README.md).
+
+- **[wand125 square deficiency 2026-12-14]** pins Hiroaki Hosono’s (`wand125`) uniform
+  deficiency upper bound $c^*(K) \le \lceil 25 K^{3/8} \rceil - 2$ for every integer
+  $K \ge 2$ and asymptotic bound
+  $c^*(K) \le 64(\sqrt{2}/6)^{3/4} K^{3/8} + O(K^{7/20})$,
+  [jlevy/squares#1249](https://github.com/jlevy/squares/issues/1249)
+  (`wand125/square-packing@b4ed3157`, `problems/square-deficiency/`, and release
+  `square-deficiency-v1`, pinned by commit and SHA-256 checksums only pending explicit
+  folder-level licence), recorded in
+  [asymptotic-waste-bounds.yaml](../frontier/asymptotic-waste-bounds.yaml)
+  (`deficiency_upper_bounds`, `V3/C1`, `S4`), with clean-room exact `Fraction` interval,
+  tail, and SAT checkers and replay receipts in
+  [web/wand125-1249-review-2026-12-14/](web/wand125-1249-review-2026-12-14/README.md).
+
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
 -->
