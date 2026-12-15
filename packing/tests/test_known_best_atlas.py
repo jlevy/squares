@@ -2621,7 +2621,10 @@ def test_poster_packing_credits_name_every_retained_construction_author_and_sour
     # Wave 2B (14 December 2026, T-398 to T-401) adds four keyed source entries (#1214
     # n = 210, #1218 n = 199, #1223 n = 261, #1223 n = 303) while retiring two
     # single-house sources (T-285 at 199 and T-278 at 303): net +2 sources (43 -> 45).
-    assert len(expected_sources) == 45
+    # Wave 3 Stage 5A (15 December 2026, T-404 to T-409, #1243) adds one keyed source
+    # entry ([Daniel issue 1243 2026-12-13]) while retiring two single-house sources
+    # (T-197 at 155 and T-323 at 292): net -1 source (45 -> 44).
+    assert len(expected_sources) == 44
     assert set(json.loads(credit_block.attrib["data-credited-names"])) == expected_canonical
     assert set(json.loads(credit_block.attrib["data-source-keys"])) == expected_sources
     assert credit_block.find("svg:text[@data-feature='packing-credits-heading']", SVG) is None

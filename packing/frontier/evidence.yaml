@@ -75926,3 +75926,664 @@ evidence:
       n = 149 and the deletion pair 111 -> 112), while the full 220-count V3/C3 rung is
       discharged by E-de-winter-1246-220-lower-replay (same-implementation).
     source_reviewed: '2026-12-15'
+  - id: E-evand-1243-certificate-report
+    claim: upper-bound
+    scope:
+      n_values:
+      - 155
+      - 206
+      - 271
+      - 292
+      - 306
+      - 308
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[Daniel issue 1243 2026-12-13]'
+    certificate: packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      Evan Daniel’s publication on issue 1243 of six exact rational KKT certificates and
+      six same-side regularized display views at
+      evand/square-packing@d9f827b14804c6d5a673d00d898c116389ceb789 (MIT). The issue
+      reports that the author’s two checkers (verify_cert.py and verify_cert2.py) accept
+      all twelve files and that all six are exact KKT points by 80-digit numerical
+      evidence (not interval proofs), with Claude (Claude Code / Claude Fable 5.2)
+      assistance disclosed. No source program ran here; the maintained replay and blind
+      Stage 4 review have separate evidence.
+    source_reviewed: '2026-12-15'
+  - id: E-evand-1243-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 155
+      - 206
+      - 271
+      - 292
+      - 306
+      - 308
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: shared-components
+    shared_components:
+    - >-
+      the certificate parser and half-angle map of devtools.evand_exact_certificates (the
+      evand-cert adapter), through which both maintained routes read the certificates,
+      written in Evan Daniel’s format: its reader’s line filter and corner construction
+      are transcribed from Evan Daniel’s checkers
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Daniel issue 1243 2026-12-13]'
+    certificate: packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/
+    replay: >-
+      With CPython 3.14.7 on 15 December 2026, devtools.upper_bound_reports
+      evand-issue1243-2026-12-13 certify ran 18 isolated child-process jobs (positive,
+      duplicate-square and outside-container controls for each of the six counts) on both
+      maintained exact routes (sqpack.witness.exact_verify and
+      devtools.check_rational_witness_independent), recording 1236384 pair decisions in
+      146.52 route CPU seconds, and check verified the retained receipt. All six positives
+      passed both routes (least wall clearance 5e-21, least pair gap near 1e-20) and all
+      twelve gross controls were refused. devtools.upper_bound_reports
+      evand-issue1243-2026-12-13 sharp-controls decided every wall-contact,
+      tightest-pair-contact and near-wall control at exact contact and 1e-30 past contact
+      on both routes as expected.
+    replay_status: passed
+    verifiers:
+    - V-sqpack-verify
+    - V-check-rational-witness-independent
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All six primary certificates at 155, 206, 271, 292, 306 and 308, every square,
+          wall and pair on both maintained routes.
+        checked: 6
+        of: 6
+    limitations: >-
+      Decides finite packing feasibility at the six exact rational sides only; establishes
+      no KKT stationarity, local minimality, rigidity, or global optimality. Maintained
+      dual-route receipt in
+      packing/resources/web/evand-issue1243-2026-12-13/receipts/exact-certification.json.xz
+      and sharp controls in receipts/sharp-controls-n*.json.
+    source_reviewed: '2026-12-15'
+  - id: E-evand-1243-review-exact-feasibility
+    claim: upper-bound
+    scope:
+      n_values:
+      - 155
+      - 206
+      - 271
+      - 292
+      - 306
+      - 308
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[Daniel issue 1243 2026-12-13]'
+    certificate: packing/resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/
+    replay: >-
+      Blind Stage 4 review lane r1243 (Gemini, tbd-strong-max, maximum reasoning), 14
+      December 2026, CPython 3.14.7 in isolated mode (env -i python3 -I -B):
+      packing/resources/web/evand-1243-review-2026-12-14/programs/r1243_exact.py (standard
+      library only, frozen in commit abd5982e2d before cloning evand/square-packing)
+      passed 22/22 synthetic self-tests (400 adversarial pairs, 0 Method A/B disagreements),
+      verified all 12 SHA-256 digests, decided all 12 certificates (6 primary KKT + 6
+      regularized views, 206,064 unordered pairs on primary certificates) on both
+      independent pairwise deciders (separating edge normals and exact Sutherland–Hodgman
+      convex clipping, 0 disagreements), passed all 120/120 subject controls K1-K9 in
+      out/controls.json (61.0 s wall), confirmed new-arrangement identity and Option D
+      within_margin: false across all 6 counts, and replayed verify_cert.py and
+      verify_cert2.py offline (24/24 VALID).
+    replay_status: passed
+    verifiers:
+    - V-evand-1243-review-exact
+    independence_record: docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          All twelve certificates (six primary KKT and six regularized views at 155, 206,
+          271, 292, 306, and 308), every square, wall, and all 206,064 unordered pairs on
+          both independent clean-room pairwise deciders, plus 22/22 self-tests and 120/120
+          subject controls.
+        checked: 6
+        of: 6
+    limitations: >-
+      Independent clean-room cross-family verification (Gemini vs producer’s Claude Code /
+      Claude Fable 5.2, finding F9). Establishes exact rational upper bounds only; no KKT
+      proof, local minimality, or global optimality is proved, and this is not a human
+      oversight record.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1247-n206-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 206
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter issue 1247 exact polys 2026-12-14]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-1247-exact-polys-2026-12-14/README.md
+      theorem: >-
+        The exact limiting algebraic side of Evan Daniel’s 206-square arrangement T-405
+        (#1243) is the 15th of 28 real roots (0 negative) of a primitive irreducible
+        degree-508 integer polynomial P_206(W) (height 2,099 bits / 632 digits,
+        14.860133426995764005913525781309..., 2.360e-13 below #1243’s 12-place ceiling)
+        with full symmetric Galois group S_508, attained by a 41-variable stationary
+        20-contact system with zero-tolerance feasible geometry.
+      scope: >-
+        Exact algebraic characterization of T-405 (#1243); no new layout, unrestricted
+        local minimality, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604,
+        attachments/Squaremath-Polynomials-206-240-292.zip (n206-292/polynomial206.json,
+        n206-292/verify.py).
+      assumptions:
+      - >-
+        Upstream elimination bridge verified by offline source replay of
+        n206-292/verify.py (E-de-winter-1247-n206-n292-replay); polynomial, S_508,
+        15th-of-28 real root, 41x41 stationary Krawczyk zero, and all 824 walls and 21,115
+        pairs independently decided clean-room in E-de-winter-1247-review-components.
+      audit_record: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md: clean-room
+        deterministic verification of polynomial206.json, S_508 on fresh primes, 15th of 28
+        real roots, 41x41 stationary Krawczyk contraction, and zero-tolerance geometry,
+        plus post-freeze offline replay of n206-292/verify.py (all 509 coefficients).
+    external_review:
+      state: informally-verified
+      date: '2026-12-14'
+      reviewed_by: >-
+        Gemini family, strong sub-agent tier, medium reasoning (blind Stage 4 review lane
+        for #1247 and #1248)
+      note: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md independently
+        decided every polynomial, Galois, global real-root, stationary Krawczyk, and
+        geometric claim clean-room and replayed n206-292/verify.py offline.
+    limitations: >-
+      Bulk archive attachments/Squaremath-Polynomials-206-240-292.zip (1,428,131 bytes) is
+      pinned by commit and SHA-256 only under OR-18.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1247-n240-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 240
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter issue 1247 exact polys 2026-12-14]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-1247-exact-polys-2026-12-14/README.md
+      theorem: >-
+        The exact limiting algebraic side of Evan Daniel’s registered 240-square packing
+        T-350 (#1135) is the 35th of 64 real roots (1 negative) of a primitive irreducible
+        degree-1,566 integer polynomial P_240(W) (height 5,876 bits / 1,769 digits,
+        15.964593587536680095989067850472..., 1.5964593588e-19 below T-350’s rational
+        side) with full symmetric Galois group S_1566, linked by an exact Z[S] quadratic
+        side bridge from angular240.json.
+      scope: >-
+        Exact algebraic characterization of T-350 (#1135); no new layout, unrestricted
+        local minimality, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604,
+        attachments/Squaremath-Polynomials-206-240-292.zip (n240/polynomial240.json,
+        n240/angular240.json, n240/norm.cpp).
+      assumptions:
+      - >-
+        Upstream contact-to-angular multi-modular norm bridge (n240/norm.cpp, ~70 CPU-s
+        under Linux GCC) did not compile under Apple Clang (#include <bits/stdc++.h>, F-3)
+        and awaits Linux/GCC replay under think-ni66 (F-1).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md: clean-room
+        deterministic verification of polynomial240.json and angular240.json, S_1566 on
+        fresh primes, 35th of 64 real roots, exact Z[S] quadratic side bridge across all
+        1,567 coefficients, 18-var Krawczyk zero, all 960 walls and 28,680 pairs, and D4
+        pose identity against T-350; n240/norm.cpp audited only pending think-ni66.
+    external_review:
+      state: informally-verified
+      date: '2026-12-14'
+      reviewed_by: >-
+        Gemini family, strong sub-agent tier, medium reasoning (blind Stage 4 review lane
+        for #1247 and #1248)
+      note: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md verified
+        every polynomial, S_1566, 35/64 real-root, Z[S] side-bridge, Krawczyk, geometry,
+        and T-350 pose-identity claim clean-room; n240/norm.cpp replay queued under
+        think-ni66 (F-1, F-3).
+    limitations: >-
+      Bulk archive attachments/Squaremath-Polynomials-206-240-292.zip (1,428,131 bytes) is
+      pinned by commit and SHA-256 only under OR-18. Stands at V3/C1 until n240/norm.cpp
+      is replayed on Linux/GCC (think-ni66).
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1247-n292-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 292
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter issue 1247 exact polys 2026-12-14]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-1247-exact-polys-2026-12-14/README.md
+      theorem: >-
+        The exact limiting algebraic side of Evan Daniel’s 292-square arrangement T-407
+        (#1243) is the 4th of 7 real roots (0 negative) of a primitive irreducible
+        degree-59 integer polynomial P_292(W) (height 274 bits / 83 digits,
+        17.589053943331050005530975714193..., 9.500e-13 below #1243’s 12-place ceiling)
+        with full symmetric Galois group S_59, attained by a 20-variable contact system
+        with zero-tolerance feasible geometry.
+      scope: >-
+        Exact algebraic characterization of T-407 (#1243); no new layout, unrestricted
+        local minimality, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604,
+        attachments/Squaremath-Polynomials-206-240-292.zip (n206-292/polynomial292.json,
+        n206-292/verify.py).
+      assumptions:
+      - >-
+        Upstream elimination bridge verified by offline source replay of
+        n206-292/verify.py (E-de-winter-1247-n206-n292-replay); polynomial, S_59, 4th-of-7
+        real root, 20-variable Krawczyk zero, and all 1,168 walls and 42,486 pairs
+        independently decided clean-room in E-de-winter-1247-review-components.
+      audit_record: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md: clean-room
+        deterministic verification of polynomial292.json, S_59 on fresh primes, 4th of 7
+        real roots, 20-variable Krawczyk zero, and zero-tolerance geometry, plus
+        post-freeze offline replay of n206-292/verify.py (all 60 coefficients).
+    external_review:
+      state: informally-verified
+      date: '2026-12-14'
+      reviewed_by: >-
+        Gemini family, strong sub-agent tier, medium reasoning (blind Stage 4 review lane
+        for #1247 and #1248)
+      note: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md independently
+        decided every polynomial, Galois, global real-root, Krawczyk, and geometric claim
+        clean-room and replayed n206-292/verify.py offline.
+    limitations: >-
+      Bulk archive attachments/Squaremath-Polynomials-206-240-292.zip (1,428,131 bytes) is
+      pinned by commit and SHA-256 only under OR-18.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1247-n206-n292-replay
+    claim: derived-structure
+    scope:
+      n_values:
+      - 206
+      - 292
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1247 exact polys 2026-12-14]'
+    certificate: packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n206.json
+    replay: >-
+      Unpack attachments/Squaremath-Polynomials-206-240-292.zip at
+      JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 outside the
+      repository and run n206-292/verify.py under CPython 3.14.7 (4.57 CPU-s combined:
+      reproduced all 60 coefficients of polynomial292.json in 2.31 s and all 509
+      coefficients of polynomial206.json in 31.51 s wall), combined with the frozen
+      clean-room component receipts out/receipt-n206.json and out/receipt-n292.json in
+      packing/resources/web/de-winter-1247-1248-review-2026-12-14/.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1247-source-verify
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Complete deterministic offline replay of n206-292/verify.py reproducing all 509
+          coefficients at n = 206 and all 60 coefficients at n = 292 from the contact
+          systems, alongside clean-room verification of every polynomial, Galois,
+          real-root, Krawczyk, and geometric claim.
+        checked: 2
+        of: 2
+    limitations: >-
+      Post-freeze offline replay of the producer’s n206-292/verify.py (same-implementation,
+      with bulk archive kept external under OR-18), raising T-410 and T-412 to V3/C2;
+      independent clean-room re-implementation of the multivariate elimination step would
+      reach V3/C3.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1247-review-components
+    claim: derived-structure
+    scope:
+      n_values:
+      - 206
+      - 240
+      - 292
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1247 exact polys 2026-12-14]'
+    certificate: packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n240.json
+    replay: >-
+      Unpack attachments/Squaremath-Polynomials-206-240-292.zip outside the repository and
+      run cleanroom_selftest.py and cleanroom_run_all.py 292 206 240 controls from
+      packing/resources/web/de-winter-1247-1248-review-2026-12-14/programs/.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1247-1248-review-poly
+    - V-de-winter-1247-1248-review-geom
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Clean-room deterministic verification of primitivity, irreducibility, fresh-prime
+          S_d Galois groups, arb_poly root isolation, global real-root counts and ordinals
+          (4/7, 15/28, 35/64), Krawczyk contact zeros (including 41x41 stationary at 206),
+          zero-tolerance geometry across all walls and pairs, D4 pose match vs T-350 at
+          240, exact Z[S] quadratic side bridge across all 1,567 coefficients at 240, 6/6
+          self-tests, and 12/12 negative controls.
+        checked: 3
+        of: 3
+    limitations: >-
+      Decides every polynomial, Galois, global real-root, Krawczyk, geometry, and Z[S]
+      side-bridge component clean-room, while not independently re-implementing the
+      multivariate contact-to-angular elimination steps (replayed from source at 206 and
+      292 in E-de-winter-1247-n206-n292-replay; n240/norm.cpp queued in think-ni66).
+      Cited on n-206.md, n-240.md, and n-292.md.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1248-n071-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 71
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter issue 1248 exact polys 2026-12-14]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-1248-exact-polys-2026-12-14/README.md
+      theorem: >-
+        The exact limiting algebraic side of Thomas Schadt’s registered 71-square packing
+        (n-071, #1127) is a root (claimed 101st of 148 real roots) of a primitive
+        irreducible degree-13,708 integer polynomial (height 28,550 bits / 8,595 digits in
+        T - 6; 42,011 ordinary; 8.944071557570315506565203868717...) with full symmetric
+        Galois group S_13708, replacing the earlier degree upper bound 41,984.
+      scope: >-
+        Exact algebraic characterization of Schadt’s registered 71-square configuration;
+        no new layout, unrestricted local minimality, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@6c6d0e4d48a3622b5ea145673d4ff31032bf1574,
+        attachments/Squaremath-Polynomials-71-273-304.zip (n71/centered71.bin,
+        n71/system.json, n71/norm.cpp).
+      assumptions:
+      - >-
+        Upstream multi-modular C++/GMP/AVX2 elimination bridge (n71/norm.cpp) and global
+        real-root count (101 of 148) await Linux x86-64 GCC/GMP/AVX2 replay under
+        think-ni66 (F-1, F-3).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md: clean-room
+        deterministic verification of centered71.bin primitivity, exact factored leading
+        coefficient, irreducibility, S_13708 on 7 fresh primes, 37,600-dp root isolation,
+        5-var Krawczyk zero, flint.fmpq_mpoly exact zero-tolerance geometry (284 walls,
+        2,485 pairs), and D4 pose match vs n-071.yaml; n71/norm.cpp audited only pending
+        think-ni66.
+    external_review:
+      state: informally-verified
+      date: '2026-12-14'
+      reviewed_by: >-
+        Gemini family, strong sub-agent tier, medium reasoning (blind Stage 4 review lane
+        for #1247 and #1248)
+      note: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md verified the
+        stored polynomial, S_13708, 37,600-dp root isolation, Krawczyk zero, exact
+        fmpq_mpoly geometry, and n-071 pose match clean-room; Linux/GCC+AVX2 replay queued
+        under think-ni66 (F-1, F-3).
+    limitations: >-
+      Bulk archive attachments/Squaremath-Polynomials-71-273-304.zip (67,631,812 bytes) is
+      pinned by commit and SHA-256 only under OR-18. Stands at V3/C1 pending think-ni66.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1248-n273-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 273
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter issue 1248 exact polys 2026-12-14]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-1248-exact-polys-2026-12-14/README.md
+      theorem: >-
+        The exact limiting algebraic side of Evan Daniel’s registered 273-square packing
+        T-353 (#1135) is a root (claimed 25th of 102 real roots) of a primitive
+        irreducible degree-8,544 integer polynomial (height 33,889 bits / 10,202 digits;
+        16.978119363430111979727269660340..., 1.6978119363e-19 below T-353’s rational
+        side) with full symmetric Galois group S_8544.
+      scope: >-
+        Exact algebraic characterization of T-353 (#1135); no new layout, unrestricted
+        local minimality, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@6c6d0e4d48a3622b5ea145673d4ff31032bf1574,
+        attachments/Squaremath-Polynomials-71-273-304.zip (n273/polynomial273.bin,
+        n273/angular273.bin, n273/packing273.json, n273/{stage1,stage2,push}.cpp).
+      assumptions:
+      - >-
+        Upstream multi-modular C++/GMP elimination bridges (n273/{stage1,stage2,push}.cpp,
+        ~45 CPU-min) and global real-root count (25 of 102) await Linux x86-64 GCC/GMP
+        replay under think-ni66 (F-1, F-3).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md: clean-room
+        deterministic verification of polynomial273.bin and angular273.bin primitivity,
+        irreducibility, S_8544 on 5 fresh primes, side/angular Frobenius multiset
+        agreement, 28,800-dp root isolation, 26-var Krawczyk zero, zero-tolerance geometry
+        (1,092 walls, 37,128 pairs), and D4 pose match vs T-353; C++ bridges audited only
+        pending think-ni66.
+    external_review:
+      state: informally-verified
+      date: '2026-12-14'
+      reviewed_by: >-
+        Gemini family, strong sub-agent tier, medium reasoning (blind Stage 4 review lane
+        for #1247 and #1248)
+      note: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md verified the
+        stored polynomial, S_8544, 28,800-dp root isolation, Krawczyk zero, geometry, and
+        T-353 pose match clean-room; Linux/GCC replay queued under think-ni66 (F-1, F-3).
+    limitations: >-
+      Bulk archive attachments/Squaremath-Polynomials-71-273-304.zip (67,631,812 bytes) is
+      pinned by commit and SHA-256 only under OR-18. Stands at V3/C1 pending think-ni66.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1248-n304-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 304
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter issue 1248 exact polys 2026-12-14]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-1248-exact-polys-2026-12-14/README.md
+      theorem: >-
+        The exact limiting algebraic side of Evan Daniel’s registered 304-square packing
+        (T-369 / T-273 / #1223) is a root (claimed 220th of 262 real roots) of a primitive
+        irreducible degree-26,910 integer polynomial (height 110,598 ordinary bits, shipped
+        as a compact formula without an expanded .bin in the ZIP;
+        17.920944093340242061018812711569...) with full symmetric Galois group S_26910,
+        replacing the earlier degree upper bound 121,776.
+      scope: >-
+        Exact algebraic characterization of Evan Daniel’s 304-square configuration (T-369 /
+        T-273 / #1223); no new layout, unrestricted local minimality, or global optimality
+        is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@6c6d0e4d48a3622b5ea145673d4ff31032bf1574,
+        attachments/Squaremath-Polynomials-71-273-304.zip (n304/side304-mod-469762049.txt,
+        n304/reduced304.json, n304/Xnew.json, n304/n304.json, n304/group.json,
+        n304/{z,bi,side}.cpp).
+      assumptions:
+      - >-
+        Upstream multi-modular C++/GMP elimination bridges (n304/{z,bi,side}.cpp,
+        ~5.5-30 CPU-min), reductions at primes 1004535809 and 167772161, 156-disk
+        isolation proof, and global real-root count (220 of 262) await Linux x86-64
+        GCC/GMP replay under think-ni66 (F-1, F-3, F-4).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md: clean-room
+        deterministic verification of the 47-var Krawczyk zero, all 1,216 walls and 46,056
+        pairs, D4 pose match vs T-369/T-273, exact 7-var X-elimination bridge identity,
+        exact mod-469762049 residue at 38/5 (12744203), deterministic Rabin irreducibility
+        of the deg-26,792 cofactor mod 469762049, and abstract S_26910 certification on
+        group.json; C++ bridges audited only pending think-ni66.
+    external_review:
+      state: informally-verified
+      date: '2026-12-14'
+      reviewed_by: >-
+        Gemini family, strong sub-agent tier, medium reasoning (blind Stage 4 review lane
+        for #1247 and #1248)
+      note: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md verified the
+        47-var Krawczyk zero, geometry, D4 pose match, 7-var X-bridge, mod-469762049 Rabin
+        irreducibility, and 38/5 residue clean-room; Linux/GCC replay queued under
+        think-ni66 (F-1, F-3, F-4).
+    limitations: >-
+      Bulk archive attachments/Squaremath-Polynomials-71-273-304.zip (67,631,812 bytes) is
+      pinned by commit and SHA-256 only under OR-18, and centered304.bin is unbundled in
+      a separate expansion (F-4). Stands at V3/C1 pending think-ni66.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1248-n308-exact-side-report
+    claim: derived-structure
+    scope:
+      n_values:
+      - 308
+    assurance: verified
+    method: published-proof
+    performed_by: source-author
+    novelty: previously-published
+    relationship_to_generator: not-applicable
+    origin: external
+    source_key: '[de Winter issue 1248 exact polys 2026-12-14]'
+    replay_status: not-attempted
+    proof:
+      source: packing/resources/web/de-winter-1248-exact-polys-2026-12-14/README.md
+      theorem: >-
+        The exact limiting algebraic side of Evan Daniel’s earlier 308-square
+        configuration T-354 (#1135, superseded as the house by T-409 / #1243) is a root
+        (claimed 286th of 436 real roots) of a primitive irreducible degree-11,576 integer
+        polynomial (height 47,731 bits / 14,369 digits;
+        17.995554047368946460901150304503..., 1.7995554047e-19 below T-354’s rational
+        side and +2.138154e-3 above T-409 / #1243) with full symmetric Galois group
+        S_11576.
+      scope: >-
+        Exact algebraic characterization of the historical configuration T-354 (#1135,
+        subject: configuration — NOT T-409 / #1243); no new layout, unrestricted local
+        minimality, or global optimality is claimed.
+      pinpoints: >-
+        JoostdeWinter/square-packing@6c6d0e4d48a3622b5ea145673d4ff31032bf1574,
+        attachments/Squaremath-Polynomials-308.zip (n308-earlier/polynomial308.bin,
+        n308-earlier/angular308.bin, n308-earlier/packing308.json,
+        n308-earlier/{bivar,push}.cpp).
+      assumptions:
+      - >-
+        Upstream multi-modular C++/GMP elimination bridges (n308-earlier/{bivar,push}.cpp,
+        ~11-20 CPU-min) and global real-root count (286 of 436) await Linux x86-64 GCC/GMP
+        replay under think-ni66 (F-1, F-3).
+      audit_record: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md: clean-room
+        deterministic verification of polynomial308.bin and angular308.bin primitivity,
+        irreducibility, S_11576 on 5 fresh primes, side/angular Frobenius multiset
+        agreement, 41,600-dp root isolation, 26-var Krawczyk zero, zero-tolerance geometry
+        (1,232 walls, 47,278 pairs), D4 pose match vs historical T-354, and control C12
+        distinguishing T-354 from #1243; C++ bridges audited only pending think-ni66.
+    external_review:
+      state: informally-verified
+      date: '2026-12-14'
+      reviewed_by: >-
+        Gemini family, strong sub-agent tier, medium reasoning (blind Stage 4 review lane
+        for #1247 and #1248)
+      note: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md verified the
+        stored polynomial, S_11576, 41,600-dp root isolation, Krawczyk zero, geometry, and
+        historical T-354 pose match clean-room (F-2); Linux/GCC replay queued under
+        think-ni66 (F-1, F-3).
+    limitations: >-
+      Bulk archive attachments/Squaremath-Polynomials-308.zip (56,400,246 bytes) is pinned
+      by commit and SHA-256 only under OR-18. Explicitly characterizes historical T-354
+      (#1135) as subject: configuration, NOT the new house T-409 (#1243). Stands at V3/C1
+      pending think-ni66.
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1248-review-components
+    claim: derived-structure
+    scope:
+      n_values:
+      - 71
+      - 273
+      - 304
+      - 308
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter issue 1248 exact polys 2026-12-14]'
+    certificate: packing/resources/web/de-winter-1247-1248-review-2026-12-14/out/receipt-n308.json
+    replay: >-
+      Unpack attachments/Squaremath-Polynomials-71-273-304.zip and
+      attachments/Squaremath-Polynomials-308.zip outside the repository and run
+      cleanroom_selftest.py and cleanroom_run_all.py 273 308 71 304 controls from
+      packing/resources/web/de-winter-1247-1248-review-2026-12-14/programs/.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1247-1248-review-poly
+    - V-de-winter-1247-1248-review-geom
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          Clean-room deterministic verification across n = 71, 273, 304, and 308 of all
+          stored integer polynomials, fresh-prime S_d Galois groups, high-precision
+          arb_poly root isolation (28,800-41,600 dp), Krawczyk contact zeros, full
+          zero-tolerance geometry (including compiled-C flint.fmpq_mpoly at 71), D4 pose
+          matches vs n-071, T-353, T-369/T-273, and historical T-354, n = 304
+          mod-469762049 Rabin irreducibility, 38/5 residue, and 7-var X-bridge, 6/6
+          self-tests, and 12/12 negative controls (including C12 distinguishing T-354
+          from #1243).
+        checked: 4
+        of: 4
+    limitations: >-
+      Decides every stored polynomial, Galois, isolation, Krawczyk, geometry, D4 pose, and
+      n = 304 modular/algebraic component clean-room, while upstream multi-modular C++/GMP
+      elimination bridges and global real-root counts await Linux x86-64 GCC/GMP/AVX2
+      replay under think-ni66. Cited on n-071.md, n-273.md, n-304.md, and n-308.md.
+    source_reviewed: '2026-12-15'

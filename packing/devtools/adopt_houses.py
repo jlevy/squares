@@ -4049,6 +4049,266 @@ RESULTS: dict[str, Prose] = {
             "(finding F13; Claude prepared upstream repository commits only)"
         ),
     ),
+    "T-404": Prose(
+        author="Evan Daniel",
+        reported=(
+            "on [jlevy/squares#1243](https://github.com/jlevy/squares/issues/1243), "
+            "pinned at [evand/square-packing]"
+            "(https://github.com/evand/square-packing/tree/"
+            "d9f827b14804c6d5a673d00d898c116389ceb789)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1243 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the 13 December 2026 commit "
+            "carries a Co-Authored-By trailer naming Claude Fable 5.2 (Anthropic)."
+        ),
+        routes=(
+            "Both maintained exact routes read the certificate through the `evand-cert` "
+            "adapter whose line filter and corner construction are transcribed from Evan "
+            "Daniel’s checkers (`verify_cert.py` and `verify_cert2.py`, replayed in "
+            "isolation during the 14 December review). The 14 December review’s clean-room "
+            "checker (`r1243_exact.py`) imports only Python’s standard library and shares "
+            "no code with either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 155, $8.20 \\times 10^{-4}$ below "
+            "T-197. Measured by `devtools.measure_identity`, no symmetry pairs it one to "
+            "one with T-197 (33 squares move beyond 0.1, max move $0.952$, max turn "
+            "$44.47^\\circ$, zero shared tilt angles), and `devtools.contraction_margin` "
+            "reports `within_margin: false` ($6.33 \\times 10^{15}$ times T-197’s "
+            "contraction margin). The certificate is the source’s 80-digit KKT point "
+            "uniformly padded by $\\sim 10^{-20}$; local-optimality diagnostics remain "
+            "the source’s numerical evidence. MIT licensed."
+        ),
+        third_route=(
+            ", and the 14 December review’s clean-room checker (`r1243_exact.py`) decided "
+            "every square, wall and all 11,935 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact Sutherland–Hodgman "
+            "clipping (0 disagreements), with 22 synthetic self-tests and 120 subject "
+            "controls across the batch"
+        ),
+        diversity=(
+            "by a Gemini agent (lane r1243), a distinct AI system family from the "
+            "producer’s disclosed Claude Code / Claude Fable 5.2 assistance (finding F9)"
+        ),
+    ),
+    "T-405": Prose(
+        author="Evan Daniel",
+        reported=(
+            "on [jlevy/squares#1243](https://github.com/jlevy/squares/issues/1243), "
+            "pinned at [evand/square-packing]"
+            "(https://github.com/evand/square-packing/tree/"
+            "d9f827b14804c6d5a673d00d898c116389ceb789)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1243 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the 13 December 2026 commit "
+            "carries a Co-Authored-By trailer naming Claude Fable 5.2 (Anthropic)."
+        ),
+        routes=(
+            "Both maintained exact routes read the certificate through the `evand-cert` "
+            "adapter whose line filter and corner construction are transcribed from Evan "
+            "Daniel’s checkers (`verify_cert.py` and `verify_cert2.py`, replayed in "
+            "isolation during the 14 December review). The 14 December review’s clean-room "
+            "checker (`r1243_exact.py`) imports only Python’s standard library and shares "
+            "no code with either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 206 (noting Francisco Couzo’s packing "
+            "as the search start in provenance notes), $2.52 \\times 10^{-5}$ below T-174. "
+            "Measured by `devtools.measure_identity`, no symmetry pairs it one to one "
+            "with T-174 (37 squares move beyond 0.1, max move $0.875$, max turn "
+            "$44.73^\\circ$, zero shared tilt angles), and `devtools.contraction_margin` "
+            "reports `within_margin: false` against zero-margin T-174. Local-optimality "
+            "diagnostics remain the source’s numerical evidence. MIT licensed."
+        ),
+        third_route=(
+            ", and the 14 December review’s clean-room checker (`r1243_exact.py`) decided "
+            "every square, wall and all 21,115 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact Sutherland–Hodgman "
+            "clipping (0 disagreements), with 22 synthetic self-tests and 120 subject "
+            "controls across the batch"
+        ),
+        diversity=(
+            "by a Gemini agent (lane r1243), a distinct AI system family from the "
+            "producer’s disclosed Claude Code / Claude Fable 5.2 assistance (finding F9)"
+        ),
+    ),
+    "T-406": Prose(
+        author="Evan Daniel",
+        reported=(
+            "on [jlevy/squares#1243](https://github.com/jlevy/squares/issues/1243), "
+            "pinned at [evand/square-packing]"
+            "(https://github.com/evand/square-packing/tree/"
+            "d9f827b14804c6d5a673d00d898c116389ceb789)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1243 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the 13 December 2026 commit "
+            "carries a Co-Authored-By trailer naming Claude Fable 5.2 (Anthropic)."
+        ),
+        routes=(
+            "Both maintained exact routes read the certificate through the `evand-cert` "
+            "adapter whose line filter and corner construction are transcribed from Evan "
+            "Daniel’s checkers (`verify_cert.py` and `verify_cert2.py`, replayed in "
+            "isolation during the 14 December review). The 14 December review’s clean-room "
+            "checker (`r1243_exact.py`) imports only Python’s standard library and shares "
+            "no code with either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a from-scratch uneven-arm pinwheel arrangement at 271, "
+            "$1.15 \\times 10^{-3}$ below T-352. Measured by `devtools.measure_identity`, "
+            "no symmetry pairs it one to one with T-352 (173 squares move beyond 0.1, max "
+            "move $1.101$, max turn $38.62^\\circ$, zero shared tilt angles), and "
+            "`devtools.contraction_margin` reports `within_margin: false` "
+            "($6.80 \\times 10^{15}$ times T-352’s contraction margin). Local-optimality "
+            "diagnostics remain the source’s numerical evidence. MIT licensed."
+        ),
+        third_route=(
+            ", and the 14 December review’s clean-room checker (`r1243_exact.py`) decided "
+            "every square, wall and all 36,585 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact Sutherland–Hodgman "
+            "clipping (0 disagreements), with 22 synthetic self-tests and 120 subject "
+            "controls across the batch"
+        ),
+        diversity=(
+            "by a Gemini agent (lane r1243), a distinct AI system family from the "
+            "producer’s disclosed Claude Code / Claude Fable 5.2 assistance (finding F9)"
+        ),
+    ),
+    "T-407": Prose(
+        author="Evan Daniel",
+        reported=(
+            "on [jlevy/squares#1243](https://github.com/jlevy/squares/issues/1243), "
+            "pinned at [evand/square-packing]"
+            "(https://github.com/evand/square-packing/tree/"
+            "d9f827b14804c6d5a673d00d898c116389ceb789)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1243 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the 13 December 2026 commit "
+            "carries a Co-Authored-By trailer naming Claude Fable 5.2 (Anthropic)."
+        ),
+        routes=(
+            "Both maintained exact routes read the certificate through the `evand-cert` "
+            "adapter whose line filter and corner construction are transcribed from Evan "
+            "Daniel’s checkers (`verify_cert.py` and `verify_cert2.py`, replayed in "
+            "isolation during the 14 December review). The 14 December review’s clean-room "
+            "checker (`r1243_exact.py`) imports only Python’s standard library and shares "
+            "no code with either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 292 (noting Joost de Winter and "
+            "Mishapolk’s packing as the search start in provenance notes), "
+            "$9.62 \\times 10^{-4}$ below T-323. Measured by `devtools.measure_identity`, "
+            "no symmetry pairs it one to one with T-323 (94 squares move beyond 0.1, max "
+            "move $1.002$, max turn $43.57^\\circ$, zero shared tilt angles), and "
+            "`devtools.contraction_margin` reports `within_margin: false` "
+            "($1.37 \\times 10^{10}$ times T-323’s contraction margin). Local-optimality "
+            "diagnostics remain the source’s numerical evidence. MIT licensed."
+        ),
+        third_route=(
+            ", and the 14 December review’s clean-room checker (`r1243_exact.py`) decided "
+            "every square, wall and all 42,486 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact Sutherland–Hodgman "
+            "clipping (0 disagreements), with 22 synthetic self-tests and 120 subject "
+            "controls across the batch"
+        ),
+        diversity=(
+            "by a Gemini agent (lane r1243), a distinct AI system family from the "
+            "producer’s disclosed Claude Code / Claude Fable 5.2 assistance (finding F9)"
+        ),
+    ),
+    "T-408": Prose(
+        author="Evan Daniel",
+        reported=(
+            "on [jlevy/squares#1243](https://github.com/jlevy/squares/issues/1243), "
+            "pinned at [evand/square-packing]"
+            "(https://github.com/evand/square-packing/tree/"
+            "d9f827b14804c6d5a673d00d898c116389ceb789)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1243 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the 13 December 2026 commit "
+            "carries a Co-Authored-By trailer naming Claude Fable 5.2 (Anthropic)."
+        ),
+        routes=(
+            "Both maintained exact routes read the certificate through the `evand-cert` "
+            "adapter whose line filter and corner construction are transcribed from Evan "
+            "Daniel’s checkers (`verify_cert.py` and `verify_cert2.py`, replayed in "
+            "isolation during the 14 December review). The 14 December review’s clean-room "
+            "checker (`r1243_exact.py`) imports only Python’s standard library and shares "
+            "no code with either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a new arrangement at 306 (noting Francisco Couzo’s packing "
+            "as the search start in provenance notes), $5.36 \\times 10^{-4}$ below T-174. "
+            "Measured by `devtools.measure_identity`, no symmetry pairs it one to one "
+            "with T-174 (57 squares move beyond 0.1, max move $0.854$, max turn "
+            "$39.90^\\circ$, zero shared tilt angles), and `devtools.contraction_margin` "
+            "reports `within_margin: false` against zero-margin T-174. Local-optimality "
+            "diagnostics remain the source’s numerical evidence. MIT licensed."
+        ),
+        third_route=(
+            ", and the 14 December review’s clean-room checker (`r1243_exact.py`) decided "
+            "every square, wall and all 46,665 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact Sutherland–Hodgman "
+            "clipping (0 disagreements), with 22 synthetic self-tests and 120 subject "
+            "controls across the batch"
+        ),
+        diversity=(
+            "by a Gemini agent (lane r1243), a distinct AI system family from the "
+            "producer’s disclosed Claude Code / Claude Fable 5.2 assistance (finding F9)"
+        ),
+    ),
+    "T-409": Prose(
+        author="Evan Daniel",
+        reported=(
+            "on [jlevy/squares#1243](https://github.com/jlevy/squares/issues/1243), "
+            "pinned at [evand/square-packing]"
+            "(https://github.com/evand/square-packing/tree/"
+            "d9f827b14804c6d5a673d00d898c116389ceb789)"
+        ),
+        producer_route=False,
+        ai=(
+            "Issue 1243 states that the search, checks and request were done with Claude "
+            "(Claude Code) under Evan Daniel’s direction; the 13 December 2026 commit "
+            "carries a Co-Authored-By trailer naming Claude Fable 5.2 (Anthropic)."
+        ),
+        routes=(
+            "Both maintained exact routes read the certificate through the `evand-cert` "
+            "adapter whose line filter and corner construction are transcribed from Evan "
+            "Daniel’s checkers (`verify_cert.py` and `verify_cert2.py`, replayed in "
+            "isolation during the 14 December review). The 14 December review’s clean-room "
+            "checker (`r1243_exact.py`) imports only Python’s standard library and shares "
+            "no code with either maintained route or the source."
+        ),
+        lineage=(
+            "The source reports a from-scratch uneven-arm pinwheel arrangement at 308, "
+            "$2.14 \\times 10^{-3}$ below T-354. Measured by `devtools.measure_identity`, "
+            "no symmetry pairs it one to one with T-354 (114 squares move beyond 0.1, max "
+            "move $0.996$, max turn $22.63^\\circ$, zero shared tilt angles), and "
+            "`devtools.contraction_margin` reports `within_margin: false` "
+            "($1.19 \\times 10^{16}$ times T-354’s contraction margin). Local-optimality "
+            "diagnostics remain the source’s numerical evidence. MIT licensed."
+        ),
+        third_route=(
+            ", and the 14 December review’s clean-room checker (`r1243_exact.py`) decided "
+            "every square, wall and all 47,278 pairs in exact `fractions.Fraction` "
+            "arithmetic by both separating edge normals and exact Sutherland–Hodgman "
+            "clipping (0 disagreements), with 22 synthetic self-tests and 120 subject "
+            "controls across the batch"
+        ),
+        diversity=(
+            "by a Gemini agent (lane r1243), a distinct AI system family from the "
+            "producer’s disclosed Claude Code / Claude Fable 5.2 assistance (finding F9)"
+        ),
+    ),
     "T-309": Prose(
         author="JoeGun",
         reported="on [jlevy/squares#1001](https://github.com/jlevy/squares/issues/1001)",
@@ -5071,13 +5331,12 @@ CREDITS: dict[int, Credit] = {
     ),
     # T-174's regularization of T-149's packing, 3 squares moved beyond 1e-3, one to one;
     # that it is that packing is the source's statement (the 14 October review of PR 574).
-    # Evan Daniel's basin explorer from Ostashev's packing to a different local minimum;
-    # the issue credits Ostashev's packing as the start, which the author's issue 673
-    # reads as "based on", not as the finder of the packing posted.
+    # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-404), a new
+    # arrangement at 155, 8.20e-4 below T-197 (zero shared tilts, not one to one).
     155: Credit(
         (DANIEL,),
         (),
-        "Evan Daniel’s packing from a search started from Daniil Ostashev’s packing",
+        "Evan Daniel’s new arrangement at 155 (issue 1243), below his earlier T-197 packing",
     ),
     # T-287 (adopted on 11 November 2026), Doğa Özden's issue 943: a new arrangement relative
     # to T-186's packing, 58 squares beyond a tenth, found by transplant search from a strip
@@ -5215,13 +5474,14 @@ CREDITS: dict[int, Credit] = {
         (DE_WINTER,),
         "Joost de Winter’s exact certificate of Sergio Fernández Rubio’s packing",
     ),
-    # T-174's regularization of T-098's packing, measured one to one, no square moved
-    # beyond 1e-12 (the 14 October review of PR 574).
+    # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-405), a new
+    # arrangement at 206, 2.52e-5 below T-174 (not one to one, zero shared tilts; search
+    # start credited to Francisco Couzo in provenance notes).
     206: Credit(
-        (COUZO,),
-        (DANIEL, PINGYOU),
-        "PingYou Ltd’s tighter certificate of Evan Daniel’s exact optimum of Francisco "
-        "Couzo’s packing",
+        (DANIEL,),
+        (),
+        "Evan Daniel’s new arrangement at 206 (issue 1243), from a search started from "
+        "Francisco Couzo’s packing",
     ),
     # PingYou Ltd's algebraic certificate of its own n = 207 packing (T-174's regularization
     # of T-147, by the source's statement), the one root of a degree-5 polynomial; issue
@@ -5431,14 +5691,14 @@ CREDITS: dict[int, Credit] = {
         "Mykhailo Polkovskyi’s further arrangement of Joost de Winter’s band packing, the "
         "first below the Kingbird catalogue’s 16 + √2/2 at 262 the record adopts",
     ),
-    # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-323).
-    # The owner's answer of 17 November 2026 (think-bx2a): "de Winter, improved by
-    # Polkovskyi", as measured one to one with de Winter's issue 1006 packing (T-311).
+    # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-407), a new
+    # arrangement at 292, 9.62e-4 below T-323 (not one to one, zero shared tilts; search
+    # start credited to Joost de Winter and Mishapolk in provenance notes).
     292: Credit(
-        (DE_WINTER,),
-        (POLKOVSKYI,),
-        "Mykhailo Polkovskyi’s further arrangement of Joost de Winter’s ribbon packing, "
-        "after Evan Daniel’s and Ryan Xu’s n = 146 packing",
+        (DANIEL,),
+        (),
+        "Evan Daniel’s new arrangement at 292 (issue 1243), from a search started from "
+        "Joost de Winter and Mishapolk’s packing",
     ),
     # The pass of 18 November 2026 (think-i38n): Mykhailo Polkovskyi's issue 1009 (T-324).
     # T-370 (adopted on 7 December 2026, think-36ui): GeiserX's packing refined and
@@ -5518,14 +5778,13 @@ CREDITS: dict[int, Credit] = {
     # SQUISH's. The author's comment of 20 October (issuecomment-6302892909) says he meant a
     # different local minimum and asks to be the finder, with both credited as the start,
     # the issue 673 reading, as at 146, 236 and 308.
-    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-352), a further
-    # arrangement at 271 (distinct local minimum, 7.71e-6 below T-219 and 4.55e13 times its
-    # contraction margin) continuing Couzo's #561 and Chaoweeraprasit's #500 SQUISH packing.
+    # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-406), a new
+    # from-scratch uneven-arm pinwheel arrangement at 271, 1.15e-3 below T-352.
     271: Credit(
         (DANIEL,),
         (),
-        "Evan Daniel’s further arrangement at 271 from a search continuing Francisco Couzo’s "
-        "arrangement of Nate Chaoweeraprasit’s SQUISH packing",
+        "Evan Daniel’s new uneven-arm pinwheel arrangement at 271 (issue 1243), below his "
+        "earlier T-352 packing",
     ),
     # T-174's regularization of T-151's packing, as T-171 re-solved it, measured one to
     # one, no square moved beyond 1.5e-4 (the 14 October review of PR 574).
@@ -5642,12 +5901,14 @@ CREDITS: dict[int, Credit] = {
         "Joshua Levy’s regularization of Tomáš Kodaj’s packing as JoeGun and "
         "Joost de Winter refined it, using Evan Daniel’s method",
     ),
-    # T-174's regularization of T-128's packing, 34 squares moved beyond 1e-3, one to one;
-    # that it is that packing is the source's statement (the 14 October review of PR 574).
+    # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-408), a new
+    # arrangement at 306, 5.36e-4 below T-174 (not one to one, zero shared tilts; search
+    # start credited to Francisco Couzo in provenance notes).
     306: Credit(
-        (COUZO,),
-        (PINGYOU,),
-        "PingYou Ltd’s refinement of Francisco Couzo’s refinement of his own packing",
+        (DANIEL,),
+        (),
+        "Evan Daniel’s new arrangement at 306 (issue 1243), from a search started from "
+        "Francisco Couzo’s packing",
     ),
     # T-256 (adopted on 31 October 2026), Francisco Couzo's refinement of ntumlnoob's Kaggle
     # notebook packing, through his a5a5d76 certificate (T-255), which the 31 October review
@@ -5669,12 +5930,13 @@ CREDITS: dict[int, Credit] = {
     # the issue credits as the ultimate start. Fang is named in the sentence as the design's
     # author, as the earlier house's credit named him, and not in the structured fields,
     # which is the owner's open decision under think-a95t (RW-1 of that review).
-    # The pass of 7 December 2026 (think-kfx0): Evan Daniel's issue 1135 (T-354), a new
-    # rigid arrangement at 308 with no public start, 1.60e-3 below T-221.
+    # The pass of 15 December 2026 (Wave 3): Evan Daniel's issue 1243 (T-409), a new
+    # from-scratch uneven-arm pinwheel arrangement at 308, 2.14e-3 below T-354.
     308: Credit(
         (DANIEL,),
         (),
-        "Evan Daniel’s new rigid arrangement at 308, below his earlier T-221 packing",
+        "Evan Daniel’s new uneven-arm pinwheel arrangement at 308 (issue 1243), below his "
+        "earlier T-354 packing",
     ),
 }
 

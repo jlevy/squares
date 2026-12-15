@@ -986,19 +986,19 @@
       "url": "https://github.com/evand/square-packing/blob/1d2bb82035af4b7eb4658488543e46b67d1099ca/search/packer/candidates/s154_sw.cert"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/59326b86291b76c39d843f3f156e8f25fa0f6e3f/search/packer/candidates/s155_ex2.cert at 59326b86291b76c39d843f3f156e8f25fa0f6e3f",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s155_1213.cert at d9f827b14804c6d5a673d00d898c116389ceb789",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         155
       ],
       "n": 155,
-      "path": "resources/web/evand-n155-explorer-2026-10-17/source/search/packer/candidates/s155_ex2.cert",
+      "path": "resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s155_1213.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-10-18",
+      "retrieved": "2026-12-15",
       "source_n": 155,
-      "url": "https://github.com/evand/square-packing/blob/59326b86291b76c39d843f3f156e8f25fa0f6e3f/search/packer/candidates/s155_ex2.cert"
+      "url": "https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s155_1213.cert"
     },
     {
       "attribution": "Joost de Winter (enclosure) after Doğa Özden, Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#156/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
@@ -1365,19 +1365,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-205.svg"
     },
     {
-      "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n206.cert.json at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s206_1213.cert at d9f827b14804c6d5a673d00d898c116389ceb789",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         206
       ],
       "n": 206,
-      "path": "resources/web/pingyou-pr574-certificates-2026-10-13/facts/n-206.yaml.gz",
-      "raw_asset_retained": false,
-      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
-      "retrieved": "2026-10-14",
+      "path": "resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s206_1213.cert",
+      "raw_asset_retained": true,
+      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retrieved": "2026-12-15",
       "source_n": 206,
-      "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n206.cert.json"
+      "url": "https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s206_1213.cert"
     },
     {
       "attribution": "PingYou Ltd, https://github.com/BuddenPing/square-packing-certificates/releases/download/data/pingyou-algebraic-refinements-2026-10-13-v1/pingyou-algebraic-refinements-2026-10-13.zip#pingyou-algebraic-refinements-2026-10-13/n207/native.yaml at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
@@ -1900,19 +1900,19 @@
       "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#270/candidate.json.gz"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s271_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s271_1213.cert at d9f827b14804c6d5a673d00d898c116389ceb789",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         271
       ],
       "n": 271,
-      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s271_1204.cert",
+      "path": "resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s271_1213.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "source_n": 271,
-      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s271_1204.cert"
+      "url": "https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s271_1213.cert"
     },
     {
       "attribution": "Joost de Winter (enclosure) after Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#272/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
@@ -1975,19 +1975,19 @@
       "url": "https://kingbird.myphotos.cc/packing/square-291.svg"
     },
     {
-      "attribution": "Mishapolk, https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n292.cert at b637e6cf59c23781c813e8442bfdccb5aa5f3954",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s292_1213.cert at d9f827b14804c6d5a673d00d898c116389ceb789",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         292
       ],
       "n": 292,
-      "path": "resources/web/mishapolk-issue1009-2026-11-16/source/certificates/0000-0999/n292.cert",
+      "path": "resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s292_1213.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-11-17",
+      "retrieved": "2026-12-15",
       "source_n": 292,
-      "url": "https://github.com/Mishapolk/square-packing-records/blob/b637e6cf59c23781c813e8442bfdccb5aa5f3954/certificates/0000-0999/n292.cert"
+      "url": "https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s292_1213.cert"
     },
     {
       "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/bb4cc78e5b35103c1f177db55e9cf08974e66563/search/packer/candidates/s293_1105.cert at bb4cc78e5b35103c1f177db55e9cf08974e66563",
@@ -2183,19 +2183,19 @@
       "url": "https://github.com/jlevy/squares/blob/main/packing/cases/register_candidates/think-huum-2026-11-23/certificates/n-305.cert"
     },
     {
-      "attribution": "PingYou Ltd, https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n306.cert.json at 4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s306_1213.cert at d9f827b14804c6d5a673d00d898c116389ceb789",
       "kind": "packet-derived-facts",
-      "license_status": "no-licence-published",
+      "license_status": "MIT",
       "listed_n": [
         306
       ],
       "n": 306,
-      "path": "resources/web/pingyou-pr574-certificates-2026-10-13/facts/n-306.yaml.gz",
-      "raw_asset_retained": false,
-      "retention_policy": "Exact certificate retained as a derived fact, bound to the SHA-256 its packet pins upstream; no upstream byte is copied.",
-      "retrieved": "2026-10-14",
+      "path": "resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s306_1213.cert",
+      "raw_asset_retained": true,
+      "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
+      "retrieved": "2026-12-15",
       "source_n": 306,
-      "url": "https://github.com/BuddenPing/squares/blob/4c319c24a6217dbbbf05e79ebb7e2dc5be0a2cde/numerical-refinements/certificates/n306.cert.json"
+      "url": "https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s306_1213.cert"
     },
     {
       "attribution": "Joost de Winter (enclosure) after ntumlnoob, Francisco Couzo, Doğa Özden, Mishapolk, https://github.com/user-attachments/files/35205234/rational-enclosures.zip#307/candidate.json.gz at rational-enclosures.zip, issue 1063 attachment 35205234",
@@ -2213,19 +2213,19 @@
       "url": "https://github.com/user-attachments/files/35205234/rational-enclosures.zip#307/candidate.json.gz"
     },
     {
-      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s308_1204.cert at e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
+      "attribution": "Evan Daniel, https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s308_1213.cert at d9f827b14804c6d5a673d00d898c116389ceb789",
       "kind": "packet-derived-facts",
       "license_status": "MIT",
       "listed_n": [
         308
       ],
       "n": 308,
-      "path": "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s308_1204.cert",
+      "path": "resources/web/evand-issue1243-2026-12-13/source/search/packer/candidates/s308_1213.cert",
       "raw_asset_retained": true,
       "retention_policy": "Complete source certificate retained losslessly and bound to the SHA-256 its packet pins upstream; no upstream program or prose is copied.",
-      "retrieved": "2026-12-06",
+      "retrieved": "2026-12-15",
       "source_n": 308,
-      "url": "https://github.com/evand/square-packing/blob/e4fa0bc3cf12b7a3212a53608415cac8f541c0d8/search/packer/candidates/s308_1204.cert"
+      "url": "https://github.com/evand/square-packing/blob/d9f827b14804c6d5a673d00d898c116389ceb789/search/packer/candidates/s308_1213.cert"
     }
   ]
 }

@@ -820,27 +820,8 @@ SETTLED: dict[int, Settled] = {
         "view is held at row 4, 1.69e-19 above the side; the axis tool's view stays drawn",
         _README_78AJ,
     ),
-    # The pass of 7 December 2026 (think-kfx0) re-housed 308 on T-354, Evan Daniel's rigid
-    # issue 1135 packing (0 light, 0 uneven, 0 near-axis). Both strong generators return
-    # identical geometry (max move 2.47e-19), tying the house drawing on every goal.
-    308: Settled(
-        DECIDED,
-        "[Daniel issue 1135 2026-12-05]",
-        "resources/web/evand-issue1135-2026-12-05/source/search/packer/candidates/s308_1204.cert",
-        "e4fa0bc3cf12b7a3212a53608415cac8f541c0d8",
-        "17995554047368946461081105844977/1000000000000000000000000000000",
-        (
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-07-n209-308-grid-0.5"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-07-n209-308-grid-1"),
-            ("regularize_grid_slack/2", "grid-slack-adopt-2026-12-07-n209-308-grid-5"),
-            (EVAND_GENERATOR, "evand-regularize-adopt-2026-12-07-n209-308-evand"),
-        ),
-        "on T-354's rigid witness (already 0 light, 0 uneven, 0 near-axis), Evan Daniel's "
-        "driver reports row 10 no-change and grid-slack at 0.5, 1 and 5 degrees produces a "
-        "same-side view with max move 2.47e-19 tying the house drawing on every goal; the "
-        "house drawing stays drawn",
-        "packing/cases/regularized_drawings/think-kfx0-2026-12-07/README.md",
-    ),
+    # 308 left SETTLED on 15 December 2026 (Wave 3): T-409 (#1243) replaced T-354 (#1135),
+    # and T-409's witness regularizes cleanly under regularize_grid_slack/3 (0/0/0).
 }
 
 #: The exemptions made before an exemption needed the owner's word, which stand without

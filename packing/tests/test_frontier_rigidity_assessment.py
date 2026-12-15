@@ -47,16 +47,17 @@ GOLDEN_BY_CORPUS: dict[str, tuple[int, int, list[int]]] = {
     "n=1..100": (86, 12, [28, 40]),
     "n=1..200": (182, 16, [28, 40]),
     # The adoption of 7 December 2026 (think-kfx0) moved 308 to Evan Daniel's issue-1135
-    # packing (T-354), which has no single translating square at any tolerance screened;
-    # like 28 and 40, a screen miss leaves it undetermined rather than claiming rigidity.
-    "n=1..324": (301, 20, [28, 40, 308]),
+    # packing (T-354), which had no single translating square; T-409 (15 December 2026,
+    # #1243) replaced T-354 with a packing having 65 movable squares, returning 308 to
+    # not-rigid and leaving only 28 and 40 undetermined.
+    "n=1..324": (302, 20, [28, 40]),
 }
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTIER = ROOT / "frontier"
 CATALOGUE_RIGID = (5, 11, 28, 40)
 # Adopted packings outside the catalogue's annotated four where no single square translates.
-ADOPTED_IMMOBILE = (308,)
+ADOPTED_IMMOBILE: tuple[int, ...] = ()
 
 
 def _case(n: int) -> dict:

@@ -1,0 +1,41 @@
+{
+  "format": "external-source-acquisition-v1",
+  "retrieved_at_utc": "2026-12-15T17:33Z",
+  "git_scope": "Detached checkout of JoostdeWinter/square-packing at commit 284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 (committed 2026-12-14T07:43:28Z, 'Add lower bounds for 220 counts and exact polynomials for 206, 240 and 292'), which jlevy/squares#1247 names. Scope covers LICENSE, attachments/README.md, attachments/SHA256SUMS, and attachments/Squaremath-Polynomials-206-240-292.zip (1,428,131 bytes, pinned by digest only under OR-18). No source program was executed in writing this packet; the blind Stage 4 review (docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md) verified every polynomial, S_d Galois group, global real-root ordinal, Krawczyk contact zero, zero-tolerance geometry, and the n = 240 Z[S] angular-to-side bridge deterministically clean-room in packing/resources/web/de-winter-1247-1248-review-2026-12-14/, and replayed n206-292/verify.py in isolation.",
+  "sources": [
+    {
+      "id": "de-winter-1247-exact-polys",
+      "source_url": "https://github.com/JoostdeWinter/square-packing",
+      "source_ref": "284c9ff0e939c6b0ef180048f1b8eb0e6d02d604",
+      "source_commit": "284c9ff0e939c6b0ef180048f1b8eb0e6d02d604",
+      "committed_utc": "2026-12-14T07:43:28Z",
+      "git_tree": "7115dc711754ef0f7c5deeab9e1a6a9343e48e22",
+      "archived_path": "packing/resources/web/de-winter-1247-exact-polys-2026-12-14/source",
+      "subtree_manifest": "packing/resources/web/de-winter-1247-exact-polys-2026-12-14/acquisition/upstream-subtree.sha256",
+      "subtree_scope": [
+        "LICENSE",
+        "attachments/README.md",
+        "attachments/SHA256SUMS",
+        "attachments/Squaremath-Polynomials-206-240-292.zip"
+      ],
+      "subtree_file_count": 4,
+      "subtree_total_bytes": 1434110,
+      "retained_file_count": 3,
+      "retained_total_bytes": 5979,
+      "compressed": [],
+      "pinned_only": [
+        {
+          "path": "attachments/Squaremath-Polynomials-206-240-292.zip",
+          "bytes": 1428131,
+          "sha256": "c35ae45d64ea780258a22a03061e5f78973c4e0a0ebd52961aba0e257c301e2a",
+          "reason": "1,428,131-byte ZIP archive kept out of Git under OR-18 and pinned by upstream commit 284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 and SHA-256 digest"
+        }
+      ],
+      "license": "MIT, copyright (c) 2026 Joost de Winter (root LICENSE retained; inner n206-292/LICENSE and n240/LICENSE are also MIT with no non-MIT third-party files).",
+      "claims": [
+        "Exact primitive irreducible minimal side polynomials over Q, global real-root ordinals, full symmetric Galois groups S_d, and zero-tolerance contact-system packings for three Evan Daniel arrangements: n = 206 (T-405 / #1243, degree 508, 15th of 28 real roots, 14.860133426995764005913525781309..., S_508), n = 240 (T-350 / #1135, degree 1,566, 35th of 64 real roots, 15.964593587536680095989067850472..., S_1566), and n = 292 (T-407 / #1243, degree 59, 4th of 7 real roots, 17.589053943331050005530975714193..., S_59).",
+        "Shows none of the three sides is expressible by radicals. No new layout, unrestricted local minimality, or global optimality is claimed."
+      ]
+    }
+  ]
+}

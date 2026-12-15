@@ -1,0 +1,168 @@
+{
+  "format": "upper-bound-report-declaration-v1",
+  "issue": "https://github.com/jlevy/squares/issues/1243",
+  "author": "Evan Daniel",
+  "source_key": "[Daniel issue 1243 2026-12-13]",
+  "report_evidence": "E-evand-1243-certificate-report",
+  "receipt_format": "evand-1243-exact-replay-v1",
+  "witness_prefix": "W-evand-1243-n",
+  "claim_limitations": "Complete d9f827b1 rational centre/half-angle certificates, read exactly from the retained source files. Finite construction feasibility only; no KKT, local minimum, same-packing, rigidity, novelty, priority or global optimality claim.",
+  "read_on": "2026-12-15",
+  "read_at_main": "a20fe658e27819949bee3363f27236b634662523",
+  "certificates": [
+    {
+      "n": 155,
+      "path": "search/packer/candidates/s155_1213.cert",
+      "format": "evand-cert",
+      "offered": "12.951440609832",
+      "first_committed": "2026-12-13T20:18:53Z"
+    },
+    {
+      "n": 206,
+      "path": "search/packer/candidates/s206_1213.cert",
+      "format": "evand-cert",
+      "offered": "14.860133426996",
+      "first_committed": "2026-12-13T20:18:53Z"
+    },
+    {
+      "n": 271,
+      "path": "search/packer/candidates/s271_1213.cert",
+      "format": "evand-cert",
+      "offered": "16.947786891164",
+      "first_committed": "2026-12-13T20:18:53Z"
+    },
+    {
+      "n": 292,
+      "path": "search/packer/candidates/s292_1213.cert",
+      "format": "evand-cert",
+      "offered": "17.589053943332",
+      "first_committed": "2026-12-13T20:18:53Z"
+    },
+    {
+      "n": 306,
+      "path": "search/packer/candidates/s306_1213.cert",
+      "format": "evand-cert",
+      "offered": "17.962897960649",
+      "first_committed": "2026-12-13T20:18:53Z"
+    },
+    {
+      "n": 308,
+      "path": "search/packer/candidates/s308_1213.cert",
+      "format": "evand-cert",
+      "offered": "17.993415893337",
+      "first_committed": "2026-12-13T20:18:53Z"
+    }
+  ],
+  "requested": [
+    155,
+    206,
+    271,
+    292,
+    306,
+    308
+  ],
+  "replayed": [
+    155,
+    206,
+    271,
+    292,
+    306,
+    308
+  ],
+  "houses": [
+    {
+      "n": 155,
+      "reader": "[Daniel n155 explorer 2026-10-17]",
+      "source_key": "[Daniel n155 explorer 2026-10-17]",
+      "holders": "Evan Daniel",
+      "result": "T-197",
+      "reported_value": "12.9522609446505641",
+      "verified_value": "12.9522609446505641",
+      "evidence": [
+        "E-evand-669-n155-exact-feasibility",
+        "E-evand-669-n155-source-checker-replay"
+      ]
+    },
+    {
+      "n": 206,
+      "reader": "[PingYou PR 574 certificates 2026-10-13]",
+      "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+      "holders": "Francisco Couzo, improved by Evan Daniel and PingYou Ltd",
+      "result": "T-174",
+      "reported_value": "14.8601586633919032367",
+      "verified_value": "14.8601586633919032367",
+      "evidence": [
+        "E-pingyou-574-exact-feasibility"
+      ]
+    },
+    {
+      "n": 271,
+      "reader": "[Daniel issue 1135 n271 2026-12-05]",
+      "source_key": "[Daniel issue 1135 n271 2026-12-05]",
+      "holders": "Evan Daniel",
+      "result": "T-352",
+      "reported_value": "16.9489400283711252",
+      "verified_value": "16.9489400283711252",
+      "evidence": [
+        "E-evand-1135-exact-feasibility",
+        "E-evand-1135-review-exact-feasibility"
+      ]
+    },
+    {
+      "n": 292,
+      "reader": "[Mishapolk issue 1009 2026-11-16]",
+      "source_key": "[Mishapolk issue 1009 2026-11-16]",
+      "holders": "Joost de Winter, improved by Mishapolk",
+      "result": "T-323",
+      "reported_value": "17.5900164392300923",
+      "verified_value": "17.5900164392300923",
+      "evidence": [
+        "E-mishapolk-1009-exact-feasibility",
+        "E-mishapolk-1009-review-exact-feasibility"
+      ]
+    },
+    {
+      "n": 306,
+      "reader": "[PingYou PR 574 certificates 2026-10-13]",
+      "source_key": "[PingYou PR 574 certificates 2026-10-13]",
+      "holders": "Francisco Couzo, improved by PingYou Ltd",
+      "result": "T-174",
+      "reported_value": "17.96343371749142574",
+      "verified_value": "17.96343371749142574",
+      "evidence": [
+        "E-pingyou-574-exact-feasibility"
+      ]
+    },
+    {
+      "n": 308,
+      "reader": "[Daniel issue 1135 2026-12-05]",
+      "source_key": "[Daniel issue 1135 2026-12-05]",
+      "holders": "Evan Daniel",
+      "result": "T-354",
+      "reported_value": "17.9955540473689465",
+      "verified_value": "17.9955540473689465",
+      "evidence": [
+        "E-evand-1135-exact-feasibility",
+        "E-evand-1135-review-exact-feasibility"
+      ]
+    }
+  ],
+  "pending": [],
+  "register": {
+    "title": "Evan Daniel's certificates at 155, 206, 271, 292, 306 and 308 at d9f827b1, issue 1243",
+    "headline": "Daniel's six new exact packings at 155, 206, 271, 292, 306 and 308, 2.52e-5 to 2.14e-3 below each house",
+    "significance": 3,
+    "source_checks": "Issue #1243 states that the source's two exact checkers (search/exact/verify_cert.py and verify_cert2.py, byte-identical to the n183 packet's copies) report VALID on all twelve certificate files and that all six are exact KKT points by 80-digit numerical evidence (not interval proofs). Those statements are the author's; no source program ran here.",
+    "credit": "Credit Evan Daniel (https://github.com/evand/square-packing) on all six new arrangements, noting search starts credited by the author in provenance notes (Francisco Couzo at 206 and 306; Joost de Winter and Mishapolk at 292; from-scratch uneven-arm pinwheels at 271 and 308). Claude (Claude Code) assistance under human direction is disclosed.",
+    "next_rung": "V4 and C4 require a second distinct adversarial review and documented human oversight.",
+    "bead": "think-ni66",
+    "bibliography": {
+      "authors": [
+        "Daniel"
+      ],
+      "lineage": "independent",
+      "credit": "Daniel",
+      "note": "Six complete exact rational certificates at evand/square-packing@d9f827b14804c6d5a673d00d898c116389ceb789 (committed 2026-12-13T20:18:53Z), reported on issue 1243, each with a same-side regularized display view: new arrangements at 155, 206, 271, 292, 306, and 308 (search starts credited to Francisco Couzo at 206 and 306 and Joost de Winter / Mishapolk at 292 in provenance notes). MIT-licensed; Claude (Claude Code) assistance disclosed. No global optimality claim. Retained in web/evand-issue1243-2026-12-13/."
+    }
+  }
+}

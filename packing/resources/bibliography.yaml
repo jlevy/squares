@@ -7479,6 +7479,94 @@ sources:
       reference replays on unmodified upstream/coverage.cpp) in
       docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md (receipts
       in web/de-winter-1246-review-2026-12-14/).
+  - key: '[Daniel issue 1243 2026-12-13]'
+    authors:
+    - Daniel
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-13'
+    lineage: independent
+    credit: Daniel
+    ai_assistance:
+      sentence: >-
+        Issue 1243 discloses that the search, checks, and request were prepared with
+        Claude (Claude Code) under Evan Daniel’s direction, matching commit d9f827b1’s
+        Co-Authored-By trailer naming Claude Fable 5.2 (Anthropic).
+      marker: Claude
+      anchor: Daniel
+    note: >-
+      Six complete exact rational certificates at
+      evand/square-packing@d9f827b14804c6d5a673d00d898c116389ceb789 (committed
+      2026-12-13T20:18:53Z), reported on jlevy/squares#1243, each with a same-side
+      regularized display view: genuinely new arrangements at 155, 206, 271, 292, 306,
+      and 308 (search starts credited by the author in provenance notes to Francisco Couzo
+      at 206 and 306 and to Joost de Winter and Mishapolk at 292; from-scratch uneven-arm
+      pinwheels at 271 and 308). Confirmed at V3/C3 (T-404..T-409, S3) by both maintained
+      exact routes, sharp controls, and the blind cross-family Stage 4 review
+      (docs/project/reviews/review-2026-12-14-evand-1243-six-upper-bounds.md, Gemini vs
+      Claude). MIT-licensed; no global optimality claim. Retained in
+      web/evand-issue1243-2026-12-13/.
+  - key: '[de Winter issue 1247 exact polys 2026-12-14]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-14'
+    lineage: independent
+    credit: de Winter after Daniel
+    ai_assistance:
+      sentence: >-
+        Issue 1247 credits GPT 6.3 Astra and the archive READMEs credit OpenAI assistance
+        under Joost de Winter’s direction.
+      marker: GPT 6.3 Astra
+      anchor: de Winter
+    note: >-
+      JoostdeWinter/square-packing at 284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 (committed
+      2026-12-14T07:43:28Z, MIT licence throughout),
+      attachments/Squaremath-Polynomials-206-240-292.zip (1,428,131 bytes, SHA-256
+      c35ae45d64ea780258a22a03061e5f78973c4e0a0ebd52961aba0e257c301e2a, pinned by digest
+      under OR-18), reported in jlevy/squares#1247: exact primitive irreducible minimal
+      side polynomials, full symmetric Galois groups S_d, global real-root ordinals, and
+      zero-tolerance contact-system packings for three Evan Daniel arrangements: n = 206
+      (T-405 / #1243, degree 508, 15th of 28 real roots, S_508, T-410 at V3/C2), n = 240
+      (T-350 / #1135, degree 1,566, 35th of 64 real roots, S_1566, T-411 at V3/C1 pending
+      Linux/GCC norm.cpp replay think-ni66), and n = 292 (T-407 / #1243, degree 59, 4th
+      of 7 real roots, S_59, T-412 at V3/C2). Reviewed in
+      docs/project/reviews/review-2026-12-14-de-winter-1247-exact-polys.md (clean-room
+      receipts in web/de-winter-1247-1248-review-2026-12-14/). Pinned in
+      web/de-winter-1247-exact-polys-2026-12-14/.
+  - key: '[de Winter issue 1248 exact polys 2026-12-14]'
+    authors:
+    - de Winter
+    year: 2026
+    venue: GitHub
+    dated: '2026-12-14'
+    lineage: independent
+    credit: de Winter after Schadt, Daniel
+    ai_assistance:
+      sentence: >-
+        Issue 1248 credits GPT 6.3 Astra and the archive READMEs credit OpenAI assistance
+        under Joost de Winter’s direction.
+      marker: GPT 6.3 Astra
+      anchor: de Winter
+    note: >-
+      JoostdeWinter/square-packing at 6c6d0e4d48a3622b5ea145673d4ff31032bf1574 (committed
+      2026-12-14T07:53:34Z, MIT licence throughout),
+      attachments/Squaremath-Polynomials-71-273-304.zip (67,631,812 bytes, SHA-256
+      99e2e65e91b8892ab5900430f2fc1a103782cc7c0c9f6ebcbdd532556b9d645e) and
+      attachments/Squaremath-Polynomials-308.zip (56,400,246 bytes, SHA-256
+      4c5246960944feb52ee2695db70e524270403c9045cb172b615f94aab1aef46e), both pinned by
+      digest under OR-18, reported in jlevy/squares#1248: exact primitive irreducible
+      minimal side polynomials, full symmetric Galois groups S_d, claimed global real-root
+      ordinals, and zero-tolerance contact-system packings for four packings: n = 71
+      (Thomas Schadt / #1127, degree 13,708, S_13708, T-413), n = 273 (T-353 / #1135,
+      degree 8,544, S_8544, T-414), n = 304 (T-369 / T-273 / #1223, degree 26,910,
+      S_26910, T-415), and n = 308 (historical T-354 / #1135, NOT #1243 / T-409, degree
+      11,576, S_11576, T-416). Registered at V3/C1 (S3) pending Linux x86-64 GCC/GMP/AVX2
+      elimination and global real-root replay (think-ni66); reviewed in
+      docs/project/reviews/review-2026-12-14-de-winter-1248-exact-polys.md (clean-room
+      receipts in web/de-winter-1247-1248-review-2026-12-14/). Pinned in
+      web/de-winter-1248-exact-polys-2026-12-14/.
 credited_names:
   Joshua Levy: Levy
   Samanyu-dev: Samanyu-dev

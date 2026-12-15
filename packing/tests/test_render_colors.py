@@ -576,9 +576,10 @@ def test_the_palette_holds_at_the_largest_angle_class_count_the_corpus_carries()
         if len(unreserved) > unpinned_slots:
             assert len(set(unreserved)) < len(unreserved), n
     assert wrapped_cases > 0
-    # The one class whose right angle takes the pin alone: 292's, 0.92 microradians off
-    # in a class seeded 1.87 off.
-    assert straddling == {(292, 0)}
+    # T-323 at n = 292 previously held the one class straddling the right-angle tolerance
+    # (0.92 microradians off in a class seeded 1.87 off); T-407 replaced T-323 on 15
+    # December 2026 (#1243), leaving no straddling class in the corpus.
+    assert straddling == set()
 
 
 def test_color_parameters_reject_nonpositive_values() -> None:
@@ -727,7 +728,9 @@ def test_only_292_holds_a_pinned_square_in_an_unpinned_class() -> None:
             ):
                 found.add((name, len(members)))
     assert len(frames) == 324 + len(list((ATLAS / "known-best/regularized").glob("*.yaml.gz")))
-    assert found == {("n-292.yaml", 4)}
+    # T-323 at n = 292 previously held the sole four-square class straddling the axis pin;
+    # T-407 replaced T-323 on 15 December 2026 (#1243), leaving no straddling class.
+    assert found == set()
 
 
 def test_unpinned_classes_take_hues_by_descending_class_size() -> None:

@@ -79,8 +79,8 @@ houses:
     result: T-222
     landed: '2026-10-20'
   - n: 155
-    result: T-197
-    landed: '2026-10-20'
+    result: T-404
+    landed: '2026-12-15'
   - n: 156
     result: T-369
     landed: '2026-12-07'
@@ -121,8 +121,8 @@ houses:
     result: T-370
     landed: '2026-12-07'
   - n: 206
-    result: T-174
-    landed: '2026-10-19'
+    result: T-405
+    landed: '2026-12-15'
   - n: 207
     result: T-174
     landed: '2026-10-24'
@@ -205,8 +205,8 @@ houses:
     result: T-369
     landed: '2026-12-07'
   - n: 271
-    result: T-352
-    landed: '2026-12-07'
+    result: T-406
+    landed: '2026-12-15'
   - n: 272
     result: T-369
     landed: '2026-12-07'
@@ -214,8 +214,8 @@ houses:
     result: T-353
     landed: '2026-12-07'
   - n: 292
-    result: T-323
-    landed: '2026-11-18'
+    result: T-407
+    landed: '2026-12-15'
   - n: 293
     result: T-271
     landed: '2026-11-06'
@@ -244,14 +244,14 @@ houses:
     result: T-342
     landed: '2026-11-23'
   - n: 306
-    result: T-174
-    landed: '2026-10-19'
+    result: T-408
+    landed: '2026-12-15'
   - n: 307
     result: T-369
     landed: '2026-12-07'
   - n: 308
-    result: T-354
-    landed: '2026-12-07'
+    result: T-409
+    landed: '2026-12-15'
 sources:
   - id: alexchilton-fault-line-2026-10-23
     landed: '2026-10-24'

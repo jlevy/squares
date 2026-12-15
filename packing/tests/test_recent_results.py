@@ -172,7 +172,12 @@ def test_an_entry_that_claims_no_bound_has_no_standing(records: view.Records) ->
     # algebraic packings below 325 plus explicit neighbourhood box H7 at n = 206
     # (jlevy/squares#1223); restricted-optimality entry claiming no new bound on s(n).
     assert without["T-402"] == "restricted-optimality"
-    assert len(without) == 30
+    # T-410..T-416, from 2026-12-15: Joost de Winter's seven exact minimal side
+    # polynomials and S_d Galois groups at n = 206, 240, 292 (#1247) and n = 71, 273,
+    # 304, 308 (historical T-354, #1248); exact-side entries claiming no new bound.
+    for entry in ("T-410", "T-411", "T-412", "T-413", "T-414", "T-415", "T-416"):
+        assert without[entry] == "exact-side"
+    assert len(without) == 37
 
 
 def test_standing_agrees_with_the_recent_rows(

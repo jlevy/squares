@@ -1117,7 +1117,7 @@ def _sources() -> dict[str, Source]:
         packet_source("T-188", "couzo-verified-bounds-2026-10-14"),
         field_source("T-193", "evand-exact-cur-2026-10-16", FIELD_COUNTS["T-193"]),
         packet_source("T-195", "pingyou-pr622-certificate-2026-10-15"),
-        packet_source("T-197", "evand-n155-explorer-2026-10-17"),
+        # 155 (T-197's only house) moved to T-404 on 15 December 2026.
         packet_source("T-218", "evand-n236-2026-10-16"),
         # The pass of 7 December 2026 (think-kfx0) moved 271, T-219's only house, to T-352,
         # so T-219 is no source here now.
@@ -1289,6 +1289,13 @@ def _sources() -> dict[str, Source]:
             packet_source("T-401", "de-winter-1223-local-minima-2026-12-12"),
             "[de Winter issue 1223 n303 upper bound 2026-12-12]",
         ),
+        # The pass of 15 December 2026 (Wave 3) moved 155, 206, 271, 292, 306 and 308 to
+        # Evan Daniel's six new arrangements of issue 1243 (T-404 to T-409). T-197, T-352,
+        # T-323 and T-354 keep no house here now; T-174 retains its remaining houses.
+        *(
+            packet_source(f"T-{number}", "evand-issue1243-2026-12-13")
+            for number in (404, 405, 406, 407, 408, 409)
+        ),
         # The pass of 7 December 2026 (think-kfx0) moved 209, 229, 234, 240, 261, 271, 273
         # and 308 to Evan Daniel's eight certificates of issue 1135, T-347 to T-354: seven
         # new arrangements under [Daniel issue 1135 2026-12-05] (refuting 234's conjectured
@@ -1299,12 +1306,9 @@ def _sources() -> dict[str, Source]:
         packet_source("T-349", "evand-issue1135-2026-12-05"),
         packet_source("T-350", "evand-issue1135-2026-12-05"),
         # 261 (T-351's only house) moved to T-400 on 14 December 2026.
-        _keyed(
-            packet_source("T-352", "evand-issue1135-2026-12-05"),
-            "[Daniel issue 1135 n271 2026-12-05]",
-        ),
+        # 271 (T-352's only house) moved to T-406 on 15 December 2026.
         packet_source("T-353", "evand-issue1135-2026-12-05"),
-        packet_source("T-354", "evand-issue1135-2026-12-05"),
+        # 308 (T-354's only house) moved to T-409 on 15 December 2026.
         # The pass of 21 November 2026 (think-8yyy) moved 199 and 172 to Joost de Winter's
         # issues 939 and 946 (T-285, T-286), T-284's and T-282's packings re-solved to the
         # exact local optimum of T-282's arrangement, new results under the owner's option D
@@ -1326,9 +1330,10 @@ def _sources() -> dict[str, Source]:
         # (think-36ui), and moved 156, 180, 260, 272 and 307 from T-315, T-316, T-318,
         # T-322 and T-326 to T-369 (think-3iqa), and 270 and 299 from T-332 and T-333 to
         # T-369.
+        # 292 (T-323's only house) moved to T-407 on 15 December 2026.
         *(
             packet_source(f"T-{number}", "mishapolk-issue1009-2026-11-16")
-            for number in (314, 319, 323)
+            for number in (314, 319)
         ),
         packet_source("T-331", "de-winter-s268-upper-bound-2026-11-17"),
         packet_source("T-335", "samanyu-n109-2026-11-07"),
@@ -1501,7 +1506,7 @@ ADOPTED: dict[int, str] = {
     147: "T-314",
     153: "T-174",
     154: "T-222",
-    155: "T-197",
+    155: "T-404",
     156: "T-369",
     157: "T-293",
     172: "T-286",
@@ -1515,7 +1520,7 @@ ADOPTED: dict[int, str] = {
     199: "T-399",
     202: "T-344",
     204: "T-370",
-    206: "T-174",
+    206: "T-405",
     207: "T-174",
     208: "T-174",
     209: "T-347",
@@ -1543,10 +1548,10 @@ ADOPTED: dict[int, str] = {
     268: "T-331",
     269: "T-297",
     270: "T-369",
-    271: "T-352",
+    271: "T-406",
     272: "T-369",
     273: "T-353",
-    292: "T-323",
+    292: "T-407",
     293: "T-271",
     295: "T-370",
     297: "T-370",
@@ -1556,9 +1561,9 @@ ADOPTED: dict[int, str] = {
     303: "T-401",
     304: "T-369",
     305: "T-342",
-    306: "T-174",
+    306: "T-408",
     307: "T-369",
-    308: "T-354",
+    308: "T-409",
 }
 NUMBERS = tuple(sorted(ADOPTED))
 #: The counts a later pass adopted, by the day it did; every other count of `ADOPTED` was
@@ -1845,6 +1850,7 @@ LATER_PASSES: dict[str, frozenset[int]] = {
     ),
     "2026-12-11": frozenset({264, 298}),
     "2026-12-14": frozenset({199, 210, 261, 303}),
+    "2026-12-15": frozenset({155, 206, 271, 292, 306, 308}),
 }
 
 
