@@ -1,0 +1,50 @@
+--- w1_covers_ubsan (full: base + 28 displaced + 141 aux + 25 controls) ---
+BASE red=1 intervals=16 depth=8
+BASE blue=1 intervals=9 depth=5
+DISPLACED_28 red=28/28 blue=28/28 max_depth=9
+CONTROLS deletions_refused=22/22 shrunk_refused=1 enlarged_board_refused=1 bad_move_refused=1
+AUXILIARY_141 red=141/141 blue=141/141 max_depth=9
+ELAPSED 3.900 s
+real 4.39
+user 3.73
+sys 0.28
+--- w1a_coverage_ubsan (positive control + census + 30 reps) ---
+POSITIVE_CONTROL strict_20_in_5.0001_survived=1
+CENSUS masks=231 pairs=53361 reps=6787 burnside=6787
+  orbit_size 1: 3
+  orbit_size 2: 11
+  orbit_size 4: 212
+  orbit_size 8: 6561
+STAGE_A reps=30 dead_masks=0 survivors=528 elapsed=40.52s
+STAGE_B(g=10,prof) in=528 survivors=101 elapsed=4.76s
+STAGE_C(g=20,prof) in=101 survivors=37 elapsed=5.90s
+STAGE_D(g=32,d=1) in=37 survivors=14 elapsed=15.37s
+STAGE_E(g=64,d=3) in=14 survivors=5 elapsed=37.36s
+COMPARE_L total_U=5 unique_reps=3 in_L=5 outside_L=0 drop_survivor_ctrl_refused=1
+TOTAL_WALL 106.74s
+real 107.23
+user 300.74
+sys 2.33
+--- w1b_verify_ubsan (10 controls + v3 464,5063,5326,5782 + 37-cases 3102) ---
+C1 refused=1 (v3 row 1 truncated last command): EOF without closing branch (target 8)
+C2 refused=1 (v3 row 1 wrong target tile): wrong empty tile 8 expected 9
+C3 refused=1 (v3 row 1 trailing token): trailing tokens (1)
+C4 refused=1 (v3 row 5063 missing split child): EOF without closing branch (target 20)
+C5 refused=1 (v3 row 5063 corrupted path tile): path verification failed
+C6 refused=1 (v3 row 5782 gap split missing children): unexpected EOF waiting for target
+C7 refused=1 (37-cases row 3102 premature E): E without empty tile
+C8 refused=1 (37-cases row 3324 tampered path tile): P path verification failed
+C9 refused=1 (11-cases Q rejected when disallowed): Q not allowed
+C10 refused=1 (11-cases non-increasing T partition): bad T cut
+CONTROLS refused=10/10
+real 177.45
+user 163.28
+sys 1.28
+MODE=v3 checked=4 passed=4 strict=4 early_empty=0 extra_sweep=0 failed=0 noop_rows=1 total_noops=1 elapsed=42.663s
+real 42.87
+user 79.20
+sys 0.52
+MODE=37 checked=1 passed=1 strict=0 early_empty=0 extra_sweep=0 failed=0 noop_rows=0 total_noops=0 elapsed=6.394s
+real 6.58
+user 6.25
+sys 0.21

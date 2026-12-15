@@ -1,0 +1,13 @@
+{
+  "mode": "v3",
+  "checked": 125,
+  "passed": 125,
+  "strict_passed": 120,
+  "early_empty": 3,
+  "extra_sweep": 2,
+  "failed": 0,
+  "noop_rows": 37,
+  "total_noops": 221,
+  "q_exported_rows": [],
+  "elapsed_sec": 51.645
+}
