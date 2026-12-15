@@ -1,0 +1,44 @@
+components:
+  - paper:n11-lower-bounds-explainer
+  - paper:n11-optimality-review
+  - paper:n11-threshold-bound-review
+  - paper:square-packing-methods-survey
+paths:
+  - packing/atlas/known-best/bound-citations.json
+  - packing/atlas/known-best/composite-figure.json
+  - packing/campaign/result-requests.yaml
+  - packing/devtools/adopt_houses.py
+  - packing/devtools/default_drawings.py
+  - packing/devtools/site_resources.py
+  - packing/devtools/upper_bound_houses.py
+  - packing/devtools/upper_bound_reports.py
+  - packing/frontier/results.yaml
+  - packing/frontier/source-coverage.yaml
+  - packing/src/sqpack/cli/validate.py
+outputs:
+  - papers/n11-lower-bounds-explainer.html
+  - papers/n11-lower-bounds-explainer.md
+  - papers/n11-optimality-review.html
+  - papers/n11-optimality-review.md
+  - papers/n11-threshold-bound-review.html
+  - papers/n11-threshold-bound-review.md
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Wave 3 Stage 5A registration and house adoption of T-404 through T-416 covering issues
+  #1243 (Evan Daniel’s six new-arrangement upper bounds at n = 155, 206, 271, 292, 306,
+  308, V3/C3, S3, with n = 292 upgraded to Cohesive Gravity regularize_grid_blocks/2 and
+  n = 308 removed from SETTLED in default_drawings.py), #1247 (Joost de Winter’s three
+  exact minimal side polynomials at n = 206, 240, 292, V3/C2 at 206/292 and V3/C1 at
+  240, S3), and #1248 (Joost de Winter’s four exact minimal side polynomials at n = 71,
+  273, 304, and historical T-354 at n = 308 with subject: configuration, all V3/C1, S3;
+  Linux x86-64 GCC/GMP/AVX2 replay tracked in think-ni66), alongside updated
+  SCREEN_FINDINGS in validate.py. Touches no n = 11 content and changes no paper
+  methods, tables, figures, or PDF layout. Via devtools.compare_paper_renders against
+  origin/main (cdcda54d8e) with local Chrome, paper:n11-optimality-review,
+  paper:n11-threshold-bound-review, and paper:square-packing-methods-survey are
+  byte-identical across all 43 rendered files each, and paper:n11-lower-bounds-explainer
+  is deterministic across all 55 rendered files and differs from the baseline only in
+  papers/n11-lower-bounds-explainer.html and papers/n11-lower-bounds-explainer.md (the
+  routine register-total count). No PDF is reprinted and all four papers keep their
+  current versions (v0.4.36, v0.1.11, v0.1.4, and v0.2.7).
