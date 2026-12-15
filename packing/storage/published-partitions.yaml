@@ -1,0 +1,26 @@
+# Build-time published object-storage partitions hydrated into GitHub Pages artifacts.
+# Runtime website requests never depend on object storage: every published file is
+# verified by SHA-256 and copied into the static GitHub Pages bundle during CI assembly.
+version: 1
+base_url: https://storage.googleapis.com/squaremath-org/squaremath
+partitions:
+  pose_bundle:
+    partition: corpus/pose-bundles/n-1-1024-v3
+    tree_sha256: b423d7233386f1000e2f333793d9d051fad8862d352f9b118cb0ed9f7254a4a4
+    target: pose-bundle
+  poster_1024:
+    partition: posters/n-1-1024/v11
+    tree_sha256: 5d17a9866a87b45a9f851220b92d88e51b587016937d7823851bb0ded20950ec
+    target: poster-1024
+  witness_manifest:
+    partition: corpus/n-325-1024/witnesses/v1
+    tree_sha256: c1f5c787a1d4ab64ade33b9a717a76724fee88db80179658c8dec0a33d9e596a
+    target: manifests
+    files:
+      - manifest.json
+  regularized_manifest:
+    partition: corpus/n-325-1024/regularized/v2
+    tree_sha256: d0fea17f480c9b8a319ce8bb2c47b44dd0503d61089383dc1e00e0432c084bb3
+    target: manifests
+    files:
+      - regularization-manifest.json

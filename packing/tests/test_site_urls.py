@@ -92,8 +92,11 @@ def test_case_directories_are_retained_atlas_forwarders_and_records_stay_canonic
     assert [entry.path for entry in records] == [
         entry.path for entry in retained if entry.kind == "record"
     ]
-    assert len(records) == 324
+    assert len(records) == 1024
     assert all(entry.path == entry.canonical and entry.status == "live" for entry in records)
+    for asset in (*render_overview.POSTER_1024_FILES, *render_overview.ATLAS_DATA_FILES):
+        assert by_path[asset].kind == "asset-file"
+        assert by_path[asset].producer == "overview"
     assert not failures(site_urls.check_history(rows, retained))
     sitemap = site_urls.render_sitemap(rows)
     assert f"<loc>{render_overview.canonical_url('cases/')}</loc>" not in sitemap

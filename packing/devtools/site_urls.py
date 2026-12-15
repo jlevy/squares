@@ -805,8 +805,10 @@ def derive_registry(previous: Sequence[SiteURL] | None = None) -> list[SiteURL]:
     from devtools.check_source_coverage import scope_contains  # noqa: PLC0415
     from devtools.render_n11_lower_bounds_explainer import COMPOSITE_ASSETS  # noqa: PLC0415
     from devtools.render_research_tables import load_cases  # noqa: PLC0415
+    from devtools.site_horizons import EXTENDED_HORIZON_MAX_N  # noqa: PLC0415
     from sqpack.known_best import (  # noqa: PLC0415
         COMPOSITE_PDF_EDITION_DATE,
+        KNOWN_BEST_CORPUS,
         PUBLISHED_COMPOSITE_PDF_NAMES,
     )
     from sqpack.release import PUBLICATION_DATE  # noqa: PLC0415
@@ -849,7 +851,8 @@ def derive_registry(previous: Sequence[SiteURL] | None = None) -> list[SiteURL]:
                 identity=result_identity(record),
             )
         )
-    for case in load_cases():
+    core_cases = load_cases()
+    for case in core_cases:
         n = case["n"]
         dates = [str(case.get("source_reviewed", FIRST_SITE_DATE))]
         dates.extend(
@@ -865,6 +868,22 @@ def derive_registry(previous: Sequence[SiteURL] | None = None) -> list[SiteURL]:
                 lastmod=max(dates),
             )
         )
+    if (
+        core_cases
+        and max(int(case["n"]) for case in core_cases) == KNOWN_BEST_CORPUS.last_n
+        and KNOWN_BEST_CORPUS.last_n < EXTENDED_HORIZON_MAX_N
+    ):
+        for n in range(KNOWN_BEST_CORPUS.last_n + 1, EXTENDED_HORIZON_MAX_N + 1):
+            rows.append(
+                _new_row(
+                    f"cases/{n}.html",
+                    "record",
+                    "overview",
+                    "devtools.render_n1024_cases:render_extended_case_pages",
+                    first=pdf_edition_day,
+                    lastmod=pdf_edition_day,
+                )
+            )
     for paper in render_overview.PAPERS:
         front = importlib.import_module(paper.module).FRONT
         first = paper_front.iso_date(front.dates[0].day)
@@ -912,6 +931,28 @@ def derive_registry(previous: Sequence[SiteURL] | None = None) -> list[SiteURL]:
             lastmod=pdf_edition_day if path.name in dated_pdfs else day,
         )
         for path in COMPOSITE_ASSETS
+    ]
+    rows += [
+        _new_row(
+            name,
+            "asset-file",
+            "overview",
+            "devtools.render_overview:write_poster_1024_files",
+            first=pdf_edition_day,
+            lastmod=pdf_edition_day,
+        )
+        for name in render_overview.POSTER_1024_FILES
+    ]
+    rows += [
+        _new_row(
+            name,
+            "asset-file",
+            "overview",
+            "devtools.render_overview:write_pose_bundle_files",
+            first=pdf_edition_day,
+            lastmod=pdf_edition_day,
+        )
+        for name in render_overview.ATLAS_DATA_FILES
     ]
     rows.append(
         _new_row(
