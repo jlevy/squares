@@ -147,9 +147,9 @@ def test_the_complete_atlas_and_caption_fit_one_letter_page() -> None:
             assert geometry["caption_inside_figure"], geometry
             assert geometry["object_fit"] != "cover", geometry
             assert geometry["figure_overflow"] == "visible", geometry
-            assert geometry["link"].endswith(
-                "square-packings-100-2026-12-14-7477d6.pdf"
-            ), geometry
+            assert geometry["link"].endswith("square-packings-100-2026-12-14-7477d6.pdf"), (
+                geometry
+            )
         finally:
             browser.close()
 
