@@ -1,0 +1,61 @@
+{
+  "issue": 1271,
+  "archive_url": "https://github.com/user-attachments/files/36405298/eight-refinements.zip",
+  "archive_filename": "eight-refinements.zip",
+  "archive_bytes": 755446,
+  "archive_sha256": "6e5ebf1394c342d3b0c778e20e92619374afe2474c9adeccc4983e1d57fef245",
+  "expected_sha256": "6e5ebf1394c342d3b0c778e20e92619374afe2474c9adeccc4983e1d57fef245",
+  "sha256_match": true,
+  "members": [
+    {
+      "path": "eight-refinements/README.md",
+      "bytes": 764,
+      "sha256": "4052a6b1cf4d91e7f860cc73aab34446c94c5b645dcd12b2d6c1a16a80c91f85"
+    },
+    {
+      "path": "eight-refinements/check.py",
+      "bytes": 1694,
+      "sha256": "f578a377ec051018769d77406e7a8b902cec1a1a5c9d64261134e174b2097f2e"
+    },
+    {
+      "path": "eight-refinements/witnesses/n-0328.yaml",
+      "bytes": 519064,
+      "sha256": "31e50dbf74ffb90ce602dd7552cff4938021585285750c9d1f83e33d5c069604"
+    },
+    {
+      "path": "eight-refinements/witnesses/n-0335.yaml",
+      "bytes": 618886,
+      "sha256": "2a4990696d9efba1f7350d1970d92b018c2c75be229f51e6e7453cd028afcd6f"
+    },
+    {
+      "path": "eight-refinements/witnesses/n-0374.yaml",
+      "bytes": 262225,
+      "sha256": "e9e4a78284eb66419020e15176a7600ccd2ca4fc9db945a56e39a8e03cc66049"
+    },
+    {
+      "path": "eight-refinements/witnesses/n-0379.yaml",
+      "bytes": 722368,
+      "sha256": "7f22ceaf7c93129d70667485aecba4a125a987d728c1a8f1b69d1deba5f49802"
+    },
+    {
+      "path": "eight-refinements/witnesses/n-0423.yaml",
+      "bytes": 763236,
+      "sha256": "a264b7487b8ae0511ab2300fed17827c0ac1e147afc463411101ab1c2d32ca77"
+    },
+    {
+      "path": "eight-refinements/witnesses/n-0737.yaml",
+      "bytes": 476508,
+      "sha256": "4efe4a47202b8fdde80db94b6832d7489ea6bb574b00119614bbe5f91cf2c1a6"
+    },
+    {
+      "path": "eight-refinements/witnesses/n-0908.yaml",
+      "bytes": 1983448,
+      "sha256": "c0aa2934b0b00ee784956d1b0e0a3daf5d19baa3f1574890c056e48ef2cca010"
+    },
+    {
+      "path": "eight-refinements/witnesses/n-0971.yaml",
+      "bytes": 823657,
+      "sha256": "d0fcb4163a3e2a3a6270e7ba24e96dcd22adecd4cb5f4bba80f8424744fc32dc"
+    }
+  ]
+}
