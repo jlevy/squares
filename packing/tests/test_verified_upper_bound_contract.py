@@ -172,6 +172,13 @@ DECLARED_CONSUMERS = {
         "(`rational_bound`): a closed form's evaluation is not U; U is the ceiling the "
         "view's side is held to, never s(n)"
     ),
+    "packing/devtools/regularize_grid_blocks.py": (
+        "during `--admit-atlas`, compares the exact same-side view's side against the case's "
+        "verified ceiling U through `regularize_evand.verified_bound` to enforce policy rows "
+        "3 and 4 (refusing any view below U or above U unless allowlisted) and records "
+        "`view_minus_verified_upper_bound` in the atlas index; U is strictly a ceiling and "
+        "witness-side bound check, never s(n)"
+    ),
     "packing/devtools/check_exact_side_packing.py": (
         "the s(29) exact-side check reads a case record's verified bound as the rational "
         "ceiling the decided side S* is ordered against, exactly (T-246, #816); a ceiling it "

@@ -187,6 +187,11 @@ GRID_GENERATOR_V3 = "regularize_grid_slack/3"
 resolves near-zero tight-row separating normals in exact arithmetic, and omits already-
 certified both-anchored pair rows in anchored re-solve fallbacks."""
 GRID_GENERATORS = (GRID_GENERATOR, GRID_GENERATOR_V1, GRID_GENERATOR_V2, GRID_GENERATOR_V3)
+GRID_BLOCKS_GENERATOR_V1 = "regularize_grid_blocks/1"
+GRID_BLOCKS_GENERATOR_V2 = "regularize_grid_blocks/2"
+GRID_BLOCKS_GENERATORS = (GRID_BLOCKS_GENERATOR_V1, GRID_BLOCKS_GENERATOR_V2)
+GRID_BLOCKS_CREDIT_V1 = "Regularized by the Squares Project (regularize_grid_blocks/1)"
+GRID_BLOCKS_CREDIT_V2 = "Regularized by the Squares Project (regularize_grid_blocks/2)"
 LOCAL_STENCIL_GENERATOR = "regularize_local_stencil/1"
 LOCAL_FACE_GENERATOR = "regularize_local_stencil/2"
 LOCAL_STENCIL_CREDIT = "Regularized by the Squares Project with exact local placement"
@@ -201,6 +206,8 @@ ADMITTED_CREDITS = {
     EVAND_GENERATOR: EVAND_CREDIT,
     EVAND_AUTHOR_GENERATOR: EVAND_AUTHOR_CREDIT,
     **dict.fromkeys(GRID_GENERATORS, EVAND_CREDIT),
+    GRID_BLOCKS_GENERATOR_V1: GRID_BLOCKS_CREDIT_V1,
+    GRID_BLOCKS_GENERATOR_V2: GRID_BLOCKS_CREDIT_V2,
     **dict.fromkeys((LOCAL_STENCIL_GENERATOR, LOCAL_FACE_GENERATOR), LOCAL_STENCIL_CREDIT),
 }
 """The credit carried by a view admitted into the layer, by the method that made it."""
@@ -2779,6 +2786,8 @@ METHOD_MARKS = {
     GRID_GENERATOR_V1: GRID_GENERATOR_V1,
     GRID_GENERATOR_V2: GRID_GENERATOR_V2,
     GRID_GENERATOR_V3: GRID_GENERATOR_V3,
+    GRID_BLOCKS_GENERATOR_V1: GRID_BLOCKS_GENERATOR_V1,
+    GRID_BLOCKS_GENERATOR_V2: GRID_BLOCKS_GENERATOR_V2,
 }
 """What each generator's regularization `method` names, so a record says who made it."""
 

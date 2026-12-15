@@ -1,0 +1,25 @@
+{
+  "K3b_drop_upper_right_max_mass_rect": {
+    "dropped_index": 6377,
+    "rect_bounds_float": [
+      4.745543704,
+      4.921779685,
+      4.746626785,
+      5.045071919
+    ],
+    "dropped_mass_float": 0.15050871470055,
+    "refused": true,
+    "status": "FAIL",
+    "nodes": 6166484,
+    "wall_s": 8.698
+  },
+  "K4b_orbit_consistent_mass_ge_28": {
+    "orbit_size": 8,
+    "refused": true,
+    "errors": [
+      "TOTAL_MASS_GE_N"
+    ],
+    "only_total_mass_ge_n": true,
+    "total_mass_float": 28.00000000000008
+  }
+}

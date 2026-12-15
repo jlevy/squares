@@ -6,7 +6,7 @@ Usage, from `packing/`, after
 
     --witness-dir DIR --output-dir DIR [--n N ...] [--workers 8]
         [--time-limit 20] [--wall-timeout 90] [--near-axis-degrees 0.5]
-        [--trust 0.45] [--resume]
+        [--trust 0.45] [--refine-from V2_DIR [--refine-n N ...]] [--resume]
 
 Applies the repository's exact strict regularization pipeline uniformly to every staged
 `Witness/v2` file in `--witness-dir` (zero exemptions, zero `pending` states), honoring
@@ -19,8 +19,8 @@ the owner's standing ruling (`think-68js`, 2026-12-09):
    exact axis-aligned at an exact half-integer centre `(i + 1/2, j + 1/2)` in `[0, k)^2`,
    and `uneven_axis == 0 and near_axis == 0`, classify immediately as `regular-as-published`
    without running the MILP or emitting a view file.
-3. **Strong regularization (`regularize_grid_slack/3`) + rigid-block refinement
-   (`regularize_grid_blocks/1`).** On every non-grid witness, run the exact maintained
+3. **Strong regularization (`regularize_grid_slack/3`) + Cohesive Gravity refinement
+   (`regularize_grid_blocks/2`).** On every non-grid witness, run the exact maintained
    `devtools.regularize_grid_slack` pipeline at the witness's own exact side (`s_W`, over
    `Q` or the witness's number field `Q(alpha)`): near-axis straightening, HiGHS
    coincidence MILP preserving existing house and stage contacts, elastic flush
@@ -62,6 +62,7 @@ import gzip
 import json
 import math
 import re
+import shutil
 import signal
 import time
 from collections.abc import Iterator, Mapping, Sequence
@@ -109,7 +110,7 @@ DEFAULT_TIME_LIMIT = 20.0
 DEFAULT_WALL_TIMEOUT = 90.0
 DEFAULT_NEAR_AXIS_DEGREES = grid.NEAR_AXIS_DEGREES
 DEFAULT_TRUST = grid.TRUST
-BLOCKS_TIMEOUT_CAP = 60.0
+BLOCKS_TIMEOUT_CAP = 180.0
 AXIS_FALLBACK_TIMEOUT_CAP = 120.0
 LARGE_N_ANCHORED_THRESHOLD = 400
 
@@ -180,6 +181,8 @@ class CandidateEvaluation:
     worse: list[str]
     per_square_regressions: int
     side_relation: str
+    seam_relocation_admitted: bool = False
+    admitted_seam_relocations: int = 0
 
 
 def _expire(_signum: int, _frame: FrameType | None) -> None:
@@ -429,14 +432,18 @@ def evaluate_candidate(
         larger=larger,
         exact_gain=(not house_verified) and both_routes,
     )
+    disallowed_regs = improvement_rule.disallowed_row7_regressions(
+        per_sq_regs, house_metrics.measures, view_metrics.measures, judgement
+    )
+    seam_ok = bool(per_sq_regs) and not disallowed_regs
 
     if not both_routes:
         admitted, reason = False, defaults.ROUTE_REFUSED
     elif larger:
         admitted, reason = False, "view side exceeds witness side"
-    elif per_sq_regs:
+    elif disallowed_regs:
         admitted = False
-        reason = f"Policy Row 7: {len(per_sq_regs)} per-square contact regressions"
+        reason = f"Policy Row 7: {len(disallowed_regs)} per-square contact regressions"
     elif not judgement.improves:
         admitted, reason = False, judgement.reason
     else:
@@ -458,7 +465,9 @@ def evaluate_candidate(
         stage_histogram=view_metrics.stage_histogram,
         better=list(judgement.better),
         worse=list(judgement.worse),
-        per_square_regressions=len(per_sq_regs),
+        per_square_regressions=len(disallowed_regs),
+        seam_relocation_admitted=seam_ok,
+        admitted_seam_relocations=len(per_sq_regs) if seam_ok else 0,
         side_relation=relation,
     )
 
@@ -746,13 +755,15 @@ def run_grid_blocks_pass(
     config: BatchConfig,
     *,
     wall_timeout: float,
+    start_view: Mapping[str, Any] | None = None,
 ) -> tuple[CandidateEvaluation | None, dict[str, Any]]:
-    """Run `regularize_grid_blocks/1` (IRL1 LP + 1D X/Y-lattice groups) under a wall timer."""
+    """Run `regularize_grid_blocks/2` (Cohesive Gravity + 1D lattices) under a wall timer."""
     started = time.perf_counter()
     blocks_trust = min(config.trust, blocks.TRUST)
     blocks_time_limit = min(config.time_limit, wall_timeout)
     report: dict[str, Any] = {
         "generator": blocks.ALGORITHM,
+        "from_current": start_view is not None,
         "settings": {
             "near_axis_degrees": config.near_axis_degrees,
             "trust": blocks_trust,
@@ -763,11 +774,14 @@ def run_grid_blocks_pass(
     }
     try:
         with _wall_timer(wall_timeout):
+            active = witness if start_view is None else start_view
+            origin = None if start_view is None else witness
             view, blocks_report = blocks.regularize(
-                witness,
+                active,
                 near_axis_degrees=config.near_axis_degrees,
                 trust=blocks_trust,
                 time_limit=blocks_time_limit,
+                source_witness=origin,
             )
             report["status"] = blocks_report.get("status")
             if "blocks" in blocks_report:
@@ -789,6 +803,8 @@ def run_grid_blocks_pass(
                 "better": evaluation.better,
                 "worse": evaluation.worse,
                 "per_square_regressions": evaluation.per_square_regressions,
+                "seam_relocation_admitted": evaluation.seam_relocation_admitted,
+                "admitted_seam_relocations": evaluation.admitted_seam_relocations,
                 "side_relation": evaluation.side_relation,
                 "measures": evaluation.measures,
             }
@@ -987,7 +1003,11 @@ def regularize_one(
         ):
             blocks_timeout = min(config.wall_timeout, BLOCKS_TIMEOUT_CAP)
             blocks_eval, blocks_report = run_grid_blocks_pass(
-                witness, house_metrics, config, wall_timeout=blocks_timeout
+                witness,
+                house_metrics,
+                config,
+                wall_timeout=blocks_timeout,
+                start_view=None if admitted is None else admitted.view,
             )
             if blocks_eval is not None and (
                 admitted is None or prefer_candidate(blocks_eval, admitted)
@@ -1085,6 +1105,8 @@ def regularize_one(
             "better": admitted.better,
             "worse": admitted.worse,
             "per_square_regressions": admitted.per_square_regressions,
+            "seam_relocation_admitted": admitted.seam_relocation_admitted,
+            "admitted_seam_relocations": admitted.admitted_seam_relocations,
             "side_relation": admitted.side_relation,
             "routes": admitted.routes,
         },
@@ -1101,9 +1123,182 @@ def regularize_one(
     return receipt
 
 
+def _copy_prior_count(
+    n: int,
+    prior_dir: Path,
+    prior_receipt: Mapping[str, Any],
+    output_dir: Path,
+    *,
+    blocks_report: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Copy a settled prior-version receipt (and its view, if regularized) into `output_dir`."""
+    receipt = json.loads(json.dumps(prior_receipt))
+    if blocks_report is not None:
+        runs = dict(receipt.get("runs") or {})
+        runs["grid_blocks_v2"] = blocks_report
+        receipt["runs"] = runs
+        if blocks_report.get("timed_out"):
+            receipt["timed_out"] = True
+    if receipt.get("state") == defaults.REGULARIZED_STATE:
+        src_view = _view_path(prior_dir, n)
+        dst_view = _view_path(output_dir, n)
+        if not src_view.is_file():
+            raise BatchError(f"n={n}: prior regularized view missing: {src_view}")
+        dst_view.parent.mkdir(parents=True, exist_ok=True)
+        with atomic_output_file(dst_view) as temporary:
+            shutil.copyfile(src_view, temporary)
+    else:
+        _view_path(output_dir, n).unlink(missing_ok=True)
+    _write_text(_receipt_path(output_dir, n), json.dumps(receipt, indent=1, default=str) + "\n")
+    return receipt
+
+
+def refine_one(
+    n: int,
+    witness_path: Path,
+    prior_dir: Path,
+    output_dir: Path,
+    config: BatchConfig,
+    *,
+    should_refine: bool,
+) -> dict[str, Any]:
+    """Refine one count from a settled prior batch directory with `regularize_grid_blocks/2`."""
+    started = time.perf_counter()
+    witness = load_witness_dict(witness_path)
+    if int(witness["n"]) != n:
+        raise BatchError(f"{witness_path} declares n={witness['n']}, expected {n}")
+
+    if config.resume:
+        cached = _load_settled_receipt(n, witness, output_dir)
+        if cached is not None:
+            return cached
+
+    prior_receipt = _load_settled_receipt(n, witness, prior_dir)
+    if prior_receipt is None:
+        return regularize_one(n, witness_path, output_dir, config)
+
+    prior_after = prior_receipt["after"]["measures"]
+    has_residual = (
+        int(prior_after["uneven_axis"]) > 0
+        or int(prior_after["light_axis"]) > 0
+        or int(prior_after["near_axis"]) > 0
+    )
+    if not should_refine or bool(prior_receipt.get("canonical_grid")) or not has_residual:
+        return _copy_prior_count(n, prior_dir, prior_receipt, output_dir)
+
+    house_metrics = measure_drawing(witness)
+    prior_view: dict[str, Any] | None = None
+    if prior_receipt.get("state") == defaults.REGULARIZED_STATE:
+        prior_view = load_witness_dict(_view_path(prior_dir, n))
+        current_metrics = measure_drawing(prior_view)
+    else:
+        current_metrics = house_metrics
+
+    blocks_timeout = min(config.wall_timeout, BLOCKS_TIMEOUT_CAP)
+    blocks_eval, blocks_report = run_grid_blocks_pass(
+        witness,
+        house_metrics,
+        config,
+        wall_timeout=blocks_timeout,
+        start_view=prior_view,
+    )
+    if (
+        blocks_eval is None
+        and prior_view is not None
+        and not blocks_report.get("timed_out")
+        and str(blocks_report.get("refusal") or "").startswith("Policy Row 7")
+    ):
+        raw_eval, raw_report = run_grid_blocks_pass(
+            witness,
+            house_metrics,
+            config,
+            wall_timeout=blocks_timeout,
+            start_view=None,
+        )
+        blocks_report["raw_fallback"] = raw_report
+        if raw_eval is not None:
+            blocks_eval = raw_eval
+
+    admitted: CandidateEvaluation | None = None
+    if blocks_eval is not None and blocks_eval.admitted:
+        gains_cur, worse_cur = improvement_rule.compare(
+            blocks_eval.measures, current_metrics.measures
+        )
+        if gains_cur and not worse_cur:
+            admitted = blocks_eval
+        else:
+            blocks_report["refusal"] = (
+                f"no strict improvement over prior view (worse={worse_cur})"
+            )
+
+    if admitted is None:
+        return _copy_prior_count(
+            n, prior_dir, prior_receipt, output_dir, blocks_report=blocks_report
+        )
+
+    view_file = _view_path(output_dir, n)
+    compressed = gzip.compress(admitted.view_text.encode("utf-8"), mtime=0)
+    _write_bytes(view_file, compressed)
+    squares_f, side_f = witness_float_squares(admitted.view)
+    flip_decision = flip.decide(squares_f, side_f)
+    flip_entry: dict[str, Any] = {
+        "n": n,
+        "drawn": flip.VIEW,
+        "rendering": f"{flip.VIEW_RENDERINGS}/n-{n:03d}.svg",
+        **flip_decision.record(),
+    }
+    runs = dict(prior_receipt.get("runs") or {})
+    runs["grid_blocks"] = blocks_report
+    receipt: dict[str, Any] = {
+        "n": n,
+        "state": defaults.REGULARIZED_STATE,
+        "drawn": flip.VIEW,
+        "canonical_grid": False,
+        "generator": admitted.generator,
+        "view": f"views/{view_file.name}",
+        "why": f"admitted {admitted.generator} view ({admitted.reason})",
+        "timed_out": False,
+        "witness": _witness_identity(witness, witness_path),
+        "before": {
+            "measures": house_metrics.measures,
+            "house_histogram": house_metrics.house_histogram,
+            "stage_histogram": house_metrics.stage_histogram,
+        },
+        "after": {
+            "measures": admitted.measures,
+            "house_histogram": admitted.house_histogram,
+            "stage_histogram": admitted.stage_histogram,
+        },
+        "improvement": {
+            "better": admitted.better,
+            "worse": admitted.worse,
+            "per_square_regressions": admitted.per_square_regressions,
+            "seam_relocation_admitted": admitted.seam_relocation_admitted,
+            "admitted_seam_relocations": admitted.admitted_seam_relocations,
+            "side_relation": admitted.side_relation,
+            "routes": admitted.routes,
+        },
+        "runs": runs,
+        "flip": flip_entry,
+        "seconds": round(time.perf_counter() - started, 3),
+        "finished": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+    }
+    _write_text(_receipt_path(output_dir, n), json.dumps(receipt, indent=1, default=str) + "\n")
+    return receipt
+
+
 def _worker_task(unit: tuple[int, Path, Path, BatchConfig]) -> dict[str, Any]:
     n, witness_path, output_dir, config = unit
     return regularize_one(n, witness_path, output_dir, config)
+
+
+def _refine_worker_task(
+    unit: tuple[int, Path, Path, Path, BatchConfig, bool],
+) -> dict[str, Any]:
+    n, witness_path, prior_dir, output_dir, config, should_refine = unit
+    return refine_one(
+        n, witness_path, prior_dir, output_dir, config, should_refine=should_refine
+    )
 
 
 def aggregate_outputs(
@@ -1186,10 +1381,37 @@ def run_batch(
     config: BatchConfig,
     *,
     counts: Sequence[int] | None = None,
+    refine_from: Path | None = None,
+    refine_counts: Sequence[int] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Run strict regularization + flip regularization over `witness_dir` into `output_dir`."""
     safe_output = guard_output_dir(output_dir)
     witnesses = discover_witnesses(witness_dir, counts=counts)
+    if refine_from is not None:
+        if not refine_from.is_dir():
+            raise BatchError(f"--refine-from directory does not exist: {refine_from}")
+        if refine_from.resolve() == safe_output:
+            raise BatchError("--refine-from must differ from --output-dir")
+        refine_set = None if refine_counts is None else set(refine_counts)
+        refine_units = [
+            (
+                n,
+                path,
+                refine_from,
+                safe_output,
+                config,
+                refine_set is None or n in refine_set,
+            )
+            for n, path in witnesses.items()
+        ]
+        if config.workers > 1 and len(refine_units) > 1:
+            with ProcessPoolExecutor(max_workers=config.workers) as pool:
+                futures = [pool.submit(_refine_worker_task, unit) for unit in refine_units]
+                receipts = [future.result() for future in as_completed(futures)]
+        else:
+            receipts = [_refine_worker_task(unit) for unit in refine_units]
+        return aggregate_outputs(receipts, safe_output, config)
+
     units = [(n, path, safe_output, config) for n, path in witnesses.items()]
 
     if config.workers > 1 and len(units) > 1:
@@ -1272,6 +1494,19 @@ def parser() -> argparse.ArgumentParser:
         help=f"per-coordinate trust region (default {DEFAULT_TRUST})",
     )
     command.add_argument(
+        "--refine-from",
+        type=Path,
+        default=None,
+        help="settled prior batch directory to refine with regularize_grid_blocks/2",
+    )
+    command.add_argument(
+        "--refine-n",
+        type=int,
+        nargs="+",
+        default=None,
+        help="optional subset of counts to refine under --refine-from (others copied verbatim)",
+    )
+    command.add_argument(
         "--resume",
         action="store_true",
         help="skip counts already settled in --output-dir/per_n/n-NNNN.json",
@@ -1290,7 +1525,14 @@ def main(argv: Sequence[str] | None = None) -> int:
         resume=args.resume,
     )
     started = time.perf_counter()
-    manifest, flip_doc = run_batch(args.witness_dir, args.output_dir, config, counts=args.n)
+    manifest, flip_doc = run_batch(
+        args.witness_dir,
+        args.output_dir,
+        config,
+        counts=args.n,
+        refine_from=args.refine_from,
+        refine_counts=args.refine_n,
+    )
     wall = time.perf_counter() - started
     totals = manifest["totals"]
     states = totals["states"]

@@ -66,6 +66,8 @@ from devtools.regularize_axis_components import (
     DRAWING_LABEL,
     EVAND_AUTHOR_GENERATOR,
     EVAND_GENERATOR,
+    GRID_BLOCKS_GENERATOR_V1,
+    GRID_BLOCKS_GENERATOR_V2,
     GRID_GENERATOR,
     GRID_GENERATOR_V1,
     GRID_GENERATOR_V2,
@@ -106,6 +108,14 @@ MADE_BY = {
     ),
     LOCAL_FACE_GENERATOR: (
         "its axis-regularized drawing with selected shared sides aligned at the exact side"
+    ),
+    GRID_BLOCKS_GENERATOR_V1: (
+        "its exact frame with rigid axis blocks snapped flush on independent 1D X/Y "
+        "lattices at the record's side"
+    ),
+    GRID_BLOCKS_GENERATOR_V2: (
+        "its exact frame with non-rigid axis gaps consolidated by Cohesive Gravity on "
+        "independent 1D X/Y lattices at the record's side"
     ),
     **dict.fromkeys(
         (GRID_GENERATOR, GRID_GENERATOR_V1, GRID_GENERATOR_V2, GRID_GENERATOR_V3),

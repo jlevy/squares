@@ -6,7 +6,7 @@ where the packing allows it, and turned into a canonical pose by flip regulariza
 This policy governs every regularized drawing and every regularization the register
 records, whichever generator made it: this project’s `regularize_grid_slack/3` (building
 on Evan Daniel’s coincidence-placement method), its wholly first-party generators
-(`regularize_grid_blocks/1`, `regularize_axis_components/2`, and
+(`regularize_grid_blocks/1,2`, `regularize_axis_components/2`, and
 `regularize_local_stencil/1,2`), Evan Daniel’s vendored regularizer (`evand-regularize`)
 or imported author certificates (`evand-author-regularize/1`), the $n = 325\ldots1024$
 batch driver (`regularize_n1024_batch`), exact same-side re-solve
@@ -55,7 +55,7 @@ the import runbook’s
 | $s_W$ | The source witness’s side: its exact side, a rational or an element of the number field it is stated in, or for a decimal witness the printed side of its stated rational promotion, the 36-digit pose at dilation 1 |
 | $U$ | The case’s verified upper bound when the view is decided |
 | $s_V$ | The view’s exact certified side |
-| Generator | The code that made a view: `regularize_grid_slack/3` (and historical `/0`, `/1`, `/2`) in `packing/devtools/regularize_grid_slack.py`, this project’s exact-frame coincidence-placement regularizer building on Evan Daniel’s method; `regularize_grid_blocks/1` in `packing/devtools/regularize_grid_blocks.py`, this project’s first-party rigid-block IRL1 LP and 1D X/Y-lattice regularizer; `regularize_axis_components/2` in `packing/devtools/regularize_axis_components.py`, this project’s first-party one-axis compaction fallback; `regularize_local_stencil/1,2` in `packing/devtools/regularize_local_stencil.py`, this project’s exact local stack and face-alignment tools; `evand-regularize`, Evan Daniel’s exact solver and regularizer vendored under `vendor/evand-regularize/`, driven by `packing/devtools/regularize_evand.py` with retry ladder, replica patch, and `packing/devtools/regularize_same_side.py`; or `evand-author-regularize/1`, an original author certificate verified and imported by `packing/devtools/regularize_author_view.py`. For $n = 325..1024$, `packing/devtools/regularize_n1024_batch.py` orchestrates `regularize_grid_slack/3`, `regularize_grid_blocks/1`, `regularize_axis_components/2`, two-route exact verification, `improvement_rule`, and `flip_regularization`. A generator’s version is its own version, or for the vendored code the pin plus its ordered local patches. |
+| Generator | The code that made a view: `regularize_grid_slack/3` (and historical `/0`, `/1`, `/2`) in `packing/devtools/regularize_grid_slack.py`, this project’s exact-frame coincidence-placement regularizer building on Evan Daniel’s method; `regularize_grid_blocks/2` (and historical `/1`) in `packing/devtools/regularize_grid_blocks.py`, this project’s first-party Cohesive Gravity IRL1 LP and 1D X/Y-lattice regularizer; `regularize_axis_components/2` in `packing/devtools/regularize_axis_components.py`, this project’s first-party one-axis compaction fallback; `regularize_local_stencil/1,2` in `packing/devtools/regularize_local_stencil.py`, this project’s exact local stack and face-alignment tools; `evand-regularize`, Evan Daniel’s exact solver and regularizer vendored under `vendor/evand-regularize/`, driven by `packing/devtools/regularize_evand.py` with retry ladder, replica patch, and `packing/devtools/regularize_same_side.py`; or `evand-author-regularize/1`, an original author certificate verified and imported by `packing/devtools/regularize_author_view.py`. For $n = 325..1024$, `packing/devtools/regularize_n1024_batch.py` orchestrates `regularize_grid_slack/3`, `regularize_grid_blocks/2`, `regularize_axis_components/2`, two-route exact verification, `improvement_rule`, and `flip_regularization`. A generator’s version is its own version, or for the vendored code the pin plus its ordered local patches. |
 | `same` | Side relation: $s_V = s_W$ exactly, in the witness’s frame or a recorded isometry of it |
 | `bound` | Side relation: $s_V = U$ exactly, where that is not $s_W$. The view certifies exactly the side the register already verifies, so it is a drawing frame (owner, 12 October 2026); at $n = 206$, $U$ is the side of Evan Daniel’s exact solve of the same packing (T-098), and the regularized certificate reproduces it. A `regularizations` item, whose `side` knows `same` and `solved`, writes it `solved`: the view was solved to that side |
 | `solved` | Side relation: any other exact side, including Evan Daniel’s certificate, which scales the solved point by $1 + 10^{-20}$ and rounds the side up. Never written as `same` or `bound`. |
@@ -106,7 +106,11 @@ records.
 4. **Non-regression.** Neither the house nor the stage total of shared sides falls,
    against the source witness or against the admitted view it would replace.
    A view in which some square’s count falls while neither total does goes to review
-   (owner, 12 October 2026).
+   (owner, 12 October 2026), except for qualifying seam-relocation trades under the 15
+   December 2026 Row 7 amendment ([section 9, item 17](#9-owner-decisions)): when the
+   view strictly improves under [section 11](#11-the-improvement-rule) with no worse
+   goal and `light_axis` does not increase, single-step non-light house drops ($4 \to 3$
+   or $3 \to 2$) and stage drops without $4 \to \le 2$ are admitted automatically.
 5. **Labelling.** The index entry says `label: regularized`, the view’s id ends in
    `-regularized`, the drawing’s title and description say “regularized”, the container
    drawn is the view’s certified side, and the credit line of [section 7](#7-credit) is
@@ -135,7 +139,7 @@ still measured and named, and decides nothing.
 | 3. Regularize (vendored) | The vendored regularizer, through `regularize_evand_shim.py` | `conservative`, `coincide` placement, the source orientation |
 | 4. Import and same-side re-solve | `regularize_evand.py` imports the dilated certificate; `regularize_same_side.py` re-solves tight contacts over $\mathbb{Q}$ at $s_W$ | Decided on three routes; identity and shades measured; same-side re-solve run wherever rotations match in the witness’s frame |
 | 5. Grid-slack regularize | `regularize_grid_slack/3` (`packing/devtools/regularize_grid_slack.py`) | Starts from the witness’s exact $\mathbb{Q}$ or $\mathbb{Q}(\alpha)$ frame; bounded elastic Phase-1 feasibility and bisected near-axis straightening (0.5 deg default, also run at 1 and 5 deg); HiGHS coincidence MILP preserving Policy Row 7 contacts (with LP fallback, per-square reference-floor mode, disjunctive corners, and `--escalate` profiles); elastic flush re-placement LP; exact penetration repair and exact re-solve at $s_W$ or $U$ |
-| 6. Rigid-block grid regularize | `regularize_grid_blocks/1` (`packing/devtools/regularize_grid_blocks.py`) | First-party continuous IRL1 LP placement (zero integer variables), 1D X/Y-lattice group decomposition, exact $\mathbb{Q}$ or $\mathbb{Q}(\alpha)$ realization, cutting-plane overlap repair, and Policy Row 7 non-regression; runs standalone and beside `regularize_grid_slack/3` in `regularize_n1024_batch.py` whenever slack placement leaves uneven squares or yields no view |
+| 6. Cohesive Gravity grid regularize | `regularize_grid_blocks/2` (`packing/devtools/regularize_grid_blocks.py`, superseding `/1`) | First-party wide-horizon IRL1 full-side surface tension, wall adhesion, deterministic D4-invariant 4-corner gravity, 1D X/Y-lattice group decomposition over $\mathbb{Q}$ or $\mathbb{Q}(\alpha)$, analytic-center tie-break for wall-free floating groups, cutting-plane overlap repair, and Policy Row 7 seam-relocation admission; runs standalone and beside `regularize_grid_slack/3` in `regularize_n1024_batch.py` whenever slack placement leaves uneven squares or yields no view |
 | 7. Local stencil and axis reference | `regularize_local_stencil/1,2` (targeted exact stack or face alignment) and `regularize_axis_components/2` (one-axis compaction) | First-party exact tools; `regularize_axis_components/2` remains the reference and fallback |
 | 8. Select, classify, and flip-pose | `regularize_select.py` ($n \le 324$), `regularize_n1024_batch.py` ($n = 325..1024$), `improvement_rule.py`, `default_drawings.py`, and `flip_regularization.py` | Decision table below, strict nine-goal improvement rule ([section 11](#11-the-improvement-rule)), resting states ([section 12](#12-the-default-picture)), and canonical D4 quadrant-weight pose ([section 13](#13-flip-regularization)) |
 
@@ -159,7 +163,7 @@ first row that matches decides.
 | 4 | `solved`, $s_V > U$ | Not a drawing frame | None, `dilated-side` |
 | 5 | `same` or `bound`, and the view’s pose equals the witness’s exactly | No view | `unchanged` |
 | 6 | Retired 13 October 2026: a view not one to one, or with a turn the recorded angle changes do not name, goes on to rows 7 to 10, the change named | None | None |
-| 7 | `same` or `bound`, a square’s house or stage count falls against the witness or the view it would replace | Refuse when a house or stage total falls; review when neither does | `refused`, `regression`, or the review queue |
+| 7 | `same` or `bound`, a square’s house or stage count falls against the witness or the view it would replace | Refuse when a house or stage total falls; auto-admit at row 10 when every drop qualifies under the 2026-12-15 seam-relocation amendment (`devtools.improvement_rule.seam_relocation_admitted`, [section 9, item 17](#9-owner-decisions)); otherwise send to review | `refused`, `regression`, `regularized` (seam-relocation amendment), or the review queue |
 | 8 | `same` or `bound`, variant `fewest` with a merge of determined groups, or level 3 | Alternate: review only, never drawn as the packing | Review queue |
 | 9 | Retired 13 October 2026: a move over $1/2$ goes on to row 10, named | None | None |
 | 10 | `same` or `bound`, no regression, `conservative`, level 2 or below | Admit, naming any change of pose | `regularized` |
@@ -169,11 +173,15 @@ Rows 6 and 7 were refusals until the owner’s answers of 12 October 2026: a cas
 rules cannot settle goes to review, and only an exact route’s refusal or a fall in a
 total refuses. Rows 6 and 9 were retired by the owner’s answers of 13 October 2026: the
 pose may change, so only rows 7 and 8 still send a view to a person.
-Views from `regularize_grid_slack/*`, `regularize_grid_blocks/1`,
+Views from `regularize_grid_slack/*`, `regularize_grid_blocks/1,2`,
 `regularize_local_stencil/1,2`, and `regularize_axis_components/2` are classified by the
 same table; having no upstream variant or level, they meet row 10’s last two conditions
-by construction.
-A view in the review queue is not drawn until a review record admits it.
+by construction. Under the 15 December 2026 seam-relocation amendment (section 9, item
+17), a view that strictly improves under section 11 with no worse goal and
+non-increasing `light_axis` passes through row 7 to row 10 when every per-square drop is
+a qualifying seam trade (house $4 \to 3$ or $3 \to 2$, and stage without $4 \to \le 2$);
+any steeper drop ($4 \to \le 2$) or house drop to $\le 1$ stays blocked by row 7. A view
+in the review queue is not drawn until a review record admits it.
 
 **How a decision is reported** (owner, 11 October 2026). “Refused” is kept for a view
 that would change the drawing and fails an obligation.
@@ -200,7 +208,7 @@ Two kinds of admitted view are listed first in the gallery for the reviewer:
   improvement rule and breaks remaining ties in preference order (`evand-regularize`,
   then `regularize_grid_slack/*` by rising straightening threshold); for
   $n = 325..1024$, `devtools.regularize_n1024_batch` compares `regularize_grid_slack/3`
-  and `regularize_grid_blocks/1` under `improvement_rule` and keeps the stronger
+  and `regularize_grid_blocks/2` under `improvement_rule` and keeps the stronger
   admitted view. The axis tool’s view stays recorded as the fallback and reference.
 
 ## 5. Manual Review and Adjustment
@@ -295,7 +303,7 @@ The project may patch them, on four conditions:
   *Evan Daniel’s regularizer with Squares Project modifications*; views made by the
   heavily diverged `regularize_grid_slack/*` port credit *Squares Project regularization
   (building on Evan Daniel’s method)*; and views made by wholly first-party tools
-  (`regularize_grid_blocks/1`, `regularize_axis_components/2`,
+  (`regularize_grid_blocks/1,2`, `regularize_axis_components/2`,
   `regularize_local_stencil/1,2`) credit *Squares Project regularization*
   ([section 7](#7-credit)).
 
@@ -313,7 +321,7 @@ direct runs of Evan Daniel’s vendored regularizer:
 | --- | --- | --- |
 | The packing’s finder | Every generator | Keeps the packing’s credit through the register result that holds it, which a regularization names as `of`. A regularized drawing keeps the finder’s citation line. |
 | The regularization record | All project runs; external regularizations | `by: project`, with `method` naming the generator and variant, for this project’s runs; another regularizer’s bibliography key for theirs, as `T-146` credits Evan Daniel’s lists and `evand-author-regularize/1` credits `[Daniel issue 914 2026-11-05]`. |
-| **Squares Project regularization** (wholly first-party) | `regularize_grid_blocks/1`, `regularize_axis_components/2`, `regularize_local_stencil/1,2`, `regularize_same_side`, `flip_regularization`, `regularize_n1024_batch`, `improvement_rule` | Credited to the Squares Project alone, with no `modifications` field (not derived from Evan Daniel’s code). Case pages and exports render *Squares Project regularization (`<generator>`)*; layer metadata uses `Regularized by the Squares Project (regularize_grid_blocks/1)`, `Regularized by the Squares Project with exact local placement`, or `Regularized by the Squares Project with its own axis tool (regularize_axis_components/2)`. |
+| **Squares Project regularization** (wholly first-party) | `regularize_grid_blocks/1,2`, `regularize_axis_components/2`, `regularize_local_stencil/1,2`, `regularize_same_side`, `flip_regularization`, `regularize_n1024_batch`, `improvement_rule` | Credited to the Squares Project alone, with no `modifications` field (not derived from Evan Daniel’s code). Case pages and exports render *Squares Project regularization (`<generator>`)*; layer metadata uses `Regularized by the Squares Project (regularize_grid_blocks/2)` (or `/1` for historical views), `Regularized by the Squares Project with exact local placement`, or `Regularized by the Squares Project with its own axis tool (regularize_axis_components/2)`. |
 | **Squares Project regularization (building on Evan Daniel’s method)** | `regularize_grid_slack/0,1,2,3` (`packing/devtools/regularize_grid_slack.py`) | Only the core coincidence-MILP idea descends from `reg.coincidences` and `reg.place` in `evand/square-packing` (MIT); the implementation is a rebuilt Squares Project solver over exact $\mathbb{Q}$ and $\mathbb{Q}(\alpha)$ frames with Policy Row 7 non-regression, bounded elastic Phase-1 feasibility, bisected straightening, budgeted HiGHS MILP/LP fallback, exact penetration repair, `--escalate`, reference-floor per-square mode, disjunctive corners, and exact same-side/bound re-solve. Case pages and exports render *Squares Project regularization, building on Evan Daniel’s method (`<generator>`)* and cite `evand/square-packing` (MIT) in structured credit metadata. Historical $n \le 324$ entries already committed in `index.json`, `results.yaml`, and `packing/frontier/n-*.md` retain their existing recorded credit/method strings and `modifications` lists (`port of his coincidence placement (...) rather than his code`, plus exact re-solve) until regenerated. |
 | **Evan Daniel’s regularizer with Squares Project modifications** | `evand-regularize` (vendored `vendor/evand-regularize/`), `evand-author-regularize/1` | Direct attribution to Evan Daniel’s regularizer (`evand/square-packing`, MIT). For `evand-regularize`: `method` names his `search/regularize` at the vendored pin (`conservative`, `coincide`), the index and drawings carry *Regularized by the Squares Project with Evan Daniel’s regularizer (evand/square-packing, MIT)* (or *Evan Daniel’s regularizer with Squares Project modifications*), and `modifications` names every project change that ran (`dps-100`, `force-kkt`, `first-pass`, replica patch `probe-flat-stall-stop`, and `devtools.regularize_same_side`), or *unmodified* where none applied. A register result derived from his solver stays credited `Levy after Daniel` through `builds_on`. For `evand-author-regularize/1`, his original unmodified certificate carries *Regularized by Evan Daniel (evand/square-packing, MIT)*. |
 
@@ -562,6 +570,25 @@ policy applies until there is one.
     (jlevy/squares#587); that view draws no change, so the atlas draws nothing new
     there.
 
+17. **Policy Row 7 seam-relocation amendment:** *approved by the owner on 15 December
+    2026 (`think-x66i`):* relocating open row or column slack out of a diagonal
+    staircase or off a container wall into one straight seam necessarily trades which
+    squares border the seam ($4 \to 3$ along the new seam interior, and $3 \to 2$ where
+    a seam endpoint meets a tilted island) while closing many more staggered and wall
+    contacts. When a candidate view strictly improves under
+    [section 11](#11-the-improvement-rule) with no worse goal (`worse == []`) and
+    `light_axis` does not increase (`after_light <= before_light`), row 7 automatically
+    admits per-square contact drops that satisfy
+    `devtools.improvement_rule.is_seam_relocation_drop`:
+    - under the `house` rule, a single-step non-light drop (`before - after == 1` and
+      `after >= 2`, that is, $4 \to 3$ or $3 \to 2$); any multi-step drop
+      ($4 \to \le 2$) and any drop into a light square (`after <= 1`) remain blocked;
+    - under the `stage` rule, any drop other than $4 \to \le 2$ (non-falling
+      `stage_total` is already enforced by `worse == []`).
+      `devtools.improvement_rule.disallowed_row7_regressions` and
+      `devtools.improvement_rule.seam_relocation_admitted` implement this rule in one
+      place for `regularize_grid_blocks/2` and `regularize_n1024_batch`.
+
 An answer, like any other change to this policy, is an owner decision recorded here with
 its date. It replaces the default, and the counts it bears on are re-reviewed.
 
@@ -710,13 +737,14 @@ house picture and why.
 The owner asked on 15 October 2026 that the records make it evident which drawings are
 regularized. So the same record states, for every count, whether the picture it draws is
 `regularized` (a view from `evand-regularize`, `evand-author-regularize/1`,
-`regularize_grid_slack/*`, `regularize_grid_blocks/1`, or `regularize_local_stencil/1`),
-`regular-as-published` (the house drawing has no uneven and no near-axis square, no
-strong view of the count has lapsed, and `PENDING_ALLOWED` does not hold it for its
-bead’s runs), `decided-no-better` (the strong generators ran on that witness and drew
-nothing the improvement rule takes), `exempt` (on the owner’s word alone, below) or
-`pending`, with the witness it was decided on (its source’s key, path and revision and
-its side, never a digest of the file, under OR-16) and the runs that decided it.
+`regularize_grid_slack/*`, `regularize_grid_blocks/1,2`, or
+`regularize_local_stencil/1`), `regular-as-published` (the house drawing has no uneven
+and no near-axis square, no strong view of the count has lapsed, and `PENDING_ALLOWED`
+does not hold it for its bead’s runs), `decided-no-better` (the strong generators ran on
+that witness and drew nothing the improvement rule takes), `exempt` (on the owner’s word
+alone, below) or `pending`, with the witness it was decided on (its source’s key, path
+and revision and its side, never a digest of the file, under OR-16) and the runs that
+decided it.
 
 The owner, 26 October 2026: “When something lands on our main rendered lists, the
 regularization should be done.

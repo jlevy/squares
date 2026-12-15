@@ -238,17 +238,18 @@ RETIRED = frozenset({OWED})
 #: the intake review of 26 October 2026).
 EXEMPTION_REVIEW_DAYS = 14
 #: The generators whose drawn view makes a count `regularized`: Evan Daniel's regularizer,
-#: the grid-slack regularizer, rigid-block grid placement (`regularize_grid_blocks/1`), and
-#: exact local placement. The axis tool supplies the reference and fallback drawing (policy
-#: section 4). `regularize_local_stencil/2` (partial face-tweak patches on top of the axis
-#: view) is intentionally excluded so a partial patch cannot mask an unregularized grid as
-#: `regularized`.
+#: the grid-slack regularizer, rigid-block / Cohesive Gravity grid placement
+#: (`regularize_grid_blocks/1,2`), and exact local placement. The axis tool supplies the
+#: reference and fallback drawing (policy section 4). `regularize_local_stencil/2`
+#: (partial face-tweak patches on top of the axis view) is intentionally excluded so a
+#: partial patch cannot mask an unregularized grid as `regularized`.
 STRONG_GENERATORS = frozenset(
     {
         EVAND_GENERATOR,
         EVAND_AUTHOR_GENERATOR,
         LOCAL_STENCIL_GENERATOR,
         "regularize_grid_blocks/1",
+        "regularize_grid_blocks/2",
         "regularize_grid_slack/0",
         "regularize_grid_slack/1",
         "regularize_grid_slack/2",

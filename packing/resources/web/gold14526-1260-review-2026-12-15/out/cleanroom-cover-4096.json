@@ -1,0 +1,52 @@
+{
+  "premises": {
+    "input_rows": 3074,
+    "completed_rects": 7068,
+    "collision_same_mass": 17516,
+    "collision_diff_mass": 0,
+    "board_lo": "-27/50000",
+    "board_hi": "287277/50000",
+    "side_exact": "35913/6250",
+    "side_float": 5.74608,
+    "n_squares": 28,
+    "total_mass_exact": "34999969507101/1250000000000",
+    "total_mass_float": 27.9999756056808,
+    "margin_below_n_exact": "30492899/1250000000000",
+    "margin_below_n_float": 2.43943192e-05,
+    "d4_invariant": true,
+    "min_rect_area_float": 1.0056618528e-06,
+    "max_rect_density_float": 94615.2751991448,
+    "min_x_exact": "24665073/50000000",
+    "max_x_exact": "262584927/50000000",
+    "min_y_exact": "24665073/50000000",
+    "max_y_exact": "262584927/50000000"
+  },
+  "cover": {
+    "status": "PASS",
+    "intervals": 4096,
+    "threads": 8,
+    "rects": 7068,
+    "L_int": 5746080000,
+    "Sx": 1000000000,
+    "unit_mass": 1000000000000000,
+    "nodes": 242661643,
+    "leaves": 121240921,
+    "pruned_infeasible": 183897,
+    "angle_splits": 1416977,
+    "max_depth": 46,
+    "wall_s": 288.032,
+    "cpu_s": 1259.5,
+    "conversion": {
+      "L_int": 5746080000,
+      "Sx": 1000000000,
+      "Sm": 1000000000000000,
+      "exact_board": true,
+      "n_int_rects": 7068,
+      "exact_coords": 7068,
+      "shrunk_coords": 0,
+      "dropped_empty": 0,
+      "int_total_mass_float": 27.9999756056808
+    },
+    "returncode": 0
+  }
+}

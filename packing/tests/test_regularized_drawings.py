@@ -464,7 +464,8 @@ def test_an_exact_solve_of_the_house_is_called_one_and_an_owed_regularization_is
         assert "owed" not in fields[n]["note"], n
     for n in drawn:
         (own,) = (found for found in fields[n]["items"] if found["by"] == "project")
-        assert own["generator"] == "regularize_grid_slack/2", n
+        expected_gen = "regularize_grid_blocks/2" if n == 123 else "regularize_grid_slack/2"
+        assert own["generator"] == expected_gen, n
         assert own["side"] == "same", n
         assert fields[n]["note"].startswith("Regularized by the Squares Project"), n
     # 295 and 259 left T-193 for rational houses. Their source's historical exact
@@ -1247,3 +1248,28 @@ def test_grid_blocks_generator_is_first_party_with_no_upstream_modifications() -
     assert note.startswith(drawings.GRID_BLOCKS_CREDIT + ".")
     assert "Evan Daniel" not in note
     assert "pure regularization" in note
+
+
+def test_grid_blocks_v2_generator_is_first_party_with_no_upstream_modifications() -> None:
+    """`regularize_grid_blocks/2` (Cohesive Gravity) is a first-party strong generator."""
+    from devtools import default_drawings  # noqa: PLC0415
+
+    gen = drawings.GRID_BLOCKS_V2_GENERATOR
+    assert gen == "regularize_grid_blocks/2"
+    assert gen in default_drawings.STRONG_GENERATORS
+    assert drawings.generator_kind(gen) == "blocks"
+
+    blocks_entry = {**entry(5, "same"), "generator": gen}
+    assert drawings.project_modifications(blocks_entry, {}) is None
+    assert "modifications" not in drawings.item(blocks_entry, "T-001", None)
+    assert drawings.generator_credit(gen, {}) == drawings.GRID_BLOCKS_V2_CREDIT
+
+    placed = drawings.project_case_item(
+        drawings.Drawn(blocks_entry, drawings.Resolved("T-001", "x"), None), {}
+    )
+    assert placed["credit"] == drawings.GRID_BLOCKS_V2_CREDIT
+    assert placed["generator"] == gen
+    assert "modifications" not in placed
+    note = drawings.case_note([placed])
+    assert note.startswith(drawings.GRID_BLOCKS_V2_CREDIT + ".")
+    assert "Evan Daniel" not in note

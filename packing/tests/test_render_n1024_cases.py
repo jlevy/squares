@@ -780,6 +780,12 @@ def test_live_chromium_atlas_n1024_popover_and_324_325_stepping(
             "first-party",
         ),
         (
+            "regularize_grid_blocks/2",
+            "project",
+            "Squares Project regularization (regularize_grid_blocks/2)",
+            "first-party",
+        ),
+        (
             "regularize_axis_components/2",
             "project",
             "Squares Project regularization (regularize_axis_components/2)",

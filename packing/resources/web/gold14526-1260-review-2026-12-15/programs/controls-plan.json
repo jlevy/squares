@@ -1,0 +1,89 @@
+{
+  "lane": "r1260",
+  "issue": 1260,
+  "author": "Gold14526",
+  "written": "2026-12-15 UTC, after reading ONLY gh issue view 1260 and main baseline records, BEFORE downloading squares28-proof.zip or squares28.pdf",
+  "self_tests_before_checker_freeze": [
+    {
+      "id": "K0a",
+      "what": "Uniform synthetic measure on shifted board [-e, L0+e]^2 with mass m: exact Fraction capture equals m / L^2 identically at axis-parallel and tilted rational poses",
+      "expected": "exact rational equality"
+    },
+    {
+      "id": "K0b",
+      "what": "D4 symmetry completion and deduplication on synthetic input rows (including self-symmetric squares, diagonal-symmetric rectangles, and generic 8-orbit rectangles): exact capture is D4-invariant across all 8 images of a pose",
+      "expected": "exact deduplicated count and identical rational capture across all 8 symmetries"
+    },
+    {
+      "id": "K0c",
+      "what": "Exact premises refusal on synthetic defects: total mass >= 28, negative/zero mass, inverted or zero-area rectangle, rectangle extending outside board",
+      "expected": "refused by named error code for each defect"
+    },
+    {
+      "id": "K0d",
+      "what": "Clean-room C++17 __int128 whole-board verifier on synthetic uniform board: PASS when density > 1 and REFUSE/FAIL when density = 0.999",
+      "expected": "PASS on valid synthetic measure, FAIL on 0.999 measure"
+    },
+    {
+      "id": "K0e",
+      "what": "Clean-room C++17 __int128 single-box lower bound vs exact Fraction unit-square capture at 200 synthetic poses (including box corners and interior points)",
+      "expected": "C++ integer lower bound <= exact Fraction capture on 200/200 poses (soundness)"
+    },
+    {
+      "id": "K0f",
+      "what": "Clean-room local-isolation algebraic root isolator and rational interval arithmetic self-test on P(s) = s^6 - 24s^5 + 212s^4 - 812s^3 + 1025s^2 + 882s - 1615 and a synthetic 2-square jammed box with known exact isolation vs non-isolated slack box",
+      "expected": "isolates unique root in (5.82444461667405, 5.82444461667406) to < 1e-50; certifies synthetic jammed box and refuses slack box"
+    }
+  ],
+  "controls_on_the_subjects": [
+    {
+      "id": "K1",
+      "claim": "A",
+      "kind": "negative-control",
+      "what": "Mass scaling control: multiply all rectangle masses by 99/100 (and a sharp factor just below 1/c_min) and run clean-room C++17 verifier",
+      "expected": "REFUSED/FAIL, and exact Fraction capture < 1 at a witness pose"
+    },
+    {
+      "id": "K2",
+      "claim": "A",
+      "kind": "negative-control",
+      "what": "Open-side tamper control: enlarge the board side (e.g. +0.001 or +0.005) while keeping the rectangle measure fixed",
+      "expected": "REFUSED/FAIL by clean-room C++17 verifier"
+    },
+    {
+      "id": "K3",
+      "claim": "A",
+      "kind": "negative-control",
+      "what": "Drop-rectangle tamper control: remove one highest-weight or boundary-active rectangle from the table",
+      "expected": "REFUSED/FAIL by clean-room C++17 verifier"
+    },
+    {
+      "id": "K4",
+      "claim": "A",
+      "kind": "negative-control",
+      "what": "Mass-boundary tamper control: perturb one rectangle weight upward so total completed mass >= 28",
+      "expected": "REFUSED by clean-room premises checker (TOTAL_MASS_GE_N)"
+    },
+    {
+      "id": "K5",
+      "claim": "A",
+      "kind": "positive-probe",
+      "what": "Exact Fraction unit-square capture probe across >= 100 rational poses (corners, walls, center, 45-degree, random, and coordinate-search local minima)",
+      "expected": "zero poses with exact capture < 1; record least exact capture and its witness pose"
+    },
+    {
+      "id": "K6",
+      "claim": "B",
+      "kind": "negative-control",
+      "what": "Local-isolation tamper controls: (a) negate one nonzero dual multiplier, (b) zero out one dual row, (c) perturb one square coordinate by 1e-6 breaking contact/feasibility, (d) test oversized neighbourhood where contraction fails",
+      "expected": "all four controls REFUSED by clean-room local verifier"
+    },
+    {
+      "id": "K7",
+      "claim": "B",
+      "kind": "adversarial-gap-audit",
+      "what": "Independent check of separating-axis persistence (whether any contacting pair can switch to another separating axis inside the 0.03 / 0.02 box), exact remainder bounds, and tail-to-zero contraction proof",
+      "expected": "either independently verified with explicit exact margins, or any gap logged as a graded finding"
+    }
+  ]
+}

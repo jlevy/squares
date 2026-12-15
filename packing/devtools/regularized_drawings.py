@@ -8,7 +8,7 @@ devtools.regularized_drawings`:
 
 The atlas's regularized layer (`atlas/known-best/regularized/index.json`) draws a view of
 a count's credited packing, regularized by first-party Squares Project tools
-(`regularize_axis_components/2`, `regularize_grid_blocks/1`, `regularize_local_stencil/1,2`),
+(`regularize_axis_components/2`, `regularize_grid_blocks/1,2`, `regularize_local_stencil/1,2`),
 by Evan Daniel's regularizer through `devtools.regularize_evand`, by Daniel himself,
 or by the grid-slack
 generator (`docs/project/policies/regularization-policy.md`). Each entry that draws a view
@@ -162,6 +162,7 @@ ITEM_FIELDS = ("n", "of", "by", "method", "modifications", "side", "changes", "i
 #: The layer's generators, as its index names them.
 AXIS_GENERATOR = "regularize_axis_components/2"
 GRID_BLOCKS_GENERATOR = "regularize_grid_blocks/1"
+GRID_BLOCKS_V2_GENERATOR = "regularize_grid_blocks/2"
 EVAND_GENERATOR = "evand-regularize"
 EVAND_AUTHOR_GENERATOR = "evand-author-regularize/1"
 #: The implementation that placed the squares determines the credit and modifications
@@ -169,6 +170,7 @@ EVAND_AUTHOR_GENERATOR = "evand-author-regularize/1"
 GENERATOR_KINDS = {
     AXIS_GENERATOR: "axis",
     GRID_BLOCKS_GENERATOR: "blocks",
+    GRID_BLOCKS_V2_GENERATOR: "blocks",
     "regularize_local_stencil/1": "local",
     "regularize_local_stencil/2": "local",
     EVAND_GENERATOR: "evand",
@@ -182,12 +184,13 @@ GENERATOR_KINDS = {
 #: regularizer modifications list).
 FIRST_PARTY_KINDS = frozenset({"axis", "blocks", "local"})
 #: The credit line of a view this project's axis tool made (policy section 7); the other
-#: generators' lines are their index blocks' `credit` (with `GRID_BLOCKS_CREDIT` as default
-#: for `regularize_grid_blocks/1`).
+#: generators' lines are their index blocks' `credit` (with `GRID_BLOCKS_CREDIT` /
+#: `GRID_BLOCKS_V2_CREDIT` as defaults for `regularize_grid_blocks/1,2`).
 AXIS_CREDIT = (
     "Regularized by the Squares Project with its own axis tool (regularize_axis_components/2)"
 )
 GRID_BLOCKS_CREDIT = "Regularized by the Squares Project (regularize_grid_blocks/1)"
+GRID_BLOCKS_V2_CREDIT = "Regularized by the Squares Project (regularize_grid_blocks/2)"
 #: The kind of result whose exact side a registered regularization proves, which the
 #: notes say it is.
 UPPER_BOUND = "upper-bound"
@@ -287,7 +290,8 @@ def generator_kind(generator: str) -> str:
 
 def generator_credit(generator: str, generators: Mapping[str, Any]) -> str:
     """A generator's credit line: the axis tool's own, its index block's `credit`, or
-    `GRID_BLOCKS_CREDIT` for `regularize_grid_blocks/1` when the index omits one."""
+    the default first-party Squares Project credit for `regularize_grid_blocks/1,2` when
+    the index omits one."""
     kind = generator_kind(generator)
     if kind == "axis":
         return AXIS_CREDIT
@@ -295,7 +299,11 @@ def generator_credit(generator: str, generators: Mapping[str, Any]) -> str:
     if credit:
         return str(credit)
     if kind == "blocks":
-        return GRID_BLOCKS_CREDIT
+        return (
+            GRID_BLOCKS_V2_CREDIT
+            if generator == GRID_BLOCKS_V2_GENERATOR
+            else GRID_BLOCKS_CREDIT
+        )
     raise RegularizedDrawingsError(f"the index's {generator} block names no credit")
 
 

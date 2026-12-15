@@ -1,0 +1,350 @@
+{
+  "ok": true,
+  "algebraic_reconstruction": {
+    "t_star_float": 0.2706766498412455,
+    "t_star_width": 9.723461371658034e-66,
+    "L_star_float": 5.824444616674059,
+    "L_star_width": 6.681911775230489e-66,
+    "L_from_t_matches_L_from_P": true
+  },
+  "exact_feasibility": {
+    "n": 28,
+    "unit_vectors_ok": true,
+    "wall_tests": 112,
+    "wall_failures": [],
+    "wall_active_count": 20,
+    "wall_min_slack": 0.6409269408971253,
+    "pair_tests": 378,
+    "pair_failures": [],
+    "pair_active_count": 52,
+    "pair_min_slack": 0.07975352569260917,
+    "ok": true
+  },
+  "identity_vs_W_known_best_n028": {
+    "max_center_diff": 5.181615001920562e-58,
+    "symmetry_flip_x_flip_y_swap": [
+      false,
+      false,
+      true
+    ]
+  },
+  "rational_json_exact_feasibility": {
+    "ok": true,
+    "side_float": 5.824444616674059,
+    "side_minus_L_star": -1.2170089661685592e-66,
+    "wall_tests": 112,
+    "pair_tests": 378
+  },
+  "contact_counts": {
+    "total_rows": 116,
+    "wall_rows": 40,
+    "pair_rows": 76,
+    "worst_nontight_axis_gap": -0.13652879918483304
+  },
+  "dual_verification": {
+    "ok": true,
+    "all_multipliers_nonneg_int": true,
+    "worst_row_l1_hi_float": 6.970248611102912e-11,
+    "worst_row_index": 140,
+    "threshold": 1e-06
+  },
+  "neighbourhood_proofs": {
+    "0.022_0.022": {
+      "ok": true,
+      "rounds": 19,
+      "final_max_ratio_vs_K0": 0.8318598882187614,
+      "axis_shift_ub": 0.11533809562,
+      "worst_nontight_gap": -0.13652879918483304,
+      "history": [
+        {
+          "round": 1,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 2,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 3,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 4,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 5,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 6,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 7,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 8,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 9,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 10,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 11,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 12,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 13,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 14,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 15,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 16,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 17,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 18,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.022
+        },
+        {
+          "round": 19,
+          "max_ratio_vs_K0": 0.8318598882187614,
+          "max_K_next": 0.018300917540812752
+        }
+      ],
+      "claimed_rounds": 19
+    },
+    "0.030_0.020": {
+      "ok": true,
+      "rounds": 11,
+      "final_max_ratio_vs_K0": 0.8605341607656358,
+      "axis_shift_ub": 0.1331370856,
+      "worst_nontight_gap": -0.13652879918483304,
+      "history": [
+        {
+          "round": 1,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.03
+        },
+        {
+          "round": 2,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.03
+        },
+        {
+          "round": 3,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.03
+        },
+        {
+          "round": 4,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.03
+        },
+        {
+          "round": 5,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.03
+        },
+        {
+          "round": 6,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.03
+        },
+        {
+          "round": 7,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.03
+        },
+        {
+          "round": 8,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.02871893390491796
+        },
+        {
+          "round": 9,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.02452008287400399
+        },
+        {
+          "round": 10,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.02
+        },
+        {
+          "round": 11,
+          "max_ratio_vs_K0": 0.8605341607656358,
+          "max_K_next": 0.017210683215312716
+        }
+      ],
+      "claimed_rounds": 11
+    },
+    "0.035_0.015": {
+      "ok": true,
+      "rounds": 5,
+      "final_max_ratio_vs_K0": 0.8001136024501376,
+      "axis_shift_ub": 0.13520815345,
+      "worst_nontight_gap": -0.13652879918483304,
+      "history": [
+        {
+          "round": 1,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.035
+        },
+        {
+          "round": 2,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.035
+        },
+        {
+          "round": 3,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.02496739628465366
+        },
+        {
+          "round": 4,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.017259851531939874
+        },
+        {
+          "round": 5,
+          "max_ratio_vs_K0": 0.8001136024501376,
+          "max_K_next": 0.012001704036752063
+        }
+      ],
+      "claimed_rounds": 5
+    },
+    "0.040_0.005": {
+      "ok": true,
+      "rounds": 3,
+      "final_max_ratio_vs_K0": 0.17401769325018254,
+      "axis_shift_ub": 0.12520815345,
+      "worst_nontight_gap": -0.13652879918483304,
+      "history": [
+        {
+          "round": 1,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.018825829344660535
+        },
+        {
+          "round": 2,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.005
+        },
+        {
+          "round": 3,
+          "max_ratio_vs_K0": 0.17401769325018254,
+          "max_K_next": 0.0008700884662509128
+        }
+      ],
+      "claimed_rounds": 3
+    },
+    "0.010_0.025": {
+      "ok": true,
+      "rounds": 10,
+      "final_max_ratio_vs_K0": 0.8923734781909394,
+      "axis_shift_ub": 0.08863961065,
+      "worst_nontight_gap": -0.13652879918483304,
+      "history": [
+        {
+          "round": 1,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.025
+        },
+        {
+          "round": 2,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.025
+        },
+        {
+          "round": 3,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.025
+        },
+        {
+          "round": 4,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.025
+        },
+        {
+          "round": 5,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.025
+        },
+        {
+          "round": 6,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.025
+        },
+        {
+          "round": 7,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.025
+        },
+        {
+          "round": 8,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.023118024489293332
+        },
+        {
+          "round": 9,
+          "max_ratio_vs_K0": 1.0,
+          "max_K_next": 0.017667894479947845
+        },
+        {
+          "round": 10,
+          "max_ratio_vs_K0": 0.8923734781909394,
+          "max_K_next": 0.010557786152517913
+        }
+      ],
+      "claimed_rounds": 10
+    }
+  },
+  "K6_negative_controls": {
+    "K6a_negate_dual_refused": true,
+    "K6b_zero_dual_row_refused": true,
+    "K6c_perturb_pose_refused": true,
+    "K6d_oversized_box_refused": true,
+    "all_refused": true
+  }
+}
