@@ -10,7 +10,7 @@ softschema:
 # the rendered view. `devtools.backfill_verifier_relation` fills `verifiers` from replay
 # commands, packets and digests, audits the relation, and prints what it cannot decide.
 
-last_reviewed: '2026-12-13'
+last_reviewed: '2026-12-15'
 verifiers:
   - id: V-evand-verify-exact
     program: verify_exact.py
@@ -13351,3 +13351,173 @@ verifiers:
       pinned by SHA-256 f27e99f8bcb9a23663fbc1c10ce1cd89a052edeb238549129e9973a60af23860
       in packing/resources/web/de-winter-1223-local-minima-2026-12-12/; replay outputs in
       packing/resources/web/de-winter-1223-review-2026-12-13/replay/.
+  - id: V-de-winter-1246-lower-verify
+    program: verify.py + replay.py + gridverify.py + extension.py + quick.cpp + upstream/coverage.cpp + upstream/geometry.py
+    author: Joost de Winter
+    provenance: external
+    language:
+    - C++
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      External exact integer lower-bound verification suite in
+      JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604
+      attachments/SquarePacking-LowerBounds.zip (jlevy/squares issue 1246): verifies all
+      three internal SHA-256 manifests, exact total mass < n and D4 symmetry for 219 direct
+      whole-board measure certificates (200 tensor grids G*, 10 JSON rectangle fields B*,
+      and 9 extended finite fields F*), deletion transfer at n = 112, and whole-board
+      continuum coverage across all 84 root half-angle bins via exact __int128 directed
+      rounding and planar Brunn-Minkowski PSD affine minorants in quick.cpp (derived from
+      Hakan Karakuş’s Apache-2.0 upstream/coverage.cpp, also replayed unmodified under
+      UBSan on B30, F37, and G126). Replayed offline in isolation across all 219/219 direct
+      proofs (1,419,066,696 nodes, 6,610.65 CPU-s), matching bundled receipts node for node.
+    source:
+    - packing/resources/web/de-winter-1246-review-2026-12-14/README.md
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/source-files.json
+    versions:
+    - sha256: 65d80113ab0212bf98f286d1ccf1317be8a89baaa8aa5a728a9bed626c817e2e
+      revision: 284c9ff0e939c6b0ef180048f1b8eb0e6d02d604
+      note: >-
+        quick.cpp (17,341 bytes) inside attachments/SquarePacking-LowerBounds.zip
+        (6,086,138 bytes, SHA-256
+        33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00, 1,287 members,
+        unchanged at 2ee1f4d07709e93d91789fa3e2fbe31f39694b8d) alongside verify.py
+        (SHA-256 72af0d73b9ef2cb8706acb741e2f6a047813c463207889dcb601426fce7ec972),
+        replay.py (2459109bcc9c32106953f360c81ade8c084dd4c901c688bbe6f80af77ff414d6),
+        gridverify.py (33ca244e5278bf97ad98994f62fe6881cf3d38da8c942b7cc46fe9dc1201ee18),
+        extension.py (bfbad80a3f1b5361ad114d6d83476309654bc8571c52d4141453c2916614d8a8),
+        upstream/coverage.cpp (d85431b61ec571cdd184acb0949b6fde2c1b874dbfb60a8984d44e20b5b138aa),
+        and upstream/geometry.py (2ed03d94c400f5f74b9fd0df42f1a1f15ebf49871f9de2c3c6d78767f7f3390e);
+        replayed offline in out/source-replay-best-whole.log and
+        out/source-replay-ref-ubsan-30-37-126.log.
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - producer-code
+      clean_room: false
+      shares:
+      - producer-code
+      written_by:
+      - kind: person
+        name: Joost de Winter
+      - kind: ai
+        system: Codex (OpenAI)
+        setting: >-
+          GPT 6.3 Astra (issue 1246) / OpenAI ChatGPT and Codex (archive notes, finding F5)
+      overlaps_producer:
+        extent: people
+        separate_prompt: false
+        separate_code: false
+        note: >-
+          Producer’s own verification suite audited line by line and replayed offline
+          unchanged (same-implementation full replay across all 219 direct certificates,
+          plus 3 unmodified upstream/coverage.cpp UBSan replays).
+    note: >-
+      Upstream archive pinned at JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604
+      (SHA-256 33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00); zero
+      archive certificate files copied into this repository. Replay logs and controls in
+      packing/resources/web/de-winter-1246-review-2026-12-14/out/.
+  - id: V-de-winter-1246-review-exact
+    program: r1246_exact.py, r1246_frontier.py, r1246_run_cleanroom.py, r1246_selftest.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - Python
+    methods:
+    - exact-algebraic
+    role: premises
+    summary: >-
+      Blind Stage 4 clean-room exact Python 3.14 (fractions.Fraction) premise, transfer,
+      frontier, and pose-probe suite for jlevy/squares issue 1246. Independently decides
+      exact terminating-decimal endpoints, mesh monotonicity, mirror and D4 symmetry,
+      frame containment, and total mass < n across all 219/219 direct certificates (tightest
+      margin 10^-10 at B19_4.827925), exact transfers across all 220 results.csv and 220
+      standalone.csv rows (including deletion n = 112 from G111_10.815511), exact frontier
+      improvement on all 220 open counts, 1,218 exact Sutherland-Hodgman unit-square pose
+      probes across 29 stratified certificates (0 below 1), 9/9 synthetic self-tests
+      K0a-K0i, and clean-room negative controls K1-K5.
+    source:
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/r1246_exact.py
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/r1246_frontier.py
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/r1246_run_cleanroom.py
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/r1246_selftest.py
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google DeepMind)
+        setting: >-
+          blind Stage 4 mathematical and computational review lane r1246, tbd-strong-max,
+          maximum reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Core modules and synthetic self-tests frozen before download; data adapter
+          r1246_run_cleanroom.py written from archive prose and CSV/data headers while
+          100% blind to every .py and .cpp file in the archive. Distinct AI system family
+          (Gemini vs OpenAI GPT 6.3 Astra / ChatGPT and Codex, finding F5).
+    note: Receipts in packing/resources/web/de-winter-1246-review-2026-12-14/out/.
+  - id: V-de-winter-1246-review-decide
+    program: r1246_decide_core.c, r1246_decide_core.py, r1246_decide_core_v2.c, r1246_decide_core_v2.py
+    author: Squares Project (Levy)
+    provenance: first-party
+    language:
+    - C
+    - Python
+    methods:
+    - exact-algebraic
+    role: decides
+    summary: >-
+      Blind Stage 4 clean-room exact-__int128 C11 whole-board branch-and-bound decider for
+      jlevy/squares issue 1246 (v1 frozen before download; v2 written while 100% blind to
+      every .py and .cpp file in the archive). Uses upper-right quadrant reduction, binary
+      angular bisection from 128/256 initial bins, exact __int128 edge-line intersection
+      and convex-hull shoelace area (without short_clip or Green’s theorem), enclosed-cell
+      inheritance, and Z = 2^24 PSD triangle minorants. Independently decided 4 major grid
+      certificates backing 5 counts — G130_11.615 (n = 130, both v1 and v2), G126_11.472815
+      (n = 126), G111_10.815511 (n = 111 and deletion transfer n = 112), and G149_12.43738
+      (n = 149) — across 45,619,788 v2 nodes (+ 7,518,706 v1 nodes) and refused all K1 and
+      K4 tamper controls.
+    source:
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/r1246_decide_core.c
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/r1246_decide_core.py
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/r1246_decide_core_v2.c
+    - packing/resources/web/de-winter-1246-review-2026-12-14/programs/r1246_decide_core_v2.py
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+    independence:
+      read:
+      - mathematics
+      - proof-text
+      - specification
+      - certificate-format
+      clean_room: true
+      shares: []
+      written_by:
+      - kind: ai
+        system: Gemini (Google DeepMind)
+        setting: >-
+          blind Stage 4 mathematical and computational review lane r1246, tbd-strong-max,
+          maximum reasoning
+      overlaps_producer:
+        extent: none
+        separate_prompt: true
+        separate_code: true
+        note: >-
+          Written and executed on all four grids and negative controls before reading any
+          .py or .cpp file in the archive. Distinct AI system family (Gemini vs OpenAI GPT
+          6.3 Astra / ChatGPT and Codex, finding F5).
+    note: >-
+      Receipts in packing/resources/web/de-winter-1246-review-2026-12-14/out/
+      (cleanroom-decide-grids7.json, cleanroom-decide-v2-grids4.json, controls-cleanroom.json).

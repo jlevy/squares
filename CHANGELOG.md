@@ -25,6 +25,18 @@ An explicit sharp signed tile bound $1 - \iint_Q W_\varepsilon \le 2\varepsilon(
 
 Issues, PRs and supporting records: [Issue \#1245](https://github.com/jlevy/squares/issues/1245) · [PR \#1251](https://github.com/jlevy/squares/pull/1251) · [Blind stage 4 mathematical review (14 December 2026)](docs/project/reviews/review-2026-12-14-evand-1245-above-integer-lean.md).
 
+<a id="changelog-entry-de-winter-1246-220-lower-bounds"></a>
+
+#### Joost de Winter Raises All 220 Remaining Open Lower Bounds Below 325 (T-403)
+
+Significance S4: Raises every remaining non-reported-proved open lower bound below 325 (220 counts in one unified cutting-plane tensor-grid, rectangle-field, and extended-field family) in both verified and reported lanes, with gains up to +0.208 over verified bounds (n = 150) and +0.159 over reported bounds (n = 126), paired with a fast exact integer verifier confirmed offline across all 219 direct whole-board proofs (T-403).
+
+[Joost de Winter](packing/contributors/people/joost-de-winter.md) proved 220 strict terminating-decimal lower bounds $s(n) > L$ raising every remaining non-reported-proved open count below 325 in both verified and reported lanes, with gains up to $+0.208$ over verified bounds at $n = 150$ and $+0.159$ over reported bounds at $n = 126$ (`T-403`, #1246, `V3/C3`, `S4`).
+
+Building on [Hiroaki Hosono](packing/contributors/people/hiroaki-hosono.md), [Hakan Karakuş](packing/contributors/people/hakan-karakus.md), and [David Park](packing/contributors/people/david-park.md) (supplying the $n = 30$ field), the suite pairs 219 direct whole-board $D_4$-symmetric measure certificates — 200 newly searched cutting-plane symmetric tensor grids, 10 JSON rectangle fields, and 9 extended finite fields — with a 1-square deletion transfer at $n = 112$ and a reusable exact integer verifier (`quick.cpp`). The blind stage 4 review independently verified all 220 exact rational premises and transfers, decided 4 major grids (5 counts: 111, 112, 126, 130, 149) clean-room in exact `__int128` C, replayed 3 cross-format certificates through unmodified `upstream/coverage.cpp` under UBSan, and reproduced all 219 direct whole-board proofs offline node for node across 1,419,066,696 nodes.
+
+Issues, PRs and supporting records: [Issue \#1246](https://github.com/jlevy/squares/issues/1246) · [PR \#1255](https://github.com/jlevy/squares/pull/1255) · [Blind stage 4 mathematical review (15 December 2026)](docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md).
+
 <a id="changelog-entry-hosono-1249-uniform-deficiency-upper-bound"></a>
 
 #### Hiroaki Hosono Proves Uniform Deficiency Upper Bound with Coefficient 25 (\#1249)

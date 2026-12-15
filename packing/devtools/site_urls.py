@@ -93,6 +93,16 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "36,707 bytes of headroom; its timing was not re-measured."
         ),
     ),
+    "cases/19.html": (
+        355_000,
+        (
+            "Complete n=19 certificate and lower-bound history; prepared HTML measures "
+            "312,999 bytes locally on 15 December 2026 once T-403 (#1246) joins the lower "
+            "lane, past the 300,000 record ceiling. The ceiling moves to 355,000 as a "
+            "measured choice, leaving 42,001 bytes of headroom; its timing was not "
+            "re-measured."
+        ),
+    ),
     "cases/20.html": (
         350_000,
         (
@@ -156,16 +166,19 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
         ),
     ),
     "cases/268.html": (
-        340_000,
+        385_000,
         (
             "A section for each packing that has been the house, eleven at 268, each listing "
             "every other side; prepared HTML measures 306,086 bytes in hosted run 44736390989 "
             "on 20 November 2026, past the 300,000 record ceiling, after T-331's adoption "
             "(think-78aj). An adoption grows a case page by 27 to 33 KB (cases/204.html's "
-            "measurements), so the ceiling moves to 340,000 as a measured choice, 33,914 "
-            "above the page, for one more adoption at the larger growth. Its timing was not "
-            "re-measured; how a page that grows with every adoption scales is think-rp0d's "
-            "question."
+            "measurements), so the ceiling moved to 340,000 as a measured choice, 33,914 "
+            "above the page, for one more adoption at the larger growth. On 15 December 2026, "
+            "once T-403 (#1246) joins n = 268's lower-bound lane, prepared HTML measures "
+            "346,043 bytes locally, past 340,000, so the ceiling moves to 385,000 as a "
+            "measured choice, leaving 38,957 bytes of headroom for one more adoption. Its "
+            "timing was not re-measured; how a page that grows with every adoption scales is "
+            "think-rp0d's question."
         ),
     ),
     "cases/270.html": (
@@ -273,6 +286,26 @@ PAGE_BUDGET_EXCEPTIONS: dict[str, tuple[int, str]] = {
             "default result ceiling; the ceiling moves to 420,000 as a measured choice, "
             "leaving 52,860 bytes of headroom. Byte measurement only; timing is owed "
             "under think-v4me."
+        ),
+    ),
+    "result/t-233.html": (
+        350_000,
+        (
+            "Broad lower-bound scope history and prepared exact bounds measure 301,045 "
+            "bytes locally on 15 December 2026 once T-403 (#1246) joins its counts, past "
+            "the 300,000 default result ceiling; the ceiling moves to 350,000 as a "
+            "measured choice, leaving 48,955 bytes of headroom. Byte measurement only; "
+            "timing is owed under think-v4me."
+        ),
+    ),
+    "result/t-403.html": (
+        720_000,
+        (
+            "Broad 220-count lower-bound scope history and prepared exact bounds measure "
+            "666,102 bytes locally on 15 December 2026 at registration (#1246), past the "
+            "300,000 default result ceiling; the ceiling moves to 720,000 as a measured "
+            "choice, leaving 53,898 bytes of headroom. Byte measurement only; timing is "
+            "owed under think-v4me."
         ),
     ),
     "result/t-056.html": (

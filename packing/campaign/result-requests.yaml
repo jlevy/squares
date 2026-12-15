@@ -42921,7 +42921,8 @@ issues:
     title: 's(210) ≤ 14.971210632446: smaller certified upper bound than T-370'
     author: JoostdeWinter641
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -42963,6 +42964,17 @@ issues:
       reported:
       - result: n210-rational-certificate
       beads: [think-ujbp]
+    - url: https://github.com/jlevy/squares/issues/1214#issuecomment-7736555854
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n210-rational-certificate
+        id: T-398
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
       Filing account: this issue was opened by the GitHub account JoostdeWinter641, as
@@ -43098,7 +43110,8 @@ issues:
     title: 'registration requests(199) ≤ 14.613209875632 — smaller certified upper bound than T-285'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -43153,6 +43166,18 @@ issues:
       kind: follow-up
       reported:
       - result: n199-rational-certificate
+      - result: n199-algebraic-degree-88
+    - url: https://github.com/jlevy/squares/issues/1218#issuecomment-7736516362
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n199-rational-certificate
+        id: T-399
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
       - result: n199-algebraic-degree-88
     close_when: The intake record gives the disposition and a reply records it on GitHub.
     notes: >-
@@ -43845,7 +43870,8 @@ issues:
     title: 'Local minimality certificates for 22 algebraic square packings below 325'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -43953,6 +43979,36 @@ issues:
       reported:
       - result: local-minima-22
       - result: n206-explicit-neighbourhood
+      - result: n55-n71-n304-side-polynomials
+      - result: n55-six-function-minimax
+      - result: five-minimal-polynomials-rederived
+    - url: https://github.com/jlevy/squares/issues/1223#issuecomment-7736518302
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: local-minima-22
+        id: T-402
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: n206-explicit-neighbourhood
+        id: T-402
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: n261-rational-refinement
+        id: T-400
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n303-rational-refinement
+        id: T-401
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
       - result: n55-n71-n304-side-polynomials
       - result: n55-six-function-minimax
       - result: five-minimal-polynomials-rederived
@@ -45399,7 +45455,8 @@ issues:
     title: 'Just-above-integer lower bounds in Lean 4: s(k² + 1) − k ≥ c·k⁻¹/² and s(k² + m) − k ≥ c·max(k⁻¹/², m³/⁸ k⁻⁵/⁸): registration request'
     author: evand
     opened: '2026-12-14'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -45457,6 +45514,17 @@ issues:
         verification: V0
         confirmation: C1
         status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1245#issuecomment-7733300183
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: above-integer-lower-bounds-lean
+        verification: V0
+        confirmation: C1
+        status: recorded
+      beads:
+      - think-kqi1
     close_when: >-
       The asymptotic register disposition is posted in a closing reply naming the
       follow-up Lean 4.36.0 replay bead.
@@ -45469,7 +45537,8 @@ issues:
     title: 'c*(K) ≤ ⌈25 K^(3/8)⌉ − 2 for every integer K ≥ 2: registration request'
     author: wand125
     opened: '2026-12-14'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -45525,6 +45594,15 @@ issues:
         verification: V3
         confirmation: C1
         status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1249#issuecomment-7733302133
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: uniform-deficiency-25-k-three-eighths
+        verification: V3
+        confirmation: C1
+        status: recorded
     close_when: >-
       The asymptotic register disposition is posted in a closing reply on GitHub.
     notes: >-
@@ -45532,3 +45610,66 @@ issues:
       (problems/square-deficiency/) and release square-deficiency-v1. Folder-level
       licence is implicit under root LICENSE.md (finding F2), so zero third-party source
       files are copied into this repository.
+  - number: 1246
+    title: 'Strict lower bounds for 220 counts below 325'
+    author: JoostdeWinter
+    opened: '2026-12-14'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter reports 220 strict terminating-decimal rational lower bounds s(n) > L
+      raising every remaining non-reported-proved open count below 325
+      (JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604,
+      attachments/SquarePacking-LowerBounds.zip, 6,086,138 bytes, SHA-256
+      33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00, 1,287 members),
+      from 219 direct whole-board D4-symmetric measure certificates (200 cutting-plane
+      tensor grids G*, 10 JSON rectangle fields B* including David Park’s field at n = 30,
+      and 9 extended finite fields F* building on Hakan Karakuş’s upstream package) plus 1
+      deletion transfer at n = 112 from G111_10.815511. Registered as T-403 (V3/C3, S4,
+      same-implementation full 219-proof offline replay across 1,419,066,696 nodes plus
+      clean-room exact Fraction premises across all 220 claims, 4 major grids / 5 counts
+      independently decided clean-room in exact __int128 C, and 3 UBSan reference replays
+      on unmodified upstream/coverage.cpp; blind Stage 4 review by Gemini, distinct system
+      family from disclosed OpenAI tools GPT 6.3 Astra / ChatGPT and Codex).
+    read_through: '2026-12-15T10:45:00Z'
+    results:
+    - key: lower-bounds-220-below-325
+      claim: >-
+        220 strict terminating-decimal rational lower bounds s(n) > L across all remaining
+        non-reported-proved open counts below 325 (largest gain +0.208123 over verified
+        bounds at n = 150, +0.159491 over reported bounds at n = 126), from 219 direct
+        whole-board D4-symmetric measure certificates (200 G* grids, 10 B* JSON fields,
+        9 F* extended fields) plus 1 deletion transfer at n = 112 from G111_10.815511.
+      source: body
+      register:
+      - T-403
+    beads: [think-ykt7]
+    answer_bead: think-ykt7
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1246#issuecomment-7715910421
+      date: '2026-12-14'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: lower-bounds-220-below-325
+    - url: https://github.com/jlevy/squares/issues/1246#issuecomment-7732624325
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: lower-bounds-220-below-325
+        status: reviewed
+    close_when: >-
+      T-403 (V3/C3, S4) merges to main, deploys, and the owner posts the closing Stage 7
+      reply on GitHub.
+    notes: >-
+      Pinned to JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604
+      (unchanged at 2ee1f4d07709e93d91789fa3e2fbe31f39694b8d),
+      attachments/SquarePacking-LowerBounds.zip SHA-256
+      33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00 (kept external
+      under OR-18). Stage 4 review:
+      docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md (PR #1255,
+      receipts in web/de-winter-1246-review-2026-12-14/). AI disclosure recorded as GPT
+      6.3 Astra (issue) / OpenAI ChatGPT and Codex (archive, F5); top-level archive licence
+      and upstream attachments/SHA256SUMS entry remain author questions (F4, F6).

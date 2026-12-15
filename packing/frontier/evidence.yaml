@@ -2,7 +2,7 @@ softschema:
   contract: packing.squares:FrontierEvidenceSet/v1
   schema: frontier-evidence.schema.yaml
   status: enforced
-last_reviewed: '2026-12-13'
+last_reviewed: '2026-12-15'
 evidence:
   - id: E-n017-kleddamag-rational-upper
     claim: upper-bound
@@ -75298,3 +75298,631 @@ evidence:
       producer replay and mathematical audit pending independent clean-room second-order
       verification (think-3yut).
     source_reviewed: '2026-12-14'
+  - id: E-de-winter-1246-220-lower-report
+    claim: lower-bound
+    scope:
+      n_values:
+      - 19
+      - 28
+      - 29
+      - 30
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 93
+      - 94
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 162
+      - 163
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 189
+      - 190
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 218
+      - 219
+      - 226
+      - 227
+      - 228
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 248
+      - 249
+      - 250
+      - 257
+      - 258
+      - 259
+      - 260
+      - 261
+      - 262
+      - 263
+      - 264
+      - 265
+      - 266
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 273
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 280
+      - 281
+      - 282
+      - 283
+      - 290
+      - 291
+      - 292
+      - 293
+      - 294
+      - 295
+      - 296
+      - 297
+      - 298
+      - 299
+      - 300
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+      - 314
+      - 315
+      - 316
+      - 317
+      - 318
+    assurance: reported
+    reported_method: exact-algebraic
+    performed_by: source-author
+    relationship_to_generator: same-implementation
+    origin: external
+    novelty: previously-published
+    source_key: '[de Winter 220 lower bounds 2026-12-14]'
+    certificate: packing/resources/web/de-winter-1246-review-2026-12-14/out/premises-all-219.json
+    replay_status: not-attempted
+    verifiers: []
+    limitations: >-
+      JoostdeWinter/square-packing at 284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 (unchanged
+      at 2ee1f4d07709e93d91789fa3e2fbe31f39694b8d, repository MIT licence with preserved
+      Apache-2.0 and MIT third-party notices), archive
+      attachments/SquarePacking-LowerBounds.zip (6,086,138 bytes, SHA-256
+      33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00, 1,287 members,
+      pinned by digest under OR-18), reported in jlevy/squares#1246: 220 strict
+      terminating-decimal lower bounds across every remaining non-reported-proved open
+      count below 325 via 219 direct whole-board D4-symmetric measure certificates (200
+      tensor grids G*, 10 JSON rectangle fields B* including David Park’s field at n = 30,
+      and 9 extended finite fields F* building on Hakan Karakuş’s upstream package) plus 1
+      deletion transfer at n = 112 from G111_10.815511. Issue states GPT 6.3 Astra while
+      archive notes name OpenAI ChatGPT and Codex (F5). Discharged on the verified lane by
+      E-de-winter-1246-220-lower-replay (all 220 counts, same-implementation) and sampled
+      independently by E-de-winter-1246-220-review-independent (4 grids / 5 counts).
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1246-220-lower-replay
+    claim: lower-bound
+    scope:
+      n_values:
+      - 19
+      - 28
+      - 29
+      - 30
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+      - 50
+      - 51
+      - 52
+      - 53
+      - 54
+      - 55
+      - 56
+      - 57
+      - 58
+      - 65
+      - 66
+      - 67
+      - 68
+      - 69
+      - 70
+      - 71
+      - 72
+      - 73
+      - 74
+      - 75
+      - 82
+      - 83
+      - 84
+      - 85
+      - 86
+      - 87
+      - 88
+      - 89
+      - 90
+      - 91
+      - 92
+      - 93
+      - 94
+      - 101
+      - 102
+      - 103
+      - 104
+      - 105
+      - 106
+      - 107
+      - 108
+      - 109
+      - 110
+      - 111
+      - 112
+      - 113
+      - 114
+      - 115
+      - 122
+      - 123
+      - 124
+      - 125
+      - 126
+      - 127
+      - 128
+      - 129
+      - 130
+      - 131
+      - 132
+      - 133
+      - 134
+      - 135
+      - 136
+      - 137
+      - 138
+      - 145
+      - 146
+      - 147
+      - 148
+      - 149
+      - 150
+      - 151
+      - 152
+      - 153
+      - 154
+      - 155
+      - 156
+      - 157
+      - 158
+      - 159
+      - 160
+      - 161
+      - 162
+      - 163
+      - 170
+      - 171
+      - 172
+      - 173
+      - 174
+      - 175
+      - 176
+      - 177
+      - 178
+      - 179
+      - 180
+      - 181
+      - 182
+      - 183
+      - 184
+      - 185
+      - 186
+      - 187
+      - 188
+      - 189
+      - 190
+      - 197
+      - 198
+      - 199
+      - 200
+      - 201
+      - 202
+      - 203
+      - 204
+      - 205
+      - 206
+      - 207
+      - 208
+      - 209
+      - 210
+      - 211
+      - 212
+      - 213
+      - 214
+      - 215
+      - 216
+      - 217
+      - 218
+      - 219
+      - 226
+      - 227
+      - 228
+      - 229
+      - 230
+      - 231
+      - 232
+      - 233
+      - 234
+      - 235
+      - 236
+      - 237
+      - 238
+      - 239
+      - 240
+      - 241
+      - 242
+      - 243
+      - 244
+      - 245
+      - 246
+      - 247
+      - 248
+      - 249
+      - 250
+      - 257
+      - 258
+      - 259
+      - 260
+      - 261
+      - 262
+      - 263
+      - 264
+      - 265
+      - 266
+      - 267
+      - 268
+      - 269
+      - 270
+      - 271
+      - 272
+      - 273
+      - 274
+      - 275
+      - 276
+      - 277
+      - 278
+      - 279
+      - 280
+      - 281
+      - 282
+      - 283
+      - 290
+      - 291
+      - 292
+      - 293
+      - 294
+      - 295
+      - 296
+      - 297
+      - 298
+      - 299
+      - 300
+      - 301
+      - 302
+      - 303
+      - 304
+      - 305
+      - 306
+      - 307
+      - 308
+      - 309
+      - 310
+      - 311
+      - 312
+      - 313
+      - 314
+      - 315
+      - 316
+      - 317
+      - 318
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: same-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter 220 lower bounds 2026-12-14]'
+    certificate: packing/resources/web/de-winter-1246-review-2026-12-14/out/source-replay-best-whole.log
+    replay: >-
+      Unpack attachments/SquarePacking-LowerBounds.zip from
+      JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 (SHA-256
+      33bee8cb8d91aa5c032b39d0514a01fc3aa553f99817270ab8afe078d9291b00) outside the
+      repository and run offline under env -i with CPython 3.14.7 (-EB): verify.py
+      (manifests, 430 exact masses, implications), controls.py --geometry (UBSan),
+      local_check.py --count 10000 (UBSan, 10,075 exact area comparisons), verify.py
+      --replay best --whole --workers 6 (219/219 direct whole-board proofs, 1,419,066,696
+      nodes, 6,610.65 CPU-s), verify.py --replay best --whole --reference --sanitize
+      --case 30 37 126 (unmodified upstream/coverage.cpp under UBSan, 3/3 PASS, 452.47
+      CPU-s), plus clean-room r1246_run_cleanroom.py premises and K1-K6/T1-T4 controls as
+      documented in packing/resources/web/de-winter-1246-review-2026-12-14/README.md.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1246-lower-verify
+    - V-de-winter-1246-review-exact
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+    independence:
+      coverage:
+        extent: full
+        unit: >-
+          all 219 direct whole-board measure certificates across all 84 root half-angle
+          bins each (1,419,066,696 nodes, 219/219 exact node and least-bound matches to
+          bundled receipts, min accepted least 2^48 + 67 at G239_15.614) plus exact
+          1-square deletion transfer at n = 112 from G111_10.815511 covering all 220
+          claimed counts, supplemented by 3 unmodified upstream/coverage.cpp UBSan replays
+          (B30_5.89525, F37_6.50009, G126_11.472815), 10,075 UBSan exact area checks,
+          clean-room exact Fraction premises and transfers across all 220/220 claims, and
+          all K0-K7 and T1-T4 controls passing
+        checked: 219
+        of: 219
+    proof:
+      source: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+      theorem: >-
+        All 220 claimed strict terminating-decimal rational lower bounds s(n) > L in
+        results.csv hold for unrestricted unit-square packing with independent rotations
+        and pairwise disjoint interiors: 219 directly from whole-board D4-symmetric measure
+        certificates of exact total mass strictly below n (200 tensor grids G*, 10 JSON
+        rectangle fields B*, 9 extended finite fields F*) and n = 112 (s(112) > 10.815511)
+        by 1-square deletion transfer from G111_10.815511.
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md (The
+        Argument, Re-Derived; The Replays; Source Code Audit; Controls); receipts
+        out/premises-all-219.json, out/frontier-comparison.json, out/source-quick-checks.log,
+        out/source-replay-best-whole.log, out/replay-comparison.json,
+        out/source-replay-ref-ubsan-30-37-126.log, and out/controls-author-verifier.json in
+        packing/resources/web/de-winter-1246-review-2026-12-14/.
+      assumptions:
+      - >-
+        Exact terminating-decimal endpoints, D4 and mirror symmetry, mesh monotonicity,
+        frame containment, exact total mass < n (tightest surplus 10^-10 at B19_4.827925),
+        and deletion transfer at n = 112 independently decided in Python 3.14 exact
+        fractions.Fraction by frozen clean-room r1246_exact.py.
+      - >-
+        Line-by-line audited exact __int128 directed-rounding octagon clipping, single-cut
+        error budget K = (G/2 - 4)G, Green’s theorem fallback, PSD triangle minorant, and
+        runtime range preconditions in quick.cpp, cross-checked against unmodified
+        upstream/coverage.cpp under UBSan on B30, F37, and G126 and 10,075 exact area
+        comparisons in local_check.py.
+      audit_record: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+    limitations: >-
+      Confirmed at V3/C3 across all 220 counts, reproduced with the producer’s code
+      (same-implementation, F1): the full 219-certificate continuum decision runs audited
+      producer code (quick.cpp via verify.py --replay best --whole, matching bundled
+      receipts node for node across 1,419,066,696 nodes in 6,610.65 CPU-s), reinforced by
+      clean-room exact Fraction premises and transfers across all 220/220 claims, 3
+      unmodified upstream/coverage.cpp UBSan replays (30, 37, 126), 1,218 exact Fraction
+      pose probes across 29 certificates, and clean-room exact-__int128 C whole-board
+      decisions on 4 major grids / 5 counts (E-de-winter-1246-220-review-independent).
+      Cross-family review: Gemini vs OpenAI GPT 6.3 Astra / ChatGPT and Codex (F5).
+    source_reviewed: '2026-12-15'
+  - id: E-de-winter-1246-220-review-independent
+    claim: lower-bound
+    scope:
+      n_values:
+      - 111
+      - 112
+      - 126
+      - 130
+      - 149
+    assurance: verified
+    method: exact-algebraic
+    performed_by: repository
+    relationship_to_generator: independent-implementation
+    origin: replayed-here
+    novelty: previously-published
+    source_key: '[de Winter 220 lower bounds 2026-12-14]'
+    certificate: packing/resources/web/de-winter-1246-review-2026-12-14/out/cleanroom-decide-v2-grids4.json
+    replay: >-
+      Unpack attachments/SquarePacking-LowerBounds.zip at
+      JoostdeWinter/square-packing@284c9ff0e939c6b0ef180048f1b8eb0e6d02d604 outside the
+      repository and run packing/.venv/bin/python3 r1246_selftest.py,
+      r1246_run_cleanroom.py premises, r1246_run_cleanroom.py decide-v2 --certs
+      G130_11.615 G126_11.472815 G111_10.815511 G149_12.43738 --workers 6, and
+      r1246_run_cleanroom.py controls from
+      packing/resources/web/de-winter-1246-review-2026-12-14/programs/.
+    replay_status: passed
+    verifiers:
+    - V-de-winter-1246-review-decide
+    - V-de-winter-1246-review-exact
+    independence_record: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+    independence:
+      coverage:
+        extent: sample
+        unit: >-
+          direct whole-board grid certificates (G111_10.815511 backing n = 111 and deletion
+          transfer n = 112, G126_11.472815, G130_11.615, and G149_12.43738) independently
+          decided end to end over the full reduced pose space by the clean-room
+          exact-__int128 C decider (45,619,788 v2 nodes in 1,270.1 s wall plus 7,518,706
+          v1 nodes on G130_11.615), alongside clean-room exact Fraction premises across
+          all 220/220 claims, 1,218 exact pose probes across 29 certificates, 9/9 K0a-K0i
+          self-tests, and all K1-K5 tamper controls refused
+        checked: 4
+        of: 219
+    proof:
+      source: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+      theorem: >-
+        Clean-room exact-__int128 C whole-board decisions establish s(111) > 10815511/1000000
+        (and by exact deletion transfer s(112) > 10815511/1000000), s(126) > 2294563/200000,
+        s(130) > 2323/200, and s(149) > 621869/50000 independently of all archive code.
+      scope: Unrestricted unit-square packing with independent rotations and disjoint interiors.
+      pinpoints: >-
+        docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md (What
+        This Review Decided With Its Own Programs, Clean-Room Independent Whole-Board
+        Decisions); receipts out/cleanroom-decide-grids7.json,
+        out/cleanroom-decide-v2-grids4.json, out/premises-all-219.json,
+        out/exact-probes-k6.json, out/selftest.json, and out/controls-cleanroom.json in
+        packing/resources/web/de-winter-1246-review-2026-12-14/.
+      assumptions:
+      - >-
+        Exact Fraction premises, D4 symmetry, total mass < n, and deletion transfer
+        verified by frozen clean-room r1246_exact.py.
+      - >-
+        Clean-room exact-__int128 C11 upper-right quadrant reduction, binary angular
+        bisection, explicit edge-line intersection and convex-hull shoelace area, and
+        Z = 2^24 PSD triangle minorant (compiled with Apple clang -O2 -std=c11 -Wall
+        -Wextra -Werror; 200/200 conservative PSD self-tests in K0h).
+      audit_record: docs/project/reviews/review-2026-12-14-de-winter-1246-220-lower-bounds.md
+    limitations: >-
+      Sample clean-room cross-family blind Stage 4 verification (Gemini vs OpenAI GPT 6.3
+      Astra / ChatGPT and Codex): independently decides 4 of 219 direct certificates
+      covering 5 of 220 counts (including the #1 and #2 reported-lane gains at n = 126 and
+      n = 149 and the deletion pair 111 -> 112), while the full 220-count V3/C3 rung is
+      discharged by E-de-winter-1246-220-lower-replay (same-implementation).
+    source_reviewed: '2026-12-15'
