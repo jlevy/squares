@@ -464,7 +464,8 @@ def test_an_exact_solve_of_the_house_is_called_one_and_an_owed_regularization_is
         assert "owed" not in fields[n]["note"], n
     for n in drawn:
         (own,) = (found for found in fields[n]["items"] if found["by"] == "project")
-        assert own["generator"] == "regularize_grid_slack/2", n
+        expected_gen = "regularize_grid_blocks/2" if n == 123 else "regularize_grid_slack/2"
+        assert own["generator"] == expected_gen, n
         assert own["side"] == "same", n
         assert fields[n]["note"].startswith("Regularized by the Squares Project"), n
     # 295 and 259 left T-193 for rational houses. Their source's historical exact

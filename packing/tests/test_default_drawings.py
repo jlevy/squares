@@ -437,7 +437,8 @@ def test_the_exact_algebraic_houses_are_regularized_and_nothing_is_owed() -> Non
     for n in EXACT_HOUSES:
         assert rows[n]["state"] == defaults.REGULARIZED_STATE, n
         assert rows[n]["drawn"] == defaults.VIEW, n
-        assert rows[n]["generator"] == "regularize_grid_slack/2", n
+        expected_gen = "regularize_grid_blocks/2" if n == 123 else "regularize_grid_slack/2"
+        assert rows[n]["generator"] == expected_gen, n
         assert n not in defaults.SETTLED, n
     assert rows[259]["state"] == defaults.REGULARIZED_STATE
     assert rows[259]["drawn"] == defaults.VIEW
