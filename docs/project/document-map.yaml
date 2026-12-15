@@ -9,6 +9,7 @@ scope: >
   excluded because its role and lifecycle come from resources/README.md rather than
   current project documentation rules.
 documents:
+  - {path: docs/project/specs/active/plan-2026-12-15-asymptotics-and-theorem-frontier.md, role: plan, authority: current, lifecycle: transient}
   - {path: docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md, role: plan, authority: current, lifecycle: transient}
   - {path: docs/project/research/research-2026-12-08-n1024-source-inventory.md, role: research-report, authority: supporting, lifecycle: retained}
   - {path: docs/project/research/research-2026-12-08-evand-exact-form-parity.md, role: research-report, authority: supporting, lifecycle: retained}

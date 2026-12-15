@@ -892,6 +892,7 @@ case or experiment separately.
 
 | Document or collection | Role | Authority | Lifecycle | Current replacement |
 | --- | --- | --- | --- | --- |
+| [Feature: Square Packing Asymptotics, General Theorems, and Dual-Frontier Survey](docs/project/specs/active/plan-2026-12-15-asymptotics-and-theorem-frontier.md) | implementation plan | current | transient | — |
 | [Feature: Expand Squares Coverage, Records, and Visuals to `n = 1024`](docs/project/specs/active/plan-2026-12-08-expand-coverage-to-1024.md) | implementation plan | current | transient | — |
 | [Source Inventory and Frontier Audit for Unit-Square Packings Across $n = 1\ldots1024$](docs/project/research/research-2026-12-08-n1024-source-inventory.md) | research synthesis | supporting | retained | — |
 | [Universal Lower Bounds for $n = 325\ldots1024$ and Exact-Form Parity Audit Against `evand/square-packing`](docs/project/research/research-2026-12-08-evand-exact-form-parity.md) | research synthesis | supporting | retained | — |
