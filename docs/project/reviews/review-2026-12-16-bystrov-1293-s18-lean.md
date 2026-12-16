@@ -286,7 +286,7 @@ review transcribed and checked separately for contrast (6 tilted squares, 24 pai
 contacts, 12 wall contacts), and it is not a seven-tilt layout.
 The formalization contains one construction.
 
-**The marks are Mira Cult’s.** The 21 integers in `RackCheck.lean` are that layout on
+**The marks are Mira Cult’s.** The 21 marks in `RackCheck.lean` are that layout on
 $[0, 2000]^2$, scaled to `U`.
 
 ## Controls
