@@ -1,0 +1,13 @@
+R1306Reject.lean:11:55: error: Type mismatch
+  h
+has type
+  ∀ (k : ℕ), 11 ≤ k → IsOptimal (k ^ 2 - 6) ↑k
+but is expected to have type
+  ∀ (k : ℕ), 11 ≤ k → IsOptimal (k ^ 2 - 7) ↑k
+R1306Reject.lean:14:61: error: Type mismatch
+  h
+has type
+  ∀ (k : ℕ), 11 ≤ k → IsOptimal (k ^ 2 - 6) ↑k
+but is expected to have type
+  ∀ (k : ℕ), 11 ≤ k → IsOptimal (k ^ 2 - 6) (↑k - 1)
+rc=1 seconds=4

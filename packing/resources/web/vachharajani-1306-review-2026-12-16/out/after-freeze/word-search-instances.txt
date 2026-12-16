@@ -1,0 +1,56 @@
+SqPack/Cover.lean:26:open Classical in
+SqPack/Draft/FundedAcceptedTree.lean:12:instance (box : Box) : Decidable (onBoard box) := by unfold onBoard; infer_instance
+SqPack/Draft/FundedCellFloorsR18.lean:5:open Tree in
+SqPack/Draft/FundedFastR17.lean:8:`Int` operation is a chain of instance projections, `Int.add.match_1`, `Int.casesOn`, `Int.rec`, `subNatNat` ..:
+SqPack/Draft/FundedGrid.lean:10:  deriving DecidableEq, Repr
+SqPack/Draft/FundedLeaf.lean:11:  deriving DecidableEq, Repr
+SqPack/Draft/FundedMoveEndR18.lean:14:open SqPack.Funded.Tree in
+SqPack/Draft/FundedMoveFinalR18.lean:21:open Tree in
+SqPack/Draft/FundedMovingSlab.lean:25:instance (poly : Cubic ℚ) (lo hi : ℚ) : Decidable (poly.controls lo hi) := by unfold Cubic.controls; infer_instance
+SqPack/Draft/FundedPatchForest.lean:66:open Tree in
+SqPack/Draft/FundedPatchStrips.lean:70:  deriving Repr, DecidableEq
+SqPack/Draft/FundedPatchStrips.lean:160:  deriving Repr
+SqPack/Draft/FundedPositiveCover.lean:6:open scoped Topology
+SqPack/Draft/FundedRootsR16.lean:26:deriving instance DecidableEq for Box
+SqPack/Draft/FundedRootsR16.lean:155:open SqPack.Funded.Tree in
+SqPack/Draft/FundedRootsR16.lean:182:open SqPack.Funded.Tree in
+SqPack/Draft/FundedSlabCheck.lean:57:instance (box : Box) : Decidable (validSlab box) := by unfold validSlab; infer_instance
+SqPack/Draft/FundedTree.lean:12:  deriving Repr
+SqPack/Draft/FundedTree.lean:72:  deriving Repr
+SqPack/Draft/R27TemplateMirrors.lean:18:instance (size along normal rail part : ℕ) (reverse reflect : Bool) : Decidable (live size along normal rail part reverse reflect) := by
+SqPack/Draft/R29WindowTransfer.lean:47:instance zoneKeepDecidable (aRail bRail aPart bPart : ℕ) : DecidablePred (zoneKeep aRail bRail aPart bPart) :=
+SqPack/Draft/R30SeamZones.lean:34:open scoped Topology
+SqPack/Draft/R31ThinAtlasData.lean:7:inductive Mode | south | lower | central | upper | north deriving DecidableEq
+SqPack/Draft/R31ThinAtlasData.lean:16:instance {mode : Mode} {gap peak shelf : ℤ} : Decidable (Zone mode gap peak shelf) := by cases mode <;> unfold Zone <;> infer_instance
+SqPack/Draft/R31ThinAtlasData.lean:84:instance {cell knot rail idx} : Decidable (endpointTest cell knot rail idx) := inferInstanceAs (Decidable (Zone _ (_ : ℤ) _ _))
+SqPack/Draft/R31ThinMatrix.lean:7:inductive Role | den | center | lowC | lowS | highC | highS deriving DecidableEq
+SqPack/Draft/R33ThinSubpanel.lean:11:  deriving DecidableEq, Repr
+SqPack/Draft/R34CoarseSeg.lean:232:instance (lo hi : Fin 25) : Decidable (SpanOK lo hi) := by unfold SpanOK; exact inferInstance
+SqPack/Draft/W13FundedAcceptedTree.lean:17:instance (box : Box) : Decidable (onBoard box) := by unfold onBoard; infer_instance
+SqPack/Draft/W13FundedFastR17.lean:12:`Int` operation is a chain of instance projections, `Int.add.match_1`, `Int.casesOn`, `Int.rec`, `subNatNat` ..:
+SqPack/Draft/W13FundedGrid.lean:12:  deriving DecidableEq, Repr
+SqPack/Draft/W13FundedPatchStrips.lean:75:  deriving Repr, DecidableEq
+SqPack/Draft/W13FundedPatchStrips.lean:165:  deriving Repr
+SqPack/Draft/W13FundedRootsR16.lean:31:deriving instance DecidableEq for Box
+SqPack/Draft/W13FundedSlabCheck.lean:62:instance (box : Box) : Decidable (validSlab box) := by unfold validSlab; infer_instance
+SqPack/Draft/W16CornerCover.lean:73:open SqPack.Funded.W16.Tree in
+SqPack/Draft/W16CornerFold.lean:29:open scoped Topology
+SqPack/Draft/W16CornerFold.lean:180:open SqPack.Funded.W16.Tree in
+SqPack/Draft/W16FundedAcceptedTree.lean:16:instance (box : Box) : Decidable (onBoard box) := by unfold onBoard; infer_instance
+SqPack/Draft/W16FundedFastR17.lean:12:`Int` operation is a chain of instance projections, `Int.add.match_1`, `Int.casesOn`, `Int.rec`, `subNatNat` ..:
+SqPack/Draft/W16FundedPatchStrips.lean:75:  deriving Repr, DecidableEq
+SqPack/Draft/W16FundedPatchStrips.lean:165:  deriving Repr
+SqPack/Draft/W16FundedRootsR16.lean:30:deriving instance DecidableEq for Box
+SqPack/Draft/W16FundedSlabCheck.lean:61:instance (box : Box) : Decidable (validSlab box) := by unfold validSlab; infer_instance
+SqPack/Draft/W16LinesCorner.lean:19:open scoped Topology
+SqPack/Draft/W16LinesCorner.lean:23:open SqPack.Funded.W16.Tree in
+SqPack/MeasureCover.lean:67:open Classical in
+SqPack/T2/FarStrip.lean:29:reviewer's text (`StripAngles`); `budget_throughout` is hers with the local name `until` (a keyword) renamed. -/
+SqPack/T2/PositiveLimit.lean:9:open scoped Topology
+SqPack/T2/StripLedger.lean:25:instance (bill : Bill) : Decidable (Budget bill) := by unfold Budget; infer_instance
+SqPack/T2/StripLedger.lean:31:instance (table : List (List Nat)) (size : Nat) (bill : Bill) : Decidable (Approved table size bill) := by
+SqPack/TwentyPilot.lean:34:private instance (left right : Fin 20) (ax ay : ℚ) : Decidable (sep left right ax ay) := by unfold sep; infer_instance
+SqPack/TwentyProbeEdges.lean:70:instance (level : Fin 5) : Decidable (boundaryLevel level) := by unfold boundaryLevel; infer_instance
+SqPack/TwentyProbeEdges.lean:98:instance (mark : Mark) (cell : Fin 5 × Fin 5) : Decidable (edgeAllowed mark cell) := by
+SqPack/TwentyProbes.lean:75:open Classical in
+SqPack/TwentySupport.lean:16:open Classical in

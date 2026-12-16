@@ -1,0 +1,8 @@
+'R1306.k1_sub_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.k1_truncates_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.k3a_one_fits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.k3b_coincident_refused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.k3c_other_side_refused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.k3d_two_do_not_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'R1306.k3e_contact_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0 seconds=5
