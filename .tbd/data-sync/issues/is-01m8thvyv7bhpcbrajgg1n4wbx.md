@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 137
+version: 138
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -93,7 +93,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T19:55:02.528Z
+updated_at: 2026-12-16T19:55:27.071Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -207,3 +207,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 ~19:45Z: PR 1303 merged (review of issue 1302: 373 squares at exact side 19.80001993071929..., accepted by two exact routes, 0.0036755 below the standing side; file loads as submitted; think-zym8 closed) and PR 1305 merged (fourth pass on 1278 at pin 4d837b77: 876 and 937 accepted, 3.5e-11 and 9.4e-11 below the previous versions; think-kjs8 closed). No intake PR open. The 1278 entry note still says the fourth version is unreviewed (next records pass).
 
 2026-12-16 ~19:30Z: issue 1306 (Vachharajani, Lean, s(k^2-6)=k for k>=11, pin 55900d3b) triaged in PR 1307 (merged); import bead think-uf7y; blind review running under think-tivd. Proofs repo read through 5d7e89c4. Author README says full build is 83 parts on 192-core/768 GB machines (far past the 40 CPU-hour cap); folder is 6.3 GB / 133,891 files. New unowned watch row: Hakkush-07/square-packing head e1c773328bba ("s(k^2-6)=k", adds verification/external/six-deletions/). Owner questions: priority/credit 1290 vs 1306, how the family is recorded, T-421 fate, retention, AI statement.
+
+2026-12-16 19:52Z cycle: sweep (intake1216k.log) shows no new issue; Hakkush-07/square-packing head a0a6adbc963b ("s(75)=9, so s(k^2-6)=k for k>=9") and main unowned; watch-read lane running under think-2aii. Review of 1306 (think-tivd) still running. No intake PR open.
