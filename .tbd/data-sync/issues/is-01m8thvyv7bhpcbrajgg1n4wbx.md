@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 145
+version: 146
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -96,7 +96,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T21:56:05.661Z
+updated_at: 2026-12-16T22:32:10.095Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -220,3 +220,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 ~21:20Z: PR 1310 merged (triage 1309 on think-jn0z; comments read on 1281, 1290, 1306; main read through 0f232a80). 1281 update: pointers to public Kaggle layouts at 17 counts (804 new; new sources seddiktrk, avazaku), note only. Noticed: issue 1279's comment of 12:15Z ("Superseded by 1281") no longer exists on GitHub while the entry on main quotes it; left for the next records pass / owner. Reviews running: 1306 (think-tivd), 1309 (think-2shi).
 
 2026-12-16 21:52Z cycle: sweep (intake1216m.log) shows nothing new; only main's own merge of PR 1310 is unread (rides with the next records pass). Reviews of 1306 (think-tivd) and 1309 (think-2shi) still running.
+
+2026-12-16 ~22:35Z: PR 1311 merged (review of 1306: review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md). Pin and SHA256SUMS hold; statement equals s(k^2-6)=k (bridge proved in two kernels); kernel-only by reading; not an induction (boards at 11, 12; corner fact at 13, 14; periodic argument for k>=15). Replayed: upper bound all k, counting step, budget identity, conditional theorem from four cells plus one family hypothesis; 346 modules built. Not replayed: the periodic transfer (25 modules, three exceed 7 GiB) and nearly all ~133,000 certificate modules (full build ~1,700 CPU-hours here); author's build is a join of 83 bundles (F1 major, open). Zenodo unread (403). Scratch build tree kept at scratchpad/r1306. Owner questions listed in the review. Review of 1309 (think-2shi) still running.

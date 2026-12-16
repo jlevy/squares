@@ -3,9 +3,9 @@ type: is
 id: is-01ma03atnhjp84xfvtzep8kr4d
 title: "Blind stage-4 review of issue 1306 (Vachharajani: Lean, s(k^2-6) = k for all k >= 11, pin 55900d3b)"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 3
+version: 4
 delegate: lane-r1306
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T18:55:14.097Z
-updated_at: 2026-12-16T22:14:15.204Z
+updated_at: 2026-12-16T22:32:08.585Z
 started_at: 2026-12-16T18:55:15.205Z
+closed_at: 2026-12-16T22:32:08.584Z
+close_reason: PR 1311 merged; review on main, nothing registered
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
