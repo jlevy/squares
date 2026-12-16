@@ -1,0 +1,46 @@
+{
+  "passed": 8,
+  "total": 8,
+  "tests": [
+    {
+      "test": "S1 grid of four in side 2",
+      "passed": true,
+      "detail": "valid=True touching=6"
+    },
+    {
+      "test": "S2 one square 1e-30 into its neighbour",
+      "passed": true,
+      "detail": "valid=False overlaps=1"
+    },
+    {
+      "test": "S3 box 1e-30 short",
+      "passed": true,
+      "detail": "valid=False wall=-1/1000000000000000000000000000000"
+    },
+    {
+      "test": "S4 tilted square at contact and 1e-30 past it",
+      "passed": true,
+      "detail": "contact valid=True past valid=False gap=-1/1000000000000000000000000000000"
+    },
+    {
+      "test": "S5 basis of squared norm above 1",
+      "passed": true,
+      "detail": "valid=False"
+    },
+    {
+      "test": "S6 corners record skewed by 1e-30",
+      "passed": true,
+      "detail": "square valid=True skewed valid=False"
+    },
+    {
+      "test": "S7 declared count differs",
+      "passed": true,
+      "detail": "short valid=False long valid=False"
+    },
+    {
+      "test": "S8 300 random pairs, A against B",
+      "passed": true,
+      "detail": "{\"overlap\": 98, \"touch\": 94, \"apart\": 108, \"disagree\": 0}"
+    }
+  ]
+}
