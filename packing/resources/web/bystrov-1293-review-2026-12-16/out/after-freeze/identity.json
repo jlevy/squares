@@ -1,0 +1,108 @@
+{
+ "format": "measure-identity-v1",
+ "n": 18,
+ "inputs": {
+  "issue-1293": {
+   "input": "binary64-xyd",
+   "path": "packing/resources/web/bystrov-1293-review-2026-12-16/out/after-freeze/construction-binary64-xyd.txt",
+   "sha256": "629abd8c13427d79ce61a9b41fe7fff9942a8b4507a06a53a7f221f1684d0eea",
+   "side": "2715037625638685/562949953421312"
+  },
+  "W-known-best-n018": {
+   "input": "binary64-xyd",
+   "path": "packing/resources/web/bystrov-1293-review-2026-12-16/out/after-freeze/w-known-best-n018-xyd.txt",
+   "sha256": "28801c1fbc05eab02eabb8f0ed9ea00721727aaaec313c0c65c098683764d8b9",
+   "side": "2715037625638685/562949953421312"
+  }
+ },
+ "tilts": {
+  "issue-1293": {
+   "exactly_turned": 8,
+   "tilted_beyond_1_degree": 8,
+   "tilted_positive": 8,
+   "tilted_negative": 0,
+   "tilt_range_degrees": [
+    24.29518894536457,
+    24.29518894536457
+   ],
+   "near_upright": 0,
+   "near_upright_beyond_1e-3_degrees": []
+  },
+  "W-known-best-n018": {
+   "exactly_turned": 8,
+   "tilted_beyond_1_degree": 8,
+   "tilted_positive": 8,
+   "tilted_negative": 0,
+   "tilt_range_degrees": [
+    24.29518894536457,
+    24.29518894536457
+   ],
+   "near_upright": 0,
+   "near_upright_beyond_1e-3_degrees": []
+  }
+ },
+ "pairs": [
+  {
+   "view": "issue-1293",
+   "against": "W-known-best-n018",
+   "side_difference": "0.000000e+00",
+   "side_difference_exact": "0",
+   "nearest_centre": {
+    "one_to_one": true,
+    "symmetry": 0,
+    "largest_displacement": "4.440892e-16",
+    "largest_turn_degrees": "0",
+    "moved_beyond": {
+     "1e-9": 0,
+     "1e-6": 0,
+     "1e-3": 0,
+     "1e-2": 0,
+     "1e-1": 0
+    },
+    "turned_beyond_1e-6": 0
+   },
+   "assignment": {
+    "symmetry": 0,
+    "largest_move": "4.44089e-16",
+    "moved_beyond": {
+     "1e-9": 0,
+     "1e-6": 0,
+     "1e-3": 0,
+     "1e-2": 0,
+     "1e-1": 0
+    },
+    "largest_turn_degrees": "0",
+    "turned_beyond_1e-6": 0
+   },
+   "bands": {
+    "assignment": "identity, least total squared centre displacement",
+    "tilted_paired_same_sign": 8,
+    "tilted_paired_same_sign_within_1e-1": 8,
+    "tilted_paired_opposite_sign": 0,
+    "tilted_paired_opposite_sign_beyond_1e-1": 0,
+    "tilted_paired_with_untilted": 0,
+    "tilt_angles_shared_within_1e-4_degrees": 8
+   },
+   "centred": {
+    "alignment": "box centres",
+    "symmetry": 0,
+    "total_squared": "3.9443e-31",
+    "runner_up_symmetry": 2,
+    "runner_up_total_squared": "4.83177e-30",
+    "largest_move": "4.44089e-16",
+    "rms_move": "1.4803e-16",
+    "bottleneck": "4.44089e-16",
+    "moved_beyond": {
+     "1e-9": 0,
+     "1e-6": 0,
+     "1e-3": 0,
+     "1e-2": 0,
+     "1e-1": 0
+    },
+    "nearest_one_to_one": true,
+    "turned_beyond_1_degree": 0,
+    "tilts_reversed_beyond_1_degree": 0
+   }
+  }
+ ]
+}

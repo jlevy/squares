@@ -1,0 +1,49 @@
+{
+  "record": {
+    "u_roots_in_interval": 1,
+    "u_irreducible": true,
+    "resultant_degree": 8,
+    "factor_degrees": [
+      8
+    ],
+    "factors_with_root_in_T_interval": 1,
+    "minimal_polynomial": [
+      1,
+      -20,
+      178,
+      -842,
+      1923,
+      -496,
+      -6754,
+      12420,
+      -6865
+    ],
+    "equals_published": true,
+    "published_irreducible": true,
+    "published_real_roots": 2,
+    "published_roots_in_T_interval": 1,
+    "T_60_digits": "3.87708359002281417730789706010096270637645566846316256076397"
+  },
+  "specs": [
+    {
+      "id": "S11.Trial.Eleven: side p at the root of poly in (0.3657693, 0.3657694)",
+      "expect": true,
+      "generator_roots_in_interval": 1,
+      "value_is_a_root_of_record_polynomial": true,
+      "enclosure": [
+        "1238923160000000/319550300177809",
+        "1238923220000000/319550280177809"
+      ],
+      "enclosure_inside_T_interval": true,
+      "same_number": true
+    },
+    {
+      "id": "K1: numerator 4 + 6p changed to 4 + 7p",
+      "expect": false,
+      "generator_roots_in_interval": 1,
+      "value_is_a_root_of_record_polynomial": false,
+      "same_number": false
+    }
+  ],
+  "ok": true
+}

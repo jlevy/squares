@@ -1,0 +1,119 @@
+{
+ "K0g": "driver over the 1246 decider on a uniform synthetic field: density 1.1 decided in both modes on a wider board, density 1.00001 not decided",
+ "ok": true,
+ "runs": {
+  "unit": {
+   "mode": "unit",
+   "side": "301/100",
+   "board_decided": "301/100",
+   "mass_factor": "1",
+   "t_range": [
+    "1/2500000",
+    "83/200"
+   ],
+   "intervals": 140,
+   "board_rects": 1,
+   "status": "DECIDED",
+   "nodes": 140,
+   "leaves": 140,
+   "ang_splits": 0,
+   "least_accepted_int": 306534160885689,
+   "mass_scale": 281474976710656,
+   "failures": [],
+   "wall_seconds": 0.8
+  },
+  "shrunk": {
+   "mode": "shrunk",
+   "side": "301/100",
+   "board_decided": "6733256013/2236962125",
+   "mass_factor": "1",
+   "t_range": [
+    "1/2500000",
+    "83/200"
+   ],
+   "intervals": 140,
+   "board_rects": 1,
+   "status": "DECIDED",
+   "nodes": 140,
+   "leaves": 140,
+   "ang_splits": 0,
+   "least_accepted_int": 306534160885689,
+   "mass_scale": 281474976710656,
+   "failures": [],
+   "wall_seconds": 0.1
+  },
+  "bad": {
+   "mode": "unit",
+   "side": "301/100",
+   "board_decided": "301/100",
+   "mass_factor": "1",
+   "t_range": [
+    "1/2500000",
+    "83/200"
+   ],
+   "intervals": 140,
+   "board_rects": 1,
+   "status": "NOT_DECIDED",
+   "nodes": 8244,
+   "leaves": 0,
+   "ang_splits": 4112,
+   "least_accepted_int": null,
+   "mass_scale": 281474976710656,
+   "failures": [
+    {
+     "ok": false,
+     "rc": 1,
+     "ang_depth": 2,
+     "failed_interval": [
+      "2573/6400",
+      "41251/102400"
+     ],
+     "n_unres": 4,
+     "nodes": 2061,
+     "leaves": 0,
+     "ang_splits": 1028
+    },
+    {
+     "ok": false,
+     "rc": 1,
+     "ang_depth": 2,
+     "failed_interval": [
+      "415/1024",
+      "41583/102400"
+     ],
+     "n_unres": 4,
+     "nodes": 2061,
+     "leaves": 0,
+     "ang_splits": 1028
+    },
+    {
+     "ok": false,
+     "rc": 1,
+     "ang_depth": 2,
+     "failed_interval": [
+      "5229/12800",
+      "8383/20480"
+     ],
+     "n_unres": 4,
+     "nodes": 2061,
+     "leaves": 0,
+     "ang_splits": 1028
+    },
+    {
+     "ok": false,
+     "rc": 1,
+     "ang_depth": 2,
+     "failed_interval": [
+      "10541/25600",
+      "42247/102400"
+     ],
+     "n_unres": 4,
+     "nodes": 2061,
+     "leaves": 0,
+     "ang_splits": 1028
+    }
+   ],
+   "wall_seconds": 0.1
+  }
+ }
+}

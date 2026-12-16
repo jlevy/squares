@@ -1,0 +1,403 @@
+{
+ "K8a": {
+  "what": "masses times 99/100, roots 0-3, zero leaf dropped",
+  "expect": "no root passes",
+  "all_pass": false,
+  "roots_passed": 0,
+  "roots": [
+   0,
+   3
+  ],
+  "side": "329000101/50000000",
+  "tight": false,
+  "cap_reduction": 0,
+  "mass_factor": "99/100",
+  "kernel_sha256": "d85431b61ec571cdd184acb0949b6fde2c1b874dbfb60a8984d44e20b5b138aa",
+  "per_root": [
+   [
+    0,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    1,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    2,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    3,
+    8,
+    null,
+    null,
+    null
+   ]
+  ],
+  "failed": [
+   {
+    "root": 0,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 4208 70 0 8",
+    "stderr": "unresolved angle 1645 536870236 536870236 bound 108451693936694",
+    "pass": false
+   },
+   {
+    "root": 1,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 1488 70 0 8",
+    "stderr": "unresolved angle 3280 539547454 539547454 bound 278883155125018",
+    "pass": false
+   },
+   {
+    "root": 2,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 864 70 0 8",
+    "stderr": "unresolved angle 3280 544862043 544862043 bound 278883382866844",
+    "pass": false
+   },
+   {
+    "root": 3,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 764 70 0 8",
+    "stderr": "unresolved angle 3280 550121757 550121757 bound 278883382866844",
+    "pass": false
+   }
+  ]
+ },
+ "K8b": {
+  "what": "board side L1 + 1/500 (329100101/50000000), roots 0-3, zero leaf dropped",
+  "expect": "no root passes",
+  "all_pass": false,
+  "roots_passed": 0,
+  "roots": [
+   0,
+   3
+  ],
+  "side": "329100101/50000000",
+  "tight": false,
+  "cap_reduction": 0,
+  "mass_factor": "1",
+  "kernel_sha256": "d85431b61ec571cdd184acb0949b6fde2c1b874dbfb60a8984d44e20b5b138aa",
+  "per_root": [
+   [
+    0,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    1,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    2,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    3,
+    8,
+    null,
+    null,
+    null
+   ]
+  ],
+  "failed": [
+   {
+    "root": 0,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 5592 70 0 8",
+    "stderr": "unresolved angle 1645 535796494 535796494 bound 0",
+    "pass": false
+   },
+   {
+    "root": 1,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 3420 70 0 8",
+    "stderr": "unresolved angle 3280 538473712 538473712 bound 108754386495282",
+    "pass": false
+   },
+   {
+    "root": 2,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 2028 70 0 8",
+    "stderr": "unresolved angle 3280 543788301 543788301 bound 159357079658078",
+    "pass": false
+   },
+   {
+    "root": 3,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 1908 70 0 8",
+    "stderr": "unresolved angle 3280 549048015 549048015 bound 159357079658078",
+    "pass": false
+   }
+  ]
+ },
+ "K8c": {
+  "what": "root 0 as upstream writes it, zero leaf kept, UBSan",
+  "expect": "root 0 does not pass at depth 8",
+  "all_pass": false,
+  "roots_passed": 0,
+  "roots": [
+   0,
+   0
+  ],
+  "side": "329000101/50000000",
+  "tight": false,
+  "cap_reduction": 0,
+  "mass_factor": "1",
+  "kernel_sha256": "d85431b61ec571cdd184acb0949b6fde2c1b874dbfb60a8984d44e20b5b138aa",
+  "per_root": [
+   [
+    0,
+    8,
+    null,
+    null,
+    null
+   ]
+  ],
+  "failed": [
+   {
+    "root": 0,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 4208 70 0 8",
+    "stderr": "unresolved angle 1644 536869827 536869827 bound 109547165592620",
+    "pass": false
+   }
+  ]
+ },
+ "K8d": {
+  "what": "cap reduced by 2^20 lattice units, roots 0-3",
+  "expect": "no root passes",
+  "all_pass": false,
+  "roots_passed": 0,
+  "roots": [
+   0,
+   3
+  ],
+  "side": "329000101/50000000",
+  "tight": true,
+  "cap_reduction": 1048576,
+  "mass_factor": "1",
+  "kernel_sha256": "aba2bf68899faa441cd11debe446b6e74951ebec6715eaaf4a3e21fe5996b276",
+  "per_root": [
+   [
+    0,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    1,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    2,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    3,
+    8,
+    null,
+    null,
+    null
+   ]
+  ],
+  "failed": [
+   {
+    "root": 0,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 6096 70 0 8",
+    "stderr": "unresolved angle 1645 536870236 536870236 bound 0",
+    "pass": false
+   },
+   {
+    "root": 1,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 3420 70 0 8",
+    "stderr": "unresolved angle 3280 539547454 539547454 bound 108754386495282",
+    "pass": false
+   },
+   {
+    "root": 2,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 2040 70 0 8",
+    "stderr": "unresolved angle 3280 544862043 544862043 bound 159357079658078",
+    "pass": false
+   },
+   {
+    "root": 3,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 71 0 1908 70 0 8",
+    "stderr": "unresolved angle 3280 550121757 550121757 bound 159357079658078",
+    "pass": false
+   }
+  ]
+ },
+ "K8e-2": {
+  "what": "cap reduced by 2 (the claim), roots 82-83",
+  "expect": "passes with the unit run's counts",
+  "all_pass": true,
+  "roots_passed": 2,
+  "roots": [
+   82,
+   83
+  ],
+  "side": "329000101/50000000",
+  "tight": true,
+  "cap_reduction": 2,
+  "mass_factor": "1",
+  "kernel_sha256": "b7a1cd3bf205dfd0b8fdf53b70bf9c14b486ffacf50af0f58e8b8a59fa6a3c81",
+  "per_root": [
+   [
+    82,
+    5,
+    62241,
+    34483,
+    281474978932231
+   ],
+   [
+    83,
+    5,
+    42877,
+    21466,
+    281475028187339
+   ]
+  ],
+  "failed": []
+ },
+ "K8e-3": {
+  "what": "cap reduced by 3, roots 82-83",
+  "expect": "no root passes: the cap is live",
+  "all_pass": false,
+  "roots_passed": 0,
+  "roots": [
+   82,
+   83
+  ],
+  "side": "329000101/50000000",
+  "tight": true,
+  "cap_reduction": 3,
+  "mass_factor": "1",
+  "kernel_sha256": "ef060450e89b0e3e8987f07ae20a46139c6a1d5a40086952c2964c3b84264f36",
+  "per_root": [
+   [
+    82,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    83,
+    8,
+    null,
+    null,
+    null
+   ]
+  ],
+  "failed": [
+   {
+    "root": 82,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 80 9 12480 70 0 8",
+    "stderr": "unresolved angle 3371 759202592 903421762 bound 278798728404880",
+    "pass": false
+   },
+   {
+    "root": 83,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 80 9 12492 70 0 8",
+    "stderr": "unresolved angle 1210 759253947 904820356 bound 278798728404880",
+    "pass": false
+   }
+  ]
+ },
+ "K8e-4": {
+  "what": "cap reduced by 4, roots 82-83",
+  "expect": "no root passes",
+  "all_pass": false,
+  "roots_passed": 0,
+  "roots": [
+   82,
+   83
+  ],
+  "side": "329000101/50000000",
+  "tight": true,
+  "cap_reduction": 4,
+  "mass_factor": "1",
+  "kernel_sha256": "4746d4eb1fba7b11e02a036fd54f83e680a9500873a4ae7e895e2c0f69a2f5c6",
+  "per_root": [
+   [
+    82,
+    8,
+    null,
+    null,
+    null
+   ],
+   [
+    83,
+    8,
+    null,
+    null,
+    null
+   ]
+  ],
+  "failed": [
+   {
+    "root": 82,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 89 17 13752 71 0 8",
+    "stderr": "unresolved angle 3280 759198941 902549015 bound 278798728404880",
+    "pass": false
+   },
+   {
+    "root": 83,
+    "depth": 8,
+    "returncode": 1,
+    "stdout": "UNDECIDED 85 14 13156 70 0 8",
+    "stderr": "unresolved angle 1129 759245788 903662706 bound 278798728404880",
+    "pass": false
+   }
+  ]
+ }
+}

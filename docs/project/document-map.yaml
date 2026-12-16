@@ -1777,6 +1777,18 @@ documents:
     role: review
     authority: record
     lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-16-bystrov-1293-s18-lean.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md
+    role: review
+    authority: record
+    lifecycle: retained
+  - path: docs/project/reviews/review-2026-12-16-wand125-1297-n11-lean-eight-layouts.md
+    role: review
+    authority: record
+    lifecycle: retained
 collections:
   - pattern: packing/contributors/people/*.md
     role: registry

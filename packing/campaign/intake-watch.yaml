@@ -3891,3 +3891,42 @@ repositories:
       with triage pending, the notes pointing at the reviews of 1114, 1277 and 1278,
       and its reads in this file). They extend one review document and its packet and
       register nothing. Main retains it. Nothing to import.
+  # The triage of issue 1293 on 16 December 2026, lane t1293 (think-4wm2). Its source,
+  # ViktorBystrov72/math, is cited by no record and so takes no read here.
+  - url: https://github.com/jlevy/squares
+    read_through: 2c49c014e211709782c6103d65a0bdf8de6cd447
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1292: the ten commits past the a377b57 read, the merges of #1291
+      (the first-pass stage 4 review of issue 1287, Gold14526's lower bounds at 18 and
+      19, made without the certificate, with its packet) and #1292 (issue
+      1290 entered with triage pending, the note of the entry for issue 1278 corrected
+      to name the third review pass, and two reads in this file). They add one review
+      document with its packet and register nothing. Main retains it. Nothing to
+      import.
+  # The triage of issue 1297 on 16 December 2026, lane t1297 (think-w8vj).
+  - url: https://github.com/wand125/square-packing
+    read_through: e2c24cabb4c599878e75315a4e96ab9d556e2cb8
+    read_on: '2026-12-16'
+    note: >-
+      One commit past the 3f2ad72 read, e2c24ca (13:35:54Z on 16 December), the head:
+      "Add a Lean proof of optimality and all eight layouts for eleven squares". It adds
+      lean/n11-four-sections/ (163 files, 2,155,436 bytes: 114 Lean proof modules and
+      seven audit inputs under Kit/, a toolchain file naming Lean v4.29.0-rc8 with a
+      Mathlib lockfile, PROOF.md, REPLAY.md and REFERENCES.md, build and axiom tables
+      under evidence/, three Python examples and seven figures) and changes no other
+      file, so no file a packet retains changes. It is the source of jlevy/squares#1297,
+      which result-requests.yaml enters with triage pending: a Lean 4 formalization of
+      the eleven-square optimum (T-060) and of its eight optimal layouts (T-112).
+      think-bx26 holds the import and the owner's questions and think-ngva the stage 4
+      review. Not imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: fd7daf2538bc1482f9cff8bb99dedff2696f12db
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1295: the four commits past the 2c49c01 read, the merge of #1295
+      and its three commits (issue 1293 entered with triage pending, the author's
+      comments of 16 December on issues 666, 1055, 1279 and 1290 read into their
+      entries, issue 1055 recorded as closed by its author, and one read in this
+      file). They change two campaign records and add one release record, and register
+      nothing. Main retains it. Nothing to import.

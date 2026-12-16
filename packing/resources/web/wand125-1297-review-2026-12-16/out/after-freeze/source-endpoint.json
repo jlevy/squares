@@ -1,0 +1,24 @@
+[
+ {
+  "id": "S11.Trial.Eleven: side p at the root of poly in (0.3657693, 0.3657694)",
+  "kind": "rational-function",
+  "gen_coeffs": [
+   5,
+   -10,
+   -2,
+   14,
+   12,
+   -6,
+   2,
+   2,
+   -1
+  ],
+  "gen_interval": [
+   "3657693/10000000",
+   "3657694/10000000"
+  ],
+  "num": "4 + 6*g",
+  "den": "1 + 2*g - g**2",
+  "expect": true
+ }
+]

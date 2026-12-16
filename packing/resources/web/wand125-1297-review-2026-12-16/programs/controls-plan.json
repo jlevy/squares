@@ -1,0 +1,28 @@
+{
+  "lane": "lane-r1297",
+  "issue": 1297,
+  "counts": [11],
+  "frozen_before_clone": true,
+  "synthetic_selftests": [
+    {"id": "K0a", "checker": "R1 endpoint", "description": "the record's u polynomial and T = (6u+4)/(1+2u-u^2): the resultant's degree-8 factor against S_MIN_POLY, irreducibility, one root in (3.877, 3.878)", "expected": "equal; irreducible; one root"},
+    {"id": "K0b", "checker": "R1 endpoint", "description": "a source T given as S_MIN_POLY with the constant term changed by one, same interval", "expected": "refused: not the record's T"},
+    {"id": "K0c", "checker": "R1 endpoint", "description": "a source T given as S_MIN_POLY with an isolating interval around a different real root", "expected": "refused: not the record's T"},
+    {"id": "K0d", "checker": "R1 endpoint", "description": "a source T given as the rational number that is T rounded to 30 digits (polynomial x - q)", "expected": "refused: not the record's T"},
+    {"id": "K0e", "checker": "R1 endpoint", "description": "a source T given in the equivalent form 2 + (2 + sin a)/(cos a + sin a) with u = tan(a/2), written as a rational function of u", "expected": "accepted: the same real number"},
+    {"id": "K0f", "checker": "R2 layouts", "description": "the project's exact Trump packing and its eight images: each verified exactly; pairwise different as unlabelled layouts", "expected": "eight valid, eight distinct"},
+    {"id": "K0g", "checker": "R2 layouts", "description": "an image with its tiles permuted and each tile's corners cyclically shifted (relabelling and quarter-turn reparametrization)", "expected": "the same unlabelled layout"},
+    {"id": "K0h", "checker": "R2 layouts", "description": "an image with one tilted tile translated by 10^-9 along x", "expected": "not one of the eight; and the exact verifier's verdict on it is recorded"},
+    {"id": "K0i", "checker": "R2 layouts", "description": "a candidate list of eight in which one image is replaced by a duplicate of another", "expected": "refused: seven distinct layouts, one image missing"},
+    {"id": "K0j", "checker": "R2 layouts", "description": "the registered witness W-known-best-n011 against the eight images at tolerance 10^-30", "expected": "within tolerance of exactly one image, which is named"},
+    {"id": "K0k", "checker": "R3 scanner", "description": "a synthetic Lean file carrying each B1 token once in code", "expected": "each counted once"},
+    {"id": "K0l", "checker": "R3 scanner", "description": "a synthetic Lean file carrying each B1 token only inside line comments, nested block comments and string literals", "expected": "none counted"}
+  ],
+  "subject_controls": [
+    {"id": "K1_T_transcription", "target": "R1 on the source's definition of T", "perturbation": "none, then the source's own polynomial or closed form with one coefficient changed by one", "expected": "accepted, then refused"},
+    {"id": "K2_layout_transcription", "target": "R2 on the source's layouts", "perturbation": "none, then one transcribed tile moved by 10^-9", "expected": "set equality with the eight images, then refused"},
+    {"id": "K3_statement_mutants", "target": "reading (and the build, if one runs)", "perturbation": "three mutants of the formal statement are written down and it is said, for each, which definition or lemma of the source refuses it: (i) tiles restricted to a common angle, (ii) disjoint closed tiles in place of disjoint interiors, (iii) T replaced by T - 10^-9", "expected": "each mutant is a different statement from the one proved; if a build runs, a mutant of the final theorem's statement with T replaced by a smaller rational is submitted to Lean and must fail"},
+    {"id": "K4_closure_against_order", "target": "devtools.lean_closure on the named modules", "perturbation": "none", "expected": "the closure's module list equals the source's Kit/ORDER.tsv (114 files, 6,819 lines as the issue states); any difference is reported"},
+    {"id": "K5_axiom_receipt", "target": "the source's evidence/axioms.tsv", "perturbation": "none", "expected": "every row names only propext, Classical.choice, Quot.sound; the rows include the three theorems the issue names; a missing theorem is reported"}
+  ],
+  "agreement": "R1 accepts the source's T as the record's T; R2 finds the source's layouts equal to the eight images of the project's exact Trump packing; the closure has no escape token and matches the source's own module list"
+}

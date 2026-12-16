@@ -1,0 +1,20 @@
+{
+ "least_distance_of_any_row_to_the_frame_boundary": "423089299071/1000000000000",
+ "board_margin_beyond_frame": "101/100000000",
+ "K7b_dropped_row": 143,
+ "K7b_dropped_row_mass": "225596257421/250000000000",
+ "K7b": {
+  "status": "REFUSED",
+  "vertices": 17816841,
+  "float_min": 0.7746697622533851,
+  "below_threshold": 45087,
+  "exact_evaluations": 1,
+  "exact_min_at_evaluated": "39885972207243872308351513986601686415157020485571220944404661/51487710184043042696775308264854394655479914338123300000000000",
+  "exact_min_minus_one": -0.22533023774661387,
+  "argmin": [
+   "279000101/100000000",
+   "279000101/100000000"
+  ],
+  "min_group_truncated": false
+ }
+}

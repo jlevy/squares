@@ -1,0 +1,13 @@
+{
+ "program": "r1286_decide.py --mode unit --workers 4 (the 1246 packet's first-party decider, unchanged)",
+ "side": "329000101/50000000",
+ "t_range": [
+  "1/2500000",
+  "83/200"
+ ],
+ "status": "UNDECIDED",
+ "reason": "stopped by the 30-minute wall cap of the frozen plan before any worker returned; no result was written",
+ "wall_seconds": 1800,
+ "cpu_seconds_received": 3950,
+ "note": "the host was shared with another lane's four workers, so each of the four workers received about 16.5 CPU-minutes; the shrunk mode, which demands at least as much, was then not run"
+}
