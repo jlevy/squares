@@ -1,0 +1,298 @@
+{
+ "traces": 276,
+ "traces_claiming_impossible": 169,
+ "of_which_mask_only": 45,
+ "traces_ending_in_enclosures_or_rows": 107,
+ "header_listing_sha256": "05920042534014a6e06cfe0410aa4d0922cebab9053beca699888db9b67bd4dc",
+ "tolerance": 1e-09,
+ "packings": {
+  "construction.json": [
+   {
+    "symmetry": {
+     "swap": 0,
+     "flipX": 0,
+     "flipY": 0
+    },
+    "unowned_marks": [
+     4,
+     10,
+     16
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": [
+     "Leaf53_95.p18",
+     "Seed53Tight.p18"
+    ]
+   },
+   {
+    "symmetry": {
+     "swap": 0,
+     "flipX": 0,
+     "flipY": 1
+    },
+    "unowned_marks": [
+     5,
+     10,
+     15
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 0,
+     "flipX": 1,
+     "flipY": 0
+    },
+    "unowned_marks": [
+     5,
+     10,
+     15
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 0,
+     "flipX": 1,
+     "flipY": 1
+    },
+    "unowned_marks": [
+     4,
+     10,
+     16
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": [
+     "Leaf53_95.p18",
+     "Seed53Tight.p18"
+    ]
+   },
+   {
+    "symmetry": {
+     "swap": 1,
+     "flipX": 0,
+     "flipY": 0
+    },
+    "unowned_marks": [
+     4,
+     10,
+     16
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 1,
+     "flipX": 0,
+     "flipY": 1
+    },
+    "unowned_marks": [
+     5,
+     10,
+     15
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 1,
+     "flipX": 1,
+     "flipY": 0
+    },
+    "unowned_marks": [
+     5,
+     10,
+     15
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 1,
+     "flipX": 1,
+     "flipY": 1
+    },
+    "unowned_marks": [
+     4,
+     10,
+     16
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   }
+  ],
+  "six-tilt.json": [
+   {
+    "symmetry": {
+     "swap": 0,
+     "flipX": 0,
+     "flipY": 0
+    },
+    "unowned_marks": [
+     4,
+     10,
+     16
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": [
+     "Leaf53_0.p18"
+    ]
+   },
+   {
+    "symmetry": {
+     "swap": 0,
+     "flipX": 0,
+     "flipY": 1
+    },
+    "unowned_marks": [
+     5,
+     10,
+     15
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 0,
+     "flipX": 1,
+     "flipY": 0
+    },
+    "unowned_marks": [
+     5,
+     10,
+     15
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 0,
+     "flipX": 1,
+     "flipY": 1
+    },
+    "unowned_marks": [
+     4,
+     10,
+     16
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": [
+     "Leaf53_0.p18"
+    ]
+   },
+   {
+    "symmetry": {
+     "swap": 1,
+     "flipX": 0,
+     "flipY": 0
+    },
+    "unowned_marks": [
+     4,
+     10,
+     16
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 1,
+     "flipX": 0,
+     "flipY": 1
+    },
+    "unowned_marks": [
+     5,
+     10,
+     15
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 1,
+     "flipX": 1,
+     "flipY": 0
+    },
+    "unowned_marks": [
+     5,
+     10,
+     15
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   },
+   {
+    "symmetry": {
+     "swap": 1,
+     "flipX": 1,
+     "flipY": 1
+    },
+    "unowned_marks": [
+     4,
+     10,
+     16
+    ],
+    "tiles_with_tied_nearest_marks": 0,
+    "marks_owned_by_two_tiles": [],
+    "greatest_owner_distance": 0.440460648,
+    "impossible_traces_it_is_an_instance_of": [],
+    "other_traces_it_is_an_instance_of": []
+   }
+  ]
+ },
+ "instances_of_impossible_traces": 0,
+ "pass": true
+}

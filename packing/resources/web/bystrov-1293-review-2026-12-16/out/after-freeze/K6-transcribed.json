@@ -1,0 +1,13 @@
+{
+ "admissible_at_side": true,
+ "admissible_with_side_lowered": false,
+ "largest_common_area": "2.000E-119",
+ "nudge": "1/1000000000000000000000000000000",
+ "precision_digits": 120,
+ "shrink": "1/1000000000000000000000000000000",
+ "squares_with_a_free_inward_move": [
+  1,
+  10
+ ],
+ "threshold": "1e-90"
+}

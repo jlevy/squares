@@ -1,0 +1,11 @@
+{
+ "export_file_path": "$S/r1293/nanoda/support.export",
+ "use_stdin": false,
+ "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "unpermitted_axiom_hard_error": true,
+ "nat_extension": true,
+ "string_extension": true,
+ "pp_declars": ["ConjectureLab.Pack18.checked_class", "ConjectureLab.Pack18.Block.complete", "ConjectureLab.Pack18.Clip.exclude_many", "ConjectureLab.Pack18.Excluded", "ConjectureLab.Pack18.Clip.Impossible"],
+ "pp_to_stdout": true,
+ "print_success_message": true
+}

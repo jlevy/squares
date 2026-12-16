@@ -1,0 +1,104 @@
+{
+ "K0a": {
+  "counts": {
+   "#eval": 1,
+   "+native": 1,
+   "admit": 1,
+   "axiom": 1,
+   "csimp": 1,
+   "declare_syntax_cat": 1,
+   "elab": 1,
+   "extern": 1,
+   "implemented_by": 1,
+   "initialize": 1,
+   "macro": 1,
+   "native_decide": 1,
+   "notation": 1,
+   "ofReduceBool": 1,
+   "opaque": 1,
+   "partial": 1,
+   "reduceBool": 1,
+   "run_cmd": 1,
+   "run_elab": 1,
+   "skipKernelTC": 1,
+   "sorry": 1,
+   "syntax": 1,
+   "trustCompiler": 1,
+   "unsafe": 1
+  },
+  "pass": true,
+  "set_options": [
+   [
+    "debug.skipKernelTC",
+    "true"
+   ]
+  ]
+ },
+ "K0b": {
+  "counts": {
+   "#eval": 0,
+   "+native": 0,
+   "admit": 0,
+   "axiom": 0,
+   "csimp": 0,
+   "declare_syntax_cat": 0,
+   "elab": 0,
+   "extern": 0,
+   "implemented_by": 0,
+   "initialize": 0,
+   "macro": 0,
+   "native_decide": 0,
+   "notation": 0,
+   "ofReduceBool": 0,
+   "opaque": 0,
+   "partial": 0,
+   "reduceBool": 0,
+   "run_cmd": 0,
+   "run_elab": 0,
+   "skipKernelTC": 0,
+   "sorry": 0,
+   "syntax": 0,
+   "trustCompiler": 0,
+   "unsafe": 0
+  },
+  "pass": true
+ },
+ "K0c": {
+  "all_modules": 3,
+  "all_sorry": 1,
+  "closure_modules": 2,
+  "external": {
+   "Mathlib": 1,
+   "Std": 1
+  },
+  "missing": {
+   "P.Gone": 1
+  },
+  "pass": true
+ },
+ "K0d": {
+  "at_5": true,
+  "below_5": false,
+  "below_5_problems": 2,
+  "pairs": 153,
+  "pass": true
+ },
+ "K0e": {
+  "contact_accepted": true,
+  "contacts": 2,
+  "corner_overlap_accepted": false,
+  "edge_overlap_accepted": false,
+  "pass": true
+ },
+ "K0f": {
+  "non_unit_accepted": false,
+  "pass": true,
+  "unit_in_Q_sqrt7_accepted": true
+ },
+ "K0g": {
+  "cases": 17,
+  "disagreements": [],
+  "pass": true
+ },
+ "all_pass": true
+}
