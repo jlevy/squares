@@ -5,13 +5,13 @@ title: "Import Joost de Winter: six upper bounds below the houses at n = 127, 23
 kind: task
 status: open
 priority: 2
-version: 3
+version: 4
 labels:
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T08:01:44.766Z
-updated_at: 2026-12-16T10:02:48.862Z
+updated_at: 2026-12-16T10:03:07.488Z
 ---
 Issue 1277 (account JoostdeWinter, opened 2026-12-16T07:10:05Z, no comments at triage): "Smaller certified upper bounds for n = 127, 232, 271, 304, 306 and 308". Source JoostdeWinter/square-packing at 15f6f778e136d1398b9eceb394fc1aceb8857836 (committed 2026-12-16T07:09:22Z, one commit past 56662d3), folder under325_dec16, 148 files, plus two lines of the root README.md; root LICENSE is MIT, the folder also carries Evan Daniel's MIT notice, this project's licence, and CC BY 4.0, CC BY-SA 4.0 and Apache-2.0 texts for inputs (credits/SOURCES.md). The head moved to 5a3ea6f (n = 735, 912, 973, 978) at 07:58:30Z; this bead does not cover that commit.
 
@@ -31,5 +31,14 @@ Open, for the owner or the import, not decided here:
 
 ## Notes
 
-2026-12-16 (lane rec1216, think-xyjd, records pass): the sweep read this bead's description as a wait on think-1clz, the triage lane, which closed when pull request 1280 merged. The triage entry is on main. The stage 4 review of issue 1277 is also on main (pull request 1282, docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md): all six witnesses at 15f6f778 accepted by two exact routes, each side below the register's verified bound and below the standing house at first contact. Nothing is retained or registered yet. Open for the project owner, from that review: the dispositions at 304 and 306, credit at 304, 306 and 308 and for the finder, the CC BY-SA 4.0 statement on the 304 layout, and registration and significance. The import itself has no bead or pull request in its way.
+## 2026-12-16 (triage, lane t1277)
+
+- Author's comment of 08:04:11Z (issuecomment-7763547129), read into the entry (read_through moved): the 304 packing ties one samanyu1808 published on Kaggle on 15 December (notebook sis-submit v2, 18:11 UTC, side 17.920671785993; listed in goodpjw2008's Union and Register dataset from version 179, 18:59 UTC); this request's side is shorter by about 8e-10; he asks to credit 304 to samanyu1808 and remove it from the request. 127, 232, 271 and 308 stand; he offers to drop 306 (gain 6.7e-8) "if that is simpler".
+- Source head 3304698 (08:08:02Z) deletes the 304 certificate, witness, method folder and rows from under325_dec16 (127 files remain); the five other certificates and witnesses are unchanged from 15f6f77, which still holds the 304 files. The same two later commits add n735_n912_n978/, owned by think-8f45.
+- Added to the open questions, undecided: (7) 304: whether anything is recorded, for whom (the author's 8e-10 refinement, samanyu1808's public packing, or neither), and from which source; samanyu1808's Kaggle files were not fetched. (8) 306: keep or drop, given the author leaves it to the project and option D's measure is not yet taken.
+- The entry keeps all six result keys queued under this bead; the keys for 304 and 306 say what the comment asks. Issue labelled `intake`; no case label exists for these counts.
+
+## 2026-12-16 (records pass, lane rec1216)
+
+the sweep read this bead's description as a wait on think-1clz, the triage lane, which closed when pull request 1280 merged. The triage entry is on main. The stage 4 review of issue 1277 is also on main (pull request 1282, docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md): all six witnesses at 15f6f778 accepted by two exact routes, each side below the register's verified bound and below the standing house at first contact. Nothing is retained or registered yet. Open for the project owner, from that review: the dispositions at 304 and 306, credit at 304, 306 and 308 and for the finder, the CC BY-SA 4.0 statement on the 304 layout, and registration and significance. The import itself has no bead or pull request in its way.
 blocked_on: none
