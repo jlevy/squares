@@ -1,0 +1,1300 @@
+{
+ "side": "329000101/50000000",
+ "poses": 258,
+ "below_one": 0,
+ "least_shrunk_capture_minus_one": 3.713065218142848e-05,
+ "least_pose": "wall t=0 y=1",
+ "wall_seconds": 8.9,
+ "rows": [
+  {
+   "pose": "wall t=0 y=0",
+   "t": "0",
+   "shrunk_capture_minus_one": 0.024419968091211174
+  },
+  {
+   "pose": "wall t=0 y=1",
+   "t": "0",
+   "shrunk_capture_minus_one": 3.713065218142848e-05
+  },
+  {
+   "pose": "wall t=0 y=1/3",
+   "t": "0",
+   "shrunk_capture_minus_one": 0.0763638898662599
+  },
+  {
+   "pose": "wall t=0 y=7/11",
+   "t": "0",
+   "shrunk_capture_minus_one": 0.0005327511927600204
+  },
+  {
+   "pose": "wall t=0 y=-1/2",
+   "t": "0",
+   "shrunk_capture_minus_one": 0.05755325631425821
+  },
+  {
+   "pose": "axis-argmin t=0",
+   "t": "0",
+   "shrunk_capture_minus_one": 3.713065218142848e-05
+  },
+  {
+   "pose": "wall t=1/1000000000 y=0",
+   "t": "1/1000000000",
+   "shrunk_capture_minus_one": 0.02442015338139308
+  },
+  {
+   "pose": "wall t=1/1000000000 y=1",
+   "t": "1/1000000000",
+   "shrunk_capture_minus_one": 3.788461509732704e-05
+  },
+  {
+   "pose": "wall t=1/1000000000 y=1/3",
+   "t": "1/1000000000",
+   "shrunk_capture_minus_one": 0.076364116674874
+  },
+  {
+   "pose": "wall t=1/1000000000 y=7/11",
+   "t": "1/1000000000",
+   "shrunk_capture_minus_one": 0.0005328483269829991
+  },
+  {
+   "pose": "wall t=1/1000000000 y=-1/2",
+   "t": "1/1000000000",
+   "shrunk_capture_minus_one": 0.0575534865175362
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/1000000000",
+   "t": "1/1000000000",
+   "shrunk_capture_minus_one": 3.788461509732704e-05
+  },
+  {
+   "pose": "wall t=1/100000000 y=0",
+   "t": "1/100000000",
+   "shrunk_capture_minus_one": 0.02442182099297799
+  },
+  {
+   "pose": "wall t=1/100000000 y=1",
+   "t": "1/100000000",
+   "shrunk_capture_minus_one": 4.467028134041416e-05
+  },
+  {
+   "pose": "wall t=1/100000000 y=1/3",
+   "t": "1/100000000",
+   "shrunk_capture_minus_one": 0.07636615795223052
+  },
+  {
+   "pose": "wall t=1/100000000 y=7/11",
+   "t": "1/100000000",
+   "shrunk_capture_minus_one": 0.0005337225350200602
+  },
+  {
+   "pose": "wall t=1/100000000 y=-1/2",
+   "t": "1/100000000",
+   "shrunk_capture_minus_one": 0.05755555834701442
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/100000000",
+   "t": "1/100000000",
+   "shrunk_capture_minus_one": 4.467028134041416e-05
+  },
+  {
+   "pose": "wall t=1/20000000 y=0",
+   "t": "1/20000000",
+   "shrunk_capture_minus_one": 0.02442923259888427
+  },
+  {
+   "pose": "wall t=1/20000000 y=1",
+   "t": "1/20000000",
+   "shrunk_capture_minus_one": 7.48287979763595e-05
+  },
+  {
+   "pose": "wall t=1/20000000 y=1/3",
+   "t": "1/20000000",
+   "shrunk_capture_minus_one": 0.0763752302923291
+  },
+  {
+   "pose": "wall t=1/20000000 y=7/11",
+   "t": "1/20000000",
+   "shrunk_capture_minus_one": 0.0005376079047325136
+  },
+  {
+   "pose": "wall t=1/20000000 y=-1/2",
+   "t": "1/20000000",
+   "shrunk_capture_minus_one": 0.05756476647751198
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/20000000",
+   "t": "1/20000000",
+   "shrunk_capture_minus_one": 7.48287979763595e-05
+  },
+  {
+   "pose": "wall t=1/10000000 y=0",
+   "t": "1/10000000",
+   "shrunk_capture_minus_one": 0.024438497103654904
+  },
+  {
+   "pose": "wall t=1/10000000 y=1",
+   "t": "1/10000000",
+   "shrunk_capture_minus_one": 0.00011252694377129676
+  },
+  {
+   "pose": "wall t=1/10000000 y=1/3",
+   "t": "1/10000000",
+   "shrunk_capture_minus_one": 0.07638657070893864
+  },
+  {
+   "pose": "wall t=1/10000000 y=7/11",
+   "t": "1/10000000",
+   "shrunk_capture_minus_one": 0.0005424646183857424
+  },
+  {
+   "pose": "wall t=1/10000000 y=-1/2",
+   "t": "1/10000000",
+   "shrunk_capture_minus_one": 0.057576276639447574
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/10000000",
+   "t": "1/10000000",
+   "shrunk_capture_minus_one": 0.00011252694377129676
+  },
+  {
+   "pose": "wall t=1/5000000 y=0",
+   "t": "1/5000000",
+   "shrunk_capture_minus_one": 0.024457026104488785
+  },
+  {
+   "pose": "wall t=1/5000000 y=1",
+   "t": "1/5000000",
+   "shrunk_capture_minus_one": 0.0001879232353611877
+  },
+  {
+   "pose": "wall t=1/5000000 y=1/3",
+   "t": "1/5000000",
+   "shrunk_capture_minus_one": 0.07640925151377885
+  },
+  {
+   "pose": "wall t=1/5000000 y=7/11",
+   "t": "1/5000000",
+   "shrunk_capture_minus_one": 0.0005521780507344048
+  },
+  {
+   "pose": "wall t=1/5000000 y=-1/2",
+   "t": "1/5000000",
+   "shrunk_capture_minus_one": 0.05759929695936427
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/5000000",
+   "t": "1/5000000",
+   "shrunk_capture_minus_one": 0.0001879232353611877
+  },
+  {
+   "pose": "wall t=1/2500000 y=0",
+   "t": "1/2500000",
+   "shrunk_capture_minus_one": 0.02449408407132702
+  },
+  {
+   "pose": "wall t=1/2500000 y=1",
+   "t": "1/2500000",
+   "shrunk_capture_minus_one": 0.00033871281822580056
+  },
+  {
+   "pose": "wall t=1/2500000 y=1/3",
+   "t": "1/2500000",
+   "shrunk_capture_minus_one": 0.07645461300994377
+  },
+  {
+   "pose": "wall t=1/2500000 y=7/11",
+   "t": "1/2500000",
+   "shrunk_capture_minus_one": 0.0005716049356005323
+  },
+  {
+   "pose": "wall t=1/2500000 y=-1/2",
+   "t": "1/2500000",
+   "shrunk_capture_minus_one": 0.057645337583379634
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/2500000",
+   "t": "1/2500000",
+   "shrunk_capture_minus_one": 0.00033871281822580056
+  },
+  {
+   "pose": "wall t=1/1000000 y=0",
+   "t": "1/1000000",
+   "shrunk_capture_minus_one": 0.024534871747528216
+  },
+  {
+   "pose": "wall t=1/1000000 y=1",
+   "t": "1/1000000",
+   "shrunk_capture_minus_one": 0.00046914743482056806
+  },
+  {
+   "pose": "wall t=1/1000000 y=1/3",
+   "t": "1/1000000",
+   "shrunk_capture_minus_one": 0.07649669229597633
+  },
+  {
+   "pose": "wall t=1/1000000 y=7/11",
+   "t": "1/1000000",
+   "shrunk_capture_minus_one": 0.0006298857515490052
+  },
+  {
+   "pose": "wall t=1/1000000 y=-1/2",
+   "t": "1/1000000",
+   "shrunk_capture_minus_one": 0.057774864313897806
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/1000000",
+   "t": "1/1000000",
+   "shrunk_capture_minus_one": 0.00046914743482056806
+  },
+  {
+   "pose": "wall t=1/100000 y=0",
+   "t": "1/100000",
+   "shrunk_capture_minus_one": 0.024599532878228546
+  },
+  {
+   "pose": "wall t=1/100000 y=1",
+   "t": "1/100000",
+   "shrunk_capture_minus_one": 0.0005678423368251474
+  },
+  {
+   "pose": "wall t=1/100000 y=1/3",
+   "t": "1/100000",
+   "shrunk_capture_minus_one": 0.07654479853589868
+  },
+  {
+   "pose": "wall t=1/100000 y=7/11",
+   "t": "1/100000",
+   "shrunk_capture_minus_one": 0.0007859183523299488
+  },
+  {
+   "pose": "wall t=1/100000 y=-1/2",
+   "t": "1/100000",
+   "shrunk_capture_minus_one": 0.05782124732056656
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/100000",
+   "t": "1/100000",
+   "shrunk_capture_minus_one": 0.0005678423368251474
+  },
+  {
+   "pose": "wall t=1/10000 y=0",
+   "t": "1/10000",
+   "shrunk_capture_minus_one": 0.024634720282394072
+  },
+  {
+   "pose": "wall t=1/10000 y=1",
+   "t": "1/10000",
+   "shrunk_capture_minus_one": 0.0006232069062133524
+  },
+  {
+   "pose": "wall t=1/10000 y=1/3",
+   "t": "1/10000",
+   "shrunk_capture_minus_one": 0.07664140268758186
+  },
+  {
+   "pose": "wall t=1/10000 y=7/11",
+   "t": "1/10000",
+   "shrunk_capture_minus_one": 0.000800000000125
+  },
+  {
+   "pose": "wall t=1/10000 y=-1/2",
+   "t": "1/10000",
+   "shrunk_capture_minus_one": 0.05782793145050357
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/10000",
+   "t": "1/10000",
+   "shrunk_capture_minus_one": 0.0006232069062133524
+  },
+  {
+   "pose": "wall t=1/1000 y=0",
+   "t": "1/1000",
+   "shrunk_capture_minus_one": 0.024636040801292284
+  },
+  {
+   "pose": "wall t=1/1000 y=1",
+   "t": "1/1000",
+   "shrunk_capture_minus_one": 0.00079999999975
+  },
+  {
+   "pose": "wall t=1/1000 y=1/3",
+   "t": "1/1000",
+   "shrunk_capture_minus_one": 0.07686329115712383
+  },
+  {
+   "pose": "wall t=1/1000 y=7/11",
+   "t": "1/1000",
+   "shrunk_capture_minus_one": 0.000800000000125
+  },
+  {
+   "pose": "wall t=1/1000 y=-1/2",
+   "t": "1/1000",
+   "shrunk_capture_minus_one": 0.057885883115479576
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/1000",
+   "t": "1/1000",
+   "shrunk_capture_minus_one": 0.00079999999975
+  },
+  {
+   "pose": "wall t=1/100 y=0",
+   "t": "1/100",
+   "shrunk_capture_minus_one": 0.025042054717944715
+  },
+  {
+   "pose": "wall t=1/100 y=1",
+   "t": "1/100",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=1/100 y=1/3",
+   "t": "1/100",
+   "shrunk_capture_minus_one": 0.0787885750866628
+  },
+  {
+   "pose": "wall t=1/100 y=7/11",
+   "t": "1/100",
+   "shrunk_capture_minus_one": 0.000800000000125
+  },
+  {
+   "pose": "wall t=1/100 y=-1/2",
+   "t": "1/100",
+   "shrunk_capture_minus_one": 0.05824051176474768
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/100",
+   "t": "1/100",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=1/20 y=0",
+   "t": "1/20",
+   "shrunk_capture_minus_one": 0.013505136314872927
+  },
+  {
+   "pose": "wall t=1/20 y=1",
+   "t": "1/20",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=1/20 y=1/3",
+   "t": "1/20",
+   "shrunk_capture_minus_one": 0.06013057309861268
+  },
+  {
+   "pose": "wall t=1/20 y=7/11",
+   "t": "1/20",
+   "shrunk_capture_minus_one": 0.000800000000125
+  },
+  {
+   "pose": "wall t=1/20 y=-1/2",
+   "t": "1/20",
+   "shrunk_capture_minus_one": 0.04429016819386297
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/20",
+   "t": "1/20",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=1/10 y=0",
+   "t": "1/10",
+   "shrunk_capture_minus_one": 0.01202628604870533
+  },
+  {
+   "pose": "wall t=1/10 y=1",
+   "t": "1/10",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=1/10 y=1/3",
+   "t": "1/10",
+   "shrunk_capture_minus_one": 0.04149552573887356
+  },
+  {
+   "pose": "wall t=1/10 y=7/11",
+   "t": "1/10",
+   "shrunk_capture_minus_one": 0.0014240799381546997
+  },
+  {
+   "pose": "wall t=1/10 y=-1/2",
+   "t": "1/10",
+   "shrunk_capture_minus_one": 0.02997874803565061
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/10",
+   "t": "1/10",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=1/5 y=0",
+   "t": "1/5",
+   "shrunk_capture_minus_one": 0.02329121473632614
+  },
+  {
+   "pose": "wall t=1/5 y=1",
+   "t": "1/5",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=1/5 y=1/3",
+   "t": "1/5",
+   "shrunk_capture_minus_one": 0.04475021336443792
+  },
+  {
+   "pose": "wall t=1/5 y=7/11",
+   "t": "1/5",
+   "shrunk_capture_minus_one": 0.011575160365147637
+  },
+  {
+   "pose": "wall t=1/5 y=-1/2",
+   "t": "1/5",
+   "shrunk_capture_minus_one": 0.008959011129708924
+  },
+  {
+   "pose": "axis-argmin-clamped t=1/5",
+   "t": "1/5",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=3/10 y=0",
+   "t": "3/10",
+   "shrunk_capture_minus_one": 0.038456972038113275
+  },
+  {
+   "pose": "wall t=3/10 y=1",
+   "t": "3/10",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=3/10 y=1/3",
+   "t": "3/10",
+   "shrunk_capture_minus_one": 0.011715100463624112
+  },
+  {
+   "pose": "wall t=3/10 y=7/11",
+   "t": "3/10",
+   "shrunk_capture_minus_one": 0.06421035239765566
+  },
+  {
+   "pose": "wall t=3/10 y=-1/2",
+   "t": "3/10",
+   "shrunk_capture_minus_one": 0.010574909001211332
+  },
+  {
+   "pose": "axis-argmin-clamped t=3/10",
+   "t": "3/10",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=2/5 y=0",
+   "t": "2/5",
+   "shrunk_capture_minus_one": 0.002704737778667755
+  },
+  {
+   "pose": "wall t=2/5 y=1",
+   "t": "2/5",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=2/5 y=1/3",
+   "t": "2/5",
+   "shrunk_capture_minus_one": 0.01809289783211003
+  },
+  {
+   "pose": "wall t=2/5 y=7/11",
+   "t": "2/5",
+   "shrunk_capture_minus_one": 0.06295727727184991
+  },
+  {
+   "pose": "wall t=2/5 y=-1/2",
+   "t": "2/5",
+   "shrunk_capture_minus_one": 0.03293678132527691
+  },
+  {
+   "pose": "axis-argmin-clamped t=2/5",
+   "t": "2/5",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=207/500 y=0",
+   "t": "207/500",
+   "shrunk_capture_minus_one": 0.001542759205778276
+  },
+  {
+   "pose": "wall t=207/500 y=1",
+   "t": "207/500",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "wall t=207/500 y=1/3",
+   "t": "207/500",
+   "shrunk_capture_minus_one": 0.018330127886845807
+  },
+  {
+   "pose": "wall t=207/500 y=7/11",
+   "t": "207/500",
+   "shrunk_capture_minus_one": 0.052618218607614786
+  },
+  {
+   "pose": "wall t=207/500 y=-1/2",
+   "t": "207/500",
+   "shrunk_capture_minus_one": 0.04046682253614516
+  },
+  {
+   "pose": "axis-argmin-clamped t=207/500",
+   "t": "207/500",
+   "shrunk_capture_minus_one": 0.000800817274
+  },
+  {
+   "pose": "random 0",
+   "t": "17969413/100000000",
+   "shrunk_capture_minus_one": 0.004008583751522137
+  },
+  {
+   "pose": "random 1",
+   "t": "285961917/1000000000",
+   "shrunk_capture_minus_one": 0.2008368306829412
+  },
+  {
+   "pose": "random 2",
+   "t": "178036571/500000000",
+   "shrunk_capture_minus_one": 0.046849937308341236
+  },
+  {
+   "pose": "random 3",
+   "t": "64747663/250000000",
+   "shrunk_capture_minus_one": 0.29867560944153515
+  },
+  {
+   "pose": "random 4",
+   "t": "31005773/250000000",
+   "shrunk_capture_minus_one": 0.18171348686726815
+  },
+  {
+   "pose": "random 5",
+   "t": "28431187/200000000",
+   "shrunk_capture_minus_one": 0.11710150736579601
+  },
+  {
+   "pose": "random 6",
+   "t": "17815707/62500000",
+   "shrunk_capture_minus_one": 0.30838446171577816
+  },
+  {
+   "pose": "random 7",
+   "t": "525782/1953125",
+   "shrunk_capture_minus_one": 0.05459533664886621
+  },
+  {
+   "pose": "random 8",
+   "t": "28843481/250000000",
+   "shrunk_capture_minus_one": 0.21415205280090846
+  },
+  {
+   "pose": "random 9",
+   "t": "1644113/250000000",
+   "shrunk_capture_minus_one": 0.29147557434816035
+  },
+  {
+   "pose": "random 10",
+   "t": "26607687/125000000",
+   "shrunk_capture_minus_one": 0.07192046933526777
+  },
+  {
+   "pose": "random 11",
+   "t": "53853979/200000000",
+   "shrunk_capture_minus_one": 0.1787522650554699
+  },
+  {
+   "pose": "random 12",
+   "t": "29068449/200000000",
+   "shrunk_capture_minus_one": 0.32884103111928775
+  },
+  {
+   "pose": "random 13",
+   "t": "20217687/500000000",
+   "shrunk_capture_minus_one": 0.0027241562265224325
+  },
+  {
+   "pose": "random 14",
+   "t": "372704361/1000000000",
+   "shrunk_capture_minus_one": 0.4997371593219014
+  },
+  {
+   "pose": "random 15",
+   "t": "327847/1562500",
+   "shrunk_capture_minus_one": 0.029897238849829276
+  },
+  {
+   "pose": "random 16",
+   "t": "19367487/62500000",
+   "shrunk_capture_minus_one": 0.071235457606009
+  },
+  {
+   "pose": "random 17",
+   "t": "2186611/40000000",
+   "shrunk_capture_minus_one": 0.00308037606070814
+  },
+  {
+   "pose": "random 18",
+   "t": "124754769/1000000000",
+   "shrunk_capture_minus_one": 0.10143207238447322
+  },
+  {
+   "pose": "random 19",
+   "t": "34818893/125000000",
+   "shrunk_capture_minus_one": 0.2597287395828945
+  },
+  {
+   "pose": "random 20",
+   "t": "378301347/1000000000",
+   "shrunk_capture_minus_one": 0.10062877141068091
+  },
+  {
+   "pose": "random 21",
+   "t": "62385499/500000000",
+   "shrunk_capture_minus_one": 0.16846971107010839
+  },
+  {
+   "pose": "random 22",
+   "t": "244431257/1000000000",
+   "shrunk_capture_minus_one": 0.09927327618407797
+  },
+  {
+   "pose": "random 23",
+   "t": "73867/31250000",
+   "shrunk_capture_minus_one": 0.8805038356542868
+  },
+  {
+   "pose": "random 24",
+   "t": "264846079/1000000000",
+   "shrunk_capture_minus_one": 0.091411354079799
+  },
+  {
+   "pose": "random 25",
+   "t": "27093547/1000000000",
+   "shrunk_capture_minus_one": 0.12321091909241025
+  },
+  {
+   "pose": "random 26",
+   "t": "6027553/62500000",
+   "shrunk_capture_minus_one": 0.394042746480969
+  },
+  {
+   "pose": "random 27",
+   "t": "70990953/1000000000",
+   "shrunk_capture_minus_one": 0.06062936828384331
+  },
+  {
+   "pose": "random 28",
+   "t": "5452489/250000000",
+   "shrunk_capture_minus_one": 0.0764222578533454
+  },
+  {
+   "pose": "random 29",
+   "t": "222404923/1000000000",
+   "shrunk_capture_minus_one": 0.1203862334180941
+  },
+  {
+   "pose": "random 30",
+   "t": "21069997/125000000",
+   "shrunk_capture_minus_one": 0.15990985544624164
+  },
+  {
+   "pose": "random 31",
+   "t": "86585077/500000000",
+   "shrunk_capture_minus_one": 0.36332714001321637
+  },
+  {
+   "pose": "random 32",
+   "t": "19524533/200000000",
+   "shrunk_capture_minus_one": 0.10255434137594904
+  },
+  {
+   "pose": "random 33",
+   "t": "65489811/1000000000",
+   "shrunk_capture_minus_one": 0.10777012314966765
+  },
+  {
+   "pose": "random 34",
+   "t": "235156643/1000000000",
+   "shrunk_capture_minus_one": 0.14778561305529986
+  },
+  {
+   "pose": "random 35",
+   "t": "166555871/500000000",
+   "shrunk_capture_minus_one": 0.32633486418185614
+  },
+  {
+   "pose": "random 36",
+   "t": "36614277/250000000",
+   "shrunk_capture_minus_one": 0.10706261125079077
+  },
+  {
+   "pose": "random 37",
+   "t": "157575093/1000000000",
+   "shrunk_capture_minus_one": 0.06522105933632456
+  },
+  {
+   "pose": "random 38",
+   "t": "73385071/1000000000",
+   "shrunk_capture_minus_one": 0.12803734509185913
+  },
+  {
+   "pose": "random 39",
+   "t": "304039/62500000",
+   "shrunk_capture_minus_one": 0.17228284689769421
+  },
+  {
+   "pose": "random 40",
+   "t": "78884183/500000000",
+   "shrunk_capture_minus_one": 0.10908091110998461
+  },
+  {
+   "pose": "random 41",
+   "t": "55125301/200000000",
+   "shrunk_capture_minus_one": 0.11472796283920633
+  },
+  {
+   "pose": "random 42",
+   "t": "70364141/1000000000",
+   "shrunk_capture_minus_one": 0.005518898365852217
+  },
+  {
+   "pose": "random 43",
+   "t": "13008483/62500000",
+   "shrunk_capture_minus_one": 0.22750395129705736
+  },
+  {
+   "pose": "random 44",
+   "t": "59385051/1000000000",
+   "shrunk_capture_minus_one": 0.000800000000125
+  },
+  {
+   "pose": "random 45",
+   "t": "7545827/62500000",
+   "shrunk_capture_minus_one": 0.14858606436302896
+  },
+  {
+   "pose": "random 46",
+   "t": "36181043/125000000",
+   "shrunk_capture_minus_one": 0.06414124370354445
+  },
+  {
+   "pose": "random 47",
+   "t": "18759013/50000000",
+   "shrunk_capture_minus_one": 0.024052627801866303
+  },
+  {
+   "pose": "random 48",
+   "t": "138322409/1000000000",
+   "shrunk_capture_minus_one": 0.1608759128705963
+  },
+  {
+   "pose": "random 49",
+   "t": "4515687/200000000",
+   "shrunk_capture_minus_one": 0.037465567378781144
+  },
+  {
+   "pose": "random 50",
+   "t": "250508607/1000000000",
+   "shrunk_capture_minus_one": 0.15283822954719078
+  },
+  {
+   "pose": "random 51",
+   "t": "173575687/1000000000",
+   "shrunk_capture_minus_one": 0.33813989332990513
+  },
+  {
+   "pose": "random 52",
+   "t": "229172117/1000000000",
+   "shrunk_capture_minus_one": 0.11414490936747244
+  },
+  {
+   "pose": "random 53",
+   "t": "411290819/1000000000",
+   "shrunk_capture_minus_one": 0.2863518755288436
+  },
+  {
+   "pose": "random 54",
+   "t": "109227309/1000000000",
+   "shrunk_capture_minus_one": 0.06579327464904261
+  },
+  {
+   "pose": "random 55",
+   "t": "75660763/200000000",
+   "shrunk_capture_minus_one": 0.05967845964637327
+  },
+  {
+   "pose": "random 56",
+   "t": "83925529/1000000000",
+   "shrunk_capture_minus_one": 0.14533636463156682
+  },
+  {
+   "pose": "random 57",
+   "t": "185496937/1000000000",
+   "shrunk_capture_minus_one": 0.11421673534098635
+  },
+  {
+   "pose": "random 58",
+   "t": "8058791/1000000000",
+   "shrunk_capture_minus_one": 0.28110286623684916
+  },
+  {
+   "pose": "random 59",
+   "t": "104485563/500000000",
+   "shrunk_capture_minus_one": 0.0711893582976302
+  },
+  {
+   "pose": "random 60",
+   "t": "285581349/1000000000",
+   "shrunk_capture_minus_one": 0.22400846150139295
+  },
+  {
+   "pose": "random 61",
+   "t": "163457947/1000000000",
+   "shrunk_capture_minus_one": 0.02964678349402799
+  },
+  {
+   "pose": "random 62",
+   "t": "32459603/125000000",
+   "shrunk_capture_minus_one": 0.17752958256174053
+  },
+  {
+   "pose": "random 63",
+   "t": "11321921/50000000",
+   "shrunk_capture_minus_one": 0.17850374100276722
+  },
+  {
+   "pose": "random 64",
+   "t": "7813051/1000000000",
+   "shrunk_capture_minus_one": 0.021184279738747345
+  },
+  {
+   "pose": "random 65",
+   "t": "179044761/500000000",
+   "shrunk_capture_minus_one": 0.06964816167869277
+  },
+  {
+   "pose": "random 66",
+   "t": "41496221/200000000",
+   "shrunk_capture_minus_one": 0.18576112444292184
+  },
+  {
+   "pose": "random 67",
+   "t": "203708519/500000000",
+   "shrunk_capture_minus_one": 0.5245687531543844
+  },
+  {
+   "pose": "random 68",
+   "t": "45770279/500000000",
+   "shrunk_capture_minus_one": 0.19012701173146648
+  },
+  {
+   "pose": "random 69",
+   "t": "137966031/1000000000",
+   "shrunk_capture_minus_one": 0.20957046110284358
+  },
+  {
+   "pose": "random 70",
+   "t": "5512627/20000000",
+   "shrunk_capture_minus_one": 0.16734728658387152
+  },
+  {
+   "pose": "random 71",
+   "t": "32910079/250000000",
+   "shrunk_capture_minus_one": 0.2951351482557274
+  },
+  {
+   "pose": "random 72",
+   "t": "270249367/1000000000",
+   "shrunk_capture_minus_one": 0.19859980411285866
+  },
+  {
+   "pose": "random 73",
+   "t": "10856051/200000000",
+   "shrunk_capture_minus_one": 0.2839639409121013
+  },
+  {
+   "pose": "random 74",
+   "t": "308539261/1000000000",
+   "shrunk_capture_minus_one": 0.050340183975339146
+  },
+  {
+   "pose": "random 75",
+   "t": "6686891/200000000",
+   "shrunk_capture_minus_one": 0.10344907769071372
+  },
+  {
+   "pose": "random 76",
+   "t": "21784647/62500000",
+   "shrunk_capture_minus_one": 0.3936909964784714
+  },
+  {
+   "pose": "random 77",
+   "t": "308947181/1000000000",
+   "shrunk_capture_minus_one": 0.40729694990735016
+  },
+  {
+   "pose": "random 78",
+   "t": "8851103/31250000",
+   "shrunk_capture_minus_one": 0.09965648509283444
+  },
+  {
+   "pose": "random 79",
+   "t": "8710321/125000000",
+   "shrunk_capture_minus_one": 0.07690086323545471
+  },
+  {
+   "pose": "random 80",
+   "t": "61140427/200000000",
+   "shrunk_capture_minus_one": 0.24869964514767387
+  },
+  {
+   "pose": "random 81",
+   "t": "70002009/200000000",
+   "shrunk_capture_minus_one": 0.30835014495149143
+  },
+  {
+   "pose": "random 82",
+   "t": "102635843/1000000000",
+   "shrunk_capture_minus_one": 0.3332813618538307
+  },
+  {
+   "pose": "random 83",
+   "t": "396177073/1000000000",
+   "shrunk_capture_minus_one": 0.1351599867754867
+  },
+  {
+   "pose": "random 84",
+   "t": "22077639/1000000000",
+   "shrunk_capture_minus_one": 0.04055644492455312
+  },
+  {
+   "pose": "random 85",
+   "t": "164914801/1000000000",
+   "shrunk_capture_minus_one": 0.21974782719255734
+  },
+  {
+   "pose": "random 86",
+   "t": "24838607/500000000",
+   "shrunk_capture_minus_one": 0.35585149799582655
+  },
+  {
+   "pose": "random 87",
+   "t": "39321799/100000000",
+   "shrunk_capture_minus_one": 0.10151683143968765
+  },
+  {
+   "pose": "random 88",
+   "t": "81863057/1000000000",
+   "shrunk_capture_minus_one": 0.22772287787814166
+  },
+  {
+   "pose": "random 89",
+   "t": "315351679/1000000000",
+   "shrunk_capture_minus_one": 0.05650187660756689
+  },
+  {
+   "pose": "random 90",
+   "t": "352839419/1000000000",
+   "shrunk_capture_minus_one": 0.380189022006002
+  },
+  {
+   "pose": "random 91",
+   "t": "65032657/1000000000",
+   "shrunk_capture_minus_one": 0.3702353201885026
+  },
+  {
+   "pose": "random 92",
+   "t": "32322881/125000000",
+   "shrunk_capture_minus_one": 0.16620225020526985
+  },
+  {
+   "pose": "random 93",
+   "t": "56382141/200000000",
+   "shrunk_capture_minus_one": 0.3971746274360967
+  },
+  {
+   "pose": "random 94",
+   "t": "171192587/500000000",
+   "shrunk_capture_minus_one": 0.033265899422461255
+  },
+  {
+   "pose": "random 95",
+   "t": "131265271/500000000",
+   "shrunk_capture_minus_one": 0.25808344910418296
+  },
+  {
+   "pose": "random 96",
+   "t": "197894067/500000000",
+   "shrunk_capture_minus_one": 0.17423384562507932
+  },
+  {
+   "pose": "random 97",
+   "t": "387847097/1000000000",
+   "shrunk_capture_minus_one": 0.06806001461235144
+  },
+  {
+   "pose": "random 98",
+   "t": "167495603/1000000000",
+   "shrunk_capture_minus_one": 0.2217449580450616
+  },
+  {
+   "pose": "random 99",
+   "t": "27028207/500000000",
+   "shrunk_capture_minus_one": 0.23359512047379266
+  },
+  {
+   "pose": "random 100",
+   "t": "11843969/31250000",
+   "shrunk_capture_minus_one": 0.15396131186523923
+  },
+  {
+   "pose": "random 101",
+   "t": "30822879/200000000",
+   "shrunk_capture_minus_one": 0.06615649208544674
+  },
+  {
+   "pose": "random 102",
+   "t": "14056579/200000000",
+   "shrunk_capture_minus_one": 0.26291659576539017
+  },
+  {
+   "pose": "random 103",
+   "t": "55316951/1000000000",
+   "shrunk_capture_minus_one": 0.22892550693352118
+  },
+  {
+   "pose": "random 104",
+   "t": "1344767/4000000",
+   "shrunk_capture_minus_one": 0.03119311705713474
+  },
+  {
+   "pose": "random 105",
+   "t": "31510361/250000000",
+   "shrunk_capture_minus_one": 0.25434469464916015
+  },
+  {
+   "pose": "random 106",
+   "t": "125613259/500000000",
+   "shrunk_capture_minus_one": 0.07752632146716608
+  },
+  {
+   "pose": "random 107",
+   "t": "22021887/62500000",
+   "shrunk_capture_minus_one": 0.037783981149788
+  },
+  {
+   "pose": "random 108",
+   "t": "34791619/125000000",
+   "shrunk_capture_minus_one": 0.07600387010809914
+  },
+  {
+   "pose": "random 109",
+   "t": "394647761/1000000000",
+   "shrunk_capture_minus_one": 0.37225932328760264
+  },
+  {
+   "pose": "random 110",
+   "t": "434577/7812500",
+   "shrunk_capture_minus_one": 0.2635448083116077
+  },
+  {
+   "pose": "random 111",
+   "t": "88133843/1000000000",
+   "shrunk_capture_minus_one": 0.07606076229586799
+  },
+  {
+   "pose": "random 112",
+   "t": "72144033/200000000",
+   "shrunk_capture_minus_one": 0.19579229250745603
+  },
+  {
+   "pose": "random 113",
+   "t": "199543739/500000000",
+   "shrunk_capture_minus_one": 0.2584050248224474
+  },
+  {
+   "pose": "random 114",
+   "t": "3756653/31250000",
+   "shrunk_capture_minus_one": 0.0776293078796366
+  },
+  {
+   "pose": "random 115",
+   "t": "193337667/1000000000",
+   "shrunk_capture_minus_one": 0.17994348122629952
+  },
+  {
+   "pose": "random 116",
+   "t": "15582913/1000000000",
+   "shrunk_capture_minus_one": 0.04846878490858537
+  },
+  {
+   "pose": "random 117",
+   "t": "185115837/500000000",
+   "shrunk_capture_minus_one": 0.22191292261590337
+  },
+  {
+   "pose": "random 118",
+   "t": "125555409/1000000000",
+   "shrunk_capture_minus_one": 0.14909050791863832
+  },
+  {
+   "pose": "random 119",
+   "t": "4783629/250000000",
+   "shrunk_capture_minus_one": 0.05050603875591214
+  },
+  {
+   "pose": "random 120",
+   "t": "7183241/125000000",
+   "shrunk_capture_minus_one": 0.05234803105522634
+  },
+  {
+   "pose": "random 121",
+   "t": "23342807/125000000",
+   "shrunk_capture_minus_one": 0.2647990215458085
+  },
+  {
+   "pose": "random 122",
+   "t": "382430979/1000000000",
+   "shrunk_capture_minus_one": 0.03344840984959079
+  },
+  {
+   "pose": "random 123",
+   "t": "170154083/1000000000",
+   "shrunk_capture_minus_one": 0.3200752001689775
+  },
+  {
+   "pose": "random 124",
+   "t": "10582891/62500000",
+   "shrunk_capture_minus_one": 0.6837492038179445
+  },
+  {
+   "pose": "random 125",
+   "t": "113854997/1000000000",
+   "shrunk_capture_minus_one": 0.046029137450144544
+  },
+  {
+   "pose": "random 126",
+   "t": "330530041/1000000000",
+   "shrunk_capture_minus_one": 0.48292113673841297
+  },
+  {
+   "pose": "random 127",
+   "t": "102932759/250000000",
+   "shrunk_capture_minus_one": 0.044153926210624084
+  },
+  {
+   "pose": "random 128",
+   "t": "8008313/25000000",
+   "shrunk_capture_minus_one": 0.19724306617776927
+  },
+  {
+   "pose": "random 129",
+   "t": "12572601/500000000",
+   "shrunk_capture_minus_one": 0.06317690430293758
+  },
+  {
+   "pose": "random 130",
+   "t": "9818301/62500000",
+   "shrunk_capture_minus_one": 0.3480688532970305
+  },
+  {
+   "pose": "random 131",
+   "t": "167613709/1000000000",
+   "shrunk_capture_minus_one": 0.02850758397755783
+  },
+  {
+   "pose": "random 132",
+   "t": "132947729/500000000",
+   "shrunk_capture_minus_one": 0.09995187601761413
+  },
+  {
+   "pose": "random 133",
+   "t": "206078149/500000000",
+   "shrunk_capture_minus_one": 0.09103386280585256
+  },
+  {
+   "pose": "random 134",
+   "t": "104353509/1000000000",
+   "shrunk_capture_minus_one": 0.12182968972343962
+  },
+  {
+   "pose": "random 135",
+   "t": "118097329/500000000",
+   "shrunk_capture_minus_one": 0.21203823887472686
+  },
+  {
+   "pose": "random 136",
+   "t": "3653053/15625000",
+   "shrunk_capture_minus_one": 0.2404994129675243
+  },
+  {
+   "pose": "random 137",
+   "t": "395026011/1000000000",
+   "shrunk_capture_minus_one": 0.1163838474938275
+  },
+  {
+   "pose": "random 138",
+   "t": "96589493/250000000",
+   "shrunk_capture_minus_one": 0.24110359625767652
+  },
+  {
+   "pose": "random 139",
+   "t": "383345709/1000000000",
+   "shrunk_capture_minus_one": 0.26222141903330193
+  },
+  {
+   "pose": "random 140",
+   "t": "450793/31250000",
+   "shrunk_capture_minus_one": 0.08018288890864224
+  },
+  {
+   "pose": "random 141",
+   "t": "92703729/1000000000",
+   "shrunk_capture_minus_one": 0.16888762192439474
+  },
+  {
+   "pose": "random 142",
+   "t": "255842231/1000000000",
+   "shrunk_capture_minus_one": 0.3016382558741497
+  },
+  {
+   "pose": "random 143",
+   "t": "64067003/500000000",
+   "shrunk_capture_minus_one": 0.329263921075764
+  },
+  {
+   "pose": "random 144",
+   "t": "7833791/500000000",
+   "shrunk_capture_minus_one": 0.1220134868579348
+  },
+  {
+   "pose": "random 145",
+   "t": "12132211/50000000",
+   "shrunk_capture_minus_one": 0.34981172323502946
+  },
+  {
+   "pose": "random 146",
+   "t": "6007113/500000000",
+   "shrunk_capture_minus_one": 0.12567013328708257
+  },
+  {
+   "pose": "random 147",
+   "t": "336113423/1000000000",
+   "shrunk_capture_minus_one": 0.36006461687456026
+  },
+  {
+   "pose": "random 148",
+   "t": "8287949/50000000",
+   "shrunk_capture_minus_one": 0.14063929880955808
+  },
+  {
+   "pose": "random 149",
+   "t": "27835373/1000000000",
+   "shrunk_capture_minus_one": 0.3136505372981542
+  }
+ ]
+}
