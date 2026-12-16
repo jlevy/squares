@@ -1,0 +1,159 @@
+{
+  "K0a": {
+    "record": {
+      "u_roots_in_interval": 1,
+      "u_irreducible": true,
+      "resultant_degree": 8,
+      "factor_degrees": [
+        8
+      ],
+      "factors_with_root_in_T_interval": 1,
+      "minimal_polynomial": [
+        1,
+        -20,
+        178,
+        -842,
+        1923,
+        -496,
+        -6754,
+        12420,
+        -6865
+      ],
+      "equals_published": true,
+      "published_irreducible": true,
+      "published_real_roots": 2,
+      "published_roots_in_T_interval": 1,
+      "T_60_digits": "3.87708359002281417730789706010096270637645566846316256076397"
+    },
+    "passed": true
+  },
+  "K0b": {
+    "record_polynomial_divides_source": false,
+    "source_roots_in_interval": 0,
+    "record_roots_in_interval": 1,
+    "same_number": false,
+    "passed": true
+  },
+  "K0c": {
+    "record_polynomial_divides_source": true,
+    "source_roots_in_interval": 0,
+    "record_roots_in_interval": 0,
+    "same_number": false,
+    "passed": true
+  },
+  "K0d": {
+    "record_polynomial_divides_source": false,
+    "source_roots_in_interval": 1,
+    "record_roots_in_interval": 1,
+    "same_number": false,
+    "passed": true
+  },
+  "K0e": {
+    "generator_roots_in_interval": 1,
+    "value_is_a_root_of_record_polynomial": true,
+    "enclosure": [
+      "2029836800/523558493",
+      "2029875200/523545693"
+    ],
+    "enclosure_inside_T_interval": true,
+    "same_number": true,
+    "passed": true
+  },
+  "K0f": {
+    "side_40_digits": "3.87708359002281417730789706010096270637645566846",
+    "images_valid": {
+      "identity": true,
+      "rotate-90": true,
+      "rotate-180": true,
+      "rotate-270": true,
+      "mirror-x": true,
+      "mirror-y": true,
+      "transpose": true,
+      "anti-transpose": true
+    },
+    "touching_pairs": {
+      "identity": 14,
+      "rotate-90": 14,
+      "rotate-180": 14,
+      "rotate-270": 14,
+      "mirror-x": 14,
+      "mirror-y": 14,
+      "transpose": 14,
+      "anti-transpose": 14
+    },
+    "container_contacts": {
+      "identity": 20,
+      "rotate-90": 20,
+      "rotate-180": 20,
+      "rotate-270": 20,
+      "mirror-x": 20,
+      "mirror-y": 20,
+      "transpose": 20,
+      "anti-transpose": 20
+    },
+    "distinct_unlabelled_layouts": 8,
+    "passed": true
+  },
+  "K0g": {
+    "passed": true
+  },
+  "K0h": {
+    "is_one_of_the_eight": false,
+    "exact_verifier_valid": false,
+    "passed": true
+  },
+  "K0i": {
+    "distinct": 7,
+    "missing": 1,
+    "passed": true
+  },
+  "K0j": {
+    "witness": "W-known-best-n011",
+    "tolerance": "1/1000000000000000000000000000000",
+    "images_within_tolerance": {
+      "transpose": "3.896e-33"
+    },
+    "passed": true
+  },
+  "K0k": {
+    "counts": {
+      "sorry": 1,
+      "admit": 1,
+      "axiom": 1,
+      "native_decide": 1,
+      "+native": 1,
+      "native := true": 1,
+      "ofReduceBool": 1,
+      "reduceBool": 1,
+      "trustCompiler": 1,
+      "implemented_by": 1,
+      "extern": 1,
+      "unsafe": 1,
+      "partial": 1,
+      "opaque": 1,
+      "sorryAx": 1,
+      "skipKernelTC": 1,
+      "elab": 1,
+      "macro": 1,
+      "syntax": 1,
+      "notation": 1,
+      "run_cmd": 1,
+      "#eval": 1,
+      "initialize": 1,
+      "instance": 1,
+      "Classical.choose": 1
+    },
+    "passed": true
+  },
+  "K0l": {
+    "counts": {},
+    "passed": true
+  },
+  "scanner_walk": {
+    "files": 1,
+    "import_roots": {
+      "Mathlib": 1
+    }
+  },
+  "passed": true
+}
