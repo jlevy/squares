@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 117
+version: 118
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -84,7 +84,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T13:55:05.850Z
+updated_at: 2026-12-16T13:55:53.124Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -176,3 +176,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 ~13:20Z: lane-r1290 handed back draft PR 1296 (review of issue 1290, head ba045400). s(94) = 10 proved in the text and verified by a clean-room checker; the other 20 exact values rest on one author program for the tilted geometry (replayed offline after reading); 2 of 795 strict bounds decided independently; exhaustive contradiction check over 817 rows against 2,003 upper bounds clean. HELD with PR 1294: the same overview failure (atlas.html 390px dark cls 0.392). Bug bead think-pusk, lane-cls diagnosing; no re-run without the owner.
 
 - 2026-12-16 ~13:45Z: PR 1295 merged (triage of issue 1293, import bead think-oe1o; author comments on 666, 1055, 1279, 1290 read in; 1055 entry set closed after the author closed it; watch read of main; think-4wm2 closed). Owner questions: close 666 and 1279 as superseded; reply owed on 1055 (think-6ul3); whether the 13.6 CPU-hour Lean replay of 1293 runs.
+
+- 2026-12-16 13:55Z sweep: new issue 1297 (wand125: Lean 4 formalization of n = 11 optimality and the eight optimal layouts, wand125/square-packing e2c24cab). Launched lane-t1297 (think-w8vj) and lane-r1297 (think-ngva). PRs 1294 and 1296 still held on the overview failure (think-pusk).
