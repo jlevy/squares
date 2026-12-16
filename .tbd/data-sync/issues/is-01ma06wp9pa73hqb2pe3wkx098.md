@@ -1,18 +1,18 @@
 ---
 type: is
 id: is-01ma06wp9pa73hqb2pe3wkx098
-title: "Import Hakan Karakuş: s(75) = 9 by a side-nine certificate, s(k^2 - 6) = k for every k >= 9 and a uniform rectangle bound for a, b >= 14, computer-assisted with Lean deductions (Hakkush-07/square-packing a0a6adb, six-deletions); overlap with issues 1290 and 1306, credit and evidence class for the owner (no issue)"
+title: "Import Hakan Karakuş: s(75) = 9 by a side-nine certificate, a uniform rectangle bound for a, b >= 14 and s(k^2 - 6) = k for every k >= 9, computer-assisted with Lean deductions (Hakkush-07/square-packing a0a6adb, six-deletions); overlap with issues 1290 and 1306, credit, evidence class and what is recorded for the owner (#1309)"
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T19:57:25.174Z
-updated_at: 2026-12-16T19:57:25.174Z
+updated_at: 2026-12-16T21:02:34.085Z
 ---
 Found by lane w1216k on the watch read of 2026-12-16 (sweep of 19:52Z, think-2aii). NOT imported, NOT reviewed, nothing retained, nothing checked, nothing built, nothing run: this bead only gives the item an owner. No issue reports this source. Two issues report the same family from other sources: jlevy/squares#1290 (de Winter, 10 <= k <= 31, import think-0dwa) and jlevy/squares#1306 (Vachharajani, Lean, every k >= 11, import think-uf7y, review think-tivd).
 
@@ -42,3 +42,7 @@ File pins at a0a6adb (path, git blob, SHA-256):
 Owner questions (none decided here): credit and priority among the three sources for the family, and for k = 9 and k = 10 which only some of them claim; whether s(75) = 9 is imported by stages 2 to 4 with a packet at a0a6adb and a stage 4 review, and whether an issue is opened or the repository stands as the report; evidence class for a Lean deduction whose hypotheses rest on external checkers; whether the rectangle bound and the cube statements are recorded anywhere; retention of the vendored de Winter and Vachharajani files.
 
 blocked_on: none
+
+## Notes
+
+2026-12-16 (lane-t1309, think-00q5): the source now has an issue. jlevy/squares issue 1309 (Hakkush-07, opened 2026-12-16T20:10:09Z, "s(75) = 9 and s(k² − 6) = k for every k ≥ 9") reports this source and asks to pin a0a6adbc963ba07b7c18cc302a6dae1e37911ae8, the commit this bead already pins. It is entered in packing/campaign/result-requests.yaml with triage pending and three result keys queued on this bead (exact-value-n75-side-nine-certificate, rectangle-bound-ab-minus-7-sides-from-14, exact-values-k2-minus-6-all-k-from-9); this bead is the entry's import and answer bead, and think-2shi (lane r1309) is the stage 4 blind review. The issue carries `intake`. So the description's "No issue reports this source" and the owner question "whether an issue is opened or the repository stands as the report" are overtaken: the issue is the report. The issue asks for the exact value at 75 and the rectangle bound to be reviewed in particular, and does not ask for the cube statements. It asks credit as "Hakan Karakuş, building on work by Poojan Vachharajani and Joost de Winter" and says ChatGPT and Codex assisted. One comment (Joost de Winter, 20:47:35Z, issuecomment-7785294762) says a GPT 6.3 Astra replay of both side-nine checkers at a0a6adb, four workers, no sanitizer, passed with the reported box counts 10,847,758 and 14,129,306 and both margins; no log attached, not a check of ours. The author also commented on issues 1290 (20:15:40Z) and 1306 (20:16:29Z), and Vachharajani answered on 1306 (20:30:00Z) that he will look into formalizing k >= 9 with credit to Karakuş and de Winter. Still open for the owner, none decided: credit and priority among issues 1290, 1306 and 1309 (family, k = 9, k = 10); evidence class of s(75) = 9 (Lean deduction over externally checked hypotheses) and what a third party's reported replay counts for; whether the rectangle bound and the cube statements are recorded; how the family is recorded beside the other two; retention of the vendored files; the AI statement. Nothing imported, retained, built, checked or run.

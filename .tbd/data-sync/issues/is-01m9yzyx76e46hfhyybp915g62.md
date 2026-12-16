@@ -5,14 +5,14 @@ title: "Import Joost de Winter: light refinements of public Kaggle layouts at n 
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T08:37:03.334Z
-updated_at: 2026-12-16T08:37:03.334Z
+updated_at: 2026-12-16T21:02:49.103Z
 ---
 Issue 1281 (account JoostdeWinter, opened 2026-12-16T08:23:30Z, no comments at triage): "Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light refinements at 805, 911 and 980". Found by the sweep of lane t1278 (think-1mx0) at about 08:40Z; it was not in that lane's brief. Entered in result-requests.yaml with triage pending. Nothing fetched, checked or run.
 
@@ -27,3 +27,7 @@ Attachment: the issue body as the API returns it (markdown and rendered HTML, re
 Relation to issue 1279 (think-224f): 805 and 911 are in its list of 183; 980 is not (the public side there is stated 6.4e-11 above SquareMath).
 
 Open, for the owner or the import, not decided here: whether these three ride with issue 1279's import or with the 1271-style batch (think-31o1); credit per count (the reporter asks none; the per-count credits are in a Kaggle file not read); kind per count (the author calls them light refinements; option D's measure against the predecessor at first contact is not taken, and at 980 the predecessor would be the standing packing, at 805 and 911 a public layout not yet in the record); licence and retention of Kaggle-derived layouts; whether to ask the author for the attachment; report order at these counts.
+
+## Notes
+
+2026-12-16 (lane-t1309, think-00q5): the author's comment on issue 1281 of 20:26:29Z (issuecomment-7784677023) is read into the entry as a note, read_through moved; no result key added. It is an update pointer, "no credit requested", to other people's public Kaggle layouts below the SquareMath values at 17 counts: 804 (new, in no list of issues 1271, 1278, 1279 or 1281) and 16 counts already in issue 1279's list of 183 where the public side improved (401, 461, 577, 603, 627, 647, 696, 748, 749, 751, 754, 866, 871, 965, 973, 984). Sources as named: goodpjw2008 dataset v191 (8 counts), Alex Chilton dataset v195 (4), seddiktrk dataset v14, "adaptation of prvsiyan, CC BY-SA 4.0" (749), and an avazaku Kaggle notebook (754, 804, 866, 871); the last two are sources no entry named before. Sides and decreases are in the entry's note. Nothing fetched, no side compared with main. For the owner, not decided: whether these 17 pointers ride with issue 1279's import (think-224f) or this bead, credit per count, licences, versions to pin.
