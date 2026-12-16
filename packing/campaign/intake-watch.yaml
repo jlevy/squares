@@ -3728,3 +3728,51 @@ repositories:
       Main through #1276: the two commits past the 1c4de75 read, 9a0b31a and its merge.
       They add thirteen reads to this file for the heads the sweep of 04:55Z on 16
       December listed, and change no other file. Main retains it. Nothing to import.
+
+  # The triage of issues #1278, #1279 and #1281 on 16 December 2026 read the commit that
+  # is #1278's source, the two commits behind the author's comment of 16 December on
+  # #1114, and main past the 22987ee read (lane t1278, think-1mx0).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 52aabe548c21d02b9b0641a447d71b437c7c0aca
+    read_on: '2026-12-16'
+    bead: think-8f45
+    note: >-
+      One commit of 16 December (08:12:22Z) past the 3304698 read, "Add pinwheel packings
+      for eight counts between 343 and 1000". It adds pinwheels_dec16/ (21 files): eight
+      exact rational packings its README states below the SquareMath bounds at 343, 421,
+      556, 707, 876, 937, 999 and 1000, as certificates and Witness/v2 copies, with two
+      standard-library checkers, a converter and Evan Daniel's MIT notice, and one
+      paragraph in the root README.md. n735_n912_n978/ is unchanged. Both folders are the
+      source of jlevy/squares#1278, which result-requests.yaml enters with triage pending;
+      think-8f45 holds the import of all eleven counts and think-uq5s the stage 4 review.
+      Nothing for #1279 or #1281 is in the repository. Not imported, nothing checked,
+      nothing run.
+  - url: https://github.com/MichaelLLi/packing-26-unit-squares
+    read_through: c0386a19549645024580b548ab305ab6f6d91363
+    read_on: '2026-12-16'
+    note: >-
+      Two commits of 13 and 14 December (02:34:18Z and 07:36:08Z) past the 249c2d99 read,
+      the author's answer to the four questions of the follow-up of 11 December on
+      jlevy/squares#1114, which his comment of 16 December (08:00:30Z) points at. 86b161f
+      relabels every replay cost as summed wall time of single-threaded processes where
+      the documents and claims.yaml said CPU-hours, quotes this record's 8.7 CPU-hours for
+      board 1113/200, adds lean/verification/SOURCE_COMMIT.md (the sources of the Lean
+      facts are those of 24beace and later), build steps in docs/LEAN_FACTS.md, and
+      open_case/REGENERATE_H1.md with the options of the 177 h1 trees and a record of 13
+      of them regenerated with the stored SHA-256. c0386a1 adds
+      records/recorded_build_2026-12-12/ (45 of its 49 files): a second build of the
+      closure of Final/S26.lean from a fresh clone at tag h1-trees-2026-12-11, which by
+      its README is not a build on one machine (a Linux cluster node below the index, a
+      Windows PC for L0Index.L0ex and Final/S26.lean) and reports the same 14,116 axioms.
+      No claim changes and no new bound, packing or value is stated. 62c2534d, 00d2fe1a
+      and 249c2d99 are ancestors of the head, and independent_check/e1check.cpp is
+      unchanged from 62c2534d. The review of the comment and these commits is think-h94p's
+      (T-384, T-391); nothing checked, nothing run, nothing to import by this read.
+  - url: https://github.com/jlevy/squares
+    read_through: 0975893e4568ed2ee47c3ede36110d9c99cc7732
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1280: the three commits past the 22987ee read, 69a07d8, 96161f4 and
+      their merge. They enter issue #1277 in result-requests.yaml with triage pending,
+      add three reads to this file and a no-public-change release record, and change no
+      other file. Main retains it. Nothing to import.
