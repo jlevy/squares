@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 77
+version: 78
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -60,7 +60,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T07:55:51.977Z
+updated_at: 2026-12-16T07:56:32.290Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -120,3 +120,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 04:55Z (coordinator, this session): the five lanes launched 12 Dec 08:00Z for issues 1218 to 1222 (triage t1212d, reviews r1218, r1219, r1221, r1222) all stopped on a usage limit before pushing anything; nothing of theirs reached origin and their worktrees and local branches are removed. The other session (antigravity-coordinator) handled and closed 1218 to 1222 and later issues through 1271 in the meantime; main is at 1c4de7575c (PR 1275). Sweep of 16 Dec 04:55Z: no unowned issue; thirteen watched-repository rows unowned, taken by lane w1216a (branch claude/intake-2026-12-16-watch-reads). Follow-ups owed on closed issues remain held for the owner.
 
 2026-12-16 05:45Z (coordinator): PR 1276 merged (watch reads of thirteen repositories, intake-watch.yaml only; 15 success, 66 skipped on head 9a0b31a891). Import beads created, nothing checked: think-unl7 (Karakus 8be3389, order k^(-2/5) claims), think-ubio (Daniel c314477, explicit constants), think-lffy (de Winter ten_squares), think-hfta (T-395 pinned files changed at c2dc512), think-b8tg (T-383 proof.md case 92 at 34804d2). Owner questions listed in the lane report: placement of the three new claims, evidence pins for T-395 and T-383, the MIT licence on square-packing-211, and that the 1246 attachment has no acquisition record.
+
+- 2026-12-16 07:55Z: sweep found issue 1277 (de Winter, upper bounds at n = 127, 232, 271, 304, 306, 308; source JoostdeWinter/square-packing 15f6f778e136) unowned. Launched lane-t1277 (think-1clz: triage, intake label, watch reads incl. jlevy/squares main) and lane-r1277 (think-592o: blind stage-4 review). No registration by this session.
