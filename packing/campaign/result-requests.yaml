@@ -47032,18 +47032,25 @@ issues:
       (think-xyjd):
       docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md
       (think-uq5s; receipts in packing/resources/web/de-winter-1278-review-2026-12-16/).
-      Its verdict covers two of the three versions. First, all eleven packings at
+      Its verdict covers all three versions. First, all eleven packings at
       52aabe548c21d02b9b0641a447d71b437c7c0aca are valid and each proves the bound the
       issue states, by two exact routes, with nine findings, one minor and eight notes,
       none blocking. Second, in a second pass that was not blind to the first, all six
       packings replaced at 84c36205cc245aacaa4a47dc537f0715bb26b8ed (the comment of
       09:02:47Z) are valid, each proves the bound that comment states and each is
-      smaller than the packing it replaces. It does not cover the third version: the
-      packings at 421, 876 and 999 of 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8, which
-      the comment of 10:15:56Z reports, are reviewed by no one, and the review says
-      itself that a commit after 84c3620 is not covered. So the smallest sides stated
-      at 421, 876 and 999 are unreviewed, while those at 343, 556, 707, 735, 912, 937,
-      978 and 1000 are the reviewed ones. The review ran none of the author's programs
+      smaller than the packing it replaces. Third, corrected here on 16 December 2026
+      (think-l9by; this note first said the third version was reviewed by no one,
+      which was so until pull request 1289 merged): the review's section "Third Pass:
+      The Three Pinwheels Replaced Again"
+      (docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md#third-pass-the-three-pinwheels-replaced-again,
+      receipts under out/pass3/ of the same packet) covers the packings at 421, 876 and
+      999 of 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8, which the comment of 10:15:56Z
+      reports. Both exact routes accept all three, each proves the bound that comment
+      states and each is smaller than both earlier versions at its count, with six
+      findings, one minor and five notes, none blocking; that pass was run by a
+      different lane, not blind to the first two. The folder's other files are
+      byte-identical at 84c3620 and 8a6dbbf, so the smallest side stated at each of the
+      eleven counts is now a reviewed one. The review ran none of the author's programs
       and fetched no source packing. It registers nothing: triage stays pending, every
       result stays queued on think-8f45, and every owner question stays open.
   - number: 1279
@@ -47334,3 +47341,98 @@ issues:
       exclusion implementation; licence and retention of the archive. The stage 4 blind
       review is think-7l26's (lane r1287). The issue carries `intake` and `n-18`; no case
       label exists for 19.
+  - number: 1290
+    title: 's(k² − 6) = k for 10 ≤ k ≤ 31, and raised lower bounds for 796 more counts'
+    author: JoostdeWinter
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter proposes computer-assisted lower bounds for all 817 counts up to
+      1000 whose value he found open on 15 December 2026 at 22:30 UTC, in folder
+      lower_bounds_dec16 of JoostdeWinter/square-packing. He claims the exact values
+      s(k² − 6) = k for every integer k from 10 to 31, the matching packing being the k
+      by k grid less six tiles, which he counts as 21 new exact values (s(190) = 14 he
+      credits to Poojan Vachharajani), and raised lower bounds at the other 796 counts,
+      795 strict and one non-strict, with mean gain 0.045 and largest 0.132 at n = 326.
+      A table best.csv lists each count's bound, and one driver replays 310 shared
+      certificates, by the issue in about 14 minutes on an 8-core PC. He says GPT-6.3
+      Astra did the work.
+    read_through: '2026-12-16T11:11:41Z'
+    results:
+    - key: exact-values-k2-minus-6-k10-to-k31
+      claim: >-
+        s(k² − 6) = k for every integer 10 <= k <= 31, the lower bound by three
+        computer-assisted charge proofs and the upper by removing six tiles from the k
+        by k grid: 21 exact values stated as new, at n = 94, 115, 138, 163, 219, 250,
+        283, 318, 355, 394, 435, 478, 523, 570, 619, 670, 723, 778, 835, 894 and 955.
+        s(190) = 14, credited to Poojan Vachharajani, is in the family and excluded from
+        the count.
+      source: body
+      not_registered: >-
+        Triage is pending. The source folder is not retained, and no certificate or
+        program of it has been checked or run here. Whether the 21 values are recorded
+        singly or as one family is the owner's, in think-0dwa.
+      queued: true
+      bead: think-0dwa
+    - key: lower-bounds-796-open-counts-to-1000
+      claim: >-
+        Raised lower bounds for the 796 other counts up to 1000 that the author found
+        open on 15 December 2026, 795 strict and one non-strict (s(75) >= 8.987), with
+        mean gain 0.045 and largest gain 0.132 at n = 326 against the author's own
+        comparison table. The issue states no other bound in its body; the per-count
+        values are in best.csv of the source folder.
+      source: body
+      not_registered: >-
+        Triage is pending. The source folder is not retained, no bound was compared with
+        the record on main, and nothing has been checked or run here. Whether and how
+        796 bounds are recorded is the owner's, in think-0dwa.
+      queued: true
+      bead: think-0dwa
+    beads: [think-0dwa, think-xu99]
+    answer_bead: think-0dwa
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body (think-l9by); it had no
+      comment. The two result keys follow the issue's own two claims, as the entries for
+      #1246 (220 counts, one key) and #1279 (183 counts, one key) were keyed: 817
+      per-count keys are not written. The source is JoostdeWinter/square-packing at
+      9547af042c557afe7f5e7bd24967bef62097a892 (11:11:07Z, the head), which adds folder
+      lower_bounds_dec16 (2,682 files, 28,355,762 bytes) and two lines of the root
+      README. It was read with `git show` from a clone made without a checkout; nothing
+      is retained, no digest of its SHA256SUMS was measured and no program was run. Its
+      best.csv has 817 rows: 795 marked ">", one ">=" (n = 75) and 21 "="; 219 rows are
+      below 325 (8 exact values and 211 bounds) and 598 from 325 to 1000 (13 and 585).
+      By the folder's README, 183 counts were excluded before scoring (140 closed and
+      43 reported closed), a full replay took 58.4 CPU-minutes on Linux, and the proofs
+      are "locally checked" with no external review; its LIMITS.md says the reductions
+      from local certificates to a full board need human mathematical review and that
+      the secondary implementations share data and arguments.
+
+      The issue ends: "A short, self-contained version of the case n = 94, with a
+      five-page note and a 415-line Python checker, is in #NUMBER." The number is an
+      unfilled placeholder as posted, and no issue for that package existed when this
+      was read. The package is folder s94_proof (15 files) of the same repository,
+      added by the commit before, 7407b9d95b125c3dcc24bc1bf248e3fad05d53fd (11:07:49Z);
+      it is not entered here as a report of its own.
+
+      Stated tools: the issue and the root README name GPT-6.3 Astra (OpenAI) under the
+      author's direction; the folder's README names OpenAI ChatGPT and Codex. Stated
+      inputs (SOURCES.md): the Squares Project's Frontier Survey, the author's #1246
+      archive, Hiroaki Hosono's T-180, Hakan Karakuş's #1228, Gold14526's #1260 and
+      Poojan Vachharajani's #1261 with Zenodo 10.5281/zenodo.25241146. The repository's
+      licence is MIT, the folder carries an MIT notice of its own, and its inputs carry
+      CC BY 4.0, MIT and Apache-2.0 notices; the issue states no licence. The baseline
+      is the author's snapshot; which bounds still exceed the record on main, T-403 and
+      later entries and the open reports #1286 and #1287 among them, was not looked up.
+      Open for the owner in think-0dwa, not decided: how 817 bounds would be recorded
+      (one entry over many counts as T-403, an entry per exact value, or a split by
+      range or proof family) and what an exact value does to each of 21 case pages;
+      kind and significance; credit, the finder and six named upstream authors; the
+      evidence class, given one author's programs, shared secondary implementations and
+      a fast route that assumes earlier coverage; licence and retention of a 28 MB
+      folder; and whether s94_proof is a separate report. The stage 4 blind review is
+      think-xu99's (lane r1290, branch claude/intake-2026-12-16-review-1290). No case
+      label fits a report over 817 counts, so the issue carries `intake` alone.
