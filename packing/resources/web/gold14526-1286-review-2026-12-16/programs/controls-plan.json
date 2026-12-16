@@ -1,0 +1,20 @@
+{
+  "frozen": "2026-12-16, before any download",
+  "controls": [
+    {"id": "K0a", "kind": "selftest", "what": "uniform density on a frame: axis-parallel capture equals the closed form; minimum on a wider board equals the closed form", "expect": "pass"},
+    {"id": "K0b", "kind": "selftest", "what": "random small rectangle fields: breakpoint minimum equals the minimum over a dense exact grid including all breakpoints, and no random centre goes below it", "expect": "pass"},
+    {"id": "K0c", "kind": "selftest", "what": "inner square: for random rational t, the axis-parallel square of half-width w/(cos+sin) lies in the square of half-width w at angle theta, exactly", "expect": "pass"},
+    {"id": "K0d", "kind": "selftest", "what": "shrinking lemma: random unit squares in B(L') with L' at the bound; the unit square at the scaled centre lies in B(L); beyond the bound a corner pose violates it", "expect": "pass"},
+    {"id": "K0e", "kind": "selftest", "what": "exact rotated capture by clipping equals the axis formula at t = 0 and equals area times density on a uniform field", "expect": "pass"},
+    {"id": "K0f", "kind": "selftest", "what": "a synthetic field built to fail by a known margin is refused by the axis decider, and accepted once the margin is restored", "expect": "pass"},
+    {"id": "K1", "kind": "negative", "what": "all masses times 99/100: axis decider at t = 0", "expect": "refused"},
+    {"id": "K2", "kind": "negative", "what": "board side L1 + 1/1000: axis decider at t = 0", "expect": "refused"},
+    {"id": "K3", "kind": "sharp", "what": "exact least capture at t = 0 for w = 1/2 and w = r/2 at L1, and the largest side at which t = 0 still passes for the unit square; the decider refuses just above that side", "expect": "measured; refusal above the measured side"},
+    {"id": "K4", "kind": "negative", "what": "one row's mass raised so the total reaches 38", "expect": "premises refuse"},
+    {"id": "K5", "kind": "probe", "what": "exact captures of r-shrunk squares at random and adversarial rotated poses (walls, corners, small t)", "expect": "none below one"},
+    {"id": "K6", "kind": "negative", "what": "query shrunk to r = 1 - 1/1000 instead of 1 - 2^-28: axis decider at t = 0", "expect": "refused"},
+    {"id": "K7", "kind": "negative", "what": "drop the heaviest rectangle orbit touching the frame boundary: axis decider at t = 0", "expect": "refused"},
+    {"id": "K8", "kind": "author-program", "what": "after the author's programs are read: their kernel on two mutated inputs (masses times 99/100; a wider board)", "expect": "refused"},
+    {"id": "K9", "kind": "arithmetic", "what": "L1 + (L1 - sqrt 2)/(2^28 - 1) > 6580002039/10^9 with sqrt 2 bracketed above", "expect": "true"}
+  ]
+}
