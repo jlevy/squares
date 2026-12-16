@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 109
+version: 110
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -80,7 +80,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T12:03:10.382Z
+updated_at: 2026-12-16T12:04:04.424Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -164,3 +164,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 ~12:00Z: PR 1291 merged (first-pass review of issue 1287 from the issue text only). The attachment link (github.com/user-attachments) was refused by the session proxy as outside the configured repositories, so neither bound is assessed; think-7l26 stays open for a second pass once the archive is reachable. Frozen clean-room checkers are in the packet. Owner question: how the archive reaches a review lane; same limit will hit issues 1286 and 1253 attachments.
 
 - 2026-12-16 ~12:30Z: PR 1292 merged (triage of issue 1290 with import bead think-0dwa, two result keys; 1278 note now covers all three versions; watch reads; think-l9by closed). The n = 94 package is folder s94_proof at source commit 7407b9d9; the issue leaves its number as a placeholder.
+
+- 2026-12-16 12:00Z sweep: new issue 1293 (Bystrov: Lean formalization of s(18) = (7 + sqrt 7)/2, pin ViktorBystrov72/math b8287ded). Launched lane-t1293 (think-4wm2, triage and watch reads) and lane-r1293 (think-hema, blind review). Reviews of 1286 and 1290 still running.
