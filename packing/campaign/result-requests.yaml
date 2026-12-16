@@ -40716,7 +40716,16 @@ issues:
       Lean build log and 14,116 axiom names, and replayed board 1113/200 in full with
       the author's code (8.7 CPU-hours): s(26) > 1113/200 = 5.565 is now registered as
       T-391 (V3/C3, same-implementation), raising n-026's verified lower bound, while
-      T-384 is updated with the 11 December response and remains at V0/C1.
+      T-384 is updated with the 11 December response and remains at V0/C1. His comment
+      of 16 December answers the four questions of the follow-up of 11 December at
+      commit c0386a1: the commit of the Lean sources, a second build of the closure on
+      two machines, thirteen regenerated h1 trees, and the replay costs as summed wall
+      time, not CPU time. The response read of 16 December
+      (docs/project/reviews/review-2026-12-16-li-1114-second-response.md) checked the
+      four answers against the source, regenerated six more h1 trees, and built no Lean
+      file; it changes no rung. Whether the December build counts as a complete producer
+      build is his question and the owner's, open. T-384 stays at V0/C1 and T-391 at
+      V3/C3.
     read_through: '2026-12-16T08:00:30Z'
     results:
     - key: n26-exact-value
@@ -40762,9 +40771,13 @@ issues:
         recorded .olean digests; a table of the certificate each Lean fact was compiled
         from, differing from the case table in 92 cases; 408 cases with a split (893
         splits) where the earlier figure was 404; the 381 leaf-domain files of f1 and 3,102
-        leaves over the 51 side cases; a test of the 30 board marks; and replay costs of
-        15.1, 14.9 and 39.1 CPU-hours for boards 1113/200, 279/50 and 28/5, counting one
-        accepted record per case, with about 82 CPU-hours for the exact value. It knows of
+        leaves over the 51 side cases; a test of the 30 board marks; and replay costs it
+        gives as 15.1, 14.9 and 39.1 CPU-hours for boards 1113/200, 279/50 and 28/5,
+        counting one accepted record per case, with about 82 CPU-hours for the exact
+        value. By the author's comment of 16 December these are hours of summed wall time
+        of single-threaded processes, not CPU time
+        (docs/project/reviews/review-2026-12-16-li-1114-second-response.md, Answer 4). It
+        knows of
         no replay by a third party, and that all authors and the reviewer are models of
         one family stands as a limit.
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
@@ -40798,7 +40811,8 @@ issues:
       bead: think-ie0h
     - what: >-
         Replay board 1113/200, which by the author's records takes 15.1 CPU-hours and so
-        fits within the project's compute policy.
+        fits within the project's compute policy. (The 15.1 is hours of summed wall time,
+        not CPU time, by the author's comment of 16 December.)
       state: done
       source: https://github.com/jlevy/squares/issues/1114#issuecomment-7627651359
       note: >-
@@ -40993,6 +41007,52 @@ issues:
       question, whether this counts as a complete producer build, is recorded under asks
       and is not answered here. The review of the comment and of the two commits behind
       it is think-h94p's. No rung, register entry, frontier row or claim changes.
+
+      The response read of that comment is on main:
+      docs/project/reviews/review-2026-12-16-li-1114-second-response.md (lane r1114b,
+      think-h94p; programs and output in
+      packing/resources/web/li-1114-second-response-read-2026-12-16/), recorded here on
+      16 December 2026 (think-xyjd). It is a response read, not a blind stage 4 review,
+      of the source at c0386a19549645024580b548ab305ab6f6d91363. What it checked:
+      answer 1 by digest (the receipt's seven source digests hold at 24beace and at each
+      of the eight later commits and at none of the 18 before; the 17 checker sources
+      and six exclusion-fact sources hold at 24beace, the tag and the head); answer 2 by
+      counting records/recorded_build_2026-12-12/ against the source's earlier tables,
+      which this project pinned by digest on 11 December (13,704 exclusion facts and 444
+      of 445 tree modules with the recorded digests, 14,116 axiom names, no sorry); answer
+      3 by the author's record of 13 trees and by regenerating six more h1 trees, drawn
+      by a seeded rule from those he had not run, with his driver and engine, each byte
+      for byte the published file (761 CPU-seconds, 0.21 CPU-hours in all, the item at
+      about 29 of 40); answer 4 by reading seven documents and the board script. What it
+      did not: no Lean file was built and no board replayed; neither tree checker ran on
+      the six trees; the build tables are the producer's account, neither machine is
+      authenticated and no compiled file is public; the 23 files of h1_certify.py and
+      the other 158 h1 files were not run; the sums behind the costs were not
+      recomputed. It finds two statements of the comment with no line in the record (the
+      diagnostic compilations of the index on the node, and the compilation of
+      TreeFacts.C_8_10_13_17_g0 under its earlier name), neither changing an outcome.
+      Its statuses: answers 1, 3 and 4 settled, answer 2 answered and not settled; F8
+      stands.
+
+      On the costs, the fact and its source: the 15.1, 14.9 and 39.1 hours the comment
+      of 11 December gave as CPU-hours for boards 1113/200, 279/50 and 28/5 are hours of
+      summed wall time of single-threaded processes on loaded machines, by the author's
+      comment of 16 December and commit 86b161f, which the read verified by reading. The
+      claim of review-response-2026-12-11 and the replay ask now say so. The paragraphs
+      above that quote the comment of 11 December, the acknowledgement and the question
+      put to the author keep their wording, as accounts of what was written. The 8.7
+      CPU-hours measured here for board 1113/200 is CPU time and stands. The read also
+      withdraws the basis of three projections of the re-review of 11 December (about 47
+      CPU-hours for the main board, 8.6 and 22 for boards 279/50 and 28/5), which
+      divided 8.7 CPU-hours by 15.1 hours of wall time; the costs of those boards here
+      are unknown until measured. No claim's status, rung or register entry changes by
+      this note; T-384's next_rung, which the review lists as owed after the owner's
+      decision, is not edited. Open for the owner, from the review: the author's question
+      on the producer build, what is retained and audited first and whether the pin moves
+      to c0386a1, whether anything is built here, whether a one-machine rebuild is asked
+      of the author, whether a measured pilot of the main board is wanted, a reviewer of
+      another model family, and who answers the author. The review also lists three
+      questions for the author; none is recorded under awaiting_author.
   - number: 1115
     title: 'n=18 case exclusion with 16 axis-parallel squares and two tilts of at least 36°'
     author: zengxiaohan66-ui
@@ -46088,8 +46148,11 @@ issues:
       authorship with zero human audit disclosed; all four claims independently confirmed
       clean-room by Gemini in
       docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md and its W1
-      addendum (PRs #1258, #1259).
-    read_through: '2026-12-15T22:25:20Z'
+      addendum (PRs #1258, #1259). The author's comment of 16 December, after the issue
+      closed, states an MIT licence for the submission and for an update it attaches
+      (DrTorkal-s17-update.zip, said to address F3 to F5 with the claims unchanged);
+      neither is checked, and the update is queued on think-l7ga.
+    read_through: '2026-12-16T08:57:30Z'
     results:
     - key: s17-optimality
       claim: >-
@@ -46121,8 +46184,28 @@ issues:
       source: body
       register:
       - T-420
-    beads: []
-    answer_bead: think-ykt7
+    - key: review-update-2026-12-16
+      claim: >-
+        The author's comment of 2026-12-16T08:57:30Z states that the contributions to the
+        original submission (commit a4f58d0e69674085e8bf45e6e01d1c2432b54863) and to an
+        update (commit 6dee19da90ca265eafdce3ad45cc5c09d7455eef) are licensed under the
+        MIT License, code, proof text, diagrams and certificates included, and may be
+        archived; that the code was written by Astra 6.3 and the author has not personally
+        audited it; and that the attached DrTorkal-s17-update.zip addresses findings F3
+        to F5 of the review, the full replay passing with the same certificates and
+        tables and the claims unchanged.
+      source: https://github.com/jlevy/squares/issues/1253#issuecomment-7764795851
+      not_registered: >-
+        No new bound, packing or value: a licence statement and an update answering three
+        minor findings of the review of 15 December, by the comment's own account. The
+        archive was not downloaded or unpacked, so it has no measured size or digest
+        here, and nothing of it is retained, checked or run. Whether the licence
+        statement allows retention (finding F2) and whether the update is retained and
+        reviewed are the owner's, in think-l7ga.
+      queued: true
+      bead: think-l7ga
+    beads: [think-l7ga]
+    answer_bead: think-l7ga
     replies:
     - url: https://github.com/jlevy/squares/issues/1253#issuecomment-7730935028
       date: '2026-12-15'
@@ -46204,6 +46287,34 @@ issues:
       docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md (PRs #1258,
       #1259; receipts in web/drtorkal-1253-review-2026-12-15/). Comment 1 by JoostdeWinter
       on n = 10 reconfiguration is out of scope (F10) and tracked separately.
+
+      The author's comment of 2026-12-16T08:57:30Z
+      (https://github.com/jlevy/squares/issues/1253#issuecomment-7764795851), posted
+      after the issue closed, was read into the entry on 16 December 2026 (think-xyjd);
+      read_through moves to it. As the comment states, none of it checked: the author
+      licenses the contributions to the original submission (commit
+      a4f58d0e69674085e8bf45e6e01d1c2432b54863) and to "this update" (commit
+      6dee19da90ca265eafdce3ad45cc5c09d7455eef) under the MIT License, "including the
+      code, proof text, diagrams and certificates", and says both may be archived; the
+      code "was written by Astra 6.3" and the author has "not personally audited it";
+      the attached DrTorkal-s17-update.zip
+      (https://github.com/user-attachments/files/36424960/DrTorkal-s17-update.zip)
+      is said to address F3 to F5, with the full replay passing with the same
+      certificates and tables and the claims unchanged. The archive was not downloaded or unpacked: its
+      size, digest and contents are not known here, and commit 6dee19da is known from
+      the comment alone. The licence statement answers finding F2 on its face; whether
+      it is enough for this repository to retain either archive is not decided here, and
+      the sentence above that no third-party byte is retained stands. The comment
+      reports no new bound, packing or value; it is the result
+      review-update-2026-12-16, not registered and queued on think-l7ga, which this pass
+      opened because no open bead owned the issue (its beads list was empty, and the
+      review of 15 December was another session's). T-417 to T-420 are unchanged: no
+      rung, evidence, pin or register entry moves. Open for the owner in think-l7ga:
+      retention under the stated licence, whether and by whom the update is reviewed,
+      whether the four entries gain evidence or a source pin from it, and the reply on
+      the closed issue. The answer bead moves from think-ykt7 to think-l7ga: think-ykt7
+      is a bead of another lane (asymptotic waste and finite transfer, last updated on 12
+      October) that never tracked this issue, so the follow-up now owed had no owner.
   - number: 1260
     title: 's(28) > 5.74608 by an integer rectangle measure, plus local isolation of the Ellsworth packing: registration request'
     author: Gold14526
@@ -46666,6 +46777,25 @@ issues:
       what may be retained are open in think-1ltd. The stage 4 blind review
       is think-592o's. No case label exists for these counts, so the issue carries
       `intake` alone.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-xyjd): docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md
+      (lane r1277, think-592o; receipts in
+      packing/resources/web/de-winter-1277-review-2026-12-16/). Its verdict: all six
+      upper bounds hold. Each of the six witnesses at the pinned commit
+      15f6f778e136d1398b9eceb394fc1aceb8857836 is accepted as a packing of n unit
+      squares at its stated side by two exact rational routes that share no code
+      (sqpack.witness.exact_verify and a checker written for the review), with 42 of 42
+      controls behaving as planned; each 12-place ceiling equals the issue's; each exact
+      side is below the register's verified bound on main and below the standing house
+      contracted to first contact (devtools.contraction_margin, within_margin false at
+      all six). No blocking, major or minor finding, eleven notes. It ran no program of
+      the source, examined no Kaggle figure and not samanyu1808's 304 packing, and
+      registers nothing. Triage stays pending: nothing is retained or registered, and
+      every result stays queued on think-1ltd. Every owner question stays open, the
+      review's seven among them: the dispositions at 304 and 306, credit at 306, credit
+      at 304 and 308, how the finder is recorded, the CC BY-SA 4.0 statement on the 304
+      layout, and registration and significance.
   - number: 1278
     title: Smaller certified upper bounds for eleven counts between 343 and 1000 (pinwheels and recombinations)
     author: JoostdeWinter
@@ -46682,8 +46812,11 @@ issues:
       Daniel's at 157 and 308; 735, 912 and 978 recombine public packings whose authors
       the issue lists and asks to keep credited. It claims no optimality, says each side
       beats the public coordinate collections it checked that day, and notes that Kaggle
-      teams report shorter sides at six of the counts without public coordinates.
-    read_through: '2026-12-16T08:13:30Z'
+      teams report shorter sides at six of the counts without public coordinates. Two
+      comments by the author on 16 December (09:02:47Z and 10:15:56Z) replace the
+      packings at 421, 707, 876, 937, 999 and 1000 with ones of smaller stated sides, in
+      the same folder at later commits.
+    read_through: '2026-12-16T10:15:56Z'
     results:
     - key: n343-upper
       claim: >-
@@ -46703,8 +46836,12 @@ issues:
         arms of aligned squares.
       source: body
       not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate
-        has not been checked here.
+        Triage is pending. The author's comments of 16 December replace this count's
+        certificate and witness twice: the first (09:02:47Z) states s(421) <=
+        20.967154020954, and the second (10:15:56Z) states s(421) <= 20.967154020948
+        (rounded upward at 12 places), 0.005189374860 below the current bound; the side
+        above is the issue body's. The source files are not yet retained, and no
+        certificate has been checked here.
       queued: true
       bead: think-8f45
     - key: n556-upper
@@ -46725,8 +46862,11 @@ issues:
         arms of aligned squares.
       source: body
       not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate
-        has not been checked here.
+        Triage is pending. The author's comment of 16 December (09:02:47Z) replaces this
+        count's certificate and witness and states s(707) <= 26.993277762041 (rounded
+        upward at 12 places), 0.001847383392 below the current bound; the side above is
+        the issue body's. The source files are not yet retained, and neither certificate
+        has been checked here.
       queued: true
       bead: think-8f45
     - key: n735-upper
@@ -46749,8 +46889,12 @@ issues:
         arms of aligned squares.
       source: body
       not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate
-        has not been checked here.
+        Triage is pending. The author's comments of 16 December replace this count's
+        certificate and witness twice: the first (09:02:47Z) states s(876) <=
+        29.989254497074, and the second (10:15:56Z) states s(876) <= 29.989254462627
+        (rounded upward at 12 places), 0.004103246814 below the current bound; the side
+        above is the issue body's. The source files are not yet retained, and no
+        certificate has been checked here.
       queued: true
       bead: think-8f45
     - key: n912-upper
@@ -46772,8 +46916,11 @@ issues:
         arms of aligned squares.
       source: body
       not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate
-        has not been checked here.
+        Triage is pending. The author's comment of 16 December (09:02:47Z) replaces this
+        count's certificate and witness and states s(937) <= 30.993108152817 (rounded
+        upward at 12 places), 0.006643176426 below the current bound; the side above is
+        the issue body's. The source files are not yet retained, and neither certificate
+        has been checked here.
       queued: true
       bead: think-8f45
     - key: n978-upper
@@ -46796,8 +46943,12 @@ issues:
         arms of aligned squares.
       source: body
       not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate
-        has not been checked here.
+        Triage is pending. The author's comments of 16 December replace this count's
+        certificate and witness twice: the first (09:02:47Z) states s(999) <=
+        31.994504636621, and the second (10:15:56Z) states s(999) <= 31.993784086525
+        (rounded upward at 12 places), 0.001259076188 below the current bound; the side
+        above is the issue body's. The source files are not yet retained, and no
+        certificate has been checked here.
       queued: true
       bead: think-8f45
     - key: n1000-upper
@@ -46807,8 +46958,11 @@ issues:
         four arms of aligned squares.
       source: body
       not_registered: >-
-        Triage is pending. The source files are not yet retained, and the certificate
-        has not been checked here.
+        Triage is pending. The author's comment of 16 December (09:02:47Z) replaces this
+        count's certificate and witness and states s(1000) <= 31.996790888867 (rounded
+        upward at 12 places), 0.000207836238 below the current bound; the side above is
+        the issue body's. The source files are not yet retained, and neither certificate
+        has been checked here.
       queued: true
       bead: think-8f45
     beads: [think-8f45, think-uq5s]
@@ -46832,6 +46986,49 @@ issues:
       recorded, what may be retained and whether the eleven join the batched partition
       publish are open there. The stage 4 blind review is think-uq5s's. No case label
       exists for these counts, so the issue carries `intake` alone.
+
+      The author's comment of 2026-12-16T09:02:47Z
+      (https://github.com/jlevy/squares/issues/1278#issuecomment-7764923803) was read
+      into the entry on 16 December 2026 (think-xyjd); read_through moves to it. It says
+      improved pinwheel packings for six of the counts are in folder pinwheels_dec16,
+      "certificates and Witness/v2 files replaced; both exact checkers pass", and gives
+      new bounds rounded upward at 12 places with their decreases from the SquareMath
+      values: 421, 20.967154020954 (0.005189374854); 707, 26.993277762041
+      (0.001847383392); 876, 29.989254497074 (0.004103212366); 937, 30.993108152817
+      (0.006643176426); 999, 31.994504636621 (0.000538526092); 1000, 31.996790888867
+      (0.000207836238). Each is smaller than the issue body's side at its count. It adds
+      that against the Kaggle per-puzzle leaderboard of 15 December, 421 now ties the
+      best score and 876, 937 and 1000 are shorter than it by about 6.3e-5, 1.1e-4 and
+      2.1e-4. The source is JoostdeWinter/square-packing at
+      84c36205cc245aacaa4a47dc537f0715bb26b8ed (09:01:22Z, one commit past 52aabe5),
+      which changes 13 files of that folder and nothing else: its README, six
+      certificates/nN.pin and six witnesses/nNNNN.yaml; the files for 343 and 556 and
+      folder n735_n912_n978 are unchanged, and the six earlier witnesses remain at
+      52aabe5 only. The comment names no register id and withdraws no count, so the
+      eleven result keys stand, each of the six now saying what the comment states.
+      Nothing is retained, checked or run here, and no checker of the source was run.
+      Triage stays pending. The import is think-8f45's, which holds the measured digests
+      of the replaced files; the stage 4 review (think-uq5s) has been told of the
+      replaced witnesses and covers them. The open questions are as above.
+
+      A second comment by the author, of 2026-12-16T10:15:56Z
+      (https://github.com/jlevy/squares/issues/1278#issuecomment-7767061461), appeared
+      during the same pass and was read into the entry (think-xyjd); read_through moves
+      to it. It says the packing for 999 is improved further and those for 421 and 876
+      are slightly refined, the files in folder pinwheels_dec16 replaced, "both exact
+      checkers pass", with new bounds rounded upward at 12 places and their decreases
+      from the SquareMath values: 421, 20.967154020948 (0.005189374860); 876,
+      29.989254462627 (0.004103246814); 999, 31.993784086525 (0.001259076188). The
+      source is the repository at 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8 (10:15:14Z,
+      one commit past 84c3620), which changes seven files of that folder and nothing
+      else: its README and the certificate and witness of each of the three counts. So
+      the folder has held three packings at 421, 876 and 999 (at 52aabe5, 84c3620 and
+      8a6dbbf) and two at 707, 937 and 1000 (at 52aabe5 and 84c3620); each earlier one
+      exists only at its commit. Nothing is retained, checked or run here. Whether the
+      review lane's pin covers the files of 8a6dbbf was not established by this read:
+      it was told of the first update, and this second one is recorded in think-8f45 for
+      it. Which commit the import pins at each count, and whether any earlier packing is
+      recorded, are open there.
   - number: 1279
     title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
     author: JoostdeWinter
