@@ -1,0 +1,129 @@
+{
+ "files": {
+  "verification/external/six-deletions/nine/verify.py": {
+   "extent": "ran",
+   "bytes": 4661,
+   "sha256": "58ca03d79fe4d79bff760d116fcaa4ed5f294bc1e163b7a72cd7f927b0900462"
+  },
+  "verification/external/six-deletions/nine/crosscheck.py": {
+   "extent": "ran",
+   "bytes": 2029,
+   "sha256": "0200d777930569730228c82a15e38e0e7d4c87ff8888ac61e3b396d3be23fd0c"
+  },
+  "verification/external/six-deletions/nine/cover.cpp": {
+   "extent": "ran",
+   "bytes": 16835,
+   "sha256": "dc237bbeaabc21619819edb11bd2f7e01f1ecc5f90cc221887ff655b7abfc8f3"
+  },
+  "verification/external/six-deletions/nine/cross.cpp": {
+   "extent": "ran",
+   "bytes": 13252,
+   "sha256": "34e6566d2875c009a3411ea1eeb3265f55e2d8a7543ae6ce8d920174c4652df1"
+  },
+  "verification/external/six-deletions/all.py": {
+   "extent": "ran",
+   "bytes": 3287,
+   "sha256": "cf0dd91da835d6fc312b58b7f6ce59fe2a740a72d739b3f47d419fda48328911"
+  },
+  "verification/external/six-deletions/verify.py": {
+   "extent": "ran",
+   "bytes": 9803,
+   "sha256": "afddfd8022fa077be65092ae555ecebfd4870a787d36dd47d7448760f4db5fec"
+  },
+  "verification/external/six-deletions/large.py": {
+   "extent": "ran",
+   "bytes": 2854,
+   "sha256": "d874e3e4b92b02492dfe5cc613bd9cb130a6272f7ad1b71d7441d37602d5606a"
+  },
+  "verification/external/six-deletions/small.cpp": {
+   "extent": "ran",
+   "bytes": 9417,
+   "sha256": "6b33f578c0966b63f6eb058f41cd98159c0438c83d123c849e1daf949dcfbf04"
+  },
+  "verification/external/six-deletions/obstruction.py": {
+   "extent": "ran",
+   "bytes": 2300,
+   "sha256": "4a76d75ae861e2eca8a5c5105c76e0811c742784bedeb13d0bd88fa6875b84fc"
+  },
+  "verification/external/six-deletions/upstream/analytical/eighteen/check.cpp": {
+   "extent": "ran",
+   "bytes": 15848,
+   "sha256": "5cc14d684186a4fc9fab1c3c2d0f91d5768c1b7a72617ea306e10b0ac01d2620"
+  },
+  "verification/external/six-deletions/upstream/analytical/eighteen/refit.cpp": {
+   "extent": "ran",
+   "bytes": 15388,
+   "sha256": "fd06b8a0d91106d6400ff99fdc334269d24828a572cd01eba223fe597bf06d7c"
+  },
+  "verification/external/six-deletions/upstream/analytical/eighteen/verify.py": {
+   "extent": "ran",
+   "bytes": 5424,
+   "sha256": "134b7d5aedd1ae76170e85df1e46d95f7934261ba6ac5308072bc75ba2dfcefc"
+  },
+  "verification/external/six-deletions/upstream/analytical/ninetyfour/verify.py": {
+   "extent": "ran",
+   "bytes": 3481,
+   "sha256": "6ac8b43f4f7a39d360c38e6893090e059589f3c36494a619e3721975b78f1222"
+  },
+  "verification/external/six-deletions/upstream/analytical/ninetyfour/cover.cpp": {
+   "extent": "ran",
+   "bytes": 14938,
+   "sha256": "23abdc8ec732f9ab3762b43853350aa300ee0d6cf144d9a01ac0ee61f50e2931"
+  },
+  "verification/external/six-deletions/upstream/eleven/verify.py": {
+   "extent": "ran",
+   "bytes": 2017,
+   "sha256": "4e8b89cd4c4323d7891303b1dfe8d2894e5d00d37ec055e1a2ec5a78ebda74a0"
+  },
+  "verification/external/six-deletions/upstream/eleven/check.cpp": {
+   "extent": "ran",
+   "bytes": 10785,
+   "sha256": "1aeb50ba33a511703c204faa21e848f69f55281fe5c72c3689b01407ffc009d5"
+  },
+  "verification/external/six-deletions/Export.lean": {
+   "extent": "full",
+   "bytes": 5238,
+   "sha256": "528362222ca919546b2fe0f0066a54dc2535db0ed4675f7205276e877de733f7"
+  },
+  "SquarePacking/Finite/SixDeletions/Assembly.lean": {
+   "extent": "part",
+   "bytes": 5691,
+   "sha256": "9e0a4216e3b70af121f08e8ef1ebcdb092650057d0191d1b3ba51a3fc695e14f"
+  },
+  "SquarePacking/Finite/SixDeletions/Cap.lean": {
+   "extent": "part",
+   "bytes": 4911,
+   "sha256": "95eabb7f01fdb84dabbba6f1f785de9cdd3d8b67e90ea7a9d49ef7498b5261bd"
+  },
+  "README.md": {
+   "extent": "part",
+   "bytes": 3821,
+   "sha256": "51905c93f36991fe70a9653b10c340c06bd54d72ce07e57214412c3567510bef"
+  },
+  "verification/external/six-deletions/upstream/analytical/eighteen/seam12.txt": {
+   "extent": "data",
+   "bytes": 6704,
+   "sha256": "b48a067b62b359e5bb3fe96612ca157728922c203cbd6ece311855f85adece03"
+  },
+  "verification/external/six-deletions/upstream/analytical/ninetyfour/lines.txt": {
+   "extent": "data",
+   "bytes": 52652,
+   "sha256": "d274b959e0b323eb436342a71067c31a94b52a3da9a3c802e1718ea63dd55d33"
+  },
+  "verification/external/six-deletions/upstream/analytical/ninetyfour/points.txt": {
+   "extent": "data",
+   "bytes": 370,
+   "sha256": "54ec21d03392d2952eeafa130f349d8fbbc022dca5b9f37c364d5a0c97a1af4c"
+  },
+  "verification/external/six-deletions/upstream/analytical/ninetyfour/selectors.txt": {
+   "extent": "data",
+   "bytes": 153272,
+   "sha256": "1b86a0b1523320da03ee9aa68c167fc6da64673834d953aa89c2604d89e36a0b"
+  },
+  "verification/external/six-deletions/upstream/eleven/lines.txt": {
+   "extent": "data",
+   "bytes": 67630,
+   "sha256": "e55d24d233ed6da73922084d9142a9a5aaf5be4d78684d643a41501681a5aca8"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+# Frozen by lane-r1309 before any program of the source was opened (no .py, .cpp or .lean program under
+# verification/external/six-deletions had been read; the Lean statements listed in source-pin.json had).
+# sha256  path (relative to this packet)
+da4d5a2b1ae5167cf39215159be69b2341e49b83a3df2ffa66ca6cfc03f51800  programs/r1309_nine_check.cpp
+6c5bfe498d11c8bc2204037909657138b0cc13de3f923dce25dc5d12f0c8d0f0  programs/r1309_nine_probe.py
+32559b55100aeb0631872f33de8931cd8409a36b6e5f24d081009ab2fc79cca1  programs/r1309_cover.py
+15591163aaee9e3789bdd09439d4e0170a8fe7f80bbafb8a9671d4b59e6a7d43  programs/r1309_rect_mass.py
+6a8302f45890d3bb057ceeb0dbe8caa238fdf54252e42932484ff0316caaf9c6  programs/r1309_pin.py
+393ede9cbc1a295ec6a22a8d8338e809ba681ecc6aaed8eca6612fb67861d6d7  programs/source-files.tsv
+c6895cd24d88320de9f56896815c3cba56b4fe62affe913edb8a8f8bcbff864f  programs/source-pin.json
+90aaa4c07c18b89c29ead776ccedacfe08a22d51389d5c2d83e3ff6337661dbc  out/nine-account.json
+c277586ca6fb7daaeba3f0d950bcc370849bf752c361590375d5122d67b5007d  out/nine-cleanroom-cover-primary-threshold.json
+478c7e4e7af090805c96d5c4529dd6ec38b551be18110620924333b12859512d  out/nine-cleanroom-cover.json
+f547451c6bf77e6ad5227781a386f9ee2f95fed84a349e6af2877a54265e3314  out/nine-cleanroom-mutants.txt
+88d353ef3554c8b70c3da3135bd359c18129a23cb5e095133282561972cb13a0  out/nine-fixed.json
+d17332836459e558ce18edf32628f2d5e947dcafcb2a2c8536b15de032eecb2a  out/nine-grid.json
+b01907f1498af0b0716d3cb9a1d9dd4272c0ad2ea7adfa2b00c35708417e5366  out/nine-leaf-poses.json
+141871d77d0d3027cd0c06e6bc2af038cc267a37c298fc52d0a90fd96743e73a  out/nine-leaf-sample.sha256
+b88125e1debef991b700661e2a95694693466064465309aadb74e08d5a128136  out/probe-selftest.json
+28f08048b2cad6f9c48854413f881f92411ec90ba0280a56be55958d443ac869  out/rect-mass.json
+112d8f822801e3551b0a1cda75b442e9953ddaab97d283f5a850b318ae91e746  out/synth-checker.txt
+de8367a87211eeab53c1da23cf0f6974288c7cac0b15c74b08771376743a8d73  out/synth.json
+f2806c8a64cbccaad2a52f22ffd5997a820537f8f4fee1f01d75217a714616f8  out/upstream-compare.txt

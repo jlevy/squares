@@ -1,0 +1,13 @@
+full	papers/six-deletions-from-a-square-grid.tex
+full	verification/external/six-deletions/README.md
+full	verification/external/six-deletions/inputs.txt
+full	verification/external/six-deletions/upstream.sha256
+data	verification/external/six-deletions/nine/lines.txt
+data	verification/external/six-deletions/nine/selectors.txt
+data	verification/external/six-deletions/upstream/analytical/eighteen/FundedData.lean
+data	verification/external/six-deletions/upstream/analytical/eighteen/refit.txt
+full	SquarePacking/Finite/SixDeletions.lean
+full	SquarePacking/Finite/StrictCover.lean
+full	SquarePacking/Finite/SixDeletions/Coverage.lean
+full	SquarePacking/Finite/SixDeletions/Budget.lean
+part	verification/Axioms.lean

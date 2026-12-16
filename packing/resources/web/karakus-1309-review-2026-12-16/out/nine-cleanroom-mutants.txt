@@ -1,0 +1,20 @@
+== lines scaled 99/100, cell 40 40
+total_cost 74148807860
+margin_75T_minus_M 656192140
+nodes 1000000
+undecided 500042
+RESULT UNDECIDED
+== threshold 1000100000, cell 0 0
+margin_75T_minus_M 203446492
+nodes 1000000
+undecided 500033
+RESULT UNDECIDED
+== no selectors, cell 40 40
+total_cost 65522775876
+margin_75T_minus_M 9282224124
+nodes 1000000
+undecided 500042
+RESULT UNDECIDED
+== threshold 997300000 (75T below M)
+FAIL budget
+margin_75T_minus_M -6553508

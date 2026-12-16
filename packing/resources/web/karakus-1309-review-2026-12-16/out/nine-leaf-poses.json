@@ -1,0 +1,14 @@
+{
+ "leaves": 1145,
+ "poses": 9160,
+ "least_true_minus_certified": 653.1227053027072,
+ "least_true_line_payment_minus_certified_line_bound": 8.732635344933037,
+ "at": {
+  "x": 2.5076171875,
+  "y": 0.5385042022986294,
+  "t": 0.016357421630859376,
+  "certified": 1002142981,
+  "true": 1002143634.1227053
+ },
+ "all_true_at_least_certified": true
+}

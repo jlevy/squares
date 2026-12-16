@@ -1,0 +1,523 @@
+{
+ "seed": 1309,
+ "poses_per_kind": 20000,
+ "selftest": {
+  "tile_area": 0.9999999999999991,
+  "half_tile_area": 0.5,
+  "area_mass_by_tiling": 8167393279.999996,
+  "area_mass_expected": 8167393280.000002,
+  "area_mass_agrees": true,
+  "parallel_wall_tiles_minus_G": [
+   0.1571204662322998,
+   0.13500213623046875,
+   0.14733803272247314,
+   0.16552948951721191,
+   0.1864093542098999,
+   0.20859801769256592
+  ]
+ },
+ "boards": [
+  {
+   "a": 14,
+   "b": 14,
+   "poses": 253316,
+   "poses_more_than_one_unit_below_G": 0,
+   "least_payment": 1000055495.2323048,
+   "least_minus_G": 55495.23230481148,
+   "least_pose_x_y_theta": [
+    7.401114362931529,
+    4.500006248872048,
+    -1.0295134437578744e-05
+   ],
+   "after_descent_payment": 1000051500.4921414,
+   "after_descent_minus_G": 51500.492141366005,
+   "after_descent_pose": [
+    7.499994972205439,
+    4.500005028168923,
+    1.0056275474530631e-05
+   ],
+   "descent_evaluations": 288,
+   "by_kind": {
+    "corner": {
+     "poses": 19042,
+     "least_minus_G": 72425.71576368809
+    },
+    "corner, small tilt": {
+     "poses": 18982,
+     "least_minus_G": 59466.36528253555
+    },
+    "far corner": {
+     "poses": 19586,
+     "least_minus_G": 74154.5895627737
+    },
+    "grid-aligned, small tilt": {
+     "poses": 19892,
+     "least_minus_G": 55495.23230481148
+    },
+    "inset edge": {
+     "poses": 19570,
+     "least_minus_G": 73154.5254585743
+    },
+    "junction": {
+     "poses": 20000,
+     "least_minus_G": 72397.3545191288
+    },
+    "junction, small tilt": {
+     "poses": 20000,
+     "least_minus_G": 71919.81566691399
+    },
+    "left wall, small tilt": {
+     "poses": 19289,
+     "least_minus_G": 73201.97616136074
+    },
+    "limit of the parallel wall placements": {
+     "poses": 38486,
+     "least_minus_G": 64000.15696144104
+    },
+    "uniform": {
+     "poses": 19238,
+     "least_minus_G": 79118.7595950365
+    },
+    "wall, any tilt": {
+     "poses": 19552,
+     "least_minus_G": 74103.96783661842
+    },
+    "wall, small tilt": {
+     "poses": 19679,
+     "least_minus_G": 72658.16941595078
+    }
+   }
+  },
+  {
+   "a": 15,
+   "b": 14,
+   "poses": 253563,
+   "poses_more_than_one_unit_below_G": 0,
+   "least_payment": 1000032019.6775485,
+   "least_minus_G": 32019.677548527718,
+   "least_pose_x_y_theta": [
+    8.099440357808708,
+    3.5000000106869047,
+    0.0
+   ],
+   "after_descent_payment": 1000032001.6371372,
+   "after_descent_minus_G": 32001.637137174606,
+   "after_descent_pose": [
+    8.119440357808708,
+    3.5000000106869047,
+    -2.0265579223632814e-08
+   ],
+   "descent_evaluations": 168,
+   "by_kind": {
+    "corner": {
+     "poses": 19082,
+     "least_minus_G": 46392.94748687744
+    },
+    "corner, small tilt": {
+     "poses": 18974,
+     "least_minus_G": 38405.37842690945
+    },
+    "far corner": {
+     "poses": 19624,
+     "least_minus_G": 45725.658115029335
+    },
+    "grid-aligned, small tilt": {
+     "poses": 19910,
+     "least_minus_G": 34275.16948091984
+    },
+    "inset edge": {
+     "poses": 19597,
+     "least_minus_G": 45822.52326309681
+    },
+    "junction": {
+     "poses": 20000,
+     "least_minus_G": 45331.28060019016
+    },
+    "junction, small tilt": {
+     "poses": 20000,
+     "least_minus_G": 44829.56343126297
+    },
+    "left wall, small tilt": {
+     "poses": 19362,
+     "least_minus_G": 51212.65417480469
+    },
+    "limit of the parallel wall placements": {
+     "poses": 38508,
+     "least_minus_G": 32019.677548527718
+    },
+    "uniform": {
+     "poses": 19280,
+     "least_minus_G": 46351.39492332935
+    },
+    "wall, any tilt": {
+     "poses": 19572,
+     "least_minus_G": 45251.17967092991
+    },
+    "wall, small tilt": {
+     "poses": 19654,
+     "least_minus_G": 37559.142184495926
+    }
+   }
+  },
+  {
+   "a": 14,
+   "b": 17,
+   "poses": 253398,
+   "poses_more_than_one_unit_below_G": 0,
+   "least_payment": 999999999.9999894,
+   "least_minus_G": -1.0609626770019531e-05,
+   "least_pose_x_y_theta": [
+    6.853842221790341,
+    8.405027295169221,
+    5.640973484680667e-07
+   ],
+   "after_descent_payment": 999999999.9999894,
+   "after_descent_minus_G": -1.0609626770019531e-05,
+   "after_descent_pose": [
+    6.853842221790341,
+    8.405027295169221,
+    5.640973484680667e-07
+   ],
+   "descent_evaluations": 150,
+   "by_kind": {
+    "corner": {
+     "poses": 19014,
+     "least_minus_G": 28544.50161600113
+    },
+    "corner, small tilt": {
+     "poses": 19019,
+     "least_minus_G": 19938.783056378365
+    },
+    "far corner": {
+     "poses": 19594,
+     "least_minus_G": 29791.455074071884
+    },
+    "grid-aligned, small tilt": {
+     "poses": 19887,
+     "least_minus_G": 23773.298765659332
+    },
+    "inset edge": {
+     "poses": 19560,
+     "least_minus_G": 48011.152358055115
+    },
+    "junction": {
+     "poses": 20000,
+     "least_minus_G": 24473.215170025826
+    },
+    "junction, small tilt": {
+     "poses": 20000,
+     "least_minus_G": 22629.62102019787
+    },
+    "left wall, small tilt": {
+     "poses": 19304,
+     "least_minus_G": -1.0609626770019531e-05
+    },
+    "limit of the parallel wall placements": {
+     "poses": 38488,
+     "least_minus_G": 0.13217973709106445
+    },
+    "uniform": {
+     "poses": 19309,
+     "least_minus_G": -1.0609626770019531e-05
+    },
+    "wall, any tilt": {
+     "poses": 19552,
+     "least_minus_G": 46977.8510286808
+    },
+    "wall, small tilt": {
+     "poses": 19671,
+     "least_minus_G": 46619.479925870895
+    }
+   }
+  },
+  {
+   "a": 17,
+   "b": 17,
+   "poses": 253567,
+   "poses_more_than_one_unit_below_G": 0,
+   "least_payment": 999999999.9999858,
+   "least_minus_G": -1.4185905456542969e-05,
+   "least_pose_x_y_theta": [
+    10.315452811321785,
+    8.410108113579248,
+    -0.5479000715202176
+   ],
+   "after_descent_payment": 999999999.9999858,
+   "after_descent_minus_G": -1.4185905456542969e-05,
+   "after_descent_pose": [
+    10.315452811321785,
+    8.410108113579248,
+    -0.5479000715202176
+   ],
+   "descent_evaluations": 150,
+   "by_kind": {
+    "corner": {
+     "poses": 18977,
+     "least_minus_G": 14641.344223976135
+    },
+    "corner, small tilt": {
+     "poses": 18964,
+     "least_minus_G": 12514.016853690147
+    },
+    "far corner": {
+     "poses": 19616,
+     "least_minus_G": 12967.912230491638
+    },
+    "grid-aligned, small tilt": {
+     "poses": 19924,
+     "least_minus_G": -7.152557373046875e-06
+    },
+    "inset edge": {
+     "poses": 19633,
+     "least_minus_G": -1.0609626770019531e-05
+    },
+    "junction": {
+     "poses": 20000,
+     "least_minus_G": 8557.453854322433
+    },
+    "junction, small tilt": {
+     "poses": 20000,
+     "least_minus_G": 8246.74957537651
+    },
+    "left wall, small tilt": {
+     "poses": 19362,
+     "least_minus_G": -1.0609626770019531e-05
+    },
+    "limit of the parallel wall placements": {
+     "poses": 38510,
+     "least_minus_G": 0.1332874298095703
+    },
+    "uniform": {
+     "poses": 19391,
+     "least_minus_G": -1.4185905456542969e-05
+    },
+    "wall, any tilt": {
+     "poses": 19544,
+     "least_minus_G": -7.152557373046875e-06
+    },
+    "wall, small tilt": {
+     "poses": 19646,
+     "least_minus_G": -1.0609626770019531e-05
+    }
+   }
+  },
+  {
+   "a": 16,
+   "b": 19,
+   "poses": 253997,
+   "poses_more_than_one_unit_below_G": 0,
+   "least_payment": 999999999.9999858,
+   "least_minus_G": -1.4185905456542969e-05,
+   "least_pose_x_y_theta": [
+    6.999409454499667,
+    10.43211886815396,
+    0.000176351969824363
+   ],
+   "after_descent_payment": 999999999.9999858,
+   "after_descent_minus_G": -1.4185905456542969e-05,
+   "after_descent_pose": [
+    6.999409454499667,
+    10.43211886815396,
+    0.000176351969824363
+   ],
+   "descent_evaluations": 150,
+   "by_kind": {
+    "corner": {
+     "poses": 19026,
+     "least_minus_G": 13391.513843178749
+    },
+    "corner, small tilt": {
+     "poses": 19025,
+     "least_minus_G": 13402.38979935646
+    },
+    "far corner": {
+     "poses": 19812,
+     "least_minus_G": 13461.964597702026
+    },
+    "grid-aligned, small tilt": {
+     "poses": 19918,
+     "least_minus_G": 4472.866525530815
+    },
+    "inset edge": {
+     "poses": 19676,
+     "least_minus_G": 5858.533243298531
+    },
+    "junction": {
+     "poses": 20000,
+     "least_minus_G": 8294.01373887062
+    },
+    "junction, small tilt": {
+     "poses": 20000,
+     "least_minus_G": 8110.693181872368
+    },
+    "left wall, small tilt": {
+     "poses": 19256,
+     "least_minus_G": -1.4185905456542969e-05
+    },
+    "limit of the parallel wall placements": {
+     "poses": 38572,
+     "least_minus_G": 0.13204383850097656
+    },
+    "uniform": {
+     "poses": 19505,
+     "least_minus_G": -1.4185905456542969e-05
+    },
+    "wall, any tilt": {
+     "poses": 19536,
+     "least_minus_G": 5760.805940747261
+    },
+    "wall, small tilt": {
+     "poses": 19671,
+     "least_minus_G": 5773.286878108978
+    }
+   }
+  },
+  {
+   "a": 26,
+   "b": 18,
+   "poses": 253839,
+   "poses_more_than_one_unit_below_G": 0,
+   "least_payment": 999999999.9999716,
+   "least_minus_G": -2.8371810913085938e-05,
+   "least_pose_x_y_theta": [
+    14.915943525388348,
+    11.068532966030109,
+    -0.28032475733090334
+   ],
+   "after_descent_payment": 999999999.9999716,
+   "after_descent_minus_G": -2.8371810913085938e-05,
+   "after_descent_pose": [
+    14.915943525388348,
+    11.068532966030109,
+    -0.28032475733090334
+   ],
+   "descent_evaluations": 150,
+   "by_kind": {
+    "corner": {
+     "poses": 18971,
+     "least_minus_G": 13142.338881731033
+    },
+    "corner, small tilt": {
+     "poses": 19028,
+     "least_minus_G": 13158.294878005981
+    },
+    "far corner": {
+     "poses": 19587,
+     "least_minus_G": 12182.930859804153
+    },
+    "grid-aligned, small tilt": {
+     "poses": 19936,
+     "least_minus_G": -1.4185905456542969e-05
+    },
+    "inset edge": {
+     "poses": 19777,
+     "least_minus_G": -1.4185905456542969e-05
+    },
+    "junction": {
+     "poses": 20000,
+     "least_minus_G": 8300.888152360916
+    },
+    "junction, small tilt": {
+     "poses": 20000,
+     "least_minus_G": 8500.835065364838
+    },
+    "left wall, small tilt": {
+     "poses": 19324,
+     "least_minus_G": -1.4185905456542969e-05
+    },
+    "limit of the parallel wall placements": {
+     "poses": 38522,
+     "least_minus_G": 0.12471747398376465
+    },
+    "uniform": {
+     "poses": 19508,
+     "least_minus_G": -2.8371810913085938e-05
+    },
+    "wall, any tilt": {
+     "poses": 19525,
+     "least_minus_G": -1.4185905456542969e-05
+    },
+    "wall, small tilt": {
+     "poses": 19661,
+     "least_minus_G": -2.1338462829589844e-05
+    }
+   }
+  }
+ ],
+ "mutants": [
+  {
+   "change": "each corrected entry lowered by a further 200 units",
+   "a": 17,
+   "b": 17,
+   "poses": 25395,
+   "poses_more_than_one_unit_below_G": 422,
+   "least_payment": 999999800.1312034,
+   "least_minus_G": -199.86879658699036,
+   "least_pose_x_y_theta": [
+    8.816318467260214,
+    1.5000000010034265,
+    1e-09
+   ],
+   "after_descent_payment": 999999800.1199076,
+   "after_descent_minus_G": -199.88009238243103,
+   "after_descent_pose": [
+    8.89999034226021,
+    1.5000000010034265,
+    1e-09
+   ],
+   "descent_evaluations": 204,
+   "by_kind": {
+    "corner": {
+     "poses": 1905,
+     "least_minus_G": 14864.796186804771
+    },
+    "corner, small tilt": {
+     "poses": 1901,
+     "least_minus_G": 14140.272518277168
+    },
+    "far corner": {
+     "poses": 1964,
+     "least_minus_G": 15100.69065964222
+    },
+    "grid-aligned, small tilt": {
+     "poses": 1997,
+     "least_minus_G": -7.152557373046875e-06
+    },
+    "inset edge": {
+     "poses": 1959,
+     "least_minus_G": -3.5762786865234375e-06
+    },
+    "junction": {
+     "poses": 2000,
+     "least_minus_G": 8342.643500804901
+    },
+    "junction, small tilt": {
+     "poses": 2000,
+     "least_minus_G": 9404.18760919571
+    },
+    "left wall, small tilt": {
+     "poses": 1930,
+     "least_minus_G": -196.867533326149
+    },
+    "limit of the parallel wall placements": {
+     "poses": 3868,
+     "least_minus_G": -199.86879658699036
+    },
+    "uniform": {
+     "poses": 1937,
+     "least_minus_G": -1.4185905456542969e-05
+    },
+    "wall, any tilt": {
+     "poses": 1951,
+     "least_minus_G": -7.152557373046875e-06
+    },
+    "wall, small tilt": {
+     "poses": 1983,
+     "least_minus_G": -192.2042510509491
+    }
+   }
+  }
+ ],
+ "no_sampled_pose_below_G": true,
+ "mutant_seen_below_G": true
+}

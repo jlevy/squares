@@ -1,0 +1,21 @@
+Reference horizontal mass 103587135858 increments 4263215232 7336785932
+k 6 r 28 frozen 25631372120 arm deficits [547944407, 415099223] middle 668471298 necessary total 30152017938
+k 7 r 30 frozen 36014772432 arm deficits [532600051, 698128166, 738804187] middle 0 necessary total 43892902048
+k 8 r 39 frozen 53012811736 arm deficits [488282438, 337461789, 302335700] middle 494330320 necessary total 58019461764
+k 9 r 40 frozen 64029993664 arm deficits [534536637, 706881085, 741868947, 776927402] middle 0 necessary total 75070849948
+Wall mass per period 5800000000 axis minimum 1000000000 cap density 26721540
+Corner reference axis minimum 999995792
+PASS corner roots 19845 nodes 2985417 max_depth 40 least 999970000 cpu_seconds 44.2746
+PASS large [5,15) roots 500 parts 12500 nodes 4992124 depth 34
+PASS large [15,25) roots 500 parts 12500 nodes 2477198 depth 34
+PASS large [25,35) roots 500 parts 12500 nodes 363068 depth 31
+PASS large [35,45) roots 500 parts 12500 nodes 118228 depth 26
+PASS large [45,55) roots 500 parts 12500 nodes 113970 depth 19
+PASS large [55,65) roots 500 parts 12500 nodes 109812 depth 23
+PASS small [5,15) parts 104280 nodes 104340 depth 2 core 7 triangle 24
+PASS small [15,25) parts 108900 nodes 113296 depth 9 core 0 triangle 6
+PASS small [25,35) parts 108900 nodes 108930 depth 2 core 0 triangle 5
+PASS small [35,45) parts 108900 nodes 108922 depth 1 core 0 triangle 4
+PASS small [45,55) parts 108900 nodes 108920 depth 1 core 0 triangle 0
+PASS small [55,65) parts 108900 nodes 108926 depth 1 core 0 triangle 0
+PASS all corner and wall checks for integer rectangles with both sides at least 14.

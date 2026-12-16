@@ -1,0 +1,15 @@
+{
+  "frozen_before": "any listing, clone or read of Hakkush-07/square-packing at the pin",
+  "controls": [
+    {"id": "K0", "what": "self-tests of the clean-room programs on synthetic data, before they read the source's data", "expected": "all pass"},
+    {"id": "K1", "what": "exact arithmetic: M recomputed from the certificate files by this review's code; 75*T - M for T = 997950000 and T = 997500000", "expected": "M = 74804053508; margins 42196492 and 8446492"},
+    {"id": "K2", "what": "exact premises: every line mass and selector weight nonnegative; symmetry as the source states it; the selector images as the source defines them", "expected": "pass"},
+    {"id": "K3", "what": "grid consistency: the 81 closed tiles of the 9 x 9 grid are each paid at least T, and the 81 open tiles together are paid at most M, so the certificate does not exclude the grid less six tiles at side 9", "expected": "consistent; a certificate that excluded the grid itself would be a blocking defect"},
+    {"id": "K4", "what": "pose probes from the definition: axis-parallel tiles at corner, wall and centre, 45-degree tiles at corner and wall, and pseudo-random poses from a fixed seed with refinement", "expected": "no pose paid less than the larger T; measures and decides nothing"},
+    {"id": "K5", "what": "mutants for every accepting checker, this review's and the author's: line masses scaled by 99/100; the threshold raised until 75*T exceeds M by more than the certificate can pay", "expected": "refused"},
+    {"id": "K6", "what": "overflow: the bound on every 128-bit intermediate of each checker, from the actual constants", "expected": "below 2^127"},
+    {"id": "K7", "what": "custody: full commit id, per-file SHA-256 of what was read or run, no symlink, no path outside the listed folders; the vendored upstream copies compared with the digests the reviews of issues 1290 and 1261 pinned", "expected": "recorded; mismatches listed"},
+    {"id": "K8", "what": "claim B arithmetic: the mass of the covering measure at a = b = 14 and its growth per added period in each direction, recomputed here from the vendored data", "expected": "ab - 6.258339660 at every size tested; wall period cost 5.8"},
+    {"id": "K9", "what": "claim C chain: for each k from 9 the certificate that gives s(k^2 - 6) >= k, and its status in this record", "expected": "every k covered; statuses named"}
+  ]
+}

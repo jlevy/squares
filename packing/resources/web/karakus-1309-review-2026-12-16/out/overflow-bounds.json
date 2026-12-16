@@ -1,0 +1,314 @@
+{
+ "scales": {
+  "cover.cpp": 16777216,
+  "cross.cpp": 10485760
+ },
+ "two_G2_D2": {
+  "cover.cpp": 562949953421312000000000000000000,
+  "cross.cpp": 219902325555200000000000000000000
+ },
+ "four_G2_D2": {
+  "cover.cpp": 1125899906842624000000000000000000,
+  "cross.cpp": 439804651110400000000000000000000
+ },
+ "signed_128_limit": 170141183460469231731687303715884105727,
+ "all_fit": true,
+ "least_headroom": {
+  "program": "cover.cpp",
+  "quantity": "moving test, selector side: 22G times 13 D",
+  "bound": 4798283776000000000,
+  "type_limit": 9223372036854775807,
+  "fits": true,
+  "headroom_factor": 1
+ },
+ "rows": [
+  {
+   "program": "cover.cpp",
+   "quantity": "G^2 t^2, the product under the square root, t <= D",
+   "bound": 281474976710656000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 604462
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "the radicand G^2 (D^2 + t^2) <= 2 G^2 D^2",
+   "bound": 562949953421312000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 302231
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "a bisection trial (2G)^2 D^2 = 4 G^2 D^2",
+   "bound": 1125899906842624000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 151115
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "the 64-bit radicand G^2 + G^2 t^2 / D^2 <= 2 G^2 (cover.cpp only)",
+   "bound": 2000000000000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 4
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "G^2 (D + t), numerator of the wall reach",
+   "bound": 33554432000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 5070602400912
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "4 G D (a + b), numerator of the tangent to 1/t",
+   "bound": 2251799813685248000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 75557863725914
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "the tangent value itself, at the narrowest box",
+   "bound": 33554432000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 274
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "(1/2 + h - y) times the tangent",
+   "bound": 318767104000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 533747621148
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "(1/2 + h - y) D, divided by t in 64 bits",
+   "bound": 159383552000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 57
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "(y - h) t before the division by D",
+   "bound": 167772160000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 54
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "curvature term (beta + 1/4) (b - a)^2",
+   "bound": 211106233658891906842624,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 805950542111349
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "one signed chord term, length times density",
+   "bound": 6375342620000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 26687378796
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "the sum of all line terms of a box",
+   "bound": 415417325119200000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 409566
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "moving test, selector side: 22G times 13 D",
+   "bound": 4798283776000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 1
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "moving test, centre side: 13 (9G D + D 9G)",
+   "bound": 3925868544000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 2
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "fixed test radius numerator G^2 (20D + 20D + 40D)",
+   "bound": 1342177280000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 126765060022
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "wall cut denominator 2 s (G + s) on the first slope band",
+   "bound": 4006002000000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 2
+  },
+  {
+   "program": "cover.cpp",
+   "quantity": "wall cut numerator G^2 (G + s)",
+   "bound": 2001000000000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 85028077691
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "G^2 t^2, the product under the square root, t <= D",
+   "bound": 109951162777600000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 1547425
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "the radicand G^2 (D^2 + t^2) <= 2 G^2 D^2",
+   "bound": 219902325555200000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 773712
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "a bisection trial (2G)^2 D^2 = 4 G^2 D^2",
+   "bound": 439804651110400000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 386856
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "the 64-bit radicand G^2 + G^2 t^2 / D^2 <= 2 G^2 (cover.cpp only)",
+   "bound": 2000000000000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 4
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "G^2 (D + t), numerator of the wall reach",
+   "bound": 20971520000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 8112963841460
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "4 G D (a + b), numerator of the tangent to 1/t",
+   "bound": 879609302220800000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 193428131138340
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "the tangent value itself, at the narrowest box",
+   "bound": 20971520000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 439
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "(1/2 + h - y) times the tangent",
+   "bound": 199229440000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 853996193837
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "(1/2 + h - y) D, divided by t in 64 bits",
+   "bound": 99614720000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 92
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "(y - h) t before the division by D",
+   "bound": 104857600000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 1622592768292133633915
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "curvature term (beta + 1/4) (b - a)^2",
+   "bound": 82463373209099906842624,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 2063233370638954
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "one signed chord term, length times density",
+   "bound": 3984589340000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 42699803905
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "the sum of all line terms of a box",
+   "bound": 259635841394400000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 655306
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "moving test, selector side: 22G times 13 D",
+   "bound": 2998927360000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 3
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "moving test, centre side: 13 (9G D + D 9G)",
+   "bound": 2453667840000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 3
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "fixed test radius numerator G^2 (20D + 20D + 40D)",
+   "bound": 838860800000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 202824096036
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "wall cut denominator 2 s (G + s) on the first slope band",
+   "bound": 4006002000000000000,
+   "type_limit": 9223372036854775807,
+   "fits": true,
+   "headroom_factor": 2
+  },
+  {
+   "program": "cross.cpp",
+   "quantity": "wall cut numerator G^2 (G + s)",
+   "bound": 2001000000000000000000000000,
+   "type_limit": 170141183460469231731687303715884105727,
+   "fits": true,
+   "headroom_factor": 85028077691
+  }
+ ]
+}
