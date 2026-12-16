@@ -5,7 +5,7 @@ title: "Watch read: Hakkush-07/square-packing through a0a6adbc963b (s(k^2-6)=k c
 kind: task
 status: in_progress
 priority: 2
-version: 2
+version: 3
 delegate: lane-w1216k
 labels:
   - intake
@@ -14,6 +14,10 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T19:55:02.528Z
-updated_at: 2026-12-16T19:55:03.504Z
+updated_at: 2026-12-16T20:18:03.869Z
 started_at: 2026-12-16T19:55:03.503Z
 ---
+
+## Notes
+
+lane-w1216k, 2026-12-16: draft PR 1308 (branch claude/intake-watch-1216k-a0a6, head e6b6e19e0f), CI green on the head. Two reads in intake-watch.yaml: Hakkush-07/square-packing through a0a6adb (bead think-jn0z, created here: s(75) = 9 and the six-deletion family from k = 9, not imported, nothing checked) and main through 7474872. No release record (no publication input changes; check_release_impact refuses a record without a candidate) and no result-requests.yaml edit. make intake after the change: both rows owned; the 19 items without an owner are closed-issue follow-ups under Record-side queues.
