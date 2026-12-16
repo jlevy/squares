@@ -1,12 +1,12 @@
 # Viktor Bystrov’s Lean 4 Formalization of $s(18) = (7+\sqrt7)/2$ (#1293): Stage 4 Mathematical Review
 
 **Date:** 2026-12-16 UTC. **Subject:** issue
-[#1293](https://github.com/jlevy/squares/issues/1293) (“Lean verification of s(18) = (7
-+ √7)/2 for arbitrary rotations: registration request”, filed 2026-12-16T11:50:35Z by
-  `ViktorBystrov72`, no comments when read).
-  It asks to register a Lean 4 proof of the theorem `ConjectureLab.Pack18.exact_side`:
-  for every real $L$, 18 closed unit squares fit in $[0, L]^2$ with pairwise disjoint
-  interiors if and only if $L \ge (7+\sqrt7)/2$.
+[#1293](https://github.com/jlevy/squares/issues/1293), a registration request titled
+`Lean verification of s(18) = (7 + √7)/2 for arbitrary rotations`, filed
+2026-12-16T11:50:35Z by `ViktorBystrov72`, with no comments when read.
+It asks to register a Lean 4 proof of the theorem `ConjectureLab.Pack18.exact_side`: for
+every real $L$, 18 closed unit squares fit in $[0, L]^2$ with pairwise disjoint
+interiors if and only if $L \ge (7+\sqrt7)/2$.
 
 | Pinned object | Identity |
 | --- | --- |
@@ -472,6 +472,8 @@ Severity is blocking, major, minor or note.
   For the rest, that they type-check is the author’s record.
   By the author’s figures a full replay costs over 13.6 CPU-hours, inside the project’s
   40 CPU-hour cap and outside this lane’s timebox.
+  At the rate seen here the modules not built would take about 31 hours on this machine
+  as loaded, so the margin under the cap is not wide.
 - **F2, note: the author’s record is a summary from one machine.** `verification.txt`
   says the build “reused previously checked modules”.
   It records no build from clean and no second platform.
@@ -484,7 +486,7 @@ Severity is blocking, major, minor or note.
   about what Lean takes to build the same module, so a second-kernel pass over the trace
   modules looks practical.
 - **F4, note: the proof is not reproducible from the Git commit alone.** The 276 traces,
-  870 MB unpacked, live only in the release asset.
+  911 MB unpacked, live only in the release asset.
   Commit and asset digest have to be pinned together, as the issue does.
 - **F5, minor: a stale link.** The formal folder’s `README.md` links the release under
   `ViktorBystrov72/lean-conjecture-lab`; the issue’s link, which works, is under
@@ -534,8 +536,9 @@ None is decided here.
    and the stated AI authorship.
 3. **Evidence class and rungs** for a formal proof whose reduction is replayed here in
    two kernels and whose exclusions are replayed in part.
-4. **Whether to fund the full replay**, over 13.6 CPU-hours by the author’s figures, and
-   whether a second-kernel pass over the trace modules is wanted.
+4. **Whether to fund the full replay**, over 13.6 CPU-hours by the author’s figures and
+   about 31 hours more at the rate seen here, and whether a second-kernel pass over the
+   trace modules is wanted.
 5. **What becomes of `T-383`**, and of the verified lower lane at 18 (`T-396`).
 6. **Licence**: MIT on the repository and the asset’s copy of it, CC BY 4.0 on the
    paper, and `Mira-Cult/math` unlicensed by the `T-383` record.
