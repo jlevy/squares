@@ -5,7 +5,7 @@ title: "Blind stage-4 review of issue 1278 (de Winter: eleven upper bounds, fold
 kind: task
 status: in_progress
 priority: 2
-version: 6
+version: 7
 delegate: lane-r1278c
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T08:26:36.189Z
-updated_at: 2026-12-16T10:40:58.603Z
+updated_at: 2026-12-16T11:04:09.178Z
 started_at: 2026-12-16T08:26:37.568Z
 ---
 
@@ -31,4 +31,15 @@ lane-r1278, 2026-12-16: blind stage 4 review done in two passes; draft PR 1285, 
 - Validation on the head: packing-validate --edit 71 of 113 steps passed, exit 0; --records 55 of 113 steps passed, exit 0.
 - Review: docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md; packet packing/resources/web/de-winter-1278-review-2026-12-16/.
 - Not covered: the author's second comment (10:15:56Z) replaces 421, 876 and 999 a third time at source commit 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8 (stated bounds 20.967154020948, 29.989254462627, 31.993784086525). Seen after the second pass was pushed and its hosted CI was green (16 of 16); not verified.
+Bead left open for the coordinator.
+
+lane-r1278c, 2026-12-16: third pass done; draft PR 1289, branch claude/intake-2026-12-16-review-1278-pass3, head f89d751e19 (on main at 2dd2058b57).
+
+- Source pinned at 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8, head of its main when read (10:43Z, 10:49Z, 11:03Z); one commit after 84c36205, changing only the README, three .pin files and three witness files (421, 876, 999). Nothing of the source was run.
+- Verdict: all three replaced witnesses valid on sqpack.witness.exact_verify and on r1278_exact.py (both unchanged), exact agreement; 12 of 12 controls refused by both; each comment value is the exact 12-place ceiling; each side strictly below the second version (421 by 6.0e-12, 876 by 3.4e-8, 999 by 7.2e-4), below the first, and below the standing witness (margins 0.005189374860, 0.004103246814, 0.001259076188); within_margin false at all three, against standing and against the second version.
+- Identity against the second version: 421 the same packing with 4 squares moved; 876 the same arrangement, largest move 0.015; 999 rearranged (444 of 999 beyond 0.1).
+- Findings F17 (minor, no claim block) and F18 to F22 (notes). Owner question added, not decided: which of the three versions of 421, 876, 999 an import reads.
+- Receipts under out/pass3/, frozen/pass3-findings.txt.
+- Validation on the head: packing-validate --edit 71 of 113 steps passed, exit 0; --records 55 of 113 steps passed, exit 0.
+- At 11:03Z the issue had two comments and the source no later commit.
 Bead left open for the coordinator.
