@@ -47436,3 +47436,112 @@ issues:
       folder; and whether s94_proof is a separate report. The stage 4 blind review is
       think-xu99's (lane r1290, branch claude/intake-2026-12-16-review-1290). No case
       label fits a report over 817 counts, so the issue carries `intake` alone.
+  - number: 1293
+    title: 'Lean verification of s(18) = (7 + √7)/2 for arbitrary rotations: registration request'
+    author: ViktorBystrov72
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Viktor Bystrov asks the project to register a Lean proof for case 18 and replay it
+      for the verified bound. The claim is that, for every real L, 18 closed unit
+      squares with pairwise disjoint interiors fit in [0, L]² if and only if L >= (7 +
+      √7)/2, each square translating and rotating independently. The issue presents it
+      as a formalization of the optimality argument tracked in #1050 (T-383): it says
+      the proof uses Mira Cult's marks, case division and geometric arguments. The
+      source is ViktorBystrov72/math at a pinned commit, with a release asset holding
+      276 prepared certificates and a paper, aiXiv:2612.04117v1. It says OpenAI Codex
+      agents developed the Lean proofs and tools and drafted the paper and the issue.
+    read_through: '2026-12-16T11:50:35Z'
+    results:
+    - key: n18-exact-value-lean-formalization
+      claim: >-
+        For every real L, 18 closed unit squares with pairwise disjoint interiors,
+        boundary contacts allowed and each square free to translate and rotate, fit in
+        [0, L]² if and only if L >= (7 + √7)/2: the Lean theorem
+        `ConjectureLab.Pack18.exact_side`, which states both the lower bound and its
+        attainment. By the issue Lean checks the 21-point cover, all 1,330 triples of
+        unused marks, the reduction to 187 classes and 428 regions, and all 153 pairs of
+        the exact construction; it does not classify the optimal configurations.
+      source: body
+      not_registered: >-
+        Triage is pending. Neither the repository nor the release asset is retained, the
+        asset's stated SHA-256 is not measured, and nothing has been built, checked or
+        replayed here. Whether a formalization of an argument the register already
+        holds as T-383 is an entry of its own, evidence on T-383 or neither is the
+        owner's, in think-oe1o.
+      queued: true
+      bead: think-oe1o
+    beads: [think-oe1o, think-hema]
+    answer_bead: think-oe1o
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body (think-4wm2); it had no
+      comment. The source as the issue names it: ViktorBystrov72/math at
+      b8287deda6c948f3b35261734ecb865404a672c3 (MIT), release pack18-lean-v1.0.0 with
+      the named asset packing18-lean.tar.xz, stated 313,511,944 bytes and stated SHA-256
+      75d8c52a9f6608ab5080ed9b66fa84eef82dde27687dcec7ac9acd1ab76db045, and the paper
+      aiXiv:2612.04117v1 (aixiv.online/abs/2612.04117, stated CC BY 4.0). The asset was
+      not downloaded and neither figure was measured; the release's metadata was not
+      read, the session having no API access to that repository; the paper was not
+      fetched or read. By the issue the automatic source archives omit the certificates,
+      so the commit alone does not hold what the stated replay needs.
+
+      The repository was read with `git show` from a clone made without a checkout;
+      nothing is retained and nothing was built or run. The commit exists, authored and
+      committed at 07:58:29Z on 13 December 2026 ("Prove the exact minimum side for
+      packing 18 unit squares in Lean"), and the tag pack18-lean-v1.0.0 names it. Its
+      tree has 900 files of 1,530,189 bytes, an MIT LICENSE in the author's name and a
+      toolchain file naming Lean v4.36.0. ConjectureLab/SquarePacking18.lean states
+      `exact_side` as the issue quotes it, with `lower_bound`, `minimum` and
+      `fits_angles_exact`; 294 files sit under ConjectureLab/Pack18/Verified and 22
+      under research/pack-18-squares/formal, among them verify.py, reject.py,
+      search.cpp, Audit.lean and verification.txt. The repository's head was
+      e21b29198891f879234659aae904a12e63660175 (12:41:02Z on 15 December), 24 commits
+      past the pin. Two of them touch the 18-square paths, f99ebf4 and 19d05a9 of 13
+      December: they add research/pack-18-squares/formal/pack18.tex and pack18.pdf and
+      edit that folder's README and follow-up/endpoint.md. No Lean file of the proof
+      differs between the pin and the head; the other commits concern other
+      mathematics. At the pin the formal README links the release under the repository
+      name ViktorBystrov72/lean-conjecture-lab, which answered `git ls-remote` with the
+      same head.
+
+      Stated by the issue and not checked: shared obstructions rule out 178 of the 428
+      regions and the other 250 use 151 direct exclusions, 39 chord arguments and 60
+      face arguments; the theorem uses only the axioms propext, Classical.choice and
+      Quot.sound; separate `leanchecker` replays passed for all 390 local modules in
+      about 13.6 CPU-hours on Apple silicon, compilation excluded, with "many hours"
+      for a first build; a negative test (reject.py) had Lean reject a false
+      conclusion. On what the checkers share it says C++ floating-point search and
+      Python rational calculations propose steps and Lean proves them, the build and
+      the replays using one Lean kernel and the same pinned dependencies, and that the
+      Lean development checks directly the cases where "the earlier independent
+      refuter was inconclusive". Stated lineage: Pertti Hämäläinen's upper-bound
+      construction of 1980, Evan Daniel's earlier Lean check of the upper bound
+      (evand/square-packing, lean/Sqpack/Exact/Packs/N18.lean), and Mira Cult's
+      computer-assisted lower-bound argument (Mira-Cult/math,
+      notes/geometry/unit-square-packing-18/proof.md at 9d5c99f). The credit name asked
+      is Viktor Bystrov, for the Lean formalization. The issue says the case page
+      reports the exact value and lists a verified lower bound of 4 + √2/2 (T-396);
+      the case page and the register's entries at 18 were not looked up here beyond
+      T-383's existence.
+
+      Open for the owner in think-oe1o, not decided. Credit between the formalizer and
+      the authors of the informal argument (Mira Cult, T-383), with Hämäläinen and
+      Daniel as the issue names them. The evidence class of a Lean proof whose replay
+      depends on prepared certificates that only a 313 MB release asset carries, and
+      whether the replay the issue asks for fits the item's compute cap. What the
+      report does to T-383's status and to the n = 18 case page, and whether it is an
+      entry of its own or evidence on T-383. Its relation to #1287, Gold14526's weaker
+      bound at 18 by the same family of 21-mark methods, whose review
+      (docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md) noted
+      that Bystrov's paper was named in no file on main, and to think-x05n, the import
+      of Mira Cult's seven-tilt layout at the same side. Licence and retention: an MIT
+      repository, a CC BY 4.0 paper and an asset outside the commit. The stage 4 blind
+      review is think-hema's (lane r1293, branch claude/intake-2026-12-16-review-1293).
+      ViktorBystrov72/math is not a watched repository: no source in the register, no
+      packet's acquisition record and no entry of the site's other projects names it,
+      and intake-watch.yaml takes a read only of a repository the record cites, so no
+      read of it is entered there. The issue carries `intake` and `n-18`.

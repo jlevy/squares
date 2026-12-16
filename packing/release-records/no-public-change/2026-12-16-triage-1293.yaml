@@ -1,0 +1,14 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1293 (a reported Lean formalization of s(18) = (7 + √7)/2 for arbitrary
+  rotations) in packing/campaign/result-requests.yaml with triage pending and its one
+  result queued under the import bead think-oe1o. Records one watch read in
+  packing/campaign/intake-watch.yaml. Registers no result, changes no rung or claim
+  status, and modifies no paper content or layout. The paper keeps its current version
+  (v0.2.7).

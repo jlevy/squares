@@ -3891,3 +3891,16 @@ repositories:
       with triage pending, the notes pointing at the reviews of 1114, 1277 and 1278,
       and its reads in this file). They extend one review document and its packet and
       register nothing. Main retains it. Nothing to import.
+  # The triage of issue 1293 on 16 December 2026, lane t1293 (think-4wm2). Its source,
+  # ViktorBystrov72/math, is cited by no record and so takes no read here.
+  - url: https://github.com/jlevy/squares
+    read_through: 2c49c014e211709782c6103d65a0bdf8de6cd447
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1292: the ten commits past the a377b57 read, the merges of #1291
+      (the first-pass stage 4 review of issue 1287, Gold14526's lower bounds at 18 and
+      19, made without the certificate, with its packet) and #1292 (issue
+      1290 entered with triage pending, the note of the entry for issue 1278 corrected
+      to name the third review pass, and two reads in this file). They add one review
+      document with its packet and register nothing. Main retains it. Nothing to
+      import.
