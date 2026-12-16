@@ -1,0 +1,85 @@
+{
+ "program": "r1278_pass4_compare.py",
+ "counts": {
+  "876": {
+   "earlier_version_sides": {
+    "pass1": "4685824323706541/156250000000000",
+    "pass2": "292863813447987/9765625000000",
+    "pass3": "11995701785050417922249728570531793434745258430231698737673380671803812419/400000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "earlier_version_decimal_20": {
+    "pass1": "29.98927567172186240000",
+    "pass2": "29.98925449707386880000",
+    "pass3": "29.98925446262604480562"
+   },
+   "previous_version_read_in": "pass3",
+   "new_side": "14994627231295607988062930297853769213075559115358663/500000000000000000000000000000000000000000000000000",
+   "new_decimal_20": "29.98925446259121597612",
+   "new_strictly_below_each_earlier": {
+    "pass1": true,
+    "pass2": true,
+    "pass3": true
+   },
+   "earlier_minus_new_decimal_20": {
+    "pass1": "0.00002120913064642387",
+    "pass2": "0.00000003448265282387",
+    "pass3": "0.00000000003482882949"
+   },
+   "previous_minus_new_decimal_20": "0.00000000003482882949",
+   "new_ceil12": "29.989254462592",
+   "comment_claimed12": "29.989254462592",
+   "comment_claim_is_exact_ceil12": true,
+   "standing_side": "74983394273599113/2500000000000000",
+   "manifest_side_equals_standing": true,
+   "margin_against_standing_decimal_20": "0.00410324684842922387",
+   "new_strictly_below_standing": true,
+   "comment_decrease": "0.004103246848",
+   "comment_decrease_reference": "standing witness",
+   "decrease_against_that_reference_nearest12": "0.004103246848",
+   "comment_decrease_matches_exact_nearest12": true,
+   "both_routes_agree_on_sides": true,
+   "new_valid_both_routes": true,
+   "lower_counts_with_standing_side_above": [],
+   "higher_counts_with_standing_side_below": []
+  },
+  "937": {
+   "earlier_version_sides": {
+    "pass1": "309931093858090587699281254469519461934621884453121744128012595167069454439/10000000000000000000000000000000000000000000000000000000000000000000000000",
+    "pass2": "193706925955104993087338928229258022173768072293826742822384297204931201363/6250000000000000000000000000000000000000000000000000000000000000000000000"
+   },
+   "earlier_version_decimal_20": {
+    "pass1": "30.99310938580905876992",
+    "pass2": "30.99310815281679889397"
+   },
+   "previous_version_read_in": "pass2",
+   "new_side": "154965540763611605318301433132999788664931945875225071/5000000000000000000000000000000000000000000000000000",
+   "new_decimal_20": "30.99310815272232106366",
+   "new_strictly_below_each_earlier": {
+    "pass1": true,
+    "pass2": true
+   },
+   "earlier_minus_new_decimal_20": {
+    "pass1": "0.00000123308673770626",
+    "pass2": "0.00000000009447783031"
+   },
+   "previous_minus_new_decimal_20": "0.00000000009447783031",
+   "new_ceil12": "30.993108152723",
+   "comment_claimed12": "30.993108152723",
+   "comment_claim_is_exact_ceil12": true,
+   "standing_side": "1210927786298563/39062500000000",
+   "manifest_side_equals_standing": true,
+   "margin_against_standing_decimal_20": "0.00664317652089173633",
+   "new_strictly_below_standing": true,
+   "comment_decrease": "0.006643176520",
+   "comment_decrease_reference": "standing witness",
+   "decrease_against_that_reference_nearest12": "0.006643176521",
+   "comment_decrease_matches_exact_nearest12": false,
+   "both_routes_agree_on_sides": true,
+   "new_valid_both_routes": true,
+   "lower_counts_with_standing_side_above": [],
+   "higher_counts_with_standing_side_below": []
+  }
+ },
+ "pin_equivalence_all_same": true,
+ "all_ok": false
+}

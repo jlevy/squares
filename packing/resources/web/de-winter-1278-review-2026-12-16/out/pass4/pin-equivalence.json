@@ -1,0 +1,26 @@
+{
+ "program": "r1278_pin_equivalence.py",
+ "counts": {
+  "876": {
+   "pin_sha256": "959ef7e6e671d8dc7bcdc1d0b3608e81e8bceae5e63acd22a5f4c9fe148814f8",
+   "pin_bytes": 116721,
+   "pin_count": 876,
+   "pin_rows": 876,
+   "witness_squares": 876,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  },
+  "937": {
+   "pin_sha256": "e9741b0aaf4ff68ed1c1f0593e6a6714d71819fb42cd247aca0bb2c3e34c5440",
+   "pin_bytes": 123253,
+   "pin_count": 937,
+   "pin_rows": 937,
+   "witness_squares": 937,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  }
+ },
+ "all_same": true
+}

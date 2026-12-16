@@ -51,13 +51,21 @@ the first two passes apart from the places that name it.
 The files at 343, 556, 707, 735, 912, 937, 978 and 1000 are byte-identical at the second
 and third commits.
 
+**Four versions of 876, three of 937.** At 2026-12-16T17:44:49Z the author commented a
+third time: the packings at 876 and 937 are replaced again.
+[Fourth Pass](#fourth-pass-the-two-pinwheels-replaced-again) verifies those two at
+commit `4d837b7774be62fbf86707f1e17df99a9ce4fee7` the same way, and changes nothing in
+the first three passes apart from the places that name it.
+The files at 343, 421, 556, 707, 735, 912, 978, 999 and 1000 are byte-identical at the
+third and fourth commits.
+
 **Reviewed at:** `main` at `22987ee03e`, and the published witness partition
 `corpus/n-325-1024/witnesses/v1` pinned in
 [`packing/storage/published-partitions.yaml`](../../../packing/storage/published-partitions.yaml)
 (`tree_sha256` `c1f5c787a1d4ab64ade33b9a717a76724fee88db80179658c8dec0a33d9e596a`),
 which is where this repository holds its known-best packings above 324. The second pass
-ran with `main` at `a6bf72dca8`, and the third with `main` at `2dd2058b57`; that pin is
-unchanged at both.
+ran with `main` at `a6bf72dca8`, the third with `main` at `2dd2058b57` and the fourth
+with `main` at `7ee3f3cc5a`; that pin is unchanged at all three.
 
 **Reviewer:** Claude, at the tier and reasoning setting its coordinator assigned, run as
 the blind Stage 4 review lane `lane-r1278` (bead `think-uq5s`). The issue says GPT-6.3
@@ -70,6 +78,9 @@ document. Programs, digests and receipts are in
 The third pass was run by the follow-up lane `lane-r1278c` on the same bead, with the
 same checkers, after reading the first two; it froze its receipts and findings
 (`2256316afb`) before writing its section.
+The fourth pass was run by the lane `lane-r1302` (bead `think-kjs8`), again with the
+same checkers and after reading the first three; it froze its receipts and findings
+(`fed4eaf4bf`) before writing its section.
 This is not a human oversight record.
 Workflow:
 [result-import.md, stage 4](../../../packing/campaign/result-import.md#stage-4-validate).
@@ -190,6 +201,34 @@ At 421 the third version is the second with four squares moved, and at 876 the s
 with every square moved by less than 0.016; at 999 it is a different arrangement (F19).
 Six findings on the third pass: one minor (F17) and five notes; none blocking.
 
+### Your Two Replacements of 17:44 UTC
+
+**Verdict: both packings you replaced again are valid, each proves the bound your third
+comment states, and each is smaller than every earlier version.** They were decided at
+commit `4d837b7774be62fbf86707f1e17df99a9ce4fee7`, the head of your repository when
+read, by the same two routes, unchanged.
+The verdicts on the earlier versions stand: all four versions of 876 and all three of
+937 are valid packings.
+
+| $n$ | Exact certified side, newest version | Comment’s bound (12 places, rounded up) | $S \le$ comment’s bound | Below the previous version by | Below the first version by | Exact margin against the standing side | Verdict |
+| ---: | --- | ---: | --- | ---: | ---: | ---: | --- |
+| 876 | `29.989254462591215976125860595707…` (51 places) | `29.989254462592` | yes, exact ceiling | `0.000000000034828829…` | `0.000021209130646423…` | `0.004103246848429223…` | pass |
+| 937 | `30.993108152722321063660286626599…` (52 places) | `30.993108152723` | yes, exact ceiling | `0.000000000094477830…` | `0.000001233086737706…` | `0.006643176520891736…` | pass |
+
+The two sides in full:
+
+- 876: `29.989254462591215976125860595707538426151118230717326`
+- 937: `30.9931081527223210636602866265999577329863891750450142`
+
+Four things carry over or are new.
+The two replaced witness files still have no `claim` block (F23). The two replaced
+`.pin` certificates hold the same packings as the two replaced witness files.
+Your decrease at 876 is the exact margin against the record; at 937 the exact margin
+rounds to `0.006643176521`, one unit in the twelfth place above the `0.006643176520` you
+state (F24). Each replacement is the previous packing with squares moved a little, and
+its side is shorter by less than $10^{-10}$ (F25). Six findings on the fourth pass: one
+minor (F23) and five notes; none blocking.
+
 ## Claims by Status
 
 *Decided* means decided in exact rational arithmetic by both routes, which share no
@@ -239,6 +278,18 @@ padding and nothing about validity.
 | “Both exact checkers pass” | read only | the programs are unchanged since the first pin and were not run |
 | The three are not the standing packings with padding removed | measured | `within_margin: false` at all three |
 | Relation of each replacement to the second version | measured | 421 and 876 pair with it square for square; 999 is rearranged (F19) |
+
+| Claim of the comment of 17:44:49Z | Status | Result |
+| --- | --- | --- |
+| Each of the two replaced files is a packing of $n$ unit squares in a square of side $S$ | decided | true, 2 of 2, on both routes, with 0 disagreements between the two pair predicates of Route 2 |
+| Each stated “new bound” is at least $S$ | decided | true, 2 of 2; each is the exact 12-place ceiling of $S$ |
+| 876 and 937 are “refined slightly”: each side is below the previous version’s | decided | true, 2 of 2, by $3.5 \times 10^{-11}$ (876) and $9.4 \times 10^{-11}$ (937) |
+| Each $S$ is below the bound on record at its count | decided | true, 2 of 2, against the exact side of the standing witness |
+| The stated decreases “from the current SquareMath value” | decided | 876 agrees with the exact margin rounded to nearest at 12 places; 937 is one unit in the twelfth place below it (F24) |
+| “The files in folder pinwheels_dec16 … are replaced” | decided | true of two `.pin` files and two witness files, which hold the same packings; the witness files still lack the required `claim` block (F23) |
+| “Both exact checkers pass” | read only | the programs are unchanged since the first pin and were not run |
+| The two are not the standing packings with padding removed | measured | `within_margin: false` at both |
+| Relation of each replacement to the previous version | measured | both pair with it square for square (F25) |
 
 ## Scope and Order of Work
 
@@ -722,6 +773,123 @@ by more than 0.01 and none by more than 0.1. At 999 it is a rearrangement: 444 o
 squares sit more than 0.1 from where the second version has them, and the count of
 tilted squares rises from 373 to 378.
 
+## Fourth Pass: The Two Pinwheels Replaced Again
+
+The author’s third comment, of 2026-12-16T17:44:49Z, kept as read in
+[`programs/issue-1278-comments-pass4.json`](../../../packing/resources/web/de-winter-1278-review-2026-12-16/programs/issue-1278-comments-pass4.json),
+says the packings for 876 and 937 are refined slightly and that the files in
+`pinwheels_dec16/` are replaced.
+The issue had three comments when read, all the author’s. The first two are unchanged
+since the third pass, and the issue body still states the first-version figures.
+
+**Subject.**
+[JoostdeWinter/square-packing](https://github.com/JoostdeWinter/square-packing/tree/4d837b7774be62fbf86707f1e17df99a9ce4fee7)
+at commit `4d837b7774be62fbf86707f1e17df99a9ce4fee7` (2026-12-16T18:43:08+01:00, “Refine
+the pinwheel packings for n = 876 and 937”), the head of the source’s `main` when read
+at 17:53 UTC, and four commits after the third pin.
+Of the 31 reviewed paths, 5 changed since the third pin, all in `pinwheels_dec16/`:
+`README.md`, two `.pin` certificates and two witness files.
+The folder’s three programs, its files at 343, 421, 556, 707, 999 and 1000, and all of
+`n735_n912_n978/` are byte-identical at the third and fourth commits, so the earlier
+passes are also the review of those nine counts at this head.
+The other three commits add folders outside the reviewed paths, which this pass did not
+read.
+[`out/pass4/custody.json`](../../../packing/resources/web/de-winter-1278-review-2026-12-16/out/pass4/custody.json)
+pins all 31 files at the new commit and lists the 5 that changed.
+
+| Replaced witness file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `pinwheels_dec16/witnesses/n0876.yaml` | 547,821 | `0d56cd30768affc9e6bdf70e99f26c4174e766fff5310c5bd2e64039eab4bc41` |
+| `pinwheels_dec16/witnesses/n0937.yaml` | 408,629 | `4d6c6e2c0ed5eaedff767012f618cd2665019ee3f80588245cfa1658954aea6b` |
+
+**Versions.** This is the fourth version of 876 and the third of 937. The 937 file the
+second pass read was unchanged at the third pin, so “previous version” below means the
+third pass’s file at 876 and the second pass’s at 937.
+
+**Method.** The two files were extracted with `git show` from a clone made with
+`--no-checkout` into a new empty directory, and decided by `r1278_exact.py` and
+`r1278_route1_controls_v2.py`, neither changed since its freeze.
+Every process that read them ran with `-I`, and nothing of the source was run.
+Receipts are under
+[`out/pass4/`](../../../packing/resources/web/de-winter-1278-review-2026-12-16/README.md#fourth-pass-receipts),
+and the receipts of the first three passes are untouched.
+This pass was run by a different lane from the first three, which had read their results
+(deviation D12 in `frozen/pass4-findings.txt`).
+
+### Exact Verification of the Two
+
+Both routes accept both files, and they agree exactly on the side, the least wall
+clearance and the least pair gap of each (`out/pass4/route1-sqpack.json`,
+`out/pass4/route2-cleanroom.json`). No pair touches and no square touches a wall.
+As submitted, the loader refuses both for the missing `claim` block, as it did the
+earlier versions (F23).
+
+| $n$ | Pairs decided by Route 1 | Pairs within reach, decided twice by Route 2 | Method A/B disagreements | Least pair gap | Least wall clearance | Both routes |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 876 | 383,250 | 8,488 | 0 | $1.0 \times 10^{-33}$ | $5.0 \times 10^{-34}$ | valid |
+| 937 | 438,516 | 9,077 | 0 | $1.0 \times 10^{-33}$ | $5.0 \times 10^{-34}$ | valid |
+
+Each least pair gap is just under $10^{-33}$, not equal to it; the previous versions had
+$10^{-57}$ (F27).
+
+`r1278_pin_equivalence.py`, with its count list set to the two, finds each replaced
+`.pin` certificate identical to its replaced witness file in side, centres and bases
+(`out/pass4/pin-equivalence.json`).
+
+Controls `K1` to `K4` on the two: 8 of 8 mutants refused by Route 1 and by Route 2, with
+no Method A/B disagreement (`out/pass4/controls.json`).
+
+### The Two Against the Record and Against the Earlier Versions
+
+The two standing witnesses were verified again in the same run
+(`out/pass4/standing-comparison.json`); they are the files the earlier passes read.
+Sides are exact; differences are exact and shown to 12 places, or to 20 where 12 would
+show nothing (`out/pass4/pin-comparison.json`).
+
+| $n$ | Previous version, side | Newest version, side | Previous less newest | First less newest | Standing side | Newest version’s margin | Comment’s decrease |
+| ---: | --- | --- | ---: | ---: | --- | ---: | ---: |
+| 876 | `29.989254462626044805…` | `29.989254462591215976…` | `0.00000000003482882949` | `0.000021209131` | `29.9933577094396452` | `0.004103246848` | `0.004103246848` |
+| 937 | `30.993108152816798893…` | `30.993108152722321063…` | `0.00000000009447783031` | `0.000001233087` | `30.9997513292432128` | `0.006643176521` | `0.006643176520` |
+
+At 876 the newest side is also below the second version’s, by `0.000000034483`. At 876
+the comment’s decrease is the exact margin against the standing witness, rounded to
+nearest. At 937 the exact margin is `0.00664317652089…`, which rounds to
+`0.006643176521`; the comment’s figure is that margin cut at 12 places, and equally the
+difference of the two 12-place figures `30.999751329243` and `30.993108152723` (F24).
+
+`devtools.contraction_margin --no-routes` reports `within_margin: false` at both against
+the standing witness (`out/pass4/contraction-n*.json`), and at both with the previous
+version as the certificate and the newest as the comparison
+(`out/pass4/contraction-pins-n*.json`).
+
+| $n$ | Gain over the standing witness | Gain over the standing margin | Gain over the previous version | Previous version’s own margin | Gain over that margin | `within_margin`, both |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 876 | $4.103 \times 10^{-3}$ | $6.98 \times 10^{8}$ | $3.483 \times 10^{-11}$ | $3.00 \times 10^{-56}$ | $1.2 \times 10^{45}$ | `false` |
+| 937 | $6.643 \times 10^{-3}$ | $1.01 \times 10^{7}$ | $9.448 \times 10^{-11}$ | $3.10 \times 10^{-56}$ | $3.0 \times 10^{45}$ | `false` |
+
+No earlier version is on record, so the measurement against the previous version bears
+on no recorded decision; it says only that neither newest version is its predecessor
+with padding removed.
+Against the manifest’s standing sides, the two newest sides move no neighbouring count.
+
+### Identity of the Two
+
+`devtools.measure_identity` compared each newest version with the standing packing
+(`out/pass4/identity-n*.json`) and with the previous version
+(`out/pass4/identity-pins-n*.json`). These are measurements; kind is the owner’s to
+record.
+
+| $n$ | Tilted beyond $1^\circ$, newest version (positive / negative) | Against standing: largest move | Against standing: moved beyond 0.1 | Against previous version: pairs one to one | Against previous version: largest move | Against previous version: moved beyond $10^{-9}$ | Against previous version: moved beyond 0.1 | Tilt angles shared with the previous version |
+| ---: | --- | ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 876 | 344 (344 / 0) | 1.119 | 574 | yes | 0.0072 | 137 | 0 | 330 |
+| 937 | 361 (361 / 0) | 1.152 | 583 | yes | 0.362 | 225 | 3 | 360 |
+
+Neither pairs one to one with its standing packing, and neither shares a tilt angle with
+it. At 876 the newest version is the previous one with 137 squares moved, 28 of them by
+more than $10^{-3}$ and none by more than 0.01. At 937 it is the previous one with 225
+squares moved: three by more than 0.1, the farthest by 0.362, one more by more than
+0.01, and 22 in all by more than $10^{-3}$.
+
 ## Stated Provenance and Licences Found
 
 Facts as read in the issue, the two READMEs, `notes/n0735.md` and the witness metadata.
@@ -774,10 +942,11 @@ collection. The root MIT licence is the same file the review of #1269 and #1270 
 First pass: one minor finding and eight notes.
 Second pass: one minor finding and six notes.
 Third pass: one minor finding and five notes.
+Fourth pass: one minor finding and five notes.
 None is blocking. F1 to F8 are the frozen findings of the first pass, and F9 was added
 while this document was written.
-F10 to F16 are the frozen findings of the second pass, and F17 to F22 those of the
-third.
+F10 to F16 are the frozen findings of the second pass, F17 to F22 those of the third and
+F23 to F28 those of the fourth.
 
 - **F1 (minor, `pinwheels_dec16/witnesses/n*.yaml`, eight files; `to_witness.py` lines
   16–20):** the files carry no `claim` block.
@@ -879,6 +1048,32 @@ third.
   Its sentence that Kaggle teams report shorter sides at 707 and 999 is unchanged,
   though the side at 999 changed; it was not checked.
   The second comment makes no Kaggle statement.
+- **F23 (minor, the two replaced files under `pinwheels_dec16/witnesses/`):** they still
+  carry no `claim` block, and the loader refuses both as submitted, as in F1, F10 and
+  F17. `to_witness.py` is unchanged at the fourth pin.
+- **F24 (note, the third comment’s “decrease” column):** at 876 it agrees with the exact
+  margin against the standing witness, rounded to nearest at 12 places.
+  At 937 it is `0.006643176520`, where the exact margin `0.00664317652089…` rounds to
+  `0.006643176521`. The stated figure is the margin cut at 12 places, and also the
+  difference of the two 12-place figures in the folder’s README. The difference is
+  $10^{-12}$ and bears on no verdict.
+- **F25 (note, four versions of 876 and three of 937):** the issue body still states the
+  first-version figures.
+  The previous files are no longer at the source’s head; they remain reachable at
+  commits `8a6dbbf6` (876, third version) and `84c36205` (937, second version).
+  Every version of each count is valid, and the newest is the smallest.
+  Both replacements are the previous packing moved a little: at 876 no square moves by
+  more than 0.0072, and at 937 three squares move by more than 0.1. The sides shorten by
+  $3.5 \times 10^{-11}$ and $9.4 \times 10^{-11}$.
+- **F26 (note, AI disclosure):** the commit that replaced the two carries a
+  `Co-Authored-By: Claude Opus 5.5` trailer, as in F6, F14 and F20.
+- **F27 (note, padding left in the replaced certificates):** the least pair gap is just
+  under $10^{-33}$ and the least wall clearance exactly $5 \times 10^{-34}$ at both,
+  where the previous versions had $10^{-57}$. The sides have 51 and 52 decimal places
+  where the previous versions had 73.
+- **F28 (note, statements read only):** `pinwheels_dec16/README.md` at the fourth pin
+  changes only the two table rows.
+  The third comment makes no Kaggle statement.
 
 ## Open Questions for the Owner
 
@@ -909,6 +1104,11 @@ This review decides none of these.
    reads, now of three, and whether the earlier versions are recorded at all.
    All are valid, the third is the smallest at each count, and only the third is at the
    source’s head. This extends question 7.
+9. **Four versions of 876 and three of 937.** Which version of 876 and 937 an import
+   reads, and whether the earlier versions are recorded at all.
+   All are valid, the newest is the smallest at each count by less than $10^{-10}$, and
+   only the newest is at the source’s head.
+   This extends questions 7 and 8.
 
 ## What Was Not Checked
 
@@ -927,17 +1127,26 @@ This review decides none of these.
 - The third pass did not download the standing partition again.
   It read the copy the first two passes used, whose files match `_receipt.json` and the
   digests in `out/pass2/standing-comparison.json`.
+- The fourth pass was not blind to the first three, and the author’s statement that both
+  of his checkers pass on the two replacements was not replayed.
+- A commit to the source after `4d837b7774be62fbf86707f1e17df99a9ce4fee7`, its head when
+  the fourth pass read it, is not covered; nor is a comment on the issue after
+  2026-12-16T17:44:49Z. The folders the source added outside `pinwheels_dec16/` and
+  `n735_n912_n978/` since the third pin were not read in this review.
+- The fourth pass did not download the standing partition again.
+  It read the copy the earlier passes used, whose files match `_receipt.json`.
 - The comparison is with the partition pinned on `main` at `22987ee03e`; the pin is the
-  same at `a6bf72dca8`, where the second pass ran, and at `2dd2058b57`, where the third
-  ran. A bound adopted after that commit is not in it.
+  same at `a6bf72dca8`, where the second pass ran, at `2dd2058b57`, where the third ran,
+  and at `7ee3f3cc5a`, where the fourth ran.
+  A bound adopted after that commit is not in it.
 - Neighbour monotonicity was read from the manifest’s sides, exact where the entry is
   rational and binary64 for its nine algebraic entries.
 
 ## What I Ran
 
 Everything ran under CPython 3.14.7 (`packing/.venv/bin/python3 -I`). The lane used
-about one CPU-hour over the first two passes, and the third about a quarter of an hour
-more, against a cap of 40.
+about one CPU-hour over the first two passes, the third about a quarter of an hour more
+and the fourth under five CPU-minutes, against a cap of 40.
 
 | Program or step | Output | Wall time |
 | --- | --- | ---: |
@@ -954,6 +1163,10 @@ more, against a cap of 40.
 | Third pass: `r1278_pass3_compare.py` | 3 of 3 `.pin` files equal their witnesses; 3 of 3 sides below both earlier versions’ and below the standing side (`out/pass3/pin-comparison.json`) | under 1 min |
 | Third pass: `devtools.contraction_margin --no-routes`, 3 counts against standing and 3 with the second version as certificate | `within_margin: false` at all (`out/pass3/contraction-n*.json`, `out/pass3/contraction-pins-n*.json`) | 2 min |
 | Third pass: `devtools.measure_identity`, 3 counts against standing and 3 against the second version | `out/pass3/identity-n*.json`, `out/pass3/identity-pins-n*.json` | 10 s |
+| Fourth pass: `r1278_route1_controls_v2.py` on the two replaced files (Route 1, Route 2, 8 controls, 2 standing witnesses; 2 workers) | 2 of 2 valid on both routes with exact agreement, 8 of 8 controls refused by both, `ALL_OK True` | 6.6 min on a shared machine |
+| Fourth pass: `r1278_pass4_compare.py` | 2 of 2 `.pin` files equal their witnesses; 2 of 2 sides below every earlier version’s and below the standing side; exit 1 on the decrease at 937 (F24) (`out/pass4/pin-comparison.json`) | under 1 min |
+| Fourth pass: `devtools.contraction_margin --no-routes`, 2 counts against standing and 2 with the previous version as certificate | `within_margin: false` at all (`out/pass4/contraction-n*.json`, `out/pass4/contraction-pins-n*.json`) | 2 min |
+| Fourth pass: `devtools.measure_identity`, 2 counts against standing and 2 against the previous version | `out/pass4/identity-n*.json`, `out/pass4/identity-pins-n*.json` | 10 s |
 
 ## Relation to the Import
 
@@ -963,7 +1176,8 @@ Under
 [OR-18](../../../operating-rules.md#or-18-keep-bulk-data-out-of-git-and-never-bind-code-or-verdicts-to-a-git-commit-or-blob)
 the packet keeps this lane’s programs and receipts and none of the source’s files; an
 import lane can reuse the receipts and the digests in `out/custody.json`,
-`out/pass2/custody.json` and `out/pass3/custody.json`. The import bead is `think-8f45`.
+`out/pass2/custody.json`, `out/pass3/custody.json` and `out/pass4/custody.json`. The
+import bead is `think-8f45`.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
