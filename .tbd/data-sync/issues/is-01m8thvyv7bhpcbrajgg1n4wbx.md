@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 93
+version: 94
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -70,7 +70,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T10:02:37.627Z
+updated_at: 2026-12-16T10:39:59.556Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -142,3 +142,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 10:25Z: PR 1282 merged (review-2026-12-16-de-winter-1277-six-upper-bounds.md and packet; source pin 15f6f778). All six witnesses accepted by two exact routes, each strictly below the house side; 306 gains 6.71e-8 and is not within the contraction margin (new under option D), a one-to-one refinement of T-408. think-592o closed. Registration left to the registering session; owner questions: 304 disposition and credit (author withdrew it in favour of samanyu1808; the pinned witness is 8.17e-10 below the quoted Kaggle side), 306 keep or drop and credit, credit at 308, AI-system credit, CC BY-SA 4.0 on the 304 layout. Coordinator merged main into the review branch before merging so CI ran on the combined SYNOPSIS.
 
 - 2026-12-16 (hourly sweep after PR 1282): new author comments on 1278 (six pinwheel witnesses replaced, smaller sides; relayed to lane-r1278, PR 1285 draft) and 1253 (MIT licence statement, update zip addressing F3 to F5); watch rows for main, de Winter 84c36205, Mira-Cult/math 8e38b0fd. Launched lane-rec1216 (think-xyjd): comment reads, watch reads, owed notes on the 1114 and 1277 entries.
+
+- 2026-12-16 ~10:45Z: PR 1285 merged (review-2026-12-16-de-winter-1278-eleven-upper-bounds.md; pins 52aabe54 and 84c36205). First pass 11 of 11 accepted by two exact routes; second pass 6 of 6 replaced witnesses accepted, each smaller. Minor finding: the eight pinwheel witness files lack a claim block, so the loader refuses them as submitted. At 1000 the register holds the integer grid of side 32, not the Kaggle figure the issue compares with. A third author version (comment 10:15:56Z, source 8a6dbbf6; 421, 876, 999 replaced again) is NOT covered; think-uq5s stays open for a third pass.
