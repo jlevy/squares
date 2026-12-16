@@ -1,0 +1,81 @@
+fact modules: 445 Counter({'group': 184, 'bundle of pieces': 141, 'class': 51, 'piece': 30, 'data': 18, 'exclusion': 3, 'assembly of 8 piece and bundle facts': 3, 'assembly of 7 piece and bundle facts': 2, 'assembly of 11 piece and bundle facts': 2, 'assembly of 6 piece and bundle facts': 2, 'assembly of 13 piece and bundle facts': 2, 'assembly of 4 piece and bundle facts': 2, 'assembly of 12 piece and bundle facts': 2, 'assembly of 14 piece and bundle facts': 1, 'assembly of 10 piece and bundle facts': 1, 'assembly of 17 piece and bundle facts': 1})
+certificate names the tree facts read: 541 with one digest each: 541 distinct digests: 351
+treg files: 384 h1 stored files: 177 distinct h1 digests: 177
+sources of the certificates the facts read: {'regenerated in the run': 384, 'h1 stored file': 133, 'h1 name not stored, digest of a stored file': 24} []
+treg files not read by a fact: 0 h1 stored files not read by a fact: 44
+tree table rows: {('f1', 'not read by a fact', '-'): 37, ('f1', 'read by a fact', 'digest equal'): 344, ('f2', 'not read by a fact', '-'): 160, ('f2', 'read by a fact', 'digest equal'): 40, ('h1', 'not read by a fact', '-'): 69, ('h1', 'read by a fact', 'digest equal'): 157}
+rows not read by a fact, by source, case and run:
+   ('f1', '(10,12,13,19)', 'e1') 37
+   ('f2', '(10,11,13,14)', 'e2') 8
+   ('f2', '(10,11,13,19)', 'e2') 8
+   ('f2', '(10,13,16,18)', 'e2') 8
+   ('f2', '(5,11,13,14)', 'e2') 8
+   ('f2', '(5,11,13,19)', 'e2') 8
+   ('f2', '(5,13,14,16)', 'e2') 8
+   ('f2', '(5,13,16,19)', 'e2') 8
+   ('f2', '(5,13,19,22)', 'e2') 8
+   ('f2', '(5,8,11,13)', 'e2') 8
+   ('f2', '(5,8,11,14)', 'e2') 8
+   ('f2', '(5,8,13,16)', 'e2') 8
+   ('f2', '(5,8,13,22)', 'e2') 8
+   ('f2', '(7,10,14,16)', 'e2') 8
+   ('f2', '(7,16,19,21)', 'e2') 8
+   ('f2', '(8,10,11,13)', 'e2') 8
+   ('f2', '(8,10,11,14)', 'e2') 8
+   ('f2', '(8,10,13,16)', 'e2') 8
+   ('f2', '(8,11,13,15)', 'e2') 8
+   ('f2', '(8,11,13,16)', 'e2') 8
+   ('f2', '(8,11,14,16)', 'e2') 8
+   ('h1', '(10,12,13,19)', 'e2') 31
+   ('h1', '(10,13,14,16)', 'e2') 7
+   ('h1', '(10,13,16,19)', 'e2') 1
+   ('h1', '(13,14,15,16)', 'e2') 3
+   ('h1', '(7,14,15,16)', 'e2') 4
+   ('h1', '(7,14,16,21)', 'e2') 8
+   ('h1', '(7,15,16,19)', 'e2') 7
+   ('h1', '(8,13,15,16)', 'e2') 8
+exact_value_tree_tasks rows: 807 columns: ['source', 'cls', 'spec', 'corner', 'group', 'piece', 'pattern', 'restriction_lines', 'H_leaves', 'chk', 'cert_sha256', 'verdict_of_record', 'gen_options', 'stored_file', 'recorded_checker_s']
+by digest:
+   ('f1', '(10,12,13,19)', 'digest read by no fact') 37
+   ('f1', '*', 'digest read by a fact') 344
+   ('f2', '(10,11,13,14)', 'digest read by no fact') 8
+   ('f2', '(10,11,13,19)', 'digest read by no fact') 8
+   ('f2', '(10,13,16,18)', 'digest read by no fact') 8
+   ('f2', '(5,11,13,14)', 'digest read by no fact') 8
+   ('f2', '(5,11,13,19)', 'digest read by no fact') 8
+   ('f2', '(5,13,14,16)', 'digest read by no fact') 8
+   ('f2', '(5,13,16,19)', 'digest read by no fact') 8
+   ('f2', '(5,13,19,22)', 'digest read by no fact') 8
+   ('f2', '(5,8,11,13)', 'digest read by no fact') 8
+   ('f2', '(5,8,11,14)', 'digest read by no fact') 8
+   ('f2', '(5,8,13,16)', 'digest read by no fact') 8
+   ('f2', '(5,8,13,22)', 'digest read by no fact') 8
+   ('f2', '(7,10,14,16)', 'digest read by no fact') 8
+   ('f2', '(7,16,19,21)', 'digest read by no fact') 8
+   ('f2', '(8,10,11,13)', 'digest read by no fact') 8
+   ('f2', '(8,10,11,14)', 'digest read by no fact') 8
+   ('f2', '(8,10,13,16)', 'digest read by no fact') 8
+   ('f2', '(8,11,13,15)', 'digest read by no fact') 8
+   ('f2', '(8,11,13,16)', 'digest read by no fact') 8
+   ('f2', '(8,11,14,16)', 'digest read by no fact') 8
+   ('f2', '*', 'digest read by a fact') 40
+   ('h1', '(10,12,13,19)', 'digest read by no fact') 31
+   ('h1', '(10,13,14,16)', 'digest read by no fact') 7
+   ('h1', '(10,13,16,19)', 'digest read by no fact') 1
+   ('h1', '(13,14,15,16)', 'digest read by no fact') 3
+   ('h1', '(7,14,15,16)', 'digest read by no fact') 4
+   ('h1', '(7,14,16,21)', 'digest read by no fact') 8
+   ('h1', '(7,15,16,19)', 'digest read by no fact') 7
+   ('h1', '(8,13,15,16)', 'digest read by no fact') 8
+   ('h1', '*', 'digest read by a fact') 157
+h1 stored files whose digest no fact reads: 44
+cases in the tree table: 73
+tree-table rows of the six cases where a row is read by no fact (source, read/unread):
+   (10,12,13,19) {('f1', False): 37, ('f1', True): 40, ('h1', False): 31, ('h1', True): 1}
+   (10,13,14,16) {('h1', False): 7, ('h1', True): 17}
+   (10,13,16,19) {('h1', False): 1, ('h1', True): 17}
+   (13,14,15,16) {('h1', False): 3, ('h1', True): 17}
+   (7,14,15,16) {('h1', False): 4, ('h1', True): 8}
+   (7,15,16,19) {('h1', False): 7, ('h1', True): 50}
+status table groups: Counter({'excluded': 13704, 'trees': 51})
+example status rows: []
