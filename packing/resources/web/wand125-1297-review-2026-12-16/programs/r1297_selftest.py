@@ -24,33 +24,11 @@ from sqpack.verify import exact_sign, verify_packing
 
 WITNESS = Path(__file__).resolve().parents[4] / "witnesses/known-best/n-011.yaml"
 
-TOKEN_SAMPLES = {
-    "sorry": "theorem a : True := by sorry",
-    "admit": "theorem b : True := by admit",
-    "axiom": "axiom c : False",
-    "native_decide": "theorem d : 1 = 1 := by native_decide",
-    "+native": "theorem e : 1 = 1 := by decide +native",
-    "native := true": "theorem f : 1 = 1 := by decide (config := { native := true })",
-    "ofReduceBool": "#check Lean.ofReduceBool",
-    "reduceBool": "#check Lean.reduceBool",
-    "trustCompiler": "#check Lean.trustCompiler",
-    "implemented_by": "@[implemented_by g] def h := 1",
-    "extern": '@[extern "c_fn"] def i : Nat := 1',
-    "unsafe": "unsafe def j := 1",
-    "partial": "partial def k (n : Nat) : Nat := k n",
-    "opaque": "opaque l : Nat",
-    "sorryAx": "#check sorryAx",
-    "skipKernelTC": "set_option debug.skipKernelTC true",
-    "elab": 'elab "m" : tactic => pure ()',
-    "macro": 'macro "n" : tactic => `(tactic| rfl)',
-    "syntax": 'syntax "o" : term',
-    "notation": 'notation "p" => 1',
-    "run_cmd": "run_cmd pure ()",
-    "#eval": "#eval 1",
-    "initialize": "initialize pure ()",
-    "instance": "instance : Inhabited Nat := ⟨0⟩",
-    "Classical.choose": "noncomputable def q := Classical.choose r",
-}
+# The Lean samples of K0k and K0l live in a data file: the repository's check for browser
+# code in Python strings reads `=>` in a string as JavaScript, and two samples have it.
+TOKEN_SAMPLES: dict[str, str] = json.loads(
+    Path(__file__).with_name("k0k-token-samples.json").read_text(encoding="utf-8")
+)
 
 
 def scanner_controls() -> dict[str, Any]:
