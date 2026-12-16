@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1290 (reported exact values s(k² − 6) = k for k from 10 to 31 and raised
+  lower bounds at 796 other counts up to 1000) in packing/campaign/result-requests.yaml
+  with triage pending and its two results queued under the import bead think-0dwa.
+  Corrects the note of the entry for issue 1278, which said the third version of the
+  packings at 421, 876 and 999 was unreviewed, to point at the third pass of the stage 4
+  review now on main. Records two watch reads in packing/campaign/intake-watch.yaml.
+  Registers no result, changes no rung or claim status, and modifies no paper content or
+  layout. The paper keeps its current version (v0.2.7).

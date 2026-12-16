@@ -1,0 +1,4 @@
+05ac08109b64cbff7be4217631a511fb0ec7c3998be810afcfb6b1b837b994b0  programs/plan.md
+9f28b99e86813d47fe1a1a1b34e85d334fb50b05952c0a8412ccfb8535a07740  programs/controls-plan.json
+395db0a414c777ba2329698a778d44471bafcbcc2bbc83c024950834a5df15b1  programs/issue-1287.json
+4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945  programs/issue-1287-comments.json
