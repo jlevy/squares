@@ -1,0 +1,90 @@
+receipt names commit: False
+files: 7
+commits first-parent: 27 all: 27
+a13d3a3e 0000000
+237a8c83 0000000
+9f8aed80 0000000
+a68d3b4e 0000000
+0ba3e47b 0011100
+4f85b30e 0011100
+9249e5ba 0011100
+b50cfc6c 0011100
+3ad2a018 0011111
+2f45b6a3 0011111
+26d87829 0011111
+a821fa9e 0011111
+3449bf5a 0011111
+8587150b 0011111
+943fd1ef 0011111
+62c2534d 0011111
+d2131dff 0011111
+cd772748 0011111
+24beacef 1111111
+00d2fe1a 1111111
+45333fbf 1111111
+23f8aac3 1111111
+3a926a98 1111111
+fbe39f22 1111111
+249c2d99 1111111
+86b161f0 1111111
+c0386a19 1111111
+first commit where all hold: 24beacefef93edf0c58a6f9b47b6c6251927ca4e
+all later commits hold: True
+no earlier commit holds: True
+lean/ 24beacef..249c2d99: ['A\tlean/verification/build-receipt.json', 'A\tlean/verification/final_build.sh', 'A\tlean/verification/final_index.out', 'A\tlean/verification/final_s26.log.gz', 'A\tlean/verification/l0axioms.out.gz', 'A\tlean/verification/sync_l0_index.sh']
+lean/ 24beacef..c0386a19: ['A\tlean/verification/SOURCE_COMMIT.md', 'A\tlean/verification/build-receipt.json', 'A\tlean/verification/final_build.sh', 'A\tlean/verification/final_index.out', 'A\tlean/verification/final_s26.log.gz', 'A\tlean/verification/l0axioms.out.gz', 'A\tlean/verification/sync_l0_index.sh']
+tree-fact modules: 445 distinct strings: 3 files: 17 files with one digest: 17
+tree SqCheck/Boards.lean d2397b9f9acb8d93 [True, True, True] parent: True
+tree SqCheck/ClassFacts.lean b3d87697da69859b [True, True, True] parent: True
+tree SqCheck/ClassTrees.lean 31394b81102fd705 [True, True, True] parent: True
+tree SqCheck/Core.lean f20cd9a6d8057453 [True, True, True] parent: True
+tree SqCheck/Fast.lean ba6127ad629b2e6a [True, True, True] parent: True
+tree SqCheck/LeafCore.lean 040c82b4cf2ee1be [True, True, True] parent: True
+tree SqCheck/Ref.lean bebf409bca1a47a9 [True, True, True] parent: True
+tree SqCheck/Tree.lean bce0fbefa5d1ffca [True, True, True] parent: True
+tree SqCheck/TreeCheck.lean 2039b92dc04dc23c [True, True, True] parent: True
+tree SqCheck/TreeFast.lean 4aabc04042944156 [True, True, True] parent: True
+tree SqCheck/TreeShare.lean 9081065da318a422 [True, True, True] parent: True
+tree SqCheck/TreeShareSound.lean 0f3bb2f9f4075cd9 [True, True, True] parent: True
+tree SqCheck/TreeSplit.lean 5a33bab23680a174 [True, True, True] parent: True
+tree SqCheck/TreeSplitMany.lean 6f8a966733e14651 [True, True, True] parent: True
+tree SqCheck/TreeSplitSound.lean df406f0fcf61f24e [True, True, True] parent: True
+tree SqClassTree.lean 431db78241b1851f [True, True, True] parent: True
+tree SqTreeCli.lean e0554a8d326c243e [True, True, True] parent: True
+tree files: 17 mismatches: 0
+excl SqCheck/Boards.lean d2397b9f9acb8d93 [True, True, True] parent: True
+excl SqCheck/Core.lean f20cd9a6d8057453 [True, True, True] parent: True
+excl SqCheck/Fast.lean ba6127ad629b2e6a [True, True, True] parent: True
+excl SqCheck/Ref.lean bebf409bca1a47a9 [True, True, True] parent: True
+excl SqClass.lean f348b6ea31991d49 [True, True, True] parent: True
+excl SqCli.lean 10c9d18d24b9c2aa [True, True, True] parent: True
+excl files: 6 mismatches: 0
+checker sources: 19
+a13d3a3e 0
+237a8c83 0
+9f8aed80 0
+a68d3b4e 0
+0ba3e47b 15
+4f85b30e 15
+9249e5ba 15
+b50cfc6c 15
+3ad2a018 16
+2f45b6a3 16
+26d87829 16
+a821fa9e 16
+3449bf5a 16
+8587150b 16
+943fd1ef 19
+62c2534d 19
+d2131dff 19
+cd772748 19
+24beacef 19
+00d2fe1a 19
+45333fbf 19
+23f8aac3 19
+3a926a98 19
+fbe39f22 19
+249c2d99 19
+86b161f0 19
+c0386a19 19
+first commit where all checker sources hold: 943fd1efb834b216ac451cb6b0070f5d756cf249 and at every later commit: True

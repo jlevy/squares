@@ -1,0 +1,54 @@
+attempt lines: 14729
+by kind: {'exc': 13705, 'h1': 1, 'idx': 138, 'idxall': 1, 'lake': 2, 'tcls': 51, 'tgen': 52, 'tmod': 394, 'treg': 384, 'tstage': 1}
+status by kind: {('exc', 'LEAN_FAILED'): 1, ('exc', 'OK'): 13704, ('h1', 'OK'): 1, ('idx', 'OK'): 138, ('idxall', 'LEAN_FAILED'): 1, ('lake', 'FAILED'): 1, ('lake', 'OK'): 1, ('tcls', 'OK'): 51, ('tgen', 'FAILED'): 1, ('tgen', 'OK'): 51, ('tmod', 'OK'): 394, ('treg', 'OK'): 384, ('tstage', 'OK'): 1}
+tasks: 14726 with more than one attempt: {'lake:final': [('1', 'FAILED', '2026-12-12T02:12:41Z', '2026-12-12T02:12:41Z'), ('2', 'OK', '2026-12-12T02:14:13Z', '2026-12-12T02:26:07Z')], 'exc:C_5_7_9_17': [('1', 'LEAN_FAILED', '2026-12-12T02:16:55Z', '2026-12-12T02:17:53Z'), ('2', 'OK', '2026-12-12T02:18:53Z', '2026-12-12T03:03:08Z')], 'tgen:C_7_14_15_16': [('1', 'FAILED', '2026-12-12T02:25:25Z', '2026-12-12T02:25:47Z'), ('2', 'OK', '2026-12-12T02:31:25Z', '2026-12-12T02:31:43Z')]}
+hosts: Counter({'host-42e2cd26': 14729})
+first start: 2026-12-12T02:12:41Z last end: 2026-12-14T02:53:49Z
+cpu hours all attempts: 2204.34
+   {'task': 'h1:assets', 'kind': 'h1', 'attempt': '1', 'status': 'OK', 'start_utc': '2026-12-12T02:12:41Z', 'end_utc': '2026-12-12T02:15:44Z', 'lean_exit': '', 'lean_output_bytes': '', 'lean_command': ''}
+   {'task': 'lake:final', 'kind': 'lake', 'attempt': '1', 'status': 'FAILED', 'start_utc': '2026-12-12T02:12:41Z', 'end_utc': '2026-12-12T02:12:41Z', 'lean_exit': '', 'lean_output_bytes': '', 'lean_command': ''}
+   {'task': 'lake:final', 'kind': 'lake', 'attempt': '2', 'status': 'OK', 'start_utc': '2026-12-12T02:14:13Z', 'end_utc': '2026-12-12T02:26:07Z', 'lean_exit': '', 'lean_output_bytes': '', 'lean_command': ''}
+   {'task': 'exc:C_5_7_9_17', 'kind': 'exc', 'attempt': '1', 'status': 'LEAN_FAILED', 'start_utc': '2026-12-12T02:16:55Z', 'end_utc': '2026-12-12T02:17:53Z', 'lean_exit': '1', 'lean_output_bytes': '120', 'lean_command': '<HOME>/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -j 1 -s 1048576 --plugin=/tmp/sq26cb_run1/l3facts/.lake/build/lib/libl3facts_SqCheck.so --plugin=/tmp/sq26cb_run1/l3facts/.lake/build/lib/libl3facts_SqCli.so --plugin=/tmp/sq26cb_run1/l3facts/.lake/build/lib/libl3facts_SqClass.so -o /tmp/sq26cb_run1/out/C_5_7_9_17.1.olean -i /tmp/sq26cb_run1/out/C_5_7_9_17.1.ilean Classes_master/C_5_7_9_17.lean'}
+   {'task': 'tstage:mk_stage', 'kind': 'tstage', 'attempt': '1', 'status': 'OK', 'start_utc': '2026-12-12T02:25:15Z', 'end_utc': '2026-12-12T02:25:15Z', 'lean_exit': '', 'lean_output_bytes': '', 'lean_command': ''}
+   {'task': 'tgen:C_7_14_15_16', 'kind': 'tgen', 'attempt': '1', 'status': 'FAILED', 'start_utc': '2026-12-12T02:25:25Z', 'end_utc': '2026-12-12T02:25:47Z', 'lean_exit': '', 'lean_output_bytes': '', 'lean_command': ''}
+   {'task': 'idx:L0ex', 'kind': 'idxall', 'attempt': '1', 'status': 'LEAN_FAILED', 'start_utc': '2026-12-14T02:53:40Z', 'end_utc': '2026-12-14T02:53:49Z', 'lean_exit': '1', 'lean_output_bytes': '109', 'lean_command': '<HOME>/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean -j 1 -DrelaxedAutoImplicit=false -DmaxSynthPendingDepth=3 -o /tmp/sq26cb_run1/out/L0Index.L0ex.1.olean L0Index/L0ex.lean'}
+status header: ['cls', 'group', 'exclusion_source', 'exclusion_splits', 'trees_source', 'accepted_tree_certificates', 'held_closed_by']
+exclusion tasks: 13704 fact table cases: 13704 certificate table rows: 13704
+  same case set as fact table: True as certificate table: True
+  lean exit 0 and no output: 13704
+  certificate digest = fact table col 2: 13704
+  certificate digest = certificate table: 13704
+  olean digest = fact table col 3: 13704
+  olean digest = certificate table: 13704
+  record's own flags olean/cert: Counter({('True', 'True'): 13704})
+tree modules in run: {'tmod': 394, 'tcls': 51} in tree_facts.tsv: 445 Counter({'TreeFacts': 394, 'TreeClass': 51})
+  same module set: True only in run: [] only in table: []
+  olean equal: 444 different: ['TreeFacts.C_8_10_13_17_g0']
+  lean exit 0 and no output: 445
+tree table rows by source: Counter({'f1': 381, 'h1': 226, 'f2': 200})
+  distinct digests by source: {'f1': 237, 'f2': 72, 'h1': 188}
+treg tasks: 384 distinct digests: 218 example task: treg:c10_12_13_19_family_ext_n6_sel0_1.cert
+  in f1: 200 in f2: 18 in h1: 0 in none: 0
+  f1 digests not regenerated: 37 f2 digests not regenerated: 54
+  record's own flag: Counter({'True': 384})
+index pieces: 138 exit 0 no output: 138
+pc inputs: 14287 Counter({'Classes_master': 13704, 'TreeFacts': 394, 'L0Index': 138, 'TreeClass': 51}) Counter({'equal to the run': 14286, 'addresses moved, then equal to the run': 1})
+  same module set as node: True []
+  digest = node's: 14287
+  not 'equal to the run': [('TreeFacts.C_8_10_13_17_g0', 'addresses moved, then equal to the run')]
+new log sha256: d6eda6d43f4f358635b46d3c18d5b32909b81fbf5bf38117424f45b94c2fd0e4 bytes: 823705 CR bytes: 0
+old log sha256: bae12ae2b04e2bd7584769043b0f507e1dcde4e3b5e02e0055d1a57d38adaf2e bytes: 823765 CR bytes: 0
+lines new/old: 14119 14120
+new line 1: _root_.packs_26_iff : ∀ (L : ℝ), Packs 26 L ↔ U ≤ L
+new line 2: s26 : sInf {L | Packs 26 L} = U
+new last: (13704, 51, 0, 0)
+old last two: (13704, 51, 0, 0) | module Final/S26.lean exit code 0 seconds 67 ended 09:19:41
+first 14,119 lines equal: True
+axioms: 14116 distinct: 14116
+families: {'standard:propext': 1, 'standard:Classical.choice': 1, 'standard:Quot.sound': 1, 'Classes_master': 13704, 'TreeClass': 51, 'TreeFacts': 358}
+sorry in log: False error: False warning: False
+Classes_master axiom cases = exclusion tasks: True
+native_decide axiom modules: 14113 all among pc inputs: True
+status rows: 13755 [('?', 13755)]
+TreeClass axiom cases: 51
+{"attempts": 14729}

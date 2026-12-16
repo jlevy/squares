@@ -3685,3 +3685,94 @@ repositories:
       coverage and the site to n = 1024, and #1262 adds a regularizer. Main retains all of
       it; every result in it came in by an issue this record already enters. Nothing to
       import.
+
+  # The triage of issue #1277 on 16 December 2026 read the commit that is its source, the
+  # two that followed it, and main past the 1c4de75 read (lane t1277, think-1clz).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 15f6f778e136d1398b9eceb394fc1aceb8857836
+    read_on: '2026-12-16'
+    bead: think-1ltd
+    note: >-
+      One commit of 16 December (07:09:22Z) past the 56662d3 read, "Add packings for n =
+      127, 232, 271, 304, 306 and 308". It adds under325_dec16/ (148 files): six exact
+      rational packings as certificates and Witness/v2 copies, a standard-library checker,
+      a first-contact comparison with copies of this record's six house witnesses, method
+      notes with their programs, a replay, decimal exports, a gallery and licence notices
+      for the inputs. It is the source of jlevy/squares#1277, which result-requests.yaml
+      enters with triage pending; think-1ltd holds the import and think-592o the stage 4
+      review. The commit also adds a paragraph to the root README.md, which scoped packets
+      of this repository retain; no other earlier file changes. Not imported, nothing
+      checked, nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 3304698149e9a57634f2a26427b17673f7948b18
+    read_on: '2026-12-16'
+    bead: think-8f45
+    note: >-
+      Two commits of 16 December (07:58:30Z and 08:08:02Z) past 15f6f77. 5a3ea6f adds
+      n735_n912_n973_n978/ (10 files): exact rational Witness/v2 packings its README
+      states below the standing bounds at 735, 912, 973 and 978, with a standard-library
+      checker, a note on 735 and three licence notices. 3304698, "Remove n = 304 and n =
+      973, which tie earlier public packings", renames the folder n735_n912_n978 and
+      deletes its 973 witness, leaving s(735) <= 27.598709869299, s(912) <=
+      30.687995153017 and s(978) <= 31.748913583427 as stated ceilings. No issue reported
+      them when this was read, so think-8f45 holds them: not imported, nothing checked.
+      The same commit removes 304 from under325_dec16/ (45 paths changed: the 304 certificate,
+      witness, method folder and rows, with gallery.html and layouts.pdf), as the
+      author's comment of 08:04:11Z on jlevy/squares#1277 asks; the certificates and
+      witnesses at 127, 232, 271, 306 and 308 are unchanged, and think-1ltd holds that
+      request. Both commits edit the root README.md paragraphs for the two folders.
+  - url: https://github.com/jlevy/squares
+    read_through: 22987ee03ef67a8f25a92ca7a302fa58a1f1930a
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1276: the two commits past the 1c4de75 read, 9a0b31a and its merge.
+      They add thirteen reads to this file for the heads the sweep of 04:55Z on 16
+      December listed, and change no other file. Main retains it. Nothing to import.
+
+  # The triage of issues #1278, #1279 and #1281 on 16 December 2026 read the commit that
+  # is #1278's source, the two commits behind the author's comment of 16 December on
+  # #1114, and main past the 22987ee read (lane t1278, think-1mx0).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 52aabe548c21d02b9b0641a447d71b437c7c0aca
+    read_on: '2026-12-16'
+    bead: think-8f45
+    note: >-
+      One commit of 16 December (08:12:22Z) past the 3304698 read, "Add pinwheel packings
+      for eight counts between 343 and 1000". It adds pinwheels_dec16/ (21 files): eight
+      exact rational packings its README states below the SquareMath bounds at 343, 421,
+      556, 707, 876, 937, 999 and 1000, as certificates and Witness/v2 copies, with two
+      standard-library checkers, a converter and Evan Daniel's MIT notice, and one
+      paragraph in the root README.md. n735_n912_n978/ is unchanged. Both folders are the
+      source of jlevy/squares#1278, which result-requests.yaml enters with triage pending;
+      think-8f45 holds the import of all eleven counts and think-uq5s the stage 4 review.
+      Nothing for #1279 or #1281 is in the repository. Not imported, nothing checked,
+      nothing run.
+  - url: https://github.com/MichaelLLi/packing-26-unit-squares
+    read_through: c0386a19549645024580b548ab305ab6f6d91363
+    read_on: '2026-12-16'
+    note: >-
+      Two commits of 13 and 14 December (02:34:18Z and 07:36:08Z) past the 249c2d99 read,
+      the author's answer to the four questions of the follow-up of 11 December on
+      jlevy/squares#1114, which his comment of 16 December (08:00:30Z) points at. 86b161f
+      relabels every replay cost as summed wall time of single-threaded processes where
+      the documents and claims.yaml said CPU-hours, quotes this record's 8.7 CPU-hours for
+      board 1113/200, adds lean/verification/SOURCE_COMMIT.md (the sources of the Lean
+      facts are those of 24beace and later), build steps in docs/LEAN_FACTS.md, and
+      open_case/REGENERATE_H1.md with the options of the 177 h1 trees and a record of 13
+      of them regenerated with the stored SHA-256. c0386a1 adds
+      records/recorded_build_2026-12-12/ (45 of its 49 files): a second build of the
+      closure of Final/S26.lean from a fresh clone at tag h1-trees-2026-12-11, which by
+      its README is not a build on one machine (a Linux cluster node below the index, a
+      Windows PC for L0Index.L0ex and Final/S26.lean) and reports the same 14,116 axioms.
+      No claim changes and no new bound, packing or value is stated. 62c2534d, 00d2fe1a
+      and 249c2d99 are ancestors of the head, and independent_check/e1check.cpp is
+      unchanged from 62c2534d. The review of the comment and these commits is think-h94p's
+      (T-384, T-391); nothing checked, nothing run, nothing to import by this read.
+  - url: https://github.com/jlevy/squares
+    read_through: 0975893e4568ed2ee47c3ede36110d9c99cc7732
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1280: the three commits past the 22987ee read, 69a07d8, 96161f4 and
+      their merge. They enter issue #1277 in result-requests.yaml with triage pending,
+      add three reads to this file and a no-public-change release record, and change no
+      other file. Main retains it. Nothing to import.

@@ -40717,7 +40717,7 @@ issues:
       the author's code (8.7 CPU-hours): s(26) > 1113/200 = 5.565 is now registered as
       T-391 (V3/C3, same-implementation), raising n-026's verified lower bound, while
       T-384 is updated with the 11 December response and remains at V0/C1.
-    read_through: '2026-12-12T01:41:37Z'
+    read_through: '2026-12-16T08:00:30Z'
     results:
     - key: n26-exact-value
       claim: >-
@@ -40811,7 +40811,18 @@ issues:
         with clean-room mark-cover and case-table proofs and a 756/13,755 clean-room
         sample beside it. Registered on 12 December 2026 as T-391 (V3/C3,
         same-implementation, S3), raising n-026's verified lower bound to 1113/200 = 5.565.
-    beads: [think-ie0h, think-i6g0, think-qc5k]
+    - what: >-
+        Say whether the build of 12 to 14 December counts as a complete producer build
+        under the project's rule, or whether the rule requires the last two files to be
+        compiled on the same machine as the facts.
+      state: queued
+      source: https://github.com/jlevy/squares/issues/1114#issuecomment-7763465032
+      note: >-
+        From the comment of 2026-12-16T08:00:30Z. Not answered here: the answer turns on
+        the owner's rule for producer builds, and the review of the comment is
+        think-h94p's.
+      bead: think-h94p
+    beads: [think-ie0h, think-i6g0, think-qc5k, think-h94p]
     answer_bead: think-ie0h
     replies:
     - url: https://github.com/jlevy/squares/issues/1114#issuecomment-7336235906
@@ -40959,6 +40970,29 @@ issues:
       pinned file of the record. The replay ask is done as a replay; the rung ask stays
       queued for the owner. No rung, register entry, frontier row, claim, witness or
       result changes.
+
+      The author's comment of 2026-12-16T08:00:30Z
+      (https://github.com/jlevy/squares/issues/1114#issuecomment-7763465032) was read
+      into the entry on 16 December 2026 (think-1mx0); read_through moves to it. It
+      answers the four questions of the follow-up of 11 December and points at commit
+      c0386a1. As the comment states them, none checked here: the facts and the final
+      file were built from working folders whose sources are those of 24beace and every
+      later commit; the whole closure was built again from a fresh clone at tag
+      h1-trees-2026-12-11, on two machines, a Linux cluster node for the 13,704
+      exclusion certificates, the 384 trees of f1 and f2, the 14,149 fact modules and
+      the 138 index pieces, and a Windows PC for the index L0Index.L0ex and
+      Final/S26.lean, which need more memory mappings than the node allows, the PC
+      admitting facts it held from November by SHA-256; 14,148 of the 14,149 compiled
+      facts have the recorded digests and Final/S26.lean compiled with the same 14,116
+      axioms and no sorryAx; thirteen of the 177 h1 trees were regenerated with the
+      stored digests; and the 15.1 hours are summed wall time of single-threaded
+      processes, not CPU time. It says the build does not meet the second question in
+      full, that finding F8 stands, and that one review by a model of another family,
+      GPT-6.2 Astra, is in REVIEW_ASTRA.md without a replay of the production runs. It
+      reports no new bound, packing or value, so no result key is added. Its one
+      question, whether this counts as a complete producer build, is recorded under asks
+      and is not answered here. The review of the comment and of the two commits behind
+      it is think-h94p's. No rung, register entry, frontier row or claim changes.
   - number: 1115
     title: 'n=18 case exclusion with 16 axis-parallel squares and two tilts of at least 36°'
     author: zengxiaohan66-ui
@@ -46527,3 +46561,417 @@ issues:
       receipts in web/de-winter-1271-review-2026-12-15/). Original public Kaggle credits
       (Alex Chilton starter kit v193, Evgen Dvorkin Packing Atlas v55, plus standing
       evand_credit lineage) preserved.
+  - number: 1277
+    title: Smaller certified upper bounds for n = 127, 232, 271, 304, 306 and 308
+    author: JoostdeWinter
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports six exact rational packings with sides below the house best
+      packings at n = 127, 232, 271, 304, 306 and 308, in folder under325_dec16 of
+      JoostdeWinter/square-packing (certificates, Witness/v2 copies, a standard-library
+      checker and method notes), and says GPT-6.3 Astra did the work. The issue lists the
+      earlier work each packing builds on and asks that those credits be kept. It claims
+      feasibility only, and notes that Kaggle teams report equal or smaller sides without
+      public coordinates. The author's comment of 16 December asks to remove 304, which
+      ties a packing samanyu1808 published on Kaggle the day before, and to credit it to
+      samanyu1808, and offers to drop 306 for its small gain.
+    read_through: '2026-12-16T08:04:11Z'
+    results:
+    - key: n127-upper
+      claim: >-
+        s(127) <= 11.798204264379 (ceiling at 12 places), stated as 0.002589462236 below
+        the current bound 11.800793726615, by shifting the tilted band of the author's
+        earlier packing and rebuilding its right end.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate has
+        not been checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n232-upper
+      claim: >-
+        s(232) <= 15.758852775263 (ceiling at 12 places), stated as 0.000678848277 below
+        the current bound 15.759531623540, by turning a block of 43 squares beside a column
+        and lowering six upright squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate has
+        not been checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n271-upper
+      claim: >-
+        s(271) <= 16.945502780446 (ceiling at 12 places), stated as 0.002284110718 below
+        the current bound 16.947786891164, with a 6 by 6 pinwheel core and two further
+        contact changes.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate has
+        not been checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n304-upper
+      claim: >-
+        s(304) <= 17.920671785176 (ceiling at 12 places), stated as 0.000272308165 below
+        the current bound 17.920944093340, by exchanging a 17-square patch from a
+        303-square packing into the 304 packing.
+      source: body
+      not_registered: >-
+        Triage is pending. The author's comment of 16 December (08:04:11Z) asks to remove
+        this count from the request and to credit 304 to samanyu1808, whose public Kaggle
+        packing of 15 December it gives as side 17.920671785993, about 8e-10 above this
+        one. The disposition is the import's; nothing is retained or checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n306-upper
+      claim: >-
+        s(306) <= 17.962897893543 (ceiling at 12 places), stated as 0.000000067106 below
+        the current bound 17.962897960648, by adjusting two angles before a global refit.
+      source: body
+      not_registered: >-
+        Triage is pending. The author's comment of 16 December (08:04:11Z) lets this count
+        stand and offers to drop it, its gain being 6.7e-8, if that is simpler. The
+        disposition is the import's; nothing is retained or checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n308-upper
+      claim: >-
+        s(308) <= 17.993248956824 (ceiling at 12 places), stated as 0.000166936512 below
+        the current bound 17.993415893336, with a 7 by 7 pinwheel with uneven arms.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate has
+        not been checked here.
+      queued: true
+      bead: think-1ltd
+    beads: [think-1ltd, think-592o]
+    answer_bead: think-1ltd
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body and the author's one
+      comment (08:04:11Z), which corrects 304 and names no register id. The source is JoostdeWinter/square-packing at
+      15f6f778e136d1398b9eceb394fc1aceb8857836 (folder under325_dec16, 148 files; the
+      repository's licence is MIT, and the folder carries further notices for its inputs).
+      The six predecessor files under its priorcheck/ are byte-identical to
+      packing/witnesses/known-best/n-127, n-232, n-271, n-304, n-306 and n-308.yaml on
+      main, so the issue's current bounds are the house sides. The issue also says each
+      new side beats the previous packing contracted to first contact; that is not
+      measured here. After the comment the source's head, 3304698, removes the 304 files
+      from the folder; the commit the issue names still holds them. Credit, the kind of
+      each result, what becomes of 304 and 306, how the Kaggle comparison is recorded and
+      what may be retained are open in think-1ltd. The stage 4 blind review
+      is think-592o's. No case label exists for these counts, so the issue carries
+      `intake` alone.
+  - number: 1278
+    title: Smaller certified upper bounds for eleven counts between 343 and 1000 (pinwheels and recombinations)
+    author: JoostdeWinter
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports eleven exact rational packings with sides below the
+      SquareMath values of 16 December 2026 at n = 343, 421, 556, 707, 735, 876, 912,
+      937, 978, 999 and 1000, in folders pinwheels_dec16 and n735_n912_n978 of
+      JoostdeWinter/square-packing (certificates, Witness/v2 copies and standard-library
+      checkers), and says GPT-6.3 Astra did the work. Eight are pinwheels after Evan
+      Daniel's at 157 and 308; 735, 912 and 978 recombine public packings whose authors
+      the issue lists and asks to keep credited. It claims no optimality, says each side
+      beats the public coordinate collections it checked that day, and notes that Kaggle
+      teams report shorter sides at six of the counts without public coordinates.
+    read_through: '2026-12-16T08:13:30Z'
+    results:
+    - key: n343-upper
+      claim: >-
+        s(343) <= 18.973352742316 (ceiling at 12 places), stated as 0.002238901173 below
+        the current bound 18.975591643489, by a pinwheel with a tilted core and four
+        arms of aligned squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n421-upper
+      claim: >-
+        s(421) <= 20.969502679609 (ceiling at 12 places), stated as 0.002840716198 below
+        the current bound 20.972343395807, by a pinwheel with a tilted core and four
+        arms of aligned squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n556-upper
+      claim: >-
+        s(556) <= 23.991916564342 (ceiling at 12 places), stated as 0.003547769691 below
+        the current bound 23.995464334033, by a pinwheel with a tilted core and four
+        arms of aligned squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n707-upper
+      claim: >-
+        s(707) <= 26.993335579635 (ceiling at 12 places), stated as 0.001789565798 below
+        the current bound 26.995125145432, by a pinwheel with a tilted core and four
+        arms of aligned squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n735-upper
+      claim: >-
+        s(735) <= 27.598709869299 (ceiling at 12 places), stated as 0.001532416016 below
+        the current bound 27.600242285315, by a tilted diagonal band whose ends come
+        from mizeroluckygall's 534-square packing (through prvsiyan's collection,
+        version 105), with JoeGun's (jonathan1506) 735-square packing as a structural
+        reference.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n876-upper
+      claim: >-
+        s(876) <= 29.989275671722 (ceiling at 12 places), stated as 0.004082037718 below
+        the current bound 29.993357709440, by a pinwheel with a tilted core and four
+        arms of aligned squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n912-upper
+      claim: >-
+        s(912) <= 30.687995153017 (ceiling at 12 places), stated as 0.003905944036 below
+        the current bound 30.691901097052, by the Squares-Feeder 912-square packing
+        (credited to goodpjw2008) with a tilted region of 21 by 9 footprint duplicated
+        and transposed and the remaining areas refilled.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n937-upper
+      claim: >-
+        s(937) <= 30.993109385810 (ceiling at 12 places), stated as 0.006641943434 below
+        the current bound 30.999751329243, by a pinwheel with a tilted core and four
+        arms of aligned squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n978-upper
+      claim: >-
+        s(978) <= 31.748913583427 (ceiling at 12 places), stated as 0.001755964712 below
+        the current bound 31.750669548138, by a tilted section of the Squares-Feeder
+        540-square packing combined with one from the 978-square packing in Evan
+        Daniel's atlas (credited to areebbb), the second transposed and the contacts
+        refined.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n999-upper
+      claim: >-
+        s(999) <= 31.994506042776 (ceiling at 12 places), stated as 0.000537119937 below
+        the current bound 31.995043162713, by a pinwheel with a tilted core and four
+        arms of aligned squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    - key: n1000-upper
+      claim: >-
+        s(1000) <= 31.996913641177 (ceiling at 12 places), stated as 0.000085083929
+        below the current bound 31.996998725105, by a pinwheel with a tilted core and
+        four arms of aligned squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate
+        has not been checked here.
+      queued: true
+      bead: think-8f45
+    beads: [think-8f45, think-uq5s]
+    answer_bead: think-8f45
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body; it had no comment. The
+      source is JoostdeWinter/square-packing at
+      52aabe548c21d02b9b0641a447d71b437c7c0aca: folder pinwheels_dec16 (21 files, added
+      by that commit) for the eight pinwheels and folder n735_n912_n978 (nine files,
+      unchanged from 3304698) for 735, 912 and 978. The repository's licence is MIT; the
+      first folder carries Evan Daniel's MIT notice, the second that notice with
+      Apache-2.0 and CC BY-SA 4.0 texts for its inputs. The issue's current bounds are
+      its own reading of the site; the standing bounds of the n = 325 to 1024 corpus
+      were not looked up here, and no checker of the source was run. The issue says its
+      sides at 876, 937 and 1000 are shorter than the best Kaggle team score of 15
+      December and that 343 and 556 agree with it to within 2e-11. think-8f45, opened
+      for 735, 912 and 978 before the issue was filed, is reused as the import bead for
+      all eleven counts. Credit, the kind of each result, how the Kaggle comparison is
+      recorded, what may be retained and whether the eleven join the batched partition
+      publish are open there. The stage 4 blind review is think-uq5s's. No case label
+      exists for these counts, so the issue carries `intake` alone.
+  - number: 1279
+    title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
+    author: JoostdeWinter
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter points, following #1271, to 183 counts between 304 and 998 where a
+      public packing with downloadable coordinates in one of two Kaggle datasets
+      (goodpjw2008's Squares in Squares Union and Register Packings, Alex Chilton's
+      Squares in Squares starter kit) has a side below the SquareMath value of 16
+      December 2026 by more than 1e-8. He asks no credit and says all credit belongs to
+      the original authors. The sides were computed in floating point from the published
+      coordinates, so by the issue's own words each layout still needs an exact
+      certificate before registration; it offers none.
+    read_through: '2026-12-16T08:16:38Z'
+    results:
+    - key: kaggle-183-public-packings
+      claim: >-
+        Public packings in two Kaggle datasets have sides below the SquareMath values of
+        16 December 2026 at 183 counts from 304 to 998, by more than 1e-8 each, with
+        median decrease 7e-4 and maximum 0.015, as computed in floating point from the
+        published coordinates. The issue states no side in its body; the per-count
+        values are in a CSV it names.
+      source: body
+      not_registered: >-
+        Triage is pending. The report is a pointer with floating-point sides and no
+        exact certificate. The CSV it names is not on the issue, the Kaggle datasets
+        were not fetched, and nothing is retained or checked here. Whether and how to
+        import at this scale is the owner's, in think-224f.
+      queued: true
+      bead: think-224f
+    beads: [think-224f]
+    answer_bead: think-224f
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body; it had no comment. The
+      sources as the issue gives them, with no dataset version and no licence stated:
+      https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings
+      (file submission.csv, per-count credits in per_n.csv) and
+      https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit (file
+      best_current.csv). Neither was fetched. The issue names an attachment,
+      public-packings-beating-squaremath.csv, with SHA-256
+      6907754b440df166bbb3ce5aab75b8edbab209d455b6ef10d45b201aaba51703, said to give for
+      each count the SquareMath value, the public side, the decrease, the collection and
+      the credited authors. The issue body as the API returned it on 16 December holds
+      no attachment link, only links to #1271 and the two dataset pages, so the file
+      could not be fetched and its digest is not measured.
+
+      The 183 counts, as listed: 304, 329, 332, 333, 336, 367, 372, 376, 377, 378, 380,
+      381, 382, 401, 410, 417, 418, 419, 422, 442, 447, 457, 460, 461, 462, 464, 485,
+      487, 491, 495, 496, 498, 499, 500, 501, 502, 506, 508, 509, 510, 530, 536, 539,
+      540, 542, 543, 544, 547, 548, 549, 551, 577, 583, 585, 587, 590, 591, 593, 595,
+      596, 597, 599, 601, 603, 604, 626, 627, 637, 639, 641, 642, 644, 645, 647, 653,
+      654, 677, 681, 683, 684, 686, 691, 692, 693, 694, 696, 697, 698, 699, 703, 730,
+      731, 741, 745, 746, 748, 749, 750, 751, 752, 753, 754, 755, 757, 758, 759, 761,
+      785, 786, 789, 790, 793, 794, 798, 800, 803, 805, 806, 807, 808, 809, 811, 812,
+      815, 816, 818, 842, 843, 851, 857, 859, 860, 862, 864, 865, 866, 867, 868, 869,
+      870, 871, 874, 875, 901, 902, 903, 904, 910, 911, 913, 915, 917, 919, 921, 923,
+      924, 925, 926, 927, 930, 931, 932, 935, 936, 962, 963, 964, 965, 972, 973, 974,
+      976, 977, 983, 984, 986, 988, 990, 991, 992, 995, 997, 998.
+
+      Of these, 304 is the count where the author of #1277 asks to credit a public
+      Kaggle packing, 973 is the count he withdrew from his own repository as a tie with
+      one, and 805 and 911 are two of the three counts of #1281. None of the eleven
+      counts of #1278 and none of the eight of #1271 is in the list. Open for the owner
+      in think-224f: whether and how to import at this scale, each layout needing an
+      exact certificate and a review; credit for each count; what the datasets' licences
+      let the record retain; and which dataset versions to pin. No case label exists for
+      these counts, so the issue carries `intake` alone.
+  - number: 1281
+    title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts, with light refinements at 805, 911 and 980'
+    author: JoostdeWinter
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports light refinements of public Kaggle layouts at n = 805, 911
+      and 980 with sides below both the SquareMath values and the best public layouts,
+      as Witness/v2 files with an exact standard-library checker in an attachment
+      three-refinements.zip. He asks no credit and says all credit belongs to the
+      original authors as listed in the per-count credits of goodpjw2008's dataset. The
+      title repeats that of #1279; the body covers these three counts only. It says
+      Kaggle teams report shorter sides at 805 and 911 without public coordinates and
+      that 980 ties the best Kaggle score.
+    read_through: '2026-12-16T08:23:30Z'
+    results:
+    - key: n805-upper
+      claim: >-
+        s(805) <= 28.829178404440, stated as 0.006765949904 below the SquareMath value
+        28.835944354344, a light refinement of a public layout whose best side it gives
+        as 28.829189665147; it gives the Kaggle best of 15 December as 28.828932263392
+        (Tyler Vigen), shorter by 0.000246.
+      source: body
+      not_registered: >-
+        Triage is pending. The attachment that holds the witness is not on the issue, so
+        nothing is retained or checked here.
+      queued: true
+      bead: think-6502
+    - key: n911-upper
+      claim: >-
+        s(911) <= 30.661201381834, stated as 0.009189135022 below the SquareMath value
+        30.670390516856, a light refinement of a public layout whose best side it gives
+        as 30.661218524283; it gives the Kaggle best of 15 December as 30.660912561523
+        (Cats and boxes), shorter by 0.000289.
+      source: body
+      not_registered: >-
+        Triage is pending. The attachment that holds the witness is not on the issue, so
+        nothing is retained or checked here.
+      queued: true
+      bead: think-6502
+    - key: n980-upper
+      claim: >-
+        s(980) <= 31.770534967040, stated as 0.000002126898 below the SquareMath value
+        31.770537093938, a light refinement of a public layout whose best side it gives
+        as 31.770537094002; it gives the Kaggle best of 15 December as 31.770534967777
+        (Cats and boxes), longer by 7e-10.
+      source: body
+      not_registered: >-
+        Triage is pending. The attachment that holds the witness is not on the issue, so
+        nothing is retained or checked here.
+      queued: true
+      bead: think-6502
+    beads: [think-6502]
+    answer_bead: think-6502
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body; it had no comment. The
+      issue names an attachment, three-refinements.zip, with SHA-256
+      afacc03b2d90239d2ec65b76843f517e72605d28088318d18247893219e698c0. The issue body
+      as the API returned it on 16 December holds no link at all, so the file could not
+      be fetched and its digest is not measured; JoostdeWinter/square-packing at
+      52aabe548c21d02b9b0641a447d71b437c7c0aca has no folder for these counts. 805 and
+      911 are among the 183 counts of #1279; 980 is not. The Kaggle datasets were not
+      fetched. Credit, the kind of each result, whether the three ride with #1279's
+      import or the batched partition publish, and what may be retained are open in
+      think-6502. No stage 4 review lane or review bead exists for this issue yet, so
+      beads lists the import bead alone. No case label exists for these counts, so the
+      issue carries `intake` alone.
