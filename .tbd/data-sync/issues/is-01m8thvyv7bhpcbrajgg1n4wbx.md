@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 105
+version: 106
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -78,7 +78,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T11:29:00.995Z
+updated_at: 2026-12-16T11:48:47.719Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -158,3 +158,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 11:25Z: PR 1289 merged (third pass on 1278 at pin 8a6dbbf6: 421, 876, 999 accepted by both exact routes; think-uq5s closed). New issue 1290 (de Winter: 21 exact values s(k^2-6)=k and 796 raised lower bounds; source head 9547af04): review bead think-xu99, lane-r1290.
 
 - 2026-12-16 ~11:40Z: PR 1288 merged (comment reads on 1253 and 1278, triage of 1286 and 1287 with import beads think-q6cc and think-q2vp, notes on the 1114 and 1277 entries, watch reads; think-xyjd and think-xzjc closed). New beads: think-l7ga (DrTorkal update on 1253, unreviewed), think-x05n (Mira-Cult seven-tilt layout at n = 18, unchecked). The 1253 entry answer_bead moved from think-ykt7 (unrelated) to think-l7ga by the lane. Triage of 1290: think-l9by, lane-t1290.
+
+- 2026-12-16 ~12:00Z: PR 1291 merged (first-pass review of issue 1287 from the issue text only). The attachment link (github.com/user-attachments) was refused by the session proxy as outside the configured repositories, so neither bound is assessed; think-7l26 stays open for a second pass once the archive is reachable. Frozen clean-room checkers are in the packet. Owner question: how the archive reaches a review lane; same limit will hit issues 1286 and 1253 attachments.
