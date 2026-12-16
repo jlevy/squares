@@ -1,0 +1,48 @@
+{
+  "lane": "lane-r1277",
+  "subject": "issue 1277, six Witness/v2 files, folder under325_dec16 of JoostdeWinter/square-packing at the commit whose abbreviation is 15f6f778e136",
+  "counts": [127, 232, 271, 304, 306, 308],
+  "claimed_12_place_ceilings": {
+    "127": "11.798204264379",
+    "232": "15.758852775263",
+    "271": "16.945502780446",
+    "304": "17.920671785176",
+    "306": "17.962897893543",
+    "308": "17.993248956824"
+  },
+  "epsilon": "1e-30",
+  "routes": {
+    "route1": "sqpack.witness.load_witness + exact_verify(rational_backend='gmp'), this repository's maintained exact verifier",
+    "route2": "programs/r1277_exact.py, written for this review from the Witness/v2 schema alone, fractions.Fraction, two pair deciders (A: separating edge normals; B: exact clipping area)"
+  },
+  "synthetic_selftests": [
+    "S1 four axis-parallel squares in a box of side 2: accepted, four touching pairs",
+    "S2 the same with one square moved 1e-30 into its neighbour: refused by A and B",
+    "S3 the same in a box of side 2 - 1e-30: refused on a wall",
+    "S4 a 3-4-5 tilted square resting corner to edge on an upright one: accepted at contact, refused 1e-30 past it",
+    "S5 a basis whose squared norm is 1 + 1e-30: refused as not a unit square",
+    "S6 a corners record skewed by 1e-30 at one corner: refused",
+    "S7 a declared count that differs from the number of squares: refused",
+    "S8 300 random rational pairs of unit squares, 3 exact tilts each, including pairs at exact contact and 1e-30 either side: A and B agree on every pair"
+  ],
+  "subject_controls_per_count": [
+    "H1 custody: byte size and SHA-256 of each extracted file, and the pinned full commit id",
+    "H2 both routes accept the file as published; the sides, pair counts, least wall clearance and least pair gap agree between routes",
+    "K1a tightest pair closed to exact contact along its separating normal: accepted by both routes",
+    "K1b tightest pair moved 1e-30 past contact: refused by both routes",
+    "K2a side lowered to the exact extent of the squares: accepted by both routes",
+    "K2b side lowered 1e-30 below the exact extent: refused by both routes",
+    "K3a last square dropped with n unchanged: refused by route 2 on cardinality; route 1 result recorded",
+    "K3b last square overwritten with a copy of the first: refused by both routes",
+    "K4 one tilted square's basis scaled by 1 + 1e-30: refused by both routes",
+    "K5 exact 12-place ceiling D of the side: D - 1e-12 < S <= D, and D <= the issue's claimed value",
+    "K6 S < R strictly, R the verified_upper_bound exact_form of packing/frontier/n-NNN.md on main and the side of packing/witnesses/known-best/n-NNN.yaml; the exact margin R - S",
+    "K7 devtools.contraction_margin of the standing house --against the new file: within_margin must be false for the gain to be a new result under the owner's option D",
+    "K8 devtools.measure_identity of the new file against the standing house: one_to_one, squares moved, largest move, shared tilts"
+  ],
+  "expected": "every K?a accepted and every K?b, K3, K4 refused; any other outcome is a finding",
+  "stop_rules": [
+    "any single computation is stopped at 30 minutes and recorded undecided",
+    "the lane stops at 2 hours wall"
+  ]
+}

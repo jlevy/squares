@@ -2100,6 +2100,7 @@ case or experiment separately.
 | [Gold14526’s Lower Bound s(28) > 35913/6250 and Ellsworth Packing Local Isolation (#1260): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md) | dated review record | record | retained | — |
 | [Eight Public Kaggle Upper Bounds at 328, 335, 374, 379, 423, 737, 908, and 971 (#1271): Stage 4 Mathematical Review and Stage 5 `n > 324` Import-Path Audit](docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Three Upper Bounds Above 324 at 497, 592, and 636 (#1269, #1270): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md) | dated review record | record | retained | — |
+| [Six Upper Bounds at 127, 232, 271, 304, 306, and 308 (#1277): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Eleven Upper Bounds Between 343 and 1000 (#1278): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
