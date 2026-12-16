@@ -1,0 +1,6 @@
+b8181886d18e832a64245a721f903816a0cc0c104255676ab2aac2cd2aa7ec93  programs/plan.md
+44db79690ae3d5dddcb93ccb295bcc0bfd9638859dd86fc98f492c0ca33b771e  programs/controls-plan.json
+157ecceec6e894ee1e6d7f77ddd3ec684419c55c52d6ae23d41bc4835cc3de60  programs/issue-1302.json
+b68ad19e96e07a9c19b13deb35e2a0823badc9e58384a68c68369fe49062dfc6  ../de-winter-1278-review-2026-12-16/programs/r1278_exact.py
+73138a7280d227ef454e303841983ac90ab612774417848016f2423b65bd6a20  ../de-winter-1278-review-2026-12-16/programs/r1278_route1_controls_v2.py
+691871f81e740a5a56604b3b24cd03e8ed1e2e1e37541e6a4541406b0ce1935f  ../de-winter-1278-review-2026-12-16/programs/r1278_runmod.py
