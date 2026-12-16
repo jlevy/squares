@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Reconciles packing/campaign/result-requests.yaml with live GitHub issue states, reply
+  receipts, and Stage 4 review entries (#1226, #1227, #1245, #1253, #1260, #1261, #1269,
+  #1270, #1271) to zero out all 18 check_requests --github differences, clears the closed
+  think-ck36 deferral in packing/campaign/intake-watch.yaml, and adds an mtime/size-keyed
+  lru_cache for results.yaml IDs in packing/devtools/import_changelog.py. Registers no
+  result, changes no rung, and modifies no paper content or layout. The paper keeps its
+  current version (v0.2.7).

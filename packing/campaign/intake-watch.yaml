@@ -3405,7 +3405,6 @@ repositories:
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 554700ef88056a92ddce496bbaf85b63cc14ce17
     read_on: '2026-12-13'
-    bead: think-ck36
     note: >-
       Four commits of 13 December (08:12:25Z to 09:47:10Z) past the 97eaa74 read, 19
       files. c55e2ef adds attachments/SquareMath-s20-1227-supplement.zip (Git blob
@@ -3419,4 +3418,5 @@ repositories:
       in fourteen REGISTRATION.md files and above324_from_n297/README.md from "Joost de
       Winter, Delft University of Technology" to "Joost de Winter"; the register's credits still carry the
       affiliation, and whether they follow is the owner's. No new result. The supplement
-      is pinned in #1227's entry, not retained (think-uu1r).
+      was subsequently resolved by the independent W1-W4 clean-room addendum (PR #1266)
+      and T-397 promotion to V3/C3 (PR #1268), closing think-ck36.
