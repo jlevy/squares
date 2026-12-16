@@ -3979,3 +3979,104 @@ repositories:
       rows, two campaign records' rows and two release records, change the site's
       stylesheet, one page generator and three tests, and register nothing. Main
       retains it. Nothing to import.
+  # The triage of issue 1306 on 16 December 2026, lane t1306 (think-oqfm).
+  - url: https://github.com/pj-mathematician/square-packing-proofs
+    read_through: 5d7e89c47bb655c5bccefb305402fbd9964250aa
+    read_on: '2026-12-16'
+    bead: think-uf7y
+    note: >-
+      Three commits of 16 December past the e04c283 read. 55900d3 (18:22:27Z, tagged
+      v1.1.0): "k2minus6: Lean 4 proof that s(k^2 - 6) = k for every k >= 11
+      (SqPack.isOptimal_sq_sub_six_from_eleven), with audit and release receipts". It
+      adds k2minus6/ (133,891 files, 6,283,309,168 bytes: the Lake project under
+      lean/SqPack with 133,861 files, a README, AUDIT.md, SHA256SUMS, 15 receipt files
+      and 11 tool scripts) and changes README.md, CITATION.cff and .zenodo.json at the
+      root; no file of s190/, the folder T-421's packet pins at 3a9d064, changes. It is
+      the source of jlevy/squares#1306, which result-requests.yaml enters with triage
+      pending. bb7c1b4 (18:37:33Z) changes one line of the root README, the DOI badge,
+      from 10.5281/zenodo.25241145 to 10.5281/zenodo.25303260, the DOI the issue gives.
+      5d7e89c (18:55:30Z), the head: "k2minus6: README related-results paragraph lists
+      the reported k^2-3, k^2-4, k^2-5 families and de Winter's #1290 (documentation
+      fix, no Lean change)"; it changes k2minus6/README.md and k2minus6/AUDIT.md and
+      nothing else. The issue pins 55900d3 by commit, so the pin stands. think-uf7y
+      holds the import and the owner's questions and think-tivd the stage 4 review. Not
+      imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 742df2e23540b5e73e4560b5afef6acbd7439608
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1305: the ten commits past the 7ee3f3c read, the merges of #1304
+      (issue 1302 entered with triage pending, review notes in five entries, a comment
+      on issue 1278 read and three reads in this file), #1303 (the stage 4 review of
+      issue 1302, de Winter's upper bound at 373) and #1305 (the fourth pass of the
+      review of issue 1278, the packings at 876 and 937 as replaced at 4d837b7). They
+      add one review document with its packet and its document-map and SYNOPSIS rows,
+      extend one review document and its packet, change two campaign records and add
+      one release record, and register nothing. Main retains it. Nothing to import.
+  # The watch read of 16 December 2026 after the sweep of 19:52Z, lane w1216k (think-2aii).
+  - url: https://github.com/Hakkush-07/square-packing
+    read_through: a0a6adbc963ba07b7c18cc302a6dae1e37911ae8
+    read_on: '2026-12-16'
+    bead: think-jn0z
+    note: >-
+      Two commits of 16 December past the 8be3389 read. e1c7733 (18:55:55Z): "s(k^2-6)=k",
+      on 55 files. It adds SquarePacking/Finite/SixDeletions.lean with five modules under
+      SixDeletions/, Finite/StrictCover.lean and CubePacking/SevenDeletions.lean, the
+      manuscript papers/six-deletions-from-a-square-grid (tex and pdf), and
+      verification/external/six-deletions/ (36 files at the head). Of those, 21 under
+      upstream/ are, by its README, unchanged copies with a digest list: the eleven/,
+      analytical/ninetyfour/ and analytical/eighteen/ certificates and checkers of
+      JoostdeWinter/square-packing at 9547af0, lower_bounds_dec16 (MIT, in
+      LICENSE-de-Winter.txt), the source of #1290, and Vachharajani's FundedData.lean
+      from s190 at 3a9d064 (Apache-2.0), the folder T-421's packet pins. The source
+      states, as a computer-assisted theorem, that for integers a, b >= 14 a covering
+      measure of mass ab - 6.258339660 exists, so a rectangle of width below a and
+      height below b holds at most ab - 7 unit squares; with de Winter's certificates
+      at sides 10 to 13 it states s(k^2 - 6) = k for every k >= 10, and by its six-face
+      transfer s_3(k^3 - 7) = k for unit cubes. a0a6adb (19:41:41Z), the head: "s(75)=9,
+      so s(k^2-6)=k for k>=9", on 25 files. It adds nine/ (line masses, 6,513
+      directional selector seeds, two C++ checkers, the first adapted from de Winter's
+      side-ten checker, and two Python drivers) and states s(75) = 9, hence the family
+      from k = 9 and s_3(722) = 9, with the cube statement extended to k >= 5 by its
+      weighted-plane check. Its status by its own account: computer-assisted. The Lean
+      theorems (minimumSide_75, minimumSide_six_deletions,
+      packingNumber_rectangle_six_deletions) take the certificates as hypotheses
+      (nine.Certified or nineCross.Certified, Uniform, FiniteChecks), which the external
+      Python and C++ checks and the paper supply; the README says the line-array
+      interpretation, the reduction to finitely many directions and the coverage of all
+      positions and tilts are outside Lean. It credits Vachharajani (#1261) with s(190)
+      = 14 and the periodic-wall idea and de Winter (#1290) with sides 10 to 31, and
+      does not name #1306. Against this record: #1290 reports the family for 10 <= k <=
+      31 (think-0dwa) and #1306 a Lean proof for every k >= 11 (think-uf7y, review
+      think-tivd), both with triage pending, and no issue reports this source. s(75) =
+      9 is a value neither issue claims: the register holds n = 75 open, with verified
+      upper bound 9 and verified lower bound 1790813/200000 = 8.954065 (T-403), and
+      #1290 reports s(75) >= 8.987. The rectangle bound is also new to the record.
+      think-jn0z holds the import and the owner's questions, credit among the three
+      sources included: not imported, nothing retained, nothing checked, nothing run.
+      The 3a9d064 and 9547af0 copies were not compared with their origins.
+      SquarePacking/Finite/TileBounds.lean, a file of the f87a048 pin for #1228
+      (T-395), has one private lemma made public; that pin is by commit and stands, and
+      no file under verification/external/square-packing/ changes. Apache-2.0 code, CC
+      BY 4.0 papers.
+  - url: https://github.com/jlevy/squares
+    read_through: 7474872a0ff6cecace8f639a3525524b2ef712a5
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1307: the two commits past the 742df2e read, the merge of #1307 and
+      its one commit (issue 1306 entered with triage pending, review notes in the
+      entries for issues 1278 and 1302, two comments read and two reads in this file).
+      They change two campaign records and add one release record, and register
+      nothing. Main retains it. Nothing to import.
+  # The triage of issue 1309 on 16 December 2026, lane t1309 (think-00q5).
+  - url: https://github.com/jlevy/squares
+    read_through: 0f232a80272cba2f98691fad7150f1167843e7b9
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1308: the two commits past the 7474872 read, the merge of #1308 and
+      its one commit (two reads in this file, of Hakkush-07/square-packing through
+      a0a6adb and of main through #1307). They change this file alone and register
+      nothing. Main retains it. Nothing to import. Read at the triage of issue 1309,
+      which reports the source of that a0a6adb read: Hakkush-07/square-packing was still
+      at a0a6adb and pj-mathematician/square-packing-proofs at 5d7e89c, the reads this
+      file holds, so neither takes a new read.

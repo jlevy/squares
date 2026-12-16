@@ -47099,6 +47099,26 @@ issues:
       count, and whether any earlier packing is recorded are open in think-8f45, which
       holds the measured digests of the replaced files. Triage stays pending and every
       owner question stays open.
+
+      The fourth pass is on main, recorded here on 16 December 2026 (think-oqfm), and
+      the two paragraphs above describe the state before it. The review document named
+      above now carries a section "Fourth Pass: The Two Pinwheels Replaced Again" (lane
+      r1302, think-kjs8; receipts under out/pass4/ of the same packet), made at
+      4d837b7774be62fbf86707f1e17df99a9ce4fee7. As it states its result: both replaced
+      packings are valid on both exact routes, which agree exactly on the side, the
+      least wall clearance and the least pair gap; each side is the comment's bound at
+      12 places, 29.989254462592 at 876 and 30.993108152723 at 937, below every earlier
+      version and below the standing side; and the other nine counts' files are
+      byte-identical at the third and fourth commits. Its six findings are one minor
+      (F23, the two replaced witness files still carry no `claim` block, so the loader
+      refuses them as submitted) and five notes, none blocking; F24 notes that the
+      exact margin at 937 rounds to 0.006643176521, one unit in the twelfth place above
+      the comment's figure. So the smallest side stated at each of the eleven counts is
+      again a reviewed one: at 876 the fourth version and at 937 the third, both at
+      source pin 4d837b77. The pass ran none of the author's programs and registers
+      nothing. Which commit the import pins at each count and whether any earlier
+      packing is recorded stay open in think-8f45. Triage stays pending, every result
+      stays queued on think-8f45, and every owner question stays open.
   - number: 1279
     title: 'Pointer: public Kaggle packings beat the current SquareMath bounds at 183 counts'
     author: JoostdeWinter
@@ -47201,7 +47221,7 @@ issues:
       title repeats that of #1279; the body covers these three counts only. It says
       Kaggle teams report shorter sides at 805 and 911 without public coordinates and
       that 980 ties the best Kaggle score.
-    read_through: '2026-12-16T08:23:30Z'
+    read_through: '2026-12-16T20:26:29Z'
     results:
     - key: n805-upper
       claim: >-
@@ -47256,6 +47276,48 @@ issues:
       think-6502. No stage 4 review lane or review bead exists for this issue yet, so
       beads lists the import bead alone. No case label exists for these counts, so the
       issue carries `intake` alone.
+
+      The author's comment of 16 December 2026 (20:26:29Z, issuecomment-7784677023),
+      read into this entry that day (think-00q5), opens "Update, no credit requested:
+      newer public layouts now beat the current SquareMath values at 804 (new) and
+      improve on the layouts listed above at 16 more counts. All credit belongs to the
+      authors named." It is a pointer to other people's public packings: it offers no
+      packing, certificate or file of the author's own and says nothing of the three
+      refinements or of the attachment. Its table has 17 rows, each a count, a "Public
+      side (rounded up)", a decrease "Below SquareMath by" and a source; it states no
+      SquareMath value and no date for one.
+
+      The rows, as side (decrease). From "goodpjw2008 v191"
+      (https://www.kaggle.com/datasets/goodpjw2008/squares-in-squares-union-register-packings/versions/191):
+      401, 20.532231476342 (0.00075354); 577, 24.518276858916 (0.00034754); 603,
+      24.981417319506 (0.00005977); 627, 25.533621227129 (0.00108978); 647,
+      25.886279727415 (0.00000426); 696, 26.846077406182 (0.00155294); 751,
+      27.859602768346 (0.00077197); 965, 31.547506463052 (0.00068073). From "Alex
+      Chilton v195"
+      (https://www.kaggle.com/datasets/alexchilton/squares-in-squares-starter-kit/versions/195):
+      461, 21.931327946212 (0.00067401); 748, 27.816369742599 (0.00570551); 973,
+      31.666660021161 (0.00117741); 984, 31.820734559461 (0.00205095). From "seddiktrk
+      v14 (adaptation of prvsiyan, CC BY-SA 4.0)"
+      (https://www.kaggle.com/datasets/seddiktrk/squares-in-squares-best-packings-data/versions/14):
+      749, 27.829277908533 (0.00112533). From "avazaku", a Kaggle notebook
+      (https://www.kaggle.com/code/avazaku/squares-in-squares-contact-residual-search?scriptVersionId=383831860):
+      754, 27.899520441639 (0.00057101); 804, 28.821636914252 (0.00043834); 866,
+      29.867397255507 (0.00343144); 871, 29.925971135662 (0.00101989).
+
+      Against the record, as facts. Sixteen of the 17 counts are in the list of 183 in
+      the body of #1279, every one but 804, which matches the comment's own count; this
+      issue's body lists 805, 911 and 980 alone, so "the layouts listed above" are
+      #1279's, and none of this issue's three counts is in the table. 804 is in no list
+      of #1271, #1278, #1279 or this issue's body. 973 is the count the author of #1277
+      withdrew as a tie with a public Kaggle packing. The two dataset pages are those
+      #1279 names, here with version numbers for the first time; the seddiktrk dataset
+      and the avazaku notebook are sources no entry named before, and the one licence
+      the comment states is the CC BY-SA 4.0 of the seddiktrk row. No Kaggle page was
+      opened, no layout was fetched, and no side was compared with the sides on main. No
+      result key is added for the comment, which reports no result of the author's.
+      Whether these 17 pointers ride with #1279's import (think-224f) or this one,
+      credit for each count, the licences, and which versions are pinned are the
+      owner's, in think-6502; nothing is decided here and triage stays pending.
   - number: 1286
     title: 's(38) > 6.580002039 by near-axis refinement and shrinking, with a restricted Göbel staircase theorem: registration request'
     author: Gold14526
@@ -47460,7 +47522,7 @@ issues:
       A table best.csv lists each count's bound, and one driver replays 310 shared
       certificates, by the issue in about 14 minutes on an 8-core PC. He says GPT-6.3
       Astra did the work.
-    read_through: '2026-12-16T12:17:32Z'
+    read_through: '2026-12-16T20:15:40Z'
     results:
     - key: exact-values-k2-minus-6-k10-to-k31
       claim: >-
@@ -47578,6 +47640,23 @@ issues:
       program for their geometry (F2). It registers nothing. Triage stays pending, both
       results stay queued on think-0dwa, and every owner question stays open, the
       review's eleven among them.
+
+      A comment by Hakan Karakuş (Hakkush-07) of 16 December 2026 (20:15:40Z,
+      issuecomment-7784351488), read into this entry that day (think-00q5),
+      congratulates the author and says that, "Building on your shortened-board
+      certificate for 75 and your directional selector method", he "managed to close the
+      remaining gap and obtain" s(75) = 9; that he extended the periodic construction
+      "to arbitrary integer rectangles with both dimensions at least 14, by reducing the
+      cost of each wall period from 5.800000582 to exactly 5.8"; that "Together with
+      your finite certificates, this gives" s(k² − 6) = k for every k >= 9; and that the
+      details are in #1309. It reports nothing in this issue: the claims are #1309's,
+      entered that day with triage pending and queued on think-jn0z. It is not by this
+      issue's author and is not a reply by the owner. As facts: #1309's family coincides
+      with this entry's exact values at 10 <= k <= 31 and uses this issue's certificates
+      at sides 10 to 13 as its source's vendored copies; at n = 75 this issue states a
+      non-strict lower bound, s(75) >= 8.987, and #1309 the exact value 9. Credit and
+      priority among #1290, #1306 and #1309 are the owner's and are not decided here.
+      Triage stays pending and both results stay queued on think-0dwa.
   - number: 1293
     title: 'Lean verification of s(18) = (7 + √7)/2 for arbitrary rotations: registration request'
     author: ViktorBystrov72
@@ -47952,3 +48031,354 @@ issues:
       claude/intake-2026-12-16-review-1302). JoostdeWinter/square-packing is a watched
       repository, and intake-watch.yaml takes its read through this commit. No case
       label exists for 373, so the issue carries `intake` alone.
+
+      The stage 4 blind review is on main, recorded here on 16 December 2026
+      (think-oqfm): docs/project/reviews/review-2026-12-16-de-winter-1302-n373-upper.md
+      (lane r1302, think-zym8; receipts in
+      packing/resources/web/de-winter-1302-review-2026-12-16/), made at
+      da4722b87cb17e8c2f1f2cb7bebf682a71f50589. Its verdict, as it states it: "the
+      packing is valid, and it proves the upper bound the issue states". Two exact
+      routes decided the witness file, this repository's sqpack.witness.exact_verify
+      over all 69,378 pairs and a clean-room verifier written from the witness schema
+      alone, and they agree exactly on the side, the least wall clearance and the least
+      pair gap; the author's programs were read and not run. It decides that
+      19.800019930720 is the exact 12-place ceiling of the side, that the standing side
+      on main at 373 is 19.8036954362559171, and that the exact margin begins
+      0.003675505536; the witness file loads as submitted, and the .pin certificate and
+      the coordinate file hold the same packing. Its ten findings are all notes, none
+      blocking. The dataset was not fetched and no leaderboard was read. So the review
+      accepts the bound on what it checked. It registers nothing: triage stays pending,
+      the result stays queued on think-505i, and every owner question stays open, the
+      review's seven among them: credit, the licence of the starting blocks, the kind
+      of the result, the Kaggle side, the path into the n = 325 to 1024 partition, the
+      witness's `claim` value and the author's unpublished earlier certificate.
+  - number: 1306
+    title: 's(k^2-6)=k for all k >= 11: registration request'
+    author: pj-mathematician
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Poojan Vachharajani (pj-mathematician) asks the project to register a Lean 4 proof
+      that s(k² − 6) = k for every integer k >= 11, one theorem for infinitely many
+      counts. The source is folder k2minus6 of pj-mathematician/square-packing-proofs at
+      a pinned commit, release v1.1.0, with a Zenodo DOI, under Apache-2.0. The issue
+      counts seven cases of the n <= 324 corpus as newly settled (n = 115, 138, 163,
+      219, 250, 283 and 318), names n = 190 as already T-421, and says the theorem
+      cross-confirms the cases 11 <= k <= 31 of #1290 and extends them to every k >=
+      32. It says the cases k = 7 to 10 are not formalized, and that the work was done
+      with Anthropic Claude Fable 5.2 and OpenAI GPT-6.2 Astra, directed and verified by
+      the author.
+    read_through: '2026-12-16T20:30:00Z'
+    results:
+    - key: exact-values-k2-minus-6-all-k-from-11-lean
+      claim: >-
+        s(k² − 6) = k for every integer k >= 11, for unit squares at arbitrary positions
+        and independent rotations with pairwise disjoint open interiors inside [0, L]²:
+        the Lean theorem `SqPack.isOptimal_sq_sub_six_from_eleven : 11 ≤ k → IsOptimal
+        (k^2 - 6) k`. The upper bound is the k by k grid with six squares omitted, and
+        the lower bound a weighted-area argument. By the issue the full Lake build
+        completed with no errors and the theorem depends only on the axioms propext,
+        Classical.choice and Quot.sound. Up to 1000 the theorem covers 21 counts: 115,
+        138, 163, 190, 219, 250, 283, 318, 355, 394, 435, 478, 523, 570, 619, 670, 723,
+        778, 835, 894 and 955.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not retained, and nothing has been built,
+        checked or replayed here. The claim overlaps the exact values of #1290 at 11 <=
+        k <= 31 and T-421 at k = 14. Priority and credit between #1290 and this issue,
+        and whether the theorem is an entry of its own, evidence on other entries or
+        both, are the owner's, in think-uf7y.
+      queued: true
+      bead: think-uf7y
+    beads: [think-uf7y, think-tivd]
+    answer_bead: think-uf7y
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body and its two comments
+      (think-oqfm). The issue was opened at 18:40:03Z. Its body was read after
+      18:57:41Z, the issue's update time when first read, and already names #1290; the
+      author's comment says he updated the body, and the text as first filed was not
+      seen. The source as the issue names it: pj-mathematician/square-packing-proofs,
+      folder k2minus6/, release v1.1.0, commit
+      55900d3b29caf27c2defa5cdec1f3649547b29ac, Zenodo DOI 10.5281/zenodo.25303260,
+      Apache-2.0. The Zenodo record was not opened.
+
+      The repository was read with `git log`, `git show` and `git ls-tree` from a clone
+      made without a checkout; nothing is retained and nothing was built or run. The
+      commit exists, authored and committed at 18:22:27Z on 16 December 2026
+      ("k2minus6: Lean 4 proof that s(k^2 - 6) = k for every k >= 11
+      (SqPack.isOptimal_sq_sub_six_from_eleven), with audit and release receipts"), one
+      commit past the e04c283 read, and the annotated tag v1.1.0 names it. It changes
+      133,894 files. Folder k2minus6 holds 133,891 files of 6,283,309,168 bytes, of
+      which 133,861 (6,267,594,610 bytes) are under k2minus6/lean/SqPack, the Lake
+      project; the issue writes that path as k2minus6/lean/. Line 6 of
+      k2minus6/lean/SqPack/SqPack/R38CanonicalEleven.lean states the theorem with the
+      hypothesis 11 ≤ size and the conclusion SqPack.IsOptimal (size ^ 2 - 6) (size :
+      ℝ). The toolchain file names Lean v4.36.0, line 118 of receipts/print_axioms.txt
+      gives the three standard axioms for the theorem, and the root LICENSE is the
+      Apache License 2.0. The folder also holds README.md, AUDIT.md, a SHA256SUMS of
+      15,587,705 bytes, 15 files under receipts/ and 11 under tools/.
+
+      Stated by the issue and the folder and not checked. No `sorry`, `native_decide`,
+      `admit` or axiom of the author's own "anywhere in the 133,858 source files", and
+      every finite check closed by `decide +kernel`. The README gives the proof in four
+      parts: one periodic family theorem for every k >= 15, single-cell boards for 13
+      and 14 that reuse the tree of the s(190) proof, boards of their own for 11 and
+      12, and the join. The same file states a conditional theorem for every k >= 7
+      that assumes the four cells IsOptimal 43 7, 58 8, 75 9 and 94 10, "which are not
+      proved here", and another file derives the 21 instances k = 11 to 31 as named
+      corollaries. receipts/RESULT.txt reads "JOINT CHECK PASS", with 138 axiom reports
+      and the SHA-256 of an archive v11release.tar.gz that the tree does not hold.
+      receipts/ASTRA_REVIEW_R41.md is the second model's review, the "independent
+      internal review" of the issue. The lineage the issue gives: Mathlib, two vendored
+      Apache-2.0 libraries (H. Karakuş, square-packing; chelokot,
+      square-packing-archive), and the earlier families T-064, T-081 and T-298.
+
+      The build cost is stated two ways. The issue says "~11 CPU-hours for the final
+      Lean verification run". The README at the pinned commit says the tree was built
+      "as 83 separately verified parts" on 192-core machines of 768 GB and joined on
+      one machine with 500 GB of disk, that "the 190 tree alone took 10.7 hours" on one
+      such machine, and that a single-machine build "needs several hundred GB of disk
+      and days of CPU time"; receipts/stages.txt times two join steps at 46 and 225
+      seconds. The entry for #1261 prices the replay of the 190 tree at about 2,000
+      CPU-hours. This triage prices no replay.
+
+      Overlap with what the record holds, as facts. #1290 (Joost de Winter, opened at
+      11:11:41Z on 16 December, 7 hours 28 minutes before this issue) reports s(k² − 6)
+      = k for 10 <= k <= 31 by computer-assisted charge proofs: its key
+      exact-values-k2-minus-6-k10-to-k31, triage pending, queued on think-0dwa, with a
+      stage 4 review on main. The two claims coincide at 11 <= k <= 31, which is 20
+      counts beside 190; #1290 alone states k = 10 (n = 94), and this issue alone
+      states k >= 32. Neither is registered. T-421 (s(190) = 14, V3/C3, the same
+      author, #1261) is the k = 14 instance, and #1290's entry records that its author
+      credits s(190) to Vachharajani. The seven corpus counts the issue calls
+      previously open were not looked up in the case files.
+
+      Two comments were read; read_through is the second. Joost de Winter, at
+      2026-12-16T18:51:15Z
+      (https://github.com/jlevy/squares/issues/1306#issuecomment-7782009834), says he
+      "submitted #1290 earlier today", reporting the values for every 10 <= k <= 31
+      "building on your earlier s(190) construction", that the standalone proof of
+      s(94) = 10 linked there "may be useful for extending your Lean theorem to k ≥
+      10", and that it would be interesting to compare the two periodic constructions.
+      It reports no new result and names no register id. The author, at
+      2026-12-16T18:57:59Z
+      (https://github.com/jlevy/squares/issues/1306#issuecomment-7782190387), says he
+      noticed #1290 after creating this issue and has "updated my issue to reflect your
+      contributions". Neither comment is a reply by the owner.
+
+      After the pin the repository gained two commits, both read: bb7c1b4 changes the
+      DOI badge of the root README to 10.5281/zenodo.25303260, and 5d7e89c (18:55:30Z)
+      changes k2minus6/README.md and k2minus6/AUDIT.md only, adding a related-results
+      paragraph that names #1290 and stating "No Lean file changed". The issue pins by
+      commit, so the pin stands; intake-watch.yaml takes the reads.
+
+      Open for the owner in think-uf7y, not decided. Priority and credit between #1290
+      and this issue at the 20 counts both state: who is recorded as the finder, in
+      which order, and whether as one family or count by count. How the theorem is
+      recorded: an entry for every k >= 11, entries at the seven corpus counts, evidence
+      on entries made from #1290, and what becomes of T-421. The evidence class of a
+      Lean proof built by its author in parts and not replayed here, and whether a
+      replay is funded given the two cost statements. Retention of a 6.28 GB folder, or
+      a pin by commit, tag and DOI alone. How the AI statement is recorded. The stage 4
+      blind review is think-tivd's (lane r1306). The issue carries `intake`; no case
+      label was added, the claim spanning infinitely many counts.
+
+      Two more comments were read on 16 December 2026 (think-00q5); read_through is the
+      second. Hakan Karakuş (Hakkush-07), at 2026-12-16T20:16:29Z
+      (https://github.com/jlevy/squares/issues/1306#issuecomment-7784377178),
+      congratulates the author, says he "was independently working on the same
+      extension, starting from your side-14 construction and Joost's subsequent work in
+      #1290", that his approach "gives a uniform rectangle theorem" and that he has
+      "also obtained a computer-assisted proof of" s(75) = 9, with the details in #1309;
+      that "The geometric coverage checks in my proof are still external to Lean"; and
+      that "the certificates for 75 and 94 might be useful for extending your fully
+      formalized theorem down to" k >= 9. The author, at 2026-12-16T20:30:00Z
+      (https://github.com/jlevy/squares/issues/1306#issuecomment-7784780221),
+      congratulates him "on 75 and the rectangle bound, and for building on the side-14
+      data", says "The two periodic constructions look closely related, I'll compare
+      them", and "I'll look into it formalizing k ≥ 9, with credit to you and Joost for
+      the certificates." That is a statement of intent: it reports no result and names
+      no commit, and pj-mathematician/square-packing-proofs was still at 5d7e89c when
+      this was read. Neither comment is a reply by the owner. #1309 is entered with
+      triage pending, queued on think-jn0z; credit and priority among #1290, #1306 and
+      #1309 are the owner's and are not decided here. Triage stays pending and the
+      result stays queued on think-uf7y.
+  - number: 1309
+    title: 's(75) = 9 and s(k² − 6) = k for every k ≥ 9'
+    author: Hakkush-07
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Hakan Karakuş (Hakkush-07) submits a computer-assisted proof that s(75) = 9, a
+      uniform rectangle bound (for integers a, b >= 14, a rectangle of width strictly
+      below a and height strictly below b holds at most ab − 7 unit squares, at any
+      aspect ratio), and, from the side-nine certificate, Joost de Winter's certificates
+      at sides 10 to 13 and the rectangle bound, s(k² − 6) = k for every integer k >= 9.
+      The source is Hakkush-07/square-packing at a commit the issue asks to pin, with a
+      paper and two checkers for side nine. He says the search for 75 started from de
+      Winter's shortened board in #1290 and the rectangle construction from Poojan
+      Vachharajani's side-14 data of #1261, names #1306 as an independent Lean proof for
+      every k >= 11, and asks that the exact value at 75 and the rectangle bound be
+      reviewed in particular. By the issue, Lean proves the deductions from explicit
+      hypotheses and the coverage checks stay external. He asks for credit as Hakan
+      Karakuş, building on work by Vachharajani and de Winter, and says ChatGPT and
+      Codex assisted.
+    read_through: '2026-12-16T20:47:35Z'
+    results:
+    - key: exact-value-n75-side-nine-certificate
+      claim: >-
+        s(75) = 9, for unit squares with arbitrary rotations: the upper bound from the 9
+        by 9 grid with six squares removed, the lower by a computer-assisted charge
+        argument. If 75 squares fit in a square of side L < 9, their centres are dilated
+        by 9/L about a corner; line masses and directional selectors together cost M =
+        74,804,053,508, and each of two checkers certifies a charge of at least T per
+        tile with 75T > M: the primary with T = 997,950,000 over 10,847,758 boxes (75T −
+        M = 42,196,492) and the cross-check with T = 997,500,000 over 14,129,306 boxes
+        (75T − M = 8,446,492).
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not retained, and no certificate or program of
+        it has been built, checked or run here. The register holds n = 75 open, with
+        verified upper bound 9 and verified lower bound 8.954065 (T-403); #1290 reports
+        s(75) >= 8.987, not registered. The evidence class of a result whose Lean
+        deduction takes externally checked hypotheses, and credit, are the owner's, in
+        think-jn0z.
+      queued: true
+      bead: think-jn0z
+    - key: rectangle-bound-ab-minus-7-sides-from-14
+      claim: >-
+        For integers a, b >= 14, a rectangle of width strictly below a and height
+        strictly below b holds at most ab − 7 unit squares, with no restriction on the
+        aspect ratio: by the issue, a covering measure of mass ab − 6.258339660 at every
+        size, built from Vachharajani's side-14 data of #1261 and de Winter's corner
+        refit by removing exactly 0.000000582 per wall period, which brings the period's
+        cost to 5.8.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not retained, and nothing has been built,
+        checked or run here. It is a statement about rectangles, and its square case is
+        s(k² − 6) = k for k >= 14. Whether a rectangle statement is recorded at all, and
+        where, is the owner's, in think-jn0z.
+      queued: true
+      bead: think-jn0z
+    - key: exact-values-k2-minus-6-all-k-from-9
+      claim: >-
+        s(k² − 6) = k for every integer k >= 9: side nine from the certificate for 75,
+        sides 10 to 13 from Joost de Winter's certificates of #1290, and every k >= 14
+        from the rectangle bound, the upper bound being the k by k grid less six
+        squares. Up to 1000 the family is 23 counts, 75 and 94 and the 21 from 115 to
+        955.
+      source: body
+      not_registered: >-
+        Triage is pending. The source is not retained, and nothing has been built,
+        checked or run here. The family coincides with the exact values of #1290 at 10
+        <= k <= 31 and of #1306 at every k >= 11, and with T-421 at k = 14; this issue
+        alone states k = 9, and its own argument takes sides 10 to 13 from #1290.
+        Neither of those is registered. Credit and priority among the three sources, and
+        whether the family is an entry of its own, evidence on other entries or both,
+        are the owner's, in think-jn0z.
+      queued: true
+      bead: think-jn0z
+    beads: [think-jn0z, think-2shi]
+    answer_bead: think-jn0z
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body and its one comment
+      (think-00q5). The issue was opened at 20:10:09Z, 8 hours 58 minutes after #1290
+      (11:11:41Z) and 1 hour 30 minutes after #1306 (18:40:03Z), and no edit of its body
+      was seen. The source as the issue names it: Hakkush-07/square-packing at
+      a0a6adbc963ba07b7c18cc302a6dae1e37911ae8, with links at that commit to
+      papers/six-deletions-from-a-square-grid.pdf ("Section 7 for 75") and to
+      verification/external/six-deletions/, and a link to a GitHub Actions run,
+      49887553655, it calls passing CI, which was not opened. The issue states no
+      licence; the watch read recorded the repository's as Apache-2.0 for code and CC BY
+      4.0 for papers.
+
+      The source was read before the issue existed: intake-watch.yaml holds the read of
+      Hakkush-07/square-packing through a0a6adb, made on 16 December after the sweep of
+      19:52Z (think-2aii), and think-jn0z was opened then as the import bead, with seven
+      file pins by git blob and SHA-256. This entry reuses that bead; its title now
+      names the issue. The repository's head was still a0a6adb when the issue was read,
+      so the pin is the head and nothing was read again. That read records the commit as
+      authored at 19:41:41Z ("s(75)=9, so s(k^2-6)=k for k>=9"), one commit past e1c7733
+      (18:55:55Z), which stated the family for k >= 10 only. Nothing is retained and
+      nothing was built, checked or run.
+
+      What the issue adds to that read, as it states it and not checked. The box counts
+      and thresholds of the two side-nine checkers, as in the first result; the two
+      products 75T − M are consistent with the stated T and M by arithmetic done here,
+      which checks no certificate. The two checkers "share the certificate, geometric
+      argument and Python accounting" and "use different slope grids, segment
+      decompositions and square-root algorithms", both deciding coverage with integer
+      inequalities. The commands: `python3 -IBu
+      verification/external/six-deletions/nine/verify.py --jobs 4 --sanitize` and the
+      same with nine/crosscheck.py, needing Python 3.10 or later and a C++17 compiler
+      with signed 128-bit integers and the undefined-behaviour sanitizer, and
+      verification/external/six-deletions/all.py for the full planar replay, whose CI
+      job "took 10 minutes 54 seconds". One remark on the paper: on p. 9 the bound 2G²D²
+      is on the radicand, and 4G²D² "also covers the bisection trial products and fits
+      in signed 128-bit arithmetic". This triage prices no replay beyond quoting that
+      time.
+
+      Lean, as the issue puts it: "Lean proves the selector intersection lemma, the
+      budget inequalities and the packing deductions with explicit hypotheses. The array
+      comparisons, reduction to finitely many directions and geometric coverage checks
+      remain external." The watch read found the same in the source: minimumSide_75,
+      minimumSide_six_deletions and packingNumber_rectangle_six_deletions take the
+      certificates as hypotheses that the external checkers supply. So the claim is
+      computer-assisted by its author's account, where #1306 reports a Lean proof with
+      no external hypothesis for k >= 11.
+
+      Not in the issue. The source also states, by the watch read, s_3(k³ − 7) = k for
+      unit cubes (k >= 9 by a six-face transfer, 5 <= k <= 8 by a weighted-plane check)
+      and a negative statement on sides 6 to 8. The issue asks for none of them, and no
+      result key is made for them.
+
+      One comment was read; read_through is its time. Joost de Winter, at
+      2026-12-16T20:47:35Z
+      (https://github.com/jlevy/squares/issues/1309#issuecomment-7785294762),
+      congratulates the author and says: "I had GPT 6.3 Astra replay both of your
+      side-nine checkers locally at commit a0a6adb, using four workers without sanitizer
+      instrumentation. Both passed, reproducing the reported 10,847,758 and 14,129,306
+      box counts and both budget margins exactly." He adds that it would be interesting
+      to see whether the approach reaches s(58) = 8 and thanks the author for
+      acknowledging his work. That is a replay reported by a third party, the author of
+      the certificates the family uses at sides 10 to 13, with no log or receipt
+      attached; it is recorded as stated and is not a check of this record's. It reports
+      no new result and names no register id, and it is not a reply by the owner.
+
+      Overlap with what the record holds, as facts. The register holds n = 75 open:
+      verified upper bound 9, the grid, and verified lower bound 1790813/200000 =
+      8.954065 (T-403), the figure the issue quotes. #1290 (Joost de Winter, think-0dwa)
+      reports s(k² − 6) = k for 10 <= k <= 31 and s(75) >= 8.987, with a stage 4 review
+      on main; #1306 (Poojan Vachharajani, think-uf7y, review think-tivd) reports a Lean
+      proof for every k >= 11. Both have triage pending and nothing registered. The
+      three claims coincide at 11 <= k <= 31; #1290 and this issue state k = 10 (n =
+      94), this issue through #1290's certificate; #1306 and this issue state k >= 32;
+      this issue alone states k = 9 and the rectangle bound. T-421 (s(190) = 14, V3/C3,
+      Vachharajani, #1261) is the k = 14 instance. T-395 (#1228) is an earlier
+      registered result from the same repository at another pin. The author commented on
+      #1290 (20:15:40Z) and #1306 (20:16:29Z) pointing here, and Vachharajani answered
+      on #1306 (20:30:00Z) that he will look into formalizing k >= 9; those entries take
+      the three comments.
+
+      Open for the owner in think-jn0z, not decided. Credit and priority among #1290,
+      #1306 and this issue, for the family and for k = 9 and k = 10, which only some of
+      them state; the issue asks for credit to Hakan Karakuş "building on work by Poojan
+      Vachharajani and Joost de Winter". The evidence class of s(75) = 9, a
+      computer-assisted result with a Lean deduction whose hypotheses rest on external
+      checkers, and what a third party's reported replay counts for. Whether the
+      rectangle bound is recorded, and whether the cube statements the issue does not
+      ask for are recorded anywhere. How the family is recorded beside #1290 and #1306:
+      one entry, entries by count, or evidence on others'. Retention of the source's
+      vendored de Winter and Vachharajani files. How the AI statement is recorded. The
+      stage 4 blind review is think-2shi's (lane r1309), running when this was entered.
+      The issue carries `intake`; no case label was added, no label existing for 75 and
+      the claim spanning infinitely many counts.

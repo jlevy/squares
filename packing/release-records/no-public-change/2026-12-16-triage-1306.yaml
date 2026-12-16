@@ -1,0 +1,16 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issue 1306 (a reported Lean 4 proof that s(k^2 - 6) = k for every k >= 11) in
+  packing/campaign/result-requests.yaml with triage pending and its one result queued
+  under the import bead think-uf7y, with its two comments read. Adds to the entry for
+  issue 1278 a note that the review's fourth pass is on main and to the entry for issue
+  1302 a note that links its stage 4 review and states its verdict. Records two watch
+  reads in packing/campaign/intake-watch.yaml. Registers no result, changes no rung or
+  claim status, and modifies no paper content or layout. The paper keeps its current
+  version (v0.2.7).
