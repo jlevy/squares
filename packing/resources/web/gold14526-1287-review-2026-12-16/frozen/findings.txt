@@ -1,0 +1,95 @@
+Findings of lane-r1287 on issue 1287, frozen 2026-12-16 UTC before the review prose and
+before reading the reviews on main of Mira Cult's report (T-383) and Fitzharding's (T-194).
+Source: the issue text only. The attachment was NOT obtained.
+
+RETRIEVAL
+- One unauthenticated GET of the link in the issue body,
+  https://github.com/user-attachments/files/36429093/squares18-19-verification.zip, at
+  2026-12-16T11:00:12Z returned HTTP 403 from the session's egress proxy with a 249-byte
+  JSON body ("This GitHub API path is not available: sessions are bound to their
+  configured repositories."). The route was stopped there: no retry, no other host, no
+  credentials. The 249 bytes hash to 7616419b...9132be6, not to the stated
+  8360aef7...29908; nothing of the archive was seen.
+- Consequence: H1 (custody), H2 (hitting), H4 (the plan's class list), H6 (every
+  exclusion), the replay and subject controls K1-K8 are all NOT DONE. No verdict on
+  either bound rests on anything but the issue's own statements.
+
+DECIDED WITHOUT THE ATTACHMENT (this lane's clean-room code, exact, out/selftest.json)
+- Class counts. Under the full symmetry group of the square acting on 21 marks, the
+  1,330 triples fall into 187 classes and the 210 pairs into 35 classes exactly when the
+  marks are the centre, one generic orbit of 8 and three orbits of 4 not all of one
+  kind (one on the midlines and two on the diagonals, or two and one). The other ten
+  closed structures give 177, 191, 201, 209 or 225 triple classes and 33, 37, 39, 41 or
+  45 pair classes; no proper subgroup gives 187 or 35 for any structure (least 335 and
+  55). So the two stated counts agree with each other and with a D4-symmetric set of
+  that shape, and with nothing else. Enumeration and Burnside agree on all 12
+  structures and 6 groups.
+- Arithmetic of the issue: C(21,3) = 1330, C(21,2) = 210; 185 + 1 + 1 = 187; 34 + 1 = 35;
+  187 + 35 = 222; 425 + 68 = 493; 963/200 = 4.815; 4883/1000 = 4.883; every stated test
+  side is below the case's verified upper bound (4.820 < (7+sqrt 7)/2 = 4.82287...;
+  4.885 < 3+(4/3)sqrt 2 = 4.88561...), as any true exclusion must be.
+- Self-tests K0a-K0f and R3 pass (hitting checker accepts and refuses as designed, with
+  an exact unhit pose on refusal; 199 random packings scaled with no failure).
+
+PROVED BY HAND FROM THE ISSUE'S STATEMENT (conditional on the hitting property and on
+every class's exclusion)
+- Distinct marks. If every tile holds a mark in its closed contraction by w < 1, a mark
+  nearest the tile's centre in the tile's own maximum norm is at distance <= w/2 < 1/2,
+  hence interior to the tile; interiors are disjoint, so the assignment is injective
+  under any tie-break. The contraction is what makes this work: with w = 1 a mark on a
+  shared edge could serve two tiles.
+- Symmetry reduction. A symmetry of the board that preserves the mark set maps packings
+  to packings and nearest-mark assignments to nearest-mark assignments (the own-frame
+  maximum norm is invariant under the tile's own symmetries), so one representative per
+  class suffices, at that representative's test side.
+- Scaling. For lambda >= 1, scaling centres and marks by lambda with tiles kept unit and
+  directions fixed preserves containment (h <= c <= L-h gives h <= lambda c <=
+  lambda L - h), disjoint interiors (the difference body of two squares is convex with 0
+  inside), and multiplies every own-norm distance to a mark by lambda, so the set of
+  nearest marks is unchanged. Hence: if hitting holds at a cap Lcap with contraction w,
+  and every class is excluded at a test side Lt <= Lcap under hypotheses no stronger than
+  {containment at Lt; pairwise disjoint interiors; assigned mark within the closed
+  w-contraction; assigned mark nearest, non-strictly, among all 21 marks}, then no
+  packing exists at any side <= min Lt. With the minimum of s(n) attained, s(n) > min Lt
+  strictly.
+- The proof needs, and the issue does not state: (a) the value of Lcap and that it is at
+  least 4.820 (18) and 4.885 (19); (b) the contraction w; (c) that the solver assumes of
+  an omitted mark only that it is not nearer than the assigned one, and never that it
+  lies outside every tile, which the nearest-mark assignment does not give.
+
+AGAINST THE RECORD ON MAIN (2dd2058b57), facts only
+- n = 18: verified lower lane 4 + sqrt(2)/2 = 4.70710678... (T-396, V3/C3); reported
+  lower lane (7 + sqrt 7)/2 = 4.82287565... (T-383, Mira Cult, optimality, V0/C1), equal
+  to the verified upper bound. 963/200 is 0.10789322 above the verified lane and
+  0.00787566 below the reported one.
+- n = 19: verified lower lane 193117/40000 = 4.827925 (T-403, V3/C3), which the case
+  record also shows as its reported lower lane; T-194 (Fitzharding, optimality at
+  3 + (4/3)sqrt 2 = 4.88561808..., V0/C1) is carried as reported and as a priority note.
+  4883/1000 is 0.055075 above the verified lane and 0.00261808 below T-194's value.
+- The issue's "verified lower endpoint" column matches main at both counts.
+- "Previously reported": at 19 the issue cites Fitzharding's sq19 (T-194). At 18 it
+  cites Bystrov, aixiv.online/abs/2612.04117, which no file on main names; the record's
+  exact report at 18 is Mira Cult's (T-383), which the issue cites as lineage.
+
+FINDINGS
+F1 blocking for any verdict  The certificate could not be retrieved in this session
+          (HTTP 403 at the proxy on the attachment link). Not a defect of the submission.
+F2 major, open until read    The issue does not state the coverage cap, the contraction,
+          or the solver's hypotheses on omitted marks; the scaling argument is sound only
+          with (a)-(c) above. PROOF.md section 1 is said to hold them.
+F3 note   The two class counts are mutually consistent and pin the mark set's orbit
+          structure (see above).
+F4 note   The issue's own description of its checks: two rational coverage checks share
+          the marks and symmetry; one C++ implementation decides every exclusion. By the
+          source's account the exclusion phase has a single implementation and no
+          independent check.
+F5 note   The issue credits Mira Cult's method and names two stronger exact reports; it
+          claims no priority for optimality. Bystrov's paper is not in the record.
+F6 note   The issue states that ChatGPT/Codex developed the marks, solver and plans and
+          prepared the submission. This review ran on a Claude-family system.
+
+NOT DONE
+- Everything that needs the archive: custody, both hitting checks (R1), the class list
+  as a transversal (R2 on the subject), the masks of known packings (R4), any exclusion
+  (R5 was not written), the replay, controls K1-K8, the reading of PROOF.md and of every
+  program. The frozen R1 and R2 programs are ready to run on the mark sets.

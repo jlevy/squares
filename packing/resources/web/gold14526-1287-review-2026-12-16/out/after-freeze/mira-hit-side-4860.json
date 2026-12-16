@@ -1,0 +1,11 @@
+{
+  "verdict": "accepted",
+  "least_half_width_used": "32881661746761/67663750000000",
+  "leaves": 488,
+  "max_depth": 8,
+  "tests": 968,
+  "side": "243/50",
+  "w": "99999/100000",
+  "marks": 21,
+  "seconds": 70.54
+}
