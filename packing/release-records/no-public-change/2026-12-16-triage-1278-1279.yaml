@@ -1,0 +1,15 @@
+components:
+  - paper:square-packing-methods-survey
+paths:
+  - packing/campaign/result-requests.yaml
+outputs:
+  - papers/square-packing-methods-survey.html
+  - papers/square-packing-methods-survey.md
+reason: >-
+  Enters issues 1278 (eleven reported upper bounds between n = 343 and 1000), 1279 (a
+  pointer to public Kaggle packings at 183 counts) and 1281 (three reported refinements at
+  n = 805, 911 and 980) in packing/campaign/result-requests.yaml with triage pending and
+  their results queued under the import beads think-8f45, think-224f and think-6502, reads
+  the author's comment of 16 December into the entry for issue 1114, and records three
+  watch reads in packing/campaign/intake-watch.yaml. Registers no result, changes no rung,
+  and modifies no paper content or layout. The paper keeps its current version (v0.2.7).
