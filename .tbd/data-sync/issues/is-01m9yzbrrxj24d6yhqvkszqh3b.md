@@ -5,8 +5,8 @@ title: "Blind stage-4 review of issue 1278 (de Winter: eleven upper bounds, fold
 kind: task
 status: in_progress
 priority: 2
-version: 5
-delegate: lane-r1278
+version: 6
+delegate: lane-r1278c
 labels:
   - intake
 dependencies: []
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T08:26:36.189Z
-updated_at: 2026-12-16T10:38:46.429Z
+updated_at: 2026-12-16T10:40:58.603Z
 started_at: 2026-12-16T08:26:37.568Z
 ---
 
