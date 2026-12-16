@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import functools
 import html
 import json
 import re
@@ -164,6 +165,14 @@ def verify_main_delivery(delivery: Document, main_ref: str = "origin/main") -> D
     }
 
 
+@functools.lru_cache(maxsize=8)
+def _known_result_ids(results_path: Path, _mtime_ns: int, _size: int) -> frozenset[str]:
+    return frozenset(
+        record["id"]
+        for record in load_yaml(results_path.read_text(encoding="utf-8"))["results"]
+    )
+
+
 def draft(
     rows: Sequence[Document],
     baseline: Document | None = None,
@@ -188,12 +197,9 @@ def draft(
     document["frozen_entries"] = list(frozen.values())
     retained = {delivery["number"]: delivery for delivery in document["deliveries"]}
     numbers: set[int] = set()
-    known_results = {
-        record["id"]
-        for record in load_yaml(
-            (render_changelog.ROOT / "frontier/results.yaml").read_text(encoding="utf-8")
-        )["results"]
-    }
+    results_path = render_changelog.ROOT / "frontier/results.yaml"
+    stat = results_path.stat()
+    known_results = _known_result_ids(results_path, stat.st_mtime_ns, stat.st_size)
     for row in sorted(rows, key=lambda item: item["number"]):
         delivery = _delivery(row)
         labels = _label_names(row)

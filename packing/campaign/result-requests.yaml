@@ -28,7 +28,7 @@ softschema:
   status: enforced
 repository: jlevy/squares
 owner: jlevy
-last_reviewed: '2026-12-15'
+last_reviewed: '2026-12-16'
 issues:
   - number: 420
     title: 'Lean proofs that 178 best-known packings are local minima (n ≤ 324): registration request'
@@ -44636,7 +44636,7 @@ issues:
       the certificate and of the mathematical argument, names ChatGPT as having
       developed the methods, arguments, verification code and drafts, and offers a
       pinned repository if one is needed.
-    read_through: '2026-12-13T23:05:58Z'
+    read_through: '2026-12-14T00:28:08Z'
     results:
     - key: n30-lower-5.8945
       claim: >-
@@ -44788,11 +44788,19 @@ issues:
       bound, a raise of the verified lower bound at one count; the restricted-rotation
       results are not scored until they are read. Nothing was executed or reviewed at
       triage.
+
+      Read on 16 December: author comment #issuecomment-7683583331 (2026-12-14T00:28:08Z,
+      https://github.com/jlevy/squares/issues/1226#issuecomment-7683583331) answers F2 by
+      confirming the MIT License for David Park's original contributions in both
+      Thirty-Squares-Public.zip and Frontier-30-58952.zip at
+      davidpark7500-code/frontier-square-packing@62d5277134706318deb51a955d7012bd97bd7987
+      (LICENSE, README.md#license, SHA256SUMS), with both reviewed ZIP archives unchanged.
   - number: 1227
     title: 's(20) = 5: candidate computer-assisted proof (registration request)'
     author: JoostdeWinter
     opened: '2026-12-12'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -44802,7 +44810,7 @@ issues:
       would close the case. The issue asks for independent review of the C++ geometric
       reductions and names GPT-6.3 Astra (OpenAI) for the proof and software and Claude
       (Anthropic) for the replay and audit.
-    read_through: '2026-12-15T19:00:00Z'
+    read_through: '2026-12-15T22:25:45Z'
     results:
     - key: n20-optimality
       claim: >-
@@ -44856,6 +44864,18 @@ issues:
         confirmation: C3
         status: reviewed
         position: current
+    - url: https://github.com/jlevy/squares/issues/1227#issuecomment-7751883512
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n20-optimality
+        id: T-397
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      beads: [think-ck36, think-65z0, think-4wb2, think-xja2]
     close_when: T-397 (V3/C3, S5) merges to main, deploys, and the owner posts the closing Stage 7 reply on GitHub.
     notes: >-
       Read at 2026-12-13T04:00Z by lane t1213d of the intake pass of 13 December; the
@@ -45492,7 +45512,7 @@ issues:
       Lean 4.36.0 replay pending for V3/C3. Comment 1 by Hakan Karakuş (8be3389) reports
       a separate follow-up closing the exponent to k^{-2/5}. Gemini and Claude assistance
       disclosed.
-    read_through: '2026-12-15T00:56:03Z'
+    read_through: '2026-12-15T11:27:36Z'
     results:
     - key: above-integer-lower-bounds-lean
       claim: >-
@@ -45515,7 +45535,7 @@ issues:
         replay (lake build AboveInt, #print axioms, replayFromImports) remains pending
         for V3/C3 promotion.
       queued: false
-    beads: [think-ykt7, think-kqi1]
+    beads: [think-ykt7, think-kqi1, think-qtj2]
     answer_bead: think-ykt7
     replies:
     - url: https://github.com/jlevy/squares/issues/1245#issuecomment-7715908280
@@ -45543,7 +45563,7 @@ issues:
         confirmation: C1
         status: recorded
       beads:
-      - think-kqi1
+      - think-qtj2
     close_when: >-
       The asymptotic register disposition is posted in a closing reply naming the
       follow-up Lean 4.36.0 replay bead.
@@ -46018,7 +46038,8 @@ issues:
     title: 's(17) = Bidwell’s side and a closed six-ball of optimal packings: registration request'
     author: DrTorkal
     opened: '2026-12-15'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -46034,7 +46055,7 @@ issues:
       clean-room by Gemini in
       docs/project/reviews/review-2026-12-15-drtorkal-1253-s17-six-ball.md and its W1
       addendum (PRs #1258, #1259).
-    read_through: '2026-12-15T19:00:00Z'
+    read_through: '2026-12-15T22:25:20Z'
     results:
     - key: s17-optimality
       claim: >-
@@ -46068,7 +46089,76 @@ issues:
       - T-420
     beads: []
     answer_bead: think-ykt7
-    replies: []
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1253#issuecomment-7730935028
+      date: '2026-12-15'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: s17-optimality
+      - result: s17-six-ball
+      - result: s17-stability-barrier
+      - result: s17-galois-s18
+    - url: https://github.com/jlevy/squares/issues/1253#issuecomment-7733856414
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: s17-optimality
+        status: reviewed
+      - result: s17-six-ball
+        status: reviewed
+      - result: s17-stability-barrier
+        status: reviewed
+      - result: s17-galois-s18
+        status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1253#issuecomment-7734912726
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: s17-optimality
+        verification: V3
+        confirmation: C3
+        status: reviewed
+      - result: s17-six-ball
+        verification: V3
+        confirmation: C3
+        status: reviewed
+      - result: s17-stability-barrier
+        verification: V3
+        confirmation: C3
+        status: reviewed
+      - result: s17-galois-s18
+        verification: V3
+        confirmation: C3
+        status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1253#issuecomment-7751872839
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: s17-optimality
+        id: T-417
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: s17-six-ball
+        id: T-418
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: s17-stability-barrier
+        id: T-419
+        verification: V3
+        confirmation: C3
+        status: confirmed
+      - result: s17-galois-s18
+        id: T-420
+        verification: V3
+        confirmation: C3
+        status: confirmed
     close_when: >-
       T-417..T-420 (all V3/C3, with S5 News card for T-417) merge to main, deploy, and the
       owner posts the closing Stage 7 reply on GitHub.
@@ -46084,7 +46174,8 @@ issues:
     title: 's(28) > 5.74608 by an integer rectangle measure, plus local isolation of the Ellsworth packing: registration request'
     author: Gold14526
     opened: '2026-12-15'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -46098,7 +46189,7 @@ issues:
       confirmed clean-room by Gemini in
       docs/project/reviews/review-2026-12-15-gold14526-1260-n28-lower-and-isolation.md (PR
       #1263).
-    read_through: '2026-12-15T19:00:00Z'
+    read_through: '2026-12-15T22:26:00Z'
     results:
     - key: n28-lower-35913-6250
       claim: >-
@@ -46119,6 +46210,13 @@ issues:
     beads: []
     answer_bead: think-ykt7
     replies:
+    - url: https://github.com/jlevy/squares/issues/1260#issuecomment-7738806883
+      date: '2026-12-15'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n28-lower-35913-6250
+      - result: n28-ellsworth-local-isolation
     - url: https://github.com/jlevy/squares/issues/1260#issuecomment-7742052940
       date: '2026-12-15'
       by: jlevy
@@ -46128,6 +46226,22 @@ issues:
         status: reviewed
       - result: n28-ellsworth-local-isolation
         status: reviewed
+    - url: https://github.com/jlevy/squares/issues/1260#issuecomment-7751889655
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: n28-lower-35913-6250
+        id: T-422
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      - result: n28-ellsworth-local-isolation
+        id: T-423
+        verification: V3
+        confirmation: C3
+        status: confirmed
     close_when: >-
       T-422 and T-423 (both V3/C3, S2) merge to main, deploy, and the owner posts the
       closing Stage 7 reply on GitHub.
@@ -46142,7 +46256,8 @@ issues:
     title: 's(190) = 14 (Lean 4 formal proof): registration request'
     author: pj-mathematician
     opened: '2026-12-15'
-    state: open
+    state: closed
+    closed: '2026-12-15'
     kind: result-report
     triage: done
     summary: >-
@@ -46155,7 +46270,7 @@ issues:
       wall) with full 71,814-file Lean static/closure/custody audit by Gemini in
       docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md (PR #1265);
       ~2,000 CPU-h Lean 4.36.0 kernel replay tracked under think-6ojx.
-    read_through: '2026-12-15T19:00:00Z'
+    read_through: '2026-12-15T22:25:54Z'
     results:
     - key: s190-optimality
       claim: >-
@@ -46170,6 +46285,12 @@ issues:
     beads: [think-6ojx]
     answer_bead: think-ykt7
     replies:
+    - url: https://github.com/jlevy/squares/issues/1261#issuecomment-7738664500
+      date: '2026-12-15'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: s190-optimality
     - url: https://github.com/jlevy/squares/issues/1261#issuecomment-7743071629
       date: '2026-12-15'
       by: jlevy
@@ -46177,6 +46298,19 @@ issues:
       reported:
       - result: s190-optimality
         status: reviewed
+      beads: [think-6ojx]
+    - url: https://github.com/jlevy/squares/issues/1261#issuecomment-7751887091
+      date: '2026-12-15'
+      by: jlevy
+      kind: final
+      reported:
+      - result: s190-optimality
+        id: T-421
+        verification: V3
+        confirmation: C3
+        status: confirmed
+        position: current
+      beads: [think-6ojx]
     close_when: >-
       T-421 (V3/C3, S5) merges to main, deploys, and the owner posts the closing Stage 7
       reply on GitHub (with full ~2,000 CPU-h Lean 4.36.0 kernel replay tracked under
@@ -46187,3 +46321,209 @@ issues:
       review: docs/project/reviews/review-2026-12-15-vachharajani-1261-s190-lean.md (PR
       #1265; receipts in web/vachharajani-1261-review-2026-12-15/). Zero third-party Lean
       source files copied into Git.
+  - number: 1269
+    title: 's(497) ≤ 22.780287243615 and s(592) ≤ 24.796759942813: smaller certified upper bounds'
+    author: JoostdeWinter
+    opened: '2026-12-15'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter submits exact rational Witness/v2 upper-bound packings for n = 497
+      (ceiling 22.780287243615, refining prvsiyan) and n = 592 (ceiling 24.796759942813,
+      combining tilted sections from areebbb and avazaku) in
+      JoostdeWinter/square-packing@56662d39 (folder n497_n592, MIT License), disclosing
+      GPT-6.3 Astra assistance. Both counts are Stage 4 accepted (V3/C3, zero blocking,
+      major, or minor findings) in
+      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
+      #1272) and queued in the batched n = 325..1024 GCS partition publish bead think-31o1.
+    read_through: '2026-12-15T23:57:09Z'
+    results:
+    - key: n497-upper
+      claim: >-
+        s(497) <= 22.780287243615 (12-place ceiling; exact 67-decimal-place rational side,
+        -0.000019958853 below standing corpus/n-325-1024/witnesses/v1 bound 22.780307202467),
+        refining prvsiyan's published packing.
+      source: body
+      not_registered: >-
+        Stage 4 accepted (V3/C3, S2) in
+        docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
+        #1272). Because n > 324 witnesses live in create-only GCS partitions rather than
+        results.yaml, Stage 5 adoption is queued with #1270 and #1271 in one batched GCS
+        partition publish (witnesses/v2..posters/v13) under think-31o1.
+      queued: true
+      bead: think-31o1
+    - key: n592-upper
+      claim: >-
+        s(592) <= 24.796759942813 (12-place ceiling; exact 66-decimal-place rational side,
+        -0.002273647866 below standing corpus/n-325-1024/witnesses/v1 bound 24.799033590679),
+        combining tilted sections from areebbb and avazaku.
+      source: body
+      not_registered: >-
+        Stage 4 accepted (V3/C3, S3) in
+        docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
+        #1272). Because n > 324 witnesses live in create-only GCS partitions rather than
+        results.yaml, Stage 5 adoption is queued with #1270 and #1271 in one batched GCS
+        partition publish (witnesses/v2..posters/v13) under think-31o1.
+      queued: true
+      bead: think-31o1
+    beads: [think-31o1]
+    answer_bead: think-31o1
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1269#issuecomment-7751653664
+      date: '2026-12-15'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n497-upper
+      - result: n592-upper
+    - url: https://github.com/jlevy/squares/issues/1269#issuecomment-7753923493
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n497-upper
+        verification: V3
+        confirmation: C3
+        status: reviewed
+      - result: n592-upper
+        verification: V3
+        confirmation: C3
+        status: reviewed
+      beads: [think-31o1]
+    close_when: >-
+      The batched n = 325..1024 GCS partition publish (think-31o1) deploys live and the
+      closing Stage 7 reply is posted on GitHub.
+    notes: >-
+      Pinned at JoostdeWinter/square-packing@56662d3998ed55f216c1bca5cd948a8f9b0f4e1a
+      (folder n497_n592 added at 4d72ad16e4610128e13e9ebf230e96402c10b671, MIT License).
+      Stage 4 blind exact-certificate review:
+      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
+      #1272; receipts in web/de-winter-1269-1270-review-2026-12-15/). Construction credits
+      (prvsiyan, areebbb, avazaku, Evan Daniel) preserved.
+  - number: 1270
+    title: "s(636) ≤ 25.727422603429: packing below Göbel's bound"
+    author: JoostdeWinter
+    opened: '2026-12-15'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter submits an exact rational Witness/v2 packing for n = 636 in
+      JoostdeWinter/square-packing@56662d39 (folder n636, MIT License) proving s(636) <=
+      502488722723207230897/19531250000000000000 (ceiling 25.727422603429), strictly below
+      Frits Göbel's 1979 bound 13 + 9*sqrt(2) by 0.000499458, disclosing GPT-6.3 Astra
+      assistance. Stage 4 accepted (V3/C3, S3, zero blocking, major, or minor findings) in
+      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
+      #1272) and queued in the batched n = 325..1024 GCS partition publish bead think-31o1.
+    read_through: '2026-12-15T23:57:12Z'
+    results:
+    - key: n636-upper-below-goebel
+      claim: >-
+        s(636) <= 502488722723207230897/19531250000000000000 = 25.7274226034282102219264
+        (ceiling 25.727422603429), beating Frits Göbel's 1979 bound 13 + 9*sqrt(2) by
+        0.000499458 via a 4-block partition 22 + 408 + 126 + 80 = 636.
+      source: body
+      not_registered: >-
+        Stage 4 accepted (V3/C3, S3) in
+        docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
+        #1272). Because n > 324 witnesses live in create-only GCS partitions rather than
+        results.yaml, Stage 5 adoption is queued with #1269 and #1271 in one batched GCS
+        partition publish (witnesses/v2..posters/v13) under think-31o1.
+      queued: true
+      bead: think-31o1
+    beads: [think-31o1]
+    answer_bead: think-31o1
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1270#issuecomment-7751654543
+      date: '2026-12-15'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: n636-upper-below-goebel
+    - url: https://github.com/jlevy/squares/issues/1270#issuecomment-7753924523
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: n636-upper-below-goebel
+        verification: V3
+        confirmation: C3
+        status: reviewed
+      beads: [think-31o1]
+    close_when: >-
+      The batched n = 325..1024 GCS partition publish (think-31o1) deploys live and the
+      closing Stage 7 reply is posted on GitHub.
+    notes: >-
+      Pinned at JoostdeWinter/square-packing@56662d3998ed55f216c1bca5cd948a8f9b0f4e1a
+      (folder n636, MIT License). Stage 4 blind exact-certificate review:
+      docs/project/reviews/review-2026-12-15-de-winter-1269-1270-n497-n592-n636.md (PR
+      #1272; receipts in web/de-winter-1269-1270-review-2026-12-15/). Construction credits
+      (samanyu1808, goodpjw2008, Alex Chilton, Sergio Fernández Rubio, Evan Daniel)
+      preserved.
+  - number: 1271
+    title: 'Pointer: Public Kaggle layouts beat the current bounds for 328, 335, 374, 379, 423, 737, 908 and 971'
+    author: JoostdeWinter
+    opened: '2026-12-15'
+    state: open
+    kind: result-report
+    triage: done
+    summary: >-
+      Joost de Winter points to eight public Kaggle upper-bound layouts (n = 328, 335, 374,
+      379, 423, 737, 908, 971) from Alex Chilton's starter kit v193 and Evgen Dvorkin's
+      Packing Atlas v55 and attaches lightly refined exact rational Witness/v2 files in
+      eight-refinements.zip (755,446 bytes, SHA-256 6e5ebf13...ef245), asking for no
+      refinement credit and crediting the original public Kaggle authors (GPT-6.3 Astra
+      assistance disclosed). All eight counts are Stage 4 accepted (V3/C3, zero blocking,
+      major, or minor findings) in
+      docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md (PR #1273)
+      and queued in the batched n = 325..1024 GCS partition publish bead think-31o1.
+    read_through: '2026-12-15T23:40:36Z'
+    results:
+    - key: kaggle-eight-upper-bounds
+      claim: >-
+        Eight exact rational Witness/v2 upper bounds improving standing
+        corpus/n-325-1024/witnesses/v1 bounds: s(328) <= 18.599535464706, s(335) <=
+        18.794815920090, s(374) <= 19.825475474573, s(379) <= 19.929312281196, s(423) <=
+        20.993713390956, s(737) <= 27.638828568400, s(908) <= 30.605884508462, and s(971) <=
+        31.636789314450 (12-place ceilings).
+      source: body
+      not_registered: >-
+        Stage 4 accepted (V3/C3, 8/8 VALID across three independent exact routes and 16/16
+        tamper controls refused) in
+        docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md (PR #1273).
+        Because n > 324 witnesses live in create-only GCS partitions rather than
+        results.yaml, Stage 5 adoption is queued with #1269 and #1270 in one batched GCS
+        partition publish (witnesses/v2..posters/v13) under think-31o1.
+      queued: true
+      bead: think-31o1
+    beads: [think-31o1]
+    answer_bead: think-31o1
+    replies:
+    - url: https://github.com/jlevy/squares/issues/1271#issuecomment-7751655225
+      date: '2026-12-15'
+      by: jlevy
+      kind: acknowledgement
+      reported:
+      - result: kaggle-eight-upper-bounds
+    - url: https://github.com/jlevy/squares/issues/1271#issuecomment-7753580912
+      date: '2026-12-15'
+      by: jlevy
+      kind: follow-up
+      reported:
+      - result: kaggle-eight-upper-bounds
+        verification: V3
+        confirmation: C3
+        status: reviewed
+      beads: [think-31o1]
+    close_when: >-
+      The batched n = 325..1024 GCS partition publish (think-31o1) deploys live and the
+      closing Stage 7 reply is posted on GitHub.
+    notes: >-
+      Attachment eight-refinements.zip (755,446 bytes, SHA-256
+      6e5ebf1394c342d3b0c778e20e92619374afe2474c9adeccc4983e1d57fef245) pinned by digest
+      only (OR-18; zero bulk witness bytes committed to Git). Stage 4 blind review:
+      docs/project/reviews/review-2026-12-15-kaggle-1271-eight-upper-bounds.md (PR #1273;
+      receipts in web/de-winter-1271-review-2026-12-15/). Original public Kaggle credits
+      (Alex Chilton starter kit v193, Evgen Dvorkin Packing Atlas v55, plus standing
+      evand_credit lineage) preserved.
