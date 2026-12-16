@@ -493,9 +493,6 @@ This review decides none of these.
    (side 32) or against the claim-only note.
 6. **The eight claim-less witness files.** Whether to ask the author for files with a
    claim block or to read these through an adapter at import.
-7. **The earlier bead for 735, 912 and 978.** `think-8f45` records those three from
-   commit `33046981` as a watch read with no issue; how it relates to #1278 is the
-   triage lane’s.
 
 ## What Was Not Checked
 
@@ -529,7 +526,8 @@ This review changes no frontier case, no `results.yaml` or `evidence.yaml` entry
 Under
 [OR-18](../../../operating-rules.md#or-18-keep-bulk-data-out-of-git-and-never-bind-code-or-verdicts-to-a-git-commit-or-blob)
 the packet keeps this lane’s programs and receipts and none of the source’s files; an
-import lane can reuse the receipts and the digests in `out/custody.json`.
+import lane can reuse the receipts and the digests in `out/custody.json`. The import
+bead is `think-8f45`.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
