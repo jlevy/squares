@@ -1,0 +1,25 @@
+{
+  "lane": "lane-r1293",
+  "issue": 1293,
+  "counts": [18],
+  "frozen_before_clone": true,
+  "synthetic_selftests": [
+    {"id": "K0a", "checker": "r1293_lean_audit", "description": "a synthetic module with one of each escape token of plan H3 in code position", "expected": "every token counted at least once"},
+    {"id": "K0b", "checker": "r1293_lean_audit", "description": "a synthetic module with the same tokens only inside line comments, nested block comments, doc comments and string literals", "expected": "zero tokens counted"},
+    {"id": "K0c", "checker": "r1293_lean_audit", "description": "a three-module synthetic Git repository with one import of a module the commit lacks and one external root", "expected": "closure of two present modules, one missing module named, one external root named"},
+    {"id": "K0d", "checker": "r1293_upper", "description": "the 4 by 4 grid of 16 axis-parallel squares plus two more in a box of side 5, coordinates rational", "expected": "accepted at side 5; refused at side 5 - 10^-30 (containment)"},
+    {"id": "K0e", "checker": "r1293_upper", "description": "two squares in edge contact, one rotated on a 3-4-5 direction touching by a corner; then the second moved 10^-30 into the first", "expected": "contact accepted; overlap refused"},
+    {"id": "K0f", "checker": "r1293_upper", "description": "a direction (c, s) in Q(sqrt 7) with c^2 + s^2 != 1", "expected": "refused as not a unit direction"},
+    {"id": "K0g", "checker": "r1293_upper", "description": "sign of a + b sqrt 7 for pairs straddling zero, among them 8 - 3 sqrt 7 (positive) and 5 - 2 sqrt 7 (negative), against 60-digit evaluation", "expected": "all agree"}
+  ],
+  "subject_controls": [
+    {"id": "K1_upper_box_shrunk", "target": "r1293_upper on the source's construction", "perturbation": "box side lowered by 10^-30", "expected": "refused: some square outside"},
+    {"id": "K2_upper_square_moved", "target": "r1293_upper on the source's construction", "perturbation": "each square in turn moved by 10^-30 toward the box centre", "expected": "refused for every square that is in contact on that side; the count of squares free to move is reported (rattlers)"},
+    {"id": "K3_mark_deleted", "target": "r1287_hitting on the source's 21 points", "perturbation": "one point deleted, once per symmetry orbit", "expected": "refused with an exact unhit pose"},
+    {"id": "K4_contraction_tightened", "target": "r1287_hitting on the source's 21 points", "perturbation": "the contraction tightened by 10^-2", "expected": "reported as measured"},
+    {"id": "K5_class_list_mutated", "target": "r1287_orbits with the source's class list, if it has one", "perturbation": "one class removed; one class replaced by a symmetric image of another", "expected": "refused each time"},
+    {"id": "K6_statement_transcribed", "target": "reading plus r1293_upper", "perturbation": "the Lean predicate transcribed by hand into r1293_upper's terms and compared on the construction, on K1 and on K2", "expected": "the transcribed predicate and r1293_upper agree; where the Lean predicate is stated differently (for example by corner coordinates) the equivalence is argued in the review"},
+    {"id": "K7_author_negative_test", "target": "the author's reject.py (reading; run only if H8 allows a build)", "perturbation": "none of this lane's", "expected": "the review says what false conclusion it feeds to Lean and what that does and does not show"}
+  ],
+  "agreement": "r1293_upper accepts the source's construction at (7 + sqrt 7)/2; r1287_hitting accepts the source's 21 points at the source's side and contraction; r1287_orbits gives 187; the audit's escape counts over the closure of exact_side are zero for every kernel-escape token and the axiom list in verification.txt is propext, Classical.choice, Quot.sound"
+}
