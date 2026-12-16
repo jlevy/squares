@@ -23,6 +23,11 @@ replaced again, at 421, 876 and 999, at commit
 holds both comments as read then. Its receipts are in `out/pass3/`, and nothing of the
 first two passes was changed.
 
+A fourth pass, by the lane `lane-r1302`, covers the two packings the author replaced
+once more, at 876 and 937, at commit `4d837b7774be62fbf86707f1e17df99a9ce4fee7`.
+`programs/issue-1278-comments-pass4.json` holds the three comments as read then. Its
+receipts are in `out/pass4/`, and nothing of the first three passes was changed.
+
 ## Order of Work
 
 | Step | Commit | Digests |
@@ -32,10 +37,11 @@ first two passes was changed.
 | Receipts and findings frozen before the review prose | `c70994e5da` | `frozen/findings-frozen-digests.txt` |
 | Second pass: receipts and findings frozen before its prose | `5db87367cb` | `frozen/pass2-frozen-digests.txt` |
 | Third pass: receipts and findings frozen before its prose | `2256316afb` | `frozen/pass3-frozen-digests.txt` |
+| Fourth pass: receipts and findings frozen before its prose | `fed4eaf4bf` | `frozen/pass4-frozen-digests.txt` |
 
 `frozen/findings.txt` lists the four deviations from the frozen plan,
-`frozen/pass2-findings.txt` the two of the second pass, and `frozen/pass3-findings.txt`
-the four of the third.
+`frozen/pass2-findings.txt` the two of the second pass, `frozen/pass3-findings.txt` the
+four of the third, and `frozen/pass4-findings.txt` the four of the fourth.
 
 ## Programs
 
@@ -67,6 +73,12 @@ Each decides or measures what its first line says, and nothing of the source is 
   the receipts of all three passes and compares each third-version side with both
   earlier versions’, with the standing side, with the second comment’s two columns and
   with the manifest’s neighbouring counts. It decides nothing about validity.
+- `programs/r1278_pass4_compare.py` is the fourth pass's bookkeeping, on the model of
+  the third's. It runs `r1278_pin_equivalence.py` on the two replaced counts, then reads
+  the receipts of all four passes and compares each newest side with every earlier
+  version's, with the standing side, with the third comment's two columns and with the
+  manifest's neighbouring counts. It decides nothing about validity, and it exits 1 on
+  the one decrease that is not the rounded margin (F24).
 - `programs/plan.md` and `programs/controls-plan.json` are the frozen plan and controls.
 
 ## How to Run
@@ -136,6 +148,29 @@ things for the three files replaced again:
   --no-routes --out "$OUT/pass3/contraction-pins-n0421.json"
 ```
 
+For the fourth pass, with `$SRC4`, `$PIN4`, `subjects4.json` and `$DERIVED4` the same
+things for the two files replaced once more, and `$DERIVEDPREV` the claim-carrying
+copies of the previous versions (the third pass's at 876, the second's at 937):
+
+```bash
+"$PY" -I programs/r1278_route1_controls_v2.py --subjects subjects4.json \
+  --standing-dir "$STANDING" --schema packing/witnesses/witness.schema.yaml \
+  --work "$TMPDIR/mutants4" --out "$OUT/pass4" --workers 2
+
+"$PY" -I programs/r1278_pass4_compare.py "$PIN4" "$SRC4" "$OUT" "$OUT/pass2" "$OUT/pass3" \
+  "$OUT/pass4" "$STANDING/manifest.json" "$OUT/pass4"
+
+# contraction_margin and measure_identity as above, with $DERIVED4 and --out under pass4/;
+# then each newest version against the previous one, by both tools:
+"$PY" -I programs/r1278_runmod.py packing devtools.measure_identity --n 876 \
+  "fourthpin=witness-center-basis:$DERIVED4/n0876.yaml" \
+  "previouspin=witness-center-basis:$DERIVEDPREV/n0876.yaml" --out "$OUT/pass4/identity-pins-n0876.json"
+"$PY" -I programs/r1278_runmod.py packing devtools.contraction_margin --n 876 \
+  "previouspin=witness-center-basis:$DERIVEDPREV/n0876.yaml" \
+  --against "fourthpin=witness-center-basis:$DERIVED4/n0876.yaml" \
+  --no-routes --out "$OUT/pass4/contraction-pins-n0876.json"
+```
+
 ## Receipts
 
 | File in `out/` | Result |
@@ -183,6 +218,23 @@ things for the three files replaced again:
 | `contraction-pins-n*.json` | The same tool with the second version as certificate and the third as comparison: `within_margin: false` at all three |
 | `identity-n*.json` | `devtools.measure_identity` of each third version against the standing packing |
 | `identity-pins-n*.json` | `devtools.measure_identity` of each third version against the second: 421 and 876 pair one to one, 999 does not |
+
+## Fourth-Pass Receipts
+
+| File in `out/pass4/` | Result |
+| --- | --- |
+| `custody.json` | Byte length, Git blob and SHA-256 of the same 31 paths at the fourth commit, the 5 that changed since the third, and a tally of the paths changed outside the reviewed folders |
+| `route1-sqpack.json` | Route 1: 2 of 2 valid over 383,250 and 438,516 pairs, 0 touching pairs; the loader refuses both as submitted for a missing `claim` block |
+| `route2-cleanroom.json` | Route 2: 2 of 2 valid, 0 Method A/B disagreements, exact agreement with Route 1 on side, least wall clearance and least pair gap |
+| `controls.json` | Controls `K1`-`K4` on the two: 8 of 8 refused by both routes |
+| `standing-comparison.json` | The two standing witnesses verified again, with exact sides and exact margins |
+| `pin-equivalence.json` | The two replaced `.pin` certificates equal their witness files exactly |
+| `pin-comparison.json` | Each newest side is below every earlier version's and below the standing side; the third comment's bounds are exact 12-place ceilings; its decrease matches the rounded exact margin at 876 and is one unit in the twelfth place below it at 937; no neighbouring count moves |
+| `derived-digests.json` | The copies the two maintained tools read |
+| `contraction-n*.json` | `devtools.contraction_margin --no-routes` against the standing witness: `within_margin: false` at both |
+| `contraction-pins-n*.json` | The same tool with the previous version as certificate and the newest as comparison: `within_margin: false` at both |
+| `identity-n*.json` | `devtools.measure_identity` of each newest version against the standing packing |
+| `identity-pins-n*.json` | `devtools.measure_identity` of each newest version against the previous one: both pair one to one |
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.
