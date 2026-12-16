@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 102
+version: 104
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -73,10 +73,11 @@ child_order_hints:
   - is-01m9z7v9r4dysxdqdr4p8xftg5
   - is-01m9z7vb9q4cebxdkt3sj9pmd6
   - is-01m9z981tpmexqaca9j8mdppg0
+  - is-01m9z9fdg6391dxq8wxcgc7hs6
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T11:19:22.703Z
+updated_at: 2026-12-16T11:23:24.785Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -154,3 +155,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 10:55Z: new issues 1286 (Gold14526, s(38) > 6.580002039) and 1287 (Gold14526, s(18) > 4.815 and s(19) > 4.883, stated as weaker than values already reported). Launched lane-r1286 (think-8ew7) and lane-r1287 (think-7l26), blind reviews; triage bead think-xzjc waits for the records PR 1288 to merge (same files). lane-r1278c is on the third version of 1278.
 
 - 2026-12-16 11:25Z: PR 1289 merged (third pass on 1278 at pin 8a6dbbf6: 421, 876, 999 accepted by both exact routes; think-uq5s closed). New issue 1290 (de Winter: 21 exact values s(k^2-6)=k and 796 raised lower bounds; source head 9547af04): review bead think-xu99, lane-r1290.
+
+- 2026-12-16 ~11:40Z: PR 1288 merged (comment reads on 1253 and 1278, triage of 1286 and 1287 with import beads think-q6cc and think-q2vp, notes on the 1114 and 1277 entries, watch reads; think-xyjd and think-xzjc closed). New beads: think-l7ga (DrTorkal update on 1253, unreviewed), think-x05n (Mira-Cult seven-tilt layout at n = 18, unchecked). The 1253 entry answer_bead moved from think-ykt7 (unrelated) to think-l7ga by the lane. Triage of 1290: think-l9by, lane-t1290.

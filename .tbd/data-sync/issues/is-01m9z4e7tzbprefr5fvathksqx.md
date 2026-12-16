@@ -3,9 +3,9 @@ type: is
 id: is-01m9z4e7tzbprefr5fvathksqx
 title: "Records pass 16 Dec: read new comments on issues 1253 and 1278, watch reads (main, de Winter 84c36205, Mira-Cult/math), and the record notes owed on the 1114 entry"
 kind: task
-status: in_progress
+status: closed
 priority: 2
-version: 5
+version: 6
 delegate: lane-rec1216
 labels:
   - intake
@@ -14,8 +14,12 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T09:55:20.013Z
-updated_at: 2026-12-16T11:06:26.821Z
+updated_at: 2026-12-16T11:23:20.113Z
 started_at: 2026-12-16T09:55:21.035Z
+closed_at: 2026-12-16T11:23:20.113Z
+close_reason: PR 1288 merged
+resolution: null
+duplicate_of: null
 ---
 
 ## Notes
