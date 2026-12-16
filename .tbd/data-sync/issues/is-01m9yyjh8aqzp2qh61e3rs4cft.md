@@ -5,13 +5,13 @@ title: "Import Joost de Winter: eleven upper bounds at n = 343, 421, 556, 707, 7
 kind: task
 status: open
 priority: 2
-version: 6
+version: 7
 labels:
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T08:12:49.290Z
-updated_at: 2026-12-16T10:48:50.130Z
+updated_at: 2026-12-16T17:48:16.698Z
 ---
 Found by the triage of issue 1277 (lane t1277, think-1clz) on 16 December 2026: two commits to JoostdeWinter/square-packing after the commit issue 1277 names. 5a3ea6fedc9654e5c555988eacdc36cfb4372d87 (07:58:30Z) adds folder n735_n912_n973_n978 (10 files); 3304698149e9a57634f2a26427b17673f7948b18 (08:08:02Z, "Remove n = 304 and n = 973, which tie earlier public packings") renames it n735_n912_n978 and deletes witnesses/n0973.yaml (it also removes 304 from under325_dec16, which is issue 1277's and think-1ltd's). No issue on jlevy/squares reported these as of 08:12Z on 16 December; if one is filed, this bead is its import bead and takes its number.
 
@@ -44,3 +44,8 @@ Open, not decided here: whether to import without an issue or wait for one; cred
 - The entry keeps all eleven result keys queued here; the six keys' not_registered text says what the comment states, the claim keeps the issue body's side. Added to the open questions, undecided: (g) which commit the import pins for the six counts, and whether the earlier witnesses at 52aabe5 are recorded at all, given the report-order rule that a weaker report is not recorded where a stronger one of the same author stands. The review lane (think-uq5s, pull request 1285) covers the replaced witnesses.
 - Second comment of 10:15:56Z (issuecomment-7767061461), read into the entry in the same pass (read_through moved again): 999 "improved further", 421 and 876 "slightly refined", files replaced, "both exact checkers pass". Stated 12-place bounds and decreases: 421 20.967154020948 (0.005189374860); 876 29.989254462627 (0.004103246814); 999 31.993784086525 (0.001259076188). Source 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8 (10:15:14Z, one commit past 84c3620; watch row moved to it): seven files of pinwheels_dec16/, the README and the certificate and witness of the three counts. Measured on the blobs at 8a6dbbf (SHA-256, bytes): witnesses/n0421.yaml fe3cb1114883cea2f9936190a3678d0eb98906bf98d0535ebeafacaeec7e63f3 241306; n0876.yaml 79b3cc345102abb39b82633bdd55369cb9dff68317373f6850a2221286cf1fe6 482837; n0999.yaml c6416298c7da044ea3ef8f417a9f81de58427ba2e4d7e5b0fee339251c750e80 543492; certificates/n421.pin 8aaadcf928ab995d8dc889cbafdc063d1f319f5b0613ccbbc201d85d1d43889e 77903; n876.pin 0de992269617e040363f553b9faacdd19f112d37ccf7d3032fec6c7a886c31bb 161274; n999.pin d789991bbd4761d7a6794e35d753b80fe2d11ffbfdfaaf8635c5f42032f3e324 183021. So 421, 876 and 999 have three packings each (52aabe5, 84c3620, 8a6dbbf) and 707, 937 and 1000 two (52aabe5, 84c3620). The review lane was told of the first update only; whether its pin reaches 8a6dbbf was not established by lane rec1216.
 - The stage 4 review on main (pull request 1285, docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md) accepts all eleven packings at 52aabe5 and the six replaced at 84c3620; it does not cover 8a6dbbf, so the third versions at 421, 876 and 999 have no review. The entry says so (pull request 1288).
+## 2026-12-16 (triage of issue 1302, lane-t1302, think-k6tb)
+
+- Third comment of 17:44:49Z (issuecomment-7780168849), read into the entry (read_through moved): "the packings for 876 and 937 are refined slightly", files in pinwheels_dec16 replaced, "Both exact checkers pass". Stated 12-place bounds and decreases: 876 29.989254462592 (0.004103246848); 937 30.993108152723 (0.006643176520).
+- Source 4d837b7774be62fbf86707f1e17df99a9ce4fee7 (17:43:08Z, one commit past da4722b, which added the 373-square packing of issue 1302; watch row added, this bead named): five files of pinwheels_dec16/ and nothing else, the README and the certificate and witness of the two counts. Measured on the blobs at 4d837b7 (git cat-file, SHA-256, bytes), nothing else checked and nothing run: certificates/n876.pin 959ef7e6e671d8dc7bcdc1d0b3608e81e8bceae5e63acd22a5f4c9fe148814f8 116721; n937.pin e9741b0aaf4ff68ed1c1f0593e6a6714d71819fb42cd247aca0bb2c3e34c5440 123253; witnesses/n0876.yaml 0d56cd30768affc9e6bdf70e99f26c4174e766fff5310c5bd2e64039eab4bc41 547821; n0937.yaml 4d6c6e2c0ed5eaedff767012f618cd2665019ee3f80588245cfa1658954aea6b 408629.
+- So 876 has four packings (52aabe5, 84c3620, 8a6dbbf, 4d837b7) and 937 three (52aabe5, 84c3620, 4d837b7). The review on main (three passes, pull requests 1285 and 1289) covers 876 through 8a6dbbf and 937 through 84c3620; the two packings of 4d837b7 have no review. The entry says so. Open, undecided: whether the review takes a fourth pass; question (g) above now includes 4d837b7.
