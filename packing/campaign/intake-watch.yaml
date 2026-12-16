@@ -4068,3 +4068,15 @@ repositories:
       entries for issues 1278 and 1302, two comments read and two reads in this file).
       They change two campaign records and add one release record, and register
       nothing. Main retains it. Nothing to import.
+  # The triage of issue 1309 on 16 December 2026, lane t1309 (think-00q5).
+  - url: https://github.com/jlevy/squares
+    read_through: 0f232a80272cba2f98691fad7150f1167843e7b9
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1308: the two commits past the 7474872 read, the merge of #1308 and
+      its one commit (two reads in this file, of Hakkush-07/square-packing through
+      a0a6adb and of main through #1307). They change this file alone and register
+      nothing. Main retains it. Nothing to import. Read at the triage of issue 1309,
+      which reports the source of that a0a6adb read: Hakkush-07/square-packing was still
+      at a0a6adb and pj-mathematician/square-packing-proofs at 5d7e89c, the reads this
+      file holds, so neither takes a new read.
