@@ -1,0 +1,34 @@
+@packable_grid : ∀ {n k : ℕ}, n ≤ k * k → Packable n ↑k
+'SqPack.packable_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+@isOptimal_of_measure_cover : ∀ {count size : ℕ} {mass : MeasureTheory.Measure Plane},
+  IsMeasureCover (↑size) mass → mass (box ↑size) < ↑count → count ≤ size * size → IsOptimal count ↑size
+'SqPack.isOptimal_of_measure_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Periodic.budget_exact : ∀ (extra : ℕ), Periodic.total extra + 765430769744 = ((extra + 15) ^ 2 - 6) * Periodic.unit
+'SqPack.Funded.Periodic.budget_exact' depends on axioms: [propext]
+Periodic.optimal_of_wall_corner : ∀ (extra : ℕ),
+  (∀ (tile : USq),
+      tile.closedSet ⊆ box ↑(extra + 15) →
+        R25Repair.pureStrip (↑extra + 15) tile → ↑Periodic.unit ≤ (Periodic.raw extra) tile.closedSet) →
+    (∀ (tile : USq),
+        tile.closedSet ⊆ box ↑(extra + 15) →
+          ¬R25Repair.pureStrip (↑extra + 15) tile → ↑(2500 * 29 * 999383514) ≤ (Periodic.raw extra) tile.closedSet) →
+      IsOptimal ((extra + 15) ^ 2 - 6) ↑(extra + 15)
+'SqPack.Funded.Periodic.optimal_of_wall_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Border14.optimal_of_border : Border14.Corner →
+  (∀ (ix iy : Fin 65) (angle : Fin 4), 63 ≤ ↑ix ∨ 63 ≤ ↑iy → Tree.RootGood (Tree.standardBox ix iy angle)) →
+    (∀ (ix iy : ℕ),
+        5 ≤ ix → ix ≤ 69 → 5 ≤ iy → iy ≤ 69 → ix < 50 ∨ iy < 50 → 68 ≤ ix ∨ 68 ≤ iy → Sliding.Move.CellGood ix iy) →
+      (∀ (ix iy : ℕ),
+          50 ≤ ix → ix ≤ 69 → 50 ≤ iy → iy ≤ 69 → ix ≤ 63 ∨ iy ≤ 63 → 68 ≤ ix ∨ 68 ≤ iy → Sliding.Move.CellGood ix iy) →
+        IsOptimal 190 14
+'SqPack.Funded.Border14.optimal_of_border' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upright.stencils : ∀ (east north : ℕ), 65 ≤ east → east ≤ 74 → north ≤ 60 → Upright.rawUnit ≤ Upright.stencil east north
+'SqPack.Funded.Upright.stencils' depends on axioms: [propext, Quot.sound]
+Periodic.Near.atom_identity : ∀ (pos part : Fin 75),
+  Periodic.Near.coefficient (Periodic.Near.atRail Periodic.Near.localLayers ↑pos) ↑part +
+      Periodic.Near.atInteger (↑pos) Periodic.debit ↑part =
+    Periodic.Near.coefficient (Periodic.Near.atRail Periodic.Near.original ↑pos) ↑part +
+      Periodic.Near.atInteger (↑pos) Periodic.credit ↑part
+'SqPack.Funded.Periodic.Near.atom_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Seam13.Near16 : Prop
+rc=0 seconds=4

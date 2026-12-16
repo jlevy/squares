@@ -1,0 +1,15 @@
+theorem R1306.r1306_upper (k : Nat) :
+  SqPack.Packable (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 6)) (Nat.cast k) :=
+  _
+
+theorem R1306.r1306_upper_fits (k : Nat) :
+  R1306.Fits (HSub.hSub (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 6)) (Nat.cast k) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 13850 declarations with no errors

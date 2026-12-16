@@ -1,0 +1,23 @@
+{
+  "program": "r1306_budget.py",
+  "threshold_in_line_units": "29000002910/29",
+  "unit": 72500007275000,
+  "margin_at_extra_0_1_2": [
+    765430769744,
+    765430769744,
+    765430769744
+  ],
+  "distinct_margins_for_extra_0_to_limit": [
+    765430769744
+  ],
+  "limit": 100000,
+  "stated_margin": 765430769744,
+  "margin_equals_stated": true,
+  "margin_in_tiles": 0.010557664730165367,
+  "step_cancels": true,
+  "side_14_by_the_same_formula": {
+    "margin": 765430769744,
+    "note": "extra = -1 is outside the family; shown for comparison only"
+  },
+  "verdict": "ACCEPTED"
+}
