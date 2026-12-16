@@ -1,0 +1,23 @@
+{
+  "lane": "lane-r1278",
+  "issue": 1278,
+  "counts": [343, 421, 556, 707, 735, 876, 912, 937, 978, 999, 1000],
+  "frozen_before_fetch": true,
+  "synthetic_selftests": [
+    {"id": "K0a", "description": "2x2 axis-aligned touching grid in side 2, both representations", "expected": "accept, 4 touching pairs with gap 0, wall clearance 0"},
+    {"id": "K0b", "description": "3-4-5 rotated unit square touching an axis-aligned one along a vertex-edge contact", "expected": "accept, gap exactly 0"},
+    {"id": "K0c", "description": "K0a with one square moved 1e-30 into its neighbour", "expected": "refuse by Method A and Method B"},
+    {"id": "K0d", "description": "K0b with the rotated square moved 1e-30 into the other", "expected": "refuse by Method A and Method B"},
+    {"id": "K0e", "description": "K0a with side 2 - 1e-30", "expected": "refuse on containment"},
+    {"id": "K0f", "description": "non-unit edge (1 + 1e-30), skewed parallelogram, basis with c^2+s^2 != 1, wrong n, duplicate id", "expected": "refuse each on shape or count"},
+    {"id": "K0g", "description": "300 seeded random rational pairs of unit squares, Method A against Method B", "expected": "zero disagreements, both verdicts occurring"},
+    {"id": "K0h", "description": "12-place ceiling of an exact 12-place decimal and of the same plus 1e-30", "expected": "x and x + 1e-12"}
+  ],
+  "subject_controls": [
+    {"id": "K1_tightest_pair_overlap", "perturbation": "translate one square of the tightest pair toward the other along the separating normal by gap + 1e-30", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K2_box_shrink", "perturbation": "side := greatest corner coordinate - 1e-30", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K3_corner_deform", "perturbation": "one corner of square 0 moved by 1e-30 in x (corners), or basis cosine moved by 1e-30 (center-basis)", "expected": "refused by Route 1 and Route 2"},
+    {"id": "K4_duplicate_square", "perturbation": "last square replaced by a copy of the first, id kept", "expected": "refused by Route 1 and Route 2"}
+  ],
+  "agreement": "Route 1 and Route 2 agree exactly on side, least wall clearance and least pair gap on every subject"
+}
