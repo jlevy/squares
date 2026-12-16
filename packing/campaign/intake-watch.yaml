@@ -3776,3 +3776,86 @@ repositories:
       their merge. They enter issue #1277 in result-requests.yaml with triage pending,
       add three reads to this file and a no-public-change release record, and change no
       other file. Main retains it. Nothing to import.
+
+  # The records pass of 16 December 2026 read the two commits behind the author's comments
+  # of 09:02:47Z and 10:15:56Z on #1278, 29 commits of Mira-Cult/math, and main past
+  # the 0975893 read,
+  # and adds the note the response read of #1114 says its watch row owes (lane rec1216,
+  # think-xyjd).
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 8a6dbbf6889ffd0d731dee3c0ee4f3cc78ba67f8
+    read_on: '2026-12-16'
+    bead: think-8f45
+    note: >-
+      Two commits of 16 December past the 52aabe5 read. 84c3620 (09:01:22Z), "Improve the
+      pinwheel packings for n = 421, 707, 876, 937, 999 and 1000", changes 13 files of
+      pinwheels_dec16/ and nothing else: the six certificates/nN.pin and six
+      witnesses/nNNNN.yaml of those counts are replaced, and README.md gives the new
+      sides (20.967154020954, 26.993277762041, 29.989254497074, 30.993108152817,
+      31.994504636621 and 31.996790888867, rounded up at 12 places) and a reworded
+      comparison with the Kaggle leaderboard of 15 December. 8a6dbbf (10:15:14Z),
+      "Improve the pinwheel packings for n = 421, 876 and 999", changes seven files of
+      the folder: the certificate and witness of each of the three counts again, and
+      their README rows (20.967154020948, 29.989254462627 and 31.993784086525). The
+      files for 343 and 556, the checkers and n735_n912_n978/ are unchanged by both.
+      They are the sources of the author's comments of 09:02:47Z and 10:15:56Z on
+      jlevy/squares#1278, which result-requests.yaml reads into the entry with triage
+      pending; think-8f45 holds the import of all eleven counts and think-uq5s the stage
+      4 review. Not imported, nothing checked, nothing run.
+  - url: https://github.com/Mira-Cult/math
+    read_through: 44be71fb362c08654b3280fdbece605ba0db4583
+    read_on: '2026-12-16'
+    bead: think-x05n
+    note: >-
+      Twenty-nine commits past the 0235cd9 read, through the head of 11:04:03Z on 16
+      December. The last eighteen (two merges of that repository's pull requests 71 and
+      66, with commits of 14 and 16 December, 127 files) revise papers and add a rainbow
+      Schur roundup and standalone writeups on other mathematics; none touches
+      notes/geometry/unit-square-packing-18/. The nine before them (10:12:16Z to
+      10:12:57Z, by mira-emmy, eight files under notes/finite-simple-bol-loops/) add a
+      Bol-loop affine-trace theorem and its index rows, other mathematics with nothing
+      for this record. The first two are 330796c (09:44:52Z, by Mira, "Mirror the
+      current Latin-square, rainbow Schur and eighteen-square papers with their
+      supporting files") and its merge as that repository's pull request 69 (09:46:46Z,
+      head 8e38b0f), 55 files. Most of those concern other mathematics: a paper mirror
+      for exact Latin-square sampling and a revised rainbow Schur paper and archive.
+      Under notes/geometry/unit-square-packing-18/, the source of T-383 and
+      jlevy/squares#1050, 330796c adds paper/ (18 files: "The optimal packing of eighteen unit squares", linked
+      from the README as HexagonMath 2612.02774) and three files under replay/:
+      seven-tilt18.json, seven_tilt18.py and check_paths.py, with EXTRA.sha256. The
+      paper states s(18) = (7 + sqrt 7)/2 as before and adds a placement at that side
+      with seven tilted and eleven axis-parallel squares, coordinates in Q(sqrt 7),
+      which its checker's docstring calls a third exact optimal layout. That layout is
+      new to this record, which holds the six-tilt one; think-x05n owns its import. The
+      README's author line now reads "Mira" where it read "Mira Cult", and
+      verification.md changes one sentence. proof.md, replay/six-tilt18.json (the one
+      path a packet retains) and the replay files the review packet pins by digest do
+      not change. The pin at 78bec6a stands. No bound changes. Nothing checked, nothing
+      run.
+  - url: https://github.com/MichaelLLi/packing-26-unit-squares
+    read_through: c0386a19549645024580b548ab305ab6f6d91363
+    read_on: '2026-12-16'
+    note: >-
+      The same head as the read above, which said nothing was checked or run. The
+      response read of 16 December
+      (docs/project/reviews/review-2026-12-16-li-1114-second-response.md, think-h94p) has
+      since checked the two commits behind the author's comment on jlevy/squares#1114;
+      its programs and output are in
+      packing/resources/web/li-1114-second-response-read-2026-12-16/. There are the
+      SHA-256 digests of the 68 files the two commits add or change, the check that the
+      receipt's seven source digests hold at 24beace and every later commit, the counts
+      of records/recorded_build_2026-12-12/ against the earlier tables, and six h1 trees
+      regenerated here with the author's driver and engine, each with the published
+      digest. The packet retains no file of the source. No Lean file was built and no
+      board replayed. Nothing to import by this read.
+  - url: https://github.com/jlevy/squares
+    read_through: 2dd2058b577d1be1547855d9b26b5734bf37dacf
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1285: the commits past the 0975893 read, the merges of #1283
+      (issues 1278, 1279 and 1281 entered with triage pending, three reads in this
+      file), #1284 (the response read of the 16 December answers on issue 1114, with its
+      packet), #1282 (the stage 4 review of issue 1277, with its packet) and #1285 (the
+      stage 4 review of issue 1278, with its packet). They add three review documents
+      with their document-map and SYNOPSIS rows and register nothing. Main retains it.
+      Nothing to import.
