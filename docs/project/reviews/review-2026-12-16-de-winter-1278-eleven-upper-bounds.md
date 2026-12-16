@@ -210,8 +210,8 @@ $[0, S]^2$. It then decides each pair twice:
 - **Method B:** exact Sutherland–Hodgman clipping and twice the exact area of the
   intersection; interiors are disjoint iff it is 0.
 
-A pair is left undecided only when its centres are at squared distance 8 or more, where
-the gap provably exceeds $3/4$; the program’s docstring gives the three-line argument.
+A pair is skipped only when its centres are at squared distance 8 or more, where the gap
+provably exceeds $3/4$; the program’s docstring gives the three-line argument.
 Method B skips the clip when the pair’s bounding boxes are apart along $x$ or $y$, which
 is itself a separating axis (`out/route2-cleanroom.json`).
 
@@ -305,11 +305,11 @@ routes before its side was used (`out/standing-comparison.json`).
 | 999 | `319950431627126191/10000000000000000` | malyshevdanil | `31.995043162713` | `31.995043162713` | yes |
 | 1000 | `32` | integer grid | `31.996998725105` | `32.000000000000` | **no** |
 
-At 1000 the manifest’s entry reads: “Kaggle claim-only bound reported without public
-coordinates: s = 31.996998725105293 by Cats and boxes (2026-11-14); exact verified
-witness holds canonical integer grid s = 32.” The issue’s figure is that note’s. It is
-the only count where the issue’s reference and this repository’s record differ by more
-than rounding.
+At 1000 the manifest’s entry carries a `claim_only_note`: the Kaggle team “Cats and
+boxes” reported `31.996998725105293` on 2026-11-14 as a claim-only bound without public
+coordinates, and the exact verified witness is the canonical integer grid of side 32.
+The issue’s figure is that note’s. It is the only count where the issue’s reference and
+this repository’s record differ by more than rounding.
 
 `packing/frontier/source-coverage.yaml` also carries older beyond-horizon rows at four
 of the counts, all weaker than the partition: `18.976291436857` at 343,
@@ -408,8 +408,8 @@ collection. The root MIT licence is the same file the review of #1269 and #1270 
 - **Route 2** trusts CPython’s `int` and `Fraction`, PyYAML’s `CSafeLoader` for parsing,
   and its own 470 lines, held by 8 self-tests and 44 subject controls.
   It shares no code with Route 1 or with the source.
-- **What the two share:** the Python interpreter, the witness bytes, and this reviewer.
-  A fault common to both would have to lie in one of those.
+- **What the two share:** the Python interpreter, PyYAML’s parser, the witness bytes,
+  and this reviewer. A fault common to both would have to lie in one of those.
 - **The measurements** (`contraction_margin`, `measure_identity`) read copies of the
   witnesses re-serialized with the review’s claim block; `out/derived-digests.json`
   shows each copy equals its source apart from that block.
