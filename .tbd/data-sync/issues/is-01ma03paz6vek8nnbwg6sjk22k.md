@@ -5,14 +5,14 @@ title: "Import Poojan Vachharajani: Lean 4 proof of s(k^2 - 6) = k for every k >
 kind: task
 status: open
 priority: 2
-version: 2
+version: 3
 labels:
   - intake
   - result-import
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T19:01:31.238Z
-updated_at: 2026-12-16T19:01:47.419Z
+updated_at: 2026-12-16T23:59:52.312Z
 ---
 Import bead for jlevy/squares issue 1306 (pj-mathematician, Poojan Vachharajani, opened 2026-12-16T18:40:03Z; two comments when read, through 18:57:59Z), entered in packing/campaign/result-requests.yaml with triage pending by lane-t1306 (think-oqfm) on branch claude/intake-1306-triage-t1306. Stage 4 blind review: think-tivd (lane-r1306).
 
@@ -47,3 +47,7 @@ Open for the owner, not decided:
 Not done by the triage: nothing retained, built, replayed, verified or registered.
 
 blocked_on: none
+
+## Notes
+
+16 December 2026 (lane-rec1216o, think-y2h4): the stage 4 review of issue 1306 is on main at docs/project/reviews/review-2026-12-16-vachharajani-1306-k2-minus-6-lean.md (think-tivd; no defect found, certificates not replayed, nothing registered); result-requests.yaml links it from the entry. Owner questions unchanged.
