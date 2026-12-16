@@ -46527,3 +46527,108 @@ issues:
       receipts in web/de-winter-1271-review-2026-12-15/). Original public Kaggle credits
       (Alex Chilton starter kit v193, Evgen Dvorkin Packing Atlas v55, plus standing
       evand_credit lineage) preserved.
+  - number: 1277
+    title: Smaller certified upper bounds for n = 127, 232, 271, 304, 306 and 308
+    author: JoostdeWinter
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Joost de Winter reports six exact rational packings with sides below the house best
+      packings at n = 127, 232, 271, 304, 306 and 308, in folder under325_dec16 of
+      JoostdeWinter/square-packing (certificates, Witness/v2 copies, a standard-library
+      checker and method notes), and says GPT-6.3 Astra did the work. The issue lists the
+      earlier work each packing builds on and asks that those credits be kept. It claims
+      feasibility only, and notes that Kaggle teams report equal or smaller sides without
+      public coordinates. The author's comment of 16 December asks to remove 304, which
+      ties a packing samanyu1808 published on Kaggle the day before, and to credit it to
+      samanyu1808, and offers to drop 306 for its small gain.
+    read_through: '2026-12-16T08:04:11Z'
+    results:
+    - key: n127-upper
+      claim: >-
+        s(127) <= 11.798204264379 (ceiling at 12 places), stated as 0.002589462236 below
+        the current bound 11.800793726615, by shifting the tilted band of the author's
+        earlier packing and rebuilding its right end.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate has
+        not been checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n232-upper
+      claim: >-
+        s(232) <= 15.758852775263 (ceiling at 12 places), stated as 0.000678848277 below
+        the current bound 15.759531623540, by turning a block of 43 squares beside a column
+        and lowering six upright squares.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate has
+        not been checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n271-upper
+      claim: >-
+        s(271) <= 16.945502780446 (ceiling at 12 places), stated as 0.002284110718 below
+        the current bound 16.947786891164, with a 6 by 6 pinwheel core and two further
+        contact changes.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate has
+        not been checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n304-upper
+      claim: >-
+        s(304) <= 17.920671785176 (ceiling at 12 places), stated as 0.000272308165 below
+        the current bound 17.920944093340, by exchanging a 17-square patch from a
+        303-square packing into the 304 packing.
+      source: body
+      not_registered: >-
+        Triage is pending. The author's comment of 16 December (08:04:11Z) asks to remove
+        this count from the request and to credit 304 to samanyu1808, whose public Kaggle
+        packing of 15 December it gives as side 17.920671785993, about 8e-10 above this
+        one. The disposition is the import's; nothing is retained or checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n306-upper
+      claim: >-
+        s(306) <= 17.962897893543 (ceiling at 12 places), stated as 0.000000067106 below
+        the current bound 17.962897960648, by adjusting two angles before a global refit.
+      source: body
+      not_registered: >-
+        Triage is pending. The author's comment of 16 December (08:04:11Z) lets this count
+        stand and offers to drop it, its gain being 6.7e-8, if that is simpler. The
+        disposition is the import's; nothing is retained or checked here.
+      queued: true
+      bead: think-1ltd
+    - key: n308-upper
+      claim: >-
+        s(308) <= 17.993248956824 (ceiling at 12 places), stated as 0.000166936512 below
+        the current bound 17.993415893336, with a 7 by 7 pinwheel with uneven arms.
+      source: body
+      not_registered: >-
+        Triage is pending. The source files are not yet retained, and the certificate has
+        not been checked here.
+      queued: true
+      bead: think-1ltd
+    beads: [think-1ltd, think-592o]
+    answer_bead: think-1ltd
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body and the author's one
+      comment (08:04:11Z), which corrects 304 and names no register id. The source is JoostdeWinter/square-packing at
+      15f6f778e136d1398b9eceb394fc1aceb8857836 (folder under325_dec16, 148 files; the
+      repository's licence is MIT, and the folder carries further notices for its inputs).
+      The six predecessor files under its priorcheck/ are byte-identical to
+      packing/witnesses/known-best/n-127, n-232, n-271, n-304, n-306 and n-308.yaml on
+      main, so the issue's current bounds are the house sides. The issue also says each
+      new side beats the previous packing contracted to first contact; that is not
+      measured here. After the comment the source's head, 3304698, removes the 304 files
+      from the folder; the commit the issue names still holds them. Credit, the kind of
+      each result, what becomes of 304 and 306, how the Kaggle comparison is recorded and
+      what may be retained are open in think-1ltd. The stage 4 blind review
+      is think-592o's. No case label exists for these counts, so the issue carries
+      `intake` alone.
