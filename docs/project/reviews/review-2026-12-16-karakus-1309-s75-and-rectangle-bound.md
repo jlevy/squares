@@ -39,8 +39,10 @@ The issue makes three claims.
   integer $k \ge 9$. Cube corollaries follow in the source; they are outside this
   record’s subject and were read only for the planar statements they take.
 
-**Reviewed at:** `main` at `0f232a8027`; `main` moved to `d4357a9089` during the review
-without touching anything read here.
+**Reviewed at:** `main` at `0f232a8027`. `main` moved twice during the review: to
+`d4357a9089`, which brought the triage of this issue, and to `9c190be04c`, which brought
+the review of #1306. The branch was merged with `main` at `9c190be04c` before the pull
+request was opened. Neither change was read before this lane froze its findings.
 
 **Reviewer:** Claude, at the tier and reasoning setting its coordinator assigned, run as
 the blind Stage 4 review lane `lane-r1309` (bead `think-2shi`). The source’s README and
@@ -509,12 +511,11 @@ g++ 13.3.0, at most four jobs, on a machine shared with other lanes.
 
 The box counts 10,847,758 and 14,129,306 are the issue’s. `all.py` builds the side-nine
 checkers without the sanitizers, and both box counts came out the same as in the
-sanitized runs. Its three earlier replays print
-`PASS 94 margin 6983424 roots 10125 nodes 3417408 depth
-45`, `PASS s(115) = 11` and `PASS s(k^2 - 6) = k for every integer 12 <= k <= 31`; the
-full output is `out/replay-all.log`. These are the programs the review of #1290
-replayed, from files that are byte-identical to the ones reviewed there, so the run adds
-a second replay and no new kind of evidence for sides 10 to 13.
+sanitized runs. Its three earlier replays print `PASS 94 margin 6983424`,
+`PASS s(115) = 11` and `PASS s(k^2 - 6) = k for every integer 12 <= k <= 31`; the full
+output is `out/replay-all.log`. These are the programs the review of #1290 replayed,
+from files that are byte-identical to the ones reviewed there, so the run adds a second
+replay and no new kind of evidence for sides 10 to 13.
 
 ## Source Code Audit
 
