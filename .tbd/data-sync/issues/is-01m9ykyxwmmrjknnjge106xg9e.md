@@ -5,14 +5,14 @@ title: "Import Hakan Karakuş: s(k^2+1) - k of exact order k^(-2/5), s(k^2+m) - 
 kind: task
 status: open
 priority: 2
-version: 1
+version: 2
 labels:
   - result-import
   - intake
 dependencies: []
 parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 created_at: 2026-12-16T05:07:21.108Z
-updated_at: 2026-12-16T05:07:21.108Z
+updated_at: 2026-12-16T05:07:41.032Z
 ---
 Found by lane w1216a on the watch read of 2026-12-16 (sweep of 04:55Z, think-lg43). NOT imported, NOT reviewed, nothing checked, nothing run: this bead only gives the item an owner. No issue of its own reports it; the author announced it in comment 1 on jlevy/squares#1245 (issuecomment-7715648048, 2026-12-14T22:13:26Z), and that issue's entry in result-requests.yaml says it needs its own intake and stage 4 review. think-kpvh (asymptotics plan, phase 1) lists it for triage.
 
@@ -24,7 +24,7 @@ The claim as the source states it (papers/one-more-square-above-a-grid, a "worki
 3. The grid stays optimal for 0 <= eps < c k^(-2/5), and there W(k + eps) = 2 k eps + eps^2.
 The source says the lower bounds and the plateau are unconditional Lean theorems, and that the matching upper bound uses the waste constructions of Bui (arXiv:2508.04603v2) or McClenagan (arXiv:2602.01484), W(x) <= B x^(3/5), with only the deduction from that estimate in Lean.
 
-Lean statements (SquarePacking/WastedSpace/GridThreshold.lean, namespace as in the file; names read from the file, not built): exists_gridWasteObstruction, minimumSide_extra_lower (a (k^(-2/5) + m/k) <= minimumSide (k^2 + m) - k for all 1 <= m <= k, one constant), minimumSide_one_more_two_fifths, grid_plateau_two_fifths (packingNumber (k+t) (k+t) = k^2 and minimumWaste (k+t) = 2kt + t^2 for 0 <= t < a k^(-2/5)), minimumSide_extra_upper_of_waste (conditional on the waste upper estimate). Twenty new modules under SquarePacking/WastedSpace/GridThreshold/. It builds on Daniel's signed tile estimate and slit stability (jlevy/squares#1245, recorded in asymptotic-waste-bounds.yaml as [Daniel above-integer Lean 2026-12-14], k^(-1/2)); the record holds no k^(-2/5) lower bound just above an integer.
+Lean statements (SquarePacking/WastedSpace/GridThreshold.lean, namespace as in the file; names read from the file, not built): exists_gridWasteObstruction, minimumSide_extra_lower (a (k^(-2/5) + m/k) <= minimumSide (k^2 + m) - k for all 1 <= m <= k, one constant), minimumSide_one_more_two_fifths, grid_plateau_two_fifths (packingNumber (k+t) (k+t) = k^2 and minimumWaste (k+t) = 2kt + t^2 for 0 <= t < a k^(-2/5)), minimumSide_extra_upper_of_waste (conditional on the waste upper estimate). Twenty-four new modules under SquarePacking/WastedSpace/GridThreshold/. It builds on Daniel's signed tile estimate and slit stability (jlevy/squares#1245, recorded in asymptotic-waste-bounds.yaml as [Daniel above-integer Lean 2026-12-14], k^(-1/2)); the record holds no k^(-2/5) lower bound just above an integer.
 
 File pins at 8be3389 (path, git blob, SHA-256):
 - SquarePacking/WastedSpace/GridThreshold.lean 3b74fc911bbe7a2de489f6972356dce234f36846 601973867cfecd7bf1503367f5e463a45761e90be9d83bf6257ff53bfc62276d
