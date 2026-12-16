@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 90
+version: 91
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -68,7 +68,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T09:55:20.013Z
+updated_at: 2026-12-16T09:55:48.239Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -138,3 +138,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 09:50Z: PR 1284 merged (review-2026-12-16-li-1114-second-response.md and its read packet; source pin c0386a19). Q1 verified by digest, Q3 verified (13 author regenerations confirmed plus six of six regenerated here), Q2 record only (two-machine build, nothing built here), Q4 by reading. T-391 unaffected, T-384 stays V0/C1. think-h94p left open: owed are record notes on the 1114 entry and the watch row, the CPU-hours wording correction, and a reply; owner questions (does a two-machine build count as a complete producer build; pin move; Linux rebuild ask; remaining boards; who answers).
 
 - 2026-12-16 10:25Z: PR 1282 merged (review-2026-12-16-de-winter-1277-six-upper-bounds.md and packet; source pin 15f6f778). All six witnesses accepted by two exact routes, each strictly below the house side; 306 gains 6.71e-8 and is not within the contraction margin (new under option D), a one-to-one refinement of T-408. think-592o closed. Registration left to the registering session; owner questions: 304 disposition and credit (author withdrew it in favour of samanyu1808; the pinned witness is 8.17e-10 below the quoted Kaggle side), 306 keep or drop and credit, credit at 308, AI-system credit, CC BY-SA 4.0 on the 304 layout. Coordinator merged main into the review branch before merging so CI ran on the combined SYNOPSIS.
+
+- 2026-12-16 (hourly sweep after PR 1282): new author comments on 1278 (six pinwheel witnesses replaced, smaller sides; relayed to lane-r1278, PR 1285 draft) and 1253 (MIT licence statement, update zip addressing F3 to F5); watch rows for main, de Winter 84c36205, Mira-Cult/math 8e38b0fd. Launched lane-rec1216 (think-xyjd): comment reads, watch reads, owed notes on the 1114 and 1277 entries.
