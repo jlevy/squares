@@ -5,7 +5,7 @@ title: "Blind stage-4 review of issue 1278 (de Winter: eleven upper bounds, fold
 kind: task
 status: in_progress
 priority: 2
-version: 7
+version: 8
 delegate: lane-r1278c
 labels:
   - intake
@@ -14,7 +14,7 @@ parent_id: is-01m8thvyv7bhpcbrajgg1n4wbx
 hold: null
 hold_until: null
 created_at: 2026-12-16T08:26:36.189Z
-updated_at: 2026-12-16T11:04:09.178Z
+updated_at: 2026-12-16T11:18:29.491Z
 started_at: 2026-12-16T08:26:37.568Z
 ---
 
@@ -43,3 +43,4 @@ lane-r1278c, 2026-12-16: third pass done; draft PR 1289, branch claude/intake-20
 - Validation on the head: packing-validate --edit 71 of 113 steps passed, exit 0; --records 55 of 113 steps passed, exit 0.
 - At 11:03Z the issue had two comments and the source no later commit.
 Bead left open for the coordinator.
+- 11:18Z: hosted CI on f89d751e19 all green (14 run, rest skipped). The source's head had moved two commits to 9547af042c557afe7f5e7bd24967bef62097a892 (s94_proof/, lower_bounds_dec16/, root README); no path under pinwheels_dec16/ or n735_n912_n978/ changed, so the pinned files are byte-identical there. Recorded in the PR body, not in the review. Issue 1278 still had two comments.
