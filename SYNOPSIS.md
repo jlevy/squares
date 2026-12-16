@@ -2103,6 +2103,7 @@ case or experiment separately.
 | [Six Upper Bounds at 127, 232, 271, 304, 306, and 308 (#1277): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-de-winter-1277-six-upper-bounds.md) | dated review record | record | retained | — |
 | [Joost de Winter’s Eleven Upper Bounds Between 343 and 1000 (#1278): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-de-winter-1278-eleven-upper-bounds.md) | dated review record | record | retained | — |
 | [Gold14526’s Lower Bounds s(18) > 963/200 and s(19) > 4883/1000 by 21-Mark Exclusion (#1287): Stage 4 Mathematical Review, First Pass Without the Certificate](docs/project/reviews/review-2026-12-16-gold14526-1287-n18-n19-lower.md) | dated review record | record | retained | — |
+| [Gold14526’s Lower Bound s(38) > 6.580002039 (#1286): Stage 4 Mathematical Review](docs/project/reviews/review-2026-12-16-gold14526-1286-n38-lower.md) | dated review record | record | retained | — |
 | `packing/contributors/people/*.md` | hand-maintained registry | record | maintained | — |
 | `packing/site-changelog.yaml` | hand-maintained registry | current | maintained | — |
 | `packing/benchmarks/math-startup/experiments/*.md` | typed experiment record | record | retained | — |
