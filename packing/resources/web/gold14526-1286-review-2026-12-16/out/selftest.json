@@ -1,0 +1,47 @@
+{
+ "all_ok": true,
+ "results": {
+  "K0a": {
+   "ok": true,
+   "inside": "2",
+   "wide": "361/200"
+  },
+  "K0b": {
+   "ok": true,
+   "fields": 12,
+   "least_random_minus_vertex_min": 0.0,
+   "worst_binary64_error_over_all_vertices": 1.049160758270773e-14
+  },
+  "K0c": {
+   "ok": true,
+   "checked": 3000,
+   "sharp_at_t_b": true
+  },
+  "K0d": {
+   "ok": true,
+   "trials": 4000,
+   "violations": 0,
+   "tightest_slack": 3.4171720648935458e-18,
+   "fails_beyond_bound_near_45_degrees": true,
+   "axis_pose_passes_beyond_bound": true
+  },
+  "K0e": {
+   "ok": true
+  },
+  "K0f": {
+   "ok": true,
+   "low": {
+    "band": "UNDECIDED",
+    "axis": "REFUSED",
+    "want": "UNDECIDED",
+    "leaves": 0
+   },
+   "enough": {
+    "band": "PASS",
+    "axis": "PASS",
+    "want": "PASS",
+    "leaves": 1
+   }
+  }
+ }
+}

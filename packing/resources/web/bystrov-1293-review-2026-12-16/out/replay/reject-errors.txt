@@ -1,0 +1,7 @@
+1:$S/r1293/lean/R1293Reject.lean:11:0: error: (kernel) application type mismatch
+36:argument has type
+38:but function has type
+74:$S/r1293/lean/R1293Reject.lean:12:0: error: (kernel) application type mismatch
+77:argument has type
+120:but function has type
+644cca06eaf35b77c89795dae9ed1e0c70241ed84810fb10b388cb9cce9d7c8e

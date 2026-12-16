@@ -1,0 +1,60 @@
+Replay addendum of lane-r1293 on issue 1293, frozen 2026-12-16 UTC when the partial replay
+was stopped at 13:55Z. frozen/findings.txt was frozen earlier (commit 5377fe5239) and is
+unchanged. Receipts: out/replay/replay-log.jsonl, replay-summary.json,
+second-kernel-log.jsonl, relabelled.txt.
+
+WHAT WAS BUILT HERE (Lean 4.36.0, x86_64-unknown-linux-gnu, commit 611c117b, from the asset
+verified by digest; every step under env -i and unshare -n; no script of the source run)
+- Core: 94 of the 96 modules of the closure outside Verified/. The two not built are
+  AllClasses and SquarePacking18, which import every trace module. The first command, one
+  lake build of all core modules, was stopped by the lane after 29 minutes, 17 of them
+  inside Shared1280, and replaced by builds smallest grid first; Access1280 with
+  Shared1280 then built in 1,317 s, Access1024 with Shared1024 in 949 s.
+- Trace modules: 41 of 294, holding 56.7 MB of the 911.3 MB of traces, none failed, none
+  stopped at the 30-minute cap. 132 seconds of wall per megabyte of trace, on a four-core
+  machine shared with other lanes at load 6 to 14.
+    Obstruction modules: 27 of 45. Each proves covered<mask> : for all i in its list,
+    Excluded i. Together they exclude 149 of the 187 classes.
+    Leaf modules: 14 of 223. No leaf class is complete, so none of the 18 leaf classes is
+    excluded here. Seed modules 0 of 8, class modules 0 of 18.
+- Not excluded here: 38 classes. The 18 leaf classes (0, 8, 22, 53, 54, 55, 82, 85, 86, 92,
+  100, 115, 130, 132, 133, 137, 139, 143), which hold every region closed by a chord or
+  face guard and so the whole of where the constant (7 + sqrt 7)/2 is forced; and 20
+  obstruction classes (23, 39, 58, 59, 60, 70, 93, 97, 99, 116, 117, 118, 131, 135, 136,
+  138, 140, 141, 142, 145) of the 18 obstruction modules not built.
+- At the rate seen, the modules not built would take about 31 hours of single-thread wall
+  on this machine as loaded; the author's figure for a different pass (leanchecker, Apple
+  silicon) is 13.6 CPU-hours.
+
+SECOND KERNEL ON THE OBSTRUCTION THEOREMS
+- For 15 of the 27 obstruction modules built, covered<mask> and everything under it was
+  exported with leanexport 3.1.0 and checked by nanoda_bin 0.4.17 with only propext,
+  Classical.choice and Quot.sound permitted: 14,395 to 15,007 declarations each, no
+  errors, 88 to 285 s each. They exclude 118 of the 187 classes in two kernels.
+- The other 12 built obstruction modules were not exported: the pass was stopped with the
+  replay. So the frozen finding F3's last clause is answered in part: a second-kernel
+  check of an obstruction module costs about what Lean's build of it costs.
+
+A CONTROL ADDED AFTER THE FINDINGS FREEZE
+- The source's trace 1ffe00.p18 with its first integer, the mask, replaced by 0x1efbef (the
+  marks Hamalainen's packing owns): #check18 stops with "rejected cut in ...stage1" after
+  5 s. The same trace untouched, through the same file: accepted, 94 s. The refusal is the
+  decoder's own recomputation, before the kernel; K7 is the case that reaches the kernel.
+
+CORRECTIONS TO THE FROZEN FINDINGS
+- "decide 813 times, always as decide +kernel" is too strong. 751 are decide +kernel; 62
+  are the function decide inside a Boolean checker or the plain tactic on a small fact.
+  Neither trusts compiled code; the axiom reports and the second kernel bear that out.
+- The self-test r1293_selftest.py was amended after the checker freeze: its two Lean
+  fixtures moved byte for byte into programs/fixtures/ because the repository's gate
+  against JavaScript in Python reads Lean's `=>` in a string as an arrow function. The
+  frozen file is kept as programs/r1293_selftest.frozen.txt; the amended program writes
+  the same out/selftest.json. The two checkers are unchanged.
+
+VERDICT PER CLAIM, WITH THE REPLAY
+- U: formally proved and replayed here in two kernels; recomputed clean-room. Unchanged.
+- L: the reduction to `for all i, Excluded i` is formally proved and replayed here in two
+  kernels. Excluded i is formally proved and replayed here for 149 of 187 classes (118 of
+  them in two kernels), and formally proved per the author's record, audited by reading,
+  for the other 38. As a single theorem, L is per the author's record.
+- E: as L.

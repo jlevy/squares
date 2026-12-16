@@ -47595,3 +47595,125 @@ issues:
       packet's acquisition record and no entry of the site's other projects names it,
       and intake-watch.yaml takes a read only of a repository the record cites, so no
       read of it is entered there. The issue carries `intake` and `n-18`.
+  - number: 1297
+    title: Lean 4 proof of the eight optimal layouts for eleven squares (T-112, T-060)
+    author: wand125
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      wand125 (Hiroaki Hosono) asks the project to register "P1 Clip r9", a Lean 4
+      development in wand125/square-packing at a pinned commit, as a separate
+      formalization of the equality case tracked in #775 (T-112) and the optimality
+      tracked in #317 (T-060), credited to `wand125`. By the issue it proves that
+      eleven squares of side a fit in a box of side L exactly when L >= aT, with T the
+      minimum side for unit tiles, and that at equality a fixed box has exactly eight
+      unlabelled layouts, all rotations or reflections of Walter Trump's packing. It
+      says the proof uses twelve fixed marks with a priority rule, its own integer
+      witnesses and four cross-sections, and that AI tools assisted the work and the
+      report.
+    read_through: '2026-12-16T13:39:16Z'
+    results:
+    - key: n11-optimality-and-eight-layouts-lean-formalization
+      claim: >-
+        With T ≈ 3.8770835900 the minimum box side for eleven unit tiles: for every
+        tile side a > 0, eleven closed squares of side a with pairwise disjoint
+        interiors, independent rotations and boundary contact allowed, fit in a box
+        of side L if and only if L >= aT (the Lean theorem `S11.Single.completed`);
+        and at L = aT there are exactly eight unlabelled layouts in a fixed box, all
+        rotations or reflections of Walter Trump's packing (`exact_pose`, `describe`
+        and `count_eight`). The first part is the claim of T-060 and the second that
+        of T-112, as the issue presents them; it reports no new bound.
+      source: body
+      not_registered: >-
+        Triage is pending. The repository is not retained, and nothing has been built,
+        checked or replayed here. Whether a second formalization of results the
+        register already holds as T-060 and T-112 is recorded, and as new evidence on
+        those entries or as a result of its own, is the owner's, in think-bx26.
+      queued: true
+      bead: think-bx26
+    beads: [think-bx26, think-ngva]
+    answer_bead: think-bx26
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body (think-w8vj); it had no
+      comment. The source as the issue names it: wand125/square-packing at
+      e2c24cabb4c599878e75315a4e96ab9d556e2cb8, folder lean/n11-four-sections. The
+      issue states no licence and names no release, archive or digest.
+
+      The repository was read with `git show` from a clone made without a checkout;
+      nothing is retained and nothing was built or run. The commit exists and was the
+      head when read, authored and committed at 13:35:54Z on 16 December 2026 ("Add a
+      Lean proof of optimality and all eight layouts for eleven squares"), one commit
+      past the 3f2ad72 read; no tag names it. It adds 163 files of 2,155,436 bytes, all
+      under lean/n11-four-sections, and changes no other file. Kit/src holds 114 Lean
+      files and Kit/audit seven; Kit/env pins Lean v4.29.0-rc8 and Mathlib at tag
+      v4.29.0-rc8 with a lockfile. Kit/audit/CheckFinal.lean states `completed` in
+      full: a unique root p of 5p^8 - 10p^7 - 2p^6 + 14p^5 + 12p^4 - 6p^3 + 2p^2 + 2p -
+      1 in (0.3657693, 0.3657694), the side (4 + 6p)/(1 + 2p - p^2) between 3.8770835
+      and 3.8770836, the equivalence for every a > 0 and every real L, and a set of
+      layouts at equality of cardinality 8. Kit/src/TriFinal.lean states `completed`,
+      `exact_pose`, `describe`, `reduce_one` and `count_eight`. The folder also holds
+      PROOF.md, REPLAY.md and REFERENCES.md with Japanese versions of the first two,
+      check.py, two SHA256SUMS manifests, evidence/ (builds.tsv, axioms.tsv and
+      inputs.tsv), examples/ (three Python files) and seven figures. Whether the side's
+      polynomial and enclosure are T-060's T was not compared.
+
+      Stated by the issue and the folder and not checked: counting each final module
+      and its transitive project imports once gives 114 `.lean` files and 6,819
+      physical lines for P1's `TriFinal`, against 4,257 files and 366,990 lines for
+      `ElevenSquare.Optimality` at cdc746e, generated Lean, comments and blank lines
+      included, separate audits and external dependencies excluded. Two builds used
+      Lean 4.29.0-rc8 and the same pinned dependencies; each compiled all 114 modules,
+      replayed them with LeanChecker and passed 21 type checks, the recorded
+      compilation, replay and audit times summing to about 3 h 20 min per build, and
+      all object hashes matched after a clean rebuild. The 32 axiom queries returned
+      only `propext`, `Classical.choice` and `Quot.sound`. The second build began from
+      the archived inputs of the first in the same dependency environment (README.md).
+      The release packaging received static checks only, and "Third-party replay and
+      review remain open." REPLAY.md asks for 20 GiB free and gives optional
+      arithmetic passes in Python (Kit/integers.py, Kit/products.py). The README says
+      the package "has its own proof inputs and does not load the earlier
+      `n11-optimality` development"; REFERENCES.md says parts of the coordinate model
+      and separation arguments, Tn5Width and WallModel among them, incorporate
+      material from the earlier *Steps* Lean development.
+
+      What the record holds at eleven squares, for the reader of this entry. T-060 is
+      the exact value, V3/C3, with the Lean formalization in 11SquaresFormalized
+      imported at cdc746ed and recorded as reported (E-n011-lean-formalization-report):
+      its next rung asks for a complete build the record can rest on, with its axiom
+      receipt, and a retained review by a named human Lean expert who is not its
+      author. T-112 is the uniqueness, V3/C2: its C3 needs the step at S = T
+      mechanised or reviewed again by a distinct reviewer (think-ysr9, the block of
+      #775), and its next rung says the Lean theorem `ElevenSquare.optimality` states
+      no equality case and that "a Lean statement of the equality case would be the
+      route to rung 5, once a formalization is reviewed here". T-060's notes of 4
+      October record wand125's earlier formalization in progress
+      (wand125/n11-optimality-lean), reported on #317. None of these was changed by
+      this entry.
+
+      Open for the owner in think-bx26, not decided. Credit: the issue asks for
+      `wand125`, for the formalization. It attributes uniqueness up to symmetry to
+      Manasseh Ahmed's original proof, sections 8 to 10 at S = T; it says T-112
+      credits Joshua Levy with the explicit classification; it names the earlier
+      collaborative Lean project Queuingtheorydotcom/11SquaresFormalized, whose
+      acknowledgements credit `wand125` for contributions from `n11-optimality-lean`;
+      and it says the revised manuscript A2 credits anonymous work on the marking
+      method. REFERENCES.md adds Walter Trump and David Ellsworth for the
+      construction, Joshua Levy and Marc Leonard Overbeck for earlier work, and Walter
+      Stromquist, with Erich Friedman, for the point-coverage lemmas. Whether a second
+      formalization of registered results is recorded at all, and as what: new
+      evidence on T-060 and T-112, with what it would do to their rungs, or a result
+      of its own. The evidence class of a Lean development built twice by its author,
+      with generated integer witnesses in source form and no third-party replay, and
+      whether a replay here (about 3 h 20 min by the issue, not measured) is run.
+      Licence and retention: the folder has no LICENSE file, the repository's
+      LICENSE.md says it "has no single license", and the folder's
+      UPSTREAM-LICENSE.txt (MIT, wand125) is kept for the reused parts, a notice that
+      by REFERENCES.md "does not set the license of the new material". The stage 4
+      blind review is think-ngva's (lane r1297, branch
+      claude/intake-2026-12-16-review-1297). wand125/square-packing is a watched
+      repository, and intake-watch.yaml takes its read through this commit. The issue
+      carries `intake` and `n-11`.
