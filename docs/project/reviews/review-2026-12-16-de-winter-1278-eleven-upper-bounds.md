@@ -27,7 +27,7 @@ at commit `52aabe548c21d02b9b0641a447d71b437c7c0aca`:
 | `pinwheels_dec16/witnesses/n0999.yaml` | 171,408 | `33e9b20023de573ef67e11145fb68bd1b85e90786144843cb316fa74a83be5c1` |
 | `pinwheels_dec16/witnesses/n1000.yaml` | 551,339 | `f6ad5a73aad2badaf92642985aa30e17c29a662a41f88d8607a0270416654e88` |
 
-All 31 files of the two folders and the root `LICENSE` are pinned by byte length, Git
+All 30 files of the two folders and the root `LICENSE` are pinned by byte length, Git
 blob and SHA-256 in
 [`out/custody.json`](../../../packing/resources/web/de-winter-1278-review-2026-12-16/out/custody.json).
 The issue states no digests, so custody pins what was read and compares it with nothing.
@@ -420,6 +420,7 @@ collection. The root MIT licence is the same file the review of #1269 and #1270 
 ## Findings
 
 One minor finding and eight notes; none blocking.
+F1 to F8 are the frozen findings; F9 was added while this document was written.
 
 - **F1 (minor, `pinwheels_dec16/witnesses/n*.yaml`, eight files; `to_witness.py` lines
   16–20):** the files carry no `claim` block.
@@ -492,9 +493,9 @@ This review decides none of these.
    (side 32) or against the claim-only note.
 6. **The eight claim-less witness files.** Whether to ask the author for files with a
    claim block or to read these through an adapter at import.
-7. **The earlier bead for 735, 912 and 978.** `think-8f45` recorded those three from
-   commit `33046981` before the issue was filed; how it relates to #1278 is the triage
-   lane’s.
+7. **The earlier bead for 735, 912 and 978.** `think-8f45` records those three from
+   commit `33046981` as a watch read with no issue; how it relates to #1278 is the
+   triage lane’s.
 
 ## What Was Not Checked
 

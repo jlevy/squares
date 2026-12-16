@@ -74,7 +74,7 @@ With `$PY` as `packing/.venv/bin/python3`, `$SRC` holding the eleven witness fil
 
 | File in `out/` | Result |
 | --- | --- |
-| `custody.json` | Byte length, Git blob and SHA-256 of the 31 files of the two folders and the root `LICENSE` at the pinned commit |
+| `custody.json` | Byte length, Git blob and SHA-256 of the 30 files of the two folders and the root `LICENSE` at the pinned commit |
 | `selftest.json` | 8 of 8 synthetic self-tests pass; 300 random pairs with no Method A/B disagreement |
 | `route1-sqpack.json` | Route 1: 11 of 11 valid over 58,653 to 499,500 pairs, 0 touching pairs; the loader's verdict on each file as submitted (8 refused for a missing `claim` block, 3 accepted) |
 | `route2-cleanroom.json` | Route 2: 11 of 11 valid, 0 Method A/B disagreements, exact agreement with Route 1 on side, least wall clearance and least pair gap |
