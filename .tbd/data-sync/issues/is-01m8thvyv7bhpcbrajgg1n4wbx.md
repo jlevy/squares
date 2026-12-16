@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 113
+version: 114
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -82,7 +82,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T13:17:24.858Z
+updated_at: 2026-12-16T13:17:55.372Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -170,3 +170,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 12:00Z sweep: new issue 1293 (Bystrov: Lean formalization of s(18) = (7 + sqrt 7)/2, pin ViktorBystrov72/math b8287ded). Launched lane-t1293 (think-4wm2, triage and watch reads) and lane-r1293 (think-hema, blind review). Reviews of 1286 and 1290 still running.
 
 - 2026-12-16 ~13:00Z: lane-r1286 handed back draft PR 1294 (review of issue 1286, head efab60f1). Both bounds on s(38) hold on what was checked (band near zero exact and independent; rest by upstream coverage.cpp, shared with the author). Attachments refused by the proxy, so the archive, PDF, staircase result and note are unreviewed. HELD, not merged: hosted checks overview and pages-required failed on atlas.html 390px dark cls 0.392 (same measurement that failed once on PR 1282 and passed on its next head); no re-run without the owner. Disclosed to owner: the lane obtained SquarePacking-LowerBounds.zip by git fetch of the public de Winter repository after the raw link was refused; digest equals the 1246 review pin.
+
+- 2026-12-16 ~13:20Z: lane-r1290 handed back draft PR 1296 (review of issue 1290, head ba045400). s(94) = 10 proved in the text and verified by a clean-room checker; the other 20 exact values rest on one author program for the tilted geometry (replayed offline after reading); 2 of 795 strict bounds decided independently; exhaustive contradiction check over 817 rows against 2,003 upper bounds clean. HELD with PR 1294: the same overview failure (atlas.html 390px dark cls 0.392). Bug bead think-pusk, lane-cls diagnosing; no re-run without the owner.
