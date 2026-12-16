@@ -3979,3 +3979,37 @@ repositories:
       rows, two campaign records' rows and two release records, change the site's
       stylesheet, one page generator and three tests, and register nothing. Main
       retains it. Nothing to import.
+  # The triage of issue 1306 on 16 December 2026, lane t1306 (think-oqfm).
+  - url: https://github.com/pj-mathematician/square-packing-proofs
+    read_through: 5d7e89c47bb655c5bccefb305402fbd9964250aa
+    read_on: '2026-12-16'
+    bead: think-uf7y
+    note: >-
+      Three commits of 16 December past the e04c283 read. 55900d3 (18:22:27Z, tagged
+      v1.1.0): "k2minus6: Lean 4 proof that s(k^2 - 6) = k for every k >= 11
+      (SqPack.isOptimal_sq_sub_six_from_eleven), with audit and release receipts". It
+      adds k2minus6/ (133,891 files, 6,283,309,168 bytes: the Lake project under
+      lean/SqPack with 133,861 files, a README, AUDIT.md, SHA256SUMS, 15 receipt files
+      and 11 tool scripts) and changes README.md, CITATION.cff and .zenodo.json at the
+      root; no file of s190/, the folder T-421's packet pins at 3a9d064, changes. It is
+      the source of jlevy/squares#1306, which result-requests.yaml enters with triage
+      pending. bb7c1b4 (18:37:33Z) changes one line of the root README, the DOI badge,
+      from 10.5281/zenodo.25241145 to 10.5281/zenodo.25303260, the DOI the issue gives.
+      5d7e89c (18:55:30Z), the head: "k2minus6: README related-results paragraph lists
+      the reported k^2-3, k^2-4, k^2-5 families and de Winter's #1290 (documentation
+      fix, no Lean change)"; it changes k2minus6/README.md and k2minus6/AUDIT.md and
+      nothing else. The issue pins 55900d3 by commit, so the pin stands. think-uf7y
+      holds the import and the owner's questions and think-tivd the stage 4 review. Not
+      imported, nothing retained, nothing checked, nothing run.
+  - url: https://github.com/jlevy/squares
+    read_through: 742df2e23540b5e73e4560b5afef6acbd7439608
+    read_on: '2026-12-16'
+    note: >-
+      Main through #1305: the ten commits past the 7ee3f3c read, the merges of #1304
+      (issue 1302 entered with triage pending, review notes in five entries, a comment
+      on issue 1278 read and three reads in this file), #1303 (the stage 4 review of
+      issue 1302, de Winter's upper bound at 373) and #1305 (the fourth pass of the
+      review of issue 1278, the packings at 876 and 937 as replaced at 4d837b7). They
+      add one review document with its packet and its document-map and SYNOPSIS rows,
+      extend one review document and its packet, change two campaign records and add
+      one release record, and register nothing. Main retains it. Nothing to import.
