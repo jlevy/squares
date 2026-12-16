@@ -47189,3 +47189,148 @@ issues:
       think-6502. No stage 4 review lane or review bead exists for this issue yet, so
       beads lists the import bead alone. No case label exists for these counts, so the
       issue carries `intake` alone.
+  - number: 1286
+    title: 's(38) > 6.580002039 by near-axis refinement and shrinking, with a restricted Göbel staircase theorem: registration request'
+    author: Gold14526
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Gold14526 asks for review of the strict lower bound s(38) > 6.580002039 for freely
+      rotated unit squares: a whole-board check at side 6.58000202 over the field of
+      Joost de Winter's #1225 and #1246, refined near the axis, and a shrinking argument
+      that adds 0.000000019. The issue gives the gain over T-403 as 0.000000839. It
+      also states a restricted result on Göbel's two corner staircases for 6 <= L < 6 +
+      1/sqrt 2. The certificate is an attached archive with a stated SHA-256, with an
+      attached Chinese note and an external input from JoostdeWinter/square-packing. It
+      says OpenAI ChatGPT/Codex developed and prepared the work, that the results await
+      outside review, and that the unrestricted optimum remains open.
+    read_through: '2026-12-16T09:57:42Z'
+    results:
+    - key: n38-lower-6.580002039
+      claim: >-
+        s(38) > 6.580002039, strictly, for freely rotated unit squares with disjoint
+        interiors: a whole-board check at side 6.58000202 with 84 root bins in tan(theta/2)
+        and 14 nodes added to the angular tree near zero, over 664 unchanged orbit rows
+        (5,288 rectangles, total mass 37.999999999), and a scaling argument with a
+        tightened half-plane cap that excludes side L + (L - sqrt 2)/(2^28 - 1).
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is not retained, its stated SHA-256 is not
+        measured, and nothing has been checked or run here.
+      queued: true
+      bead: think-q6cc
+    - key: n38-restricted-staircase
+      claim: >-
+        For 6 <= L < 6 + 1/sqrt 2, fixing the ten rim cells of the two corner staircases
+        permits at most 36 squares, and fixing nine of them with the one or two inward
+        edge-neighbours of the freed rim cell permits at most 37, the other tiles free
+        to translate and rotate. A restricted statement, not a bound on s(38).
+      source: body
+      not_registered: >-
+        Triage is pending. A restricted result with no unrestricted bound; whether and
+        as what it is recorded is open in think-q6cc. Nothing has been checked or run
+        here.
+      queued: true
+      bead: think-q6cc
+    beads: [think-q6cc, think-8ew7]
+    answer_bead: think-q6cc
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body (think-xzjc); it had no
+      comment. Nothing was downloaded, unpacked, checked or run. Files as the issue
+      names them: squares38-verification.zip
+      (https://github.com/user-attachments/files/36427801/squares38-verification.zip),
+      stated SHA-256 10a643d340a165fa1610b7c7c9688bcf1367c6e7d1beb04ac54efe23a46cec74,
+      not measured; a Chinese note, squares38(1).pdf
+      (https://github.com/user-attachments/files/36427802/squares38.1.pdf), which by
+      the issue derives 6.58000000025 from T-392 by a two-core argument and predates
+      T-403; and an external input, SquarePacking-LowerBounds.zip of
+      JoostdeWinter/square-packing at 284c9ff0e939c6b0ef180048f1b8eb0e6d02d604. The
+      issue states no licence for its archive. By the issue, the stronger bound uses the
+      note's rational field and rescaling idea and not its two-core marking argument;
+      three whole-board runs passed 84 of 84 roots (quick.cpp, coverage.cpp and a
+      coverage.cpp with one changed line), which share the field, driver, angular tree
+      and related C++ source. Stated lineage: the field from Joost de Winter's #1225 and
+      #1246 after Hiroaki Hosono, coverage kernels building on work by Hakan Karakuş and
+      Joost de Winter, the endpoint packing Göbel's; the credit name asked is Gold14526.
+      T-403 and T-392 are cited as the issue cites them and were not looked up. Open
+      for the owner in think-q6cc, not decided: credit; the evidence class, given the
+      shared kernels and a modified upstream file; whether the restricted staircase
+      result and the note's weaker 6.58000000025 are recorded; licence and retention of
+      the archive and the PDF. The stage 4 blind review is think-8ew7's (lane r1286).
+      No case label exists for 38, so the issue carries `intake` alone.
+  - number: 1287
+    title: 's(18) > 4.815 and s(19) > 4.883 by 21-mark exclusion: registration request'
+    author: Gold14526
+    opened: '2026-12-16'
+    state: open
+    kind: result-report
+    triage: pending
+    summary: >-
+      Gold14526 asks for review of two strict lower bounds by one offline checker, s(18)
+      > 963/200 = 4.815 and s(19) > 4883/1000 = 4.883, by exclusion over a symmetric set
+      of 21 marks, adapting Mira Cult's mark assignment and moving-normal method. The
+      issue says both are weaker than the exact values previously reported for the two
+      cases and claims no priority for exact optimality; it offers a separate,
+      self-contained computational argument. The certificate is an attached archive with
+      a stated SHA-256. It says OpenAI ChatGPT/Codex developed and ran the work and that
+      the exclusion phase awaits independent review.
+    read_through: '2026-12-16T10:25:51Z'
+    results:
+    - key: n18-lower-963-over-200
+      claim: >-
+        s(18) > 963/200 = 4.815, strictly, for unit squares with independent rotations
+        and translations: 187 symmetry classes of 1,330 omitted triples of 21 marks, 425
+        terminal branches, 185 masks closing at 4.820, one at 4.818 and one at 4.815.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is not retained, its stated SHA-256 is not
+        measured, and nothing has been checked or run here. The issue itself calls the
+        bound weaker than the exact value previously reported; whether such a bound is
+        recorded is the owner's, in think-q2vp.
+      queued: true
+      bead: think-q2vp
+    - key: n19-lower-4883-over-1000
+      claim: >-
+        s(19) > 4883/1000 = 4.883, strictly, for unit squares with independent rotations
+        and translations: 35 symmetry classes of 210 omitted pairs of 21 marks, 68
+        terminal branches, 34 masks closing at 4.885 and one at 4.883.
+      source: body
+      not_registered: >-
+        Triage is pending. The archive is not retained, its stated SHA-256 is not
+        measured, and nothing has been checked or run here. The issue itself calls the
+        bound weaker than the exact value previously reported; whether such a bound is
+        recorded is the owner's, in think-q2vp.
+      queued: true
+      bead: think-q2vp
+    beads: [think-q2vp, think-7l26]
+    answer_bead: think-q2vp
+    replies: []
+    close_when: The intake record gives the disposition and a reply records it on GitHub.
+    notes: >-
+      Entered at triage on 16 December 2026 from the issue body (think-xzjc); it had no
+      comment. Nothing was downloaded, unpacked, checked or run. The file as the issue
+      names it: squares18-19-verification.zip
+      (https://github.com/user-attachments/files/36429093/squares18-19-verification.zip),
+      stated SHA-256 8360aef7cfd49c69493d613766d05ba8231d85812b2c0da52388101761829908
+      and 186,181 bytes, neither measured; by the issue it needs no external
+      certificate. The issue states no licence. Its table gives the case pages' verified
+      lower endpoints as 4 + sqrt 2/2 (T-396) at 18 and 4.827925 (T-403) at 19; those
+      and the register's entries at the two counts were not looked up here. By the
+      issue, its main replay closed all 222 classes in 493 terminal branches, and two
+      rational coverage checks feed a single C++ implementation of the pairwise
+      exclusions. Stated lineage: Mira Cult's method
+      (Mira-Cult/math, notes/geometry/unit-square-packing-18/proof.md), with Bystrov on
+      18 squares (aixiv.online/abs/2612.04117) and Fitzharding on 19 squares
+      (github.com/ofitzharding/sq19) named as the stronger exact reports; the upper
+      checks use Gustafsson's layout at Hämäläinen's side and Wainwright's 19-square
+      layout; the credit name asked is Gold14526. Open for the owner in think-q2vp, not
+      decided: whether a lower bound weaker than values already reported at its count is
+      recorded at all, the report-order rule having been written for upper bounds; if
+      so, its kind and significance; credit; the evidence class, given one shared
+      exclusion implementation; licence and retention of the archive. The stage 4 blind
+      review is think-7l26's (lane r1287). The issue carries `intake` and `n-18`; no case
+      label exists for 19.
