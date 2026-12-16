@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 131
+version: 132
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -89,7 +89,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T18:17:17.037Z
+updated_at: 2026-12-16T18:34:09.678Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -199,3 +199,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - 2026-12-16 17:10Z sweep: new issue 1302 (de Winter: 373 squares at side 19.800019930720, source da4722b8). Launched lane-t1302 (think-k6tb: triage, watch reads, stale waits, review notes owed in the 1286, 1287, 1290, 1293, 1297 entries) and lane-r1302 (think-zym8: blind review).
 
 - 2026-12-16 ~18:30Z: PR 1304 merged (triage of issue 1302, import bead think-505i; 1278 third author update read in, source 4d837b77 replaces 876 and 937 again; review notes added to the 1286, 1287, 1290, 1293, 1297 entries; stale wait on think-oe1o cleared; watch reads; think-k6tb closed). lane-r1302 has draft PR 1303 and a follow-up fourth pass on 1278.
+
+- 2026-12-16 ~19:45Z: PR 1303 merged (review of issue 1302: 373 squares at exact side 19.80001993071929..., accepted by two exact routes, 0.0036755 below the standing side; file loads as submitted; think-zym8 closed) and PR 1305 merged (fourth pass on 1278 at pin 4d837b77: 876 and 937 accepted, 3.5e-11 and 9.4e-11 below the previous versions; think-kjs8 closed). No intake PR open. The 1278 entry note still says the fourth version is unreviewed (next records pass).
