@@ -1,0 +1,22 @@
+# vendored copies under verification/external/six-deletions/upstream against the origin at 9547af04 as the review of issue 1290 extracted it
+identical LICENSE-de-Winter.txt
+identical analytical/eighteen/Apache-2.0.txt
+identical analytical/eighteen/FundedData.lean
+differs   analytical/eighteen/README.md
+identical analytical/eighteen/check.cpp
+identical analytical/eighteen/proof.md
+identical analytical/eighteen/refit.cpp
+differs   analytical/eighteen/refit.md
+identical analytical/eighteen/refit.txt
+identical analytical/eighteen/seam12.txt
+identical analytical/eighteen/verify.py
+identical analytical/ninetyfour/README.md
+identical analytical/ninetyfour/cover.cpp
+identical analytical/ninetyfour/lines.txt
+identical analytical/ninetyfour/points.txt
+identical analytical/ninetyfour/selectors.txt
+identical analytical/ninetyfour/verify.py
+identical eleven/README.md
+identical eleven/check.cpp
+identical eleven/lines.txt
+identical eleven/verify.py

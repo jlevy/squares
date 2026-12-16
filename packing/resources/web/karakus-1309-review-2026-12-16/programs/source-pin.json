@@ -1,0 +1,69 @@
+{
+ "files": {
+  "papers/six-deletions-from-a-square-grid.tex": {
+   "extent": "full",
+   "bytes": 34179,
+   "sha256": "da5aacc5fbf44fcd850527780e4c8faf4fa67bae16767425d04c28567b0e4771"
+  },
+  "verification/external/six-deletions/README.md": {
+   "extent": "full",
+   "bytes": 13617,
+   "sha256": "9e7bd66c5716af6990c5214027019617d579632062235519860be9135adb7254"
+  },
+  "verification/external/six-deletions/inputs.txt": {
+   "extent": "full",
+   "bytes": 684,
+   "sha256": "e568706b4677669a74c9ffb6bb1a5a506aac2bac2ff9eb491b3f09e7f913eeb4"
+  },
+  "verification/external/six-deletions/upstream.sha256": {
+   "extent": "full",
+   "bytes": 2172,
+   "sha256": "43e9a584df5475dccdc29547f3fe2c8f949c2f3847d2649f8f28dfadf995b73c"
+  },
+  "verification/external/six-deletions/nine/lines.txt": {
+   "extent": "data",
+   "bytes": 121694,
+   "sha256": "e36a32f0d7073e4f0a4a4e0b25c04652a3b3d005400d68b341f0e0496dac05f2"
+  },
+  "verification/external/six-deletions/nine/selectors.txt": {
+   "extent": "data",
+   "bytes": 894581,
+   "sha256": "a0e6c8a447b726916f2d9832ab6d635bcb50530afea6d19efc6e5d63dd6577ff"
+  },
+  "verification/external/six-deletions/upstream/analytical/eighteen/FundedData.lean": {
+   "extent": "data",
+   "bytes": 66221,
+   "sha256": "3b253964687e9abe2e8d7640263b278ee6fbf7f2d25acdbc24bbd7803b346470"
+  },
+  "verification/external/six-deletions/upstream/analytical/eighteen/refit.txt": {
+   "extent": "data",
+   "bytes": 27530,
+   "sha256": "7d9f2caa5ac1d3baa24e60fcd6644aed109d67ba4b147abbef92c2197b7450c7"
+  },
+  "SquarePacking/Finite/SixDeletions.lean": {
+   "extent": "full",
+   "bytes": 4856,
+   "sha256": "36724295f786d5c2b8740b77bccab934aa0f40a4938b6fe3aa104020ec2031c1"
+  },
+  "SquarePacking/Finite/StrictCover.lean": {
+   "extent": "full",
+   "bytes": 7678,
+   "sha256": "74fcd9a388ee25c10540ef40570e423f26540da5f7629f8d6767066afed51500"
+  },
+  "SquarePacking/Finite/SixDeletions/Coverage.lean": {
+   "extent": "full",
+   "bytes": 7759,
+   "sha256": "7d87651e2cffb4fcf48a9b154c6027d14455e0ad95e0b8139d122fdf06ee2513"
+  },
+  "SquarePacking/Finite/SixDeletions/Budget.lean": {
+   "extent": "full",
+   "bytes": 6623,
+   "sha256": "17171d562095cc2a555d296db0122f257ea20e828d4c1c965bc54b9547e0a510"
+  },
+  "verification/Axioms.lean": {
+   "extent": "part",
+   "bytes": 144744,
+   "sha256": "440639af5268799760f01be795c8b105b0fc187e6374797f315c3e2bb432f6c9"
+  }
+ }
+}

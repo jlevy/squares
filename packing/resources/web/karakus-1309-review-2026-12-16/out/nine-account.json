@@ -1,0 +1,37 @@
+{
+ "line_cost": 65522775876,
+ "selector_cost": 9281277632,
+ "M": 74804053508,
+ "M_as_claimed": true,
+ "line_masses_nonnegative": true,
+ "line_array_symmetric_in_both_midlines": true,
+ "greatest_line_mass": 120110667,
+ "nonzero_line_entries": 15806,
+ "seeds": 6513,
+ "selector_copies": 52104,
+ "selector_weights_nonnegative": true,
+ "least_and_greatest_weight": [
+  1,
+  4926366
+ ],
+ "images_consistent_at_the_diagonal_directions": true,
+ "images_digest": 882401068261185728,
+ "least_T_with_75T_above_M": 997387381,
+ "budgets": {
+  "997950000": {
+   "75T": 74846250000,
+   "75T_minus_M": 42196492,
+   "holds": true
+  },
+  "997500000": {
+   "75T": 74812500000,
+   "75T_minus_M": 8446492,
+   "holds": true
+  },
+  "997400000": {
+   "75T": 74805000000,
+   "75T_minus_M": 946492,
+   "holds": true
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "axis_corner": {
+  "lines": 995539729.0118296,
+  "selectors": 4461164,
+  "total_minus_T": 2050893.0118295806
+ },
+ "axis_wall": {
+  "lines": 922894579.2889017,
+  "selectors": 77257338,
+  "total_minus_T": 2201917.2889016992
+ },
+ "axis_centre": {
+  "lines": 900511544.9253409,
+  "selectors": 100316536,
+  "total_minus_T": 2878080.9253408606
+ },
+ "diagonal_corner": {
+  "lines": 998703194.0180382,
+  "selectors": 6147982,
+  "total_minus_T": 6901176.018038143
+ },
+ "diagonal_wall": {
+  "lines": 943504917.2243999,
+  "selectors": 85470162,
+  "total_minus_T": 31025079.22439997
+ },
+ "diagonal_centre": {
+  "lines": 997756346.5985322,
+  "selectors": 134091256,
+  "total_minus_T": 133897602.5985322
+ },
+ "all_at_least_T": true
+}

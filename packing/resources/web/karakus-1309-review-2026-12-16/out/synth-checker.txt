@@ -1,0 +1,20 @@
+== synthetic uniform lines, cell 20 20, threshold 19900000000 (least payment found by the probe: 19939032233.97)
+nodes 541
+paid_leaves 278
+undecided 0
+RESULT PASS
+== synthetic uniform lines, cell 20 20, threshold 19938000000 (least payment found by the probe: 19939032233.97)
+nodes 1147
+paid_leaves 581
+undecided 0
+RESULT PASS
+== synthetic uniform lines, cell 20 20, threshold 19940000000 (least payment found by the probe: 19939032233.97)
+nodes 200000
+paid_leaves 1078
+undecided 98943
+RESULT UNDECIDED
+== synthetic uniform lines, cell 20 20, threshold 19945000000 (least payment found by the probe: 19939032233.97)
+nodes 200000
+paid_leaves 1245
+undecided 98775
+RESULT UNDECIDED
