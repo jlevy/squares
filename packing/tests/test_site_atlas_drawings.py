@@ -184,10 +184,11 @@ def test_the_controls_stand_where_the_atlas_scripts_leave_them(
 
     The drawings strip arrived `hidden` and `atlas-view.js` revealed it. A frame painted
     before that script ran showed Scale and Range on one line at 390 px; the reveal put
-    three strips on three lines and moved the key and the tiles down 67 px, most of the
-    layout shift of 0.392 that the rendering gate read whenever the paint won the race.
-    Refusing the atlas's scripts holds the page at that first frame, so the comparison
-    does not depend on which came first.
+    three strips on three lines and moved the key and the tiles down 67 px, one of the
+    two moves in the layout shift of 0.392 that the rendering gate read whenever the
+    paint won the race: alone it reads 0.019, the tiles' empty box alone 0.209, and the
+    two in one frame 0.392. Refusing the atlas's scripts holds the page at that first
+    frame, so the comparison does not depend on which came first.
     """
     address = f"{site}/{name}"
     first = _control_boxes(browser, address, width, atlas_scripts=False)
