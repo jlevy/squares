@@ -1,0 +1,82 @@
+{
+ "note": "Copies read by devtools.contraction_margin and devtools.measure_identity: the source document re-serialized as JSON, with the review's claim block added where the source has none. Not retained (OR-18).",
+ "files": {
+  "n0343.yaml": {
+   "source_sha256": "c704dad4216a820ef07396db4b01f0bceaddfd7d2e3fb31ac2158d9f00484e14",
+   "source_bytes": 193275,
+   "derived_sha256": "8b55c2b2b63026481c960a40dc36a8f5e66c0fc1acd6b5d0077b243eec4e668e",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0421.yaml": {
+   "source_sha256": "b73f71e75a33feeab308c54c3683fe8880254917f60549726800f357ca4eef8b",
+   "source_bytes": 340711,
+   "derived_sha256": "22aec569f109a680a81d9c026f3e1e91bf30ba7da6d1aba035380a789d472803",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0556.yaml": {
+   "source_sha256": "c25c4236eb31a24dce9979b92702ae44b7a9becb9bcccf97d62bccd284140297",
+   "source_bytes": 315435,
+   "derived_sha256": "ad42df9d1e643060dc32d0215f79fbc5d009545623244fee1c5e801e7059c896",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0707.yaml": {
+   "source_sha256": "dccb157a17d3dc9103fecac5bf7dec2c7b8d970386c5e935764e53291a2341b4",
+   "source_bytes": 134962,
+   "derived_sha256": "7f3f87cf26061f6cfcd7b463f81a1e91b6e69d0c63480f75c854098e5b5bce39",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0735.yaml": {
+   "source_sha256": "09b2ad131e6edd50cd219dfdbf5e9404b0efa94f4587ba31a6e3166248d5bb56",
+   "source_bytes": 177039,
+   "derived_sha256": "8f9554006744627fb35639916f91b8c8847bc31dfebfa657f723d36194b9af0f",
+   "claim_block_added": false,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0876.yaml": {
+   "source_sha256": "72ae42cbca733732788c408fd02fb862a15ff42697e80e33ba5af527f0189a4d",
+   "source_bytes": 147808,
+   "derived_sha256": "8fa83c1cedb75d40763038b807fd0269cfeaad59de4be22863d00713a768b236",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0912.yaml": {
+   "source_sha256": "57057432c2b323f86a02feff3cf8fc525db09ea050dcbf224ff916c05c5d2dc2",
+   "source_bytes": 136522,
+   "derived_sha256": "dbef21886897ce8bea321e941419169ea61920f82f61136df7be905ef2a8d0d7",
+   "claim_block_added": false,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0937.yaml": {
+   "source_sha256": "a5356148b97f0452243a2531dc22b04c77991dcc99c75cbfd77e904accbce465",
+   "source_bytes": 487498,
+   "derived_sha256": "bb085b092fe2d2a373cb655d7b99e49a2ae6fc7bd271cc773b5b6f731df64410",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0978.yaml": {
+   "source_sha256": "075a11058bf69d81fe1e7ccf71b323130e5c6410b4b8759e43123d186a2aee51",
+   "source_bytes": 149502,
+   "derived_sha256": "096b2d2cf9c0cc441abc17f1c5b82c7aada3c66b1a7c8aed77cab8c3a13cb4df",
+   "claim_block_added": false,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n0999.yaml": {
+   "source_sha256": "33e9b20023de573ef67e11145fb68bd1b85e90786144843cb316fa74a83be5c1",
+   "source_bytes": 171408,
+   "derived_sha256": "81ed53631d3a4fe40357d8a2fe2242bff73e7d5ff01358644b2571faeffbf5ed",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  },
+  "n1000.yaml": {
+   "source_sha256": "f6ad5a73aad2badaf92642985aa30e17c29a662a41f88d8607a0270416654e88",
+   "source_bytes": 551339,
+   "derived_sha256": "7553c4994f436d01638d32ae9139620d169fafd446d8b635c420acf04a102700",
+   "claim_block_added": true,
+   "identical_to_source_apart_from_added_claim": true
+  }
+ }
+}

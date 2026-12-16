@@ -1,0 +1,86 @@
+{
+ "program": "r1278_pin_equivalence.py",
+ "counts": {
+  "343": {
+   "pin_sha256": "db20c308c1c76d1c7126efc237be2930a591b4b37a7b4878ce259d77fd40923e",
+   "pin_bytes": 63004,
+   "pin_count": 343,
+   "pin_rows": 343,
+   "witness_squares": 343,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  },
+  "421": {
+   "pin_sha256": "738fe7957c10d558885641a962e9d9a53e30d35a40a3593f4a7bf703b924eb31",
+   "pin_bytes": 76766,
+   "pin_count": 421,
+   "pin_rows": 421,
+   "witness_squares": 421,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  },
+  "556": {
+   "pin_sha256": "13a96076ddb85d50636bf569862c2a99ccb000a5abd58882b33d92a3b068e834",
+   "pin_bytes": 101849,
+   "pin_count": 556,
+   "pin_rows": 556,
+   "witness_squares": 556,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  },
+  "707": {
+   "pin_sha256": "d0ea2bb8d18c1918093d4ff3c389871a5abef9a8738217e83004f7a32625a0b6",
+   "pin_bytes": 34269,
+   "pin_count": 707,
+   "pin_rows": 707,
+   "witness_squares": 707,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  },
+  "876": {
+   "pin_sha256": "968f4787f828761f5d4967a44729f3bb31222b416c2d51abc5586f1903f36eed",
+   "pin_bytes": 39895,
+   "pin_count": 876,
+   "pin_rows": 876,
+   "witness_squares": 876,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  },
+  "937": {
+   "pin_sha256": "2a457730a5bb1f2e8da3fc983b5fb89fdd23abd5b903683c12b94bd73f0cb5fb",
+   "pin_bytes": 172637,
+   "pin_count": 937,
+   "pin_rows": 937,
+   "witness_squares": 937,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  },
+  "999": {
+   "pin_sha256": "91006c640665f94ded49fc521c6bb32011f33442b4b0ab895825af8a9953dd0a",
+   "pin_bytes": 48082,
+   "pin_count": 999,
+   "pin_rows": 999,
+   "witness_squares": 999,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  },
+  "1000": {
+   "pin_sha256": "d0cf3187260b28f5e66d84f14f921b5c2a387b3803af08f2fb3a39378858e739",
+   "pin_bytes": 183569,
+   "pin_count": 1000,
+   "pin_rows": 1000,
+   "witness_squares": 1000,
+   "same_side": true,
+   "squares_differing": 0,
+   "same": true
+  }
+ },
+ "all_same": true
+}
