@@ -41,8 +41,8 @@ comes from. That made a partial replay possible inside a four-hour review.
   syntax in the 114 modules.
   The finite part is 205 `decide +kernel` checks on natural numbers.
 - **We rebuilt 72 of your 114 modules, and every object matched yours byte for byte.**
-  That covers all the geometry, so both theorems are checked here given the localization
-  statement `Resolved Fits`.
+  71 of them also pass the toolchain’s `leanchecker`. That covers all the geometry, so
+  both theorems are checked here given the localization statement `Resolved Fits`.
 - **We did not rebuild the witness chain that proves `Resolved Fits`.** On our host one
   `Run` module took ten minutes and ten gibibytes, and the second was killed by the
   host’s memory limit; 33 of the 205 kernel checks ran.
@@ -74,7 +74,7 @@ part. *Recomputed* means decided by this lane’s clean-room code in exact arith
 | 114 files and 6,819 lines in the closure of `TriFinal` | recomputed | 114 modules, 6,819 lines, 1,725,253 bytes, every digest equal to `Kit/ORDER.tsv` |
 | 32 axiom queries return only the three standard axioms | replayed here for 22; per the author’s record for 10 | 22 answers here, each the three standard axioms and equal to the author’s row; the 10 queries of `CheckResolved` and `CheckFinal`, the four named theorems among them, need the whole chain |
 | Two builds with equal object hashes | reproduced here for 72 of 114 | each of the 72 objects compiled here has the SHA-256 that both recorded builds give |
-| Every module replayed with LeanChecker | asserted | the author’s record; LeanChecker was not run here |
+| Every module replayed with LeanChecker | replayed here for 71; per the author’s record for the rest | `leanchecker` passes on 71 of the 72 modules compiled here; `Run0` was left out for its memory, and 42 modules were not compiled |
 | 4,257 files and 366,990 lines in the closure of `ElevenSquare.Optimality` | asserted | not counted here; the earlier project’s own census, in the packet of 6 October, gives 4,257 modules and 365,392 lines |
 
 ## Scope and Order of Work
@@ -95,7 +95,12 @@ The packet keeps a digest of every file and none of the files.
 ## The Statements, Unfolded
 
 `Kit/audit/CheckFinal.lean` restates the main theorem with only three project names left
-in it, and Lean accepts `completed` as its proof.
+in it and offers `completed` as its proof.
+This session did not elaborate that file, which needs the whole chain.
+It did elaborate `CheckTriGeo.lean`, which has the same statement, character for
+character, under the hypothesis `Resolved Fits`, and Lean accepted `exact_eleven h` as
+its proof; `completed` is `exact_eleven resolved`. So the text below is the type of
+`completed`, checked here.
 The three names are short:
 
 - `Independent101.Tile` is a triple of reals `x`, `y`, `angle`.
@@ -322,6 +327,7 @@ It records exit code, wall time, the object’s SHA-256 and the tail of the outp
 | Geometric half: the closure of `TriMain`, `TriRoute`, `TriPatch`, `TriGuardSound`, `TriNat` | 62 | all exit 0; all 62 object digests equal both builds in `evidence/builds.tsv`; 690.5 s of module wall time |
 | Audits `AuditNat`, `CheckGuard`, `CheckPatch`, `CheckSolve`, `CheckTriGeo` | 5 | all exit 0; 22 `#print axioms` answers, each `[propext, Classical.choice, Quot.sound]` and equal to the author’s row |
 | Statement mutants (control K3) | 5 | the unchanged audit exits 0; four mutants exit 1 |
+| `leanchecker`, one module per process, on the objects of the run below, `Run0` left out | 71 | all exit 0, 1,324 s in total; the seven `TriGate58` modules took about three minutes each, so the kernel reductions were redone. A module name that does not exist fails, as a control |
 | The whole of `Kit/ORDER.tsv` in order, with all seven audits requested | 114 | 72 exit 0: the 62 above again, then `TriSeed`, `TriSeed58`, the seven `TriGate58` modules and `Run0`; all 72 object digests equal both recorded builds. `Run960` was killed. 41 were not reached. The five audits above pass again; `CheckResolved` and `CheckFinal` were skipped because their imports were not built |
 
 **Where the chain stopped, and why.** `Run0` compiled in 599 s and its process peaked
@@ -336,12 +342,20 @@ GiB host with the other lanes’ validation runs.
 The author’s record gives about 3 h 20 min for a whole build with replay and audits.
 
 So the 42 modules from `Run960` to `TriFinal` were not compiled here: 41 generated
-witness modules and the 29-line `TriFinal`. Of the 205 `decide +kernel` checks, the 33
+witness modules and the 30-line `TriFinal`. Of the 205 `decide +kernel` checks, the 33
 in `Run0` and the seven `TriGate58` modules ran here.
 
-LeanChecker’s `replayFromImports` was not run.
-What “replayed here” means in this document is elaboration and kernel checking by the
-`lean` binary, with object bytes equal to the author’s.
+**The kernel replay.** After the findings were frozen, this lane ran `leanchecker`, the
+checker shipped in the pinned toolchain, on each compiled object except `Run0`
+(`r1297_replay.py`). It reads a module’s declarations back from the object file and
+sends each through the kernel again on top of the module’s imports.
+All 71 pass. `Run0` was left out because its replay would again need about 10 GiB. The
+author’s record uses `replayFromImports` from the same library through the package’s
+driver; this lane used the stock binary.
+
+So “replayed here” means, for 72 modules, elaboration and kernel checking by the `lean`
+binary with object bytes equal to the author’s, and for 71 of them a second kernel pass
+by `leanchecker`.
 
 ## Controls
 
@@ -402,7 +416,8 @@ Severity is this reviewer’s.
    parts, and `REFERENCES.md` says it does not set the licence of the rest.
 6. **Note: the package’s counts hold.** 114 modules, 6,819 lines, 7 audit inputs, 32
    axiom queries, 21 type checks.
-   The LeanChecker replay is the author’s record.
+   The LeanChecker replay of all 114 is the author’s record; the pass this lane made on
+   the modules it compiled was added after the findings were frozen.
 7. **Note, relation to the record.** P1 proves the statements of `T-060` and `T-112` by
    a route that is not the registered one.
    It does not mechanise the prose step at $S = T$ of the registered uniqueness
@@ -435,13 +450,13 @@ Listed for decision; this review decides none of them.
    [above](#the-replay-and-exactly-what-ran).
 5. Licence and retention: 114 modules, 1.7 MB, no stated licence; this packet keeps
    digests and receipts only.
-6. Whether to commission a full replay with LeanChecker on a host with more memory and
-   time: this lane’s stopped at `Run0`, 72 of 114 modules.
+6. Whether to commission a full replay on a host with more memory and time: this lane’s
+   stopped at `Run0`, 72 of 114 modules.
 7. Independence of reviewer and producer: the tools behind the package are not named.
 
 ## What Was Not Checked
 
-- LeanChecker’s replay of any module.
+- `leanchecker` on `Run0`, left out for its memory.
 - The 42 modules from `Run960` to `TriFinal`, and with them the audits `CheckResolved`
   and `CheckFinal`: not compiled here.
   The four named theorems were therefore not elaborated in this session.
@@ -469,13 +484,13 @@ From `packing/`, with the project interpreter; the Lean steps are
 - `r1297_transcribe.py`, then `r1297_endpoint.py` and `r1297_layouts.py` on the subject
   and on the two mutants.
 - `r1297_build.py` three times (geometric half, mutants, full chain) and
-  `r1297_mutants.py`.
+  `r1297_mutants.py`; `r1297_replay.py` once.
 - `r1297_receipts.py` over the receipts.
 
 Cost: about two hours of wall time from the first command to the pull request.
 The Lean compilations used 3,452 s of processor time in total (518 s, 482 s and 2,453 s
-for the three runs), about one CPU-hour, on a shared four-core host; the clean-room
-checks and scans took under a minute together.
+for the three runs) and the `leanchecker` pass 1,324 s, about 1.3 CPU-hours together, on
+a shared four-core host; the clean-room checks and scans took under a minute.
 Peak resident memory was about 10 GiB, in `Run0`. The scratch toolchain and Mathlib
 cache took about 11 GB of disk, removed at the end.
 
@@ -510,8 +525,9 @@ Read after the findings were frozen.
 Nothing is registered and no record is edited.
 The import bead is `think-bx26`. The packet keeps this lane’s programs and receipts and
 none of the source’s files.
-A later pass that wants the full replay with LeanChecker can start from `r1297_build.py`
-and the receipts, which name every module, its source digest and its object digest.
+A later pass that wants the full replay can start from `r1297_build.py`,
+`r1297_replay.py` and the receipts, which name every module, its source digest and its
+object digest.
 
 <!-- This document follows common-doc-guidelines.md.
 See github.com/jlevy/practical-prose and review guidelines before editing.

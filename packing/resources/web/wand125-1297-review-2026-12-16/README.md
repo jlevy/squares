@@ -37,16 +37,18 @@ Deviations from `programs/plan.md`:
   browser code in Python strings reads `=>` in a string as JavaScript. The frozen file
   is at commit `2510756f86`. Rerun after the change, it wrote a byte-identical
   `out/selftest.json`. `frozen/after-freeze-digests.txt` has the new digests.
-- LeanChecker was not run.
+- The plan did not include a kernel replay. After the findings freeze the toolchain's
+  `leanchecker` was run on the compiled objects except `Run0`; all 71 pass.
 - The source's own driver `Kit/verify.py` was not used; `programs/r1297_build.py` was
   written here in its place.
 - The findings were frozen while the witness chain was still compiling. What the chain
   did afterwards is in `out/after-freeze/replay-chain.json` and in the review, and is
   not a finding.
 - Files added after the findings freeze, and so not in its digest list:
-  this README, `programs/k0k-token-samples.json`, `out/after-freeze/replay-chain.json`
-  and `out/after-freeze/receipts-check.json`; `frozen/after-freeze-digests.txt` lists the
-  last three and the changed self-test.
+  this README, `programs/k0k-token-samples.json`, `programs/r1297_replay.py`,
+  `out/after-freeze/replay-chain.json`, `out/after-freeze/replay-leanchecker.json` and
+  `out/after-freeze/receipts-check.json`; `frozen/after-freeze-digests.txt` lists all but
+  the README, with the changed self-test.
 
 ## Programs
 
@@ -80,6 +82,9 @@ Written after that freeze, once the source had been read:
   with only `PATH`, `HOME` and `LEAN_PATH`, and records exit code, wall time, the
   object's SHA-256 and the tail of the output. `--audits` and `--audit` elaborate audit
   inputs afterwards and keep their output. It resumes from its receipt.
+- `programs/r1297_replay.py` hands each compiled object to the toolchain's
+  `leanchecker`, one module per process, under the same bare environment with the
+  toolchain's `bin` first on `PATH`, after one control (a missing module must fail).
 - `programs/r1297_mutants.py` writes the five inputs of control K3 from the source's
   `Kit/audit/CheckTriGeo.lean`. The inputs are derived from the source and not kept;
   their digests are in `out/after-freeze/replay-mutants.json`.
@@ -117,6 +122,8 @@ escape counts do not depend on them.
 - `out/after-freeze/replay-chain.json`: the whole order: 72 modules exit 0 (the 62 above, `TriSeed`,
   `TriSeed58`, seven `TriGate58` modules and `Run0`), `Run960` exit -9, 41 not reached;
   five audits pass and `CheckResolved` and `CheckFinal` are skipped.
+- `out/after-freeze/replay-leanchecker.json`: `leanchecker` on 71 modules, all exit
+  0, 1,324 s; `Run0` skipped; the control fails as it should.
 - `out/after-freeze/receipts-check-at-freeze.json` and `receipts-check.json`:
   `r1297_receipts.py` at the findings freeze and at the end.
 
@@ -131,4 +138,4 @@ A full replay needs the pinned toolchain and the Mathlib cache (about 11 GB of d
 here; the author asks for 20 GiB free), a host with well over 10 GiB of memory to spare,
 and on this host more than five hours: `Run0` took 599 s and peaked near 10 GiB of
 resident memory. Resume `r1297_build.py` with the same receipt path and it skips what is
-done. LeanChecker's `replayFromImports` is the check this pass did not make.
+done, and `r1297_replay.py` replays what it built.
