@@ -8,6 +8,6 @@ outputs:
 reason: >-
   Enters issue 1277 (six reported upper bounds at n = 127, 232, 271, 304, 306 and 308) in
   packing/campaign/result-requests.yaml with triage pending and its results queued under
-  the import bead think-1ltd, and records two watch reads in
+  the import bead think-1ltd, and records three watch reads in
   packing/campaign/intake-watch.yaml. Registers no result, changes no rung, and modifies
   no paper content or layout. The paper keeps its current version (v0.2.7).

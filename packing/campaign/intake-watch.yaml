@@ -3686,8 +3686,8 @@ repositories:
       it; every result in it came in by an issue this record already enters. Nothing to
       import.
 
-  # The triage of issue #1277 on 16 December 2026 read the commit that is its source and
-  # main past the 1c4de75 read (lane t1277, think-1clz).
+  # The triage of issue #1277 on 16 December 2026 read the commit that is its source, the
+  # two that followed it, and main past the 1c4de75 read (lane t1277, think-1clz).
   - url: https://github.com/JoostdeWinter/square-packing
     read_through: 15f6f778e136d1398b9eceb394fc1aceb8857836
     read_on: '2026-12-16'
@@ -3702,8 +3702,25 @@ repositories:
       enters with triage pending; think-1ltd holds the import and think-592o the stage 4
       review. The commit also adds a paragraph to the root README.md, which scoped packets
       of this repository retain; no other earlier file changes. Not imported, nothing
-      checked, nothing run. The head had moved on to 5a3ea6f (07:58:30Z, a folder for n =
-      735, 912, 973 and 978) by the time of this read, which does not cover it.
+      checked, nothing run.
+  - url: https://github.com/JoostdeWinter/square-packing
+    read_through: 3304698149e9a57634f2a26427b17673f7948b18
+    read_on: '2026-12-16'
+    bead: think-8f45
+    note: >-
+      Two commits of 16 December (07:58:30Z and 08:08:02Z) past 15f6f77. 5a3ea6f adds
+      n735_n912_n973_n978/ (10 files): exact rational Witness/v2 packings its README
+      states below the standing bounds at 735, 912, 973 and 978, with a standard-library
+      checker, a note on 735 and three licence notices. 3304698, "Remove n = 304 and n =
+      973, which tie earlier public packings", renames the folder n735_n912_n978 and
+      deletes its 973 witness, leaving s(735) <= 27.598709869299, s(912) <=
+      30.687995153017 and s(978) <= 31.748913583427 as stated ceilings. No issue reported
+      them when this was read, so think-8f45 holds them: not imported, nothing checked.
+      The same commit removes 304 from under325_dec16/ (45 paths changed: the 304 certificate,
+      witness, method folder and rows, with gallery.html and layouts.pdf), as the
+      author's comment of 08:04:11Z on jlevy/squares#1277 asks; the certificates and
+      witnesses at 127, 232, 271, 306 and 308 are unchanged, and think-1ltd holds that
+      request. Both commits edit the root README.md paragraphs for the two folders.
   - url: https://github.com/jlevy/squares
     read_through: 22987ee03ef67a8f25a92ca7a302fa58a1f1930a
     read_on: '2026-12-16'
