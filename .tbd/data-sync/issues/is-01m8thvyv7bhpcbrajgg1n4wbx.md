@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 144
+version: 145
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -96,7 +96,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-16T21:16:39.598Z
+updated_at: 2026-12-16T21:56:05.661Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -218,3 +218,5 @@ started_at: 2026-12-02T04:59:30.756Z
 2026-12-16 20:52Z cycle: new issue 1309 (Karakus: s(75)=9, rectangle bound, family k>=9, pin a0a6adb; the source think-jn0z already holds). Triage lane think-00q5 (also unread comments on 1281, 1290, 1306 and main watch); blind review lane think-2shi (clean-room check of the side-nine certificate). Review of 1306 (think-tivd) still running. Sweep log intake1216l.log.
 
 2026-12-16 ~21:20Z: PR 1310 merged (triage 1309 on think-jn0z; comments read on 1281, 1290, 1306; main read through 0f232a80). 1281 update: pointers to public Kaggle layouts at 17 counts (804 new; new sources seddiktrk, avazaku), note only. Noticed: issue 1279's comment of 12:15Z ("Superseded by 1281") no longer exists on GitHub while the entry on main quotes it; left for the next records pass / owner. Reviews running: 1306 (think-tivd), 1309 (think-2shi).
+
+2026-12-16 21:52Z cycle: sweep (intake1216m.log) shows nothing new; only main's own merge of PR 1310 is unread (rides with the next records pass). Reviews of 1306 (think-tivd) and 1309 (think-2shi) still running.
