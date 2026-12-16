@@ -5,7 +5,7 @@ title: "Intake pass 2026-12-02: new reports #1112-#1117 (s(31) dilation, 6,257-s
 kind: epic
 status: in_progress
 priority: 1
-version: 67
+version: 68
 delegate: bold-ritchie-coord1202
 labels: []
 dependencies: []
@@ -52,7 +52,7 @@ child_order_hints:
 hold: null
 hold_until: null
 created_at: 2026-12-02T04:58:07.079Z
-updated_at: 2026-12-12T05:37:14.722Z
+updated_at: 2026-12-16T04:57:56.898Z
 started_at: 2026-12-02T04:59:30.756Z
 ---
 
@@ -108,3 +108,5 @@ started_at: 2026-12-02T04:59:30.756Z
 - Blind review of 1214 merged as PR 1216 (bf126955f7), CI 16 success / 41 skipped: bound accepted; all 21,945 pairs and walls decided in exact rationals; T-370's arrangement refined (gain 2.977e-8, about 2e59 times T-370's contraction margin; within_margin false); about 5 CPU-minutes. Producer names GPT-6.3 Astra, reviewer is a Claude agent. Follow-up posted (issuecomment-7645087498) with three author questions. Lane t1212c recording the replies. Import think-ujbp held for the owner.
 - The synopsis page is about 1,000 bytes under its 750,000-byte ceiling (think-3d9e): the review lane shortened its title to fit; the next SYNOPSIS row will hit it.
 - PR 1217 merged: the two replies on 1214, the review citation and a watch read of main recorded; entry stays pending.
+
+2026-12-16 04:55Z (coordinator, this session): the five lanes launched 12 Dec 08:00Z for issues 1218 to 1222 (triage t1212d, reviews r1218, r1219, r1221, r1222) all stopped on a usage limit before pushing anything; nothing of theirs reached origin and their worktrees and local branches are removed. The other session (antigravity-coordinator) handled and closed 1218 to 1222 and later issues through 1271 in the meantime; main is at 1c4de7575c (PR 1275). Sweep of 16 Dec 04:55Z: no unowned issue; thirteen watched-repository rows unowned, taken by lane w1216a (branch claude/intake-2026-12-16-watch-reads). Follow-ups owed on closed issues remain held for the owner.
